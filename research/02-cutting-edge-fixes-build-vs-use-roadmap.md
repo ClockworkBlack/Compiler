@@ -2,14 +2,21 @@
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md). Lightly edited for this repository: a few long quotations were shortened or paraphrased, links to repackaged driver downloads of unclear provenance were left out of the source list, and the source list was appended at the end. General information, not legal advice.
 
+> **Corrections applied on November 30, 2026.** Later reports revised several points here. They are fixed in place below, and each fix is marked "Corrected" or "superseded":
+> - Core pinning: the Snapdragon 8 Elite has no small cores, so the "big cores" mask from the 8 Gen 2 test doesn't carry over ([report 03](03-running-recompiled-ports-and-open-questions.md), B10).
+> - Mesa merge request 46551 is merged (report 03, B2).
+> - NFL Street Reborn on Android is confirmed only for its pre-3.0 release, and on Android 16 the textures should go in through Dolphin's own import (report 03, B6 and B11).
+> - The Gears of War 2 Android APK lead could not be verified (report 03, §2.1).
+> - The roadmap's hybrid AOT translator is superseded ([report 04](04-native-arm64-builds-vs-avx-translation.md) and [report 05](05-day-one-system-for-new-recompilations.md)), and the open questions in §8.2 are answered in report 03.
+
 *Device: Samsung Galaxy Z Fold 7 (Snapdragon 8 Elite for Galaxy, Adreno 830, 12/16 GB, Android 16 / One UI 8–8.5).*
 
-The best path today is to stay on a Wine/Proton-style stack, not to build a recompiler: GameNative v1.4.1 (November 25, 2026) with an ARM64EC Proton 11 container, FEXCore 2611, an A8xx Turnip build and three non-default tweaks (GTA V's VSync off, GPU clock floor raised, game threads pinned to the big cores) is the strongest GTA V setup, and the most important new finding is that much of the "~30 FPS ceiling" in the first report is a configuration artefact rather than a hard translation limit.
+The best path today is to stay on a Wine/Proton-style stack, not to build a recompiler: GameNative v1.4.1 (November 25, 2026) with an ARM64EC Proton 11 container, FEXCore 2611, an A8xx Turnip build and three non-default tweaks (GTA V's VSync off, GPU clock floor raised, game threads pinned; see the pinning correction in §4.5) is the strongest GTA V setup, and the most important new finding is that much of the "~30 FPS ceiling" in the first report is a configuration artefact rather than a hard translation limit.
 
 ## TL;DR
 
-- **GTA V:** Use GameNative v1.4.1 → bionic container → `proton-11.0-x-arm64ec` → FEXCore 2611 (INTERMEDIATE preset) → DXVK → A8xx Turnip (Gen8 V38 bundled, Banners-Turnip A8xx as fallback). Turn GTA V's own VSync off (its default "VSync Half" locks 30 FPS), pin `GTA5.exe` to the big cores, and raise the GPU clock floor. On an 8 Gen 2 handheld these changes took GTA V from 31.3 FPS to 59.5 FPS in the prologue and from 42.1 to 56.4 FPS in the built-in benchmark's long pass; nobody has published the same controlled test on a Fold 7, so expect less because of its weaker thermals.
-- **NFL Street Reborn:** It is not officially supported on Android, but it demonstrably runs: build the patched image on a PC with the official Reborn launcher from your own US GameCube disc (game ID GN7E69), then copy the image and the `GN7E69` texture folder into official Dolphin for Android (2609b, November 7, 2026). Reborn's online play (Ranked/Quick via its launcher and Dolphin fork) is PC/Mac/Steam Deck only; on the phone you get offline play, or stream from your PC to keep online.
+- **GTA V:** Use GameNative v1.4.1 → bionic container → `proton-11.0-x-arm64ec` → FEXCore 2611 (INTERMEDIATE preset) → DXVK → A8xx Turnip (Gen8 V38 bundled, Banners-Turnip A8xx as fallback). Turn GTA V's own VSync off (its default "VSync Half" locks 30 FPS), pin `GTA5.exe` from inside the container (*corrected:* the 8 Elite has no small cores, so use the masks in [report 03](03-running-recompiled-ports-and-open-questions.md), B10), and raise the GPU clock floor. On an 8 Gen 2 handheld these changes took GTA V from 31.3 FPS to 59.5 FPS in the prologue and from 42.1 to 56.4 FPS in the built-in benchmark's long pass; nobody has published the same controlled test on a Fold 7, so expect less because of its weaker thermals.
+- **NFL Street Reborn:** It is not officially supported on Android, but its pre-3.0 release demonstrably runs (*corrected:* no confirmed report of 3.0 on Android exists; report 03, B6): build the patched image on a PC with the official Reborn launcher from your own US GameCube disc (game ID GN7E69), then copy the image and the `GN7E69` texture folder into official Dolphin for Android (2609b, November 7, 2026). Reborn's online play (Ranked/Quick via its launcher and Dolphin fork) is PC/Mac/Steam Deck only; on the phone you get offline play, or stream from your PC to keep online.
 - **Build vs. use:** A game-agnostic static recompiler/decompiler for modern x86-64 Windows games is not a good investment. It would not beat FEX + ARM64EC Wine on performance, is years of work, and the existing translators' disk caches already capture most of the "ahead-of-time" benefit. Build *on top of* GameNative (GPL-3.0), FEX (MIT), Box64 (MIT) and Mesa (MIT) instead: a configuration-sweep/benchmark harness, Samsung/thermal-aware launcher patches, and A830 Turnip testing are the highest-value projects.
 
 ---
@@ -39,7 +46,7 @@ The best path today is to stay on a Wine/Proton-style stack, not to build a reco
 - **Known A830-specific gaps, documented by community maintainers:**
   - `supports_double_threadsize` on A8xx makes subgroup operations (subgroupAdd, shuffle, ballot) in compute shaders return wrong results on an Adreno 830 (660 of 660 conformance tests); Mesa's default value passes with no speed loss.
   - Compute shared memory above 32 KiB fails conformance tests on an Adreno 830.
-  - A Mesa commit on 2026-11-19 (d6007622) regrouped A8xx VPC cache sizes with two typos (65×1024 for the A830/A840 group); the fix is MR 46551 (Artem Peshkov). Sources disagree on whether it has landed: Banners-Turnip's November 29 release says it is in Mesa as 901c006e since 2026-11-20, while its README still lists it as a carried patch. Use a build dated after November 20 either way.
+  - A Mesa commit on 2026-11-19 (d6007622) regrouped A8xx VPC cache sizes with two typos (65×1024 for the A830/A840 group); the fix is MR 46551 (Artem Peshkov). *Corrected:* it is merged, as Mesa main commit 901c006e on 2026-11-20. The Banners-Turnip README line that still lists it as a carried patch is stale ([report 03](03-running-recompiled-ports-and-open-questions.md), B2). Use a build dated after November 20.
   - Two KGSL-backend bugs found by Banners-Turnip were fixed upstream in MR 44838 on 2026-10-08.
   - whitebelyash's gen8 builds note GMEM rendering can page-fault or hang on the A830; the workaround is `TU_DEBUG=sysmem`.
   - Features upstream Turnip does not yet expose on the A830 (per faux123's driver notes): mesh shaders, ray-tracing pipelines (ray queries work), `VK_EXT_shader_object`, pipeline binaries, fragment-shader barycentrics.
@@ -116,7 +123,7 @@ If a Turnip build hangs or page-faults, retry it with `TU_DEBUG=sysmem` before d
 | Game ends as story mode loads | BattlEye | `-nobattleye` (story mode only; not an anti-cheat bypass for online, which remains unavailable) | Measured |
 | Session killed ~90 s in | Android low-memory killer; at 1080p free RAM fell to 3.3 GB | Stay at 1280×720; close background apps; prefer the 16 GB Fold 7 | Measured (1 of 2 Full HD sessions killed) |
 | Process vanishes with no crash log | Android phantom process killer | ADB workaround from report 01 | Known Android behaviour |
-| <15 FPS, "half speed" | Scheduler parks GTA5's heavy threads on small cores; GameNative's pin doesn't reach launcher-started games | Pin `GTA5.exe` to big cores (mask `f8` on an 8-core SoC; adjust for the 8 Elite's 2+6 layout) | Measured: halves FPS when it happens |
+| <15 FPS, "half speed" | Scheduler parks GTA5's heavy threads on small cores (seen on an 8 Gen 2); GameNative's pin doesn't reach launcher-started games | Pin `GTA5.exe` from inside the container. *Corrected:* mask `f8` fits the 8 Gen 2's layout. The 8 Elite has 2 prime + 6 performance cores and no small cores, so use the masks in report 03, B10, and don't pin to the two prime cores only | Measured on 8 Gen 2: halves FPS when it happens. Unverified on the 8 Elite |
 | 5–6 FPS | `WINEESYNC` disabled | Keep `WINEESYNC=1` | Measured: 5.7 FPS without |
 | Gradual slowdown after minutes | Thermal + GPU governor + possible GOS | Frame cap, GPU floor, cooler (3.4) | Partly measured |
 | Black screen / GPU hang | Turnip A8xx bug (GMEM, VPC cache typo, subgroup) | Switch build; `TU_DEBUG=sysmem`; build after Nov 20 | Maintainer reports |
@@ -151,7 +158,7 @@ Measured results (60 s window in the prologue and the built-in benchmark's pass 
 
 **Interpretation:** GTA V's default VSync Half locks 30 FPS, which almost certainly explains part of the "median 32 FPS" in GameNative's crowd data. The single largest measured gain (+22% overall) came from forcing the GPU clock up, because the governor saw a "half-busy" GPU. That is a CPU-latency problem that GPU settings *can* indirectly fix. Going from 720p to 1080p cost only ~10%, which confirms the CPU-bound diagnosis.
 
-**Caveat:** these are 8 Gen 2 numbers on a fan-cooled handheld at 86–88 °C. The Fold 7's Oryon CPU is faster, but its thermals are much worse (HotHardware's review unit fell to 45.4% of its initial score in 3DMark's Wild Life stress test, though Tech Advisor and SlashGear measured 52% and 64.3%), so sustained numbers will be lower. No equivalent Fold 7 or S25 Ultra run with on-screen settings was found.
+**Caveat:** *(Corrected: the pinning gain above was measured on an SoC with efficiency cores. Whether it carries over to the 8 Elite, which has none, is unverified.)* These are 8 Gen 2 numbers on a fan-cooled handheld at 86–88 °C. The Fold 7's Oryon CPU is faster, but its thermals are much worse (HotHardware's review unit fell to 45.4% of its initial score in 3DMark's Wild Life stress test, though Tech Advisor and SlashGear measured 52% and 64.3%), so sustained numbers will be lower. No equivalent Fold 7 or S25 Ultra run with on-screen settings was found.
 
 The Steam copy is a separate problem: the tarikbc author reports Rockstar would not activate their Steam copy, so it is less tested. GameNative v1.4.1 adds "Rockstar: launch without internet", which may help the Rockstar-launcher start-up path.
 
@@ -213,21 +220,21 @@ In Microsoft's ARM64EC model, native ARM64EC code and emulated x64 code share on
 
 - x86 guarantees strong (TSO) ordering; ARM doesn't, so translators insert barriers or acquire/release loads. FEX exposes fine-grained switches: `FEX_TSOENABLED`, `FEX_VECTORTSOENABLED`, `FEX_MEMCPYSETTSOENABLED`, `FEX_HALFBARRIERTSOENABLED`, plus `FEX_X87REDUCEDPRECISION`, `FEX_SMCCHECKS`, `FEX_MULTIBLOCK`, `FEX_MAXINST`, `FEX_HIDEHYBRID`.
 - **GTA V measured cost:** turning TSO off gave pass 4 57.1 versus 52.5 FPS (TSO default, same session family), about +9%, and four times fewer long frames, but caused one crash in about ten runs. **Safe recommendation:** keep TSO on for long sessions; use `FEX_TSOENABLED=0` only for short sessions where you accept crashes.
-- **Hardware help on Oryon:** No source was found showing that the 8 Elite exposes a hardware TSO mode to Android apps, or documenting which ARMv8.x features (LRCPC, FlagM, AFP, LSE) Box64/FEX use on Oryon. FEX ships ARMv8.0/8.2/8.4 package variants, which shows it picks code paths by feature level. Treat specific Oryon feature exploitation as **unverified**.
+- **Hardware help on Oryon:** No source was found showing that the 8 Elite exposes a hardware TSO mode to Android apps, or documenting which ARMv8.x features (LRCPC, FlagM, AFP, LSE) Box64/FEX use on Oryon. *Corrected:* [report 03](03-running-recompiled-ports-and-open-questions.md), B5 lists the features Oryon reports (LSE, LRCPC/LRCPC2, LSE2, FlagM/FlagM2, FRINTTS, AFP and RPRES are present; SVE is absent) and found no documented hardware TSO mode reachable from Android. FEX ships ARMv8.0/8.2/8.4 package variants, which shows it picks code paths by feature level. Treat specific Oryon feature exploitation as **unverified**.
 
 ### 4.4 Persistent caches / ahead-of-time translation
 
 | System | Status | What it removes |
 |---|---|---|
-| FEX disk cache (2609+) | Exists; `FEX_DISKCACHE=1`, off by default; GameNative v1.4.1 ships shared FEX caching | JIT compile stutter on first visits and boot time; no published FPS numbers |
-| Box64 DynaCache | Default since v0.4.4; v0.4.0 recycles dead blocks to cut memory | Faster start-up |
+| FEX disk cache (2609+) | Exists; `FEX_DISKCACHE=1`, off by default; GameNative v1.4.1 ships shared FEX caching (whether that turns on `FEX_DISKCACHE` is unverified; report 03, B14) | JIT compile stutter on first visits and boot time; no published FPS numbers |
+| Box64 DynaCache | Available since v0.3.8 and on by default since v0.4.4 (*corrected per report 03, B14*); v0.4.0 recycles dead blocks to cut memory | Faster start-up |
 | Microsoft XTA cache / Apple Rosetta 2 AOT | Mature on their platforms | The model the open-source caches are converging on |
 
 **What's missing:** cross-run *profile-guided* re-optimisation (hot traces compiled with more aggressive optimisation) and published measurements of stutter reduction on Android.
 
 ### 4.5 Android-side tuning without root
 
-- **Core affinity:** the most important measured lever. Pin the game to the big cores and park launchers and Social Club on the small cores (Social Club's web renderer alone used **59% of a fast core** during a benchmark). The 8 Elite has 2 prime + 6 performance cores, so derive your mask from `/sys/devices/system/cpu/*/cpufreq` max frequencies rather than copying `f8`.
+- **Core affinity:** the most important measured lever on the 8 Gen 2 test device, where the game was pinned to the big cores and the launchers and Social Club were parked on the small cores (Social Club's web renderer alone used **59% of a fast core** during a benchmark). *Corrected:* the 8 Elite has 2 prime + 6 performance cores and no small cores, so there are no slow cores to park the launchers on, and `f8` is the wrong mask. Use the masks and in-container pinning methods in [report 03](03-running-recompiled-ports-and-open-questions.md), B10, and treat the size of the gain on the Fold 7 as unverified.
 - **GPU floor:** GameNative's Power Control (GPU power level 8/8) gave **+22% overall** on the Thor.
 - **ADPF / Game Mode / thermal headroom API:** none of the sources show any launcher using Android's performance-hint sessions or `getThermalHeadroom()`. This is a clear build opportunity (Section 7).
 
@@ -241,7 +248,7 @@ GTA V's measured CPU-relevant points under translation: VSync Off (removes the 3
 |---|---|---|
 | VSync Half → Off | Up to ~2× (30 → 50–60) where the CPU allows | Measured on 8 Gen 2 |
 | GPU clock floor | ~+20% | Measured (+22%) |
-| Big-core pinning + parking launchers | ~+15%, plus removes "half-speed" sessions | Measured |
+| Core pinning + keeping launchers off the game's cores | ~+15% on 8 Gen 2, plus removes "half-speed" sessions. Unverified on the 8 Elite, which has no small cores (*corrected per report 03, B10*) | Measured on 8 Gen 2 |
 | TSO off | ~+2–9%, with crash risk | Measured |
 | Lazy AFP (ARM64EC) | ~6% CPU | Measured on 8 Elite (FFXIV), out-of-tree |
 | Disk caches | Less stutter, not more average FPS | Not measured |
@@ -274,7 +281,7 @@ How close translators get to native speed on CPU-bound game code has **not been 
 2. ✅ **Install Reborn on a PC/Mac/Steam Deck** from nflstreetreborn.com/download (Windows launcher 3.0.40) and complete first-time setup.
 3. ✅ **Confirm it runs on PC** with updated rosters (the splash shows current players).
 4. ✅ **Copy the patched game image** produced by the launcher's Dolphin to the phone's GameCube folder.
-5. ✅ **Copy textures:** `User/Textures/GN7E69` → `Android/data/org.dolphinemu.dolphinemu/files/Load/Textures/GN7E69` (the guide writes `dolphin.emu`; ⚠️ check the actual package folder on your install). Zipping the folder and unzipping on the phone is faster (⚠️ untested in the guide).
+5. ✅ **Copy textures:** `User/Textures/GN7E69` → Dolphin's user directory, `Load/Textures/GN7E69` (*corrected:* on Android 16, bring the folder in with Dolphin's own "Import User Data" or a file manager with Storage Access Framework access, rather than writing into `Android/data` directly, per report 03, B11; the guide writes `dolphin.emu`; ⚠️ check the actual package folder on your install). Zipping the folder and unzipping on the phone is faster (⚠️ untested in the guide).
 6. ✅ **Install official Dolphin for Android 2609b** (November 7, 2026) from dolphin-emu.org or Google Play.
 7. ✅ **Enable** Graphics → *Load Custom Textures* and Advanced → *Prefetch Custom Textures*; confirm game ID **GN7E69**.
 8. ⚠️ **Fold 7 settings:** Vulkan backend; **system driver first** (Qualcomm's driver is generally fine for Dolphin), Banners-Turnip A8xx as fallback; internal resolution 3× native; shader compilation "Hybrid Ubershaders" (or "Asynchronous" if stutters persist); 4:3 aspect on the **inner 2184×1968 screen** (near-square, so 4:3 needs no widescreen hack); avoid the 21:9 cover screen.
@@ -294,7 +301,7 @@ How close translators get to native speed on CPU-bound game code has **not been 
 ### 6.1 Survey of the cutting edge
 
 **Console static recompilation (fast-moving in 2026):**
-- **ReXGlue** (Xbox 360; SDK released Feb 2026; **v0.11.0 on Nov 14, 2026**) recompiles PowerPC to C++ with Clang and borrows Xenia's GPU and kernel. It is tracked as the basis of about 164 projects, one of which (a Gears of War 2 port) ships an *experimental Android APK*.
+- **ReXGlue** (Xbox 360; SDK released Feb 2026; **v0.11.0 on Nov 14, 2026**; report 04 found v0.12.0) recompiles PowerPC to C++ with Clang and borrows Xenia's GPU and kernel. It is tracked as the basis of about 164 projects. *Corrected:* the claim that one of them (a Gears of War 2 port) ships an experimental Android APK could not be verified ([report 03](03-running-recompiled-ports-and-open-questions.md), §2.1). Other ReXGlue ports do have Android builds ([report 04](04-native-arm64-builds-vs-avx-translation.md)).
 - **XenonRecomp / XenosRecomp** (Xbox 360), **N64Recomp**, **PS2Recomp** (one tracker says its Graphics Synthesizer, VU1 microcode and DMA are still stubbed; others list many PS2 game recomps in beta by late November 2026, so status varies per game), **ps3recomp**, and original-Xbox efforts.
 - **GameCube:** several young toolkits exist (GekkoAOT, gcn-recomp, RustCube, sp00nznet's gcrecomp; an Ikaruga project lists "first frame rendered" as pending). **XRecomp** ships an Android app with a GameCube "first version (0.13)". One tracker states that **as of November 24, 2026 no GameCube project meets its inclusion rules as a static recompilation**.
 - **NFL Street 2:** no decompilation or recompilation project was found.
@@ -345,7 +352,7 @@ How close translators get to native speed on CPU-bound game code has **not been 
 | 3 | **A830 Turnip testing + upstream contributions** | Mesa (MIT), Banners-Turnip scripts, deqp-vk | A8xx is unconformant; A830 bugs found by a handful of people | Fewer black screens/hangs for everyone | Ongoing | Low |
 | 4 | **Local translation-cache tooling** | FEX (MIT) disk cache, Box64 (MIT) DynaCache | Caches exist but are off by default (FEX) and unmeasured | Less stutter; faster boot | 1–4 weeks | Low if caches stay on-device and are never distributed |
 | 5 | **FEX ARM64EC micro-optimisations** (e.g. upstreaming lazy AFP) | FEX (MIT); K1r0h fork | Measured ~6% CPU win sitting out-of-tree | ~5% CPU-bound | Weeks (needs FEX review) | Low |
-| 6 | **Hybrid profile-guided AOT translator (6.2)** | FEX (MIT), LLVM (Apache-2.0 with LLVM exception) | Steady-state code quality beyond JIT | Estimated single-digit–low-tens % | 6–18 months, expert | Low–medium |
+| 6 | **Hybrid profile-guided AOT translator (6.2)** (*superseded:* reports 04 and 05 drop this in favour of native ARM64 builds of recompiled ports; see the roadmap in [report 05](05-day-one-system-for-new-recompilations.md), §6.4) | FEX (MIT), LLVM (Apache-2.0 with LLVM exception) | Steady-state code quality beyond JIT | Estimated single-digit–low-tens % | 6–18 months, expert | Low–medium |
 | 7 | **GameCube static-recomp experiment** | GekkoAOT / gcn-recomp / RustCube / XRecomp (check each LICENSE; Dolphin-derived stacks are GPL) | Learning; no NFL Street project | Near zero vs Dolphin for this game | Months+ | Medium (do not distribute output) |
 
 ### Harness sketch (Rank 1)
@@ -373,6 +380,8 @@ How close translators get to native speed on CPU-bound game code has **not been 
 - **Proprietary drivers:** don't redistribute Qualcomm driver binaries extracted from other apps.
 
 ### 8.2 Open questions (could not be verified)
+
+*Corrected:* [report 03](03-running-recompiled-ports-and-open-questions.md) answers each of these (B1–B14), either from sources or with an on-device experiment design. The Mesa MR 46551 question is settled: it is merged.
 
 - Stock Qualcomm driver versions per One UI 8 vs 8.5 build; whether Samsung offers any updatable GPU driver.
 - Whether Mesa MR 46551 is merged (sources conflict).

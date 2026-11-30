@@ -2,9 +2,12 @@
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md) and [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md). Lightly edited for this repository: long quotations were shortened or paraphrased, and the source list was appended at the end. Third-party download mirrors, forks not named in the text, low-quality secondary sites and repackaged driver downloads were left out of that list. General information, not legal advice.
 
-> **Correction:** [report 04](04-native-arm64-builds-vs-avx-translation.md) revises two points made below. Zelda 64: Recompiled no longer requires AVX (its current README asks for SSE4.1), and AVX-to-NEON translation is a small cost for these ports, not a large one.
+> **Corrections applied on November 30, 2026.** Later reports revised several points here. They are fixed in place below, and each fix is marked "Corrected" or "superseded":
+> - Zelda 64: Recompiled no longer requires AVX (its current README asks for SSE4.1), the ReXGlue SDK's baseline is SSE4.1, and AVX-to-NEON translation is a small cost for these ports, not a large one ([report 04](04-native-arm64-builds-vs-avx-translation.md)).
+> - Windows ARM64 builds in GameNative's Wine are no longer "unproven". A fix merged on November 9, 2026 makes native ARM64 executables workable, and a few ports do ship Windows ARM64 builds ([report 05](05-day-one-system-for-new-recompilations.md), §4a).
+> - The decision tree and roadmap here are superseded by report 05, §1 and §6.4.
 
-For recompiled and decompiled ports, use the port's own native Android ARM64 build when a trustworthy one exists. Use the Windows x64 build under GameNative only as the fallback. Under GameNative these ports are not "free": the game logic is AVX-heavy x86-64 code, and FEX or Box64 must translate it, emulating 256-bit AVX with pairs of 128-bit NEON operations, because the Fold 7's Oryon cores have no SVE.
+For recompiled and decompiled ports, use the port's own native Android ARM64 build when a trustworthy one exists. Use the Windows x64 build under GameNative only as the fallback. Under GameNative these ports are not "free": the game logic is x86-64 code that FEX or Box64 must translate. *Corrected:* an earlier version of this paragraph called that code AVX-heavy and blamed the cost on emulating 256-bit AVX with pairs of NEON operations. Later, [report 04](04-native-arm64-builds-vs-avx-translation.md) showed that these ports are mostly SSE-level code, so the cost is ordinary x86 translation overhead.
 
 ## 1. Bottom line
 
@@ -15,7 +18,7 @@ For recompiled and decompiled ports, use the port's own native Android ARM64 bui
 | Modern Windows store games (GTA V Legacy, story mode) | Unchanged from report 02: GameNative v1.4.1, Proton 11 ARM64EC, FEX 2611, DXVK, A8xx Turnip | Xbox Cloud Gaming stream of the console GTA V. This needs a console licence plus cloud playtime, and it is the only route that includes GTA Online on a phone. | High |
 | Static recompilations (N64Recomp, XenonRecomp, ReXGlue) | Native Android APK of the port, if one exists (Zelda 64: Recompiled → linkzenic fork; Unleashed Recompiled → SansNope fork) | Windows x64 build in GameNative, with the Vulkan renderer selected | Medium |
 | Decompilation ports (libultraship family, sm64coopdx) | Community Android APKs that track upstream closely (SoH 9.3.1 Android, 2S2H 5.0.1 Android, sm64coopdx Android v1.5.1) | Windows x64 build in GameNative (OpenGL/DX11 via DXVK) | Medium-high |
-| Windows ARM64 builds | Not a practical path today. No major port ships a Windows ARM64 build, and running ARM64 PE binaries directly in GameNative's ARM64EC Wine is unproven. | — | Medium |
+| Windows ARM64 builds | *Corrected per report 05:* workable since a Wine fix merged into GameNative's Proton 11 on November 9, 2026, provided the launcher supplies ARM64 or ARM64X graphics DLLs. A few ports ship Windows ARM64 builds (Top Spin 4 Recomp, Castlevania 64, TheXTech). For the rest it means building one yourself. | — | Medium |
 | Linux ARM64 builds (e.g. Zelda64Recompiled-v1.2.2-Linux-ARM64) | Experimental only: Termux + Termux:X11 + Turnip on KGSL. Known A830 rendering artefacts. | — | Medium |
 | Console games via emulators (NFL Street Reborn) | Official Dolphin for Android, offline only. Reborn 3.0's launcher, fork and online play remain PC-only. | PC / Steam Deck for online play | Medium |
 
@@ -46,9 +49,9 @@ For recompiled and decompiled ports, use the port's own native Android ARM64 bui
 
 | Port | Method | Latest version (date) | Official platforms | Windows graphics | x86 ISA need (Windows build) | User supplies | Licence | Android builds (unofficial unless noted) |
 |---|---|---|---|---|---|---|---|---|
-| **Zelda 64: Recompiled** (Majora's Mask), `Zelda64Recomp/Zelda64Recomp` | N64Recomp + RT64 | **v1.2.2 (27 Aug 2025)**; last push 25 Sep 2026 | Windows x64, Linux x64, **Linux ARM64**, Flatpak, macOS | RT64: D3D12 (SM6) or Vulkan 1.2; Metal on macOS | **AVX required** | Own MM ROM (US). No assets in the binary. The binary *does* contain machine-translated game code, regenerated from the user's ROM at build time only by the developers. | GPL-3.0 | `linkzenic/Zelda64Recomp-Android` v0.6.10 (29 Jul 2026), early beta, Android 7+, RT64, touch and gyro |
+| **Zelda 64: Recompiled** (Majora's Mask), `Zelda64Recomp/Zelda64Recomp` | N64Recomp + RT64 | **v1.2.2 (27 Aug 2025)**; last push 25 Sep 2026 | Windows x64, Linux x64, **Linux ARM64**, Flatpak, macOS | RT64: D3D12 (SM6) or Vulkan 1.2; Metal on macOS | SSE4.1 (*corrected per report 04:* the "AVX required" claim came from a 2024 README) | Own MM ROM (US). No assets in the binary. The binary *does* contain machine-translated game code, regenerated from the user's ROM at build time only by the developers. | GPL-3.0 | `linkzenic/Zelda64Recomp-Android` v0.6.10 (29 Jul 2026), early beta, Android 7+, RT64, touch and gyro |
 | **Unleashed Recompiled** (Sonic Unleashed, X360), `hedge-dev/UnleashedRecomp` | XenonRecomp + XenosRecomp + Plume | **v1.0.3 (3 Apr 2025)** | Windows 10 1909+, Linux | Plume: D3D12 (SM6) or Vulkan 1.2 | **AVX required** (v1.0.2 added an explicit error for non-AVX CPUs) | US/EU Xbox 360 disc or dump **plus title update**; DLC optional. 6 GiB, or 10 GiB with DLC. JP not supported. | See repo LICENSE (not re-verified) | `SansNope/UnleashedRecomp-Android` v0.6.1 (10 Oct 2026; mirror updated 19 Nov 2026), Android 10+, bundled custom Adreno Vulkan driver, AI-assisted. Several forks exist; avoid any that bake game data into the APK. |
-| **ReXGlue ports** (X360) | ReXGlue SDK (PowerPC→C++ via Clang; early ports used Xenia's GPU backend as a "rendering service") | SDK began at 0.1.1; ports cite forks up to v0.10.0. Each port versions separately. | Mostly Windows; many also Linux and Steam Deck; some macOS | Varies: Xenia-derived D3D12/Vulkan, native D3D11 (`rexglue-ports`: D3D11, Vulkan via DXVK), native Vulkan 1.2 (WWE '12) | Not stated per port; assume AVX until tested | Own disc/ISO or extracted `default.xex` | Varies | re:Blue (Blue Dragon) has builds since Aug 2026 for Windows, Linux, Steam Deck and macOS, plus a separate Android port. The Gears of War 2 APK lead was not verified. |
+| **ReXGlue ports** (X360) | ReXGlue SDK (PowerPC→C++ via Clang; early ports used Xenia's GPU backend as a "rendering service") | SDK began at 0.1.1; ports cite forks up to v0.10.0. Each port versions separately. | Mostly Windows; many also Linux and Steam Deck; some macOS | Varies: Xenia-derived D3D12/Vulkan, native D3D11 (`rexglue-ports`: D3D11, Vulkan via DXVK), native Vulkan 1.2 (WWE '12) | SDK baseline is SSE4.1 (*corrected per report 04*); individual ports may add flags | Own disc/ISO or extracted `default.xex` | Varies | re:Blue (Blue Dragon) has builds since Aug 2026 for Windows, Linux, Steam Deck and macOS, plus a separate Android port. The Gears of War 2 APK lead was not verified. |
 | **Ship of Harkinian** (OoT), HarbourMasters/Shipwright | Decomp + libultraship | 9.3.0 "Dewey Alpha" (5 Oct 2026); 9.3.1 hotfix (Oct 2026) | Windows, Linux, macOS, Switch, Wii U (homebrew) | OpenGL / D3D11 (libultraship) | x86-64 baseline (no AVX requirement stated) | Own OoT ROM (.z64/.n64/.v64) → generates `oot.o2r` locally | See repo | **`linkzenic/Shipwright-Ports` v9.3.1-ports.2 (30 Oct 2026)**, Android 7+, GLES 3.0. **`Darkaxt/…-Dual-Screen` 9.3.1.1 (25 Oct 2026)**, which publishes provenance and APK SHA-256 and has a secondary-display layer relevant to the Fold. |
 | **2 Ship 2 Harkinian** (MM) | Decomp + libultraship | **5.0.1 (25 Aug 2026)** | Win64, Linux, macOS (universal) | OpenGL / D3D11 | x86-64 baseline | Own US MM ROM (N64 or GameCube) | CC0-1.0 | 2ship2harkinian-Android v5.0.1-android.2 (8 Sep 2026) |
 | **sm64coopdx** | Decomp | **v1.5.1 (31 May 2026)** | Windows, Linux, macOS | OpenGL / DirectX | x86-64 baseline | Own SM64 ROM | See repo | **`ManIsCat2/sm64coopdx` Android v1.5.1 (1 Jun 2026)**. Maintained by a coopdx contributor; public CoopNet is Android-only, so cross-play needs Direct Connect or private CoopNet. |
@@ -60,12 +63,12 @@ For recompiled and decompiled ports, use the port's own native Android ARM64 bui
 
 | | Path 1: Win x64 in GameNative | Path 2: Win ARM64 in ARM64EC Wine | Path 3: Linux ARM64 in Termux/proot | Path 4: Native Android APK |
 |---|---|---|---|---|
-| CPU translation | FEX/Box64 for all game code (AVX → NEON) | None in theory | None | None |
+| CPU translation | FEX/Box64 for all game code (mostly SSE-class, *corrected per report 04*; previously listed as AVX → NEON) | None in theory | None | None |
 | GPU path | Vulkan → winevulkan (ARM64) → Turnip/Qualcomm; D3D12 adds VKD3D-Proton | Same | Turnip KGSL via Termux Mesa | Direct: system driver, or adrenotools Turnip if the app supports it |
-| Availability | Every port | Practically none | Zelda64Recomp has a Linux ARM64 zip; few others | SoH, 2S2H, Zelda64Recomp, Unleashed, sm64coopdx, re:Blue |
+| Availability | Every port | A few ports (*corrected per report 05*); otherwise self-built | Zelda64Recomp has a Linux ARM64 zip; few others | SoH, 2S2H, Zelda64Recomp, Unleashed, sm64coopdx, re:Blue |
 | Integration (touch, Fold screens, lifecycle) | Poor | Poor | Poor (X11 window) | Best |
-| Main risk | AVX-heavy translation cost, thermals | Unproven loader support | A830 Turnip artefacts in Termux-X11 (lfdevs/termux-packages #24) | Unofficial maintainers, sideload trust |
-| Verdict | Fallback | Watch only | Experiment only | **Primary** |
+| Main risk | x86 translation cost, thermals | Needs ARM64 or ARM64X graphics DLLs (*corrected per report 05:* the loader crash is fixed) | A830 Turnip artefacts in Termux-X11 (lfdevs/termux-packages #24) | Unofficial maintainers, sideload trust |
+| Verdict | Fallback | Second choice when self-built (*corrected per report 05*) | Experiment only | **Primary** |
 
 ### 2.3 Path 1 details: Windows x64 port inside GameNative
 
@@ -80,17 +83,17 @@ For recompiled and decompiled ports, use the port's own native Android ARM64 bui
 
 **CPU.**
 
-- Zelda64Recomp, Unleashed and (by inheritance) most XenonRecomp/ReXGlue ports **require AVX**.
+- *Corrected per report 04:* only Unleashed Recompiled requires AVX, as a compiler-baseline choice. Zelda64Recomp and the ReXGlue SDK need SSE4.1, and XenonRecomp's emitted code is 128-bit.
 - **FEX** has implemented AVX, AVX2, FMA3, F16C, BMI1/2, VAES and VPCLMULQDQ since FEX-2407, announced on the FEX-Emu blog in July 2024. Phoronix (4 Jul 2024) noted that without 256-bit SVE, "256-bit instructions are decomposed into two 128-bit instructions." FEXCore's README lists SSE4.x, AVX, AVX2, F16C and AVX-VNNI as goals. No AVX-512.
 - In FEX-2611.1, ARM64EC supports AVX, but WoW64 (32-bit) rejected AVX. Upstream main after 2611.1 added AVX support for 32-bit Windows programs under WOW64, per a downstream package built from upstream commit d663eb8 on 27 Nov 2026. It is not in a tagged release yet.
 - **Box64**: `BOX64_AVX` defaults to **2 on ARM64** (AVX, AVX2, BMI1/2, F16C, FMA, ADX, VAES, VPCLMULQDQ, RDRAND), "using only NEON, so available on all ARM64 CPU". This arrived in Box64 v0.3.0; Phoronix (9 Jul 2024) reported that the AVX/AVX2 support relies on NEON.
-- **Oryon (SM8750) has no SVE**, so every 256-bit YMM operation becomes two 128-bit NEON operations plus register-file pressure. No measured cost exists for these ports. Experiment E-A4 (§4.2) measures it with `BOX64_AVX=0/1/2` (expect the port to refuse to start at 0) and FEX's host-feature override.
+- **Oryon (SM8750) has no SVE**, so every 256-bit YMM operation becomes two 128-bit NEON operations plus register-file pressure. *Corrected per report 04:* these ports do little or no 256-bit work, so this cost is small. No measured cost exists for these ports. Experiment E-A4 (§4.2) measures it with `BOX64_AVX=0/1/2` (expect the port to refuse to start at 0) and FEX's host-feature override.
 
 **Results on 8 Elite / 8 Gen 3 phones under Wine:** no settings-on-screen reports were found for any recomp port running under GameNative/Winlator. Treat Path 1 for recomps as **unverified**.
 
 ### 2.4 Path 2: Windows ARM64 builds
 
-None of the inventoried ports publish a Windows ARM64 build. Aarch64 Wine can in principle load ARM64 PE images natively, since ARM64EC Wine is an ARM64 Wine with x64 emulation hooks. However, no report of running a Windows ARM64 game this way on Android was found. FEX-2611's notes mention a pending kernel patch so that ARM64 Windows games get correct CPU-index results, which shows the developers expect this path but that it is still maturing. **Verdict: watch, don't build on it.**
+None of the inventoried ports publish a Windows ARM64 build. Aarch64 Wine can in principle load ARM64 PE images natively, since ARM64EC Wine is an ARM64 Wine with x64 emulation hooks. However, no report of running a Windows ARM64 game this way on Android was found. FEX-2611's notes mention a pending kernel patch so that ARM64 Windows games get correct CPU-index results, which shows the developers expect this path but that it is still maturing. **Verdict: watch, don't build on it.** *Corrected per [report 05](05-day-one-system-for-new-recompilations.md), §4a:* the loader crash seen with native ARM64 executables was traced to Wine's ARM64 syscall thunks and fixed in GameNative's Proton 11 (proton-wine PR #122, merged November 9, 2026). A few ports ship Windows ARM64 builds, and a self-built Windows ARM64 binary is now the second-choice path, as long as it gets ARM64 or ARM64X graphics DLLs.
 
 ### 2.5 Path 3: Linux ARM64 builds on Android
 
@@ -245,7 +248,7 @@ adb shell 'while true; do date +%s; cat /sys/class/kgsl/kgsl-3d0/devfreq/cur_fre
 
 - **Present:** fp asimd aes pmull sha1/2/3/512 sm3/4 crc32 **atomics** (LSE) fphp asimdhp asimdrdm jscvt fcma **lrcpc** dcpop **ilrcpc** (LRCPC2) asimddp asimdfhm dit **uscat** (LSE2) **flagm** ssbs sb paca pacg dcpodp **flagm2** **frint** (FRINTTS) **i8mm bf16 rng** bti **ecv afp rpres**.
 - **Absent:** **sve, sve2** and all SVE sub-features, sme, **lrcpc3**, **wfxt**, dgh, mte. CSSC is not listed.
-- The first-gen Oryon in the Snapdragon X Elite reports exactly this flag set. By contrast, the 8 Elite Gen 5 (SM8850) adds SVE2/SME.
+- The first-gen Oryon in the Snapdragon X Elite reports exactly this flag set. By contrast, the 8 Elite Gen 5 (SM8850) adds SVE2/SME, though at a 128-bit vector length, which doesn't help AVX translation (report 04).
 - **Translator use (from source knowledge; medium confidence):**
   - Both FEX and Box64 use LSE atomics for `LOCK` operations.
   - FEX uses LRCPC/LRCPC2 (`LDAPR`/`LDAPUR`) to implement TSO-ordered loads cheaply.
@@ -393,7 +396,7 @@ Redistributing a modified launcher requires releasing your source, keeping the l
 
 ### 4.1 Runtime-selection architecture
 
-**Decision tree:**
+**Decision tree** (*superseded by the ranked ladder in [report 05](05-day-one-system-for-new-recompilations.md), §1*):
 
 1. Is there an **official or reputable open-source Android ARM64 build** of the port? → **Path 4**.
 2. Else, is it a **console game** with a mature Android emulator? → **Emulator** (Dolphin, etc.).
@@ -448,7 +451,7 @@ expected: [{metric: string, value: string, source: string, verified: bool}]
   frame_cap: 60
   user_supplied: [{kind: rom, note: "own Majora's Mask US cartridge dump"}]
   known_issues: ["early beta"]
-  fallback: {runtime_path: gamenative, build: "v1.2.2 Windows", renderer: vulkan, translator: fex, note: "requires AVX"}
+  fallback: {runtime_path: gamenative, build: "v1.2.2 Windows", renderer: vulkan, translator: fex, note: "needs SSE4.1 only (corrected per report 04)"}
 - id: unleashed-recomp
   category: recomp_port
   runtime_path: android_native
@@ -503,6 +506,8 @@ expected: [{metric: string, value: string, source: string, verified: bool}]
 **Experiments wired in:** E-B1, B3, B4, B5, B7, B8, B10, B14, A4 (`BOX64_AVX` / FEX feature sweep) and B6/B11 (Dolphin).
 
 ### 4.3 Updated roadmap
+
+*Superseded:* the phased roadmap in [report 05](05-day-one-system-for-new-recompilations.md), §6.4 replaces this list, and report 04 dropped item 8.
 
 1. **Config pack + harness** (unchanged #1), now with the manifest schema and Path 4 APK support.
 2. **NEW: a recomp/decomp port catalogue with native-APK-first selection.** This is the cheapest big win for "run recompiled".
