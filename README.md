@@ -16,6 +16,7 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | 08 | [Claude: build plan for a Fold 7 translation and runtime layer](research/08-claude-build-plan-fold7-runtime-layer.md) | 2026-11-30 | Architecture decision for a "Wine/Proton-like" layer (Fold7 Runtime Kit on top of GameNative, not a new translator); Android 17 / One UI 9 findings; build specifications B0–B13; per-game answers for GTA V, the Switch 2 Ocarina recompiles and NFL Street Reborn; roadmap, measurement plan, risk register |
 | 09 | [Gemini: fact-check of report 08](research/09-gemini-fact-check-of-report-08.md) | 2026-11-30 | Gemini's raw, unchecked fact-check of report 08 and its "F7RK v2" plan: Android 17 firmware, GameNative 1.4.1 and PR #2520, HOOKSHOT-ARM, ntsync-android, Force SSBS, Samsung GOS spoofing, frame generation and presentation |
 | 10 | [Gemini: fact-check of the research archive](research/10-gemini-fact-check-of-research-archive.md) | 2026-11-30 | Gemini's raw, unchecked response to the reports 01–09 archive, in full (it could not read the files' text): a "Fold7-OmniLayer" plan with a hardware and OS audit; per-game blueprints for GTA V (bionic Proton ARM64EC layers + FEX 2611), the Switch 2 Ocarina (Swap2-Native and a proposed "Swap2-Fold7" fork) and NFL Street Reborn ("RebornSync-Android"); a nine-patch "Fold7-Turnip" driver; a zero-copy display and fold-continuity layer; a "RecompForge-ARM64" build system; a build-vs-patch matrix and roadmap |
+| 11 | [Claude: fact-check of Gemini's F7RK-Unified document](research/11-claude-fact-check-of-gemini-f7rk-unified.md) | 2026-11-30 | Claim-by-claim check of Gemini's "F7RK-Unified" plan (D1–D28): PR #2520 merge commit, SSBS fix already shipped, ntsync and FEX cache defaults, com.tencent.ig rejected, Switch 2 runner items already upstream; keeps the thin shell plus separate apps; ranked build list, honest sustained targets and a no-root measurement plan |
 
 ## Corrections log
 
@@ -49,6 +50,13 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Reborn's Dolphin fork source may be findable | 02–07 | 08 | Still unpublished; the public TheMac3/NFLStreet-dolphin fork belongs to the separate NFLStreetRemastered project |
 | Dolphin 2609b dated 7 Nov 2026 | 02 | 08 | 8 Nov 2026 |
 | Hookshot is the main Switch 2 Ocarina project | 05, 06 | 08 | Triforce (built off Hookshot, merged with NX2navi) is consolidating; no project ships an Android build |
+| GameNative PR #2520's commit is e69451f; Vortek can be rebuilt | 08, 09 | 11 | Merge commit 7a79381 (27 Nov 2026); Vortek has no source in GameNative, so hide it on Android 17 |
+| No launcher uses ADPF or thermal headroom; the governor (B4/B5) is a new module with one ADPF session over game threads | 02, 08 | 11 | GameNative already has thermal headroom, an adaptive frame cap, a Samsung Performance SDK driver and no-root affinity. ADPF sessions only take the calling process's threads. B4/B5 become patches to that code; check that the Samsung SDK library actually loads |
+| Proton 11 needs a Wine MR 12262 (SSBS) backport; proton-11.0-3-20261130 is commit 2d06b1a | 09, 10 | 11 | Already in GameNative's proton-wine (PR #89, re-enabled by #123 on 8 Nov 2026); the tag commit is adeddb9 |
+| NTSYNC_SPIN_ITERS and WINE_FAST_YIELD should be on by default | 09 | 11 | ntsync-android says 0 stays the default; both are per-game A/B items |
+| Use a com.tencent.ig build flavor to avoid Samsung throttling | 09, 10 | 11 | Rejected: no method behind the numbers, and the clamp held regardless of package name |
+| Build PC-side prepare, an Anka alias port, mesh dispatch merging, an onTrimMemory shrink and a Triforce/HOOKSHOT-ARM NDK port for Ocarina | 09, 10 | 11 | PC packing exists in Banana since v0.2.0; Banana/Swap2 already have the alias; close mesh experiments gained little; foreground apps get no RUNNING_* trim levels since Android 14; the NDK port has no basis. Ocarina targets: 30 in light scenes, 20 outdoors |
+| FEX_DISKCACHE and lazy AFP are unverified | 02–09 | 11 | Both real (FEX 2609+; K1r0h FEX-2611.1-xla, measured in FFXIV). A/B items for GTA V |
 
 ## Ground rules
 
