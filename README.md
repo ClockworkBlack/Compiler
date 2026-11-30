@@ -13,6 +13,7 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | 05 | [A long-term, day-one system for running new recompilations](research/05-day-one-system-for-new-recompilations.md) | 2026-11-30 | What the "Ocarina of Time recompile" actually is (the N64 OoT: Recompiled, and the Switch 2 remake recompiles); what new recompiles ship; a ranked runtime ladder; Windows ARM64 builds in Wine; tool architecture, manifest v2 and phased roadmap |
 | 06 | [Running Switch 2 games natively alongside the Windows stack](research/06-switch-2-games-natively-alongside-windows-stack.md) | 2026-11-30 | The Android routes for the Switch 2 remake of Ocarina of Time compared and ranked for 12 GB and 16 GB Fold 7 models; why it is slow; all approaches from native runners to streaming; what to build; how it coexists with the Windows stack; measurement plan |
 | 07 | [Closing the open challenges for Banana Native and Anka Native](research/07-closing-open-challenges-banana-anka.md) | 2026-11-30 | Fixes for every open problem with the two top-ranked Switch 2 runners: mesh-shader lowering, drivers, 12 GB memory, shader compilation, thermals and pacing, frame generation, trust and maintenance; build specifications and roadmap. Includes a source pass that replaced hedged wording with named sources |
+| 08 | [Claude: build plan for a Fold 7 translation and runtime layer](research/08-claude-build-plan-fold7-runtime-layer.md) | 2026-11-30 | Architecture decision for a "Wine/Proton-like" layer (Fold7 Runtime Kit on top of GameNative, not a new translator); Android 17 / One UI 9 findings; build specifications B0–B13; per-game answers for GTA V, the Switch 2 Ocarina recompiles and NFL Street Reborn; roadmap, measurement plan, risk register |
 
 ## Corrections log
 
@@ -39,6 +40,13 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Anka Native is MIT-licensed; RAM Plus adds storage swap; Qualcomm's 891.14 driver may hide a mesh pipeline on the Adreno 830 | 06 | 07 | Most Anka code is MIT but the app as a whole is GPL-3.0-or-later; RAM Plus is compressed RAM; no public evidence for the hidden pipeline |
 | The Fold 7 runs Android 16 / One UI 8–8.5 | 01–06 | 07 (source pass) | Firmware trackers list Android 17 / One UI 9 builds for the US model from September 2026. Read the Android version and GPU driver version off the phone before relying on driver or settings advice |
 | Samsung's bypass charging needs 21% battery; Arm ASR became open source in 2026; Mesa MR 46551 is carried ahead of merge | 07 (first draft) | 07 (source pass) | 20% battery and a 25 W PPS charger, per Samsung; open source since March 2025, per Arm; merged on November 20, 2026, as report 03 found |
+| The Fold 7 may be on Android 17 (trackers list builds) | 07 | 08 | Stable One UI 9 / Android 17 is out for SM-F966U1 (F966U1UEUCCZIH; security build F966U1UESECZK2, 7 Nov 2026); GameNative PR #2520 documents an Android 17 SIGILL in the adrenotools bypass |
+| Vortek is a safe last resort | 02, 07 | 08 | May crash on Android 17 (its renderer keeps the old constructor, per PR #2520); avoid until verified |
+| GameNative presents through its X server | 01–03 | 08 | Gamescope is GameNative's default renderer on Adreno since v1.4.0 |
+| DXVK 3.1.1 is current | 07 | 08 | DXVK 3.2 released 26 Nov 2026 |
+| Reborn's Dolphin fork source may be findable | 02–07 | 08 | Still unpublished; the public TheMac3/NFLStreet-dolphin fork belongs to the separate NFLStreetRemastered project |
+| Dolphin 2609b dated 7 Nov 2026 | 02 | 08 | 8 Nov 2026 |
+| Hookshot is the main Switch 2 Ocarina project | 05, 06 | 08 | Triforce (built off Hookshot, merged with NX2navi) is consolidating; no project ships an Android build |
 
 ## Ground rules
 
