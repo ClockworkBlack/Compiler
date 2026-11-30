@@ -4,7 +4,7 @@ One system for running Windows games, recompiled ports and console games on a Ga
 
 - **one ladder** that decides how any release runs on the phone (`f7 plan`), from report 05 as corrected by reports 06–11;
 - **one manifest format** (`compiler/manifest@2`) holding each game's settings, launch command, frame-cap ladder and A/B tests;
-- **one measurement harness** (`f7 bench`, `f7 ab`) with the research's pass/fail rules, the same for every back end;
+- **one measurement harness** (`f7 bench`, `f7 repeat`, `f7 ab`; report 11 calls it *f7bench*) with the research's pass/fail rules, the same for every back end;
 - **one release watcher** (`f7 watch`, run daily by GitHub Actions) for the projects in `watch/projects.json`;
 - **patches for GameNative** (`gamenative/`): frame caps that divide 120 Hz and step down on heat, the Samsung Performance SDK fix, and FEX code uploads off by default.
 
@@ -20,7 +20,7 @@ Everything runs without root. The CLI uses only Python's standard library.
 python3 kit/f7.py doctor
 ```
 
-It checks the model, Android version (17 needs GameNative PR #2520), page size, memory-map limit, GPU driver, CPU core layout, refresh rates, thermal thresholds, the phantom-process limit, the Samsung Performance SDK library and which game apps are installed, and prints what to fix.
+It checks the model, Android version (17 needs GameNative PR #2520), page size, memory-map limit, GPU driver, CPU core layout, refresh rates, thermal thresholds, the phantom-process limit, the Samsung Performance SDK library, ADPF hint-session support (`dumpsys performance_hint`) and which game apps are installed, and prints what to fix.
 
 ## Day one of a new recompile release
 
@@ -34,12 +34,15 @@ python3 kit/f7.py plan --path Port-Windows.zip --project zelda64recomp --device 
 
    The plan reads the files' headers (PE x64/ARM64/ARM64EC/ARM64X, ELF with its interpreter and page alignment, APK ABIs) and ranks the paths: native APK, Windows ARM64 in GameNative, Windows x64 in GameNative (the guaranteed day-one path), Linux ARM64, streaming. Switch 2 recompiles go to a native runner instead of FEX. It prints the day-one settings and writes a manifest draft.
 3. **Run it** with the template's settings (`manifests/templates/`). Prefer the port's Vulkan renderer when it has one.
-4. **Measure, one change at a time:**
+4. **Measure, one change at a time.** First prove the scene is repeatable (report 11's acceptance test: two runs of the same scene agree within 5%), then A/B:
 
 ```sh
 python3 kit/f7.py bench --package app.gamenative --minutes 10 --target 30
+python3 kit/f7.py repeat --manifest gtav-legacy --runs 2 --minutes 10
 python3 kit/f7.py ab gtav-legacy sync --runs 3 --minutes 10
 ```
+
+   If `repeat` fails, an A/B difference smaller than the spread it reports is noise: fix the scene (same spot, same time of day in game, no traffic randomness), the start temperature (`--cool-to`), the connection (USB, not Wi-Fi) and the charger state first.
 
 5. **Keep what wins** in the game's manifest, and put the numbers in its `results`.
 
@@ -82,7 +85,8 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
 | `library list/show/set/remove/shortcuts` | Your games and how each launches; `shortcuts` reads store ids from GameNative's home-screen shortcuts |
 | `manifests`, `validate` | Lists and checks the manifests |
 | `launch MANIFEST [--ab TEST --arm b] [--dry-run]` | Starts a game the way its manifest says |
-| `bench` | Measures a running game (frames, heat, clocks, power, log events) |
+| `bench` | Measures a running game (frames, heat, clocks, power, log events); `--cool-to` waits for a start temperature |
+| `repeat` | Runs one unchanged setup 2+ times (cool-down between runs) and passes when median fps and 1% low agree within 5% (`--tolerance`) with no crash or kill |
 | `ab MANIFEST TEST` | Alternating A/B runs with cool-downs, then a decision |
 | `report RUN`, `compare --a ... --b ...` | Recomputes or compares run summaries |
 | `ladder show / simulate RUN` | Shows a cap ladder, or replays a run through the patched cap logic |
@@ -104,7 +108,7 @@ Every command writes a session folder (default `~/.f7kit/logs/`, or `$F7_LOG_DIR
 | `errors.log` | Full tracebacks |
 | `raw/` | Raw outputs: always for failed adb calls and for `doctor`'s probes; for every call with `-v` |
 
-A bench run adds `bench/<label>/` with `frames.csv` (every frame's present time and interval), `samples.jsonl` (every 5 s: skin, CPU, GPU and battery temperature, approximate thermal headroom, thermal status, CPU and GPU clocks, GPU load, battery power), `events.jsonl` (crashes, ANRs, low-memory and phantom-process kills, GPU faults, thermal changes, cap changes, Samsung SDK and launch lines, Wine `err:` lines, runner warnings, each marked when it concerns the game), the full `logcat.txt`, `dumpsys` snapshots at the start and end, and `summary.md`. While it runs it prints a progress line every 30 s and warns at once when the game crashes or is killed.
+A bench run adds `bench/<label>/` with `frames.csv` (every frame's present time and interval), `samples.jsonl` (every 5 s: skin, CPU, GPU and battery temperature, approximate thermal headroom, thermal status, CPU and GPU clocks, GPU load, battery power) and the same data flattened in `samples.csv` (one column per CPU cluster), `events.jsonl` (crashes, ANRs, low-memory and phantom-process kills, GPU faults, thermal changes, cap changes, Samsung SDK and launch lines, Wine `err:` lines, runner warnings, each marked when it concerns the game), the full `logcat.txt`, `dumpsys` snapshots at the start and end, and `summary.md`. While it runs it prints a progress line every 30 s and warns at once when the game crashes or is killed.
 
 To share logs for troubleshooting:
 
@@ -123,7 +127,7 @@ Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` 
 | 1 | Unexpected error: traceback in the session's `errors.log` |
 | 2 | Bad input (unknown manifest, placeholder still in a manifest, missing file) |
 | 3 | Phone or adb problem (not found, unauthorized, timed out, launch refused) |
-| 4 | `bench --strict` or `nfl check`: the verdict was FAIL |
+| 4 | `bench --strict`, `repeat --strict` or `nfl check`: the verdict was FAIL |
 | 130 | Stopped with Ctrl-C (a bench still writes its summary) |
 
 | Symptom | What to do |

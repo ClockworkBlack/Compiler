@@ -412,6 +412,22 @@ def _read_jsonl(path: str) -> List[Dict]:
     return out
 
 
+SAMPLE_COLUMNS = ("t", "skin_c", "cpu_c", "gpu_c", "soc_c", "battery_c", "thermal_status", "headroom_approx",
+                  "gpu_mhz", "gpu_busy_pct", "battery_level", "charging", "power_w")
+
+
+def write_samples_csv(samples: List[Dict], path: str) -> None:
+    """Flattens samples.jsonl into one CSV row per sample, with a cpu_<policy>_mhz column per CPU cluster."""
+    policies = sorted({p for smp in samples for p in (smp.get("cpu_mhz") or {})})
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(list(SAMPLE_COLUMNS) + [f"cpu_{p}_mhz" for p in policies])
+        for smp in samples:
+            cpu = smp.get("cpu_mhz") or {}
+            w.writerow([("" if smp.get(c) is None else smp.get(c)) for c in SAMPLE_COLUMNS]
+                       + [cpu.get(p, "") for p in policies])
+
+
 def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     """(Re)computes summary.json and summary.md from a run folder's files."""
     with open(os.path.join(out_dir, "run.json"), encoding="utf-8") as fh:
@@ -425,6 +441,7 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     frames = stats.frame_stats(ivs, target, refresh)
     minutes = stats.per_minute(times, ivs)
     samples = _read_jsonl(os.path.join(out_dir, "samples.jsonl"))
+    write_samples_csv(samples, os.path.join(out_dir, "samples.csv"))
     events = _read_jsonl(os.path.join(out_dir, "events.jsonl"))
     rel = collections.Counter(e["kind"] for e in events if e.get("relevant"))
     allk = collections.Counter(e["kind"] for e in events)

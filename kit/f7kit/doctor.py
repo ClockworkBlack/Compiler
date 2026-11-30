@@ -46,7 +46,29 @@ PROBES: List[Tuple[str, str]] = [
     ("packages", "pm list packages"),
     ("storage", "df -h /data 2>&1 | tail -n 1"),
     ("game_mode", "cmd game list-modes app.gamenative 2>&1"),
+    ("performance_hint", "dumpsys performance_hint 2>&1 | head -n 200"),
 ]
+
+
+def parse_performance_hint(text: str) -> Dict:
+    """Reads 'dumpsys performance_hint' (ADPF): whether the HAL supports hint sessions, and how many exist.
+
+    The dump's layout varies by Android release, so unknown fields stay None rather than guessed.
+    """
+    out: Dict = {"hal_support": None, "preferred_rate_ns": None, "sessions": None, "uids": []}
+    m = re.search(r"HAL Support:\s*(true|false)", text, re.I)
+    if m:
+        out["hal_support"] = m.group(1).lower() == "true"
+    m = re.search(r"HintSessionPreferredRate:\s*(-?\d+)", text)
+    if m:
+        out["preferred_rate_ns"] = int(m.group(1))
+    pids = re.findall(r"SessionPID:\s*(\d+)", text)
+    if pids:
+        out["sessions"] = len(pids)
+    elif re.search(r"Active Sessions:", text):
+        out["sessions"] = len(re.findall(r"^\s*Session:\s*$", text, re.M))
+    out["uids"] = sorted({int(u) for u in re.findall(r"(?:SessionUID:|Uid)\s*(\d+)", text)})
+    return out
 
 
 def _props(text: str) -> Dict[str, str]:
@@ -179,6 +201,16 @@ def run(adb: Adb) -> Dict:
         if free_gb < 150:
             _check(checks, "info", "storage", f"{free_gb:.0f} GB free (GTA V needs about 105-125 GB)")
     rep["game_mode"] = raw["game_mode"].strip()[:300]
+    ph_ = parse_performance_hint(raw["performance_hint"])
+    rep["performance_hint"] = ph_
+    if ph_["hal_support"] is False:
+        _check(checks, "warn", "adpf", "the power HAL reports no hint-session support: GameNative's ADPF path "
+               "will do nothing on this firmware")
+    elif ph_["hal_support"] is None and ph_["sessions"] is None:
+        _check(checks, "info", "adpf", "could not read 'dumpsys performance_hint' (the raw output is saved)")
+    else:
+        _check(checks, "info", "adpf", f"hint sessions supported; {ph_['sessions'] or 0} active now (run doctor "
+               "again with a game on screen to see whether its back end opens one)")
     s.record("doctor.result", report=rep)
     return rep
 

@@ -12,6 +12,7 @@ import math
 import statistics
 from typing import Dict, List, Optional, Sequence
 
+FAIL_KINDS = ("crash", "kill", "anr", "device_lost")
 GAP_MS = 1000.0  # longer intervals are pauses or loads: counted, kept out of the frame statistics
 
 
@@ -95,7 +96,7 @@ def verdict(summary: Dict, target_fps: Optional[float]) -> Dict:
         ok = False
         reasons.append(f"1% low {f['low1_fps']} fps is under half the median")
     ev = summary.get("events", {})
-    for kind in ("crash", "kill", "anr", "device_lost"):
+    for kind in FAIL_KINDS:
         if ev.get(kind):
             ok = False
             reasons.append(f"{ev[kind]} {kind} event(s) in the log")
@@ -105,6 +106,47 @@ def verdict(summary: Dict, target_fps: Optional[float]) -> Dict:
     if ok:
         reasons.append("median at target, 1% low above half the median, no crash or kill seen")
     return {"pass": ok, "reasons": reasons}
+
+
+REPEAT_METRICS = ("median_fps", "low1_fps")
+
+
+def repeatability(runs: List[Dict], tolerance_pct: float = 5.0, metrics: Sequence[str] = REPEAT_METRICS) -> Dict:
+    """Checks that runs of one unchanged setup agree: report 11's acceptance test for the harness itself.
+
+    For each metric the spread is (max - min) / median of the per-run values, in percent. The setup passes
+    when every metric's spread is within the tolerance. Until it passes, A/B differences smaller than the
+    spread cannot be told apart from noise.
+    """
+    out: Dict = {"tolerance_pct": tolerance_pct, "runs": len(runs), "metrics": {}}
+    ok = True
+    for metric in metrics:
+        vals = [r["frames"][metric] for r in runs if r.get("frames", {}).get(metric) is not None]
+        if len(vals) < 2:
+            out["metrics"][metric] = {"values": vals, "spread_pct": None, "pass": False}
+            ok = False
+            continue
+        med = statistics.median(vals)
+        spread = 100.0 * (max(vals) - min(vals)) / med if med else float("inf")
+        passed = spread <= tolerance_pct
+        ok = ok and passed
+        out["metrics"][metric] = {"values": vals, "median": _r(med, 2), "spread_pct": _r(spread, 1), "pass": passed}
+    crashed = sum(1 for r in runs if any(r.get("events", {}).get(k) for k in FAIL_KINDS))
+    out["runs_with_crash_or_kill"] = crashed
+    if crashed:
+        ok = False
+    out["pass"] = ok
+    if len(runs) < 2:
+        out["decision"] = "needs at least 2 runs"
+    elif ok:
+        out["decision"] = (f"repeatable: runs agree within {tolerance_pct:g}%, so A/B differences above "
+                           f"{tolerance_pct:g}% on this scene can be trusted")
+    else:
+        worst = max((m["spread_pct"] or 0 for m in out["metrics"].values()), default=0)
+        out["decision"] = (f"not repeatable yet (spread {worst:g}%"
+                           + (f", {crashed} run(s) crashed or were killed" if crashed else "")
+                           + "): fix the scene, start temperature or connection before trusting A/B results")
+    return out
 
 
 def compare(a_runs: List[Dict], b_runs: List[Dict], metric: str = "median_fps") -> Dict:
