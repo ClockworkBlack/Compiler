@@ -1,0 +1,28 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "template:native-apk",
+  "title": "Native Android build of a port",
+  "template": true,
+  "category": "android_native",
+  "paths": [
+    {
+      "rank": 1,
+      "kind": "native-apk",
+      "backend": "android",
+      "status": "ready",
+      "launch": {"package": "<the app's package name>"},
+      "settings_in_app": [
+        "Install only from the project's own release page, and keep the APK's source repository noted in this manifest",
+        "Renderer: Vulkan; GPU driver: the app's default first, then the system driver or a Turnip build it offers",
+        "Frame cap: 60 (an even divisor of 120 Hz); try 120 only after a steady 30-minute run at 60",
+        "Game data: your own ROM, disc or install, picked inside the app; it never goes into this repository"
+      ],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
+    }
+  ],
+  "checks": [
+    "f7 classify <apk>: needs arm64-v8a code (the 8 Elite cannot run 32-bit apps) and reports 16 KB alignment of its native libraries"
+  ],
+  "targets": {"minutes": 30, "pass": "median at the cap, 1% low at least half the median, no crash in 30 minutes"},
+  "results": []
+}

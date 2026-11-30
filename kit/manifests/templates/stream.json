@@ -1,0 +1,24 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "template:stream",
+  "title": "Stream from your PC",
+  "template": true,
+  "category": "cloud",
+  "paths": [
+    {
+      "rank": 5,
+      "kind": "stream",
+      "backend": "moonlight",
+      "status": "ready",
+      "launch": {"package": "com.limelight"},
+      "settings_in_app": [
+        "Sunshine on the PC, Moonlight on the phone",
+        "Stream at 60 fps (it divides 120 Hz evenly); pick a resolution close to the inner screen's 2184x1968 or letterbox 16:9",
+        "Use it for games that need more than the phone has: Switch 2-class PC recompiles, anti-cheat online modes, 16 GB+ memory"
+      ],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
+    }
+  ],
+  "targets": {"minutes": 30, "pass": "no stream drops in 30 minutes on your network"},
+  "results": []
+}

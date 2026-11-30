@@ -1,0 +1,217 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "gtav-legacy",
+  "title": "Grand Theft Auto V Legacy (story mode)",
+  "category": "store_pc",
+  "status": "untested-on-fold7",
+  "user_supplied": [
+    {
+      "kind": "install",
+      "note": "your own Steam (or Epic/Rockstar) copy, with the Rockstar account already linked to it on a PC or the web"
+    }
+  ],
+  "paths": [
+    {
+      "rank": 3,
+      "kind": "gamenative-x64",
+      "backend": "gamenative",
+      "status": "primary",
+      "app": {
+        "package": "app.gamenative",
+        "min_version": "1.4.1",
+        "android17_note": "needs GameNative PR #2520 (merged 27 Nov 2026, after v1.4.1); kit/gamenative builds it with the kit's patches"
+      },
+      "launch": {
+        "game_source": "STEAM",
+        "app_id": 271590,
+        "note": "Steam app 271590 is GTA V Legacy. For an Epic copy use game_source EPIC with GameNative's id for it, or launch from GameNative's library."
+      },
+      "container": {
+        "screenSize": "1280x720",
+        "graphicsDriver": "Wrapper",
+        "graphicsDriverVersion": "Turnip Gen8 V30",
+        "dxwrapper": "dxvk"
+      },
+      "env": {},
+      "settings_in_app": [
+        "Container: bionic; Wine proton-11.0-2-arm64ec-13 or newer; FEX 2611-gn-9 (GameNative's defaults on master)",
+        "DX wrapper: keep the container's DXVK settings (GameNative's default is 2.4.1-gplasync with async shader compiling); the launch override does not touch them",
+        "Power control: Adaptive FPS cap on, frame limiter 40 (official GameNative then steps 40, 30, 20, all even at 120 Hz; the kit's build steps 40, 30, 24, 20 and also steps down on heat)",
+        "Settings: 'Upload FEX code data' off",
+        "In game: Graphics > VSync off (its default 'Half' locks 30 fps), 1280x720, the Normal preset first",
+        "GTA Online needs BattlEye and does not run under Wine: story mode only. If the launcher stops at BattlEye, Rockstar's -nobattleye option starts story mode without it",
+        "Never pick Vortek on Android 17"
+      ],
+      "frame_pacing": {
+        "refresh_hz": 120,
+        "user_cap": 40,
+        "adaptive_cap": true,
+        "ladder_official_gamenative": [
+          40,
+          30,
+          20
+        ],
+        "ladder_f7_build": [
+          40,
+          30,
+          24,
+          20
+        ]
+      },
+      "driver_order": [
+        "Turnip Gen8 V30 (GameNative's default)",
+        "the newest Turnip Gen8 GameNative offers",
+        "Qualcomm wrapper"
+      ],
+      "observability": {
+        "logcat_patterns": [
+          "PowerTuner (cap changes, with headroom in the kit's build)",
+          "SamsungPerformanceDriver",
+          "IntentLaunchManager (the launch override)",
+          "err: lines from Wine"
+        ],
+        "device_logs": "GameNative's own session logs stay in its private storage: export them with its share/log option"
+      }
+    },
+    {
+      "rank": 5,
+      "kind": "stream",
+      "backend": "moonlight",
+      "status": "fallback",
+      "launch": {
+        "package": "com.limelight"
+      },
+      "settings_in_app": [
+        "Stream from your PC at 60 fps when you want GTA Online or the Enhanced edition"
+      ],
+      "frame_pacing": {
+        "refresh_hz": 120,
+        "user_cap": 60
+      }
+    }
+  ],
+  "ab_tests": [
+    {
+      "id": "sync",
+      "question": "Does turning ntsync off change GTA V's frame times?",
+      "a": {
+        "label": "default"
+      },
+      "b": {
+        "label": "ntsync off",
+        "env": {
+          "PROTON_NO_NTSYNC": "1"
+        }
+      }
+    },
+    {
+      "id": "fast-yield",
+      "question": "Does WINE_FAST_YIELD help RAGE's worker threads?",
+      "a": {
+        "label": "default"
+      },
+      "b": {
+        "label": "fast yield",
+        "env": {
+          "WINE_FAST_YIELD": "1"
+        }
+      }
+    },
+    {
+      "id": "fex-cache",
+      "question": "Does FEX's disk cache cut traversal stutter on later launches?",
+      "a": {
+        "label": "no cache"
+      },
+      "b": {
+        "label": "FEX disk cache",
+        "env": {
+          "FEX_DISKCACHE": "1"
+        }
+      },
+      "note": "Launch each arm once to warm it, then measure the second launches."
+    },
+    {
+      "id": "cores",
+      "question": "Does keeping cpu0-1 free for Android steady the frame times?",
+      "a": {
+        "label": "all cores"
+      },
+      "b": {
+        "label": "cpu2-7",
+        "container": {
+          "cpuList": "2,3,4,5,6,7"
+        }
+      },
+      "note": "Report 03 warns against pinning GTA V to the two prime cores only: it is heavily multithreaded."
+    },
+    {
+      "id": "dxvk",
+      "question": "DXVK 2.4.1-gplasync (default) or a newer DXVK GameNative offers?",
+      "a": {
+        "label": "DXVK 2.4.1-gplasync"
+      },
+      "b": {
+        "label": "newer DXVK",
+        "in_app": "Container > DX wrapper: the newest DXVK offered"
+      }
+    },
+    {
+      "id": "power-control",
+      "question": "Does the Samsung Performance SDK driver hold clocks better over 30 minutes?",
+      "a": {
+        "label": "power control off"
+      },
+      "b": {
+        "label": "power control on",
+        "in_app": "Quick menu > Power control: on"
+      }
+    },
+    {
+      "id": "cap",
+      "question": "Is 40 sustainable, or does a 30 cap give steadier frames after 20 minutes?",
+      "a": {
+        "label": "cap 40"
+      },
+      "b": {
+        "label": "cap 30",
+        "in_app": "Quick menu > Frame limiter: 30"
+      }
+    }
+  ],
+  "targets": {
+    "sustained_fps": 30,
+    "stretch_fps": 40,
+    "minutes": 30,
+    "grade": "extrapolated, not measured on a Fold 7",
+    "benchmark_args": "-benchmark -benchmarkFrameTimes (results in Documents/Rockstar Games/GTA V/Benchmarks)"
+  },
+  "known_issues": [
+    "GTA Online blocked (BattlEye)",
+    "in-game VSync Half locks 30 fps",
+    "no dated Fold 7 or S25 measurement under GameNative exists yet"
+  ],
+  "evidence": [
+    {
+      "claim": "VSync Half default locks 30 fps",
+      "source": "report 02",
+      "grade": "measured elsewhere"
+    },
+    {
+      "claim": "Normal preset, 1280x720, VSync off as the controlled-run setup",
+      "source": "report 03, B3",
+      "grade": "protocol"
+    },
+    {
+      "claim": "Official GameNative's ladder is cap, 3/4, 1/2",
+      "source": "GameNative master c1dc119, AdaptiveFpsCap.kt",
+      "grade": "read in source"
+    },
+    {
+      "claim": "Sustained 30 / stretch 40",
+      "source": "report 11, section 8",
+      "grade": "extrapolated"
+    }
+  ],
+  "results": []
+}

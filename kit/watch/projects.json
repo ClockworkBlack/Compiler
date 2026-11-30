@@ -1,0 +1,352 @@
+{
+  "schema": "compiler/watch@1",
+  "note": "Projects the release watcher checks. Every GitHub entry was confirmed to exist with 'git ls-remote' on 30 Nov 2026; each is cited in the reports listed. role: port (a game you play), runner (runs original console games), backend (Windows layer or translator), driver (GPU driver builds), tool (SDK or recompiler). Only metadata is read: tags, dates and asset names.",
+  "projects": [
+    {
+      "id": "gamenative",
+      "host": "github",
+      "repo": "utkarshdalal/GameNative",
+      "role": "backend",
+      "cited_in": [
+        "01",
+        "02",
+        "04",
+        "05",
+        "06",
+        "08",
+        "09",
+        "11"
+      ],
+      "on_release": "check the notes for PR #2520 (Android 17), then re-run the GTA V bench and re-apply kit/gamenative patches"
+    },
+    {
+      "id": "proton-wine",
+      "host": "github",
+      "repo": "GameNative/proton-wine",
+      "role": "backend",
+      "cited_in": [
+        "02",
+        "04",
+        "05",
+        "06",
+        "08",
+        "09",
+        "11"
+      ],
+      "on_release": "builds marked 'testing purposes only' stay A/B arms; re-run the sync and fast-yield tests"
+    },
+    {
+      "id": "fex",
+      "host": "github",
+      "repo": "FEX-Emu/FEX",
+      "role": "backend",
+      "cited_in": [
+        "03",
+        "04",
+        "08",
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "id": "fex-k1r0h",
+      "host": "github",
+      "repo": "K1r0h/FEX",
+      "role": "backend",
+      "cited_in": [
+        "02",
+        "04",
+        "11"
+      ],
+      "on_release": "lazy-AFP builds: an A/B arm for GTA V once GameNative can load them"
+    },
+    {
+      "id": "banners-turnip",
+      "host": "github",
+      "repo": "The412Banner/Banners-Turnip",
+      "role": "driver",
+      "cited_in": [
+        "01",
+        "02",
+        "03",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10"
+      ],
+      "on_release": "Turnip A8xx builds (Mesa, MIT): a driver A/B arm; ignore unless a fix for Adreno 830 is listed"
+    },
+    {
+      "id": "banana-native",
+      "host": "forgejo",
+      "server": "git.eden-emu.dev",
+      "repo": "moceure/BananaNative",
+      "role": "runner",
+      "family": "switch2-recomp",
+      "cited_in": [
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "11"
+      ],
+      "on_release": "Switch 2 runner update: re-run the Ocarina bench (30 cap light scenes, 20 cap outdoors) and watch the memory-map lines"
+    },
+    {
+      "id": "swap2-native",
+      "host": "github",
+      "repo": "mamcjr/Swap2-Native",
+      "role": "runner",
+      "family": "switch2-recomp",
+      "cited_in": [
+        "10"
+      ],
+      "note": "read in source for report 11's fact-check (commit 7325c22)"
+    },
+    {
+      "id": "anka-native",
+      "host": "github",
+      "repo": "EddizEge/AnkaNative",
+      "role": "runner",
+      "family": "switch2-recomp",
+      "cited_in": [
+        "05",
+        "06",
+        "07",
+        "10"
+      ]
+    },
+    {
+      "id": "oot-native",
+      "host": "github",
+      "repo": "P1R4N351/oot-android",
+      "role": "runner",
+      "family": "switch2-recomp",
+      "cited_in": [
+        "05",
+        "06",
+        "07"
+      ]
+    },
+    {
+      "id": "droidplay-core",
+      "host": "github",
+      "repo": "enjoyerofslop/droidplay-core",
+      "role": "runner",
+      "family": "switch2-recomp",
+      "cited_in": [
+        "06",
+        "07"
+      ]
+    },
+    {
+      "id": "hokkaido",
+      "host": "github",
+      "repo": "pavelgajdo/Hokkaido",
+      "role": "runner",
+      "family": "switch2-recomp",
+      "cited_in": [
+        "06",
+        "07"
+      ]
+    },
+    {
+      "id": "recompia",
+      "host": "github",
+      "repo": "Dittobyte/Recompia",
+      "role": "runner",
+      "family": "switch2-recomp",
+      "cited_in": [
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "id": "hookshot",
+      "host": "github",
+      "repo": "ItsNotRexed/Hookshot",
+      "role": "port",
+      "family": "switch2-recomp",
+      "platform": "switch2",
+      "cited_in": [
+        "05",
+        "06",
+        "07",
+        "09"
+      ],
+      "note": "x86-64 PC recompile: watch for an ARM64 or Android target"
+    },
+    {
+      "id": "longshot",
+      "host": "github",
+      "repo": "longshot-hookshot/Longshot-Ocarina-Recomp",
+      "role": "port",
+      "family": "switch2-recomp",
+      "platform": "switch2",
+      "cited_in": [
+        "08"
+      ]
+    },
+    {
+      "id": "heylisten",
+      "host": "github",
+      "repo": "Sacrappy/HeyListen",
+      "role": "port",
+      "family": "switch2-recomp",
+      "platform": "switch2",
+      "cited_in": [
+        "05",
+        "07",
+        "10"
+      ]
+    },
+    {
+      "id": "zelda64recomp",
+      "host": "github",
+      "repo": "Zelda64Recomp/Zelda64Recomp",
+      "role": "port",
+      "family": "n64recomp",
+      "platform": "n64",
+      "cited_in": [
+        "03",
+        "04",
+        "05"
+      ],
+      "android_port": "zelda64recomp-android",
+      "android_port_repo": "linkzenic/Zelda64Recomp-Android"
+    },
+    {
+      "id": "zelda64recomp-android",
+      "host": "github",
+      "repo": "linkzenic/Zelda64Recomp-Android",
+      "role": "port",
+      "family": "n64recomp",
+      "platform": "n64",
+      "cited_in": [
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "id": "shipwright-ports",
+      "host": "github",
+      "repo": "linkzenic/Shipwright-Ports",
+      "role": "port",
+      "family": "libultraship",
+      "platform": "n64",
+      "cited_in": [
+        "03",
+        "05"
+      ]
+    },
+    {
+      "id": "oot-recompiled",
+      "host": "github",
+      "repo": "JonB-Dev/oot-recompiled",
+      "role": "port",
+      "family": "n64recomp",
+      "platform": "n64",
+      "cited_in": [
+        "05"
+      ],
+      "note": "releases are published on the author's own page, not on GitHub (report 05): this entry only catches GitHub releases"
+    },
+    {
+      "id": "jfg-recompiled",
+      "host": "github",
+      "repo": "VibinToast/JetForceGemini-Recompiled",
+      "role": "port",
+      "family": "n64recomp",
+      "platform": "n64",
+      "cited_in": [
+        "05"
+      ]
+    },
+    {
+      "id": "roadrash64",
+      "host": "github",
+      "repo": "linkssy2/RoadRash64Recompiled",
+      "role": "port",
+      "family": "n64recomp",
+      "platform": "n64",
+      "cited_in": [
+        "04"
+      ]
+    },
+    {
+      "id": "wcw-nwo-world-tour",
+      "host": "github",
+      "repo": "jessetbh/WCWvsNWOWorldTourRecomp",
+      "role": "port",
+      "family": "n64recomp",
+      "platform": "n64",
+      "cited_in": [
+        "05"
+      ]
+    },
+    {
+      "id": "lamborghini-recomp",
+      "host": "github",
+      "repo": "alondero/automobililamborghini-recomp",
+      "role": "port",
+      "family": "n64recomp",
+      "platform": "n64",
+      "cited_in": [
+        "05"
+      ]
+    },
+    {
+      "id": "unleashed-recomp",
+      "host": "github",
+      "repo": "hedge-dev/UnleashedRecomp",
+      "role": "port",
+      "family": "xenonrecomp",
+      "platform": "xbox360",
+      "cited_in": [
+        "03"
+      ],
+      "android_port": "unleashed-recomp-android",
+      "android_port_repo": "SansNope/UnleashedRecomp-Android"
+    },
+    {
+      "id": "unleashed-recomp-android",
+      "host": "github",
+      "repo": "SansNope/UnleashedRecomp-Android",
+      "role": "port",
+      "family": "xenonrecomp",
+      "platform": "xbox360",
+      "cited_in": [
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "id": "rexglue-sdk",
+      "host": "github",
+      "repo": "rexglue/rexglue-sdk",
+      "role": "tool",
+      "family": "rexglue",
+      "cited_in": [
+        "04",
+        "05"
+      ],
+      "on_release": "SDK update: games built on its template inherit its release matrix (Linux ARM64, no Android)"
+    },
+    {
+      "id": "n64recomp",
+      "host": "github",
+      "repo": "N64Recomp/N64Recomp",
+      "role": "tool",
+      "family": "n64recomp",
+      "cited_in": [],
+      "note": "not cited in the reports; the recompiler most N64 ports are built with"
+    }
+  ]
+}

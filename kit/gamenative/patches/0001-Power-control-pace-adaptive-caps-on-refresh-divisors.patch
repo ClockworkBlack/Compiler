@@ -1,0 +1,564 @@
+From 5f53f9accfffcf3633eb050a343c4bf14a6f2d18 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 16:00:00 -0500
+Subject: [PATCH 1/3] Power control: pace adaptive caps on refresh divisors and
+ step down on heat
+
+The adaptive FPS cap ladder was the user's cap, 3/4 and 1/2 of it. On a
+120 Hz panel a 60 fps cap stepped to 45 fps, which holds frames for
+alternately two and three refreshes and judders.
+
+When the display's refresh rate is known, the rungs under the cap are now
+the whole divisors of that rate (120 Hz: 60, 40, 30, 24, 20), so every
+lowered cap paces evenly. Without a refresh rate the old ladder is kept.
+
+The cap also reacts to heat, not only to missed frames. When the
+platform's forecast thermal headroom stays at or above 0.85 for 20 cycles,
+the cap drops one rung before the system throttles the clocks; a second
+thermal step waits 120 cycles, and no upward probe starts for 300 cycles
+or while the headroom is at or above 0.75. Owners without a headroom
+reading pass null and keep the frame-rate rules alone.
+
+MetricsSnapshot carries the display refresh rate the collector already
+reads at session start, and the controller passes it and the latest
+headroom to the cap. New unit tests cover the ladders and the thermal
+rules; the thresholds are starting values to tune from device logs.
+---
+ .../powercontrol/AdaptiveFpsCapController.kt  |  46 ++++++-
+ .../powercontrol/autotuning/AdaptiveFpsCap.kt | 125 ++++++++++++++---
+ .../powercontrol/metrics/MetricsSnapshot.kt   |   2 +
+ .../metrics/PerformanceMetricsCollector.kt    |   1 +
+ .../autotuning/AdaptiveFpsCapLadderTest.kt    | 127 ++++++++++++++++++
+ 5 files changed, 277 insertions(+), 24 deletions(-)
+ create mode 100644 app/src/test/java/app/gamenative/powercontrol/autotuning/AdaptiveFpsCapLadderTest.kt
+
+diff --git a/app/src/main/java/app/gamenative/powercontrol/AdaptiveFpsCapController.kt b/app/src/main/java/app/gamenative/powercontrol/AdaptiveFpsCapController.kt
+index 1442f21..74c9d8f 100644
+--- a/app/src/main/java/app/gamenative/powercontrol/AdaptiveFpsCapController.kt
++++ b/app/src/main/java/app/gamenative/powercontrol/AdaptiveFpsCapController.kt
+@@ -30,6 +30,7 @@ object AdaptiveFpsCapController {
+ 
+     private var loopThread: Thread? = null
+     private var loggedRefusedApply = false
++    private var loggedLadderBuild = 0
+ 
+     @Volatile
+     private var running = false
+@@ -58,6 +59,7 @@ object AdaptiveFpsCapController {
+ 
+         cap = AdaptiveFpsCap()
+         loggedRefusedApply = false
++        loggedLadderBuild = 0
+         logDirectory?.let { sessionLog.open(it, sessionStartMillis) }
+ 
+         running = true
+@@ -110,9 +112,16 @@ object AdaptiveFpsCapController {
+         }
+ 
+         val targetFps = PowerManager.targetFps
+-        cap.observeCap(targetFps)
+-
+         val snapshot = PowerManager.latestMetrics
++        val refreshHz = snapshot?.refreshRateHz
++            ?.takeIf { it.isFinite() && it > 1f }
++            ?.let { Math.round(it) } ?: 0
++        cap.observeCap(targetFps, refreshHz)
++        if (cap.ladderBuilds != loggedLadderBuild) {
++            loggedLadderBuild = cap.ladderBuilds
++            logLadder()
++        }
++
+         if (targetFps <= 0 ||
+             snapshot == null ||
+             System.currentTimeMillis() - snapshot.timestampMs > METRICS_STALE_MS ||
+@@ -132,7 +141,7 @@ object AdaptiveFpsCapController {
+         val clocksOpen = trimmedSteps == null || trimmedSteps == 0 || harvesting
+         val clockHeadroom = trimmedSteps == null || trimmedSteps >= AdaptiveFpsCap.MIN_TRIMMED_STEPS
+ 
+-        val change = cap.onCycle(snapshot.fps, clocksOpen, clockHeadroom) ?: return
++        val change = cap.onCycle(snapshot.fps, clocksOpen, clockHeadroom, snapshot.thermalHeadroom) ?: return
+ 
+         if (change.requiresApply && !PowerManager.applyFpsCapToEngines(change.toFps)) {
+             if (!loggedRefusedApply) {
+@@ -151,7 +160,7 @@ object AdaptiveFpsCapController {
+         }
+ 
+         cap.commit(change)
+-        logChange(change, snapshot.fps, targetFps, trimmedSteps)
++        logChange(change, snapshot.fps, targetFps, trimmedSteps, snapshot.thermalHeadroom)
+     }
+ 
+     /**
+@@ -188,7 +197,7 @@ object AdaptiveFpsCapController {
+         cap = AdaptiveFpsCap()
+     }
+ 
+-    private fun logChange(change: FpsCapChange, fps: Float, targetFps: Int, trimmedSteps: Int?) {
++    private fun logChange(change: FpsCapChange, fps: Float, targetFps: Int, trimmedSteps: Int?, headroom: Float?) {
+         when {
+             change.action == AdaptiveFpsCap.ACTION_PROBE -> Timber.tag(TAG).i(
+                 "%s %d->%d after %d headroom cycles (user=%d rung=%d)",
+@@ -215,7 +224,7 @@ object AdaptiveFpsCapController {
+                 change.rungIndex,
+             )
+             else -> Timber.tag(TAG).i(
+-                "%s %s: cap %d->%d (user=%d rung=%d) after %d cycles at fps=%.1f/%d",
++                "%s %s: cap %d->%d (user=%d rung=%d) after %d cycles at fps=%.1f/%d headroom=%s",
+                 change.action,
+                 change.reason,
+                 change.fromFps,
+@@ -225,6 +234,7 @@ object AdaptiveFpsCapController {
+                 change.triggerCycles,
+                 fps,
+                 targetFps,
++                formatHeadroom(headroom),
+             )
+         }
+ 
+@@ -238,9 +248,29 @@ object AdaptiveFpsCapController {
+             fps = fps,
+             targetFps = targetFps,
+             trimmedSteps = trimmedSteps,
++            headroom = headroom,
++        )
++    }
++
++    /** One line per new ladder: the rungs a session can use, and the refresh rate they divide. */
++    private fun logLadder() {
++        val rungs = cap.rungs.joinToString(",")
++        Timber.tag(TAG).i("cap:ladder user=%d refresh=%dHz rungs=[%s]", cap.userCapFps, cap.refreshHz, rungs)
++        sessionLog.append(
++            String.format(
++                Locale.US,
++                "{\"t\":%d,\"event\":\"cap:ladder\",\"userCap\":%d,\"refreshHz\":%d,\"rungs\":[%s]}",
++                System.currentTimeMillis(),
++                cap.userCapFps,
++                cap.refreshHz,
++                rungs,
++            ),
+         )
+     }
+ 
++    private fun formatHeadroom(headroom: Float?): String =
++        headroom?.takeIf { it.isFinite() }?.let { String.format(Locale.US, "%.3f", it) } ?: "null"
++
+     private fun logEvent(
+         event: String,
+         reason: String,
+@@ -251,12 +281,13 @@ object AdaptiveFpsCapController {
+         fps: Float?,
+         targetFps: Int,
+         trimmedSteps: Int?,
++        headroom: Float? = null,
+     ) {
+         val line = String.format(
+             Locale.US,
+             "{\"t\":%d,\"event\":\"%s\",\"reason\":\"%s\",\"from\":%d,\"to\":%d,\"rung\":%d," +
+                 "\"cycles\":%d,\"fps\":%s,\"target\":%d,\"userCap\":%d,\"effectiveCap\":%d," +
+-                "\"capState\":\"%s\",\"backoffMin\":%d,\"trimmedSteps\":%s}",
++                "\"capState\":\"%s\",\"backoffMin\":%d,\"trimmedSteps\":%s,\"headroom\":%s}",
+             System.currentTimeMillis(),
+             event,
+             reason,
+@@ -271,6 +302,7 @@ object AdaptiveFpsCapController {
+             cap.capState,
+             cap.backoffMinutes,
+             trimmedSteps?.toString() ?: "null",
++            formatHeadroom(headroom),
+         )
+         sessionLog.append(line)
+     }
+diff --git a/app/src/main/java/app/gamenative/powercontrol/autotuning/AdaptiveFpsCap.kt b/app/src/main/java/app/gamenative/powercontrol/autotuning/AdaptiveFpsCap.kt
+index 43679a9..4f15251 100644
+--- a/app/src/main/java/app/gamenative/powercontrol/autotuning/AdaptiveFpsCap.kt
++++ b/app/src/main/java/app/gamenative/powercontrol/autotuning/AdaptiveFpsCap.kt
+@@ -41,6 +41,16 @@ data class FpsCapSnapshot(
+  * steps back down and starts a backoff of [BACKOFF_CYCLES]; a clean watch commits the rung and
+  * clears the backoff. Probe and backoff state is session only and is never persisted.
+  *
++ * When the owner knows the display's refresh rate, the rungs below the user's cap are the whole
++ * divisors of that rate (120 Hz: 60, 40, 30, 24, 20), so every lowered cap holds each frame for
++ * the same number of refreshes and paces evenly. Without it the ladder is the cap, 3/4 and 1/2.
++ *
++ * The cap also steps down on heat. When the platform's thermal headroom forecast stays at or above
++ * [THERMAL_STEP_HEADROOM] for [THERMAL_CYCLES_BEFORE_STEP] cycles, the cap drops one rung before the
++ * system throttles the clocks, and no upward probe starts for [THERMAL_BACKOFF_CYCLES] cycles or
++ * while the headroom is at or above [THERMAL_PROBE_BLOCK_HEADROOM]. Owners without a headroom
++ * reading pass null and get the frame-rate rules alone.
++ *
+  * Pure JVM logic: no Android, sysfs or engine dependency. The owner applies the returned change
+  * and calls [commit] only when the apply succeeded.
+  */
+@@ -50,6 +60,7 @@ class AdaptiveFpsCap {
+         const val RECOVERY_PROBE_REASON = "recovery:probe"
+         const val RECOVERY_COMMIT_REASON = "recovery:commit"
+         const val RECOVERY_REDOWN_REASON = "recovery:redown"
++        const val THERMAL_REASON = "thermal:headroom"
+ 
+         const val CYCLES_BEFORE_STEP = 30
+         const val HEADROOM_CYCLES_BEFORE_PROBE = 60
+@@ -58,6 +69,21 @@ class AdaptiveFpsCap {
+         const val HEADROOM_FPS_MARGIN = 1f
+         const val DEFICIT_FPS_MARGIN = 3f
+ 
++        /** Forecast headroom (1.0 = severe throttling) at which the cap steps down before the clocks do. */
++        const val THERMAL_STEP_HEADROOM = 0.85f
++
++        /** Forecast headroom at or above which no upward probe starts. */
++        const val THERMAL_PROBE_BLOCK_HEADROOM = 0.75f
++
++        /** Consecutive hot cycles before a thermal step; the platform refreshes headroom about every 10 s. */
++        const val THERMAL_CYCLES_BEFORE_STEP = 20
++
++        /** Cycles without an upward probe after a thermal step. */
++        const val THERMAL_BACKOFF_CYCLES = 300
++
++        /** Cycles after a thermal step before another one: heat lags a lower cap by a minute or more. */
++        const val THERMAL_DWELL_CYCLES = 120
++
+         /** Trimmed clock steps a tuning owner needs before its headroom counts as evidence. */
+         const val MIN_TRIMMED_STEPS = 2
+         const val MIN_CAP_FPS = 20
+@@ -77,22 +103,33 @@ class AdaptiveFpsCap {
+         val BACKOFF_CYCLES = listOf(300, 600, 1200)
+ 
+         /**
+-         * Rungs for a user cap, highest first. Rounded quarters, deduplicated, and never
+-         * below [MIN_CAP_FPS].
++         * Rungs for a user cap, highest first, never below [MIN_CAP_FPS]. With a known
++         * [refreshHz] the rungs under the cap are the whole divisors of the refresh rate; without
++         * one they are rounded quarters of the cap, deduplicated.
+          */
+-        fun ladderFor(userCapFps: Int): List<Int> {
++        fun ladderFor(userCapFps: Int, refreshHz: Int = 0): List<Int> {
+             if (userCapFps < MIN_CAP_FPS) return emptyList()
+-            return listOf(
+-                userCapFps,
+-                Math.round(userCapFps * 3f / 4f),
+-                Math.round(userCapFps / 2f),
+-            ).distinct().filter { it >= MIN_CAP_FPS }
++            if (refreshHz <= 0) {
++                return listOf(
++                    userCapFps,
++                    Math.round(userCapFps * 3f / 4f),
++                    Math.round(userCapFps / 2f),
++                ).distinct().filter { it >= MIN_CAP_FPS }
++            }
++            val divisors = (1..refreshHz / MIN_CAP_FPS)
++                .filter { refreshHz % it == 0 }
++                .map { refreshHz / it }
++                .filter { it in MIN_CAP_FPS until userCapFps }
++            return (listOf(userCapFps) + divisors).distinct()
+         }
+     }
+ 
+     private var ladder: List<Int> = emptyList()
+     private var lastAppliedCapFps = UNSET_CAP
+     private var headroomCycles = 0
++    private var thermalCycles = 0
++    private var thermalDwellCycles = 0
++    private var ladderRefreshHz = 0
+     private var probeWatchCycles = 0
+     private var probeFailures = 0
+ 
+@@ -111,6 +148,18 @@ class AdaptiveFpsCap {
+     val effectiveCapFps: Int
+         get() = ladder.getOrNull(rungIndex) ?: userCapFps
+ 
++    /** The current rungs, highest first, for logs. */
++    val rungs: List<Int>
++        get() = ladder
++
++    /** The refresh rate the rungs were built for; 0 when they were built without one. */
++    val refreshHz: Int
++        get() = ladderRefreshHz
++
++    /** Counts ladder builds, so an owner can log each new ladder once. */
++    var ladderBuilds: Int = 0
++        private set
++
+     val backoffMinutes: Int
+         get() = backoffCycles / CYCLES_PER_MINUTE
+ 
+@@ -127,14 +176,27 @@ class AdaptiveFpsCap {
+      * is a new user ceiling: the ladder is rebuilt, the cap returns to it and every recovery
+      * counter starts over.
+      */
+-    fun observeCap(observedCapFps: Int) {
+-        if (observedCapFps == lastAppliedCapFps) return
++    fun observeCap(observedCapFps: Int, refreshHz: Int = 0) {
++        if (observedCapFps == lastAppliedCapFps) {
++            // A refresh rate learned after the ladder was built rebuilds it while the cap still
++            // sits at the user's ceiling; a lowered cap keeps its rung until it is back there.
++            if (refreshHz > 0 && refreshHz != ladderRefreshHz && rungIndex == 0) {
++                ladderRefreshHz = refreshHz
++                ladder = ladderFor(userCapFps, refreshHz)
++                ladderBuilds++
++            }
++            return
++        }
+ 
+         lastAppliedCapFps = observedCapFps
+         userCapFps = observedCapFps
+-        ladder = ladderFor(observedCapFps)
++        ladderRefreshHz = refreshHz
++        ladder = ladderFor(observedCapFps, refreshHz)
++        ladderBuilds++
+         rungIndex = 0
+         triggerCycles = 0
++        thermalCycles = 0
++        thermalDwellCycles = 0
+         resetRecovery()
+     }
+ 
+@@ -144,16 +206,33 @@ class AdaptiveFpsCap {
+      * [clocksOpen] is false while a tuning owner still holds clock headroom back, which blocks
+      * the downward step. [clockHeadroom] reports that the same owner runs on meaningfully
+      * trimmed clocks, the extra evidence the upward probe needs. Owners without a tuner pass
+-     * true for both.
++     * true for both. [thermalHeadroom] is the platform's latest forecast headroom, or null
++     * where there is none.
+      */
+-    fun onCycle(fps: Float, clocksOpen: Boolean, clockHeadroom: Boolean): FpsCapChange? {
++    fun onCycle(
++        fps: Float,
++        clocksOpen: Boolean,
++        clockHeadroom: Boolean,
++        thermalHeadroom: Float? = null,
++    ): FpsCapChange? {
+         if (ladder.size < 2) {
+             triggerCycles = 0
+             headroomCycles = 0
++            thermalCycles = 0
+             return null
+         }
+ 
+         if (backoffCycles > 0) backoffCycles--
++        if (thermalDwellCycles > 0) thermalDwellCycles--
++
++        val hot = thermalHeadroom != null && thermalHeadroom.isFinite() &&
++            thermalHeadroom >= THERMAL_STEP_HEADROOM
++        thermalCycles = if (hot) thermalCycles + 1 else 0
++        if (thermalCycles >= THERMAL_CYCLES_BEFORE_STEP && thermalDwellCycles == 0) {
++            val cycles = thermalCycles
++            thermalCycles = 0
++            changeTo(rungIndex + 1, THERMAL_REASON, cycles)?.let { return it }
++        }
+ 
+         val belowCap = fps < effectiveCapFps - DEFICIT_FPS_MARGIN
+ 
+@@ -170,7 +249,7 @@ class AdaptiveFpsCap {
+         }
+ 
+         triggerCycles = 0
+-        return recoveryProbe(fps, clockHeadroom)
++        return recoveryProbe(fps, clockHeadroom, thermalHeadroom)
+     }
+ 
+     /**
+@@ -184,6 +263,12 @@ class AdaptiveFpsCap {
+         headroomCycles = 0
+ 
+         when {
++            change.reason == THERMAL_REASON -> {
++                thermalCycles = 0
++                thermalDwellCycles = THERMAL_DWELL_CYCLES
++                probeWatchCycles = 0
++                backoffCycles = maxOf(backoffCycles, THERMAL_BACKOFF_CYCLES)
++            }
+             change.action == ACTION_PROBE -> probeWatchCycles = PROBE_WATCH_CYCLES
+             change.action == ACTION_REDOWN -> {
+                 probeWatchCycles = 0
+@@ -209,6 +294,7 @@ class AdaptiveFpsCap {
+     fun interrupt() {
+         triggerCycles = 0
+         headroomCycles = 0
++        thermalCycles = 0
+     }
+ 
+     /**
+@@ -245,8 +331,8 @@ class AdaptiveFpsCap {
+         )
+     }
+ 
+-    private fun recoveryProbe(fps: Float, clockHeadroom: Boolean): FpsCapChange? {
+-        if (rungIndex <= 0 || !hasHeadroom(fps, clockHeadroom)) {
++    private fun recoveryProbe(fps: Float, clockHeadroom: Boolean, thermalHeadroom: Float?): FpsCapChange? {
++        if (rungIndex <= 0 || !hasHeadroom(fps, clockHeadroom, thermalHeadroom)) {
+             headroomCycles = 0
+             return null
+         }
+@@ -260,8 +346,13 @@ class AdaptiveFpsCap {
+             ?.copy(action = ACTION_PROBE, openAllClocks = true)
+     }
+ 
+-    private fun hasHeadroom(fps: Float, clockHeadroom: Boolean): Boolean {
++    private fun hasHeadroom(fps: Float, clockHeadroom: Boolean, thermalHeadroom: Float?): Boolean {
+         if (fps < effectiveCapFps - HEADROOM_FPS_MARGIN) return false
++        if (thermalHeadroom != null && thermalHeadroom.isFinite() &&
++            thermalHeadroom >= THERMAL_PROBE_BLOCK_HEADROOM
++        ) {
++            return false
++        }
+         return clockHeadroom
+     }
+ 
+diff --git a/app/src/main/java/app/gamenative/powercontrol/metrics/MetricsSnapshot.kt b/app/src/main/java/app/gamenative/powercontrol/metrics/MetricsSnapshot.kt
+index 2a4fda6..323db13 100644
+--- a/app/src/main/java/app/gamenative/powercontrol/metrics/MetricsSnapshot.kt
++++ b/app/src/main/java/app/gamenative/powercontrol/metrics/MetricsSnapshot.kt
+@@ -24,4 +24,6 @@ data class MetricsSnapshot(
+      * outside gamescope sessions and with frame generation on, where it is not counted.
+      */
+     val repeatedFrameCount: Int? = null,
++    /** Refresh rate of the default display, read at session start; null where it is not known. */
++    val refreshRateHz: Float? = null,
+ )
+diff --git a/app/src/main/java/app/gamenative/powercontrol/metrics/PerformanceMetricsCollector.kt b/app/src/main/java/app/gamenative/powercontrol/metrics/PerformanceMetricsCollector.kt
+index bf17810..e94677e 100644
+--- a/app/src/main/java/app/gamenative/powercontrol/metrics/PerformanceMetricsCollector.kt
++++ b/app/src/main/java/app/gamenative/powercontrol/metrics/PerformanceMetricsCollector.kt
+@@ -223,6 +223,7 @@ object PerformanceMetricsCollector {
+             gpuTempC = gpuTemp?.celsius,
+             thermalHeadroom = ThermalHeadroom.latest,
+             repeatedFrameCount = repeatedFrames,
++            refreshRateHz = displayRefreshRate,
+         )
+ 
+         publish(snapshot)
+diff --git a/app/src/test/java/app/gamenative/powercontrol/autotuning/AdaptiveFpsCapLadderTest.kt b/app/src/test/java/app/gamenative/powercontrol/autotuning/AdaptiveFpsCapLadderTest.kt
+new file mode 100644
+index 0000000..3d2b4b2
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/powercontrol/autotuning/AdaptiveFpsCapLadderTest.kt
+@@ -0,0 +1,127 @@
++package app.gamenative.powercontrol.autotuning
++
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertNotNull
++import org.junit.Assert.assertNull
++import org.junit.Test
++
++class AdaptiveFpsCapLadderTest {
++
++    // ── ladderFor ────────────────────────────────────────────────────────────
++
++    @Test
++    fun `without a refresh rate the ladder is the cap, three quarters and half`() {
++        assertEquals(listOf(60, 45, 30), AdaptiveFpsCap.ladderFor(60))
++        assertEquals(listOf(40, 30, 20), AdaptiveFpsCap.ladderFor(40))
++    }
++
++    @Test
++    fun `at 120 Hz the rungs under the cap are the divisors of 120`() {
++        assertEquals(listOf(60, 40, 30, 24, 20), AdaptiveFpsCap.ladderFor(60, 120))
++        assertEquals(listOf(40, 30, 24, 20), AdaptiveFpsCap.ladderFor(40, 120))
++        assertEquals(listOf(120, 60, 40, 30, 24, 20), AdaptiveFpsCap.ladderFor(120, 120))
++    }
++
++    @Test
++    fun `a cap that does not divide the refresh rate stays the ceiling`() {
++        assertEquals(listOf(45, 40, 30, 24, 20), AdaptiveFpsCap.ladderFor(45, 120))
++    }
++
++    @Test
++    fun `other refresh rates keep only whole divisors`() {
++        assertEquals(listOf(60, 30, 20), AdaptiveFpsCap.ladderFor(60, 60))
++        assertEquals(listOf(90, 45, 30), AdaptiveFpsCap.ladderFor(90, 90))
++        assertEquals(listOf(144, 72, 48, 36, 24), AdaptiveFpsCap.ladderFor(144, 144))
++    }
++
++    @Test
++    fun `a cap below the floor has no ladder`() {
++        assertEquals(emptyList<Int>(), AdaptiveFpsCap.ladderFor(15, 120))
++        assertEquals(listOf(20), AdaptiveFpsCap.ladderFor(20, 120))
++    }
++
++    // ── thermal step ─────────────────────────────────────────────────────────
++
++    private fun capAt(userCap: Int, refreshHz: Int = 120) = AdaptiveFpsCap().apply { observeCap(userCap, refreshHz) }
++
++    /** Runs cycles at the cap's own frame rate (no deficit) and commits every change. */
++    private fun AdaptiveFpsCap.run(cycles: Int, headroom: Float?): List<FpsCapChange> {
++        val changes = mutableListOf<FpsCapChange>()
++        repeat(cycles) {
++            onCycle(effectiveCapFps.toFloat(), clocksOpen = true, clockHeadroom = true, thermalHeadroom = headroom)
++                ?.let { commit(it); changes += it }
++        }
++        return changes
++    }
++
++    @Test
++    fun `sustained high headroom steps the cap down one rung`() {
++        val cap = capAt(40)
++        val changes = cap.run(AdaptiveFpsCap.THERMAL_CYCLES_BEFORE_STEP, 0.9f)
++        assertEquals(1, changes.size)
++        assertEquals(AdaptiveFpsCap.THERMAL_REASON, changes[0].reason)
++        assertEquals(40, changes[0].fromFps)
++        assertEquals(30, changes[0].toFps)
++        assertEquals(30, cap.effectiveCapFps)
++    }
++
++    @Test
++    fun `headroom below the step mark never steps down while frames are on time`() {
++        val cap = capAt(40)
++        assertEquals(emptyList<FpsCapChange>(), cap.run(600, 0.8f))
++        assertEquals(40, cap.effectiveCapFps)
++    }
++
++    @Test
++    fun `no headroom reading keeps the old behaviour`() {
++        val cap = capAt(40)
++        assertEquals(emptyList<FpsCapChange>(), cap.run(600, null))
++        assertEquals(40, cap.effectiveCapFps)
++    }
++
++    @Test
++    fun `a second thermal step waits for the dwell`() {
++        val cap = capAt(60)
++        val first = cap.run(AdaptiveFpsCap.THERMAL_CYCLES_BEFORE_STEP, 0.95f)
++        assertEquals(listOf(40), first.map { it.toFps })
++        // Still hot: nothing more until the dwell has run out.
++        assertEquals(emptyList<FpsCapChange>(), cap.run(AdaptiveFpsCap.THERMAL_DWELL_CYCLES - 1, 0.95f))
++        val second = cap.run(1, 0.95f)
++        assertEquals(listOf(30), second.map { it.toFps })
++    }
++
++    @Test
++    fun `a warm phone does not probe back up`() {
++        val cap = capAt(40)
++        cap.run(AdaptiveFpsCap.THERMAL_CYCLES_BEFORE_STEP, 0.9f)
++        assertEquals(30, cap.effectiveCapFps)
++        // Past the thermal backoff, still above the probe block mark: hold.
++        assertEquals(emptyList<FpsCapChange>(), cap.run(AdaptiveFpsCap.THERMAL_BACKOFF_CYCLES + 200, 0.8f))
++        assertEquals(30, cap.effectiveCapFps)
++    }
++
++    @Test
++    fun `a cool phone probes back up after the thermal backoff`() {
++        val cap = capAt(40)
++        cap.run(AdaptiveFpsCap.THERMAL_CYCLES_BEFORE_STEP, 0.9f)
++        val probes = cap.run(AdaptiveFpsCap.THERMAL_BACKOFF_CYCLES + AdaptiveFpsCap.HEADROOM_CYCLES_BEFORE_PROBE, 0.5f)
++        val probe = probes.firstOrNull { it.action == AdaptiveFpsCap.ACTION_PROBE }
++        assertNotNull(probe)
++        assertEquals(40, probe!!.toFps)
++    }
++
++    @Test
++    fun `the bottom rung does not step further on heat`() {
++        val cap = capAt(20)
++        assertNull(cap.run(200, 0.99f).firstOrNull())
++        assertEquals(20, cap.effectiveCapFps)
++    }
++
++    @Test
++    fun `a refresh rate learned later rebuilds the ladder at the ceiling`() {
++        val cap = AdaptiveFpsCap().apply { observeCap(60) }
++        cap.observeCap(60, 120)
++        val changes = cap.run(AdaptiveFpsCap.THERMAL_CYCLES_BEFORE_STEP, 0.9f)
++        assertEquals(listOf(40), changes.map { it.toFps })
++    }
++}
+-- 
+2.43.0
+

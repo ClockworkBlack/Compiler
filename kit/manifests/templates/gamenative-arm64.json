@@ -1,0 +1,37 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "template:gamenative-arm64",
+  "title": "Windows ARM64 build in GameNative (no CPU translation)",
+  "template": true,
+  "category": "win_arm64",
+  "paths": [
+    {
+      "rank": 2,
+      "kind": "gamenative-arm64",
+      "backend": "gamenative",
+      "status": "experimental",
+      "app": {"package": "app.gamenative", "min_version": "1.4.1"},
+      "launch": {"custom_game_exe": "<the game's ARM64 .exe as GameNative shows it>"},
+      "container": {"graphicsDriver": "Wrapper", "graphicsDriverVersion": "Turnip Gen8 V30"},
+      "settings_in_app": [
+        "Wine version: a Proton 11 build after 9 Nov 2026 (proton-wine PR #122 made ARM64 syscall thunks position-independent)",
+        "Prefer the port's Vulkan renderer: a pure ARM64 process cannot load x64 DXVK or VKD3D-Proton DLLs",
+        "If the game needs D3D11/D3D12, it needs aarch64 (or ARM64X) DXVK/VKD3D-Proton builds in the container; check the Wine log for ERROR_BAD_EXE_FORMAT"
+      ],
+      "renderer_preference": ["vulkan"],
+      "env": {},
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 60, "adaptive_cap": true}
+    }
+  ],
+  "known_issues": [
+    "GameNative wraps launches in winhandler.exe, an x86-64 helper; it runs under FEX while the game itself runs natively",
+    "Few recompiles ship Windows ARM64 builds (about 5-15% on day one, report 05); this lane mostly means building one yourself with llvm-mingw against your own game data"
+  ],
+  "ab_tests": [
+    {"id": "vs-x64", "question": "Is the ARM64 build faster than the same release's x64 build under FEX?",
+     "a": {"label": "x64 under FEX"}, "b": {"label": "native ARM64"},
+     "note": "Report 05's rule: worth investing in if its CPU-bound frame time is within 15% of an APK while FEX x64 is more than 30% slower."}
+  ],
+  "targets": {"minutes": 30, "pass": "as gamenative-x64"},
+  "results": []
+}

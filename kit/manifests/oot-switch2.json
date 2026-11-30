@@ -1,0 +1,70 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "oot-switch2",
+  "title": "The Legend of Zelda: Ocarina of Time (Nintendo Switch 2, 2026)",
+  "category": "emulated",
+  "status": "untested-on-fold7",
+  "user_supplied": [{"kind": "dump", "note": "your own dump of the game and its update, picked inside the runner"}],
+  "paths": [
+    {
+      "rank": 1,
+      "kind": "switch2-runner",
+      "backend": "banana-native",
+      "status": "primary",
+      "app": {"name": "Banana Native", "min_version": "0.3.54", "home": "https://git.eden-emu.dev/moceure/BananaNative",
+              "signing_note": "new maintainers and a new signing key from 30 Nov 2026: back up saves, reinstall once"},
+      "launch": {"package": "<Banana Native's package name: 'f7 doctor' lists it>"},
+      "settings_in_app": [
+        "The runner's Recommended settings for this game: Performance preset, Full vegetation off, Draw distance Medium",
+        "GPU driver: the system (Qualcomm) driver",
+        "Frame rate cap: 30 in light scenes; 20 for Hyrule Field and other heavy outdoor areas",
+        "Prepare on a PC with the runner's PC packer, not on the phone",
+        "Frame generation off while measuring"
+      ],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 30, "fallback_cap": 20, "valid_caps": [60, 30, 20, 15]}
+    },
+    {
+      "rank": 2,
+      "kind": "switch2-runner",
+      "backend": "swap2-native",
+      "status": "fallback",
+      "launch": {"package": "com.swap2native"},
+      "settings_in_app": ["Same settings; use the phone's system driver, not its downloadable 891.x builds"],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 30, "valid_caps": [60, 30, 20, 15]}
+    },
+    {
+      "rank": 3,
+      "kind": "switch2-runner",
+      "backend": "anka-native",
+      "status": "fallback",
+      "launch": {"package": "<Anka Native's package name>"},
+      "settings_in_app": ["Anka Native 0.3.0 needs VK_EXT_map_memory_placed and measured about 14 fps in Kokiri on a 12 GB POCO F8 Pro with Turnip: a fallback only"],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 30}
+    }
+  ],
+  "ab_tests": [
+    {"id": "gpu-clock", "question": "Does 'Keep GPU clock up' hold 30 fps more often over 30 minutes without overheating?",
+     "a": {"label": "off"}, "b": {"label": "on", "in_app": "Settings > Keep GPU clock up: on"},
+     "note": "Swap2-Native measured 30 fps in 6 of 6 runs with it (5 of 6 without) and a GPU clock of 1036 MHz instead of 864, at the cost of heat."},
+    {"id": "cap", "question": "Outdoors, does a 20 cap give steadier frames than 30?",
+     "a": {"label": "cap 30"}, "b": {"label": "cap 20", "in_app": "In-game panel > Frame rate cap: 20"}},
+    {"id": "driver", "question": "System driver or Turnip?",
+     "a": {"label": "system driver"}, "b": {"label": "Turnip", "in_app": "Game settings > GPU driver: Turnip"}}
+  ],
+  "targets": {"light_scenes_fps": 30, "outdoor_fps": 20, "minutes": 30,
+              "grade": "30 in light scenes measured on Adreno 830/840 phones; 20 outdoors extrapolated from 17-26 fps logs"},
+  "known_issues": [
+    "Area changes can end a long session when the process runs out of memory maps (about 65,530): Banana issues #357 and #236 (a Galaxy S25), no fix at the cause yet. 16 GB of RAM does not prevent it",
+    "A 16 GB POCO F7 Ultra once fell to 0.1-0.5 fps in Castle Town with 5.9 GiB in swap (fixed in Swap2-Native by a swap-aware image cache)"
+  ],
+  "observability": {
+    "logcat_patterns": ["memory maps: <n> of <limit> (the map-limit crash builds up in these lines)", "[RED]", "CRASH sig="],
+    "device_logs": "the runner's Settings > Share log after each run; attach it to the kit's log bundle"
+  },
+  "evidence": [
+    {"claim": "Kokiri about 26-30 fps, indoors about 50 on the system driver", "source": "report 07 (Adreno 840)", "grade": "measured elsewhere"},
+    {"claim": "Turnip 18 fps / 53 ms at the same spot", "source": "report 06", "grade": "measured elsewhere, one scene"},
+    {"claim": "Valid caps 60/30/20/15", "source": "Swap2-Native android/README.md (7325c22)", "grade": "read in source"}
+  ],
+  "results": []
+}

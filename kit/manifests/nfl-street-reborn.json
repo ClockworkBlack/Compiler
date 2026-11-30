@@ -1,0 +1,46 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "nfl-street-reborn",
+  "title": "NFL Street Reborn (offline, NFL Street 2 US, GN7E69)",
+  "category": "emulated",
+  "status": "untested-on-fold7",
+  "user_supplied": [
+    {"kind": "disc", "note": "your own US NFL Street 2 (GN7E69), patched on a PC with Reborn's own launcher; its GN7E69 texture folder"}
+  ],
+  "paths": [
+    {
+      "rank": 1,
+      "kind": "dolphin",
+      "backend": "dolphin",
+      "status": "primary",
+      "app": {"package": "org.dolphinemu.dolphinemu", "min_version": "2609b"},
+      "launch": {"file": "<the patched image's path or content:// URI as Dolphin lists it>"},
+      "settings_in_app": [
+        "f7 nfl prepare --image <patched.iso> --textures <GN7E69 folder> --out nfl-dolphin  (checks the game ID, writes GameSettings/GN7E69.ini)",
+        "Copy GameSettings and Load/Textures/GN7E69 into Dolphin's user folder (f7 nfl push, or the Files app)",
+        "Vulkan, system driver first, internal resolution 2x (3x as an A/B), Hybrid Ubershaders, custom textures and prefetch on"
+      ],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
+    },
+    {
+      "rank": 5,
+      "kind": "stream",
+      "backend": "moonlight",
+      "status": "fallback",
+      "launch": {"package": "com.limelight"},
+      "settings_in_app": ["Online ranked play runs only through Reborn's PC launcher: stream it with Moonlight"],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
+    }
+  ],
+  "ab_tests": [
+    {"id": "resolution", "question": "Does 3x hold 60 fps for a full match, or should it stay at 2x?",
+     "a": {"label": "2x"}, "b": {"label": "3x", "in_app": "Game properties > Graphics > Internal resolution: 3x"}},
+    {"id": "driver", "question": "System driver or a Turnip A8xx build?",
+     "a": {"label": "system driver"}, "b": {"label": "Turnip A8xx", "in_app": "Dolphin > GPU driver manager: Turnip"}}
+  ],
+  "targets": {"fps": 60, "minutes": 30, "grade": "unknown: no GN7E69 measurement on an 8 Elite found"},
+  "known_issues": ["Reborn 3.0 on Android is unconfirmed (pre-3.0 texture and roster packs worked in stock Dolphin)",
+                   "online is PC-only"],
+  "observability": {"device_logs": "Dolphin's Logs/dolphin.log when logging is on"},
+  "results": []
+}
