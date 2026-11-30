@@ -43,6 +43,23 @@ python3 kit/f7.py ab gtav-legacy sync --runs 3 --minutes 10
 
 5. **Keep what wins** in the game's manifest, and put the numbers in its `results`.
 
+## Games from any store, your PC, or your own dumps
+
+Steam is only one way in. `python3 kit/f7.py sources` lists them all:
+
+| You have | How it gets onto the phone | How the kit launches it |
+|---|---|---|
+| A game on Steam, Epic, GOG, Amazon, EA or Ubisoft | Sign in to that store inside GameNative and install from its library. Rockstar titles also ask for your Rockstar sign-in there | Steam by its public app id; other stores by GameNative's id, read from a home-screen shortcut with `f7 library shortcuts --save` (where Android shows shortcut details to adb) |
+| The same game already installed on your PC | `f7 import "<folder>"`: copies it to the phone instead of downloading it again. A Steam install keeps its folder name, and with GameNative's *Import custom games as Steam games* setting on it becomes your Steam copy | As that Steam game, or as a custom game |
+| A DRM-free game folder (GOG, itch.io, your own builds) | `f7 import "<folder>"`, then GameNative → Add custom game → pick it → *Remove original after import* | By the custom-game id the kit writes into the folder's `.gamenative` file, so `f7 launch <id>` works straight away |
+| An offline installer | Install it on the PC and import the installed folder | As a custom game |
+| An Android port (APK or split bundle) | `f7 import port.apk`: checks for 64-bit code and 16 KB alignment, then installs it | By package name |
+| Your own GameCube/Wii images, N64 ROMs, Switch dumps, Xbox 360 files | `f7 import <file or folder>`: reads the header, then copies it to `Games/GameCube`, `Games/N64`, `Games/Switch` or `Games/Xbox360` for Dolphin, the port or the runner | From that app |
+
+Imports check the phone's free space first, show progress, resume if interrupted (run the same command again), and verify the copy on the phone (file count and size; SHA-256 for single files, and for the largest files with `--verify full`). Folders that need a store's own client (Ubisoft, EA, Amazon, an Epic install) are stopped with the store route to use instead (`--force` copies them anyway); Microsoft Store and Battle.net installs are refused because they cannot run outside Windows or their own app. Each import is saved in your library (`~/.f7kit/library.json`, on the PC only), which is where the kit keeps your store ids, package names and file paths; `f7 library list|show|set|remove` manages it.
+
+The kit does not make dumps or handle keys or firmware: bring files you made from games you own.
+
 ## The three target games
 
 | Game | Manifest | Start with |
@@ -60,6 +77,9 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
 | `doctor` | Device baseline and fix list; writes `doctor.json` |
 | `classify PATH...` | Identifies files, archives and folders by their headers |
 | `plan` | Ranks the ways to run a release and drafts its manifest |
+| `sources` | Every kind of game you own that the kit can bring to the phone, and how |
+| `import PATH` | Puts a PC game folder, copied Steam install, APK, disc image, ROM or dump on the phone (`--dry-run` shows the plan) |
+| `library list/show/set/remove/shortcuts` | Your games and how each launches; `shortcuts` reads store ids from GameNative's home-screen shortcuts |
 | `manifests`, `validate` | Lists and checks the manifests |
 | `launch MANIFEST [--ab TEST --arm b] [--dry-run]` | Starts a game the way its manifest says |
 | `bench` | Measures a running game (frames, heat, clocks, power, log events) |
@@ -113,11 +133,15 @@ Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` 
 | GPU columns empty | This firmware does not let adb read the GPU clock; frame and thermal data still work |
 | Headroom column empty | The firmware does not report a skin SEVERE threshold; skin temperature is still logged |
 | `frame window overruns` | The PC polled slower than the layer's 128-frame history; use USB rather than Wi-Fi |
-| `launch.package is still a placeholder` | Put the installed app's package (from `doctor`) in the manifest |
+| `launch.package is still a placeholder` | Save the installed app's package (from `doctor`) with `f7 library set <game> --package <name>` |
+| `no launch id yet` | Import the game, run `f7 library shortcuts --save`, or `f7 library set <game> --game-source ... --app-id ...` |
+| `not enough space on the phone` | Free space, or import with GameNative's *Remove original after import* so the staged copy is moved, not doubled |
+| `the copy on the phone does not match` | Run the same import again: it resumes and fills the gaps |
+| An imported game does not start from `f7 launch` | GameNative gave it its own id (if its import did not carry the `.gamenative` file): make a home-screen shortcut for it in GameNative, then `f7 library shortcuts --save` |
 | Launch refused | The app is missing, or (GameNative) the game id or source is wrong; the full output is in `raw/` |
 
 ## What is checked and what is not
 
-Read in source and tested here: GameNative's launch intent and how it applies a one-launch override, its default container environment, its adaptive-cap ladder, the patched ladder (Kotlin tests and a Python twin with the same cases), Swap2-Native's valid frame caps. Not yet measured on a Fold 7: every frame-rate target, the Samsung SDK's effect, Dolphin's `AutoStartFile` launch and adb write access to Dolphin's folder on Android 17.
+Read in source and tested here: GameNative's launch intent and how it applies a one-launch override, its default container environment, its adaptive-cap ladder, the patched ladder (Kotlin tests and a Python twin with the same cases), Swap2-Native's valid frame caps. Also read in source: GameNative's store sign-ins (Steam, Epic, GOG, Amazon, EA, Ubisoft, Rockstar), its custom-game import (it copies a picked folder into its storage and keeps a folder's `.gamenative` id unless another game already uses it), its unique-program rule and its *Import custom games as Steam games* matching by install-folder name. Not yet measured or run on a Fold 7: every frame-rate target, the Samsung SDK's effect, Dolphin's `AutoStartFile` launch, adb write access to Dolphin's folder on Android 17, whether GameNative's import carries the `.gamenative` file along, and whether `dumpsys shortcut` shows GameNative's shortcut ids on One UI 9.
 
 Game files, dumps, keys, generated code and caches never go into this repository; bench results (numbers) may.

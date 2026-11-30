@@ -165,7 +165,7 @@ def launch_args(m: Dict, path: Dict, arm: Optional[Dict] = None, gn_package: str
     backend = path.get("backend")
     if backend == "gamenative":
         args = ["am", "start", "-a", f"{gn_package}.LAUNCH_GAME", "-p", gn_package]
-        exe = launch.get("custom_game_exe")
+        exe = launch.get("exe") or launch.get("custom_game_exe")
         if launch.get("app_id"):
             args += ["--ei", "app_id", str(launch["app_id"]), "--es", "game_source", launch.get("game_source", "STEAM")]
             what = f"{launch.get('game_source', 'STEAM')} app {launch['app_id']}"
@@ -173,7 +173,9 @@ def launch_args(m: Dict, path: Dict, arm: Optional[Dict] = None, gn_package: str
             args += ["--es", "exe", exe]
             what = f"custom game {exe}"
         else:
-            raise ManifestError(f"{m.get('id')}: set launch.app_id + launch.game_source, or launch.custom_game_exe")
+            raise ManifestError(f"{m.get('id')}: no launch id yet. Import the game ('f7 import'), read store ids from "
+                                "GameNative shortcuts ('f7 library shortcuts --save'), or set one: "
+                                f"'f7 library set {m.get('id')} --game-source STEAM --app-id <id>'")
         cfg = gamenative_override(path, arm)
         if cfg:
             args += ["--es", "container_config", json.dumps(cfg, separators=(",", ":"))]
