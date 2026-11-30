@@ -122,7 +122,22 @@ def plan(path: str, name: Optional[str] = None, game_id: Optional[str] = None, m
     path = os.path.abspath(path)
     base = os.path.basename(path.rstrip(os.sep))
     p: Dict = {"local": path, "warnings": [], "steps": [], "launch": {}}
-    if os.path.isdir(path):
+    sw = sources.switch_dump_layout(path) if os.path.isdir(path) else None
+    if sw is not None:
+        files, total = sources.folder_stats(path)
+        p.update(kind="dump-folder", dump_kind="switch-package", name=name or base, backend="banana-native",
+                 source="switch", files=files, bytes=total, switch=sw,
+                 remote=f"{GAMES}/Switch/{safe_name(name or base)}")
+        p["warnings"] += sw["problems"]
+        if sw["problems"]:
+            p["blocked"] = "this dump folder is not in the layout Banana Native reads: " + "; ".join(sw["problems"])
+        if manifest_id == "oot-switch2" and not any(u["version"] == "131072" for u in sw["updates"]):
+            p["warnings"].append("Banana Native has tested Ocarina of Time only at version 2.0 (update 131072); "
+                                 "the app tells you if yours differs")
+        if sw.get("pack"):
+            p["pack"] = sw["pack"]
+            p["pack_remote"] = f"{GAMES}/Switch/{os.path.basename(os.path.dirname(sw['pack']))}/android-pack"
+    elif os.path.isdir(path):
         det = sources.detect_pc_folder(path)
         c = classify.classify_path(path)
         files, total = sources.folder_stats(path)
@@ -172,6 +187,8 @@ def plan(path: str, name: Optional[str] = None, game_id: Optional[str] = None, m
         size = os.path.getsize(path)
         p.update(files=1, bytes=size)
         c = classify.classify_path(path)
+        if path.lower().endswith(".nup"):
+            c = {"kind": "switch-package", "format": "NUP"}
         k = c.get("kind")
         if k in ("apk", "apk-bundle"):
             p.update(kind=k, name=name or os.path.splitext(base)[0], backend="android", source="apk", classify=c)
@@ -179,6 +196,11 @@ def plan(path: str, name: Optional[str] = None, game_id: Optional[str] = None, m
                 p["blocked"] = "this APK has no arm64-v8a code, and the 8 Elite cannot run 32-bit apps"
             if c.get("page_16k_ready") is False:
                 p["warnings"].append("its native libraries are not 16 KB aligned: fine on 4 KB pages today")
+        elif k == "switch-package" and (c.get("format") == "XCI" or c.get("encrypted")):
+            p.update(kind="dump", dump_kind=k, name=name or base, backend="banana-native", source="switch")
+            p["blocked"] = (f"{base} is an {'XCI' if c.get('format') == 'XCI' else 'encrypted retail NSP'} file, which "
+                            "Banana Native cannot read: it needs your dump as a folder (base/, updates/, dlc/ with exefs/ "
+                            "and romfs/) or a .nup file")
         elif k in DUMP_DIRS:
             p.update(kind="dump", dump_kind=k, name=name or base, backend=_dump_backend(k), source=_dump_source(k),
                      remote=f"{GAMES}/{DUMP_DIRS[k]}/{safe_name(base)}", classify=c)
@@ -244,8 +266,12 @@ def steps_for(p: Dict) -> List[str]:
             st.append(f"Open the port (Ship of Harkinian for Ocarina, Zelda64Recomp for Majora's Mask) and pick "
                       f"Games/{folder}/{safe_name(os.path.basename(p['local']))} when it asks for the ROM.")
         elif dk == "switch-package":
-            st.append(f"Open the Switch runner (Banana Native first) and add Games/{folder}; use its PC/Mac packer "
-                      "instead when you can, since preparing on the phone is slow.")
+            st.append("Banana Native needs 'All files access' (it asks on first start).")
+            st.append(f"In Banana Native: Add game > pick Games/{folder}/{safe_name(p['name'])}."
+                      + (" It finds the prepared pack next to it." if p.get("pack") else
+                         " Then Prepare (about 20-45 minutes the first time; keep the phone on the charger)."))
+            st.append("Settings > Readiness check fixes most missing items. The first starts are slow until the GPU "
+                      "driver's pipeline cache fills: measure after that.")
         elif dk == "x360":
             st.append(f"Point the port's app at Games/{folder}/{safe_name(p['name'])} as its own instructions say.")
     elif k in ("apk", "apk-bundle"):
@@ -391,6 +417,12 @@ def execute(adb: Adb, p: Dict, verify_level: str = "quick") -> Dict:
         if not result["verify"].get("ok"):
             raise ImportError_(f"the copy on the phone does not match: {result['verify']} "
                                "(run the same import again: it resumes and fills the gaps)")
+        if p.get("pack"):
+            s.info(f"also copying the prepared pack to {p['pack_remote']}")
+            adb.shell(f"mkdir -p {quote(p['pack_remote'])}", check=True, label="import.mkdir")
+            pf, pb = sources.folder_stats(p["pack"])
+            push_with_progress(adb, p["pack"], p["pack_remote"], pb)
+            result["pack"] = p["pack_remote"]
         if p["kind"] == "pc-folder":
             meta = '{"appId": %d}' % p["gamenative_id"]
             adb.shell(f"printf %s {quote(meta)} > {quote(remote + '/.gamenative')}", check=True, label="import.gamenative-id")

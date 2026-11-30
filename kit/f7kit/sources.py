@@ -55,7 +55,10 @@ SOURCES: List[Dict] = [
      "install": "f7 import <rom>: reads the game code and checksums, pushes it to Games/N64; pick it in the port "
                 "(Ship of Harkinian for Ocarina, Zelda64Recomp for Majora's Mask)", "launch": "the port's app"},
     {"id": "switch", "kind": "dump", "title": "Your Switch or Switch 2 game dumps", "backend": "banana-native",
-     "install": "Prepare it with the runner's own PC/Mac packer, then 'f7 import <prepared folder>' and pick it in the runner",
+     "install": "Your dump as a folder (base/, updates/<version>/, dlc/, each with exefs/ and romfs/) or a .nup file; "
+                "XCI and encrypted retail NSP files do not work. 'f7 import <folder>' copies it (and a <title ID>-work/"
+                "android-pack next to it, if you prepared one on a computer) to Games/Switch; then Banana Native > Add "
+                "game > Prepare (about 20-45 minutes on the phone, on the charger)",
      "launch": "the runner's app"},
     {"id": "xbox360", "kind": "dump", "title": "Your Xbox 360 game files, for recompiled ports", "backend": "android",
      "install": "f7 import <folder>: pushes it to Games/Xbox360; point the port's app at it as its own instructions say",
@@ -79,6 +82,36 @@ NOT_MAIN = re.compile(r"^(unins|setup|install|crash|report|redist|vc_?redist|dxs
                       r"rockstar.?service|subprocess|socialclub)", re.I)
 INSTALLER_MARKS = [(b"Inno Setup", "Inno Setup"), (b"Nullsoft", "NSIS"), (b"InstallShield", "InstallShield"),
                    (b"GOG.com", "GOG installer"), (b"WixBurn", "WiX"), (b"7-Zip SFX", "7-Zip self-extractor")]
+
+
+def switch_dump_layout(folder: str) -> Optional[Dict]:
+    """Banana Native reads a dump folder: base/, and updates/<version>/ and dlc/ if present, each with
+    exefs/ and romfs/ (its README). Returns what the folder holds, or None if it is not one."""
+    def has(d):
+        names = {x.lower() for x in os.listdir(d)} if os.path.isdir(d) else set()
+        return "exefs" in names and "romfs" in names
+    entries = {x.lower(): x for x in os.listdir(folder)}
+    if "base" not in entries:
+        return None
+    base = os.path.join(folder, entries["base"])
+    info: Dict = {"base_ok": has(base), "updates": [], "dlc": 0, "problems": []}
+    if not info["base_ok"]:
+        info["problems"].append("base/ needs both exefs/ and romfs/")
+    if "updates" in entries:
+        ud = os.path.join(folder, entries["updates"])
+        for v in sorted(os.listdir(ud)):
+            vd = os.path.join(ud, v)
+            if os.path.isdir(vd):
+                info["updates"].append({"version": v, "ok": has(vd)})
+                if not has(vd):
+                    info["problems"].append(f"updates/{v}/ needs both exefs/ and romfs/")
+    if "dlc" in entries:
+        info["dlc"] = len([x for x in os.listdir(os.path.join(folder, entries["dlc"])) if not x.startswith(".")])
+    parent = os.path.dirname(os.path.abspath(folder))
+    packs = [x for x in os.listdir(parent) if x.endswith("-work") and os.path.isdir(os.path.join(parent, x, "android-pack"))]
+    if packs:
+        info["pack"] = os.path.join(parent, packs[0], "android-pack")
+    return info
 
 
 def by_id(source_id: str) -> Dict:

@@ -215,9 +215,27 @@ def parse_console(read_at: ReadAt) -> Optional[Dict]:
     for off in (0x10000, 0x2090000, 0xFDA0000):
         if read_at(off, 20) == b"MICROSOFT*XBOX*MEDIA":
             return {"kind": "x360", "format": "XISO", "platform": "xbox360"}
-    if head[:4] in (b"NSO0", b"PFS0") or head[0x10:0x14] == b"NRO0" or head[0x100:0x104] == b"HEAD":
-        return {"kind": "switch-package", "platform": "switch-family"}
+    if head[:4] == b"PFS0":
+        return {"kind": "switch-package", "platform": "switch-family", "format": "NSP", **_pfs0_names(read_at)}
+    if head[0x100:0x104] == b"HEAD":
+        return {"kind": "switch-package", "platform": "switch-family", "format": "XCI"}
+    if head[:4] == b"NSO0" or head[0x10:0x14] == b"NRO0":
+        return {"kind": "switch-package", "platform": "switch-family", "format": "NSO/NRO"}
     return None
+
+
+def _pfs0_names(read_at: ReadAt) -> Dict:
+    """File names inside an NSP (a PFS0 archive). Encrypted retail NSPs hold .nca files."""
+    h = read_at(0, 16)
+    try:
+        n, strsize = _u32(h, 4), _u32(h, 8)
+        if not 0 < n < 4096:
+            return {}
+        strings = read_at(16 + 24 * n, strsize)
+        names = [x.decode("utf-8", "replace") for x in strings.split(b"\0") if x][:n]
+    except struct.error:
+        return {}
+    return {"entries": names[:20], "encrypted": any(x.lower().endswith((".nca", ".ncz")) for x in names)}
 
 
 # ── archives and APKs ─────────────────────────────────────────────────────────

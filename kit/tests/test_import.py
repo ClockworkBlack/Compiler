@@ -250,3 +250,39 @@ class ImportCliTest(Env):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SwitchDumpTest(Env):
+    def nsp(self, names):
+        import struct
+        strings = b"".join(n.encode() + b"\0" for n in names)
+        hdr = b"PFS0" + struct.pack("<III", len(names), len(strings), 0)
+        entries = b"".join(struct.pack("<QQII", 0, 0, 0, 0) for _ in names)
+        return hdr + entries + strings + b"\0" * 64
+
+    def test_xci_and_encrypted_nsp_refused(self):
+        enc = mkfile(os.path.join(self.tmp, "game.nsp"), self.nsp(["abc.nca", "def.cnmt.nca"]))
+        self.assertIn("encrypted retail NSP", importer.plan(enc)["blocked"])
+        plain = mkfile(os.path.join(self.tmp, "plain.nsp"), self.nsp(["main", "main.npdm", "romfs.bin"]))
+        self.assertFalse(importer.plan(plain).get("blocked"))
+        xci = mkfile(os.path.join(self.tmp, "game.xci"), b"\0" * 0x100 + b"HEAD" + b"\0" * 0x400)
+        self.assertIn("XCI", importer.plan(xci)["blocked"])
+        nup = mkfile(os.path.join(self.tmp, "game.nup"), b"anything")
+        self.assertEqual(importer.plan(nup)["backend"], "banana-native")
+
+    def test_dump_folder_layout_and_pack(self):
+        root = os.path.join(self.tmp, "Switch")
+        game = os.path.join(root, "Ocarina")
+        for d in ("base/exefs/main", "base/romfs/x", "updates/131072/exefs/main", "updates/131072/romfs/y"):
+            mkfile(os.path.join(game, d))
+        mkfile(os.path.join(root, "0400486024DEC000-work", "android-pack", "pack.tsv"))
+        p = importer.plan(game, manifest_id="oot-switch2")
+        self.assertEqual((p["kind"], p["backend"]), ("dump-folder", "banana-native"))
+        self.assertFalse(p.get("blocked"))
+        self.assertTrue(p["pack_remote"].endswith("0400486024DEC000-work/android-pack"))
+        self.assertFalse(any("2.0" in w for w in p["warnings"]))
+        os.rename(os.path.join(game, "updates", "131072"), os.path.join(game, "updates", "65536"))
+        self.assertTrue(any("2.0" in w for w in importer.plan(game, manifest_id="oot-switch2")["warnings"]))
+        bad = os.path.join(self.tmp, "Bad")
+        mkfile(os.path.join(bad, "base", "exefs", "main"))
+        self.assertIn("romfs", importer.plan(bad)["blocked"])
