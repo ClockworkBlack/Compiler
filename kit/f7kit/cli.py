@@ -1,0 +1,629 @@
+"""Command line: python3 kit/f7.py <command> [options]. Run with -h for the list."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import random
+import re
+import sys
+import time
+from typing import Dict, List, Optional
+
+from . import __version__, bench, classify, doctor, ladder, log, manifest, nfl, routes, stats, thermal, watch
+from .adb import Adb, AdbError, quote
+from .manifest import ManifestError
+
+EXIT_OK, EXIT_ERROR, EXIT_USAGE, EXIT_DEVICE, EXIT_FAIL, EXIT_INTERRUPTED = 0, 1, 2, 3, 4, 130
+
+
+def _adb(args) -> Adb:
+    return Adb(serial=args.serial, adb_path=args.adb)
+
+
+def _print_json(obj) -> None:
+    print(json.dumps(obj, indent=2, default=str))
+
+
+def _ask(args, prompt: str) -> str:
+    if getattr(args, "yes", False):
+        return ""
+    if not sys.stdin.isatty():
+        raise ManifestError(f"needs an answer ({prompt.strip()}) but input is not a terminal: use --yes")
+    return input(prompt)
+
+
+# ── commands ─────────────────────────────────────────────────────────────────
+
+def cmd_doctor(args) -> int:
+    s = log.get()
+    rep = doctor.run(_adb(args))
+    print(doctor.render(rep))
+    out = args.out or s.path("doctor.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(rep, fh, indent=2)
+    s.artifact("device report", out)
+    print(f"\nDevice report: {out}  (use it with: f7 plan --device {out})")
+    return EXIT_OK
+
+
+def cmd_classify(args) -> int:
+    s = log.get()
+    results = []
+    for p in args.paths:
+        if not os.path.exists(p):
+            s.error(f"{p}: no such file or folder")
+            continue
+        with s.action("classify", path=p) as res:
+            c = classify.classify_path(p)
+            res.update(kind=c.get("kind"), arch=c.get("arch"), platforms=c.get("platforms"))
+        results.append(c)
+        if not args.json:
+            print(f"{p}: {c.get('kind')} {c.get('os') or ''} {c.get('arch') or ''}".rstrip())
+            for k in ("machine", "subsystem", "hybrid", "interp", "page_16k_ready", "abis", "game_id", "title",
+                      "game_code", "format", "platforms", "note", "error"):
+                if c.get(k) not in (None, [], ""):
+                    print(f"  {k}: {c[k]}")
+            for mp in c.get("main_programs", [])[:12]:
+                print(f"  program: {mp['name']} [{mp['kind']} {mp.get('os') or ''} {mp.get('arch') or ''}]")
+    if args.json:
+        _print_json(results)
+    return EXIT_OK if results else EXIT_USAGE
+
+
+def _project(pid: Optional[str]) -> Dict:
+    if not pid:
+        return {}
+    for p in watch.load_projects():
+        if p["id"] == pid or p["repo"].lower() == pid.lower():
+            return p
+    raise ManifestError(f"no tracked project '{pid}' in kit/watch/projects.json")
+
+
+def cmd_plan(args) -> int:
+    s = log.get()
+    items: List[Dict] = []
+    release: Dict = {}
+    if args.path:
+        for p in args.path:
+            items.append(classify.classify_path(p))
+    if args.assets:
+        items += [classify.classify_name(n.strip()) for n in args.assets.split(",") if n.strip()]
+    if args.release_json:
+        with open(args.release_json, encoding="utf-8") as fh:
+            release = json.load(fh)
+        assets = release.get("assets", [])
+        items += [a if "kind" in a else classify.classify_name(a["name"]) for a in assets]
+    if not items:
+        raise ManifestError("give --path, --assets or --release-json")
+    proj = _project(args.project)
+    paths = routes.select(items, family=proj.get("family") or args.family,
+                          has_source=proj.get("source", True) if proj else args.source)
+    if proj.get("android_port"):
+        paths = routes.add_android_port(paths, _project(proj["android_port"])["repo"])
+    dev = doctor.load(args.device)
+    notes = []
+    if dev:
+        if (dev.get("ram_gb") or 16) < 14:
+            notes.append("12 GB phone: the Switch 2 runner needs its RAM saver settings")
+        if dev.get("page_size") == 16384:
+            notes.append("16 KB pages: APKs must have 16 KB-aligned libraries")
+        if (dev.get("sdk") or 0) >= 37:
+            notes.append("Android 17: GameNative needs PR #2520; never pick Vortek")
+    draft = {
+        "schema": manifest.SCHEMA,
+        "id": args.id or re.sub(r"[^a-z0-9]+", "-", (proj.get("id") or release.get("project") or "new-release").lower()),
+        "title": args.title or proj.get("name") or proj.get("repo") or release.get("name") or "New release",
+        "status": "draft",
+        "upstream": {"repo": proj.get("repo"), "family": proj.get("family")} if proj else None,
+        "release": {"tag": release.get("tag"), "published": release.get("published"), "url": release.get("url")} if release else None,
+        "assets": [{k: i.get(k) for k in ("name", "kind", "os", "arch") if i.get(k) is not None} for i in items],
+        "paths": [dict(p, status=p["status"]) for p in paths],
+        "device_notes": notes,
+        "results": [],
+    }
+    best = next((p for p in paths if p["status"] in ("ready", "experimental")), paths[0])
+    tmpl = manifest.load("template:" + best["template"])
+    tpath = tmpl["paths"][0]
+    print(f"Plan for {draft['title']}:\n")
+    for p in paths:
+        mark = "->" if p is best else "  "
+        print(f" {mark} rank {p['rank']} [{p['status']}] {p['title']}" + (f"  ({', '.join(p['assets'])})" if p['assets'] else ""))
+        for n in p["notes"]:
+            print(f"        - {n}")
+    for n in notes:
+        print(f"  ! {n}")
+    print(f"\nDay one with '{best['title']}' (template {best['template']}):")
+    for step in tpath.get("settings_in_app", []):
+        print(f"  - {step}")
+    if tmpl.get("ab_tests"):
+        print("\nThen measure, one change at a time (f7 ab):")
+        for t in tmpl["ab_tests"]:
+            print(f"  - {t['id']}: {t['question']}")
+    draft["paths_template"] = best["template"]
+    out = args.write or s.path("plan.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(draft, fh, indent=2)
+    s.artifact("manifest draft", out)
+    print(f"\nManifest draft: {out}  (add launch details, then: f7 validate {out})")
+    return EXIT_OK
+
+
+def cmd_manifests(args) -> int:
+    for mid in manifest.all_ids():
+        m = manifest.load(mid)
+        p = (m.get("paths") or [{}])[0]
+        print(f"{mid:34} {m.get('title')}  [{p.get('backend')}, {p.get('status')}]")
+    return EXIT_OK
+
+
+def cmd_validate(args) -> int:
+    s = log.get()
+    ids = args.ids or manifest.all_ids()
+    bad = 0
+    for mid in ids:
+        probs = manifest.validate(manifest.load(mid))
+        s.record("validate", manifest=mid, problems=probs)
+        if probs:
+            bad += 1
+            print(f"FAIL {mid}")
+            for pr in probs:
+                print(f"     - {pr}")
+        else:
+            print(f"OK   {mid}")
+    return EXIT_USAGE if bad else EXIT_OK
+
+
+def _arm(m: Dict, args) -> Optional[Dict]:
+    if not getattr(args, "ab", None):
+        return None
+    test = manifest.find_test(m, args.ab)
+    return test[args.arm]
+
+
+def _launch(adb: Adb, m: Dict, path: Dict, arm: Optional[Dict], dry: bool, gn_package: str) -> None:
+    s = log.get()
+    args_list, desc = manifest.launch_args(m, path, arm, gn_package)
+    line = manifest.shell_line(args_list)
+    s.info(f"Launch: {desc}")
+    s.record("launch.command", manifest=m.get("id"), line=line, arm=(arm or {}).get("label"))
+    if dry:
+        print(f"adb shell {quote(line)}")
+        return
+    adb.ensure_device()
+    out = adb.shell(line, check=True, label="launch")
+    s.debug(out.strip())
+    if re.search(r"Error|Exception|not started|No activities found", out):
+        s.raw("launch-output", out)
+        raise AdbError(f"the launch was refused: {out.strip()[:300]}")
+
+
+def cmd_launch(args) -> int:
+    m = manifest.load(args.manifest)
+    path = manifest.pick_path(m, args.rank)
+    _launch(_adb(args), m, path, _arm(m, args), args.dry_run, args.gn_package)
+    return EXIT_OK
+
+
+def _bench_from_args(args, adb: Adb, label: str, out_dir: str, m: Optional[Dict] = None,
+                     path: Optional[Dict] = None, arm_label: Optional[str] = None) -> Dict:
+    pkg = args.package
+    target = args.target
+    refresh = args.refresh
+    meta = {"manifest": m.get("id") if m else None, "variant": arm_label}
+    if m and path:
+        pkg = pkg or manifest.bench_package(m, path)
+        fp = path.get("frame_pacing", {})
+        target = target or fp.get("user_cap")
+        refresh = refresh or fp.get("refresh_hz")
+    if not pkg:
+        raise ManifestError("give --package or --manifest")
+    b = bench.Bench(adb, pkg, out_dir, minutes=args.minutes, label=label, target_fps=target,
+                    refresh_hz=refresh or 120.0, layer=args.layer, sample_s=args.sample_s, progress_s=args.progress_s,
+                    logcat=not args.no_logcat, meta=meta)
+    return b.run()
+
+
+def cmd_bench(args) -> int:
+    s = log.get()
+    adb = _adb(args)
+    adb.ensure_device()
+    m = path = None
+    arm = None
+    if args.manifest:
+        m = manifest.load(args.manifest)
+        path = manifest.pick_path(m, args.rank)
+        arm = _arm(m, args)
+    if args.launch:
+        if not m:
+            raise ManifestError("--launch needs --manifest")
+        _launch(adb, m, path, arm, False, args.gn_package)
+        if args.settle_s:
+            s.info(f"waiting {args.settle_s} s for the game to reach the scene")
+            time.sleep(args.settle_s)
+        else:
+            _ask(args, "Get to the test scene, then press Enter to start measuring... ")
+    label = args.label or (f"{m['id']}-{arm['label']}" if m and arm else (m["id"] if m else args.package))
+    out_dir = s.path("bench", re.sub(r"[^A-Za-z0-9._-]+", "_", label))
+    sm = _bench_from_args(args, adb, label, out_dir, m, path, arm["label"] if arm else None)
+    print()
+    with open(os.path.join(out_dir, "summary.md"), encoding="utf-8") as fh:
+        print(fh.read())
+    print(f"Run folder: {out_dir}")
+    return EXIT_FAIL if (args.strict and not sm["verdict"]["pass"]) else EXIT_OK
+
+
+def cmd_report(args) -> int:
+    sm = bench.summarise_dir(args.run_dir)
+    print(bench.render_md(sm))
+    return EXIT_OK
+
+
+def _load_summaries(dirs: List[str]) -> List[Dict]:
+    out = []
+    for d in dirs:
+        p = os.path.join(d, "summary.json")
+        if not os.path.isfile(p):
+            raise ManifestError(f"{d}: no summary.json (run 'f7 report {d}' first)")
+        with open(p, encoding="utf-8") as fh:
+            out.append(json.load(fh))
+    return out
+
+
+def cmd_compare(args) -> int:
+    a, b = _load_summaries(args.a), _load_summaries(args.b)
+    for metric in ("median_fps", "low1_fps", "frametime_stdev_ms", "on_pace_pct"):
+        r = stats.compare(a, b, metric)
+        print(f"{metric:20} A {r.get('a_median')}  B {r.get('b_median')}  diff {r.get('diff_pct')}%  -> {r['decision']}")
+    log.get().record("compare", a=args.a, b=args.b)
+    return EXIT_OK
+
+
+def _cool_down(adb: Adb, to_c: float, max_min: float) -> Optional[float]:
+    s = log.get()
+    t_end = time.time() + max_min * 60
+    while True:
+        th = thermal.parse_thermalservice(adb.shell("dumpsys thermalservice", label="cooldown.thermal"))
+        bat = thermal.parse_battery(adb.shell("dumpsys battery", label="cooldown.battery"))
+        t = th.get("skin_max") or bat.get("temp_c")
+        s.record("cooldown", skin_c=th.get("skin_max"), battery_c=bat.get("temp_c"))
+        if t is None:
+            s.warn("no skin or battery temperature to wait on: skipping the cool-down")
+            return None
+        if t <= to_c:
+            s.info(f"phone at {t:.1f} C: starting")
+            return t
+        if time.time() > t_end:
+            s.warn(f"still at {t:.1f} C after {max_min:g} min: starting anyway (runs will not be equal)")
+            return t
+        s.info(f"cooling: {t:.1f} C, waiting for {to_c:g} C (leave the phone screen-off on a table)")
+        time.sleep(30)
+
+
+def cmd_ab(args) -> int:
+    s = log.get()
+    m = manifest.load(args.manifest)
+    path = manifest.pick_path(m, args.rank)
+    test = manifest.find_test(m, args.test)
+    adb = _adb(args)
+    adb.ensure_device()
+    order = ["a", "b"] * args.runs
+    if args.shuffle:
+        random.shuffle(order)
+    s.info(f"A/B '{test['id']}' on {m['id']}: {args.runs} run(s) per arm, {args.minutes:g} min each, order {''.join(order).upper()}")
+    s.info(f"Question: {test['question']}")
+    for arm_key in ("a", "b"):
+        arm = test[arm_key]
+        if arm.get("in_app"):
+            s.info(f"Arm {arm_key.upper()} ({arm['label']}) is set in the app: {arm['in_app']}")
+    runs: Dict[str, List[Dict]] = {"a": [], "b": []}
+    for i, key in enumerate(order, 1):
+        arm = test[key]
+        s.info(f"--- run {i}/{len(order)}: arm {key.upper()} ({arm['label']})")
+        if args.cool_to:
+            _cool_down(adb, args.cool_to, args.cool_max_min)
+        if arm.get("in_app"):
+            _ask(args, f"Set arm {key.upper()} in the app: {arm['in_app']}. Press Enter when done... ")
+        if args.force_stop and path.get("backend") == "gamenative":
+            adb.shell(f"am force-stop {quote(args.gn_package)}", label="ab.force_stop")
+        if not args.no_launch:
+            try:
+                _launch(adb, m, path, arm, False, args.gn_package)
+            except ManifestError as e:
+                s.warn(f"no scripted launch ({e}): start the game by hand")
+        if args.settle_s:
+            time.sleep(args.settle_s)
+        else:
+            _ask(args, "Get to the test scene, then press Enter to start measuring... ")
+        label = f"{test['id']}-{key}{i}-{arm['label']}"
+        out_dir = s.path("ab", test["id"], re.sub(r"[^A-Za-z0-9._-]+", "_", label))
+        sm = _bench_from_args(args, adb, label, out_dir, m, path, arm["label"])
+        runs[key].append(sm)
+        f = sm["frames"]
+        s.info(f"run {i}: median {f.get('median_fps')} fps, 1% low {f.get('low1_fps')}, "
+               f"stdev {f.get('frametime_stdev_ms')} ms, verdict {'PASS' if sm['verdict']['pass'] else 'FAIL'}")
+        if i < len(order):
+            _ask(args, "Exit the game completely (so the next launch applies its settings), then press Enter... ")
+    lines = [f"# A/B {test['id']} on {m['id']}", "", test["question"], "",
+             f"A = {test['a']['label']}, B = {test['b']['label']}; {args.runs} run(s) each, {args.minutes:g} min.", ""]
+    results = {}
+    for metric in ("median_fps", "low1_fps", "frametime_stdev_ms", "on_pace_pct"):
+        r = stats.compare(runs["a"], runs["b"], metric)
+        results[metric] = r
+        lines.append(f"- {metric}: A {r.get('a_median')} vs B {r.get('b_median')} ({r.get('diff_pct')}%) -> {r['decision']}")
+    if test.get("note"):
+        lines += ["", f"Note: {test['note']}"]
+    md = "\n".join(lines) + "\n"
+    out = s.path("ab", test["id"], "ab-summary.md")
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write(md)
+    with open(s.path("ab", test["id"], "ab-summary.json"), "w", encoding="utf-8") as fh:
+        json.dump({"test": test, "results": results}, fh, indent=2, default=str)
+    print("\n" + md)
+    s.artifact("A/B summary", out)
+    return EXIT_OK
+
+
+def cmd_ladder(args) -> int:
+    if args.action == "show":
+        print(f"cap {args.cap} at {args.refresh} Hz -> F7 build ladder {ladder.ladder_for(args.cap, args.refresh)}; "
+              f"official GameNative ladder {ladder.ladder_for(args.cap, 0)}")
+        return EXIT_OK
+    trace = ladder.trace_from_run(args.run_dir)
+    r = ladder.replay(trace, args.cap, args.refresh)
+    print(f"ladder {r['ladder']}; final cap {r['final_cap']}; seconds at each cap {r['seconds_at_cap']}")
+    for c in r["changes"]:
+        print(f"  t={c['t']:5d}s {c['action']:9} {c['from']}->{c['to']}  ({c['reason']}, fps {c['fps']:.0f}, "
+              f"headroom {c['headroom']})")
+    print("(open-loop replay with headroom estimated from skin temperature: a guide, not a measurement)")
+    return EXIT_OK
+
+
+def cmd_watch(args) -> int:
+    s = log.get()
+    projects = watch.load_projects()
+    if args.project:
+        projects = [p for p in projects if p["id"] in args.project]
+    rep = watch.run(projects, since_hours=args.since_hours, state_path=args.state, token=os.environ.get("GITHUB_TOKEN"),
+                    include_prereleases=not args.no_prereleases)
+    md = watch.render_md(rep)
+    if args.md:
+        with open(args.md, "w", encoding="utf-8") as fh:
+            fh.write(md)
+    if args.json:
+        with open(args.json, "w", encoding="utf-8") as fh:
+            json.dump(rep, fh, indent=2)
+    with open(s.path("watch.md"), "w", encoding="utf-8") as fh:
+        fh.write(md)
+    print(md)
+    return EXIT_OK
+
+
+def cmd_nfl(args) -> int:
+    if args.action == "check":
+        info = nfl.check_image(args.image)
+        _print_json(info)
+        return EXIT_OK if info.get("ok") else EXIT_FAIL
+    if args.action == "prepare":
+        res = nfl.prepare(args.image, args.textures, args.out, args.scale)
+        print(f"Prepared {res['out']}: {res['ini']}" + (f", {res['textures']['files']} texture files" if res.get("textures") else ""))
+        print(f"Steps: {res['readme']}")
+        return EXIT_OK
+    res = nfl.push(_adb(args), args.out)
+    _print_json(res)
+    return EXIT_OK if all(v.get("ok") for v in res.values()) else EXIT_DEVICE
+
+
+def cmd_logs(args) -> int:
+    sessions = log.list_sessions(args.log_dir)
+    for meta in sessions[-args.last:]:
+        c = meta.get("counts", {})
+        print(f"{meta.get('id')}  {meta.get('status', 'running?'):12} {meta.get('seconds', '?')} s  "
+              f"actions {c.get('actions', '?')} failed {c.get('failed_actions', '?')} warnings {c.get('warnings', '?')} "
+              f"errors {c.get('errors', '?')}  {meta.get('dir')}")
+    if not sessions:
+        print(f"no sessions under {args.log_dir or log.default_root()}")
+    return EXIT_OK
+
+
+def cmd_bundle(args) -> int:
+    s = log.get()
+    sessions = [m for m in log.list_sessions(args.log_dir) if m.get("id") != s.id]
+    if args.sessions:
+        dirs = [d if os.path.isdir(d) else os.path.join(args.log_dir or log.default_root(), d) for d in args.sessions]
+    else:
+        dirs = [m["dir"] for m in sessions[-args.last:]]
+    dirs = [d for d in dirs if os.path.isdir(d)]
+    if not dirs:
+        raise ManifestError("no sessions to bundle")
+    out = args.out or os.path.join(os.getcwd(), f"f7-logs-{time.strftime('%Y%m%d-%H%M%S')}.zip")
+    log.bundle(dirs, out, do_redact=not args.no_redact)
+    print(f"Bundle: {out} ({len(dirs)} session(s), {'redacted' if not args.no_redact else 'NOT redacted'})")
+    return EXIT_OK
+
+
+# ── parser ───────────────────────────────────────────────────────────────────
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="f7", description="Fold7 Runtime Kit: classify, route, launch and measure games "
+                                "on a Galaxy Z Fold 7 without root.")
+    p.add_argument("--version", action="version", version=f"f7 {__version__}")
+    p.add_argument("-v", "--verbose", action="store_true", help="show every step and keep every raw output")
+    p.add_argument("-q", "--quiet", action="store_true", help="only warnings and errors on screen")
+    p.add_argument("--serial", help="adb serial when several devices are connected")
+    p.add_argument("--adb", help="path to adb")
+    p.add_argument("--log-dir", help=f"where session logs go (default {log.default_root()}, or $F7_LOG_DIR)")
+    p.add_argument("--no-log", action="store_true", help="do not write a session log")
+    p.add_argument("--gn-package", default="app.gamenative", help="GameNative's package name")
+    sub = p.add_subparsers(dest="cmd")
+
+    d = sub.add_parser("doctor", help="read the phone's baseline and list what will get in the way")
+    d.add_argument("--out", help="also write the report here")
+    d.set_defaults(func=cmd_doctor)
+
+    c = sub.add_parser("classify", help="identify files, archives or folders by their headers")
+    c.add_argument("paths", nargs="+")
+    c.add_argument("--json", action="store_true")
+    c.set_defaults(func=cmd_classify)
+
+    pl = sub.add_parser("plan", help="pick the best way to run a release and draft its manifest")
+    pl.add_argument("--path", action="append", help="downloaded file, archive or folder (repeatable)")
+    pl.add_argument("--assets", help="comma-separated asset file names, before downloading")
+    pl.add_argument("--release-json", help="one entry from 'f7 watch --json'")
+    pl.add_argument("--project", help="tracked project id or owner/repo (kit/watch/projects.json)")
+    pl.add_argument("--family", help="toolchain family if not a tracked project (e.g. n64recomp, switch2-recomp)")
+    pl.add_argument("--source", action="store_true", help="source code is public")
+    pl.add_argument("--device", help="doctor.json from 'f7 doctor'")
+    pl.add_argument("--id")
+    pl.add_argument("--title")
+    pl.add_argument("--write", help="where to write the manifest draft")
+    pl.set_defaults(func=cmd_plan)
+
+    ml = sub.add_parser("manifests", help="list the kit's game manifests and templates")
+    ml.set_defaults(func=cmd_manifests)
+    v = sub.add_parser("validate", help="check manifests for problems")
+    v.add_argument("ids", nargs="*")
+    v.set_defaults(func=cmd_validate)
+
+    la = sub.add_parser("launch", help="start a game the way its manifest says")
+    la.add_argument("manifest")
+    la.add_argument("--rank", type=int)
+    la.add_argument("--ab", help="A/B test id, to launch one arm")
+    la.add_argument("--arm", choices=("a", "b"), default="a")
+    la.add_argument("--dry-run", action="store_true", help="print the adb command only")
+    la.set_defaults(func=cmd_launch)
+
+    def bench_opts(x):
+        x.add_argument("--minutes", type=float, default=10.0)
+        x.add_argument("--target", type=float, help="target fps (default: the manifest's cap)")
+        x.add_argument("--refresh", type=float, help="display refresh rate (default 120)")
+        x.add_argument("--layer", help="SurfaceFlinger layer name, if auto-detection picks the wrong one")
+        x.add_argument("--sample-s", type=float, default=5.0)
+        x.add_argument("--progress-s", type=float, default=30.0)
+        x.add_argument("--no-logcat", action="store_true")
+        x.add_argument("--settle-s", type=float, help="wait this long after launch instead of asking")
+        x.add_argument("--yes", action="store_true", help="never ask (use with --settle-s)")
+        x.add_argument("--rank", type=int)
+
+    b = sub.add_parser("bench", help="measure a running game: frames, heat, clocks, power and log events")
+    b.add_argument("--package")
+    b.add_argument("--manifest")
+    b.add_argument("--ab")
+    b.add_argument("--arm", choices=("a", "b"), default="a")
+    b.add_argument("--launch", action="store_true", help="launch the manifest's game first")
+    b.add_argument("--label")
+    b.add_argument("--strict", action="store_true", help="exit 4 when the verdict is FAIL")
+    bench_opts(b)
+    b.set_defaults(func=cmd_bench)
+
+    r = sub.add_parser("report", help="recompute a run folder's summary")
+    r.add_argument("run_dir")
+    r.set_defaults(func=cmd_report)
+
+    cp = sub.add_parser("compare", help="compare runs: --a DIR... --b DIR...")
+    cp.add_argument("--a", nargs="+", required=True)
+    cp.add_argument("--b", nargs="+", required=True)
+    cp.set_defaults(func=cmd_compare)
+
+    ab = sub.add_parser("ab", help="run a manifest's A/B test: alternating runs, then a decision")
+    ab.add_argument("manifest")
+    ab.add_argument("test")
+    ab.add_argument("--runs", type=int, default=3, help="runs per arm")
+    ab.add_argument("--shuffle", action="store_true", help="random order instead of ABAB")
+    ab.add_argument("--cool-to", type=float, default=34.0, help="wait until skin/battery is at or below this (C); 0 = no wait")
+    ab.add_argument("--cool-max-min", type=float, default=15.0)
+    ab.add_argument("--force-stop", action="store_true", help="force-stop GameNative before each launch")
+    ab.add_argument("--no-launch", action="store_true", help="you start the game yourself")
+    ab.add_argument("--package")
+    ab.add_argument("--label")
+    bench_opts(ab)
+    ab.set_defaults(func=cmd_ab)
+
+    ld = sub.add_parser("ladder", help="show a cap ladder, or replay a run through the patched cap logic")
+    ld.add_argument("action", choices=("show", "simulate"))
+    ld.add_argument("run_dir", nargs="?")
+    ld.add_argument("--cap", type=int, default=40)
+    ld.add_argument("--refresh", type=int, default=120)
+    ld.set_defaults(func=cmd_ladder)
+
+    w = sub.add_parser("watch", help="check tracked projects for new releases and triage them")
+    w.add_argument("--since-hours", type=float, default=48.0)
+    w.add_argument("--state", help="state file, so each release is reported once")
+    w.add_argument("--project", action="append")
+    w.add_argument("--no-prereleases", action="store_true")
+    w.add_argument("--md")
+    w.add_argument("--json")
+    w.set_defaults(func=cmd_watch)
+
+    n = sub.add_parser("nfl", help="NFL Street Reborn for Dolphin: check, prepare, push")
+    n.add_argument("action", choices=("check", "prepare", "push"))
+    n.add_argument("--image")
+    n.add_argument("--textures", help="Reborn's GN7E69 texture folder")
+    n.add_argument("--out", default="nfl-dolphin")
+    n.add_argument("--scale", type=int, default=2, help="internal resolution multiplier")
+    n.set_defaults(func=cmd_nfl)
+
+    lg = sub.add_parser("logs", help="list recent session logs")
+    lg.add_argument("--last", type=int, default=15)
+    lg.set_defaults(func=cmd_logs)
+
+    bu = sub.add_parser("bundle", help="zip session logs (redacted) to share for troubleshooting")
+    bu.add_argument("sessions", nargs="*", help="session ids or folders (default: the last one)")
+    bu.add_argument("--last", type=int, default=1)
+    bu.add_argument("--out")
+    bu.add_argument("--no-redact", action="store_true")
+    bu.set_defaults(func=cmd_bundle)
+    return p
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    for stream in (sys.stdout, sys.stderr):  # never crash on a character the console cannot show
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not args.cmd:
+        parser.print_help()
+        return EXIT_USAGE
+    if args.cmd == "nfl" and args.action in ("check",) and not args.image:
+        parser.error("nfl check needs --image")
+    if args.cmd == "ladder" and args.action == "simulate" and not args.run_dir:
+        parser.error("ladder simulate needs a run folder")
+    s = log.Session(args.cmd, argv if argv is not None else sys.argv[1:], root=args.log_dir, verbose=args.verbose,
+                    quiet=args.quiet, enabled=not args.no_log and args.cmd not in ("logs",))
+    try:
+        rc = args.func(args)
+        s.close("ok" if rc == EXIT_OK else f"exit-{rc}", rc)
+        return rc
+    except BrokenPipeError:
+        # Output piped into a command that stopped reading (for example 'head'): not an error.
+        try:
+            devnull = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(devnull, sys.stdout.fileno())
+        except OSError:
+            pass
+        s.record("stdout.closed")
+        s.close("ok", EXIT_OK)
+        return EXIT_OK
+    except KeyboardInterrupt:
+        s.warn("interrupted")
+        s.close("interrupted", EXIT_INTERRUPTED)
+        return EXIT_INTERRUPTED
+    except AdbError as e:
+        s.exception(e, "adb")
+        s.error(f"phone/adb problem: {e}")
+        s.close("adb-error", EXIT_DEVICE)
+        return EXIT_DEVICE
+    except (ManifestError, FileNotFoundError) as e:
+        s.exception(e, "input")
+        s.error(str(e))
+        s.close("invalid-input", EXIT_USAGE)
+        return EXIT_USAGE
+    except Exception as e:  # noqa: BLE001 - last resort: keep the traceback and say where it is
+        path = s.exception(e, "unexpected")
+        s.error(f"unexpected error: {e!r}. Traceback: {path}. Share the logs with: f7 bundle --last 1")
+        s.close("crashed", EXIT_ERROR)
+        return EXIT_ERROR

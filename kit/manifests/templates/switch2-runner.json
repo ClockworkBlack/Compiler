@@ -1,0 +1,59 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "template:switch2-runner",
+  "title": "Switch 2 game in a native ARM64 runner",
+  "template": true,
+  "category": "emulated",
+  "paths": [
+    {
+      "rank": 1,
+      "kind": "switch2-runner",
+      "backend": "banana-native",
+      "status": "ready",
+      "app": {
+        "name": "Banana Native",
+        "home": "https://git.eden-emu.dev/moceure/BananaNative",
+        "signing_note": "From 30 Nov 2026 a new team leads Banana Native and releases are signed with a new key: back up saves, then reinstall once from the official home."
+      },
+      "launch": {"package": "<Banana Native's package name: 'f7 doctor' lists it>"},
+      "settings_in_app": [
+        "GPU driver: the system (Qualcomm) driver first; Turnip only as a test arm (slower for Switch 2 games in reports 06-07)",
+        "Prepare the game on a PC with the runner's own PC/Mac packer (added in v0.2.0) instead of on the phone",
+        "Frame rate cap: 30, with 20 as the fallback for heavy scenes; 40, 45 and 24 are not valid there (game logic runs at the wrong speed at rates the game's limiter cannot hold)",
+        "Keep 'Keep GPU clock up' off at first; A/B it, because it trades heat for steadier frames",
+        "Game data: your own dump, picked in the app; never copied into this repository"
+      ],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 30, "fallback_cap": 20, "valid_caps": [60, 30, 20, 15]}
+    },
+    {
+      "rank": 2,
+      "kind": "switch2-runner",
+      "backend": "swap2-native",
+      "status": "fallback",
+      "launch": {"package": "com.swap2native"},
+      "settings_in_app": [
+        "Swap2-Native (mamcjr) is a Banana Native v0.1.1 fork; the app is GPL-3.0-or-later as a whole and mostly AI-written",
+        "Its Qualcomm 891.x driver downloads are custom-loaded builds of unclear provenance: use the phone's system driver"
+      ],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 30, "valid_caps": [60, 30, 20, 15]}
+    }
+  ],
+  "observability": {
+    "logcat_patterns": ["memory maps: <n> of <limit>", "[RED]", "vk-present", "CRASH sig="],
+    "device_logs": "the runner's Settings > Share log, after a run"
+  },
+  "known_issues": [
+    "Long sessions can end at an area change when the process runs out of memory maps (about 65,530): upstream Banana issues #357 (Odin 3) and #236 (Galaxy S25), no fix at the cause yet",
+    "Low-memory kills at area changes on 8-12 GB phones (#438, #443 and others)"
+  ],
+  "ab_tests": [
+    {"id": "gpu-clock", "question": "Does 'Keep GPU clock up' hold 30 fps more often without overheating?",
+     "a": {"label": "keep GPU clock up off"}, "b": {"label": "keep GPU clock up on", "in_app": "Settings > Keep GPU clock up: on"}},
+    {"id": "driver", "question": "System driver or Turnip?",
+     "a": {"label": "system driver"}, "b": {"label": "Turnip", "in_app": "Game settings > GPU driver: Turnip"}},
+    {"id": "cap", "question": "Does a 20 fps cap give steadier frame times than 30 in heavy scenes?",
+     "a": {"label": "cap 30"}, "b": {"label": "cap 20", "in_app": "In-game panel > Frame rate cap: 20"}}
+  ],
+  "targets": {"minutes": 30, "pass": "30 fps in light scenes, 20 fps sustained outdoors, no crash at area changes"},
+  "results": []
+}

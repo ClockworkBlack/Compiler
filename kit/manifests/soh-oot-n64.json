@@ -1,0 +1,35 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "soh-oot-n64",
+  "title": "The Legend of Zelda: Ocarina of Time (N64) - Ship of Harkinian for Android",
+  "category": "decomp_port",
+  "status": "untested-on-fold7",
+  "user_supplied": [{"kind": "rom", "note": "your own N64 ROM; the app builds its asset archive from it on the phone"}],
+  "paths": [
+    {
+      "rank": 1,
+      "kind": "native-apk",
+      "backend": "android",
+      "status": "primary",
+      "app": {"source": "https://github.com/linkzenic/Shipwright-Ports", "min_version": "v9.3.1-ports.2"},
+      "launch": {"package": "<the installed app's package name: 'f7 doctor' lists it>"},
+      "settings_in_app": [
+        "Install from the project's release page and keep its source link",
+        "Frame cap 60 (even at 120 Hz); try frame interpolation to 120 only after a steady 30-minute run at 60",
+        "Renderer and resolution: the app's defaults first"
+      ],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
+    },
+    {
+      "rank": 3,
+      "kind": "gamenative-x64",
+      "backend": "gamenative",
+      "status": "fallback",
+      "launch": {"custom_game_exe": "<OoT: Recompiled's .exe as GameNative shows it>"},
+      "settings_in_app": ["OoT: Recompiled (N64Recomp) ships Windows x64 only and renders through D3D12 (VKD3D-Proton); untested under FEX"],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
+    }
+  ],
+  "targets": {"fps": 60, "minutes": 30, "grade": "unknown on a Fold 7; 120 unknown"},
+  "results": []
+}

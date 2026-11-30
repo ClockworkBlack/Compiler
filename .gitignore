@@ -1,0 +1,6 @@
+# Session logs, bundles and local outputs from the kit (they can hold device details)
+f7-logs/
+f7-logs-*.zip
+nfl-dolphin/
+__pycache__/
+*.pyc

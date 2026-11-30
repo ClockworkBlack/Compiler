@@ -18,6 +18,18 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | 10 | [Gemini: fact-check of the research archive](research/10-gemini-fact-check-of-research-archive.md) | 2026-11-30 | Gemini's raw, unchecked response to the reports 01–09 archive, in full (it could not read the files' text): a "Fold7-OmniLayer" plan with a hardware and OS audit; per-game blueprints for GTA V (bionic Proton ARM64EC layers + FEX 2611), the Switch 2 Ocarina (Swap2-Native and a proposed "Swap2-Fold7" fork) and NFL Street Reborn ("RebornSync-Android"); a nine-patch "Fold7-Turnip" driver; a zero-copy display and fold-continuity layer; a "RecompForge-ARM64" build system; a build-vs-patch matrix and roadmap |
 | 11 | [Claude: fact-check of Gemini's F7RK-Unified document](research/11-claude-fact-check-of-gemini-f7rk-unified.md) | 2026-11-30 | Claim-by-claim check of Gemini's "F7RK-Unified" plan (D1–D28): PR #2520 merge commit, SSBS fix already shipped, ntsync and FEX cache defaults, com.tencent.ig rejected, Switch 2 runner items already upstream; keeps the thin shell plus separate apps; ranked build list, honest sustained targets and a no-root measurement plan |
 
+## Fold7 Runtime Kit
+
+[`kit/`](kit/README.md) turns the research into a working system: one ladder that decides how any release runs on the phone, one manifest per game (`compiler/manifest@2`), a no-root benchmark and A/B harness with the research's pass/fail rules, a daily release watcher, and patches for a GameNative fork. Every command writes a session log (each step, every adb call, errors with tracebacks, raw outputs) and `f7 bundle` zips logs with personal details removed for troubleshooting.
+
+| Part | What it is |
+|---|---|
+| [`kit/f7.py`](kit/f7.py) | The `f7` command line (Python standard library only): `doctor`, `classify`, `plan`, `launch`, `bench`, `ab`, `ladder`, `watch`, `nfl`, `logs`, `bundle` |
+| [`kit/manifests/`](kit/manifests) | GTA V Legacy, Ocarina of Time (Switch 2), NFL Street Reborn, Ship of Harkinian, and one template per path |
+| [`kit/watch/projects.json`](kit/watch/projects.json) | The tracked recompile projects, back ends, runners and drivers |
+| [`kit/gamenative/`](kit/gamenative/README.md) | Patches: frame caps on divisors of 120 Hz that step down on heat, the Samsung Performance SDK fix, FEX code uploads off |
+| [`.github/workflows/`](.github/workflows) | Kit tests (Linux, Windows, macOS), the daily release watch, and the GameNative F7 build |
+
 ## Corrections log
 
 Later reports overturned some assumptions in earlier ones. The earlier reports have been fixed in place, with each fix marked "Corrected" or "superseded", and each has a summary of its corrections at the top. This table records what changed.

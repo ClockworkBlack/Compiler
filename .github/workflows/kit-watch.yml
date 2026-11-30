@@ -1,0 +1,67 @@
+name: Recompile release watch
+
+# Checks the projects in kit/watch/projects.json for new releases once a day and triages them
+# for the Fold 7 (which path runs them on day one). It reads release metadata only.
+# The report is in each run's summary and artifacts. To also get a comment on an issue (so
+# GitHub notifies you), set the repository variable F7_WATCH_ISSUE to that issue's number.
+
+on:
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+    inputs:
+      since_hours:
+        description: "Report releases from the last N hours when there is no saved state"
+        default: "48"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      F7_LOG_DIR: ${{ github.workspace }}/f7-logs
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Restore watch state
+        uses: actions/cache/restore@v4
+        with:
+          path: state
+          key: f7-watch-state-${{ github.run_id }}
+          restore-keys: f7-watch-state-
+      - name: Check releases
+        run: |
+          mkdir -p state
+          python kit/f7.py -v watch --since-hours "${{ inputs.since_hours || '48' }}" \
+            --state state/watch-state.json --md watch.md --json watch.json
+          cat watch.md >> "$GITHUB_STEP_SUMMARY"
+          echo "new=$(python -c "import json;print(len(json.load(open('watch.json'))['new']))")" >> "$GITHUB_OUTPUT"
+        id: watch
+      - name: Save watch state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state
+          key: f7-watch-state-${{ github.run_id }}
+      - name: Comment on the tracking issue
+        if: ${{ vars.F7_WATCH_ISSUE != '' && steps.watch.outputs.new != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment "${{ vars.F7_WATCH_ISSUE }}" --repo "${{ github.repository }}" --body-file watch.md
+      - name: Keep the report and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: watch-${{ github.run_id }}
+          path: |
+            watch.md
+            watch.json
+            f7-logs
+          if-no-files-found: ignore

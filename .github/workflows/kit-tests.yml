@@ -1,0 +1,41 @@
+name: Kit tests
+
+on:
+  push:
+    paths: ["kit/**", ".github/workflows/kit-tests.yml"]
+  pull_request:
+    paths: ["kit/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.9", "3.13"]
+    env:
+      F7_LOG_DIR: ${{ github.workspace }}/f7-logs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Unit tests (no phone needed)
+        working-directory: kit/tests
+        run: python -m unittest -v
+      - name: Manifests are valid
+        run: python kit/f7.py validate
+      - name: Keep the session logs if anything failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: f7-logs-${{ matrix.os }}-py${{ matrix.python }}
+          path: f7-logs
+          if-no-files-found: ignore

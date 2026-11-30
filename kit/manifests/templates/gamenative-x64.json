@@ -1,0 +1,97 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "template:gamenative-x64",
+  "title": "Windows x64 build in GameNative (the guaranteed day-one path)",
+  "template": true,
+  "category": "recomp_port",
+  "paths": [
+    {
+      "rank": 3,
+      "kind": "gamenative-x64",
+      "backend": "gamenative",
+      "status": "ready",
+      "app": {
+        "package": "app.gamenative",
+        "min_version": "1.4.1",
+        "android17_note": "Android 17 needs GameNative PR #2520 (merged 27 Nov 2026, after v1.4.1). Use the first release that contains it, or build master with kit/gamenative."
+      },
+      "launch": {"custom_game_exe": "<the game's .exe as GameNative shows it for the custom game>"},
+      "container": {
+        "graphicsDriver": "Wrapper",
+        "graphicsDriverVersion": "Turnip Gen8 V30",
+        "dxwrapper": "dxvk"
+      },
+      "settings_in_app": [
+        "Container variant: bionic (GameNative's default on Adreno 8 Elite)",
+        "Wine version: proton-11.0-2-arm64ec-13 or newer; builds after 8 Nov 2026 carry the SSBS fix (proton-wine PR #89/#123)",
+        "FEX: GameNative's default (2611-gn-9 on master) with its default preset first",
+        "Graphics driver: Wrapper with GameNative's Turnip Gen8 first, the Qualcomm wrapper second",
+        "Power control: Adaptive FPS cap on; frame limiter at a divisor of 120 (60, 40 or 30)",
+        "Settings: 'Upload FEX code data' off (it uploads code maps and pages of the game's own code)",
+        "Do not pick Vortek on Android 17: its renderer has no source in GameNative and still crashes there (PR #2520)"
+      ],
+      "renderer_preference": ["vulkan", "d3d12", "d3d11"],
+      "renderer_note": "If the port's own settings offer Vulkan (RT64 and Plume ports usually do), choose it: winevulkan reaches the phone's driver directly and skips DXVK and VKD3D-Proton. A D3D12-only port runs through the container's VKD3D-Proton.",
+      "env": {},
+      "frame_pacing": {
+        "refresh_hz": 120,
+        "user_cap": 60,
+        "adaptive_cap": true,
+        "ladder_official_gamenative": [60, 45, 30],
+        "ladder_f7_build": [60, 40, 30, 24, 20],
+        "note": "Official GameNative steps a 60 cap to 45, which paces unevenly at 120 Hz. With the official app set the cap to 40 (ladder 40/30/20, all even) or use the kit's patched build."
+      }
+    }
+  ],
+  "ab_tests": [
+    {
+      "id": "sync",
+      "question": "Does turning ntsync off change frame times? (Which primitive is active by default is unverified: the app sets WINEESYNC=1 and Proton 11 picks ntsync at run time.)",
+      "a": {"label": "default"},
+      "b": {"label": "ntsync off", "env": {"PROTON_NO_NTSYNC": "1"}}
+    },
+    {
+      "id": "fast-yield",
+      "question": "Does WINE_FAST_YIELD help this game? It is an opt-in fix for a core pinned at 100% by yield loops.",
+      "a": {"label": "default"},
+      "b": {"label": "fast yield", "env": {"WINE_FAST_YIELD": "1"}}
+    },
+    {
+      "id": "fex-cache",
+      "question": "Does FEX's own disk cache cut stutter on the second and later launches?",
+      "a": {"label": "no cache"},
+      "b": {"label": "FEX disk cache", "env": {"FEX_DISKCACHE": "1"}},
+      "note": "Run each arm twice and compare the second launches."
+    },
+    {
+      "id": "cores",
+      "question": "Does keeping cpu0-1 free for Android steady the frame times?",
+      "a": {"label": "all cores (GameNative default)"},
+      "b": {"label": "cpu2-7", "container": {"cpuList": "2,3,4,5,6,7"}},
+      "note": "Read the real core layout with 'f7 doctor' first; report 03 infers policy0 = cpu0-5 (3.53 GHz) and policy6 = cpu6-7 (4.47 GHz)."
+    },
+    {
+      "id": "driver",
+      "question": "Turnip Gen8 or the Qualcomm wrapper?",
+      "a": {"label": "Turnip Gen8 V30 (app default)"},
+      "b": {"label": "Qualcomm wrapper", "in_app": "Graphics driver: pick the Qualcomm/system wrapper entry GameNative offers"}
+    },
+    {
+      "id": "power-control",
+      "question": "Does GameNative's Samsung Performance SDK driver hold clocks better? Check logcat for 'Samsung Performance SDK initialized' first.",
+      "a": {"label": "power control off"},
+      "b": {"label": "power control on", "in_app": "Quick menu > Power control: on"}
+    }
+  ],
+  "targets": {
+    "minutes": 30,
+    "pass": "median fps at or above the cap, 1% low at least half the median, no crash and no low-memory or phantom-process kill in 30 minutes (report 03, section 4.2)",
+    "thermal_fail": "GPU clock at minute 20 below half of minute 1"
+  },
+  "evidence": [
+    {"claim": "Almost every recompile ships a Windows x64 build on day one", "source": "report 05, section 3.3", "grade": "estimate from a sample"},
+    {"claim": "Launch overrides are applied in memory only and leave the saved container unchanged", "source": "GameNative master c1dc119, IntentLaunchManager.kt", "grade": "read in source"},
+    {"claim": "Default container environment", "source": "GameNative master c1dc119, Container.java DEFAULT_ENV_VARS", "grade": "read in source"}
+  ],
+  "results": []
+}

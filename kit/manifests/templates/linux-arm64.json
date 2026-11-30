@@ -1,0 +1,27 @@
+{
+  "schema": "compiler/manifest@2",
+  "id": "template:linux-arm64",
+  "title": "Linux ARM64 build on the phone",
+  "template": true,
+  "category": "linux_arm64",
+  "paths": [
+    {
+      "rank": 4,
+      "kind": "linux-arm64",
+      "backend": "termux-x11",
+      "status": "experimental",
+      "settings_in_app": [
+        "Termux with Termux:X11 and a glibc environment; Turnip from the Termux packages",
+        "Extract an AppImage with --appimage-extract instead of mounting it (no FUSE without root)",
+        "Use it only when no APK and no Windows build works: the on-device runtime is the weakest link of the ladder (report 05)"
+      ],
+      "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
+    }
+  ],
+  "known_issues": [
+    "proot adds 15-60 microseconds per intercepted system call against about 0.5 natively (DroidDeck's measurements on Snapdragon)",
+    "Android's app seccomp filter blocks futex_waitv, rseq, faccessat2, openat2 and set_robust_list, so some glibc programs need fallbacks"
+  ],
+  "targets": {"minutes": 30, "pass": "no rendering artefacts in more than 1 of 5 runs (report 05, section 7)"},
+  "results": []
+}

@@ -1,0 +1,29 @@
+From a6c70d74f124c09103f9917ab4ba9d538b7d7213 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 16:00:00 -0500
+Subject: [PATCH 3/3] Turn FEX code data upload off by default
+
+"Upload FEX code data" sends the FEX code maps of every session and,
+once per build, pages of the game's own executable code and a list of its
+program files. It now starts off; a user can still turn it on, which also
+makes the experimental FEX code caches available again.
+---
+ app/src/main/java/app/gamenative/PrefManager.kt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/app/src/main/java/app/gamenative/PrefManager.kt b/app/src/main/java/app/gamenative/PrefManager.kt
+index 91132d9..cefb12e 100644
+--- a/app/src/main/java/app/gamenative/PrefManager.kt
++++ b/app/src/main/java/app/gamenative/PrefManager.kt
+@@ -2011,7 +2011,7 @@ object PrefManager {
+     // earlier single FEX code cache switch, so a player who turned that off stays off.
+     private val FEX_CODE_MAP_UPLOAD_ENABLED = booleanPreferencesKey("fex_code_cache_enabled")
+     var fexCodeMapUploadEnabled: Boolean
+-        get() = getPref(FEX_CODE_MAP_UPLOAD_ENABLED, true)
++        get() = getPref(FEX_CODE_MAP_UPLOAD_ENABLED, false)
+         set(value) {
+             setPref(FEX_CODE_MAP_UPLOAD_ENABLED, value)
+             if (!value) setPref(FEX_CODE_CACHE_USE_ENABLED, false)
+-- 
+2.43.0
+

@@ -1,0 +1,39 @@
+From cdd96b2535f2a5379c764af026c76a40f2ae7865 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 30 Nov 2026 16:00:00 -0500
+Subject: [PATCH 2/3] Declare Samsung's Performance SDK library for
+ SamsungPerformanceDriver
+
+An app that targets Android 12 or later must declare a vendor public
+library with uses-native-library before it can load it. Without the
+declaration SPerf.initialize fails on Galaxy phones ("is not accessible
+for the namespace") and power control silently falls back to the no-op
+driver. The library is declared as not required, so other phones install
+as before.
+---
+ app/src/main/AndroidManifest.xml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index b94541e..b485e50 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -58,6 +58,15 @@
+         android:allowAudioPlaybackCapture="true"
+         android:appCategory="game"
+         tools:targetApi="29">
++        <!--
++         Samsung Performance SDK, used by SamsungPerformanceDriver. An app that targets Android 12
++         or later must declare a vendor library before it can load it; without this declaration
++         SPerf.initialize fails on Galaxy phones and power control falls back to the no-op driver.
++         Not required, so other phones install as before.
++        -->
++        <uses-native-library
++            android:name="libperfsdk.performance.samsung.so"
++            android:required="false" />
+         <!--
+          android:windowSoftInputMode must always be in the activity block.
+          IME padding with composables like 'Scaffold' will have terrible resizing consequences, if in the activity tag.
+-- 
+2.43.0
+
