@@ -2,11 +2,18 @@
 
 > Research report compiled on November 30, 2026. Lightly edited for this repository: a few long quotations were shortened or paraphrased, and the source list was appended at the end. General information, not legal advice.
 
-You can't legally recompile a closed-source Windows game like GTA V into a native Android APK. Running your own PC copy of GTA V on a Galaxy Z Fold 7 through a Winlator-style compatibility app (GameNative is the best choice right now) does work: expect story mode at roughly 30 FPS with heavily reduced settings, sometimes unstable, and no GTA Online. GTA VI has no Windows build to translate at all. "NFL Street 2026" doesn't exist as an EA game, but the NFL Street series plays well on the Fold 7 through console emulators.
+> **Corrections applied on November 30, 2026.** Later reports showed that several assumptions in this one were wrong or out of date. They are fixed in place below, and each fix is marked "Corrected". The main changes:
+> - GTA V's "~30 FPS ceiling" is mostly a configuration artefact (the game's default "VSync Half" setting), not a hard limit of x86-to-ARM translation ([report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), §3.2 and §4.7).
+> - The recommended GTA V stack is now GameNative v1.4.1 with an ARM64EC Proton 11 container and FEX, with the game's VSync off (report 02, §1).
+> - Adreno 830 driver support has improved since XDA's May 2026 test, and the Vortek wrapper is now a last resort (report 02, §2).
+> - NFL Street Reborn's pre-3.0 release has been shown running in official Dolphin for Android (report 02, §5; [report 03](03-running-recompiled-ports-and-open-questions.md), B6).
+> - The GTA V notes on Xbox Cloud Gaming and on signing in with a Steam copy are updated (report 03, B9 and B13).
+
+You can't legally recompile a closed-source Windows game like GTA V into a native Android APK. Running your own PC copy of GTA V on a Galaxy Z Fold 7 through a Winlator-style compatibility app (GameNative is the best choice right now) does work: expect story mode only, sometimes unstable, and no GTA Online. *Corrected:* the crowd-sourced median is about 30 FPS, but [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md) found that much of that figure comes from the game's default "VSync Half" setting. With the right configuration, plan for 40–50 FPS bursts and a 30–40 FPS sustained cap (an estimate; no controlled Fold 7 run exists yet). GTA VI has no Windows build to translate at all. "NFL Street 2026" doesn't exist as an EA game, but the NFL Street series plays well on the Fold 7 through console emulators.
 
 ## TL;DR
 
-- **GTA V: partly feasible.** Use GameNative 1.4.x with the Steam copy of GTA V *Legacy*. On its compatibility database the Fold 7 shows a median of 32 FPS, and 67% of 217 sessions were "playable" (a low bar: 15+ FPS for 60+ seconds). Story mode only, because BattlEye blocks GTA Online under Wine. You need the 512 GB or 1 TB model, since Legacy needs 125 GB (Enhanced needs 105 GB on an SSD).
+- **GTA V: partly feasible.** Use GameNative 1.4.x with the Steam copy of GTA V *Legacy*. On its compatibility database the Fold 7 shows a median of 32 FPS, and 67% of 217 sessions were "playable" (a low bar: 15+ FPS for 60+ seconds). *Corrected:* that median partly reflects the game's default 30 FPS VSync lock, and the best-known stack is now GameNative v1.4.1 with an ARM64EC Proton 11 container and FEX (see [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md)). Story mode only, because BattlEye blocks GTA Online under Wine. You need the 512 GB or 1 TB model, since Legacy needs 125 GB (Enhanced needs 105 GB on an SSD).
 - **GTA VI: not feasible locally.** It launched on November 19, 2026 for PS5 and Xbox Series X|S only. There's no PC version, and a PC release in Q1 2027 is only a GamesBeat report from anonymous sources. Xbox Cloud Gaming streams it only to Xbox consoles, not phones. On the Fold 7 the only legitimate route is PS Remote Play or Xbox Remote Play from a console you own.
 - **"NFL Street 2026": no such EA game.** The closest thing is *NFL Street Reborn*, a free fan mod of NFL Street 2 (version 3.0 released September 12, 2026, for PC via the Dolphin emulator). The original NFL Street 1–3 (2004–2006) were never released on PC. They run well on the Fold 7 through NetherSX2/ARMSX2 (PS2), Dolphin (GameCube) or PPSSPP (PSP) using discs you dump yourself.
 
@@ -18,7 +25,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 
 | Game | Windows build exists? | Feasible on Fold 7? | Best route | Expected result |
 |---|---|---|---|---|
-| **GTA V** (2013/2025) | Yes: Legacy (DX11) and Enhanced (DX12, March 4, 2025) | **Partly** | GameNative 1.4.x + Steam copy of GTA V Legacy, lowest settings, 720p-class resolution, 30 FPS cap | ~30 FPS median, sessions often unstable, story mode only |
+| **GTA V** (2013/2025) | Yes: Legacy (DX11) and Enhanced (DX12, March 4, 2025) | **Partly** | GameNative v1.4.1 with an ARM64EC Proton 11 container and FEX; GTA V Legacy at low settings and 720p; in-game VSync off; a 30–40 FPS cap set in the launcher (*corrected per report 02*) | ~30 FPS crowd median, partly a VSync artefact; 40–50 FPS bursts are plausible; sessions often unstable; story mode only |
 | **GTA VI** (Nov 19, 2026) | **No** (PS5/Xbox Series only) | **Not locally** | PS Remote Play / Xbox Remote Play from your own console | Console-quality picture streamed over Wi-Fi; latency depends on your network |
 | **"NFL Street 2026"** | No such game. NFL Street 1–3 were console-only | **Yes (via emulation)** | NetherSX2/ARMSX2 (PS2) or Dolphin (GameCube) with your own disc dumps; NFL Street Reborn officially targets PC/Dolphin | Full speed with upscaling headroom on Snapdragon 8 Elite |
 
@@ -27,7 +34,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 | Approach | Feasibility for GTA V | Expected performance | Effort | Legality |
 |---|---|---|---|---|
 | **True static recompile / native port to ARM64 APK** | Not realistic | Would be best, if it existed | Years of expert reverse engineering | Violates Rockstar ToS §2.3; Take-Two DMCA'd every recent attempt |
-| **Winlator-style layer (GameNative, GameHub Lite, Winlator)** | **Works, with caveats** | ~30 FPS median at low settings; throttles after a few minutes in the thin Fold 7 | Moderate (GameNative) to high (Winlator forks) | Legal for a copy you own; story mode only |
+| **Winlator-style layer (GameNative, GameHub Lite, Winlator)** | **Works, with caveats** | ~30 FPS crowd median at low settings, partly a VSync artefact (*corrected per report 02*); throttles after a few minutes in the thin Fold 7 | Moderate (GameNative) to high (Winlator forks) | Legal for a copy you own; story mode only |
 | **Single-APK bundle (game + preconfigured container)** | Technically possible for personal use | Same as above | High | Personal backup is a grey area; **distributing it is copyright infringement** |
 | **Console emulation (NFL Street)** | N/A for GTA V | Full speed for PS2/GC/PSP-era games | Low | Legal only with self-dumped discs/BIOS |
 | **Streaming (Remote Play, Steam Link/Moonlight, cloud)** | **Best quality** if you own a PC or console | Native quality, adds network latency | Low | Fully legal |
@@ -68,7 +75,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
   - Version 3.0 was announced for **September 12, 2026**, for PC through the Dolphin emulator.
   - It has a Windows download, macOS and Steam Deck install guides (October 12, 2026), and kept updating rosters through a Thanksgiving update on November 27, 2026.
   - It's an unofficial fan project and states that it isn't affiliated with or endorsed by the NFL, the NFLPA or Electronic Arts.
-  - No Android build is officially documented. Since it runs on Dolphin, the Android version of Dolphin is a plausible but **unverified** route. Check the project's FAQ and Discord.
+  - No Android build is officially documented. *Corrected:* a community guide shows the pre-3.0 release running in official Dolphin for Android, using the patched image and texture folder produced by the PC launcher ([report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), §5). Version 3.0 on Android is still unconfirmed, and online play stays PC-only ([report 03](03-running-recompiled-ports-and-open-questions.md), B6).
 - **The original series (all console-only; none ever came to PC):**
 
 | Game | Release | Platforms |
@@ -143,7 +150,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 
 | App | What it is | Status (Nov 2026) | Trust / privacy | Fit for Fold 7 (Adreno 830) |
 |---|---|---|---|---|
-| **GameNative** (formerly a fork of Pluvia) | Open-source (GPL-3.0) Steam/Epic/GOG/Amazon front end running games through a Winlator-based container; auto-applies community configs | **v1.4.0 (Nov 5, 2026)**, with v1.4.1 reported; gamescope is now the default on Adreno; default Proton 11.0-2; v1.3.0 added headless Steam plus Rockstar and EA support | Open source; sends anonymous PostHog analytics (launches, session length, average FPS, container settings), and feature analytics can be switched off | **Top pick.** Bundles Turnip, has Fold 7–specific GTA V data, and supports Rockstar titles owned on Steam |
+| **GameNative** (formerly a fork of Pluvia) | Open-source (GPL-3.0) Steam/Epic/GOG/Amazon front end running games through a Winlator-based container; auto-applies community configs | **v1.4.0 (Nov 5, 2026)**; v1.4.1 followed on Nov 25, 2026 (*corrected per report 02*); gamescope is now the default on Adreno; default Proton 11.0-2; v1.3.0 added headless Steam plus Rockstar and EA support | Open source; sends anonymous PostHog analytics (launches, session length, average FPS, container settings), and feature analytics can be switched off | **Top pick.** Bundles Turnip, has Fold 7–specific GTA V data, and supports Rockstar titles owned on Steam |
 | **Winlator (official, brunodev85)** | The original Wine + Box64 container app | **v11.2.0 beta (Aug 19, 2026)**: Steam memory-saving option, run-as-foreground-service option, updated Turnip | Open source; get it only from the official GitHub | Works, but a YouTube test on an S25 Ultra called GTA V "completely unplayable" on official Winlator 11 |
 | **Winlator Ludashi** (StevenMXZ, from Pipetto-crypto's Bionic fork) | Bionic-libc fork with Unity/Unreal fixes and experimental VKD3D | Active; passed ~1.1k GitHub stars by Aug 31, 2026 | Open source | The community's usual recommendation for 8 Elite among the forks; for tinkerers |
 | **Winlator Cmod** (coffincolors; Stredohori builds) | Fork with controller and renderer tweaks plus package-name spoofing variants | Stredohori's build repo was **archived May 12, 2026**; the activity pattern is bursty | Open source | Use only if a guide calls for it |
@@ -154,7 +161,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 
 **GPU drivers on the Adreno 830 (Snapdragon 8 Elite for Galaxy)**
 - **This is the weak point.** In May 2026, XDA's Adam Conway found that mature Turnip builds "don't cover the Elite's Adreno 830 in the same reliable way," so upstream Winlator doesn't work out of the box.
-  - His recommended workaround was the Vortek wrapper.
+  - His recommended workaround was the Vortek wrapper. *Corrected:* that finding is out of date. Adreno 830 support landed in upstream Mesa 26.1.0 on May 6, 2026, community A8xx Turnip builds now carry A830-tested fixes, and Vortek is a last resort ([report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), §2).
   - He described GameHub, Eden and Winlator as very inconsistent on Snapdragon 8 Elite–series chips. He also noted that devices with the same SoC can behave differently on different OEM software.
 - **By November 2026 Adreno 8xx support is still labelled experimental.**
   - Rob Clark (Qualcomm engineer, long-time Mesa contributor) has been landing a8xx work upstream.
@@ -192,7 +199,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 \*The Fold 7's 148 FPS Enhanced median comes from a small sample and very likely reflects frame generation, menus or minimum settings. Don't plan around it.
 
 **How to read this:**
-- On a Fold 7, Legacy averages about **30 FPS**.
+- On a Fold 7, Legacy's crowd median is about **30 FPS**. *Corrected:* GTA V's default "VSync Half" setting locks 30 FPS, which probably explains part of this figure ([report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), §3.2).
 - **One in three sessions fails** the minimal playability bar (crashes, black screens, <15 FPS). Try more than one driver and config.
 - A foldable or handheld with better cooling (Magic V5, Odin 3) is no faster at the median but is more reliable.
 
@@ -207,11 +214,11 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
   - HotHardware measured **45.4% stability** after 20 iterations of 3DMark Wild Life Stress ("among the lowest sustained performance we've ever recorded on this benchmark"), worse than the Galaxy Z Fold 6 and Galaxy S25 Edge.
   - Android Headlines measured **55.3%** in Wild Life Extreme.
   - IGN saw performance fall **nearly 60%** over a Steel Nomad Lite stress run.
-- In practice, the frame rate you see in the first five minutes isn't what you'll get after twenty. A 30 FPS cap with headroom is the only stable target.
+- In practice, the frame rate you see in the first five minutes isn't what you'll get after twenty. A frame cap with headroom is the stable target. *Corrected:* [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md) recommends a 30 or 40 FPS cap set in the launcher's limiter, with the game's own VSync off.
 
 **Launching a legitimately owned copy**
 - **GameNative v1.3.0 (October 2026)** added a **headless Steam client** and **Rockstar game support** (tested with RDR2, **GTA V Legacy**, GTA IV and L.A. Noire). It includes a Rockstar launcher stub, Social Club messages, and saves kept in `Documents\Rockstar Games`. A later build added "Rockstar: launch without internet."
-  - Workflow: sign in to Steam → install GTA V Legacy → enable headless Steam → launch → link or sign in to your Rockstar account on first launch.
+  - Workflow: sign in to Steam → install GTA V Legacy → enable headless Steam → launch → link or sign in to your Rockstar account on first launch. *Corrected:* Rockstar account linking and activation is a separate step that can fail for Steam copies, so link your Rockstar account to Steam on a PC or the web first. The one fully measured configuration used an Epic copy with FEX and an ARM64EC Proton container ([report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), §3; [report 03](03-running-recompiled-ports-and-open-questions.md), B9).
   - Enhanced isn't on the officially tested list, although the database shows Enhanced sessions.
 - **GameHub:** built-in Steam download. No documented Rockstar launcher handling was found.
 - **Winlator:** install Steam, Epic or the Rockstar Games Launcher manually inside the container. This is the most work and the least reliable.
@@ -230,20 +237,19 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 | Box64/FEX translation preset (speed-oriented, e.g., GameHub's "Extreme") | **Moderate CPU gain** | Less accurate x86 memory-ordering emulation; can cause crashes |
 | DirectX version: Legacy's DX11 (or DX10) via DXVK vs Enhanced DX12 via VKD3D-Proton | **Stability gain** | DXVK is the more mature path on Adreno |
 | Texture-downscaling mods (OpenIV) | Small to moderate VRAM gain | Single-player only; Rockstar's policy says Take-Two "generally will not take legal action" against single-player, non-commercial mods |
-| Core simulation (world streaming, AI, physics, script) | **Can't be removed** | CPU-bound work that has to run through x86→ARM translation; this sets the ~30 FPS ceiling |
+| Core simulation (world streaming, AI, physics, script) | **Can't be removed** | CPU-bound work that has to run through x86→ARM translation. *Corrected:* this does not set a ~30 FPS ceiling. With VSync off, a raised GPU clock floor and thread pinning, an 8 Gen 2 handheld measured 42–57 FPS in the built-in benchmark's long pass (report 02, §3.2) |
 
-**Practical expectation:** going from "Normal" to everything-minimum at 720p mostly cuts GPU-bound stutter and heat. It won't double your CPU-bound frame rate in busy city areas, because translation of the simulation is the real limit.
+**Practical expectation:** going from "Normal" to everything-minimum at 720p mostly cuts GPU-bound stutter and heat. *Corrected:* an earlier version of this paragraph said translation of the simulation was "the real limit". That was too strong. As [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md) found, configuration matters more: the game's default VSync Half setting, the GPU clock governor and thread placement accounted for most of the gap in the one controlled test.
 
 **Launch options for GTA V Legacy (`commandline.txt` in the game folder, one per line).** These are long-standing Legacy switches. Check each against your build, and back up `settings.xml` (`Documents\Rockstar Games\GTA V`) before editing:
 
 ```
 -width 1280
 -height 720
--frameLimit 2
 -ignoreDifferentVideoCard
 ```
 
-- **`-frameLimit`:** with V-Sync on, this caps the frame rate at a fraction of the refresh rate.
+- **`-frameLimit`:** *Corrected:* an earlier version of this list included `-frameLimit 2`. With V-Sync on, that option caps the frame rate at a fraction of the refresh rate, which is the kind of lock [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md) found behind the 30 FPS figure, so it has been removed. Leave the game's VSync off and set a frame cap in the launcher instead.
 - **`-DX10`:** Legacy can also be forced into DX10 mode for lighter rendering, at a visual cost. Test it against DX11.
 - **Enhanced:** doesn't use the same DX10/DX11 options, and its ray tracing must stay off.
 
@@ -291,7 +297,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 |---|---|---|---|
 | **Steam Link / Moonlight + Sunshine (or Apollo)** from your own Windows PC | **Yes: full PC quality, GTA Online works** | No PC version yet | The best GTA V experience on the phone. Use 5 GHz/6 GHz Wi-Fi or a wired PC. In Moonlight, set a custom resolution matching the inner screen to avoid letterboxing |
 | **PS Remote Play / Xbox Remote Play** from your own console | Yes (PS5/Xbox versions) | **Yes, the only legitimate way** | Rockstar confirmed Remote Play support for GTA VI on both platforms |
-| **Xbox Cloud Gaming** | GTA V left Game Pass on April 15, 2026, per a secondary source; Xbox Wire says GTA V will be added to Xbox Cloud Gaming "in the coming months" | **Xbox consoles only** | Re-check before you subscribe |
+| **Xbox Cloud Gaming** | GTA V left Game Pass on April 15, 2026, per a secondary source; *corrected:* official Xbox Cloud Gaming pages now exist for the console versions of GTA V, and with an Xbox licence and cloud playtime it should stream in a browser on Android, GTA Online included (not confirmed on a phone; report 03, B13) | **Xbox consoles only** | Re-check before you subscribe |
 | **GeForce NOW** | **No.** Rockstar pulled its games in August 2019, during the beta, and hasn't opted in since NVIDIA moved to publisher opt-in in May 2020 | No | None of Rockstar's games are on the service |
 | **Boosteroid** (third-party cloud PC) | Listed with Enhanced/Legacy, per a secondary guide | No | Third-party service; verify it in your region |
 
@@ -302,27 +308,27 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 ### Step-by-step "best route" for GTA V on a Galaxy Z Fold 7 (GameNative, most aggressive downgrade)
 
 1. **Check your hardware.** You need the 512 GB or 1 TB Fold 7 with 150+ GB free. On the 12 GB RAM models, close everything else before playing.
-2. **Buy or own GTA V on Steam.** GameNative's Rockstar support was tested with Steam-owned Legacy. Choose **GTA V Legacy**: DX11 runs through mature DXVK, and it has the most Fold 7 data.
+2. **Buy or own GTA V on Steam.** GameNative's Rockstar support was tested with Steam-owned Legacy. Choose **GTA V Legacy**: DX11 runs through mature DXVK, and it has the most Fold 7 data. *Corrected:* Steam copies can fail at Rockstar activation, and the one fully measured configuration used an Epic copy (report 02, §3.2; report 03, B9).
 3. **Prepare Android:**
    - Disable the phantom process killer (ADB command above).
    - Turn off Battery Optimization for GameNative.
    - Set Game Booster to 100% resolution.
    - If you play while charging, enable pause-USB-power-delivery.
-4. **Install GameNative** only from its GitHub releases (github.com/utkarshdalal/GameNative), its site (gamenative.app) or Google Play. Use v1.4.x and the plain APK, not the "legacy-xr" Quest build.
+4. **Install GameNative** only from its GitHub releases (github.com/utkarshdalal/GameNative), its site (gamenative.app) or Google Play. Use v1.4.1 or later and the plain APK, not the "legacy-xr" Quest build.
 5. **Sign in to Steam** (QR code supported), install GTA V Legacy, and **enable headless Steam** for the game. On first launch, link or sign in to your Rockstar account.
 6. **Container settings (start from GameNative's auto-applied community config, then adjust):**
    - **Graphics driver:** the bundled Turnip for Adreno 8xx. If you get black screens or corruption, switch to the system (Qualcomm) driver. Note what works, because One UI updates can change it.
    - **DX wrapper:** DXVK (an async/gplasync build if offered) for Legacy.
-   - **Box64/FEX:** a performance-oriented preset first. Step it down to a safer preset if you get random crashes.
+   - **Container and translator** (*corrected per report 02*): a bionic container with ARM64EC Proton 11 and FEX on the INTERMEDIATE preset. The Rockstar launcher failed to start the game under the Box64 + x86-64 Proton path. Keep FEX's TSO emulation on for long sessions.
    - **Container resolution:** 1280×720. Drop to 960×540 if still GPU-bound.
-   - **FPS cap:** 30.
+   - **FPS cap:** 30 or 40, set in the launcher's limiter. Also raise the GPU clock floor in GameNative's Power Control (report 02, §3.2).
 7. **In-game:**
    - Everything Low/Normal: MSAA off, FXAA off, grass lowest, shadows lowest, reflections off, post-FX Normal.
    - All density and distance sliders at minimum.
-   - V-Sync with `-frameLimit` (or the container's 30 FPS cap).
+   - *Corrected:* in-game VSync **off** (the default "VSync Half" locks 30 FPS) and Windowed Borderless. Use the launcher's frame cap instead (report 02, §3.2).
    - Add the `commandline.txt` entries above.
 8. **Optional single-player mods:** texture-downscale packs via OpenIV on your PC copy, copied over, single-player only. Keep a clean backup, because modded files can break Rockstar's integrity checks.
-9. **Play in short sessions.** Expect throttling after about 10–20 minutes. A clip-on phone cooler helps a lot on thin foldables.
+9. **Play in short sessions.** Expect throttling after about 10–20 minutes. *Corrected:* a clip-on phone cooler is a plausible help, but no measurements on the Fold 7 were found (report 02, §3.4; report 03, B8).
 10. **If it's still unreliable:** stream GTA V from your own PC with Moonlight/Sunshine or Steam Link. You'll get full settings and GTA Online access, at roughly the same effort.
 
 ### For GTA VI
@@ -332,7 +338,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 
 ### For "NFL Street"
 - Dump your own PS2 or GameCube discs. Use ARMSX2 or NetherSX2 for PS2 (NFL Street 3 is PS2/PSP only) and Dolphin for GameCube (NFL Street 1/2).
-- For NFL Street Reborn, follow the project's official install guide. Its documented targets are Windows, macOS and Steam Deck, so test Android Dolphin at your own risk.
+- For NFL Street Reborn, build the patched image on a PC with the official launcher from your own disc, then copy the image and texture folder into official Dolphin for Android (*corrected per report 02, §5.3*). That route was shown working for the pre-3.0 release. Version 3.0 on Android is unconfirmed, and online play is PC-only (report 03, B6).
 - For current NFL rosters with full licensing, Madden NFL 27 on PC is best streamed from a PC via Moonlight.
 
 ### For this repository (ClockworkBlack/Compiler)

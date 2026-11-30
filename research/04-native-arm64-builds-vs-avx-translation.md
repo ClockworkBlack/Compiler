@@ -2,6 +2,8 @@
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md) and [report 03](03-running-recompiled-ports-and-open-questions.md). It corrects report 03 on two points: Zelda 64: Recompiled no longer requires AVX, and AVX-to-NEON translation is a small cost for these ports, not a large one. Lightly edited for this repository: long quotations were shortened or paraphrased, and the source list was appended at the end. Third-party download pages and low-quality secondary sites were left out of that list. General information, not legal advice.
 
+> **Corrections applied on November 30, 2026.** Later research ([report 05](05-day-one-system-for-new-recompilations.md)) showed that this report's verdict on Windows ARM64 builds in Wine was out of date. The crash was fixed in GameNative's Proton 11 on November 9, 2026, and a self-built Windows ARM64 binary is now the second-choice path. The affected passages are fixed in place below and marked "Corrected".
+
 **Bottom line: stop treating AVX translation as a problem to optimise. Ship native ARM64 builds instead.** The sources read for this report show that these ports barely use 256-bit AVX. In the current upstream build files, Zelda64Recomp targets `-march=nehalem` (SSE4.2), and its README now asks only for SSE4.1. ReXGlue's x86_64 baseline is `-msse4.1`. XenonRecomp's guest vector register is 128 bits wide, and none of the files read contain any `_mm256` intrinsics. Unleashed Recompiled is the exception: it builds everything with `-march=sandybridge`, which lets the compiler emit VEX encodings, mostly 128-bit ones. Every one of these toolchains already compiles for ARM64: SIMD Everywhere (SIMDe) in XenonRecomp and ReXGlue, an official Linux ARM64 release of Zelda64Recomp, and ReXGlue ARM64 support since v0.7.0. Native Android APKs therefore remove x86 translation completely.
 
 ## TL;DR
@@ -11,7 +13,7 @@
   2. Build your own APKs from source next, on a pinned toolchain.
   3. Fall back to the Windows x64 build in GameNative with FEX only for ports that have no ARM64 build.
 
-  Windows ARM64 executables in GameNative's Wine are not a viable target today. A native ARM64 PE crashed reproducibly in both GameNative (Wine 11.0) and Winlator-Ludashi (Wine 9.0).
+  *Corrected per report 05:* an earlier version of this list said Windows ARM64 executables in GameNative's Wine were not viable, because a native ARM64 program crashed in both GameNative (Wine 11.0) and Winlator-Ludashi (Wine 9.0). That crash was fixed in GameNative's Proton 11 on November 9, 2026. A self-built Windows ARM64 binary now ranks between native APKs and the Windows x64 fallback.
 - **The AVX-to-NEON cost is small for these ports.** Report 03 called it a large cost, and that was wrong. Their x86 builds are mostly SSE-level code, and VEX-128 maps one-to-one onto NEON. The real costs under FEX and Box64 are general x86 translation (memory ordering under the x86 TSO model, flag handling, block dispatch) and the GPU driver, not split 256-bit operations. No on-device measurement exists yet. Experiment E-A4 below will settle it.
 - **Custom translator work is low priority.** Box64 already tracks which YMM upper halves are zero. FEX keeps working on its AVX128 path: FEX-2611 converts `vzeroupper` zeroing to `dc zva`. An offline ahead-of-time (AOT) translator for ports that already have ARM64 source is wasted effort. Spend engineering time on native APK builds, driver selection and the measurement harness.
 
@@ -67,7 +69,7 @@
 | Form | Status on Fold 7 | Evidence |
 |---|---|---|
 | **Native Android APK (NDK + SDL + Vulkan)** | **Works today**, best integration (touch, gyro, storage, Turnip driver loading) | Several Android forks exist (see the options table). The Wind Waker HD recomp reports about 59 fps on a Galaxy S25 Ultra (Adreno 830) |
-| Windows ARM64 PE in GameNative / Winlator ARM64EC Wine | **Not viable yet** | Winlator-Ludashi issue #632 (15 Sep 2026): Blizzard's native ARM64 WoW crashes with a NULL indirect call inside Wine on GameNative Bionic Wine 11.0.0 and on Ludashi Wine 9.0.0. Small native ARM64 D3D11 and Vulkan test programs *did* present frames, so simple native ARM64 programs load. The auto-provisioned arm64ec DXVK was the wrong machine type (0x8664) |
+| Windows ARM64 PE in GameNative / Winlator ARM64EC Wine | **Workable since November 2026** (*corrected per report 05:* the crash described in the next column was fixed by GameNative/proton-wine PR #122, merged 9 Nov 2026; ports still need ARM64 or ARM64X graphics DLLs) | Winlator-Ludashi issue #632 (15 Sep 2026): Blizzard's native ARM64 WoW crashes with a NULL indirect call inside Wine on GameNative Bionic Wine 11.0.0 and on Ludashi Wine 9.0.0. Small native ARM64 D3D11 and Vulkan test programs *did* present frames, so simple native ARM64 programs load. The auto-provisioned arm64ec DXVK was the wrong machine type (0x8664) |
 | Linux ARM64 build in Termux + Termux:X11 + Turnip | Experimental (report 03: artefacts on Adreno 830) | Official Zelda64Recomp Linux ARM64 zip |
 | Linux ARM64 inside GameNative's container without Wine | Unverified; GameNative launches Wine, not arbitrary Linux programs | GameNative PR #2248 shows glibc containers always invoke Wine through Box64 |
 
@@ -92,7 +94,7 @@ Expect to backport those fixes into any build you make from the upstream sources
 | E | Same with Box64 (`wowbox64`) | Similar to D, varies by game | None | Low | No | Easy | Low |
 | F | x64 rebuild without AVX (e.g. Unleashed with `-march=nehalem`) under FEX | Slightly better than D (estimate) | None | Medium | Yes | Poor (fork drift) | Low |
 | G | Hide AVX (`BOX64_AVX=0`, FEX CPUID options) | Unleashed will probably crash with SIGILL, because it was compiled for Sandy Bridge with no fallback path; Zelda current builds don't need AVX anyway | Inference | Trivial | No | n/a | Low |
-| H | Windows ARM64/ARM64EC build in ARM64EC Wine | Would be near native if it worked | Negative (issue #632) | High | Yes | Poor | Low |
+| H | Windows ARM64 build in GameNative's Proton 11 ARM64 Wine | Near-native CPU, with presentation through the container's X server (*corrected per report 05:* workable since the 9 Nov 2026 fix) | Low: one native ARM64 game measured, on a Fold 8; no recompiled port tested | Medium | Yes | Low to medium upkeep | Low |
 | I | Linux ARM64 build in Termux:X11 + Turnip | Near native CPU; GPU risk | Low (artefacts reported) | Medium | No for Zelda (official zip) | Fragile | Low |
 | J | Original game in an emulator (N64 emulators; Xbox 360 via aX360e / Xendroid+) | Lower; Xendroid+ reports 50–52 fps for Sonic Unleashed gameplay | Project-published, unverified | Low | No | Good | Low with your own dumps |
 | K | Stream from your PC (Moonlight + Sunshine) | PC-native, plus network latency | Well established | Low | No | Good | Low |
@@ -175,7 +177,7 @@ cmake --build out/android-arm64 --target rexruntime
 
 - **Roadmap.**
   - Replace "profile-guided AOT translator on FEX" with "reproducible native APK builds (CI recipes) + E-A4".
-  - Watch hedge-dev ARM64 CI (PR #1812 or its successor), ReXGlue Android upstreaming, and Wine's native ARM64 PE bug (#632).
+  - Watch hedge-dev ARM64 CI (PR #1812 or its successor) and ReXGlue Android upstreaming. *Corrected per report 05:* the native ARM64 PE bug (#632) is fixed in GameNative's Wine fork. Whether the fix reaches upstream Wine is not yet verified.
 - **What may live in this public repository:** build scripts, patches against GPL source, CI recipes that use no secrets and no game input, manifests and measurement data.
 - **What must never live here:** ROMs or XEX files, recompiled C output (`RecompiledFuncs`, `ppc/`), built APKs or binaries containing translated game code, FEX/Box64 caches, shader caches, keys, and proprietary Adreno drivers.
 - **Licences.**
