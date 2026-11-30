@@ -11,6 +11,8 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | 03 | [Running recompiled PC ports, and closing the open questions](research/03-running-recompiled-ports-and-open-questions.md) | 2026-11-30 | Runtime paths for recompiled and decompiled ports (native Android first, GameNative as fallback); answers and on-device experiment designs for open questions B1–B14; runtime-selection manifest schema; extended benchmark harness; updated roadmap |
 | 04 | [Getting past AVX-to-NEON translation: native ARM64 builds for recompiled ports](research/04-native-arm64-builds-vs-avx-translation.md) | 2026-11-30 | Why AVX translation is a small cost for these ports; how FEX and Box64 handle AVX on NEON; native Android builds as the answer; options table; build outlines; measurement plan E-A4 |
 | 05 | [A long-term, day-one system for running new recompilations](research/05-day-one-system-for-new-recompilations.md) | 2026-11-30 | What the "Ocarina of Time recompile" actually is (the N64 OoT: Recompiled, and the Switch 2 remake recompiles); what new recompiles ship; a ranked runtime ladder; Windows ARM64 builds in Wine; tool architecture, manifest v2 and phased roadmap |
+| 06 | [Running Switch 2 games natively alongside the Windows stack](research/06-switch-2-games-natively-alongside-windows-stack.md) | 2026-11-30 | The Android routes for the Switch 2 remake of Ocarina of Time compared and ranked for 12 GB and 16 GB Fold 7 models; why it is slow; all approaches from native runners to streaming; what to build; how it coexists with the Windows stack; measurement plan |
+| 07 | [Closing the open challenges for Banana Native and Anka Native](research/07-closing-open-challenges-banana-anka.md) | 2026-11-30 | Fixes for every open problem with the two top-ranked Switch 2 runners: mesh-shader lowering, drivers, 12 GB memory, shader compilation, thermals and pacing, frame generation, trust and maintenance; build specifications and roadmap. Includes a source pass that replaced hedged wording with named sources |
 
 ## Corrections log
 
@@ -30,6 +32,13 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Windows ARM64 builds in Wine are unproven or not viable | 03, 04 | 05 | Workable since a November 9, 2026 fix in GameNative's Proton 11. A self-built Windows ARM64 binary is the second-choice path |
 | A profile-guided ahead-of-time translator on FEX is worth building | 02, 03 | 04, 05 | Dropped for recompiled ports. Native ARM64 builds are the better investment |
 | The "Ocarina of Time recompile" is part of Zelda 64: Recompiled | request for 05 | 05 | It isn't. OoT: Recompiled is a separate, Windows-only N64 project, and a separate group of projects recompiles the Switch 2 remake |
+| Hookshot v2.3.2 is the latest; Banana Native is in its 0.3.12 era; GameNative's default is Proton 11.0-2 rebuild 10 | 05 | 06 | Hookshot v3.0.1 (21 Nov 2026); Banana Native v0.3.54 (28 Nov), with a new lead maintainer and signing key from 30 Nov; rebuild 12 with FEX 2611-gn-7 |
+| Use Turnip for the Switch 2 runners, as for Windows games | 05 | 06 | For Ocarina, Banana Native recommends Qualcomm's system driver, where it measures about 26–30 fps in Kokiri Forest. Turnip is 1.5–2× slower there |
+| Banana Native reaches 25–30 fps on a Snapdragon 8 Elite phone (press figure) | 05 | 06 | That figure was frame-generated from a base of about 15 fps |
+| Anka Native's repository is the copy linked in report 05 | 05 | 06 | The author's repository is EddizEge/AnkaNative. The earlier link was a look-alike and was removed |
+| Anka Native is MIT-licensed; RAM Plus adds storage swap; Qualcomm's 891.14 driver may hide a mesh pipeline on the Adreno 830 | 06 | 07 | Most Anka code is MIT but the app as a whole is GPL-3.0-or-later; RAM Plus is compressed RAM; no public evidence for the hidden pipeline |
+| The Fold 7 runs Android 16 / One UI 8–8.5 | 01–06 | 07 (source pass) | Firmware trackers list Android 17 / One UI 9 builds for the US model from September 2026. Read the Android version and GPU driver version off the phone before relying on driver or settings advice |
+| Samsung's bypass charging needs 21% battery; Arm ASR became open source in 2026; Mesa MR 46551 is carried ahead of merge | 07 (first draft) | 07 (source pass) | 20% battery and a 25 W PPS charger, per Samsung; open source since March 2025, per Arm; merged on November 20, 2026, as report 03 found |
 
 ## Ground rules
 

@@ -2,6 +2,14 @@
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md) and [report 04](04-native-arm64-builds-vs-avx-translation.md). It corrects report 04's verdict that Windows ARM64 builds in Wine were "not viable" (a fix landed on November 9, 2026), and it clarifies what the "Ocarina of Time recompile" actually is. Lightly edited for this repository: long quotations were shortened or paraphrased, first-person phrasing was removed, and the source list was appended at the end. Mirrors, third-party download and launcher pages, unvetted forks and low-quality secondary sites were left out of that list. Measured facts are kept apart from inference and estimates. General information, not legal advice.
 
+> **Corrections applied on November 30, 2026.** [report 06](06-switch-2-games-natively-alongside-windows-stack.md) and [report 07](07-closing-open-challenges-banana-anka.md) found several items here wrong or out of date. They are fixed in place below, and each fix is marked "Corrected". The main changes:
+> - Hookshot's latest version is v3.0.1 (21 Nov 2026), not v2.3.2, and it has a GitHub mirror again.
+> - Banana Native is at v0.3.54 (28 Nov 2026) and changed lead maintainer and signing key on 30 Nov 2026. For Ocarina it now recommends Qualcomm's system driver, on which it measures about 26–30 fps in Kokiri Forest; Turnip is 1.5–2× slower there.
+> - The "25–30 fps" press figure was frame-generated from a base of about 15 fps.
+> - Anka Native's repository is EddizEge/AnkaNative. The link previously listed here was a look-alike copy and has been removed.
+> - GameNative's default for new containers is now Proton 11.0-2 rebuild 12 with FEX 2611-gn-7.
+> - The Fold 7 may now be on Android 17 / One UI 9, so check the Android version and GPU driver on the phone first.
+
 **Bottom line:** No single path runs every new recompile on the Fold 7 on day one. The most reliable long-term system is a tool that sorts each new release by the build it ships and sends it down a fixed ladder. A native APK comes first, whether a community fork or one built by our own shared Android host. Next comes a self-built Windows ARM64 binary in GameNative's Proton 11 ARM64 Wine, which a November 2026 fix has just made workable. The Windows x64 release under FEX is the universal day-one fallback. The "Ocarina of Time recompile" in question exists, but it is not Zelda 64: Recompiled. The N64 static recompilation is **OoT: Recompiled** by Jonathan Barnes, v0.6.2 (22 Nov 2026), a Windows-only Direct3D 12 build with no Android version. Separately, a wave of recompilations of the **Switch 2 remake** (Hookshot, Longshot, NX2navi/Triforce) target x86-64 PCs. Only experimental ARM64-native runners (Anka Native, Banana Native, OoT Native) run that remake on Android today, at about 12–30 fps.
 
 ## TL;DR
@@ -28,7 +36,7 @@
 
 - **OoT: Recompiled (N64, JonB-Dev), v0.6.2:** Windows x64 only, Direct3D 12, SSE4.1, NTSC-U 1.0 ROM. On the Fold 7 the only route is rank 3, importing the portable build as a GameNative custom game with VKD3D-Proton. **Unverified:** nobody has reported running it under FEX. There is no APK or ARM64 build, and the GitHub repo holds one commit.
 - **Ship of Harkinian (N64 OoT decomp port):** linkzenic/Shipwright-Ports v9.3.1-ports.2 (30 Oct 2026) is a native APK and works today (rank 1).
-- **Switch 2 OoT remake:** the PC recompiles ship Windows x64 and Linux x86-64 only. On Android, the routes are Anka Native 0.3.0 (15 Nov 2026), Banana Native (Ocarina marked "experimental") and OoT Native (P1R4N351/oot-android v0.2.0-beta.2, 21 Nov 2026). All are early and need 12–16 GB of RAM.
+- **Switch 2 OoT remake:** the PC recompiles ship Windows x64 and Linux x86-64 only. On Android, the routes are Anka Native 0.3.0 (15 Nov 2026), Banana Native (Ocarina marked "experimental") and OoT Native (P1R4N351/oot-android v0.2.0-beta.2, 21 Nov 2026). All are early and need 12–16 GB of RAM. *Corrected:* [report 06](06-switch-2-games-natively-alongside-windows-stack.md) ranks them for the Fold 7: Banana Native v0.3.54 on the system driver first, Anka Native as the 12 GB fallback.
 
 ---
 
@@ -72,9 +80,9 @@ The request most likely meant one of these. Both are covered as worked examples,
 
 | Project | Latest | Builds | Notes |
 |---|---|---|---|
-| Hookshot (NotRexed) | v2.3.2, 15 Nov 2026 | Windows x64 builder; Linux x86-64 AppImage | GPL-3.0. Left GitHub on 13 Nov 2026 for its own Git host. 61 releases, 8,137 stars before the move |
+| Hookshot (NotRexed) | *Corrected:* v3.0.1, 21 Nov 2026 (v2.3.2 was superseded by v3.0.0 on 20 Nov) | Windows x64 builder; Linux x86-64 AppImage | GPL-3.0. Left GitHub on 13 Nov 2026 for its own Git host; a GitHub mirror (ItsNotRexed/Hookshot) now lists the releases |
 | Longshot (continuation of Hookshot) | v3.2.0 (tracker, checked 30 Nov 2026) | Windows, Linux x86-64 | GPL-3.0-or-later |
-| NX2navi → Triforce | v0.12.0, 15 Nov 2026 | Windows x64; Linux x86-64 AppImage (0.10.1) | Merged into Triforce |
+| NX2navi → Triforce | v0.12.0, 15 Nov 2026 (NX2navi's last version) | Windows x64; Linux x86-64 AppImage (0.10.1) | Merged into Triforce (GPL-3.0) |
 | Ocarina Recomp (sostenesfreitas) | v0.3.4, 11 Nov 2026 | Windows | Standalone builds paused; points users to Hookshot |
 | HeyListen | v0.4.4-rc2, 28 Nov 2026 | Windows, Linux | Performance fork of Hookshot |
 
@@ -90,8 +98,8 @@ These projects lift the remake's ARM64 code to C and compile it **to x86-64**. R
 
 **Android-native routes for the remake** run the game's own ARM64 code with NVN→Vulkan:
 
-- **Anka Native 0.3.0 (15 Nov 2026):** measured by its author on a POCO F8 Pro (Snapdragon 8 Elite, Adreno 830, 12 GB): **12.7–16.2 fps** at the start, 59.1 ms GPU time per frame. On-device preparation takes more than an hour.
-- **Banana Native:** Ocarina is marked experimental. Android Authority (Nov 2026), citing a Reddit tester, reports 25–30 fps on a Snapdragon 8 Elite phone (POCO F7 Ultra) with custom GPU drivers and frame generation, and says 16 GB of RAM is needed. Banana Native's own OoT wiki page (moceure/BananaNative on git.eden-emu.dev) reports about 30 fps in Kokiri Forest on Qualcomm's driver and about 50 indoors. A lovegame.space news page (Nov 2026) says it holds a steady 30 fps by default, and that the compute fallback for mesh shading in v0.3.12 fixed the foliage, grass and houses.
+- **Anka Native 0.3.0 (15 Nov 2026):** measured by its author on a POCO F8 Pro (Snapdragon 8 Elite, Adreno 830, 12 GB): **12.7–16.2 fps** at the start, 59.1 ms GPU time per frame. On-device preparation takes more than an hour. *Corrected:* Anka needs a Turnip driver on this chip, because the Adreno 830's stock driver lacks `VK_EXT_map_memory_placed` ([report 07](07-closing-open-challenges-banana-anka.md), §1).
+- **Banana Native:** Ocarina is marked experimental. Android Authority (Nov 2026), citing a community tester, reports 25–30 fps on a Snapdragon 8 Elite phone (POCO F7 Ultra) with custom GPU drivers and frame generation, and says 16 GB of RAM is needed. *Corrected:* that figure was frame-generated from a base of about 15 fps, per 9to5Google ([report 06](06-switch-2-games-natively-alongside-windows-stack.md), §3.3). The current release is v0.3.54 (28 Nov 2026), which recommends Qualcomm's system driver for Ocarina. Banana Native's own OoT wiki page (moceure/BananaNative on git.eden-emu.dev) reports about 30 fps in Kokiri Forest on Qualcomm's driver and about 50 indoors. A lovegame.space news page (Nov 2026) says it holds a steady 30 fps by default, and that the compute fallback for mesh shading in v0.3.12 fixed the foliage, grass and houses.
 - **OoT Native (P1R4N351/oot-android v0.2.0-beta.2, 21 Nov 2026):** about 15 fps on a 16 GB AYN Thor (Adreno 740).
 
 The 12 GB Fold 7 should expect memory-pressure closures. Anka Native warns that "Android may close the game after a long session" on 12 GB phones.
@@ -164,7 +172,7 @@ The 12 GB Fold 7 should expect memory-pressure closures. Anka Native warns that 
    - an NLS private-copy fallback
    - stopping non-progressing ARM64 unwinds
 
-   It was tested on a **Galaxy Z Fold 8 (Adreno 840, Turnip V38): "in-game at 60 fps. Only this one device has been tested."** It was added to the manifest as "Proton 11.0-2 rebuild 10" (GameNative PR #2399).
+   It was tested on a **Galaxy Z Fold 8 (Adreno 840, Turnip V38): "in-game at 60 fps. Only this one device has been tested."** It was added to the manifest as "Proton 11.0-2 rebuild 10" (GameNative PR #2399). *Corrected:* rebuild 12 with FEX 2611-gn-7 became the default for new containers on 17 Nov 2026 (PR #2454), and Proton 11.0-3 builds appeared on 26 Nov ([report 06](06-switch-2-games-natively-alongside-windows-stack.md), §1).
 3. **DLL provisioning, the real blocker for recompiles.**
    - PR #122 notes that a pure ARM64 client can't load x86-64 or ARM64EC DLLs. GameNative's x86-64 `dxgi.dll` fails with `ERROR_BAD_EXE_FORMAT`.
    - GameNative PR #2132 added "DXVK 2.4.1 wowfix (ARM64 only)", a native aarch64 `d3d11`/`dxgi` build. PR #2157 auto-selects it for one game.
@@ -349,7 +357,7 @@ local-build/ (user's PC or phone)
 | **Plume (RHI under RT64)** | `appInfo.apiVersion = VK_API_VERSION_1_2`. The **only** required device extension is `VK_KHR_swapchain`. Descriptor indexing, scalar block layout, robustness2, buffer device address and ray-tracing pipeline are optional "capabilities" (`renderbag/plume` main, `plume_vulkan.cpp`) | Met |
 | **RT64 on top** | Gates on descriptor indexing (runtime arrays, partially bound, variable count; rt64 issue #102 asks to add non-uniform sampled-image indexing) and scalar block layout. Zelda64Recomp's README asks for Vulkan 1.2. Ray tracing is optional | Qualcomm driver 512.800.34 on Adreno 830 (gpuinfo report 40499): API 1.3.284, `descriptorBindingSampledImageUpdateAfterBind = true` |
 | **ReXGlue / Xenia-derived** | Vulkan 1.2-class with descriptor indexing (from report 04; not re-verified this round) | Expected to be met |
-| **Switch 2 remake recompiles** | Vulkan 1.3 **plus `VK_EXT_mesh_shader`**. Hookshot's compute fallback (since v2.0.6) skips mesh draws whose count comes from a buffer | **Gap.** Native mesh shaders are not exposed on the A830 by the stock driver (a software or chip-ID gate, per Adreno-Tools-Drivers #8) or by upstream Turnip (faux123's A830 notes). Banners-Turnip A8xx builds **emulate** mesh shaders with compute ("render passes with mesh draws run in sysmem") |
+| **Switch 2 remake recompiles** | Vulkan 1.3 **plus `VK_EXT_mesh_shader`**. Hookshot's compute fallback (since v2.0.6) skips mesh draws whose count comes from a buffer | **Gap.** Native mesh shaders are not exposed on the A830 by the stock driver (a software or chip-ID gate, per Adreno-Tools-Drivers #8) or by upstream Turnip (faux123's A830 notes). Banners-Turnip A8xx builds **emulate** mesh shaders with compute ("render passes with mesh draws run in sysmem"). *Corrected:* the chip-ID gate claim has no public evidence behind it, and the fastest route today is the runner's own compute lowering on the system driver ([report 07](07-closing-open-challenges-banana-anka.md), §2 and §3.1) |
 
 **Maximum API versions on gpuinfo:** "Adreno (TM) 830 1.4.295" (Qualcomm), "Turnip Adreno (TM) 830 1.4.335", and an "Adreno (TM) 830 (raytracing disabled)" entry. Ray-query support on the stock driver could not be confirmed.
 
@@ -555,7 +563,7 @@ results: []   # filled by harness
 - [nxnative: NX2navi](https://nxnative.org/nx2navi/)
 - [Longshot design notes](https://github.com/YoshiRodriguez/Longshot/blob/main/docs/design.md)
 - [Sacrappy/HeyListen](https://github.com/Sacrappy/HeyListen)
-- [ColdFir5/AnkaNative](https://github.com/ColdFir5/AnkaNative)
+- [EddizEge/AnkaNative](https://github.com/EddizEge/AnkaNative)
 - [P1R4N351/oot-android](https://github.com/P1R4N351/oot-android)
 - [P1R4N351/oot-android issue #7](https://github.com/P1R4N351/oot-android/issues/7)
 - [Android Authority: the Ocarina of Time remake on Android through Banana Native](https://www.androidauthority.com/the-legend-of-zelda-ocarina-of-time-remake-android-banananative-3733371/)
