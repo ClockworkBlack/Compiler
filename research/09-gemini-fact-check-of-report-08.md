@@ -98,83 +98,21 @@ Let's write this cleanly and carefully, checking all rules!Report 08's core thes
 However, fact-checking Report 08 against current repository code, pull requests, and hardware benchmarks exposes five major technical errors and omissions that directly undermine your goals of high, consistent FPS and a unified solution. Most notably, Report 08 misses Force SSBS (one of the largest CPU FPS gains on Snapdragon 8 Elite Oryon cores), falsely claims no ARM64 build of Hookshot exists, overlooks ntsync-android (a kernel-free userspace ntsync implementation already shipped in Proton 11), ignores Samsung GOS package spoofing (com.tencent.ig), and settles for a 30-40 FPS cap without utilizing zero-copy AHardwareBuffer presentation or lsfg-vk.
 
 1. Line-by-Line Fact-Check of Report 08
-Claim in Report 08
 
-Verdict
-
-Evidence & Technical Reality
-
-SM-F966U1 is on Android 17 / One UI 9.0 (F966U1UEUCCZIH / F966U1UESECZK2)
-
-Verified (Important Correction)
-
-Official Samsung docs, SamFrew, and SamFw confirm F966U1UEUCCZIH (Oct 2026, Bootloader C/12) and F966U1UESECZK2 (built Nov 6 / released Nov 19, 2026, Bootloader E/14) are One UI 9.0 / Android 17. (Note: One UI 9.5 beta 1 starting Nov 18 is unverified in retrieved sources, though One UI 9.0 beta history is documented).
-
-GameNative PR #2520 fixes Android 17 SIGILL crash in adrenotools BTI linker bypass
-
-Confirmed in CI; Merge Unverified
-
-utkarshdalal/GameNative GitHub Actions run #5631 confirms PR #2520 (android17-linker-bypass-crash) targets "no crash at app start or game launch from the linker namespace bypass". SM8750 supports bti. However, PR #2520 is not listed in the v1.4.1 release notes, so B0 testing on F966U1UESECZK2 is mandatory.
-
-GameNative v1.4.1 FEX version (gn-7 vs gn-8) is unresolved
-
-Outdated (Resolved)
-
-GameNative v1.4.1 release notes explicitly specify Proton 11.0-2 13 + FEX 2611-gn-[span_22](start_span)[span_22](end_span)8.
-
-GameNative v1.4.0/v1.4.1 defaults to Gamescope + adds Limiting Factor HUD (#2315)
-
-Verified (With Caveat)
-
-v1.4.0 (Nov 5, 2026) made Gamescope + FSR + LSFG default; v1.4.1 fixes Gamescope (#2484) and adds #2315 HUD. Caveat: v1.4.1 also introduces an account-metered cloud tuning tool (Optimize) that phones home—something you should strip in a custom soft fork.
-
-Wine 11.22 / 11.23, Valve Proton 11.0-3, and GameNative/proton-wine 11.0-3 features
-
-Verified
-
-Wine 11.22 added 64-bit ARM64 AVX emulation and 11.23 (Nov 28-30) added 32-bit AVX on ARM64 + vkd3d 2.2. Valve Proton 11.0-3 (Nov 24) ships FEX 2610. GameNative/proton-wine 11.0-3 includes WINE_FAST_YIELD, WINEVMEMMAXSIZE, FEX unixlib loading, and single SDK 28 16 KB page support.
-
-FEX-2611 / 2611.1 TPIDRRO_EL0 & DiskCache (FormatVersion 42 -> 43)
-
-Verified
-
-FEX-2611 falls back to getcpu on Linux because the kernel hardcodes TPIDRRO_EL0. FEX-2611.1 separates SVE/AVX into ProcessFeatures and bumps DiskCache FormatVersion 42 -> 43. FEX_DISKCACHE=1 remains opt-in.
-
-DXVK 3.2 VK_EXT_present_timing does not help VSync-off GTA V
-
-Verified
-
-DXVK 3.2 adds VK_EXT_present_timing for smooth frame pacing, which relies on compositor/VSync timing rather than uncapped VSync-off rendering.
-
-Banners-Turnip A830 quirks (<=32 KiB shared mem, no double threadsize, MR 44838)
-
-Verified (One Claim Unverified)
-
-Banners-Turnip confirms A830 fails conformance >32 KiB shared mem, breaks subgroup math with supports_double_threadsize=True, and upstreamed the KGSL wait fixes in Mesa MR 44838. (Note: airidosas252 is credited with A8xx 1 GiB allocation buffers in Turnip; an AQE-gated native mesh path is unverified in our retrieved sources).
-
-B6 Sync Probe: "ntsync needs a kernel driver; keep WINEESYNC=1"
-
-False / Outdated
-
-GameNative/ntsync-android and droiddeck-ntsync implement full userspace ntsync via shared memory (layout v10) and futexes—no /dev/ntsync kernel driver is needed. It cuts handoff context switches by ~98% and is already built into proton-wine 11.0-2/11.0-3.
-
-Switch 2 OoT: "No Android or ARM64 build exists from Hookshot, Longshot, or Triforce"
-
-Partially False
-
-True that no official Android APK exists from them (Ocarina ReTuned is 3DS; Shipwright-Android is N64). False on ARM64: FabianZettl/HOOKSHOT-ARM (arm64-linux branch on Hookshot v2.1.0) already compiled and ran natively on a 16 GB Snapdragon 8 Elite (Odin 3 Max) at 33 FPS, exposing the exact 14 GB RAM / 140 ms sync bottleneck (Hookshot #2230).
-
-Banana Native (0.3.40–0.3.55), save backup path, & Recompia (v0.18.1)
-
-Partially Verified
-
-Banana Native (moceure, built on seedds/nxnative) supports 10 Switch 2 games including OoT, added background shader compilation in 0.3.4[span_81](start_span)[span_81](end_span)[span_83](start_span)[span_83](end_span)0, save backups in 0.3.50, and is actively transferring/updating on git.eden-emu.dev. The specific v0.3.54 Wick3dPhant0m handover, /sdcard/Switch2/save-backups path, and Recompia v0.18.1 details could not be independently verified in retrieved sources.
-
-NFL Street Reborn (v3.0) offline via Dolphin Android; online PC-only
-
-Verified (Fork Claim Unverified)
-
-Confirmed that NFL Street Reborn (v3.0) is a GameCube NFL Street 2 (GNFE69/GN7E69) mod + Dolphin bundle whose patched ISO + textures run offline on Android Dolphin. (Note: Specific claims about TheMac3/NFLStreet-dolphin and Dolphin 2609b date Nov 8 were not present in retrieved sources).
+| Claim in Report 08 | Verdict | Evidence & Technical Reality |
+|---|---|---|
+| SM-F966U1 is on Android 17 / One UI 9.0 (F966U1UEUCCZIH / F966U1UESECZK2) | Verified (Important Correction) | Official Samsung docs, SamFrew, and SamFw confirm F966U1UEUCCZIH (Oct 2026, Bootloader C/12) and F966U1UESECZK2 (built Nov 6 / released Nov 19, 2026, Bootloader E/14) are One UI 9.0 / Android 17. (Note: One UI 9.5 beta 1 starting Nov 18 is unverified in retrieved sources, though One UI 9.0 beta history is documented). |
+| GameNative PR #2520 fixes Android 17 SIGILL crash in adrenotools BTI linker bypass | Confirmed in CI; Merge Unverified | utkarshdalal/GameNative GitHub Actions run #5631 confirms PR #2520 (android17-linker-bypass-crash) targets "no crash at app start or game launch from the linker namespace bypass". SM8750 supports bti. However, PR #2520 is not listed in the v1.4.1 release notes, so B0 testing on F966U1UESECZK2 is mandatory. |
+| GameNative v1.4.1 FEX version (gn-7 vs gn-8) is unresolved | Outdated (Resolved) | GameNative v1.4.1 release notes explicitly specify Proton 11.0-2 13 + FEX 2611-gn-[span_22](start_span)[span_22](end_span)8. |
+| GameNative v1.4.0/v1.4.1 defaults to Gamescope + adds Limiting Factor HUD (#2315) | Verified (With Caveat) | v1.4.0 (Nov 5, 2026) made Gamescope + FSR + LSFG default; v1.4.1 fixes Gamescope (#2484) and adds #2315 HUD. Caveat: v1.4.1 also introduces an account-metered cloud tuning tool (Optimize) that phones home—something you should strip in a custom soft fork. |
+| Wine 11.22 / 11.23, Valve Proton 11.0-3, and GameNative/proton-wine 11.0-3 features | Verified | Wine 11.22 added 64-bit ARM64 AVX emulation and 11.23 (Nov 28-30) added 32-bit AVX on ARM64 + vkd3d 2.2. Valve Proton 11.0-3 (Nov 24) ships FEX 2610. GameNative/proton-wine 11.0-3 includes WINE_FAST_YIELD, WINEVMEMMAXSIZE, FEX unixlib loading, and single SDK 28 16 KB page support. |
+| FEX-2611 / 2611.1 TPIDRRO_EL0 & DiskCache (FormatVersion 42 -> 43) | Verified | FEX-2611 falls back to getcpu on Linux because the kernel hardcodes TPIDRRO_EL0. FEX-2611.1 separates SVE/AVX into ProcessFeatures and bumps DiskCache FormatVersion 42 -> 43. FEX_DISKCACHE=1 remains opt-in. |
+| DXVK 3.2 VK_EXT_present_timing does not help VSync-off GTA V | Verified | DXVK 3.2 adds VK_EXT_present_timing for smooth frame pacing, which relies on compositor/VSync timing rather than uncapped VSync-off rendering. |
+| Banners-Turnip A830 quirks (<=32 KiB shared mem, no double threadsize, MR 44838) | Verified (One Claim Unverified) | Banners-Turnip confirms A830 fails conformance >32 KiB shared mem, breaks subgroup math with supports_double_threadsize=True, and upstreamed the KGSL wait fixes in Mesa MR 44838. (Note: airidosas252 is credited with A8xx 1 GiB allocation buffers in Turnip; an AQE-gated native mesh path is unverified in our retrieved sources). |
+| B6 Sync Probe: "ntsync needs a kernel driver; keep WINEESYNC=1" | False / Outdated | GameNative/ntsync-android and droiddeck-ntsync implement full userspace ntsync via shared memory (layout v10) and futexes—no /dev/ntsync kernel driver is needed. It cuts handoff context switches by ~98% and is already built into proton-wine 11.0-2/11.0-3. |
+| Switch 2 OoT: "No Android or ARM64 build exists from Hookshot, Longshot, or Triforce" | Partially False | True that no official Android APK exists from them (Ocarina ReTuned is 3DS; Shipwright-Android is N64). False on ARM64: FabianZettl/HOOKSHOT-ARM (arm64-linux branch on Hookshot v2.1.0) already compiled and ran natively on a 16 GB Snapdragon 8 Elite (Odin 3 Max) at 33 FPS, exposing the exact 14 GB RAM / 140 ms sync bottleneck (Hookshot #2230). |
+| Banana Native (0.3.40–0.3.55), save backup path, & Recompia (v0.18.1) | Partially Verified | Banana Native (moceure, built on seedds/nxnative) supports 10 Switch 2 games including OoT, added background shader compilation in 0.3.4[span_81](start_span)[span_81](end_span)[span_83](start_span)[span_83](end_span)0, save backups in 0.3.50, and is actively transferring/updating on git.eden-emu.dev. The specific v0.3.54 Wick3dPhant0m handover, /sdcard/Switch2/save-backups path, and Recompia v0.18.1 details could not be independently verified in retrieved sources. |
+| NFL Street Reborn (v3.0) offline via Dolphin Android; online PC-only | Verified (Fork Claim Unverified) | Confirmed that NFL Street Reborn (v3.0) is a GameCube NFL Street 2 (GNFE69/GN7E69) mod + Dolphin bundle whose patched ISO + textures run offline on Android Dolphin. (Note: Specific claims about TheMac3/NFLStreet-dolphin and Dolphin 2609b date Nov 8 were not present in retrieved sources). |
 
 2. Why Report 08's Plan Leaves Major FPS on the Table
 If your priority is long-term, high and consistent FPS in a unified architecture, Report 08 has four critical blind spots:
@@ -186,35 +124,12 @@ Missing the Real Fix for Native Switch 2 Recompilations (VK_EXT_external_memory_
 3. The Recommended Unified Build Plan ("F7RK v2")
 Rather than splitting your workflow across three disconnected apps (GameNative, Banana Native, and Dolphin) or rebuilding Wine/FEX from scratch, unify them cleanly while keeping each workload on its fastest native ISA path:
 
-Layer
-
-What to Adopt vs. Build
-
-Why This Maximizes FPS & Unification on SM-F966U1
-
-1. Unified Android Host Shell
-
-Soft-fork utkarshdalal/GameNative (v1.4.1+) compiled with targetSdkVersion=28 (app_data_file exec exemption), applicationId="com.tencent.ig", PR #2520 Android 17 linker fix, ADPF PerformanceHintManager, and a native ELF runner tab (modeled on zFitness/nixport) + Dolphin SAF Injector.
-
-Gives you one launcher with com.tencent.ig GOS bypass, Steam/GOG/Epic integration, Gamescope + lsfg-vk frame generation, and direct launch of native ARM64 ELF ports alongside Wine games. Strip the metered Optimize telemetry.
-
-2. Windows x86-64 Stack (GTA V Legacy & PC Games)
-
-Build custom .wcp packs via CI combining GameNative/proton-wine 11.0-3 + Wine MR 12262 (Force SSBS), FEXCore 2611.1 (FEX_DISKCACHE=1, TSO On), ntsync-android (NTSYNC_SPIN_ITERS=250), WINE_FAST_YIELD=1, DXVK 3.2 (arm64ec), and Banners-Turnip v27.0.0 A8xx (BCn=0, MR 44838, MR 4655[span_142](start_span)[span_142](end_span)1, supports_double_threadsize=False).
-
-Eliminates Wine/DXVK translation overhead via ARM64EC, removes Oryon SSBS stalls, replaces esync with futex-based ntsync-android, and unlocks 20% faster Adreno 830 rendering via Turnip (Qualcomm v891.17 as fallback). Run GTA V Legacy (-nobattleye, 720p, VSync Off, lsfg-vk optional); avoid Enhanced (D3D12) on 12 GB SKUs unless VRAM-clamped (dxgi.maxDeviceMemory=3072).
-
-3. Switch 2 Recompile (OoT Switch 2 Remake)
-
-Short-term: Play in Banana Native (system Qualcomm driver, save backups first). Build (Hookshot-Android / Triforce-Android): Fork HOOKSHOT-ARM, invert host/ + gpu/vk/ to a single zero-copy vkAllocateMemory / dma_heap UMA buffer, and/or implement VK_EXT_external_memory_host in Banners-Turnip via IOCTL_KGSL_MAP_USER_MEM, enable RX_VK_PROGRAM_CACHE_ZSTD=1 (shrinks cache from ~6.9 GB to ~1.83 GB), compile -march=armv8.7-a, and launch inside your unified nixport-style ELF runner.
-
-Solves the 14 GB RAM / 140 ms sync bottleneck that crippled HOOKSHOT-ARM on SM8750, fitting comfortably inside a 12 GB Fold 7 (~7.45 GB modeled UMA) while eliminating double translation and reaching desktop-class native ARM64 FPS.
-
-4. Console Mods (NFL Street Reborn 3.0)
-
-Build an in-launcher Reborn Asset Unpacker (native NDK xdelta3 / headless Proton patch worker + libzip SAF extractor) that feeds the patched GN7E69/GNFE69 ISO and Load/Textures/ pack directly into official Android Dolphin (Turnip Gen8 V39 / v27.0.0-R3).
-
-Cuts memory usage in half versus running Windows Dolphin under Wine+FEX, achieves a locked 60 FPS at 3x-4x internal resolution on the Fold 7's 20:18 inner display, and avoids maintaining a separate x86-64 emulator loop.
+| Layer | What to Adopt vs. Build | Why This Maximizes FPS & Unification on SM-F966U1 |
+|---|---|---|
+| 1. Unified Android Host Shell | Soft-fork utkarshdalal/GameNative (v1.4.1+) compiled with targetSdkVersion=28 (app_data_file exec exemption), applicationId="com.tencent.ig", PR #2520 Android 17 linker fix, ADPF PerformanceHintManager, and a native ELF runner tab (modeled on zFitness/nixport) + Dolphin SAF Injector. | Gives you one launcher with com.tencent.ig GOS bypass, Steam/GOG/Epic integration, Gamescope + lsfg-vk frame generation, and direct launch of native ARM64 ELF ports alongside Wine games. Strip the metered Optimize telemetry. |
+| 2. Windows x86-64 Stack (GTA V Legacy & PC Games) | Build custom .wcp packs via CI combining GameNative/proton-wine 11.0-3 + Wine MR 12262 (Force SSBS), FEXCore 2611.1 (FEX_DISKCACHE=1, TSO On), ntsync-android (NTSYNC_SPIN_ITERS=250), WINE_FAST_YIELD=1, DXVK 3.2 (arm64ec), and Banners-Turnip v27.0.0 A8xx (BCn=0, MR 44838, MR 4655[span_142](start_span)[span_142](end_span)1, supports_double_threadsize=False). | Eliminates Wine/DXVK translation overhead via ARM64EC, removes Oryon SSBS stalls, replaces esync with futex-based ntsync-android, and unlocks 20% faster Adreno 830 rendering via Turnip (Qualcomm v891.17 as fallback). Run GTA V Legacy (-nobattleye, 720p, VSync Off, lsfg-vk optional); avoid Enhanced (D3D12) on 12 GB SKUs unless VRAM-clamped (dxgi.maxDeviceMemory=3072). |
+| 3. Switch 2 Recompile (OoT Switch 2 Remake) | Short-term: Play in Banana Native (system Qualcomm driver, save backups first). Build (Hookshot-Android / Triforce-Android): Fork HOOKSHOT-ARM, invert host/ + gpu/vk/ to a single zero-copy vkAllocateMemory / dma_heap UMA buffer, and/or implement VK_EXT_external_memory_host in Banners-Turnip via IOCTL_KGSL_MAP_USER_MEM, enable RX_VK_PROGRAM_CACHE_ZSTD=1 (shrinks cache from ~6.9 GB to ~1.83 GB), compile -march=armv8.7-a, and launch inside your unified nixport-style ELF runner. | Solves the 14 GB RAM / 140 ms sync bottleneck that crippled HOOKSHOT-ARM on SM8750, fitting comfortably inside a 12 GB Fold 7 (~7.45 GB modeled UMA) while eliminating double translation and reaching desktop-class native ARM64 FPS. |
+| 4. Console Mods (NFL Street Reborn 3.0) | Build an in-launcher Reborn Asset Unpacker (native NDK xdelta3 / headless Proton patch worker + libzip SAF extractor) that feeds the patched GN7E69/GNFE69 ISO and Load/Textures/ pack directly into official Android Dolphin (Turnip Gen8 V39 / v27.0.0-R3). | Cuts memory usage in half versus running Windows Dolphin under Wine+FEX, achieves a locked 60 FPS at 3x-4x internal resolution on the Fold 7's 20:18 inner display, and avoids maintaining a separate x86-64 emulator loop. |
 
 Immediate First Verification Steps on Your SM-F966U1
 Verify Android 17 Startup & Kernel Environment: Run adb shell getprop ro.build.display.id, uname -r, and getconf PAGE_SIZE on your F966U1UESECZK2 unit, then test GameNative v1.4.1 (and a PR #2520 build) across Gamescope + Turnip vs. System while monitoring adb logcat -b crash for SIGILL.
