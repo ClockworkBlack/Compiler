@@ -20,11 +20,11 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 
 ## Fold7 Runtime Kit
 
-[`kit/`](kit/README.md) turns the research into a working system: one ladder that decides how any release runs on the phone, one manifest per game (`compiler/manifest@2`), a no-root benchmark and A/B harness with the research's pass/fail rules, a daily release watcher, and patches for a GameNative fork. Every command writes a session log (each step, every adb call, errors with tracebacks, raw outputs) and `f7 bundle` zips logs with personal details removed for troubleshooting.
+[`kit/`](kit/README.md) turns the research into a working system: one ladder that decides how any release runs on the phone, one manifest per game (`compiler/manifest@2`), a no-root benchmark, repeatability check and A/B harness (report 11's *f7bench*) with the research's pass/fail rules, a daily release watcher, and patches for a GameNative fork. Every command writes a session log (each step, every adb call, errors with tracebacks, raw outputs) and `f7 bundle` zips logs with personal details removed for troubleshooting.
 
 | Part | What it is |
 |---|---|
-| [`kit/f7.py`](kit/f7.py) | The `f7` command line (Python standard library only): `doctor`, `sources`, `import`, `library`, `classify`, `plan`, `launch`, `bench`, `ab`, `ladder`, `watch`, `nfl`, `logs`, `bundle` |
+| [`kit/f7.py`](kit/f7.py) | The `f7` command line (Python standard library only): `doctor`, `sources`, `import`, `library`, `classify`, `plan`, `launch`, `bench`, `repeat`, `ab`, `ladder`, `watch`, `nfl`, `logs`, `bundle` |
 | [`kit/manifests/`](kit/manifests) | GTA V Legacy, Ocarina of Time (Switch 2), NFL Street Reborn, Ship of Harkinian, and one template per path |
 | [`kit/watch/projects.json`](kit/watch/projects.json) | The tracked recompile projects, back ends, runners and drivers |
 | [`kit/gamenative/`](kit/gamenative/README.md) | Patches: frame caps on divisors of 120 Hz that step down on heat, the Samsung Performance SDK fix, FEX code uploads off |

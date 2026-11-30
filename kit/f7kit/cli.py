@@ -264,6 +264,8 @@ def cmd_bench(args) -> int:
     if args.manifest:
         m, path = _target(args.manifest, args.rank)
         arm = _arm(m, args)
+    if args.cool_to:
+        _cool_down(adb, args.cool_to, args.cool_max_min)
     if args.launch:
         if not m:
             raise ManifestError("--launch needs --manifest")
@@ -391,6 +393,69 @@ def cmd_ab(args) -> int:
     print("\n" + md)
     s.artifact("A/B summary", out)
     return EXIT_OK
+
+
+def cmd_repeat(args) -> int:
+    """Runs one unchanged setup several times and checks the runs agree (report 11's harness acceptance test)."""
+    s = log.get()
+    m = path = arm = None
+    if args.manifest:
+        m, path = _target(args.manifest, args.rank)
+        arm = _arm(m, args)
+    elif not args.package:
+        raise ManifestError("give --package or --manifest")
+    if args.runs < 2:
+        raise ManifestError("--runs must be at least 2")
+    adb = _adb(args)
+    adb.ensure_device()
+    name = args.label or (m["id"] if m else args.package)
+    name = re.sub(r"[^A-Za-z0-9._-]+", "_", name)
+    s.info(f"Repeatability check on {name}: {args.runs} identical runs of {args.minutes:g} min, "
+           f"tolerance {args.tolerance:g}%")
+    s.info("Use the same scene, settings, connection (USB) and charger state for every run.")
+    runs: List[Dict] = []
+    starts: List[Optional[float]] = []
+    for i in range(1, args.runs + 1):
+        s.info(f"--- run {i}/{args.runs}")
+        starts.append(_cool_down(adb, args.cool_to, args.cool_max_min) if args.cool_to else None)
+        if m and not args.no_launch:
+            try:
+                _launch(adb, m, path, arm, False, args.gn_package)
+            except ManifestError as e:
+                s.warn(f"no scripted launch ({e}): start the game by hand")
+        if args.settle_s:
+            time.sleep(args.settle_s)
+        else:
+            _ask(args, "Get to the test scene, then press Enter to start measuring... ")
+        out_dir = s.path("repeat", name, f"run{i}")
+        sm = _bench_from_args(args, adb, f"{name}-run{i}", out_dir, m, path, arm["label"] if arm else None)
+        runs.append(sm)
+        f = sm["frames"]
+        s.info(f"run {i}: median {f.get('median_fps')} fps, 1% low {f.get('low1_fps')}, "
+               f"skin {sm['thermal'].get('skin_start_c')} -> {sm['thermal'].get('skin_end_c')} C")
+        if i < args.runs:
+            _ask(args, "Exit the game completely, then press Enter... ")
+    r = stats.repeatability(runs, args.tolerance)
+    r["start_temps_c"] = starts
+    lines = [f"# Repeatability: {name}", "",
+             f"{len(runs)} runs of {args.minutes:g} min, tolerance {args.tolerance:g}%.", ""]
+    for metric, v in r["metrics"].items():
+        lines.append(f"- {metric}: {v['values']} -> spread {v['spread_pct']}% "
+                     f"{'PASS' if v['pass'] else 'FAIL'}")
+    if r["runs_with_crash_or_kill"]:
+        lines.append(f"- {r['runs_with_crash_or_kill']} run(s) crashed or were killed")
+    if any(t is not None for t in starts):
+        lines.append(f"- start temperatures (C): {starts}")
+    lines += ["", f"**{'PASS' if r['pass'] else 'FAIL'}**: {r['decision']}"]
+    md = "\n".join(lines) + "\n"
+    out = s.path("repeat", name, "repeat-summary.md")
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write(md)
+    with open(s.path("repeat", name, "repeat-summary.json"), "w", encoding="utf-8") as fh:
+        json.dump(r, fh, indent=2, default=str)
+    print("\n" + md)
+    s.artifact("repeatability summary", out)
+    return EXIT_FAIL if (args.strict and not r["pass"]) else EXIT_OK
 
 
 def cmd_ladder(args) -> int:
@@ -646,8 +711,26 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--launch", action="store_true", help="launch the manifest's game first")
     b.add_argument("--label")
     b.add_argument("--strict", action="store_true", help="exit 4 when the verdict is FAIL")
+    b.add_argument("--cool-to", type=float, default=0.0,
+                   help="wait until skin/battery is at or below this (C) before measuring; 0 = no wait")
+    b.add_argument("--cool-max-min", type=float, default=15.0)
     bench_opts(b)
     b.set_defaults(func=cmd_bench)
+
+    rp = sub.add_parser("repeat", help="run one unchanged setup several times and check the runs agree within 5%%")
+    rp.add_argument("--package")
+    rp.add_argument("--manifest")
+    rp.add_argument("--ab", help="A/B test id, to repeat one arm")
+    rp.add_argument("--arm", choices=("a", "b"), default="a")
+    rp.add_argument("--runs", type=int, default=2)
+    rp.add_argument("--tolerance", type=float, default=5.0, help="largest allowed spread between runs, in percent")
+    rp.add_argument("--cool-to", type=float, default=34.0, help="wait until skin/battery is at or below this (C); 0 = no wait")
+    rp.add_argument("--cool-max-min", type=float, default=15.0)
+    rp.add_argument("--no-launch", action="store_true", help="you start the game yourself")
+    rp.add_argument("--label")
+    rp.add_argument("--strict", action="store_true", help="exit 4 when the runs do not agree")
+    bench_opts(rp)
+    rp.set_defaults(func=cmd_repeat)
 
     r = sub.add_parser("report", help="recompute a run folder's summary")
     r.add_argument("run_dir")
