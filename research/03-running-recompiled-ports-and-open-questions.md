@@ -2,6 +2,8 @@
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md) and [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md). Lightly edited for this repository: long quotations were shortened or paraphrased, and the source list was appended at the end. Third-party download mirrors, forks not named in the text, low-quality secondary sites and repackaged driver downloads were left out of that list. General information, not legal advice.
 
+> **Correction:** [report 04](04-native-arm64-builds-vs-avx-translation.md) revises two points made below. Zelda 64: Recompiled no longer requires AVX (its current README asks for SSE4.1), and AVX-to-NEON translation is a small cost for these ports, not a large one.
+
 For recompiled and decompiled ports, use the port's own native Android ARM64 build when a trustworthy one exists. Use the Windows x64 build under GameNative only as the fallback. Under GameNative these ports are not "free": the game logic is AVX-heavy x86-64 code, and FEX or Box64 must translate it, emulating 256-bit AVX with pairs of 128-bit NEON operations, because the Fold 7's Oryon cores have no SVE.
 
 ## 1. Bottom line
