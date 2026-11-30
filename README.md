@@ -24,7 +24,7 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 
 | Part | What it is |
 |---|---|
-| [`kit/f7.py`](kit/f7.py) | The `f7` command line (Python standard library only): `doctor`, `classify`, `plan`, `launch`, `bench`, `ab`, `ladder`, `watch`, `nfl`, `logs`, `bundle` |
+| [`kit/f7.py`](kit/f7.py) | The `f7` command line (Python standard library only): `doctor`, `sources`, `import`, `library`, `classify`, `plan`, `launch`, `bench`, `ab`, `ladder`, `watch`, `nfl`, `logs`, `bundle` |
 | [`kit/manifests/`](kit/manifests) | GTA V Legacy, Ocarina of Time (Switch 2), NFL Street Reborn, Ship of Harkinian, and one template per path |
 | [`kit/watch/projects.json`](kit/watch/projects.json) | The tracked recompile projects, back ends, runners and drivers |
 | [`kit/gamenative/`](kit/gamenative/README.md) | Patches: frame caps on divisors of 120 Hz that step down on heat, the Samsung Performance SDK fix, FEX code uploads off |

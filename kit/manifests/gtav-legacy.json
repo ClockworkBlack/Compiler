@@ -7,7 +7,7 @@
   "user_supplied": [
     {
       "kind": "install",
-      "note": "your own Steam (or Epic/Rockstar) copy, with the Rockstar account already linked to it on a PC or the web"
+      "note": "your own copy from any store GameNative signs in to (Steam, Epic, Rockstar), or your PC's installed copy imported with 'f7 import'; the Rockstar account linked to it"
     }
   ],
   "paths": [
@@ -24,7 +24,7 @@
       "launch": {
         "game_source": "STEAM",
         "app_id": 271590,
-        "note": "Steam app 271590 is GTA V Legacy. For an Epic copy use game_source EPIC with GameNative's id for it, or launch from GameNative's library."
+        "note": "Steam app 271590 is GTA V Legacy. Any copy you own works: for an Epic or Rockstar copy, install it in GameNative's store library, make a home-screen shortcut for it, then 'f7 library shortcuts --save' (or 'f7 library set gtav-legacy --game-source EPIC --app-id <id>'). To use the copy already installed on your PC instead of downloading it again: f7 import \".../steamapps/common/Grand Theft Auto V\" --manifest gtav-legacy"
       },
       "container": {
         "screenSize": "1280x720",

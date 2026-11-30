@@ -11,7 +11,8 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import __version__, bench, classify, doctor, ladder, log, manifest, nfl, routes, stats, thermal, watch
+from . import (__version__, bench, classify, doctor, importer, ladder, library, log, manifest, nfl, routes, sources,
+               stats, thermal, watch)
 from .adb import Adb, AdbError, quote
 from .manifest import ManifestError
 
@@ -175,6 +176,36 @@ def cmd_validate(args) -> int:
     return EXIT_USAGE if bad else EXIT_OK
 
 
+BACKEND_TEMPLATES = {"gamenative": "gamenative-x64", "android": "native-apk", "dolphin": "gamecube-dolphin",
+                     "banana-native": "switch2-runner", "moonlight": "stream"}
+
+
+def _target(ref: str, rank: Optional[int] = None):
+    """A manifest id or path, or a library id (a game you imported or registered), as (manifest, path).
+    The library's launch values (your store copy, custom-game id, package, file) go on top."""
+    s = log.get()
+    entry = None
+    try:
+        m = manifest.load(ref)
+        entry = library.for_manifest(m["id"])
+    except ManifestError:
+        entry = library.get(ref)
+        if not entry:
+            raise
+        tmpl = manifest.load("template:" + BACKEND_TEMPLATES.get(entry.get("backend"), "gamenative-x64"))
+        m = dict(tmpl, id=ref, title=entry.get("title") or ref, template=False)
+        if entry.get("manifest"):
+            try:
+                m = manifest.load(entry["manifest"])
+            except ManifestError:
+                s.warn(f"library entry {ref} names manifest {entry['manifest']}, which does not exist: using a template")
+    path = dict(manifest.pick_path(m, rank))
+    if entry:
+        path["launch"] = library.resolve_launch(path.get("launch", {}), entry)
+        s.record("launch.library", ref=ref, launch=path["launch"])
+    return m, path
+
+
 def _arm(m: Dict, args) -> Optional[Dict]:
     if not getattr(args, "ab", None):
         return None
@@ -200,8 +231,7 @@ def _launch(adb: Adb, m: Dict, path: Dict, arm: Optional[Dict], dry: bool, gn_pa
 
 
 def cmd_launch(args) -> int:
-    m = manifest.load(args.manifest)
-    path = manifest.pick_path(m, args.rank)
+    m, path = _target(args.manifest, args.rank)
     _launch(_adb(args), m, path, _arm(m, args), args.dry_run, args.gn_package)
     return EXIT_OK
 
@@ -232,8 +262,7 @@ def cmd_bench(args) -> int:
     m = path = None
     arm = None
     if args.manifest:
-        m = manifest.load(args.manifest)
-        path = manifest.pick_path(m, args.rank)
+        m, path = _target(args.manifest, args.rank)
         arm = _arm(m, args)
     if args.launch:
         if not m:
@@ -303,8 +332,7 @@ def _cool_down(adb: Adb, to_c: float, max_min: float) -> Optional[float]:
 
 def cmd_ab(args) -> int:
     s = log.get()
-    m = manifest.load(args.manifest)
-    path = manifest.pick_path(m, args.rank)
+    m, path = _target(args.manifest, args.rank)
     test = manifest.find_test(m, args.test)
     adb = _adb(args)
     adb.ensure_device()
@@ -413,6 +441,110 @@ def cmd_nfl(args) -> int:
     res = nfl.push(_adb(args), args.out)
     _print_json(res)
     return EXIT_OK if all(v.get("ok") for v in res.values()) else EXIT_DEVICE
+
+
+def cmd_sources(args) -> int:
+    for src in sources.SOURCES:
+        print(f"{src['id']:10} {src['title']}  [{src['backend']}]")
+        print(f"           install: {src['install']}")
+        print(f"           launch:  {src['launch']}")
+    print("\nThe kit never makes dumps or handles keys or firmware: bring files you made from games you own.")
+    return EXIT_OK
+
+
+def cmd_import(args) -> int:
+    s = log.get()
+    path = args.path
+    if args.extract and os.path.isfile(path) and not zipfile_is_apk(path):
+        path = importer.extract(path)
+        s.info(f"extracted to {path}")
+    p = importer.plan(path, name=args.name, game_id=args.id, manifest_id=args.manifest, force=args.force)
+    size = p.get("bytes") or 0
+    print(f"{p.get('name')}: {p['kind']}" + (f" ({p['dump_kind']})" if p.get("dump_kind") else "")
+          + f", {size / 1e9:.2f} GB in {p.get('files', 1)} file(s)")
+    print(f"  source: {p.get('source')}; runs in: {p.get('backend')}; goes to: {p.get('remote', '(adb install)')}")
+    if p.get("steam_appid"):
+        print(f"  Steam app {p['steam_appid']} (from the Steam library's appmanifest)")
+    for a in p.get("advice", []):
+        print(f"  - {a}")
+    for w in p.get("warnings", []):
+        s.warn(w)
+    if p.get("exe_unique"):
+        print(f"  program: {p['exe_unique']}")
+    elif p.get("exe_candidates"):
+        print("  programs found (best guess first): " + ", ".join(c["exe"] for c in p["exe_candidates"][:4]))
+    if p.get("blocked"):
+        raise ManifestError(p["blocked"])
+    if args.dry_run:
+        print("\nDry run: nothing was copied. These steps would follow:")
+        for st in importer.steps_for(p):
+            print(f"  - {st}")
+        return EXIT_OK
+    res = importer.execute(_adb(args), p, args.verify)
+    v = res.get("verify") or {}
+    print(f"\nOn the phone and verified ({v.get('level', 'install')})." + (f" GameNative id {res['gamenative_id']}." if res.get("gamenative_id") else ""))
+    print("Next:")
+    for st in res["steps"]:
+        print(f"  - {st}")
+    print(f"Saved in your library ({res['library']}) as '{p['id']}'.")
+    return EXIT_OK
+
+
+def zipfile_is_apk(path: str) -> bool:
+    return path.lower().endswith((".apk", ".apks", ".xapk", ".apkm"))
+
+
+def cmd_library(args) -> int:
+    s = log.get()
+    if args.action == "list":
+        rows = library.entries()
+        if not rows:
+            print(f"Library is empty ({library.path()}). Add games with 'f7 import' or 'f7 library set'.")
+        for e in rows:
+            ln = e.get("launch") or {}
+            how = (f"{ln.get('game_source')} {ln.get('app_id')}" if ln.get("app_id") else
+                   ln.get("package") or ln.get("file") or ln.get("exe") or "-")
+            print(f"{e['id']:28} {str(e.get('source')):10} {str(e.get('backend')):14} {how}  {e.get('title') or ''}")
+        return EXIT_OK
+    if args.action == "show":
+        e = library.get(args.game)
+        if not e:
+            raise ManifestError(f"'{args.game}' is not in the library")
+        _print_json(e)
+        return EXIT_OK
+    if args.action == "remove":
+        print("removed" if library.remove(args.game) else "not in the library")
+        return EXIT_OK
+    if args.action == "shortcuts":
+        adb = _adb(args)
+        adb.ensure_device()
+        dump = adb.shell("dumpsys shortcut", timeout=60, label="library.shortcuts")
+        s.raw("dumpsys-shortcut", dump)
+        found = library.parse_shortcuts(dump)
+        if not found:
+            print("No GameNative shortcuts with ids found. In GameNative, add a home-screen shortcut for each game "
+                  "(the game's page > shortcut), then run this again. Some Android versions hide shortcut extras; "
+                  "then use 'f7 library set' with the Steam id or an imported game's id.")
+            return EXIT_OK
+        for f in found:
+            gid = library.slug(f.get("label") or f"{f['game_source']}-{f['app_id']}")
+            print(f"{gid:28} {f['game_source']} {f['app_id']}  {f.get('label') or ''}")
+            if args.save:
+                library.put(gid, {"title": f.get("label"), "source": (f["game_source"] or "").lower(), "backend": "gamenative",
+                                  "launch": {"game_source": f["game_source"], "app_id": f["app_id"]}})
+        if args.save:
+            print(f"saved to {library.path()}")
+        return EXIT_OK
+    # set
+    launch = {"game_source": args.game_source, "app_id": args.app_id, "exe": args.exe, "package": args.package,
+              "file": args.file}
+    if args.game_source and args.game_source not in manifest.GAME_SOURCES:
+        raise ManifestError(f"--game-source must be one of {sorted(manifest.GAME_SOURCES)}")
+    entry = {"title": args.title, "source": args.source, "backend": args.backend, "manifest": args.manifest,
+             "launch": {k: v for k, v in launch.items() if v is not None} or None}
+    e = library.put(args.game, entry)
+    _print_json(e)
+    return EXIT_OK
 
 
 def cmd_logs(args) -> int:
@@ -564,6 +696,37 @@ def build_parser() -> argparse.ArgumentParser:
     n.add_argument("--scale", type=int, default=2, help="internal resolution multiplier")
     n.set_defaults(func=cmd_nfl)
 
+    so = sub.add_parser("sources", help="every kind of game you own that the kit can bring to the phone, and how")
+    so.set_defaults(func=cmd_sources)
+
+    im = sub.add_parser("import", help="put a game you own on the phone: a PC game folder, a copied Steam install, an "
+                                       "APK, or your own disc image, ROM or dump")
+    im.add_argument("path")
+    im.add_argument("--name", help="name on the phone (copied Steam installs keep their folder name)")
+    im.add_argument("--id", help="id in your library (default: from the name)")
+    im.add_argument("--manifest", help="the kit manifest it belongs to (e.g. gtav-legacy)")
+    im.add_argument("--extract", action="store_true", help="unpack a zip or tar archive on the PC first")
+    im.add_argument("--force", action="store_true", help="copy a store-locked folder anyway")
+    im.add_argument("--verify", choices=("none", "quick", "full"), default="quick",
+                    help="quick: file count and size (single files also get SHA-256); full: also SHA-256 of the largest files")
+    im.add_argument("--dry-run", action="store_true", help="show the plan and copy nothing")
+    im.set_defaults(func=cmd_import)
+
+    li = sub.add_parser("library", help="your own games and how each one launches (stored on this PC only)")
+    li.add_argument("action", choices=("list", "show", "set", "remove", "shortcuts"))
+    li.add_argument("game", nargs="?", help="library id")
+    li.add_argument("--title")
+    li.add_argument("--source", help="where your copy came from: steam, epic, gog, amazon, ea, ubisoft, pc-folder, ...")
+    li.add_argument("--backend", choices=sorted(BACKEND_TEMPLATES))
+    li.add_argument("--manifest")
+    li.add_argument("--game-source", help="GameNative store name: STEAM, EPIC, GOG, AMAZON, EA, UBISOFT, CUSTOM_GAME")
+    li.add_argument("--app-id", type=int)
+    li.add_argument("--exe", help="the executable path GameNative shows for the game (launch by exe)")
+    li.add_argument("--package", help="Android package name (native ports, runners)")
+    li.add_argument("--file", help="file path on the phone (disc images)")
+    li.add_argument("--save", action="store_true", help="with 'shortcuts': add what was found to the library")
+    li.set_defaults(func=cmd_library)
+
     lg = sub.add_parser("logs", help="list recent session logs")
     lg.add_argument("--last", type=int, default=15)
     lg.set_defaults(func=cmd_logs)
@@ -592,6 +755,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         parser.error("nfl check needs --image")
     if args.cmd == "ladder" and args.action == "simulate" and not args.run_dir:
         parser.error("ladder simulate needs a run folder")
+    if args.cmd == "library" and args.action in ("show", "set", "remove") and not args.game:
+        parser.error(f"library {args.action} needs a game id")
     s = log.Session(args.cmd, argv if argv is not None else sys.argv[1:], root=args.log_dir, verbose=args.verbose,
                     quiet=args.quiet, enabled=not args.no_log and args.cmd not in ("logs",))
     try:
@@ -617,7 +782,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         s.error(f"phone/adb problem: {e}")
         s.close("adb-error", EXIT_DEVICE)
         return EXIT_DEVICE
-    except (ManifestError, FileNotFoundError) as e:
+    except (ManifestError, FileNotFoundError, importer.ImportError_) as e:
         s.exception(e, "input")
         s.error(str(e))
         s.close("invalid-input", EXIT_USAGE)
