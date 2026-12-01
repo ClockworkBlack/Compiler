@@ -1,0 +1,65 @@
+From 7f996f26d90663c719a8e5340288b8d31b63ba8c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 17:45:43 -0600
+Subject: [PATCH 5/5] server, ntdll: Report image names and debug registers the
+ way Windows does
+
+QueryFullProcessImageNameW() without PROCESS_NAME_NATIVE returned the
+drive letter in the case the process was started with (c:\...). Windows
+derives the name from the volume, so the letter is always upper case.
+
+On ARM64EC, NtGetContextThread() dropped CONTEXT_DEBUG_REGISTERS from
+ContextFlags. The registers still read as zero; the flag the caller
+asked for now stays set, as on x64 Windows.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
+---
+ dlls/ntdll/signal_arm64ec.c | 13 +++++++++++--
+ server/process.c            |  4 ++++
+ 2 files changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/dlls/ntdll/signal_arm64ec.c b/dlls/ntdll/signal_arm64ec.c
+index 8790f07..582c385 100644
+--- a/dlls/ntdll/signal_arm64ec.c
++++ b/dlls/ntdll/signal_arm64ec.c
+@@ -718,10 +718,19 @@ NTSTATUS SYSCALL_API NtFreeVirtualMemory( HANDLE process, PVOID *addr_ptr, SIZE_
+ 
+ NTSTATUS SYSCALL_API NtGetContextThread( HANDLE handle, CONTEXT *context )
+ {
+-    ARM64_NT_CONTEXT arm_ctx = { .ContextFlags = ctx_flags_x64_to_arm( context->ContextFlags ) };
++    DWORD flags = context->ContextFlags;
++    ARM64_NT_CONTEXT arm_ctx = { .ContextFlags = ctx_flags_x64_to_arm( flags ) };
+     NTSTATUS status = syscall_NtGetContextThread( handle, &arm_ctx );
+ 
+-    if (!status) context_arm_to_x64( (ARM64EC_NT_CONTEXT *)context, &arm_ctx );
++    if (!status)
++    {
++        context_arm_to_x64( (ARM64EC_NT_CONTEXT *)context, &arm_ctx );
++        /* x64 debug registers have no ARM64 counterpart here: they read as zero, as for a
++         * thread with no breakpoints, and like Windows the call leaves the caller's request
++         * for them in ContextFlags */
++        if ((flags & CONTEXT_AMD64_DEBUG_REGISTERS) == CONTEXT_AMD64_DEBUG_REGISTERS)
++            context->ContextFlags |= CONTEXT_AMD64_DEBUG_REGISTERS;
++    }
+     return status;
+ }
+ 
+diff --git a/server/process.c b/server/process.c
+index 287718a..9b828ba 100644
+--- a/server/process.c
++++ b/server/process.c
+@@ -1604,6 +1604,10 @@ DECL_HANDLER(get_process_image_name)
+             WCHAR *ptr = set_reply_data( name.str, name.len );
+             /* change \??\ to \\?\ */
+             if (req->win32 && name.len > sizeof(WCHAR) && ptr[1] == '?') ptr[1] = '\\';
++            /* Windows builds this name from the volume's DOS name, so the drive letter
++             * is upper case whatever case the process was started with */
++            if (req->win32 && name.len >= 2 * sizeof(WCHAR) && ptr[1] == ':' && ptr[0] >= 'a' && ptr[0] <= 'z')
++                ptr[0] -= 'a' - 'A';
+         }
+         else set_error( STATUS_BUFFER_TOO_SMALL );
+     }
+-- 
+2.43.0
+
