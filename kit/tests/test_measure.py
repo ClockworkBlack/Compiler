@@ -205,3 +205,10 @@ class NewSurfaceFlingerTest(unittest.TestCase):
         self.assertEqual(kinds[0], "exit")
         killed = "I ActivityManager: Killing PhantomProcessRecord {1 2:3:wine/u0a612}: Trimming phantom processes"
         self.assertEqual([k for k, rx in bench.HIGHLIGHTS if rx.search(killed)][0], "kill")
+
+
+class FlipCounterTest(unittest.TestCase):
+    def test_parse_flips(self):
+        self.assertEqual(bench.parse_flips("Result: Parcel(00000000 0001a2b3   '........')"), 0x1a2b3)
+        self.assertIsNone(bench.parse_flips("Result: Parcel(fffffffe '....')"))
+        self.assertIsNone(bench.parse_flips("service: not found"))

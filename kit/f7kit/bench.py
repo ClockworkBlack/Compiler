@@ -73,6 +73,14 @@ def parse_latency(text: str) -> Tuple[Optional[int], List[int]]:
     return period, sorted(set(out))
 
 
+def parse_flips(text: str) -> Optional[int]:
+    """Whole-screen page-flip counter from 'service call SurfaceFlinger 1013': Result: Parcel(00000000 0001a2b3 ...)."""
+    m = re.search(r"Parcel\(\s*([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})", text)
+    if not m or int(m.group(1), 16) != 0:
+        return None
+    return int(m.group(2), 16)
+
+
 def pick_layer(listing: str, package: str) -> List[str]:
     """Candidate layers for a package, best first."""
     cands = []
@@ -164,6 +172,9 @@ class Bench:
         self.severe_c: Optional[float] = None
         self.warnings: List[str] = []
         self.overruns = 0
+        self.screen: List[Tuple[float, float]] = []  # (monotonic s, whole-screen flips per second)
+        self._flips_last: Optional[Tuple[float, int]] = None
+        self._flips_ok = True
         self.t0_ns: Optional[int] = None
         self.logcat_proc = None
         self.start_wall = time.time()
@@ -202,6 +213,28 @@ class Bench:
 
     # ── threads ──────────────────────────────────────────────────────────────
 
+    def _poll_flips(self) -> None:
+        """Whole-screen frame count: a second opinion when the layer reports nothing."""
+        if not self._flips_ok:
+            return
+        try:
+            n = parse_flips(self.adb.shell("service call SurfaceFlinger 1013", label="sf.flips"))
+        except AdbError:
+            n = None
+        now = time.monotonic()
+        if n is None:
+            self._flips_ok = False
+            self.s.debug("whole-screen frame counter (SurfaceFlinger 1013) not available on this firmware")
+            return
+        if self._flips_last is not None and now > self._flips_last[0]:
+            self.screen.append((now, (n - self._flips_last[1]) / (now - self._flips_last[0])))
+        self._flips_last = (now, n)
+
+    def screen_fps(self, seconds: float) -> Optional[float]:
+        cut = time.monotonic() - seconds
+        vals = [v for t, v in self.screen if t >= cut]
+        return round(sum(vals) / len(vals), 1) if vals else None
+
     def _frames_loop(self, writer) -> None:
         last_ts: Optional[int] = None
         idle_polls = 0
@@ -217,6 +250,7 @@ class Bench:
             if not first_raw_saved:
                 self.s.raw("sf-latency-first", text)
                 first_raw_saved = True
+            self._poll_flips()
             period, ts = parse_latency(text)
             if period and abs(1e9 / period - self.refresh) > 2 and "refresh" not in self.warnings:
                 self.warn_once("refresh", f"display runs at {1e9 / period:.1f} Hz, not {self.refresh:g} Hz: "
@@ -242,8 +276,16 @@ class Bench:
             else:
                 idle_polls += 1
                 if idle_polls == 10:
-                    self.s.warn("no new frames for about 10 s: the game is paused, loading, or its surface changed; "
-                                "looking for the layer again")
+                    scr = self.screen_fps(10)
+                    if scr is not None and scr < 1:
+                        why = "the whole screen is static too, so the game is not drawing (menu, launcher, paused or loading)"
+                    elif scr is not None:
+                        why = (f"but the screen is updating at about {scr:g} fps, so another layer is drawing "
+                               "(an overlay, or the game moved to a new surface)")
+                    else:
+                        why = "the game is paused, loading, or its surface changed"
+                    self.s.warn(f"no new frames on the measured layer for about 10 s: {why}; looking for the layer again")
+                    self.s.record("bench.idle", layer=self.layer, screen_fps=scr)
                     try:
                         self.layer = self.find_layer()
                         last_ts = None
@@ -397,10 +439,12 @@ class Bench:
         elapsed = (time.time() - self.start_wall) / 60
         self.s.info(
             f"t={elapsed:5.1f} min | fps med {f.get('median_fps', '-')} | 1% low {f.get('low1_fps', '-')} | "
-            f"stutters {f.get('stutters', '-')} | skin {smp.get('skin_c', '?')} C | headroom {smp.get('headroom_approx', '?')} "
-            f"| CPU {cpu_s} GHz | GPU {smp.get('gpu_mhz', '?')} MHz | {smp.get('power_w', '?')} W"
+            f"stutters {f.get('stutters', '-')} | skin {smp.get('skin_c', '?')} C | headroom {smp.get('headroom_approx', '?')}"
+            + (f" | screen fps {self.screen_fps(self.progress_s)}" if self.screen else "")
+            + f" | CPU {cpu_s} GHz | GPU {smp.get('gpu_mhz', '?')} MHz | {smp.get('power_w', '?')} W"
             + (f" | events {dict(self.relevant)}" if self.relevant else ""))
-        self.s.record("bench.progress", minute=round(elapsed, 2), frames=f, sample=smp, events=dict(self.relevant))
+        self.s.record("bench.progress", minute=round(elapsed, 2), frames=f, sample=smp, events=dict(self.relevant),
+                      screen_fps=self.screen_fps(self.progress_s))
 
 
 def _read_jsonl(path: str) -> List[Dict]:
