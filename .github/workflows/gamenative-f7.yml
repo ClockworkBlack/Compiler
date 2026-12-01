@@ -1,7 +1,8 @@
 name: GameNative F7 build
 
 # Builds GameNative with the kit's patches (kit/gamenative/patches) and runs their unit tests.
-# Manual only. The APK installs as app.gamenative, the same package as the official app, so it
+# Manual only. With side_by_side (the default) the APK installs as app.gamenative.f7 next to the
+# official app. Without it, the APK installs as app.gamenative, the same package as the official app, so it
 # can only replace it: read kit/gamenative/README.md before installing.
 #
 # Optional repository secret F7_DEBUG_KEYSTORE_B64: a base64 debug keystore (store and key
@@ -16,6 +17,10 @@ on:
         default: "c1dc119eeb41a19a6a1616431e0855e0124d9482"
       build_apk:
         description: "Build the APK (otherwise only the unit tests run)"
+        type: boolean
+        default: true
+      side_by_side:
+        description: "Install next to the official app as app.gamenative.f7 (keeps your official install and games; meant for tools like Show CD key, not for playing)"
         type: boolean
         default: true
 
@@ -51,6 +56,15 @@ jobs:
         run: |
           git -c user.name=f7-kit -c user.email=f7-kit@users.noreply.github.com am ../compiler/kit/gamenative/patches/*.patch
           git log --oneline -4 | tee -a ../upstream.txt
+      - name: Separate package name (side by side)
+        if: ${{ inputs.side_by_side }}
+        working-directory: gn
+        run: |
+          # Some Winlator paths are written as /data/data/app.gamenative, so games are not expected
+          # to run right in this build; Steam sign-in and the library menu do.
+          sed -i 's/^        release {$/        release {\n            applicationIdSuffix = ".f7"/' app/build.gradle.kts
+          grep -n 'applicationIdSuffix = ".f7"' app/build.gradle.kts
+          echo "side by side: app.gamenative.f7" | tee -a ../upstream.txt
       - uses: actions/setup-java@v4
         with:
           java-version: "17"
