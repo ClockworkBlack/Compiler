@@ -30,6 +30,8 @@
         "Allow All files access; Add game > Prepare (about 20-45 min the first time on the phone, or a PC/Mac pack placed next to the game as <title ID>-work/android-pack)",
         "The runner's Recommended settings for this game: Performance preset, Full vegetation off, Draw distance Medium",
         "GPU driver: the system (Qualcomm) driver",
+        "Rocks, walls, trees or other scenery flashing in and out (Qualcomm's system driver only): Game settings > Game > Keep cave walls (Qualcomm) on, or DM_VK_OQ_SPLIT_PASS=1. Also add DM_VK_OQ_SPLIT_EVERY=3 to the game's environment lines so it closes the depth pass at every 3rd occlusion report (the profile's value since 24 Nov 2026; older builds default to every report, which costs far more). Turnip does not show the problem and the setting does nothing there",
+        "Leave Speedhacks > Turn off hidden layers off: it causes a different artefact (flat white-green or sky-coloured slabs on market stalls and walls in Castle Town)",
         "Frame rate cap: 30 in light scenes; 20 for Hyrule Field and other heavy outdoor areas",
         "Frame generation off while measuring",
         "Only version 2.0 (update 131072) is tested; the first starts are slow until the driver's pipeline cache fills"
@@ -119,6 +121,18 @@
         "label": "Turnip",
         "in_app": "Game settings > GPU driver: Turnip"
       }
+    },
+    {
+      "id": "cave-walls",
+      "question": "With Qualcomm's driver, does Keep cave walls stop scenery (rocks, walls, trees) flashing in and out, and what does it cost in fps over 30 minutes?",
+      "a": {
+        "label": "keep cave walls off"
+      },
+      "b": {
+        "label": "keep cave walls on, every 3rd report",
+        "in_app": "Game settings > Game > Keep cave walls (Qualcomm): on (live: in-game panel, General tab); environment line DM_VK_OQ_SPLIT_EVERY=3"
+      },
+      "note": "Check the switches: line at the top of the game's log shows DM_VK_OQ_SPLIT_PASS=1 and DM_VK_OQ_SPLIT_EVERY=3. Count flashing objects at the same spot (Death Mountain Trail arch, Deku Tree B1 wall and stone block, the tree in front of Link in Hyrule Field) from a screen recording. On an AYN Odin 3 (Adreno 830, the Fold 7's GPU) every 3rd report kept the walls and cost about 1 ms of GPU time at the 30 cap and about 1 fps uncapped in Hyrule Field (17.2 -> 16.2); every 4th dropped single distant objects for a frame, every report halved the field's frame rate. Not measured in Kokiri village or the Castle Town market at 3."
     }
   ],
   "targets": {
@@ -128,6 +142,7 @@
     "grade": "30 in light scenes measured on Adreno 830/840 phones; 20 outdoors extrapolated from 17-26 fps logs"
   },
   "known_issues": [
+    "Scenery flashing in and out (rocks, cave walls, arches, trees, far fences) on Qualcomm's system driver: occlusion queries read 0 samples for some objects late in long depth passes, so the game culls them for a frame. Root cause open (Banana tracking issue #546; the driver counts correctly in a standalone test). Workaround: Keep cave walls (Qualcomm) with DM_VK_OQ_SPLIT_EVERY=3. Not a fix: DM_VK_OCCLUSION=0 keeps the geometry but makes lights and fog flicker; precise queries off and classic render passes do not help",
     "Area changes can end a long session when the process runs out of memory maps (about 65,530): Banana issues #357 and #236 (a Galaxy S25), no fix at the cause yet. 16 GB of RAM does not prevent it",
     "A 16 GB POCO F7 Ultra once fell to 0.1-0.5 fps in Castle Town with 5.9 GiB in swap (fixed in Swap2-Native by a swap-aware image cache)"
   ],
@@ -135,7 +150,8 @@
     "logcat_patterns": [
       "memory maps: <n> of <limit> (the map-limit crash builds up in these lines)",
       "[RED]",
-      "CRASH sig="
+      "CRASH sig=",
+      "switches: ... DM_VK_OQ_SPLIT_PASS=1 DM_VK_OQ_SPLIT_EVERY=3 (Keep cave walls is on, at every 3rd report)"
     ],
     "device_logs": "the runner's Settings > Share log after each run; attach it to the kit's log bundle"
   },
@@ -154,6 +170,11 @@
       "claim": "Valid caps 60/30/20/15",
       "source": "Swap2-Native android/README.md (7325c22)",
       "grade": "read in source"
+    },
+    {
+      "claim": "Keep cave walls (DM_VK_OQ_SPLIT_PASS=1) stops geometry dropping out on Qualcomm's driver; every 3rd report (DM_VK_OQ_SPLIT_EVERY=3) keeps it intact at about 1 ms of GPU time; it is off by default because closing the pass at every report cost 2.3x the GPU time on an Adreno 840",
+      "source": "Banana Native dm/games/0400486024DEC000/README.md (cave geometry, AYN Odin 3, Adreno 830, Qualcomm 0x80320048 and 891.14) and docs/env_switches.tsv, android branch, read 1 Dec 2026; wiki Game-Zelda-Ocarina-of-Time",
+      "grade": "measured elsewhere (same GPU), not on a Fold 7"
     }
   ],
   "results": []
