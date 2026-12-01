@@ -1,0 +1,52 @@
+name: Inspect F7 APK
+
+# Reads an APK that the GameNative F7 build kept and prints what Android checks at install time:
+# the package name, version, signing certificate, content provider names and declared permissions.
+# Use it when an install is refused, to see why without guessing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run number (the digits in the run's address) of the GameNative F7 build to inspect"
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Fetch the APK from that run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          case "$RUN_ID" in (*[!0-9]*|"") echo "run_id must be digits"; exit 1;; esac
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name gamenative-f7-apk --dir apk
+          ls -la apk
+      - name: Package, version and label
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          echo "build-tools: $BT"
+          for f in apk/*.apk; do
+            echo "== $f"
+            "$BT/aapt2" dump badging "$f" | grep -E "^(package|application-label:|sdkVersion|targetSdkVersion|native-code|uses-library|uses-native-library)" || true
+          done
+      - name: Providers, permissions and shared ids in the manifest
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          for f in apk/*.apk; do
+            "$BT/aapt2" dump xmltree --file AndroidManifest.xml "$f" > manifest.txt
+            echo "== manifest lines that Android compares with other installed apps"
+            grep -n -E "E: (provider|permission|permission-group|permission-tree|uses-library|uses-native-library|uses-static-library|static-library)|authorities|sharedUserId|A: package=|split|isSplitRequired|requiredSplitTypes" manifest.txt | cut -c1-220 || true
+            echo "== every literal app.gamenative name"
+            grep -n -o -E '"app\.gamenative[A-Za-z0-9_.]*"' manifest.txt | sort | uniq -c | sort -rn | head -40 || true
+          done
+      - name: Signing certificate
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          for f in apk/*.apk; do "$BT/apksigner" verify --print-certs -v "$f" | grep -E "Verified using|Signer #1 certificate (DN|SHA-256)|min SDK" || true; done
