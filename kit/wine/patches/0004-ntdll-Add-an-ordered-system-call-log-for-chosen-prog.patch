@@ -1,8 +1,8 @@
-From 0aaede149b143e022bf8907f8fc743b581bd28b8 Mon Sep 17 00:00:00 2001
+From 165db21bd328ce54dbe4e0e9add4a1b7fea6a743 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 15:32:33 -0600
-Subject: [PATCH 4/4] ntdll: Add an ordered system call log for chosen programs
- (F7 builds).
+Subject: [PATCH] ntdll: Add an ordered system call log for chosen programs (F7
+ builds).
 
 WINEDEBUG=+syscall slows a program under emulation so much that it cannot
 start. WINE_F7_TRACE=prog.exe[,other.exe] instead writes, for those
@@ -18,15 +18,15 @@ logged on entry and do not disturb the matching of later calls.
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
 ---
- dlls/ntdll/unix/loader.c       | 297 +++++++++++++++++++++++++++++++++
+ dlls/ntdll/unix/loader.c       | 322 +++++++++++++++++++++++++++++++++
  dlls/ntdll/unix/server.c       |   2 +-
  dlls/ntdll/unix/signal_arm64.c |   1 +
  dlls/ntdll/unix/thread.c       |   2 +-
  dlls/ntdll/unix/unix_private.h |   2 +
- 5 files changed, 302 insertions(+), 2 deletions(-)
+ 5 files changed, 327 insertions(+), 2 deletions(-)
 
 diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
-index f8aa468..bdaf94d 100644
+index f8aa468..7f9f86a 100644
 --- a/dlls/ntdll/unix/loader.c
 +++ b/dlls/ntdll/unix/loader.c
 @@ -32,7 +32,9 @@
@@ -39,7 +39,7 @@ index f8aa468..bdaf94d 100644
  #include <sys/types.h>
  #include <sys/stat.h>
  #include <sys/mman.h>
-@@ -719,11 +721,303 @@ BOOLEAN KeAddSystemServiceTable( ULONG_PTR *funcs, ULONG_PTR *counters, ULONG li
+@@ -719,11 +721,328 @@ BOOLEAN KeAddSystemServiceTable( ULONG_PTR *funcs, ULONG_PTR *counters, ULONG li
      return TRUE;
  }
  
@@ -91,11 +91,35 @@ index f8aa468..bdaf94d 100644
 +{
 +    const char *list, *app, *p;
 +    char path[512], line[700];
-+    int len;
++    int len, open_errno;
 +
 +    if (f7trace_state >= 0) return f7trace_state;
 +    f7trace_state = 0;
-+    if (!(list = getenv( "WINE_F7_TRACE" )) || !*list || !main_argv || !main_argv[1]) return FALSE;
++    if (!main_argv || !main_argv[1]) return FALSE;
++    /* Where the list of programs comes from, in order:
++     * 1. WINE_F7_TRACE in the Unix environment;
++     * 2. the first line of /storage/emulated/0/Download/F7/trace.txt, because
++     *    services started by services.exe may not carry container variables;
++     * 3. the built-in default, RockstarService.exe.
++     * "off" or "0" in either place turns tracing off. */
++    if (!(list = getenv( "WINE_F7_TRACE" )) || !*list)
++    {
++        static char file_list[256];
++        int fd = open( "/storage/emulated/0/Download/F7/trace.txt", O_RDONLY | O_CLOEXEC );
++        list = "RockstarService.exe";
++        if (fd != -1)
++        {
++            ssize_t got = read( fd, file_list, sizeof(file_list) - 1 );
++            close( fd );
++            if (got > 0)
++            {
++                file_list[got] = 0;
++                file_list[strcspn( file_list, "\r\n" )] = 0;
++                if (file_list[0]) list = file_list;
++            }
++        }
++    }
++    if (!strcasecmp( list, "off" ) || !strcmp( list, "0" )) return FALSE;
 +    app = main_argv[1];
 +    while ((p = strpbrk( app, "/\\" ))) app = p + 1;
 +    for (p = list; *p; )
@@ -115,9 +139,10 @@ index f8aa468..bdaf94d 100644
 +        snprintf( path, sizeof(path), "/storage/emulated/0/Download/F7/syscalls-%s-%d.log", app, (int)getpid() );
 +    }
 +    f7trace_fd = open( path, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0666 );
++    open_errno = f7trace_fd == -1 ? errno : 0;
 +    if (f7trace_fd == -1) f7trace_fd = 2;
-+    len = snprintf( line, sizeof(line), "f7trace: %s unix pid %d -> %s\n", app, (int)getpid(),
-+                    f7trace_fd == 2 ? "stderr" : path );
++    len = snprintf( line, sizeof(line), "f7trace: %s unix pid %d -> %s (open errno %d)\n", app, (int)getpid(),
++                    f7trace_fd == 2 ? "stderr" : path, open_errno );
 +    if (len > 0) write( 2, line, len );
 +    len = f7trace_stamp( line, sizeof(line) );
 +    len += snprintf( line + len, sizeof(line) - len, "# f7trace 2: %s, unix pid %d, times are UTC, second column is the thread id\n",
@@ -343,7 +368,7 @@ index f8aa468..bdaf94d 100644
      if (names && names[num])
          TRACE_(syscall)( "\1SysCall  %s(", names[num] );
      else
-@@ -743,6 +1037,9 @@ void trace_sysret( UINT id, ULONG_PTR retval )
+@@ -743,6 +1062,9 @@ void trace_sysret( UINT id, ULONG_PTR retval )
      UINT idx = (id >> 12) & 3, num = id & 0xfff;
      const char **names = syscall_names[idx];
  
@@ -404,3 +429,6 @@ index 2f649ca..5d1bb89 100644
  extern WCHAR **main_wargv;
  extern const WCHAR system_dir[];
  extern unsigned int supported_machines_count;
+-- 
+2.43.0
+
