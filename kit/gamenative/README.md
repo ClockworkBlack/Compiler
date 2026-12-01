@@ -89,7 +89,15 @@ STEAMHOST_LAUNCH_PARAMS = -forceLauncherPath "C:\Program Files\Rockstar Games\La
 
 The same log settles the installer question: the two installer screenshots are from two sessions (11:06 and 11:10), so the error at *Preparing to Install...* came from running the installer a second time over what the first run had left.
 
-**Whether the first installer run finished is still open; its Visual C++ step is the suspect.** GameNative never runs a Visual C++ installer inside its containers: it unpacks the DLLs out of the installer instead (`RedistInstallerExtractor.kt`: "The installer is never run") and marks Steam's redistributable steps as done "so Steam never launches vcredist, DXSETUP or other redistributable installers under Wine" (`SteamInstallScriptRegistry.kt`, which also lists `rockstar-games-launcher` among the steps it keeps Steam from running). Rockstar's installer runs its bundled Visual C++ installers itself, and the last thing it showed on the phone was that step.
+**What stops it: Rockstar's service program crashes at start.** Two of Rockstar's own logs from the phone, same day:
+
+- `installer_log.txt` (the 11:10 run): `Found service`, `Running uninstall service action...`, `App launched: C:\Program Files\Rockstar Games\Launcher\RockstarService.exe with args: uninstall`, `Exit code: -1073741819`. That exit code is 0xC0000005, an access violation, within one second. The installer's *close all instances* message is how it reports that.
+- `launcher.log` (the 11:26 run): the launcher reads the Steam metadata for `gta5`, reaches `[subsystem] Init phase 1`, logs `[svc] Service version: 1.0.110.3150`, and the log ends there.
+- `C:\ProgramData\Rockstar Games\Launcher\service_log.txt` does not exist, so the service has never run long enough to open its log.
+
+So the first installer run (11:06) did place the launcher and register the service, then waited on a service that cannot start; the second run failed on the same program; and the launcher stops at the step where it needs it. `RockstarService.exe` is an x64 program with a protection wrapper around it (a second code section and a second import table), which is the kind of program an emulator's default settings can trip over. GameNative already gives it FEX's safe memory-ordering settings under every preset (`FEXCoreManager.java` lists `RockstarService.exe`, `RockstarSteamHelper.exe` and `SocialClubHelper.exe`), so the ordinary presets are not the difference. The **Denuvo** preset adds `FEX_SMCCHECKS=full` and `FEX_HIDEHYPERVISORBIT=1` for every process and is the next thing to run, with Wine's own crash log switched on so that a second crash comes with its address.
+
+GameNative never runs Visual C++ installers inside its containers (`RedistInstallerExtractor.kt`: "The installer is never run"; `SteamInstallScriptRegistry.kt` keeps Steam from running them, and lists `rockstar-games-launcher` among the steps it keeps Steam from running). Rockstar's installer ran its own; nothing so far says that step failed.
 
 **Still not known:** whether the launcher itself comes up under GameNative's Proton (arm64ec, FEX), and whether it then activates a copy that has no key. On desktop Linux the launcher installs and runs under Wine and Proton; on the macOS build above it shows *failed to initialize* because it gets no Direct3D 10.1 device there.
 
