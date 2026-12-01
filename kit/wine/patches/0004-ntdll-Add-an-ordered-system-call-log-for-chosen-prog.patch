@@ -1,8 +1,8 @@
-From 7e69ac7d87f1701c9724379b0f612bd2254e1934 Mon Sep 17 00:00:00 2001
+From 3d5e1fa3444723deae7be48d96addbdae8236915 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 15:32:33 -0600
-Subject: [PATCH] ntdll: Add an ordered system call log for chosen programs (F7
- builds).
+Subject: [PATCH 4/5] ntdll: Add an ordered system call log for chosen programs
+ (F7 builds).
 
 WINEDEBUG=+syscall slows a program under emulation so much that it cannot
 start. WINE_F7_TRACE=prog.exe[,other.exe] instead writes, for those
@@ -18,15 +18,15 @@ logged on entry and do not disturb the matching of later calls.
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
 ---
- dlls/ntdll/unix/loader.c       | 343 +++++++++++++++++++++++++++++++++
+ dlls/ntdll/unix/loader.c       | 356 +++++++++++++++++++++++++++++++++
  dlls/ntdll/unix/server.c       |   2 +-
  dlls/ntdll/unix/signal_arm64.c |   1 +
  dlls/ntdll/unix/thread.c       |   2 +-
  dlls/ntdll/unix/unix_private.h |   2 +
- 5 files changed, 348 insertions(+), 2 deletions(-)
+ 5 files changed, 361 insertions(+), 2 deletions(-)
 
 diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
-index f8aa468..7206811 100644
+index f8aa468..50d5d87 100644
 --- a/dlls/ntdll/unix/loader.c
 +++ b/dlls/ntdll/unix/loader.c
 @@ -32,7 +32,9 @@
@@ -39,7 +39,7 @@ index f8aa468..7206811 100644
  #include <sys/types.h>
  #include <sys/stat.h>
  #include <sys/mman.h>
-@@ -719,11 +721,349 @@ BOOLEAN KeAddSystemServiceTable( ULONG_PTR *funcs, ULONG_PTR *counters, ULONG li
+@@ -719,11 +721,362 @@ BOOLEAN KeAddSystemServiceTable( ULONG_PTR *funcs, ULONG_PTR *counters, ULONG li
      return TRUE;
  }
  
@@ -161,7 +161,7 @@ index f8aa468..7206811 100644
 +        clock_gettime( CLOCK_REALTIME, &ts );
 +        gmtime_r( &ts.tv_sec, &tm );
 +        len = snprintf( line, sizeof(line), "{\"t\":\"%04d-%02d-%02dT%02d:%02d:%02d.%03dZ\",\"pid\":0,\"tid\":0,"
-+                        "\"exe\":\"%s\",\"src\":\"ntdll.unix\",\"ev\":\"trace.start\",\"f7\":5,\"unix_pid\":%d,"
++                        "\"exe\":\"%s\",\"src\":\"ntdll.unix\",\"ev\":\"trace.start\",\"f7\":6,\"unix_pid\":%d,"
 +                        "\"log\":\"%s\",\"open_errno\":%d}\n",
 +                        tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec,
 +                        (int)(ts.tv_nsec / 1000000), app, (int)getpid(),
@@ -181,6 +181,7 @@ index f8aa468..7206811 100644
 +        "NtQueryObject", "NtQueryInformationToken", "NtQueryInformationFile", "NtQuerySystemTime",
 +        "NtQueryPerformanceCounter", "NtDelayExecution", "NtOpenProcess", "NtOpenThread", "NtWriteFile",
 +        "NtQueryInformationJobObject", "NtQuerySection", "NtQueryVolumeInformationFile",
++        "NtQuerySymbolicLinkObject", "NtReadFile",
 +    };
 +    static const char * const noreturn[] =
 +    {
@@ -244,6 +245,18 @@ index f8aa468..7206811 100644
 +    {
 +        *buf = (void *)a[2];
 +        *len = a[3];
++    }
++    else if (!strcmp( name, "NtQuerySymbolicLinkObject" ) && n >= 2)
++    {
++        /* the target the link resolves to, e.g. what a drive letter maps to */
++        const UNICODE_STRING *str = (const UNICODE_STRING *)a[1];
++        if (str && virtual_check_buffer_for_read( str, sizeof(*str) )) { *buf = str->Buffer; *len = str->Length; }
++    }
++    else if (!strcmp( name, "NtReadFile" ) && n >= 5)
++    {
++        /* only the status block (status and byte count), never what was read */
++        *buf = (void *)a[4];
++        *len = 16;
 +    }
 +    else if (!strcmp( name, "NtQueryPerformanceCounter" ) || !strcmp( name, "NtQuerySystemTime" ))
 +    {
@@ -389,7 +402,7 @@ index f8aa468..7206811 100644
      if (names && names[num])
          TRACE_(syscall)( "\1SysCall  %s(", names[num] );
      else
-@@ -743,6 +1083,9 @@ void trace_sysret( UINT id, ULONG_PTR retval )
+@@ -743,6 +1096,9 @@ void trace_sysret( UINT id, ULONG_PTR retval )
      UINT idx = (id >> 12) & 3, num = id & 0xfff;
      const char **names = syscall_names[idx];
  
