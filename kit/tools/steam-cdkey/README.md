@@ -11,7 +11,10 @@ npm install                        # once
 node cdkey.js                      # GTA V Legacy
 node cdkey.js 12345                # another app id
 node cdkey.js --password           # account name and password instead of a QR code
+node cdkey.js --check              # no sign-in: are the libraries there, does Steam answer
 ```
+
+For GTA V Legacy it ends by saying where the key goes: **Redeem Code** in the Rockstar Games Launcher, not Rockstar's activation web page.
 
 **Signing in.** By default it draws a QR code. In the Steam app on your phone, tap the shield (Steam Guard), then *Scan a QR Code*, and approve. With `--password` you type your account name and password in the terminal (the password is not shown) and confirm with Steam Guard. Either way the sign-in is Steam's own and goes to Steam only.
 
@@ -21,4 +24,4 @@ node cdkey.js --password           # account name and password instead of a QR c
 
 A CD key is worth the game: whoever redeems it first owns the activation. Do not post it or paste it into a public log.
 
-Checked here: the script's flow was run against stand-ins for the two Steam libraries (QR, password, no key, timeout), and its calls were read against steam-user 5.3.0 and steam-session 1.9.4. It has **not** been run against Steam.
+**How it was checked.** The *Kit tests* workflow installs the libraries with Debian 12's and Debian 13's own Node.js (18 and 20, what ChromeOS Linux gets from `apt`) and runs `--check`, which gets a real sign-in link from Steam and cancels it. The rest of the flow (QR and password sign-in, a slow answer, no key, a timeout) was run against stand-ins for the two libraries, and the calls were read against steam-user 5.3.0 and steam-session 1.9.4. The last two steps, logging on with the approved sign-in and Steam handing over a key, have **not** been run against Steam: that takes an account that owns the game.
