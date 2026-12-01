@@ -67,6 +67,12 @@ A file passing 4 MB starts over; a process writes at most 1000 events. Two proce
 | `service_log.txt` still has `Last error: 433`, and no F7 events at all | The container is not on the F7 Wine | Check step 3 |
 | `exception.unhandled` | A program crashed; module and offset say where | Send the collect folder |
 
+## Device results
+
+**First run, 1 December 2026, 15:53 (Fold 7, package 7001, run 46727361562).** Switching the container to the package rebuilt its Windows folders, and the launcher reinstalled its service by itself. The fix works: `image_name.drive_case_fixed` fires in `RockstarService.exe` for `Launcher.exe`, and the service log has no `Last error: 433` for the first time. The signature check of `Launcher.exe` takes 152 ms (it was 0.3 to 0.5 s). The launcher still ends on error 159: the service still logs `Unhandled message.` for every message, including the keep-alives 10 and 20 s later, and never writes a reply to the pipe. So 433 was a real Wine bug but not what makes the service drop the messages; that happens in a later check that leaves no trace with `+file`. No `exception.unhandled` events: nothing crashed in Wine; the launcher shows error 159 and closes.
+
+Next run: the same, with a trace of the service alone (`WINEDEBUG` with `RockstarService.exe:` channels, which this Wine supports per program).
+
 ## Undo
 
 Set GTA V's container back to **proton-11.0-2-arm64ec-13**; the package can then be removed in the Wine/Proton Manager. To put the container back as it was before these runs, see the end of the GTA V section in [`../gamenative/README.md`](../gamenative/README.md).
