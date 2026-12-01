@@ -85,7 +85,11 @@ That message is the installer's own, and it is known under Wine: old Proton vers
 STEAMHOST_LAUNCH_PARAMS = -forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers
 ```
 
-**Not run on a device yet:** that value; whether the launcher itself comes up under GameNative's Proton (arm64ec, FEX); whether it then activates a copy that has no key. On desktop Linux the launcher installs and runs under Wine and Proton; on the macOS build above it shows *failed to initialize* because it gets no Direct3D 10.1 device there.
+**That value, same day:** `PlayGTAV.exe` answered *Unable to launch game, please try reinstalling the game.* So it could not start a launcher at that path: either the installer never got as far as placing the launcher's files, or the launcher is there and exits at once. Which of the two is open until the container's `gameprocess_log.txt` has been read.
+
+**The leading suspect is the installer's Visual C++ step.** GameNative never runs a Visual C++ installer inside its containers: it unpacks the DLLs out of the installer instead (`RedistInstallerExtractor.kt`: "The installer is never run") and marks Steam's redistributable steps as done "so Steam never launches vcredist, DXSETUP or other redistributable installers under Wine" (`SteamInstallScriptRegistry.kt`, which also lists `rockstar-games-launcher` among the steps it keeps Steam from running). Rockstar's installer runs its bundled Visual C++ installers itself, and the last thing it showed on the phone was that step.
+
+**Still not known:** whether the launcher itself comes up under GameNative's Proton (arm64ec, FEX), and whether it then activates a copy that has no key. On desktop Linux the launcher installs and runs under Wine and Proton; on the macOS build above it shows *failed to initialize* because it gets no Direct3D 10.1 device there.
 
 **Read in the code:** the variable order above, that nothing filters container variables, and that a value typed in the dialog is stored as typed. Seen in the owner's Steam log: that Steam itself starts `PlayGTAV.exe` and appends these parameters.
 
