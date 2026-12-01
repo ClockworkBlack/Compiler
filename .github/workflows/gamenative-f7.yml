@@ -76,7 +76,9 @@ jobs:
         env:
           KEYSTORE_B64: ${{ secrets.F7_DEBUG_KEYSTORE_B64 }}
         run: |
-          printf 'POSTHOG_API_KEY=\nPOSTHOG_HOST=\nSTEAMGRIDDB_API_KEY=\nCLOUD_PROJECT_NUMBER=\n' > local.properties
+          # Empty on purpose: a key with an empty value here makes the secrets plugin write
+          # 'String X = ;' into BuildConfig. With no keys, the build script's own "" defaults apply.
+          printf '# no keys: analytics stay off\n' > local.properties
           if [ -n "$KEYSTORE_B64" ]; then
             mkdir -p ~/.android && echo "$KEYSTORE_B64" | base64 --decode > ~/.android/debug.keystore
             echo "Using the saved debug keystore"
