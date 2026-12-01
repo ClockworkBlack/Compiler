@@ -1,0 +1,406 @@
+From 0aaede149b143e022bf8907f8fc743b581bd28b8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 15:32:33 -0600
+Subject: [PATCH 4/4] ntdll: Add an ordered system call log for chosen programs
+ (F7 builds).
+
+WINEDEBUG=+syscall slows a program under emulation so much that it cannot
+start. WINE_F7_TRACE=prog.exe[,other.exe] instead writes, for those
+programs only, their system calls in order with arguments and result to
+/storage/emulated/0/Download/F7/syscalls-<prog>-<pid>.log (or
+WINE_F7_TRACE_FILE). Each thread logs a call at most 300 times (failures 60
+more), so the calls an emulator repeats thousands of times a second stop
+early and everything else stays. Queries a program uses to inspect itself
+and other processes also get the first bytes they return, and exceptions
+handed to the program are logged. Calls that never return (NtContinue) are
+logged on entry and do not disturb the matching of later calls.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
+---
+ dlls/ntdll/unix/loader.c       | 297 +++++++++++++++++++++++++++++++++
+ dlls/ntdll/unix/server.c       |   2 +-
+ dlls/ntdll/unix/signal_arm64.c |   1 +
+ dlls/ntdll/unix/thread.c       |   2 +-
+ dlls/ntdll/unix/unix_private.h |   2 +
+ 5 files changed, 302 insertions(+), 2 deletions(-)
+
+diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
+index f8aa468..bdaf94d 100644
+--- a/dlls/ntdll/unix/loader.c
++++ b/dlls/ntdll/unix/loader.c
+@@ -32,7 +32,9 @@
+ #include <signal.h>
+ #include <spawn.h>
+ #include <string.h>
++#include <strings.h>
+ #include <stdlib.h>
++#include <time.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <sys/mman.h>
+@@ -719,11 +721,303 @@ BOOLEAN KeAddSystemServiceTable( ULONG_PTR *funcs, ULONG_PTR *counters, ULONG li
+     return TRUE;
+ }
+ 
++/* F7 builds: WINE_F7_TRACE=prog.exe[,other.exe] logs the system calls of those programs to
++ * /storage/emulated/0/Download/F7/syscalls-<prog>-<pid>.log (or WINE_F7_TRACE_FILE), in order,
++ * with arguments and result, without slowing the program the way +syscall does: each thread logs
++ * a call at most 300 times (failures 60 more), so the calls an emulator repeats thousands of times
++ * a second stop early and everything else stays. Queries a program uses to inspect itself and
++ * other processes also get the first bytes they return. Exceptions handed to the program are
++ * logged too. */
++
++#define F7TRACE_MAX_ARGS   8
++#define F7TRACE_DEPTH      6
++#define F7TRACE_MAX_LINES  250000
++#define F7TRACE_SLACK      0x180  /* stack distance within which two frames are the same call */
++
++enum { F7T_UNKNOWN, F7T_PLAIN, F7T_QUERY, F7T_NORETURN };
++
++struct f7trace_frame { UINT id; ULONG nargs; ULONG_PTR marker; ULONG_PTR args[F7TRACE_MAX_ARGS]; };
++
++static int f7trace_state = -1;  /* -1 unknown, 0 off, 1 on */
++static int f7trace_fd = -1;
++static LONG f7trace_lines;
++static LONG f7trace_exceptions;
++static unsigned char f7trace_kind[4][4096];
++static __thread struct f7trace_frame f7trace_stack[F7TRACE_DEPTH];
++static __thread int f7trace_sp;
++static __thread unsigned short f7trace_seen[3][512];  /* per thread: ok, failed, entered */
++
++static const char *f7trace_name( UINT id )
++{
++    UINT idx = (id >> 12) & 3, num = id & 0xfff;
++    const char **names = syscall_names[idx];
++    return names ? names[num] : NULL;
++}
++
++static int f7trace_stamp( char *line, int size )
++{
++    struct timespec ts;
++    struct tm tm;
++
++    clock_gettime( CLOCK_REALTIME, &ts );
++    gmtime_r( &ts.tv_sec, &tm );
++    return snprintf( line, size, "%02d:%02d:%02d.%06lu %04x ", tm.tm_hour, tm.tm_min, tm.tm_sec,
++                     (unsigned long)ts.tv_nsec / 1000, (int)GetCurrentThreadId() );
++}
++
++BOOL f7trace_enabled(void)
++{
++    const char *list, *app, *p;
++    char path[512], line[700];
++    int len;
++
++    if (f7trace_state >= 0) return f7trace_state;
++    f7trace_state = 0;
++    if (!(list = getenv( "WINE_F7_TRACE" )) || !*list || !main_argv || !main_argv[1]) return FALSE;
++    app = main_argv[1];
++    while ((p = strpbrk( app, "/\\" ))) app = p + 1;
++    for (p = list; *p; )
++    {
++        size_t n = strcspn( p, "," );
++        if (n == strlen( app ) && !strncasecmp( p, app, n )) f7trace_state = 1;
++        p += n;
++        if (*p) p++;
++    }
++    if (!f7trace_state) return FALSE;
++
++    if ((p = getenv( "WINE_F7_TRACE_FILE" )) && *p)
++        snprintf( path, sizeof(path), "%s", p );
++    else
++    {
++        mkdir( "/storage/emulated/0/Download/F7", 0777 );
++        snprintf( path, sizeof(path), "/storage/emulated/0/Download/F7/syscalls-%s-%d.log", app, (int)getpid() );
++    }
++    f7trace_fd = open( path, O_WRONLY | O_CREAT | O_APPEND | O_CLOEXEC, 0666 );
++    if (f7trace_fd == -1) f7trace_fd = 2;
++    len = snprintf( line, sizeof(line), "f7trace: %s unix pid %d -> %s\n", app, (int)getpid(),
++                    f7trace_fd == 2 ? "stderr" : path );
++    if (len > 0) write( 2, line, len );
++    len = f7trace_stamp( line, sizeof(line) );
++    len += snprintf( line + len, sizeof(line) - len, "# f7trace 2: %s, unix pid %d, times are UTC, second column is the thread id\n",
++                     main_argv[1], (int)getpid() );
++    if (f7trace_fd != 2) write( f7trace_fd, line, len );
++    return TRUE;
++}
++
++static int f7trace_classify( UINT id )
++{
++    static const char * const queries[] =
++    {
++        "NtQueryInformationProcess", "NtQueryInformationThread", "NtQuerySystemInformation",
++        "NtQuerySystemInformationEx", "NtGetContextThread", "NtQueryVirtualMemory",
++        "NtQueryObject", "NtQueryInformationToken", "NtQueryInformationFile", "NtQuerySystemTime",
++        "NtQueryPerformanceCounter", "NtDelayExecution", "NtOpenProcess", "NtOpenThread", "NtWriteFile",
++        "NtQueryInformationJobObject", "NtQuerySection", "NtQueryVolumeInformationFile",
++    };
++    static const char * const noreturn[] =
++    {
++        "NtContinue", "NtContinueEx", "NtRaiseException", "NtTerminateThread", "NtTerminateProcess",
++        "NtCallbackReturn", "NtRaiseHardError",
++    };
++    const char *name = f7trace_name( id );
++    unsigned int i;
++
++    if (!name) return F7T_PLAIN;
++    for (i = 0; i < ARRAY_SIZE(queries); i++) if (!strcmp( name, queries[i] )) return F7T_QUERY;
++    for (i = 0; i < ARRAY_SIZE(noreturn); i++) if (!strcmp( name, noreturn[i] )) return F7T_NORETURN;
++    return F7T_PLAIN;
++}
++
++static int f7trace_hex( char *dst, int room, const void *src, ULONG len )
++{
++    static const char hex[] = "0123456789abcdef";
++    const unsigned char *p = src;
++    int pos = 0;
++    ULONG i;
++
++    for (i = 0; i < len && pos + 3 < room; i++)
++    {
++        dst[pos++] = hex[p[i] >> 4];
++        dst[pos++] = hex[p[i] & 15];
++    }
++    dst[pos] = 0;
++    return pos;
++}
++
++/* which memory to show after the call: a result buffer, or data passed in */
++static void f7trace_output( const char *name, const ULONG_PTR *a, ULONG n, const void **buf, ULONG *len,
++                            ULONG *skip )
++{
++    *buf = NULL;
++    *len = 0;
++    *skip = 0;
++    if (!name) return;
++    if (!strncmp( name, "NtQuerySystemInformation", 24 ) && n >= 3)
++    {
++        if (!strcmp( name, "NtQuerySystemInformationEx" ) && n >= 5) { *buf = (void *)a[3]; *len = a[4]; }
++        else { *buf = (void *)a[1]; *len = a[2]; }
++    }
++    else if (!strcmp( name, "NtQueryVirtualMemory" ) && n >= 5) { *buf = (void *)a[3]; *len = min( a[4], 48 ); }
++    else if (!strcmp( name, "NtGetContextThread" ) && n >= 2)
++    {
++        /* ARM64_NT_CONTEXT: flags, then the debug registers at 0x318 */
++        *buf = (void *)a[1];
++        *len = 0x390;
++        *skip = 0x318;
++    }
++    else if ((!strcmp( name, "NtQueryInformationProcess" ) || !strcmp( name, "NtQueryInformationThread" ) ||
++              !strcmp( name, "NtQueryObject" ) || !strcmp( name, "NtQueryInformationToken" ) ||
++              !strcmp( name, "NtQueryInformationJobObject" ) || !strcmp( name, "NtQuerySection" )) && n >= 4)
++    {
++        *buf = (void *)a[2];
++        *len = a[3];
++    }
++    else if ((!strcmp( name, "NtQueryInformationFile" ) || !strcmp( name, "NtQueryVolumeInformationFile" )) && n >= 4)
++    {
++        *buf = (void *)a[2];
++        *len = a[3];
++    }
++    else if (!strcmp( name, "NtQueryPerformanceCounter" ) || !strcmp( name, "NtQuerySystemTime" ))
++    {
++        *buf = (void *)a[0];
++        *len = 8;
++    }
++    else if (!strcmp( name, "NtDelayExecution" ) && n >= 2) { *buf = (void *)a[1]; *len = 8; }
++    else if ((!strcmp( name, "NtOpenProcess" ) || !strcmp( name, "NtOpenThread" )) && n >= 4) { *buf = (void *)a[3]; *len = 16; }
++    else if (!strcmp( name, "NtWriteFile" ) && n >= 7) { *buf = (void *)a[5]; *len = min( a[6], 64 ); }
++}
++
++static void __attribute__((noinline)) f7trace_line( UINT id, const ULONG_PTR *args, ULONG nargs, const char *what, ULONG_PTR retval,
++                          int kind, BOOL last )
++{
++    const char *name = f7trace_name( id );
++    NTSTATUS status = (NTSTATUS)retval;
++    char line[1500];
++    int len;
++    ULONG i;
++
++    if (InterlockedIncrement( &f7trace_lines ) > F7TRACE_MAX_LINES) return;
++    len = f7trace_stamp( line, sizeof(line) );
++    if (name) len += snprintf( line + len, sizeof(line) - len, "%s(", name );
++    else len += snprintf( line + len, sizeof(line) - len, "%04x(", id );
++    for (i = 0; i < nargs; i++)
++        len += snprintf( line + len, sizeof(line) - len, "%s%lx", i ? "," : "", (unsigned long)args[i] );
++    if (what) len += snprintf( line + len, sizeof(line) - len, ") %s", what );
++    else len += snprintf( line + len, sizeof(line) - len, ") = %08x", (UINT)status );
++
++    if (!what && kind == F7T_QUERY && status >= 0)
++    {
++        const void *buf;
++        ULONG size, skip;
++
++        f7trace_output( name, args, nargs, &buf, &size, &skip );
++        if (!skip && size > 160) size = 160;
++        if (buf && size && virtual_check_buffer_for_read( buf, size ))
++        {
++            if (skip)
++            {
++                len += snprintf( line + len, sizeof(line) - len, " flags=" );
++                len += f7trace_hex( line + len, sizeof(line) - len, buf, 4 );
++                len += snprintf( line + len, sizeof(line) - len, " dbg=" );
++                len += f7trace_hex( line + len, sizeof(line) - len, (const char *)buf + skip, size - skip );
++            }
++            else
++            {
++                len += snprintf( line + len, sizeof(line) - len, " mem=" );
++                len += f7trace_hex( line + len, sizeof(line) - len, buf, size );
++            }
++        }
++    }
++    if (last && len < (int)sizeof(line) - 60)
++        len += snprintf( line + len, sizeof(line) - len, " [this thread logs no more of these]" );
++    if (len >= (int)sizeof(line) - 1) len = sizeof(line) - 2;
++    line[len++] = '\n';
++    write( f7trace_fd, line, len );
++}
++
++/* an exception about to be handed to the program; runs in a signal handler */
++void f7trace_exception( const EXCEPTION_RECORD *rec )
++{
++    char line[300];
++    LONG count;
++    int len;
++
++    if (f7trace_state != 1) return;
++    count = InterlockedIncrement( &f7trace_exceptions );
++    /* an emulator takes thousands of page faults a second on code it tracks: keep the first
++     * ones, then every 2000th, and every exception of another kind up to 3000 */
++    if (rec->ExceptionCode == EXCEPTION_ACCESS_VIOLATION) { if (count > 150 && count % 2000) return; }
++    else if (count > 400000) return;
++    if (InterlockedIncrement( &f7trace_lines ) > F7TRACE_MAX_LINES) return;
++    len = f7trace_stamp( line, sizeof(line) );
++    len += snprintf( line + len, sizeof(line) - len, "EXCEPTION #%d code=%08x flags=%x addr=%p params=%u %lx %lx\n",
++                     (int)count, (UINT)rec->ExceptionCode, (UINT)rec->ExceptionFlags, rec->ExceptionAddress,
++                     (UINT)rec->NumberParameters,
++                     rec->NumberParameters > 0 ? (unsigned long)rec->ExceptionInformation[0] : 0,
++                     rec->NumberParameters > 1 ? (unsigned long)rec->ExceptionInformation[1] : 0 );
++    write( f7trace_fd, line, len );
++}
++
++static void __attribute__((noinline)) f7trace_enter( UINT id, ULONG_PTR *args, ULONG len, ULONG_PTR marker )
++{
++    UINT idx = (id >> 12) & 3, num = id & 0xfff;
++    ULONG n = len / sizeof(ULONG_PTR);
++    int kind = f7trace_kind[idx][num];
++    struct f7trace_frame *f;
++
++    if (n > F7TRACE_MAX_ARGS) n = F7TRACE_MAX_ARGS;
++    if (kind == F7T_UNKNOWN) kind = f7trace_kind[idx][num] = f7trace_classify( id );
++
++    /* frames of calls that never returned sit at or below this one on the stack */
++    while (f7trace_sp > 0 && f7trace_stack[f7trace_sp - 1].marker < marker + F7TRACE_SLACK) f7trace_sp--;
++
++    if (kind == F7T_NORETURN)
++    {
++        unsigned short *seen = &f7trace_seen[2][num & 511];
++        if (*seen < 200)
++        {
++            (*seen)++;
++            f7trace_line( id, args, n, "...", 0, kind, *seen == 200 );
++        }
++    }
++    if (f7trace_sp >= F7TRACE_DEPTH) return;
++    f = &f7trace_stack[f7trace_sp++];
++    f->id = id;
++    f->nargs = n;
++    f->marker = marker;
++    memcpy( f->args, args, n * sizeof(ULONG_PTR) );
++}
++
++static void __attribute__((noinline)) f7trace_leave( UINT id, ULONG_PTR retval, ULONG_PTR marker )
++{
++    UINT idx = (id >> 12) & 3, num = id & 0xfff;
++    struct f7trace_frame *f;
++    unsigned short *seen;
++    int kind, cap;
++
++    /* frames deeper than this return point belong to calls that never returned */
++    while (f7trace_sp > 0 && f7trace_stack[f7trace_sp - 1].marker + F7TRACE_SLACK < marker) f7trace_sp--;
++    if (!f7trace_sp) return;
++    f = &f7trace_stack[f7trace_sp - 1];
++    if (f->id != id || f->marker > marker + F7TRACE_SLACK) return;
++    f7trace_sp--;
++
++    kind = f7trace_kind[idx][num];
++    if ((NTSTATUS)retval < 0) { seen = &f7trace_seen[1][num & 511]; cap = 60; }
++    else { seen = &f7trace_seen[0][num & 511]; cap = 300; }
++    if (*seen >= cap) return;
++    (*seen)++;
++    f7trace_line( id, f->args, f->nargs, NULL, retval, kind, *seen == cap );
++}
++
+ void trace_syscall( UINT id, ULONG_PTR *args, ULONG len )
+ {
+     UINT idx = (id >> 12) & 3, num = id & 0xfff;
+     const char **names = syscall_names[idx];
+ 
++    if (f7trace_state == 1) f7trace_enter( id, args, len, (ULONG_PTR)__builtin_frame_address(0) );
++    if (!TRACE_ON(syscall)) return;
++
+     if (names && names[num])
+         TRACE_(syscall)( "\1SysCall  %s(", names[num] );
+     else
+@@ -743,6 +1037,9 @@ void trace_sysret( UINT id, ULONG_PTR retval )
+     UINT idx = (id >> 12) & 3, num = id & 0xfff;
+     const char **names = syscall_names[idx];
+ 
++    if (f7trace_state == 1) f7trace_leave( id, retval, (ULONG_PTR)__builtin_frame_address(0) );
++    if (!TRACE_ON(syscall)) return;
++
+     if (names && names[num])
+         TRACE_(syscall)( "\1SysRet   %s() retval=%08lx\n", names[num], retval );
+     else
+diff --git a/dlls/ntdll/unix/server.c b/dlls/ntdll/unix/server.c
+index 112157b..66ad479 100644
+--- a/dlls/ntdll/unix/server.c
++++ b/dlls/ntdll/unix/server.c
+@@ -1771,7 +1771,7 @@ void server_init_process_done(void)
+      * is sent by init_process_done */
+     signal_init_process();
+     thread_data->syscall_table = KeServiceDescriptorTable;
+-    thread_data->syscall_trace = TRACE_ON(syscall);
++    thread_data->syscall_trace = TRACE_ON(syscall) || f7trace_enabled();
+ 
+     /* always send the native TEB */
+     if (!(teb = NtCurrentTeb64())) teb = NtCurrentTeb();
+diff --git a/dlls/ntdll/unix/signal_arm64.c b/dlls/ntdll/unix/signal_arm64.c
+index c18e650..cd82c02 100644
+--- a/dlls/ntdll/unix/signal_arm64.c
++++ b/dlls/ntdll/unix/signal_arm64.c
+@@ -747,6 +747,7 @@ static void setup_raise_exception( ucontext_t *sigcontext, EXCEPTION_RECORD *rec
+     void *stack_ptr = (void *)(SP_sig(sigcontext) & ~15);
+     NTSTATUS status;
+ 
++    f7trace_exception( rec );
+     status = send_debug_event( rec, context, TRUE, TRUE );
+     if (status == DBG_CONTINUE || status == DBG_EXCEPTION_HANDLED)
+     {
+diff --git a/dlls/ntdll/unix/thread.c b/dlls/ntdll/unix/thread.c
+index 9ee9239..5680fcb 100644
+--- a/dlls/ntdll/unix/thread.c
++++ b/dlls/ntdll/unix/thread.c
+@@ -1125,7 +1125,7 @@ static void start_thread( TEB *teb )
+     BOOL suspend;
+ 
+     thread_data->syscall_table = KeServiceDescriptorTable;
+-    thread_data->syscall_trace = TRACE_ON(syscall);
++    thread_data->syscall_trace = TRACE_ON(syscall) || f7trace_enabled();
+     thread_data->pthread_id = pthread_self();
+     pthread_setspecific( teb_key, teb );
+     server_init_thread( thread_data->start, &suspend );
+diff --git a/dlls/ntdll/unix/unix_private.h b/dlls/ntdll/unix/unix_private.h
+index 2f649ca..5d1bb89 100644
+--- a/dlls/ntdll/unix/unix_private.h
++++ b/dlls/ntdll/unix/unix_private.h
+@@ -194,6 +194,8 @@ extern SIZE_T startup_info_size;
+ extern BOOL is_prefix_bootstrap;
+ extern int main_argc;
+ extern char **main_argv;
++extern BOOL f7trace_enabled(void);
++extern void f7trace_exception( const EXCEPTION_RECORD *rec );
+ extern WCHAR **main_wargv;
+ extern const WCHAR system_dir[];
+ extern unsigned int supported_machines_count;
