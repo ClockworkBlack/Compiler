@@ -1,7 +1,7 @@
 From b77c4982b5cc7b2a81055944f827fdcee3beec10 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 13:31:12 -0600
-Subject: [PATCH 2/3] kernelbase, wintrust: Add an event log for diagnosing
+Subject: [PATCH 2/4] kernelbase, wintrust: Add an event log for diagnosing
  programs in GameNative (F7 builds).
 
 Wine prints nothing for these by default (GameNative runs with WINEDEBUG=-all),

@@ -1,7 +1,7 @@
 From 3b14b7af6f1e340958976f936c23c5f16cb7a1dc Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 13:17:32 -0600
-Subject: [PATCH 3/3] tomcrypt: Use the ARMv8 SHA-256 instructions on aarch64
+Subject: [PATCH 3/4] tomcrypt: Use the ARMv8 SHA-256 instructions on aarch64
  and arm64ec.
 
 rsaenh and bcrypt hash with libtomcrypt's portable C code, which on a phone
