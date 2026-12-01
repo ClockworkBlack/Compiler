@@ -1,6 +1,6 @@
-From a97221abf6fe2b7bc96d15707700477e1a176c5b Mon Sep 17 00:00:00 2001
+From b77c4982b5cc7b2a81055944f827fdcee3beec10 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Tue, 1 Dec 2026 13:08:36 -0600
+Date: Tue, 1 Dec 2026 13:31:12 -0600
 Subject: [PATCH 2/3] kernelbase, wintrust: Add an event log for diagnosing
  programs in GameNative (F7 builds).
 
@@ -13,7 +13,8 @@ C:\ProgramData\f7-wine-events.log. WINE_F7_EVENTLOG=off turns them off.
 
 Events:
 - process.start / process.cmdline: image name as the creator spelled it, parent,
-  machine, Wine build and WINEDLLOVERRIDES; the command line.
+  machine, Wine build and WINEDLLOVERRIDES; the command line, or only the
+  program name when it holds sign-in words (the file is in shared storage).
 - image_name.drive_case_fixed / image_name.failed from QueryFullProcessImageNameW.
 - exception.unhandled from UnhandledExceptionFilter, before any program filter
   runs, with the module and offset (the loader lock is only tried).
@@ -24,13 +25,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
 ---
  dlls/kernelbase/Makefile.in     |   1 +
- dlls/kernelbase/debug.c         | 101 ++++++++-
- dlls/kernelbase/f7diag.c        | 362 ++++++++++++++++++++++++++++++++
+ dlls/kernelbase/debug.c         | 101 +++++++-
+ dlls/kernelbase/f7diag.c        | 402 ++++++++++++++++++++++++++++++++
  dlls/kernelbase/kernelbase.h    |   6 +
  dlls/kernelbase/kernelbase.spec |   1 +
  dlls/kernelbase/main.c          |   1 +
- dlls/wintrust/wintrust_main.c   | 100 +++++++++
- 7 files changed, 571 insertions(+), 1 deletion(-)
+ dlls/wintrust/wintrust_main.c   | 100 ++++++++
+ 7 files changed, 611 insertions(+), 1 deletion(-)
  create mode 100644 dlls/kernelbase/f7diag.c
 
 diff --git a/dlls/kernelbase/Makefile.in b/dlls/kernelbase/Makefile.in
@@ -203,10 +204,10 @@ index 3d0a7ba..b9dbd25 100644
          memcpy( name, device, devlen * sizeof(*device) );
 diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
 new file mode 100644
-index 0000000..a6a2cd4
+index 0000000..4ded940
 --- /dev/null
 +++ b/dlls/kernelbase/f7diag.c
-@@ -0,0 +1,362 @@
+@@ -0,0 +1,402 @@
 +/*
 + * Event log for diagnosing Windows programs in GameNative (F7 builds)
 + *
@@ -531,6 +532,47 @@ index 0000000..a6a2cd4
 +    else f7diag_event( src, ev, NULL );
 +}
 +
++/* The events file sits in shared storage, so a command line that may carry sign-in data
++ * keeps only its program name. */
++static BOOL f7diag_sensitive( const WCHAR *s, int len )
++{
++    static const WCHAR *const words[] =
++    {
++        L"password", L"passwd", L"token", L"ticket", L"authcode", L"secret", L"cookie",
++        L"credential", L"-login", L"-pw", L"-pass", L"steamid", L"accountid", L"account_id",
++    };
++    int i, w;
++
++    for (i = 0; i < len; i++)
++        for (w = 0; w < ARRAY_SIZE(words); w++)
++        {
++            int n = wcslen( words[w] );
++            if (i + n <= len && !wcsnicmp( s + i, words[w], n )) return TRUE;
++        }
++    return FALSE;
++}
++
++static void f7diag_cmdline( char *dst, int size, const UNICODE_STRING *cmdline )
++{
++    const WCHAR *s = cmdline->Buffer;
++    int len = cmdline->Length / sizeof(WCHAR), prog;
++
++    if (!s || !f7diag_sensitive( s, len ))
++    {
++        f7diag_json_w( dst, size, s, len );
++        return;
++    }
++    /* the program name: up to and with the closing quote, or up to the first space */
++    if (len && s[0] == '"')
++    {
++        for (prog = 1; prog < len && s[prog] != '"'; prog++) ;
++        if (prog < len) prog++;
++    }
++    else for (prog = 0; prog < len && s[prog] != ' '; prog++) ;
++    prog = f7diag_json_w( dst, size, s, prog );
++    if (prog + 48 < size) strcpy( dst + prog, " <arguments not logged: sign-in words>" );
++}
++
 +/* Called once from DllMain: what started, from where and how, so a run can be read
 + * as a timeline. The image name is kept as the creator spelled it. */
 +void f7diag_process_start(void)
@@ -546,8 +588,7 @@ index 0000000..a6a2cd4
 +
 +    f7diag_json_w( image, sizeof(image), params->ImagePathName.Buffer,
 +                   params->ImagePathName.Length / sizeof(WCHAR) );
-+    f7diag_json_w( cmdline, sizeof(cmdline), params->CommandLine.Buffer,
-+                   params->CommandLine.Length / sizeof(WCHAR) );
++    f7diag_cmdline( cmdline, sizeof(cmdline), &params->CommandLine );
 +    if ((ntdll = GetModuleHandleW( L"ntdll.dll" )) &&
 +        (get_build_id = (void *)GetProcAddress( ntdll, "wine_get_build_id" )))
 +        f7diag_json_a( build, sizeof(build), get_build_id() );

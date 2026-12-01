@@ -52,7 +52,7 @@ A file passing 4 MB starts over; a process writes at most 1000 events. Two proce
 
 | Event | Says |
 |---|---|
-| `process.start`, `process.cmdline` | A program started: image name as its parent spelled it, parent pid, machine (`0x8664` is x64), Wine build, `WINEDLLOVERRIDES`; its command line |
+| `process.start`, `process.cmdline` | A program started: image name as its parent spelled it, parent pid, machine (`0x8664` is x64), Wine build, `WINEDLLOVERRIDES`; its command line, or only the program name when the line holds words such as token, ticket, password or login (the file is in shared storage) |
 | `image_name.drive_case_fixed` | Patch 1 did its job: a program asked for the native image name of a process started with a lowercase drive letter and got it. With GTA V: `RockstarService.exe` asking about `Launcher.exe` |
 | `image_name.failed` | A native image name still could not be made, with the reason (`not_a_drive_path`, `no_dos_device`, `buffer_too_small`, `query_failed`) and the status |
 | `exception.unhandled` | A crash, before the program's own crash reporter: code, address, module and offset, message (an unimplemented Wine function is named here) |
