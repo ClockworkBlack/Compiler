@@ -1,160 +1,57 @@
-From c48ee6564a48959451ec6c86617b97903e4fb6e8 Mon Sep 17 00:00:00 2001
+From 7f739bdf734aafcfa3a80785028c025452aa4376 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Mon, 30 Nov 2026 20:08:14 -0600
 Subject: [PATCH] Show the Steam CD key for an owned game
 
-Some Steam games, GTA V among them, use the CD key Steam holds as the
-publisher's activation code. The desktop client shows it under Manage >
-CD keys; this adds the same request (ClientGetLegacyGameKey) and a
-"Show CD key" option in the game's menu that copies it to the clipboard.
+Some Steam games, GTA V Legacy among them, use the CD key Steam holds as
+the publisher's activation code, redeemed once on the publisher account.
+The desktop client shows it under Manage > CD keys. This adds a
+"Show CD key" option to a Steam game's menu that asks Steam for it with
+JavaSteam's SteamApps.getLegacyGameKey (the same ClientGetLegacyGameKey
+request) and shows it in a dialog with Copy. For a Rockstar title the
+dialog also opens Rockstar's activation page.
 ---
- .../app/gamenative/service/SteamService.kt    | 14 +++++
- .../service/callback/LegacyGameKeyCallback.kt | 32 ++++++++++++
- .../service/handler/LegacyGameKeyHandler.kt   | 51 +++++++++++++++++++
+ .../app/gamenative/service/SteamService.kt    | 21 ++++++
  .../gamenative/ui/enums/AppOptionMenuType.kt  |  1 +
- .../library/appscreen/SteamAppScreen.kt       | 19 +++++++
+ .../library/appscreen/SteamAppScreen.kt       | 68 +++++++++++++++++++
  .../library/components/GameOptionsPanel.kt    |  2 +
- app/src/main/res/values/strings.xml           |  4 ++
- 7 files changed, 123 insertions(+)
- create mode 100644 app/src/main/java/app/gamenative/service/callback/LegacyGameKeyCallback.kt
- create mode 100644 app/src/main/java/app/gamenative/service/handler/LegacyGameKeyHandler.kt
+ app/src/main/res/values/strings.xml           | 10 +++
+ 5 files changed, 102 insertions(+)
 
 diff --git a/app/src/main/java/app/gamenative/service/SteamService.kt b/app/src/main/java/app/gamenative/service/SteamService.kt
-index 9862c16..b5b256c 100644
+index 9862c161..de9fe1fb 100644
 --- a/app/src/main/java/app/gamenative/service/SteamService.kt
 +++ b/app/src/main/java/app/gamenative/service/SteamService.kt
-@@ -17,6 +17,7 @@ import app.gamenative.service.PicsAppInfo.resolveAppKeyValues
- import app.gamenative.service.callback.GameInviteCallback
- import app.gamenative.service.cloud.CloseSyncTracker
- import app.gamenative.service.handler.GameInviteHandler
-+import app.gamenative.service.handler.LegacyGameKeyHandler
- import androidx.room.withTransaction
- import app.gamenative.BuildConfig
- import app.gamenative.NetworkMonitor
-@@ -4003,6 +4004,17 @@ class SteamService : Service(), IChallengeUrlChanged {
+@@ -4003,6 +4003,27 @@ class SteamService : Service(), IChallengeUrlChanged {
              return DepotManifestFiles.installedManifests(appDirPath)
          }
  
-+        /** The CD key Steam holds for an owned app (Manage > CD keys on the desktop client), or null. */
++        /**
++         * The CD key Steam holds for an owned app: what the desktop client shows under
++         * Manage > CD keys. Games such as GTA V on Steam use it as their publisher activation code.
++         * Only the signed-in account's own key comes back. Success with null means Steam answered
++         * and holds no key for this app on this account.
++         */
 +        suspend fun getLegacyGameKey(appId: Int): Result<String?> = withContext(Dispatchers.IO) {
-+            val handler = instance?.steamClient?.getHandler(LegacyGameKeyHandler::class.java)
++            val steamApps = instance?._steamApps
 +                ?: return@withContext Result.failure(IllegalStateException("Steam is not connected"))
 +            runCatching {
-+                val callback = handler.getLegacyGameKey(appId).await()
-+                Timber.i("CD key request for app %d: %s, key %s", appId, callback.result, if (callback.key != null) "present" else "absent")
-+                if (callback.result == EResult.OK) callback.key else null
++                val callback = withTimeout(20_000) { steamApps.getLegacyGameKey(appId).toFuture().await() }
++                val key = callback.key?.trim { it <= ' ' }?.takeIf { it.isNotEmpty() }
++                Timber.i("CD key request for app %d: %s, key %s", appId, callback.result, if (key != null) "present" else "absent")
++                when {
++                    key != null -> key
++                    callback.result == EResult.OK -> null
++                    else -> error("Steam answered ${callback.result}")
++                }
 +            }.onFailure { Timber.w(it, "CD key request failed for app %d", appId) }
 +        }
 +
          suspend fun checkPrivateBranchPassword(appId: Int, password: String): Map<String, ByteArray> =
              withContext(Dispatchers.IO) {
                  val steamApps = instance?._steamApps ?: return@withContext emptyMap()
-@@ -4620,6 +4632,8 @@ class SteamService : Service(), IChallengeUrlChanged {
-                 removeHandler(SteamScreenshots::class.java)
-                 // JavaSteam has the protobuf for game invites but no handler for them.
-                 addHandler(GameInviteHandler())
-+                // JavaSteam has the CD key protobufs but no call for them.
-+                addHandler(LegacyGameKeyHandler())
-             }
- 
-             // create the callback manager which will route callbacks to function calls
-diff --git a/app/src/main/java/app/gamenative/service/callback/LegacyGameKeyCallback.kt b/app/src/main/java/app/gamenative/service/callback/LegacyGameKeyCallback.kt
-new file mode 100644
-index 0000000..22d60f0
---- /dev/null
-+++ b/app/src/main/java/app/gamenative/service/callback/LegacyGameKeyCallback.kt
-@@ -0,0 +1,32 @@
-+package app.gamenative.service.callback
-+
-+import `in`.dragonbra.javasteam.base.ClientMsgProtobuf
-+import `in`.dragonbra.javasteam.base.IPacketMsg
-+import `in`.dragonbra.javasteam.enums.EResult
-+import `in`.dragonbra.javasteam.protobufs.steamclient.SteammessagesClientserver.CMsgClientInviteToGame
-+import `in`.dragonbra.javasteam.steam.steamclient.callbackmgr.CallbackMsg
-+
-+/**
-+ * Steam's answer to a CD key request: {uint32 app_id = 1; int32 eresult = 2;
-+ * string legacy_game_key = 3}. Read through a carrier message whose field 3 is also a string;
-+ * fields 1 and 2 arrive as varints, which the carrier keeps as unknown fields.
-+ */
-+class LegacyGameKeyCallback(packetMsg: IPacketMsg) : CallbackMsg() {
-+
-+    val appId: Int
-+    val result: EResult
-+    val key: String?
-+
-+    init {
-+        val resp = ClientMsgProtobuf<CMsgClientInviteToGame.Builder>(
-+            CMsgClientInviteToGame::class.java,
-+            packetMsg,
-+        )
-+        jobID = resp.targetJobID
-+        val unknown = resp.body.build().unknownFields
-+        appId = unknown.getField(1).varintList.firstOrNull()?.toInt() ?: 0
-+        // The proto default for eresult is 2 (Fail) when the field is absent.
-+        result = EResult.from(unknown.getField(2).varintList.firstOrNull()?.toInt() ?: 2)
-+        key = resp.body.connectString.orEmpty().trim().trimEnd('\u0000').ifEmpty { null }
-+    }
-+}
-diff --git a/app/src/main/java/app/gamenative/service/handler/LegacyGameKeyHandler.kt b/app/src/main/java/app/gamenative/service/handler/LegacyGameKeyHandler.kt
-new file mode 100644
-index 0000000..a667d04
---- /dev/null
-+++ b/app/src/main/java/app/gamenative/service/handler/LegacyGameKeyHandler.kt
-@@ -0,0 +1,51 @@
-+package app.gamenative.service.handler
-+
-+import app.gamenative.service.callback.LegacyGameKeyCallback
-+import com.google.protobuf.UnknownFieldSet
-+import `in`.dragonbra.javasteam.base.ClientMsgProtobuf
-+import `in`.dragonbra.javasteam.base.IPacketMsg
-+import `in`.dragonbra.javasteam.enums.EMsg
-+import `in`.dragonbra.javasteam.protobufs.steamclient.SteammessagesClientserver.CMsgClientInviteToGame
-+import `in`.dragonbra.javasteam.steam.handlers.ClientMsgHandler
-+import `in`.dragonbra.javasteam.types.AsyncJobSingle
-+import timber.log.Timber
-+
-+/**
-+ * Asks Steam for the CD key it holds for an owned app: the same request the desktop client sends
-+ * for Manage > CD keys. Games such as GTA V on Steam use that key as their publisher activation
-+ * code. Only the signed-in account's own key comes back; nothing is unlocked or bypassed.
-+ *
-+ * JavaSteam has the message ids but not the two protobufs (CMsgClientGetLegacyGameKey
-+ * {uint32 app_id = 1} and its response {uint32 app_id = 1; int32 eresult = 2;
-+ * string legacy_game_key = 3}), so a generated message is used as the carrier and the fields are
-+ * written and read by number.
-+ */
-+class LegacyGameKeyHandler : ClientMsgHandler() {
-+
-+    fun getLegacyGameKey(appId: Int): AsyncJobSingle<LegacyGameKeyCallback> {
-+        val request = ClientMsgProtobuf<CMsgClientInviteToGame.Builder>(
-+            CMsgClientInviteToGame::class.java,
-+            EMsg.ClientGetLegacyGameKey,
-+        )
-+        val jobId = client.getNextJobID()
-+        request.setSourceJobID(jobId)
-+        request.body.mergeUnknownFields(
-+            UnknownFieldSet.newBuilder()
-+                .addField(1, UnknownFieldSet.Field.newBuilder().addVarint(appId.toLong()).build())
-+                .build(),
-+        )
-+        client.send(request)
-+        return AsyncJobSingle(client, jobId)
-+    }
-+
-+    override fun handleMsg(packetMsg: IPacketMsg) {
-+        if (packetMsg.msgType != EMsg.ClientGetLegacyGameKeyResponse) return
-+        val callback = try {
-+            LegacyGameKeyCallback(packetMsg)
-+        } catch (e: Exception) {
-+            Timber.w(e, "LegacyGameKeyHandler: could not parse the response")
-+            null
-+        } ?: return
-+        client.postCallback(callback)
-+    }
-+}
 diff --git a/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt b/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
-index 493ec90..556bfef 100644
+index 493ec906..556bfefa 100644
 --- a/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
 +++ b/app/src/main/java/app/gamenative/ui/enums/AppOptionMenuType.kt
 @@ -43,6 +43,7 @@ enum class AppOptionMenuType(@StringRes val title: Int) {
@@ -166,37 +63,90 @@ index 493ec90..556bfef 100644
      AddToFavorites(R.string.option_add_to_favorites),
      RemoveFromFavorites(R.string.option_remove_from_favorites),
 diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
-index bb99f07..8e2612c 100644
+index bb99f07a..4f779151 100644
 --- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
 +++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
-@@ -954,6 +954,25 @@ class SteamAppScreen : BaseAppScreen() {
+@@ -954,6 +954,30 @@ class SteamAppScreen : BaseAppScreen() {
                      showBranchDialog(gameId)
                  },
              ),
 +            AppMenuOption(
 +                AppOptionMenuType.ShowCdKey,
 +                onClick = {
-+                    scope.launch {
++                    val rockstarTitle = appInfo.publisher.contains("Rockstar", ignoreCase = true) ||
++                        appInfo.developer.contains("Rockstar", ignoreCase = true)
++                    SnackbarManager.show(context.getString(R.string.cd_key_asking))
++                    // Not the composition's scope: the menu that holds this option may close first.
++                    CoroutineScope(Dispatchers.Main).launch {
 +                        SteamService.getLegacyGameKey(gameId)
 +                            .onSuccess { key ->
 +                                if (key == null) {
 +                                    SnackbarManager.show(context.getString(R.string.cd_key_none))
 +                                } else {
-+                                    val clipboard = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE)
-+                                        as android.content.ClipboardManager
-+                                    clipboard.setPrimaryClip(android.content.ClipData.newPlainText("CD key", key))
-+                                    SnackbarManager.show(context.getString(R.string.cd_key_copied, key))
++                                    showCdKeyDialog(context, key, rockstarTitle)
 +                                }
 +                            }
-+                            .onFailure { SnackbarManager.show(context.getString(R.string.cd_key_failed, it.message ?: "")) }
++                            .onFailure {
++                                SnackbarManager.show(
++                                    context.getString(R.string.cd_key_failed, it.message ?: it.javaClass.simpleName),
++                                )
++                            }
 +                    }
 +                },
 +            ),
          )
  
          if (!isInstalled || isDownloadInProgress) {
+@@ -2202,3 +2226,47 @@ private fun Preview_SteamChangeBranchDialog() {
+         )
+     }
+ }
++
++/** Rockstar's own page for redeeming a Rockstar Activation Code on the signed-in Rockstar account. */
++private const val ROCKSTAR_ACTIVATION_URL = "https://socialclub.rockstargames.com/activate"
++
++/**
++ * Shows a CD key where it can be read and copied. For a Rockstar title the key is the Rockstar
++ * Activation Code that the Rockstar account redeems once, so the dialog also opens Rockstar's page.
++ */
++private fun showCdKeyDialog(context: Context, key: String, rockstarTitle: Boolean) {
++    fun copy() {
++        val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
++        clipboard.setPrimaryClip(android.content.ClipData.newPlainText("CD key", key))
++    }
++    val activity = generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
++        .filterIsInstance<android.app.Activity>()
++        .firstOrNull()
++    if (activity == null || activity.isFinishing || activity.isDestroyed) {
++        copy()
++        SnackbarManager.show(context.getString(R.string.cd_key_copied_with_key, key))
++        return
++    }
++    val message = context.getString(
++        if (rockstarTitle) R.string.cd_key_message_rockstar else R.string.cd_key_message,
++        key,
++    )
++    val builder = android.app.AlertDialog.Builder(activity)
++        .setTitle(R.string.cd_key_title)
++        .setMessage(message)
++        .setPositiveButton(R.string.copy) { _, _ ->
++            copy()
++            SnackbarManager.show(context.getString(R.string.cd_key_copied))
++        }
++        .setNegativeButton(R.string.close, null)
++    if (rockstarTitle) {
++        builder.setNeutralButton(R.string.cd_key_open_rockstar) { _, _ ->
++            copy()
++            runCatching {
++                activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ROCKSTAR_ACTIVATION_URL)))
++            }.onFailure { SnackbarManager.show(context.getString(R.string.cd_key_copied)) }
++        }
++    }
++    val dialog = builder.show()
++    dialog.findViewById<android.widget.TextView>(android.R.id.message)?.setTextIsSelectable(true)
++}
 diff --git a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt b/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
-index 7109d99..bda169d 100644
+index 7109d995..bda169d7 100644
 --- a/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
 +++ b/app/src/main/java/app/gamenative/ui/screen/library/components/GameOptionsPanel.kt
 @@ -408,6 +408,7 @@ private fun getIconForOption(type: AppOptionMenuType): ImageVector {
@@ -216,15 +166,21 @@ index 7109d99..bda169d 100644
              -> gameManagement.add(option)
  
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index 602761a..6d27cc5 100644
+index 602761ab..bcca8ec2 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
-@@ -2521,6 +2521,10 @@
+@@ -2521,6 +2521,16 @@
      <string name="option_move_to_internal_storage">Move to internal storage</string>
      <string name="option_force_cloud_sync">Force cloud sync</string>
      <string name="option_browse_online_saves">Browse online saves</string>
 +    <string name="option_show_cd_key">Show CD key</string>
-+    <string name="cd_key_copied">CD key (copied): %1$s</string>
++    <string name="cd_key_title">CD key</string>
++    <string name="cd_key_asking">Asking Steam for the CD key</string>
++    <string name="cd_key_message">%1$s\n\nThis is the key Steam holds for your copy of this game.</string>
++    <string name="cd_key_message_rockstar">%1$s\n\nThis is the Rockstar Activation Code of your Steam copy. Redeem it once, on the Rockstar account that is linked to this Steam account: it cannot be moved to another account afterwards.\n\nOn Rockstar\'s page choose Use Rockstar Code, type the dashes and leave no spaces.</string>
++    <string name="cd_key_open_rockstar">Rockstar page</string>
++    <string name="cd_key_copied">CD key copied</string>
++    <string name="cd_key_copied_with_key">CD key (copied): %1$s</string>
 +    <string name="cd_key_none">Steam holds no CD key for this game on this account.</string>
 +    <string name="cd_key_failed">Could not get the CD key: %1$s</string>
      <string name="option_force_download_remote">Force download remote saves</string>

@@ -64,7 +64,10 @@ jobs:
           # to run right in this build; Steam sign-in and the library menu do.
           sed -i 's/^        release {$/        release {\n            applicationIdSuffix = ".f7"/' app/build.gradle.kts
           grep -n 'applicationIdSuffix = ".f7"' app/build.gradle.kts
-          echo "side by side: app.gamenative.f7" | tee -a ../upstream.txt
+          # Its own name too, so the install prompt and the home screen tell the two apps apart.
+          sed -i 's|<string name="app_name">GameNative</string>|<string name="app_name">GameNative F7</string>|' app/src/main/res/values/strings.xml
+          grep -n 'name="app_name">GameNative F7<' app/src/main/res/values/strings.xml
+          echo "side by side: app.gamenative.f7, named GameNative F7" | tee -a ../upstream.txt
       - uses: actions/setup-java@v4
         with:
           java-version: "17"
@@ -101,6 +104,18 @@ jobs:
           mkdir -p ../out && cp app/build/outputs/apk/modern/release/*.apk ../out/
           cd ../out && for f in *.apk; do mv "$f" "GameNative-F7-$(git -C ../gn rev-parse --short HEAD)-$f"; done
           sha256sum *.apk | tee SHA256SUMS
+      - name: Check what Android will see when it installs the APK
+        if: ${{ inputs.build_apk }}
+        env:
+          SIDE_BY_SIDE: ${{ inputs.side_by_side }}
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          "$BT/aapt2" dump badging out/*.apk | grep -E "^(package|application-label:|targetSdkVersion|native-code)" | tee -a upstream.txt
+          PKG="$("$BT/aapt2" dump badging out/*.apk | sed -n "s/^package: name='\([^']*\)'.*/\1/p")"
+          if [ "$SIDE_BY_SIDE" = "true" ] && [ "$PKG" != "app.gamenative.f7" ]; then
+            echo "::error::side_by_side was asked for, but the APK's package is $PKG"; exit 1
+          fi
+          "$BT/aapt2" dump xmltree --file AndroidManifest.xml out/*.apk | grep -o -E 'authorities[^"]*="[^"]*"' | sed 's/.*="/provider: "/' | tee -a upstream.txt
       - name: Keep the APK
         if: ${{ inputs.build_apk }}
         uses: actions/upload-artifact@v4
