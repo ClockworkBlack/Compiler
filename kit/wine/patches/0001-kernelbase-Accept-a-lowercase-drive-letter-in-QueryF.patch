@@ -1,0 +1,118 @@
+From 42b1d3d7af7602aee8e0a86d8d1b1859f44412d8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 12:53:41 -0600
+Subject: [PATCH 1/3] kernelbase: Accept a lowercase drive letter in
+ QueryFullProcessImageNameW(PROCESS_NAME_NATIVE).
+
+A process started as "c:\dir\app.exe" keeps the lowercase drive letter in
+its image name, and the native path conversion failed for it with
+STATUS_NO_SUCH_DEVICE (ERROR_NO_SUCH_DEVICE, 433). Windows returns the
+device path regardless of the case of the drive letter.
+
+GTA V's bootstrap PlayGTAV.exe starts the Rockstar Games Launcher with an
+all-lowercase path. The launcher's background service (RockstarService.exe)
+looks up each pipe client's native image path, gets error 433, and rejects
+every message, so the launcher never gets past "Connecting to Rockstar Games
+Services". GetProcessImageFileNameW goes through the same code.
+---
+ dlls/kernel32/tests/process.c | 50 +++++++++++++++++++++++++++++++++++
+ dlls/kernelbase/debug.c       | 10 +++++--
+ 2 files changed, 58 insertions(+), 2 deletions(-)
+
+diff --git a/dlls/kernel32/tests/process.c b/dlls/kernel32/tests/process.c
+index 0ad133a..1bb330f 100644
+--- a/dlls/kernel32/tests/process.c
++++ b/dlls/kernel32/tests/process.c
+@@ -2141,6 +2141,55 @@ static void test_QueryFullProcessImageNameW(void)
+     CloseHandle(hSelf);
+ }
+ 
++/* A process started with a lowercase drive letter in its path still has an NT device path. */
++static void test_QueryFullProcessImageNameW_lowercase_drive(void)
++{
++    WCHAR module_name[MAX_PATH], lower[MAX_PATH], expect[1024], buf[1024];
++    STARTUPINFOW si = { sizeof(si) };
++    PROCESS_INFORMATION pi;
++    DWORD size;
++    BOOL ret;
++
++    if (!pQueryFullProcessImageNameW)
++    {
++        win_skip("QueryFullProcessImageNameW unavailable\n");
++        return;
++    }
++
++    GetModuleFileNameW(NULL, module_name, ARRAY_SIZE(module_name));
++    if (module_name[1] != ':' || module_name[0] < 'A' || module_name[0] > 'Z')
++    {
++        skip("module path %s does not start with an uppercase drive letter\n", wine_dbgstr_w(module_name));
++        return;
++    }
++    lstrcpyW(lower, module_name);
++    lower[0] += 'a' - 'A';
++
++    size = ARRAY_SIZE(expect);
++    ret = pQueryFullProcessImageNameW(GetCurrentProcess(), PROCESS_NAME_NATIVE, expect, &size);
++    ok(ret, "QueryFullProcessImageNameW failed for the current process: %lu\n", GetLastError());
++    if (!ret) return;
++
++    ret = CreateProcessW(lower, NULL, NULL, NULL, FALSE, CREATE_SUSPENDED, NULL, NULL, &si, &pi);
++    ok(ret, "CreateProcessW(%s) failed: %lu\n", wine_dbgstr_w(lower), GetLastError());
++    if (!ret) return;
++
++    size = ARRAY_SIZE(buf);
++    SetLastError(0xdeadbeef);
++    ret = pQueryFullProcessImageNameW(pi.hProcess, PROCESS_NAME_NATIVE, buf, &size);
++    ok(ret, "QueryFullProcessImageNameW(PROCESS_NAME_NATIVE) failed: %lu\n", GetLastError());
++    if (ret)
++    {
++        expect_eq_d(lstrlenW(buf), size);
++        ok(!lstrcmpiW(buf, expect), "got %s, expected %s\n", wine_dbgstr_w(buf), wine_dbgstr_w(expect));
++    }
++
++    TerminateProcess(pi.hProcess, 0);
++    WaitForSingleObject(pi.hProcess, 10000);
++    CloseHandle(pi.hThread);
++    CloseHandle(pi.hProcess);
++}
++
+ static void test_Handles(void)
+ {
+     HANDLE handle = GetCurrentProcess();
+@@ -5798,6 +5847,7 @@ START_TEST(process)
+     test_GetProcessImageFileNameA();
+     test_QueryFullProcessImageNameA();
+     test_QueryFullProcessImageNameW();
++    test_QueryFullProcessImageNameW_lowercase_drive();
+     test_Handles();
+     test_IsWow64Process();
+     test_IsWow64Process2();
+diff --git a/dlls/kernelbase/debug.c b/dlls/kernelbase/debug.c
+index e1784fc..3d0a7ba 100644
+--- a/dlls/kernelbase/debug.c
++++ b/dlls/kernelbase/debug.c
+@@ -1839,8 +1839,14 @@ BOOL WINAPI DECLSPEC_HOTPATCH QueryFullProcessImageNameW( HANDLE process, DWORD
+         WCHAR drive[3];
+         WCHAR device[1024];
+         DWORD ntlen, devlen;
++        WCHAR letter = result->Buffer[0];
+ 
+-        if (result->Buffer[1] != ':' || result->Buffer[0] < 'A' || result->Buffer[0] > 'Z')
++        /* The image name keeps the drive letter as the creator spelled it, so a
++         * process started as "c:\dir\app.exe" has a lowercase one. Drive letters
++         * are case insensitive; Windows returns the device path either way. */
++        if (letter >= 'a' && letter <= 'z') letter -= 'a' - 'A';
++
++        if (result->Buffer[1] != ':' || letter < 'A' || letter > 'Z')
+         {
+             /* We cannot convert it to an NT device path so fail */
+             status = STATUS_NO_SUCH_DEVICE;
+@@ -1848,7 +1854,7 @@ BOOL WINAPI DECLSPEC_HOTPATCH QueryFullProcessImageNameW( HANDLE process, DWORD
+         }
+ 
+         /* Find this drive's NT device path */
+-        drive[0] = result->Buffer[0];
++        drive[0] = letter;
+         drive[1] = ':';
+         drive[2] = 0;
+         if (!QueryDosDeviceW(drive, device, ARRAY_SIZE(device)))

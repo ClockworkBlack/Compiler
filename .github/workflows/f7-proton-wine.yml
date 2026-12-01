@@ -1,0 +1,315 @@
+name: F7 proton-wine build
+
+# Builds GameNative's Proton 11.0-2 arm64ec Wine with the kit's patches (kit/wine/patches) into a
+# .wcp package that GameNative imports: Settings -> Emulation -> Wine/Proton Manager -> Import .wcp
+# Package. It installs next to the official package as proton-11.0-2-arm64ec-<version_code>, and only
+# containers switched to it use it. No game files are in it or touched by it. kit/wine/README.md has
+# the install steps.
+#
+# The SHA-256 check runs on every push that changes kit/wine. The build is manual and takes one to
+# three hours (most of it compiling Wine three times: arm64ec, aarch64 and i386).
+
+on:
+  push:
+    paths: ["kit/wine/**", ".github/workflows/f7-proton-wine.yml"]
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: "GameNative/proton-wine commit the patches apply to (tag proton-11.0-2-20261120)"
+        default: "a23e5548d1e4d8073f2a5a7ce5722cce05c4fda2"
+      version_code:
+        description: "versionCode in profile.json: the package installs as proton-11.0-2-arm64ec-<this>"
+        default: "7001"
+      prefix_pack_ref:
+        description: "GameNative/bionic-prefix-files commit to take prefixPack-arm64ec-11.txz from"
+        default: "6286ac456e4a8376e053ce1ce4f565bd37cc4af4"
+      publish_release:
+        description: "Also attach the .wcp to a prerelease of this repository, for a direct download on the phone"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  BASE_REF: ${{ inputs.base_ref || 'a23e5548d1e4d8073f2a5a7ce5722cce05c4fda2' }}
+
+jobs:
+  sha256-armv8:
+    name: SHA-256 path, ${{ matrix.runner }}, ${{ matrix.cc }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-24.04]
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+      - name: Fetch libtomcrypt at ${{ env.BASE_REF }} and apply the patches to it
+        run: |
+          git init -q wine
+          cd wine
+          git remote add origin https://github.com/GameNative/proton-wine
+          git sparse-checkout set --no-cone /libs/tomcrypt/
+          git fetch -q --depth 1 --filter=blob:none origin "$BASE_REF"
+          git checkout -q FETCH_HEAD
+          git apply --include='libs/tomcrypt/*' ../compiler/kit/wine/patches/*.patch
+          git diff --stat
+      - name: Install ${{ matrix.cc }}
+        run: command -v ${{ matrix.cc }} || (sudo apt-get update && sudo apt-get install -y ${{ matrix.cc }})
+      - name: Build and run the check
+        run: |
+          ${{ matrix.cc }} --version | head -1
+          grep -o 'sha2' /proc/cpuinfo | head -1 || echo "this CPU lists no sha2"
+          ${{ matrix.cc }} -O2 -Wall -DLTC_SHA256_ARMV8_TEST -DLTC_NO_TEST -DLTC_SOURCE \
+            -I wine/libs/tomcrypt/src/headers wine/libs/tomcrypt/src/hashes/sha2/sha256.c \
+            compiler/kit/wine/tests/sha256_armv8_test.c -o sha256_armv8_test
+          ./sha256_armv8_test 256
+
+  build:
+    name: Build proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp
+    if: github.event_name == 'workflow_dispatch'
+    needs: sha256-armv8
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    env:
+      VERSION_CODE: ${{ inputs.version_code }}
+      PREFIX_PACK_REF: ${{ inputs.prefix_pack_ref }}
+      PROTON_VERSION: "11.0-2"
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" \
+            /usr/local/lib/android /opt/hostedtoolcache/CodeQL /usr/share/swift
+          df -h /
+
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+
+      - name: Check out GameNative/proton-wine at ${{ env.BASE_REF }}
+        uses: actions/checkout@v4
+        with:
+          repository: GameNative/proton-wine
+          ref: ${{ env.BASE_REF }}
+          path: wine
+          submodules: recursive
+
+      - name: Apply the kit's patches
+        working-directory: wine
+        run: |
+          git -c user.name="F7 build" -c user.email="f7-build@invalid" am ../compiler/kit/wine/patches/*.patch
+          git log --oneline -5
+          echo "WINE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      # The rest follows GameNative/proton-wine's .github/workflows/build-proton.yml (aarch64 leg).
+      - name: Install build tools
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y build-essential git wget curl unzip flex bison gettext autoconf \
+            automake libtool pkg-config ccache zstd mingw-w64 gcc-multilib g++-multilib \
+            libfreetype6-dev libfreetype6-dev:i386 libpng-dev libpng-dev:i386 zlib1g-dev zlib1g-dev:i386
+
+      - name: Download termuxfs (aarch64)
+        run: |
+          mkdir -p "$HOME/termuxfs/aarch64"
+          cd "$HOME/termuxfs/aarch64"
+          wget -q https://github.com/GameNative/termux-on-gha/releases/download/build-20260218/termuxfs-aarch64.tar
+          tar -xf termuxfs-aarch64.tar
+
+      - name: Cache Android NDK
+        id: cache-ndk
+        uses: actions/cache@v4
+        with:
+          path: ~/Android/Sdk/ndk/27.3.13750724
+          key: android-ndk-r27d
+
+      - name: Set up Android NDK r27d
+        if: steps.cache-ndk.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/Android/Sdk/ndk"
+          cd "$HOME/Android/Sdk/ndk"
+          wget -q https://dl.google.com/android/repository/android-ndk-r27d-linux.zip
+          unzip -q android-ndk-r27d-linux.zip
+          mv android-ndk-r27d 27.3.13750724
+          rm android-ndk-r27d-linux.zip
+
+      - name: Cache LLVM MinGW
+        id: cache-llvm-mingw
+        uses: actions/cache@v4
+        with:
+          path: ~/toolchains/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64
+          key: bylaws-llvm-mingw-20250920
+
+      - name: Set up LLVM MinGW (bylaws 20250920)
+        if: steps.cache-llvm-mingw.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/toolchains"
+          cd "$HOME/toolchains"
+          wget -q https://github.com/bylaws/llvm-mingw/releases/download/20250920/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64.tar.xz
+          tar -xf llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64.tar.xz
+          rm llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64.tar.xz
+
+      - name: Check out ntsync-android v0.2.0
+        uses: actions/checkout@v4
+        with:
+          repository: GameNative/ntsync-android
+          ref: v0.2.0
+          path: ntsync-android
+
+      - name: Set up Rust for ntsync-android
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Cache ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: f7-ccache-aarch64-${{ env.BASE_REF }}-${{ github.run_id }}
+          restore-keys: |
+            f7-ccache-aarch64-${{ env.BASE_REF }}-
+            f7-ccache-aarch64-
+
+      - name: autogen
+        working-directory: wine
+        run: bash autogen.sh
+
+      - name: Cache wine-tools
+        id: cache-wine-tools
+        uses: actions/cache@v4
+        with:
+          path: wine/wine-tools
+          key: f7-wine-tools-${{ env.BASE_REF }}
+
+      - name: Build wine-tools
+        if: steps.cache-wine-tools.outputs.cache-hit != 'true'
+        working-directory: wine
+        run: bash build-scripts/build-step0.sh
+
+      - name: Build sysvshm
+        working-directory: wine
+        run: bash build-scripts/build-step-arm64ec.sh --build-sysvshm
+
+      - name: Build ntsync-android
+        working-directory: wine
+        env:
+          NTSYNC_ANDROID_DIR: ${{ github.workspace }}/ntsync-android
+        run: bash build-scripts/build-step-arm64ec.sh --build-ntsync-android
+
+      - name: Configure
+        working-directory: wine
+        run: bash build-scripts/build-step-arm64ec.sh --configure
+
+      - name: Build
+        working-directory: wine
+        run: bash build-scripts/build-step-arm64ec.sh --build
+
+      - name: ccache stats
+        if: always()
+        run: ccache -s || true
+
+      - name: Install
+        working-directory: wine
+        run: bash build-scripts/build-step-arm64ec.sh --install
+
+      - name: Check that the patched code is in the build
+        run: |
+          set -e
+          out="$HOME/compiled-files-aarch64"
+          objdump="$HOME/toolchains/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64/bin/llvm-objdump"
+          ls "$out/lib/wine"
+          for dir in aarch64-windows i386-windows; do
+            kb="$out/lib/wine/$dir/kernelbase.dll"
+            grep -c F7DiagWriteEvent "$kb" >/dev/null || { echo "no F7DiagWriteEvent in $kb"; exit 1; }
+            grep -c 'image_name.drive_case_fixed' "$kb" >/dev/null || { echo "no f7diag events in $kb"; exit 1; }
+            grep -c 'union_choice' "$out/lib/wine/$dir/wintrust.dll" >/dev/null || { echo "no verify event in $dir/wintrust.dll"; exit 1; }
+            echo "$dir: kernelbase and wintrust carry the F7 changes"
+          done
+          for dll in rsaenh bcrypt; do
+            if "$objdump" -d "$out/lib/wine/aarch64-windows/$dll.dll" > "$RUNNER_TEMP/$dll.txt" 2>&1; then
+              n=$(grep -cE 'sha256(h|h2|su0|su1)' "$RUNNER_TEMP/$dll.txt" || true)
+              echo "aarch64-windows/$dll.dll: $n SHA-256 instructions"
+              [ "$n" -gt 0 ] || { echo "the ARMv8 SHA-256 path is missing from $dll.dll"; exit 1; }
+            else
+              echo "warning: llvm-objdump could not read $dll.dll; SHA-256 instructions not counted"
+              tail -3 "$RUNNER_TEMP/$dll.txt"
+            fi
+          done
+
+      - name: Package the .wcp
+        run: |
+          set -e
+          out="$HOME/compiled-files-aarch64"
+          name="proton-$PROTON_VERSION-arm64ec-$VERSION_CODE"
+          wget -q "https://github.com/GameNative/bionic-prefix-files/raw/$PREFIX_PACK_REF/prefixPack-arm64ec-11.txz" \
+            -O "$out/prefixPack.txz"
+          patches=$(cd compiler/kit/wine/patches && ls *.patch | sed 's/^[0-9]*-//; s/\.patch$//' | paste -sd ';' -)
+          cat > "$out/profile.json" <<EOF
+          {
+            "type": "Proton",
+            "versionName": "$PROTON_VERSION-arm64ec",
+            "versionCode": $VERSION_CODE,
+            "description": "F7: GameNative Proton $PROTON_VERSION arm64ec ($BASE_REF) with the Compiler kit's Wine patches: lowercase drive letters in QueryFullProcessImageNameW (Rockstar Games Launcher service), ARMv8 SHA-256 in rsaenh/bcrypt, and an event log (WINE_F7_EVENTLOG). Built from ClockworkBlack/Compiler ${GITHUB_SHA::12}.",
+            "files": [],
+            "wine": {
+              "binPath": "bin",
+              "libPath": "lib",
+              "prefixPack": "prefixPack.txz"
+            }
+          }
+          EOF
+          python3 -m json.tool "$out/profile.json" > /dev/null
+          cd "$out"
+          tar -I 'zstd -T0 -19' -cf "$GITHUB_WORKSPACE/$name.wcp" bin lib share prefixPack.txz profile.json
+          cd "$GITHUB_WORKSPACE"
+          {
+            echo "package: $name.wcp"
+            echo "gamenative/proton-wine: $BASE_REF"
+            echo "patched tree: $WINE_COMMIT"
+            echo "patches: $patches"
+            echo "prefixPack: GameNative/bionic-prefix-files $PREFIX_PACK_REF"
+            echo "compiler: $GITHUB_SHA"
+            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } > build-info.txt
+          sha256sum "$name.wcp" > SHA256SUMS
+          cat build-info.txt SHA256SUMS
+          ls -la "$name.wcp"
+          tar -I zstd -tf "$name.wcp" | grep -E '^(profile.json|prefixPack.txz|lib/wine/aarch64-windows/kernelbase.dll)$'
+          echo "WCP_NAME=$name" >> "$GITHUB_ENV"
+
+      - name: Upload the package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.WCP_NAME }}
+          path: |
+            ${{ env.WCP_NAME }}.wcp
+            build-info.txt
+            SHA256SUMS
+          retention-days: 30
+          compression-level: 0
+
+  release:
+    name: Attach the .wcp to a prerelease
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_release
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: proton-11.0-2-arm64ec-${{ inputs.version_code }}
+      - name: Create the prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: f7-proton-11.0-2-arm64ec-${{ inputs.version_code }}-run${{ github.run_number }}
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "F7 Proton 11.0-2 arm64ec ${{ inputs.version_code }} (test build)" \
+            --notes-file build-info.txt \
+            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS

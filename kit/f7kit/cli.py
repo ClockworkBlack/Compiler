@@ -12,7 +12,7 @@ import time
 from typing import Dict, List, Optional
 
 from . import (__version__, bench, classify, doctor, importer, ladder, library, log, manifest, nfl, routes, sources,
-               stats, thermal, watch)
+               stats, thermal, watch, winediag)
 from .adb import Adb, AdbError, quote
 from .manifest import ManifestError
 
@@ -640,6 +640,44 @@ def cmd_bundle(args) -> int:
     return EXIT_OK
 
 
+def cmd_winediag(args) -> int:
+    if args.action == "analyze":
+        if not args.paths:
+            raise ManifestError("winediag analyze needs files, folders or zip files to read")
+        rep = winediag.analyze(winediag.read_inputs(args.paths))
+        text = winediag.format_report(rep)
+        if args.json:
+            _print_json({"findings": rep["findings"], "events": rep["events"], "inputs": rep["inputs"]})
+        else:
+            print(text, end="")
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as fh:
+                fh.write(text)
+        return EXIT_OK
+    adb = _adb(args)
+    if args.action == "collect":
+        out = args.out or os.path.join(os.getcwd(), f"wine-diag-{time.strftime('%Y%m%d-%H%M%S')}")
+        res = winediag.collect(adb, out, gn_package=args.gn_package, extra_dirs=args.remote_dir)
+        with open(res["report"], encoding="utf-8") as fh:
+            print(fh.read(), end="")
+        if args.zip:
+            print(f"Zip: {winediag.zip_folder(out, out.rstrip(os.sep) + '.zip')}")
+        print(f"Folder: {out} ({len(res['files'])} files, redacted; read them before sharing)")
+        return EXIT_OK
+    # watch
+    adb.ensure_device()
+    proc = adb.popen(["logcat", "-v", "time"] + ([] if args.from_start else ["-T", "1"]) + ["-s", "ProcessOutput"])
+    keep = open(args.save, "a", encoding="utf-8") if args.save else None
+    print("Showing F7 events and Wine errors from GameNative (Ctrl+C to stop)...", flush=True)
+    try:
+        winediag.watch_lines(iter(proc.stdout.readline, ""), sys.stdout, keep)
+    finally:
+        proc.terminate()
+        if keep:
+            keep.close()
+    return EXIT_OK
+
+
 # ── parser ───────────────────────────────────────────────────────────────────
 
 def build_parser() -> argparse.ArgumentParser:
@@ -813,6 +851,21 @@ def build_parser() -> argparse.ArgumentParser:
     lg = sub.add_parser("logs", help="list recent session logs")
     lg.add_argument("--last", type=int, default=15)
     lg.set_defaults(func=cmd_logs)
+
+    wd = sub.add_parser("winediag", help="Wine in GameNative: collect, read or watch the F7 Wine build's events "
+                                         "and the logs around them")
+    wd.add_argument("action", choices=["collect", "analyze", "watch"])
+    wd.add_argument("paths", nargs="*", help="analyze: files, folders or zip files (a collect folder, Rockstar's "
+                                             "launcher.log or service_log.txt, wine_debug.log, a logcat)")
+    wd.add_argument("--out", help="collect: the folder to write (default ./wine-diag-<time>); analyze: also write "
+                                  "the report to this file")
+    wd.add_argument("--zip", action="store_true", help="collect: also zip the folder")
+    wd.add_argument("--remote-dir", action="append", help="collect: another folder on the phone to take text files "
+                                                          "from (repeatable)")
+    wd.add_argument("--save", help="watch: also append what is shown to this file")
+    wd.add_argument("--from-start", action="store_true", help="watch: begin with what logcat already holds")
+    wd.add_argument("--json", action="store_true", help="analyze: print findings and events as JSON")
+    wd.set_defaults(func=cmd_winediag)
 
     bu = sub.add_parser("bundle", help="zip session logs (redacted) to share for troubleshooting")
     bu.add_argument("sessions", nargs="*", help="session ids or folders (default: the last one)")

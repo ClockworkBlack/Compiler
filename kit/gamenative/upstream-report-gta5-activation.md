@@ -55,6 +55,8 @@ Container variable `STEAMHOST_LAUNCH_PARAMS` replaces the stand-in's launch para
 
 So the remaining blocker is inside the service's check of its caller on this Wine/FEX build, not a container setting.
 
+**Cause in Wine.** `433` is `ERROR_NO_SUCH_DEVICE`. `PlayGTAV.exe` starts the launcher with an all-lowercase path, so the launcher's image name begins `c:`. `QueryFullProcessImageNameW(PROCESS_NAME_NATIVE)` (and `GetProcessImageFileNameW`) in Wine's kernelbase only converts an image name that begins with an uppercase drive letter and fails with `STATUS_NO_SUCH_DEVICE` otherwise; Windows converts either. The service asks for that name about its pipe client, so it rejects every message. The same check is in upstream Wine. A patch with a conformance test, an event log for these failures, and a build of proton-11.0-2 arm64ec carrying them are in the Compiler repository's `kit/wine` (patch `0001` is the fix; it applies to `proton-11.0-2-20261120`).
+
 **Related, same device**
 
 With *Steam Type* **Normal** on the same container, the Steam client logs on, starts updating Steamworks Common Redistributables (app 228980, depots 228984 and 228990) and is gone about two seconds later with no shutdown line in `bootstrap_log.txt`; GameNative logs `gamescopereaper: No guest process left. Ending session.` Four runs, the same point each time.

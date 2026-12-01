@@ -93,6 +93,7 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
 | `watch` | Checks tracked projects for new releases and triages them |
 | `nfl check / prepare / push` | NFL Street Reborn helper for Dolphin |
 | `logs`, `bundle` | Lists session logs; zips them, redacted, for troubleshooting |
+| `winediag collect / analyze / watch` | Wine in GameNative: pulls the [F7 Wine build](wine/README.md)'s events and GameNative's logcat lines (redacted) and says what happened; reads Rockstar's and Wine's logs too; `watch` shows events live |
 
 Global options: `-v` (show every step, keep every raw output), `-q`, `--serial`, `--adb`, `--log-dir`, `--no-log`.
 
@@ -118,6 +119,8 @@ python3 kit/f7.py bundle --last 3 # zip them; e-mail, IP and MAC addresses, Wi-F
 ```
 
 Review a bundle before posting it: logcat can contain other apps' messages.
+
+For a Windows game in GameNative, `python3 kit/f7.py winediag collect --zip` does the same for the game's side: the F7 Wine build's events (process starts, crashes with module and offset, failed or slow signature checks), GameNative's logcat lines only, and a `report.md` with findings. See [`wine/README.md`](wine/README.md).
 
 Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` tag (with the kit's build it also logs each ladder and the thermal headroom of every cap change); its Samsung driver under `SamsungPerformanceDriver`; its launch overrides under `IntentLaunchManager`. Banana Native's own log comes from its Settings → Share log; Dolphin's from `Logs/dolphin.log` when logging is on.
 

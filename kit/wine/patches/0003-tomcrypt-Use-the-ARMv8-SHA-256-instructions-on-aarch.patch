@@ -1,0 +1,181 @@
+From bbd85e8428d7ae799f0c72109150aeaf2f1eaa0c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 13:17:32 -0600
+Subject: [PATCH 3/3] tomcrypt: Use the ARMv8 SHA-256 instructions on aarch64
+ and arm64ec.
+
+rsaenh and bcrypt hash with libtomcrypt's portable C code, which on a phone
+makes WinVerifyTrust of a large signed program take a large part of a second.
+A service that checks the program at the other end of a pipe before it answers
+can then miss the client's reply deadline.
+
+The instructions are used when PF_ARM_V8_CRYPTO_INSTRUCTIONS_AVAILABLE is set,
+read from the shared user data page since this library imports nothing. They
+are written as inline assembly on GCC vector types because clang's arm_neon.h
+does not build for arm64ec in every version. x86 builds are unchanged.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
+---
+ libs/tomcrypt/src/hashes/sha2/sha256.c | 141 +++++++++++++++++++++++++
+ 1 file changed, 141 insertions(+)
+
+diff --git a/libs/tomcrypt/src/hashes/sha2/sha256.c b/libs/tomcrypt/src/hashes/sha2/sha256.c
+index 693e74b..b912c9f 100644
+--- a/libs/tomcrypt/src/hashes/sha2/sha256.c
++++ b/libs/tomcrypt/src/hashes/sha2/sha256.c
+@@ -52,6 +52,140 @@ static const ulong32 K[64] = {
+ };
+ #endif
+ 
++/* Wine: use the ARMv8 SHA-256 instructions when the CPU has them. On Windows that is
++ * reported as PF_ARM_V8_CRYPTO_INSTRUCTIONS_AVAILABLE, read here from the shared user
++ * data page as IsProcessorFeaturePresent() does, since this library imports nothing.
++ * Built for aarch64 and arm64ec; other code is unchanged. The instructions are written
++ * as inline assembly on GCC vector types, because clang's arm_neon.h does not build
++ * for arm64ec in every version. */
++#if !defined(LTC_NO_SHA256_ARMV8) && (defined(__GNUC__) || defined(__clang__)) && \
++    (defined(__aarch64__) || defined(__arm64ec__) || defined(_M_ARM64) || defined(_M_ARM64EC))
++#define LTC_SHA256_ARMV8
++
++typedef unsigned int sha256_armv8_v4 __attribute__((vector_size(16)));
++typedef unsigned char sha256_armv8_b16 __attribute__((vector_size(16)));
++
++static const unsigned int sha256_armv8_k[64] = {
++    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
++    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
++    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
++    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
++    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
++    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
++    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
++    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
++};
++
++#ifdef LTC_SHA256_ARMV8_TEST
++/* Set by a test program on Linux, where there is no shared user data page. */
++extern int ltc_sha256_armv8_enabled;
++#define sha256_armv8_available() (ltc_sha256_armv8_enabled)
++#else
++static int sha256_armv8_available(void)
++{
++    static volatile int available = -1;
++    int ret = available;
++
++    if (ret < 0)
++    {
++        /* KUSER_SHARED_DATA.ProcessorFeatures is at 0x7ffe0274; index 30 */
++        ret = *(volatile const unsigned char *)(size_t)(0x7ffe0274 + 30) != 0;
++        available = ret;
++    }
++    return ret;
++}
++#endif
++
++#define SHA256_ARMV8_ASM(insn) ".arch_extension sha2\n\t" insn
++
++/* SHA256H: four rounds on ABCD */
++static inline sha256_armv8_v4 sha256_armv8_h(sha256_armv8_v4 abcd, sha256_armv8_v4 efgh, sha256_armv8_v4 wk)
++{
++    __asm__( SHA256_ARMV8_ASM("sha256h %q0, %q1, %2.4s") : "+w"(abcd) : "w"(efgh), "w"(wk) );
++    return abcd;
++}
++
++/* SHA256H2: four rounds on EFGH, given ABCD from before SHA256H */
++static inline sha256_armv8_v4 sha256_armv8_h2(sha256_armv8_v4 efgh, sha256_armv8_v4 abcd, sha256_armv8_v4 wk)
++{
++    __asm__( SHA256_ARMV8_ASM("sha256h2 %q0, %q1, %2.4s") : "+w"(efgh) : "w"(abcd), "w"(wk) );
++    return efgh;
++}
++
++/* SHA256SU0 and SHA256SU1: the next four schedule words */
++static inline sha256_armv8_v4 sha256_armv8_schedule(sha256_armv8_v4 w0, sha256_armv8_v4 w1,
++                                                    sha256_armv8_v4 w2, sha256_armv8_v4 w3)
++{
++    __asm__( SHA256_ARMV8_ASM("sha256su0 %0.4s, %1.4s") : "+w"(w0) : "w"(w1) );
++    __asm__( SHA256_ARMV8_ASM("sha256su1 %0.4s, %1.4s, %2.4s") : "+w"(w0) : "w"(w2), "w"(w3) );
++    return w0;
++}
++
++static inline sha256_armv8_v4 sha256_armv8_load(const void *p)
++{
++    sha256_armv8_v4 v;
++    memcpy(&v, p, sizeof(v));
++    return v;
++}
++
++/* the message words are big-endian */
++static inline sha256_armv8_v4 sha256_armv8_load_be(const unsigned char *p)
++{
++    sha256_armv8_b16 b;
++    memcpy(&b, p, sizeof(b));
++    b = __builtin_shufflevector(b, b, 3, 2, 1, 0, 7, 6, 5, 4, 11, 10, 9, 8, 15, 14, 13, 12);
++    return (sha256_armv8_v4)b;
++}
++
++#define SHA256_ARMV8_ROUNDS4(w, k) do { \
++    sha256_armv8_v4 wk = (w) + sha256_armv8_load(k), prev = abcd; \
++    abcd = sha256_armv8_h(prev, efgh, wk); \
++    efgh = sha256_armv8_h2(efgh, prev, wk); \
++} while (0)
++
++static void sha256_compress_armv8(ulong32 *state, const unsigned char *buf)
++{
++    sha256_armv8_v4 abcd, efgh, abcd_start, efgh_start, w0, w1, w2, w3;
++    unsigned int st[8];
++    int t;
++
++    for (t = 0; t < 8; t++) st[t] = state[t];
++    abcd = abcd_start = sha256_armv8_load(st);
++    efgh = efgh_start = sha256_armv8_load(st + 4);
++
++    w0 = sha256_armv8_load_be(buf);
++    w1 = sha256_armv8_load_be(buf + 16);
++    w2 = sha256_armv8_load_be(buf + 32);
++    w3 = sha256_armv8_load_be(buf + 48);
++
++    SHA256_ARMV8_ROUNDS4(w0, sha256_armv8_k);
++    SHA256_ARMV8_ROUNDS4(w1, sha256_armv8_k + 4);
++    SHA256_ARMV8_ROUNDS4(w2, sha256_armv8_k + 8);
++    SHA256_ARMV8_ROUNDS4(w3, sha256_armv8_k + 12);
++
++    for (t = 16; t < 64; t += 16) {
++        /* W[t..t+3] from W[t-16..t-13], W[t-12..t-9], W[t-8..t-5] and W[t-4..t-1] */
++        w0 = sha256_armv8_schedule(w0, w1, w2, w3);
++        SHA256_ARMV8_ROUNDS4(w0, sha256_armv8_k + t);
++        w1 = sha256_armv8_schedule(w1, w2, w3, w0);
++        SHA256_ARMV8_ROUNDS4(w1, sha256_armv8_k + t + 4);
++        w2 = sha256_armv8_schedule(w2, w3, w0, w1);
++        SHA256_ARMV8_ROUNDS4(w2, sha256_armv8_k + t + 8);
++        w3 = sha256_armv8_schedule(w3, w0, w1, w2);
++        SHA256_ARMV8_ROUNDS4(w3, sha256_armv8_k + t + 12);
++    }
++
++    abcd += abcd_start;
++    efgh += efgh_start;
++    memcpy(st, &abcd, sizeof(abcd));
++    memcpy(st + 4, &efgh, sizeof(efgh));
++    for (t = 0; t < 8; t++) state[t] = st[t];
++}
++
++#undef SHA256_ARMV8_ROUNDS4
++#undef SHA256_ARMV8_ASM
++#endif /* LTC_SHA256_ARMV8 */
++
+ /* Various logical functions */
+ #define Ch(x,y,z)       (z ^ (x & (y ^ z)))
+ #define Maj(x,y,z)      (((x | y) & z) | (x & y))
+@@ -75,6 +209,13 @@ static int  sha256_compress(hash_state * md, unsigned char *buf)
+ #endif
+     int i;
+ 
++#ifdef LTC_SHA256_ARMV8
++    if (sha256_armv8_available()) {
++        sha256_compress_armv8(md->sha256.state, buf);
++        return CRYPT_OK;
++    }
++#endif
++
+     /* copy state into S */
+     for (i = 0; i < 8; i++) {
+         S[i] = md->sha256.state[i];
