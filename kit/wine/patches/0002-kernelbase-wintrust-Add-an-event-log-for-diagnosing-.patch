@@ -1,0 +1,757 @@
+From a97221abf6fe2b7bc96d15707700477e1a176c5b Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 13:08:36 -0600
+Subject: [PATCH 2/3] kernelbase, wintrust: Add an event log for diagnosing
+ programs in GameNative (F7 builds).
+
+Wine prints nothing for these by default (GameNative runs with WINEDEBUG=-all),
+so a program that fails a check without saying why leaves no trace. Events are
+JSON lines written to stderr, which GameNative copies into the Android log as
+ProcessOutput, and to a file: the one WINE_F7_EVENTLOG names, else
+/storage/emulated/0/Download/F7/wine-events.log, else
+C:\ProgramData\f7-wine-events.log. WINE_F7_EVENTLOG=off turns them off.
+
+Events:
+- process.start / process.cmdline: image name as the creator spelled it, parent,
+  machine, Wine build and WINEDLLOVERRIDES; the command line.
+- image_name.drive_case_fixed / image_name.failed from QueryFullProcessImageNameW.
+- exception.unhandled from UnhandledExceptionFilter, before any program filter
+  runs, with the module and offset (the loader lock is only tried).
+- wintrust verify: WinVerifyTrust calls that fail or take 50 ms or more, with
+  the file and the time taken.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
+---
+ dlls/kernelbase/Makefile.in     |   1 +
+ dlls/kernelbase/debug.c         | 101 ++++++++-
+ dlls/kernelbase/f7diag.c        | 362 ++++++++++++++++++++++++++++++++
+ dlls/kernelbase/kernelbase.h    |   6 +
+ dlls/kernelbase/kernelbase.spec |   1 +
+ dlls/kernelbase/main.c          |   1 +
+ dlls/wintrust/wintrust_main.c   | 100 +++++++++
+ 7 files changed, 571 insertions(+), 1 deletion(-)
+ create mode 100644 dlls/kernelbase/f7diag.c
+
+diff --git a/dlls/kernelbase/Makefile.in b/dlls/kernelbase/Makefile.in
+index 2e33b6b..61a11aa 100644
+--- a/dlls/kernelbase/Makefile.in
++++ b/dlls/kernelbase/Makefile.in
+@@ -10,6 +10,7 @@ x86_64_EXTRADLLFLAGS = -Wl,--image-base,0x174000000
+ SOURCES = \
+ 	console.c \
+ 	debug.c \
++	f7diag.c \
+ 	file.c \
+ 	kernelbase.rc \
+ 	loader.c \
+diff --git a/dlls/kernelbase/debug.c b/dlls/kernelbase/debug.c
+index 3d0a7ba..b9dbd25 100644
+--- a/dlls/kernelbase/debug.c
++++ b/dlls/kernelbase/debug.c
+@@ -526,6 +526,76 @@ static void format_exception_msg( const EXCEPTION_POINTERS *ptr, char *buffer, i
+ }
+ 
+ 
++/* F7 builds: reports an exception that reached the top level to the event log
++ * (f7diag.c). The module lookup only tries the loader lock, so a crash while another
++ * thread holds it cannot hang here. */
++static void f7diag_exception_event( const EXCEPTION_RECORD *rec, DWORD fault_tid )
++{
++    EXCEPTION_POINTERS ptrs = { (EXCEPTION_RECORD *)rec, NULL };
++    char message[256], text[320], module[160] = "";
++    LDR_DATA_TABLE_ENTRY *mod;
++    ULONG_PTR offset = 0, magic;
++    ULONG locked = 0;
++
++    message[0] = 0;
++    format_exception_msg( &ptrs, message, sizeof(message) - 1 );
++    message[sizeof(message) - 1] = 0;
++    f7diag_json_a( text, sizeof(text), message );
++
++    if (!LdrLockLoaderLock( 2, &locked, &magic ) && locked == 1)
++    {
++        if (!LdrFindEntryForAddress( rec->ExceptionAddress, &mod ))
++        {
++            f7diag_json_w( module, sizeof(module), mod->BaseDllName.Buffer,
++                           mod->BaseDllName.Length / sizeof(WCHAR) );
++            offset = (char *)rec->ExceptionAddress - (char *)mod->DllBase;
++        }
++        LdrUnlockLoaderLock( 0, magic );
++    }
++    else strcpy( module, "(loader lock busy)" );
++
++    f7diag_event( "kernelbase", "exception.unhandled",
++                  "\"code\":\"0x%08lx\",\"flags\":\"0x%lx\",\"address\":\"%p\",\"module\":\"%s\","
++                  "\"offset\":\"0x%Ix\",\"fault_tid\":%lu,\"message\":\"%s\"",
++                  rec->ExceptionCode, rec->ExceptionFlags, rec->ExceptionAddress, module, offset,
++                  fault_tid, text );
++}
++
++static EXCEPTION_RECORD f7diag_overflow_record;
++static DWORD f7diag_overflow_tid;
++
++static DWORD WINAPI f7diag_overflow_proc( void *arg )
++{
++    f7diag_exception_event( &f7diag_overflow_record, f7diag_overflow_tid );
++    return 0;
++}
++
++/* Runs before any filter, since a program's own crash handler may end the process
++ * from inside its filter. */
++static void f7diag_exception( const EXCEPTION_POINTERS *ptr )
++{
++    static LONG count;
++    const EXCEPTION_RECORD *rec = ptr->ExceptionRecord;
++    HANDLE thread;
++
++    if (rec->ExceptionFlags & EXCEPTION_NESTED_CALL) return;
++    if (InterlockedIncrement( &count ) > 5) return;
++    if (rec->ExceptionCode != EXCEPTION_STACK_OVERFLOW)
++    {
++        f7diag_exception_event( rec, GetCurrentThreadId() );
++        return;
++    }
++    /* Only the guaranteed stack is left, so the event is written from another thread. */
++    f7diag_overflow_record = *rec;
++    f7diag_overflow_tid = GetCurrentThreadId();
++    if ((thread = CreateThread( NULL, 0, f7diag_overflow_proc, NULL, 0, NULL )))
++    {
++        WaitForSingleObject( thread, 2000 );
++        CloseHandle( thread );
++    }
++}
++
++
+ /******************************************************************
+  *		start_debugger
+  *
+@@ -767,6 +837,8 @@ LONG WINAPI UnhandledExceptionFilter( EXCEPTION_POINTERS *epointers )
+         }
+     }
+ 
++    f7diag_exception( epointers );
++
+     if (!NtCurrentTeb()->Peb->BeingDebugged)
+     {
+         if (rec->ExceptionCode == CONTROL_C_EXIT)
+@@ -1820,6 +1892,24 @@ BOOL WINAPI DECLSPEC_HOTPATCH QueryFullProcessImageNameA( HANDLE process, DWORD
+ }
+ 
+ 
++/* F7 builds: reports to the event log (f7diag.c) when a native image name needed its
++ * drive letter case fixed or could not be made. A program that checks the signature
++ * of the process at the other end of a pipe fails without saying why otherwise. */
++static void f7diag_image_name( HANDLE process, const UNICODE_STRING *image, DWORD flags,
++                               const char *reason, NTSTATUS status )
++{
++    static LONG fixed, failed;
++    char path[400];
++
++    if (InterlockedIncrement( status ? &failed : &fixed ) > (status ? 20 : 3)) return;
++    path[0] = 0;
++    if (image) f7diag_json_w( path, sizeof(path), image->Buffer, image->Length / sizeof(WCHAR) );
++    f7diag_event( "kernelbase", status ? "image_name.failed" : "image_name.drive_case_fixed",
++                  "\"reason\":\"%s\",\"target_pid\":%lu,\"flags\":%lu,\"path\":\"%s\",\"status\":\"0x%08lx\"",
++                  reason, GetProcessId( process ), flags, path, (ULONG)status );
++}
++
++
+ /******************************************************************
+  *         QueryFullProcessImageNameW   (kernelbase.@)
+  */
+@@ -1832,7 +1922,11 @@ BOOL WINAPI DECLSPEC_HOTPATCH QueryFullProcessImageNameW( HANDLE process, DWORD
+     NTSTATUS status;
+ 
+     status = get_process_image_file_name( process, buffer, sizeof(buffer), &dynamic_buffer, &result );
+-    if (status) return set_ntstatus( status );
++    if (status)
++    {
++        f7diag_image_name( process, NULL, flags, "query_failed", status );
++        return set_ntstatus( status );
++    }
+ 
+     if (flags & PROCESS_NAME_NATIVE && result->Length > 2 * sizeof(WCHAR))
+     {
+@@ -1850,6 +1944,7 @@ BOOL WINAPI DECLSPEC_HOTPATCH QueryFullProcessImageNameW( HANDLE process, DWORD
+         {
+             /* We cannot convert it to an NT device path so fail */
+             status = STATUS_NO_SUCH_DEVICE;
++            f7diag_image_name( process, result, flags, "not_a_drive_path", status );
+             goto cleanup;
+         }
+ 
+@@ -1860,6 +1955,7 @@ BOOL WINAPI DECLSPEC_HOTPATCH QueryFullProcessImageNameW( HANDLE process, DWORD
+         if (!QueryDosDeviceW(drive, device, ARRAY_SIZE(device)))
+         {
+             status = STATUS_NO_SUCH_DEVICE;
++            f7diag_image_name( process, result, flags, "no_dos_device", status );
+             goto cleanup;
+         }
+ 
+@@ -1868,8 +1964,11 @@ BOOL WINAPI DECLSPEC_HOTPATCH QueryFullProcessImageNameW( HANDLE process, DWORD
+         if (ntlen + 1 > *size)
+         {
+             status = STATUS_BUFFER_TOO_SMALL;
++            f7diag_image_name( process, result, flags, "buffer_too_small", status );
+             goto cleanup;
+         }
++        if (letter != result->Buffer[0])
++            f7diag_image_name( process, result, flags, "lowercase_drive", STATUS_SUCCESS );
+         *size = ntlen;
+ 
+         memcpy( name, device, devlen * sizeof(*device) );
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+new file mode 100644
+index 0000000..a6a2cd4
+--- /dev/null
++++ b/dlls/kernelbase/f7diag.c
+@@ -0,0 +1,362 @@
++/*
++ * Event log for diagnosing Windows programs in GameNative (F7 builds)
++ *
++ * Copyright 2026 The Compiler project authors
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
++ */
++
++/*
++ * Events are JSON objects, one per line, written whatever WINEDEBUG says:
++ *
++ * - to a file: the one WINE_F7_EVENTLOG names (a Windows path such as
++ *   D:\F7\wine-events.log, or a Unix path such as /sdcard/F7/wine-events.log;
++ *   missing folders are created), else /storage/emulated/0/Download/F7/wine-events.log
++ *   when the app may write there, else C:\ProgramData\f7-wine-events.log;
++ * - to stderr, prefixed with "f7diag: ". GameNative copies guest output into the
++ *   Android log under the tag ProcessOutput, so `adb logcat` shows events live.
++ *
++ * WINE_F7_EVENTLOG=stderr keeps only the stderr copy; WINE_F7_EVENTLOG=off turns
++ * events off. The file is cut back to empty once it passes 4 MB, and a process
++ * writes at most 1000 events. Processes append to the same file without a lock, so
++ * two writing at the same moment can lose a line; the stderr copy keeps it.
++ */
++
++#include <stdarg.h>
++#include <stdio.h>
++#include <string.h>
++
++#include "ntstatus.h"
++#define WIN32_NO_STATUS
++#include "windef.h"
++#include "winbase.h"
++#include "winternl.h"
++
++#include "kernelbase.h"
++#include "wine/debug.h"
++
++#define F7DIAG_MAX_FILE_SIZE  (4 * 1024 * 1024)
++#define F7DIAG_MAX_EVENTS     1000
++#define F7DIAG_LINE_SIZE      1536
++#define F7DIAG_PREFIX         "f7diag: "
++
++static RTL_RUN_ONCE f7diag_once = RTL_RUN_ONCE_INIT;
++static HANDLE f7diag_file;
++static BOOL f7diag_on;
++static LONG f7diag_count;
++static char f7diag_exe[128];
++
++/* Escapes a UTF-16 string for a JSON string value; len < 0 means NUL-terminated. */
++int f7diag_json_w( char *dst, int size, const WCHAR *src, int len )
++{
++    int pos = 0, i;
++
++    if (size <= 0) return 0;
++    for (i = 0; src && (len < 0 ? src[i] != 0 : i < len); i++)
++    {
++        WCHAR c = src[i];
++        char tmp[8];
++        int n;
++
++        if (c == '"' || c == '\\') { tmp[0] = '\\'; tmp[1] = (char)c; n = 2; }
++        else if (c >= 0x20 && c < 0x7f) { tmp[0] = (char)c; n = 1; }
++        else
++        {
++            static const char hex[] = "0123456789abcdef";
++            tmp[0] = '\\'; tmp[1] = 'u';
++            tmp[2] = hex[(c >> 12) & 0xf]; tmp[3] = hex[(c >> 8) & 0xf];
++            tmp[4] = hex[(c >> 4) & 0xf]; tmp[5] = hex[c & 0xf];
++            n = 6;
++        }
++        if (pos + n >= size) break;
++        memcpy( dst + pos, tmp, n );
++        pos += n;
++    }
++    dst[pos] = 0;
++    return pos;
++}
++
++/* Same for an 8-bit string. */
++int f7diag_json_a( char *dst, int size, const char *src )
++{
++    int pos = 0;
++
++    if (size <= 0) return 0;
++    for (; src && *src; src++)
++    {
++        unsigned char c = *src;
++        char tmp[8];
++        int n;
++
++        if (c == '"' || c == '\\') { tmp[0] = '\\'; tmp[1] = c; n = 2; }
++        else if (c >= 0x20 && c < 0x7f) { tmp[0] = c; n = 1; }
++        else
++        {
++            static const char hex[] = "0123456789abcdef";
++            tmp[0] = '\\'; tmp[1] = 'u'; tmp[2] = '0'; tmp[3] = '0';
++            tmp[4] = hex[c >> 4]; tmp[5] = hex[c & 0xf];
++            n = 6;
++        }
++        if (pos + n >= size) break;
++        memcpy( dst + pos, tmp, n );
++        pos += n;
++    }
++    dst[pos] = 0;
++    return pos;
++}
++
++static NTSTATUS f7diag_create( HANDLE *handle, WCHAR *nt_path, ACCESS_MASK access, ULONG disposition,
++                               ULONG options, ULONG attributes )
++{
++    UNICODE_STRING name;
++    OBJECT_ATTRIBUTES attr;
++    IO_STATUS_BLOCK io;
++
++    RtlInitUnicodeString( &name, nt_path );
++    InitializeObjectAttributes( &attr, &name, OBJ_CASE_INSENSITIVE, 0, NULL );
++    return NtCreateFile( handle, access | SYNCHRONIZE, &attr, &io, NULL, attributes,
++                         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, disposition,
++                         options | FILE_SYNCHRONOUS_IO_NONALERT, NULL, 0 );
++}
++
++/* Creates the folders above the file; nt_path starts with \??\X:\ or \??\unix/. */
++static void f7diag_create_parents( WCHAR *nt_path )
++{
++    WCHAR *p, *start = nt_path + 4;
++    HANDLE dir;
++
++    if (!wcsncmp( start, L"unix", 4 )) start += 5;
++    else start += 3;
++    for (p = start; *p; p++)
++    {
++        WCHAR saved;
++
++        if (*p != '\\' && *p != '/') continue;
++        saved = *p;
++        *p = 0;
++        if (!f7diag_create( &dir, nt_path, FILE_LIST_DIRECTORY, FILE_OPEN_IF, FILE_DIRECTORY_FILE,
++                            FILE_ATTRIBUTE_DIRECTORY ))
++            NtClose( dir );
++        *p = saved;
++    }
++}
++
++static BOOL f7diag_open( WCHAR *nt_path )
++{
++    FILE_STANDARD_INFORMATION info;
++    IO_STATUS_BLOCK io;
++    HANDLE file;
++    NTSTATUS status;
++
++    status = f7diag_create( &file, nt_path, FILE_APPEND_DATA | FILE_READ_ATTRIBUTES, FILE_OPEN_IF,
++                            FILE_NON_DIRECTORY_FILE, FILE_ATTRIBUTE_NORMAL );
++    if (status == STATUS_OBJECT_PATH_NOT_FOUND)
++    {
++        f7diag_create_parents( nt_path );
++        status = f7diag_create( &file, nt_path, FILE_APPEND_DATA | FILE_READ_ATTRIBUTES, FILE_OPEN_IF,
++                                FILE_NON_DIRECTORY_FILE, FILE_ATTRIBUTE_NORMAL );
++    }
++    if (status) return FALSE;
++
++    if (!NtQueryInformationFile( file, &io, &info, sizeof(info), FileStandardInformation ) &&
++        info.EndOfFile.QuadPart > F7DIAG_MAX_FILE_SIZE)
++    {
++        HANDLE fresh;
++
++        if (!f7diag_create( &fresh, nt_path, FILE_GENERIC_WRITE, FILE_OVERWRITE_IF,
++                            FILE_NON_DIRECTORY_FILE, FILE_ATTRIBUTE_NORMAL ))
++            NtClose( fresh );
++    }
++    f7diag_file = file;
++    return TRUE;
++}
++
++static DWORD WINAPI f7diag_init( RTL_RUN_ONCE *once, void *param, void **context )
++{
++    static const WCHAR shared_path[] = L"\\??\\unix/storage/emulated/0/Download/F7/wine-events.log";
++    static const WCHAR prefix_path[] = L"\\??\\C:\\ProgramData\\f7-wine-events.log";
++    UNICODE_STRING var = RTL_CONSTANT_STRING( L"WINE_F7_EVENTLOG" ), value;
++    const UNICODE_STRING *image = &NtCurrentTeb()->Peb->ProcessParameters->ImagePathName;
++    WCHAR buffer[MAX_PATH + 1], path[MAX_PATH + 16];
++    const WCHAR *base = image->Buffer;
++    int i;
++
++    for (i = 0; i < image->Length / sizeof(WCHAR); i++)
++        if (image->Buffer[i] == '\\' || image->Buffer[i] == '/') base = image->Buffer + i + 1;
++    f7diag_json_w( f7diag_exe, sizeof(f7diag_exe), base,
++                   image->Length / sizeof(WCHAR) - (base - image->Buffer) );
++
++    value.Buffer = buffer;
++    value.Length = 0;
++    value.MaximumLength = sizeof(buffer) - sizeof(WCHAR);
++    if (RtlQueryEnvironmentVariable_U( NULL, &var, &value )) value.Length = 0;
++    buffer[value.Length / sizeof(WCHAR)] = 0;
++
++    if (!wcsicmp( buffer, L"off" ) || !wcsicmp( buffer, L"none" ) || !wcscmp( buffer, L"0" ))
++        return TRUE;
++    f7diag_on = TRUE;
++    if (!wcsicmp( buffer, L"stderr" )) return TRUE;
++
++    if (buffer[0] == '/')
++    {
++        wcscpy( path, L"\\??\\unix" );
++        wcscat( path, buffer );
++        f7diag_open( path );
++    }
++    else if (buffer[0] && buffer[1] == ':' && (buffer[2] == '\\' || buffer[2] == '/'))
++    {
++        wcscpy( path, L"\\??\\" );
++        wcscat( path, buffer );
++        for (i = 4; path[i]; i++) if (path[i] == '/') path[i] = '\\';
++        f7diag_open( path );
++    }
++    else
++    {
++        wcscpy( path, shared_path );
++        if (!f7diag_open( path ))
++        {
++            wcscpy( path, prefix_path );
++            f7diag_open( path );
++        }
++    }
++    return TRUE;
++}
++
++static void f7diag_write( const char *source, const char *event, const char *format, va_list args )
++{
++    static const char cut[] = ",\"f7diag_cut\":true";
++    /* stderr gets the prefix and the line in one write, which also bypasses ntdll's
++     * 1020-byte debug line buffer */
++    char output[sizeof(F7DIAG_PREFIX) - 1 + F7DIAG_LINE_SIZE] = F7DIAG_PREFIX;
++    char *line = output + sizeof(F7DIAG_PREFIX) - 1;
++    DWORD last_error = NtCurrentTeb()->LastErrorValue;
++    LARGE_INTEGER now;
++    TIME_FIELDS tf;
++    LONG count;
++    int len, n, room;
++
++    RtlRunOnceExecuteOnce( &f7diag_once, f7diag_init, NULL, NULL );
++    if (!f7diag_on) goto done;
++    count = InterlockedIncrement( &f7diag_count );
++    if (count > F7DIAG_MAX_EVENTS + 1) goto done;
++
++    NtQuerySystemTime( &now );
++    RtlTimeToTimeFields( &now, &tf );
++    /* every field here is bounded, so this always fits */
++    len = snprintf( line, F7DIAG_LINE_SIZE,
++                    "{\"t\":\"%04u-%02u-%02uT%02u:%02u:%02u.%03uZ\",\"pid\":%lu,\"tid\":%lu,"
++                    "\"exe\":\"%s\",\"src\":\"%s\",\"ev\":\"%s\"",
++                    (unsigned int)tf.Year, (unsigned int)tf.Month, (unsigned int)tf.Day,
++                    (unsigned int)tf.Hour, (unsigned int)tf.Minute, (unsigned int)tf.Second,
++                    (unsigned int)tf.Milliseconds,
++                    GetCurrentProcessId(), GetCurrentThreadId(), f7diag_exe, source,
++                    count > F7DIAG_MAX_EVENTS ? "f7diag.limit_reached" : event );
++    if (len < 0 || len > F7DIAG_LINE_SIZE - (int)sizeof(cut) - 3) goto done;
++
++    if (count <= F7DIAG_MAX_EVENTS && format && *format)
++    {
++        /* leave room for "}\n" and the terminating NUL */
++        room = F7DIAG_LINE_SIZE - 3 - (len + 1);
++        n = vsnprintf( line + len + 1, room, format, args );
++        if (n >= 0 && n < room)
++        {
++            line[len] = ',';
++            len += 1 + n;
++        }
++        else
++        {
++            /* the members did not fit: keep the line valid JSON without them */
++            memcpy( line + len, cut, sizeof(cut) - 1 );
++            len += sizeof(cut) - 1;
++        }
++    }
++    line[len++] = '}';
++    line[len++] = '\n';
++    line[len] = 0;
++
++    if (f7diag_file)
++    {
++        IO_STATUS_BLOCK io;
++        NtWriteFile( f7diag_file, NULL, NULL, NULL, &io, line, len, NULL, NULL );
++    }
++    __wine_dbg_write( output, sizeof(F7DIAG_PREFIX) - 1 + len );
++done:
++    NtCurrentTeb()->LastErrorValue = last_error;
++}
++
++/* format: JSON members to add to the event, as in "\"path\":\"%s\",\"ms\":%lu". */
++void f7diag_event( const char *source, const char *event, const char *format, ... )
++{
++    va_list args;
++
++    va_start( args, format );
++    f7diag_write( source, event, format, args );
++    va_end( args );
++}
++
++/***********************************************************************
++ *         F7DiagWriteEvent   (kernelbase.@)
++ *
++ * For other modules: detail holds JSON members, already escaped.
++ */
++void WINAPI F7DiagWriteEvent( const char *source, const char *event, const char *detail )
++{
++    char src[64], ev[96];
++
++    if (!source || !event) return;
++    f7diag_json_a( src, sizeof(src), source );
++    f7diag_json_a( ev, sizeof(ev), event );
++    if (detail && *detail) f7diag_event( src, ev, "%s", detail );
++    else f7diag_event( src, ev, NULL );
++}
++
++/* Called once from DllMain: what started, from where and how, so a run can be read
++ * as a timeline. The image name is kept as the creator spelled it. */
++void f7diag_process_start(void)
++{
++    const RTL_USER_PROCESS_PARAMETERS *params = NtCurrentTeb()->Peb->ProcessParameters;
++    UNICODE_STRING var = RTL_CONSTANT_STRING( L"WINEDLLOVERRIDES" ), value;
++    const char * (CDECL *get_build_id)(void) = NULL;
++    char image[256], cmdline[640], build[80] = "", overrides[320] = "";
++    PROCESS_BASIC_INFORMATION pbi;
++    IMAGE_NT_HEADERS *nt;
++    WCHAR buffer[512];
++    HMODULE ntdll;
++
++    f7diag_json_w( image, sizeof(image), params->ImagePathName.Buffer,
++                   params->ImagePathName.Length / sizeof(WCHAR) );
++    f7diag_json_w( cmdline, sizeof(cmdline), params->CommandLine.Buffer,
++                   params->CommandLine.Length / sizeof(WCHAR) );
++    if ((ntdll = GetModuleHandleW( L"ntdll.dll" )) &&
++        (get_build_id = (void *)GetProcAddress( ntdll, "wine_get_build_id" )))
++        f7diag_json_a( build, sizeof(build), get_build_id() );
++
++    value.Buffer = buffer;
++    value.Length = 0;
++    value.MaximumLength = sizeof(buffer) - sizeof(WCHAR);
++    if (!RtlQueryEnvironmentVariable_U( NULL, &var, &value ))
++        f7diag_json_w( overrides, sizeof(overrides), buffer, value.Length / sizeof(WCHAR) );
++
++    if (NtQueryInformationProcess( GetCurrentProcess(), ProcessBasicInformation, &pbi, sizeof(pbi), NULL ))
++        pbi.InheritedFromUniqueProcessId = 0;
++    nt = RtlImageNtHeader( NtCurrentTeb()->Peb->ImageBaseAddress );
++
++    f7diag_event( "kernelbase", "process.start",
++                  "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
++                  "\"dll_overrides\":\"%s\"",
++                  (ULONG_PTR)pbi.InheritedFromUniqueProcessId, nt ? nt->FileHeader.Machine : 0,
++                  build, image, overrides );
++    f7diag_event( "kernelbase", "process.cmdline", "\"cmdline\":\"%s\"", cmdline );
++}
+diff --git a/dlls/kernelbase/kernelbase.h b/dlls/kernelbase/kernelbase.h
+index e46ca0f..2681d58 100644
+--- a/dlls/kernelbase/kernelbase.h
++++ b/dlls/kernelbase/kernelbase.h
+@@ -56,4 +56,10 @@ static inline BOOL set_ntstatus( NTSTATUS status )
+ #define HeapReAlloc(heap, flags, ptr, size) RtlReAllocateHeap(heap, flags, ptr, size)
+ #define HeapFree(heap, flags, ptr) RtlFreeHeap(heap, flags, ptr)
+ 
++/* f7diag.c */
++extern void f7diag_event( const char *source, const char *event, const char *format, ... );
++extern int f7diag_json_w( char *dst, int size, const WCHAR *src, int len );
++extern int f7diag_json_a( char *dst, int size, const char *src );
++extern void f7diag_process_start(void);
++
+ #endif /* __WINE_KERNELBASE_H */
+diff --git a/dlls/kernelbase/kernelbase.spec b/dlls/kernelbase/kernelbase.spec
+index 2f924ee..0cc8e64 100644
+--- a/dlls/kernelbase/kernelbase.spec
++++ b/dlls/kernelbase/kernelbase.spec
+@@ -351,6 +351,7 @@
+ @ stdcall ExpandEnvironmentStringsW(wstr ptr long)
+ @ stdcall ExpungeConsoleCommandHistoryA(str)
+ @ stdcall ExpungeConsoleCommandHistoryW(wstr)
++@ stdcall -private F7DiagWriteEvent(str str str)
+ @ stdcall FatalAppExitA(long str)
+ @ stdcall FatalAppExitW(long wstr)
+ @ stdcall FileTimeToLocalFileTime(ptr ptr)
+diff --git a/dlls/kernelbase/main.c b/dlls/kernelbase/main.c
+index fb88cfc..86aa44b 100644
+--- a/dlls/kernelbase/main.c
++++ b/dlls/kernelbase/main.c
+@@ -50,6 +50,7 @@ BOOL WINAPI DllMain( HINSTANCE hinst, DWORD reason, LPVOID reserved )
+         init_locale( hinst );
+         init_startup_info( NtCurrentTeb()->Peb->ProcessParameters );
+         init_console();
++        f7diag_process_start();
+     }
+     return TRUE;
+ }
+diff --git a/dlls/wintrust/wintrust_main.c b/dlls/wintrust/wintrust_main.c
+index 2292100..6e0d501 100644
+--- a/dlls/wintrust/wintrust_main.c
++++ b/dlls/wintrust/wintrust_main.c
+@@ -18,6 +18,8 @@
+  */
+ 
+ #include <stdarg.h>
++#include <stdio.h>
++#include <string.h>
+ 
+ #include "windef.h"
+ #include "winbase.h"
+@@ -32,6 +34,7 @@
+ #include "cryptdlg.h"
+ #include "cryptuiapi.h"
+ #include "wintrust_priv.h"
++#include "wine/exception.h"
+ #include "wine/debug.h"
+ 
+ WINE_DEFAULT_DEBUG_CHANNEL(wintrust);
+@@ -637,6 +640,96 @@ static void dump_wintrust_data(WINTRUST_DATA *data)
+     }
+ }
+ 
++/* F7 builds: escapes a file name for a JSON string value. */
++static void f7diag_json_w( char *dst, size_t size, const WCHAR *src )
++{
++    static const char hex[] = "0123456789abcdef";
++    size_t pos = 0;
++
++    for (; src && *src; src++)
++    {
++        WCHAR c = *src;
++
++        if (c == '"' || c == '\\')
++        {
++            if (pos + 2 >= size) break;
++            dst[pos++] = '\\';
++            dst[pos++] = c;
++        }
++        else if (c >= 0x20 && c < 0x7f)
++        {
++            if (pos + 1 >= size) break;
++            dst[pos++] = c;
++        }
++        else
++        {
++            if (pos + 6 >= size) break;
++            dst[pos++] = '\\';
++            dst[pos++] = 'u';
++            dst[pos++] = hex[(c >> 12) & 0xf];
++            dst[pos++] = hex[(c >> 8) & 0xf];
++            dst[pos++] = hex[(c >> 4) & 0xf];
++            dst[pos++] = hex[c & 0xf];
++        }
++    }
++    dst[pos] = 0;
++}
++
++/* F7 builds: a verification that fails or takes 50 ms or more goes to the event log
++ * in kernelbase (dlls/kernelbase/f7diag.c) with the file and the time it took. A caller
++ * with a deadline, such as a service checking the program at the other end of a pipe
++ * before it replies, can then be matched against it. */
++static void f7diag_verify( const WINTRUST_DATA *data, DWORD state_action, LONG err,
++                           const LARGE_INTEGER *start )
++{
++    static void (WINAPI *write_event)( const char *, const char *, const char * );
++    static LONG count;
++    DWORD last_error = GetLastError();
++    LARGE_INTEGER now, freq;
++    char path[400], detail[600];
++    const WCHAR *file = NULL;
++    DWORD union_choice = 0;
++    LONGLONG ms;
++
++    QueryPerformanceCounter( &now );
++    QueryPerformanceFrequency( &freq );
++    ms = freq.QuadPart ? (now.QuadPart - start->QuadPart) * 1000 / freq.QuadPart : 0;
++    if (!err && ms < 50) return;
++    if (InterlockedIncrement( &count ) > 30) return;
++    if (!write_event)
++    {
++        HMODULE kernelbase = GetModuleHandleW( L"kernelbase.dll" );
++
++        if (kernelbase) write_event = (void *)GetProcAddress( kernelbase, "F7DiagWriteEvent" );
++        if (!write_event) goto done;
++    }
++
++    path[0] = 0;
++    __TRY
++    {
++        if (data && WVT_ISINSTRUCT(WINTRUST_DATA, data->cbStruct, pFile))
++        {
++            union_choice = data->dwUnionChoice;
++            if (union_choice == WTD_CHOICE_FILE && data->pFile)
++                file = data->pFile->pcwszFilePath;
++            else if (union_choice == WTD_CHOICE_CATALOG && data->pCatalog)
++                file = data->pCatalog->pcwszMemberFilePath;
++        }
++        f7diag_json_w( path, sizeof(path), file );
++    }
++    __EXCEPT_PAGE_FAULT
++    {
++        strcpy( path, "(unreadable)" );
++    }
++    __ENDTRY
++    snprintf( detail, sizeof(detail),
++              "\"file\":\"%s\",\"result\":\"0x%08lx\",\"ms\":%lu,\"state_action\":%ld,\"union_choice\":%lu",
++              path, (ULONG)err, (ULONG)ms, (LONG)state_action, union_choice );
++    write_event( "wintrust", "verify", detail );
++done:
++    SetLastError( last_error );
++}
++
+ /***********************************************************************
+  *		WinVerifyTrust (WINTRUST.@)
+  *
+@@ -666,7 +759,10 @@ LONG WINAPI WinVerifyTrust( HWND hwnd, GUID *ActionID, LPVOID ActionData )
+     static const GUID cert_action_verify = CERT_CERTIFICATE_ACTION_VERIFY;
+     LONG err = ERROR_SUCCESS;
+     WINTRUST_DATA *actionData = ActionData;
++    DWORD f7diag_state_action = ~0u;
++    LARGE_INTEGER f7diag_start;
+ 
++    QueryPerformanceCounter( &f7diag_start );
+     TRACE("(%p, %s, %p)\n", hwnd, debugstr_guid(ActionID), ActionData);
+     dump_wintrust_data(ActionData);
+ 
+@@ -693,6 +789,7 @@ LONG WINAPI WinVerifyTrust( HWND hwnd, GUID *ActionID, LPVOID ActionData )
+             TRACE("no dwStateAction, assuming WTD_STATEACTION_IGNORE\n");
+             stateAction = WTD_STATEACTION_IGNORE;
+         }
++        f7diag_state_action = stateAction;
+         switch (stateAction)
+         {
+         case WTD_STATEACTION_IGNORE:
+@@ -709,6 +806,9 @@ LONG WINAPI WinVerifyTrust( HWND hwnd, GUID *ActionID, LPVOID ActionData )
+         }
+     }
+ 
++    /* the old-style actions above do not take a WINTRUST_DATA */
++    f7diag_verify( f7diag_state_action != ~0u ? actionData : NULL, f7diag_state_action, err,
++                   &f7diag_start );
+     if (err) SetLastError(err);
+     TRACE("returning %08lx\n", err);
+     return err;

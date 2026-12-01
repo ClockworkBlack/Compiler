@@ -1,0 +1,76 @@
+# F7 Wine: GameNative's Proton 11.0-2 arm64ec with three patches
+
+A build of the Wine that GameNative ships (GameNative/proton-wine, tag `proton-11.0-2-20261120`, commit `a23e5548d1`) with the patches in [`patches/`](patches). It installs in the official GameNative app as a second Wine version, `proton-11.0-2-arm64ec-7001`; only a container switched to it uses it. Games, their containers' files and the app itself are not changed, and nothing is downloaded again.
+
+It was made for GTA V Legacy's *Activation Required*: on the Fold 7, Rockstar's own launcher reaches *Connecting to Rockstar Games Services* and its service rejects every message with `Last error: 433` and `Unhandled message` (the device runs are in [`../gamenative/README.md`](../gamenative/README.md)). Patch 1 is the cause found in Wine; patches 2 and 3 make the next run tell us what happened and give the service's first reply more room.
+
+| Patch | What it changes | Why |
+|---|---|---|
+| `0001` kernelbase: lowercase drive letter | `QueryFullProcessImageNameW(PROCESS_NAME_NATIVE)` (and `GetProcessImageFileNameW`, which uses it) returns the `\Device\HarddiskVolumeN\...` path for a process whose image name has a lowercase drive letter, as Windows does. Wine failed with `ERROR_NO_SUCH_DEVICE` (433). Comes with a Wine conformance test. | `PlayGTAV.exe` starts the launcher as `c:\program files\rockstar games\launcher\launcher.exe`. Rockstar's service asks for the native image name of the process at the other end of its pipe, gets 433, logs `Last error: 433` and drops the message. Still present in upstream Wine, so this patch can be sent there too. |
+| `0002` event log | Every process writes JSON lines for: its start (image name as spelled, parent, machine, Wine build, `WINEDLLOVERRIDES`) and command line; image names it fixed or could not make; unhandled exceptions, with module and offset, before any program's own crash handler runs; signature checks (`WinVerifyTrust`) that fail or take 50 ms or more, with the file and the time. Written whatever `WINEDEBUG` says. | GameNative runs Wine with `WINEDEBUG=-all`, so none of this reached any log, and the traces that did (`+wintrust` and friends) slowed the service enough to change the result. |
+| `0003` ARMv8 SHA-256 | rsaenh and bcrypt hash with the CPU's SHA-256 instructions instead of portable C. Checked against the portable code and the standard test vectors on an ARM64 machine by the workflow. | The service checks the launcher's signature, which hashes all of `Launcher.exe` (29.5 MB), before it answers, and the launcher waits only 0.5 s for that first answer. |
+
+## Get the package
+
+1. On GitHub: **Actions** > **F7 proton-wine build** > **Run workflow**, defaults as they are. It takes one to three hours.
+2. The run's page lists the artifact **proton-11.0-2-arm64ec-7001**: a zip holding the `.wcp`, `build-info.txt` and `SHA256SUMS`. With **publish_release** ticked, the `.wcp` is also attached to a prerelease of this repository, which downloads on the phone directly.
+
+The workflow first checks the SHA-256 code on an ARM64 runner, then builds Wine with GameNative's own scripts and toolchains, checks that the patched code is in the DLLs, and packages it the way GameNative's releases are packaged. The package is not stored in this repository.
+
+## Install and switch GTA V's container to it
+
+1. Put `proton-11.0-2-arm64ec-7001.wcp` on the phone: extract the artifact zip in the Files app, or on the Chromebook `unzip` it and `adb push proton-11.0-2-arm64ec-7001.wcp /sdcard/Download/`.
+2. GameNative > **Settings** > **Emulation** > **Wine/Proton Manager** > **Import .wcp Package**, pick the file, then **Install Package**. If it says *Untrusted Files Detected*, that is its warning for a package it did not build itself: **Install Anyway**.
+3. GTA V > **Edit container** > **General** > Wine version: **proton-11.0-2-arm64ec-7001**. Leave the rest as it was for the last run: `STEAMHOST_LAUNCH_PARAMS=-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`, `WINEDLLOVERRIDES=dxgi,d3d9,d3d10,d3d10_1,d3d10core,d3d11=b`, FEXCore preset **Denuvo**, Wine debug logs off, no `WINEDEBUG`.
+4. **Play**. When the launcher asks for the Rockstar account and the e-mailed code, type them into the launcher yourself.
+
+If **Play** answers *Unable to launch game, please try reinstalling the game*, the Wine switch has rebuilt the container's Windows folders and the launcher is gone. Set `STEAMHOST_LAUNCH_PARAMS=-nobattleye` for one **Play** so `PlayGTAV.exe` installs the launcher again (step 1 of the device runs), then put the `-forceLauncherPath` value back.
+
+## See what happens
+
+The events go to `Download/F7/wine-events.log` on the phone when GameNative may write there, else to `C:\ProgramData\f7-wine-events.log` in the container, and always to logcat. On the Chromebook, with wireless debugging connected:
+
+```sh
+python3 kit/f7.py winediag watch            # live: events and Wine's errors as they happen
+python3 kit/f7.py winediag collect --zip    # afterwards: events, GameNative's logcat lines, device facts, report.md
+python3 kit/f7.py winediag analyze FOLDER_OR_FILES...   # read a collect folder plus launcher.log, service_log.txt, wine_debug.log
+```
+
+`collect` takes sign-in codes (`authCode`, `loginGuid`), tokens, tickets, Steam IDs, Steam sign-in links, account names, e-mail and IP addresses out of every file it writes, keeps only GameNative's lines from logcat, and leaves the rest of the phone alone. Read the folder before sharing it anyway. Rockstar's own logs sit inside the container (`Documents\Rockstar Games\Launcher\launcher.log`, `C:\ProgramData\Rockstar Games\Launcher\service_log.txt`); copy them out the way you did before and give them to `analyze` with the collect folder.
+
+Without the Chromebook, `adb logcat -s ProcessOutput | grep f7diag` shows the same lines, and the events file can be opened in any text editor on the phone.
+
+| `WINE_F7_EVENTLOG` (container variable) | Where events go |
+|---|---|
+| not set | `/storage/emulated/0/Download/F7/wine-events.log`, else `C:\ProgramData\f7-wine-events.log`; and logcat |
+| a Unix path, e.g. `/storage/emulated/0/Download/F7/gta.log` | that file (folders are made); and logcat |
+| a Windows path, e.g. `D:\F7\gta.log` | that file; and logcat |
+| `stderr` | logcat only |
+| `off` | nothing |
+
+A file passing 4 MB starts over; a process writes at most 1000 events. Two processes writing in the same instant can lose a line in the file; logcat keeps it.
+
+| Event | Says |
+|---|---|
+| `process.start`, `process.cmdline` | A program started: image name as its parent spelled it, parent pid, machine (`0x8664` is x64), Wine build, `WINEDLLOVERRIDES`; its command line |
+| `image_name.drive_case_fixed` | Patch 1 did its job: a program asked for the native image name of a process started with a lowercase drive letter and got it. With GTA V: `RockstarService.exe` asking about `Launcher.exe` |
+| `image_name.failed` | A native image name still could not be made, with the reason (`not_a_drive_path`, `no_dos_device`, `buffer_too_small`, `query_failed`) and the status |
+| `exception.unhandled` | A crash, before the program's own crash reporter: code, address, module and offset, message (an unimplemented Wine function is named here) |
+| `verify` (from wintrust) | A signature check that failed or took 50 ms or more: file, result (`0x00000000` is success), milliseconds |
+
+## Reading the result
+
+| What the events and logs show | What it means | Next |
+|---|---|---|
+| `image_name.drive_case_fixed` from `RockstarService.exe`, and `launcher.log` has `Handshake received from service` | The cause found is fixed; the launcher talks to its service | Sign in to the Rockstar account in the launcher and let it start GTA V once; then see whether *Activation Required* is gone |
+| `drive_case_fixed` events, but `Handshake with service timed out` | The service accepted the launcher but answered late | The `verify` events give the signature check's time; send the collect folder |
+| `service_log.txt` still has `Last error: 433`, and no F7 events at all | The container is not on the F7 Wine | Check step 3 |
+| `exception.unhandled` | A program crashed; module and offset say where | Send the collect folder |
+
+## Undo
+
+Set GTA V's container back to **proton-11.0-2-arm64ec-13**; the package can then be removed in the Wine/Proton Manager. To put the container back as it was before these runs, see the end of the GTA V section in [`../gamenative/README.md`](../gamenative/README.md).
+
+## Changing the patches
+
+The patches are `git format-patch` output against `a23e5548d1`. To change one: apply them to a checkout of GameNative/proton-wine at that commit with `git am`, change, commit, and export again with `git format-patch -o kit/wine/patches a23e5548d1`. The SHA-256 check runs on every push that touches `kit/wine`; [`tests/sha256_armv8_test.c`](tests/sha256_armv8_test.c) has its own build line. Like Wine, the patches are under the LGPL 2.1 or later.
