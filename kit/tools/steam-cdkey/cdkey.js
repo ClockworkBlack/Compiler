@@ -9,6 +9,7 @@
  *   node cdkey.js             GTA V Legacy
  *   node cdkey.js 12345       another app id
  *   node cdkey.js --password  sign in with account name and password instead of a QR code
+ *   node cdkey.js --check     no sign-in: checks the libraries and that Steam answers, then stops
  *
  * The sign-in is Steam's own. Either you approve a QR code in the Steam mobile app, or you type
  * your account name and password here and they go to Steam only. Nothing is saved: no token,
@@ -19,7 +20,7 @@ const readline = require('readline');
 const {Writable} = require('stream');
 
 const DEFAULT_APP = 271590; // Grand Theft Auto V Legacy
-const ROCKSTAR_ACTIVATION_URL = 'https://socialclub.rockstargames.com/activate';
+const ROCKSTAR_LAUNCHER_URL = 'https://socialclub.rockstargames.com/rockstar-games-launcher';
 
 function fail(message, code) {
 	console.error('\n' + message);
@@ -49,14 +50,16 @@ try {
 const {LoginSession, EAuthTokenPlatformType, EAuthSessionGuardType, EResult} = SteamSession;
 
 function parseArgs(argv) {
-	let options = {appid: DEFAULT_APP, password: false};
+	let options = {appid: DEFAULT_APP, password: false, check: false};
 	for (let arg of argv) {
 		if (arg == '--password') {
 			options.password = true;
+		} else if (arg == '--check') {
+			options.check = true;
 		} else if (/^\d{1,10}$/.test(arg)) {
 			options.appid = Number(arg);
 		} else {
-			fail('Usage: node cdkey.js [app id] [--password]', 2);
+			fail('Usage: node cdkey.js [app id] [--password | --check]', 2);
 		}
 	}
 	return options;
@@ -196,10 +199,23 @@ function requestKey(refreshToken, appid) {
 		};
 		let timer = setTimeout(() => finish(new Error('Steam did not answer within 60 seconds.')), 60000);
 
+		// steam-user gives Steam 10 seconds per request. A key that Steam has to assign first can
+		// take longer, so a request that only ran out of time is sent again.
+		let attempt = 0;
+		let request = () => {
+			attempt++;
+			client.getLegacyGameKey(appid).then(({key}) => finish(null, key), (err) => {
+				if (!settled && attempt < 4 && isSlowAnswer(err)) {
+					console.log('Steam has not answered yet, asking again ...');
+					setTimeout(request, 2000);
+				} else {
+					finish(err);
+				}
+			});
+		};
+
 		client.on('error', (err) => finish(err));
-		client.on('loggedOn', () => {
-			client.getLegacyGameKey(appid).then(({key}) => finish(null, key), (err) => finish(err));
-		});
+		client.on('loggedOn', request);
 		client.logOn({
 			refreshToken,
 			// A number of our own, so this logon does not replace the one GameNative has open.
@@ -207,6 +223,56 @@ function requestKey(refreshToken, appid) {
 			machineName: 'F7 kit (CD key)'
 		});
 	});
+}
+
+/** True for an answer that never came or that asks to try again, as opposed to a refusal. */
+function isSlowAnswer(err) {
+	if (!err) {
+		return false;
+	}
+	if (err.eresult !== undefined) {
+		let E = SteamUser.EResult;
+		return [E.Busy, E.Timeout, E.Pending, E.ServiceUnavailable, E.TryAnotherCM].includes(err.eresult);
+	}
+	return /timed? ?out/i.test(err.message || '');
+}
+
+/**
+ * --check: no sign-in. Confirms the libraries are the ones this script was written against and
+ * that Steam answers the first step of the QR sign-in, then cancels that sign-in.
+ */
+async function selfCheck() {
+	let problems = [];
+	if (typeof SteamUser.prototype.getLegacyGameKey != 'function') {
+		problems.push('steam-user has no getLegacyGameKey');
+	}
+	if (typeof LoginSession.prototype.startWithQR != 'function' || !EAuthTokenPlatformType || EAuthTokenPlatformType.SteamClient === undefined) {
+		problems.push('steam-session has no QR sign-in for the Steam client');
+	}
+	if (problems.length) {
+		fail('check: ' + problems.join('; ') + '. Run "npm install" again in this folder.', 3);
+	}
+	let session = new LoginSession(EAuthTokenPlatformType.SteamClient, {machineFriendlyName: 'F7 kit (CD key)'});
+	session.on('error', () => {});
+	let start;
+	try {
+		start = await session.startWithQR();
+	} catch (ex) {
+		fail('check: the libraries load, but Steam did not answer the sign-in request: ' + describe(ex), 4);
+	}
+	session.cancelLoginAttempt();
+	let host = '';
+	try {
+		host = new URL(start.qrChallengeUrl).host;
+	} catch (ex) {
+		fail('check: Steam answered without a sign-in link.', 4);
+	}
+	if (qrcode) {
+		qrcode.generate('https://' + host + '/', {small: true});
+	}
+	console.log(`check: ok. Node.js ${process.version}, the Steam libraries load, and Steam answered with a sign-in link on ${host}.`);
+	console.log(qrcode ? 'check: the QR drawing above is a sample, not a sign-in.' : 'check: qrcode-terminal is missing, so the sign-in would show a link only.');
+	process.exit(0);
 }
 
 function describe(err) {
@@ -219,6 +285,9 @@ function describe(err) {
 
 async function main() {
 	let options = parseArgs(process.argv.slice(2));
+	if (options.check) {
+		return selfCheck();
+	}
 	console.log(`CD key for Steam app ${options.appid}${options.appid == DEFAULT_APP ? ' (Grand Theft Auto V Legacy)' : ''}\n`);
 
 	let refreshToken;
@@ -233,6 +302,9 @@ async function main() {
 	try {
 		key = await requestKey(refreshToken, options.appid);
 	} catch (ex) {
+		if (isSlowAnswer(ex)) {
+			fail(`Steam did not give an answer for app ${options.appid} (${describe(ex)}). That is Steam being slow, not a refusal: run the command again in a minute.`);
+		}
 		if (ex.eresult !== undefined || /No key returned/.test(ex.message || '')) {
 			fail(`Steam returned no CD key for app ${options.appid} on this account: ${describe(ex)}.\n` +
 				'Either the account does not own the app, or this app has no CD key.');
@@ -243,9 +315,11 @@ async function main() {
 	console.log('\n    ' + key + '\n');
 	console.log('Keep it to yourself: whoever redeems it first owns the activation.');
 	if (options.appid == DEFAULT_APP) {
-		console.log('\nRedeem it once, signed in to the Rockstar account that is linked to this Steam account:');
-		console.log('  ' + ROCKSTAR_ACTIVATION_URL);
-		console.log('Choose "Use Rockstar Code", type the dashes, leave no spaces, then Activate and Confirm.');
+		console.log('\nRedeem it once in the Rockstar Games Launcher, signed in to the Rockstar account that is');
+		console.log('linked to this Steam account: your picture at the top right, then Redeem Code.');
+		console.log('The launcher is a Windows program (Steam is not needed for this step):');
+		console.log('  ' + ROCKSTAR_LAUNCHER_URL);
+		console.log('Rockstar\'s activation web page has refused Steam keys that the launcher then accepted.');
 	}
 	process.exit(0);
 }
