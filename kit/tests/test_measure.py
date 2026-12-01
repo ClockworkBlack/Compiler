@@ -192,3 +192,16 @@ class LadderTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewSurfaceFlingerTest(unittest.TestCase):
+    def test_requested_layer_state_and_exit_events(self):
+        listing = ("RequestedLayerState{775499e app.gamenative/app.gamenative.MainActivityAliasDefault#21393 parentId=21384}\n"
+                   "RequestedLayerState{13ff28a SurfaceView[app.gamenative/app.gamenative.MainActivityAliasDefault]@0(BLAST)#21928 parentId=21927}\n")
+        self.assertEqual(bench.pick_layer(listing, "app.gamenative")[0],
+                         "SurfaceView[app.gamenative/app.gamenative.MainActivityAliasDefault]@0(BLAST)#21928")
+        line = "I ActivityManager: Process PhantomProcessRecord {a6356de 28453:27052:Z:\\gn-activate.exe/u0a612} died"
+        kinds = [k for k, rx in bench.HIGHLIGHTS if rx.search(line)]
+        self.assertEqual(kinds[0], "exit")
+        killed = "I ActivityManager: Killing PhantomProcessRecord {1 2:3:wine/u0a612}: Trimming phantom processes"
+        self.assertEqual([k for k, rx in bench.HIGHLIGHTS if rx.search(killed)][0], "kill")

@@ -33,7 +33,9 @@ INVALID_TS = {0, 9223372036854775807}
 HIGHLIGHTS = [
     ("crash", re.compile(r"FATAL EXCEPTION|Fatal signal \d+|\bF DEBUG\b|SIGSEGV|SIGILL|SIGBUS|SIGABRT|tombstone|\bCRASH sig=")),
     ("anr", re.compile(r"\bANR in\b")),
-    ("kill", re.compile(r"lowmemorykiller|\blmkd\b|PhantomProcess|has died|Killing \d+:|\bkill(ed|ing) .*(phantom|excessive|lmk)", re.I)),
+    ("kill", re.compile(r"lowmemorykiller|\blmkd\b.*kill|Killing \d+:|Killing PhantomProcess|Trimming phantom|"
+                        r"\bkill(ed|ing) .*(phantom|excessive|lmk)|has died: (?!fg|vis|prcp)", re.I)),
+    ("exit", re.compile(r"PhantomProcessRecord.*died|Process .* has died", re.I)),
     ("device_lost", re.compile(r"VK_ERROR_DEVICE_LOST|DEVICE_LOST|GPU fault|gpu.*page fault|kgsl.*(fault|hang|timeout)", re.I)),
     ("memory_maps", re.compile(r"memory maps: \d+ of \d+|max_map_count|ENOMEM")),
     ("thermal", re.compile(r"[Tt]hermal(Status| status|.*throttl)|ThrottlingStatus|thermal_pwrlevel")),
@@ -76,6 +78,9 @@ def pick_layer(listing: str, package: str) -> List[str]:
     cands = []
     for ln in listing.splitlines():
         name = ln.strip()
+        m = re.match(r"RequestedLayerState\{\S+ (.+?) parentId=", name)
+        if m:
+            name = m.group(1)
         if package not in name:
             continue
         if re.search(r"Background|Bounds|ActivityRecord|Task=|WindowToken|Splash|Starting", name):
@@ -327,8 +332,8 @@ class Bench:
             self.warn_once("severe", "no skin SEVERE threshold in dumpsys thermalservice: headroom column stays empty")
         self.snapshot("battery-start", "dumpsys battery")
         self.snapshot("meminfo-start", f"dumpsys meminfo {quote(self.package)}")
-        pkg = self.snapshot("package", f"dumpsys package {quote(self.package)} | grep -E 'userId=|versionName|versionCode'")
-        m = re.search(r"userId=(\d+)", pkg)
+        pkg = self.snapshot("package", f"dumpsys package {quote(self.package)} | grep -E 'userId=|appId=|versionName|versionCode'")
+        m = re.search(r"(?:userId|appId)=(\d+)", pkg)
         self.uid = int(m.group(1)) if m else None
         if self.uid is None:
             self.warn_once("uid", f"{self.package} is not installed, or its user id could not be read")
