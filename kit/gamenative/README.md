@@ -7,6 +7,7 @@ Three patches against GameNative master `c1dc119` (30 Nov 2026), made with `git 
 | `0001` Power control: pace adaptive caps on refresh divisors and step down on heat | The adaptive FPS cap's rungs under the user's cap become the whole divisors of the display's refresh rate (120 Hz: 60, 40, 30, 24, 20) instead of 3/4 and 1/2 of the cap (60 → 45 → 30). When the platform's thermal headroom forecast stays at or above 0.85 for 20 cycles, the cap drops one rung before the system throttles; a second heat step waits 120 cycles; no upward probe for 300 cycles or while headroom is at or above 0.75. Logs each ladder (`cap:ladder user=40 refresh=120Hz rungs=[40,30,24,20]`) and the headroom with every change, in logcat (`PowerTuner`) and the session's fpscap JSONL | 45 fps holds frames for alternately two and three refreshes at 120 Hz. The cap reacted only to missed frames, never to heat |
 | `0002` Declare Samsung's Performance SDK library | Adds `<uses-native-library android:name="libperfsdk.performance.samsung.so" android:required="false"/>` | A GameNative fork found that without it `SPerf.initialize` fails on a Galaxy S24 and power control silently uses the no-op driver (niceandeevee/GameNative PR #25) |
 | `0003` Turn FEX code data upload off by default | `Upload FEX code data` starts off | It uploads FEX code maps and, once per build, pages of the game's own executable code and a list of its program files |
+| `0004` Show the Steam CD key for an owned game | New **Show CD key** option in a Steam game's menu | Sends the desktop client's CD key request (`ClientGetLegacyGameKey`) and copies the key, for games such as GTA V that use it as their Rockstar activation code. Untested against the live JavaSteam build until the workflow compiles it |
 
 The thresholds in `0001` are starting values. Tune them from bench logs: `f7 ladder simulate <run>` replays a run through the same logic (`f7kit/ladder.py` is a line-for-line twin with the same test cases).
 
@@ -46,4 +47,4 @@ Look for `cap:ladder ... rungs=[40,30,24,20]`, `Samsung Performance SDK initiali
 
 ## Upstreaming
 
-`0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork.
+`0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once it is confirmed on a device.
