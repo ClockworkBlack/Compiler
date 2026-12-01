@@ -29,8 +29,9 @@
         "Dump: a folder with base/ (and updates/<version>/, dlc/), each with exefs/ and romfs/, or a .nup file; XCI and encrypted retail NSP files do not work",
         "Allow All files access; Add game > Prepare (about 20-45 min the first time on the phone, or a PC/Mac pack placed next to the game as <title ID>-work/android-pack)",
         "The runner's Recommended settings for this game: Performance preset, Full vegetation off, Draw distance Medium",
+        "To win back GPU time outdoors (Advanced sliders, live): Draw distance Medium 150 or Short 80 with Fog at the cut Light; Foliage distance at its lowest, or DM_OOT_FOLIAGE_DISTANCE=25 (-3.8 ms GPU in Kokiri Forest on an Odin 3, 9 of 9 pairs). Draw distance is the biggest lever (Hyrule Field on an Adreno 840: Auto 2,345 draws / 27.5 ms GPU, 150 about 26.5 fps against 21.6, 100 1,110 draws / 16.3 ms). Model detail distance and Full vegetation made no measurable difference",
         "GPU driver: the system (Qualcomm) driver",
-        "Rocks, walls, trees or other scenery flashing in and out (Qualcomm's system driver only): Game settings > Game > Keep cave walls (Qualcomm) on, or DM_VK_OQ_SPLIT_PASS=1. Also add DM_VK_OQ_SPLIT_EVERY=3 to the game's environment lines so it closes the depth pass at every 3rd occlusion report (the profile's value since 24 Nov 2026; older builds default to every report, which costs far more). Turnip does not show the problem and the setting does nothing there",
+        "Rocks, walls, trees or other scenery flashing in and out (Qualcomm's system driver only): Game settings > Game > Keep cave walls (Qualcomm), also a live switch in the in-game panel's General tab (DM_VK_OQ_SPLIT_PASS=1). Up to v0.3.54 it closes the depth pass at every occlusion report, which costs a lot (Odin 3, Adreno 830: Hyrule Field 20.1 -> 12.5 fps, Kokiri village 20 -> about 10, Deku Tree B1 30 -> 21.8). Until a release has PR #629, turn it on only where the flashing bothers you (caves, Death Mountain Trail, the Deku Tree) and off in Hyrule Field, Castle Town and Kokiri village. From the release that carries PR #629 (merged 30 Nov 2026; the new team's first release), the profile closes the pass at every 3rd report only (DM_VK_OQ_SPLIT_EVERY, default 3 for this game): 30 fps held in the Deku Tree and on the Kokiri path, about 1 ms of GPU time; then it can stay on everywhere. Turnip does not show the problem and the setting does nothing there",
         "Leave Speedhacks > Turn off hidden layers off: it causes a different artefact (flat white-green or sky-coloured slabs on market stalls and walls in Castle Town)",
         "Frame rate cap: 30 in light scenes; 20 for Hyrule Field and other heavy outdoor areas",
         "Frame generation off while measuring",
@@ -129,10 +130,10 @@
         "label": "keep cave walls off"
       },
       "b": {
-        "label": "keep cave walls on, every 3rd report",
-        "in_app": "Game settings > Game > Keep cave walls (Qualcomm): on (live: in-game panel, General tab); environment line DM_VK_OQ_SPLIT_EVERY=3"
+        "label": "keep cave walls on",
+        "in_app": "Game settings > Game > Keep cave walls (Qualcomm): on (live: in-game panel, General tab)"
       },
-      "note": "Check the switches: line at the top of the game's log shows DM_VK_OQ_SPLIT_PASS=1 and DM_VK_OQ_SPLIT_EVERY=3. Count flashing objects at the same spot (Death Mountain Trail arch, Deku Tree B1 wall and stone block, the tree in front of Link in Hyrule Field) from a screen recording. On an AYN Odin 3 (Adreno 830, the Fold 7's GPU) every 3rd report kept the walls and cost about 1 ms of GPU time at the 30 cap and about 1 fps uncapped in Hyrule Field (17.2 -> 16.2); every 4th dropped single distant objects for a frame, every report halved the field's frame rate. Not measured in Kokiri village or the Castle Town market at 3."
+      "note": "Count flashing objects at the same spot (Death Mountain Trail arch, Deku Tree B1 wall and stone block, the tree in front of Link in Hyrule Field) from a screen recording, and record fps in Hyrule Field and Castle Town. On v0.3.54 and earlier arm b splits at every report: on an AYN Odin 3 (Adreno 830, the Fold 7's GPU) that took Hyrule Field from 20.1 to 12.5 fps. On a release with PR #629 the log's switches show DM_VK_OQ_SPLIT_EVERY or the profile's 3 applies by itself; there every 3rd report kept the walls for about 1 ms of GPU time at the 30 cap and about 1 fps uncapped in Hyrule Field (17.2 -> 16.2). Run it on both builds once the new release is out."
     }
   ],
   "targets": {
@@ -142,7 +143,7 @@
     "grade": "30 in light scenes measured on Adreno 830/840 phones; 20 outdoors extrapolated from 17-26 fps logs"
   },
   "known_issues": [
-    "Scenery flashing in and out (rocks, cave walls, arches, trees, far fences) on Qualcomm's system driver: occlusion queries read 0 samples for some objects late in long depth passes, so the game culls them for a frame. Root cause open (Banana tracking issue #546; the driver counts correctly in a standalone test). Workaround: Keep cave walls (Qualcomm) with DM_VK_OQ_SPLIT_EVERY=3. Not a fix: DM_VK_OCCLUSION=0 keeps the geometry but makes lights and fog flicker; precise queries off and classic render passes do not help",
+    "Scenery flashing in and out (rocks, cave walls, arches, trees, far fences) on Qualcomm's system driver: occlusion queries read 0 samples for some objects late in long depth passes, so the game culls them for a frame. Root cause open (Banana tracking issue #546; the driver counts correctly in a standalone test). Workaround: Keep cave walls (Qualcomm). Up to v0.3.54 it costs up to 40 % of the frame rate outdoors; PR #629 (merged 30 Nov 2026, not yet in a release) cuts that to about 1 ms by splitting at every 3rd report. Not a fix: DM_VK_OCCLUSION=0 keeps the geometry but makes lights and fog flicker; precise queries off and classic render passes do not help",
     "Area changes can end a long session when the process runs out of memory maps (about 65,530): Banana issues #357 and #236 (a Galaxy S25), no fix at the cause yet. 16 GB of RAM does not prevent it",
     "A 16 GB POCO F7 Ultra once fell to 0.1-0.5 fps in Castle Town with 5.9 GiB in swap (fixed in Swap2-Native by a swap-aware image cache)"
   ],
@@ -151,7 +152,7 @@
       "memory maps: <n> of <limit> (the map-limit crash builds up in these lines)",
       "[RED]",
       "CRASH sig=",
-      "switches: ... DM_VK_OQ_SPLIT_PASS=1 DM_VK_OQ_SPLIT_EVERY=3 (Keep cave walls is on, at every 3rd report)"
+      "switches: ... DM_VK_OQ_SPLIT_PASS=1 (Keep cave walls is on); [RED] DM_VK_OQ_SPLIT_EVERY ... is not a switch of this build means the build predates PR #629"
     ],
     "device_logs": "the runner's Settings > Share log after each run; attach it to the kit's log bundle"
   },
@@ -172,8 +173,8 @@
       "grade": "read in source"
     },
     {
-      "claim": "Keep cave walls (DM_VK_OQ_SPLIT_PASS=1) stops geometry dropping out on Qualcomm's driver; every 3rd report (DM_VK_OQ_SPLIT_EVERY=3) keeps it intact at about 1 ms of GPU time; it is off by default because closing the pass at every report cost 2.3x the GPU time on an Adreno 840",
-      "source": "Banana Native dm/games/0400486024DEC000/README.md (cave geometry, AYN Odin 3, Adreno 830, Qualcomm 0x80320048 and 891.14) and docs/env_switches.tsv, android branch, read 1 Dec 2026; wiki Game-Zelda-Ocarina-of-Time",
+      "claim": "Keep cave walls (DM_VK_OQ_SPLIT_PASS=1) stops geometry dropping out on Qualcomm's driver. Splitting at every report (all releases up to v0.3.54) costs up to 40 % of the frame rate outdoors; every 3rd report (DM_VK_OQ_SPLIT_EVERY, new in PR #629, merged 30 Nov 2026) keeps it intact for about 1 ms of GPU time",
+      "source": "Banana Native PR #629 and dm/games/0400486024DEC000/README.md (cave geometry, AYN Odin 3, Adreno 830, Qualcomm 0x80320048 and 891.14), docs/env_switches.tsv, PR #701 (Kokiri Forest lever costs, 26 Nov 2026), android branch, read 1 Dec 2026",
       "grade": "measured elsewhere (same GPU), not on a Fold 7"
     }
   ],
