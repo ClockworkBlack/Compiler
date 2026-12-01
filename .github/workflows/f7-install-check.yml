@@ -1,0 +1,85 @@
+name: F7 install check
+
+# Installs the official GameNative release and then an F7 build on an Android emulator, and
+# fails unless both are there afterwards. Run it by hand with the run number of a
+# "GameNative F7 build" (the digits at the end of that run's address); the build also runs it.
+# The report is on the run's summary page and in the gamenative-f7-install-check artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Run number of the GameNative F7 build whose APK to install"
+        required: true
+      official_tag:
+        description: "Official GameNative release to install first"
+        default: "v1.4.1"
+  workflow_call:
+    inputs:
+      run_id:
+        type: string
+        required: true
+      official_tag:
+        type: string
+        default: "v1.4.1"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  emulator:
+    name: Official app, then the F7 build (emulator)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+      - name: Fetch the F7 APK of run ${{ inputs.run_id }}
+        uses: actions/download-artifact@v4
+        with:
+          name: gamenative-f7-apk
+          path: f7
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Fetch the official GameNative ${{ inputs.official_tag }} APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OFFICIAL_TAG: ${{ inputs.official_tag }}
+        run: |
+          case "$OFFICIAL_TAG" in (*[!A-Za-z0-9._-]*|"") echo "official_tag has unexpected characters"; exit 1;; esac
+          gh release download "$OFFICIAL_TAG" --repo utkarshdalal/GameNative --pattern '*.apk' --dir official
+          ls -la official f7
+      - name: Let the runner use hardware virtualisation
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install both on an Android 15 emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          disk-size: 8G
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          disable-animations: true
+          script: bash compiler/kit/gamenative/ci/install-check.sh official f7 install-check
+      - name: Report
+        if: always()
+        run: |
+          if [ -f install-check/report.txt ]; then
+            { echo '```'; cat install-check/report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            cat install-check/report.txt
+          else
+            echo "The install check wrote no report." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Keep the install check's report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gamenative-f7-install-check
+          path: install-check
+          if-no-files-found: ignore
