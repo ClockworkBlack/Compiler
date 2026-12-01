@@ -20,6 +20,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.9", "3.13"]
+        # ubuntu-latest moved to an image that has no Python 3.9, so 3.9 runs on 24.04 there.
+        exclude:
+          - os: ubuntu-latest
+            python: "3.9"
+        include:
+          - os: ubuntu-24.04
+            python: "3.9"
     env:
       F7_LOG_DIR: ${{ github.workspace }}/f7-logs
     steps:
@@ -39,3 +46,29 @@ jobs:
           name: f7-logs-${{ matrix.os }}-py${{ matrix.python }}
           path: f7-logs
           if-no-files-found: ignore
+
+  # The terminal CD key tool on the Node.js that ChromeOS Linux (Debian) installs with apt.
+  # --check signs in to nothing: it loads the libraries and asks Steam for a sign-in link.
+  steam-cdkey:
+    name: steam-cdkey on ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container: ${{ matrix.image }}
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:bookworm", "debian:trixie"]
+    steps:
+      - name: Node.js and npm from the distribution
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends nodejs npm ca-certificates git
+      - uses: actions/checkout@v4
+      - name: Install the libraries and run the check
+        working-directory: kit/tools/steam-cdkey
+        run: |
+          node --version && npm --version
+          npm install --no-audit --no-fund
+          npm ls --depth=0
+          node cdkey.js --check
+

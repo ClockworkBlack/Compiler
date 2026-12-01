@@ -23,6 +23,9 @@ on:
         description: "Install next to the official app as app.gamenative.f7 (keeps your official install and games; meant for tools like Show CD key, not for playing)"
         type: boolean
         default: true
+      official_tag:
+        description: "Official GameNative release the install check installs first"
+        default: "v1.4.1"
 
 permissions:
   contents: read
@@ -133,3 +136,17 @@ jobs:
             build.log
             gn/app/build/reports/tests
           if-no-files-found: ignore
+
+  # Answers "will Android install this next to the official app?" on a real Android image:
+  # the official release goes on first, then this build, and both have to be there afterwards.
+  install-check:
+    name: Install next to the official app
+    needs: build
+    if: ${{ inputs.build_apk && inputs.side_by_side }}
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/f7-install-check.yml
+    with:
+      run_id: ${{ github.run_id }}
+      official_tag: ${{ inputs.official_tag }}
