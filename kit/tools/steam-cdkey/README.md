@@ -1,6 +1,6 @@
 # steam-cdkey
 
-Prints the CD key Steam holds for one of your own games: what the desktop client shows under **Manage > CD keys**. GTA V Legacy (app 271590) uses it as its Rockstar Activation Code; see *GTA V Legacy: "Activation Required"* in [`kit/gamenative/README.md`](../../gamenative/README.md).
+Prints the CD key Steam holds for one of your own games: what the desktop client shows under **Manage > CD keys**. Where a Steam copy of a Rockstar title has one, it is the copy's Rockstar Activation Code. Not every copy has one: for GTA V bought in November 2026 as *Grand Theft Auto V Enhanced* (which includes Legacy), Steam answers `Fail` for both 271590 and 3240220, and there is nothing to redeem. See *GTA V Legacy: "Activation Required"* in [`kit/gamenative/README.md`](../../gamenative/README.md) for what to do then.
 
 It is the terminal twin of the **Show CD key** option in the F7 build of GameNative, for when installing an app is not possible. It needs Node.js 14 or newer.
 
@@ -14,7 +14,7 @@ node cdkey.js --password           # account name and password instead of a QR c
 node cdkey.js --check              # no sign-in: are the libraries there, does Steam answer
 ```
 
-For GTA V Legacy it ends by saying where the key goes: **Redeem Code** in the Rockstar Games Launcher, not Rockstar's activation web page.
+When Steam returns a key for GTA V Legacy, it ends by saying where the key goes: **Redeem Code** in the Rockstar Games Launcher, not Rockstar's activation web page. When Steam has no key, it says so and that this is not a fault.
 
 **Signing in.** By default it draws a QR code. In the Steam app on your phone, tap the shield (Steam Guard), then *Scan a QR Code*, and approve. With `--password` you type your account name and password in the terminal (the password is not shown) and confirm with Steam Guard. Either way the sign-in is Steam's own and goes to Steam only.
 
@@ -24,4 +24,4 @@ For GTA V Legacy it ends by saying where the key goes: **Redeem Code** in the Ro
 
 A CD key is worth the game: whoever redeems it first owns the activation. Do not post it or paste it into a public log.
 
-**How it was checked.** The *Kit tests* workflow installs the libraries with Debian 12's and Debian 13's own Node.js (18 and 20, what ChromeOS Linux gets from `apt`) and runs `--check`, which gets a real sign-in link from Steam and cancels it. The rest of the flow (QR and password sign-in, a slow answer, no key, a timeout) was run against stand-ins for the two libraries, and the calls were read against steam-user 5.3.0 and steam-session 1.9.4. The last two steps, logging on with the approved sign-in and Steam handing over a key, have **not** been run against Steam: that takes an account that owns the game.
+**How it was checked.** The *Kit tests* workflow installs the libraries with Debian 12's and Debian 13's own Node.js (18 and 20, what ChromeOS Linux gets from `apt`) and runs `--check`, which gets a real sign-in link from Steam and cancels it. On 1 December 2026 the owner ran it for real on ChromeOS Linux: the QR sign-in and the logon work, and Steam answered `Fail` (no key) for 271590 and for 3240220. The branch where Steam hands over a key has been run only against stand-ins for the two libraries, with the calls read against steam-user 5.3.0 and steam-session 1.9.4.

@@ -307,7 +307,9 @@ async function main() {
 		}
 		if (ex.eresult !== undefined || /No key returned/.test(ex.message || '')) {
 			fail(`Steam returned no CD key for app ${options.appid} on this account: ${describe(ex)}.\n` +
-				'Either the account does not own the app, or this app has no CD key.');
+				'Either the account does not own the app, or this copy has no CD key.\n' +
+				'A copy without a key is normal (GTA V bought in late 2026 has none) and there is nothing to redeem.\n' +
+				'For GTA V\'s "Activation Required" see kit/gamenative/README.md.');
 		}
 		fail('Could not get the key: ' + describe(ex));
 	}
