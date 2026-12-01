@@ -71,7 +71,7 @@ The kit does not make dumps or handle keys or firmware: bring files you made fro
 | Ocarina of Time (Switch 2) | `oot-switch2` | Banana Native with the settings in the manifest; `f7 bench --package <Banana's package> --target 30`; A/B `gpu-clock`, `cap`, `driver` |
 | NFL Street Reborn (offline) | `nfl-street-reborn` | `f7 nfl prepare --image <patched.iso> --textures <GN7E69 folder>`, then `f7 nfl push` or the Files app; bench Dolphin at 60 |
 
-Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section 8): GTA V 30 fps (40 as a stretch), Ocarina 30 in light scenes and 20 outdoors, NFL Street 60. None has been measured on a Fold 7 yet; the bench is how they get measured.
+Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section 8): GTA V 30 fps (40 as a stretch), Ocarina 30 in light scenes and 20 outdoors, NFL Street 60. Only Ocarina has a Fold 7 measurement so far: one warm first-play session in Banana Native 0.3.54 (2026-12-01, from the app's own log, not a bench run) held a 29.7 fps median in light scenes but 17.7 in heavy ones once the phone reached thermal status 3, and Android killed it in the background after about 6 minutes of play; details are in the `results` of `oot-switch2`. The bench is how the rest get measured.
 
 ## Commands
 
