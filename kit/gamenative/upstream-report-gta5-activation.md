@@ -42,6 +42,19 @@ For a copy that was never started through Rockstar's own launcher, `validateExte
 2. A way to start the game once through Rockstar's own launcher without leaving GameNative: a container switch that drops `-forceLauncherPath ... -skipInstallers` from `STEAMHOST_LAUNCH_PARAMS`, so `PlayGTAV.exe` installs and starts the genuine launcher next to headless Steam. Today a container environment variable named `STEAMHOST_LAUNCH_PARAMS` already does this, because `envVars.putAll(container.envVars)` runs after `getWineStartCommand(...)` in `XServerScreen.kt`; whether the genuine launcher runs under the arm64ec Proton builds has not been tried here.
 3. Or the missing request in the stand-in, if you can see what the launcher sends on a first start of a Steam copy.
 
+**Tried on the device: Rockstar's own launcher next to headless Steam (1 December 2026)**
+
+Container variable `STEAMHOST_LAUNCH_PARAMS` replaces the stand-in's launch parameters (container variables are applied after GameNative's own). How far the genuine launcher (1.0.110.3150) gets on proton-11.0-2-arm64ec-13:
+
+1. `STEAMHOST_LAUNCH_PARAMS=-nobattleye`: `PlayGTAV.exe` runs Rockstar's installer from `Redistributables`. It places the launcher, then `RockstarService.exe uninstall` exits with 0xC0000005 (installer_log.txt) and the installer reports *make sure all instances of the Rockstar Games Launcher have been closed*.
+2. After a container reset, with FEXCore preset **Denuvo** and `STEAMHOST_LAUNCH_PARAMS=-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`: `RockstarService.exe install` and `start` exit 0 and the service runs. (Reset and preset changed together; which one cured the crash is not separated.)
+3. The launcher then aborts: `Call ... to unimplemented function d3d10_1.dll.D3D10CreateDevice1`, called from builtin `d2d1.dll` with DXVK's `d3d10_1.dll` loaded. `WINEDLLOVERRIDES=dxgi,d3d9,d3d10,d3d10_1,d3d10core,d3d11=b` gets past it (GameNative already does this for `SocialClubHelper.exe` only) and the launcher window shows *Connecting to Rockstar Games Services*.
+4. It stays there. launcher.log: `Connected to service`, `Handshake with service timed out. Setting message protocol to version 0` after 0.5 s, transactions time out after 30 s, `Service reports allocation failure: 2097152 bytes`, `Failed to allocate shared memory`, error 159 *Failed to connect to the Rockstar Games Library Service*. service_log.txt, for every message: `Last error: 433 (0x1b1)` (usually twice), then `Unhandled message.`
+5. Wine traces of the service's pipe thread for one message: `WinVerifyTrust` on `Launcher.exe` returns 0 (about 0.3 to 0.5 s, it reads the whole file), then a walk over all processes (`NtQueryInformationProcess` class 0x2b on each, plus classes 0x1e, 0x1f and 0x0c on itself), then the rejection. With `+file,+volume,+mountmgr` no file, volume or mount-manager call fails in that window, so the 433 does not come from a path or drive lookup. The service process also calls `RtlInitializeExtendedContext2` about 11,000 times a second.
+6. No change from: Wine debug output off, Display Server X11 instead of Gamescope.
+
+So the remaining blocker is inside the service's check of its caller on this Wine/FEX build, not a container setting.
+
 **Related, same device**
 
 With *Steam Type* **Normal** on the same container, the Steam client logs on, starts updating Steamworks Common Redistributables (app 228980, depots 228984 and 228990) and is gone about two seconds later with no shutdown line in `bootstrap_log.txt`; GameNative logs `gamescopereaper: No guest process left. Ending session.` Four runs, the same point each time.
