@@ -1,4 +1,4 @@
-From 7f739bdf734aafcfa3a80785028c025452aa4376 Mon Sep 17 00:00:00 2001
+From eb8cb4d4497ed0a7fc2ce005c51591a3d1821f2c Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Mon, 30 Nov 2026 20:08:14 -0600
 Subject: [PATCH] Show the Steam CD key for an owned game
@@ -9,14 +9,15 @@ The desktop client shows it under Manage > CD keys. This adds a
 "Show CD key" option to a Steam game's menu that asks Steam for it with
 JavaSteam's SteamApps.getLegacyGameKey (the same ClientGetLegacyGameKey
 request) and shows it in a dialog with Copy. For a Rockstar title the
-dialog also opens Rockstar's activation page.
+dialog says where the key is redeemed (Redeem Code in the Rockstar Games
+Launcher) and links to Rockstar's launcher page.
 ---
  .../app/gamenative/service/SteamService.kt    | 21 ++++++
  .../gamenative/ui/enums/AppOptionMenuType.kt  |  1 +
- .../library/appscreen/SteamAppScreen.kt       | 68 +++++++++++++++++++
+ .../library/appscreen/SteamAppScreen.kt       | 72 +++++++++++++++++++
  .../library/components/GameOptionsPanel.kt    |  2 +
  app/src/main/res/values/strings.xml           | 10 +++
- 5 files changed, 102 insertions(+)
+ 5 files changed, 106 insertions(+)
 
 diff --git a/app/src/main/java/app/gamenative/service/SteamService.kt b/app/src/main/java/app/gamenative/service/SteamService.kt
 index 9862c161..de9fe1fb 100644
@@ -63,7 +64,7 @@ index 493ec906..556bfefa 100644
      AddToFavorites(R.string.option_add_to_favorites),
      RemoveFromFavorites(R.string.option_remove_from_favorites),
 diff --git a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
-index bb99f07a..4f779151 100644
+index bb99f07a..2f42d895 100644
 --- a/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
 +++ b/app/src/main/java/app/gamenative/ui/screen/library/appscreen/SteamAppScreen.kt
 @@ -954,6 +954,30 @@ class SteamAppScreen : BaseAppScreen() {
@@ -97,17 +98,21 @@ index bb99f07a..4f779151 100644
          )
  
          if (!isInstalled || isDownloadInProgress) {
-@@ -2202,3 +2226,47 @@ private fun Preview_SteamChangeBranchDialog() {
+@@ -2202,3 +2226,51 @@ private fun Preview_SteamChangeBranchDialog() {
          )
      }
  }
 +
-+/** Rockstar's own page for redeeming a Rockstar Activation Code on the signed-in Rockstar account. */
-+private const val ROCKSTAR_ACTIVATION_URL = "https://socialclub.rockstargames.com/activate"
++/**
++ * Rockstar's own page for its launcher. A Steam copy's code is redeemed in that launcher (Redeem
++ * Code); Rockstar's activation web page has refused Steam keys the launcher then accepted.
++ */
++private const val ROCKSTAR_LAUNCHER_URL = "https://socialclub.rockstargames.com/rockstar-games-launcher"
 +
 +/**
 + * Shows a CD key where it can be read and copied. For a Rockstar title the key is the Rockstar
-+ * Activation Code that the Rockstar account redeems once, so the dialog also opens Rockstar's page.
++ * Activation Code that the Rockstar account redeems once in the Rockstar Games Launcher, so the
++ * dialog says so and links to Rockstar's launcher page.
 + */
 +private fun showCdKeyDialog(context: Context, key: String, rockstarTitle: Boolean) {
 +    fun copy() {
@@ -138,7 +143,7 @@ index bb99f07a..4f779151 100644
 +        builder.setNeutralButton(R.string.cd_key_open_rockstar) { _, _ ->
 +            copy()
 +            runCatching {
-+                activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ROCKSTAR_ACTIVATION_URL)))
++                activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(ROCKSTAR_LAUNCHER_URL)))
 +            }.onFailure { SnackbarManager.show(context.getString(R.string.cd_key_copied)) }
 +        }
 +    }
@@ -166,7 +171,7 @@ index 7109d995..bda169d7 100644
              -> gameManagement.add(option)
  
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index 602761ab..bcca8ec2 100644
+index 602761ab..86eca498 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
 @@ -2521,6 +2521,16 @@
@@ -177,8 +182,8 @@ index 602761ab..bcca8ec2 100644
 +    <string name="cd_key_title">CD key</string>
 +    <string name="cd_key_asking">Asking Steam for the CD key</string>
 +    <string name="cd_key_message">%1$s\n\nThis is the key Steam holds for your copy of this game.</string>
-+    <string name="cd_key_message_rockstar">%1$s\n\nThis is the Rockstar Activation Code of your Steam copy. Redeem it once, on the Rockstar account that is linked to this Steam account: it cannot be moved to another account afterwards.\n\nOn Rockstar\'s page choose Use Rockstar Code, type the dashes and leave no spaces.</string>
-+    <string name="cd_key_open_rockstar">Rockstar page</string>
++    <string name="cd_key_message_rockstar">%1$s\n\nThis is the Rockstar Activation Code of your Steam copy. Redeem it once in the Rockstar Games Launcher: sign in to the Rockstar account that is linked to this Steam account, select your picture at the top right, then Redeem Code. It cannot be moved to another account afterwards.\n\nRockstar\'s activation web page has refused Steam keys that the launcher then accepted.</string>
++    <string name="cd_key_open_rockstar">Launcher page</string>
 +    <string name="cd_key_copied">CD key copied</string>
 +    <string name="cd_key_copied_with_key">CD key (copied): %1$s</string>
 +    <string name="cd_key_none">Steam holds no CD key for this game on this account.</string>
