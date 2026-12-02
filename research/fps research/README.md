@@ -2,6 +2,8 @@
 
 > Compiled on 2 December 2026 for a Samsung Galaxy Z Fold 7, model SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, One UI 9 / Android 17, no root, a bare phone with no cooler). One question: how to **maintain at least 30 fps**, as a floor that holds through a 20–30 minute session, in the Nintendo Switch 2 remake of *The Legend of Zelda: Ocarina of Time* run from your own dump in **Banana Native**, and in **Grand Theft Auto V** story mode in **GameNative**. General information, not legal advice. No game files, dumps, keys, drivers or packages were downloaded for this study.
 
+> **Status, 2 December 2026:** reports 02–07 are first drafts whose reviews were interrupted, and reports 01 and this page have not been reviewed either. The notes, the fact-check files and the claims ledger are final. [`handoff/HANDOFF.md`](handoff/HANDOFF.md) lists what is left.
+
 ## The short answer
 
 1. **Nobody has measured either game on a Fold 7.** Every expectation here is carried over from other devices with the same chip or from other phones, and is labelled that way. Measuring on the phone comes first ([report 07](07-proving-a-30-fps-floor.md)).
