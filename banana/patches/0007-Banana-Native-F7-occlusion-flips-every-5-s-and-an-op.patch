@@ -1,0 +1,195 @@
+From 4bdd70bef868d5db52e40e83029547ee3ab8c58d Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 11:38:04 +0000
+Subject: [PATCH 07/13] Banana Native F7: occlusion flips every 5 s and an
+ opt-in zero hold
+
+On the Galaxy Z Fold 7 (Adreno 830, Qualcomm 0x80320027) 500.6 of 818.1 counted occlusion
+reports a frame read 0 (log3 L1423; 603.4 of 1,285.9 in log2 L1302). That share cannot tell a
+false zero from a hidden object, every published fix and split spacing was measured on
+0x80320048, and at 3-18 fps the 300-frame statistics line comes only every 17-100 s, too
+rarely for 45-60 s A/B arms. The game reads a count two frames after it recorded it (upstream
+README, cave geometry), so a false zero culls a visible object for frames.
+
+- vka_exec.c oq_done: an 'occlusion flips up to frame N (5.0 s): ...' line at most every 5 s:
+  reports a frame and the share at an address seen before; lost and regained a frame (an
+  address whose last count was above 0 reads 0, and the reverse: about equal and above 0 at a
+  still camera are flips no motion explains); zeros written 1; passes closed by the split; and
+  how many frames after the game's submission each result landed (0/1/2/3+). One
+  direct-mapped slot per report address (2^15 slots, 512 KiB of statics) and one probe per
+  report on the completion thread (818-1,286 reports a frame), under g_oq_mu, which oq_done
+  already holds; the line is formatted under the lock and printed after it.
+- The 300-frame 'occlusion queries per frame (counted, ...)' line ends with the split's passes,
+  lost, regained and zeros written 1 a frame.
+- DM_VK_OQ_HOLD=<n> (new, live, default 0 = off): a counted report that started at a reset and
+  reads 0 writes 1 while its address has read 0 at most n times in a row since a count above
+  0, so an isolated zero does not cull the object; an address never counted above 0 is never
+  held, and the true count goes on. Off by default: upstream's constant 1 (DM_VK_OCCLUSION=0)
+  made lights and fog flicker, and a held object that is really hidden costs GPU time. At 0
+  every value written to the guest is the count, as before, and the patch is diagnostics only.
+- vka_tex.c: the 'texture pool reads' line (which carries 'evicted and read again') every 300
+  readbacks instead of 1,800: log3 L965 was the only one in the whole run.
+
+oq_report puts the frame the game submitted the report in (the job's frame, as the frame
+span's op) in the posted record's type field, which post_run and oq_done never read for
+kind 5. Not vka_frame(): the replay worker runs up to a frame behind the game (log2 L1306:
+busy 83.2 ms a frame, idle 0.3), so the bins would read a frame early.
+
+Rows in docs/env_switches.tsv and docs/advanced_settings.tsv (a developer row).
+---
+ dm/gfx/vk_android/vka_exec.c | 60 +++++++++++++++++++++++++++++++-----
+ dm/gfx/vk_android/vka_tex.c  |  2 +-
+ docs/advanced_settings.tsv   |  1 +
+ docs/env_switches.tsv        |  1 +
+ 4 files changed, 55 insertions(+), 9 deletions(-)
+
+diff --git a/dm/gfx/vk_android/vka_exec.c b/dm/gfx/vk_android/vka_exec.c
+index 3187a2a..4a489a6 100644
+--- a/dm/gfx/vk_android/vka_exec.c
++++ b/dm/gfx/vk_android/vka_exec.c
+@@ -208,6 +208,16 @@ static uint64_t g_oq_head, g_oq_seg0;           // the next query's sequence num
+ static _Atomic uint64_t g_oq_ready;             // queries below it are reset and may begin (the completion thread moves it on)
+ static uint64_t g_oq_acc; static pthread_mutex_t g_oq_mu = PTHREAD_MUTEX_INITIALIZER;   // the running count (post_run; vka_fence_cpu may run a submission's effects on another thread)
+ static uint64_t g_oqs_reset, g_oqs_rep, g_oqs_const, g_oqs_q, g_oqs_full, g_oqs_skip, g_oqs_fly; static _Atomic uint64_t g_oqs_unav, g_oqs_zero;   // statistics (oq_stats)
++// Banana Native F7: occlusion flips, a line every 5 s from oq_done (oq_flips) and fields in oq_stats' line. On the Galaxy Z Fold 7 (Qualcomm 0x80320027) 500.6 of 818.1 counted
++// reports a frame read 0 (log3 L1423; 603.4 of 1,285.9 in log2 L1302): the zero share cannot tell a false zero from a hidden object, and every published fix and split spacing
++// was measured on 0x80320048. One slot per report address, direct-mapped by (addr >> 4) & (OQH_N - 1), another address taking the slot (512 KiB): zrun is 0 when the address's
++// last count was above 0, n after n zeros in a row since, UINT32_MAX when it was never counted above 0. A 0 at zrun 0 is lost, a count above 0 at 0 < zrun < UINT32_MAX regained:
++// at a still camera, lost about equal to regained and above 0 are flips no motion explains. The game reads a count two frames after it recorded it (README, cave geometry: 13,775
++// guest reads agreed with the count published two frames earlier), so the line also says how many frames after the game's submission each result landed. At 3-18 fps the 300-frame
++// statistics line comes every 17-100 s, too rarely for 45-60 s A/B arms. hit, lag and done are only read under g_oq_mu; lost, back, held and split are read by oq_stats too
++enum { OQH_N = 1 << 15 };
++static struct { uint64_t addr; uint32_t zrun; } g_oqh[OQH_N];
++static uint64_t g_oqs_hit, g_oqs_lag[4], g_oqs_done; static _Atomic uint64_t g_oqs_lost, g_oqs_back, g_oqs_held, g_oqs_split;   // (oq_done under g_oq_mu; split: oq_report)
+ static int oq_on(void) {
+     if (g_oq >= 0) return g_oq;
+     g_oq = 0;
+@@ -265,9 +275,11 @@ static int oq_report(uint64_t ad, uint32_t t) {   // OP_REPORT_COUNTER(SAMPLES_P
+         if (every > 1 && ++s_oq_since_split < (uint32_t)every) split = 0; else s_oq_since_split = 0;
+     }
+     oq_close(); vka_draw_run_break();   // (draws after it begin a new query; an instanced run is not extended across the report, even with no query open)
+-    post((pop){5, (uint32_t)g_oq_fresh, g_oq_lost, t, ad, g_oq_seg0, g_oq_head});
++    // Banana Native F7: the type field carries the frame the game submitted the report in (the job's frame, as the frame span's op: the replay worker runs up to a frame behind
++    // vka_frame()), for oq_done's lag; post_run hands kind 5 to oq_done, which never read the type (t is always SAMPLES_PASSED here)
++    post((pop){5, (uint32_t)g_oq_fresh, g_oq_lost, (uint32_t)(g_job_frame_set ? g_job_frame : g_frame), ad, g_oq_seg0, g_oq_head}); (void)t;
+     g_oq_seg0 = g_oq_head; g_oq_fresh = 0; g_oq_lost = 0;
+-    if (split) vka_rp_end();
++    if (split) { atomic_fetch_add_explicit(&g_oqs_split, 1, memory_order_relaxed); vka_rp_end(); }
+     return 1;
+ }
+ static void oq_lost(uint64_t skipped0) {   // after a draw while counting: one the replay skipped counts 1
+@@ -275,7 +287,23 @@ static void oq_lost(uint64_t skipped0) {   // after a draw while counting: one t
+     uint64_t sk = 0; vka_draw_stats(NULL, &sk, NULL, NULL);
+     if (sk > skipped0) { g_oq_lost++; g_oqs_skip++; }
+ }
++// Banana Native F7: the occlusion flips line, at most every 5 s of reports (oq_done formats it under g_oq_mu and prints it after the unlock); the frames are the game's (vka_frame)
++static void oq_flips(char *b, size_t n, int hold) {
++    static uint64_t t0, f0, d0, h0, l0, k0, w0, s0, g0[4];
++    uint64_t t = now_ns(), f = vka_frame();
++    if (t0 && (t - t0 < 5000000000ull || f == f0)) return;   // (no frame since the last line: a later report's line covers the span)
++    uint64_t lo = atomic_load(&g_oqs_lost), bk = atomic_load(&g_oqs_back), hd = atomic_load(&g_oqs_held), sp = atomic_load(&g_oqs_split);
++    if (!t0) { t0 = t; f0 = f; d0 = g_oqs_done; h0 = g_oqs_hit; l0 = lo; k0 = bk; w0 = hd; s0 = sp; for (int i = 0; i < 4; i++) g0[i] = g_oqs_lag[i]; return; }   // (the first window's baselines)
++    uint64_t d = g_oqs_done - d0;
++    double fr = (double)(f - f0), dd = d ? (double)d : 1;
++    snprintf(b, n, "occlusion flips up to frame %llu (%.1f s): %.1f reports a frame, %.0f %% at an address seen before; %.1f lost and %.1f regained a frame (an address whose last count "
++             "was above 0 reads 0, and the reverse); %.1f zeros written 1 a frame (DM_VK_OQ_HOLD=%d); %.1f passes closed by the split a frame; results landed 0/1/2/3+ frames after "
++             "recording: %.0f/%.0f/%.0f/%.0f %%", (unsigned long long)f, (t - t0) / 1e9, d / fr, 100.0 * (g_oqs_hit - h0) / dd, (lo - l0) / fr, (bk - k0) / fr, (hd - w0) / fr, hold,
++             (sp - s0) / fr, 100.0 * (g_oqs_lag[0] - g0[0]) / dd, 100.0 * (g_oqs_lag[1] - g0[1]) / dd, 100.0 * (g_oqs_lag[2] - g0[2]) / dd, 100.0 * (g_oqs_lag[3] - g0[3]) / dd);
++    t0 = t; f0 = f; d0 = g_oqs_done; h0 = g_oqs_hit; l0 = lo; k0 = bk; w0 = hd; s0 = sp; for (int i = 0; i < 4; i++) g0[i] = g_oqs_lag[i];
++}
+ static void oq_done(const pop *o, uint64_t ticks) {   // post_run, after the fence of the submission that recorded o
++    char fl[512]; fl[0] = 0;   // (the occlusion flips line, printed after the unlock)
+     pthread_mutex_lock(&g_oq_mu);
+     if (o->kind == 5) {
+         uint64_t sum = o->v, r[2 * OQ_RB];   // (the draws that count 1)
+@@ -289,28 +317,44 @@ static void oq_done(const pop *o, uint64_t ticks) {   // post_run, after the fen
+         if (o->mode) g_oq_acc = 0;
+         g_oq_acc += sum;
+         if (!g_oq_acc) atomic_fetch_add_explicit(&g_oqs_zero, 1, memory_order_relaxed);
+-        uint64_t rec[2] = {g_oq_acc, ticks}; memcpy((void *)(uintptr_t)o->addr, rec, sizeof rec);
++        // Banana Native F7: the flips (the statics' comment above). lag: game frames from the report's submission (o->type, oq_report) to now, in unsigned 32 bits
++        uint32_t lag = (uint32_t)vka_frame() - o->type; g_oqs_lag[lag < 3 ? lag : 3]++; g_oqs_done++;
++        typeof(g_oqh[0]) *h = &g_oqh[(o->addr >> 4) & (OQH_N - 1)];
++        if (h->addr == o->addr) g_oqs_hit++; else { h->addr = o->addr; h->zrun = UINT32_MAX; }
++        if (!g_oq_acc && !h->zrun) atomic_fetch_add_explicit(&g_oqs_lost, 1, memory_order_relaxed);
++        else if (g_oq_acc && h->zrun && h->zrun < UINT32_MAX) atomic_fetch_add_explicit(&g_oqs_back, 1, memory_order_relaxed);
++        if (g_oq_acc) h->zrun = 0; else if (h->zrun < UINT32_MAX - 1) h->zrun++;
++        // DM_VK_OQ_HOLD=<n> (live, default 0 = off): a report whose count started at a reset (o->mode: one object's own) and reads 0 writes 1 while its address has read 0 at most
++        // n times in a row since a count above 0, so an isolated zero does not cull the object when the game reads it two frames later; an address never counted above 0
++        // (zrun UINT32_MAX) is never held, and g_oq_acc keeps the true count. Off by default: upstream's constant 1 (DM_VK_OCCLUSION=0) made lights and fog flicker (README,
++        // cave geometry), and a held object that is really hidden is drawn longer (GPU time only: the depth test still hides it). At 0 the record is the count, as before
++        int hold = VKA_ENV("DM_VK_OQ_HOLD", 0); uint64_t out = g_oq_acc;
++        if (!g_oq_acc && o->mode && hold > 0 && h->zrun >= 1 && h->zrun <= (uint32_t)hold) { out = 1; atomic_fetch_add_explicit(&g_oqs_held, 1, memory_order_relaxed); }
++        uint64_t rec[2] = {out, ticks}; memcpy((void *)(uintptr_t)o->addr, rec, sizeof rec);
++        oq_flips(fl, sizeof fl, hold);
+     }
+     if (o->q1 > o->q0) {   // given back, in order
+         for (uint64_t q = o->q0; q < o->q1;) { uint32_t s = (uint32_t)(q % OQ_N), k = (uint32_t)(o->q1 - q < OQ_N - s ? o->q1 - q : OQ_N - s); OQ.hreset(V.dev, OQ.pool, s, k); q += k; }
+         atomic_store_explicit(&g_oq_ready, o->q1 + OQ_N, memory_order_release);
+     }
+     pthread_mutex_unlock(&g_oq_mu);
++    if (fl[0]) VLOG("%s", fl);
+ }
+ static void oq_stats(char *b, size_t n, double frames) {   // every 300 frames with the replay statistics (no line while the game resets and reports none)
+-    static uint64_t r0, p0, c0, q0, f0, s0, u0, z0;
+-    uint64_t un = atomic_load(&g_oqs_unav), ze = atomic_load(&g_oqs_zero);
++    static uint64_t r0, p0, c0, q0, f0, s0, u0, z0, sp0, l0, k0, h0;
++    uint64_t un = atomic_load(&g_oqs_unav), ze = atomic_load(&g_oqs_zero), sp = atomic_load(&g_oqs_split), lo = atomic_load(&g_oqs_lost), bk = atomic_load(&g_oqs_back), hd = atomic_load(&g_oqs_held);
+     b[0] = 0;
+     if (frames > 0 && (g_oqs_reset != r0 || g_oqs_rep != p0)) {
+         if (g_oq != 1) snprintf(b, n, "occlusion queries per frame (not counted: %s): %.1f samples-passed resets, %.1f reports, each written 1", g_oq < 0 ? "not decided yet" : "DM_VK_OCCLUSION=0 or no query pool",
+                                 (g_oqs_reset - r0) / frames, (g_oqs_rep - p0) / frames);
+         else snprintf(b, n, "occlusion queries per frame (counted, %s): %.1f samples-passed resets, %.1f reports (%.1f written 1: before any reset or without the GPU; %.1f counted read 0 samples), "
+                       "%.1f queries begun, %.1f draws counted 1 without a query (%.1f with the ring full, %.1f skipped by the replay), %.1f results not available after their fence (counted 1); "
+-                      "queries in flight up to %llu of %d",
++                      "queries in flight up to %llu of %d; %.1f passes closed by the split, %.1f lost and %.1f regained, %.1f zeros written 1 a frame",
+                       OQ.precise ? "precise" : "not precise", (g_oqs_reset - r0) / frames, (g_oqs_rep - p0) / frames, (g_oqs_const - c0) / frames, (ze - z0) / frames, (g_oqs_q - q0) / frames,
+-                      (g_oqs_full - f0 + g_oqs_skip - s0) / frames, (g_oqs_full - f0) / frames, (g_oqs_skip - s0) / frames, (un - u0) / frames, (unsigned long long)g_oqs_fly, OQ_N);
++                      (g_oqs_full - f0 + g_oqs_skip - s0) / frames, (g_oqs_full - f0) / frames, (g_oqs_skip - s0) / frames, (un - u0) / frames, (unsigned long long)g_oqs_fly, OQ_N,
++                      (sp - sp0) / frames, (lo - l0) / frames, (bk - k0) / frames, (hd - h0) / frames);
+     }
+-    r0 = g_oqs_reset; p0 = g_oqs_rep; c0 = g_oqs_const; q0 = g_oqs_q; f0 = g_oqs_full; s0 = g_oqs_skip; u0 = un; z0 = ze; g_oqs_fly = 0;
++    r0 = g_oqs_reset; p0 = g_oqs_rep; c0 = g_oqs_const; q0 = g_oqs_q; f0 = g_oqs_full; s0 = g_oqs_skip; u0 = un; z0 = ze; sp0 = sp; l0 = lo; k0 = bk; h0 = hd; g_oqs_fly = 0;
+ }
+ uint64_t guest_ns(void);
+ static _Atomic uint64_t g_cal_post[8];   // when a slot's submission had its completion processed (post_run): the tick's measure and DM_VK_TSCAL (below)
+diff --git a/dm/gfx/vk_android/vka_tex.c b/dm/gfx/vk_android/vka_tex.c
+index 0090a90..87855af 100644
+--- a/dm/gfx/vk_android/vka_tex.c
++++ b/dm/gfx/vk_android/vka_tex.c
+@@ -2549,7 +2549,7 @@ static void pfb_consume_locked(void) {
+             for (uint32_t x = wd[i]; x; x &= x - 1) pfb_hit((int)(i * 32 + (uint32_t)__builtin_ctz(x)), frame, fence);
+         g_pfb_r[k].busy = 0; g_pfb_nrb++;
+     }
+-    if (g_pfb_nrb >= g_pfb_logged + 1800 || (g_pfb_nrb && !g_pfb_logged)) {
++    if (g_pfb_nrb >= g_pfb_logged + 300 || (g_pfb_nrb && !g_pfb_logged)) {
+         g_pfb_logged = g_pfb_nrb;
+         VLOG("texture pool reads: %llu readbacks (%llu put off, every slot waiting), %llu IDs read in them, %llu slots made for a read (%llu images made, %.1f MiB, %llu of them for an ID made before: evicted and read again)",
+              (unsigned long long)g_pfb_nrb, (unsigned long long)g_pfb_skip, (unsigned long long)g_pfb_hits, (unsigned long long)g_pfb_wants, (unsigned long long)g_pfb_made, g_pfb_made_b / 1048576.0, (unsigned long long)g_pfb_again);
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index b2adeb7..9054e29 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -651,6 +651,7 @@ DM_VK_OBJCOUNT	developer	Diagnostics			text			both
+ DM_VK_OCCLUSION	developer	Graphics			text			both							
+ DM_VK_ONE_LANE	developer	Graphics			text		The game profile's one-lane shaders with Qualcomm's driver, none with others	both							
+ DM_VK_ONE_LANE_BASE	developer	Graphics			text			both							
++DM_VK_OQ_HOLD	developer	Graphics			text			both							
+ DM_VK_OQ_SPLIT_EVERY	developer	Diagnostics			text			both							
+ DM_VK_OQ_SPLIT_PASS	developer	Diagnostics			text		1 with Qualcomm's driver when the game profile asks for it, 0 otherwise	both							
+ DM_VK_OVERLAY	developer	Graphics			text			both							
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index 1f67c6c..f8db1c3 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -649,6 +649,7 @@ DM_VK_OBJCOUNT	diagnostic	`0` (Android, restart; default 1) no `Vulkan objects l
+ DM_VK_OCCLUSION	switch	`0` (Android, read once at the first samples-passed reset or report) samples-passed reports are not counted with Vulkan occlusion queries: every one writes 1, as before 2026-11-08 (the A/B for the counted occlusion queries)
+ DM_VK_ONE_LANE	switch	`=1` (Android, restart) runs the profile's `subgroup_one_lane` shaders' subgroup operations as one-invocation subgroups on any driver, not only Qualcomm's own (`VK_DRIVER_ID_QUALCOMM_PROPRIETARY`, the default); `0` turns the profile's off on every driver; `=<key>[,<key>...]` adds those shaders on any driver (where the profile's are off, those only); `=1,<key>[,<key>...]` both
+ DM_VK_ONE_LANE_BASE	switch	`0` (Android, restart; default 1) a compute shader whose subgroup operations run as one-invocation subgroups takes its base module, not its `DMSH_VK_MOD_SHUFFLE_LDS` one (which addresses whole subgroups through `SubgroupId`), and a module that addresses whole subgroups is not rewritten as one-invocation subgroups; `0` both as before
++DM_VK_OQ_HOLD	switch	`=<n>` (Android, live, Banana Native F7, default 0 = off) a counted samples-passed report that started at a reset and reads 0 writes 1 instead while its address has read 0 at most n times in a row since a count above 0: an isolated zero no longer culls the object; an address never counted above 0 is never held, and the true count goes on (vka_exec.c oq_done; the occlusion flips line counts them)
+ DM_VK_OQ_SPLIT_EVERY	diagnostic	`=<n>` (Android, live; default the game profile's `occlusion_split_every`, 1 when it has none) with the occlusion split on (`DM_VK_OQ_SPLIT_PASS`), closes the depth pass at only every n-th report that would split it (`vka_exec.c` oq_report); the count runs across passes. Ocarina of Time's profile sets 3 (README, cave geometry)
+ DM_VK_OQ_SPLIT_PASS	diagnostic	0 or 1 to override closing a depth pass after an active occlusion query is reported. On Qualcomm when the game profile's `occlusion_split_pass` is on (Ocarina of Time's is off: it cost 2.3x the GPU time on an Adreno 840, so that game offers it as Game settings › Game › Keep cave walls (Qualcomm), also a live switch in the in-game panel's General tab). Live.
+ DM_VK_OVERLAY	switch	`0` (Android, live, 1) the launcher's overlay (build tag, frame rate and its items) is shown by Android views over the game instead of being drawn by the present into the game's images (`vka_present.c` `ovl_draw`; the views made the app's window draw and the compositor blend a second changing layer, issue #34)
+-- 
+2.43.0
+

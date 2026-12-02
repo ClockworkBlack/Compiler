@@ -6,15 +6,25 @@ A build of [Banana Native](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) 
 
 | Change | From | Why |
 |---|---|---|
-| Keep cave walls closes the depth pass at only every 3rd occlusion report (`occlusion_split_every 3`, `DM_VK_OQ_SPLIT_EVERY`) | upstream PR #629 (merged 30 Nov 2026), both commits | v0.3.54 splits at every report: on an Adreno 830 Hyrule Field drops from 20.1 to 12.5 fps. At every 3rd report the scenery stays put (0 drop-outs in 32 and 30 screenshots), for about 1 ms of GPU time at the 30 cap |
-| Keep cave walls **on by default** with Qualcomm's driver (a `recommend` row; your own choice wins) | our patch `0002` | The Fold 7 runs Ocarina on Qualcomm's driver, where rocks, walls and trees otherwise blink out |
+| Keep cave walls closes the depth pass at only every 3rd occlusion report (`occlusion_split_every 3`, `DM_VK_OQ_SPLIT_EVERY`) | upstream PR #629 (merged 30 Nov 2026), both commits | v0.3.54 splits at every report: on an Adreno 830 Hyrule Field drops from 20.1 to 12.5 fps. At every 3rd report the scenery stays put (0 drop-outs in 32 and 30 screenshots). Against every 4th it costs about 1 ms; against no split it is 11-15 % fewer fps in the village and the field on an Odin 3 (20.0 -> 17.8 at every 4th, 20.1 -> 16.2 at every 3rd), and on the Fold 7 its passes took 36-42 ms of encoder CPU in dense frames |
+| Keep cave walls **on by default** with Qualcomm's driver (a `recommend` row; your own choice wins) | our patch `0002` | The Fold 7 runs Ocarina on Qualcomm's driver, where rocks, walls and trees otherwise blink out. Under test on the Fold 7's older driver (0x80320027, every published measurement is on 0x80320048): the A/B below decides whether it stays on by default |
 | `DM_VK_HOSTMEM_ARENA`: the Qualcomm driver's memory blocks from one arena (on by default on Qualcomm) | upstream PR #776 (merged 1 Dec 2026) | Long Ocarina sessions end at the memory-map limit (about 65,530). With it, an Adreno 830 was at 45,498 maps after 185,000 frames instead of 56,846 after 144,000, same frame rate |
 | `DM_VK_PUSH_AFTER_SET`: a workaround for Qualcomm's driver reusing push descriptor state (on by default on Qualcomm) | upstream PR #661 (open, not merged yet) | White, yellow and blue shards inside Kokiri Forest on Qualcomm's driver. Gone on an Adreno 830, GPU time unchanged |
 | `t_android_auto` updated for #776 and #661 together | our patch `0001` | Each PR's test expects only its own new rule |
 | Bounded pipeline waits: a draw waits at most 200 ms for its background pipeline (`DM_VK_PSO_WAIT_MS`), and one frame's waits share 100 ms (`DM_VK_PSO_WAIT_FRAME_MS`); slow background pipelines save the cache | upstream commits `d4f981c9`, `f744687a`, `0b97da12`, `7a62dac9` (24 Nov 2026, merged after v0.3.54) | On the Fold 7, Ocarina's first save load from a fresh cache built its first frame's pipelines on the frame path: one frame took 35.7 s, and a crash lost what it had built |
 | Fewer compiles at once when memory is short: `DM_VK_PSO_MEM_KEEP_MB` (2048) keeps memory back before a second compile starts, and `DM_VK_PREWARM_MEM_MB` defaults to 4096 | our patch `0003` | Same crash: two compiles and extra prewarm threads at 2.4-2.8 GB available while other apps held 7.4 GB in zram; 2.3 GB of the game went to swap and Android closed it. Phones with 6 GB or more free compile as fast as upstream |
+| Graphics pipelines prewarmed before compute ones, one known-long compute compile at a time (`DM_VK_PREWARM_ORDER`, `DM_VK_PREWARM_HEAVY_LANES`) | upstream PR #697 (merged 30 Nov 2026), both commits; patch `0004` adds its test's Makefile rule | On an Odin 3 (Adreno 830, fresh cache): worst frame after a scene opens 11.2 -> 4.6 s, pipelines made on the frame path 157 -> 59, warm frames unchanged. Matters on first visits to new areas |
+| The GPU clock floor follows the frame on this kernel: menus, the title and loading go to the governor, gameplay keeps the highest clock (`DM_VK_GPU_FLOOR_AUTO` unset = 1 where the floor is KGSL on a host-DCVS kernel and Keep GPU clock up is off) | our patch `0005` (upstream android's host-DCVS controller, not PR #710's floor 0) | The Fold 7's floor held the GPU at the system's cap (443-660 MHz) in menus and loading with the GPU busy 2.7 ms a frame at most, 25-38 s a session: heat for nothing. Gameplay frames (80-640 ms) take the highest clock at once, as before |
+| Mesh arenas start at 32 MiB, and once a submission runs out, every arena is made the size it needed (`DM_VK_MESH_EMU_START_MB` 32, `DM_VK_MESH_EMU_SHARE_MB` 64) | our patch `0006` | A submission that runs out of arena draws none of its later mesh draws for a frame: 1, 5 and 4 such frames in the three Fold 7 sessions (asks of 21-46.7 MiB). Simulated on those asks: 5 -> 0, 7 -> 1. Costs 96 MiB more at the start, up to 288 MiB more after the first big ask |
+| An "occlusion flips" line every 5 s and an opt-in zero hold (`DM_VK_OQ_HOLD`, off) | our patch `0007` | Tells false zeros (an object that was counted visible reads 0 at a still camera) from real occlusion on this driver, which no published fix was measured on; the hold is one of the A/B sliders |
+| Uniform words read as the GPU will see them (`DM_VK_RD_GW`, on) | upstream android HEAD (PR #772's series), our patch `0008` | Draws after the extra pass breaks of Keep cave walls resolved buffer addresses and texture handles from stale words; upstream fixed walls missing for a frame with it |
+| The ground mist's NaN colour written as 0 (`fs_nan_zero`, `DM_VK_FS_NAN_ZERO`) | upstream PR #662 (open), hand port, our patch `0009` | The white cloud that flashes over the ground at the Kokiri Forest exit (0.6-0.8 % of the picture saturated before, 0 after, on an Odin 3); also the configuration PR #629 counted clean |
+| The panel's refresh rate read live in gameplay; two opt-in panel switches (`DM_VK_FRAME_RATE_COMPAT`, `DM_VK_FRAME_RATE_TOUCH`) | our patch `0010` | The logs showed a stale 120 Hz after the first 300 presents; the switches test whether the panel follows the 30 fps request in touch play |
+| Battery temperature and charging state in the overlay's throttle line | our patch `0011` | Every session so far started hot (thermal status 2, 3, then 4); the logs had no battery or charging line |
+| Four live test sliders in the in-game panel (Cave walls split spacing, Dynamic state resend, Drop stale LRZ depth, Hold occlusion zeros) and a 25 % foliage stop | our patch `0012` | Each A/B arm is a slider move at a fixed camera, no restart |
+| Keep cave walls' real cost in its description | our patch `0013` | 2-4 fps outdoors on a fan-cooled Adreno 830 and up to 40 ms of CPU a frame on a hot phone, not "about 2 fps" |
 
-Left out on purpose: shader, translator and code-rewriter changes (they make the app ask to Prepare again), and fixes measured only on Turnip (#523, #525, #620).
+Left out on purpose: shader, translator and code-rewriter changes (they make the app ask to Prepare again); PR #710 (its floor of 0 on this kernel also makes the automatic floor's top 0); #523 (mesh look-ahead across render conditions: about 1 ms, a flicker risk) and #525 (Turnip only). PR #620 (an arena per batch) is held back: patch 0006 removes most arena overflows first, and #620 is the fallback if its memory cost shows in the image cache.
 
 ## Your prepared game keeps working (no new Prepare)
 
@@ -30,7 +40,7 @@ The picks and patches change the host (`dm/gfx/vk_android`), the profile reader 
 1. In the **official** app: Ocarina's page › **Saves** › **Back up saves** (to `/sdcard/Switch2/save-backups`), then **Storage** › **Export pack…**.
 2. Install the F7 APK. The official app stays installed.
 3. In **Banana Native F7**: **Add game** (the same dump), game page › **Storage** › **Import pack…**, then **Saves** › **Restore saves**.
-4. Game settings › **GPU driver**: System. **Keep cave walls (Qualcomm)** shows as on by itself once the app has checked the driver (after the first start). Leave it on.
+4. Game settings › **GPU driver**: System. **Keep cave walls (Qualcomm)** shows as on by itself once the app has checked the driver (after the first start). It is live: the in-game panel's General tab turns it on and off.
 5. Check the game's log (⋯ › **Share log**):
    - the `switches:` line has `DM_VK_OQ_SPLIT_PASS=1`;
    - `[auto]` lines show `DM_VK_HOSTMEM_ARENA=1` and `DM_VK_PUSH_AFTER_SET=1` because of driver ID 8;
@@ -40,6 +50,32 @@ The picks and patches change the host (`dm/gfx/vk_android`), the profile reader 
 **Before the first save load in F7** (its pipeline cache starts empty): restart the phone and open nothing else, and consider turning Samsung's RAM Plus off (Settings › Device care › Memory). The first load builds hundreds of pipelines; later ones reuse them.
 
 The F7 app is a test build: it doesn't offer official updates, and the official app's updates don't touch it. When the new team's first release comes out, you can move to it the same way (export pack, back up saves).
+
+**From an earlier F7 build** signed with the same key: install the new APK over it. Saves, the imported pack and the pipeline cache stay; no Prepare.
+
+## Heat and frame rate on the Fold 7
+
+The three logs of 1 Dec 2026 all started hot (thermal status 2, 3, then 4) and the phone set the clocks, not the app: at status 3 the GPU got 443-607 MHz in
+gameplay and Kokiri ran 6-18 fps; at status 4 it got 160-222 MHz and 0.5-6.8 fps. Dense village views need 45-63 million GPU cycles a frame, 2.5-4 times what
+30 fps allows at the clocks this phone holds without a fan, so a steady 30 is reachable in menus, interiors and light views on a cool phone, not in dense outdoor
+views. What helps most, in order: start cool (case off, not charging, nothing else open, a rest between sessions), Foliage distance Lowest (25%) in Kokiri,
+Draw distance Medium or Short with Fog Light in Hyrule Field and Castle Town, and a clip-on cooler for long play. Build 3 stops holding the GPU at its top clock
+in menus and loading (patch 0005).
+
+## Testing the flicker (A/B)
+
+The fences and wooden things that still flash on the Fold 7 have candidate causes this build can tell apart. At a spot where they flash, stand still with the
+camera fixed and the screen recorder on, and give each step about 45 s (the log's `occlusion flips` line comes every 5 s):
+
+1. As it is (all Auto, Keep cave walls on).
+2. In-game panel › Performance › **Hold occlusion zeros (test)** › 2 reports. Then back to Auto.
+3. **Dynamic state resend (test)** › Each pass. Then Auto.
+4. **Drop stale LRZ depth (test)** › On. Then Auto.
+5. **Cave walls split spacing** › Every 2nd. Then Auto.
+6. General tab › Keep cave walls off, then on again.
+
+Note which steps the flashing stopped or got worse in (and a screenshot of a golden flash, if one comes), set everything back to Auto, and share the log
+(game page ⋯ › **Share log**). The slider moves are in the log with their frame numbers, so each step's counts can be read from it.
 
 ## Signing
 

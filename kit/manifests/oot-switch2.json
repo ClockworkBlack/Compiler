@@ -26,10 +26,10 @@
         "package": "<Banana Native's package name: 'f7 doctor' lists it>"
       },
       "settings_in_app": [
-        "Preferred build: Banana Native F7 from this repository (banana/README.md): v0.3.54 plus upstream PRs #629 (cheap Keep cave walls, every 3rd report), #776 (memory-map crash) and #661 (Kokiri Forest shards), with Keep cave walls on by default on Qualcomm's driver. Installs next to the official app as dev.nxnative.android.f7; move the game with Export pack / Import pack, no new Prepare (the build checks both pack keys against the official APK)",
+        "Preferred build: Banana Native F7 from this repository (banana/README.md): v0.3.54 plus upstream PRs #629 (cheap Keep cave walls, every 3rd report), #776 (memory-map crash), #661 (Kokiri Forest shards), #697 (graphics pipelines prewarmed first) and the bounded pipeline waits of 24 Nov 2026, with Keep cave walls on by default on Qualcomm's driver, and build 3's patches: the GPU clock floor follows the frame on a host-DCVS kernel (menus off the top clock), mesh arenas that no longer run out (32 MiB, one shared size up to 64 MiB), the ground mist's NaN fix (PR #662), uniform words read as the GPU sees them, occlusion flip counters and four live A/B sliders. Installs next to the official app as dev.nxnative.android.f7; move the game with Export pack / Import pack, no new Prepare (the build checks both pack keys against the official APK)",
         "Dump: a folder with base/ (and updates/<version>/, dlc/), each with exefs/ and romfs/, or a .nup file; XCI and encrypted retail NSP files do not work",
         "Allow All files access; Add game > Prepare (about 20-45 min the first time on the phone, or a PC/Mac pack placed next to the game as <title ID>-work/android-pack)",
-        "The runner's Recommended settings for this game: Performance preset, Full vegetation off, Draw distance Medium",
+        "The runner's Recommended settings for this game: Performance preset, Full vegetation off (no recommend row sets Draw distance)",
         "To win back GPU time outdoors (Advanced sliders, live): Draw distance Medium 150 or Short 80 with Fog at the cut Light; Foliage distance at its lowest, or DM_OOT_FOLIAGE_DISTANCE=25 (-3.8 ms GPU in Kokiri Forest on an Odin 3, 9 of 9 pairs). Draw distance is the biggest lever (Hyrule Field on an Adreno 840: Auto 2,345 draws / 27.5 ms GPU, 150 about 26.5 fps against 21.6, 100 1,110 draws / 16.3 ms). Model detail distance and Full vegetation made no measurable difference",
         "GPU driver: the system (Qualcomm) driver",
         "Rocks, walls, trees or other scenery flashing in and out (Qualcomm's system driver only): Game settings > Game > Keep cave walls (Qualcomm), also a live switch in the in-game panel's General tab (DM_VK_OQ_SPLIT_PASS=1). Up to v0.3.54 it closes the depth pass at every occlusion report, which costs a lot (Odin 3, Adreno 830: Hyrule Field 20.1 -> 12.5 fps, Kokiri village 20 -> about 10, Deku Tree B1 30 -> 21.8). Until a release has PR #629, turn it on only where the flashing bothers you (caves, Death Mountain Trail, the Deku Tree) and off in Hyrule Field, Castle Town and Kokiri village. From the release that carries PR #629 (merged 30 Nov 2026; the new team's first release), the profile closes the pass at every 3rd report only (DM_VK_OQ_SPLIT_EVERY, default 3 for this game): 30 fps held in the Deku Tree and on the Kokiri path, about 1 ms of GPU time; then it can stay on everywhere. Turnip does not show the problem and the setting does nothing there",
@@ -141,11 +141,12 @@
     "light_scenes_fps": 30,
     "outdoor_fps": 20,
     "minutes": 30,
-    "grade": "30 in light scenes measured on Adreno 830/840 phones; 20 outdoors extrapolated from 17-26 fps logs"
+    "grade": "Fold 7: 30 in menus measured; gameplay 6-18 fps at thermal status 3 and 3-7 at status 4 measured; 30 in interiors and light views only on a cool phone (unmeasured), not in dense outdoor views without active cooling"
   },
   "known_issues": [
+    "Heat sets the frame rate on a passively cooled phone: every Fold 7 session so far started at thermal status 2-4 and the system held the GPU at 160-607 MHz. Start cool (case off, not charging, a rest between sessions); a clip-on cooler for long play",
     "First save load in a new app install (empty pipeline cache) on a phone whose other apps hold several GB: hundreds of pipelines in the first frame, the game swapped out and closed by Android (Fold 7, 2026-12-01). The F7 build bounds the waits and compiles one at a time under 4 GB available; restart the phone before the first load",
-    "Scenery flashing in and out (rocks, cave walls, arches, trees, far fences) on Qualcomm's system driver: occlusion queries read 0 samples for some objects late in long depth passes, so the game culls them for a frame. Root cause open (Banana tracking issue #546; the driver counts correctly in a standalone test). Workaround: Keep cave walls (Qualcomm). Up to v0.3.54 it costs up to 40 % of the frame rate outdoors; PR #629 (merged 30 Nov 2026, not yet in a release) cuts that to about 1 ms by splitting at every 3rd report. Not a fix: DM_VK_OCCLUSION=0 keeps the geometry but makes lights and fog flicker; precise queries off and classic render passes do not help",
+    "Scenery flashing in and out (rocks, cave walls, arches, trees, far fences) on Qualcomm's system driver: occlusion queries read 0 samples for some objects late in long depth passes, so the game culls them for a frame. Root cause open (Banana tracking issue #546; the driver counts correctly in a standalone test). Workaround: Keep cave walls (Qualcomm). Up to v0.3.54 it costs up to 40 % of the frame rate outdoors; PR #629 (merged 30 Nov 2026, not yet in a release) cuts that to about 1 ms by splitting at every 3rd report. Not a fix: DM_VK_OCCLUSION=0 keeps the geometry but makes lights and fog flicker; precise queries off and classic render passes do not help. On the Fold 7's older driver (0x80320027) fences and wooden things still flash with it on, sometimes golden for a frame (2026-12-01); the F7 build 3 counts occlusion flips every 5 s and has four live test sliders to tell the candidate causes apart (banana/README.md, Testing the flicker)",
     "Area changes can end a long session when the process runs out of memory maps (about 65,530): Banana issues #357 and #236 (a Galaxy S25), no fix at the cause yet. 16 GB of RAM does not prevent it. The F7 build carries PR #776 (driver blocks from one arena on Qualcomm's driver), which kept an Adreno 830 at 45,498 maps after 185,000 frames instead of 56,846 after 144,000",
     "A 16 GB POCO F7 Ultra once fell to 0.1-0.5 fps in Castle Town with 5.9 GiB in swap (fixed in Swap2-Native by a swap-aware image cache)",
     "White, yellow and blue shards between the roots inside Kokiri Forest on Qualcomm's driver: fixed in the F7 build by PR #661 (DM_VK_PUSH_AFTER_SET, on by default on Qualcomm), not yet in an official release"
@@ -161,9 +162,14 @@
   },
   "evidence": [
     {
-      "claim": "Kokiri about 26-30 fps, indoors about 50 on the system driver",
+      "claim": "Kokiri about 26-30 fps, indoors about 50 on the system driver (an Adreno 840, upstream's measurements)",
       "source": "report 07 (Adreno 840)",
       "grade": "measured elsewhere"
+    },
+    {
+      "claim": "Galaxy Z Fold 7 (passive cooling) in Kokiri gameplay: 6.0-17.9 fps at thermal status 3 (GPU 443-607 MHz), 0.5-6.8 fps at status 4 (GPU 160-222 MHz); menus 27.7-30.2 fps at any status; dense village frames 45-63 M GPU cycles against 15-20 M for 30 fps at those clocks",
+      "source": "F7 logs b808f6f8 (fa69b84) and 6aaa2771 (775548bf), 1 Dec 2026",
+      "grade": "measured on the target phone"
     },
     {
       "claim": "Turnip 18 fps / 53 ms at the same spot",
@@ -176,7 +182,7 @@
       "grade": "read in source"
     },
     {
-      "claim": "Keep cave walls (DM_VK_OQ_SPLIT_PASS=1) stops geometry dropping out on Qualcomm's driver. Splitting at every report (all releases up to v0.3.54) costs up to 40 % of the frame rate outdoors; every 3rd report (DM_VK_OQ_SPLIT_EVERY, new in PR #629, merged 30 Nov 2026) keeps it intact for about 1 ms of GPU time",
+      "claim": "Keep cave walls (DM_VK_OQ_SPLIT_PASS=1) stops geometry dropping out on Qualcomm's driver. Splitting at every report (all releases up to v0.3.54) costs up to 40 % of the frame rate outdoors; every 3rd report (DM_VK_OQ_SPLIT_EVERY, new in PR #629, merged 30 Nov 2026) keeps it intact for about 1 ms more than every 4th, but 11-15 % fewer fps than no split in the village and the field on an Odin 3 (20.0 -> 17.8 at every 4th, 20.1 -> 16.2 at every 3rd); on the Fold 7 its passes took 36-42 ms of encoder CPU in dense frames",
       "source": "Banana Native PR #629 and dm/games/0400486024DEC000/README.md (cave geometry, AYN Odin 3, Adreno 830, Qualcomm 0x80320048 and 891.14), docs/env_switches.tsv, PR #701 (Kokiri Forest lever costs, 26 Nov 2026), android branch, read 1 Dec 2026",
       "grade": "measured elsewhere (same GPU), not on a Fold 7"
     }
@@ -209,6 +215,18 @@
       ],
       "fix": "Build 775548bf: upstream's bounded pipeline waits (d4f981c9, f744687a, 0b97da12, 7a62dac9) and patch 0003 (one compile under 4 GB available); before the first load, restart the phone and consider RAM Plus off",
       "grade": "one crash log; the fixed build not yet run on the phone"
+    },
+    {
+      "date": "2026-12-01",
+      "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm 0x80320027",
+      "build": "Banana Native F7 fa69b84 (b808f6f8) and 775548bf (6aaa2771)",
+      "observed": [
+        "b808f6f8: thermal status 3 from launch; gameplay 6.0-17.9 fps, GPU 443-607 MHz, busy 85-100 %; 52-62 draws a 300-frame window skipped while their pipelines compiled (cold cache); 5 mesh-arena overflows",
+        "6aaa2771 (about 8.5 min after b808f6f8 ended): thermal status 4 from launch; GPU 160-222 MHz, gameplay 0.5-6.8 fps, menus 30; 4 mesh-arena overflows; 1.1-4.4 GB of the game in swap; no draw skipped waiting",
+        "Both: the KGSL clock floor held the GPU at its cap in menus and loading with the GPU busy 2.7 ms a frame at most; fences and wooden things still flashing, sometimes golden, with Keep cave walls on"
+      ],
+      "fix": "F7 build 3: the GPU clock floor follows the frame (menus to the governor), mesh arenas sized so a submission no longer runs out, the mist NaN fix, uniform words read as the GPU sees them, occlusion flip counters and A/B sliders for the flicker; start sessions cool",
+      "grade": "two logs, measured; build 3 not yet run on the phone"
     }
   ]
 }
