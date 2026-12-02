@@ -28,7 +28,7 @@ on:
         default: "v1.4.1"
 
 permissions:
-  contents: read
+  contents: write   # only for the hand-over ref below (refs/builds/gamenative-f7), never a branch
 
 jobs:
   build:
@@ -130,6 +130,17 @@ jobs:
             echo "::error::side_by_side was asked for, but the APK's package is $PKG"; exit 1
           fi
           "$BT/aapt2" dump xmltree --file AndroidManifest.xml out/*.apk | grep -o -E 'authorities[^"]*="[^"]*"' | sed 's/.*="/provider: "/' | tee -a upstream.txt
+      - name: Hand the APK over for signing (refs/builds/gamenative-f7)
+        if: ${{ inputs.build_apk }}
+        # As the Banana Native F7 build does: the signing key stays off GitHub, so the APK goes to a ref outside
+        # branches and tags, where the session that holds the key fetches it, signs it and hands it to the owner.
+        run: |
+          # The APK is over GitHub's 100 MB file limit, so it goes in 90 MB parts: cat <name>.apk.part-* > <name>.apk, then check SHA256SUMS
+          rm -rf handover && mkdir handover && cp out/SHA256SUMS handover/
+          for f in out/*.apk; do split -b 90m -d "$f" "handover/$(basename "$f").part-"; done
+          cd handover && ls -l && git init -q && git add . \
+            && git -c user.name=gamenative-f7 -c user.email=gamenative-f7@users.noreply.github.com commit -qm "GameNative F7 build of ${{ github.sha }} (GameNative ${{ inputs.upstream_ref }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/gamenative-f7
       - name: Keep the APK
         if: ${{ inputs.build_apk }}
         uses: actions/upload-artifact@v4
