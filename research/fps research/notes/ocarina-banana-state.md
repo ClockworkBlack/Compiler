@@ -277,5 +277,5 @@ Siblings:
 - Hokkaido: https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.8.0 (28 Nov) ; feed https://github.com/pavelgajdo/Hokkaido/releases.atom
 
 Repository files consulted for the earlier position:
-- /home/user/Compiler/research/07-closing-open-challenges-banana-anka.md (line 38)
-- /home/user/Compiler/research/11-claude-fact-check-of-gemini-f7rk-unified.md (lines 78, 80, 151, 163)
+- research/07-closing-open-challenges-banana-anka.md (line 38)
+- research/11-claude-fact-check-of-gemini-f7rk-unified.md (lines 78, 80, 151, 163)

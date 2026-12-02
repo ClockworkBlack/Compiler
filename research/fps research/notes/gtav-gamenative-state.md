@@ -246,5 +246,5 @@ Constants: DEFICIT_FPS_MARGIN 3 fps, CYCLES_BEFORE_STEP 30, HEADROOM_CYCLES_BEFO
 - FEX-Emu wiki, Grand Theft Auto V Enhanced (undated; test entry FEX-2603-93): https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced
 - athei/mach9 issue #260 (30 Nov 2026): https://github.com/athei/mach9/issues/260
 - Android Authority, "GameNative now lets you adjust CPU, GPU clock speeds on Galaxy devices" (19 Aug 2026; Internet Archive copy of 16 Nov 2026): https://www.androidauthority.com/gamenative-update-cpu-gpu-controls-3700303/
-- Repository files: /home/user/Compiler/research/11-claude-fact-check-of-gemini-f7rk-unified.md (30 Nov 2026); /home/user/Compiler/kit/gamenative/patches/0002-Declare-Samsung-s-Performance-SDK-library-for-Samsun.patch (30 Nov 2026)
+- Repository files: research/11-claude-fact-check-of-gemini-f7rk-unified.md (30 Nov 2026); kit/gamenative/patches/0002-Declare-Samsung-s-Performance-SDK-library-for-Samsun.patch (30 Nov 2026)
 - Snippet-only leads, not opened: Tom's Hardware on GameNative multi frame generation; androidpctv.com on GameNative 1.4.1; PhoneArena interview with GameNative's author.
