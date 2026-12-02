@@ -97,12 +97,23 @@ jobs:
       - name: Unit tests for the patched power control
         working-directory: gn
         run: |
-          ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:testModernDebugUnitTest \
-            --tests 'app.gamenative.powercontrol.autotuning.AdaptiveFpsCapLadderTest' 2>&1 | tee ../unit-tests.log
+          # pipefail: without it the '| tee' hid a failed build (a Maven Central 429 on 2 Dec 2026 showed as green).
+          # Up to three tries, two minutes apart, because dependency downloads can be rate-limited.
+          set -o pipefail
+          for try in 1 2 3; do
+            if ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:testModernDebugUnitTest \
+                --tests 'app.gamenative.powercontrol.autotuning.AdaptiveFpsCapLadderTest' 2>&1 | tee ../unit-tests.log; then
+              break
+            fi
+            [ "$try" = 3 ] && exit 1
+            grep -q 'status code 429\|Could not download' ../unit-tests.log || exit 1
+            echo "Dependency download failed (try $try); waiting 120 s"; sleep 120
+          done
       - name: Build the modern release APK
         if: ${{ inputs.build_apk }}
         working-directory: gn
         run: |
+          set -o pipefail   # a failed build must fail this step, not hide behind '| tee'
           ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:assembleModernRelease 2>&1 | tee ../build.log
           mkdir -p ../out && cp app/build/outputs/apk/modern/release/*.apk ../out/
           cd ../out && for f in *.apk; do mv "$f" "GameNative-F7-$(git -C ../gn rev-parse --short HEAD)-$f"; done
