@@ -26,7 +26,7 @@ A three-reviewer check was started and stopped before it reported. Nothing from 
 
 | Lens | What to do |
 |---|---|
-| Repro | Re-run the original 18 code-review points against the tool (list below). Run it on the real session log with `--table` and `--json` and recount every printed number by hand: pace lines, medians per kind of scene, windows cut, first line of each finding, headroom range and rate, compile count and seconds, memory. Check each new test asserts what its name says |
+| Repro | Re-run the original 18 code-review points against the tool (list below). Run it on the real session log (`research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log`) with `--table` and `--json` and recount every printed number by hand: pace lines, medians per kind of scene, windows cut, first line of each finding, headroom range and rate, compile count and seconds, memory. Check each new test asserts what its name says |
 | New inputs for `heat log` | Synthetic logs modelled on `kit/tests/fixtures/runner-cool.log`: a clean cool 30-minute session (must be COOL, no `[SLOW]`); cut after 10 minutes; cut in one window; exactly half cut; status 1 throughout; headroom rising to 0.80, 0.86, 0.92; only menu windows; the cap changing from 30 to 20; an unknown GPU; one and three CPU clusters; duplicated overlay lines; thermal -1 first, then readings; CRLF; BOM; no trailing newline on a complete last line; empty file; folder; UTF-16; two files with different verdicts. No output may contain `None`, `nan`, `0 of 0` or `1 windows` |
 | Phone check | Drive `heat.parse`, `heat.judge`, `heat.render`, `heat.wait` with synthetic adb output (helpers in `test_heat.py`): the pair 1996800/1958400 at status 0, at status 1 and with no status; a lower pair; caps of 0; GPU caps of 1100, 1020, 1019 of 1200; two skin sensors; NaN thresholds; no skin sensor; an empty reading once and three times in a row; a status override; each charger state. Check headers and exit codes, the bench sampler's per-sensor headroom, and the `heat` rows of `kit/README.md` |
 
@@ -56,7 +56,6 @@ Not started; it belongs on the build's branch and needs the user's go-ahead. Ste
 
 | Thing | How to get it again |
 |---|---|
-| The session log of 1 December (`…-20261201-233021.txt`, 1,599 lines) | Ask the user to attach it again. It is their file and is deliberately not stored here |
 | The runner's patched source and upstream's docs | `git fetch origin refs/builds/banana-f7-review` and read that tree (`src/`, `upstream/`) |
 | A tree to test the patches on | A scratch copy of that `src/`, `git init`, commit, then `git apply --check` and `git am` with 0004 and then 0005 |
 | The script that generated `evidence/` and `sources.md` | Lost with the session's scratch space. The files are final; edit them by hand |
@@ -66,6 +65,6 @@ Not started; it belongs on the build's branch and needs the user's go-ahead. Ste
 
 - Commit on the branch that session is given; push to no other branch and open no pull request unless the user asks. This work is on `ccr-8e486208-ohvg1t`, so fetch it first.
 - Commit messages start with `[Claude] `.
-- No game binaries, assets or decompiled code in the repository; no lines of the user's log.
+- No game binaries, assets or decompiled code in the repository. The 1 December log is stored at `logs/2026-12-01-233021-fold7-oot-banana-f7.log` (line numbers in 01 refer to it).
 - Every claim about the Fold 7 that is not from its own logs must say which device it comes from.
 - The user reads on the phone: plain words, exact menu paths as this build has them, and the result first.

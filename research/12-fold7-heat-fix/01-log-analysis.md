@@ -1,6 +1,6 @@
 # The session of 1 December 2026, read line by line
 
-This is the reading of the log attached to the request: Banana Native F7 (build `775548bf`, v0.3.54 plus fixes) running Ocarina of Time (Switch 2) on the Galaxy Z Fold 7 SM-F966U1, started at 23:30 local time. The same reading can be repeated on any later log with `python3 kit/f7.py heat log <file> --table`.
+This is the reading of the log attached to the request, stored as [logs/2026-12-01-233021-fold7-oot-banana-f7.log](logs/2026-12-01-233021-fold7-oot-banana-f7.log): Banana Native F7 (build `775548bf`, v0.3.54 plus fixes) running Ocarina of Time (Switch 2) on the Galaxy Z Fold 7 SM-F966U1, started at 23:30 local time. The same reading can be repeated on any later log with `python3 kit/f7.py heat log <file> --table`.
 
 Line numbers are lines of that log. A skeptic re-checked every number in this file against the log and the runner's source; where the first reading was corrected, the corrected version is given.
 
