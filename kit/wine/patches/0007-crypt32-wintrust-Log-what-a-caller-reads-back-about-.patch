@@ -1,0 +1,392 @@
+From abf9d87938b8a56d689384c457c137713561814a Mon Sep 17 00:00:00 2001
+From: f7 <f7@local>
+Date: Tue, 1 Dec 2026 19:44:26 -0600
+Subject: [PATCH] crypt32, wintrust: Log what a caller reads back about a
+ signer (F7 builds)
+
+The Rockstar Games service checks the launcher's signature and then, with
+no failing system call, treats it as untrusted. Record what WinVerifyTrust
+was asked for, a summary of the state data it returned, and each call the
+service makes into the certificate functions afterwards.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
+---
+ dlls/crypt32/cert.c            | 12 +++++
+ dlls/crypt32/chain.c           |  4 ++
+ dlls/crypt32/crypt32.spec      |  1 +
+ dlls/crypt32/crypt32_private.h |  5 ++
+ dlls/crypt32/main.c            | 44 +++++++++++++++++
+ dlls/crypt32/msg.c             |  2 +
+ dlls/crypt32/object.c          |  2 +
+ dlls/crypt32/str.c             |  2 +
+ dlls/wintrust/wintrust_main.c  | 88 ++++++++++++++++++++++++++++++++--
+ 9 files changed, 156 insertions(+), 4 deletions(-)
+
+diff --git a/dlls/crypt32/cert.c b/dlls/crypt32/cert.c
+index 7f8f496..7be1df7 100644
+--- a/dlls/crypt32/cert.c
++++ b/dlls/crypt32/cert.c
+@@ -629,6 +629,8 @@ BOOL WINAPI CertGetCertificateContextProperty(PCCERT_CONTEXT pCertContext,
+     cert_t *cert = cert_from_ptr(pCertContext);
+     BOOL ret;
+ 
++    f7diag_call( "CertGetCertificateContextProperty", "\"prop\":%lu,\"cert\":\"%p\"", dwPropId, pCertContext );
++
+     TRACE("(%p, %ld, %p, %p)\n", pCertContext, dwPropId, pvData, pcbData);
+ 
+     switch (dwPropId)
+@@ -1267,6 +1269,8 @@ BOOL WINAPI CertCompareCertificateName(DWORD dwCertEncodingType,
+ {
+     BOOL ret;
+ 
++    f7diag_call( "CertCompareCertificateName", "" );
++
+     TRACE("(%08lx, %p, %p)\n", dwCertEncodingType, pCertName1, pCertName2);
+ 
+     if (pCertName1->cbData == pCertName2->cbData)
+@@ -1331,6 +1335,8 @@ BOOL WINAPI CertComparePublicKeyInfo(DWORD dwCertEncodingType,
+ {
+     BOOL ret;
+ 
++    f7diag_call( "CertComparePublicKeyInfo", "" );
++
+     TRACE("(%08lx, %p, %p)\n", dwCertEncodingType, pPublicKey1, pPublicKey2);
+ 
+     /* RSA public key data should start with ASN_SEQUENCE,
+@@ -1851,6 +1857,8 @@ PCCERT_CONTEXT WINAPI CertFindCertificateInStore(HCERTSTORE hCertStore,
+     CertCompareFunc compare = NULL;
+     CERT_ID cert_id;
+ 
++    f7diag_call( "CertFindCertificateInStore", "\"type\":%lu", dwType );
++
+     TRACE("(%p, %08lx, %08lx, %08lx, %p, %p)\n", hCertStore, dwCertEncodingType,
+ 	 dwFlags, dwType, pvPara, pPrevCertContext);
+ 
+@@ -2277,6 +2285,8 @@ BOOL WINAPI CryptHashCertificate(HCRYPTPROV_LEGACY hCryptProv, ALG_ID Algid,
+     BOOL ret = TRUE;
+     HCRYPTHASH hHash = 0;
+ 
++    f7diag_call( "CryptHashCertificate", "\"alg\":%u,\"len\":%lu", Algid, cbEncoded );
++
+     TRACE("(%08Ix, %d, %08lx, %p, %ld, %p, %p)\n", hCryptProv, Algid, dwFlags,
+      pbEncoded, cbEncoded, pbComputedHash, pcbComputedHash);
+ 
+@@ -2359,6 +2369,8 @@ BOOL WINAPI CryptHashPublicKeyInfo(HCRYPTPROV_LEGACY hCryptProv, ALG_ID Algid,
+     BOOL ret = TRUE;
+     HCRYPTHASH hHash = 0;
+ 
++    f7diag_call( "CryptHashPublicKeyInfo", "\"alg\":%u", Algid );
++
+     TRACE("(%08Ix, %d, %08lx, %ld, %p, %p, %p)\n", hCryptProv, Algid, dwFlags,
+      dwCertEncodingType, pInfo, pbComputedHash, pcbComputedHash);
+ 
+diff --git a/dlls/crypt32/chain.c b/dlls/crypt32/chain.c
+index 1b38e78..c53489c 100644
+--- a/dlls/crypt32/chain.c
++++ b/dlls/crypt32/chain.c
+@@ -2879,6 +2879,8 @@ BOOL WINAPI CertGetCertificateChain(HCERTCHAINENGINE hChainEngine,
+     BOOL ret;
+     CertificateChain *chain = NULL;
+ 
++    f7diag_call( "CertGetCertificateChain", "\"flags\":%lu", dwFlags );
++
+     TRACE("(%p, %p, %s, %p, %p, %08lx, %p, %p)\n", hChainEngine, pCertContext,
+      debugstr_filetime(pTime), hAdditionalStore, pChainPara, dwFlags,
+      pvReserved, ppChainContext);
+@@ -3827,6 +3829,8 @@ BOOL WINAPI CertVerifyCertificateChainPolicy(LPCSTR szPolicyOID,
+     CertVerifyCertificateChainPolicyFunc verifyPolicy = NULL;
+     HCRYPTOIDFUNCADDR hFunc = NULL;
+ 
++    f7diag_call( "CertVerifyCertificateChainPolicy", "\"policy\":%lu", (ULONG)(ULONG_PTR)szPolicyOID < 0x10000 ? (ULONG)(ULONG_PTR)szPolicyOID : 0 );
++
+     TRACE("(%s, %p, %p, %p)\n", debugstr_a(szPolicyOID), pChainContext,
+      pPolicyPara, pPolicyStatus);
+     if (TRACE_ON(chain))
+diff --git a/dlls/crypt32/crypt32.spec b/dlls/crypt32/crypt32.spec
+index 4399f7c..792ff1e 100644
+--- a/dlls/crypt32/crypt32.spec
++++ b/dlls/crypt32/crypt32.spec
+@@ -244,3 +244,4 @@
+ @ stub RegQueryInfoKeyU
+ @ stub RegQueryValueExU
+ @ stub RegSetValueExU
++@ stdcall -private F7DiagQuiet(long)
+diff --git a/dlls/crypt32/crypt32_private.h b/dlls/crypt32/crypt32_private.h
+index f5918ef..3179710 100644
+--- a/dlls/crypt32/crypt32_private.h
++++ b/dlls/crypt32/crypt32_private.h
+@@ -526,4 +526,9 @@ enum unix_funcs
+ 
+ #define CRYPT32_CALL( func, params ) WINE_UNIX_CALL( unix_ ## func, params )
+ 
++/* F7 builds: one line in the event log per call of a certificate function that a
++ * program can use to inspect a signer after WinVerifyTrust (see dlls/kernelbase/f7diag.c).
++ * Only for the Rockstar Games service; arguments are numbers, never key material. */
++void WINAPIV f7diag_call( const char *func, const char *format, ... );
++
+ #endif
+diff --git a/dlls/crypt32/main.c b/dlls/crypt32/main.c
+index b320c89..030386e 100644
+--- a/dlls/crypt32/main.c
++++ b/dlls/crypt32/main.c
+@@ -46,6 +46,50 @@ static CRITICAL_SECTION_DEBUG prov_param_cs_debug =
+ };
+ static CRITICAL_SECTION prov_param_cs = { &prov_param_cs_debug, -1, 0, 0, 0, 0 };
+ 
++static LONG f7diag_quiet_tid;
++
++/* wintrust brackets a verification with this, so that only the calls a program makes
++ * itself are logged, not the hundreds made while the chain is built */
++void WINAPI F7DiagQuiet( LONG on )
++{
++    InterlockedExchange( &f7diag_quiet_tid, on ? GetCurrentThreadId() : 0 );
++}
++
++void WINAPIV f7diag_call( const char *func, const char *format, ... )
++{
++    static void (WINAPI *write_event)( const char *, const char *, const char * );
++    static LONG state, count;   /* state: 0 unknown, 1 on, 2 off */
++    DWORD last_error = GetLastError();
++    char detail[400];
++    va_list args;
++    int len;
++
++    if (state == 2 || f7diag_quiet_tid == GetCurrentThreadId()) return;
++    if (!state)
++    {
++        const UNICODE_STRING *image = &NtCurrentTeb()->Peb->ProcessParameters->ImagePathName;
++        static const WCHAR name[] = L"RockstarService.exe";
++        DWORD chars = image->Length / sizeof(WCHAR), want = ARRAY_SIZE(name) - 1;
++        HMODULE kernelbase = GetModuleHandleW( L"kernelbase.dll" );
++
++        if (kernelbase) write_event = (void *)GetProcAddress( kernelbase, "F7DiagWriteEvent" );
++        if (!write_event || chars < want || wcsnicmp( image->Buffer + chars - want, name, want ))
++        {
++            state = 2;
++            goto done;
++        }
++        state = 1;
++    }
++    if (InterlockedIncrement( &count ) > 2500) goto done;
++    len = snprintf( detail, sizeof(detail), "\"fn\":\"%s\"%s", func, format[0] ? "," : "" );
++    va_start( args, format );
++    vsnprintf( detail + len, sizeof(detail) - len, format, args );
++    va_end( args );
++    write_event( "crypt32", "call", detail );
++done:
++    SetLastError( last_error );
++}
++
+ BOOL WINAPI DllMain(HINSTANCE hInst, DWORD reason, PVOID pvReserved)
+ {
+     switch (reason)
+diff --git a/dlls/crypt32/msg.c b/dlls/crypt32/msg.c
+index fafa404..461ab03 100644
+--- a/dlls/crypt32/msg.c
++++ b/dlls/crypt32/msg.c
+@@ -3866,6 +3866,8 @@ BOOL WINAPI CryptMsgGetParam(HCRYPTMSG hCryptMsg, DWORD dwParamType,
+ {
+     CryptMsgBase *msg = hCryptMsg;
+ 
++    f7diag_call( "CryptMsgGetParam", "\"param\":%lu,\"index\":%lu", dwParamType, dwIndex );
++
+     TRACE("(%p, %ld, %ld, %p, %p)\n", hCryptMsg, dwParamType, dwIndex,
+      pvData, pcbData);
+     return msg->get_param(hCryptMsg, dwParamType, dwIndex, pvData, pcbData);
+diff --git a/dlls/crypt32/object.c b/dlls/crypt32/object.c
+index 8a4a161..722d15e 100644
+--- a/dlls/crypt32/object.c
++++ b/dlls/crypt32/object.c
+@@ -777,6 +777,8 @@ BOOL WINAPI CryptQueryObject(DWORD dwObjectType, const void *pvObject,
+      CERT_QUERY_CONTENT_FLAG_PKCS10 | CERT_QUERY_CONTENT_FLAG_CERT_PAIR;
+     BOOL ret = TRUE;
+ 
++    f7diag_call( "CryptQueryObject", "\"type\":%lu,\"content\":%lu", dwObjectType, dwExpectedContentTypeFlags );
++
+     TRACE("(%08lx, %p, %08lx, %08lx, %08lx, %p, %p, %p, %p, %p, %p)\n",
+      dwObjectType, pvObject, dwExpectedContentTypeFlags,
+      dwExpectedFormatTypeFlags, dwFlags, pdwMsgAndCertEncodingType,
+diff --git a/dlls/crypt32/str.c b/dlls/crypt32/str.c
+index 4507b02..6dfcfbe 100644
+--- a/dlls/crypt32/str.c
++++ b/dlls/crypt32/str.c
+@@ -1020,6 +1020,8 @@ DWORD WINAPI CertGetNameStringW(PCCERT_CONTEXT cert, DWORD type, DWORD flags, vo
+     PCERT_NAME_BLOB name;
+     DWORD ret = 0;
+ 
++    f7diag_call( "CertGetNameStringW", "\"type\":%lu,\"flags\":%lu,\"cert\":\"%p\"", type, flags, cert );
++
+     TRACE("(%p, %ld, %08lx, %p, %p, %ld)\n", cert, type, flags, type_para, name_string, name_len);
+ 
+     if (!cert)
+diff --git a/dlls/wintrust/wintrust_main.c b/dlls/wintrust/wintrust_main.c
+index 6e0d501..d50334f 100644
+--- a/dlls/wintrust/wintrust_main.c
++++ b/dlls/wintrust/wintrust_main.c
+@@ -686,16 +686,16 @@ static void f7diag_verify( const WINTRUST_DATA *data, DWORD state_action, LONG e
+     static LONG count;
+     DWORD last_error = GetLastError();
+     LARGE_INTEGER now, freq;
+-    char path[400], detail[600];
++    char path[400], detail[1100];
+     const WCHAR *file = NULL;
++    int len;
+     DWORD union_choice = 0;
+     LONGLONG ms;
+ 
+     QueryPerformanceCounter( &now );
+     QueryPerformanceFrequency( &freq );
+     ms = freq.QuadPart ? (now.QuadPart - start->QuadPart) * 1000 / freq.QuadPart : 0;
+-    if (!err && ms < 50) return;
+-    if (InterlockedIncrement( &count ) > 30) return;
++    if (InterlockedIncrement( &count ) > 60) return;
+     if (!write_event)
+     {
+         HMODULE kernelbase = GetModuleHandleW( L"kernelbase.dll" );
+@@ -722,14 +722,82 @@ static void f7diag_verify( const WINTRUST_DATA *data, DWORD state_action, LONG e
+         strcpy( path, "(unreadable)" );
+     }
+     __ENDTRY
+-    snprintf( detail, sizeof(detail),
++    len = snprintf( detail, sizeof(detail),
+               "\"file\":\"%s\",\"result\":\"0x%08lx\",\"ms\":%lu,\"state_action\":%ld,\"union_choice\":%lu",
+               path, (ULONG)err, (ULONG)ms, (LONG)state_action, union_choice );
++    /* what the caller asked for and what it can read back from the state data */
++    __TRY
++    {
++        if (data)
++        {
++            len += snprintf( detail + len, sizeof(detail) - len,
++                             ",\"cb\":%lu,\"ui\":%lu,\"revocation\":%lu,\"prov_flags\":\"0x%lx\"",
++                             data->cbStruct, data->dwUIChoice, data->fdwRevocationChecks,
++                             WVT_ISINSTRUCT(WINTRUST_DATA, data->cbStruct, dwProvFlags) ? data->dwProvFlags : 0 );
++            if (WVT_ISINSTRUCT(WINTRUST_DATA, data->cbStruct, pSignatureSettings) && data->pSignatureSettings)
++                len += snprintf( detail + len, sizeof(detail) - len,
++                                 ",\"sig_flags\":\"0x%lx\",\"sig_index\":%lu,\"secondary_sigs\":%lu,\"verified_index\":%lu",
++                                 data->pSignatureSettings->dwFlags, data->pSignatureSettings->dwIndex,
++                                 data->pSignatureSettings->cSecondarySigs,
++                                 data->pSignatureSettings->dwVerifiedSigIndex );
++            if (WVT_ISINSTRUCT(WINTRUST_DATA, data->cbStruct, hWVTStateData) && data->hWVTStateData &&
++                state_action == WTD_STATEACTION_VERIFY)
++            {
++                const CRYPT_PROVIDER_DATA *prov = data->hWVTStateData;
++                const CRYPT_PROVIDER_SGNR *sgnr = prov->csSigners ? prov->pasSigners : NULL;
++                WCHAR name[128] = {0};
++                char name_a[200] = "";
++
++                len += snprintf( detail + len, sizeof(detail) - len,
++                                 ",\"signers\":%lu,\"final_error\":\"0x%lx\"",
++                                 prov->csSigners, prov->dwFinalError );
++                if (sgnr)
++                {
++                    if (sgnr->csCertChain && sgnr->pasCertChain && sgnr->pasCertChain[0].pCert)
++                        CertGetNameStringW( sgnr->pasCertChain[0].pCert, CERT_NAME_SIMPLE_DISPLAY_TYPE,
++                                            0, NULL, name, ARRAY_SIZE(name) );
++                    f7diag_json_w( name_a, sizeof(name_a), name );
++                    len += snprintf( detail + len, sizeof(detail) - len,
++                                     ",\"chain\":%lu,\"counter_signers\":%lu,\"chain_context\":%d,"
++                                     "\"signer_error\":\"0x%lx\",\"signer\":\"%s\"",
++                                     sgnr->csCertChain, sgnr->csCounterSigners, sgnr->pChainContext != NULL,
++                                     sgnr->dwError, name_a );
++                }
++            }
++        }
++    }
++    __EXCEPT_PAGE_FAULT
++    {
++    }
++    __ENDTRY
+     write_event( "wintrust", "verify", detail );
+ done:
+     SetLastError( last_error );
+ }
+ 
++static void f7diag_helper( const char *func )
++{
++    static void (WINAPI *write_event)( const char *, const char *, const char * );
++    static LONG count;
++    DWORD last_error = GetLastError();
++    char detail[80];
++
++    if (InterlockedIncrement( &count ) <= 800)
++    {
++        if (!write_event)
++        {
++            HMODULE kernelbase = GetModuleHandleW( L"kernelbase.dll" );
++            if (kernelbase) write_event = (void *)GetProcAddress( kernelbase, "F7DiagWriteEvent" );
++        }
++        if (write_event)
++        {
++            snprintf( detail, sizeof(detail), "\"fn\":\"%s\"", func );
++            write_event( "wintrust", "helper", detail );
++        }
++    }
++    SetLastError( last_error );
++}
++
+ /***********************************************************************
+  *		WinVerifyTrust (WINTRUST.@)
+  *
+@@ -762,7 +830,10 @@ LONG WINAPI WinVerifyTrust( HWND hwnd, GUID *ActionID, LPVOID ActionData )
+     DWORD f7diag_state_action = ~0u;
+     LARGE_INTEGER f7diag_start;
+ 
++    void (WINAPI *f7diag_quiet)( LONG ) = (void *)GetProcAddress( GetModuleHandleW( L"crypt32.dll" ), "F7DiagQuiet" );
++
+     QueryPerformanceCounter( &f7diag_start );
++    if (f7diag_quiet) f7diag_quiet( TRUE );
+     TRACE("(%p, %s, %p)\n", hwnd, debugstr_guid(ActionID), ActionData);
+     dump_wintrust_data(ActionData);
+ 
+@@ -809,6 +880,7 @@ LONG WINAPI WinVerifyTrust( HWND hwnd, GUID *ActionID, LPVOID ActionData )
+     /* the old-style actions above do not take a WINTRUST_DATA */
+     f7diag_verify( f7diag_state_action != ~0u ? actionData : NULL, f7diag_state_action, err,
+                    &f7diag_start );
++    if (f7diag_quiet) f7diag_quiet( FALSE );
+     if (err) SetLastError(err);
+     TRACE("returning %08lx\n", err);
+     return err;
+@@ -832,6 +904,8 @@ CRYPT_PROVIDER_SGNR * WINAPI WTHelperGetProvSignerFromChain(
+ {
+     CRYPT_PROVIDER_SGNR *sgnr;
+ 
++    f7diag_helper( "WTHelperGetProvSignerFromChain" );
++
+     TRACE("(%p %ld %d %ld)\n", pProvData, idxSigner, fCounterSigner,
+      idxCounterSigner);
+ 
+@@ -857,6 +931,8 @@ CRYPT_PROVIDER_CERT * WINAPI WTHelperGetProvCertFromChain(
+ {
+     CRYPT_PROVIDER_CERT *cert;
+ 
++    f7diag_helper( "WTHelperGetProvCertFromChain" );
++
+     TRACE("(%p %ld)\n", pSgnr, idxCert);
+ 
+     if (idxCert >= pSgnr->csCertChain || !pSgnr->pasCertChain)
+@@ -873,6 +949,8 @@ CRYPT_PROVIDER_PRIVDATA *WINAPI WTHelperGetProvPrivateDataFromChain(
+     CRYPT_PROVIDER_PRIVDATA *privdata = NULL;
+     DWORD i;
+ 
++    f7diag_helper( "WTHelperGetProvPrivateDataFromChain" );
++
+     TRACE("(%p, %s)\n", pProvData, debugstr_guid(pgProviderID));
+ 
+     for (i = 0; i < pProvData->csProvPrivData; i++)
+@@ -890,10 +968,12 @@ CRYPT_PROVIDER_PRIVDATA *WINAPI WTHelperGetProvPrivateDataFromChain(
+  */
+ CRYPT_PROVIDER_DATA * WINAPI WTHelperProvDataFromStateData(HANDLE hStateData)
+ {
++    f7diag_helper( "WTHelperProvDataFromStateData" );
+     TRACE("%p\n", hStateData);
+     return hStateData;
+ }
+ 
++
+ /***********************************************************************
+  *		WTHelperGetFileName(WINTRUST.@)
+  */
+-- 
+2.43.0
+

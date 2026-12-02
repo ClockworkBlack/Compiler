@@ -17,6 +17,7 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | 09 | [Gemini: fact-check of report 08](research/09-gemini-fact-check-of-report-08.md) | 2026-11-30 | Gemini's raw, unchecked fact-check of report 08 and its "F7RK v2" plan: Android 17 firmware, GameNative 1.4.1 and PR #2520, HOOKSHOT-ARM, ntsync-android, Force SSBS, Samsung GOS spoofing, frame generation and presentation |
 | 10 | [Gemini: fact-check of the research archive](research/10-gemini-fact-check-of-research-archive.md) | 2026-11-30 | Gemini's raw, unchecked response to the reports 01–09 archive, in full (it could not read the files' text): a "Fold7-OmniLayer" plan with a hardware and OS audit; per-game blueprints for GTA V (bionic Proton ARM64EC layers + FEX 2611), the Switch 2 Ocarina (Swap2-Native and a proposed "Swap2-Fold7" fork) and NFL Street Reborn ("RebornSync-Android"); a nine-patch "Fold7-Turnip" driver; a zero-copy display and fold-continuity layer; a "RecompForge-ARM64" build system; a build-vs-patch matrix and roadmap |
 | 11 | [Claude: fact-check of Gemini's F7RK-Unified document](research/11-claude-fact-check-of-gemini-f7rk-unified.md) | 2026-11-30 | Claim-by-claim check of Gemini's "F7RK-Unified" plan (D1–D28): PR #2520 merge commit, SSBS fix already shipped, ntsync and FEX cache defaults, com.tencent.ig rejected, Switch 2 runner items already upstream; keeps the thin shell plus separate apps; ranked build list, honest sustained targets and a no-root measurement plan |
+| 12 | [Claude: fixing heat on the Fold 7 for Banana Native and other game runners](research/12-fold7-heat-fix/README.md) | 2026-12-02 | A folder, not one file. The 1 December Banana Native log read line by line (thermal status 4 before the first frame, GPU held at 160–222 of 1,200 MHz); where the heat comes from; a start-cool checklist; the runner's cool profile; build changes for Banana Native F7 with a ready patch; Samsung settings; coolers, posture and charging; a power budget; a proof plan; evidence files with sources and a skeptic's re-check of every finding |
 
 ## Fold7 Runtime Kit
 
@@ -24,7 +25,7 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 
 | Part | What it is |
 |---|---|
-| [`kit/f7.py`](kit/f7.py) | The `f7` command line (Python standard library only): `doctor`, `sources`, `import`, `library`, `classify`, `plan`, `launch`, `bench`, `repeat`, `ab`, `ladder`, `watch`, `nfl`, `logs`, `bundle` |
+| [`kit/f7.py`](kit/f7.py) | The `f7` command line (Python standard library only): `doctor`, `sources`, `import`, `library`, `classify`, `plan`, `launch`, `bench`, `repeat`, `ab`, `heat`, `ladder`, `watch`, `nfl`, `logs`, `bundle` |
 | [`kit/manifests/`](kit/manifests) | GTA V Legacy, Ocarina of Time (Switch 2), NFL Street Reborn, Ship of Harkinian, and one template per path |
 | [`kit/watch/projects.json`](kit/watch/projects.json) | The tracked recompile projects, back ends, runners and drivers |
 | [`kit/gamenative/`](kit/gamenative/README.md) | Patches: frame caps on divisors of 120 Hz that step down on heat, the Samsung Performance SDK fix, FEX code uploads off |
@@ -73,6 +74,11 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Use a com.tencent.ig build flavor to avoid Samsung throttling | 09, 10 | 11 | Rejected: no method behind the numbers, and the clamp held regardless of package name |
 | Build PC-side prepare, an Anka alias port, mesh dispatch merging, an onTrimMemory shrink and a Triforce/HOOKSHOT-ARM NDK port for Ocarina | 09, 10 | 11 | PC packing exists in Banana since v0.2.0; Banana/Swap2 already have the alias; close mesh experiments gained little; foreground apps get no RUNNING_* trim levels since Android 14; the NDK port has no basis. Ocarina targets: 30 in light scenes, 20 outdoors |
 | FEX_DISKCACHE and lazy AFP are unverified | 02–09 | 11 | Both real (FEX 2609+; K1r0h FEX-2611.1-xla, measured in FFXIV). A/B items for GTA V |
+| The Fold 7 runs Android 17 / One UI 9 | 07 (source pass), 08, 11 | 12 | The phone's own logs say Android 16 (SDK 36) with Qualcomm driver 512.800.39 of April 2025. One UI 9 exists for the model and is not installed; updating is a separate, measured step, not a heat fix |
+| "Keep GPU clock up" helps thermals | 06 | 12 | It costs heat. Up to Banana Native v0.3.54 the GPU clock floor was at its highest setting on this phone even with that switch off; upstream turned that default off on 30 Nov 2026 (pull request 710) |
+| Expect clocks to fall within about 10 to 15 minutes (10 to 20 in report 01) | 01, 06 | 12 | No Fold 7 session has started cool. From thermal status 2 the phone reached status 3 after 4.7 minutes of play; at status 4 the GPU was held at 160–222 of 1,200 MHz and the game ran at 3 to 5 fps. A start check (thermal status 0) comes before any measurement |
+| A frame cap that steps down at thermal headroom 0.85 | 07, 08, 11 | 12 | Probably too late on a Samsung: on a Galaxy S25 Ultra's thresholds the light and moderate lines sit at 0.83 and 0.90. Start from about 0.80 until the Fold 7's own thresholds are read with `dumpsys thermalservice` |
+| Ocarina targets: 30 in light scenes, 20 outdoors, on a bare phone | 11 | 12 | 30 in light scenes stays likely, and is still unproven from a cool start. 20 outdoors for 30 minutes is borderline without moving air or a cooler: an estimated 3.6 to 5.6 W against a body that sheds 3 to 4 W |
 
 ## Ground rules
 
