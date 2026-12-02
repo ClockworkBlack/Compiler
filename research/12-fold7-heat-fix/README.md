@@ -53,7 +53,7 @@ Do the steps in this order. Each later step assumes the earlier ones.
 | Step | What | Needs | File |
 |---|---|---|---|
 | A | **Start cool.** Unplugged, case off, phone restarted, cooled with the game closed. Start only when the start check passes. Never test back to back | nothing | [02](02-start-cool-checklist.md) |
-| B | **Two lines in the game's Extra environment**: `DM_VK_GPU_FLOOR=0` for good, and `DM_VK_PREWARM=0` until the warm-up of step D is done | nothing | [03](03-runner-cool-profile.md), sections 1 and 2 |
+| B | **Lines in the game's Extra environment**: `DM_VK_PREWARM=0` until the warm-up of step D is done, and, only on the official app or an F7 build before build 3, `DM_VK_GPU_FLOOR=0` for good (build 3's floor already follows the frame) | nothing | [03](03-runner-cool-profile.md), sections 1 and 2 |
 | C | **In the game** (the in-game panel): cap 20 before open areas, Draw distance Medium with Fog at the cut. Keep cave walls: leave on; turn it off in open fields only if 20 fps is not held (rocks and trees can then blink out, also in Hyrule Field). On the game's page, leave Keep GPU clock up off (Performance › Speed; off is the default) | nothing | [03](03-runner-cool-profile.md), section 3 |
 | D | **Warm up once per install.** On a cool phone, with the `DM_VK_PREWARM=0` line taken out, let the pipeline compiles finish at the title screen (expect several starts), then cool again before playing. Put the line back only if compile lines still appear afterwards | half an hour, once | [03](03-runner-cool-profile.md), section 5 |
 | E | **Posture and room**: open on a stand with a separate controller, hands off the camera-side half, coolest room, brightness near the middle | a stand | [06](06-cooling-and-charging.md) |

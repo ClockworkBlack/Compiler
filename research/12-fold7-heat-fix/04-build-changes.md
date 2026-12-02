@@ -36,7 +36,7 @@ A rule from that build's own notes holds for everything here: a change may touch
 
 **What it will not do.** It would not have changed the 1 December session: the thermal cap was already at the lowest step and the kernel bounds "highest" by that cap. The saving is on a cool phone, in light and capped scenes. Nobody has measured it in degrees; upstream measured clocks (832 against 342 to 443 MHz at the same 30.1 fps on another Adreno 830 phone, with a different driver and game).
 
-Until the build has it, `DM_VK_GPU_FLOOR=0` in the game's Extra environment does the same ([03-runner-cool-profile.md](03-runner-cool-profile.md)).
+On builds before F7 build 3, `DM_VK_GPU_FLOOR=0` in the game's Extra environment does the same ([03-runner-cool-profile.md](03-runner-cool-profile.md)); build 3 does not need it.
 
 ## 2. Finish compiles before play: upstream's boot hold (to pick)
 

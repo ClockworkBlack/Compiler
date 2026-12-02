@@ -37,6 +37,8 @@ Do these in order. The first four remove heat; the rest stop new heat from arriv
 
 ## The start check
 
+**From Banana Native F7 patch 0014 on**, the start itself checks the phone first: at thermal status 2 or more, or a headroom of 0.85 or more, a notice shows the readings before anything of the game runs, follows them every 2 s and says when the phone has cooled ("Start anyway" is always there). That notice catches a hot phone; it does not say the phone is cool enough for a long session, so do the check below too. Every start's log then has one `[nxlaunch] heat at start:` line with the readings.
+
 Start the game and stop at the title screen. Two things are on screen:
 
 - **The overlay** (on by default with every item; if the battery or CPU lines are missing, turn them on in Settings › Display › Overlay, or in the in-game panel › Display). It shows the battery in whole degrees and each CPU cluster as cap / top clock in GHz.
