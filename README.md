@@ -30,6 +30,10 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | [`kit/gamenative/`](kit/gamenative/README.md) | Patches: frame caps on divisors of 120 Hz that step down on heat, the Samsung Performance SDK fix, FEX code uploads off |
 | [`.github/workflows/`](.github/workflows) | Kit tests (Linux, Windows, macOS), the daily release watch, and the GameNative F7 build |
 
+## Banana Native F7
+
+[`banana/`](banana/README.md) builds Banana Native for the Fold 7: the official v0.3.54 release plus chosen upstream fixes (first: PR #629, the cheaper Keep cave walls for Ocarina of Time) and our own patches. The APK installs next to the official app and takes the official app's exported pack, so there's no new Prepare. The build runs on every push to the folder (`.github/workflows/banana-native-f7.yml`).
+
 ## Corrections log
 
 Later reports overturned some assumptions in earlier ones. The earlier reports have been fixed in place, with each fix marked "Corrected" or "superseded", and each has a summary of its corrections at the top. This table records what changed.
