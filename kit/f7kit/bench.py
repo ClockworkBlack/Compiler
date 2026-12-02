@@ -140,10 +140,15 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int]) -> Di
             if len(parts) >= 3 and parts[1].isdigit() and int(parts[1]) == uid and parts[0].isdigit():
                 pids.add(int(parts[0]))
     skin = th.get("skin_max")
+    # Headroom the way Android computes it, without its forecast: each skin sensor against its own SEVERE
+    # threshold, the largest result. A sample without thresholds falls back to the hottest skin sensor against
+    # the threshold read at the start.
+    est = thermal.skin_headroom(th)
+    headroom = est["headroom"] if est else thermal.approx_headroom(skin, severe_c)
     return {
         "skin_c": skin, "cpu_c": th.get("cpu_max"), "gpu_c": th.get("gpu_max"), "soc_c": th.get("soc_max"),
         "battery_c": bat.get("temp_c") or th.get("battery_max"), "thermal_status": th.get("status"),
-        "headroom_approx": stats._r(thermal.approx_headroom(skin, severe_c), 3),
+        "headroom_approx": stats._r(headroom, 3),
         "cpu_mhz": cpu, "gpu_mhz": round(gpu_hz / 1e6) if gpu_hz and gpu_hz > 1e5 else gpu_hz,
         "gpu_busy_pct": gpu_busy, "battery_level": bat.get("level"), "charging": bat.get("charging"),
         "power_w": thermal.power_watts(cur, volt), "_pids": sorted(pids),

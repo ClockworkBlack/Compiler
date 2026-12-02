@@ -149,8 +149,9 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
         else:
             ok.append(f"Battery {b:.1f} C.")
     elif h is None:
-        fix.append("Neither a skin threshold nor a battery temperature could be read: use the runner's overlay instead "
-                   "(throttle dot green, battery temperature item).")
+        fix.append("Neither a skin threshold nor a battery temperature could be read: use the runner's own readings "
+                   "instead (the five-second log line and the overlay's battery item; "
+                   "research/12-fold7-heat-fix/02-start-cool-checklist.md).")
     if st is not None and h is None and b is not None:
         note.append("No headroom could be read or estimated on this phone: READY then rests on two of the three "
                     "rules, the thermal status and the battery temperature.")

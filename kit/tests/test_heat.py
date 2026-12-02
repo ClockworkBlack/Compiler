@@ -470,6 +470,10 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["verdict"], "no-data")
         self.assertIn("no thermal reading", rep["findings"][0][1])
         self.assertIn("turn the overlay on", rep["findings"][0][1])
+        # the overlay's start line and no pace line: the start is judged, and the report says nothing else was
+        rep, text = judge(runner(""))
+        self.assertEqual(rep["verdict"], "cool")
+        self.assertEqual(kinds(rep, "only the start was judged"), ["note"])
 
     def test_table_has_a_row_per_pace_line(self):
         table = heatlog.format_table(heatlog.parse(_log("runner-hot.log")))
