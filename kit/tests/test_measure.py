@@ -109,6 +109,23 @@ class BenchParseTest(unittest.TestCase):
         self.assertEqual(smp["_pids"], [4242, 5000])
         self.assertAlmostEqual(smp["power_w"], 7.38, places=2)
         self.assertEqual(smp["battery_c"], 36.0)
+        # skin 39.6 C against its own SEVERE threshold of 43 C: (39.6 - 13) / 30
+        self.assertAlmostEqual(smp["headroom_approx"], 0.887, places=3)
+
+    def test_sample_headroom_is_per_skin_sensor(self):
+        # Two skin sensors, each with its own SEVERE threshold: 31.2 C against 45 (0.54) and 36.5 C against 60
+        # (0.22). Android takes the largest per-sensor result; the hottest sensor against the lowest threshold
+        # would read 0.72.
+        row = "\tTemperature{{mValue={v}, mType=3, mName={n}, mStatus=0}}\n"
+        thr = ("\tTemperatureThreshold{{mType=3, mName={n}, mHotThrottlingThresholds=[NaN, {a}, {b}, {c}, 70.0, 75.0, 80.0], "
+               "mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}}\n")
+        therm = ("Thermal Status: 0\nCurrent temperatures from HAL:\n"
+                 + row.format(v=31.2, n="skin") + row.format(v=36.5, n="skin-back")
+                 + "Temperature static thresholds from HAL:\n"
+                 + thr.format(n="skin", a=40.0, b=42.0, c=45.0) + thr.format(n="skin-back", a=50.0, b=55.0, c=60.0))
+        smp = bench.parse_sample("@@THERMAL\n" + therm + "@@BATTERY\n  level: 70\n  temperature: 300\n", None, None)
+        self.assertAlmostEqual(smp["headroom_approx"], 0.54, places=2)
+        self.assertEqual(smp["skin_c"], 36.5)
 
     def test_summarise_dir(self):
         d = tempfile.mkdtemp()

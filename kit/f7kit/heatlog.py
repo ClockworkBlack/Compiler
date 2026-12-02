@@ -279,6 +279,10 @@ def _of(cut: int, judged: int) -> str:
     return f"{cut} of {judged} window{'' if judged == 1 else 's'}"
 
 
+def _all(judged: int) -> str:
+    return "the one window" if judged == 1 else f"all {judged} windows"
+
+
 def analyze(parsed: Dict) -> Dict:
     pace, overlay, facts = parsed["pace"], parsed["overlay"], parsed["facts"]
     rep: Dict = {"facts": facts, "findings": [], "verdict": "no-data", "windows": len(pace)}
@@ -384,7 +388,7 @@ def analyze(parsed: Dict) -> Dict:
                  + (f", {SEVERE_STATUS} or worse in {len(severe)}" if severe else "")
                  + f" (worst: {worst}, {status_name(worst)}); first at {_when(hot[0])}."))
         else:
-            add(("ok", f"Thermal status stayed under {START_HOT_STATUS} in all {total} windows "
+            add(("ok", f"Thermal status stayed under {START_HOT_STATUS} in {_all(total)} "
                        f"(worst: {worst}, {status_name(worst)})."))
 
         # CPU caps. Two clusters are held against Samsung's ceiling, any other number against 85 % of the
@@ -415,7 +419,7 @@ def analyze(parsed: Dict) -> Dict:
         elif judged:
             limit = (f"at or above Samsung's ceiling for the app ({ceiling})" if by_ceiling
                      else f"at {100 * CAP_FREE:.0f} % of their top clocks or more")
-            add(("ok", f"CPU caps stayed {limit} in all {len(judged)} windows."))
+            add(("ok", f"CPU caps stayed {limit} in {_all(len(judged))}."))
 
         # GPU cap: the second number of "GPU MHz".
         gpu_rows = [r for r in readings if r["gpu_mhz"] and r["gpu_mhz"][1]]
@@ -439,7 +443,7 @@ def analyze(parsed: Dict) -> Dict:
                              "a cool phone's (a straight scaling that may overstate it).")
                 add((kind, text))
             elif known:
-                add(("ok", f"GPU clock cap stayed at {top} MHz or more in all {len(gpu_rows)} windows."))
+                add(("ok", f"GPU clock cap stayed at {top} MHz or more in {_all(len(gpu_rows))}."))
         elif any(r["gpu_mhz"] for r in readings):
             add(("note", "The GPU clock cap was not readable on this phone (the pace lines print 0 for it), so it "
                          "is not judged."))
@@ -494,6 +498,9 @@ def analyze(parsed: Dict) -> Dict:
                                             f"would reach {HEADROOM_SEVERE:.1f}."))
                     else:
                         add(("note", text + f" At that rate it stays under {HEADROOM_SEVERE:.1f} for half an hour or more."))
+    else:
+        add(("note", "No pace line has a thermal reading, so only the start was judged. Keep DM_VK_PACE_LOG at its "
+                     "default for a verdict on the whole session."))
 
     cpu_caps = [min(p[1] for p in r["cpu_mhz"]) for r in pace if r["cpu_mhz"]]
     if cpu_caps:
@@ -665,6 +672,7 @@ def format_report(rep: Dict, name: str = "") -> str:
         out.append(mark[kind] + text)
     if rep["verdict"] == "hot":
         out.append("")
-        out.append("Next: let the phone cool before the next run (screen off, out of its case, not charging), then check "
-                   "the first overlay line reads thermal status 0. See research/12-fold7-heat-fix/README.md.")
+        out.append("Next: let the phone cool with the game closed (screen off, unfolded, out of its case, not charging). "
+                   "Start again only when the five-second line reads thermal 0 and a headroom of "
+                   f"{START_OK_HEADROOM:.2f} or less: research/12-fold7-heat-fix/02-start-cool-checklist.md.")
     return "\n".join(out) + "\n"
