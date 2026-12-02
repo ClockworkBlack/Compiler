@@ -18,7 +18,8 @@ The current builds are **Stable v0.3.54** and **Preview v0.3.55-preview**, both 
 | Characters' clothes change colour as you approach | Qualcomm-only, untraced (#546) | [3.2](#32-clothes-change-colour-with-distance-qualcomm) |
 | A white cloud flashing at the Kokiri Forest exit | Mist shader NaN (PR #662) | [3.5](#35-white-cloud-at-the-kokiri-forest-exit-mist-nan-pr-662) |
 | White sparkles or dashes along edges, grass tips | Mesh depth/colour mismatch on the compute mesh path | [1.4](#14-mesh-draws-through-compute) |
-| A surface black or flat for a frame or two after loading | Textures read only through the texture pool | [4](#4-textures-late-black-or-stale) |
+| A surface black or flat for a frame or two after loading | Textures read only through the texture pool | [4.1](#41-lit-surfaces-black-for-a-frame-or-two-after-a-load) |
+| Pop-in or missing objects that grow over a long session, or the game closing | Memory maps running out; low-memory kills on 12 GB | [4.3](#43-long-sessions-memory-maps-and-low-memory-kills) |
 | Something glows that also glows on the console | Gold Skulltula trees, golden webs, the Echo Gem, Navi, markers | [5](#5-the-games-own-behaviour) |
 
 ## 1. Objects vanish, blink or flicker
@@ -150,9 +151,28 @@ The game hands lighting work between its GPU queues with events: the ambient-cac
 
 ### 2.7 Distance sliders, Full vegetation and the game's own detail levels
 
-<<B09>>
+**By design (speed levers) · all drivers · Fold 7: high, because the Recommended card and old advice use them**
 
-### 2.8 Items and effects
+- **Distance sliders** (since v0.3.40; game page › Performance › Advanced, and the in-game menu's Performance section, both live). Each moves one of the game's own distance decisions closer to the camera:
+  - *Draw distance* caps the main camera's far plane, so the game's own culling drops everything beyond it: a hard horizon in fields, and scenery that appears as Link walks. It is a clip, not a level-of-detail change.
+  - *Foliage distance* scales the game's six foliage distances (low trees, their shadows and leaves, ornaments, undergrowth), so plants end nearer and appear as you walk. Grass blades are not affected.
+  - *Shadow range* caps the last shadow cascade: at Short and Very short, shadows stop at a line and Kokiri trees past it lose their shadow.
+  - *Model detail distance* switches people, buildings and props to simpler models sooner.
+
+  All default to **Auto** (the game's own values), and no Recommended row changes them; keep them there. Measured gains of lowering them: Castle Town market 3,018 draws and 33.4 ms of GPU time at Auto against 1,885 and 24.7 ms at Draw distance 50 **[M, Adreno 840]**; Foliage distance at 25 % saved 3.8 ms at Kokiri on an Odin 3, though the menu's lowest choice is 35 % **[M]**. With a short Draw distance, Fog at the cut hides the cut in a thick white haze; leave it Off. Pushing the game's own distances past their caps is not offered in the menu; the foliage switch accepts up to 200 % through the environment, which is untested.
+- **Full vegetation** (game page › Game › Game options; next start). The Recommended card turns it off on every phone, which leaves seven reviewed near-field plant groups (denser ferns and leafy plants) undrawn everywhere. That is a constant omission, not pop-in. Turn it on for every plant: +0.3 ms at Kokiri on an Odin 3 on the System driver (within noise), about 1.6–1.7 ms on an Adreno 840 **[M]**. The card then shows Custom; **don't tap Recommended afterwards**, which removes your choice and turns it off again.
+- **The game's own detail levels.** Banana runs the game in handheld mode on every Resolution preset, so models switch to simpler versions at the game's handheld distances (a start coefficient of 0.8 against 1.0 docked), and foliage uses its handheld set. A Switch 2 in handheld mode shows the same; judge pop-in against handheld footage, not docked. The game also stops updating and drawing far actors on its own. Console (docked) mode exists only as a tester option, is unverified on phones and costs more GPU time.
+- **Turnip note:** one user on Turnip v30 (Adreno 830) reported wrong shadows on every map and red rectangles at the Temple of Time and the Great Fairy area with Draw distance at Medium (#418, no log, unanswered).
+
+Sources: [game note: Draw distance, Foliage distance, Shadow range, Fog at the cut, vegetation detail](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md), [game.tsv](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/game.tsv), [advanced_settings.tsv](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv), [wiki: Side panel in game](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/wiki/Side-Panel-In-Game), [#418](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/418).
+
+### 2.8 Downloaded Qualcomm 891.x drivers skip foliage
+
+**Workaround: don't use them · Fold 7: only if selected**
+
+Qualcomm's custom drivers 891.11 and 891.14 refuse Ocarina's foliage compute pipeline (error `-13`), and a refused pipeline is skipped for good, so foliage and particles that depend on it are missing: 16–49 % of draws were skipped on a Kokiri path **[M, Adreno 840]**; the refusal was reproduced on an Odin 3 (Adreno 830). The only fix is a manual library rewrite on a computer. The app's driver list marks 891.14 "(recommended)" (for Turnip users of other games); for Ocarina keep the System driver. Sources: [PR #166](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/166), [shaders.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md), [game note](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md).
+
+### 2.9 Items and effects
 
 No source names an item, pickup or token (rupees, hearts, chests, Gold Skulltula tokens, shop items, items Link holds, fairies) that fails to draw on Banana or on the PC recompiles of this game. Items follow the general rules above:
 
@@ -267,20 +287,91 @@ These were real on Qualcomm phones and are fixed in current builds; they explain
 | Android's focus highlight with a controller | A tint over launcher pages (not the game picture) | Turned off in the launcher |
 | White sparkles and flashing tunnel entrances on the Adreno 830 (#237, #211) | White dashes and specks on edges, vines, grass; entrances flashing | Likely fixed in v0.3.24 (mesh positions made identical), never confirmed on a phone (see 1.4) |
 
-## 4. Textures late, black or stale
+## 4. Textures late, black or stale, and long sessions
 
-<<B10>>
+### 4.1 Lit surfaces black for a frame or two after a load
+
+**By design · all drivers · Fold 7: medium**
+
+The game's lit materials read their lightmaps through handles stored in material data, so no draw names those textures. Banana learns about them only when shaders report the texture IDs they read, in a bitmap read back after each submission, and then makes the image. Such a texture reads as zero, so the surface is black or flat, for the frame that reported it, or for as many submissions as the CPU was ahead (up to 8) on a loading spike or after the image was evicted. This replaced a v0.2.8 fix that made all 6,000 images up front and caused low-memory kills; the lasting design shipped in v0.2.9. On one Qualcomm driver (`0x8034a02c`, Adreno 840) the bitmap was never written while it shared a descriptor set with the texture array, so walls stayed black; it has its own set since v0.2.9, and Galaxy S25 logs on the Fold 7's driver version report texture IDs read. **What to do:** nothing by default. Check that the log's `texture pool reads:` line shows more than 0 IDs read. For a test, `DM_VK_POOL_EAGER=1` (experimental, unmeasured on any device) makes the host wait for the readback. Sources: [rendering.md: textures read only through the pool](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md#textures-read-only-through-the-pool-stay-black-while-the-cpu-is-ahead-android-experimental-switch), [v0.2.9](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.2.9).
+
+### 4.2 Textures late, blurry or reloading (texture cache and RAM saver)
+
+**Fixed (cache); by design (RAM saver) · all drivers · Fold 7: medium on 12 GB**
+
+- **Texture cache:** Banana keeps textures as images in a cache whose limit is measured from free memory; over it, the least recently used images are evicted and uploaded again on next use. An old fixed 512 MiB limit made Ocarina evict about 250 MiB of textures in use every frame (1–2 fps in Kokiri Forest). The limit has been measured from free memory since v0.3.26, with a reserve that grows only while Android is short of memory. On the 12 GB model keep Settings › Advanced › Memory pressure guard On and Texture cache limit "Measured from free memory" (the defaults); turning the guard off brought back a permanent reserve that dropped one phone to 0.8 fps. A sibling runner found the memory-pressure file unreadable to apps on one Snapdragon phone, in which case the cache follows free memory alone **[U for the Fold 7]**.
+- **Images the GPU drew** (shadows, captures, menu backgrounds) have no copy in game memory; if evicted and used again, they come back empty until the game redraws them. Since v0.3.24 they are evicted only under heavy memory pressure, with a red log line.
+- **RAM saver** moves large texture pools into a file and caps the cache at a quarter of RAM; Soft textures (on with RAM saver) drop the finest level of large textures, so close-ups look softer. **Strong** drops two levels, caps the cache at a sixth and compiles one pipeline at a time, so pop-in lasts longer. Hokkaido, which embeds Banana's engine, lists holes in Ocarina's terrain and some distant textures showing pink with RAM saver on; Banana has no report of either. Keep it off; on a 12 GB Fold 7 that keeps getting killed, try plain RAM saver before Strong.
+- **Preview** builds carry a 1280 MiB texture-cache ceiling and smaller pool parts for Ocarina on phones with 12 GB or less (PR #524, unmerged), which covers the 12 GB Fold 7.
+
+Sources: [memory.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md), [PR #326](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/326), [PR #524](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/524), [PR #700](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/700), [Hokkaido 0.7.1 notes](https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.7.1).
+
+### 4.3 Long sessions: memory maps and low-memory kills
+
+**Open on Qualcomm's driver · Fold 7: high**
+
+- **Memory maps:** after long play, or at area changes and cutscenes (for example leaving the Deku Tree after Gohma), the process can run out of memory maps (the kernel's limit is 65,530). Pipeline builds then fail, some objects stop being drawn, the frame rate collapses and the game may abort. The Turnip cases were fixed; the Qualcomm-driver case is open in #338 (a Galaxy S25 on the System driver). A Galaxy S25 log on v0.3.20 used 58,437 of 65,530 maps 32 s in **[M]**. A driver memory-arena fix (PR #776, on by default for Qualcomm) is on `android` only. If pop-in or missing objects grow over a long session, restart the game.
+- **Low-memory kills on 12 GB phones:** images the GPU drew cannot be evicted (0.7–1.2 GB), Saria's farewell adds a 650–770 MB burst, and a 12 GB Odin 2 was killed after about 15 minutes; at Lon Lon Ranch, kills hit 6 of 7 runs **[M]**. A kill also loses slow pipelines built just before it, so the same objects pop in again at the next start (§2.5). Close other apps before long sessions; Resolution Performance; RAM saver only after kills. The 16 GB model has more headroom.
+
+Sources: [#338](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/338), [#438](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/438), [#698](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/698), [#248](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/248), [PR #700](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/700).
+
+### 4.4 Keep the shader library current
+
+Some fixes live in the translated shader library, not the app: the grass wind flicker (blades shifting ten times a second, fixed in v0.3.25's translator), 46 depth-writing pixel shaders that exported the wrong register, and the fog's white veil. A library built by an older release keeps the old behaviour. If the game's tile says "Ready · update" or its page says "Shader update available", tap Update shaders. Source: [v0.3.25](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.25), [shaders.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md).
+
+<<B11>>
 
 ## 5. The game's own behaviour
 
 These happen on the console too, or are the game's own settings, and are not Banana faults. Compare with Switch 2 footage of the same spot before reporting.
 
-<<BYDESIGN>>
+| What you see | What it is |
+|---|---|
+| Gold or glowing things: Gold Skulltulas; faint golden webs on trees and walls; a glow and chime near a Skulltula | Remake content: the webs mark where a night-only Gold Skulltula will appear, and the Echo Gem (which replaces the Stone of Agony) glows and chimes near one |
+| A tint on surfaces near Link or Navi | Navi is a dynamic coloured light in the remake (blue or green, red when targeting enemies) |
+| Warm light on objects in Kokiri Forest | Sunbeams through the canopy, with the remake's atmospheric scattering and fog |
+| Glowing letters on surfaces; purple glowing objects; chests glowing when opened; green notes in the Lost Woods; red glow on Gohma larvae | Fairy Thoughts, Big Poe objects and other markers added or kept by the remake |
+| The whole picture brightens or darkens as you move between areas | The game's exposure is an authored value per environment, blended between two settings |
+| Models switch to coarser versions at a distance; grass appears at a fixed radius | Banana runs the game in handheld mode, which uses the game's shorter handheld detail distances (0.8 against 1.0 docked) and handheld foliage settings; grass fades in at the game's patch radius (30 m in Zora's Domain) |
+| Fine edges and foliage shimmer | The console shimmers too. Banana also replaces the game's own upscaler network with SGSR 1 by default, which is cheaper but not temporal, so edges shimmer a little more; Upscaler Native runs the game's network at a GPU cost |
+| The screen darkens and blurs when switching items | The game's own item-wheel background |
+| Link disappears when the camera is pushed into him | The game hides him on purpose |
+| Far characters stop moving or vanish | The game's own actor level of detail stops updating and drawing far actors |
+
+Sources: [Digital Foundry's review](https://www.digitalfoundry.net/reviews/the-legend-of-zelda-ocarina-of-time-remake-one-of-nintendos-best-looking-games-ever), [Polygon's review](https://www.polygon.com/the-legend-of-zelda-ocarina-of-time-switch-2-review), [ZeldaXtreme: Gold Skulltulas](https://www.zeldaxtreme.com/ocarina-of-time-remake/gold-skulltulas/), [IGN: Fairy Thoughts](https://www.ign.com/wikis/ocarina-of-time-remake/All_Fairy_Thoughts_Locations), [IGN: Big Poes](https://www.ign.com/wikis/ocarina-of-time-remake/All_Big_Poe_Locations), [game note: Aspect ratio, Draw distance, Foliage distance](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md), [Longshot](https://git.magicbean.dev/MagicBeanDev/Longshot) (grass radius), [Hookshot development guide](https://github.com/ItsNotRexed/Hookshot/blob/main/docs/development.md).
 
 ## 6. Fixed problems (history)
 
-<<B12>>
+Older reports and videos often show these. All are fixed in current builds unless marked.
+
+| Problem | Looked like | Fixed in |
+|---|---|---|
+| Mesh draws skipped on drivers without mesh shading | Grass, bushes, canopies, ferns, the door of Link's house, Deku Tree walls and much of Castle Town invisible but solid | v0.3.12 (compute path), v0.3.13 (default on Qualcomm) |
+| Colour pass took the depth pass's mesh data | See-through objects, black-line flicker | v0.3.13 |
+| Finalizing a copy of a texture object dropped the image | Endless re-uploads; terrain normals and ground colour zeroed or stale | v0.2.8 |
+| A finalized pool's image reused with old content | Terrain tiles showing the previous scene after re-entering | v0.2.8 |
+| Pool-only lightmaps never made | Black walls in Link's house and dark rooms | v0.2.9 |
+| Texture cache with a fixed 512 MiB limit | Continuous re-uploads, 1–2 fps | Measured limit; reserve reworked in v0.3.26 |
+| agl conditional depth clears replayed always | White 3D scene, sky through geometry | Before Ocarina's first release |
+| Pool-table search cut short in the shader library | White fog veil, bleached Deku Tree | Library of 8 Nov (shipped by v0.2.5) |
+| Mip-chain passes sampling the level they render | Black speckles, white blotches spread by bloom | All current releases |
+| Upsample pass reading the level above | Blocky bloom and glow | On `android` only (30 Nov); unreleased |
+| Small luminance targets not copied back | Whole scene over- or under-exposed | All current releases |
+| kgsl placed memory split by write protection | Black cores with white bloom, magenta, colours changing per run | All current releases |
+| Dead-code removal in the grass wind solver | Grass and moss shifting at 10 Hz | v0.3.25 translator (needs a shader update) |
+| Wrong depth register in 46 depth-writing pixel shaders | Possibly dark walls, missing haze (never confirmed) | Shader library from about 10 Nov |
+| Qualcomm dropping dynamic depth state at binds | Hangs and speckles in other games; nothing tied to Ocarina | `android` only (PRs #653, #772); unreleased |
+| Memory maps exhausted on Turnip | Frame-rate collapse, objects missing, abort | Turnip cases fixed; the Qualcomm case is open (§4.3) |
+| Classic render passes draining pipelines one at a time | Minutes of missing objects, washed-out picture | v0.3.11 (keep the option off anyway) |
+| Eager texture slots (v0.2.8) | Heavy flicker and slowdown | Replaced in v0.2.9 |
+
+Sources: [rendering.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md), [nvn-objects.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md), [memory.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md), [shaders.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md), [game note](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md), release notes for [v0.2.8](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.2.8), [v0.2.9](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.2.9), [v0.3.11](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.11), [v0.3.12](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.12), [v0.3.13](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.13), [v0.3.25](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.25), [v0.3.26](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases/tag/v0.3.26).
 
 ## Sources
 
-<<SOURCES>>
+Each section above names its own sources; the full grouped list is in [sources.md](sources.md). The ones used most:
+
+- Banana Native's [Ocarina game note](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/README.md) and [game.tsv](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/games/0400486024DEC000/game.tsv)
+- Banana Native's references: [rendering.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/rendering.md), [nvn-objects.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md), [shaders.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md), [memory.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md), [env_switches.tsv](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv), [android/README.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/README.md), [android/SHADERS.md](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/SHADERS.md)
+- Banana Native's [releases](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases), pull requests [#629](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/629), [#660](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/660), [#661](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/661), [#662](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/662) and issues [#546](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/546), [#267](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/267), [#285](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/285)
+- Other runners of the same game: [DroidPlay](https://github.com/enjoyerofslop/droidplay-core), [Swap2-Native](https://github.com/mamcjr/Swap2-Native), [nxnative](https://github.com/seedds/nxnative), [HeyListen](https://github.com/Sacrappy/HeyListen), [Hookshot](https://github.com/ItsNotRexed/Hookshot), [NX2navi](https://github.com/tangerineturtle1/NX2navi)
