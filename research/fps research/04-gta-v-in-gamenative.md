@@ -123,7 +123,7 @@ adb shell cmd game set --fps 30 app.gamenative
 adb shell cmd game reset app.gamenative    # undo
 ```
 
-**The A/B that would settle it.** Same route and start temperature, 30 minutes each, frame generation off: (A) limiter 30, ladder off; (B) limiter 40 with **Automatic FPS reduction** on, only after confirming 120 Hz with GameNative in front (open question 4). A 40 cap makes more heat early in the session than 30 [inferred]. B wins if it passes the floor test of [report 07](07-proving-a-30-fps-floor.md) (frames over 37.5 ms at most 1% in every minute, or at most 5% overall) without a step to 20; a step from 40 to 30 keeps the floor. Log the steps with `adb logcat -s PowerTuner`.
+**The A/B that would settle it.** Same route and start temperature, 30 minutes each, frame generation off: (A) limiter 30, ladder off; (B) limiter 40 with **Automatic FPS reduction** on, only after confirming 120 Hz with GameNative in front (open question 4). A 40 cap makes more heat early in the session than 30 [inferred]. B wins if it passes the floor test of [report 07](07-proving-a-30-fps-floor.md) (frames over 37.5 ms at most 1% in every minute, or at most 5% overall and 10% in any minute) without a step to 20; a step from 40 to 30 keeps the floor. Log the steps with `adb logcat -s PowerTuner`.
 
 ## 5. Stack settings
 
