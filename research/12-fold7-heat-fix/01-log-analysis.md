@@ -140,7 +140,7 @@ No recorded start that day was cool. Together they give this phone's ladder so f
 |---|---|---|
 | 0 | not yet observed on this phone | — |
 | 1 | no cap recorded; 1,200 MHz was read once, as play began in the morning session at status 1 or 2 | all, once |
-| 2 (moderate) | 607 to 967 MHz in play (525 in the menus-only run) | 51 to 81 % (44 %) |
+| 2 (moderate) | 607 to 967 MHz in play (525 in the menus-only run, where the record does not say whether it was the cap) | 51 to 81 % |
 | 3 (severe) | 389 to 607 MHz | 32 to 51 % |
 | 4 (critical) | 160 to 222 MHz | 13 to 19 % |
 
@@ -163,6 +163,6 @@ The readings do not fit one simple threshold table: status 3 was seen at headroo
 
 ## 10. What a passing log looks like
 
-A 30-minute run that meets the targets shows, on the same lines as this log: a first `[overlay] throttle` line with thermal status 0 and headroom 0.70 or less; `thermal` 0 or 1 on every five-second line; a headroom that levels off below about 0.90; the second `GPU MHz` number at 1,200 and the CPU caps at 1,996 / 1,958 or higher throughout; 29 fps or more in light scenes and 19.5 or more outdoors; `GPU clock floor KGSL 0 % (0)`; a `prewarm:` completion line early and no `took … ms (prewarm)` lines after it.
+A 30-minute run that meets the targets shows, on the same lines as this log: a first `[overlay] throttle` line with thermal status 0 and headroom 0.70 or less; `thermal` 0 or 1 on every five-second line; a headroom that levels off below about 0.90; the second `GPU MHz` number at 1,200 and the CPU caps at 1,996 / 1,958 or higher throughout; 29 fps or more in light scenes and 19.5 or more outdoors; `GPU clock floor KGSL 0 % (0)`; either `prewarm: off` or a `prewarm:` completion line early, and no `took … ms (prewarm)` lines during play.
 
-The full pass table, with the reason for each mark, is in [08-proof-plan.md](08-proof-plan.md), section 3. `python3 kit/f7.py heat log <file>` judges the start line, the thermal status, the CPU and GPU caps, the headroom and the frame rates on every five-second line, and prints the verdict.
+The full pass table, with the reason for each mark, is in [08-proof-plan.md](08-proof-plan.md), section 3. `python3 kit/f7.py heat log <file>` judges the start line and, on every five-second line, the thermal status, the CPU and GPU caps and the headroom, and prints a heat verdict. A frame rate under its mark is printed as `[SLOW]` and does not change that verdict.

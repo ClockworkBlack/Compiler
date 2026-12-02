@@ -2,7 +2,7 @@
 
 Heat is power that does not leave the phone fast enough. This file puts numbers on both sides so the plan aims at something the phone can hold for 30 minutes.
 
-Most totals here are **estimates**, right to within about a factor of 1.5. Section 5 lists the readings that replace them with measurements.
+Most totals here are **estimates**, right to within about a factor of 1.5. Section 6 lists the readings that replace them with measurements.
 
 ## 1. What the phone can shed
 

@@ -9,7 +9,7 @@ v0.3.54 + picks + patches 0001 to 0003). Line numbers are lines of that tree unl
 ## 0. Where this stands
 
 - A draft patch exists and applies: `0005-Banana-Native-F7-a-thermal-governor.patch` in this folder
-  (`git format-patch` form, 14 files, +498 / -16; about 200 of the added lines are tests).
+  (`git format-patch` form, 14 files, +498 / -16; about 130 of the added lines are tests).
 - It is written **on top of the proposed pick `024b2509` (upstream PR #710)**, because that pick rewrites the one line part (d) changes.
   Without the pick only the `vka_dev.c` hunks fail; section 9 has the two-line variant.
 - Checked on this machine (the check script and its output were working files and are not stored):
