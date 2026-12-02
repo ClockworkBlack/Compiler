@@ -16,7 +16,7 @@ UI paths are written the way the app shows them. "Game settings" is the game's o
 | **Fog at the cut**: same place | Off | **Off** | **Off** | A white haze in place of the game's fog (it only acts with a Draw distance set) | None |
 | **Full vegetation**: Game settings › Game › Game options | Off, set by the Recommended card (the built-in default is On) | **On** (the card then shows Custom) | **On** | Seven near-field plant groups (denser ferns, leafy plants) that are simply not drawn when off | +0.3 ms at Kokiri on an Odin 3 (within noise) to 1.7 ms on an Adreno 840 **[M]** |
 | **Hidden layers off** (the "Speedhack"): Game settings › Game › Game options | Off | **Off** | **Off** | Objects glowing white-green or showing the sky's colour as flat slabs | None |
-| **Upscaler**: hidden for Ocarina; check Settings › Defaults for all games › Upscaler | SGSR 1 | **SGSR 1** | **SGSR 1** | A whole run over-bright: FSR 1 wrote NaN into the game's exposure on Qualcomm's driver | None |
+| **Upscaler**: hidden for Ocarina; check Settings › Defaults for all games › Upscaler | SGSR 1 | **SGSR 1** | **SGSR 1** | Whole runs over-bright with FSR 1 on Qualcomm's driver (it wrote NaN into the game's exposure). A fix shipped in v0.2.9 but is not phone-confirmed, and the app's own FSR 1 label still warns | None |
 | **Shader library**: tick "Also build all shaders now" at Prepare, or Build all on the game's page | Code-only Prepare; shaders are built while you play | **Build all** before the first play | **Build all** | Geometry missing until the run-time layer builds its shader: pop-in for several sessions | One build of about 15–20 min on the phone **[E]** and about 720 MB |
 | **Background pipelines**: Game settings › Performance › Advanced (restart) | On (2 threads) | On for the warm-up runs, **Off** once warm (§6) | Same | Draws skipped while their pipeline compiles: missing objects, and object shapes filled with sky, fog and bloom colour | Off: a hitch each time a new pipeline is met |
 | **RAM saver**: Game settings › Performance › Advanced | Off | **Off**. Use RAM saver (never Strong) only if the phone keeps killing the game | **Off** | Softer textures; Strong also compiles one pipeline at a time, so pop-in lasts longer | Off uses more RAM |
@@ -74,7 +74,7 @@ Leave every Extra environment line empty for play. [§4](#4-leave-these-alone) l
 | `DM_VK_PCACHE=0`, or clearing the game's temporary folder or pipeline cache | Every start becomes a cold start |
 | Shaders while playing Off with a code-only library | Missing shaders stay skipped for good |
 | RAM saver: Strong | One compile at a time, two texture levels dropped |
-| Upscaler FSR 1 (also as the global default) | Over-bright runs on Qualcomm |
+| Upscaler FSR 1 (also as the global default) | Over-bright runs on Qualcomm; the fix is not phone-confirmed |
 | Downloaded Qualcomm 891.11 / 891.14 drivers | 16–49 % of draws skipped at Kokiri (foliage compute pipeline refused) |
 | Classic render passes, Instanced draws | No gain for Ocarina; crash reports with classic passes |
 | Switching GPU drivers back and forth | Each driver has its own pipeline cache, so each switch is a cold start |
