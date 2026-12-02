@@ -1,7 +1,7 @@
-From b77c4982b5cc7b2a81055944f827fdcee3beec10 Mon Sep 17 00:00:00 2001
+From 240f3e6e4f40b214f29fb16aacfe93650b3ba90d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 13:31:12 -0600
-Subject: [PATCH 2/4] kernelbase, wintrust: Add an event log for diagnosing
+Subject: [PATCH 2/6] kernelbase, wintrust: Add an event log for diagnosing
  programs in GameNative (F7 builds).
 
 Wine prints nothing for these by default (GameNative runs with WINEDEBUG=-all),
@@ -26,12 +26,12 @@ Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
 ---
  dlls/kernelbase/Makefile.in     |   1 +
  dlls/kernelbase/debug.c         | 101 +++++++-
- dlls/kernelbase/f7diag.c        | 402 ++++++++++++++++++++++++++++++++
+ dlls/kernelbase/f7diag.c        | 407 ++++++++++++++++++++++++++++++++
  dlls/kernelbase/kernelbase.h    |   6 +
  dlls/kernelbase/kernelbase.spec |   1 +
  dlls/kernelbase/main.c          |   1 +
  dlls/wintrust/wintrust_main.c   | 100 ++++++++
- 7 files changed, 611 insertions(+), 1 deletion(-)
+ 7 files changed, 616 insertions(+), 1 deletion(-)
  create mode 100644 dlls/kernelbase/f7diag.c
 
 diff --git a/dlls/kernelbase/Makefile.in b/dlls/kernelbase/Makefile.in
@@ -204,10 +204,10 @@ index 3d0a7ba..b9dbd25 100644
          memcpy( name, device, devlen * sizeof(*device) );
 diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
 new file mode 100644
-index 0000000..4ded940
+index 0000000..f477a96
 --- /dev/null
 +++ b/dlls/kernelbase/f7diag.c
-@@ -0,0 +1,402 @@
+@@ -0,0 +1,407 @@
 +/*
 + * Event log for diagnosing Windows programs in GameNative (F7 builds)
 + *
@@ -580,7 +580,8 @@ index 0000000..4ded940
 +    const RTL_USER_PROCESS_PARAMETERS *params = NtCurrentTeb()->Peb->ProcessParameters;
 +    UNICODE_STRING var = RTL_CONSTANT_STRING( L"WINEDLLOVERRIDES" ), value;
 +    const char * (CDECL *get_build_id)(void) = NULL;
-+    char image[256], cmdline[640], build[80] = "", overrides[320] = "";
++    UNICODE_STRING smc_var = RTL_CONSTANT_STRING( L"FEX_SMCCHECKS" );
++    char image[256], cmdline[640], build[80] = "", overrides[320] = "", smc[32] = "";
 +    PROCESS_BASIC_INFORMATION pbi;
 +    IMAGE_NT_HEADERS *nt;
 +    WCHAR buffer[512];
@@ -599,15 +600,19 @@ index 0000000..4ded940
 +    if (!RtlQueryEnvironmentVariable_U( NULL, &var, &value ))
 +        f7diag_json_w( overrides, sizeof(overrides), buffer, value.Length / sizeof(WCHAR) );
 +
++    value.Length = 0;
++    if (!RtlQueryEnvironmentVariable_U( NULL, &smc_var, &value ))
++        f7diag_json_w( smc, sizeof(smc), buffer, value.Length / sizeof(WCHAR) );
++
 +    if (NtQueryInformationProcess( GetCurrentProcess(), ProcessBasicInformation, &pbi, sizeof(pbi), NULL ))
 +        pbi.InheritedFromUniqueProcessId = 0;
 +    nt = RtlImageNtHeader( NtCurrentTeb()->Peb->ImageBaseAddress );
 +
 +    f7diag_event( "kernelbase", "process.start",
 +                  "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
-+                  "\"dll_overrides\":\"%s\"",
++                  "\"dll_overrides\":\"%s\",\"f7\":9,\"fex_smc\":\"%s\"",
 +                  (ULONG_PTR)pbi.InheritedFromUniqueProcessId, nt ? nt->FileHeader.Machine : 0,
-+                  build, image, overrides );
++                  build, image, overrides, smc );
 +    f7diag_event( "kernelbase", "process.cmdline", "\"cmdline\":\"%s\"", cmdline );
 +}
 diff --git a/dlls/kernelbase/kernelbase.h b/dlls/kernelbase/kernelbase.h
@@ -796,3 +801,6 @@ index 2292100..6e0d501 100644
      if (err) SetLastError(err);
      TRACE("returning %08lx\n", err);
      return err;
+-- 
+2.43.0
+

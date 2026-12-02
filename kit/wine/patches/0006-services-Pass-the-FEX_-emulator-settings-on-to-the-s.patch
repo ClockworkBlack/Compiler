@@ -1,8 +1,8 @@
-From e470d72e51561034b8294dcbfcbb9265147b64e8 Mon Sep 17 00:00:00 2001
+From 5c83bfb4d901495ed1b3bab8b3790994a9f69f0a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 18:45:15 -0600
-Subject: [PATCH] services: Pass the FEX_* emulator settings on to the services
- it starts
+Subject: [PATCH 6/6] services: Pass the FEX_* emulator settings on to the
+ services it starts
 
 services.exe gave a service a fresh environment that kept only a few FEX
 variables, so services ran under FEX's defaults (for example SMC checks
