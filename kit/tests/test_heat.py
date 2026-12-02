@@ -26,14 +26,18 @@ Temperature static thresholds from HAL:
 """
 
 
-def phone(status=0, skin=30.0, battery=29.0, level=70, charge_status=3, ac="false", wireless="false",
-          caps=((3532800, 3532800), (4473600, 4473600)), mem_kb=9000000, swap_total_kb=20971520, swap_free_kb=20000000):
+def phone(status=0, skin=30.0, battery=29.0, level=70, charge_status=3, ac="false", usb="false", wireless="false",
+          caps=((3532800, 3532800), (4473600, 4473600)), gpu=(160000000, 1100000000), gpu_steps="",
+          headroom="cmd: Can't find service: thermalservice", mem_kb=9000000, swap_total_kb=20971520,
+          swap_free_kb=20000000):
     cpu = "".join(f"/sys/devices/system/cpu/cpufreq/policy{i * 6} {cap} {top}\n" for i, (cap, top) in enumerate(caps))
     return ("@@THERMAL\n" + THERMAL.format(status=status, skin=skin, battery=battery)
-            + f"@@BATTERY\n  AC powered: {ac}\n  USB powered: false\n  Wireless powered: {wireless}\n"
+            + f"@@HEADROOM\n{headroom}\n"
+            + f"@@BATTERY\n  AC powered: {ac}\n  USB powered: {usb}\n  Wireless powered: {wireless}\n"
               f"  status: {charge_status}\n  level: {level}\n  temperature: {int(battery * 10)}\n"
             + "@@CPU\n" + cpu
-            + "@@GPU\n160000000\n1100000000\n"
+            + "@@GPU\n" + "".join(f"{x}\n" for x in gpu)
+            + f"@@GPUSTEPS\n{gpu_steps}\n"
             + f"@@MEM\nMemAvailable:   {mem_kb} kB\nSwapTotal:      {swap_total_kb} kB\nSwapFree:       {swap_free_kb} kB\n"
             + "@@END\n")
 
@@ -64,11 +68,15 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["throttled_share"], 1.0)
         self.assertLess(rep["headroom_per_min"], 0)                         # it was cooling while it ran
         self.assertEqual(rep["gpu_cap_mhz"], {"min": 160, "max": 222})
+        self.assertEqual((rep["fps"]["light_windows"], rep["fps"]["heavy_windows"]), (3, 3))
+        self.assertEqual(rep["fps"]["heavy_median"], 4.0)
         text = heatlog.format_report(rep, "x.log")
         for needle in ("already hot when the game started", "cooling while the game ran", "960 of 3532 MHz",
                        "DM_VK_GPU_FLOOR=0", "Background pipeline compiles", "compressed swap",
-                       "cover screen (folded)", "main screen (unfolded)"):
+                       "cover screen (folded)", "main screen (unfolded)", "3D scenes 4.0 fps",
+                       "median 4.0 fps over 3 windows, target 20"):
             self.assertIn(needle, text)
+        self.assertNotIn("/sdcard", str(heatlog.parse(_log("runner-hot.log"))["facts"].get("env")))
 
     def test_cool_session_verdict(self):
         p = heatlog.parse(_log("runner-cool.log"))
@@ -112,20 +120,48 @@ class PhoneCheckTest(unittest.TestCase):
         v = heat.judge(r)
         self.assertEqual((r["thermal_status"], r["skin_c"], r["battery_c"]), (0, 30.0, 29.0))
         self.assertAlmostEqual(r["headroom"], (30.0 - 13.0) / 30.0)          # severe 43 C, 30 degrees a unit
-        self.assertEqual((r["gpu_mhz"], r["gpu_cap_mhz"]), (160, 1100))
+        self.assertEqual((r["gpu_mhz"], r["gpu_cap_mhz"], r["gpu_top_mhz"]), (160, 1100, 1100))
+        self.assertEqual(r["power"], "battery")
         self.assertEqual(r["swap_used_mib"], 949)                               # 20480 - 19531 MiB
         self.assertTrue(v["ready"])
         self.assertIn("READY", heat.render(r, v))
 
     def test_hot_phone_waits(self):
-        r = heat.parse(phone(status=4, skin=47.8, battery=41.5, caps=((960000, 3532800), (1017600, 4473600))))
+        r = heat.parse(phone(status=4, skin=47.8, battery=41.5, caps=((960000, 3532800), (1017600, 4473600)),
+                             gpu=(160000000, 160000000)))
         v = heat.judge(r)
         self.assertFalse(v["ready"])
         self.assertFalse(v["cool"])
         joined = " ".join(v["wait"])
-        for needle in ("Thermal status 4 (critical)", "headroom 1.16", "Battery 41.5 C", "policy0 960 of 3532 MHz"):
+        for needle in ("Thermal status 4 (critical)", "headroom 1.16", "Battery 41.5 C", "policy0 960 of 3532 MHz",
+                       "GPU clock is capped at 160 of 1100 MHz"):          # 160 is a step of the Fold 7's GPU
             self.assertIn(needle, joined)
         self.assertIn("NOT YET", heat.render(r, v))
+
+    def test_gpu_cap_alone_makes_it_wait(self):
+        steps = "1200000000 1100000000 1050000000 967000000 900000000 832000000 734000000 660000000 607000000 525000000"
+        r = heat.parse(phone(gpu=(525000000, 525000000), gpu_steps=steps))
+        self.assertEqual(r["gpu_top_mhz"], 1200)                             # the kernel's own list wins
+        v = heat.judge(r)
+        self.assertFalse(v["cool"])
+        self.assertIn("525 of 1200 MHz", " ".join(v["wait"]))
+
+    def test_android_headroom_is_preferred(self):
+        r = heat.parse(phone(skin=30.0, headroom="Headroom in 10 seconds: 0.91"))
+        self.assertEqual((r["headroom"], r["headroom_from"]), (0.91, "Android's forecast"))
+        self.assertFalse(heat.judge(r)["cool"])
+        self.assertTrue(heat.judge(r, headroom_ok=0.95)["cool"])             # the limit is an option
+
+    def test_usb_cable_is_a_note_not_a_blocker(self):
+        r = heat.parse(phone(charge_status=2, usb="true"))                   # adb over USB always charges a little
+        v = heat.judge(r)
+        self.assertTrue(v["ready"])
+        self.assertIn("USB port", " ".join(v["note"]))
+
+    def test_charge_limit_holding_is_a_note(self):
+        v = heat.judge(heat.parse(phone(charge_status=4, ac="true")))        # plugged in, not charging
+        self.assertTrue(v["ready"])
+        self.assertIn("not charging", " ".join(v["note"]))
 
     def test_cool_but_charging_and_short_of_memory(self):
         r = heat.parse(phone(charge_status=2, ac="true", mem_kb=4400000, swap_free_kb=14000000))
@@ -134,6 +170,7 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertFalse(v["ready"])
         self.assertEqual(len(v["fix"]), 3)                                   # charging, memory, swap
         self.assertIn("COOL, but fix this first", heat.render(r, v))
+        self.assertFalse(heat.judge(heat.parse(phone(wireless="true", charge_status=2)))["ready"])
 
     def test_wait_polls_until_cool(self):
         outs = [phone(status=3, skin=44.0, battery=39.0), phone(status=1, skin=38.0, battery=36.0), phone()]
@@ -153,6 +190,8 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertFalse(res["timed_out"])
         self.assertEqual(len(adb.calls), 3)
         self.assertEqual(slept, [30, 30])
+        self.assertEqual(res["minutes"], 1.0)                                # the cooling curve, one point a poll
+        self.assertEqual([p["status"] for p in res["curve"]], [3, 1, 0])
 
     def test_wait_gives_up(self):
         adb, now = FakeAdb([("@@THERMAL", phone(status=2, skin=41.5, battery=38.0))]), [0.0]

@@ -88,8 +88,8 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
 | `bench` | Measures a running game (frames, heat, clocks, power, log events); `--cool-to` waits for a start temperature |
 | `repeat` | Runs one unchanged setup 2+ times (cool-down between runs) and passes when median fps and 1% low agree within 5% (`--tolerance`) with no crash or kill |
 | `ab MANIFEST TEST` | Alternating A/B runs with cool-downs, then a decision |
-| `heat log FILE...` | Reads a Banana Native log (the game's Share log) and says whether heat decided the session: thermal status and headroom at the start, clock caps, warming or cooling, and the runner's own heat makers (GPU clock floor, background compiles, swapping); `--table` adds every pace line as a table row. No phone needed |
-| `heat check`, `heat wait` | Is the phone cool enough to start (thermal status 0, skin headroom 0.70 or less, battery 35 °C or less, no CPU cap, unplugged, enough free memory)? `wait` polls until it is (`--max-min`) |
+| `heat log FILE...` | Reads a Banana Native log (the game's Share log) and says whether heat decided the session: thermal status and headroom at the start, clock caps, warming or cooling, frame rate in light and 3D scenes against the 30 and 20 fps targets, and the runner's own heat makers (GPU clock floor, background compiles, swapping); `--table` adds every pace line as a table row. No phone needed. See [research/12-fold7-heat-fix](../research/12-fold7-heat-fix/README.md) |
+| `heat check`, `heat wait` | Is the phone cool enough to start: thermal status 0, headroom 0.70 or less (`--headroom`), battery 35 °C or less (`--battery-c`), no CPU or GPU clock cap, not on a charger, 8 GB of memory available? `wait` polls until it is (`--max-min`) and records the cooling curve. A USB cable to the PC is only noted; for a measured session use wireless debugging and play unplugged |
 | `report RUN`, `compare --a ... --b ...` | Recomputes or compares run summaries |
 | `ladder show / simulate RUN` | Shows a cap ladder, or replays a run through the patched cap logic |
 | `watch` | Checks tracked projects for new releases and triages them |
