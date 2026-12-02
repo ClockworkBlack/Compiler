@@ -7,10 +7,14 @@ A build of [Banana Native](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) 
 | Change | From | Why |
 |---|---|---|
 | `DM_VK_OQ_SPLIT_EVERY`: Keep cave walls closes the depth pass at only every n-th occlusion report | upstream PR #629 (merged 30 Nov 2026), first commit, code files only | v0.3.54 splits at every report: on an Adreno 830 Hyrule Field drops from 20.1 to 12.5 fps. At every 3rd report the scenery still stays put, for about 1 ms of GPU time |
+| `DM_VK_HOSTMEM_ARENA`: the Qualcomm driver's memory blocks from one arena (on by default on Qualcomm) | upstream PR #776 (merged 1 Dec 2026), code files only | Long Ocarina sessions end at the memory-map limit (about 65,530). With it, an Adreno 830 was at 45,498 maps after 185,000 frames instead of 56,846 after 144,000, same frame rate |
+| `DM_VK_PUSH_AFTER_SET`: a workaround for Qualcomm's driver reusing push descriptor state (on by default on Qualcomm) | upstream PR #661 (open, not merged yet), code files only | White, yellow and blue shards inside Kokiri Forest on Qualcomm's driver. Gone on an Adreno 830, GPU time unchanged |
+
+Left out on purpose: profile and shader changes (they make the app ask to Prepare again), and fixes measured only on Turnip (#523, #525, #620).
 
 ## Your prepared game keeps working (no new Prepare)
 
-The build starts from v0.3.54 and changes only the Vulkan replay (`vka_exec.c`) and the profile reader. It leaves the code rewriter, the shader translator, the shader library version and Ocarina's profile file untouched, and reuses the official APK's packer libraries byte for byte (the workflow checks). So the pack your official app prepared is expected to carry over as it is:
+The build starts from v0.3.54 and changes only the Vulkan replay (`dm/gfx/vk_android`) and the profile reader. It leaves the code rewriter, the shader translator, the shader library version and Ocarina's profile file untouched, and reuses the official APK's packer libraries byte for byte (the workflow checks). So the pack your official app prepared is expected to carry over as it is:
 
 - **Shaders:** same library version, so they are not rebuilt.
 - **Game code:** if the F7 app still shows **Ready · game code update** on the card, it rewrites the code once in the background (a few minutes, and the game plays meanwhile). That is not a full Prepare. Tell me if you see it, because it means the profile reader counts towards the rewrite key.

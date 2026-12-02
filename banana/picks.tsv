@@ -1,10 +1,21 @@
 # Upstream commits applied on top of BASE_TAG, in order. One line per commit:
-#   <commit SHA><TAB><path>[ <path> ...]
-# Only the listed paths are taken from each commit, so profile, shader and documentation changes stay out
-# unless they are listed: a pack prepared by the official app keeps fitting.
-#
-# PR #629 (merged 30 Nov 2026): Keep cave walls closes the depth pass at only every n-th occlusion report.
-# Commit 1 adds the DM_VK_OQ_SPLIT_EVERY switch and the profile key's reader; commit 2 only moves
-# Ocarina's profile value from 4 to 3 and documents it. The profile file (game.tsv) is left out on purpose:
-# set DM_VK_OQ_SPLIT_EVERY=3 in the game's environment lines instead (banana/README.md).
+#   <commit SHA><TAB><path>[ <path> ...][<TAB><ref to fetch it from, when it is not on the android branch>]
+# Only the listed paths are taken from each commit. Leave out profile files (dm/games/*/game.tsv), shader
+# and translator sources and the chain headers: those make the app ask to Prepare again. Tests and docs
+# are left out too (the APK build does not use them).
+
+# PR #629 (merged 30 Nov 2026): Keep cave walls closes the depth pass at only every n-th occlusion report
+# (DM_VK_OQ_SPLIT_EVERY). Commit 1 is the code; commit 2 only moves Ocarina's profile value from 4 to 3,
+# so it is left out and DM_VK_OQ_SPLIT_EVERY=3 is set as an environment line instead (README).
 4188207a16b62411e2f61e9da3b7c692ca8af6db	dm/gfx/vk_android/vka_exec.c dm/games/game.py
+
+# PR #776 (merged 1 Dec 2026): the Qualcomm driver's host blocks from one arena (DM_VK_HOSTMEM_ARENA, on by
+# default on Qualcomm's driver). Fixes long Ocarina sessions ending at the memory-map limit; measured on an
+# AYN Odin 3 (Adreno 830): 45,498 maps after 185,000 frames against 56,846 after 144,000 without, same fps.
+1343d316853bb4f33822bd29e295a65ee8504d93	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_dev.c dm/gfx/vk_android/vka_hostmem.c dm/gfx/vk_android/vka_hostmem.h	refs/pull/776/head
+
+# PR #661 (open; author of #629): one push with the host's own layout before the first push after a set bind
+# (DM_VK_PUSH_AFTER_SET, on by default on Qualcomm's driver). Removes the white, yellow and blue shards inside
+# Kokiri Forest on Qualcomm's driver; measured on an AYN Odin 3 (Adreno 830): 0 bad pixels against 2,000-5,100,
+# GPU time unchanged. #629's flicker counts were made on a build with it.
+ab60de76d32127d1e0eedd3e63c0d9bc49af0b35	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_draw.c	refs/pull/661/head
