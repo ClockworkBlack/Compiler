@@ -124,7 +124,7 @@ Review a bundle before posting it: logcat can contain other apps' messages.
 
 For a Windows game in GameNative, `python3 kit/f7.py winediag collect --zip` does the same for the game's side: the F7 Wine build's events (process starts, crashes with module and offset, failed or slow signature checks), GameNative's logcat lines only, and a `report.md` with findings. See [`wine/README.md`](wine/README.md).
 
-Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` tag (with the kit's build it also logs each ladder and the thermal headroom of every cap change); its Samsung driver under `SamsungPerformanceDriver`; its launch overrides under `IntentLaunchManager`. Banana Native's own log comes from its Settings → Share log; Dolphin's from `Logs/dolphin.log` when logging is on.
+Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` tag (with the kit's build it also logs each ladder and the thermal headroom of every cap change); its Samsung driver under `SamsungPerformanceDriver`; its launch overrides under `IntentLaunchManager`. Banana Native's own log comes from the game page › Storage › Share log, or Settings › Help › Share log for the newest log of any game; Dolphin's from `Logs/dolphin.log` when logging is on.
 
 | Exit code | Meaning |
 |---|---|

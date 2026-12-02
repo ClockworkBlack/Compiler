@@ -165,7 +165,7 @@ DM_OOT_SHADOW_RANGE=50
 - `[vk] driver: … driver version 0x80320027`: on the owner's phone, the system driver ran.
 - `[RED] custom GPU driver <name> did not take: …`: the picked driver fell back.
 
-The log is under a game's **⋯** button › **Share log**. On the owner's phone **Settings › Readiness check › Copy report** should read `driver.version` `0x80320027` [inferred]; read it again after any system update [doc]. The phone is on Android 16. The Android 17 material of [report 06](06-memory-and-platform-stability.md) applies only after an update it has not installed, and updates are one-way; the Android 17 crash in custom-driver loading needs a later base still, and the System path never loads that code.
+The log is on the game page (tap its card) › **Storage** › **Share log**. On the owner's phone **Settings › Help › Readiness check › Copy report** should read `driver.version` `0x80320027` [inferred]; read it again after any system update [doc]. The phone is on Android 16. The Android 17 material of [report 06](06-memory-and-platform-stability.md) applies only after an update it has not installed, and updates are one-way; the Android 17 crash in custom-driver loading needs a later base still, and the System path never loads that code.
 
 ## 7. Heat and clocks
 

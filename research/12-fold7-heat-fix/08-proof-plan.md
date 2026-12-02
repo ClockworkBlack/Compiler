@@ -14,7 +14,7 @@ Every run except J can be played with the phone alone: the runner's own log hold
 4. Do not leave the app during a run. On 1 December the game's memory in compressed swap grew by 3.2 GiB between two readings a minute apart that included about 7 s in the background. The log cannot say how much of that the switch caused, so keep it out of the test.
 5. Change one thing between runs.
 6. Write down: date and time, room temperature, folded or open, stand or hand, brightness, the app's build tag, the settings line from the log, and the Extra environment lines.
-7. After the run: open the game's page (tap or long-press its card) › Storage › **Share log**, or Settings › Help › Share log for the newest log. Then, on a computer or in a Claude session, `python3 kit/f7.py heat log <file> --table`.
+7. After the run: open the game's page (tap its card) › Storage › **Share log**, or Settings › Help › Share log for the newest log. Then, on a computer or in a Claude session, `python3 kit/f7.py heat log <file> --table`.
 
 A run that starts at thermal status 2 or worse is not a measurement. Throw it away.
 

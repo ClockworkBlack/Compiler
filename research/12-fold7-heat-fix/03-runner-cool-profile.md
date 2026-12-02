@@ -9,7 +9,7 @@ Two limits to keep in mind:
 
 ## 1. Where the text lines go
 
-Open the game's page (tap or long-press its card), then **Performance** › **Advanced** › **Extra environment**. On the cover screen Advanced is folded: tap **Show**. On the open screen pick Advanced in the list at the left. Type one `KEY=VALUE` per line. Lines that start with `#` are ignored. Do not put a comment after a value on the same line: it becomes part of the value.
+Open the game's page (tap its card), then **Performance** › **Advanced** › **Extra environment**. On the cover screen Advanced is folded: tap **Show**. On the open screen pick Advanced in the list at the left. Type one `KEY=VALUE` per line. Lines that start with `#` are ignored. Do not put a comment after a value on the same line: it becomes part of the value.
 
 The lines apply at the next start. The log then begins with one `[nxlaunch] env KEY=VALUE` line and one `[adv] KEY=VALUE (Extra environment)` line for each. The 1 December log has `[adv] none` at that place (line 60). A name the build does not know gets a red line and a toast.
 
