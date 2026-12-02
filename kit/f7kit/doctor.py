@@ -16,6 +16,8 @@ from .adb import Adb, AdbError, quote
 BACKENDS = {
     "app.gamenative": "GameNative (Windows games)",
     "org.dolphinemu.dolphinemu": "Dolphin (GameCube/Wii)",
+    "dev.bananative.android": "Banana Native (Switch 2 recompiles), official",
+    "dev.nxnative.android.f7": "Banana Native F7 (this repository's build)",
     "com.swap2native": "Swap2-Native (Switch 2 runner)",
     "com.limelight": "Moonlight (streaming)",
     "com.termux": "Termux",
