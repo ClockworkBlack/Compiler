@@ -25,4 +25,4 @@ A finding marked "corrected" is shown in its corrected wording. "Could not be ch
 | [W12: Firmware and driver state of the SM-F966U1](W12-firmware-and-driver-state-of-the-sm-f966u1.md) | 12 | 7 | 5 | 0 | 0 | 0 |
 | **All** | 204 | 114 | 90 | 0 | 0 | 0 |
 
-Local sources are named as follows: "session log" is the Banana Native log of 1 December 2026 (not stored in this repository); "Banana Native F7 source" is the patched tree the F7 build publishes on `refs/builds/banana-f7-review` (`src/`); "Banana Native upstream" is upstream's documentation and wiki in the same export (`upstream/`).
+Local sources are named as follows: "session log" is the Banana Native log of 1 December 2026 ([../logs/2026-12-01-233021-fold7-oot-banana-f7.log](../logs/2026-12-01-233021-fold7-oot-banana-f7.log)); "Banana Native F7 source" is the patched tree the F7 build publishes on `refs/builds/banana-f7-review` (`src/`); "Banana Native upstream" is upstream's documentation and wiki in the same export (`upstream/`).

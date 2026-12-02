@@ -168,6 +168,7 @@ Limits. A usage limit stopped the first round partway, so four angles and most r
 | [banana-f7/](banana-f7/README.md) | For the F7 build: the pick line and fallback patch for upstream's GPU clock floor default, the heat governor patch, its design notes |
 | [evidence/](evidence/README.md) | One file per research angle: findings, sources with dates and quotes, re-check notes |
 | [sources.md](sources.md) | Every web page cited, by angle |
+| [logs/2026-12-01-233021-fold7-oot-banana-f7.log](logs/2026-12-01-233021-fold7-oot-banana-f7.log) | The session log of 1 December 23:30 that this report reads (Share log from Banana Native F7, unedited) |
 | [HANDOFF.md](HANDOFF.md) | For the next session: what is finished, what is pending, how to pick it up |
 
 The kit's side is `python3 kit/f7.py heat log | check | wait` ([kit/README.md](../../kit/README.md)).
