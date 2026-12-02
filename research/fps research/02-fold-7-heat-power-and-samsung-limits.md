@@ -4,7 +4,7 @@
 
 ## Bottom line
 
-- **Start cool: it is the first lever.** Every Ocarina session logged on the owner's phone on 1 December started hot (thermal status 2–4), and the system, not the app, cut the GPU's 1,200 MHz to 607–967 MHz at status 2, 389–607 at status 3 and 160–222 at status 4 **[F7]**. No cool start has been logged yet. Use the start check in [report 12](../12-fold7-heat-fix/02-start-cool-checklist.md) and never test back to back.
+- **Start cool: it is the first lever.** Every Ocarina session logged on the owner's phone on 1 December started hot (thermal status 2–4), and the system, not the app, cut the GPU's 1,200 MHz to 607–967 MHz at status 2, 389–607 at status 3 and 160–222 at status 4 **[F7]**. Once the phone is hot, nothing in software raises that budget. No cool start has been logged yet. Use the start check in [report 12](../12-fold7-heat-fix/02-start-cool-checklist.md) and never test back to back.
 - **About half is left.** After about 20 minutes of full load a bare Fold 7 kept 45.4–66.9% of its best 3DMark loop in ten published runs (median about 52%), and 22% once in warmer air **[F7]**. The fall starts in the first minutes.
 - **Tune for about twice the cap.** A GPU-bound scene needs about 58 fps uncapped on a cold phone to hold a 30 cap once hot, about 77 for a 40 cap and about 38 for a 20 cap **[inferred]**. This is a break-even estimate, untested on a Fold 7.
 - **Plan on about 4 W** of whole-phone battery power (range 3–6 W) **[inferred]**. Nobody has measured what a Fold 7 can shed. Report 12's estimate, 3–4 W, sits in the lower half of that range.
@@ -247,12 +247,13 @@ The long tables are in [notes/device-fold7-thermal-envelope.md](notes/device-fol
 
 | Earlier statement | Where it was made | What holds now | Evidence |
 |---|---|---|---|
-| "Expect clocks to fall within about 10–15 minutes"; throttling "after about 10–20 minutes" | [Report 06](../06-switch-2-games-natively-alongside-windows-stack.md) §3.1; [report 01](../01-windows-pc-games-on-galaxy-z-fold-7.md), recommendations | Throttling starts in the first minutes of full load. A policy clamp can arrive about 14 s after launch | **[F7]**, **[other]** |
+| The phone runs One UI 9 / Android 17 | [Report 08](../08-claude-build-plan-fold7-runtime-layer.md); [report 11](../11-claude-fact-check-of-gemini-f7rk-unified.md) | The owner's phone logs Android 16 (SDK 36). One UI 9 exists for the model and is not installed; updating is one-way. Switches described here for One UI 9 were seen on other phones | **[F7]** |
+| "Expect clocks to fall within about 10–15 minutes"; throttling "after about 10–20 minutes" | [Report 06](../06-switch-2-games-natively-alongside-windows-stack.md) §3.1; [report 01](../01-windows-pc-games-on-galaxy-z-fold-7.md), recommendations | Throttling starts in the first minutes of full load **[F7]**. A policy clamp can arrive about 14 s after launch **[other]**. On the owner's phone, from a start at status 2, status 3 came after 4.7 minutes of play; a cool start has not been logged | **[F7]**, **[other]** |
 | Stress stability "roughly 45–64%"; an unsourced "48.1%" | [Report 11](../11-claude-fact-check-of-gemini-f7rk-unified.md) D7c; [report 10](../10-gemini-fact-check-of-research-archive.md) §3 | 45.4–66.9% in ten runs, median about 52%; 22% once in warmer air. The 48.1% run exists on one low-confidence page | **[F7]** |
-| Ocarina "about 20–26" fps after 15 minutes from 25–30 cold; "22–28 fps" sustained from 26–30 | Report 06 §3.5; report 07 §1 | Those keep 80–93% of the cold rate. A GPU-bound scene at full load keeps about half, and Ocarina then shows 20 | **[inferred]** |
-| GOS may drop the GPU "to ~300 MHz" after about 10 minutes | Report 01 §6; [report 03](../03-running-recompiled-ports-and-open-questions.md) B8 | The one traced case is Samsung's SSRM service, about 14 s after launch, at any temperature | **[other]**, **[8E]** |
+| Ocarina "about 20–26" fps after 15 minutes from 25–30 cold; "22–28 fps" sustained from 26–30 | Report 06 §3.5; report 07 §1 | Those keep 80–93% of the cold rate. A GPU-bound scene at full load keeps about half, and Ocarina then shows 20 **[inferred]**. On the owner's hot phone Kokiri gameplay ran 6.0–17.9 fps at thermal status 3 **[F7]** | **[inferred]**, **[F7]** |
+| GOS may drop the GPU "to ~300 MHz" after about 10 minutes | Report 01 §6; [report 03](../03-running-recompiled-ports-and-open-questions.md) B8 | The one traced case is Samsung's SSRM service, about 14 s after launch, independent of temperature. On the owner's phone the GPU cap followed heat, and the CPU stayed at or under 1,996 / 1,958 MHz | **[other]**, **[8E]**, **[F7]** |
 | A Game Booster+ "performance profile"; a mode "forced for testing" with `cmd game mode performance` | Report 03 B8; [report 07](../07-closing-open-challenges-banana-anka.md) §3.5 | The module has only a clock limiter. The command is refused unless the app declares the mode | **[report]**, **[doc]** |
-| Caps of 60, 40, 30, 24 and 20 pace evenly | Report 07 §3.5; report 11 §6 | Only at 120 Hz. Only 30 and 20 are even at both 60 and 120 Hz | **[doc]**, **[inferred]** |
+| Caps of 60, 40, 30, 24 and 20 pace evenly | Report 07 §3.5; report 11 §6 | Only at 120 Hz. 60, 30 and 20 divide both 60 and 120 Hz; 40 and 24 only 120 Hz | **[doc]**, **[inferred]** |
 | Declare Samsung's library or the Performance SDK silently fails | Report 11 §4; kit patch 0002 | The Standard APK needs no declaration. Requests were held for at most 1 s, with no measured gain | **[doc]**, **[other]** |
 | "test a clip-on Peltier cooler on the cover side" | Report 07 §3.5 | The heat is in the camera half | **[F7]** |
 | Bypass charging "needs the app to be added to Samsung's Gaming Hub" | Report 01 §6 | Adding a non-game app is reported not to be enough, and the one readable test found the same floor | **[report]**, **[8E]** |
@@ -261,12 +262,13 @@ The long tables are in [notes/device-fold7-thermal-envelope.md](notes/device-fol
 
 | Question | What would settle it |
 |---|---|
-| What does the phone hold in minutes 20–30 at a cap, and what is its own watt budget? | A 30-minute run per game at the 30 cap from a cool start, cable out; then one uncapped run ([report 07](07-proving-a-30-fps-floor.md)) |
-| Does Samsung clamp GameNative or Banana Native? Does the Performance SDK hold a level? | The ceiling log of section 3.2 for the first two minutes, in three arms; then with **In-Game Power Control** on (logcat tag `SamsungPerformanceDriver`) |
-| Which refresh mode does each app get, cold and hot? Do Samsung's **FPS** cap and `cmd game set --fps 30` work on One UI 9? | `dumpsys display` with the app in front at minute 1 and minute 25; 10-minute runs of one scene with one limiter at a time |
-| Does a cooler lift the floor? Folded or unfolded? How steep is the room effect? | A/B runs of one GPU-bound scene at one render resolution, three per arm |
-| Does bypass charging engage for these apps on SM-F966U1? | Battery percentage and the kit's `charging` flag over 30 minutes on a 25 W PPS charger, over wireless debugging |
-| Did One UI 8.5 or 9 change the throttle curve? Does the 16 GB model differ? | Not answerable from published data. A Wild Life Extreme stress run on the owner's phone gives today's figure |
+| What does the phone hold in minutes 20–30 at a cap from a cool start, and what is its own watt budget? | A 30-minute run per game at the 30 cap from a cool start, cable out; then one uncapped run ([report 07](07-proving-a-30-fps-floor.md); for Ocarina, [report 12's proof plan](../12-fold7-heat-fix/08-proof-plan.md)) |
+| Does Samsung hold GameNative's clocks below the hardware maximum on a cool phone? Does Banana Native's 1,996 / 1,958 MHz CPU pair hold at thermal status 0 on this phone? Does the Performance SDK hold a level? | The ceiling log of section 3.2 (for Banana Native, its own log) for the first two minutes from a cool start, in three arms; then with **In-Game Power Control** on (logcat tag `SamsungPerformanceDriver`) |
+| Which refresh mode does each app get, cold and hot? Do Samsung's **FPS** cap and `cmd game set --fps 30` work on the owner's firmware? | `dumpsys display` with the app in front at minute 1 and minute 25; 10-minute runs of one scene with one limiter at a time |
+| What are this phone's own skin thresholds, and how long does it take to cool from status 4, 3 and 2? | `adb shell dumpsys thermalservice` prints the thresholds; `f7 heat wait` records the cooling curve (report 12) |
+| Does a cooler or a desk fan lift the floor? Folded or unfolded? How steep is the room effect? | A/B runs of one GPU-bound scene at one render resolution, three per arm, each from a cool start |
+| Does bypass charging engage for these apps on SM-F966U1? | A flat battery percentage and a battery current near zero (the kit's power reading) over 30 minutes on a 25 W PPS charger, over wireless debugging; the charging status alone does not show it |
+| Does the owner's 16 GB phone on Android 16 throttle like the reviewed 12 GB units on One UI 8? | Not answerable from published data. A Wild Life Extreme stress run on the owner's phone, from a cool start, gives today's figure |
 
 ## Sources
 
@@ -306,7 +308,13 @@ Power
 - 快科技, Galaxy S25 Ultra game power, 2025-02-11: https://news.qq.com/rain/a/20250211A06PDV00
 - Notebookcheck, Galaxy S25 review (GFXBench power of same-chip phones), 2025-03-28: https://www.notebookcheck.net/Samsung-Galaxy-S25-review-The-star-among-compact-smartphones-is-losing-ground.989246.0.html
 - 9to5Google, Fold 7 battery life after updates, 2026-06-08: https://9to5google.com/2026/06/08/galaxy-z-fold-7-battery-life-updates-problems/
-- Repository, read 2026-12-02: [kit/README.md](../../kit/README.md), `kit/f7kit/bench.py`, `kit/f7kit/thermal.py`
+- Repository, read 2026-12-02: [kit/README.md](../../kit/README.md), `kit/f7kit/bench.py`, `kit/f7kit/thermal.py`, `kit/f7kit/heat.py`
+
+The owner's phone (repository files, read 2026-12-02)
+
+- Report 12, Fold 7 heat fix, 2 December 2026: [README.md](../12-fold7-heat-fix/README.md), [01-log-analysis.md](../12-fold7-heat-fix/01-log-analysis.md), [02-start-cool-checklist.md](../12-fold7-heat-fix/02-start-cool-checklist.md), [05-samsung-settings.md](../12-fold7-heat-fix/05-samsung-settings.md), [06-cooling-and-charging.md](../12-fold7-heat-fix/06-cooling-and-charging.md), [07-power-budget.md](../12-fold7-heat-fix/07-power-budget.md), [08-proof-plan.md](../12-fold7-heat-fix/08-proof-plan.md); the web pages behind its statements are listed in its [sources.md](../12-fold7-heat-fix/sources.md)
+- Banana Native F7 builds 3 and 4, analysis of three Fold 7 logs of 1 December 2026: [banana/research/2026-12-02-build3/README.md](../../banana/research/2026-12-02-build3/README.md)
+- Ocarina session records of 1 December 2026: `kit/manifests/oot-switch2.json` ("results")
 
 Samsung and Android software
 
@@ -315,11 +323,13 @@ Samsung and Android software
 - Samsung Singapore, adding apps to Gaming Hub, 2026-05-14: https://www.samsung.com/sg/support/apps-services/how-to-add-and-remove-apps-in-the-gaming-hub-app/
 - Samsung US, Gaming Hub and gaming options, 2026-01-14: https://www.samsung.com/us/support/answer/ANS10002536/
 - Samsung UK, Game Booster settings and features, 2026-03-19: https://www.samsung.com/uk/support/apps-services/updates-to-game-booster-settings-and-features-on-the-samsung-galaxy-devices/
+- Samsung UK, improving Galaxy S23 game performance (the Labs option's heat warning), 2024-02-12: https://www.samsung.com/uk/support/mobile-devices/how-to-improve-galaxy-s23-game-performance/
 - SamMobile, One UI 7 Game Booster frame-rate options, 2025-02-07: https://www.sammobile.com/news/one-ui-7-game-booster-extra-frame-rate-options-mobile-gamers/
 - Samsung Members community, Game Booster FPS setting and 60 Hz, 2025-03-28: https://r2.community.samsung.com/t5/Suggestions/Game-Booster-FPS-toggle-limits-games-to-60-FPS/td-p/18710898
 - GSMArena, One UI 7 refresh rate for games, 2024-12-16: https://www.gsmarena.com/one_ui_7_changes_refresh_rate_settings_for_games-news-65755.php
 - SammyGuru, Game Booster in One UI 8.5 (2025-11-24) and Game Booster Plus guide (2026-09-24, modified 2026-10-23): https://sammyguru.com/game-booster-one-ui-8-5-all-changes/ ; https://sammyguru.com/game-booster-plus-guide/
 - Android Police, Good Lock customisations, 2026-08-30: https://www.androidpolice.com/good-lock-customizations-to-try/
+- 9to5Google, disabling default frame rates for games (Pixel-only "for the time being"), 2024-10-22: https://9to5google.com/how-to-disable-default-frame-rates-for-games/
 - Android Developers, refresh rates for games, FPS throttling and `uses-native-library`, undated (read 2026-12-02): https://developer.android.com/games/optimize/display-refresh-rate-change ; https://developer.android.com/games/optimize/adpf/gamemode/fps-throttling ; https://developer.android.com/guide/topics/manifest/uses-native-library-element
 - AOSP main (read 2026-12-02), GameManagerShellCommand.java, GameManagerService.java, Shell AndroidManifest.xml, WritableNamespaces.java: https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/app/GameManagerShellCommand.java ; https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/app/GameManagerService.java ; https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/Shell/AndroidManifest.xml ; https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/SettingsProvider/src/com/android/providers/settings/WritableNamespaces.java
 - GameNative master (read 2026-12-02), AndroidManifest.xml, XServerScreen.kt, SamsungPerformanceDriver.kt, PowerManager.kt, DeviceGate.kt: https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/AndroidManifest.xml ; https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt ; https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/java/app/gamenative/powercontrol/drivers/SamsungPerformanceDriver.kt ; https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/java/app/gamenative/powercontrol/PowerManager.kt ; https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/java/app/gamenative/powercontrol/autotuning/DeviceGate.kt
