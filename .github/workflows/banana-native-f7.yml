@@ -221,6 +221,18 @@ jobs:
           while read -r c; do git -C bn log -1 --format='=== %H%nDate: %ad%nAuthor: %an%n%n%B' --stat "$c" -- $A >> $R/upstream/log-since-base.txt; done < notin.txt
           while read -r c; do git -C bn log -1 -p --format='=== %H %ad %s' "$c" -- dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/0400486024DEC000/game.tsv; done < notin.txt | gzip -9 > $R/upstream/patches-since-base.txt.gz
           git -C bn log --merges --since=2026-11-10 --format='%H %ad %s' origin/android > $R/upstream/merges-since-base.txt
+          # android's history was squashed at the hand-over, so the content is the ground truth: the base's tree against
+          # android's, and our tree (base + picks + patches) against android's, for the renderer, the host and the profile
+          D="dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/0400486024DEC000/game.tsv dm/games/game.py docs/env_switches.tsv docs/advanced_settings.tsv"
+          # shellcheck disable=SC2086
+          git -C bn diff --stat=200 "$BASE_COMMIT" origin/android -- $D > $R/upstream/diff-base-to-android.stat
+          # shellcheck disable=SC2086
+          git -C bn diff "$BASE_COMMIT" origin/android -- $D | gzip -9 > $R/upstream/diff-base-to-android.patch.gz
+          # shellcheck disable=SC2086
+          git -C bn diff --stat=200 HEAD origin/android -- $D > $R/upstream/diff-ours-to-android.stat
+          # shellcheck disable=SC2086
+          git -C bn diff HEAD origin/android -- $D | gzip -9 > $R/upstream/diff-ours-to-android.patch.gz
+          tail -1 $R/upstream/diff-base-to-android.stat; tail -1 $R/upstream/diff-ours-to-android.stat
           cp changes.diff picks.log $R/
           git -C bn diff --stat "$BASE_COMMIT" HEAD > $R/changes-stat.txt
           wc -c $R/upstream/*.txt $R/upstream/*.gz; grep -c '^=== ' $R/upstream/log-since-base.txt; du -sh $R
