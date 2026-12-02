@@ -1,0 +1,160 @@
+From f229f3b821fd2952c66ff006665258a6ee6f8616 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 05:26:43 +0000
+Subject: [PATCH] Banana Native F7: the KGSL GPU clock floor off by default on
+ a host-DCVS kernel (upstream 024b2509, PR #710)
+
+This is upstream commit 024b2509d82e4341df886b0f02c477ebdc5e12e2 ("vk_android: GPU clock
+floor off by default on host-DCVS KGSL; Keep GPU clock up turns it on", KonkeyDong,
+2026-11-29; PR #710, merged into android 2026-11-30, two days after v0.3.54; closes #683),
+restricted to its host and docs paths and put on our tree: dm/gfx/vk_android/vka_dev.c,
+docs/env_switches.tsv, docs/reference/frame-rate.md and docs/agents/symptoms.md. The four
+files' changes are byte for byte upstream's (checked by blob id on v0.3.54's files:
+ff12796a1, 3f1f56c6c, 44f829c49, eeab6b3d1). Use it only if picks.tsv cannot fetch the
+commit (refs/pull/710/head); the pick line gives the same tree.
+
+Why the Fold 7 needs it: its system driver (Qualcomm 0x80320027) has no
+VK_QCOM_queue_perf_hint, so the GPU clock floor is the KGSL power constraint on the queue's
+kernel context, and this kernel takes only "highest" (the log's "host DCVS: highest clock
+only"). With the default of 100 the host asks for the highest clock the system allows in
+every scene, also a menu with 0.4 ms of GPU work a frame (the pace line read "GPU clock
+floor KGSL 100 % (0)" in all 26 lines of the session of 2026-12-01). Upstream measured, on
+an Adreno 830 at a 30 fps cap, 832 MHz with the floor and 342 MHz without, at the same
+30.1 fps.
+
+- floor_def(): with DM_VK_GPU_FLOOR unset the floor is 0 (the driver's governor) where it
+  is the KGSL constraint on a host-DCVS kernel, unless Keep GPU clock up is on
+  (DM_VK_ADPF_SPAN_ANY=1, Game settings > Performance > Speed): then 100 as before. A
+  DM_VK_GPU_FLOOR line (env.txt, Extra environment, Advanced) wins. The queue hint and the
+  KGSL floor on a GMU-DCVS kernel keep 100.
+- The log's KGSL line says which applies ("host DCVS: highest clock only, so off unless
+  Keep GPU clock up (DM_VK_ADPF_SPAN_ANY) or DM_VK_GPU_FLOOR is set"); the first floor line
+  then reads "GPU clock floor (KGSL): 0 % (default governor): 0" and the pace line
+  "GPU clock floor KGSL 0 % (0)".
+
+Not taken from the commit: the launcher's keep_gpu recommend key (build.gradle, three Java
+files, recommend.py, two Python tests, Mario Tennis Fever's row and notes), so the
+reference entry's sentence about a profile recommending the setting does not hold for
+this build. No new switch. Host and docs files only: neither pack key reads them, so no
+new Prepare.
+---
+ dm/gfx/vk_android/vka_dev.c  | 19 ++++++++++++++-----
+ docs/agents/symptoms.md      |  1 +
+ docs/env_switches.tsv        |  4 ++--
+ docs/reference/frame-rate.md |  8 ++++++++
+ 4 files changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/dm/gfx/vk_android/vka_dev.c b/dm/gfx/vk_android/vka_dev.c
+index 083c1b4..dede1a4 100644
+--- a/dm/gfx/vk_android/vka_dev.c
++++ b/dm/gfx/vk_android/vka_dev.c
+@@ -1126,8 +1126,8 @@ void vka_up_stats(uint64_t *batches, uint64_t *waits, double *wait_ms) { if (bat
+ #endif
+ 
+ #if defined(__ANDROID__)
+-// DM_VK_GPU_FLOOR=s (live; default 100): the queue's GPU clock floor through VK_QCOM_queue_perf_hint, s % of the highest clock (100: the highest; 0: the driver's default
+-// governor). The GPU's governor follows its busy time, and the replay keeps the GPU idle while it records the start of a frame, so it clocks down: the same replayed level
++// DM_VK_GPU_FLOOR=s (live; unset: floor_def, 100 or 0): the queue's GPU clock floor through VK_QCOM_queue_perf_hint, s % of the highest clock (100: the highest; 0: the
++// driver's default governor). The GPU's governor follows its busy time, and the replay keeps the GPU idle while it records the start of a frame, so it clocks down: the same replayed level
+ // frame took 21-28 ms of GPU time with the clock up and 93-99 ms after two seconds of idle GPU (Adreno 840), and in the live level the GPU finished 23-33 ms after the
+ // recording at the default governor, 6-10 ms with the floor at 100 (with DM_VK_CHUNK_PASS). The game's frame-rate controller measures frame start to GPU end, so that tail
+ // decides between its 20 and 30 fps: in one live session (CPU capped at 2.23 GHz) 85 % of the frames at 30 fps with the floor at 100, 0-16 % at 70 or with the
+@@ -1322,6 +1322,7 @@ void vka_kgsl_before(int has_ext) {   // (not with the queue hint's extension: i
+     kg_filter();
+     kg_scan(0); g_kg_wasn = g_kg_nfd; memcpy(g_kg_wasfd, g_kg_fd, sizeof g_kg_fd); memcpy(g_kg_was, g_kg_own, sizeof g_kg_own);
+ }
++static int floor_def(void);   // (below)
+ void vka_kgsl_after(int has_hint) {
+     if (has_hint) return;   // the queue hint does it
+     if (!g_kg_tried) { VLOG("GPU clock floor through KGSL: off (DM_VK_GPU_FLOOR_KGSL=0, or the queue hint's extension without its feature)"); return; }
+@@ -1337,7 +1338,8 @@ void vka_kgsl_after(int has_hint) {
+     }
+     char b[96]; size_t o = 0; b[0] = 0; for (int k = 0; k < g_kg_n && o < sizeof b; k++) o += (size_t)snprintf(b + o, sizeof b - o, "%s%u", k ? "," : "", g_kg[k].id);
+     if (g_kg_n) VLOG("GPU clock floor through KGSL: the queue's kernel context%s %s (%d descriptor%s on /dev/kgsl-3d0; %s), DM_VK_GPU_FLOOR (DM_VK_GPU_FLOOR_KGSL)",
+-                     g_kg_n > 1 ? "s" : "", b, g_kg_nfd, g_kg_nfd == 1 ? "" : "s", g_kg_host ? "host DCVS: highest clock only" : "GMU DCVS: floor in % of the highest clock");
++                     g_kg_n > 1 ? "s" : "", b, g_kg_nfd, g_kg_nfd == 1 ? "" : "s", g_kg_host ? (floor_def() ? "host DCVS: highest clock only; on with Keep GPU clock up" : "host DCVS: highest clock only, so off unless Keep GPU clock up (DM_VK_ADPF_SPAN_ANY) or DM_VK_GPU_FLOOR is set")
++                               : "GMU DCVS: floor in % of the highest clock");
+     else VLOG("GPU clock floor through KGSL: %s", g_kg_nfd ? "no kernel context of the device's own (the ADPF floor)" : "no /dev/kgsl-3d0 descriptor (not an Adreno with KGSL; the ADPF floor)");
+     if (g_kg_n && g_kf_nmark >= 0)
+         VLOG("GPU clock floor through KGSL: the driver's ioctl through the host in %d librar%s; %u kernel context%s created, KGSL_CONTEXT_PWR_CONSTRAINT added to %u (DM_VK_KGSL_FILTER)",
+@@ -1385,7 +1387,14 @@ static void floor_set_(int s, int tail, int again) {   // again: send it even if
+ // completion, so the two always pair: before 2026-11-03 every completed submission with draws took one off, also those committed before a live switch to mode 2 or whose
+ // end failed, and the floor could drop with a counted submission still on the GPU
+ static int floor_mode(void) { return V.perf_hint || g_kg_n ? VKA_ENV("DM_VK_GPU_FLOOR_AUTO", 0) : -1; }
+-static int floor_top(void) { int s = VKA_ENV("DM_VK_GPU_FLOOR", 100); return s < 0 ? 0 : s > 100 ? 100 : s; }
++// The floor when DM_VK_GPU_FLOOR is unset: 100, but 0 (the governor) where the floor is the KGSL constraint on a host-DCVS kernel, unless Keep GPU clock up is on
++// (DM_VK_ADPF_SPAN_ANY=1, Game settings; a profile's recommend rows can turn it on for a game). There the kernel takes only "highest" (kg_apply), so any floor above 0,
++// and every step of DM_VK_GPU_FLOOR_AUTO=1 but 0, is the highest clock the system allows, in every game and whatever the load: 832 MHz in Xenoblade X at a 30 fps cap on
++// an Adreno 830 (Turnip V39), where the governor holds the same 30 fps at 342-443 MHz (2026-11-26). Before 2026-11-17 that floor never applied there (Turnip's context
++// lacked KGSL_CONTEXT_PWR_CONSTRAINT, DM_VK_KGSL_FILTER), so the governor was what those phones had. The queue hint (Qualcomm's drivers) and the KGSL floor on a GMU-DCVS
++// kernel (the Adreno 840, where Donkey Kong Bananza needs it) keep 100. Not cached with its default: Keep GPU clock up and the kernel's form are read each time
++static int floor_def(void) { return g_kg_n && g_kg_host && !VKA_ENV("DM_VK_ADPF_SPAN_ANY", 0) ? 0 : 100; }
++static int floor_top(void) { int s = VKA_ENV("DM_VK_GPU_FLOOR", -1); if (s < 0) s = floor_def(); return s > 100 ? 100 : s; }
+ // The floor without VK_QCOM_queue_perf_hint and without the KGSL constraint above (a driver that is not on KGSL, or DM_VK_GPU_FLOOR_KGSL=0): the ADPF session (vka_perf.c) reports each frame's span (recording start to the GPU end of
+ // its last submission) with its GPU time against the shortest period, so the system raises the clocks the frame's work runs on when the frame takes longer than the period
+ // the game could run at. Before 2026-11-05 there was no floor at all there: on Turnip DKB stayed at 20 fps with 33-36 ms of GPU time a frame, as the system driver did with
+@@ -1401,7 +1410,7 @@ void vka_floor_done(int counted) {     // the completion thread, that submission
+ }
+ void vka_gpu_floor(void) {
+     int mode = floor_mode(); if (mode < 0 || mode == 2) return;
+-    int s = VKA_ENV("DM_VK_GPU_FLOOR", 100); if (s < 0) s = 0; if (s > 100) s = 100;
++    int s = floor_top();
+     uint64_t vka_frame(void);
+     uint64_t f = vka_frame();
+     if (mode == 1) s = floor_auto(s, f);
+diff --git a/docs/agents/symptoms.md b/docs/agents/symptoms.md
+index 83abe60..eeab6b3 100644
+--- a/docs/agents/symptoms.md
++++ b/docs/agents/symptoms.md
+@@ -599,6 +599,7 @@ One line per symptom in the [subsystem references](../reference/): what you see
+ - (Android) the performance hint session cannot tell a frame with slack from one about to miss: the CPU and GPU clocks the session asks for do not follow the frame's work (no measured symptom yet; found by reading `vka_perf.c` against the game's numbers). → [ADPF reports that always read on target on the Vulkan replay](../reference/frame-rate.md#adpf-reports-that-always-read-on-target-on-the-vulkan-replay)
+ - (Android) with Turnip (`DM_VK_DRIVER`, Mainline_Turnip_v32) the game stays at 20 fps (present interval 3) in its first level for good, GPU 33-36 ms a frame (GitHub issue moceure/BananaNative #16); the system driver holds 30 fps there, GPU 16-19 ms. The system driver with `DM_VK_GPU_FLOOR=0` gives exactly Turnip's numbers (2026-11-05, `DM_NVN_GPU_TS=submission`). → [A GPU clock floor that follows the present period holds a dynamic interval at its slowest](../reference/frame-rate.md#a-gpu-clock-floor-that-follows-the-present-period-holds-a-dynamic-interval-at-its-slowest)
+ - (Android) on an Adreno 830 with a custom driver (`DM_VK_DRIVER`: Turnip V39, Mainline v32, PurpleVK T30, Qualcomm 891.14) the GPU clock sits at 342-389 MHz whenever the game runs at 30 fps, and stays there when the game could run at 60: the frame's 23-24 ms of GPU time misses every other vsync, the GPU idles a quarter of the time and its governor sees no reason to raise the clock. The log says the floor was taken (`GPU clock floor KGSL 100 % (0)`). The system driver holds 1,050 MHz and 60 fps in the same place. → [A KGSL GPU clock floor the driver never lets apply](../reference/frame-rate.md#a-kgsl-gpu-clock-floor-the-driver-never-lets-apply)
++- (Android) with Turnip on an Adreno 830 the GPU sits at the highest clock the system allows in every game and whatever the load, also with plenty of headroom: 832 MHz in Xenoblade Chronicles X: Definitive Edition's Switch 2 Edition at a 30 fps cap (the phone's balanced mode), GPU busy 9.8 ms of a 33.3 ms frame; Ocarina of Time the same. The phone runs warmer than with builds before 2026-11-17 at the same frame rate (moceure/BananaNative #683: Donkey Kong Bananza heats up quickly with the same fps). The log says `GPU clock floor (KGSL): 100 % (highest): 0` and `host DCVS: highest clock only`. → [A GPU clock floor that holds the highest clock in every game (Android)](../reference/frame-rate.md#a-gpu-clock-floor-that-holds-the-highest-clock-in-every-game-android)
+ - (Android) after a hot stretch (thermal status 3) the game stays at 20-30 fps (present interval 2-3) where it held 60 before, and does not step back up once the phone cools. In the slow run's log the replay records about 25,000 draws a frame (`replay up to frame …: per frame 25484 draws`), 30-55 ms of recording a frame, GPU 34-52 ms; the game's controller switches between interval 2 and 3 dozens of times (it reacts; it is not stuck). In the runs that recovered (4,000-8,000 draws, recording 8-14 ms) the game went back to interval 1 even at thermal status 2. → [A dynamic interval that does not step back up after the phone cools on the Vulkan replay](../reference/frame-rate.md#a-dynamic-interval-that-does-not-step-back-up-after-the-phone-cools-on-the-vulkan-replay)
+ - (Android) the game drops to 20 fps from its first gameplay frames and stays there, the pace line reading `GPU clock floor KGSL 100 % (0)` (or the queue hint's) and `GPU MHz 734/1100` or lower, where other runs of the same build and save hold 1050 MHz and 30 fps. GPU busy p50 39 ms against 28 ms (1050 / 734 = 1.43). It happens in some runs only: the GPU idled in a menu or a loading screen just before. → [The GPU stays at a low clock after a menu: the system's cap, moved by the ADPF reports (Android)](../reference/frame-rate.md#the-gpu-stays-at-a-low-clock-after-a-menu-the-systems-cap-moved-by-the-adpf-reports-android)
+ - (Android) with Turnip on KGSL (Mainline Turnip v32, Mesa 26.3.0-devel) the replay's `vkQueueSubmit` calls take about one GPU frame: the `[vk] pace cost` line shows `queue submit` 31-55 ms a frame (`the driver`, not the lock), and the game runs at 13-24 fps with the GPU busy only part of the frame. Mesa 27 Turnip and Qualcomm's driver take 0.1-0.4 ms there. → [Queue submits that wait a GPU frame on Turnip's emulated timelines](../reference/frame-rate.md#queue-submits-that-wait-a-gpu-frame-on-turnips-emulated-timelines)
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index 8decbab..2ac11e5 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -475,7 +475,7 @@ DM_VK_ADPF	switch	`0` (Android, restart, on) no ADPF performance hint session (`
+ DM_VK_ADPF_GPU	switch	`0` (Android, live, 1) ADPF work duration reports leave out the frame's GPU time (with `1` they carry it when the platform has `AWorkDuration`, and then the `DM_VK_ADPF_SPAN` span)
+ DM_VK_ADPF_PIPELINE	switch	`0` (Android, restart, default 1) the ADPF session is made plainly instead of as part of the graphics pipeline (`ASessionCreationConfig_setGraphicsPipeline`, API 36; a session the platform refuses as one is made plainly)
+ DM_VK_ADPF_SPAN	diagnostic	`=<p>` (Android, live; unset: 100 when the ADPF session is the GPU clock floor, or with `DM_VK_ADPF_SPAN_ANY=1` when any floor is on (the queue hint, KGSL or ADPF); else 0): ADPF reports each frame's span (recording start to the GPU end of its last submission) against p % of the game's shortest period (`DM_VK_GPU_FLOOR_PERIOD`) instead of the period against the period; `0` the old reports; set, it wins over `DM_VK_ADPF_SPAN_ANY`
+-DM_VK_ADPF_SPAN_ANY	switch	`1` (Android, live, default 0; Game settings › Keep GPU clock up) the ADPF reports carry the frame's span against the game's shortest period (`DM_VK_ADPF_SPAN` 100) with any GPU clock floor on, not only the ADPF one: keeps a host-DCVS Adreno's GPU cap from walking down in a menu (a game stuck at 20 fps after it), at the cost of a higher GPU clock in menus for every game (heat) ([frame-rate.md](reference/frame-rate.md#the-gpu-stays-at-a-low-clock-after-a-menu-the-systems-cap-moved-by-the-adpf-reports-android))
++DM_VK_ADPF_SPAN_ANY	switch	`1` (Android, live, default 0; Game settings › Keep GPU clock up) the ADPF reports carry the frame's span against the game's shortest period (`DM_VK_ADPF_SPAN` 100) with any GPU clock floor on, not only the ADPF one: keeps a host-DCVS Adreno's GPU cap from walking down in a menu (a game stuck at 20 fps after it), at the cost of a higher GPU clock in menus for every game (heat) ([frame-rate.md](reference/frame-rate.md#the-gpu-stays-at-a-low-clock-after-a-menu-the-systems-cap-moved-by-the-adpf-reports-android)); with the KGSL floor on a host-DCVS kernel it also turns that floor on (`DM_VK_GPU_FLOOR` unset: 100 instead of 0; [frame-rate.md](reference/frame-rate.md#a-gpu-clock-floor-that-holds-the-highest-clock-in-every-game-android))
+ DM_VK_AFF_ALL	diagnostic	`=<mask>` (Android, live, 0 = untouched) sets the CPU affinity of every thread of the process to that CPU bit mask when the value changes (`sched_setaffinity`); logs the thread count
+ DM_VK_AFF_REPLAY	diagnostic	`=<mask>` (Android, live, 0 = untouched) sets the replay worker thread's CPU affinity to that CPU bit mask when the value changes
+ DM_VK_BANDS	switch	`0` (Android, live: the next re-upload, 1) a tracked block-linear 2D texture whose storage the CPU wrote is re-uploaded whole instead of only the bands (one row of block rows, a range of its storage) with a written page (`vka_tex.c` `upload_bands_tracked`)
+@@ -552,7 +552,7 @@ DM_VK_GPL_PROBE	diagnostic	`1` (Android, live, off) the first refused pre-raster
+ DM_VK_GPUPROF	diagnostic	`=<n>` (Android, live, 0 = off) times one frame in n step by step with GPU timestamps between the full barriers: `gpu prof:` lines with the frame's GPU time by kind and the costliest steps (each with its pass's size and formats, its vertex / mesh / compute counts and most used shader keys), the time of mesh, vertex and dispatch steps and the dispatch time by compute shader; slows that frame a little
+ DM_VK_GPUPROF_LIST	diagnostic	`1` (Android, live, off) with `DM_VK_GPUPROF`, logs every step of the timed frame in order (source line, draws, ops, pass)
+ DM_VK_GPUPROF_SPLIT	diagnostic	`=<n>` (Android, live, 0 = off) with `DM_VK_GPUPROF`, ends each render pass of the timed frame after every n draws and opens it again (loadOp LOAD), so each step times n draws (one with n = 1): `gpu prof split:` lines give each vertex / pixel key pair and each pixel key its GPU time above the pass shape's cheapest step (the split's own load / store). The timed frame itself gets much slower
+-DM_VK_GPU_FLOOR	switch	`=<pct>` (Android, live, default 100) the GPU clock floor: through `VK_QCOM_queue_perf_hint` in % of the highest clock (`0` the driver's governor); without it (Turnip, other drivers) through ADPF, on for any value above 0 (`DM_VK_GPU_FLOOR_ADPF`); the cost is power ([rendering.md](reference/rendering.md#gpu-end-held-back-by-recording-and-a-clocked-down-gpu-on-the-vulkan-replay), [frame-rate.md](reference/frame-rate.md#a-gpu-clock-floor-that-follows-the-present-period-holds-a-dynamic-interval-at-its-slowest))
++DM_VK_GPU_FLOOR	switch	`=<pct>` (Android, live; unset: 100, but 0 with the KGSL floor on a host-DCVS kernel unless `DM_VK_ADPF_SPAN_ANY=1`, Keep GPU clock up, [frame-rate.md](reference/frame-rate.md#a-gpu-clock-floor-that-holds-the-highest-clock-in-every-game-android)) the GPU clock floor: through `VK_QCOM_queue_perf_hint` in % of the highest clock (`0` the driver's governor); without it (Turnip, other drivers) through ADPF, on for any value above 0 (`DM_VK_GPU_FLOOR_ADPF`); the cost is power ([rendering.md](reference/rendering.md#gpu-end-held-back-by-recording-and-a-clocked-down-gpu-on-the-vulkan-replay), [frame-rate.md](reference/frame-rate.md#a-gpu-clock-floor-that-follows-the-present-period-holds-a-dynamic-interval-at-its-slowest))
+ DM_VK_GPU_FLOOR_ADPF	switch	`0` (Android, live, default 1) no GPU clock floor without `VK_QCOM_queue_perf_hint`; with 1 the ADPF session reports each frame's span and GPU time against the game's shortest period ([frame-rate.md](reference/frame-rate.md#a-gpu-clock-floor-that-follows-the-present-period-holds-a-dynamic-interval-at-its-slowest))
+ DM_VK_GPU_FLOOR_AUTO	switch	`1` / `2` (Android, live, default 0 = the fixed floor) `1`: the floor follows each frame's span (recording start to GPU end, p90 over 30 frames) against its period, in steps of 25 % between 0 and `DM_VK_GPU_FLOOR`; `2`: the floor only while a submission with draws is on the GPU, the governor otherwise
+ DM_VK_GPU_FLOOR_HI	switch	`=<ms>` (Android, live, default 2) `DM_VK_GPU_FLOOR_AUTO=1` raises the floor a step when the span's p90 is within that many ms of the period
+diff --git a/docs/reference/frame-rate.md b/docs/reference/frame-rate.md
+index 811ea1e..44f829c 100644
+--- a/docs/reference/frame-rate.md
++++ b/docs/reference/frame-rate.md
+@@ -565,6 +565,14 @@ Frame pacing: the host's frame step, engine frame limiters, present intervals an
+ - **Fix:** (`vka_dev.c` `kg_filter`, `kg_ioctl`; `vka_driver.c` marks the libraries loaded before the driver) the libraries the Vulkan driver brings (loaded from the first open of the driver to `vkCreateDevice`) call `ioctl` through the host by their GOT slot: a kernel context they create gets `KGSL_CONTEXT_PWR_CONSTRAINT`, and their constraint calls on the queue's contexts are dropped while the floor is above 0 (with `DM_VK_GPU_FLOOR=0` both pass as they are). The log line `GPU clock floor through KGSL: the driver's ioctl through the host in N libraries; ... KGSL_CONTEXT_PWR_CONSTRAINT added to K` says what it did. `DM_VK_KGSL_FILTER=0` (restart) turns it off. A system driver the process loaded before (the app's own UI) is not filtered; Qualcomm's system driver needs neither part.
+ - **Found on:** [Mario Tennis Fever](../../dm/games/0400D4201C6EA000/README.md) on the AYN Odin 3 (Adreno 830), 2026-11-17, with its 30 fps cap turned on and off live: before, Turnip V39, v32, T30 and Qualcomm 891.14 stayed at 30 fps (30 game steps a second) at 342-389 MHz for 2 minutes after the cap went off; with the flag added (Turnip) or the resets dropped (891.14) all four held 1,033-1,050 MHz and went back to 60 within 25 s, as the system driver does.
+ 
++### A GPU clock floor that holds the highest clock in every game (Android)
++
++- **Symptom:** (Android) with Turnip on an Adreno 830 the GPU sits at the highest clock the system allows in every game and whatever the load, also with plenty of headroom: 832 MHz in Xenoblade Chronicles X: Definitive Edition's Switch 2 Edition at a 30 fps cap (the phone's balanced mode), GPU busy 9.8 ms of a 33.3 ms frame; Ocarina of Time the same. The phone runs warmer than with builds before 2026-11-17 at the same frame rate (moceure/BananaNative #683: Donkey Kong Bananza heats up quickly with the same fps). The log says `GPU clock floor (KGSL): 100 % (highest): 0` and `host DCVS: highest clock only`.
++- **Cause:** the floor's default is 100 (`DM_VK_GPU_FLOOR`), and on a host-DCVS kernel the KGSL constraint takes only "highest" (`kg_apply` sends level 1 for any floor above 0), so every floor above 0 is the highest clock, as is every step of `DM_VK_GPU_FLOOR_AUTO=1` but its last. Before [A KGSL GPU clock floor the driver never lets apply](#a-kgsl-gpu-clock-floor-the-driver-never-lets-apply) the floor was taken but never applied on these kernels (Turnip's context lacked `KGSL_CONTEXT_PWR_CONSTRAINT`), so the governor kept the clock and scaled it with the load; the fix there made the floor apply in every game. `DM_VK_GPU_FLOOR_AUTO=1` does not help on this kernel: its span includes the replay's recording (10-17 ms a frame in Xenoblade X), so at a 30 fps cap its p90 averaged 29.6-38.8 ms against the 33.3 ms target and the floor stayed at 100 % nearly all the time.
++- **Fix:** (`vka_dev.c` `floor_def`) with `DM_VK_GPU_FLOOR` unset the floor is 0, the driver's governor, where it is the KGSL constraint on a host-DCVS kernel, unless **Keep GPU clock up** is on (`DM_VK_ADPF_SPAN_ANY=1`, Game settings › Speed): then 100 as before. A profile can recommend that setting for a game known to stick at a low clock without the floor (`recommend <match> keep_gpu=on`, [dm/games/README.md](../../dm/games/README.md#recommended-settings)); Mario Tennis Fever's does. `DM_VK_GPU_FLOOR` set explicitly wins, as before. The queue hint (`VK_QCOM_queue_perf_hint`, Qualcomm's drivers) and the KGSL floor on a GMU-DCVS kernel (the Adreno 840, where the floor is in % and Donkey Kong Bananza needed it, [above](#a-gpu-clock-floor-that-follows-the-present-period-holds-a-dynamic-interval-at-its-slowest)) keep their default of 100. The log's KGSL line says which applies (`host DCVS: highest clock only, so off unless Keep GPU clock up …`).
++- **Open:** whether the queue hint is also "highest" only on a host-DCVS kernel (the host does not probe the kernel when the driver has the hint); Donkey Kong Bananza on a host-DCVS phone with Turnip (not run: no copy); an adaptive floor that measures the GPU's own time against the period rather than recording plus GPU.
++- **Found on:** Xenoblade Chronicles X: Definitive Edition's Switch 2 Edition (`0400453019AA8001`) and [The Legend of Zelda: Ocarina of Time](../../dm/games/0400486024DEC000/README.md) on a REDMAGIC Astra (Adreno 830, Android 16) with Turnip Gen8 V39, 2026-11-26: at Xenoblade X's 30 fps cap `DM_VK_GPU_FLOOR` 100 → 0 (live) took the GPU from 832 to 342 MHz within 5 s, GPU busy p50 9.8 → 19.4 ms, still 30.1 fps; started at 0 it held 342-443 MHz at 30.1 fps. moceure/BananaNative #683.
++
+ ### A dynamic interval that does not step back up after the phone cools on the Vulkan replay
+ 
+ - **Symptom:** (Android) after a hot stretch (thermal status 3) the game stays at 20-30 fps (present interval 2-3) where it held 60 before, and does not step back up once the phone cools. In the slow run's log the replay records about 25,000 draws a frame (`replay up to frame …: per frame 25484 draws`), 30-55 ms of recording a frame, GPU 34-52 ms; the game's controller switches between interval 2 and 3 dozens of times (it reacts; it is not stuck). In the runs that recovered (4,000-8,000 draws, recording 8-14 ms) the game went back to interval 1 even at thermal status 2.
+-- 
+2.43.0
+
