@@ -17,6 +17,16 @@
 4188207a16b62411e2f61e9da3b7c692ca8af6db	dm/gfx/vk_android/vka_exec.c dm/games/game.py dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv docs/advanced_settings.tsv	refs/pull/629/head
 232811e21d40786ab8ca4f8cf33550c9198f8198	dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv	refs/pull/629/head
 
+# Four commits of 24 Nov 2026 (cr1stian, merged on android after v0.3.54; same v0.3.51 base as #629). On a fresh pipeline cache
+# Ocarina's save load built its first frame's pipelines on the frame path: on the Fold 7 (2026-12-01) one frame took 35.7 s, the
+# game's memory went to swap and Android closed it. With these, a draw that later passes read waits at most 200 ms for its
+# background pipeline, all of one frame's waits share a 100 ms budget (then draws are skipped and their pipelines queued), and slow
+# background pipelines save the cache, so a phone that kills the game keeps them. Measured upstream on an AYN Odin 3 (Adreno 830).
+d4f981c900028465a5662ad0a7845b6211f2a7e4	dm/gfx/nvn/hle_nvn.c dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/env_switches.tsv		docs/env_switches.tsv
+f744687a62909130a968f9e30b196b4018746602	dm/gfx/vk_android/vka.h dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_draw.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/advanced_settings.tsv docs/env_switches.tsv		docs/env_switches.tsv docs/advanced_settings.tsv
+0b97da126c8e517a17d98c47d4c62b4ba089588b	dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/advanced_settings.tsv docs/env_switches.tsv		docs/env_switches.tsv docs/advanced_settings.tsv
+7a62dac90ea6ce2d42997517e02d70def2d3e64f	dm/gfx/vk_android/vka_pso.c docs/env_switches.tsv		docs/env_switches.tsv
+
 # PR #776 (merged 1 Dec 2026): the Qualcomm driver's host blocks from one arena (DM_VK_HOSTMEM_ARENA, on by
 # default on Qualcomm's driver). Fixes long Ocarina sessions ending at the memory-map limit; measured on an
 # AYN Odin 3 (Adreno 830): 45,498 maps after 185,000 frames against 56,846 after 144,000 without, same fps.
