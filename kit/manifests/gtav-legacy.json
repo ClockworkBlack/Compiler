@@ -36,16 +36,17 @@
       "settings_in_app": [
         "Container: bionic; Wine proton-11.0-2-arm64ec-13 or newer; FEX 2611-gn-9 (GameNative's defaults on master)",
         "DX wrapper: keep the container's DXVK settings (GameNative's default is 2.4.1-gplasync with async shader compiling); the launch override does not touch them",
-        "Power control: Adaptive FPS cap on, frame limiter 40 (official GameNative then steps 40, 30, 20, all even at 120 Hz; the kit's build steps 40, 30, 24, 20 and also steps down on heat)",
+        "FPS limiter (Target FPS, in the in-session quick menu) 30 from the first minute; it starts at 60. Automatic FPS reduction (the adaptive cap) off: official GameNative's next step under 30 is 23. A cap of 40 with the adaptive cap on (official 40, 30, 20; the kit's build 40, 30, 24, 20) is only the `cap` experiment (FPS research 04)",
         "Settings: 'Upload FEX code data' off",
-        "In game: Graphics > VSync off (its default 'Half' locks 30 fps), 1280x720, the Normal preset first",
+        "In game: Graphics > VSync off, 1280x720, the Normal preset first. VSync Half is not a 30 fps lock: it is half the rate of the game's presentation path (31.3 fps on one measured device, possibly 60 under Gamescope at 120 Hz). After a crash the game can reset settings.xml to 800x600 and VSync Half: check before each session",
         "GTA Online needs BattlEye and does not run under Wine: story mode only. If the launcher stops at BattlEye, Rockstar's -nobattleye option starts story mode without it",
-        "Never pick Vortek on Android 17"
+        "Never pick Vortek on Android 17 (the owner's phone runs Android 16; this applies after a firmware update)"
       ],
       "frame_pacing": {
         "refresh_hz": 120,
-        "user_cap": 40,
-        "adaptive_cap": true,
+        "user_cap": 30,
+        "adaptive_cap": false,
+        "note": "Cap 30, adaptive off (FPS research 04, 05). The ladders are what the adaptive cap would do at the 40 experiment",
         "ladder_official_gamenative": [
           40,
           30,
@@ -102,7 +103,8 @@
         "env": {
           "PROTON_NO_NTSYNC": "1"
         }
-      }
+      },
+      "note": "Low priority: on a Xiaomi 17T Pro ntsync off was 62% slower with a crash after about 90 s (FPS research 04). Kept as a check, not an expected gain."
     },
     {
       "id": "fast-yield",
@@ -115,7 +117,8 @@
         "env": {
           "WINE_FAST_YIELD": "1"
         }
-      }
+      },
+      "note": "Opt-in fix for a pinned-core case, not a default (report 11)."
     },
     {
       "id": "fex-cache",
@@ -129,7 +132,7 @@
           "FEX_DISKCACHE": "1"
         }
       },
-      "note": "Launch each arm once to warm it, then measure the second launches."
+      "note": "Launch each arm once to warm it, then measure the second launches. GameNative's own FEX code caches were about 8 fps slower on a Xiaomi 17T Pro (FPS research 04): leave those off in both arms."
     },
     {
       "id": "cores",
@@ -143,7 +146,7 @@
           "cpuList": "2,3,4,5,6,7"
         }
       },
-      "note": "Report 03 warns against pinning GTA V to the two prime cores only: it is heavily multithreaded."
+      "note": "Report 03 warns against pinning GTA V to the two prime cores only: it is heavily multithreaded. FPS research 01 lists pinning to the prime cores as not worth the time; read the cpufreq numbering before trusting cpu2-7."
     },
     {
       "id": "dxvk",
@@ -154,7 +157,8 @@
       "b": {
         "label": "newer DXVK",
         "in_app": "Container > DX wrapper: the newest DXVK offered"
-      }
+      },
+      "note": "Low priority: FPS research 01 found no gain from DXVK 3.x for GTA V."
     },
     {
       "id": "power-control",
@@ -165,36 +169,39 @@
       "b": {
         "label": "power control on",
         "in_app": "Quick menu > Power control: on"
-      }
+      },
+      "note": "Low priority: Samsung Performance SDK requests were held for at most 1 s on a Galaxy Z Fold 8 Ultra, with no frame-rate gain measured (FPS research 01). Power control starts switched off on a Fold 7."
     },
     {
       "id": "cap",
-      "question": "Is 40 sustainable, or does a 30 cap give steadier frames after 20 minutes?",
+      "question": "Does a 30 cap hold, and is 40 with Automatic FPS reduction any steadier after 20 minutes? (The one measured comparison, on a Xiaomi 17T Pro, found 40 worse than 30.)",
       "a": {
-        "label": "cap 40"
+        "label": "cap 30",
+        "in_app": "Quick menu > FPS limiter: 30; Automatic FPS reduction off"
       },
       "b": {
-        "label": "cap 30",
-        "in_app": "Quick menu > Frame limiter: 30"
+        "label": "cap 40, adaptive",
+        "in_app": "Quick menu > FPS limiter: 40; Automatic FPS reduction on (40, 30, 20). Only with the panel at 120 Hz for GameNative"
       }
     }
   ],
   "targets": {
     "sustained_fps": 30,
-    "stretch_fps": 40,
     "minutes": 30,
-    "grade": "extrapolated, not measured on a Fold 7",
-    "benchmark_args": "-benchmark -benchmarkFrameTimes (results in Documents/Rockstar Games/GTA V/Benchmarks)"
+    "grade": "extrapolated, not measured on a Fold 7; nothing supports planning on 40 (FPS research 04)",
+    "benchmark_args": "-benchmark -benchmarkFrameTimes (results in Documents/Rockstar Games/GTA V/Benchmarks)",
+    "experiment_fps": 40
   },
   "known_issues": [
     "GTA Online blocked (BattlEye)",
-    "in-game VSync Half locks 30 fps",
-    "no dated Fold 7 or S25 measurement under GameNative exists yet"
+    "in-game VSync Half is half the presentation rate, not a 30 fps lock, and a crash can reset it",
+    "no dated Fold 7 or S25 measurement under GameNative exists yet",
+    "the owner's copy stops at Rockstar's activation code: Steam has issued no CD key for Legacy (kit/gamenative/README.md)"
   ],
   "evidence": [
     {
-      "claim": "VSync Half default locks 30 fps",
-      "source": "report 02",
+      "claim": "VSync Half is half the presentation path's rate (31.3 fps on an AYN Thor), not a 30 fps lock",
+      "source": "FPS research 04, 05",
       "grade": "measured elsewhere"
     },
     {
@@ -208,8 +215,8 @@
       "grade": "read in source"
     },
     {
-      "claim": "Sustained 30 / stretch 40",
-      "source": "report 11, section 8",
+      "claim": "Sustained 30; 40 only as an experiment",
+      "source": "report 11 section 8, corrected by FPS research 04",
       "grade": "extrapolated"
     }
   ],

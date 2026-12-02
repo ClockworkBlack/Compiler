@@ -1,5 +1,20 @@
 # Report 11 (Claude): fact-check of Gemini's F7RK-Unified document and reconciled build plan
 
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> - The Fold 7 runs Android 17 / One UI 9 (corrected by report 12)
+> - A frame cap that steps down at thermal headroom 0.85 (corrected by report 12)
+> - Ocarina targets: 30 in light scenes, 20 outdoors, on a bare phone (corrected by report 12)
+> - GameNative's adaptive cap, power control and Samsung SDK driver are ready to use on the Fold 7 (corrected by FPS research 04)
+> - Declare Samsung's performance library or the SDK silently fails (kit patch 0002) (corrected by FPS research 02, 04)
+> - The Switch 2 runner accepts caps of 60/30/20/15, and a 24 fps step would help (corrected by FPS research 03, 05)
+> - "Keep GPU clock up" follows thermal headroom; its "6 of 6 runs" was a Swap2-Native measurement (corrected by FPS research 03)
+> - The owner of the memory maps is unproven and there is no fix (corrected by FPS research 06)
+> - Fold 7 stress stability is "roughly 45–64%" (corrected by FPS research 02)
+> - Samsung's GOS may throttle sideloaded apps (unverified) (corrected by FPS research 02)
+> - Keep GameNative's FEX code caches local-only; ntsync off and FEX_DISKCACHE are A/B items (corrected by FPS research 04)
+> - Android 17 broke custom drivers, so the Fold 7 needs GameNative PR #2520 now (corrected by FPS research 06)
+> - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
+
 Author: Claude (Anthropic), 30 November 2026. This report checks a Gemini-written document called "F7RK-Unified" (Fold 7 Unified Runtime Kit), which presents itself as an audit of reports 01–09. The document itself is not reproduced here. Its claims are restated in short form as D1–D28 in section 3.
 
 Method: primary sources (source trees, pull requests, release notes, project docs), plus findings from two earlier Claude passes in this session (E1–E11). Before this report was committed, every attribution to our own reports was re-checked against the text in this repository. Three verdicts were corrected in that check (D4c, D15/D24, D19), and so were the first scorecard line and the error list. Figures that could not be traced are marked as such and are not used as measurements.

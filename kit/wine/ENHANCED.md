@@ -8,7 +8,8 @@ GTA V Legacy stops at Rockstar's activation code screen: Rockstar finds no licen
 - **In GameNative, DirectX 12 is vkd3d-proton** (Graphics > DX Wrapper > VKD3D), which translates it to Vulkan for the phone's Adreno 830 driver (Turnip, or Qualcomm's through a wrapper).
 - **vkd3d-proton's feature level can be claimed rather than real.** GameNative always sets `VKD3D_FEATURE_LEVEL` (12_1 unless changed). vkd3d-proton then reports that level and raises the matching abilities to it, whatever the GPU has: from 12_0, tiled resources tier 2, binding tier 2, shader model 6.0 and typed UAV loads; from 12_1 also rasterizer-ordered views and conservative rasterization. Turnip has been reported without the sparse memory that tiled resources need (on the Adreno 740), which keeps vkd3d-proton's own answer at 11_x. A game that only checks the level then starts; one that uses what is missing fails later. 12_0 claims no more than Enhanced asks for, so it is the setting to start with.
 - **Story mode runs without BattlEye** (Rockstar's `-nobattleye`); GTA Online does not run under Wine at all.
-- **Performance is unknown.** Legacy reaches 60 frames per second at low settings on Snapdragon 8 phones; Enhanced is heavier. Nobody has reported it on this phone yet.
+- **Performance is unknown.** Nobody has shown Enhanced in gameplay in GameNative, on any phone. Legacy itself has no Fold 7 measurement, and nothing supports planning even on 40 fps there. Enhanced needs more CPU: on a Steam Deck at a 40 fps target, Legacy drew about 3 W of CPU power and Enhanced, at lower settings, 8–9 W ([FPS research 04](../../research/fps/04-gta-v-in-gamenative.md), section 8).
+- **Use VKD3D 3.1.** The fix that gets Enhanced in-game on ARM hosts is vkd3d-proton PR #3217, merged 19 August 2026 and released in 3.1. GameNative offers 3.1, but its default 2.14.1 predates the game (FPS research 04).
 
 ## What this kit adds for it
 
@@ -17,7 +18,7 @@ Wine package **7014** ([`README.md`](README.md), patches `0010` to `0012`):
 - Rockstar's own launcher gets Wine's Direct3D for its window by itself, so a container no longer needs `WINEDLLOVERRIDES`, and the game keeps DXVK and vkd3d-proton.
 - vkd3d-proton's and DXVK's warnings for `GTA5_Enhanced.exe` (and Legacy's `GTA5.exe`) are written to `Download/F7/` (`vkd3d-GTA5_Enhanced.log`, `GTA5_Enhanced_dxgi.log`), where GameNative otherwise turns DXVK's log off.
 - `wine-events.log` records every graphics library each program loads (`dll.load`: Wine's own or native, path), and every message box with its text (`msgbox.show`), which is how GTA V reports its fatal errors.
-- `WINE_F7_FEX_EXACT=...,GTA5_Enhanced.exe:tso` gives the game alone FEX's TSO memory ordering, if it crashes at random on the Performance preset.
+- `WINE_F7_FEX_EXACT=...,GTA5_Enhanced.exe:tso` gives the game alone FEX's TSO memory ordering, if it crashes at random on a fast FEX preset.
 
 The **DirectX 12 probe** ([`tools/d3d12probe`](tools/d3d12probe)) answers, before the download, whether this phone's DirectX 12 can create the device Enhanced asks for, which of its abilities are real and which only claimed, and whether a swap chain presents.
 
@@ -31,10 +32,10 @@ As for the earlier builds: the **F7 proton-wine build** run with `version_code` 
 2. GameNative > Library > **Add custom game** (+) > pick `Download/F7probe`.
 3. Open it > **Edit container**:
    - General: **Wine Version** proton-11.0-2-arm64ec-7014.
-   - Graphics: **DX Wrapper** VKD3D; **VKD3D Version** 2.14.1; **VKD3D Feature Level** 12_0; **Graphics Driver** Wrapper; **Graphics Driver Version** Turnip_Gen8_V25 (the Turnip build for Adreno 8xx).
-   - Emulation: **FEXCore Preset** Performance.
+   - Graphics: **DX Wrapper** VKD3D; **VKD3D Version** 3.1; **VKD3D Feature Level** 12_0; **Graphics Driver** Wrapper; **Graphics Driver Version** Turnip Gen8 V30 (GameNative's default for Adreno 8xx).
+   - Emulation: **FEXCore Preset** Intermediate (the container's default).
 4. **Play**. Three seconds of colour, then a summary. Tap **OK**.
-5. Change one thing and **Play** again, so there is a comparison: **VKD3D Version** 3.0b, then **Graphics Driver Version** turnip26.0.0_R8. Each run overwrites `Download/F7/d3d12-probe.txt`; rename it in the Files app between runs.
+5. Change one thing and **Play** again, so there is a comparison: **VKD3D Version** 2.14.1, then **Graphics Driver Version** Turnip Gen8 V38. Each run overwrites `Download/F7/d3d12-probe.txt`; rename it in the Files app between runs.
 6. Send the `d3d12-probe*.txt` files, `vkd3d-f7d3d12probe.log` and `wine-events.log`.
 
 | Summary says | Then |
@@ -53,16 +54,19 @@ GameNative gives each game its own container, so Legacy's settings stay as they 
 
 - General: **Launch Steam Client** on, Steam type **Headless**; **Wine Version** proton-11.0-2-arm64ec-7014.
 - Graphics: the DX Wrapper, VKD3D Version, Feature Level and driver that passed the probe; screen size 1280x720 to start.
-- Emulation: FEXCore Preset **Performance**.
+- Emulation: FEXCore Preset **Intermediate** (the default).
+- Exec arguments: `-nobattleye` (Rockstar's switch for story mode without BattlEye; untested for Enhanced).
 - Environment: nothing. No `STEAMHOST_LAUNCH_PARAMS`, so GameNative's own Rockstar stand-in signs in and starts the game (the quicker route), and no `WINEDLLOVERRIDES`.
 
 ## Step 5: play
 
 - GameNative's Rockstar sign-in window may open; sign in there yourself if it does. Enhanced needs no code: if a code screen appears, close it and send the logs instead of typing anything.
 - First start compiles shaders and can sit on a black or loading screen for several minutes.
-- In the game: lowest graphics preset, ray tracing off, FSR on at its fastest setting.
+- In the game: the lowest quality steps; **Enable Ray Tracing**, **Frame Scaling**, frame generation, **VSync** and **Frame Limit** off; GameNative's FPS limiter off for the first, cold reading (FPS research 04).
+- **Stop rules:** at most three launches. Stop at a launcher or activation failure with no setting to fix it, at two crashes or kills in one session, or when five minutes of uncapped city driving from a cool start stay under about 43 fps (a 30 fps floor needs about 30 / 0.7). Keep the uncapped reading short: it heats the phone more than any capped run.
+- If it passes: FPS limiter 30, then the 25–30 minute floor test of [FPS research 07](../../research/fps/07-proving-a-30-fps-floor.md).
 
-If GameNative's stand-in does not get the game started, use Rockstar's own launcher, which works on 7014: one **Play** with `STEAMHOST_LAUNCH_PARAMS=-nobattleye` so `PlayGTAV.exe` installs it, then `STEAMHOST_LAUNCH_PARAMS=-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`. No `WINEDLLOVERRIDES` is needed any more.
+If GameNative's stand-in does not get the game started, use Rockstar's own launcher, which worked on 7013 (7014 carries the same fixes and has not been run on the phone yet): one **Play** with `STEAMHOST_LAUNCH_PARAMS=-nobattleye` so `PlayGTAV.exe` installs it, then `STEAMHOST_LAUNCH_PARAMS=-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`. No `WINEDLLOVERRIDES` is needed any more.
 
 ## What to send after a run
 

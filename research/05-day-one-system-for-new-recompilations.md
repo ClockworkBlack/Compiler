@@ -1,5 +1,7 @@
 # Report 05: A Long-Term, Day-One System for Running New Recompilations on the Galaxy Z Fold 7
 
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins.
+
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md) and [report 04](04-native-arm64-builds-vs-avx-translation.md). It corrects report 04's verdict that Windows ARM64 builds in Wine were "not viable" (a fix landed on November 9, 2026), and it clarifies what the "Ocarina of Time recompile" actually is. Lightly edited for this repository: long quotations were shortened or paraphrased, first-person phrasing was removed, and the source list was appended at the end. Mirrors, third-party download and launcher pages, unvetted forks and low-quality secondary sites were left out of that list. Measured facts are kept apart from inference and estimates. General information, not legal advice.
 
 > **Corrections applied on November 30, 2026.** [report 06](06-switch-2-games-natively-alongside-windows-stack.md) and [report 07](07-closing-open-challenges-banana-anka.md) found several items here wrong or out of date. They are fixed in place below, and each fix is marked "Corrected". The main changes:

@@ -8,7 +8,7 @@ Every piece of research in this repository, in one place. Start with [STATE.md](
 
 | Folder or file | Date | Read it for |
 |---|---|---|
-| [STATE.md](STATE.md) | kept current | The phone's facts, each game's status, fixes and whether they work, decisions, open items, stale docs |
+| [STATE.md](STATE.md) | kept current | The phone's facts, each game's status, fixes and whether they work, decisions, open items, the stale statements fixed, and where |
 | [fps/](fps/README.md) | 2 Dec | **Holding 30 fps** in Ocarina (Banana Native) and GTA V (GameNative). [01 action plan](fps/01-action-plan.md) is the "what to do" page. [07](fps/07-proving-a-30-fps-floor.md) covers how to prove a floor and the kit's gaps. [08](fps/08-claims-ledger.md) is the claims ledger. [notes/](fps/notes/README.md) holds 16 research angles plus their fact-checks |
 | [12-fold7-heat-fix/](12-fold7-heat-fix/README.md) | 2 Dec | **Heat on the Fold 7.** The 1 December logs; the [start-cool checklist](12-fold7-heat-fix/02-start-cool-checklist.md); the runner cool profile; build changes; Samsung settings; cooling and charging; power budget; the [proof plan](12-fold7-heat-fix/08-proof-plan.md) (runs A–K); [evidence/](12-fold7-heat-fix/evidence/README.md) (17 angles); the heat-governor patch in [banana-f7/](12-fold7-heat-fix/banana-f7/README.md); [HANDOFF](12-fold7-heat-fix/HANDOFF.md) |
 | [objects/](objects/README.md) | 2 Dec | **Ocarina's picture**: pop-in, flicker and gold flashes in Banana Native. A symptom catalogue, a gold-flash ranking, a settings profile, a test plan and upstream work |
@@ -31,9 +31,9 @@ These hold the device results and how-tos; they are not opinion.
 | File | Read it for |
 |---|---|
 | [../kit/wine/README.md](../kit/wine/README.md) | F7 Wine patches 0001–0012 and every GTA V device run (7001–7013), in order |
-| [../kit/wine/ENHANCED.md](../kit/wine/ENHANCED.md) | The GTA V Enhanced plan and the DirectX 12 probe (see STATE.md's stale list) |
+| [../kit/wine/ENHANCED.md](../kit/wine/ENHANCED.md) | The GTA V Enhanced plan and the DirectX 12 probe |
 | [../kit/gamenative/README.md](../kit/gamenative/README.md) | GameNative F7 patches; the "Activation Required" investigation |
-| [../kit/gamenative/upstream-report-gta5-activation.md](../kit/gamenative/upstream-report-gta5-activation.md) | A draft report to GameNative (not filed; out of date) |
+| [../kit/gamenative/upstream-report-gta5-activation.md](../kit/gamenative/upstream-report-gta5-activation.md) | Two reports ready to file with GameNative (not filed): the Rockstar launcher fixes, and Activation Required |
 | [../kit/tools/steam-cdkey/README.md](../kit/tools/steam-cdkey/README.md) | Asking Steam for a game's CD key |
 | [../banana/README.md](../banana/README.md) | Banana Native F7: what each pick and patch does, install, signing, the flicker A/B |
 | [../kit/README.md](../kit/README.md) | The `f7` command line |

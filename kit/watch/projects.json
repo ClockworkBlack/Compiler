@@ -83,7 +83,7 @@
       "id": "banana-native",
       "host": "forgejo",
       "server": "git.eden-emu.dev",
-      "repo": "moceure/BananaNative",
+      "repo": "Wick3dPhant0m/BananaNative",
       "role": "runner",
       "family": "switch2-recomp",
       "cited_in": [

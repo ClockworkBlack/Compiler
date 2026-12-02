@@ -19,8 +19,8 @@
       "app": {
         "name": "Banana Native",
         "min_version": "0.3.54",
-        "home": "https://github.com/moceure/BananaNative/releases (mirror: https://git.eden-emu.dev/moceure/BananaNative/releases)",
-        "signing_note": "Wick3dPhant0m leads the project from 30 Nov 2026; the next release installs once as a new app, so back up saves first. Download only from the two official release pages."
+        "home": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases (the project's home since 30 Nov 2026; copies elsewhere, including the old moceure pages, are not release channels)",
+        "signing_note": "Wick3dPhant0m's team leads the project from 30 Nov 2026; the next release installs once as a new app under a new key, so back up saves and export the pack first. Download only from the project's home."
       },
       "launch": {
         "package": "<Banana Native's package name: 'f7 doctor' lists it>"
@@ -45,9 +45,16 @@
         "valid_caps": [
           60,
           30,
-          20,
-          15
-        ]
+          20
+        ],
+        "menu_caps": [
+          60,
+          45,
+          40,
+          30,
+          20
+        ],
+        "note": "The menu offers 60/45/40/30/20, but the game runs only at 60, 30 or 20: 45 and 40 run at 30, and there is no 15 or 24 step (FPS research 03, 05)"
       }
     },
     {
@@ -92,15 +99,15 @@
   "ab_tests": [
     {
       "id": "gpu-clock",
-      "question": "Does 'Keep GPU clock up' hold 30 fps more often over 30 minutes without overheating?",
+      "question": "On a cool phone, does 'Keep GPU clock up' stop play sticking at 20 fps after a menu, and what heat does it add?",
       "a": {
         "label": "off"
       },
       "b": {
         "label": "on",
-        "in_app": "Settings > Keep GPU clock up: on"
+        "in_app": "Game page > Performance > Speed > Keep GPU clock up: on"
       },
-      "note": "Swap2-Native measured 30 fps in 6 of 6 runs with it (5 of 6 without) and a GPU clock of 1036 MHz instead of 864, at the cost of heat."
+      "note": "A per-game switch against a GPU clock left low after a menu, measured on an AYN Odin 3 in Banana Native; it adds heat (report 12). Default off; the earlier '6 of 6 runs' figure was a Swap2-Native measurement"
     },
     {
       "id": "cap",
@@ -158,7 +165,7 @@
       "CRASH sig=",
       "switches: ... DM_VK_OQ_SPLIT_PASS=1 (Keep cave walls is on); [RED] DM_VK_OQ_SPLIT_EVERY ... is not a switch of this build means the build predates PR #629"
     ],
-    "device_logs": "the runner's Settings > Share log after each run; attach it to the kit's log bundle"
+    "device_logs": "Banana Native: game page > Storage > Share log after each run (or Settings > Help for the newest log of any game); read it with 'f7 heat log <file>' and attach it to the kit's log bundle"
   },
   "evidence": [
     {

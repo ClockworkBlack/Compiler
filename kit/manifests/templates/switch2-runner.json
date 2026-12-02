@@ -12,7 +12,7 @@
       "status": "ready",
       "app": {
         "name": "Banana Native",
-        "home": "https://github.com/moceure/BananaNative/releases (mirror: https://git.eden-emu.dev/moceure/BananaNative/releases)",
+        "home": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases (the project's home since 30 Nov 2026)",
         "signing_note": "Wick3dPhant0m leads the project from 30 Nov 2026; the next release installs once as a new app, so back up saves first. Download only from the two official release pages."
       },
       "launch": {

@@ -65,32 +65,29 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which decide item 7.
 2. **Ocarina run A** on build 3, then the build 3 flicker A/B (`banana/README.md`, "Testing the flicker"), which decides whether Keep cave walls stays on by default.
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe on Wine 7014 before the Enhanced download.
-4. **Upstream reports.**
-   - Rewrite `kit/gamenative/upstream-report-gta5-activation.md` with the real findings: it still blames error 433. The real findings are that `services.exe` drops the FEX variables, the launcher and service need TSO, and `Launcher.exe` needs Wine's own Direct3D 10.1.
-   - Send patch 0001 to Wine.
-   - Nothing has been filed.
-5. **Stale docs** (list below): fix them, or don't rely on them.
-6. **Kit floor test:** the 10 gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (late-frame verdict, a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames).
-7. **GameNative patch 0001:** step down from about headroom 0.80, not 0.85, until the phone's thresholds are read.
+4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
+5. **Kit floor test:** the 10 gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (late-frame verdict, a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed.
+6. **GameNative patch 0001's Kotlin tests** after the 0.85 → 0.80 change: run by the *GameNative F7 build* workflow (unit tests only), not here.
+7. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run on the phone.
 8. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
 9. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
 10. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
 
-## Known stale statements
+## Stale statements fixed on 2 December 2026
 
-These still say things that newer work overturned.
+What newer work overturned, and where it was corrected. If you find another, fix it and add a row.
 
-| File | Says | Now |
+| File | Said | Now |
 |---|---|---|
-| `kit/manifests/gtav-legacy.json` | `user_cap` 40, `adaptive_cap` true, "VSync Half locks 30 fps" | Cap 30, adaptive off; VSync Half is half the presentation rate (FPS 04) |
-| `kit/manifests/oot-switch2.json` | `home` on GitHub and `moceure`; the `gpu-clock` note credits Swap2-Native's "6 of 6 runs" | Home is `git.eden-emu.dev/Wick3dPhant0m/BananaNative`; the note is an AYN Odin 3 measurement of a switch that adds heat (FPS 07 §3 row 10) |
-| `kit/watch/projects.json` | `moceure/BananaNative` | Wick3dPhant0m |
-| `kit/README.md` (lines 45, 144), `kit/f7kit/cli.py` `cmd_repeat` | Measure over USB, not Wi-Fi | Wireless debugging, unplugged: USB charges the phone |
+| `kit/manifests/gtav-legacy.json` | Cap 40, adaptive on, "VSync Half locks 30 fps", a `cap` test with 40 as the base | Cap 30, adaptive off, 40 only as the `cap` experiment's arm B; VSync Half is half the presentation rate; low-priority notes on the `sync`, `fast-yield`, `fex-cache`, `cores`, `dxvk` and `power-control` tests |
+| `kit/manifests/oot-switch2.json`, `templates/switch2-runner.json`, `kit/watch/projects.json`, `kit/colab/banana-pack.ipynb` | Banana Native at `moceure` (GitHub or Forgejo); caps 60/30/20/15; `gpu-clock` credited to Swap2-Native; Settings > Share log | `git.eden-emu.dev/Wick3dPhant0m/BananaNative` (the address the F7 build already downloads from); real caps 60/30/20; `gpu-clock` is an Odin 3 measurement of a switch that adds heat; game page > Storage > Share log |
+| `kit/README.md`, `kit/f7kit/cli.py` | Measure over USB, not Wi-Fi; Settings → Share log | Wireless debugging, unplugged; the game page's Share log |
 | `kit/gamenative/README.md` | Official app: adaptive cap on, limiter 40 | Limiter 30, adaptive off |
-| `kit/gamenative/patches/0001` | Heat step at headroom 0.85 | About 0.80 until thresholds are read (report 12) |
-| `kit/wine/ENHANCED.md` | VKD3D 2.14.1; FEX preset Performance; "Legacy reaches 60 fps on Snapdragon 8 phones" | FPS 04 says VKD3D 3.1 and the default Intermediate preset; nothing supports planning even on 40 |
-| `kit/gamenative/upstream-report-gta5-activation.md` | Error 433 is why the service rejects every message | 433 was real but not sufficient; the TSO settings fixed it (7013) |
-| Reports 01–11 | Android 17, 40 fps caps, Keep GPU clock up helps, and so on | The corrections log in `README.md` overrides them. Reports 09 and 10 are raw, unchecked Gemini output |
+| `kit/gamenative/patches/0001`, `kit/f7kit/ladder.py` | Heat step at headroom 0.85 | 0.80 until the Fold 7's thresholds are read; the tests that used 0.8 as "below the step" now use 0.77 |
+| `kit/wine/ENHANCED.md` | VKD3D 2.14.1, FEX preset Performance, "Legacy reaches 60 fps", launcher works on 7014 | VKD3D 3.1 (the ARM fix for Enhanced is in it), the Intermediate preset, no frame-rate promise, stop rules; the launcher worked on 7013 |
+| `kit/wine/README.md` | Install step: FEXCore preset Denuvo | Performance, as in the working 7013 run |
+| `kit/gamenative/upstream-report-gta5-activation.md` | Error 433 is why the service rejects every message | Two issues: what the launcher needed (FEX settings for the service, TSO and Wine's Direct3D for `Launcher.exe`, the 433 fix), and activation, which the genuine launcher cannot do either |
+| Reports 01–11 | Android 17, 40 fps caps, Keep GPU clock up helps, and so on | Each now opens with a dated note listing its claims that later work overturned, taken from the corrections log in `README.md`; the text below it is unchanged |
 
 ## Housekeeping
 
