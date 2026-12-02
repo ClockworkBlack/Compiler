@@ -1,0 +1,41 @@
+# Research index
+
+Every piece of research in this repository, in one place. Start with [STATE.md](STATE.md) (what is true now and what is open). Then come here to find the document that holds the detail.
+
+**Reading order for a question:** STATE.md, then the newest report on the topic (the dates below), then its evidence. Older reports were corrected in place, but newer ones overrule them, and the [corrections log](../README.md#corrections-log) lists every change.
+
+## Newest first
+
+| Folder or file | Date | Read it for |
+|---|---|---|
+| [STATE.md](STATE.md) | kept current | The phone's facts, each game's status, fixes and whether they work, decisions, open items, stale docs |
+| [fps/](fps/README.md) | 2 Dec | **Holding 30 fps** in Ocarina (Banana Native) and GTA V (GameNative). [01 action plan](fps/01-action-plan.md) is the "what to do" page. [07](fps/07-proving-a-30-fps-floor.md) covers how to prove a floor and the kit's gaps. [08](fps/08-claims-ledger.md) is the claims ledger. [notes/](fps/notes/README.md) holds 16 research angles plus their fact-checks |
+| [12-fold7-heat-fix/](12-fold7-heat-fix/README.md) | 2 Dec | **Heat on the Fold 7.** The 1 December logs; the [start-cool checklist](12-fold7-heat-fix/02-start-cool-checklist.md); the runner cool profile; build changes; Samsung settings; cooling and charging; power budget; the [proof plan](12-fold7-heat-fix/08-proof-plan.md) (runs A–K); [evidence/](12-fold7-heat-fix/evidence/README.md) (17 angles); the heat-governor patch in [banana-f7/](12-fold7-heat-fix/banana-f7/README.md); [HANDOFF](12-fold7-heat-fix/HANDOFF.md) |
+| [objects/](objects/README.md) | 2 Dec | **Ocarina's picture**: pop-in, flicker and gold flashes in Banana Native. A symptom catalogue, a gold-flash ranking, a settings profile, a test plan and upstream work |
+| [../banana/research/2026-12-02-build3/](../banana/research/2026-12-02-build3/README.md) | 2 Dec | The analysis behind Banana Native F7 build 3 (heat, frame rate, flicker), with the patch reviews (JSON) |
+| [11](11-claude-fact-check-of-gemini-f7rk-unified.md) | 30 Nov | Fact-check of Gemini's F7RK plan. The architecture decision (thin shell plus separate apps), the "what not to build" list, a ranked build list |
+| [10](10-gemini-fact-check-of-research-archive.md), [09](09-gemini-fact-check-of-report-08.md) | 30 Nov | **Raw, unchecked Gemini output.** Report 11 checks it; don't act on it directly |
+| [08](08-claude-build-plan-fold7-runtime-layer.md) | 30 Nov | The runtime-layer build plan (B0–B13). Partly superseded by 11 and 12 |
+| [07](07-closing-open-challenges-banana-anka.md) | 30 Nov | Banana Native and Anka Native: mesh shaders, drivers, memory, shaders |
+| [06](06-switch-2-games-natively-alongside-windows-stack.md) | 30 Nov | Switch 2 runners compared; coexisting with the Windows stack |
+| [05](05-day-one-system-for-new-recompilations.md) | 30 Nov | The day-one ladder for new recompiles; manifest v2 |
+| [04](04-native-arm64-builds-vs-avx-translation.md) | 30 Nov | AVX translation cost; native ARM64 builds |
+| [03](03-running-recompiled-ports-and-open-questions.md) | 30 Nov | Recompiled-port paths; answers to the open questions B1–B14 |
+| [02](02-cutting-edge-fixes-build-vs-use-roadmap.md) | 30 Nov | Driver order, the reliability playbook, build vs. use |
+| [01](01-windows-pc-games-on-galaxy-z-fold-7.md) | 30 Nov | First survey: GTA V, GTA VI, NFL Street |
+
+## Device runs and operational notes (outside this folder)
+
+These hold the device results and how-tos; they are not opinion.
+
+| File | Read it for |
+|---|---|
+| [../kit/wine/README.md](../kit/wine/README.md) | F7 Wine patches 0001–0012 and every GTA V device run (7001–7013), in order |
+| [../kit/wine/ENHANCED.md](../kit/wine/ENHANCED.md) | The GTA V Enhanced plan and the DirectX 12 probe (see STATE.md's stale list) |
+| [../kit/gamenative/README.md](../kit/gamenative/README.md) | GameNative F7 patches; the "Activation Required" investigation |
+| [../kit/gamenative/upstream-report-gta5-activation.md](../kit/gamenative/upstream-report-gta5-activation.md) | A draft report to GameNative (not filed; out of date) |
+| [../kit/tools/steam-cdkey/README.md](../kit/tools/steam-cdkey/README.md) | Asking Steam for a game's CD key |
+| [../banana/README.md](../banana/README.md) | Banana Native F7: what each pick and patch does, install, signing, the flicker A/B |
+| [../kit/README.md](../kit/README.md) | The `f7` command line |
+| [../kit/manifests/](../kit/manifests) | Per-game settings and the `results` measured so far |
+| [12-fold7-heat-fix/logs/](12-fold7-heat-fix/logs) | The one session log stored here (1 Dec, 23:30) |

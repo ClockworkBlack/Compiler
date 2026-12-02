@@ -2,6 +2,8 @@
 
 Research notes on running Windows PC games, recompiled console ports and emulated games on Android, specifically on a Samsung Galaxy Z Fold 7 (Snapdragon 8 Elite for Galaxy, Adreno 830), and on what could be built to make that work better.
 
+**Start here:** [research/STATE.md](research/STATE.md) has what is true now, what each fix does and what is still open; [research/README.md](research/README.md) maps every report. All research lives under [`research/`](research/README.md).
+
 ## Research
 
 | # | Report | Date | Covers |
