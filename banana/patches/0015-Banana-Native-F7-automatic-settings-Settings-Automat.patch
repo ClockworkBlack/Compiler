@@ -1,0 +1,440 @@
+From b11e766b1aa36374ecf69c9cd57719413c4d3641 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 16:36:12 +0000
+Subject: [PATCH] =?UTF-8?q?Banana=20Native=20F7:=20automatic=20settings=20?=
+ =?UTF-8?q?(Settings=20=E2=80=BA=20Automatic=20settings,=20off=20by=20defa?=
+ =?UTF-8?q?ult)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+The repository's research (objects/README.md "Which settings to use when", FPS 01, report 12)
+asks for the full picture in houses, dungeons and light scenes, and for a 20 fps hold with
+Draw distance Medium and Fog at the cut Light before open areas or once the phone warms. On
+the Fold 7 (Qualcomm 0x80320027) every logged session started hot and the system set the
+clocks; open scenes sat at 20-22 fps even on a fan-cooled AYN Odin 3 at full distance.
+
+With DM_VK_ADAPT=1 (live; the launcher's new Settings › Automatic settings switch sets it for
+every game at the next start) the pace line's figures decide every 5 s (vka_adapt.h):
+- an open area: 1,800 draws a frame or a GPU busy median of 28 ms, two windows in a row; it
+  ends after 30 s under 1,300 draws and 22 ms;
+- a warm phone: thermal status 2 or more, a headroom of 0.85 or more, or the GPU cap under
+  85 % of the highest seen; it ends after 30 s below (the headroom 0.05 lower).
+Either holds the frame step at 20 fps without changing the player's cap
+(hle_fpslock.c dm_fps_auto_step_set, the step the thermal governor of report 12 designed).
+For Ocarina of Time an open area also sets DM_OOT_DRAW_DISTANCE 150 (80 while warm) and
+DM_OOT_FOG_AT_CUT 1 through the in-game panel's live path (vka_ctl.c dm_gfx_ctl_env), never
+longer or lighter than the player's own, which comes back when the state ends. DM_VK_ADAPT=0
+lets go at once. Every change is one "[vk] automatic settings:" line with its reason.
+
+Off by default so test runs (report 12's run A, the flicker A/B) keep the settings as set.
+Test: t_android_adapt. Rows in docs/env_switches.tsv and docs/advanced_settings.tsv.
+---
+ .../dev/nxnative/android/GameActivity.java    |  1 +
+ .../dev/nxnative/android/MainActivity.java    |  4 +
+ .../main/java/dev/nxnative/android/Prefs.java |  4 +
+ dm/gfx/vk_android/vka_adapt.h                 | 90 +++++++++++++++++++
+ dm/gfx/vk_android/vka_perf.c                  | 53 +++++++++++
+ dm/host/hle_fpslock.c                         | 28 +++++-
+ dm/host/tests/Makefile                        |  6 +-
+ dm/host/tests/t_android_adapt.c               | 56 ++++++++++++
+ docs/advanced_settings.tsv                    |  1 +
+ docs/env_switches.tsv                         |  1 +
+ 10 files changed, 240 insertions(+), 4 deletions(-)
+ create mode 100644 dm/gfx/vk_android/vka_adapt.h
+ create mode 100644 dm/host/tests/t_android_adapt.c
+
+diff --git a/android/app/src/main/java/dev/nxnative/android/GameActivity.java b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+index e2c4877..ddbf24d 100644
+--- a/android/app/src/main/java/dev/nxnative/android/GameActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+@@ -572,6 +572,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+         if (Prefs.instancedDraws(this, id)) env.add("DM_VK_INSTANCE=1");   // Game settings › Instanced draws
+         if (Prefs.classicPasses(this, id)) env.add("DM_VK_CLASSIC_RP=1");   // Game settings › Classic render passes
+         if (Prefs.keepGpuUp(this, id)) env.add("DM_VK_ADPF_SPAN_ANY=1");   // Game settings › Keep GPU clock up (off: the ADPF reports keep the span only for the ADPF floor)
++        if (Prefs.autoSettings(this)) env.add("DM_VK_ADAPT=1");   // Banana Native F7: Settings › Automatic settings (vka_adapt.h; a DM_VK_ADAPT line of the player's comes later and wins)
+         if (!Prefs.layerBuild(this, id)) env.add("DM_VK_LAYER=0");   // Game settings › Shaders while playing off: no run-time shader layer (the game then needs a library, as before)
+         if (Prefs.skipLayersGame(id) && Prefs.skipLayers(this, id)) env.add("DM_VK_SKIP_FS=" + Prefs.skipLayersKeys(id));   // Game settings › Speedhack: Turn off hidden layers
+         if (Prefs.fp16(this, id)) { env.add("TU_DEBUG=fp16"); env.add("FD_MESA_DEBUG=fp16"); }   // Game settings › Fast FP16 shader math
+diff --git a/android/app/src/main/java/dev/nxnative/android/MainActivity.java b/android/app/src/main/java/dev/nxnative/android/MainActivity.java
+index 2f68022..cc4cde0 100644
+--- a/android/app/src/main/java/dev/nxnative/android/MainActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/MainActivity.java
+@@ -837,6 +837,10 @@ public final class MainActivity extends Activity {
+                 .setSingleChoiceItems(Overlay.labelChoices(), Prefs.layerLabel(this), (d, w) -> { Prefs.layerLabel(this, w); labelRow.value(Overlay.labelChoices()[w]); d.dismiss(); })
+                 .setNegativeButton(Tx.s(R.string.common_cancel), null).show());
+         play.addView(labelRow.view);
++        // Banana Native F7: automatic settings (Prefs.autoSettings, DM_VK_ADAPT; the host's vka_adapt.h): off by default, so test runs keep the settings as set
++        play.addView(new Ui.Setting(this, "🤖", Words.s("settings_auto_title", "Automatic settings"), null)
++                .toggle(this, Prefs.autoSettings(this), (b, on) -> Prefs.autoSettings(this, on))
++                .value(Words.s("settings_auto_note", "On: in open areas and while the phone is warm the game holds 20 fps and, in Ocarina of Time, sets Draw distance Medium (Short when warm) with light fog, then gives your settings back after 30 s of calm. Off: your settings stay as you set them; keep it off for test runs. Applies at the next start.")).view);
+         play.addView(new Ui.Setting(this, "📜", Tx.s(R.string.settings_startup_log), null)
+                 .toggle(this, Prefs.startupLog(this), (b, on) -> Prefs.startupLog(this, on))
+                 .value(Tx.s(R.string.settings_startup_log_note)).view);
+diff --git a/android/app/src/main/java/dev/nxnative/android/Prefs.java b/android/app/src/main/java/dev/nxnative/android/Prefs.java
+index df33a8c..a34072b 100644
+--- a/android/app/src/main/java/dev/nxnative/android/Prefs.java
++++ b/android/app/src/main/java/dev/nxnative/android/Prefs.java
+@@ -588,6 +588,10 @@ final class Prefs {
+     static void adbControl(Context c, boolean on) { of(c).edit().putBoolean("adb_control", on).commit(); }
+ 
+     /** Keep the screen on while a game is prepared (Settings › System, on by default): Home keeps it on while the job runs and its card shows (Ondevice) */
++    /** Banana Native F7: Settings › Automatic settings (off by default): every game starts with DM_VK_ADAPT=1, so the host holds 20 fps and shortens Ocarina of Time's
++     *  draw distance in open areas and while the phone is warm, and gives the player's own settings back after 30 s calm (vka_adapt.h). Off for test runs */
++    static boolean autoSettings(Context c) { return of(c).getBoolean("auto_settings", false); }
++    static void autoSettings(Context c, boolean on) { of(c).edit().putBoolean("auto_settings", on).commit(); }
+     static boolean keepScreenPreparing(Context c) { return of(c).getBoolean("keep_screen_preparing", true); }
+     static void keepScreenPreparing(Context c, boolean on) { of(c).edit().putBoolean("keep_screen_preparing", on).commit(); }
+ 
+diff --git a/dm/gfx/vk_android/vka_adapt.h b/dm/gfx/vk_android/vka_adapt.h
+new file mode 100644
+index 0000000..2f40a7c
+--- /dev/null
++++ b/dm/gfx/vk_android/vka_adapt.h
+@@ -0,0 +1,90 @@
++// Banana Native F7: automatic settings (DM_VK_ADAPT=1; the launcher's Settings › Automatic settings, off by default). Its policy, free of Android and Vulkan so the
++// unit test (dm/host/tests/t_android_adapt.c) can check it; vka_perf.c adapt_tick feeds it the pace line's figures every 5 s and applies what it returns.
++//
++// Why: on a Galaxy Z Fold 7 (SM-F966U1, Adreno 830, Qualcomm 0x80320027, 1 Dec 2026) every logged Ocarina of Time session started hot and the system, not the app,
++// set the clocks (GPU 389-660 MHz of 1,200 at thermal status 3, 160-222 at status 4). Open scenes (Kokiri village, Hyrule Field, Castle Town) sat at 20-22 fps
++// even on a fan-cooled AYN Odin 3 at full distance, and a shorter Draw distance took a Hyrule Field walk from about 2,600 to 1,445 draws (an Adreno 840 phone).
++// So the repository's research ("which settings to use when", objects/README.md and FPS 01) asks for the full picture in houses, dungeons and light scenes, and for
++// a 20 fps hold with Draw distance Medium and Fog at the cut Light before open areas or once the phone warms. This does that by itself.
++//
++// Two states, each latched so nothing flaps:
++//  - open area: VKAD_ENTER_WINDOWS windows in a row with at least VKAD_OPEN_DRAWS draws a frame or a GPU busy median of VKAD_OPEN_GPU_MS start it (the owner's
++//    phone: dense village views 2,400-3,430 draws, light views 800-1,200). It stays while windows keep over the lower clear line, and ends after VKAD_CALM_NS of
++//    windows under it (a loading screen in the field shortens nothing: 30 s);
++//  - warm: Android's thermal status 2 (moderate) or more, a headroom of VKAD_WARM_HEADROOM or more (Samsung's light and moderate lines sit at 0.83 and 0.90 on a
++//    Galaxy S25 Ultra's table), or the GPU's cap under VKAD_CAP_SHARE of the highest cap seen in this run (heat-cut: a cap cut is the first sign of heat on this
++//    phone). It ends after VKAD_CALM_NS of readings below, the headroom VKAD_HEADROOM_BAND under where it started (the readings move in steps of 0.01).
++// What they give (vkad_out_of): the frame step holds 20 fps in an open area or while warm (the game keeps its speed: three vsyncs a frame); in an open area of a
++// game with Draw distance (Ocarina of Time) Draw distance 150 (Medium), or 80 (Short) while also warm, with Fog at the cut 1 (Light). Indoors nothing changes the
++// distance. The applier never lengthens a distance or lightens a fog the player chose (vka_perf.c), and gives the player's own back when a state ends.
++// A status that is not known (-1) and a headroom that is NaN start nothing.
++#ifndef VKA_ADAPT_H
++#define VKA_ADAPT_H
++#include <math.h>
++#include <stdint.h>
++
++#define VKAD_OPEN_DRAWS 1800.0
++#define VKAD_OPEN_GPU_MS 28.0
++#define VKAD_CLEAR_DRAWS 1300.0
++#define VKAD_CLEAR_GPU_MS 22.0
++#define VKAD_ENTER_WINDOWS 2
++#define VKAD_WARM_STATUS 2
++#define VKAD_WARM_HEADROOM 0.85f
++#define VKAD_HEADROOM_BAND 0.05f
++#define VKAD_CAP_SHARE 0.85
++#define VKAD_CALM_NS 30000000000ull
++#define VKAD_STEP_FPS 20
++#define VKAD_DIST_OPEN 150
++#define VKAD_DIST_OPEN_WARM 80
++#define VKAD_FOG 1
++
++typedef struct {
++    double draws;     // draws a frame in the window
++    double gpu_p50;   // GPU busy median, ms
++    int status;       // Android's thermal status (-1: not known)
++    float headroom;   // AThermal_getThermalHeadroom (NaN: not known)
++    int gpu_cap;      // the GPU's cap now, MHz (0: not readable)
++    int gpu_top;      // the highest cap seen in this run, MHz (0: not readable)
++    uint64_t now;     // monotonic ns
++} vkad_in;
++
++typedef struct { int on; uint64_t calm_since; } vkad_latch;
++typedef struct { vkad_latch open, warm; int open_n; } vkad;
++typedef struct { int step, distance, fog; } vkad_out;   // step: fps the frame step holds (0 = none); distance, fog: the value to set (0 = the player's own)
++
++// hot starts the latch at once; it ends after VKAD_CALM_NS of readings that are not hot, counted from the first of them
++static inline int vkad_latch_step(vkad_latch *l, int hot, uint64_t now) {
++    if (hot) { l->on = 1; l->calm_since = 0; }
++    else if (l->on) {
++        if (!l->calm_since) l->calm_since = now ? now : 1;
++        if (now - l->calm_since >= VKAD_CALM_NS) { l->on = 0; l->calm_since = 0; }
++    }
++    return l->on;
++}
++static inline int vkad_warm_now(const vkad *a, const vkad_in *in) {
++    int capped = in->gpu_top > 0 && in->gpu_cap > 0 && in->gpu_cap < VKAD_CAP_SHARE * in->gpu_top;
++    float line = a->warm.on ? VKAD_WARM_HEADROOM - VKAD_HEADROOM_BAND : VKAD_WARM_HEADROOM;
++    return in->status >= VKAD_WARM_STATUS || (!isnan(in->headroom) && in->headroom >= line) || capped;
++}
++// One window. Returns 1 when a state changed
++static inline int vkad_step(vkad *a, const vkad_in *in) {
++    int was = a->open.on | a->warm.on << 1;
++    int busy = in->draws >= VKAD_OPEN_DRAWS || in->gpu_p50 >= VKAD_OPEN_GPU_MS;
++    int lit = in->draws >= VKAD_CLEAR_DRAWS || in->gpu_p50 >= VKAD_CLEAR_GPU_MS;
++    a->open_n = busy ? a->open_n + 1 : 0;
++    vkad_latch_step(&a->open, a->open_n >= VKAD_ENTER_WINDOWS || (a->open.on && lit), in->now);
++    vkad_latch_step(&a->warm, vkad_warm_now(a, in), in->now);
++    return (a->open.on | a->warm.on << 1) != was;
++}
++static inline vkad_out vkad_out_of(const vkad *a, int has_distance) {
++    vkad_out o = {0, 0, 0};
++    if (a->open.on || a->warm.on) o.step = VKAD_STEP_FPS;
++    if (has_distance && a->open.on) { o.distance = a->warm.on ? VKAD_DIST_OPEN_WARM : VKAD_DIST_OPEN; o.fog = VKAD_FOG; }
++    return o;
++}
++// The value to send for a distance-like setting where a shorter value is the lighter one (0 or unset = the game's full distance): the governor's, unless the
++// player's own is already as short or shorter (then the player's own, 0)
++static inline int vkad_shorter(int mine, int own) { return mine > 0 && !(own > 0 && own <= mine) ? mine : 0; }
++// For a level where a higher value is the stronger one (Fog at the cut): the governor's, unless the player's own is as strong or stronger
++static inline int vkad_stronger(int mine, int own) { return mine > 0 && own < mine ? mine : 0; }
++#endif
+diff --git a/dm/gfx/vk_android/vka_perf.c b/dm/gfx/vk_android/vka_perf.c
+index 16b43ef..d28178b 100644
+--- a/dm/gfx/vk_android/vka_perf.c
++++ b/dm/gfx/vk_android/vka_perf.c
+@@ -10,6 +10,10 @@
+ #if defined(__ANDROID__)
+ #include "vka.h"
+ #include "vka_pace.h"
++#include "vka_adapt.h"
++#if __has_include("game_profile.h")
++#include "game_profile.h"
++#endif
+ #include <dlfcn.h>
+ #include <stdlib.h>
+ #include <sys/resource.h>
+@@ -247,6 +251,54 @@ static void pace_cost(uint64_t f, double nf, uint64_t draws, double rec_ms) {
+                  (qh[0] - qh0[0] + qh[1] - qh0[1]) / 1e6 / nf, (qh[0] - qh0[0]) / 1e6 / nf, (qh[1] - qh0[1]) / 1e6 / nf, (qh[2] - qh0[2]) / 1e6 / nf, rs, es, ep[0] ? ep : "none", dp[0] ? dp : "no draws timed");
+     rtid = rt; etid = et; if (rok) r0 = r1; if (eok) e0 = e1; b0 = bg; p0 = pr; c0 = cm; sl0 = sl; jn0 = jn; ji0 = ji; ce0 = ce; cu0 = cu; cs0 = cs; ql0 = ql; qc0 = qc; qn0 = qn; for (int i = 0; i < 4; i++) qh0[i] = qh[i];
+ }
++// ---------- Banana Native F7: automatic settings (vka_adapt.h) ----------
++// DM_VK_ADAPT=1 (live; the launcher's Settings › Automatic settings sets it for every game, off by default): at each pace line the policy of vka_adapt.h decides from
++// the window's draws, GPU busy median, thermal status, headroom and GPU cap whether the scene is an open area and whether the phone is warm, and this applies it:
++// the frame step's hold (hle_fpslock.c dm_fps_auto_step_set) and, for Ocarina of Time, Draw distance and Fog at the cut through the same live path as the in-game
++// panel's sliders (vka_ctl.c dm_gfx_ctl_env, from the next frame). A distance or fog the player chose that is already lighter is kept; the player's own values are
++// read while the governor holds neither and given back when it lets go, and all of it ends at once when DM_VK_ADAPT is set to 0. Each change is one
++// "[vk] automatic settings:" line with its reason. Off, nothing here runs.
++void dm_gfx_ctl_env(const char *key, const char *val); void dm_fps_auto_step_set(int fps);
++static int adapt_has_distance(void) {
++#ifdef DM_GAME_ID
++    return !strcmp(DM_GAME_ID, "0400486024DEC000");   // Ocarina of Time (Switch 2): DM_OOT_DRAW_DISTANCE and DM_OOT_FOG_AT_CUT
++#else
++    return 0;
++#endif
++}
++static void adapt_tick(double draws, double gpu50, int th, float head, const char *gpus) {
++    static vkad A; static int was_on, top, step, dist, fog; static char own_dist[16], own_fog[16];
++    int on = VKA_ENV("DM_VK_ADAPT", 0) > 0;
++    if (!on && !was_on) return;
++    int gnow = 0, gcap = 0; if (sscanf(gpus, "%d/%d", &gnow, &gcap) == 2 && gcap > top) top = gcap;
++    int hd = adapt_has_distance();
++    if (!dist) { const char *e = getenv("DM_OOT_DRAW_DISTANCE"); snprintf(own_dist, sizeof own_dist, "%s", e ? e : ""); }   // the player's own while the governor holds none
++    if (!fog) { const char *e = getenv("DM_OOT_FOG_AT_CUT"); snprintf(own_fog, sizeof own_fog, "%s", e ? e : ""); }
++    vkad_out o = {0, 0, 0};
++    if (on) {
++        if (!was_on) VLOG("automatic settings: on (DM_VK_ADAPT=1): an open area (%.0f draws a frame or a GPU busy median of %.0f ms, two windows in a row) or a warm phone "
++                          "(thermal status %d, headroom %.2f, or the GPU cap under %.0f %% of the highest seen) hold the frame step at %d fps%s; 30 s calm gives them back",
++                          VKAD_OPEN_DRAWS, VKAD_OPEN_GPU_MS, VKAD_WARM_STATUS, (double)VKAD_WARM_HEADROOM, VKAD_CAP_SHARE * 100, VKAD_STEP_FPS,
++                          hd ? "; an open area sets Draw distance 150 (80 while warm) and Fog at the cut 1" : "");
++        vkad_in in = {draws, gpu50, th, head, gcap, top, now_ns()};
++        vkad_step(&A, &in);
++        o = vkad_out_of(&A, hd);
++    } else { memset(&A, 0, sizeof A); VLOG("automatic settings: off (DM_VK_ADAPT=0): the player's own settings again"); }
++    was_on = on;
++    int nstep = o.step, ndist = hd ? vkad_shorter(o.distance, atoi(own_dist)) : 0, nfog = hd && ndist ? vkad_stronger(o.fog, atoi(own_fog)) : 0;
++    if (nstep == step && ndist == dist && nfog == fog) return;
++    char why[200]; int w = 0; why[0] = 0;
++    if (A.open.on) w += snprintf(why + w, sizeof why - (size_t)w, "an open area (%.0f draws a frame, GPU busy median %.1f ms)", draws, gpu50);
++    if (A.warm.on && w < (int)sizeof why) w += snprintf(why + w, sizeof why - (size_t)w, "%sa warm phone (thermal %d, headroom %.2f, GPU cap %d of %d MHz)", w ? " and " : "", th, (double)head, gcap, top);
++    if (!w) snprintf(why, sizeof why, "%s", on ? "calm for 30 s" : "turned off");
++    if (nstep != step) { dm_fps_auto_step_set(nstep); step = nstep; }
++    char v[16];
++    if (ndist != dist) { if (ndist) snprintf(v, sizeof v, "%d", ndist); dm_gfx_ctl_env("DM_OOT_DRAW_DISTANCE", ndist ? v : own_dist); dist = ndist; }
++    if (nfog != fog) { if (nfog) snprintf(v, sizeof v, "%d", nfog); dm_gfx_ctl_env("DM_OOT_FOG_AT_CUT", nfog ? v : own_fog); fog = nfog; }
++    VLOG("automatic settings: %s: frame step %s; Draw distance %s; Fog at the cut %s", why,
++         step ? "held at 20 fps" : "as the frame rate cap", dist ? (snprintf(v, sizeof v, "%d", dist), v) : (hd ? (own_dist[0] ? own_dist : "the player's own (Auto)") : "not this game's"),
++         fog ? "1 (Light)" : (hd ? (own_fog[0] ? own_fog : "the player's own (Auto)") : "not this game's"));
++}
+ static void pace_tick(double period_s) {
+     static vkpace P; static uint64_t sampled;
+     int ms = VKA_ENV("DM_VK_PACE_LOG", 5000); if (ms <= 0) return;
+@@ -270,6 +322,7 @@ static void pace_tick(double period_s) {
+          (unsigned long long)f, s, itv, nf / s, vkpace_pct(P.gpu_us, P.ng, 50), vkpace_pct(P.gpu_us, P.ng, 90), vkpace_pct(P.span_us, P.ns, 50), vkpace_pct(P.span_us, P.ns, 90),
+          nf ? (rec - P.rec0) / 1e6 / nf : 0.0, nf ? (cpu - P.cpu0) / 1e6 / nf : 0.0, nf ? (draws - P.draws0) / nf : 0.0, flb, adpf, wfps, hz, th, (double)head, cpus, gpus);
+     pace_cost(f, nf, draws - P.draws0, nf ? (rec - P.rec0) / 1e6 / nf : 0.0);
++    adapt_tick(nf ? (draws - P.draws0) / nf : 0.0, vkpace_pct(P.gpu_us, P.ng, 50), th, head, gpus);   // Banana Native F7: automatic settings (off unless DM_VK_ADAPT=1)
+     vkpace_reset(&P, now, f, draws, rec, cpu);
+ }
+ // hle_nvn.c's time-constraint request for its acquire / present thread (Apple's THREAD_TIME_CONSTRAINT_POLICY): that thread joins the session, at display priority
+diff --git a/dm/host/hle_fpslock.c b/dm/host/hle_fpslock.c
+index f8fabe8..9e30948 100644
+--- a/dm/host/hle_fpslock.c
++++ b/dm/host/hle_fpslock.c
+@@ -735,20 +735,42 @@ static int limit_raw(void) { int l = atomic_load(&g_fps_limit); if (l < 0) l = f
+ // before (a step of 4 vsyncs is not one the games' own logic uses). 0 = no limit, or no frame step. A framework's step count (a profile's fps_steps row, steps_tick) holds the limit the
+ // same way: its steps a frame and its present interval are the limit's vsyncs
+ static int limit_step(int l) { return l >= 60 ? 60 : l >= 30 ? 30 : l >= 20 ? 20 : 0; }
+-int dm_fps_limit_step(void) { return dm_fps_state || steps_row() ? limit_step(limit_raw()) : 0; }
++// Banana Native F7: automatic settings' step (DM_VK_ADAPT; vka_adapt.h, vka_perf.c adapt_tick sets it in an open area or while the phone is warm, 0 otherwise): a
++// whole-vsync rate the frame step holds as it holds the frame limit's, whichever is lower, so the game keeps its speed (20 fps = 3 vsyncs a frame) and everything
++// that reads the limit's step follows (the state page, hle_nvn.c fps_step_cap, the ADPF target, frame generation). It is not the player's cap: the in-game panel's
++// cap stays as chosen and comes back when the step is let go. It only lowers a rate the host already holds: a limit at or under it keeps its own way, a game the
++// host does not step (frame rate cap 0 and no limit: the game's own logic) and a game without a frame step or a step count are left alone
++static _Atomic int g_auto_step;
++static int limit_step_now(void) {
++    int raw = limit_raw(), l = limit_step(raw), h = atomic_load(&g_auto_step);
++    if (h <= 0 || (raw && raw <= h)) return l;
++    int t = dm_fps_target();
++    return l || t == 30 || t == 60 ? h : l;
++}
++int dm_fps_limit_step(void) { return dm_fps_state || steps_row() ? limit_step_now() : 0; }
++int dm_fps_auto_step(void) { return atomic_load(&g_auto_step); }
++void dm_fps_auto_step_set(int fps) {
++    fps = limit_step(fps);   // 60, 30, 20 or 0
++    if (atomic_exchange(&g_auto_step, fps) == fps) return;
++    LOG("main: automatic settings: the frame step holds at most %d fps%s", fps, fps ? "" : " (none: the frame rate cap and the frame limit alone again)");
++    dm_fps_step_fold();
++}
+ // The frame step's cap in the state page (+0, float; 0 = the stubs run the game's own logic): the frame rate cap (fps_target, the in-game panel's cap) and the frame limit's
+ // step, whichever is lower. The stubs know 30 and 60 (several compare with 30.0): a 20 fps limit writes 30 there, and hle_nvn.c fps_step_cap takes the 20 from dm_fps_limit_step
+ void dm_fps_step_fold(void) {
+     if (!dm_fps_state) return;
++    static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;   // Banana Native F7: one fold at a time (automatic settings fold from the replay thread: a fold that read the cap or the limit before another's change must not store after it)
++    pthread_mutex_lock(&mu);
+     uint32_t b = __atomic_load_n((uint32_t *)dm_fps_state, __ATOMIC_RELAXED); float was; memcpy(&was, &b, sizeof was);
+     int t = dm_fps_target(), l = dm_fps_limit_step(), c = t == 30 || t == 60 ? t : 0;
+     if (l && (!c || l < c)) c = l;
+     float f = c ? (c < 30 ? 30.0f : (float)c) : 0.0f;
+     __atomic_store_n((uint32_t *)dm_fps_state, *(uint32_t *)&f, __ATOMIC_RELAXED);
++    pthread_mutex_unlock(&mu);
+     if (f != was || l) {
+         static int n; if (n++ < 16) {
+             int raw = limit_raw();
+-            if (l) LOG("main: frame limit %d fps held by the frame step at %d fps (%d vsync%s a frame%s; frame rate cap %d)", raw, l, 60 / l, l == 60 ? "" : "s", raw != l ? ", the whole-vsync rate below the limit" : "", t);
++            if (l) LOG("main: frame limit %d fps held by the frame step at %d fps (%d vsync%s a frame%s; frame rate cap %d)", raw, l, 60 / l, l == 60 ? "" : "s", l != limit_step(raw) ? ", automatic settings' rate" : raw != l ? ", the whole-vsync rate below the limit" : "", t);
+             else LOG("main: frame step cap %g (%s)", f, f ? "fps" : "the game's own");
+         }
+     }
+@@ -798,7 +820,7 @@ static int hold60_on(void) {
+ // vsyncs, each shown as soon as it is ready, and a late frame's time is paid back one extra step a frame (game time = real time down to 30 fps) instead of the hold going to 2
+ int dm_fps_hold60(void) { return PLAT_ANDROID && hold60_on(); }
+ static struct { int32_t game, mine; uint8_t ours; int nlog; } g_st[NROWS];   // ours: the mode in is the host's (mine); game: the game's own, given back
+-static int steps_cap(int target) { int c = limit_step(target), l = limit_step(limit_raw()); return l && (!c || l < c) ? l : c; }
++static int steps_cap(int target) { int c = limit_step(target), l = limit_step_now(); return l && (!c || l < c) ? l : c; }
+ static void steps_tick(const lock_t *L, int r, int target, const char *src) {
+     uint64_t obj = row_obj(L); int32_t cur, cnt;
+     if (!obj || !rd(obj + L->scale, &cur, sizeof cur) || !rd(obj + L->field, &cnt, sizeof cnt)) return;   // not made yet
+diff --git a/dm/host/tests/Makefile b/dm/host/tests/Makefile
+index 144b823..f788b82 100644
+--- a/dm/host/tests/Makefile
++++ b/dm/host/tests/Makefile
+@@ -116,6 +116,7 @@ run: $(B)/t_language $(B)/t_motion $(B)/t_heap_size $(B)/t_touch $(B)/t_gesture
+ 	$(B)/t_android_pckeep
+ 	$(B)/t_android_pwlist
+ 	$(B)/t_android_pworder
++	$(B)/t_android_adapt
+ 	$(B)/t_android_fmtlist
+ 	$(B)/t_android_place
+ 	$(B)/t_android_ovl
+@@ -474,7 +475,7 @@ coverage:
+ 	LLVM_PROFILE_FILE="$(call cov_profile,$(B)/cov)" $(MAKE) -i B=$(B)/cov SAN="$(COV_FLAGS)" run
+ 	@$(call cov_export,$(B)/cov)
+ # The Android host's pure parts (dm/host/android): resampler, channel map, SPS size, MediaCodec picture layouts; gamepad / touch / sensor mapping
+-run: $(B)/t_android_av $(B)/t_android_input $(B)/t_android_shlib $(B)/t_android_spvpatch $(B)/t_android_imgmem $(B)/t_android_zshare $(B)/t_android_texlimit $(B)/t_android_tstick $(B)/t_android_lowram $(B)/t_android_livemap $(B)/t_android_smap $(B)/t_android_mapbudget $(B)/t_android_rsslog $(B)/t_android_hostmem $(B)/t_android_psogate $(B)/t_android_hangparts $(B)/t_android_wbfollow $(B)/t_android_pckeep $(B)/t_android_pwlist $(B)/t_android_pworder $(B)/t_android_fmtlist $(B)/t_android_place $(B)/t_android_ovl $(B)/t_android_pace $(B)/t_lse_unaligned $(B)/t_android_skipwarn $(B)/t_android_gmem $(B)/t_android_fpenv $(B)/t_android_soft $(B)/t_android_qsched $(B)/t_android_poolslot $(B)/t_android_prepass $(B)/t_android_tlsig $(B)/t_android_texown $(B)/t_android_gbar $(B)/t_android_memu $(B)/t_android_auto $(B)/t_android_layerreq $(B)/t_android_driverpath $(B)/t_android_placefail $(B)/t_android_rplist $(B)/t_android_quad_ind
++run: $(B)/t_android_av $(B)/t_android_input $(B)/t_android_shlib $(B)/t_android_spvpatch $(B)/t_android_imgmem $(B)/t_android_zshare $(B)/t_android_texlimit $(B)/t_android_tstick $(B)/t_android_lowram $(B)/t_android_livemap $(B)/t_android_smap $(B)/t_android_mapbudget $(B)/t_android_rsslog $(B)/t_android_hostmem $(B)/t_android_psogate $(B)/t_android_hangparts $(B)/t_android_wbfollow $(B)/t_android_pckeep $(B)/t_android_pwlist $(B)/t_android_pworder $(B)/t_android_adapt $(B)/t_android_fmtlist $(B)/t_android_place $(B)/t_android_ovl $(B)/t_android_pace $(B)/t_lse_unaligned $(B)/t_android_skipwarn $(B)/t_android_gmem $(B)/t_android_fpenv $(B)/t_android_soft $(B)/t_android_qsched $(B)/t_android_poolslot $(B)/t_android_prepass $(B)/t_android_tlsig $(B)/t_android_texown $(B)/t_android_gbar $(B)/t_android_memu $(B)/t_android_auto $(B)/t_android_layerreq $(B)/t_android_driverpath $(B)/t_android_placefail $(B)/t_android_rplist $(B)/t_android_quad_ind
+ $(B)/t_android_av: t_android_av.c ../android/av_android.h | $(B)
+ 	$(CLANG) -O1 -g -Wall -Werror -Wno-unused-function -fsanitize=address,undefined -I.. $(WEAK_HOST) -o $@ t_android_av.c
+ $(B)/t_android_input: t_android_input.c ../android/input_map.c ../android/input_map.h ../../gfx/vk_android/vka_present_fit.h ../motion_fusion.h ../dm_input.h | $(B)
+@@ -558,6 +559,9 @@ $(B)/t_android_pwlist: t_android_pwlist.c $(VKA)/vka_pwlist.h $(VKA)/vka_gkey.h
+ # Prewarm list ordering and heavy-compute lane scheduler (vka_pworder.h; vka_pso.c pw_start / pw_main)
+ $(B)/t_android_pworder: t_android_pworder.c $(VKA)/vka_pworder.h $(VKA)/vka_pwlist.h $(VKA)/vka_gkey.h | $(B)
+ 	$(CLANG) -O1 -g -Wall -Werror -Wno-unused-function -fsanitize=address,undefined -I.. -o $@ t_android_pworder.c
++# Banana Native F7: automatic settings' policy (vka_adapt.h; vka_perf.c adapt_tick)
++$(B)/t_android_adapt: t_android_adapt.c $(VKA)/vka_adapt.h | $(B)
++	$(CLANG) -O1 -g -Wall -Werror -Wno-unused-function -fsanitize=address,undefined -I.. -o $@ t_android_adapt.c -lm
+ # An image's format list (vka_fmtlist.h; vka_tex.c img_create, img_lists, img_storage_upgrade)
+ $(B)/t_android_fmtlist: t_android_fmtlist.c $(VKA)/vka_fmtlist.h | $(B)
+ 	$(CLANG) -O1 -g -Wall -Werror -Wno-unused-function -fsanitize=address,undefined -I.. -o $@ t_android_fmtlist.c
+diff --git a/dm/host/tests/t_android_adapt.c b/dm/host/tests/t_android_adapt.c
+new file mode 100644
+index 0000000..323efdc
+--- /dev/null
++++ b/dm/host/tests/t_android_adapt.c
+@@ -0,0 +1,56 @@
++// Banana Native F7: automatic settings' policy (dm/gfx/vk_android/vka_adapt.h)
++#include "../../gfx/vk_android/vka_adapt.h"
++#include <stdio.h>
++#include <stdlib.h>
++
++static int fails;
++#define CHECK(c) do { if (!(c)) { fprintf(stderr, "%s:%d: %s\n", __FILE__, __LINE__, #c); fails++; } } while (0)
++#define S 1000000000ull
++
++static int win_step(vkad *a, double draws, double gpu, int status, float head, int cap, int top, uint64_t t) {
++    vkad_in in = {draws, gpu, status, head, cap, top, t}; return vkad_step(a, &in);
++}
++
++int main(void) {
++    float nan_ = __builtin_nanf("");
++    // a light scene on a cool phone: nothing
++    { vkad a = {0}; for (int i = 0; i < 10; i++) win_step(&a, 900, 15, 0, 0.5f, 1200, 1200, (uint64_t)i * 5 * S);
++      vkad_out o = vkad_out_of(&a, 1); CHECK(!o.step && !o.distance && !o.fog); }
++    // an open area needs two windows in a row; one dense window is not enough
++    { vkad a = {0}; win_step(&a, 2600, 25, 0, 0.5f, 1200, 1200, 0); CHECK(!a.open.on);
++      win_step(&a, 900, 15, 0, 0.5f, 1200, 1200, 5 * S); CHECK(!a.open.on);
++      win_step(&a, 2600, 25, 0, 0.5f, 1200, 1200, 10 * S); CHECK(!a.open.on);
++      CHECK(win_step(&a, 2600, 25, 0, 0.5f, 1200, 1200, 15 * S) && a.open.on);
++      vkad_out o = vkad_out_of(&a, 1); CHECK(o.step == 20 && o.distance == 150 && o.fog == 1);
++      o = vkad_out_of(&a, 0); CHECK(o.step == 20 && !o.distance && !o.fog);
++      // still lit (above the clear line, under the start line): stays
++      win_step(&a, 1500, 20, 0, 0.5f, 1200, 1200, 60 * S); CHECK(a.open.on);
++      // under the clear line: stays for 30 s, then ends
++      win_step(&a, 900, 15, 0, 0.5f, 1200, 1200, 65 * S); CHECK(a.open.on);
++      win_step(&a, 900, 15, 0, 0.5f, 1200, 1200, 90 * S); CHECK(a.open.on);
++      CHECK(win_step(&a, 900, 15, 0, 0.5f, 1200, 1200, 95 * S) && !a.open.on);
++      CHECK(!vkad_out_of(&a, 1).step); }
++    // GPU busy alone marks an open area (few draws, heavy frames)
++    { vkad a = {0}; win_step(&a, 1000, 29, 0, 0.5f, 1200, 1200, 0); win_step(&a, 1000, 29, 0, 0.5f, 1200, 1200, 5 * S); CHECK(a.open.on); }
++    // warm: thermal status 2, the headroom, or a cut GPU cap; each holds 20 indoors with the distance left alone
++    { vkad a = {0}; win_step(&a, 900, 15, 2, nan_, 0, 0, 0); CHECK(a.warm.on); vkad_out o = vkad_out_of(&a, 1); CHECK(o.step == 20 && !o.distance); }
++    { vkad a = {0}; win_step(&a, 900, 15, 0, 0.86f, 1200, 1200, 0); CHECK(a.warm.on);
++      // the band: 0.81 keeps it, 0.79 starts the calm time
++      win_step(&a, 900, 15, 0, 0.81f, 1200, 1200, 5 * S); CHECK(a.warm.on && !a.warm.calm_since);
++      win_step(&a, 900, 15, 0, 0.79f, 1200, 1200, 10 * S); CHECK(a.warm.on && a.warm.calm_since);
++      win_step(&a, 900, 15, 0, 0.79f, 1200, 1200, 40 * S); CHECK(!a.warm.on); }
++    { vkad a = {0}; win_step(&a, 900, 15, 0, nan_, 1200, 1200, 0); CHECK(!a.warm.on);
++      win_step(&a, 900, 15, 0, nan_, 967, 1200, 5 * S); CHECK(a.warm.on); }   // 967 < 0.85 x 1200
++    { vkad a = {0}; win_step(&a, 900, 15, 0, nan_, 1100, 1200, 0); CHECK(!a.warm.on); }   // 1100 is 92 %: not a cut
++    // not known starts nothing
++    { vkad a = {0}; win_step(&a, 900, 15, -1, nan_, 0, 0, 0); CHECK(!a.warm.on && !a.open.on); }
++    // open and warm: Short
++    { vkad a = {0}; win_step(&a, 2600, 25, 2, nan_, 607, 1200, 0); win_step(&a, 2600, 25, 2, nan_, 607, 1200, 5 * S);
++      vkad_out o = vkad_out_of(&a, 1); CHECK(o.step == 20 && o.distance == 80 && o.fog == 1); }
++    // the player's own choice wins when it is already lighter
++    CHECK(vkad_shorter(150, 0) == 150); CHECK(vkad_shorter(150, 300) == 150); CHECK(vkad_shorter(150, 80) == 0); CHECK(vkad_shorter(150, 150) == 0); CHECK(vkad_shorter(0, 80) == 0);
++    CHECK(vkad_stronger(1, 0) == 1); CHECK(vkad_stronger(1, 1) == 0); CHECK(vkad_stronger(1, 3) == 0); CHECK(vkad_stronger(0, 0) == 0);
++    if (fails) { fprintf(stderr, "t_android_adapt: %d failed\n", fails); return 1; }
++    printf("t_android_adapt: ok\n");
++    return 0;
++}
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index 0825795..3cac723 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -474,6 +474,7 @@ DM_UE_SHADERS	developer	Diagnostics			text			both
+ DM_UE_TEXTURE_POOL	internal	Memory			text			both						Mac or iOS only	
+ DM_USER	developer	Game			text			both							
+ DM_USERS	developer	Game			text			both							
++DM_VK_ADAPT	developer	Performance	Automatic settings		text			both							
+ DM_VK_ADPF	developer	Graphics			text			both							
+ DM_VK_ADPF_GPU	developer	Graphics			text			both							
+ DM_VK_ADPF_PIPELINE	developer	Graphics			text			both							
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index cc64e03..50009ac 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -472,6 +472,7 @@ DM_UE_SHADERS	path	Folder of the Unreal shader code archives decoded by `uepak.p
+ DM_UE_TEXTURE_POOL	switch	Megabytes Unreal's texture streaming pool (`r.Streaming.PoolSize`) is raised to, overriding the profile's `ue_texture_pool`; `0` keeps the game's own pool. On iOS only this switch turns it on (`Documents/env.txt`)
+ DM_USER	switch	The Uid of the user the game starts with (the console's preselected user; default the first of `DM_USERS`)
+ DM_USERS	switch	The console's users: `<uid>:<name>,…` (uid: 32 hex digits; name: UTF-8, percent-encoded, at most 32 bytes). Unset: one user, `DM_NICK`. The first user with the host's fixed Uid keeps `DM_SAVE`; another user's save is `<DM_SAVE>_user_<uid>` (`hle_account.c`; the Android launcher's Settings › Users sets it)
++DM_VK_ADAPT	switch	`1` (Android, live, Banana Native F7, default 0 = off; the launcher's Settings › Automatic settings sets it for every game) automatic settings: at each pace line (`DM_VK_PACE_LOG`, 5 s) an open area (1,800 draws a frame or a GPU busy median of 28 ms, two windows in a row; it ends after 30 s under 1,300 draws and 22 ms) or a warm phone (thermal status 2 or more, a headroom of 0.85 or more, or the GPU cap under 85 % of the highest seen; it ends after 30 s below, the headroom 0.05 lower) hold the frame step at 20 fps without changing the player's cap (hle_fpslock.c `dm_fps_auto_step_set`); for Ocarina of Time an open area also sets `DM_OOT_DRAW_DISTANCE` 150 (80 while warm) and `DM_OOT_FOG_AT_CUT` 1 through the live path, never longer or lighter than the player's own, which comes back when the area or the heat ends; `0` lets everything go at once. Every change is one `[vk] automatic settings:` line (vka_adapt.h, vka_perf.c adapt_tick)
+ DM_VK_ADPF	switch	`0` (Android, restart, on) no ADPF performance hint session (`APerformanceHint`, `vka_perf.c`): the replay reports no work durations to the system
+ DM_VK_ADPF_GPU	switch	`0` (Android, live, 1) ADPF work duration reports leave out the frame's GPU time (with `1` they carry it when the platform has `AWorkDuration`, and then the `DM_VK_ADPF_SPAN` span)
+ DM_VK_ADPF_PIPELINE	switch	`0` (Android, restart, default 1) the ADPF session is made plainly instead of as part of the graphics pipeline (`ASessionCreationConfig_setGraphicsPipeline`, API 36; a session the platform refuses as one is made plainly)
+-- 
+2.43.0
+
