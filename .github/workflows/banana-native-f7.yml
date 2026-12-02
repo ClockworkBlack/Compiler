@@ -67,7 +67,7 @@ jobs:
                  android/app/build.gradle android/app/src/main/java android/app/src/main/cpp/CMakeLists.txt android/host/CMakeLists.txt
                  android/README.md android/ONDEVICE.md android/SHADERS.md scripts/pack_android.py
                  docs/env_switches.tsv docs/advanced_settings.tsv docs/reference/memory.md docs/reference/rendering.md"
-          keep=""; for p in $paths; do git -C bn ls-tree -d -r --name-only HEAD -- "$p" | grep -q . || git -C bn ls-files --error-unmatch "$p" >/dev/null 2>&1 && keep="$keep $p"; done
+          keep=""; for p in $paths; do if git -C bn cat-file -e "HEAD:$p" 2>/dev/null; then keep="$keep $p"; else echo "not in the tree: $p"; fi; done
           rm -rf review && mkdir -p review/src
           # shellcheck disable=SC2086
           git -C bn archive HEAD -- $keep | tar -x -C review/src
