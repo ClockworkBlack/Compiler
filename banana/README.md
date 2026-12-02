@@ -11,6 +11,8 @@ A build of [Banana Native](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) 
 | `DM_VK_HOSTMEM_ARENA`: the Qualcomm driver's memory blocks from one arena (on by default on Qualcomm) | upstream PR #776 (merged 1 Dec 2026) | Long Ocarina sessions end at the memory-map limit (about 65,530). With it, an Adreno 830 was at 45,498 maps after 185,000 frames instead of 56,846 after 144,000, same frame rate |
 | `DM_VK_PUSH_AFTER_SET`: a workaround for Qualcomm's driver reusing push descriptor state (on by default on Qualcomm) | upstream PR #661 (open, not merged yet) | White, yellow and blue shards inside Kokiri Forest on Qualcomm's driver. Gone on an Adreno 830, GPU time unchanged |
 | `t_android_auto` updated for #776 and #661 together | our patch `0001` | Each PR's test expects only its own new rule |
+| Bounded pipeline waits: a draw waits at most 200 ms for its background pipeline (`DM_VK_PSO_WAIT_MS`), and one frame's waits share 100 ms (`DM_VK_PSO_WAIT_FRAME_MS`); slow background pipelines save the cache | upstream commits `d4f981c9`, `f744687a`, `0b97da12`, `7a62dac9` (24 Nov 2026, merged after v0.3.54) | On the Fold 7, Ocarina's first save load from a fresh cache built its first frame's pipelines on the frame path: one frame took 35.7 s, and a crash lost what it had built |
+| Fewer compiles at once when memory is short: `DM_VK_PSO_MEM_KEEP_MB` (2048) keeps memory back before a second compile starts, and `DM_VK_PREWARM_MEM_MB` defaults to 4096 | our patch `0003` | Same crash: two compiles and extra prewarm threads at 2.4-2.8 GB available while other apps held 7.4 GB in zram; 2.3 GB of the game went to swap and Android closed it. Phones with 6 GB or more free compile as fast as upstream |
 
 Left out on purpose: shader, translator and code-rewriter changes (they make the app ask to Prepare again), and fixes measured only on Turnip (#523, #525, #620).
 
@@ -34,6 +36,8 @@ The picks and patches change the host (`dm/gfx/vk_android`), the profile reader 
    - `[auto]` lines show `DM_VK_HOSTMEM_ARENA=1` and `DM_VK_PUSH_AFTER_SET=1` because of driver ID 8;
    - a `driver arena:` line follows each `memory maps:` line;
    - there is no red line saying a switch is not part of this build.
+
+**Before the first save load in F7** (its pipeline cache starts empty): restart the phone and open nothing else, and consider turning Samsung's RAM Plus off (Settings › Device care › Memory). The first load builds hundreds of pipelines; later ones reuse them.
 
 The F7 app is a test build: it doesn't offer official updates, and the official app's updates don't touch it. When the new team's first release comes out, you can move to it the same way (export pack, back up saves).
 
