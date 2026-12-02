@@ -204,13 +204,23 @@ jobs:
           # shellcheck disable=SC2086
           git -C bn archive origin/android -- $keep | tar -x -C $R/upstream
           git -C bn log -1 --format='upstream android: %H %cd %s' origin/android | tee $R/upstream/HEAD.txt
-          # The renderer's history since BASE_TAG on android: every commit with its message, files and diff
+          # The renderer's history on android that BASE_TAG lacks. android's history was re-imported at the hand-over (a
+          # merge there adds the whole tree), so a BASE..android range misses most of it: every commit since a date is
+          # listed instead and each is checked against the base itself (merge-base --is-ancestor).
           A="dm/gfx/vk_android dm/gfx/nvn dm/host android/app/src/main/java dm/games/0400486024DEC000/game.tsv"
           # shellcheck disable=SC2086
-          git -C bn log --no-merges --full-history --format='=== %H%nDate: %ad%nAuthor: %an%n%n%B' --stat "$BASE_COMMIT..origin/android" -- $A > $R/upstream/log-since-base.txt
+          git -C bn log --no-merges --full-history --since=2026-11-10 --format='%H' origin/android -- $A > cands.txt
+          : > $R/upstream/commits-not-in-base.tsv; : > notin.txt
+          while read -r c; do
+            if git -C bn merge-base --is-ancestor "$c" "$BASE_COMMIT"; then inb=yes; else inb=no; echo "$c" >> notin.txt; fi
+            printf '%s\t%s\t%s\t%s\n' "$c" "$inb" "$(git -C bn log -1 --format='%ad' --date=iso "$c")" "$(git -C bn log -1 --format='%s' "$c")" >> $R/upstream/commits-not-in-base.tsv
+          done < cands.txt
+          echo "renderer commits since 2026-11-10: $(wc -l < cands.txt), not in the base: $(wc -l < notin.txt)"
+          : > $R/upstream/log-since-base.txt
           # shellcheck disable=SC2086
-          git -C bn log --no-merges --full-history -p --format='=== %H %ad %s' "$BASE_COMMIT..origin/android" -- dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/0400486024DEC000/game.tsv | gzip -9 > $R/upstream/patches-since-base.txt.gz
-          git -C bn log --merges --format='%H %ad %s' "$BASE_COMMIT..origin/android" > $R/upstream/merges-since-base.txt
+          while read -r c; do git -C bn log -1 --format='=== %H%nDate: %ad%nAuthor: %an%n%n%B' --stat "$c" -- $A >> $R/upstream/log-since-base.txt; done < notin.txt
+          while read -r c; do git -C bn log -1 -p --format='=== %H %ad %s' "$c" -- dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/0400486024DEC000/game.tsv; done < notin.txt | gzip -9 > $R/upstream/patches-since-base.txt.gz
+          git -C bn log --merges --since=2026-11-10 --format='%H %ad %s' origin/android > $R/upstream/merges-since-base.txt
           cp changes.diff picks.log $R/
           git -C bn diff --stat "$BASE_COMMIT" HEAD > $R/changes-stat.txt
           wc -c $R/upstream/*.txt $R/upstream/*.gz; grep -c '^=== ' $R/upstream/log-since-base.txt; du -sh $R
