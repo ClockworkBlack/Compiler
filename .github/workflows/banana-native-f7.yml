@@ -207,9 +207,9 @@ jobs:
           # The renderer's history since BASE_TAG on android: every commit with its message, files and diff
           A="dm/gfx/vk_android dm/gfx/nvn dm/host android/app/src/main/java dm/games/0400486024DEC000/game.tsv"
           # shellcheck disable=SC2086
-          git -C bn log --no-merges --format='=== %H%nDate: %ad%nAuthor: %an%n%n%B' --stat "$BASE_COMMIT..origin/android" -- $A > $R/upstream/log-since-base.txt
+          git -C bn log --no-merges --full-history --format='=== %H%nDate: %ad%nAuthor: %an%n%n%B' --stat "$BASE_COMMIT..origin/android" -- $A > $R/upstream/log-since-base.txt
           # shellcheck disable=SC2086
-          git -C bn log --no-merges -p --format='=== %H %ad %s' "$BASE_COMMIT..origin/android" -- dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/0400486024DEC000/game.tsv | gzip -9 > $R/upstream/patches-since-base.txt.gz
+          git -C bn log --no-merges --full-history -p --format='=== %H %ad %s' "$BASE_COMMIT..origin/android" -- dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/0400486024DEC000/game.tsv | gzip -9 > $R/upstream/patches-since-base.txt.gz
           git -C bn log --merges --format='%H %ad %s' "$BASE_COMMIT..origin/android" > $R/upstream/merges-since-base.txt
           cp changes.diff picks.log $R/
           git -C bn diff --stat "$BASE_COMMIT" HEAD > $R/changes-stat.txt
