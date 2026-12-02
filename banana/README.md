@@ -26,7 +26,7 @@ The build starts from v0.3.54 and changes only the Vulkan replay (`dm/gfx/vk_and
 3. In **Banana Native F7**: **Add game** (the same dump), game page › **Storage** › **Import pack…**, then **Saves** › **Restore saves**.
 4. Game settings › **GPU driver**: System. Game settings › **Game** › **Keep cave walls (Qualcomm)**: on.
 5. Add the environment line `DM_VK_OQ_SPLIT_EVERY=3` for Ocarina (the game's settings environment lines, or `Android/data/dev.nxnative.android.f7/files/env-0400486024DEC000.txt`). The profile file is left as v0.3.54's on purpose, so this line is what sets 3.
-6. Check the game's log (⋯ › **Share log**): the `switches:` line shows `DM_VK_OQ_SPLIT_PASS=1 DM_VK_OQ_SPLIT_EVERY=3`, and there is no red line that says `DM_VK_OQ_SPLIT_EVERY` is not a switch of this build.
+6. Check the game's log (⋯ › **Share log**): the `switches:` line shows `DM_VK_OQ_SPLIT_PASS=1 DM_VK_OQ_SPLIT_EVERY=3`, and there is no red line that says `DM_VK_OQ_SPLIT_EVERY` is not a switch of this build. The two Qualcomm fixes need no setting: their `[auto]` rules turn on `DM_VK_HOSTMEM_ARENA` and `DM_VK_PUSH_AFTER_SET` on Qualcomm's driver, and the log has a `driver arena:` line after each `memory maps:` line.
 
 The F7 app is a test build: it doesn't offer official updates, and the official app's updates don't touch it. When the new team's first release comes out, you can switch to it the same way (export pack, back up saves).
 
