@@ -1,6 +1,6 @@
 # steam-cdkey
 
-Prints the CD key Steam holds for one of your own games: what the desktop client shows under **Manage > CD keys**. Where a Steam copy of a Rockstar title has one, it is the copy's Rockstar Activation Code. Not every copy has one: for GTA V bought in November 2026 as *Grand Theft Auto V Enhanced* (which includes Legacy), Steam answers `Fail` for both 271590 and 3240220, and there is nothing to redeem. See *GTA V Legacy: "Activation Required"* in [`kit/gamenative/README.md`](../../gamenative/README.md) for what to do then.
+Prints the CD key Steam holds for one of your own games: what the desktop client shows under **Manage > CD keys**. Where a Steam copy of a Rockstar title has one, it is the copy's Rockstar Activation Code. Not every account gets one: for the owner's copy, bought in November 2026 as *Grand Theft Auto V Enhanced* (which includes Legacy), Steam answered `Fail` for 271590 and 3240220 (checked twice on 1 December 2026). Enhanced is activated through the Steam link and has no CD key; Legacy is activated with the key, so for Legacy `Fail` means Steam has not issued this account one, and Steam Support is where to ask for it. See *GTA V Legacy: "Activation Required"* in [`kit/gamenative/README.md`](../../gamenative/README.md) for what to do then.
 
 It is the terminal twin of the **Show CD key** option in the F7 build of GameNative, for when installing an app is not possible. It needs Node.js 14 or newer.
 
