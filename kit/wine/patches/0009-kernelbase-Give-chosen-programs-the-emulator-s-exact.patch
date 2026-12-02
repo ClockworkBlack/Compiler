@@ -1,0 +1,153 @@
+From df451f5a52581b8cfc0a7afd746837c8f2db9aa9 Mon Sep 17 00:00:00 2001
+From: f7 <f7@local>
+Date: Tue, 1 Dec 2026 21:10:17 -0600
+Subject: [PATCH] kernelbase: Give chosen programs the emulator's exact memory
+ ordering (F7 builds)
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
+---
+ dlls/kernelbase/f7diag.c  |  4 +--
+ dlls/kernelbase/process.c | 69 +++++++++++++++++++++++++++++++++++++--
+ dlls/ntdll/unix/loader.c  |  2 +-
+ 3 files changed, 70 insertions(+), 5 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 8789bcf..0e1afff 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -370,7 +370,7 @@ void f7diag_process_start(void)
+     const RTL_USER_PROCESS_PARAMETERS *params = NtCurrentTeb()->Peb->ProcessParameters;
+     UNICODE_STRING var = RTL_CONSTANT_STRING( L"WINEDLLOVERRIDES" ), value;
+     const char * (CDECL *get_build_id)(void) = NULL;
+-    UNICODE_STRING smc_var = RTL_CONSTANT_STRING( L"FEX_MULTIBLOCK" );
++    UNICODE_STRING smc_var = RTL_CONSTANT_STRING( L"FEX_TSOENABLED" );
+     char image[256], cmdline[640], build[80] = "", overrides[320] = "", smc[32] = "";
+     PROCESS_BASIC_INFORMATION pbi;
+     IMAGE_NT_HEADERS *nt;
+@@ -400,7 +400,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":12,\"fex_multiblock\":\"%s\"",
++                  "\"dll_overrides\":\"%s\",\"f7\":13,\"fex_tso\":\"%s\"",
+                   (ULONG_PTR)pbi.InheritedFromUniqueProcessId, nt ? nt->FileHeader.Machine : 0,
+                   build, image, overrides, smc );
+     f7diag_event( "kernelbase", "process.cmdline", "\"cmdline\":\"%s\"", cmdline );
+diff --git a/dlls/kernelbase/process.c b/dlls/kernelbase/process.c
+index 20dbf13..419d149 100644
+--- a/dlls/kernelbase/process.c
++++ b/dlls/kernelbase/process.c
+@@ -137,6 +137,68 @@ static WCHAR *get_file_name( WCHAR *cmdline, WCHAR *buffer, DWORD buflen )
+ /***********************************************************************
+  *           create_process_params
+  */
++/* F7 builds: programs that only work under the emulator's exact memory-ordering settings
++ * get them at creation, and the programs they start get the container's settings back.
++ * The Rockstar Games Launcher and its service need them to complete their handshake; the
++ * browser helpers and the game they start should stay on the fast preset.
++ * WINE_F7_FEX_EXACT lists the programs (comma separated), "off" disables this. */
++static WCHAR *f7_fex_environment( const WCHAR *imagepath, const WCHAR *env )
++{
++    static const WCHAR *exact[][2] =
++    {
++        { L"FEX_TSOENABLED", L"1" },
++        { L"FEX_VECTORTSOENABLED", L"1" },
++        { L"FEX_MEMCPYSETTSOENABLED", L"1" },
++        { L"FEX_HALFBARRIERTSOENABLED", L"1" },
++    };
++    static const WCHAR marker[] = L"WINE_F7_FEX_EXACT_SET";
++    WCHAR list[512], buffer[16], *copy = NULL;
++    const WCHAR *name = imagepath, *p;
++    UNICODE_STRING nameW, valueW;
++    BOOL match = FALSE, marked;
++    SIZE_T i;
++
++    if (!GetEnvironmentVariableW( L"WINE_F7_FEX_EXACT", list, ARRAY_SIZE(list) ))
++        wcscpy( list, L"Launcher.exe,RockstarService.exe" );
++    if (!wcsicmp( list, L"off" )) return NULL;
++    for (p = imagepath; *p; p++) if (*p == '\\' || *p == '/') name = p + 1;
++    for (p = list; *p; )
++    {
++        SIZE_T len = wcscspn( p, L"," );
++        if (len == wcslen( name ) && !wcsnicmp( p, name, len )) match = TRUE;
++        p += len;
++        if (*p) p++;
++    }
++    marked = GetEnvironmentVariableW( marker, buffer, ARRAY_SIZE(buffer) ) != 0;
++    if (!match && !marked) return NULL;
++
++    if (env)
++    {
++        if (RtlCreateEnvironment( FALSE, &copy )) return NULL;
++        for (p = env; *p; p += wcslen( p ) + 1)
++        {
++            const WCHAR *eq = wcschr( p + 1, '=' );
++            if (!eq) continue;
++            nameW.Buffer = (WCHAR *)p;
++            nameW.Length = nameW.MaximumLength = (eq - p) * sizeof(WCHAR);
++            RtlInitUnicodeString( &valueW, eq + 1 );
++            RtlSetEnvironmentVariable( &copy, &nameW, &valueW );
++        }
++    }
++    else if (RtlCreateEnvironment( TRUE, &copy )) return NULL;
++
++    for (i = 0; i < ARRAY_SIZE(exact); i++)
++    {
++        RtlInitUnicodeString( &nameW, exact[i][0] );
++        RtlInitUnicodeString( &valueW, exact[i][1] );
++        RtlSetEnvironmentVariable( &copy, &nameW, match ? &valueW : NULL );
++    }
++    RtlInitUnicodeString( &nameW, marker );
++    RtlInitUnicodeString( &valueW, L"1" );
++    RtlSetEnvironmentVariable( &copy, &nameW, match ? &valueW : NULL );
++    return copy;
++}
++
+ static RTL_USER_PROCESS_PARAMETERS *create_process_params( const WCHAR *filename, const WCHAR *cmdline,
+                                                            const WCHAR *cur_dir, void *env, DWORD flags,
+                                                            const STARTUPINFOW *startup )
+@@ -144,7 +206,7 @@ static RTL_USER_PROCESS_PARAMETERS *create_process_params( const WCHAR *filename
+     RTL_USER_PROCESS_PARAMETERS *params;
+     UNICODE_STRING imageW, curdirW, cmdlineW, titleW, desktopW, runtimeW, newdirW;
+     WCHAR imagepath[MAX_PATH];
+-    WCHAR *envW = env;
++    WCHAR *envW = env, *f7env;
+ 
+     if (!GetLongPathNameW( filename, imagepath, MAX_PATH )) lstrcpynW( imagepath, filename, MAX_PATH );
+     if (!GetFullPathNameW( imagepath, MAX_PATH, imagepath, NULL )) lstrcpynW( imagepath, filename, MAX_PATH );
+@@ -176,14 +238,17 @@ static RTL_USER_PROCESS_PARAMETERS *create_process_params( const WCHAR *filename
+     RtlInitUnicodeString( &desktopW, startup->lpDesktop );
+     runtimeW.Buffer = (WCHAR *)startup->lpReserved2;
+     runtimeW.Length = runtimeW.MaximumLength = startup->cbReserved2;
++    f7env = f7_fex_environment( imagepath, envW );
+     if (RtlCreateProcessParametersEx( &params, &imageW, NULL, cur_dir ? &curdirW : NULL,
+-                                      &cmdlineW, envW, &titleW, &desktopW,
++                                      &cmdlineW, f7env ? f7env : envW, &titleW, &desktopW,
+                                       NULL, &runtimeW, PROCESS_PARAMS_FLAG_NORMALIZED ))
+     {
+         RtlFreeUnicodeString( &newdirW );
++        if (f7env) RtlDestroyEnvironment( f7env );
+         if (envW != env) RtlFreeHeap( GetProcessHeap(), 0, envW );
+         return NULL;
+     }
++    if (f7env) RtlDestroyEnvironment( f7env );
+     RtlFreeUnicodeString( &newdirW );
+ 
+     if (!(flags & CREATE_NEW_PROCESS_GROUP))
+diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
+index a9df31a..d59126c 100644
+--- a/dlls/ntdll/unix/loader.c
++++ b/dlls/ntdll/unix/loader.c
+@@ -786,7 +786,7 @@ BOOL f7trace_enabled(void)
+     {
+         static char file_list[256];
+         int tfd = open( "/storage/emulated/0/Download/F7/trace.txt", O_RDONLY | O_CLOEXEC );
+-        list = "RockstarService.exe,Launcher.exe";
++        list = "off";  /* nothing is traced unless WINE_F7_TRACE or trace.txt asks */
+         builtin = TRUE;
+         if (tfd != -1)
+         {
+-- 
+2.43.0
+
