@@ -265,7 +265,7 @@ Notes: [notes/gap-gtav-enhanced.md](notes/gap-gtav-enhanced.md) · fact-check, w
 - **`gtav-enhanced-12`** · corrected · [report] — Untested for Enhanced in GameNative: add -nobattleye to the container's exec arguments. Basis: on Linux Proton, GTA V Enhanced "will automatically disable BattlEye if it's told it's running on Steam Deck" (users set SteamDeck=1 %command% […]  
   *Source:* <https://github.com/ValveSoftware/Proton/issues/8495> (2025-03-04)
 - **`gtav-enhanced-13`** · corrected · [doc] — Steam's public app information has CD-key settings for Legacy (app 271590: showcdkeyinmenu 1) and none for Enhanced (app 3240220). From that, the repository's notes deduce that Enhanced is activated through the Steam-to-Rockstar account link alone; this is a deduction, not a vendor statement, and it has not been tested. […]  
-  *Source:* /home/user/Compiler/kit/wine/README.md (2026-12-01)
+  *Source:* kit/wine/README.md (2026-12-01)
 - **`gtav-enhanced-16`** · corrected · [doc] — How GameNative counts frames (master source, key parts also at tag v1.4.1, read 2 Dec 2026): avg_fps in the game_exited event is the mean of once-per-second readings of the rounded frame rate, and fps_by_5min is the same mean per 5-minute block; both come from one counter. […]  
   *Source:* <https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt> (2026-12-02)
 - **`gtav-enhanced-17`** · corrected · [doc] — Under Gamescope, frame-generated (LSFG) frames are counted by GameNative's frame counter and so enter avg_fps: XServerScreen.kt says "Under gamescope the presenter generates, and every frame it publishes is counted in raw already", and "a 40 cap at x4 produces and counts 160 on a 120 Hz mode". […]  
@@ -275,7 +275,7 @@ Notes: [notes/gap-gtav-enhanced.md](notes/gap-gtav-enhanced.md) · fact-check, w
 - **`gtav-enhanced-25`** · confirmed · [doc] — GameNative PR #2548 "Experimental build: x86-64 Wine processes in an ARM64EC container" (merged 1 Dec 2026, commit 34f3bdd; in no release, the newest being v1.4.1 of 25 Nov 2026) adds a per-game switch for Steam games […]  
   *Source:* <https://github.com/utkarshdalal/GameNative/pull/2548> (2026-12-01)
 - **`gtav-enhanced-35`** · corrected · [inferred] — No source measures GTA V Enhanced in gameplay on any Adreno 830 device, so a 30 fps floor on a bare Fold 7 is unsupported either way. As a rough stop rule only: Enhanced drew about 8-9 W of CPU power against about 3 W for Legacy at a 40 fps target on a Steam Deck (4 Mar 2025), and Legacy under translation is CPU-bound in two user […]  
-  *Source:* /home/user/Compiler/research/fps research/notes/gtav-measurements.md (2026-12-02)
+  *Source:* notes/gtav-measurements.md (2026-12-02)
 
 
 ## The Fold 7 itself
@@ -361,7 +361,7 @@ Notes: [notes/device-cooling-charging.md](notes/device-cooling-charging.md) · f
 - **`cooling-charging-31`** · corrected · [8E] — The only bypass-charging test with readable numbers found on the same chip family (Techibee, 21 May 2025; OnePlus 13, Snapdragon 8 Elite, Adreno 830; BGMI, one 30-minute run per arm, room 25 to 26 °C, stock charger, screen recording on, start charge 17% vs 44%): charging gave 88.1 fps average and 42 °C maximum […]  
   *Source:* <https://techibee.in/oneplus-bypass-charging-real-test-does-it-really-improve-gaming-performance/> (2025-05-21)
 - **`cooling-charging-44`** · confirmed · [doc] — The kit's README recommends USB for the bench ("use USB rather than Wi-Fi"; "the connection (USB, not Wi-Fi) and the charger state") and says wireless debugging "also works". A USB cable to a PC is not a 25 W PPS charger, so with it Samsung's bypass cannot engage and the battery charges; a bypass-charging arm needs wireless debugging. […]  
-  *Source:* /home/user/Compiler/kit/README.md ; /home/user/Compiler/kit/f7kit/thermal.py ; /home/user/Compiler/kit/f7kit/bench.py (repository, 2026-12-02)
+  *Source:* kit/README.md ; kit/f7kit/thermal.py ; kit/f7kit/bench.py (repository, 2026-12-02)
 - **`cooling-charging-45`** · corrected · [inferred] — Unmeasured hypothesis: nobody has measured a cooler on a Fold 7. The only clean worst-loop measurements found are single runs of one clip-on cooler on other phones (pokde, October 2024): x1.43 on a Galaxy S24 FE (Exynos) that fell to 48.6% bare, and x1.13 and x1.03 on two iPhones that held about 70%. […]  
   *Source:* <https://www.trustedreviews.com/reviews/asus-rog-phone-9-pro-edition> ; <https://hothardware.com/reviews/asus-rog-phone-9-pro-review?page=2> ; <https://pokde.net/review/cooler-master-cryo-phone-cooler-review> (2024-11-19 ; 2024-11-25 ; 2024-10-11)
 - **`cooling-charging-46`** · corrected · [inferred] — Inferred, not measured on any Samsung phone: the two readable tests put the cost of charging while playing at 0 to 5%. OnePlus 13, bypass vs charging: +4.8% average fps and 1 °C lower maximum, but the same 80 fps floor (Techibee, single runs, bypass only partly active). […]  
@@ -383,21 +383,21 @@ Notes: [notes/gap-power-budget.md](notes/gap-power-budget.md) · fact-check, wit
 - **`power-budget-11`** · corrected · [inferred] — Derived, not measured: battery energy (typical mAh x an assumed 3.88 V) divided by Notebookcheck's 'Load (maximum brightness)' runtime under the Burnout Benchmark gives a run-average battery draw of about 5.2 W for the Galaxy S25 Ultra (3 h 43 min […]  
   *Source:* <https://www.notebookcheck.net/Samsung-Galaxy-S25-Ultra-review-The-AI-phone-relies-fully-on-artificial-intelligence-and-small-hardware-upgrades.968346.0.html> ; <https://www.ifixit.com/products/samsung-galaxy-s25-ultra-battery> (2025 ; read 2026-12-02)
 - **`power-budget-20`** · corrected · [inferred] — Nobody has measured what a Galaxy Z Fold 7 can shed. Estimate (inferred): a bare Fold 7 at about 22 °C sustains roughly 3 to 6 W of whole-phone battery power; plan on about 4 W until the owner's own run gives a number. […]  
-  *Source:* /tmp/claude-0/-home-user-Compiler/df9efac9-b555-5b17-972d-4ce4a30bae76/scratchpad/fps/gap-power-budget.md (2026-12-02)
+  *Source:* notes/gap-power-budget.md (2026-12-02)
 - **`power-budget-25`** · corrected · [8E] — Galaxy S25 Ultra at the games' 60 fps limit, two testers. Dame Tech as reported by Notebookcheck (2025-02-06; tool, brightness, duration and room not stated): Genshin Impact 59.9 fps at 5.9 W and 43 °C, Honkai: Star Rail 59.2 fps at 5.6 W, Zenless Zone Zero 59 fps at 6.5 W, Wuthering Waves 59.2 fps at 7.2 W […]  
   *Source:* <https://www.notebookcheck.net/Apple-iPhone-16-Pro-Max-outshines-Galaxy-S25-Ultra-in-gaming-efficiency-and-thermals-with-Wuthering-Waves-and-Genshin-Impact.957565.0.html> (2025-02-06)
 - **`power-budget-31`** · corrected · [inferred] — Energy allowance per frame = (budget - base) / frame rate (inferred). With a base of about 1.2 W (Fold 7 web surfing at about 150 cd/m² on 2025 firmware) a 30 fps game may spend about 60 mJ per frame at a 3 W budget, 93 mJ at 4 W, 110 mJ at 4.5 W and 160 mJ at 6 W; at 4.5 W the allowance is 165 mJ at 20 fps and 55 mJ at 60 fps. […]  
-  *Source:* /tmp/claude-0/-home-user-Compiler/df9efac9-b555-5b17-972d-4ce4a30bae76/scratchpad/fps/gap-power-budget.md (2026-12-02)
+  *Source:* notes/gap-power-budget.md (2026-12-02)
 - **`power-budget-32`** · confirmed · [other] — Wccftech, 4 April 2026 (update): in ETA Prime's test of a REDMAGIC 11 Pro Golden Saga (Snapdragon 8 Elite Gen 5, Adreno 840, 24 GB, liquid cooling) running Resident Evil Requiem at 80-90 FPS in GameHub, the overlay showed a 48.3 W peak; GameHub 'doubled the displayed wattage' and the peak was 24.1 W. […]  
   *Source:* <https://wccftech.com/snapdragon-8-elite-gen-5-aaa-pc-games-emulation-at-massive-power-draw/> (2026-04-04 (with update))
 - **`power-budget-34`** · corrected · [inferred] — One prime core of the Snapdragon 8 Elite at its top clock drew about 6.9 W in Geekbench 6 single-core (AiFei via Notebookcheck, 2024-10-23: 'almost 5% more' than the Apple A18 Pro's 6.6 W; standard 8 Elite; measurement point not stated), and all cores 16.5 to 17 W (Geekerwan). […]  
-  *Source:* <https://www.notebookcheck.net/Snapdragon-8-Elite-fails-to-match-A18-Pro-in-CPU-efficiency-Dimensity-9400-lags-even-further-behind.906617.0.html> ; /home/user/Compiler/research/fps research/notes/gtav-measurements.md (2024-10-23)
+  *Source:* <https://www.notebookcheck.net/Snapdragon-8-Elite-fails-to-match-A18-Pro-in-CPU-efficiency-Dimensity-9400-lags-even-further-behind.906617.0.html> ; notes/gtav-measurements.md (2024-10-23)
 - **`power-budget-35`** · corrected · [inferred] — A scene that keeps the Adreno 830 nearly saturated is unlikely to hold 30 fps on a bare Fold 7 (inferred). Measured on a Fold 7: after 20 loops of a 3DMark stress test the GPU delivers 45 to 58% of its cold frame rate (Notebookcheck 51.5% and 57.8%, HotHardware 45.4%). […]  
-  *Source:* <https://www.notebookcheck.net/Samsung-Galaxy-S25-Ultra-review-The-AI-phone-relies-fully-on-artificial-intelligence-and-small-hardware-upgrades.968346.0.html> ; /home/user/Compiler/research/fps research/notes/ocarina-measurements.md (2025-02-28)
+  *Source:* <https://www.notebookcheck.net/Samsung-Galaxy-S25-Ultra-review-The-AI-phone-relies-fully-on-artificial-intelligence-and-small-hardware-upgrades.968346.0.html> ; notes/ocarina-measurements.md (2025-02-28)
 - **`power-budget-44`** · confirmed · [doc] — The kit's power_w is the absolute value of the battery's net current times its voltage (bench.py line 56; thermal.py lines 91-98), so it equals the phone's draw only when nothing feeds the phone. Over USB, which the README steers to (lines 45 and 142), the cable's input is subtracted, and charging and discharging look alike. […]  
-  *Source:* /home/user/Compiler/kit/f7kit/bench.py ; /home/user/Compiler/kit/f7kit/thermal.py ; /home/user/Compiler/kit/README.md (repository, 2026-12-02)
+  *Source:* kit/f7kit/bench.py ; kit/f7kit/thermal.py ; kit/README.md (repository, 2026-12-02)
 - **`power-budget-48`** · corrected · [inferred] — Untested rule of thumb from a one-time-constant heat model (400 s assumed): unplugged, take mean power over minutes 2 to 5 of a capped run and compare it with the phone's budget B. At or below 0.9 B it should hold 30 minutes; 0.9 to 1.25 B is marginal; above 1.25 B expect throttling within roughly 10 minutes. […]  
-  *Source:* /tmp/claude-0/-home-user-Compiler/df9efac9-b555-5b17-972d-4ce4a30bae76/scratchpad/fps/gap-power-budget.md (2026-12-02)
+  *Source:* notes/gap-power-budget.md (2026-12-02)
 
 
 ## Cross-cutting

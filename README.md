@@ -18,6 +18,21 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | 10 | [Gemini: fact-check of the research archive](research/10-gemini-fact-check-of-research-archive.md) | 2026-11-30 | Gemini's raw, unchecked response to the reports 01–09 archive, in full (it could not read the files' text): a "Fold7-OmniLayer" plan with a hardware and OS audit; per-game blueprints for GTA V (bionic Proton ARM64EC layers + FEX 2611), the Switch 2 Ocarina (Swap2-Native and a proposed "Swap2-Fold7" fork) and NFL Street Reborn ("RebornSync-Android"); a nine-patch "Fold7-Turnip" driver; a zero-copy display and fold-continuity layer; a "RecompForge-ARM64" build system; a build-vs-patch matrix and roadmap |
 | 11 | [Claude: fact-check of Gemini's F7RK-Unified document](research/11-claude-fact-check-of-gemini-f7rk-unified.md) | 2026-11-30 | Claim-by-claim check of Gemini's "F7RK-Unified" plan (D1–D28): PR #2520 merge commit, SSBS fix already shipped, ntsync and FEX cache defaults, com.tencent.ig rejected, Switch 2 runner items already upstream; keeps the thin shell plus separate apps; ranked build list, honest sustained targets and a no-root measurement plan |
 
+### FPS research (2 December 2026)
+
+[`research/fps research/`](research/fps%20research/README.md) is a separate study of one question: how to **maintain at least 30 fps** on the Fold 7 in the Switch 2 *Ocarina of Time* in Banana Native and in GTA V in GameNative. Sixteen research angles, each with an independent fact-check of its decisive claims (192 claims: 97 confirmed, 93 corrected, 1 refuted, 1 not confirmed).
+
+| # | Report | Covers |
+|---|---|---|
+| FPS 01 | [Action plan](research/fps%20research/01-action-plan.md) | What to read off the phone, session set-up, settings for each game, experiments in order, what to check when the floor breaks |
+| FPS 02 | [The Fold 7 as a heat and power problem](research/fps%20research/02-fold-7-heat-power-and-samsung-limits.md) | Ten published stress runs, the headroom rule, a watt budget, Samsung's clock clamp, software switches, coolers and charging |
+| FPS 03 | [Ocarina of Time in Banana Native](research/fps%20research/03-ocarina-of-time-in-banana-native.md) | The 60/30/20 frame step, what has been measured on Adreno 830, every lever with its measured effect, drivers, expectations scene by scene |
+| FPS 04 | [GTA V in GameNative](research/fps%20research/04-gta-v-in-gamenative.md) | What limits the frame rate under translation, 30 against 40, stack and in-game settings, the Enhanced edition |
+| FPS 05 | [Frame pacing, frame generation and upscaling](research/fps%20research/05-frame-pacing-frame-generation-upscaling.md) | Quantised frame times on a 120 Hz panel, where to cap in each app, what frame generation and scaling can and cannot do |
+| FPS 06 | [Memory and platform stability](research/fps%20research/06-memory-and-platform-stability.md) | Memory kills, the memory-map crash, Android 17's memory limiter, firmware and custom-driver exposure |
+| FPS 07 | [Proving a 30 fps floor](research/fps%20research/07-proving-a-30-fps-floor.md) | A definition of "holds 30", no-root tools, where the kit falls short, the run protocol, the order of experiments |
+| FPS 08 | [Claims ledger](research/fps%20research/08-claims-ledger.md) | Every decisive claim with its fact-check verdict and source; the researchers' notes and fact-check files are in `notes/` |
+
 ## Fold7 Runtime Kit
 
 [`kit/`](kit/README.md) turns the research into a working system: one ladder that decides how any release runs on the phone, one manifest per game (`compiler/manifest@2`), a no-root benchmark, repeatability check and A/B harness (report 11's *f7bench*) with the research's pass/fail rules, a daily release watcher, and patches for a GameNative fork. Every command writes a session log (each step, every adb call, errors with tracebacks, raw outputs) and `f7 bundle` zips logs with personal details removed for troubleshooting.
@@ -32,7 +47,7 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 
 ## Corrections log
 
-Later reports overturned some assumptions in earlier ones. The earlier reports have been fixed in place, with each fix marked "Corrected" or "superseded", and each has a summary of its corrections at the top. This table records what changed.
+Later reports overturned some assumptions in earlier ones. The earlier reports have been fixed in place, with each fix marked "Corrected" or "superseded", and each has a summary of its corrections at the top. This table records what changed. Rows corrected by "FPS" come from the FPS research of 2 December 2026; reports 01–11 and the kit have not yet been edited for them.
 
 | Earlier assumption | Made in | Corrected by | Current position |
 |---|---|---|---|
@@ -69,6 +84,26 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Use a com.tencent.ig build flavor to avoid Samsung throttling | 09, 10 | 11 | Rejected: no method behind the numbers, and the clamp held regardless of package name |
 | Build PC-side prepare, an Anka alias port, mesh dispatch merging, an onTrimMemory shrink and a Triforce/HOOKSHOT-ARM NDK port for Ocarina | 09, 10 | 11 | PC packing exists in Banana since v0.2.0; Banana/Swap2 already have the alias; close mesh experiments gained little; foreground apps get no RUNNING_* trim levels since Android 14; the NDK port has no basis. Ocarina targets: 30 in light scenes, 20 outdoors |
 | FEX_DISKCACHE and lazy AFP are unverified | 02–09 | 11 | Both real (FEX 2609+; K1r0h FEX-2611.1-xla, measured in FFXIV). A/B items for GTA V |
+| Cap GTA V at 40 with the adaptive ladder as the default | 08, kit manifest | FPS 04, 05 | Start at a 30 cap with the adaptive cap off (GameNative's own next step under 30 is 23). 40 with "Automatic FPS reduction" is an experiment for a 120 Hz session; the one measured comparison on a bare phone found 40 worse than 30 |
+| GameNative's adaptive cap, power control and Samsung driver are working for us on the Fold 7 | 11, kit | FPS 04 | On a Fold 7 power control and the adaptive cap start switched off; pinning and per-cluster tuning are unavailable on Samsung phones; the Samsung SDK's requests time out and no frame-rate gain has been measured |
+| Declare Samsung's performance library or the SDK silently fails (kit patch 0002) | 11, kit | FPS 02, 04 | The GitHub "Standard" APK targets SDK 28, where no declaration is needed; the patch matters at most for the Play build |
+| In-game "VSync Half" locks 30 fps | 01, 02, 08, kit manifest | FPS 04, 05 | Half is half of whatever rate the game's presentation path runs at: 30 on the one measured device, possibly 60 in a 120 Hz session. Unmeasured on a Fold 7 |
+| The Switch 2 runner accepts caps of 60/30/20/15, and a 24 fps step would help | 07, 11, kit manifest | FPS 03, 05 | For Ocarina the list is 60/45/40/30/20 and only 60, 30 and 20 are real; the default cap is 60 since 11 Nov 2026 |
+| Draw distance Medium cuts the Castle Town market from 3,018 to 1,885 draws | 07 | FPS 03 | 1,885 was at distance 50. Medium is 150 and barely changes the market; it does work in Hyrule Field (about 2,600 to 1,445 draws) |
+| "Keep GPU clock up" follows thermal headroom; its "6 of 6 runs" was a Swap2-Native measurement | 11, kit manifest | FPS 03 | A per-game switch against a GPU clock left low after a menu, measured in Banana Native on an AYN Odin 3. It adds heat: off unless a start sticks at 20 fps |
+| No Adreno 830 driver exposes mesh shaders | 06, 07 | FPS 03 | Turnip v27.0.0-R3 does, by emulation, and was still about 20% slower than Qualcomm's driver. The measured levers are scene settings |
+| The owner of the memory maps is unproven and there is no fix | 11 | FPS 06 | Measured on an Adreno 830 (the Qualcomm driver's pipeline blocks). A fix is merged in Banana Native's development branch and is in no release yet |
+| Clocks fall after about 10–15 (or 10–20) minutes | 01, 06 | FPS 02 | Under full load throttling starts within the first minutes, and a Samsung policy clamp has been measured arriving seconds after launch on other Samsung devices |
+| Fold 7 stress stability is "roughly 45–64%" | 02, 03, 06, 11 | FPS 02 | Ten published runs: 45.4–66.9%, median about 52%, and 22% in one warmer room. The phone has no vapour chamber |
+| Test a clip-on cooler on the cover side; a cooler helps a lot | 01, 07 | FPS 02 | The heat sits in the camera half. No cooler was ever measured on a foldable; on other phones one cooler lifted the worst loop by 3% to 43% |
+| Bypass charging needs the app in Gaming Hub and belongs in the best setup | 01, 08 | FPS 02 | Adding the app is not enough (it must be recognised as a game), and the one readable test found a negligible effect. Play short sessions on battery |
+| Samsung's GOS may throttle sideloaded apps (unverified) | 01, 11 | FPS 02 | The service is SSRM; a clamp was measured on a Tab S8 Ultra and reported on a Galaxy S25. Unknown for GameNative and Banana Native on the Fold 7 |
+| Population Variety and Texture Quality are frame-rate levers in GTA V | 01 | FPS 04 | They are memory settings. The CPU-side levers are Extended Distance Scaling, Population Density and Distance Scaling |
+| Keep GameNative's FEX code caches local-only; ntsync off and FEX_DISKCACHE are promising A/B arms | 11, kit manifest | FPS 04 | The app has no local-only cache mode. On one phone the code cache was slower and turning ntsync off cost 60%: leave both at their defaults |
+| GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) | 01, 02, 08, kit | FPS 04 | The blocker the FEX wiki describes was fixed in vkd3d-proton 3.1 (GameNative offers it but defaults to 2.14.1). Nobody has shown Enhanced in gameplay in GameNative |
+| Android 17 broke custom drivers, so the Fold 7 needs GameNative PR #2520 now | 08, 11, kit | FPS 06 | The crash was reproduced on a later Android base than the Fold 7's (CP2A.260605.016). The fix stays the safe choice before a firmware update changes the base |
+| The kit's pass rule shows a sustained target was met | 03, 11, kit | FPS 07 | It would pass a 30-cap run whose slowest 1% of frames take 66.7 ms. A floor needs a per-minute late-frame test, and the kit's power reading is valid only with the cable out |
+| Leave frame generation off below a 25 fps base | 06 | FPS 05 | No source supports 25. It never raises rendered frames, it can turn Ocarina's 30 into 20, and frame counters include the generated frames |
 
 ## Ground rules
 
