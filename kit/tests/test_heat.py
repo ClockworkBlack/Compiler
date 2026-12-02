@@ -85,10 +85,24 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["start"]["thermal"], 0)
         self.assertNotEqual(rep["verdict"], "hot")
         self.assertGreater(rep["headroom_per_min"], 0)
+        self.assertAlmostEqual(rep["minutes_to_severe"], (1.0 - 0.74) / rep["headroom_per_min"], delta=0.06)
+        self.assertEqual(rep["verdict"], "warm")                            # warming fast: 1.0 in about a minute
         self.assertTrue(p["facts"]["floor_default_off"])
         text = heatlog.format_report(rep)
         self.assertIn("Cool start", text)
         self.assertNotIn("DM_VK_GPU_FLOOR=0", text)                         # the floor is already off in this build
+
+    def test_samsung_app_ceiling_is_not_heat(self):
+        # Thermal status 0 with the CPU held at 1996 / 1958 MHz: Samsung's ceiling for the app, not a hot phone,
+        # although the runner's own dot is red from it.
+        rep = heatlog.analyze(heatlog.parse(_log("runner-cool-samsung-ceiling.log")))
+        self.assertNotEqual(rep["verdict"], "hot")
+        notes = [t for k, t in rep["findings"] if k == "note"]
+        self.assertTrue(any("It is not heat" in t for t in notes))
+        self.assertFalse(any(k == "fail" for k, _ in rep["findings"]))
+        # the same caps on a phone that reads warm are still reported as a problem
+        warm = _log("runner-cool-samsung-ceiling.log").replace("thermal status 0, headroom 0.62", "thermal status 2, headroom 0.92")
+        self.assertTrue(any(k == "fail" and "CPU clocks capped" in t for k, t in heatlog.analyze(heatlog.parse(warm))["findings"]))
 
     def test_no_thermal_lines(self):
         rep = heatlog.analyze(heatlog.parse("[dm] something else\n[nxlaunch] device samsung SM-F966U1, Android 16\n"))

@@ -6,7 +6,7 @@ Every run can be done with the phone alone: the runner's own log holds the readi
 
 ## 1. Rules for every run
 
-1. Start only when the phone passes the start check ([02-start-cool-checklist.md](02-start-cool-checklist.md)): overlay dot green, thermal status 0, battery 35 °C or less.
+1. Start only when the phone passes the start check ([02-start-cool-checklist.md](02-start-cool-checklist.md)): thermal status 0, battery 35 °C or less, CPU pair not below 1996 / 1958.
 2. Unplugged, case off, other apps closed, the phone restarted that day.
 3. Same save, same spot, same route. One light scene (Link's house or a menu) and one outdoor scene (Kokiri Forest or Hyrule Field).
 4. Do not leave the app during a run. On 1 December, between the memory readings before and after seven seconds in the background, 3.3 GiB more of the game went to compressed swap.
@@ -14,7 +14,7 @@ Every run can be done with the phone alone: the runner's own log holds the readi
 6. Write down: date and time, room temperature, folded or open, stand or hand, brightness, the app's build tag, the settings line from the log, and the Extra environment lines.
 7. After the run: game page › ⋯ › **Share log**, then `python3 kit/f7.py heat log <file> --table`.
 
-A run that starts red is not a measurement. Throw it away.
+A run that starts at thermal status 2 or worse is not a measurement. Throw it away.
 
 ## 2. Readings to take once
 
@@ -25,6 +25,7 @@ A run that starts red is not a measurement. Throw it away.
 | Firmware | Settings › About phone › Software information: One UI version, build number | The log says Android 16; the build decides which Samsung controls exist |
 | What One UI thinks the app is | `adb shell cmd game list-modes dev.nxnative.android.f7`, and whether the app appears in Gaming Hub | Decides which Samsung settings apply ([05-samsung-settings.md](05-samsung-settings.md)) |
 | Top GPU clock | The second `GPU MHz` number on a pace line at thermal status 0 | The morning log of 1 December read 1,200 MHz; confirm it |
+| The app's CPU ceiling | The `CPU MHz` pair on a pace line at thermal status 0 | Two Galaxy S25 models read 1996 / 1958 when cool. If the Fold 7 does too, that pair is the pass mark, not the top clocks |
 
 ## 3. The pass test
 
@@ -32,11 +33,11 @@ One 30-minute session: 10 minutes in the light scene, 20 minutes outdoors, with 
 
 | Reading in the log | Pass |
 |---|---|
-| First `[overlay] throttle` line | green, thermal status 0 |
+| First `[overlay] throttle` line | thermal status 0, headroom 0.70 or less (the colour may be red from Samsung's CPU ceiling alone) |
 | `thermal` on the pace lines | 0 or 1 on every line |
 | `headroom` | levels off below 1.0; best below 0.90 |
 | `GPU MHz` second number | stays at the top clock |
-| `CPU MHz` caps | stay at 3532 and 4473 |
+| `CPU MHz` caps | stay at 1996 and 1958 or higher (Samsung's ceiling for the app; a lower pair is heat) |
 | fps, light scene | 29 or more |
 | fps, outdoors | 19.5 or more |
 | `GPU clock floor` | `KGSL 0 % (0)` |

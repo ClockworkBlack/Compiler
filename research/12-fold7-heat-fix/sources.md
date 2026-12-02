@@ -35,6 +35,11 @@ Quotes and re-check notes: [evidence/L2-the-runners-gpu-clock-floor.md](evidence
 - https://raw.githubusercontent.com/LineageOS/android_kernel_oneplus_sm8750-devicetrees/lineage-23.2/qcom/graphics/gpu/sun-gpu-pwrlevels.dtsi — Qualcomm reference table, read 2026-12-02
 - https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/264
 
+## L3: What the runner does about heat on Android, and a heat governor for our build
+
+Quotes and re-check notes: [evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md](evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md)
+
+
 ## L4: Where the runner uses the CPU, and the cool profile
 
 Quotes and re-check notes: [evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md](evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md)
@@ -387,6 +392,48 @@ Quotes and re-check notes: [evidence/W7-coolers-fans-cases.md](evidence/W7-coole
 - https://www.kryozon.com/blogs/cooling-hub/stop-genshin-impact-phone-overheating-keep-your-device-cool-in-2026 — 2026-04-20, vendor blog
 - https://www.inverse.com/input/reviews/gamesir-f8-pro-snowgon-review-cooling-fan-temperature-test-mobile-gaming/amp — 2021-08-21, page only partly readable
 
+## W8: What the emulation community does about heat
+
+Quotes and re-check notes: [evidence/W8-what-the-emulation-community-does-about-heat.md](evidence/W8-what-the-emulation-community-does-about-heat.md)
+
+- https://raw.githubusercontent.com/enjoyerofslop/droidplay-core/main/dm/games/0400486024DEC000/README.md — main branch, read 2026-12-02; entry dated 2026-11-18
+- https://raw.githubusercontent.com/enjoyerofslop/droidplay-core/main/docs/reference/frame-rate.md — main, read 2026-12-02; checks dated 2026-11-18 and 2026-11-19
+- https://news.samsung.com/global/meet-the-samsung-galaxy-s25-edge-an-engineering-marvel-of-new-slim-hardware-innovation
+- https://github.com/enjoyerofslop/droidplay-core/pull/404 — merged 2026-11-12, re-read 2026-12-02
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/683 — opened 2026-11-26, closed 2026-11-30 (also above)
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases — read 2026-12-02 with the cache bypassed (also above)
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/710 — re-read 2026-12-02 (also above)
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/tags
+- https://git.eden-emu.dev/api/v1/repos/Wick3dPhant0m/BananaNative/pulls/710
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/703.patch — PR open into `preview`, read 2026-12-02; patch 6/8 dated Sat, 28 Nov 2026 (also above)
+- https://raw.githubusercontent.com/enjoyerofslop/droidplay-core/main/dm/android/gfx_vk.c
+- https://raw.githubusercontent.com/enjoyerofslop/droidplay-core/main/dm/android/plat_android.c
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/224 — opened 2026-11-13, open; re-read 2026-12-02
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/264 — 2026-11-14 (also above)
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/338 — opened 2026-11-15, open; Galaxy S25 SM-S931W; digests re-read 2026-12-02 (also above)
+- https://git.eden-emu.dev/api/v1/repos/Wick3dPhant0m/BananaNative/issues/224
+- https://git.eden-emu.dev/api/v1/repos/Wick3dPhant0m/BananaNative/issues/264
+- https://git.eden-emu.dev/api/v1/repos/Wick3dPhant0m/BananaNative/issues/372
+- https://git.eden-emu.dev/api/v1/repos/Wick3dPhant0m/BananaNative/issues/338/comments
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues?q=Fold7&type=all&state=all
+- https://github.com/Droid-Deck/DroidDeck/issues/64 — 2026-09-28; via W3.md:152 (also above)
+- https://xdaforums.com/t/samsung-heavy-throttling-in-games.4752883/ — published 2025-08-02, re-read 2026-12-02
+- https://api.github.com/repos/Droid-Deck/DroidDeck/issues/64/comments
+- https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/java/app/gamenative/powercontrol/drivers/SamsungPerformanceDriver.kt — master, read 2026-12-02
+- https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/AndroidManifest.xml — master, read 2026-12-02
+- https://sammyguru.com/gamenative-1-2-0-more-control-over-cpu-and-gpu-performance/ — 2026-08-21
+- https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/build.gradle.kts
+- https://technastic.com/improve-gaming-and-emulation-performance-one-ui-9 — 2026-08-11, read by the first pass
+- https://community.samsung.com/id/conversations/galaxy-s/thermal-guardian-threshold-not-working/r1_32552080
+- https://community.samsung.com/kr/conversations/galaxy/oneui-8-4%EC%B0%A8-%EB%B2%A0%ED%83%80-%EC%8A%A4%EC%BC%80%EC%A4%84%EB%9F%AC-%EC%99%84%EB%B2%BD%ED%95%98%EB%84%A4%EC%9A%94/r1_34490377 — 2025-08-05, one owner, a native game, phone not named
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/472 — re-read 2026-12-02; shipped in v0.3.50, Nov 2026
+- https://git.eden-emu.dev/eden-emu/eden/raw/branch/master/docs/user/Architectures.md — master, read 2026-12-02
+- https://www.androidauthority.com/samsung-galaxy-s25-ultra-emulator-test-3537850/
+- https://xdaforums.com/t/thermal-throttling-quick-tile-s25-plus-ultra.4717811/ — 2025-02-09, edited 2025-11-08; first-pass reading
+- https://github.com/The412Banner/Bannerlator/blob/main/README.md — main, read 2026-12-02 by the first pass
+- https://git.eden-emu.dev/eden-emu/eden/raw/branch/master/src/common/settings.h — master, 2026-12-02, first-pass reading
+- https://raw.githubusercontent.com/The412Banner/Bannerlator/main/README.md
+
 ## W10: Folded against unfolded, and display power
 
 Quotes and re-check notes: [evidence/W10-folded-against-unfolded-and-display-power.md](evidence/W10-folded-against-unfolded-and-display-power.md)
@@ -418,3 +465,44 @@ Quotes and re-check notes: [evidence/W10-folded-against-unfolded-and-display-pow
 - https://news.samsung.com/global/samsung-galaxy-z-flip5-and-galaxy-z-fold5-delivering-flexibility-and-versatility-without-compromise — 2023-07-26
 - https://news.samsung.com/global/samsung-galaxy-z-fold-6-and-z-flip-6-elevate-galaxy-ai-to-new-heights — 2024-07-10
 - https://news.samsung.com/us/253g-201g-engineering-behind-thinner-lighter-galaxy-z-fold/ — 2026-09-08
+
+## W12: Firmware and driver state of the SM-F966U1
+
+Quotes and re-check notes: [evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md](evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md)
+
+- https://doc.samsungmobile.com/SM-F966U1/034668250801/eng.html — Samsung, re-read 2 Dec 2026
+- https://samdb.org/model/SM-F966U1 — read 2 Dec 2026
+- https://github.com/bryanthaboi/gen1recomp/issues/3165 — 28 Nov 2026
+- https://fauxvkdb.canonspike.com/gpu/5143-44050001/d2a62324160c6858 — read 2 Dec 2026
+- https://fauxvkdb.canonspike.com/compare/5143-44050001/d2a62324160c6858/331feb137e558fbf — read 2 Dec 2026
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/145 — Nov 2026, S25+ SM-S936U, Android 17, re-read 2 Dec
+- https://github.com/Droid-Deck/DroidDeck/issues/1282 — 21 Oct 2026, S25 Ultra, "Build: BP4A.251205.006.S938BXXSCCZH1"
+- https://fauxvkdb.canonspike.com/compare/5143-44050001/25a6e9976b97b1ba/d2a62324160c6858
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/338 — 15-16 Nov 2026, re-read 2 Dec (also above)
+- https://github.com/azahar-emu/azahar/issues/1559 — 31 Dec 2025
+- https://github.com/edde746/plezy/issues/226 — 10 Jan 2026
+- https://github.com/bryanthaboi/gen1recomp/issues/1612 — 20 Aug 2026
+- https://github.com/google-ai-edge/LiteRT/issues/10192 — 23 Sep 2026, Galaxy S25
+- https://github.com/search?q=%224316f069ec%22&type=issues&s=created&o=desc
+- https://9to5google.com/2026/06/08/galaxy-z-fold-7-battery-life-updates-problems/ — 8 Jun 2026
+- https://www.sammobile.com/news/galaxy-z-fold-7-battery-life-issues-surface-after-one-ui-8-5-update/ — 9 Jun 2026
+- https://community.samsung.com/us/conversations/mobile-tips/Galaxy-Mobile-Devices-Battery-Drain-After-Update/us_3456064 — Samsung Community Manager, 12 Jan 2026
+- https://www.androidauthority.com/samsung-galaxy-s24-s25-one-ui-9-battery-drain-3727166/ — 23 Oct 2026, archive copy
+- https://www.techrepublic.com/article/news-samsung-one-ui-9-battery-drain-update-complaints/ — 26 Oct 2026
+- https://source.android.com/docs/core/runtime/configure — AOSP, read 2 Dec 2026
+- https://developer.android.com/about/versions/17/behavior-changes-all — re-read 2 Dec 2026
+- https://source.android.com/docs/core/perf/memory-limiter — read 2 Dec 2026
+- https://www.sammyfans.com/2026/08/21/samsung-android-17-per-app-memory-limits/ — 21 Aug 2026
+- https://www.apkmirror.com/apk/samsung-electronics-co-ltd/game-optimizing-service/ — read 2 Dec 2026
+- https://www.apkmirror.com/apk/samsung-electronics-co-ltd/samsung-device-health-manager-service/ — read 2 Dec 2026
+- https://www.samsung.com/us/support/troubleshoot/TSG10013044/ — Samsung US, 15 Jun 2026
+- https://fauxvkdb.canonspike.com/device/samsung-sm-f966u — 15 Nov 2026
+- https://fauxvkdb.canonspike.com/gpu/5143-44050001 — read 2 Dec 2026
+- https://developer.android.com/about/versions/17/behavior-changes-17 — read 2 Dec 2026
+- https://github.com/utkarshdalal/GameNative/pull/2520 — re-read 2 Dec 2026
+- https://piunikaweb.com/2026/05/13/one-ui-8-5-breaks-gamehub-on-galaxy-devices/ — 13 May 2026, secondary
+- https://www.sammobile.com/news/galaxy-z-fold-8-ultra-may-get-thermal-performance-improvements-with-august-update/ — 29 Jul 2026
+- https://www.sammobile.com/news/first-galaxy-z-fold-8-ultra-fold-8-update-now-available-more-users/ — 12 Aug 2026
+- https://www.sammobile.com/news/does-galaxy-z-fold-8-ultra-use-vapor-chamber-cooling/ (also above)
+- https://nokiapoweruser.com/samsung-galaxy-z-fold-8-z-flip-8-august-2026-update-applock/
+- https://raw.githubusercontent.com/KhronosGroup/Vulkan-Docs/main/appendices/VK_QCOM_queue_perf_hint.adoc — first pass, read 2 Dec 2026

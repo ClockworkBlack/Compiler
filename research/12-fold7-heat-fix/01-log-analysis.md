@@ -90,7 +90,7 @@ The log has no scene names or button presses, so it cannot say whether the heavy
 | 160 MHz | 285 to 305 ms | 3.0 to 3.5 fps | 41 to 44 ms |
 | 222 MHz | 209 to 211 ms | 4.5 to 4.6 fps | 42 to 43 ms |
 
-Both clock steps give the same full-clock figure, which is the log's own check that GPU time follows the clock. 41 to 44 ms is about 20 fps on this runner, whose frames last a whole number of 60 Hz ticks (60, 30, 20 or 15 fps). The same game on another Adreno 830 device at full clock needed 28 to 31 ms in Kokiri Forest (a different driver and view, so not a like-for-like figure).
+Both clock steps give the same full-clock figure, which is the log's own check that GPU time follows the clock. At this phone's top step of 1,200 MHz the same scaling gives 38 to 41 ms. Either figure is about 20 fps on this runner, whose frames last a whole number of 60 Hz ticks (60, 30, 20 or 15 fps). The same game on another Adreno 830 device at full clock needed 28 to 31 ms in Kokiri Forest (a different driver and view, so not a like-for-like figure).
 
 **The CPU caps are a second limit.** With the caps at 1.7 to 2.0 GHz the host's CPU work alone took 75 to 94 ms a frame, which allows 11 to 13 fps. That figure is inflated by this session's own troubles (a compile thread running beside the game, memory being swapped): the runner's notes record 20 to 24 fps for this game at a 1,996 MHz cap on the same chip.
 
@@ -144,6 +144,8 @@ No session that day started cool. Together they give this phone's ladder so far:
 
 So thermal status 2 already takes a fifth to a half of the GPU. The targets need status 0 or 1 for the whole session.
 
+The CPU caps never went above 1,996 / 1,958 MHz in this log. A Galaxy S25 and an S25+ running this runner logged the same pair at thermal status 0, one of them at headroom 0.62. That pair is most likely a ceiling Samsung keeps on the app while it is in front, not a heat step: about 57 % and 44 % of the two clusters' top clocks. The runner's dot turns red below 65 %, so on this phone the dot can be red with no heat at all.
+
 The readings do not fit one simple threshold table: status 3 was seen at headroom 0.97 while warming, and status 4 was still held at 1.04 while cooling. Samsung's heat manager either holds a status for a while as the phone cools or uses more than one sensor.
 
 ## 9. What this log cannot tell
@@ -163,11 +165,11 @@ A 30-minute run that meets the targets shows, on the same lines:
 
 | Reading | Pass |
 |---|---|
-| First `[overlay] throttle` line | green or yellow, thermal status 0, headroom 0.70 or less |
+| First `[overlay] throttle` line | thermal status 0, headroom 0.70 or less (the colour can be red from Samsung's CPU ceiling alone) |
 | `thermal` on every pace line | 0 or 1 |
 | `headroom` | levels off below 1.0 instead of climbing through it |
 | Second number of `GPU MHz` | at the top clock (1,200) |
-| `CPU MHz` caps | 3,532 and 4,473, or at least above 2,500 |
+| `CPU MHz` caps | 1,996 and 1,958 or higher. A lower pair means heat (see section 8) |
 | fps | 29 or more in light scenes, 19.5 or more outdoors |
 | `GPU clock floor` | `KGSL 0 % (0)` |
 | `prewarm:` | a completion line early in the log, and no `took … ms (prewarm)` lines after it |

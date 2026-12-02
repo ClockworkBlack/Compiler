@@ -24,6 +24,15 @@ Second, falling to about half is normal for this chip in a thin phone, not a fau
 
 A cool outside does not mean an unthrottled chip: an open Fold 8 lying on a mat read 36 °C outside while its internal sensor rose from 35 to 45 °C and its score fell to 51 %. Judge every step by the thermal status, headroom and clock caps in the log, not by touch.
 
+This game on Samsung phones, measured by a sibling runner project (DroidPlay Core):
+
+| Phone | Run | Result |
+|---|---|---|
+| Galaxy S25 Edge (same chip, slab, vapor chamber) | 15 minutes standing in Kokiri Forest, from thermal status 0 and a battery at 30 °C or less, one run per setting | 21.0 to 30.0 fps by build and render scale; the GPU's thermal cap fell to 660–1,050 MHz within minutes |
+| Galaxy Z Fold 8 (book-style foldable, graphite cooling, newer chip) | 13-minute forest route from a cool start; cooler use not stated | thermal status 2 within 2 minutes and 3 to 4 later; it still held 29 to 30 fps there with reduced settings |
+
+The S25 Edge figures are an upper bound for a Fold 7. Nobody has published minutes 15 to 30 of this game on any Samsung phone.
+
 Real games at capped frame rates run cooler than stress tests. After an hour of Genshin Impact at maximum settings one reviewer measured 38.4 °C at the hottest spot, against 43.4 °C after the 20-minute stress test.
 
 ## 2. Room
@@ -57,7 +66,7 @@ Take the phone out of its case for play and for cooling down. The evidence is mi
 
 | Option | Evidence | Verdict for this phone |
 |---|---|---|
-| Peltier (thermoelectric) cooler on the back glass | The only accessory with measured sustained gains, all on other phones: ROG Phone 9 Pro (same chip family) 63 % to 98.5 % stress-test stability; ROG Phone 8 Pro 77–79 % to 91–93 %; a Pixel 8 from 43–44 °C to 31 °C with no frame-rate gain. The ROG figures include a performance mode that only unlocks with the cooler attached | Worth one purchase and one test. Expect less than the ROG figures. Nobody has measured one on a Fold 7 |
+| Peltier (thermoelectric) cooler on the back glass | The only accessory with measured sustained gains, all on other phones: ROG Phone 9 Pro (same chip family) 63 % to 98.5 % stress-test stability; ROG Phone 8 Pro 77–79 % to 91–93 %; a Pixel 8 from 43–44 °C to 31 °C with no frame-rate gain. The ROG figures include a performance mode that only unlocks with the cooler attached. Two Samsung reports cut the other way: a Galaxy A54 owner's clip-on cooler held the phone at status 3 instead of 4, and a Galaxy S24 Ultra owner still saw 366 MHz GPU with a cool battery, with the cooler not over the chip | Worth one purchase and one test, placed over the chip. Expect less than the ROG figures. Nobody has measured one on a Fold 7 |
 | A desk fan across the open phone | A lab note on another thin foldable: a little airflow "restored some performance". Not measured here | Cheap; test it as its own arm |
 | Fan-only clip coolers, "cooling" cases | Built-in micro-fans changed stress results within the margin of error on a phone with this chip; a passive vapor-chamber case did nothing measurable | Skip |
 
