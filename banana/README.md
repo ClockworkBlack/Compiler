@@ -30,7 +30,9 @@ The build starts from v0.3.54 and changes only the Vulkan replay (`dm/gfx/vk_and
 
 The F7 app is a test build: it doesn't offer official updates, and the official app's updates don't touch it. When the new team's first release comes out, you can switch to it the same way (export pack, back up saves).
 
-**Signing:** set the repository secret `F7_DEBUG_KEYSTORE_B64` (the one the GameNative F7 build uses) so each new F7 build installs as an update of the last one. Without it, every run signs with a new key, and you have to uninstall the old F7 app first (back up saves first).
+**Signing with your own key, off GitHub:** every build also pushes its APK to the ref `refs/builds/banana-f7` (not a branch or tag). Fetch it with `git fetch origin refs/builds/banana-f7` and sign it with `scripts/sign_apk_v2.py <apk> <signed.apk> <keystore.p12>` (needs `pip install cryptography`). The script swaps in a v2 signature and leaves every file in the APK where it is. Keep the keystore out of this repository: it is public.
+
+**Or signing on GitHub:** set the repository secret `F7_DEBUG_KEYSTORE_B64` (the one the GameNative F7 build uses) so each new F7 build installs as an update of the last one. Without it, every run signs with a new key, and you have to uninstall the old F7 app first (back up saves first).
 
 ## Changing the build
 
