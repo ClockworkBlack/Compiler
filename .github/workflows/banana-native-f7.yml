@@ -59,6 +59,24 @@ jobs:
         run: |
           bash compiler/banana/scripts/apply-picks.sh bn compiler/banana out/banana-f7-changes.diff 2>&1 | tee logs/picks.log
           git -C bn log --oneline "$BASE_COMMIT"..HEAD | sed 's/^/applied: /' >> out/build-info.txt
+      - name: Hand the patched source over for review (refs/builds/banana-f7-review)
+        # The paths the picks touch and the code that decides how they behave (switch defaults, pack checks,
+        # the launcher's options), read in the session that reviews them; eden-emu cannot be reached there.
+        run: |
+          paths="dm/gfx/vk_android dm/host dm/games/game.py dm/games/README.md dm/games/0400486024DEC000/game.tsv
+                 android/app/build.gradle android/app/src/main/java android/app/src/main/cpp/CMakeLists.txt android/host/CMakeLists.txt
+                 android/README.md android/ONDEVICE.md android/SHADERS.md scripts/pack_android.py
+                 docs/env_switches.tsv docs/advanced_settings.tsv docs/reference/memory.md docs/reference/rendering.md"
+          keep=""; for p in $paths; do git -C bn ls-tree -d -r --name-only HEAD -- "$p" | grep -q . || git -C bn ls-files --error-unmatch "$p" >/dev/null 2>&1 && keep="$keep $p"; done
+          rm -rf review && mkdir -p review/src
+          # shellcheck disable=SC2086
+          git -C bn archive HEAD -- $keep | tar -x -C review/src
+          cp out/banana-f7-changes.diff out/build-info.txt review/
+          git -C bn diff --stat "$BASE_COMMIT" HEAD > review/changes-stat.txt
+          du -sh review
+          cd review && git init -q && git add . \
+            && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 source for review, from ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7-review
 
       - name: Stage from the official ${{ env.BASE_TAG }} APK
         run: |
@@ -137,12 +155,18 @@ jobs:
             [ "$a" = "$b" ] && echo "$so: same as the official APK" || echo "::warning::$so differs from the official APK"
           done | tee -a out/build-info.txt
           cat out/build-info.txt
+      - name: Compare with the official APK, and check that its packs still fit
+        run: |
+          python3 -I compiler/banana/scripts/compare_apks.py official.apk out/*.apk --games "$GAMES" --out out/apk-compare.txt
+          for g in ${GAMES//,/ }; do
+            python3 -I compiler/banana/scripts/check_pack_fit.py official.apk out/*.apk --game "$g" | tee "out/pack-fit-$g.txt"
+          done
 
       - name: Hand the APK over for signing (refs/builds/banana-f7)
         # The signing key stays off GitHub: the APK goes to a ref outside branches and tags, where the
         # session that holds the key fetches it, signs it and hands it to the owner.
         run: |
-          rm -rf handover && mkdir handover && cp out/*.apk out/SHA256SUMS out/build-info.txt handover/
+          rm -rf handover && mkdir handover && cp out/*.apk out/SHA256SUMS out/build-info.txt out/apk-compare.txt out/pack-fit-*.txt handover/
           cd handover && git init -q && git add . \
             && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 build of ${{ github.sha }}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7
@@ -157,4 +181,52 @@ jobs:
         with:
           name: banana-native-f7-logs
           path: logs
+          if-no-files-found: ignore
+
+  # Upstream's own host unit tests for the picked code, on an arm64 machine like the phone. Each test runs on
+  # the plain base and on the patched tree, so a test that already failed on the base is not blamed on a pick.
+  host-tests:
+    name: Host unit tests (arm64)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+      - name: Read banana/pins.env
+        run: grep -E '^[A-Z][A-Z0-9_]*=' compiler/banana/pins.env | tee -a "$GITHUB_ENV"
+      - name: Fetch the base and apply the picks
+        run: |
+          git init -q bn && cd bn && git remote add origin "$BANANA_REPO"
+          for i in 1 2 3; do git fetch --quiet --depth 1 origin "refs/tags/$BASE_TAG:refs/tags/$BASE_TAG" && break; sleep $((i*15)); done
+          git checkout -q "$BASE_TAG"
+          git fetch --quiet --shallow-since=2026-11-15 origin android || true
+          cd .. && git -C bn worktree add -q ../base "$BASE_TAG"
+          bash compiler/banana/scripts/apply-picks.sh bn compiler/banana changes.diff > picks.log 2>&1 || { cat picks.log; exit 1; }
+      - name: Tools
+        run: sudo apt-get install -y -qq clang lld libzstd-dev liblz4-dev zlib1g-dev > /dev/null; clang --version | head -1
+      - name: Run the tests
+        run: |
+          T="$HOST_TESTS"
+          # shellcheck disable=SC2086
+          { bash compiler/banana/scripts/run-host-tests.sh base base test-logs $T
+            bash compiler/banana/scripts/run-host-tests.sh bn f7 test-logs $T; } | tee results.txt
+          echo "--- verdict"
+          bad=0
+          for t in $T; do
+            b=$(awk -v t="$t" '$1=="base" && $3==t {print $2}' results.txt); f=$(awk -v t="$t" '$1=="f7" && $3==t {print $2}' results.txt)
+            if [ "$f" = PASS ]; then v="ok"; elif [ "$b" != PASS ]; then v="fails on the base too ($b), not a pick's"; else v="BROKEN by the picks"; bad=1; fi
+            echo "$t: base $b, F7 $f: $v" | tee -a verdict.txt
+          done
+          for t in $T; do echo "::group::$t (F7)"; tail -40 "test-logs/f7-$t.log"; echo "::endgroup::"; done
+          exit $bad
+      - name: Keep the test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: banana-native-f7-host-tests
+          path: |
+            results.txt
+            verdict.txt
+            test-logs
           if-no-files-found: ignore

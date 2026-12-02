@@ -1,23 +1,29 @@
 # Upstream commits applied on top of BASE_TAG, in order. One line per commit:
 #   <commit SHA><TAB><path>[ <path> ...][<TAB><ref to fetch it from>[<TAB><files merged keeping both sides' lines>]]
-# The fourth column is for tables two picks both add rows to (vka_auto.h's driver rules); the build then
-# compiles and checks the result.
-# Only the listed paths are taken from each commit. Leave out profile files (dm/games/*/game.tsv), shader
-# and translator sources and the chain headers: those make the app ask to Prepare again. Tests and docs
-# are left out too (the APK build does not use them).
+# The fourth column is for tables two picks both add rows to (vka_auto.h's driver rules, the switch lists);
+# the build then compiles and checks the result.
+#
+# What may be taken without making the official app's pack stale (read in v0.3.54's packer, scripts/pack_android.py
+# and dm/gfx/tools/dmsh_chain.py; banana/README.md has the details):
+#   - the code rewrite key covers the REWRITER files in dm/tools, the module, the profile's patches.py and only the
+#     build and fps_decouple rows of game.tsv;
+#   - the shader library's stamp covers the shader tables and only the nvn_* and shader_* rows of game.tsv, and its
+#     version (DMSH_VK_CHAIN) the translator and chain tools.
+# So: no dm/tools REWRITER files, no patches.py, no build / fps_decouple / nvn_* / shader_* rows, no shader tables, no
+# translator or chain files. The host (dm/gfx/vk_android, dm/host), game.py's host rows and docs/*.tsv are fine.
 
-# PR #629 (merged 30 Nov 2026): Keep cave walls closes the depth pass at only every n-th occlusion report
-# (DM_VK_OQ_SPLIT_EVERY). Commit 1 is the code; commit 2 only moves Ocarina's profile value from 4 to 3,
-# so it is left out and DM_VK_OQ_SPLIT_EVERY=3 is set as an environment line instead (README).
-4188207a16b62411e2f61e9da3b7c692ca8af6db	dm/gfx/vk_android/vka_exec.c dm/games/game.py
+# PR #629 (merged 30 Nov 2026): Keep cave walls closes the depth pass at only every n-th occlusion report.
+# Commit 1: DM_VK_OQ_SPLIT_EVERY and the profile key occlusion_split_every (set to 4); commit 2: the profile value 3.
+4188207a16b62411e2f61e9da3b7c692ca8af6db	dm/gfx/vk_android/vka_exec.c dm/games/game.py dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv docs/advanced_settings.tsv	refs/pull/629/head
+232811e21d40786ab8ca4f8cf33550c9198f8198	dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv	refs/pull/629/head
 
 # PR #776 (merged 1 Dec 2026): the Qualcomm driver's host blocks from one arena (DM_VK_HOSTMEM_ARENA, on by
 # default on Qualcomm's driver). Fixes long Ocarina sessions ending at the memory-map limit; measured on an
 # AYN Odin 3 (Adreno 830): 45,498 maps after 185,000 frames against 56,846 after 144,000 without, same fps.
-1343d316853bb4f33822bd29e295a65ee8504d93	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_dev.c dm/gfx/vk_android/vka_hostmem.c dm/gfx/vk_android/vka_hostmem.h	refs/pull/776/head
+1343d316853bb4f33822bd29e295a65ee8504d93	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_dev.c dm/gfx/vk_android/vka_hostmem.c dm/gfx/vk_android/vka_hostmem.h dm/host/tests/t_android_auto.c dm/host/tests/t_android_hostmem.c docs/env_switches.tsv docs/advanced_settings.tsv	refs/pull/776/head	docs/env_switches.tsv docs/advanced_settings.tsv
 
 # PR #661 (open; author of #629): one push with the host's own layout before the first push after a set bind
 # (DM_VK_PUSH_AFTER_SET, on by default on Qualcomm's driver). Removes the white, yellow and blue shards inside
 # Kokiri Forest on Qualcomm's driver; measured on an AYN Odin 3 (Adreno 830): 0 bad pixels against 2,000-5,100,
 # GPU time unchanged. #629's flicker counts were made on a build with it.
-ab60de76d32127d1e0eedd3e63c0d9bc49af0b35	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_draw.c	refs/pull/661/head	dm/gfx/vk_android/vka_auto.h
+ab60de76d32127d1e0eedd3e63c0d9bc49af0b35	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_draw.c docs/env_switches.tsv docs/advanced_settings.tsv	refs/pull/661/head	dm/gfx/vk_android/vka_auto.h docs/env_switches.tsv docs/advanced_settings.tsv
