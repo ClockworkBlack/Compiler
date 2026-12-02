@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write   # only for the hand-over ref below (refs/builds/banana-f7), never a branch
 
 defaults:
   run:
@@ -138,6 +138,14 @@ jobs:
           done | tee -a out/build-info.txt
           cat out/build-info.txt
 
+      - name: Hand the APK over for signing (refs/builds/banana-f7)
+        # The signing key stays off GitHub: the APK goes to a ref outside branches and tags, where the
+        # session that holds the key fetches it, signs it and hands it to the owner.
+        run: |
+          rm -rf handover && mkdir handover && cp out/*.apk out/SHA256SUMS out/build-info.txt handover/
+          cd handover && git init -q && git add . \
+            && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 build of ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7
       - name: Keep the APK
         uses: actions/upload-artifact@v4
         with:
