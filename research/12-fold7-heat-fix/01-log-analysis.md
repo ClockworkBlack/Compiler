@@ -125,13 +125,13 @@ The Fold 7's own thresholds are not public. `adb shell dumpsys thermalservice` p
 
 ## 8. The day's sessions side by side
 
-The same phone ran the game at least four times on 1 December. Three starts have a thermal reading (2, 2 and 4); one evening run has none. The first three are known from their records in the game's manifest (branches `claude/oot-fold7-first-session` and `ccr-61bde192-5ivz6k`), not from logs read here.
+The same phone ran the game at least four times on 1 December, and every start has a thermal reading: 2, 2, 3 and 4. The 08:05 session is known from its record in the game's manifest. The 22:23 and 23:20 sessions were first known only from records too, which split the 22:23 log into two runs and missed 23:20; on 2 December both logs were read with `python3 kit/f7.py heat log` and in the F7 build's analysis ([banana/research/2026-12-02-build3/](../../banana/research/2026-12-02-build3/README.md)), and the rows below are from them. Those two logs are the owner's and are not stored in this folder.
 
 | Session | Start | During play | GPU clock | Frame rate |
 |---|---|---|---|---|
 | 08:05, official v0.3.54, 19 minutes | thermal status 2 five seconds after launch; 8.5 GB already in compressed swap | status 1 to 2 for the first 4.7 minutes of play, then status 3 (headroom 0.97 to 1.03) | 1,200 MHz as play began; 607 to 967 at status 2; 389 to 607 at status 3 | light scenes 29.7 fps median; open scenes 17.7; 26.6 at status 2 and 20.7 at status 3 |
-| Evening, first run of the F7 build, first 30 s | thermal status 2; CPU capped near 1.4 GHz | menus only | 525 MHz (whether this was the cap or the running clock is not in the record) | 30.0 in the title and opening |
-| Evening, second run of the F7 build | no thermal reading in the record | Android closed the game for memory at the first save load | — | — |
+| 22:23, F7 build `fa69b84`, 83 s, the first save load on an empty pipeline cache | thermal status 2, headroom 0.89 | status 2 throughout; CPU caps down to 1,363 MHz; Android closed the game for memory during the save load (a 35.7 s frame, MemAvailable 1,554 MiB, 2,324 MiB of the game in swap) | 443 to 660 MHz (the running clock equalled the cap) | menus 29.9 median; the save load 10.9, then 1.9 |
+| 23:20, F7 build `fa69b84`, 81 s | thermal status 3, headroom 1.00 | status 3 throughout; CPU caps down to 960 / 1,017 MHz during a compile burst | 443 to 660 MHz (607 at most in play) | menus 30.0 median; light scenes 15.0 (14.7 to 17.9); open scenes 8.6 (6.0 to 8.6), GPU-bound |
 | 23:30, F7 build `775548bf`, 2.5 minutes (this file) | thermal status 4, headroom 1.16 | status 4 throughout | 160 to 222 MHz | menus 28 to 30; 3D scene 2.8 to 4.6 |
 
 No recorded start that day was cool. Together they give this phone's ladder so far:
@@ -140,11 +140,11 @@ No recorded start that day was cool. Together they give this phone's ladder so f
 |---|---|---|
 | 0 | not yet observed on this phone | — |
 | 1 | no cap recorded; 1,200 MHz was read once, as play began in the morning session at status 1 or 2 | all, once |
-| 2 (moderate) | 607 to 967 MHz in play (525 in the menus-only run, where the record does not say whether it was the cap) | 51 to 81 % |
-| 3 (severe) | 389 to 607 MHz | 32 to 51 % |
+| 2 (moderate) | 607 to 967 MHz in play in the morning session; 443 to 660 MHz through the 22:23 session's menus and save load | 37 to 81 % |
+| 3 (severe) | 389 to 607 MHz in play (the morning and 23:20 sessions); 660 in the 23:20 session's menus | 32 to 55 % |
 | 4 (critical) | 160 to 222 MHz | 13 to 19 % |
 
-So thermal status 2 already takes a fifth to a half of the GPU. The targets need status 0 or 1 for the whole session.
+So thermal status 2 already takes a fifth to nearly two thirds of the GPU. The targets need status 0 or 1 for the whole session.
 
 The CPU caps never went above 1,996 / 1,958 MHz in this log. A Galaxy S25+ running this runner logged the same pair at thermal status 0 (headroom about 0.80); the research notes hold a second such line from a Galaxy S25 (headroom 0.62) that was not re-checked. That pair is most likely a ceiling Samsung keeps on the app while it is in front, not a heat step: about 57 % and 44 % of the two clusters' top clocks. The runner's dot turns red below 65 %, so on this phone the dot can be red with no heat at all. The pair says nothing the other way either: this log has it at thermal status 4 (lines 1444 to 1574).
 

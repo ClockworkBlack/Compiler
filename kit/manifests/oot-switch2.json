@@ -227,6 +227,19 @@
       ],
       "fix": "F7 build 3: the GPU clock floor follows the frame (menus to the governor), mesh arenas sized so a submission no longer runs out, the mist NaN fix, uniform words read as the GPU sees them, occlusion flip counters and A/B sliders for the flicker; start sessions cool",
       "grade": "two logs, measured; build 3 not yet run on the phone"
+    },
+    {
+      "date": "2026-12-01",
+      "device": "Galaxy Z Fold 7 SM-F966U1, Android 16 (SDK 36), Qualcomm 0x80320027",
+      "build": "Banana Native F7 fa69b84 (22:23, 23:20) and 775548bf (23:30)",
+      "tool": "python3 kit/f7.py heat log <file> (read on 2 Dec 2026)",
+      "observed": [
+        "22:23 (659ef007, first save load, fresh cache): HOT; start thermal status 2 (moderate), headroom 0.89; GPU cap 443-660 MHz, CPU caps 1363-2227 MHz; menus 29.9 fps (6 windows); 83 s, then closed by Android for memory (MemAvailable 1554 MiB, 2324 MiB of the game in swap)",
+        "23:20 (b808f6f8): HOT; start thermal status 3 (severe), headroom 1.00; GPU cap 443-660 MHz, CPU caps 960-1958 MHz; menus 30.0 fps (5 windows), light scenes 15.0 fps (2), open scenes 8.6 fps (8); 193 slow compiles for 99.1 s beside the game; MemAvailable down to 1463 MiB",
+        "23:30 (6aaa2771, about 8.5 min after 23:20 ended): HOT; start thermal status 4 (critical), headroom 1.16; GPU cap 160-222 MHz, CPU caps 960-1958 MHz; menus 30.0 fps (11 windows), light scenes 5.3 fps (2), open scenes 3.5 fps (13); 200 slow compiles for 120.8 s; MemAvailable down to 909 MiB",
+        "Every window of all three sessions was at thermal status 2 or worse; the GPU clock floor read KGSL 100 % in every scene (before build 3's floor change)"
+      ],
+      "grade": "three logs read by the kit's heat tool; no cool start yet, so none of them says what the game does on a cool phone"
     }
   ]
 }
