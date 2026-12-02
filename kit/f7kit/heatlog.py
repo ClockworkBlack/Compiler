@@ -24,10 +24,13 @@ START_HOT_STATUS = 2         # "moderate": the runner's overlay is red from here
 START_HOT_HEADROOM = 0.85
 CAP_FREE = 0.85              # a cluster capped below 85 % of its top clock is throttled (overlay: yellow)
 CAP_HARD = 0.65              # below 65 %: heavily throttled (overlay: red)
-# The Adreno 830's clock steps in Samsung's kernel source for this chip; the top step is 1100 or 1200 by speed bin.
+# The Adreno 830's clock steps in Samsung's kernel source for this chip. The Fold 7's log of the morning of
+# 1 Dec 2026 read 1200 MHz as play began, so 1200 is this phone's top step.
 GPU_STEPS_MHZ = {"Adreno (TM) 830": (160, 222, 342, 389, 443, 525, 607, 660, 734, 832, 900, 967, 1050, 1100, 1200)}
-GPU_TOP_MHZ = {"Adreno (TM) 830": 1100}   # the lower of the two top steps: a cap under it is a real cap
-HEAVY_DRAWS = 500                         # a window with this many draws a frame is a 3D scene, not a menu
+GPU_TOP_MHZ = {"Adreno (TM) 830": 1200}
+# Kinds of scene by draws a frame, as the first Fold 7 session was read: under 100 is a menu or a movie,
+# under 1,000 a light scene (target 30 fps), 1,000 or more an open scene (target 20 fps).
+MENU_DRAWS, HEAVY_DRAWS = 100, 1000
 TARGET_LIGHT_FPS, TARGET_HEAVY_FPS = 30.0, 20.0
 FOLD7_SCREENS = {"1080x2520": "cover screen (folded)", "2520x1080": "cover screen (folded)",
                  "1968x2184": "main screen (unfolded)", "2184x1968": "main screen (unfolded)"}
@@ -258,23 +261,31 @@ def analyze(parsed: Dict) -> Dict:
         top = GPU_TOP_MHZ.get(facts.get("gpu", ""))
         if top and max(gcap) < CAP_HARD * top:
             add(("fail", f"GPU clock capped at {min(gcap)} to {max(gcap)} MHz for the whole session; this GPU reaches "
-                         f"about {top} MHz on a cool phone. GPU times in this log are {top // max(gcap)} to "
+                         f"{top} MHz on a cool phone. GPU times in this log are about {top // max(gcap)} to "
                          f"{top // min(gcap)} times what a cool phone would need."))
 
     def _median(vals):
         vals = sorted(vals)
         return None if not vals else vals[len(vals) // 2] if len(vals) % 2 else (vals[len(vals) // 2 - 1] + vals[len(vals) // 2]) / 2
 
-    light = [r["fps"] for r in pace if r["fps"] is not None and r["draws"] < HEAVY_DRAWS]
-    heavy = [r["fps"] for r in pace if r["fps"] is not None and r["draws"] >= HEAVY_DRAWS]
-    rep["fps"] = {"light_median": _median(light), "light_windows": len(light),
+    timed = [r for r in pace if r["fps"] is not None]
+    menus = [r["fps"] for r in timed if r["draws"] < MENU_DRAWS]
+    light = [r["fps"] for r in timed if MENU_DRAWS <= r["draws"] < HEAVY_DRAWS]
+    heavy = [r["fps"] for r in timed if r["draws"] >= HEAVY_DRAWS]
+    rep["fps"] = {"menu_median": _median(menus), "menu_windows": len(menus),
+                  "light_median": _median(light), "light_windows": len(light),
                   "heavy_median": _median(heavy), "heavy_windows": len(heavy)}
-    for name, vals, target in (("3D scenes", heavy, TARGET_HEAVY_FPS), ("menus and light scenes", light, TARGET_LIGHT_FPS)):
+    by_status: Dict[int, List[float]] = {}
+    for r in timed:
+        if r["draws"] >= MENU_DRAWS and r["thermal"] >= 0:
+            by_status.setdefault(r["thermal"], []).append(r["fps"])
+    rep["fps_by_status"] = {st: {"median": _median(v), "windows": len(v)} for st, v in sorted(by_status.items())}
+    for name, vals, target in ((f"open scenes ({HEAVY_DRAWS} draws a frame or more)", heavy, TARGET_HEAVY_FPS),
+                               (f"light scenes ({MENU_DRAWS} to {HEAVY_DRAWS - 1} draws a frame)", light, TARGET_LIGHT_FPS)):
         med = _median(vals)
         if med is not None and len(vals) >= 3 and med < 0.97 * target:
-            what = f"{name} ({HEAVY_DRAWS} draws a frame or more)" if vals is heavy else name
             add(("warn" if hot_start else "fail",
-                 f"Frame rate in {what}: median {med:.1f} fps over {len(vals)} windows, target {target:g}."
+                 f"Frame rate in {name}: median {med:.1f} fps over {len(vals)} windows, target {target:g}."
                  + (" The phone was hot, so this is the throttled rate, not the game's." if hot_start else "")))
 
     floors = {r["floor"] for r in pace if r["floor"]}
@@ -368,13 +379,14 @@ def format_report(rep: Dict, name: str = "") -> str:
     if rep.get("gpu_cap_mhz"):
         out.append(f"  GPU cap: {rep['gpu_cap_mhz']['min']} to {rep['gpu_cap_mhz']['max']} MHz")
     fps = rep.get("fps") or {}
-    if fps.get("light_windows") or fps.get("heavy_windows"):
-        parts = []
-        if fps.get("light_windows"):
-            parts.append(f"menus and light scenes {fps['light_median']:.1f} fps ({fps['light_windows']} windows)")
-        if fps.get("heavy_windows"):
-            parts.append(f"3D scenes {fps['heavy_median']:.1f} fps ({fps['heavy_windows']} windows)")
+    parts = [f"{label} {fps[key + '_median']:.1f} fps ({fps[key + '_windows']} windows)"
+             for key, label in (("menu", "menus and movies"), ("light", "light scenes"), ("heavy", "open scenes"))
+             if fps.get(key + "_windows")]
+    if parts:
         out.append("  Median frame rate: " + ", ".join(parts))
+    if len(rep.get("fps_by_status") or {}) > 1:
+        out.append("  In 3D by thermal status: " + ", ".join(
+            f"status {st} {v['median']:.1f} fps ({v['windows']} windows)" for st, v in rep["fps_by_status"].items()))
     if f.get("ended"):
         out.append(f"  End: {f['ended']}")
     out.append("")

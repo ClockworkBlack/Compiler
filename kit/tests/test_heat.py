@@ -68,13 +68,14 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["throttled_share"], 1.0)
         self.assertLess(rep["headroom_per_min"], 0)                         # it was cooling while it ran
         self.assertEqual(rep["gpu_cap_mhz"], {"min": 160, "max": 222})
-        self.assertEqual((rep["fps"]["light_windows"], rep["fps"]["heavy_windows"]), (3, 3))
+        self.assertEqual((rep["fps"]["menu_windows"], rep["fps"]["light_windows"], rep["fps"]["heavy_windows"]), (3, 0, 3))
         self.assertEqual(rep["fps"]["heavy_median"], 4.0)
+        self.assertEqual(rep["fps_by_status"], {4: {"median": 4.0, "windows": 3}})
         text = heatlog.format_report(rep, "x.log")
         for needle in ("already hot when the game started", "cooling while the game ran", "960 of 3532 MHz",
                        "DM_VK_GPU_FLOOR=0", "Background pipeline compiles", "compressed swap",
-                       "cover screen (folded)", "main screen (unfolded)", "3D scenes 4.0 fps",
-                       "median 4.0 fps over 3 windows, target 20"):
+                       "cover screen (folded)", "main screen (unfolded)", "open scenes 4.0 fps",
+                       "median 4.0 fps over 3 windows, target 20", "reaches 1200 MHz"):
             self.assertIn(needle, text)
         self.assertNotIn("/sdcard", str(heatlog.parse(_log("runner-hot.log"))["facts"].get("env")))
 
@@ -120,7 +121,7 @@ class PhoneCheckTest(unittest.TestCase):
         v = heat.judge(r)
         self.assertEqual((r["thermal_status"], r["skin_c"], r["battery_c"]), (0, 30.0, 29.0))
         self.assertAlmostEqual(r["headroom"], (30.0 - 13.0) / 30.0)          # severe 43 C, 30 degrees a unit
-        self.assertEqual((r["gpu_mhz"], r["gpu_cap_mhz"], r["gpu_top_mhz"]), (160, 1100, 1100))
+        self.assertEqual((r["gpu_mhz"], r["gpu_cap_mhz"], r["gpu_top_mhz"]), (160, 1100, 1200))   # 1100 of 1200: no cap
         self.assertEqual(r["power"], "battery")
         self.assertEqual(r["swap_used_mib"], 949)                               # 20480 - 19531 MiB
         self.assertTrue(v["ready"])
@@ -134,7 +135,7 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertFalse(v["cool"])
         joined = " ".join(v["wait"])
         for needle in ("Thermal status 4 (critical)", "headroom 1.16", "Battery 41.5 C", "policy0 960 of 3532 MHz",
-                       "GPU clock is capped at 160 of 1100 MHz"):          # 160 is a step of the Fold 7's GPU
+                       "GPU clock is capped at 160 of 1200 MHz"):          # 160 is a step of the Fold 7's GPU
             self.assertIn(needle, joined)
         self.assertIn("NOT YET", heat.render(r, v))
 
