@@ -38,16 +38,16 @@ Each target is "for 30 minutes", so the full test is two sessions with the cool 
 | First `[overlay] throttle` line | thermal status 0, headroom 0.70 or less (the colour may be red from Samsung's CPU ceiling alone) |
 | `thermal` on the five-second lines | 0 or 1 on every line |
 | `headroom` | levels off below about 0.90. That is where status 2 begins on the Galaxy S25 Ultra's table; replace it with this phone's own moderate threshold once `dumpsys thermalservice` gives it |
-| `GPU MHz` second number (the thermal cap) | stays at the top clock, 1200 |
+| `GPU MHz` second number (the thermal cap) | 1200 at the start; during play it stays at 1020 or more (85 % of 1200, the heat tool's rule) |
 | `GPU MHz` first number (the clock now) | rises to what the scene needs. Stuck far below the second number while fps is under target would be a system cap that is not thermal |
 | `CPU MHz` caps | stay at 1996 and 1958 or higher (Samsung's ceiling for the app; a lower pair is heat) |
 | fps, light scene, 30 cap | 29 or more |
 | fps, outdoors, 20 cap | 19.5 or more |
-| `GPU clock floor` | `KGSL 0 % (0)` |
+| `GPU clock floor` | F7 build 3 or later: `KGSL 0 % (0)` in menus and loading, `KGSL 100 % (0)` in play (the floor follows the frame; the KGSL line at the start says so). An older build with `DM_VK_GPU_FLOOR=0`: `KGSL 0 % (0)` everywhere |
 | `prewarm:` | either `prewarm: off` or a completion line early in the log, and no `took … ms (prewarm)` lines during play |
 | `[mem] rss` lines | MemAvailable above about 2 GiB (what an 8 GiB start leaves after the game's roughly 6 GiB), and swap in use not climbing after the first scene load |
 
-`f7 heat log` prints HOT, WARM or COOL. It judges the start line and, on every five-second line, the thermal status, the CPU caps against 1996 / 1958, the GPU cap against the top clock and the headroom. COOL is the pass on heat. It prints WARM also for a known heat maker in the log: the GPU clock floor at 100 %, long compiles beside the game, or short memory. A frame rate under its mark is printed as `[SLOW]` and does not change the heat verdict. The first `GPU MHz` number is not judged: read it in the `--table` output.
+`f7 heat log` prints HOT, WARM or COOL. It judges the start line and, on every five-second line, the thermal status, the CPU caps against 1996 / 1958, the GPU cap against 85 % of the top clock and the headroom. COOL is the pass on heat. It prints WARM also for a known heat maker in the log: the GPU clock floor held at 100 % (a build-3 floor that follows the frame is not one), long compiles beside the game, or short memory. A frame rate under its mark is printed as `[SLOW]` and does not change the heat verdict. The first `GPU MHz` number is not judged: read it in the `--table` output.
 
 Passing in the light scene and failing outdoors is the expected first result of run C. Go on to runs D and E.
 

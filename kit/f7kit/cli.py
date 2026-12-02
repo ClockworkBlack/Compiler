@@ -684,16 +684,22 @@ def cmd_heat(args) -> int:
     if args.action == "log":
         if not args.paths:
             raise ManifestError("heat log needs one or more Banana Native log files (the game's Share log)")
-        worst, texts, reports = "cool", [], []
+        worst, texts, reports, bad = "cool", [], [], []
         for path in args.paths:
             try:
-                with open(path, encoding="utf-8", errors="replace") as fh:
-                    parsed = heatlog.parse(fh.read())
+                with open(path, "rb") as fh:
+                    raw = fh.read()
             except OSError as e:               # a folder, a missing file, a file that may not be read
-                raise ManifestError(f"{path}: cannot be read as a log ({e.strerror or e})") from e
+                bad.append(f"{path}: cannot be read as a log ({e.strerror or e})")
+                continue
+            # a log saved as UTF-16 or UTF-32 (some editors and share targets): decoded by its byte-order mark
+            enc = next((e for bom, e in ((b"\xff\xfe\x00\x00", "utf-32"), (b"\x00\x00\xfe\xff", "utf-32"),
+                                          (b"\xff\xfe", "utf-16"), (b"\xfe\xff", "utf-16")) if raw.startswith(bom)), "utf-8")
+            parsed = heatlog.parse(raw.decode(enc, errors="replace"))
             if not parsed["runner_log"]:       # not one "[nxlaunch]" or "[dm]" line: some other file
-                raise ManifestError(f"{path}: this does not look like a Banana Native log (it has no [nxlaunch] "
-                                    "and no [dm] line). Use the file from the game's Share log.")
+                bad.append(f"{path}: this does not look like a Banana Native log (it has no [nxlaunch] and no [dm] "
+                           "line). Use the file from the game's Share log.")
+                continue
             rep = heatlog.analyze(parsed)
             s.record("heat.log", file=os.path.basename(path), verdict=rep["verdict"], windows=rep["windows"])
             text = heatlog.format_report(rep, os.path.basename(path))
@@ -709,12 +715,16 @@ def cmd_heat(args) -> int:
         if args.out:
             with open(args.out, "w", encoding="utf-8") as fh:
                 fh.write("\n".join(texts))
+        if bad:                                # the other files' reports are printed first
+            raise ManifestError("; ".join(bad))
         return EXIT_FAIL if worst == "hot" else EXIT_OK
     adb = _adb(args)
     adb.ensure_device()
     extra = {}
     if args.action == "wait":
-        res = heat.wait(adb, args.max_min, headroom_ok=args.headroom, battery_ok_c=args.battery_c)
+        # with --json the progress lines go to stderr, so stdout holds the JSON alone
+        res = heat.wait(adb, args.max_min, headroom_ok=args.headroom, battery_ok_c=args.battery_c,
+                        progress=(lambda m: print(m, file=sys.stderr)) if args.json else None)
         reading, verdict = res["reading"], res["verdict"]
         extra = {"minutes": res["minutes"], "curve": res["curve"]}
         if res["timed_out"] and not verdict["read"]:
@@ -722,7 +732,8 @@ def cmd_heat(args) -> int:
         elif res["timed_out"]:
             s.warn(("clocks still capped" if verdict["clocks_only"] else "still warm") + f" after {args.max_min:g} min")
         elif verdict["cool"]:
-            s.info(f"cool after {res['minutes']:g} min")
+            msg = f"cool after {res['minutes']:g} min"
+            print(msg, file=sys.stderr) if args.json else s.info(msg)      # (stdout holds the JSON alone)
         else:
             s.warn("stopped waiting: the thermal status is overridden, so it will not change by cooling")
     else:
@@ -733,6 +744,8 @@ def cmd_heat(args) -> int:
         _print_json(dict({"reading": reading, "verdict": verdict}, **extra))
     else:
         print(heat.render(reading, verdict), end="")
+    if verdict.get("empty"):                   # nothing came back: the connection, as heat wait reports it
+        return EXIT_DEVICE
     return EXIT_OK if verdict["ready"] else EXIT_FAIL
 
 
