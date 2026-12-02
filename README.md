@@ -74,7 +74,7 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | "Keep GPU clock up" helps thermals | 06 | 12 | It costs heat. Up to Banana Native v0.3.54 the GPU clock floor was at its highest setting on this phone even with that switch off; upstream turned that default off on 30 Nov 2026 (pull request 710) |
 | Expect clocks to fall within about 10 to 15 minutes (10 to 20 in report 01) | 01, 06 | 12 | No Fold 7 session has started cool. From thermal status 2 the phone reached status 3 after 4.7 minutes of play; at status 4 the GPU was held at 160–222 of 1,200 MHz and the game ran at 3 to 5 fps. A start check (thermal status 0) comes before any measurement |
 | A frame cap that steps down at thermal headroom 0.85 | 07, 08, 11 | 12 | Probably too late on a Samsung: on a Galaxy S25 Ultra's thresholds the light and moderate lines sit at 0.83 and 0.90. Start from about 0.80 until the Fold 7's own thresholds are read with `dumpsys thermalservice` |
-| Ocarina targets: 30 in light scenes, 20 outdoors, on a bare phone | 11 | 12 | 30 in light scenes stays. 20 outdoors for 30 minutes is borderline without moving air or a cooler: an estimated 3.6 to 5.6 W against a body that sheds 3 to 4 W |
+| Ocarina targets: 30 in light scenes, 20 outdoors, on a bare phone | 11 | 12 | 30 in light scenes stays likely, and is still unproven from a cool start. 20 outdoors for 30 minutes is borderline without moving air or a cooler: an estimated 3.6 to 5.6 W against a body that sheds 3 to 4 W |
 
 ## Ground rules
 
