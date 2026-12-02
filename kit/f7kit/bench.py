@@ -536,6 +536,8 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
                "thermal": th, "events": dict(rel), "events_all": dict(allk)}
     summary.update(extra or {})
     summary["verdict"] = stats.verdict(summary, target)
+    summary["floor"] = stats.floor_test(times, ivs, target, refresh, overruns=int(summary.get("overruns") or 0),
+                                        charging=any(s.get("charging") for s in samples))
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
@@ -554,7 +556,10 @@ def render_md(sm: Dict) -> str:
         f"- Layer: `{r.get('layer')}`",
         f"- Manifest: {r.get('manifest') or '-'}; variant: {r.get('variant') or '-'}",
         "",
-        f"**Verdict: {'PASS' if v['pass'] else 'FAIL'}.** " + " ".join(v["reasons"]),
+        f"**Floor (late-frame test): {(sm.get('floor') or {}).get('result', 'void').upper()}.** "
+        + "; ".join((sm.get("floor") or {}).get("reasons", [])) + ".",
+        "",
+        f"Old verdict (median and 1% low, too loose for a floor): {'PASS' if v['pass'] else 'FAIL'}. " + " ".join(v["reasons"]),
         "",
         "| Metric | Value |",
         "|---|---|",
@@ -573,6 +578,9 @@ def render_md(sm: Dict) -> str:
     if sm.get("warnings"):
         lines.append(f"Warnings: {', '.join(sm['warnings'])}")
     if sm.get("per_minute"):
-        lines += ["", "| Minute | Median fps | 1% low |", "|---|---|---|"]
-        lines += [f"| {m['minute']} | {m['median_fps']} | {m['low1_fps']} |" for m in sm["per_minute"]]
+        late = {m["minute"]: m for m in (sm.get("floor") or {}).get("minutes", [])}
+        lines += ["", "| Minute | Median fps | 1% low | Late frames | Over 66.7 ms |", "|---|---|---|---|---|"]
+        lines += [f"| {m['minute']} | {m['median_fps']} | {m['low1_fps']} | "
+                  f"{str(late[m['minute']]['late_pct']) + '%' if m['minute'] in late else '(left out)'} | "
+                  f"{late[m['minute']]['over_66_7'] if m['minute'] in late else ''} |" for m in sm["per_minute"]]
     return "\n".join(lines) + "\n"

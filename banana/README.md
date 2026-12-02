@@ -24,6 +24,7 @@ A build of [Banana Native](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) 
 | Four live test sliders in the in-game panel (Cave walls split spacing, Dynamic state resend, Drop stale LRZ depth, Hold occlusion zeros) and a 25 % foliage stop | our patch `0012` | Each A/B arm is a slider move at a fixed camera, no restart |
 | Keep cave walls' real cost in its description | our patch `0013` | 2-4 fps outdoors on a fan-cooled Adreno 830 and up to 40 ms of CPU a frame on a hot phone, not "about 2 fps" |
 | A notice at a start on a warm phone: with thermal status 2 or more, or a headroom of 0.85 or more, the start shows the readings, follows them every 2 s and says when the phone has cooled; **Start anyway** is always there (`DM_START_HOT=0` leaves it out). Every start's log gets a `[nxlaunch] heat at start:` line | the launcher part of [report 12](../research/12-fold7-heat-fix/04-build-changes.md)'s governor, our patch `0014` | All three Fold 7 sessions of 1 Dec started hot (status 2, 3, then 4), and nothing said so before the start. The governor's host parts are not taken: patch 0005's floor already covers menus, a held prewarm moves compiles onto the frame path, and a 20 fps step locks nothing below 20 |
+| **Automatic settings** (Settings › Automatic settings, **off by default**): in an open area (1,800 draws a frame or a GPU busy median of 28 ms, 10 s in a row) or while the phone is warm (thermal status 2, headroom 0.85, or the GPU cap cut below 85 %) the frame step holds 20 fps; in Ocarina's open areas Draw distance goes to 150 (80 while warm) with Fog at the cut Light. Your own settings come back after 30 s of calm; a distance or fog you set lighter is never overridden (`DM_VK_ADAPT`) | our patch `0015` | The research's "which settings to use when" ([objects/README.md](../research/objects/README.md)), done by the app. Off by default so test runs keep the settings as set |
 
 Left out on purpose: shader, translator and code-rewriter changes (they make the app ask to Prepare again); PR #710 (its floor of 0 on this kernel also makes the automatic floor's top 0); #523 (mesh look-ahead across render conditions: about 1 ms, a flicker risk) and #525 (Turnip only). PR #620 (an arena per batch) is held back: patch 0006 removes most arena overflows first, and #620 is the fallback if its memory cost shows in the image cache. PR #655 (pause Prepare while a game runs) is not needed here: the launcher updates shaders by itself only when the pack's library is older than the app's, and every F7 build's pack-fit check rules that out.
 
@@ -53,6 +54,18 @@ The picks and patches change the host (`dm/gfx/vk_android`), the profile reader 
 The F7 app is a test build: it doesn't offer official updates, and the official app's updates don't touch it. When the new team's first release comes out, you can move to it the same way (export pack, back up saves).
 
 **From an earlier F7 build** signed with the same key: install the new APK over it. Saves, the imported pack and the pipeline cache stay; no Prepare.
+
+## Automatic settings (build 4)
+
+Settings › **Automatic settings**, on the main settings page. It applies at the next start, to every game.
+
+- **Off (the default):** everything stays as you set it. Keep it off for test runs: report 12's run A and the flicker A/B below.
+- **On:** every 5 seconds the game reads its own draws, GPU time, thermal status and GPU cap.
+  - In an open area (Kokiri village, Hyrule Field, Castle Town) it holds 20 fps and, in Ocarina, sets Draw distance Medium (150) with Fog at the cut Light.
+  - When the phone warms, it holds 20 fps; outdoors and warm, Draw distance goes to Short (80).
+  - After 30 s of calm it gives your own settings back. Your frame rate cap is never changed, only held lower for a while.
+- **To see what it did:** the log has one `[vk] automatic settings:` line per change, with the reason.
+- **For one game only:** `DM_VK_ADAPT=0` (or `=1`) under that game's Extra environment wins over the switch.
 
 ## Heat and frame rate on the Fold 7
 

@@ -372,7 +372,7 @@ jobs:
   release:
     name: Attach the .wcp to a prerelease
     if: github.event_name == 'workflow_dispatch' && inputs.publish_release
-    needs: build
+    needs: [build, d3d12probe]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -380,6 +380,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: proton-11.0-2-arm64ec-${{ inputs.version_code }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: f7d3d12probe
+          path: probe
       - name: Create the prerelease
         env:
           GH_TOKEN: ${{ github.token }}
@@ -388,4 +392,4 @@ jobs:
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
             --title "F7 Proton 11.0-2 arm64ec ${{ inputs.version_code }} (test build)" \
             --notes-file build-info.txt \
-            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS
+            proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp SHA256SUMS probe/f7d3d12probe.exe

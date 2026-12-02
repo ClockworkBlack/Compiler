@@ -1,5 +1,8 @@
 """Frame-time statistics, pass/fail rules and A/B decisions.
 
+floor_test is the per-minute late-frame test of research/fps/07-proving-a-30-fps-floor.md (section 1):
+strict, practical, fail or void. The older verdict below is kept for comparison; it is too loose to prove a floor.
+
 Rules come from the research: pass = median fps at the target, 1% low at least half the median,
 no crash and no low-memory or phantom-process kill (report 03, section 4.2); thermal fail = GPU
 clock at minute 20 below half of minute 1; A/B winner = median beats the other by more than both
@@ -71,6 +74,114 @@ def per_minute(times_s: Sequence[float], intervals_ms: Sequence[float]) -> List[
         p99 = percentile(iv, 99)
         out.append({"minute": m + 1, "frames": len(iv), "median_fps": _r(1000.0 / statistics.median(iv), 1),
                     "low1_fps": _r(1000.0 / p99, 1) if p99 else None})
+    return out
+
+
+FLOOR_MIN_MINUTES = 20  # a floor verdict needs this much play (report 07, section 5: 30 for a verdict, 20 at the least)
+
+
+def late_line_ms(target_fps: float, refresh_hz: float = 120.0) -> float:
+    """A frame is late past one frame at the target plus half a refresh: 37.5 ms at 30 fps on 120 Hz (report 07, section 1)."""
+    return 1000.0 / target_fps + 500.0 / refresh_hz
+
+
+def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_fps: Optional[float],
+               refresh_hz: float = 120.0, overruns: int = 0, charging: bool = False,
+               min_minutes: int = FLOOR_MIN_MINUTES) -> Dict:
+    """The late-frame test of research/fps/07-proving-a-30-fps-floor.md, section 1, over minutes 2 to the end.
+
+    strict ("locked"): at most 1% late in every minute, P99.9 at most 50 ms, no frame over 100 ms, the median within
+    0.5 ms of the target's frame time in every minute, the on-pace share of the last five minutes within 1 point of
+    minutes 2-6 (runs of 30 minutes or more).
+    practical ("holds"): at most 5% late overall and 10% in any minute, P99 at most 50 ms, at most 2 frames over
+    66.7 ms a minute on average, a median of at least target - 1 fps in every minute, at most 10% of play time in
+    late frames.
+    void: no target, under min_minutes of judged play, frames lost between polls, or external power during the run.
+    Step-down events are not in the frame data: read them from the app's log (Banana Native's `frame step:` lines).
+    """
+    out: Dict = {"result": "void", "reasons": [], "minutes": []}
+    if not target_fps:
+        out["reasons"].append("no target frame rate: pass --target 30")
+        return out
+    line = late_line_ms(target_fps, refresh_hz)
+    on_ms, tol = 1000.0 / target_fps, 500.0 / refresh_hz
+    out["late_line_ms"] = round(line, 1)
+    buckets: Dict[int, List[float]] = {}
+    gaps = 0
+    for t, x in zip(times_s, intervals_ms):
+        if t < 60:
+            continue  # the first minute is left out
+        if x > GAP_MS:
+            gaps += 1
+            continue
+        if x > 0:
+            buckets.setdefault(int(t // 60), []).append(x)
+    out["gaps_over_1s"] = gaps
+    iv = [x for m in sorted(buckets) for x in buckets[m]]
+    for m in sorted(buckets):
+        b = buckets[m]
+        late = sum(1 for x in b if x > line)
+        out["minutes"].append({"minute": m + 1, "frames": len(b), "late_pct": _r(100.0 * late / len(b), 1),
+                               "median_ms": _r(statistics.median(b)), "over_66_7": sum(1 for x in b if x > 66.7),
+                               "on_pace_pct": _r(100.0 * sum(1 for x in b if abs(x - on_ms) <= tol) / len(b), 1)})
+    judged_min = len(buckets)
+    out["judged_minutes"] = judged_min
+    if not iv:
+        out["reasons"].append("no frames after the first minute")
+        return out
+    late_all = sum(1 for x in iv if x > line)
+    out["late_pct"] = _r(100.0 * late_all / len(iv), 2)
+    out["worst_minute_late_pct"] = max(m["late_pct"] for m in out["minutes"])
+    out["p99_ms"], out["p999_ms"] = _r(percentile(iv, 99)), _r(percentile(iv, 99.9))
+    out["max_ms"] = _r(max(iv))
+    out["over_66_7_per_min"] = _r(sum(m["over_66_7"] for m in out["minutes"]) / judged_min, 2)
+    out["late_time_pct"] = _r(100.0 * sum(x for x in iv if x > line) / sum(iv), 1)
+    void = []
+    if judged_min < min_minutes:
+        void.append(f"only {judged_min} judged minutes (minutes 2 on); a verdict needs {min_minutes}")
+    if overruns:
+        void.append(f"{overruns} frame window overrun(s): frames were lost between polls")
+    if charging:
+        void.append("the phone was on external power during the run")
+    strict_fail, prac_fail = [], []
+    if any(m["late_pct"] > 1 for m in out["minutes"]):
+        strict_fail.append(f"a minute had {out['worst_minute_late_pct']}% late frames (strict: 1%)")
+    if out["p999_ms"] > 50:
+        strict_fail.append(f"P99.9 {out['p999_ms']} ms (strict: 50)")
+    if out["max_ms"] > 100:
+        strict_fail.append(f"a {out['max_ms']} ms frame (strict: none over 100 ms)")
+    if any(abs(m["median_ms"] - on_ms) > 0.5 for m in out["minutes"]):
+        strict_fail.append(f"a minute's median was off {on_ms:.1f} ms by more than 0.5")
+    ms = out["minutes"]
+    if judged_min >= 29:
+        first = [m["on_pace_pct"] for m in ms[:5]]
+        last = [m["on_pace_pct"] for m in ms[-5:]]
+        drop = statistics.mean(first) - statistics.mean(last)
+        out["on_pace_drop_points"] = _r(drop, 1)
+        if drop > 1:
+            strict_fail.append(f"on-pace share fell {out['on_pace_drop_points']} points from the first to the last five minutes (strict: 1)")
+    if out["late_pct"] > 5:
+        prac_fail.append(f"{out['late_pct']}% late frames overall (practical: 5%)")
+    if out["worst_minute_late_pct"] > 10:
+        prac_fail.append(f"a minute had {out['worst_minute_late_pct']}% late frames (practical: 10%)")
+    if out["p99_ms"] > 50:
+        prac_fail.append(f"P99 {out['p99_ms']} ms (practical: 50)")
+    if out["over_66_7_per_min"] > 2:
+        prac_fail.append(f"{out['over_66_7_per_min']} frames over 66.7 ms a minute (practical: 2)")
+    slow = [m["minute"] for m in ms if 1000.0 / m["median_ms"] < target_fps - 1]
+    if slow:
+        prac_fail.append(f"median under {target_fps - 1:g} fps in minute(s) {', '.join(map(str, slow[:6]))}")
+    if out["late_time_pct"] > 10:
+        prac_fail.append(f"{out['late_time_pct']}% of play time in late frames (practical: 10%)")
+    if void:
+        out["result"], out["reasons"] = "void", void + (prac_fail or strict_fail)
+    elif prac_fail:
+        out["result"], out["reasons"] = "fail", prac_fail
+    elif strict_fail:
+        out["result"], out["reasons"] = "practical", ["holds 30 but not locked: " + "; ".join(strict_fail)]
+    else:
+        out["result"], out["reasons"] = "strict", [f"locked: at most 1% late frames (over {line:.1f} ms) in every minute"]
+    out["reasons"].append("check the app's log for frame step-down events (not in the frame data)")
     return out
 
 

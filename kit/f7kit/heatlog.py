@@ -191,6 +191,14 @@ def parse(text: str) -> Dict:
             out["pipelines"].append({"line": n, "kind": m.group(1), "ms": int(m.group(2)), "by": by,
                                      "cache": m.group(5), "at_s": clock})
             continue
+        if "[vk] automatic settings: " in line:   # Banana Native F7 build 4 (patch 0015): Settings › Automatic settings
+            rest = line.split("[vk] automatic settings: ", 1)[1]
+            if rest.startswith("on ("):
+                facts["auto_on"] = True
+            elif not rest.startswith("off ("):
+                facts["auto_changes"] = facts.get("auto_changes", 0) + 1
+                facts.setdefault("auto_first_at_s", clock)
+            continue
         if "[nxlaunch] device " in line:
             facts["launches"] = facts.get("launches", 0) + 1
             facts.setdefault("device", line.split("[nxlaunch] device ", 1)[1].split(";")[0].strip())
@@ -337,6 +345,14 @@ def analyze(parsed: Dict) -> Dict:
     if facts.get("launches", 0) > 1:
         add(("note", f"This log holds {facts['launches']} launches of the game. They are read as one session: for a "
                      "verdict on each, share the log after each start."))
+
+    if facts.get("auto_on") or facts.get("auto_changes"):
+        n = facts.get("auto_changes", 0)
+        add(("note", "Automatic settings were on (Settings › Automatic settings): "
+                     + (f"the game changed its frame step or draw distance {n} time{'s' if n != 1 else ''} by itself "
+                        "(the `[vk] automatic settings:` lines say when and why). " if n else "they changed nothing. ")
+                     + "That is fine for play. For report 12's run A, the flicker A/B and a floor test, turn it off so the "
+                       "settings stay as set."))
 
     # The start: the first overlay line with a reading that comes before play, else the first pace line with one.
     readings = [r for r in pace if r["thermal"] >= 0]

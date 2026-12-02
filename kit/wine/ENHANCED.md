@@ -24,11 +24,13 @@ The **DirectX 12 probe** ([`tools/d3d12probe`](tools/d3d12probe)) answers, befor
 
 ## Step 1: install Wine 7014
 
-As for the earlier builds: the **F7 proton-wine build** run with `version_code` 7014 > artifact `proton-11.0-2-arm64ec-7014` > extract > GameNative **Settings** > **Emulation** > **Wine/Proton Manager** > **Import .wcp Package** > **Install Package** (**Install Anyway** if asked).
+On the phone: open the prerelease [f7-proton-11.0-2-arm64ec-7014-run46](https://github.com/ClockworkBlack/Compiler/releases/tag/f7-proton-11.0-2-arm64ec-7014-run46) and download `proton-11.0-2-arm64ec-7014.wcp` (and `f7d3d12probe.exe` for step 2; `SHA256SUMS` has both checksums). Then GameNative **Settings** > **Emulation** > **Wine/Proton Manager** > **Import .wcp Package** > **Install Package** (**Install Anyway** if asked). It is the same 7014 as before, rebuilt from unchanged patches on 2 December so it could be published.
+
+From a computer instead: the **F7 proton-wine build** run with `version_code` 7014 > artifact `proton-11.0-2-arm64ec-7014` > extract > GameNative **Settings** > **Emulation** > **Wine/Proton Manager** > **Import .wcp Package** > **Install Package** (**Install Anyway** if asked).
 
 ## Step 2: run the probe (about 10 minutes, no download)
 
-1. From the same workflow run, download the artifact **f7d3d12probe** and extract it. Make a folder `F7probe` in **Download** and put only `f7d3d12probe.exe` in it.
+1. Take `f7d3d12probe.exe` from the prerelease above (or, from a computer, the workflow run's artifact **f7d3d12probe**). Make a folder `F7probe` in **Download** and put only `f7d3d12probe.exe` in it.
 2. GameNative > Library > **Add custom game** (+) > pick `Download/F7probe`.
 3. Open it > **Edit container**:
    - General: **Wine Version** proton-11.0-2-arm64ec-7014.

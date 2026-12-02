@@ -282,7 +282,7 @@ def cmd_bench(args) -> int:
     with open(os.path.join(out_dir, "summary.md"), encoding="utf-8") as fh:
         print(fh.read())
     print(f"Run folder: {out_dir}")
-    return EXIT_FAIL if (args.strict and not sm["verdict"]["pass"]) else EXIT_OK
+    return EXIT_FAIL if (args.strict and (sm.get("floor") or {}).get("result") not in ("strict", "practical")) else EXIT_OK
 
 
 def cmd_report(args) -> int:
