@@ -118,7 +118,8 @@ def _int(s: str) -> Optional[int]:
     return int(s) if s.lstrip("-").isdigit() else None
 
 
-def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int]) -> Dict:
+def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
+                 start_thresholds: Optional[Dict] = None) -> Dict:
     sec = _sections(text)
     th = thermal.parse_thermalservice(sec.get("THERMAL", ""))
     bat = thermal.parse_battery(sec.get("BATTERY", ""))
@@ -139,14 +140,16 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int]) -> Di
             parts = ln.split()
             if len(parts) >= 3 and parts[1].isdigit() and int(parts[1]) == uid and parts[0].isdigit():
                 pids.add(int(parts[0]))
-    skin = th.get("skin_max")
     # Headroom the way Android computes it, without its forecast: each skin sensor against its own SEVERE
-    # threshold, the largest result. A sample without thresholds falls back to the hottest skin sensor against
-    # the threshold read at the start.
+    # threshold, the largest result. A sample without thresholds takes each sensor's threshold from the start's
+    # reading; only when there is none at all, the hottest skin sensor against the start's lowest threshold.
+    if not th.get("thresholds") and start_thresholds:
+        th = dict(th, thresholds=start_thresholds)
     est = thermal.skin_headroom(th)
+    skin = th.get("skin_max")                                # the hottest skin sensor; the headroom names its own
     headroom = est["headroom"] if est else thermal.approx_headroom(skin, severe_c)
     return {
-        "skin_c": skin, "cpu_c": th.get("cpu_max"), "gpu_c": th.get("gpu_max"), "soc_c": th.get("soc_max"),
+        "skin_c": skin, "headroom_sensor": est["sensor"] if est else None, "cpu_c": th.get("cpu_max"), "gpu_c": th.get("gpu_max"), "soc_c": th.get("soc_max"),
         "battery_c": bat.get("temp_c") or th.get("battery_max"), "thermal_status": th.get("status"),
         "headroom_approx": stats._r(headroom, 3),
         "cpu_mhz": cpu, "gpu_mhz": round(gpu_hz / 1e6) if gpu_hz and gpu_hz > 1e5 else gpu_hz,
@@ -175,6 +178,7 @@ class Bench:
         self.pids: set = set()
         self.uid: Optional[int] = None
         self.severe_c: Optional[float] = None
+        self.thresholds0: Optional[Dict] = None       # each skin sensor's thresholds at the start
         self.warnings: List[str] = []
         self.overruns = 0
         self.screen: List[Tuple[float, float]] = []  # (monotonic s, whole-screen flips per second)
@@ -302,7 +306,7 @@ class Bench:
         while not self.stop.is_set():
             try:
                 text = self.adb.shell(SAMPLE_SCRIPT, timeout=30, label="sample")
-                smp = parse_sample(text, self.severe_c, self.uid)
+                smp = parse_sample(text, self.severe_c, self.uid, self.thresholds0)
                 smp["t"] = round(time.time() - self.start_wall, 1)
                 self.pids.update(smp.pop("_pids"))
                 if not smp.pop("_gpu_readable"):
@@ -374,7 +378,9 @@ class Bench:
         self.snapshot("getprop", "getprop | grep -E 'ro.build.display.id|ro.build.version|ro.product.model|"
                                  "ro.hardware|ro.soc|ro.board'")
         th0 = self.snapshot("thermal-start", "dumpsys thermalservice")
-        self.severe_c = thermal.skin_severe_threshold(thermal.parse_thermalservice(th0))
+        start_th = thermal.parse_thermalservice(th0)
+        self.severe_c = thermal.skin_severe_threshold(start_th)
+        self.thresholds0 = start_th.get("thresholds") or None
         if self.severe_c is None:
             self.warn_once("severe", "no skin SEVERE threshold in dumpsys thermalservice: headroom column stays empty")
         self.snapshot("battery-start", "dumpsys battery")
@@ -441,12 +447,16 @@ class Bench:
         smp = self.samples[-1] if self.samples else {}
         cpu = smp.get("cpu_mhz") or {}
         cpu_s = "/".join(f"{v / 1000:.2f}" for v in cpu.values()) if cpu else "?"
+
+        def v(key):                          # a value not read prints "?", never "None"
+            x = smp.get(key)
+            return "?" if x is None else x
         elapsed = (time.time() - self.start_wall) / 60
         self.s.info(
             f"t={elapsed:5.1f} min | fps med {f.get('median_fps', '-')} | 1% low {f.get('low1_fps', '-')} | "
-            f"stutters {f.get('stutters', '-')} | skin {smp.get('skin_c', '?')} C | headroom {smp.get('headroom_approx', '?')}"
+            f"stutters {f.get('stutters', '-')} | skin {v('skin_c')} C | headroom {v('headroom_approx')}"
             + (f" | screen fps {self.screen_fps(self.progress_s)}" if self.screen else "")
-            + f" | CPU {cpu_s} GHz | GPU {smp.get('gpu_mhz', '?')} MHz | {smp.get('power_w', '?')} W"
+            + f" | CPU {cpu_s} GHz | GPU {v('gpu_mhz')} MHz | {v('power_w')} W"
             + (f" | events {dict(self.relevant)}" if self.relevant else ""))
         self.s.record("bench.progress", minute=round(elapsed, 2), frames=f, sample=smp, events=dict(self.relevant),
                       screen_fps=self.screen_fps(self.progress_s))

@@ -85,12 +85,12 @@ The log has no scene names or button presses, so it cannot say whether the heavy
 
 **The GPU clock is the main reason.** In the heavy scene the frame time equals the GPU's busy time.
 
-| GPU clock | GPU busy a frame | Frame rate seen | Same work at 1,100 MHz (scaled by clock) |
+| GPU clock | GPU busy a frame | Frame rate seen | Same work at 1,200 MHz, this phone's top step (scaled by clock) |
 |---|---|---|---|
-| 160 MHz | 285 to 305 ms | 3.0 to 3.5 fps | 41 to 44 ms |
-| 222 MHz | 209 to 211 ms | 4.5 to 4.6 fps | 42 to 43 ms |
+| 160 MHz | 285 to 305 ms | 3.0 to 3.5 fps | 38 to 41 ms |
+| 222 MHz | 209 to 211 ms | 4.5 to 4.6 fps | 39 ms |
 
-Both clock steps give the same full-clock figure, which is the log's own check that GPU time follows the clock. At this phone's top step of 1,200 MHz the same scaling gives 38 to 41 ms. Either figure is about 20 fps on this runner, whose frames last a whole number of 60 Hz ticks (this game holds 60, 30 or 20 fps). The same game on another Adreno 830 device at full clock needed 28 to 31 ms in Kokiri Forest (a different driver and view, so not a like-for-like figure).
+Both clock steps give the same full-clock figure, which is the log's own check that GPU time follows the clock. That is about 20 fps on this runner, whose frames last a whole number of 60 Hz ticks (this game holds 60, 30 or 20 fps). The same game on another Adreno 830 device at full clock needed 28 to 31 ms in Kokiri Forest (a different driver and view, so not a like-for-like figure).
 
 **The CPU caps are a second limit.** With the caps at 1.7 to 2.0 GHz the host's CPU work alone took 75 to 94 ms a frame, which allows 11 to 13 fps. That figure is inflated by this session's own troubles (a compile thread running beside the game, memory being swapped): the runner's notes record 20 to 24 fps for this game at a 1,996 MHz cap on the same chip.
 
@@ -131,7 +131,7 @@ The same phone ran the game at least four times on 1 December, and every start h
 |---|---|---|---|---|
 | 08:05, official v0.3.54, 19 minutes | thermal status 2 five seconds after launch; 8.5 GB already in compressed swap | status 1 to 2 for the first 4.7 minutes of play, then status 3 (headroom 0.97 to 1.03) | 1,200 MHz as play began; 607 to 967 at status 2; 389 to 607 at status 3 | light scenes 29.7 fps median; open scenes 17.7; 26.6 at status 2 and 20.7 at status 3 |
 | 22:23, F7 build `fa69b84`, 83 s, the first save load on an empty pipeline cache | thermal status 2, headroom 0.89 | status 2 throughout; CPU caps down to 1,363 MHz; Android closed the game for memory during the save load (a 35.7 s frame, MemAvailable 1,554 MiB, 2,324 MiB of the game in swap) | 443 to 660 MHz (the running clock equalled the cap) | menus 29.9 median; the save load 10.9, then 1.9 |
-| 23:20, F7 build `fa69b84`, 81 s | thermal status 3, headroom 1.00 | status 3 throughout; CPU caps down to 960 / 1,017 MHz during a compile burst | 443 to 660 MHz (607 at most in play) | menus 30.0 median; light scenes 15.0 (14.7 to 17.9); open scenes 8.6 (6.0 to 8.6), GPU-bound |
+| 23:20, F7 build `fa69b84`, 81 s | thermal status 3, headroom 1.00 | status 3 throughout; CPU caps down to 960 / 1,017 MHz during a compile burst | 443 to 660 MHz (607 at most in play) | menus 30.0 median; light scenes (100 to 999 draws) 15.0 median of 2 windows, 12.2 and 17.9; open scenes (1,000 draws or more) 8.6 median, 6.0 to 15.6, GPU-bound |
 | 23:30, F7 build `775548bf`, 2.5 minutes (this file) | thermal status 4, headroom 1.16 | status 4 throughout | 160 to 222 MHz | menus 28 to 30; 3D scene 2.8 to 4.6 |
 
 No recorded start that day was cool. Together they give this phone's ladder so far:
@@ -146,7 +146,7 @@ No recorded start that day was cool. Together they give this phone's ladder so f
 
 So thermal status 2 already takes a fifth to nearly two thirds of the GPU. The targets need status 0 or 1 for the whole session.
 
-The CPU caps never went above 1,996 / 1,958 MHz in this log. A Galaxy S25+ running this runner logged the same pair at thermal status 0 (headroom about 0.80); the research notes hold a second such line from a Galaxy S25 (headroom 0.62) that was not re-checked. That pair is most likely a ceiling Samsung keeps on the app while it is in front, not a heat step: about 57 % and 44 % of the two clusters' top clocks. The runner's dot turns red below 65 %, so on this phone the dot can be red with no heat at all. The pair says nothing the other way either: this log has it at thermal status 4 (lines 1444 to 1574).
+The CPU caps never went above 1,996 / 1,958 MHz in this log. A Galaxy S25+ running this runner logged the same pair at thermal status 0 (headroom about 0.80); the research notes hold a second such line from a Galaxy S25 (headroom 0.62) that was not re-checked. That pair is most likely a ceiling Samsung keeps on the app while it is in front, not a heat step: about 57 % and 44 % of the two clusters' top clocks. It is not a fixed ceiling at every start: the 22:23 session's overlay line read 2,227 / 2,246 MHz at thermal status 2, above the pair. The runner's dot turns red below 65 %, so on this phone the dot can be red with no heat at all. The pair says nothing the other way either: this log has it at thermal status 4 (lines 1444 to 1574).
 
 The readings do not fit one simple threshold table: status 3 was seen at headroom 0.97 while warming, and status 4 was still held at 1.04 while cooling. Samsung's heat manager either holds a status for a while as the phone cools or uses more than one sensor.
 

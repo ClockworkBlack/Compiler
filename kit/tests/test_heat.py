@@ -161,13 +161,13 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["fps"]["heavy_median"], 4.0)
         self.assertEqual(rep["fps_by_status"], {4: {"median": 4.0, "windows": 25}})
         for needle in ("already hot when the game started", "headroom 1.16",
-                       "CPU clocks capped at the start: 960 of 3532 MHz (27 %), 1017 of 4473 MHz (22 %)",
+                       "CPU clocks capped at the start: 960 of 3532 MHz (27 %), 1017 of 4473 MHz (23 %)",
                        "Thermal status 2 or worse in 28 of 28 windows, 3 or worse in 28 (worst: 4, critical); first at 15 s",
                        "cut below Samsung's ceiling for the app (1996 / 1958 MHz) in 27 of 28 windows: lowest pair 960 / 1017 MHz",
-                       "GPU clock capped below 1200 MHz, this GPU's top clock, in 28 of 28 windows: 160 to 222 MHz",
+                       "GPU clock capped below 1020 MHz (85 % of 1200 MHz, this GPU's top clock) in 28 of 28 windows: 160 to 222 MHz",
                        "about 5.4 to 7.5 times a cool phone's (a straight scaling that may overstate it)",
-                       "by a straight-line fit) and the phone was still at status 4 at the end: the session did not add heat, "
-                       "and playing on did not bring the phone out of throttling",
+                       "by a straight-line fit) and the phone was still at status 4 at the end: the session did not warm the "
+                       "phone, and playing on did not bring it out of throttling",
                        "[SLOW] Frame rate in open scenes (1000 draws a frame or more): median 4.0 fps over 25 windows, "
                        "below the pass mark of 19.5 fps (target 20 fps; the cap was 30 fps). The phone was throttled",
                        "Frame rate: below its pass mark (see [SLOW]; not counted as heat)",
@@ -200,7 +200,7 @@ class RunnerLogTest(unittest.TestCase):
         self.assertIn("Cool start: thermal status 0, headroom 0.60.", text)
         self.assertIn("It is not heat", text)
         self.assertIn("CPU caps stayed at or above Samsung's ceiling for the app (1996 / 1958 MHz) in all 36 windows", text)
-        self.assertIn("GPU clock cap stayed at 1200 MHz or more in all 36 windows", text)
+        self.assertIn("GPU clock cap stayed at 1020 MHz (85 % of 1200 MHz) or more in all 36 windows", text)
         for gone in ("[SLOW]", "[WARN]", "[HOT]", "Next: let the phone cool", "DM_VK_GPU_FLOOR=0"):
             self.assertNotIn(gone, text)
 
@@ -223,11 +223,11 @@ class RunnerLogTest(unittest.TestCase):
         rep, text = judge(cool.replace("thermal status 0, headroom 0.62", "thermal status 2, headroom 0.92"))
         self.assertEqual(rep["verdict"], "hot")
         self.assertEqual(kinds(rep, "1996 of 3532 MHz"), ["fail"])
-        self.assertIn("are Samsung's ceiling for the app (1996 / 1958 MHz), not a further cut", text)
+        self.assertIn("are at or above Samsung's usual ceiling for the app (1996 / 1958 MHz), not a further cut", text)
 
     def test_start_caps_below_the_ceiling_are_heat(self):
         rep, text = judge(runner(steady(24), overlay(caps=" 1785/3532 1689/4473")))
-        self.assertEqual(kinds(rep, "CPU clocks cut at the start: 1785 of 3532 MHz (50 %), 1689 of 4473 MHz (37 %)"), ["warn"])
+        self.assertEqual(kinds(rep, "CPU clocks cut at the start: 1785 of 3532 MHz (51 %), 1689 of 4473 MHz (38 %)"), ["warn"])
         self.assertEqual(rep["verdict"], "warm")
         rep, _ = judge(runner(steady(24), overlay(caps=" 960/3532 1017/4473")))      # under 65 % of the ceiling
         self.assertEqual(kinds(rep, "CPU clocks cut at the start"), ["fail"])
@@ -246,7 +246,7 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(kinds(rep, "Cool start"), ["ok"])
         self.assertEqual(kinds(rep, "CPU clocks cut below Samsung's ceiling for the app (1996 / 1958 MHz) in 10 of 36 windows: "
                                     "lowest pair 1555 / 1689 MHz; first at 144 s (line 37)"), ["warn"])
-        self.assertEqual(kinds(rep, "GPU clock capped below 1200 MHz, this GPU's top clock, in 10 of 36 windows: 832 MHz"), ["warn"])
+        self.assertEqual(kinds(rep, "GPU clock capped below 1020 MHz (85 % of 1200 MHz, this GPU's top clock) in 10 of 36 windows: 832 MHz"), ["warn"])
         self.assertNotIn("By clock alone", text)                             # 832 MHz is not under 65 % of 1200
         self.assertEqual(kinds(rep, "Headroom rose by"), ["note"])            # 3 minutes: too short for a forecast
         self.assertIn("too short to say when it would reach 1.0", text)
@@ -259,9 +259,10 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["thermal_max"], 1)
         self.assertEqual(kinds(rep, "Cool start"), ["ok"])
         self.assertEqual(kinds(rep, "CPU clocks cut below Samsung's ceiling for the app (1996 / 1958 MHz) in 30 of 36 windows"), ["fail"])
-        self.assertEqual(kinds(rep, "GPU clock capped below 1200 MHz, this GPU's top clock, in 30 of 36 windows: 525 MHz"), ["fail"])
+        self.assertEqual(kinds(rep, "GPU clock capped below 1020 MHz (85 % of 1200 MHz, this GPU's top clock) in 30 of 36 windows: 525 MHz"), ["fail"])
         self.assertIn("about 2.3 times a cool phone's", text)                 # 1200 / 525, one figure
-        self.assertIn("Next: let the phone cool", text)
+        self.assertIn("Next: the phone heated up during this session", text)    # it started cool
+        self.assertNotIn("Next: let the phone cool", text)
 
     def test_cool_but_slow_is_cool(self):
         # Nothing throttled, 16 fps in open scenes: a frame-rate miss, not heat. Exit code 0.
@@ -354,7 +355,7 @@ class RunnerLogTest(unittest.TestCase):
         # Falling after a start that was not hot: the session did not warm the phone, and no more is said.
         falling = "".join(pace(150 * (i + 1), headroom=f"{0.64 - 0.005 * i:.2f}") for i in range(24))
         rep, text = judge(runner(falling, overlay(headroom="0.64")))
-        self.assertEqual(kinds(rep, "a minute: the session did not warm the phone."), ["note"])
+        self.assertEqual(kinds(rep, "the session did not warm the phone."), ["note"])
         self.assertNotIn("throttling", text)
 
     def test_a_cap_of_zero_is_not_a_reading(self):
@@ -398,7 +399,7 @@ class RunnerLogTest(unittest.TestCase):
             self.assertEqual((rep["headroom"]["min"], rep["headroom"]["max"]), (0.6, 0.6))
             self.assertEqual(rep["cpu_cap_mhz"], {"min": 1958, "max": 1958})
             self.assertEqual(rep["gpu_cap_mhz"], {"min": 1200, "max": 1200})
-            self.assertEqual(kinds(rep, "The log ends in the middle of line"), ["note"])
+            self.assertEqual(kinds(rep, "has no line end, so it may be cut off"), ["note"])
         self.assertEqual(len(heatlog.parse(whole)["pace"]), 12)
         self.assertEqual(len(heatlog.parse(whole.replace("\n", "\r\n"))["pace"]), 12)
         # a headroom that is not digits, a point and two digits is no reading
@@ -436,12 +437,27 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["verdict"], "cool")
         rep, text = judge(runner(made + took.format(15000) * 2 + steady(24)))
         self.assertEqual(rep["verdict"], "warm")
-        self.assertIn("Pipeline compiles ran beside the game: 2 slow compiles logged for 30.0 s; 1674 pipelines made on "
-                      "all paths, most of them from the cache.", text)
+        self.assertIn("Pipeline compiles ran beside the game: 2 slow compiles logged for 30.0 s (2 prewarm); 1674 "
+                      "pipelines made on all paths, most of them from the cache.", text)
         self.assertNotIn("so this is a minimum", text)
+        # every form the runner writes: made while drawing, in the background, a compute pipeline named by its key;
+        # the "long compile" summary of the same work is not counted
+        forms = ("[dm] [vk] graphics pipeline (vertex 0000000000000001 fragment 0000000000000002) took 11000 ms "
+                 "(pipeline cache miss; vertex 1 ms, fragment 76 ms)\n"
+                 "[dm] [vk] graphics pipeline (vertex 0000000000000003 fragment 0000000000000004) took 12000 ms in the "
+                 "background (asynchronous) (pipeline cache miss; vertex 0 ms (cached), fragment 40 ms)\n"
+                 "[dm] [vk] compute pipeline 5a8de6310109ef24 took 9000 ms (prewarm)\n"
+                 "[dm] [vk] compute pipeline f8965bffbdf51d78 took 1000 ms in the background (asynchronous)\n"
+                 "[dm] [vk] long compile: compute pipeline of shader 5a8de6310109ef24 took 9.0 s: remembered (/sdcard/x)\n")
+        rep, text = judge(runner(forms + steady(24)))
+        self.assertEqual((rep["compiles"]["logged"], rep["compiles"]["logged_s"], rep["compiles"]["misses"]), (4, 33.0, 2))
+        self.assertEqual(rep["compiles"]["by"], {"while drawing": 1, "asynchronous": 2, "prewarm": 1})
+        self.assertEqual(rep["verdict"], "warm")
+        self.assertIn("4 slow compiles logged for 33.0 s (2 asynchronous, 1 while drawing, 1 prewarm)", text)
         rep, text = judge(runner(made + took.format(200) * 200 + steady(24)))  # the runner's logging limit
-        self.assertIn("200 slow compiles logged for 40.0 s (the runner logs only the first 200 slow ones, so this is a "
-                      "minimum)", text)
+        self.assertIn("200 slow compiles logged for 40.0 s (200 prewarm); the runner logs only the first 200 slow graphics "
+                      "and 200 slow compute pipelines, so this is a minimum", text)
+        self.assertNotIn("most of them from the cache", text)                 # unknown once the limit is reached
         # no logged compile, but the compile thread was the busiest by the first pause
         busy = ("[dm] [lifecycle] background: threads' CPU since the process started 100.00 s (143 threads); busiest: "
                 "'vk-prewarm' 25.00 s, 'vk-replay' 13.16 s\n")
@@ -459,7 +475,7 @@ class RunnerLogTest(unittest.TestCase):
         # No table for this GPU: the highest cap seen in the log is taken as its top clock.
         log = runner(steady(20, gpu="500/900") + steady(4, 20, gpu="300/450")).replace("Adreno (TM) 830", "Mali-G715")
         rep, text = judge(log)
-        self.assertEqual(kinds(rep, "GPU clock capped below 900 MHz, the highest cap in this log, in 4 of 24 windows: 450 MHz"), ["warn"])
+        self.assertEqual(kinds(rep, "GPU clock capped below 765 MHz (85 % of 900 MHz, the highest cap in this log) in 4 of 24 windows: 450 MHz"), ["warn"])
         self.assertEqual(kinds(rep, "GPU clock cap stayed"), [])
         # a single figure when both ends of the scaling are equal, one decimal from true division
         rep, text = judge(runner(steady(24, thermal=1, gpu="443/443")))
@@ -473,7 +489,7 @@ class RunnerLogTest(unittest.TestCase):
         # the overlay's start line and no pace line: the start is judged, and the report says nothing else was
         rep, text = judge(runner(""))
         self.assertEqual(rep["verdict"], "cool")
-        self.assertEqual(kinds(rep, "only the start was judged"), ["note"])
+        self.assertEqual(kinds(rep, "judged at the start only"), ["note"])
 
     def test_table_has_a_row_per_pace_line(self):
         table = heatlog.format_table(heatlog.parse(_log("runner-hot.log")))
@@ -516,7 +532,6 @@ class RunnerLogTest(unittest.TestCase):
             open(empty, "w").close()
             for path, needle in ((tmp, "cannot be read as a log"), (os.path.join(tmp, "missing.log"), "cannot be read as a log"),
                                  (other, "does not look like a Banana Native log"),
-                                 (wide, "does not look like a Banana Native log"),
                                  (empty, "does not look like a Banana Native log")):
                 buf, err = io.StringIO(), io.StringIO()
                 with redirect_stdout(buf), redirect_stderr(err):
@@ -524,6 +539,19 @@ class RunnerLogTest(unittest.TestCase):
                 self.assertEqual(rc, cli.EXIT_USAGE, path)
                 self.assertIn(needle, buf.getvalue() + err.getvalue(), path)
                 self.assertNotIn("unexpected error", buf.getvalue() + err.getvalue())
+            # a log saved as UTF-16 is decoded by its byte-order mark and read like any other
+            buf, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(buf), redirect_stderr(err):
+                rc = cli.main(["--log-dir", os.path.join(tmp, "logs"), "heat", "log", wide])
+            self.assertEqual(rc, cli.EXIT_OK)
+            self.assertIn("Heat verdict for wide.log: COOL", buf.getvalue())
+            # a bad path next to a good log: the good log's report is still printed, then the error
+            buf, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(buf), redirect_stderr(err):
+                rc = cli.main(["--log-dir", os.path.join(tmp, "logs"), "heat", "log", wide, other])
+            self.assertEqual(rc, cli.EXIT_USAGE)
+            self.assertIn("Heat verdict for wide.log", buf.getvalue())
+            self.assertIn("does not look like a Banana Native log", buf.getvalue() + err.getvalue())
 
 
 class PhoneCheckTest(unittest.TestCase):
@@ -540,13 +568,19 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertIn("READY", text)
         self.assertIn("GPU clock cap 1200 MHz", text)
 
-    def test_gpu_cap_at_1100_of_1200_still_passes(self):
-        r = heat.parse(phone(gpu=(160000000, 1100000000)))                   # 92 % of the top clock: over the 85 % rule
+    def test_gpu_cap_below_the_top_waits_at_the_start(self):
+        # the start asks for the full top clock, as 02-start-cool-checklist.md says (a session's log counts only a
+        # cap under 85 % as a cut)
+        r = heat.parse(phone(gpu=(160000000, 1100000000)))
         self.assertEqual((r["gpu_cap_mhz"], r["gpu_top_mhz"]), (1100, 1200))
         v = heat.judge(r)
-        self.assertTrue(v["ready"])
-        self.assertIn("GPU clock cap 1100 MHz.", v["ok"])
-        self.assertFalse(heat.judge(heat.parse(phone(gpu=(160000000, 967000000))))["cool"])   # 81 %
+        self.assertFalse(v["ready"])
+        self.assertIn("The GPU clock is capped at 1100 of 1200 MHz: wait for 1200.", v["wait"])
+        self.assertTrue(v["clocks_only"])
+        self.assertIn("GPU clock cap 1200 MHz, the top clock.", heat.judge(heat.parse(phone()))["ok"])
+        # a cap that is not one of the known steps, with no kernel list: noted, not judged
+        v = heat.judge(heat.parse(phone(gpu=(160000000, 1019000000))))
+        self.assertTrue(any("not judged" in n for n in v["note"]))
 
     def test_hot_phone_waits(self):
         r = heat.parse(phone(status=4, skin=47.8, battery=41.5, caps=((960000, 3532800), (1017600, 4473600)),
@@ -615,7 +649,7 @@ class PhoneCheckTest(unittest.TestCase):
                          ("estimated from the skin sensor", "skin", 31.2, 45.0))
         v = heat.judge(r)
         self.assertTrue(v["ready"])
-        self.assertIn("Skin 31.2 C, headroom about 0.54 (estimated from the skin sensor; Android's own figure was not "
+        self.assertIn("Skin 31.2 C, headroom about 0.54 (estimated from the skin sensor 'skin'; Android's own figure was not "
                       "readable).", v["ok"])
         # a sensor without a usable threshold is skipped
         r = heat.parse(phone(**dict(two, skin_thresholds="NaN, NaN, NaN, NaN, NaN, NaN, NaN")))
@@ -635,8 +669,13 @@ class PhoneCheckTest(unittest.TestCase):
         v = heat.judge(r)
         self.assertFalse(v["ready"])
         self.assertFalse(v["cool"])                                          # the status is not the phone's
-        self.assertIn("The thermal status is overridden (cmd thermalservice override-status): run adb shell cmd "
-                      "thermalservice reset and check again.", v["fix"])
+        self.assertTrue(any(f.startswith("The thermal status is overridden (cmd thermalservice override-status): it reads 0 "
+                                         "because a tester set it") for f in v["fix"]))
+        self.assertNotIn("Thermal status 0 (none).", v["ok"])                 # the tester's number is not an OK
+        self.assertTrue(heat.render(r, v).startswith("NOT JUDGED: the thermal status is overridden"))
+        v3 = heat.judge(heat.parse(phone(status=3, override="true")))       # no WAIT and no cooling advice either
+        self.assertEqual(v3["wait"], [])
+        self.assertNotIn("Cool it with the game closed", heat.render(heat.parse(phone(status=3, override="true")), v3))
         self.assertFalse(heat.parse(phone())["status_override"])
         # heat wait does not wait on a status that cooling cannot change
         res, adb, _ = wait([phone(status=3, override="true")])
@@ -678,8 +717,10 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertFalse(heat.judge(r)["cool"])
         # a CPU cap the phone would not show (0) is not a cap
         r = heat.parse(phone(caps=((0, 3532800), (4473600, 4473600))))
-        self.assertEqual([c["policy"] for c in r["cpu_caps"]], ["policy6"])
-        self.assertTrue(heat.judge(r)["ready"])
+        self.assertEqual([c["policy"] for c in r["cpu_caps"] if c["cap_mhz"]], ["policy6"])
+        v = heat.judge(r)
+        self.assertTrue(v["ready"])
+        self.assertIn("policy0: its clock cap or top clock was not readable over adb, so it is not judged.", v["note"])
 
     def test_wait_polls_until_cool(self):
         res, adb, slept = wait([phone(status=3, skin=44.0, battery=39.0), phone(status=1, skin=38.0, battery=36.0), phone()])
@@ -713,6 +754,246 @@ class PhoneCheckTest(unittest.TestCase):
         res = heat.wait(adb, max_min=1, every_s=30, sleep=sleep, clock=lambda: now[0])
         self.assertTrue(res["timed_out"])
         self.assertFalse(res["verdict"]["cool"])
+
+
+
+# ── the review of 2 December 2026: cases the first rework missed ─────────────
+
+FOLLOWS = ("[dm] [vk] GPU clock floor through KGSL: the queue's kernel context 31 (1 descriptor on /dev/kgsl-3d0; host DCVS: "
+           "highest clock only; the floor follows the frame (DM_VK_GPU_FLOOR_AUTO=1 by default, fixed with Keep GPU clock "
+           "up)), DM_VK_GPU_FLOOR (DM_VK_GPU_FLOOR_KGSL)\n")
+FIXED = FOLLOWS.replace("the floor follows the frame (DM_VK_GPU_FLOOR_AUTO=1 by default, fixed with Keep GPU clock up)",
+                        "the floor does not follow the frame (Keep GPU clock up, or DM_VK_GPU_FLOOR_AUTO set)")
+OLD = FOLLOWS.replace("; the floor follows the frame (DM_VK_GPU_FLOOR_AUTO=1 by default, fixed with Keep GPU clock up)", "")
+
+
+def floor_log(device_line, floors):
+    """A log whose pace lines carry the given GPU clock floors, one a window."""
+    body = "".join(pace(150 * (i + 1)).replace("GPU clock floor KGSL 0 % (0)", f"GPU clock floor {f}")
+                   for i, f in enumerate(floors))
+    return HEAD + overlay() + device_line + FIRST_FRAME + body
+
+
+class ReviewFixesTest(unittest.TestCase):
+    def test_build3_floor_that_follows_the_frame_is_fine(self):
+        rep, text = judge(floor_log(FOLLOWS, ["KGSL 0 % (0)"] * 12 + ["KGSL 100 % (0)"] * 12))
+        self.assertEqual(rep["verdict"], "cool")
+        self.assertEqual(kinds(rep, "followed the frame"), ["ok"])
+        self.assertIn("12 windows at 0 % (the driver's governor), 12 at 100 %", text)
+        self.assertNotIn("DM_VK_GPU_FLOOR=0", text)
+
+    def test_build3_floor_held_fixed_says_how_to_free_it(self):
+        rep, text = judge(floor_log(FIXED, ["KGSL 100 % (0)"] * 24))
+        self.assertEqual(kinds(rep, "Keep GPU clock up is on or a DM_VK_GPU_FLOOR_AUTO line is set"), ["warn"])
+        self.assertIn("in every scene", text)
+        self.assertNotIn("DM_VK_GPU_FLOOR=0", text)
+
+    def test_old_floor_advice_names_build3_and_counts_windows(self):
+        rep, text = judge(floor_log(OLD, ["KGSL 100 % (0)"] * 24))
+        self.assertIn("in every scene", text)
+        self.assertIn("Use F7 build 3 or later", text)
+        rep, text = judge(floor_log(OLD, ["KGSL 100 % (0)"] * 20 + ["KGSL 0 % (0)"] * 4))
+        self.assertIn("in 20 of 24 windows (GPU clock floor", text)
+        self.assertNotIn("every scene", text)
+
+    def test_cut_clocks_with_no_thermal_status_are_judged(self):
+        rep, text = judge(runner(steady(24, thermal=-1, headroom="nan", cpu="960/960 1017/1017", gpu="160/160"), start=""))
+        self.assertEqual(rep["verdict"], "hot")
+        self.assertEqual(kinds(rep, "CPU clocks cut below"), ["fail"])
+        self.assertEqual(kinds(rep, "GPU clock capped below"), ["fail"])
+        self.assertIn("The thermal status cannot be judged", text)
+        rep, _ = judge(runner(steady(24, thermal=-1, headroom="nan"), start=""))       # nothing cut: no verdict
+        self.assertEqual(rep["verdict"], "no-data")
+
+    def test_same_colour_overlay_lines_are_no_change(self):
+        build3 = overlay().rstrip("\n") + "; battery 34 C, 70 %, on battery\n"
+        rep, text = judge(runner(steady(12) + build3 + build3.replace("34 C", "36 C") + steady(12, 12), start=build3))
+        self.assertEqual(kinds(rep, "changed colour"), [])
+        rep, text = judge(runner(steady(12) + overlay("yellow", 1, "0.86") + steady(12, 12)))
+        self.assertEqual(kinds(rep, "changed colour after the start: yellow at line"), ["note"])
+
+    def test_a_readable_overlay_line_after_an_unreadable_one_is_the_start(self):
+        start = overlay("unknown", -1, "NaN", " unreadable") + overlay("red", 2, "0.90")
+        rep, text = judge(runner(steady(24), start=start))
+        self.assertEqual((rep["start"]["thermal"], rep["start"]["from"]), (2, "overlay"))
+        self.assertEqual(rep["verdict"], "hot")
+        self.assertEqual(kinds(rep, "changed colour"), [])
+
+    def test_clusters_that_top_out_under_the_ceiling_are_not_cut(self):
+        low = overlay(caps=" 1800/1800 1900/1900")
+        rep, text = judge(runner(steady(24, cpu="1800/1800 1900/1900"), start=low))
+        self.assertEqual(rep["verdict"], "cool")
+        self.assertEqual(kinds(rep, "CPU clocks cut"), [])
+        rep, _ = judge(runner(steady(24, cpu="1400/1400 1500/1500"), start=low))      # under 85 % of their tops
+        self.assertEqual(kinds(rep, "CPU clocks cut below 85 % of their top clocks"), ["fail"])
+
+    def test_a_headroom_that_levelled_off_is_not_forecast(self):
+        rise = "".join(pace(150 * (i + 1), headroom=f"{min(0.50 + 0.0025 * i, 0.80):.2f}") for i in range(120))
+        flat = steady(120, 120, headroom="0.80")
+        rep, text = judge(runner(rise + flat, overlay(headroom="0.50")))
+        self.assertEqual(rep["verdict"], "cool")
+        self.assertNotIn("reaches 1.0", text)
+        self.assertEqual(kinds(rep, "held level over the last 10 minutes"), ["note"])
+
+    def test_one_gpu_rule_with_heat_check(self):
+        rep, text = judge(runner(steady(24, gpu="660/1100")))
+        self.assertEqual(rep["verdict"], "cool")                                   # 1100 is 92 % of 1200
+        self.assertIn("GPU clock cap stayed at 1020 MHz (85 % of 1200 MHz) or more", text)
+        rep, text = judge(runner(steady(24, gpu="660/967")))
+        self.assertEqual(kinds(rep, "GPU clock capped below 1020 MHz"), ["fail"])
+
+    def test_build3_battery_field_counts_at_the_start(self):
+        warm = overlay().rstrip("\n") + "; battery 38 C, 81 %, on battery\n"
+        rep, text = judge(runner(steady(24), start=warm))
+        self.assertEqual((rep["start"]["battery_c"], rep["start"]["charging"]), (38.0, False))
+        self.assertEqual(kinds(rep, "The phone was warm at the start"), ["warn"])
+        self.assertIn("with the battery at 35 C or less", text)
+        plugged = overlay().rstrip("\n") + "; battery 33 C, 81 %, charging or plugged in\n"
+        rep, text = judge(runner(steady(24), start=plugged))
+        self.assertEqual(kinds(rep, "charging or plugged in at the start"), ["warn"])
+        unread = overlay().rstrip("\n") + "; battery ?, 81 %, on battery\n"
+        rep, _ = judge(runner(steady(24), start=unread))
+        self.assertEqual((rep["start"]["battery_c"], rep["verdict"]), (None, "cool"))
+
+    def test_each_frame_cap_is_judged_on_its_own(self):
+        # light scenes at 24 fps under a 30 cap, then at 20 under a 20 cap: the 30-cap half misses
+        body = steady(12, fps=24.0, cap=30) + steady(12, 12, fps=20.0, cap=20)
+        rep, text = judge(runner(body))
+        self.assertIn("Frame rate in light scenes (100 to 999 draws a frame) at a target of 30 fps: median 24.0 fps over "
+                      "12 windows, below the pass mark of 29 fps (target 30 fps; the cap was 30 fps)", text)
+        self.assertNotIn("at a target of 20 fps", text)
+
+    def test_one_window_is_singular(self):
+        rep, text = judge(runner(steady(1)))
+        self.assertIn("over 1 window", text)
+        self.assertNotIn("1 windows", text)
+
+    def test_malformed_numbers_do_not_crash(self):
+        bad = pace(150).replace("(5.0 s)", "(5.0.1 s)") + pace(300, fps=30.0).replace("30.0 fps", "3.0.0 fps")
+        rep, text = judge(runner(bad + steady(4, 2)))
+        self.assertEqual(rep["verdict"], "cool")
+        self.assertNotIn("nan", text.replace("Banana", ""))
+
+    def test_the_log_limit_is_per_kind_of_pipeline(self):
+        g = ("[dm] [vk] graphics pipeline (vertex 0000000000000001 fragment 0000000000000002) took 300 ms "
+             "(pipeline cache miss; vertex 1 ms, fragment 76 ms)\n")
+        c = "[dm] [vk] compute pipeline 5a8de6310109ef24 took 300 ms (prewarm)\n"
+        rep, text = judge(runner(g * 150 + c * 60 + steady(24)))       # 210 lines, neither kind at its 200
+        self.assertEqual(rep["compiles"]["logged"], 210)
+        self.assertNotIn("so this is a minimum", text)
+        rep, text = judge(runner(g * 200 + c * 58 + steady(24)))       # as the 22:23 log: 200 graphics, 58 compute
+        self.assertEqual(rep["compiles"]["logged"], 258)
+        self.assertIn("so this is a minimum", text)
+
+    def test_two_launches_and_a_torn_gpu_cap(self):
+        log = runner(steady(12) + HEAD + pace(1950, gpu="832/12") + steady(11, 13))
+        rep, text = judge(log)
+        self.assertEqual(kinds(rep, "This log holds 2 launches"), ["note"])
+        self.assertEqual(kinds(rep, "not one of this GPU's clock steps (as 832/12"), ["note"])
+        self.assertEqual(rep["gpu_cap_mhz"], {"min": 1200, "max": 1200})
+
+
+
+class Flaky(Polls):
+    """Like Polls, but the poll numbers in 'fail_at' raise as a timed-out adb call does."""
+
+    def __init__(self, outs, fail_at):
+        super().__init__(outs)
+        self.fail_at = set(fail_at)
+
+    def shell(self, cmd, timeout=None, check=False, label="adb.shell"):
+        out = super().shell(cmd, timeout, check, label)
+        if len(self.calls) in self.fail_at:
+            raise AdbError("adb shell timed out after 40 s")
+        return out
+
+
+class PhoneReviewFixesTest(unittest.TestCase):
+    def test_a_cut_off_reading_is_not_ready(self):
+        cut = phone(caps=((1785600, 3532800), (1689600, 4473600)), mem_kb=3000000, ac="true", charge_status=2).split("@@CPU")[0]
+        r = heat.parse(cut)
+        self.assertFalse(r["complete"])
+        v = heat.judge(r)
+        self.assertFalse(v["ready"])
+        self.assertFalse(v["read"])
+        self.assertTrue(any("cut off before its end" in f for f in v["fix"]))
+        self.assertTrue(heat.render(r, v).startswith("NOT READ: fix this first:"))
+        self.assertTrue(any("charging from a wall charger" in f for f in v["fix"]))    # the last section is kept
+
+    def test_caps_with_no_status_read_as_not_read(self):
+        r = heat.parse(phone(caps=((1996800, 3532800), (1958400, 4473600))).replace("Thermal Status: 0\n", ""))
+        v = heat.judge(r)
+        text = heat.render(r, v)
+        self.assertTrue(text.startswith("NOT READ: fix this first:"))
+        self.assertNotIn("Nothing else reads warm", text)
+
+    def test_ceilings_follow_each_cluster_by_its_top_clock(self):
+        r = heat.parse(phone(caps=((0, 3532800), (1958400, 4473600))))   # only the prime cluster's cap is readable
+        v = heat.judge(r)
+        self.assertTrue(v["ready"])
+        self.assertTrue(any("Samsung's usual ceiling" in n for n in v["note"]))
+        self.assertFalse(any("below Samsung's usual ceiling" in w for w in v["wait"]))
+        v = heat.judge(heat.parse(phone(caps=((0, 0), (0, 0)))))
+        self.assertIn("No CPU cluster's clock cap was readable over adb, so the CPU is not judged.", v["note"])
+
+    def test_charger_states(self):
+        full = heat.judge(heat.parse(phone(ac="true", charge_status=5)))
+        self.assertFalse(full["ready"])
+        self.assertTrue(any("battery full" in f for f in full["fix"]))
+        unknown = heat.judge(heat.parse(phone(ac="true", charge_status=1)))
+        self.assertTrue(any("charging state is not known" in f for f in unknown["fix"]))
+        held = heat.judge(heat.parse(phone(ac="true", charge_status=4)))
+        self.assertTrue(held["ready"])
+        self.assertTrue(any("not charging" in n for n in held["note"]))
+        none = heat.judge(heat.parse(phone(battery_section=False)))
+        self.assertIn("The charger state was not read (no battery section in the reading).", none["note"])
+
+    def test_one_adb_timeout_does_not_end_the_wait(self):
+        adb = Flaky([phone(status=2), phone()], fail_at=[1])
+        now = [0.0]
+
+        def sleep(sec):
+            now[0] += sec
+
+        res = heat.wait(adb, max_min=10, every_s=30, sleep=sleep, clock=lambda: now[0])
+        self.assertTrue(res["verdict"]["cool"])
+        self.assertEqual(len(adb.calls), 2)
+
+    def test_heat_wait_json_is_json_only(self):
+        import json
+        from unittest import mock
+        real_wait, now = heat.wait, [0.0]
+
+        def fast_wait(adb, max_min, **kw):            # a fake clock: no real 30 s sleep between the two polls
+            def sleep(sec):
+                now[0] += sec
+            return real_wait(adb, max_min, sleep=sleep, clock=lambda: now[0], **kw)
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cli, "_adb", lambda args: Polls([phone(status=2), phone()])), \
+                mock.patch.object(heat, "wait", fast_wait):
+            buf, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(buf), redirect_stderr(err):
+                rc = cli.main(["--log-dir", os.path.join(tmp, "logs"), "heat", "wait", "--json", "--max-min", "5"])
+            self.assertEqual(rc, cli.EXIT_OK)
+            self.assertTrue(json.loads(buf.getvalue())["verdict"]["ready"])
+            self.assertIn("cooling:", err.getvalue())
+
+    def test_an_empty_reading_exits_as_a_device_problem(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cli, "_adb", lambda args: Polls([""])):
+            buf, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(buf), redirect_stderr(err):
+                rc = cli.main(["--log-dir", os.path.join(tmp, "logs"), "heat", "check"])
+            self.assertEqual(rc, cli.EXIT_DEVICE)
+            self.assertIn("No reading came back from the phone", buf.getvalue())
+            self.assertNotIn("firmware", buf.getvalue())
+
+    def test_headroom_is_judged_as_printed(self):
+        # 34.1 C against a SEVERE threshold of 43 C: 0.703, printed and judged as 0.70
+        r = heat.parse(phone(skin=34.1))
+        v = heat.judge(r)
+        self.assertEqual(round(r["headroom"], 2), 0.70)
+        self.assertTrue(v["ready"])
 
 
 if __name__ == "__main__":
