@@ -12,7 +12,7 @@ Line numbers are lines of that log. A skeptic re-checked every number in this fi
 - The GPU was capped at 160 or 222 MHz in every summary. Those are the two lowest of the Adreno 830's 15 clock steps; the top step on this phone is 1,200 MHz (the morning session's log read 1,200 as play began).
 - Menus, the opening movie and the title held 28 to 30 fps even so: they need 0.4 to 7.9 ms of GPU time a frame.
 - The first 3D scene (2,400 to 3,100 draws a frame) ran at 2.8 to 4.6 fps with 209 to 346 ms of GPU time a frame.
-- Thermal headroom (1.0 is the point where severe throttling starts) read 1.16 at launch and 1.13 in the first summary, fell to 1.05 by about two minutes, then stayed there. The phone cooled a little while the game ran throttled, then stopped cooling.
+- Thermal headroom (1.0 is the point where severe throttling starts) read 1.16 at launch (a forecast 10 s ahead) and 1.13 in the first summary, fell to 1.05 by about two minutes, and read 1.04 to 1.05 in the last six summaries. The phone cooled slowly while the game ran throttled. The flat end is 26 seconds long, coincides with the unfolding and with the CPU clocks coming back, and is too short to say the cooling had stopped.
 
 ## 2. How to read the runner's heat lines
 
@@ -90,7 +90,7 @@ The log has no scene names or button presses, so it cannot say whether the heavy
 | 160 MHz | 285 to 305 ms | 3.0 to 3.5 fps | 41 to 44 ms |
 | 222 MHz | 209 to 211 ms | 4.5 to 4.6 fps | 42 to 43 ms |
 
-Both clock steps give the same full-clock figure, which is the log's own check that GPU time follows the clock. At this phone's top step of 1,200 MHz the same scaling gives 38 to 41 ms. Either figure is about 20 fps on this runner, whose frames last a whole number of 60 Hz ticks (60, 30, 20 or 15 fps). The same game on another Adreno 830 device at full clock needed 28 to 31 ms in Kokiri Forest (a different driver and view, so not a like-for-like figure).
+Both clock steps give the same full-clock figure, which is the log's own check that GPU time follows the clock. At this phone's top step of 1,200 MHz the same scaling gives 38 to 41 ms. Either figure is about 20 fps on this runner, whose frames last a whole number of 60 Hz ticks (this game holds 60, 30 or 20 fps). The same game on another Adreno 830 device at full clock needed 28 to 31 ms in Kokiri Forest (a different driver and view, so not a like-for-like figure).
 
 **The CPU caps are a second limit.** With the caps at 1.7 to 2.0 GHz the host's CPU work alone took 75 to 94 ms a frame, which allows 11 to 13 fps. That figure is inflated by this session's own troubles (a compile thread running beside the game, memory being swapped): the runner's notes record 20 to 24 fps for this game at a 1,996 MHz cap on the same chip.
 
@@ -108,7 +108,7 @@ Both clock steps give the same full-clock figure, which is the log's own check t
 
 Two details matter for the fix:
 
-- Only one compile ran at a time, because less than about 4.6 GiB of memory was available; our build then allows a single background compile. Short memory stretched the compile work across the whole session.
+- Only one compile ran at a time, because less than 4,608 MiB of memory was available (4,374 MiB when the compiles began); our build then allows a single background compile, one more for each further 512 MiB, and four from 5,632 MiB. Short memory stretched the compile work across the whole session.
 - The first 1,670 pipelines came out of the cache in 3.6 s. Once the cache is complete, a start costs seconds, not minutes.
 
 ## 7. Headroom in degrees
@@ -123,35 +123,37 @@ Android computes headroom from the skin-temperature sensor on a 30-degree scale:
 
 The Fold 7's own thresholds are not public. `adb shell dumpsys thermalservice` prints them without root; that reading is the first item of the proof plan ([08-proof-plan.md](08-proof-plan.md)).
 
-## 8. The day's three sessions side by side
+## 8. The day's sessions side by side
 
-The same phone ran the game three times on 1 December. The first two are known from their records in the game's manifest (branches `claude/oot-fold7-first-session` and `ccr-61bde192-5ivz6k`), not from logs read here.
+The same phone ran the game at least four times on 1 December. Three starts have a thermal reading (2, 2 and 4); one evening run has none. The first three are known from their records in the game's manifest (branches `claude/oot-fold7-first-session` and `ccr-61bde192-5ivz6k`), not from logs read here.
 
 | Session | Start | During play | GPU clock | Frame rate |
 |---|---|---|---|---|
 | 08:05, official v0.3.54, 19 minutes | thermal status 2 five seconds after launch; 8.5 GB already in compressed swap | status 1 to 2 for the first 4.7 minutes of play, then status 3 (headroom 0.97 to 1.03) | 1,200 MHz as play began; 607 to 967 at status 2; 389 to 607 at status 3 | light scenes 29.7 fps median; open scenes 17.7; 26.6 at status 2 and 20.7 at status 3 |
-| Evening, first run of the F7 build, first 30 s | thermal status 2; CPU capped near 1.4 GHz | menus only | 525 MHz | 30.0 in the title and opening |
+| Evening, first run of the F7 build, first 30 s | thermal status 2; CPU capped near 1.4 GHz | menus only | 525 MHz (whether this was the cap or the running clock is not in the record) | 30.0 in the title and opening |
+| Evening, second run of the F7 build | no thermal reading in the record | Android closed the game for memory at the first save load | — | — |
 | 23:30, F7 build `775548bf`, 2.5 minutes (this file) | thermal status 4, headroom 1.16 | status 4 throughout | 160 to 222 MHz | menus 28 to 30; 3D scene 2.8 to 4.6 |
 
-No session that day started cool. Together they give this phone's ladder so far:
+No recorded start that day was cool. Together they give this phone's ladder so far:
 
 | Thermal status | GPU clock allowed | Share of the 1,200 MHz top |
 |---|---|---|
-| 0 to 1 | 1,200 MHz | all |
-| 2 (moderate) | 525 to 967 MHz | 44 to 81 % |
+| 0 | not yet observed on this phone | — |
+| 1 | no cap recorded; 1,200 MHz was read once, as play began in the morning session at status 1 or 2 | all, once |
+| 2 (moderate) | 607 to 967 MHz in play (525 in the menus-only run) | 51 to 81 % (44 %) |
 | 3 (severe) | 389 to 607 MHz | 32 to 51 % |
 | 4 (critical) | 160 to 222 MHz | 13 to 19 % |
 
 So thermal status 2 already takes a fifth to a half of the GPU. The targets need status 0 or 1 for the whole session.
 
-The CPU caps never went above 1,996 / 1,958 MHz in this log. A Galaxy S25 and an S25+ running this runner logged the same pair at thermal status 0, one of them at headroom 0.62. That pair is most likely a ceiling Samsung keeps on the app while it is in front, not a heat step: about 57 % and 44 % of the two clusters' top clocks. The runner's dot turns red below 65 %, so on this phone the dot can be red with no heat at all.
+The CPU caps never went above 1,996 / 1,958 MHz in this log. A Galaxy S25+ running this runner logged the same pair at thermal status 0 (headroom about 0.80); the research notes hold a second such line from a Galaxy S25 (headroom 0.62) that was not re-checked. That pair is most likely a ceiling Samsung keeps on the app while it is in front, not a heat step: about 57 % and 44 % of the two clusters' top clocks. The runner's dot turns red below 65 %, so on this phone the dot can be red with no heat at all. The pair says nothing the other way either: this log has it at thermal status 4 (lines 1444 to 1574).
 
 The readings do not fit one simple threshold table: status 3 was seen at headroom 0.97 while warming, and status 4 was still held at 1.04 while cooling. Samsung's heat manager either holds a status for a while as the phone cools or uses more than one sensor.
 
 ## 9. What this log cannot tell
 
 - Any temperature in degrees, the battery level, or whether the phone was charging. The overlay shows them on screen but does not write them to the log.
-- Why the phone was at status 4 before launch. Earlier runs the same evening began at status 2; the phone was never cool at a start that day.
+- Why the phone was at status 4 before launch. The one earlier run that evening with a reading began at status 2; no recorded start that day was cool.
 - At which headroom this phone changes status. Section 8 has the points seen so far.
 - Whether the phone was in a case, the room temperature, the screen brightness.
 - Power in watts.
@@ -161,18 +163,6 @@ The readings do not fit one simple threshold table: status 3 was seen at headroo
 
 ## 10. What a passing log looks like
 
-A 30-minute run that meets the targets shows, on the same lines:
+A 30-minute run that meets the targets shows, on the same lines as this log: a first `[overlay] throttle` line with thermal status 0 and headroom 0.70 or less; `thermal` 0 or 1 on every five-second line; a headroom that levels off below about 0.90; the second `GPU MHz` number at 1,200 and the CPU caps at 1,996 / 1,958 or higher throughout; 29 fps or more in light scenes and 19.5 or more outdoors; `GPU clock floor KGSL 0 % (0)`; a `prewarm:` completion line early and no `took … ms (prewarm)` lines after it.
 
-| Reading | Pass |
-|---|---|
-| First `[overlay] throttle` line | thermal status 0, headroom 0.70 or less (the colour can be red from Samsung's CPU ceiling alone) |
-| `thermal` on every pace line | 0 or 1 |
-| `headroom` | levels off below 1.0 instead of climbing through it |
-| Second number of `GPU MHz` | at the top clock (1,200) |
-| `CPU MHz` caps | 1,996 and 1,958 or higher. A lower pair means heat (see section 8) |
-| fps | 29 or more in light scenes, 19.5 or more outdoors |
-| `GPU clock floor` | `KGSL 0 % (0)` |
-| `prewarm:` | a completion line early in the log, and no `took … ms (prewarm)` lines after it |
-| `MemAvailable` in the `[mem] rss` lines | stays above about 3 GiB |
-
-`f7 heat log` checks the first seven of these and prints the verdict.
+The full pass table, with the reason for each mark, is in [08-proof-plan.md](08-proof-plan.md), section 3. `python3 kit/f7.py heat log <file>` judges the start line, the thermal status, the CPU and GPU caps, the headroom and the frame rates on every five-second line, and prints the verdict.

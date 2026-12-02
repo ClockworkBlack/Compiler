@@ -21,8 +21,8 @@ A finding marked "corrected" is shown in its corrected wording. "Could not be ch
 | [W7: Coolers, fans, cases](W7-coolers-fans-cases.md) | 12 | 4 | 8 | 0 | 0 | 0 |
 | [W8: What the emulation community does about heat](W8-what-the-emulation-community-does-about-heat.md) | 12 | 6 | 6 | 0 | 0 | 0 |
 | [W10: Folded against unfolded, and display power](W10-folded-against-unfolded-and-display-power.md) | 12 | 6 | 6 | 0 | 0 | 0 |
-| [W11: Hidden heat sources and cooling down](W11-hidden-heat-sources-and-cooling-down.md) | 12 | 0 | 0 | 0 | 0 | 12 |
+| [W11: Hidden heat sources and cooling down](W11-hidden-heat-sources-and-cooling-down.md) | 12 | 7 | 5 | 0 | 0 | 0 |
 | [W12: Firmware and driver state of the SM-F966U1](W12-firmware-and-driver-state-of-the-sm-f966u1.md) | 12 | 7 | 5 | 0 | 0 | 0 |
-| **All** | 204 | 107 | 85 | 0 | 0 | 12 |
+| **All** | 204 | 114 | 90 | 0 | 0 | 0 |
 
 Local sources are named as follows: "session log" is the Banana Native log of 1 December 2026 (not stored in this repository); "Banana Native F7 source" is the patched tree the F7 build publishes on `refs/builds/banana-f7-review` (`src/`); "Banana Native upstream" is upstream's documentation and wiki in the same export (`upstream/`).

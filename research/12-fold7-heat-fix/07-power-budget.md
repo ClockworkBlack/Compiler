@@ -33,7 +33,7 @@ What moves it:
 
 Flat out, the chip puts four to five times more heat into the phone than the body sheds. Sustained play has to sit near a quarter of full power. That is true of every phone with this chip; the Fold 7's thin body with no vapor chamber makes the margin smallest.
 
-By that table a prime core costs roughly 1.75 to 2 times a performance core at the same clock. Above about 2.4 GHz each extra 20 to 25 % of clock costs 75 to 80 % more power.
+By that table a prime core costs roughly 1.75 to 2 times a performance core at the same clock. At the top of each table (performance cores above about 2.7 GHz, prime cores above about 3.3 GHz) the last 20 to 25 % of clock costs 75 to 80 % more power.
 
 ## 3. What the game needs
 
@@ -42,7 +42,7 @@ The GPU work in a frame can be counted in clock cycles: GPU busy time multiplied
 | Scene | GPU work a frame | Source |
 |---|---|---|
 | Outside Kokiri Forest, same chip in a fan-cooled handheld (AYN Odin 3) | about 29 million cycles (28 ms at 1,050 MHz) | the runner's notes; settings not stated |
-| The heavy scene in the 1 December log, throttled | about 46 million cycles (209 ms at 222 MHz), about 660 to 690 render passes for 2,410 draws | the log |
+| The heavy scene in the 1 December log, throttled | about 46 million cycles (209 ms at 222 MHz), about 660 to 690 render passes for 2,410 draws (660 to 900 over the whole scene) | the log |
 | Menus, movie, title | under 1.3 million cycles (0.4 to 7.9 ms at 160 MHz) | the log |
 
 Thirty frames a second of 29 million cycles is about 880 million cycles a second: the 900 to 1,050 MHz steps nearly full, all the time. The gap between 29 and 46 million is the first thing to measure on a cool Fold 7, because the two lowest clock steps also run the memory bus at its lowest step and may make throttled frames cost more than cool ones.
@@ -53,20 +53,21 @@ Fixed part (screen at moderate brightness, radios, audio, memory): about 0.9 W.
 
 | Case | GPU and memory | CPU | Total | Against 3.5 W |
 |---|---|---|---|---|
-| A. Menus, title, small rooms at 30 fps, clocks free | under 0.2 W | 0.5–1.0 W | 1.6–2.1 W | Fits. The phone cools while it runs |
+| A. Menus, title and movie at 30 fps, clocks free | under 0.2 W | 0.5–1.0 W | 1.6–2.1 W | Fits. The phone cools while it runs |
 | B. Outdoor gameplay at 30 fps as rendered today (GPU near 1,050 MHz, two threads near 3 GHz) | 6–8 W | 2.6–3.6 W | about 10 W or more | About three times over. A cool phone reaches throttling in 5 to 8 minutes |
 | C. Outdoor gameplay capped at 20 fps, clocks free (GPU 660–734 MHz, threads near 2 GHz) | 1.4–2.7 W | 1.3–2.0 W | 3.6–5.6 W | Borderline to 1.6 times over in still air. The one public two-point power curve for this GPU puts it at the low end |
-| D. As C with 40 % less GPU work a frame (GPU 443–525 MHz) | 1.0–1.4 W | 1.3–2.0 W | 3.2–4.3 W | At the budget |
-| E. As C at a 15 fps cap | 1.4–1.8 W | 1.1–1.7 W | 3.4–4.4 W | At or just over the budget |
+| D. As C with 40 % less GPU work a frame (GPU 443–525 MHz) | 0.8–1.4 W | 1.3–2.0 W | 3.0–4.3 W | At the budget |
+
+Light 3D rooms have no row: nobody has an estimate for them. They cost more than case A (Link's house took 18.8 to 25.5 ms of GPU time a frame on an Adreno 840 phone, and warmed that phone from 51 to 62–64 °C under a 30 fps cap). A cap below 20 is not a way out: 20 is the lowest cap this game offers.
 
 What the table says:
 
-- **30 fps in light scenes for 30 minutes** is inside the budget, once the phone starts cool and nothing pins the clocks.
-- **20 fps outdoors for 30 minutes** is borderline to over the still-air budget as the scene is rendered today. Expect to need one of: moving air or a cooler, or about 40 % less GPU work a frame (Draw distance Medium roughly halves the draws; fewer render passes), or both in part. Battery watts on a cool phone decide which.
-- **30 fps outdoors** is out of reach without active cooling on this phone, whatever the settings. The CPU side is bounded too: Samsung appears to hold this app near 2.0 GHz even when cool ([05-samsung-settings.md](05-samsung-settings.md)), the clock at which the same game ran 20 to 24 fps outdoors on a handheld with this chip.
-- Holding the GPU at its top clock (the runner's default up to v0.3.54) makes all its work run at the highest voltage with the memory bus at its top step. The extra energy for the same work is not measured anywhere; the estimate is two to four times. Between frames the GPU can power down after 300 microseconds idle whatever the clock, so the cost should be mostly in gameplay.
+- **30 fps in menus and the title** is well inside the budget, once the phone starts cool and nothing pins the clocks. **30 fps in light 3D rooms for 30 minutes** is likely and unproven: there is no estimate, and the morning session of 1 December held 29.7 fps in light scenes from a warm start before it reached thermal status 3.
+- **20 fps outdoors for 30 minutes** is borderline to over the still-air budget as the scene is rendered today. Expect to need one of: moving air or a cooler, or about 40 % less GPU work a frame, or both in part. On an Adreno 840 phone Draw distance 100 cut GPU time by 41 % in Hyrule Field; Medium (150) cut the draws by nearly half but the frame time by only about 18 %, so Medium needs fewer render passes or a shorter distance beside it. Battery watts on a cool phone decide which.
+- **30 fps outdoors** does not fit the still-air budget as the scene is rendered today (an estimate, not a measurement). The nearest measurement is a Galaxy S25 Edge, a slab with a vapor chamber, which held 30.0 fps for 15 minutes in Kokiri Forest only at 854x480 on another runner's build; expect the Fold 7 to need active cooling as well as reduced settings. The CPU side is bounded too: Samsung appears to hold this app near 2.0 GHz even when cool ([05-samsung-settings.md](05-samsung-settings.md)), the clock at which the same game ran 20 to 24 fps outdoors on a handheld with this chip.
+- Holding the GPU at its top clock (the runner's default up to v0.3.54) makes all its work run at the highest voltage with the memory bus at its top step. The extra energy for the same work is not measured anywhere; the estimate is two to four times. Between frames the GPU can power down after 300 microseconds idle whatever the clock. Where the floor costs most is not measured: upstream saw the clock difference in a light scene at a 30 fps cap (832 against 342 to 443 MHz), and in GPU-bound outdoor scenes the governor runs a high clock anyway.
 
-This matches what others have measured on the runner. On the project's own test phone "the phone reached thermal status 3 within 5 minutes in every run, even after cooling to 40 degrees C first" in Hyrule Field. A Galaxy Z Fold 8 reached thermal status 2 after 8 minutes of Ocarina of Time. A cool start is necessary and, outdoors, not sufficient.
+Other phones warm within minutes in this game, but the reports are not like for like. The runner maintainers' phone (not named in the source; most likely an Adreno 840 Honor, whose status 3 begins near 44 °C with the GPU still at full clock) "reached thermal status 3 within 5 minutes in every run, even after cooling to 40 degrees C first" in Hyrule Field. One Galaxy Z Fold 8 owner's first run on this runner read status 2 at the end of 8 minutes, in a run that was still compiling pipelines. A Fold 8 on a sibling runner read status 2 within two minutes of a forest route ([06-cooling-and-charging.md](06-cooling-and-charging.md)). Whether a cool start is enough outdoors on the Fold 7 is what runs A and C of the proof plan measure.
 
 ## 5. How fast the phone heats and cools
 
@@ -86,7 +87,7 @@ Published measurements on other phones agree on the scale: surfaces reach their 
 
 All without root:
 
-1. **Whole-phone watts.** Battery current times voltage once a second, averaged per scene, with the phone unplugged (`f7 bench` already records it). Targets: light scenes at or under 2.5 W; outdoors at or under 3.5 W.
+1. **Whole-phone watts.** Battery current times voltage with the phone unplugged, sampled by `f7 bench` (every 5 s by default; `--sample-s 1` for once a second). Run bench once per scene, so each scene gets its own average. Targets: light scenes at or under 2.5 W; outdoors at or under 3.5 W.
 2. **GPU cycles a frame** on a cool phone in the first outdoor scene: GPU busy (ms) times the first `GPU MHz` number on the pace line. About 29 million means cooling plus a 20 cap can work; near 46 million means the pass count has to come down first. The log ties the passes to mesh draws done through compute (13,871 draws in 6,143 batches, 2,311 render passes split for one): that batching is the place a pass cut would come from, and it is upstream's code.
 3. **The clock the governor picks** with the floor off: expect 607 to 734 MHz at a 20 cap outdoors and the lowest steps in menus.
 4. **Headroom over 30 minutes.** Level below about 0.9 with thermal status 0 or 1 is a pass.

@@ -23,7 +23,7 @@ A rule from that build's own notes holds for everything here: a change may touch
 
 **Watch for** the game settling at 20 fps after a menu while the pace line shows the GPU clock far below its cap. Upstream documents that trap for other games without a floor. If it shows, Keep GPU clock up for that session is the remedy.
 
-**What it will not do.** It would not have changed the 1 December session: the thermal cap was already at the lowest step and the kernel bounds "highest" by that cap. The saving is on a cool phone, in light and capped scenes. Nobody has measured it in degrees; upstream measured clocks (832 against 342 MHz at the same 30.1 fps on another Adreno 830 phone, with a different driver and game).
+**What it will not do.** It would not have changed the 1 December session: the thermal cap was already at the lowest step and the kernel bounds "highest" by that cap. The saving is on a cool phone, in light and capped scenes. Nobody has measured it in degrees; upstream measured clocks (832 against 342 to 443 MHz at the same 30.1 fps on another Adreno 830 phone, with a different driver and game).
 
 Until the build has it, `DM_VK_GPU_FLOOR=0` in the game's Extra environment does the same ([03-runner-cool-profile.md](03-runner-cool-profile.md)).
 
@@ -42,6 +42,11 @@ Until then the manual warm-up in [03-runner-cool-profile.md](03-runner-cool-prof
 ## 3. Pause Prepare while a game runs (to pick)
 
 Upstream pull request 655, "android: pause Prepare (:pack) while a game (:game) is running", was merged on 30 November 2026 and is not in our base. Without it a shader update or a code rewrite can run on up to four cores beside the game after an app update; one upstream report shows such a job using 374 CPU-seconds in a 300-second window during play. Pick it with the next build.
+
+Two related gaps in our base, read in its source:
+
+- Heat never pauses that job: from thermal status 3 a step starts with one worker, and only a low battery pauses it. Upstream now pauses it at status 4.
+- Settings › System has no "Update shaders automatically" switch; upstream added it later. With it off, no shader job starts by itself after an app update. Pick it together with the pause.
 
 ## 4. A heat governor for Android (a patch exists; not yet built or run)
 
@@ -78,7 +83,7 @@ The design, with every risk and the proof steps, is in [banana-f7/thermal-govern
 
 The 1 December log could not say whether the phone was charging, what the battery temperature was, or where this phone's thresholds lie. The overlay already holds the first two in memory. Add to the build:
 
-1. Battery temperature, level, plug type and battery current on the five-second pace line.
+1. Battery temperature, level, plug type and battery current on the five-second pace line, and at every start the minutes since the previous run ended.
 2. The phone's headroom thresholds once at start (`AThermal_getThermalHeadroomThresholds`, Android 15 and later).
 3. A line at every thermal status change, with its time.
 4. The hardware top clocks beside the caps on the pace line.
@@ -91,7 +96,7 @@ The 1 December log could not say whether the phone was charging, what the batter
 | Frame-rate vote | The runner marks its window as fixed-source (video). Android's compositor spares only default-compatibility game windows from touch boost, and the log's main screen sat at 120 Hz with on-screen controls shown. Vote with the default compatibility and turn touch boost off | Plausible, not shown. Test with a controller first |
 | Compile threads | Put the background compile threads in their own performance-hint session marked "prefer power efficiency" | The phone reports the mode; its effect is unproven |
 | Honest work reports | In menus every report reads "exactly on target", so the system never sees slack. `DM_VK_ADPF_SPAN=100` with `DM_VK_GPU_FLOOR_PERIOD=33.3` reports the real frame span | An existing switch; A/B it |
-| Fewer render passes | The 3D scene had about 660 to 690 render passes a frame, tied in the log to mesh draws done through compute | Upstream's code; follow their work |
+| Fewer render passes | The 3D scene had about 660 to 900 render passes a frame, tied in the log to mesh draws done through compute | Upstream's code; follow their work |
 
 ## 7. Order
 

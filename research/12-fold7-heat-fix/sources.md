@@ -474,11 +474,16 @@ Quotes and re-check notes: [evidence/W11-hidden-heat-sources-and-cooling-down.md
 
 - https://none.cs.umass.edu/papers/pdf/buildsys19.pdf — Breda et al., BuildSys '19, 13-14 Nov 2019
 - https://mpedram.com/Papers/DTM-Batt-AppProc-Coupling-iccad13.pdf — Xie et al., ICCAD 2013
+- https://www.sciencedirect.com/science/article/abs/pii/S1359431110002498
+- https://www.tomsguide.com/phones/samsung-phones/i-used-a-thermal-camera-to-see-how-hot-the-galaxy-z-fold-8-ultra-gets-compared-to-the-galaxy-s26-ultra-heres-what-happened — 4 Aug 2026 (also above)
 - https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/apex/jobscheduler/service/java/com/android/server/job/restrictions/ThermalStatusRestriction.java
 - https://raw.githubusercontent.com/aosp-mirror/platform_build/android16-release/target/product/runtime_libart.mk
 - https://raw.githubusercontent.com/LineageOS/android_art/lineage-23.0/libartservice/service/java/com/android/server/art/BackgroundDexoptJob.java
 - https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/services/core/java/com/android/server/pm/VerificationUtils.java
 - https://source.android.com/docs/core/power/thermal-mitigation — undated, read 2 Dec 2026 (also above)
+- https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/apex/jobscheduler/service/java/com/android/server/job/JobSchedulerService.java
+- https://source.android.com/docs/core/runtime/configure/art-service
+- https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/core/res/res/values/config.xml
 - https://benchmarks.ul.com/en/support/how-to-benchmark — undated, read 2 Dec 2026
 - https://support.benchmarks.ul.com/support/solutions/articles/44002199257-how-to-benchmark-the-performance-of-your-mobile-device- — undated
 - https://ar5iv.labs.arxiv.org/html/2012.02328 — MLPerf Mobile paper, arXiv 2012.02328
@@ -494,7 +499,6 @@ Quotes and re-check notes: [evidence/W11-hidden-heat-sources-and-cooling-down.md
 - https://www.samsung.com/uk/support/basic-product-guide-phone/ — 24 June 2025
 - https://www.samsung.com/levant/support/galaxy-battery/care-and-maintenance/ — 26 May 2026
 - https://www.bbc.com/news/articles/clywkjwmw2jo — 14 July 2026
-- https://www.tomsguide.com/phones/samsung-phones/i-used-a-thermal-camera-to-see-how-hot-the-galaxy-z-fold-8-ultra-gets-compared-to-the-galaxy-s26-ultra-heres-what-happened — 4 Aug 2026 (also above)
 - https://www.androidauthority.com/phone-out-of-ram-3565667/ — 28 June 2025; Internet Archive copy read in the first pass, not reopened in the second
 - https://www.samsung.com/ca/support/mobile-devices/use-ram-plus-on-your-samsung-galaxy/ — 3 Nov 2026 (also above)
 - https://www.sammyfans.com/2026/11/09/is-samsung-ram-plus-damaging-your-phone/ — 9 Nov 2026
@@ -503,7 +507,7 @@ Quotes and re-check notes: [evidence/W11-hidden-heat-sources-and-cooling-down.md
 - https://source.android.com/docs/core/graphics/layers-displays — undated, read 2 Dec 2026
 - https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/core/res/res/xml/power_profile.xml
 - https://www.notebookcheck.net/WiFi-vs-5G-Test-shows-major-differences-in-battery-drain.1223624.0.html — 10 Feb 2026
-- https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/core/res/res/values/config.xml
+- https://raw.githubusercontent.com/LineageOS/android_device_google_caimito/lineage-22.2/lineage_caiman.mk
 
 ## W12: Firmware and driver state of the SM-F966U1
 

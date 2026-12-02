@@ -54,9 +54,9 @@ Room temperature decides how long the phone lasts: its skin temperature is the r
 
 - Stand the phone open on a stand, or as a tent, with a separate controller. Keep hands, case, table and controller clamp off both faces of the camera-side half. If you play folded, keep fingers off the top of the cover screen as well as the back.
 - A telescopic controller that grips the open phone clamps the top edge of the camera half and covers its back: that is the hot spot. Prefer a stand.
-- Brightness matters more than which screen: the cover screen is about 0.35 W at 200 nits and 1.2 W at 700; the main screen about 0.6 W and 2.1 W (scaled from published panel measurements). Turn Adaptive brightness and Extra brightness off and set the slider near the middle, on both screens.
+- Brightness matters more than which screen: the cover screen is about 0.35 W at 200 nits and 1.2 W at 700; the main screen about 0.6 W and 2.1 W (scaled from other Samsung panels, not measured here). That is about 0.9 W on the cover screen and 1.5 W on the main screen between 200 nits and the manual maximum. Turn Adaptive brightness and Extra brightness off and set the slider near the middle, on both screens.
 
-The posture test is one of the first three in the proof plan: same scene, same room, 15 minutes folded and 15 open, order A B B A, each start at headroom 0.70 or less.
+The posture test is run D in the proof plan, after the three settings runs: same scene, same room, 15 minutes folded and 15 open, order A B B A, each start at headroom 0.70 or less.
 
 ## 4. Case
 
@@ -68,12 +68,14 @@ Take the phone out of its case for play and for cooling down. The evidence is mi
 |---|---|---|
 | Peltier (thermoelectric) cooler on the back glass | The only accessory with measured sustained gains, all on other phones: ROG Phone 9 Pro (same chip family) 63 % to 98.5 % stress-test stability; ROG Phone 8 Pro 77–79 % to 91–93 %; a Pixel 8 from 43–44 °C to 31 °C with no frame-rate gain. The ROG figures include a performance mode that only unlocks with the cooler attached. Two Samsung reports cut the other way: a Galaxy A54 owner's clip-on cooler held the phone at status 3 instead of 4, and a Galaxy S24 Ultra owner still saw 366 MHz GPU with a cool battery, with the cooler not over the chip | Worth one purchase and one test, placed over the chip. Expect less than the ROG figures. Nobody has measured one on a Fold 7 |
 | A desk fan across the open phone | A lab note on another thin foldable: a little airflow "restored some performance". Not measured here | Cheap; test it as its own arm |
-| Fan-only clip coolers, "cooling" cases | Built-in micro-fans changed stress results within the margin of error on a phone with this chip; a passive vapor-chamber case did nothing measurable | Skip |
+| Fan-only clip coolers | Unmeasured on this phone. The only fan tests on this chip are of fans built into a phone, which changed stress results within the margin of error; heatsink-and-fan mods on other phones reached 90 to 99 % stability | Unproven. A desk fan tests the same idea for nothing |
+| Passive "cooling" cases | A passive vapor-chamber case did nothing measurable | Skip |
 
 Fitting a cooler to the Fold 7:
 
 - Folded, the phone (72.8 mm wide) fits clip coolers, but its camera bump of about 5 mm probably stops a clip cooler lying flat over the chip. Open (143.2 mm), no clip fits.
-- The phone has no built-in magnets. Use the cooler's adhesive ring or a magnetic case, and a small magnetic cooler on the back glass beside or just under the camera bar. Find the hottest patch by touch or with an infrared thermometer after five minutes of load.
+- The phone has no magnetic ring for accessories, so a magnetic cooler needs one of two mounts, both untested here: the cooler's adhesive metal ring on the bare back glass beside or just under the camera bar (such rings are reported to peel off the Fold's matte glass), or a magnetic case (which insulates, goes against section 4, and sets the ring lower than the hot spot). Find the hottest patch by touch or with an infrared thermometer after five minutes of load.
+- Use a cooler that only cools, not one that also charges the phone wirelessly. Take a metal ring or the cooler off before any wireless charging.
 - Never mount anything on either screen. Samsung says not to press on the main screen, and documents magnets confusing fold sensors on the Z Flip; check the Fold's screen switching still works with the cooler on.
 
 Risks, all with a source:
@@ -100,7 +102,7 @@ If the phone must stay plugged in:
 | **Battery protection, Maximum, 80 %** (Settings › Battery › Battery protection) | Start at or above the limit, on a wall charger | Samsung: after the limit "the device runs directly on charger power"; charging restarts 2 % lower. No game or charger condition. The phone is then fed through its ordinary charging converter, whose losses stay in the phone, and one Galaxy S24 owner reported more heat at the limit. Unmeasured: a fallback, not an equal of unplugged |
 | **Pause USB PD charging when gaming** (Gaming Hub › More › Game Booster) | A USB PD charger with PPS rated 25 W or more, battery at 20 % or more, an app Samsung classes as a game, and a phone that is not overheating | One owner reports that adding a sideloaded app to Gaming Hub by hand is not enough ("it says it isn't a game"); Good Lock's Game Booster+ › Game category settings is the way to class it, but nobody has shown the pause engaging for an app classed that way. No Samsung page names the Fold 7 for this feature. It does not disconnect the battery: it steers the charger so the battery current stays near zero, and the phone keeps saying "charging". It cannot be combined with the charge limit |
 
-No published test gives temperatures for playing on battery against charging against bypass on a Samsung phone. Only power was measured: on a Galaxy S22+ the charger's draw fell from about 18 W to about 6 W with bypass on. The proof plan has a three-way test.
+No published test gives temperatures for playing on battery against charging against bypass on a Samsung phone. Only power was measured: on a Galaxy S22+ the charger's draw fell from about 18 W to about 6 W with bypass on. The proof plan has a three-way test (run G): unplugged, plugged with the 80 % limit holding, and plugged and charging. Pause USB PD is not in it, because it needs the app classed as a game first.
 
 Limits for safety and battery life: Samsung states an ambient range of 0 to 35 °C. In Samsung's battery driver for this chip (Galaxy S25+ table) charge current is cut from a skin estimate of 38 °C, the charge voltage drops at a battery temperature of 42 °C, and charging stops at 50 °C. Keep the battery under 40 °C in play.
 
@@ -108,10 +110,11 @@ Limits for safety and battery life: Samsung states an ambient range of 0 to 35 �
 
 | Step | Cost | Confidence it helps | Measured on a Fold 7? |
 |---|---|---|---|
-| Start cool, unplugged, case off | free | high | the reverse was: the 1 December session |
+| Start cool, unplugged, case off | free | high | only the hot start was: the 1 December session (charging and case state are not in that log) |
 | Cool room, out of sun | free | high (one reviewer: 52 % against 22 %) | yes, by a reviewer |
-| Brightness near the middle, Extra brightness off | free | medium (0.5 to 1.5 W at the top of the range) | no |
+| Brightness near the middle, Extra brightness off | free | medium (about 0.9 to 1.5 W between 200 nits and the manual maximum) | no |
 | Open on a stand, hands off the camera half | free, or a stand | medium | no |
 | Desk fan across the open phone | small | medium | no |
 | Magnetic Peltier cooler by the camera bar, powered from the wall, low mode | about the price of a game | medium to high, with the risks above | no |
-| Fan-only clip cooler, cooling case | — | low | — |
+| Fan-only clip cooler | small | unknown: not measured on any phone like this one | no |
+| Passive cooling case | — | low | — |
