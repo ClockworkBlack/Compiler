@@ -22,7 +22,9 @@ The thresholds in `0001` are starting values. Tune them from bench logs: `f7 lad
 
 ## Build
 
-GitHub → Actions → **GameNative F7 build** → Run workflow. The APK is in the run's artifacts with a SHA256SUMS file; build logs and test reports are kept even when a step fails.
+GitHub → Actions → **GameNative F7 build** → Run workflow. The APK is in the run's artifacts with a SHA256SUMS file; build logs and test reports are kept even when a step fails. The run also hands the APK over on the ref `refs/builds/gamenative-f7`, in 90 MB parts (GitHub's file limit is 100 MB): `git fetch origin refs/builds/gamenative-f7`, `cat <name>.apk.part-* > <name>.apk`, check `SHA256SUMS`, then sign it with your own key as for Banana Native F7 (`banana/scripts/sign_apk_v2.py`).
+
+**Built and signed on 2 December 2026:** `GameNative-F7-3686bc9` (run 46927910156, patches 0001–0004 on `c1dc119`, heat step at 0.80), signed with the owner's key (certificate `[removed]…`, the Banana Native F7 key), side by side as `app.gamenative.f7`. Not yet run on the phone.
 
 To keep the same signing key between builds (so a new build installs as an update), make a debug keystore once and save it as the repository secret `F7_DEBUG_KEYSTORE_B64`:
 

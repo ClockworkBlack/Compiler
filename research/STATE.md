@@ -28,11 +28,11 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
   - patch 0001, a real Wine bug: the lowercase drive letter that caused error 433. Fixing it was needed, but not enough on its own;
   - patch 0003, SHA-256 on the CPU's ARMv8 instructions: the signature check went from 0.3–0.5 s to 152 ms;
   - patches 0006, 0008 and 0009, the actual cure: `services.exe` now passes the FEX settings on, and the launcher and its service get FEX's exact (TSO) memory ordering.
-- **Built, never run on the phone (7014):** 0010 (Wine's own Direct3D for the launcher's window), 0011 and 0012 (graphics and message-box logging), and the DirectX 12 probe.
+- **Built, never run on the phone (7014; downloadable on the phone from the prerelease `f7-proton-11.0-2-arm64ec-7014-run46`, with the DirectX 12 probe):** 0010 (Wine's own Direct3D for the launcher's window), 0011 and 0012 (graphics and message-box logging), and the DirectX 12 probe.
 - **Unproven:** 0005. Diagnostic-only: 0002, 0004, 0007, 0011, 0012. A lean build for playing, without the diagnostics, has not been made.
 - **Container variable `STEAMHOST_LAUNCH_PARAMS`:** works. It replaces GameNative's stand-in with Rockstar's real launcher.
 
-**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
+**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
 
 **Banana Native F7 build 3** (`banana/`): v0.3.54 plus upstream #629, #776, #661, #697 and our patches 0001–0014. Built in CI; no log yet.
 
