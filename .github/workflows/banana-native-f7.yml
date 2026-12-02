@@ -124,11 +124,12 @@ jobs:
           for g in ${GAMES//,/ }; do
             unzip -l "$APK" "lib/arm64-v8a/libnxhost_$g.so" > /dev/null || { echo "::error::no libnxhost_$g.so in the APK"; exit 1; }
           done
-          if grep -q 4188207a16b62411e2f61e9da3b7c692ca8af6db compiler/banana/picks.tsv; then
-            unzip -p "$APK" "lib/arm64-v8a/libnxhost_0400486024DEC000.so" | grep -aq DM_VK_OQ_SPLIT_EVERY \
-              && echo "DM_VK_OQ_SPLIT_EVERY is in the Ocarina host" | tee -a out/build-info.txt \
-              || { echo "::error::the Ocarina host does not read DM_VK_OQ_SPLIT_EVERY"; exit 1; }
-          fi
+          # Each switch the picks and patches add is read by the Ocarina host (pins.env CHECK_SWITCHES).
+          for sw in $CHECK_SWITCHES; do
+            unzip -p "$APK" "lib/arm64-v8a/libnxhost_0400486024DEC000.so" | grep -aq "$sw" \
+              && echo "$sw is in the Ocarina host" | tee -a out/build-info.txt \
+              || { echo "::error::the Ocarina host does not read $sw"; exit 1; }
+          done
           # The stage libraries went in unchanged.
           for so in libnxpack.so libdmsh_xlate.so libpython3.14.so; do
             a=$(unzip -p official.apk "lib/arm64-v8a/$so" | sha256sum | cut -d' ' -f1)
