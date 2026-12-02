@@ -3,7 +3,7 @@
   "id": "oot-switch2",
   "title": "The Legend of Zelda: Ocarina of Time (Nintendo Switch 2, 2026)",
   "category": "emulated",
-  "status": "untested-on-fold7",
+  "status": "runs-on-fold7",
   "user_supplied": [
     {
       "kind": "dump",
@@ -180,5 +180,22 @@
       "grade": "measured elsewhere (same GPU), not on a Fold 7"
     }
   ],
-  "results": []
+  "results": [
+    {
+      "date": "2026-12-01",
+      "device": "Galaxy Z Fold 7 SM-F966U1, Android 16 (SDK 36), 16 GB (14.7 GiB reported)",
+      "build": "Banana Native F7 fa69b84 (v0.3.54 + PRs #629, #776, #661), signer [removed]",
+      "driver": "Qualcomm system driver 0x80320027 (build 4316f069ec, 25 Apr 2025), Adreno 830, Vulkan 1.3.284",
+      "game": "0400486024DEC000 version 131072 (.nup), pack and save imported from the official v0.3.54 app",
+      "observed": [
+        "Shader library v-6eaa66f9f1e4 (42,848 shaders) taken from the imported pack: no Prepare",
+        "Keep cave walls on through the recommend row (DM_VK_OQ_SPLIT_PASS=1); [auto] DM_VK_HOSTMEM_ARENA=1 and DM_VK_PUSH_AFTER_SET=1",
+        "Driver arena in use: 142 blocks live, 6,297 reused, 0 refused at about 30 s; memory maps 21,029 of 65,530 (32 %)",
+        "Title and opening: 30.0 fps, frame time p50 33.3 ms, GPU 1.5 ms (menu scenes, not gameplay)",
+        "Phone already at thermal status 2 at start: CPU capped near 1.4 GHz, GPU at 525 MHz; 6.2 GB in zram swap, 4.5 GB available",
+        "Pipelines still being built (first runs): 272 made in the first 600 frames, 7,379 draws skipped waiting"
+      ],
+      "grade": "one run, first 30 s; flicker spots and long-session memory not yet covered"
+    }
+  ]
 }
