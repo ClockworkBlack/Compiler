@@ -12,6 +12,8 @@
 
 Long statements are cut short here and end in […]; the fact-check file linked under each heading has the full corrected text, what the source actually says, and the date.
 
+The owner's own logs of 1 December 2026 came in after these checks. Where they settle a point (the phone runs Android 16 with driver `0x80320027`, not One UI 9 / Android 17), the reports follow the logs, not the claim here.
+
 Only the decisive claims were fact-checked (at most 12 per angle). The notes hold 752 claims in all; the ones not listed here keep the grade their researcher gave them and were not independently re-checked.
 
 ## Summary

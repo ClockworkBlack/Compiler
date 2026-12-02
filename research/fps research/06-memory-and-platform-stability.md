@@ -65,7 +65,7 @@ On the r1 base `ignore` holds one UID at a time in memory [doc], so expect to re
 
 Banana Native's own home is https://git.eden-emu.dev/Wick3dPhant0m/BananaNative. Copies of the repository exist and are not release channels. The newest release, v0.3.54 (Stable, 28 Nov 2026), is the 22 Nov code; v0.3.55-preview is the preview line [doc]. [Report 03](03-ocarina-of-time-in-banana-native.md) covers frame rates.
 
-The owner runs this repository's F7 build: v0.3.54 plus upstream #629, #776 (the memory-map arena), #661, #697 and the bounded pipeline waits of 24 November, and its own patches, among them fewer compiles at once when memory is short. It installs next to the official app and takes its exported pack. It does not carry #700 or #710, and its build 3 has not yet run on the phone ([banana/README.md](../../banana/README.md)) [doc].
+The owner runs this repository's F7 build: v0.3.54 plus upstream #629, #776 (the memory-map arena), #661, #697 and the bounded pipeline waits of 24 November, and its own patches, among them fewer compiles at once when memory is short. It installs next to the official app and takes its exported pack. It does not carry #700 or #710, and no log from its build 3 has come yet ([banana/README.md](../../banana/README.md)) [doc].
 
 **On the owner's phone, 1 December 2026 [F7].** Galaxy Z Fold 7 SM-F966U1, 16 GB (MemTotal 15,103 MiB), Android 16, Qualcomm driver `0x80320027`. Every session started hot; the readings are from the runner's own logs ([report 12](../12-fold7-heat-fix/01-log-analysis.md), section 8; [the build 3 notes](../../banana/research/2026-12-02-build3/README.md)).
 
@@ -101,10 +101,10 @@ The owner of a 12 GB Snapdragon 8 Elite POCO reported a low-memory kill after ab
 
 | Setting as the app shows it | Where | Value to use | Effect | Evidence |
 |---|---|---|---|---|
-| **RAM saver: Strong** | Game page, Performance tab, Advanced | 12 GB: on. 16 GB: off at first | Texture cache capped at a sixth of MemTotal (1.8 GiB at 11 GiB); two finest texture levels dropped; needs gigabytes of free storage. On in all seven Odin 2 runs | [doc]; [other] |
+| **RAM saver: Strong** | Game page › Performance › Advanced | 12 GB: on. 16 GB: off at first | Texture cache capped at a sixth of MemTotal (1.8 GiB at 11 GiB); two finest texture levels dropped; needs gigabytes of free storage. On in all seven Odin 2 runs | [doc]; [other] |
 | **Soft textures** | Advanced switches, Memory | On after a kill | Large textures lose their finest level. Not measured | [doc] |
-| **Max resolution**, **Texture pool x2**, frame generation | Game options; Settings | Off | All add memory | [doc] |
-| **Extra environment**: `DM_VK_IMG_RESERVE_MB=1536` | Game page, Advanced | 12 GB only | Pins the texture-cache reserve. Set in every Odin 2 run, so its own effect is not isolated. A large permanent reserve gave 0.1-0.4 fps on a 15 GiB phone | [other] |
+| **Max resolution**, **Texture pool x2**, frame generation | Game › Game options; Settings › Display | Off | All add memory | [doc] |
+| **Extra environment**: `DM_VK_IMG_RESERVE_MB=1536` | Game page › Performance › Advanced | 12 GB only | Pins the texture-cache reserve. Set in every Odin 2 run, so its own effect is not isolated. A large permanent reserve gave 0.1-0.4 fps on a 15 GiB phone | [other] |
 | **Update channel**: Preview | Settings, Updates | Optional, 12 GB only | v0.3.55-preview carries "lower memory caps for Ocarina of Time on 12 GB phones" (PR #524, still open). Effect not measured | [doc] |
 
 The app's own shrink under memory pressure did not save the Odin 2: lmkd acted at 12-20% pressure, before the app's 25% mark [other].

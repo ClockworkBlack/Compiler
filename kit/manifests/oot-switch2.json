@@ -158,7 +158,7 @@
       "CRASH sig=",
       "switches: ... DM_VK_OQ_SPLIT_PASS=1 (Keep cave walls is on); [RED] DM_VK_OQ_SPLIT_EVERY ... is not a switch of this build means the build predates PR #629"
     ],
-    "device_logs": "the runner's game page > Storage > Share log after each run (or Settings > Help > Share log); attach it to the kit's log bundle"
+    "device_logs": "the runner's Settings > Share log after each run; attach it to the kit's log bundle"
   },
   "evidence": [
     {
