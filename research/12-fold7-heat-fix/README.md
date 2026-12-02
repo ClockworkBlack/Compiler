@@ -1,0 +1,153 @@
+# Report 12 (Claude): fixing heat on the Galaxy Z Fold 7 for Banana Native and other game runners
+
+Author: Claude (Anthropic), 2 December 2026. The request was a fix for the Fold 7 (SM-F966U1) heating up when gaming, above all with Banana Native running Ocarina of Time (Switch 2), with a session log attached.
+
+Method: the log was read line by line; the runner's source was read (our F7 build's patched tree and upstream's current documentation); seventeen research angles were worked through, eleven of them on the web; and a second, skeptical pass re-checked every angle's findings against their sources. Section 10 has the counts. The evidence, with quotes and dates, is in [evidence/](evidence/README.md).
+
+Status: nothing in this folder has yet been measured on the Fold 7 from a cool start. No session on this phone has started cool. [08-proof-plan.md](08-proof-plan.md) lists the runs that settle it.
+
+## 1. Bottom line
+
+1. **The log of 1 December measured a hot phone, not the game.** Android's thermal status was 4 (critical) before the first frame was drawn and for all 150 seconds. Samsung had cut the GPU to 160–222 MHz of its 1,200 MHz and the CPU to about a quarter of its top clock. The 3 to 5 fps follows from those clocks.
+2. **No session that day started cool**: thermal status 2 in the morning, 2 in the evening, 4 at 23:30. Each test began warmer than the one before. The first rule of the fix is a start check: thermal status 0, green dot, battery at 35 °C or less ([02-start-cool-checklist.md](02-start-cool-checklist.md)).
+3. **The phone's body is the hard limit.** The Fold 7 has no vapor chamber and sheds an estimated 3 to 4 W; the chip can make 14 to 17 W. On Samsung phones with this chip the clock cuts start at a skin temperature near 40 °C. Thermal status 2 already cost this phone a fifth to a half of its GPU clock. The targets need status 0 or 1 for the whole session ([07-power-budget.md](07-power-budget.md)).
+4. **The runner adds heat that buys no frames, and settings remove most of it today.** Our build asks for the GPU's highest clock in every scene (upstream turned that default off two days after v0.3.54), and it compiles pipelines in the background beside the game. Two text lines and a one-off warm-up deal with both ([03-runner-cool-profile.md](03-runner-cool-profile.md)).
+5. **Outdoors the game also has to do less work.** Cap 20 before open areas, Draw distance Medium, Keep cave walls off in open fields. On this chip open areas reach about 20 fps even in a fan-cooled handheld.
+6. **Outdoors it will probably also need moving air or a cooler.** The estimate for a 20 fps cap outdoors is 3.6 to 5.6 W against a 3 to 4 W budget. The runner project's own phone reached thermal status 3 within five minutes in Hyrule Field even after cooling first ([06-cooling-and-charging.md](06-cooling-and-charging.md)).
+7. **No Samsung setting lifts the limits, and none should be raised.** Thermal Guardian moves a threshold by 2 °C at most; the phone was about 4 to 5 °C past the severe line at launch. Useful Samsung settings are few: play unplugged, mid brightness, restart before a session ([05-samsung-settings.md](05-samsung-settings.md)).
+8. **Four changes belong in our build**: upstream's GPU clock floor default (a ready pick), a hold that finishes compiles before play, a heat governor for Android (start warning, cap step, compile pause), and log lines for battery temperature and charging ([04-build-changes.md](04-build-changes.md)).
+9. **Honest targets.** 30 fps in light scenes for 30 minutes: expected from a cool start without accessories. 20 fps outdoors for 30 minutes: expected only with the work cuts plus airflow or a cooler; unproven. 30 fps outdoors: not on this phone.
+10. **Proof is one log per step.** The runner's own log already carries what is needed, and `python3 kit/f7.py heat log <file>` reads it and prints a verdict.
+
+## 2. What happened on 1 December
+
+| Session | Start | During play | GPU clock allowed | Frame rate |
+|---|---|---|---|---|
+| 08:05, official v0.3.54 | status 2 | status 1–2 for 4.7 minutes of play, then 3 | 1,200 MHz as play began; 607–967 at status 2; 389–607 at status 3 | light scenes 29.7 fps; open scenes 17.7 |
+| Evening, first F7 run | status 2 | menus only | 525 MHz | 30 in the opening |
+| 23:30, F7 build (the attached log) | status 4, headroom 1.16 | status 4 throughout | 160–222 MHz | menus 28–30; 3D scene 3–5 |
+
+In the 23:30 session the frame time in 3D equalled the GPU's busy time: 285 to 305 ms a frame at 160 MHz. Scaled to full clock that is 41 to 44 ms, about 20 fps. Headroom fell from 1.13 to 1.05 in two minutes while the game ran throttled, then stopped falling: a phone at status 4 does not cool by playing on. Near the end the phone was unfolded; nothing changed in 20 seconds.
+
+The full reading, with every five-second summary, is in [01-log-analysis.md](01-log-analysis.md).
+
+## 3. Where the heat comes from
+
+| # | Source | Evidence | Kind |
+|---|---|---|---|
+| 1 | **The start state.** The phone was hot before the game ran. What heated it is not in the log; the day's pattern is back-to-back test runs, each with a compile burst | Status 2, 2, 4 at three starts | measured on this phone |
+| 2 | **The body.** No vapor chamber; heat stays in the top of the camera-side half; reviewers measured 45 to 67 % of first-loop speed after 20 minutes from a cool start, 22 % once in a warmer room | Two teardowns, Samsung's own statement, six reviews | measured by others, re-checked |
+| 3 | **Samsung's policy.** Its heat manager caps CPU and GPU from skin temperature, early: about 40 °C on same-chip phones | The log's cap pairs are rows of a table in Samsung's kernel source | read in source; thresholds from an S25 Ultra, not this phone |
+| 4 | **Background compiles.** One compile thread used 29 % of the app's CPU time by the first pause and ran for the whole session; 1,930 of 3,469 pipelines were made | The log | measured on this phone |
+| 5 | **Short memory.** 4.4 GB free at the start; 7.8 GB pushed into compressed swap in 150 s. With under about 4.6 GB free our build compiles one pipeline at a time, which stretched the compiles across the session | The log; our patch 0003 | measured on this phone |
+| 6 | **The GPU clock floor.** Our build asks for the highest clock in every scene. It changed nothing on 1 December, when the cap was already at the bottom, and it only matters on a cool phone. Upstream measured 832 against 342 MHz at the same 30 fps on another phone with this GPU | Our source; upstream's pull request 710 | read in source; not measured on the Fold 7 |
+| 7 | **No heat governor on Android.** The runner shows a coloured dot; its 30 fps heat cap is iOS-only. Nothing warns at a hot start or slows down as the phone warms | Our source | read in source |
+| 8 | **Scene work.** About 660 to 690 render passes a frame in the 3D scene with Keep cave walls on; their begin and end calls took over half of one host thread | The log | measured on this phone |
+| 9 | **Charging, case, room.** Unknown for these sessions: the log records none of them | — | not known |
+
+## 4. The fix, in order
+
+Do the steps in this order. Each later step assumes the earlier ones.
+
+| Step | What | Needs | File |
+|---|---|---|---|
+| A | **Start cool.** Unplugged, case off, phone restarted, cooled with the game closed, start only on a green dot and a battery at 35 °C or less. Never test back to back | nothing | [02](02-start-cool-checklist.md) |
+| B | **Warm up once per install.** Let the first start finish its pipeline compiles at the title screen on a cool phone, then cool again before playing | nothing | [03](03-runner-cool-profile.md), section 5 |
+| C | **Two lines in the game's Extra environment**: `DM_VK_GPU_FLOOR=0` and `DM_VK_PREWARM=0` | nothing | [03](03-runner-cool-profile.md), section 2 |
+| D | **In the game**: cap 20 before open areas, Draw distance Medium with Fog at the cut, Keep cave walls off in open fields, Keep GPU clock up off | nothing | [03](03-runner-cool-profile.md), section 3 |
+| E | **Posture and room**: open on a stand with a separate controller, hands off the camera-side half, coolest room, brightness near the middle | a stand | [06](06-cooling-and-charging.md) |
+| F | **Air**: a desk fan across the open phone, or a magnetic Peltier cooler by the camera bar in its low mode, powered from the wall | a fan or a cooler | [06](06-cooling-and-charging.md), section 5 |
+| G | **Build**: take upstream's floor default; then the compile hold and the heat governor | a new F7 build | [04](04-build-changes.md) |
+| H | **Measure** each step with one logged session and keep what passes | the log, optionally a PC | [08](08-proof-plan.md) |
+
+Steps A to D cost nothing and can be tried tonight. A alone would have changed the 23:30 session more than everything else together.
+
+## 5. What to expect
+
+| Target | Bare phone, still air | With a fan or cooler | Basis |
+|---|---|---|---|
+| 30 fps in light scenes for 30 minutes | Expected | Expected | Estimated 1.6 to 2.1 W against a 3 to 4 W budget. The morning session held 29.7 fps in light scenes from a warm start |
+| 20 fps outdoors for 30 minutes | Borderline. Needs steps A to D and may still warm through status 2 | Likely, unproven | Estimated 3.6 to 5.6 W at a 20 cap as rendered today, 3.2 to 4.3 W with 40 % less GPU work. The runner project's phone hit status 3 in five minutes outdoors; a Galaxy Z Fold 8 hit status 2 after eight |
+| 30 fps outdoors | No | Unknown | About 10 W or more: the GPU near its top clock all the time |
+
+All power figures are estimates, right to within about a factor of 1.5. No cooler has been measured on a Fold 7.
+
+## 6. What not to do
+
+| Do not | Why |
+|---|---|
+| Play on to "let it settle" once the dot is red | At status 4 the phone stopped cooling while the game ran. It cools with the game closed |
+| Raise Thermal Guardian's threshold to get through a hot start | 2 °C of range against 4 to 5 °C of excess, on a phone already past its severe line |
+| Look for a "disable thermal throttling" switch | It was a 2024 leak from an internal build; no retail phone has it |
+| Disable Samsung's game or device-health services over adb, or rename the app | Tried by others on One UI 8: no effect, and one service re-enables itself |
+| Turn on Keep GPU clock up, or set a GPU clock floor | Hotter. Report 06 said the opposite and is corrected below |
+| Charge while playing, above all wirelessly | The battery, the USB port and the charging coil sit in the same half as the chip |
+| Cool the phone in a fridge or with ice, or run a Peltier cooler at full power | Condensation; one reviewer found a cooler's gap "dripping wet" |
+| Power a cooler from the phone | It heats the phone it is cooling |
+| Update to One UI 9 in the middle of testing | It cannot be undone, Android 17 adds a per-app memory limit, and no source shows it helping heat. Treat it as a separate, measured step |
+| Judge by touch | Samsung throttles while the outside is 40 to 43 °C; an open Fold 8 read 36 °C outside while its score halved |
+
+## 7. Other runners on this phone
+
+The body and Samsung's policy are the same for every app, so steps A, E, F and H apply unchanged to GameNative, Dolphin and native ports. What differs:
+
+- **GameNative** already reads thermal headroom and has an adaptive frame cap; this repository's patch 0001 makes it step down on heat. Its first step is at headroom 0.85. On an S25 Ultra's thresholds Samsung's light and moderate lines sit at 0.83 and 0.90, so a governor that waits for 0.85 acts after Samsung has started. Until the Fold 7's own thresholds are read, step down from about 0.80.
+- **Windows games** compile shaders and translate code at first run, as Banana Native compiles pipelines. Treat a game's first run as a warm-up and cool down before measuring.
+- **Charging and bypass** depend on Samsung classing the app as a game, which is no more certain for those apps than for the runner.
+
+## 8. Open questions
+
+1. The Fold 7's own skin thresholds and the headroom at which each thermal status begins. One `adb shell dumpsys thermalservice` answers it.
+2. What heated the phone before each start on 1 December: test runs alone, or also charging, a case, a background job.
+3. How long this phone takes to cool from status 4, 3 and 2, folded and open.
+4. Whether folded or open sustains more. Nobody has published scores in both postures.
+5. What a fan or a Peltier cooler buys on this phone.
+6. Whether Samsung's driver build lets the runner's GPU clock request hold on a cool phone, and so what the floor really costs.
+7. With the floor off, whether Ocarina of Time ever sticks at 20 fps after a menu.
+8. GPU work a frame outdoors on a cool Fold 7: near 29 million clock cycles as on the handheld, or near 46 million as in the throttled log.
+9. Whether One UI treats the runner as a game, and what changes if it is made one.
+10. Whether a fixed per-app clock ceiling exists on the Fold 7 as on a Galaxy Tab S8 Ultra. The morning log's 1,200 MHz says no; a cool-start log confirms it.
+
+## 9. Corrections to earlier reports
+
+| Earlier statement | Where | Now |
+|---|---|---|
+| The phone runs Android 17 / One UI 9 | 08, 11, the README | The phone's own logs say Android 16 (SDK 36), with Qualcomm driver 512.800.39 of April 2025. One UI 9 exists for the model and is not installed |
+| "Keep GPU clock up" helps thermals | 06 | It costs heat. Up to v0.3.54 the GPU clock floor was at its highest setting on this phone even with that switch off |
+| Expect clocks to fall within about 10 to 15 minutes (10 to 20 in report 01) | 06, 01 | Untested from a cool start. From a warm start (status 2) the phone reached status 3 after 4.7 minutes of play |
+| A cap that steps down at headroom 0.85 | 07, 11, GameNative patch 0001 | Probably too late on a Samsung: start from about 0.80 until the Fold 7's thresholds are read |
+| The session of 1 December lasted about 4.5 minutes | the request to this report | 150 seconds |
+| RAM Plus adds storage swap (report 06) / is compressed RAM (report 07) | 06, 07 | Compressed RAM by one site's observations; Samsung's pages still say storage. `/proc/swaps` on the phone settles it. Either way no source shows it changing heat |
+| A clip-on cooler: plausible, no Fold 7 measurements | 02, 03, 07 | Still no Fold 7 measurement. Gains measured on other phones are real but include a performance mode that only unlocks with the maker's own cooler |
+
+## 10. How this was checked
+
+Seventeen angles were researched: six from local evidence (the log, the runner's source and documentation, this repository) and eleven on the web. A second pass then tried to refute each angle's findings by opening every cited source again.
+
+| | Findings | Confirmed | Corrected | Refuted | Could not be checked |
+|---|---|---|---|---|---|
+| Thirteen angles re-checked so far | 156 | 84 | 72 | 0 | 0 |
+
+Four angles (the heat governor, community practice, hidden heat sources, firmware) were still being finished and re-checked when this was committed; their evidence files follow. The per-angle counts are in [evidence/README.md](evidence/README.md).
+
+Corrections were about scope and wording more than direction. The ones that changed this report: the session's length (150 s, not 4.5 minutes); the phone's top GPU clock (1,200 MHz); a render-pass count that had been doubled; a frame-cap power figure that had frame interpolation running; the Keep cave walls figures, which mixed a cool and a warm sweep; and several Samsung claims that rested on one user's report.
+
+Limits. A usage limit stopped the first round partway, so four angles and most re-checks were run in a second round some hours later. The web research could not open every page it wanted (some sites block automated readers); those cases are marked in the evidence files. Every claim about the Fold 7 that is not from its own logs is marked as coming from another device.
+
+## 11. Files in this folder
+
+| File | What |
+|---|---|
+| [01-log-analysis.md](01-log-analysis.md) | The 1 December session line by line; the day's three sessions; what a passing log looks like |
+| [02-start-cool-checklist.md](02-start-cool-checklist.md) | The routine before, during and after a session. No computer needed |
+| [03-runner-cool-profile.md](03-runner-cool-profile.md) | Banana Native F7 settings and text lines, the one-off warm-up, what each line must show in the next log |
+| [04-build-changes.md](04-build-changes.md) | What to change in the F7 build, with a ready patch for the first change |
+| [05-samsung-settings.md](05-samsung-settings.md) | What throttles the phone, which One UI settings help, which to test, which to leave |
+| [06-cooling-and-charging.md](06-cooling-and-charging.md) | The body, posture, room, coolers, charging |
+| [07-power-budget.md](07-power-budget.md) | What the phone can shed and what the game needs, as estimates |
+| [08-proof-plan.md](08-proof-plan.md) | The runs that prove or disprove each step |
+| [banana-f7/](banana-f7) | The pick line and fallback patch for upstream's GPU clock floor default |
+| [evidence/](evidence/README.md) | One file per research angle: findings, sources with dates and quotes, re-check notes |
+| [sources.md](sources.md) | Every web page cited, by angle |
+
+The kit's side is `python3 kit/f7.py heat log | check | wait` ([kit/README.md](../../kit/README.md)).

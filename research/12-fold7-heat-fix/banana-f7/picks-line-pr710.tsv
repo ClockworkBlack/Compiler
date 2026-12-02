@@ -1,0 +1,7 @@
+# PR #710 (merged 30 Nov 2026, two days after v0.3.54; closes #683): the GPU clock floor is off by default where it is the KGSL
+# power constraint on a host-DCVS kernel, which takes only "highest". That is the Fold 7 with its system driver (no
+# VK_QCOM_queue_perf_hint; log: "host DCVS: highest clock only"), where v0.3.54 asks for the highest clock the system allows in
+# every scene. Keep GPU clock up (DM_VK_ADPF_SPAN_ANY=1) turns the floor back on; a DM_VK_GPU_FLOOR line wins. Measured upstream
+# on an Adreno 830 (REDMAGIC Astra, Turnip V39, 30 fps cap): 832 MHz with the floor, 342 MHz without, 30.1 fps both ways.
+# Host and docs paths only: the launcher's keep_gpu recommend key (build.gradle, Java, recommend.py, Mario Tennis Fever's row) is left out.
+024b2509d82e4341df886b0f02c477ebdc5e12e2	dm/gfx/vk_android/vka_dev.c docs/env_switches.tsv docs/reference/frame-rate.md docs/agents/symptoms.md	refs/pull/710/head
