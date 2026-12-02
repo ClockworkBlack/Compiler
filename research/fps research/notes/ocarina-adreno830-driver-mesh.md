@@ -69,8 +69,8 @@ Short names for sources are expanded in "Sources" at the end. BN = Banana Native
 | adreno830-driver-mesh-42 | A Winlator-Ludashi user reported that after an Android 17 upgrade custom drivers fail while the system driver works; the log shows `dlopen failed: cannot locate symbol "ENGINE_ctrl"` from `libcurl.so` when the Vulkan wrapper loads, a different fault from the linker-bypass crash. | wrapper fails to load | community-report | Winlator-Ludashi issue 700 | 2026-10-18 | device not shown in the passage read; general (Wine-based launchers) |
 | adreno830-driver-mesh-43 | faux123's upstream-based Turnip (v1.2.10, after 9 Nov 2026) is tested on an Odin 3 and fixed four Adreno 8xx faults (buffers over 1 GiB, partial LRZ fast clears, stale shader-stage addresses, a register read-back wait). It carries no mesh shaders in its notes. | v1.2.10 | read-in-source-or-docs | faux123 releases; FVK Adreno matrix | read 2026-12-02 | AYN Odin 3; general |
 | adreno830-driver-mesh-44 | On Samsung's build the GPU clock floor cannot use Qualcomm's hint extension: "GPU clock floor (VK_QCOM_queue_perf_hint): not on this device", so BN goes through the kernel ("GPU clock floor through KGSL ... highest clock only"). | KGSL path | measured-same-soc | BN issue 183 (log) | Nov 2026 (app 0.3.13) | SM-S931W Android 17, same driver build as the Fold 7 |
-| adreno830-driver-mesh-45 | Anka Native cannot use the Fold 7's stock driver, because it needs placed memory maps and this build has none ("placed maps: not advertised by the driver; a placed map does not work"). | needs Turnip | inferred | BN issue 183 (log); /home/user/Compiler/research/07-closing-open-challenges-banana-anka.md §1 | Nov 2026; 2026-11-30 | from the S25 log with the Fold 7's build and the earlier report's reading of Anka's requirement |
-| adreno830-driver-mesh-46 | Qualcomm presents mesh shading as a feature of the Snapdragon 8 Elite Gen 5. I found no Qualcomm statement of mesh-shader support for the Adreno 830. | none for the 830 | unverified-lead | search result summary of Qualcomm's Gen 5 product brief; /home/user/Compiler/research/07-closing-open-challenges-banana-anka.md line 27 | read 2026-12-02 | the brief itself was not opened in this session |
+| adreno830-driver-mesh-45 | Anka Native cannot use the Fold 7's stock driver, because it needs placed memory maps and this build has none ("placed maps: not advertised by the driver; a placed map does not work"). | needs Turnip | inferred | BN issue 183 (log); research/07-closing-open-challenges-banana-anka.md §1 | Nov 2026; 2026-11-30 | from the S25 log with the Fold 7's build and the earlier report's reading of Anka's requirement |
+| adreno830-driver-mesh-46 | Qualcomm presents mesh shading as a feature of the Snapdragon 8 Elite Gen 5. I found no Qualcomm statement of mesh-shader support for the Adreno 830. | none for the 830 | unverified-lead | search result summary of Qualcomm's Gen 5 product brief; research/07-closing-open-challenges-banana-anka.md line 27 | read 2026-12-02 | the brief itself was not opened in this session |
 
 ## Verbatim quotes that pin a number or a setting
 
@@ -247,7 +247,7 @@ Vendor side:
 - Khronos conformant products list: https://www.khronos.org/conformance/adopters/conformant-products/vulkan (read, not conclusive)
 
 Repository files used for the earlier position:
-- /home/user/Compiler/research/06-switch-2-games-natively-alongside-windows-stack.md (lines 158 to 161)
-- /home/user/Compiler/research/07-closing-open-challenges-banana-anka.md (lines 23 to 30, 120 to 124, 143 to 165)
-- /home/user/Compiler/research/08-claude-build-plan-fold7-runtime-layer.md (lines 18, 31)
-- /home/user/Compiler/research/02-cutting-edge-fixes-build-vs-use-roadmap.md (line 100)
+- research/06-switch-2-games-natively-alongside-windows-stack.md (lines 158 to 161)
+- research/07-closing-open-challenges-banana-anka.md (lines 23 to 30, 120 to 124, 143 to 165)
+- research/08-claude-build-plan-fold7-runtime-layer.md (lines 18, 31)
+- research/02-cutting-edge-fixes-build-vs-use-roadmap.md (line 100)
