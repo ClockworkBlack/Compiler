@@ -1,0 +1,362 @@
+From 59376ca82a00450bb415b80c2ae146505bf3191c Mon Sep 17 00:00:00 2001
+From: f7 <f7@local>
+Date: Tue, 1 Dec 2026 23:02:57 -0600
+Subject: [PATCH] kernelbase: Log graphics libraries and keep the game's
+ graphics warnings (F7 builds)
+
+Three additions for running DirectX 12 games such as GTA V Enhanced:
+
+- The event log gets a dll.load event for each graphics library a program
+  loads (Direct3D, DXGI, Vulkan, DirectStorage, vendor libraries), with its
+  path, its machine and whether it is Wine's builtin or a native one such as
+  DXVK or vkd3d-proton. Libraries the program imports directly are taken
+  from the loader's list, later ones from a DLL notification.
+- The game executables in WINE_F7_GFXLOG (GTA V Legacy and Enhanced and the
+  kit's DirectX 12 probe by default) are started with DXVK and vkd3d-proton
+  warnings written to D:\F7, where GameNative otherwise switches DXVK's log
+  off. Only variables the container has not set are added.
+- WINE_F7_FEX_EXACT accepts prog.exe:tso, which gives that program only
+  FEX_TSOENABLED=1 rather than all four exact orderings.
+
+process.start now also records VKD3D_FEATURE_LEVEL and the log paths.
+---
+ dlls/kernelbase/f7diag.c  | 102 ++++++++++++++++++++++-
+ dlls/kernelbase/process.c | 165 ++++++++++++++++++++++++++++++--------
+ 2 files changed, 231 insertions(+), 36 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index 0e1afff..8e0f3a1 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -363,6 +363,98 @@ static void f7diag_cmdline( char *dst, int size, const UNICODE_STRING *cmdline )
+     if (prog + 48 < size) strcpy( dst + prog, " <arguments not logged: sign-in words>" );
+ }
+ 
++/* F7 builds: graphics libraries as they load, with where each came from and whether it is
++ * Wine's own (builtin) or native, such as DXVK or vkd3d-proton. One event per library. */
++static BOOL f7diag_gfx_module( const UNICODE_STRING *base )
++{
++    static const char *const prefixes[] =
++    {
++        "d3d", "dxgi", "dxcore", "dxil", "dxcompiler", "dstorage", "vulkan-1", "winevulkan",
++        "opengl32", "nvapi", "nvngx", "_nvngx", "amd_ags", "amdxc", "atiadl", "ffx", "libxess",
++        "sl.", "d2d1",
++    };
++    unsigned int i, j, len;
++
++    if (!base || !base->Buffer) return FALSE;
++    len = base->Length / sizeof(WCHAR);
++    for (i = 0; i < ARRAY_SIZE(prefixes); i++)
++    {
++        for (j = 0; prefixes[i][j] && j < len; j++)
++        {
++            WCHAR c = base->Buffer[j];
++            if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
++            if (c != (unsigned char)prefixes[i][j]) break;
++        }
++        if (!prefixes[i][j]) return TRUE;
++    }
++    return FALSE;
++}
++
++static void f7diag_module( const UNICODE_STRING *full, const UNICODE_STRING *base, void *dll_base,
++                           ULONG size, BOOL at_start )
++{
++    static const char builtin_signature[] = "Wine builtin DLL";
++    static const char placeholder_signature[] = "Wine placeholder DLL";
++    const IMAGE_DOS_HEADER *dos = dll_base;
++    const IMAGE_NT_HEADERS *nt = NULL;
++    const char *kind = "native";
++    char name[96], path[420];
++
++    if (!f7diag_gfx_module( base )) return;
++    if (dos)
++    {
++        if (!memcmp( dos + 1, builtin_signature, sizeof(builtin_signature) )) kind = "builtin";
++        else if (!memcmp( dos + 1, placeholder_signature, sizeof(placeholder_signature) )) kind = "placeholder";
++        nt = RtlImageNtHeader( dll_base );
++    }
++    f7diag_json_w( name, sizeof(name), base->Buffer, base->Length / sizeof(WCHAR) );
++    if (full && full->Buffer) f7diag_json_w( path, sizeof(path), full->Buffer, full->Length / sizeof(WCHAR) );
++    else path[0] = 0;
++    f7diag_event( "kernelbase", "dll.load",
++                  "\"name\":\"%s\",\"kind\":\"%s\",\"machine\":\"0x%04x\",\"size\":%lu,\"at_start\":%s,\"path\":\"%s\"",
++                  name, kind, nt ? nt->FileHeader.Machine : 0, size, at_start ? "true" : "false", path );
++}
++
++static void CALLBACK f7diag_dll_notification( ULONG reason, LDR_DLL_NOTIFICATION_DATA *data, void *context )
++{
++    if (reason != LDR_DLL_NOTIFICATION_REASON_LOADED || !data) return;
++    f7diag_module( data->Loaded.FullDllName, data->Loaded.BaseDllName, data->Loaded.DllBase,
++                   data->Loaded.SizeOfImage, FALSE );
++}
++
++/* Libraries the program imports directly are mapped before any DllMain runs, so they are
++ * listed here from the loader's list; later ones come through the notification. */
++static void f7diag_watch_modules(void)
++{
++    PEB_LDR_DATA *ldr = NtCurrentTeb()->Peb->LdrData;
++    LIST_ENTRY *entry;
++    void *cookie;
++
++    if (!f7diag_on || !ldr) return;
++    for (entry = ldr->InLoadOrderModuleList.Flink; entry && entry != &ldr->InLoadOrderModuleList;
++         entry = entry->Flink)
++    {
++        LDR_DATA_TABLE_ENTRY *mod = CONTAINING_RECORD( entry, LDR_DATA_TABLE_ENTRY, InLoadOrderLinks );
++        f7diag_module( &mod->FullDllName, &mod->BaseDllName, mod->DllBase, mod->SizeOfImage, TRUE );
++    }
++    LdrRegisterDllNotification( 0, f7diag_dll_notification, NULL, &cookie );
++}
++
++/* A variable's value, escaped for JSON; empty when it is not set. */
++static void f7diag_env( char *dst, int size, const WCHAR *name )
++{
++    UNICODE_STRING var, value;
++    WCHAR buffer[MAX_PATH];
++
++    dst[0] = 0;
++    RtlInitUnicodeString( &var, name );
++    value.Buffer = buffer;
++    value.Length = 0;
++    value.MaximumLength = sizeof(buffer) - sizeof(WCHAR);
++    if (!RtlQueryEnvironmentVariable_U( NULL, &var, &value ))
++        f7diag_json_w( dst, size, buffer, value.Length / sizeof(WCHAR) );
++}
++
+ /* Called once from DllMain: what started, from where and how, so a run can be read
+  * as a timeline. The image name is kept as the creator spelled it. */
+ void f7diag_process_start(void)
+@@ -372,6 +464,7 @@ void f7diag_process_start(void)
+     const char * (CDECL *get_build_id)(void) = NULL;
+     UNICODE_STRING smc_var = RTL_CONSTANT_STRING( L"FEX_TSOENABLED" );
+     char image[256], cmdline[640], build[80] = "", overrides[320] = "", smc[32] = "";
++    char vkd3d_fl[16], vkd3d_log[300], dxvk_log[300];
+     PROCESS_BASIC_INFORMATION pbi;
+     IMAGE_NT_HEADERS *nt;
+     WCHAR buffer[512];
+@@ -397,11 +490,16 @@ void f7diag_process_start(void)
+     if (NtQueryInformationProcess( GetCurrentProcess(), ProcessBasicInformation, &pbi, sizeof(pbi), NULL ))
+         pbi.InheritedFromUniqueProcessId = 0;
+     nt = RtlImageNtHeader( NtCurrentTeb()->Peb->ImageBaseAddress );
++    f7diag_env( vkd3d_fl, sizeof(vkd3d_fl), L"VKD3D_FEATURE_LEVEL" );
++    f7diag_env( vkd3d_log, sizeof(vkd3d_log), L"VKD3D_LOG_FILE" );
++    f7diag_env( dxvk_log, sizeof(dxvk_log), L"DXVK_LOG_PATH" );
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":13,\"fex_tso\":\"%s\"",
++                  "\"dll_overrides\":\"%s\",\"f7\":14,\"fex_tso\":\"%s\",\"vkd3d_fl\":\"%s\","
++                  "\"vkd3d_log\":\"%s\",\"dxvk_log\":\"%s\"",
+                   (ULONG_PTR)pbi.InheritedFromUniqueProcessId, nt ? nt->FileHeader.Machine : 0,
+-                  build, image, overrides, smc );
++                  build, image, overrides, smc, vkd3d_fl, vkd3d_log, dxvk_log );
+     f7diag_event( "kernelbase", "process.cmdline", "\"cmdline\":\"%s\"", cmdline );
++    f7diag_watch_modules();
+ }
+diff --git a/dlls/kernelbase/process.c b/dlls/kernelbase/process.c
+index 419d149..ecbcbb9 100644
+--- a/dlls/kernelbase/process.c
++++ b/dlls/kernelbase/process.c
+@@ -137,43 +137,105 @@ static WCHAR *get_file_name( WCHAR *cmdline, WCHAR *buffer, DWORD buflen )
+ /***********************************************************************
+  *           create_process_params
+  */
+-/* F7 builds: programs that only work under the emulator's exact memory-ordering settings
+- * get them at creation, and the programs they start get the container's settings back.
+- * The Rockstar Games Launcher and its service need them to complete their handshake; the
+- * browser helpers and the game they start should stay on the fast preset.
+- * WINE_F7_FEX_EXACT lists the programs (comma separated), "off" disables this. */
+-static WCHAR *f7_fex_environment( const WCHAR *imagepath, const WCHAR *env )
+-{
+-    static const WCHAR *exact[][2] =
+-    {
+-        { L"FEX_TSOENABLED", L"1" },
+-        { L"FEX_VECTORTSOENABLED", L"1" },
+-        { L"FEX_MEMCPYSETTSOENABLED", L"1" },
+-        { L"FEX_HALFBARRIERTSOENABLED", L"1" },
++/* F7 builds: whether a comma-separated list names the program. An entry may carry an option
++ * after a colon ("GTA5_Enhanced.exe:tso"); *option then points at it, else it is NULL. */
++static BOOL f7_list_match( const WCHAR *list, const WCHAR *name, const WCHAR **option )
++{
++    SIZE_T name_len = wcslen( name );
++    const WCHAR *p = list;
++
++    if (option) *option = NULL;
++    while (*p)
++    {
++        const WCHAR *end = p + wcscspn( p, L"," ), *start = p, *colon, *prog_end;
++
++        while (start < end && *start == ' ') start++;
++        for (colon = start; colon < end && *colon != ':'; colon++) ;
++        for (prog_end = colon; prog_end > start && prog_end[-1] == ' '; prog_end--) ;
++        if ((SIZE_T)(prog_end - start) == name_len && !wcsnicmp( start, name, name_len ))
++        {
++            if (option && colon < end) *option = colon + 1;
++            return TRUE;
++        }
++        p = *end ? end + 1 : end;
++    }
++    return FALSE;
++}
++
++/* F7 builds: the value of a variable in an environment block made by RtlCreateEnvironment. */
++static BOOL f7_env_get( WCHAR *env, const WCHAR *name, WCHAR *value, SIZE_T size )
++{
++    UNICODE_STRING nameW, valueW;
++
++    RtlInitUnicodeString( &nameW, name );
++    valueW.Buffer = value;
++    valueW.Length = 0;
++    valueW.MaximumLength = (size - 1) * sizeof(WCHAR);
++    if (RtlQueryEnvironmentVariable_U( env, &nameW, &valueW )) return FALSE;
++    value[valueW.Length / sizeof(WCHAR)] = 0;
++    return TRUE;
++}
++
++static void f7_env_set( WCHAR **env, const WCHAR *name, const WCHAR *value )
++{
++    UNICODE_STRING nameW, valueW;
++
++    RtlInitUnicodeString( &nameW, name );
++    if (value) RtlInitUnicodeString( &valueW, value );
++    RtlSetEnvironmentVariable( env, &nameW, value ? &valueW : NULL );
++}
++
++/* F7 builds: two adjustments to the environment a program is started with.
++ *
++ * 1. Memory ordering. Programs that only work under the emulator's exact memory-ordering
++ * settings get them at creation, and the programs they start get the container's settings
++ * back. The Rockstar Games Launcher and its service need them to complete their handshake;
++ * the browser helpers and the game they start should stay on the fast preset.
++ * WINE_F7_FEX_EXACT lists the programs (comma separated), "off" disables this. An entry
++ * written "prog.exe:tso" gets only FEX_TSOENABLED=1, the setting that keeps most
++ * multithreaded games stable, and not the costlier vector and memcpy orderings.
++ *
++ * 2. Graphics logs. The game executables listed in WINE_F7_GFXLOG (default GTA V Legacy and
++ * Enhanced and the kit's DirectX 12 probe; "off" disables this) get DXVK and vkd3d-proton
++ * warnings written to D:\F7 (the F7 folder in Download), where GameNative otherwise turns
++ * DXVK's log off: DXVK_LOG_LEVEL=warn and DXVK_LOG_PATH, VKD3D_DEBUG=warn and VKD3D_LOG_FILE,
++ * each only where the container has not set it. */
++static WCHAR *f7_child_environment( const WCHAR *imagepath, const WCHAR *env )
++{
++    static const WCHAR *exact[] =
++    {
++        L"FEX_TSOENABLED", L"FEX_VECTORTSOENABLED", L"FEX_MEMCPYSETTSOENABLED", L"FEX_HALFBARRIERTSOENABLED",
+     };
+     static const WCHAR marker[] = L"WINE_F7_FEX_EXACT_SET";
+-    WCHAR list[512], buffer[16], *copy = NULL;
+-    const WCHAR *name = imagepath, *p;
+-    UNICODE_STRING nameW, valueW;
+-    BOOL match = FALSE, marked;
++    static const WCHAR logdir[] = L"D:\\F7";
++    WCHAR list[512], value[MAX_PATH], buffer[16], *copy = NULL;
++    const WCHAR *name = imagepath, *p, *option;
++    BOOL match = FALSE, tso_only = FALSE, marked, gfx;
++    DWORD attr;
+     SIZE_T i;
+ 
++    for (p = imagepath; *p; p++) if (*p == '\\' || *p == '/') name = p + 1;
++
+     if (!GetEnvironmentVariableW( L"WINE_F7_FEX_EXACT", list, ARRAY_SIZE(list) ))
+         wcscpy( list, L"Launcher.exe,RockstarService.exe" );
+-    if (!wcsicmp( list, L"off" )) return NULL;
+-    for (p = imagepath; *p; p++) if (*p == '\\' || *p == '/') name = p + 1;
+-    for (p = list; *p; )
++    marked = wcsicmp( list, L"off" ) && GetEnvironmentVariableW( marker, buffer, ARRAY_SIZE(buffer) ) != 0;
++    if (wcsicmp( list, L"off" ) && f7_list_match( list, name, &option ))
+     {
+-        SIZE_T len = wcscspn( p, L"," );
+-        if (len == wcslen( name ) && !wcsnicmp( p, name, len )) match = TRUE;
+-        p += len;
+-        if (*p) p++;
++        match = TRUE;
++        tso_only = option && !wcsnicmp( option, L"tso", 3 ) &&
++                   (!option[3] || option[3] == ',' || option[3] == ' ');
+     }
+-    marked = GetEnvironmentVariableW( marker, buffer, ARRAY_SIZE(buffer) ) != 0;
+-    if (!match && !marked) return NULL;
++
++    if (!GetEnvironmentVariableW( L"WINE_F7_GFXLOG", list, ARRAY_SIZE(list) ))
++        wcscpy( list, L"GTA5.exe,GTA5_Enhanced.exe,f7d3d12probe.exe" );
++    gfx = wcsicmp( list, L"off" ) && f7_list_match( list, name, NULL );
++
++    if (!match && !marked && !gfx) return NULL;
+ 
+     if (env)
+     {
++        UNICODE_STRING nameW, valueW;
++
+         if (RtlCreateEnvironment( FALSE, &copy )) return NULL;
+         for (p = env; *p; p += wcslen( p ) + 1)
+         {
+@@ -187,15 +249,50 @@ static WCHAR *f7_fex_environment( const WCHAR *imagepath, const WCHAR *env )
+     }
+     else if (RtlCreateEnvironment( TRUE, &copy )) return NULL;
+ 
+-    for (i = 0; i < ARRAY_SIZE(exact); i++)
++    if (match && !tso_only)
++    {
++        for (i = 0; i < ARRAY_SIZE(exact); i++) f7_env_set( &copy, exact[i], L"1" );
++    }
++    else if (match)
++    {
++        /* the other three came from a marked parent, if there is one; else they are the container's */
++        f7_env_set( &copy, exact[0], L"1" );
++        if (marked) for (i = 1; i < ARRAY_SIZE(exact); i++) f7_env_set( &copy, exact[i], NULL );
++    }
++    else if (marked)
++    {
++        for (i = 0; i < ARRAY_SIZE(exact); i++) f7_env_set( &copy, exact[i], NULL );
++    }
++    if (match || marked) f7_env_set( &copy, marker, match ? L"1" : NULL );
++
++    if (gfx)
+     {
+-        RtlInitUnicodeString( &nameW, exact[i][0] );
+-        RtlInitUnicodeString( &valueW, exact[i][1] );
+-        RtlSetEnvironmentVariable( &copy, &nameW, match ? &valueW : NULL );
++        attr = GetFileAttributesW( logdir );
++        if (attr == INVALID_FILE_ATTRIBUTES && GetFileAttributesW( L"D:\\" ) != INVALID_FILE_ATTRIBUTES &&
++            CreateDirectoryW( logdir, NULL ))
++            attr = FILE_ATTRIBUTE_DIRECTORY;
++        if (attr != INVALID_FILE_ATTRIBUTES && !(attr & FILE_ATTRIBUTE_DIRECTORY)) attr = INVALID_FILE_ATTRIBUTES;
++
++        if (!f7_env_get( copy, L"DXVK_LOG_LEVEL", value, ARRAY_SIZE(value) ) || !wcsicmp( value, L"none" ))
++            f7_env_set( &copy, L"DXVK_LOG_LEVEL", L"warn" );
++        if (!f7_env_get( copy, L"VKD3D_DEBUG", value, ARRAY_SIZE(value) ))
++            f7_env_set( &copy, L"VKD3D_DEBUG", L"warn" );
++        if (attr != INVALID_FILE_ATTRIBUTES)
++        {
++            if (!f7_env_get( copy, L"DXVK_LOG_PATH", value, ARRAY_SIZE(value) ) || !wcsicmp( value, L"none" ))
++                f7_env_set( &copy, L"DXVK_LOG_PATH", logdir );
++            if (!f7_env_get( copy, L"VKD3D_LOG_FILE", value, ARRAY_SIZE(value) ))
++            {
++                SIZE_T len;
++
++                swprintf( value, ARRAY_SIZE(value), L"%s\\vkd3d-%s", logdir, name );
++                len = wcslen( value );
++                if (len > 4 && !wcsicmp( value + len - 4, L".exe" )) value[len - 4] = 0;
++                wcscat( value, L".log" );
++                f7_env_set( &copy, L"VKD3D_LOG_FILE", value );
++            }
++        }
+     }
+-    RtlInitUnicodeString( &nameW, marker );
+-    RtlInitUnicodeString( &valueW, L"1" );
+-    RtlSetEnvironmentVariable( &copy, &nameW, match ? &valueW : NULL );
+     return copy;
+ }
+ 
+@@ -238,7 +335,7 @@ static RTL_USER_PROCESS_PARAMETERS *create_process_params( const WCHAR *filename
+     RtlInitUnicodeString( &desktopW, startup->lpDesktop );
+     runtimeW.Buffer = (WCHAR *)startup->lpReserved2;
+     runtimeW.Length = runtimeW.MaximumLength = startup->cbReserved2;
+-    f7env = f7_fex_environment( imagepath, envW );
++    f7env = f7_child_environment( imagepath, envW );
+     if (RtlCreateProcessParametersEx( &params, &imageW, NULL, cur_dir ? &curdirW : NULL,
+                                       &cmdlineW, f7env ? f7env : envW, &titleW, &desktopW,
+                                       NULL, &runtimeW, PROCESS_PARAMS_FLAG_NORMALIZED ))
+-- 
+2.43.0
+

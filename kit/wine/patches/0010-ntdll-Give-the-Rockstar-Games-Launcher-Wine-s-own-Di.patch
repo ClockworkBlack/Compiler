@@ -1,0 +1,141 @@
+From e9e658166c53efd6dc6a825464b7470fe884a224 Mon Sep 17 00:00:00 2001
+From: f7 <f7@local>
+Date: Tue, 1 Dec 2026 23:00:31 -0600
+Subject: [PATCH] ntdll: Give the Rockstar Games Launcher Wine's own Direct3D
+ (F7 builds)
+
+The launcher draws its window through Wine's Direct2D, which needs Wine's
+Direct3D 10.1 and DXGI. GameNative registers DXVK for every program, so the
+launcher aborts on D3D10CreateDevice1 unless the container forces Wine's
+Direct3D for everything, which also takes DXVK and vkd3d-proton away from
+the game. GameNative already gives SocialClubHelper.exe Wine's Direct3D
+through an AppDefaults key; do the same for Launcher.exe in the launcher's
+own folder, after WINEDLLOVERRIDES and any AppDefaults key, so both of
+those still win. WINE_F7_APP_DLLS=off turns it off.
+---
+ dlls/ntdll/unix/loadorder.c | 71 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 67 insertions(+), 4 deletions(-)
+
+diff --git a/dlls/ntdll/unix/loadorder.c b/dlls/ntdll/unix/loadorder.c
+index 722190d..54be561 100644
+--- a/dlls/ntdll/unix/loadorder.c
++++ b/dlls/ntdll/unix/loadorder.c
+@@ -61,6 +61,15 @@ static BOOL init_done;
+ static BOOL main_exe_loaded;
+ static BOOL eac_launcher_process;
+ 
++/* F7 builds: the Rockstar Games Launcher draws its window through Wine's own Direct2D, which
++ * needs Wine's Direct3D 10.1 and DXGI; with the container's DXVK in their place it aborts on
++ * D3D10CreateDevice1. GameNative already gives SocialClubHelper.exe Wine's Direct3D through
++ * an AppDefaults key; this does the same for Launcher.exe in the launcher's own folder, so a
++ * container no longer needs WINEDLLOVERRIDES for it and the game it starts keeps DXVK and
++ * vkd3d-proton. WINEDLLOVERRIDES and an AppDefaults\Launcher.exe key still win, and
++ * WINE_F7_APP_DLLS=off turns this off. */
++static BOOL f7_launcher_d3d;
++
+ 
+ /***************************************************************************
+  *	cmp_sort_func	(internal, static)
+@@ -324,13 +333,54 @@ static enum loadorder get_registry_value( HANDLE hkey, WCHAR *module )
+ }
+ 
+ 
++/* F7 builds: whether the module (a base name without .dll, perhaps preceded by '*') is one of
++ * the Direct3D libraries the launcher's window needs from Wine. */
++static BOOL f7_is_launcher_d3d_module( const WCHAR *module )
++{
++    static const char *const names[] = { "dxgi", "d3d9", "d3d10", "d3d10_1", "d3d10core", "d3d11" };
++    unsigned int i, j;
++
++    if (*module == '*') module++;
++    for (i = 0; i < ARRAY_SIZE(names); i++)
++    {
++        for (j = 0; names[i][j]; j++)
++        {
++            WCHAR c = module[j];
++            if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
++            if (c != (unsigned char)names[i][j]) break;
++        }
++        if (!names[i][j] && !module[j]) return TRUE;
++    }
++    return FALSE;
++}
++
++/* F7 builds: whether the image path ends in \Rockstar Games\Launcher\Launcher.exe. */
++static BOOL f7_is_rockstar_launcher( const UNICODE_STRING *image )
++{
++    static const char suffix[] = "\\rockstar games\\launcher\\launcher.exe";
++    unsigned int len, n = sizeof(suffix) - 1, i;
++
++    if (!image || !image->Buffer) return FALSE;
++    len = image->Length / sizeof(WCHAR);
++    if (len < n) return FALSE;
++    for (i = 0; i < n; i++)
++    {
++        WCHAR c = image->Buffer[len - n + i];
++        if (c == '/') c = '\\';
++        if (c >= 'A' && c <= 'Z') c += 'a' - 'A';
++        if (c != (unsigned char)suffix[i]) return FALSE;
++    }
++    return TRUE;
++}
++
+ /***************************************************************************
+  *	get_load_order_value
+  *
+  * Get the load order for the exact specified module string, looking in:
+  * 1. The WINEDLLOVERRIDES environment variable
+  * 2. The per-application DllOverrides key
+- * 3. The standard DllOverrides key
++ * 3. (F7 builds) Wine's Direct3D for the Rockstar Games Launcher
++ * 4. The standard DllOverrides key
+  */
+ static enum loadorder get_load_order_value( HANDLE std_key, HANDLE app_key, WCHAR *module )
+ {
+@@ -348,6 +398,12 @@ static enum loadorder get_load_order_value( HANDLE std_key, HANDLE app_key, WCHA
+         return ret;
+     }
+ 
++    if (f7_launcher_d3d && f7_is_launcher_d3d_module( module ))
++    {
++        TRACE( "got F7 launcher default builtin for %s\n", debugstr_w(module) );
++        return LO_BUILTIN;
++    }
++
+     if (std_key && ((ret = get_registry_value( std_key, module )) != LO_INVALID))
+     {
+         TRACE( "got standard key %s for %s\n", debugstr_loadorder(ret), debugstr_w(module) );
+@@ -364,6 +420,8 @@ static enum loadorder get_load_order_value( HANDLE std_key, HANDLE app_key, WCHA
+ void set_load_order_app_name( const WCHAR *app_name )
+ {
+     static const WCHAR eac_launcherW[] = {'P','R','O','T','O','N','_','E','A','C','_','L','A','U','N','C','H','E','R','_','P','R','O','C','E','S','S',0};
++    static const WCHAR f7_app_dlls_offW[] = {'W','I','N','E','_','F','7','_','A','P','P','_','D','L','L','S','=','o','f','f',0};
++    BOOL f7_off = FALSE;
+     const WCHAR *p;
+ 
+     if ((p = wcsrchr( app_name, '\\' ))) app_name = p + 1;
+@@ -374,13 +432,18 @@ void set_load_order_app_name( const WCHAR *app_name )
+     while(*p)
+     {
+         if (!wcsncmp( p, eac_launcherW, ARRAY_SIZE(eac_launcherW) - 1 ))
+-        {
+             eac_launcher_process = TRUE;
+-            break;
+-        }
++        else if (!wcsicmp( p, f7_app_dlls_offW ))
++            f7_off = TRUE;
+ 
+         p += wcslen(p) + 1;
+     }
++
++    if (!f7_off && f7_is_rockstar_launcher( &NtCurrentTeb()->Peb->ProcessParameters->ImagePathName ))
++    {
++        f7_launcher_d3d = TRUE;
++        TRACE( "F7: Wine's Direct3D for the Rockstar Games Launcher\n" );
++    }
+ }
+ 
+ 
+-- 
+2.43.0
+
