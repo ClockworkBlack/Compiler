@@ -46,6 +46,19 @@ From a computer instead: the **F7 proton-wine build** run with `version_code` 70
 | 12_0 yes, but "only claimed" and tiled texture FAILS | Still worth trying: Enhanced may not use tiled resources. Go on, knowing a crash on loading the map points here |
 | 12_0: NO, or the present test fails with every driver | Enhanced will not start on this driver stack. Do not download it yet |
 
+### Device result, 2 December 2026, 15:38 (Fold 7, Wine 7014, first probe run)
+
+**Passed.** The full output is [`results/2026-12-02-d3d12-probe-1.txt`](results/2026-12-02-d3d12-probe-1.txt). It is the first run on Wine 7014, so 7014 starts programs on the phone. The VKD3D version and driver version are not written in the file; the run was set as in step 2 above (VKD3D 3.1, Wrapper, Turnip Gen8 V30).
+
+- **Feature level 12_0 is real, not claimed.** With GameNative's `VKD3D_FEATURE_LEVEL` and `VKD3D_SHADER_MODEL` removed, the Adreno 830 still reaches 12_0, and shader model 6.6 (GameNative's setting holds it at 6.0).
+- **Tiled resources work on this driver.** A tiled (reserved) buffer and a tiled texture are both created. The Adreno 740 report above (no sparse memory) does not apply to the Fold 7.
+- **Present test:** 180 frames in 3.0 s, so the swap chain presents at 60 per second. VSync caps it at the display rate, which suggests the panel ran at 60 Hz with GameNative in front (not yet read; see STATE.md, the phone).
+- **Missing, and not needed to start:** ray tracing (tier 0), mesh shaders (tier 0), rasterizer-ordered views. Enhanced's ray tracing is an option; keep it off.
+- **Video memory:** 11,327 MB reported, a local budget of 4,805 MB (Enhanced lists 4,096 MB).
+- **CPU as FEX presents it:** AVX and AVX2 yes, AVX-512 no; 8 processors; 5,334 MB of 15,102 MB free while the probe ran.
+
+The comparison runs of step 5 (VKD3D 2.14.1, Turnip V38) are optional now: they only matter if Enhanced fails on these settings.
+
 ## Step 3: download Enhanced
 
 GameNative > Library > **Grand Theft Auto V Enhanced** > **Install**. About 105 GB: use Wi-Fi and keep the phone on the charger. Legacy stays installed; nothing of it is downloaded again.

@@ -1,0 +1,86 @@
+f7d3d12probe 1, 2026-12-02 15:38
+
+System
+  Windows reported: 10.0 build 19045
+  Wine: 11.0
+  Machine: 0xaa64 (this process 0x0000: x86-64 code, run by the emulator on ARM64)
+  Memory: 15102 MB total, 5334 MB free
+  Processors: 8
+  CPU as the emulator presents it: GenuineIntel "Oryon-1"
+  CPU features: SSE2 yes, SSE3 yes, SSSE3 yes, SSE4.1 yes, SSE4.2 yes, POPCNT yes, AES yes, F16C yes, FMA yes
+                AVX yes, AVX2 yes, BMI1 yes, BMI2 yes, AVX-512F no (XSAVE yes, OS saves YMM yes)
+
+Graphics and emulator settings in the environment
+  GALLIUM_DRIVER=zink
+  MESA_NO_ERROR=1
+  mesa_glthread=true
+  WRAPPER_EXTENSION_BLACKLIST=
+  ZINK_DEBUG=compact
+  MESA_SHADER_CACHE_DISABLE=false
+  WRAPPER_EMULATE_BCN=3
+  VKD3D_SHADER_MODEL=6_0
+  MESA_DEBUG=silent
+  WRAPPER_USE_BCN_CACHE=1
+  MESA_SHADER_CACHE_MAX_SIZE=512MB
+  VKD3D_FEATURE_LEVEL=12_0
+  WRAPPER_RESOURCE_TYPE=auto
+  ZINK_DESCRIPTORS=lazy
+  WRAPPER_VK_VERSION=1.3.284
+  TU_DEBUG=noconform,nolrz
+  WRAPPER_ASTC_BLOCK=8x8
+  WRAPPER_DISABLE_PRESENT_WAIT=0
+  WRAPPER_BCN_GPU=0
+  vk_xwayland_wait_ready=false
+
+DXGI
+  dxgi.dll     C:\windows\system32\dxgi.dll (native)
+  adapter 0: Adreno (TM) 830 (), vendor 0x5143, device 0x0001, video memory 11327 MB, shared 11327 MB
+             local memory budget 4805 MB, in use 0 MB
+
+Direct3D 12 runtime
+  d3d12.dll    C:\windows\system32\d3d12.dll (native)
+  D3D12 SDK configuration interface (games built with the Agility SDK ask for it): present (0x00000000)
+
+Direct3D 12 device, as the container configures it
+  create at feature level 11_0: ok (0x00000000)
+  create at feature level 11_1: ok (0x00000000)
+  create at feature level 12_0: ok (0x00000000)
+  create at feature level 12_1: ok (0x00000000)
+  create at feature level 12_2: ok (0x00000000)
+  highest feature level: 12_0; shader model 6.0; root signature 1.2
+  tiled resources tier 2, resource binding tier 3, resource heap tier 2, typed UAV loads yes
+  rasterizer-ordered views no, conservative rasterization tier 2, stencil ref from shader yes
+  wave ops yes (lanes 64-128), 64-bit integers yes, 16-bit shader ops yes, depth bounds yes, barycentrics no
+  ray tracing tier 0.0, mesh shader tier 0, sampler feedback tier 90, variable shading tier 2, render passes tier 0
+  enhanced barriers yes
+  GPU: unified memory yes, tile-based no; GPU addresses 40 bits per resource, 40 per process
+  64 MB buffer: ok; tiled (reserved) buffer: ok; tiled texture: ok
+  d3d12core    C:\windows\system32\d3d12core.dll (native)
+
+Direct3D 12 device, with VKD3D_FEATURE_LEVEL and VKD3D_SHADER_MODEL removed: what the GPU and driver support
+  create at feature level 11_0: ok (0x00000000)
+  create at feature level 11_1: ok (0x00000000)
+  create at feature level 12_0: ok (0x00000000)
+  create at feature level 12_1: ok (0x00000000)
+  create at feature level 12_2: ok (0x00000000)
+  highest feature level: 12_0; shader model 6.6; root signature 1.2
+  tiled resources tier 2, resource binding tier 3, resource heap tier 2, typed UAV loads yes
+  rasterizer-ordered views no, conservative rasterization tier 2, stencil ref from shader yes
+  wave ops yes (lanes 64-128), 64-bit integers yes, 16-bit shader ops yes, depth bounds yes, barycentrics no
+  ray tracing tier 0.0, mesh shader tier 0, sampler feedback tier 90, variable shading tier 2, render passes tier 0
+  enhanced barriers yes
+  GPU: unified memory yes, tile-based no; GPU addresses 40 bits per resource, 40 per process
+  64 MB buffer: ok; tiled (reserved) buffer: ok; tiled texture: ok
+
+Present test
+  180 frames presented in 3.00 s (60 per second; vsync caps this at the display rate)
+
+Summary
+GPU: Adreno (TM) 830 ()
+Feature level 12_0 (GTA V Enhanced asks for it): yes
+  without VKD3D_FEATURE_LEVEL=12_0 the GPU reaches 12_0
+Shader model 6.0; ray tracing tier 0.0; mesh shaders tier 0
+Tiled texture: works; rasterizer-ordered views: no
+Present test: 180 frames in 3.0 s (60 per second)
+Video memory reported: 11327 MB (Enhanced lists 4096 MB)
+CPU as emulated: AVX yes, AVX2 yes

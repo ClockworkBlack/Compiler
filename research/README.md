@@ -32,6 +32,7 @@ These hold the device results and how-tos; they are not opinion.
 |---|---|
 | [../kit/wine/README.md](../kit/wine/README.md) | F7 Wine patches 0001–0012 and every GTA V device run (7001–7013), in order |
 | [../kit/wine/ENHANCED.md](../kit/wine/ENHANCED.md) | The GTA V Enhanced plan and the DirectX 12 probe |
+| [../kit/wine/results/](../kit/wine/results) | Raw device output from the kit's Wine tools (the DirectX 12 probe, 2 Dec: passed) |
 | [../kit/gamenative/README.md](../kit/gamenative/README.md) | GameNative F7 patches; the "Activation Required" investigation |
 | [../kit/gamenative/upstream-report-gta5-activation.md](../kit/gamenative/upstream-report-gta5-activation.md) | Two reports ready to file with GameNative (not filed): the Rockstar launcher fixes, and Activation Required |
 | [../kit/tools/steam-cdkey/README.md](../kit/tools/steam-cdkey/README.md) | Asking Steam for a game's CD key |
