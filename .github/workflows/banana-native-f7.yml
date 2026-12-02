@@ -181,7 +181,10 @@ jobs:
           git init -q bn && cd bn && git remote add origin "$BANANA_REPO"
           for i in 1 2 3; do git fetch --quiet --depth 1 origin "refs/tags/$BASE_TAG:refs/tags/$BASE_TAG" && break; sleep $((i*15)); done
           git checkout -q "$BASE_TAG"
-          git fetch --quiet --shallow-since=2026-11-01 origin android:refs/remotes/origin/android
+          # The whole history (a shallow fetch cuts it at a merge, and then everything before looks added there)
+          for i in 1 2 3; do git fetch --quiet --unshallow origin "+refs/heads/android:refs/remotes/origin/android" && break; sleep $((i*20)); done
+          git merge-base --is-ancestor "$BASE_COMMIT" origin/android && echo "base is on android" || echo "::warning::$BASE_TAG is not an ancestor of android"
+          echo "commits on android since the base: $(git rev-list --count "$BASE_COMMIT..origin/android")"
           cd .. && bash compiler/banana/scripts/apply-picks.sh bn compiler/banana changes.diff > picks.log 2>&1 || { cat picks.log; exit 1; }
       - name: Export
         run: |
@@ -206,11 +209,11 @@ jobs:
           # shellcheck disable=SC2086
           git -C bn log --no-merges --format='=== %H%nDate: %ad%nAuthor: %an%n%n%B' --stat "$BASE_COMMIT..origin/android" -- $A > $R/upstream/log-since-base.txt
           # shellcheck disable=SC2086
-          git -C bn log --no-merges -p --format='=== %H %ad %s' "$BASE_COMMIT..origin/android" -- $A > $R/upstream/patches-since-base.txt
+          git -C bn log --no-merges -p --format='=== %H %ad %s' "$BASE_COMMIT..origin/android" -- dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/0400486024DEC000/game.tsv | gzip -9 > $R/upstream/patches-since-base.txt.gz
           git -C bn log --merges --format='%H %ad %s' "$BASE_COMMIT..origin/android" > $R/upstream/merges-since-base.txt
           cp changes.diff picks.log $R/
           git -C bn diff --stat "$BASE_COMMIT" HEAD > $R/changes-stat.txt
-          wc -c $R/upstream/*.txt; du -sh $R
+          wc -c $R/upstream/*.txt $R/upstream/*.gz; grep -c '^=== ' $R/upstream/log-since-base.txt; du -sh $R
           cd $R && git init -q && git add . \
             && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 review export from ${{ github.sha }}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7-review
