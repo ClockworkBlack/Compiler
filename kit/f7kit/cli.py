@@ -11,8 +11,8 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, classify, doctor, importer, ladder, library, log, manifest, nfl, routes, sources,
-               stats, thermal, watch, winediag)
+from . import (__version__, bench, classify, doctor, heat, heatlog, importer, ladder, library, log, manifest, nfl,
+               routes, sources, stats, thermal, watch, winediag)
 from .adb import Adb, AdbError, quote
 from .manifest import ManifestError
 
@@ -678,6 +678,50 @@ def cmd_winediag(args) -> int:
     return EXIT_OK
 
 
+def cmd_heat(args) -> int:
+    """Heat: judge a runner's log, check that the phone is cool enough to start, or wait until it is."""
+    s = log.get()
+    if args.action == "log":
+        if not args.paths:
+            raise ManifestError("heat log needs one or more Banana Native log files (the game's Share log)")
+        worst, texts, reports = "cool", [], []
+        for path in args.paths:
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                parsed = heatlog.parse(fh.read())
+            rep = heatlog.analyze(parsed)
+            s.record("heat.log", file=os.path.basename(path), verdict=rep["verdict"], windows=rep["windows"])
+            text = heatlog.format_report(rep, os.path.basename(path))
+            if args.table and parsed["pace"]:
+                text += "\n" + heatlog.format_table(parsed)
+            texts.append(text)
+            reports.append({"file": path, "report": rep, "pace": parsed["pace"]})
+            worst = max(worst, rep["verdict"], key=("no-data", "cool", "warm", "hot").index)
+        if args.json:
+            _print_json(reports)
+        else:
+            print("\n".join(texts), end="")
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as fh:
+                fh.write("\n".join(texts))
+        return EXIT_FAIL if worst == "hot" else EXIT_OK
+    adb = _adb(args)
+    adb.ensure_device()
+    if args.action == "wait":
+        res = heat.wait(adb, args.max_min)
+        reading, verdict = res["reading"], res["verdict"]
+        if res["timed_out"]:
+            s.warn(f"still warm after {args.max_min:g} min")
+    else:
+        reading = heat.read(adb)
+        verdict = heat.judge(reading)
+    s.record("heat.check", reading=reading, ready=verdict["ready"])
+    if args.json:
+        _print_json({"reading": reading, "verdict": verdict})
+    else:
+        print(heat.render(reading, verdict), end="")
+    return EXIT_OK if verdict["ready"] else EXIT_FAIL
+
+
 # ── parser ───────────────────────────────────────────────────────────────────
 
 def build_parser() -> argparse.ArgumentParser:
@@ -851,6 +895,16 @@ def build_parser() -> argparse.ArgumentParser:
     lg = sub.add_parser("logs", help="list recent session logs")
     lg.add_argument("--last", type=int, default=15)
     lg.set_defaults(func=cmd_logs)
+
+    ht = sub.add_parser("heat", help="heat: judge a Banana Native log, check the phone is cool enough to start, or "
+                                     "wait until it is")
+    ht.add_argument("action", choices=["log", "check", "wait"])
+    ht.add_argument("paths", nargs="*", help="log: Banana Native log files (the game's Share log)")
+    ht.add_argument("--table", action="store_true", help="log: also print every pace line as a Markdown table row")
+    ht.add_argument("--json", action="store_true", help="print the result as JSON")
+    ht.add_argument("--out", help="log: also write the report to this file")
+    ht.add_argument("--max-min", type=float, default=30.0, help="wait: give up after this many minutes")
+    ht.set_defaults(func=cmd_heat)
 
     wd = sub.add_parser("winediag", help="Wine in GameNative: collect, read or watch the F7 Wine build's events "
                                          "and the logs around them")

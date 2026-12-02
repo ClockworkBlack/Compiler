@@ -88,6 +88,8 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
 | `bench` | Measures a running game (frames, heat, clocks, power, log events); `--cool-to` waits for a start temperature |
 | `repeat` | Runs one unchanged setup 2+ times (cool-down between runs) and passes when median fps and 1% low agree within 5% (`--tolerance`) with no crash or kill |
 | `ab MANIFEST TEST` | Alternating A/B runs with cool-downs, then a decision |
+| `heat log FILE...` | Reads a Banana Native log (the game's Share log) and says whether heat decided the session: thermal status and headroom at the start, clock caps, warming or cooling, and the runner's own heat makers (GPU clock floor, background compiles, swapping); `--table` adds every pace line as a table row. No phone needed |
+| `heat check`, `heat wait` | Is the phone cool enough to start (thermal status 0, skin headroom 0.70 or less, battery 35 °C or less, no CPU cap, unplugged, enough free memory)? `wait` polls until it is (`--max-min`) |
 | `report RUN`, `compare --a ... --b ...` | Recomputes or compares run summaries |
 | `ladder show / simulate RUN` | Shows a cap ladder, or replays a run through the patched cap logic |
 | `watch` | Checks tracked projects for new releases and triages them |
@@ -130,7 +132,7 @@ Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` 
 | 1 | Unexpected error: traceback in the session's `errors.log` |
 | 2 | Bad input (unknown manifest, placeholder still in a manifest, missing file) |
 | 3 | Phone or adb problem (not found, unauthorized, timed out, launch refused) |
-| 4 | `bench --strict`, `repeat --strict` or `nfl check`: the verdict was FAIL |
+| 4 | `bench --strict`, `repeat --strict` or `nfl check`: the verdict was FAIL; `heat log`: the session was hot; `heat check` / `heat wait`: the phone is not ready |
 | 130 | Stopped with Ctrl-C (a bench still writes its summary) |
 
 | Symptom | What to do |
