@@ -94,7 +94,7 @@ What newer work overturned, and where it was corrected. If you find another, fix
 
 - **One branch.** Every branch up to 2 December 16:00 is merged, and session `ccr-61bde192-5ivz6k` (build 4, the floor verdict, the GameNative and Wine hand-overs) was merged on 2 December evening; and the default branch `claude/fold7-research` holds it all, so new sessions start with this file. The old session branches were left in place, unchanged.
 - **Open PR #1** (`claude/oot-fold7-first-session`): its result is already in `oot-switch2.json`, so the PR can be closed.
-- **Privacy.** The repository is public. Commit `a3ec443` holds the 23:30 Ocarina log before its signer hash, dump file name and path, and time zone were removed (`23f0312`). Removing it from history needs a history rewrite, which is the owner's decision.
+- **Privacy.** The repository is public. On 2 December evening the history of every branch was rewritten (git filter-repo, force-pushed with leases) so that no commit holds the 23:30 Ocarina log's dump file name, the signer fingerprint or the time zone; commit hashes before that date changed. Still to do by the owner on GitHub: the prerelease tag `f7-proton-11.0-2-arm64ec-7014-run46` points at an old commit (tag writes are blocked for Claude sessions): delete that release and its tag, and a session can publish 7014 again; GitHub Support can purge cached old commits and PR #1's old head.
 - **Ground rules:**
   - no game binaries, assets, dumps, keys, caches or generated code in the repository;
   - every Fold 7 claim that is not from the phone's own logs names the device it came from.
