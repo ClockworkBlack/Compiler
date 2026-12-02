@@ -26,6 +26,7 @@
         "package": "<Banana Native's package name: 'f7 doctor' lists it>"
       },
       "settings_in_app": [
+        "Preferred build: Banana Native F7 from this repository (banana/README.md): v0.3.54 plus upstream PRs #629 (cheap Keep cave walls), #776 (memory-map crash) and #661 (Kokiri Forest shards). Installs next to the official app as dev.nxnative.android.f7; move the game with Export pack / Import pack, no new Prepare",
         "Dump: a folder with base/ (and updates/<version>/, dlc/), each with exefs/ and romfs/, or a .nup file; XCI and encrypted retail NSP files do not work",
         "Allow All files access; Add game > Prepare (about 20-45 min the first time on the phone, or a PC/Mac pack placed next to the game as <title ID>-work/android-pack)",
         "The runner's Recommended settings for this game: Performance preset, Full vegetation off, Draw distance Medium",
@@ -144,8 +145,9 @@
   },
   "known_issues": [
     "Scenery flashing in and out (rocks, cave walls, arches, trees, far fences) on Qualcomm's system driver: occlusion queries read 0 samples for some objects late in long depth passes, so the game culls them for a frame. Root cause open (Banana tracking issue #546; the driver counts correctly in a standalone test). Workaround: Keep cave walls (Qualcomm). Up to v0.3.54 it costs up to 40 % of the frame rate outdoors; PR #629 (merged 30 Nov 2026, not yet in a release) cuts that to about 1 ms by splitting at every 3rd report. Not a fix: DM_VK_OCCLUSION=0 keeps the geometry but makes lights and fog flicker; precise queries off and classic render passes do not help",
-    "Area changes can end a long session when the process runs out of memory maps (about 65,530): Banana issues #357 and #236 (a Galaxy S25), no fix at the cause yet. 16 GB of RAM does not prevent it",
-    "A 16 GB POCO F7 Ultra once fell to 0.1-0.5 fps in Castle Town with 5.9 GiB in swap (fixed in Swap2-Native by a swap-aware image cache)"
+    "Area changes can end a long session when the process runs out of memory maps (about 65,530): Banana issues #357 and #236 (a Galaxy S25), no fix at the cause yet. 16 GB of RAM does not prevent it. The F7 build carries PR #776 (driver blocks from one arena on Qualcomm's driver), which kept an Adreno 830 at 45,498 maps after 185,000 frames instead of 56,846 after 144,000",
+    "A 16 GB POCO F7 Ultra once fell to 0.1-0.5 fps in Castle Town with 5.9 GiB in swap (fixed in Swap2-Native by a swap-aware image cache)",
+    "White, yellow and blue shards between the roots inside Kokiri Forest on Qualcomm's driver: fixed in the F7 build by PR #661 (DM_VK_PUSH_AFTER_SET, on by default on Qualcomm), not yet in an official release"
   ],
   "observability": {
     "logcat_patterns": [
