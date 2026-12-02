@@ -10,7 +10,8 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 - **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
 - The owner plays and reads on the phone and uses a Chromebook (ChromeOS Linux) with wireless adb.
 - **Read by `f7 doctor` on 2 Dec:** firmware `F966U1UES5AYJ3` (build `BP2A.250605.031.A3`, bootloader revision 5: One UI 8.0, Android 16); 14.7 GB visible to Android; CPU policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz; panel modes 120, 80, 60, 48, 30, 24 and 10 Hz; the skin sensor's SEVERE threshold is **45.0 °C** (thermal status none, skin 37.8 °C at the time). The GPU clock and `max_map_count` are not readable over adb on this firmware, so GPU clocks come only from Banana Native's own five-second lines. The phantom-process limit is still on (Developer options › **Disable child process restrictions** is off). Installed: official Banana Native is `dev.bananative.android` 0.3.54, the F7 build `dev.nxnative.android.f7`, GameNative `app.gamenative` 1.4.1, Dolphin 2603a.
-- **Not read yet:** the full heat table (`adb shell dumpsys thermalservice`: the light and moderate lines, cool and right after a session), the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
+- **Samsung's CPU ceiling for Banana Native at thermal status 0 is 1,996 / 1,958 MHz on this phone too** (2 Dec 14:39 log, headroom 0.82), with brief 2,227 / 2,246.
+- **Not read yet:** the full heat table (`adb shell dumpsys thermalservice`: the light and moderate lines, cool and right after a session), the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`).
 
 ## Each game
 
@@ -18,7 +19,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 |---|---|---|
 | GTA V Legacy (GameNative) | **Blocked by the account, not by code.** Rockstar's own launcher works with F7 Wine 7013 and asks for an activation code. Steam has issued no CD key for this copy (`steam-cdkey`: `Fail` for 271590 and 3240220, 1 Dec) | Owner: ask Steam Support for the Legacy CD key. Untested: starting the game once through Steam on a Windows PC |
 | GTA V Enhanced (GameNative) | Never launched. Wine 7014 and the DirectX 12 probe are built and not run | Run the probe (about 10 min, `kit/wine/ENHANCED.md`) before the 105 GB download |
-| Ocarina, Switch 2 (Banana Native) | Four sessions on 1 Dec, **all started hot** (thermal status 2, 2, 3 and 4), so none shows what a cool phone does. Banana Native F7 build 3 is built; no log from it yet | Report 12's run A: one logged session from a cool start on build 3 |
+| Ocarina, Switch 2 (Banana Native) | Four sessions on 1 Dec, **all started hot** (thermal status 2, 2, 3 and 4). A fifth on build 4 (2 Dec 14:39) started at status 0 but warm (headroom 0.72, plugged in, folded, 8 GB in swap) and reached status 2 at 122 s **still at the title screen**, heated by the prewarm compiles (45 % of the CPU time), the cable and swapping. In play at status 2: light views 15–24 fps, dense views 8–11 fps; scaled to a full GPU clock that is 30 and 20 fps, as expected. So no cool-start result yet | Report 12's run A: one logged session from a cool start on build 3 |
 | NFL Street Reborn (Dolphin) | Nothing run on the phone | `f7 nfl prepare`, then Dolphin 2609b or newer |
 | Ship of Harkinian (native) | Nothing run on the phone | Its target is 60 fps |
 
