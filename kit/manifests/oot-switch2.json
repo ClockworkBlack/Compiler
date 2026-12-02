@@ -144,6 +144,7 @@
     "grade": "30 in light scenes measured on Adreno 830/840 phones; 20 outdoors extrapolated from 17-26 fps logs"
   },
   "known_issues": [
+    "First save load in a new app install (empty pipeline cache) on a phone whose other apps hold several GB: hundreds of pipelines in the first frame, the game swapped out and closed by Android (Fold 7, 2026-12-01). The F7 build bounds the waits and compiles one at a time under 4 GB available; restart the phone before the first load",
     "Scenery flashing in and out (rocks, cave walls, arches, trees, far fences) on Qualcomm's system driver: occlusion queries read 0 samples for some objects late in long depth passes, so the game culls them for a frame. Root cause open (Banana tracking issue #546; the driver counts correctly in a standalone test). Workaround: Keep cave walls (Qualcomm). Up to v0.3.54 it costs up to 40 % of the frame rate outdoors; PR #629 (merged 30 Nov 2026, not yet in a release) cuts that to about 1 ms by splitting at every 3rd report. Not a fix: DM_VK_OCCLUSION=0 keeps the geometry but makes lights and fog flicker; precise queries off and classic render passes do not help",
     "Area changes can end a long session when the process runs out of memory maps (about 65,530): Banana issues #357 and #236 (a Galaxy S25), no fix at the cause yet. 16 GB of RAM does not prevent it. The F7 build carries PR #776 (driver blocks from one arena on Qualcomm's driver), which kept an Adreno 830 at 45,498 maps after 185,000 frames instead of 56,846 after 144,000",
     "A 16 GB POCO F7 Ultra once fell to 0.1-0.5 fps in Castle Town with 5.9 GiB in swap (fixed in Swap2-Native by a swap-aware image cache)",
@@ -196,6 +197,18 @@
         "Pipelines still being built (first runs): 272 made in the first 600 frames, 7,379 draws skipped waiting"
       ],
       "grade": "one run, first 30 s; flicker spots and long-session memory not yet covered"
+    },
+    {
+      "date": "2026-12-01",
+      "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm 0x80320027",
+      "build": "Banana Native F7 fa69b84",
+      "observed": [
+        "First save load in F7 (fresh pipeline cache, the pack's cache does not travel with Export pack): Kokiri Forest's first frame had 2,545 draws and 155 pipeline cache misses, many built on the frame path at 60-320 ms each; one frame took 7.7 s, then a 35.7 s recording",
+        "MemAvailable 1,554 MiB, zram 7,418 of 20,480 MiB in use, 2,324 MiB of the game's own memory in swap; the log then stops without a crash or GPU-hang line: closed by Android for memory",
+        "Not the picked fixes: driver arena 626 blocks live, 0 refused; no driver errors in 155 pipeline builds"
+      ],
+      "fix": "Build 775548bf: upstream's bounded pipeline waits (d4f981c9, f744687a, 0b97da12, 7a62dac9) and patch 0003 (one compile under 4 GB available); before the first load, restart the phone and consider RAM Plus off",
+      "grade": "one crash log; the fixed build not yet run on the phone"
     }
   ]
 }
