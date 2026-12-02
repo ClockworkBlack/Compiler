@@ -686,8 +686,14 @@ def cmd_heat(args) -> int:
             raise ManifestError("heat log needs one or more Banana Native log files (the game's Share log)")
         worst, texts, reports = "cool", [], []
         for path in args.paths:
-            with open(path, encoding="utf-8", errors="replace") as fh:
-                parsed = heatlog.parse(fh.read())
+            try:
+                with open(path, encoding="utf-8", errors="replace") as fh:
+                    parsed = heatlog.parse(fh.read())
+            except OSError as e:               # a folder, a missing file, a file that may not be read
+                raise ManifestError(f"{path}: cannot be read as a log ({e.strerror or e})") from e
+            if not parsed["runner_log"]:       # not one "[nxlaunch]" or "[dm]" line: some other file
+                raise ManifestError(f"{path}: this does not look like a Banana Native log (it has no [nxlaunch] "
+                                    "and no [dm] line). Use the file from the game's Share log.")
             rep = heatlog.analyze(parsed)
             s.record("heat.log", file=os.path.basename(path), verdict=rep["verdict"], windows=rep["windows"])
             text = heatlog.format_report(rep, os.path.basename(path))
@@ -711,10 +717,14 @@ def cmd_heat(args) -> int:
         res = heat.wait(adb, args.max_min, headroom_ok=args.headroom, battery_ok_c=args.battery_c)
         reading, verdict = res["reading"], res["verdict"]
         extra = {"minutes": res["minutes"], "curve": res["curve"]}
-        if res["timed_out"]:
-            s.warn(f"still warm after {args.max_min:g} min")
-        else:
+        if res["timed_out"] and not verdict["read"]:
+            s.warn(f"no thermal reading from the phone after {args.max_min:g} min")
+        elif res["timed_out"]:
+            s.warn(("clocks still capped" if verdict["clocks_only"] else "still warm") + f" after {args.max_min:g} min")
+        elif verdict["cool"]:
             s.info(f"cool after {res['minutes']:g} min")
+        else:
+            s.warn("stopped waiting: the thermal status is overridden, so it will not change by cooling")
     else:
         reading = heat.read(adb)
         verdict = heat.judge(reading, args.headroom, args.battery_c)

@@ -37,7 +37,11 @@ def _block(text: str, header: str) -> str:
 
 
 def parse_thermalservice(text: str) -> Dict:
-    out: Dict = {"status": None, "temps": [], "thresholds": {}}
+    out: Dict = {"status": None, "status_override": None, "temps": [], "thresholds": {}}
+    # "cmd thermalservice override-status N" sets this flag; the status below is then the tester's, not the phone's.
+    m = re.search(r"IsStatusOverride:\s*(true|false)", text)
+    if m:
+        out["status_override"] = m.group(1) == "true"
     m = re.search(r"Thermal Status:\s*(\d+)", text)
     if m:
         out["status"] = int(m.group(1))
@@ -70,6 +74,22 @@ def approx_headroom(skin_c: Optional[float], severe_c: Optional[float]) -> Optio
         return None
     zero = severe_c - DEGREES_BETWEEN_ZERO_AND_ONE
     return max(0.0, (skin_c - zero) / DEGREES_BETWEEN_ZERO_AND_ONE)
+
+
+def skin_headroom(parsed: Dict) -> Optional[Dict]:
+    """Headroom estimated the way Android does it, without its forecast: each skin sensor against its own
+    SEVERE threshold, (value - (severe - 30)) / 30, and the largest of them. A skin sensor without a usable
+    threshold is skipped. Returns the headroom with the sensor it came from, or None when no sensor has one."""
+    best: Optional[Dict] = None
+    for t in parsed.get("temps", []):
+        if t.get("type") != "skin":
+            continue
+        th = parsed.get("thresholds", {}).get(t["name"])
+        severe = th.get("severe") if th and th.get("type") == "skin" else None
+        h = approx_headroom(t["value"], severe) if severe else None
+        if h is not None and (best is None or h > best["headroom"]):
+            best = {"headroom": h, "sensor": t["name"], "skin_c": t["value"], "severe_c": severe}
+    return best
 
 
 def parse_battery(text: str) -> Dict:
