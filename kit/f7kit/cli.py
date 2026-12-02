@@ -706,17 +706,21 @@ def cmd_heat(args) -> int:
         return EXIT_FAIL if worst == "hot" else EXIT_OK
     adb = _adb(args)
     adb.ensure_device()
+    extra = {}
     if args.action == "wait":
-        res = heat.wait(adb, args.max_min)
+        res = heat.wait(adb, args.max_min, headroom_ok=args.headroom, battery_ok_c=args.battery_c)
         reading, verdict = res["reading"], res["verdict"]
+        extra = {"minutes": res["minutes"], "curve": res["curve"]}
         if res["timed_out"]:
             s.warn(f"still warm after {args.max_min:g} min")
+        else:
+            s.info(f"cool after {res['minutes']:g} min")
     else:
         reading = heat.read(adb)
-        verdict = heat.judge(reading)
+        verdict = heat.judge(reading, args.headroom, args.battery_c)
     s.record("heat.check", reading=reading, ready=verdict["ready"])
     if args.json:
-        _print_json({"reading": reading, "verdict": verdict})
+        _print_json(dict({"reading": reading, "verdict": verdict}, **extra))
     else:
         print(heat.render(reading, verdict), end="")
     return EXIT_OK if verdict["ready"] else EXIT_FAIL
@@ -904,6 +908,11 @@ def build_parser() -> argparse.ArgumentParser:
     ht.add_argument("--json", action="store_true", help="print the result as JSON")
     ht.add_argument("--out", help="log: also write the report to this file")
     ht.add_argument("--max-min", type=float, default=30.0, help="wait: give up after this many minutes")
+    ht.add_argument("--headroom", type=float, default=heatlog.START_OK_HEADROOM,
+                    help="check, wait: the thermal headroom that counts as cool (default %(default)s; 1.0 is "
+                         "where severe throttling starts and 0.1 is 3 degrees)")
+    ht.add_argument("--battery-c", type=float, default=heat.BATTERY_OK_C,
+                    help="check, wait: the battery temperature that counts as cool (default %(default)s)")
     ht.set_defaults(func=cmd_heat)
 
     wd = sub.add_parser("winediag", help="Wine in GameNative: collect, read or watch the F7 Wine build's events "

@@ -24,7 +24,11 @@ START_HOT_STATUS = 2         # "moderate": the runner's overlay is red from here
 START_HOT_HEADROOM = 0.85
 CAP_FREE = 0.85              # a cluster capped below 85 % of its top clock is throttled (overlay: yellow)
 CAP_HARD = 0.65              # below 65 %: heavily throttled (overlay: red)
-GPU_TOP_MHZ = {"Adreno (TM) 830": 1100}   # the highest clock seen in the runner's logs for this GPU
+# The Adreno 830's clock steps in Samsung's kernel source for this chip; the top step is 1100 or 1200 by speed bin.
+GPU_STEPS_MHZ = {"Adreno (TM) 830": (160, 222, 342, 389, 443, 525, 607, 660, 734, 832, 900, 967, 1050, 1100, 1200)}
+GPU_TOP_MHZ = {"Adreno (TM) 830": 1100}   # the lower of the two top steps: a cap under it is a real cap
+HEAVY_DRAWS = 500                         # a window with this many draws a frame is a 3D scene, not a menu
+TARGET_LIGHT_FPS, TARGET_HEAVY_FPS = 30.0, 20.0
 FOLD7_SCREENS = {"1080x2520": "cover screen (folded)", "2520x1080": "cover screen (folded)",
                  "1968x2184": "main screen (unfolded)", "2184x1968": "main screen (unfolded)"}
 
@@ -120,6 +124,10 @@ def parse(text: str) -> Dict:
         elif "[vk] prewarm:" in line:
             facts["prewarm_keys"] = int(_find(r"prewarm: (\d+) pipeline keys", line) or 0)
             facts["prewarm_threads"] = int(_find(r"on (\d+) background threads", line) or 0)
+        elif "background pipeline compiles:" in line:
+            n_once = _find(r"background pipeline compiles: (\d+) at once", line)
+            if n_once:
+                facts["compiles_at_once"] = int(n_once)
         elif "pipelines made this run" in line:
             facts["pipelines_made"] = max(facts.get("pipelines_made", 0), int(_find(r"\((\d+) pipelines made this run\)", line) or 0))
         elif "[vk] swapchain " in line:
@@ -135,7 +143,8 @@ def parse(text: str) -> Dict:
             facts["settings"] = line.split("settings:", 1)[1].strip()
         elif "[nxlaunch] env DM_" in line:
             k, _, v = line.split("[nxlaunch] env ", 1)[1].partition("=")
-            facts.setdefault("env", {})[k.strip()] = v.strip()
+            if "/" not in v:                     # switches only: path values name folders on the phone
+                facts.setdefault("env", {})[k.strip()] = v.strip()
         elif "MemAvailable" in line or "[mem] rss:" in line:
             v = _find(r"MemAvailable (\d+)(?: of \d+)? MiB", line)
             if v:
@@ -252,6 +261,22 @@ def analyze(parsed: Dict) -> Dict:
                          f"about {top} MHz on a cool phone. GPU times in this log are {top // max(gcap)} to "
                          f"{top // min(gcap)} times what a cool phone would need."))
 
+    def _median(vals):
+        vals = sorted(vals)
+        return None if not vals else vals[len(vals) // 2] if len(vals) % 2 else (vals[len(vals) // 2 - 1] + vals[len(vals) // 2]) / 2
+
+    light = [r["fps"] for r in pace if r["fps"] is not None and r["draws"] < HEAVY_DRAWS]
+    heavy = [r["fps"] for r in pace if r["fps"] is not None and r["draws"] >= HEAVY_DRAWS]
+    rep["fps"] = {"light_median": _median(light), "light_windows": len(light),
+                  "heavy_median": _median(heavy), "heavy_windows": len(heavy)}
+    for name, vals, target in (("3D scenes", heavy, TARGET_HEAVY_FPS), ("menus and light scenes", light, TARGET_LIGHT_FPS)):
+        med = _median(vals)
+        if med is not None and len(vals) >= 3 and med < 0.97 * target:
+            what = f"{name} ({HEAVY_DRAWS} draws a frame or more)" if vals is heavy else name
+            add(("warn" if hot_start else "fail",
+                 f"Frame rate in {what}: median {med:.1f} fps over {len(vals)} windows, target {target:g}."
+                 + (" The phone was hot, so this is the throttled rate, not the game's." if hot_start else "")))
+
     floors = {r["floor"] for r in pace if r["floor"]}
     pinned = any(re.match(r"(KGSL|queue hint) 100 % \(0\)", f) for f in floors)
     if pinned and facts.get("floor_host_dcvs") and not facts.get("floor_default_off"):
@@ -271,10 +296,13 @@ def analyze(parsed: Dict) -> Dict:
                            "misses": sum(1 for p in pipes if p["cache"] == "miss"),
                            "threads": facts.get("prewarm_threads"), "longest_ms": ms[-1] if ms else None}
         if total >= 30 or (facts.get("pipelines_made") or 0) >= 500:
+            once = facts.get("compiles_at_once")
             add(("warn", f"Background pipeline compiles ran beside the game: {facts.get('pipelines_made', '?')} pipelines "
-                         f"made, {len(pipes)} slow ones logged for {total:.0f} s of compile time on "
-                         f"{facts.get('prewarm_threads', '?')} threads. That is CPU heat on top of the game; it shrinks "
-                         "once the driver's cache is full, so let the first run finish compiling in a menu, on a cool phone."))
+                         f"made, {len(pipes)} slow ones logged for {total:.0f} s of compile time"
+                         + (f", {once} at a time" if once else "")
+                         + ". That is CPU heat on top of the game; it shrinks once the driver's cache is full, so let "
+                           "the first run finish compiling at the title screen, on a cool phone, and cool down again "
+                           "before playing."))
     if facts.get("own_swap_max_mib", 0) >= 1024 or facts.get("mem_available_min_mib", 10 ** 9) < 2048:
         grew = ""
         if "swap_first_mib" in facts:
@@ -288,8 +316,8 @@ def analyze(parsed: Dict) -> Dict:
         share = 100 * float(secs) / facts["cpu_s"]
         rep["cpu"] = {"total_s": facts["cpu_s"], "at_s": facts.get("cpu_at_s"), "busiest": facts["busiest"]}
         if name.startswith("vk-prewarm") and share >= 20:
-            add(("note", f"By {facts.get('cpu_at_s') or 0:.0f} s the app had used {facts['cpu_s']:.0f} s of CPU time, "
-                         f"{float(secs):.0f} s of it ({share:.0f} %) in the background compile threads ('{name}'): "
+            add(("note", f"When the app first left the foreground it had used {facts['cpu_s']:.0f} s of CPU time, "
+                         f"{float(secs):.0f} s of it ({share:.0f} %) in the background compile thread ('{name}'): "
                          "the largest single user of the CPU, ahead of the game's own threads."))
 
     kinds = [k for k, _ in rep["findings"]]
@@ -339,6 +367,14 @@ def format_report(rep: Dict, name: str = "") -> str:
         out.append(f"  Lowest CPU cluster cap: {rep['cpu_cap_mhz']['min']} to {rep['cpu_cap_mhz']['max']} MHz")
     if rep.get("gpu_cap_mhz"):
         out.append(f"  GPU cap: {rep['gpu_cap_mhz']['min']} to {rep['gpu_cap_mhz']['max']} MHz")
+    fps = rep.get("fps") or {}
+    if fps.get("light_windows") or fps.get("heavy_windows"):
+        parts = []
+        if fps.get("light_windows"):
+            parts.append(f"menus and light scenes {fps['light_median']:.1f} fps ({fps['light_windows']} windows)")
+        if fps.get("heavy_windows"):
+            parts.append(f"3D scenes {fps['heavy_median']:.1f} fps ({fps['heavy_windows']} windows)")
+        out.append("  Median frame rate: " + ", ".join(parts))
     if f.get("ended"):
         out.append(f"  End: {f['ended']}")
     out.append("")
