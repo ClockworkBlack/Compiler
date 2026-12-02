@@ -36,7 +36,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 **Banana Native F7 build 3** (`banana/`): v0.3.54 plus upstream #629, #776, #661, #697 and our patches 0001–0014. Built in CI; no log yet.
 
-**Kit** (`kit/`): 139 tests pass. `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` cannot prove a 30 fps floor yet (see open item 6).
+**Kit** (`kit/`): 139 tests pass. `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` cannot prove a 30 fps floor yet (see open item 5).
 
 ## Decisions already made (do not reopen without new evidence)
 
@@ -62,7 +62,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 ## Open items, in order
 
-1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which decide item 7.
+1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right.
 2. **Ocarina run A** on build 3, then the build 3 flicker A/B (`banana/README.md`, "Testing the flicker"), which decides whether Keep cave walls stays on by default.
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe on Wine 7014 before the Enhanced download.
 4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
