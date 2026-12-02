@@ -8,9 +8,51 @@ Research compiled on 2 December 2026. How to make every object and item in the N
 
 It follows [report 06](../research/06-switch-2-games-natively-alongside-windows-stack.md) and [report 07](../research/07-closing-open-challenges-banana-anka.md), which chose Banana Native on the Fold 7's own Qualcomm driver and tuned it for speed. This folder tunes it for a correct picture instead.
 
+## Update, 2 December: the owner's phone and the F7 build
+
+This folder was written before the owner's own logs and before this repository's Banana Native F7 build 3 ([banana/README.md](../banana/README.md)). Where the two differ, this section is right and the text below it describes the official app.
+
+**The phone.** The owner's Fold 7 (16 GB, Android 16) runs Qualcomm's driver `0x80320027` (512.800.39, April 2025), by its own logs: older than the `0x80320040` this folder assumed, and older than the Odin 3's `0x80320048` on which every published fix was measured **[M, the owner's logs]**. All four logged sessions started hot.
+
+**What the F7 build already has** (the official Stable and Preview do not):
+
+| This folder says | In the F7 build |
+|---|---|
+| Keep cave walls is off by default and splits at every report | On by default with Qualcomm's driver, at every 3rd report (PR #629) |
+| The sky-shard fix (PR #661) is not merged | Carried, on by default on Qualcomm |
+| The white cloud at the Kokiri exit (PR #662) is not fixed | Carried, as a hand port |
+| The memory-map fix (PR #776) is on `android` only | Carried |
+| Graphics pipelines prewarmed first (PR #697) is on `android` only | Carried |
+| Waits of up to 200 ms for a pipeline, and the cache saved after slow pipelines (described here under #660 and #659), are on `android` only | Carried, from upstream's commits of 24 November |
+| Speckled or dropped mesh draws need PR #620 | Not carried. The build makes the mesh arena larger instead: it ran out in 1, 5 and 4 frames of three sessions on the owner's phone, and each time the later mesh draws of that frame (houses, plants) drew nothing **[M]** |
+| "Compiling shaders" hold, 12 GB memory caps (#524), texture give-back (#700) | Not carried |
+
+**What the owner sees.** With Keep cave walls on, fences and wooden things in Kokiri Forest still flash, sometimes golden for a frame, and some objects pop in and out. So this folder's step 1 does not settle it on this driver. No cause is proven. Two were measured in the logs: the mesh arena running out (above), and 52–62 draws per 300 frames skipped while their pipelines compiled on a cold cache **[M]**. The build has four live test sliders to tell the remaining candidates apart; the steps are in [banana/README.md](../banana/README.md), "Testing the flicker", and the analysis in [banana/research/2026-12-02-build3/README.md](../banana/research/2026-12-02-build3/README.md).
+
+## Which settings to use when
+
+Two sets of settings exist for this game. This folder's set draws everything (the picture profile). The frame-rate set in [FPS 01](../research/fps%20research/01-action-plan.md) and [report 12](../research/12-fold7-heat-fix/03-runner-cool-profile.md) cuts distance to hold the frame rate and keep the phone cool. Neither is right everywhere.
+
+**Always, in both:** System driver; Keep cave walls on; the whole shader library built; a warm pipeline cache; frame generation off; Upscaler SGSR 1; "Hidden layers off" switched off; RAM saver off on 16 GB; a start that passes the start check ([FPS 01](../research/fps%20research/01-action-plan.md), section 1.1). A hot phone spoils the picture too: it compiles pipelines several times slower, so pop-in lasts longer.
+
+| Where and when | Use | Settings that differ | Why |
+|---|---|---|---|
+| Houses, dungeons, menus and light scenes, cool phone | **Picture profile** | Distances on Auto, Fog at the cut off, Full vegetation on, cap 30 | These frames have room: 24–26 ms of GPU on a fan-cooled Odin 3 against a 33.3 ms budget **[M]**, and Full vegetation costs 0.3–1.7 ms **[M]**. Untested on the Fold 7 from a cool start |
+| Open areas in normal play: Kokiri village, Hyrule Field, Castle Town | **Frame-rate profile** | Cap 20, Draw distance Medium (Short if the phone still warms), Fog at the cut Light | Even fan-cooled, these ran 20–22 fps at full distance with Keep cave walls off **[M]**. On the bare phone the full picture there means under 20 and more heat **[E]** |
+| Open areas when the picture matters more than speed: looking around, screenshots, a short visit | **Picture profile at cap 20** | As the first row, cap 20 | Accept 20 or lower. Watch the five-second line and stop when the GPU cap falls below 1200 |
+| Testing a flicker, flash or pop-in, or reporting one upstream | **Picture profile** | Everything on Auto | Reduced distances cut scenery off on purpose, which looks like the fault being hunted |
+| Mid-session, when `thermal` passes 1 or the GPU cap falls | **Frame-rate profile**, or stop | Move the distance sliders in the in-game panel; they are live | Once the phone is hot the system sets the clocks, and no setting brings them back |
+| First sessions after an install or a driver change | **Warm-up first** | Background pipelines on; prewarm left to finish at the title screen | Both profiles need the warm cache ([FPS 01](../research/fps%20research/01-action-plan.md), section 2.2) |
+
+Three details:
+
+- **Full vegetation** applies at the next start, so choose it before the session: on for a picture session, off (as Recommended sets it) for an outdoor frame-rate session. At the one tight Kokiri spot the margin under 33.3 ms was 1.4–3.3 ms **[M, Odin 3]**; if play there steps to 20, turn it off first.
+- **Background pipelines.** This folder turns them off once the cache is warm, so a new pipeline holds the frame instead of leaving an object out. That suits the picture profile, at the price of a hitch (seconds for a new effect on an Odin 3 **[M]**). For the frame-rate profile leave them on: the F7 build already waits up to 200 ms for a pipeline before it skips a draw.
+- **`DM_VK_PREWARM=0`.** Report 12 sets it only until the one-off warm-up is done; this folder says never to set it. After the warm-up both agree: prewarm stays on.
+
 ## Bottom line
 
-**What to do now:**
+**What to do now** (written for the official app; on the F7 build step 1 is already the default and step 5 is settled, see the update above):
 
 1. **Turn on Keep cave walls (Qualcomm).** It is under Game settings › Game › Game options, or in the in-game panel. It fixes the best-documented cause of objects vanishing on Qualcomm's driver (measured on an AYN Odin 3 on the same 512.800 branch; not yet tested on the Fold 7's own driver build): walls, rocks, roots, trees and fences disappear or blink because the driver reads some occlusion counts as 0. It is off by default and expensive on current builds (Hyrule Field 20.1 → 12.5 fps on an Odin 3 **[M, Banana's game note]**). A build with PR #629 (merged 30 Nov, `android` branch only) splits only at every 3rd report, which costs less: in a later sweep on a warm phone, Hyrule Field ran 16.2 fps at every 3rd report against 11.9 at every report **[M, Odin 3]**. The new maintainers' first release should carry it, but its contents have not been announced.
 2. **Build the whole shader library before playing.** Tick "Also build all shaders now" at Prepare, or tap Build all on the game's page; it takes about 15–20 minutes on the phone **[E]**. By default Banana translates missing shaders while you play, and until each one exists its objects are not drawn. Ocarina needs several sessions before that pop-in stops.
@@ -39,14 +81,14 @@ It follows [report 06](../research/06-switch-2-games-natively-alongside-windows-
 
 | Fault | Fix | State |
 |---|---|---|
-| Sky-coloured shards in place of objects (possibly also Link's tunic colour flips, untraced) | PR #661 | Not merged; needs another rebase; no review |
+| Sky-coloured shards in place of objects (possibly also Link's tunic colour flips, untraced) | PR #661 | Not merged upstream; in the F7 build |
 | Untextured or flat-coloured NPCs and awnings | Issue #267 | Open |
-| A white cloud at the Kokiri Forest exit | PR #662 | Not merged |
+| A white cloud at the Kokiri Forest exit | PR #662 | Not merged upstream; in the F7 build |
 | Characters' clothes changing colour with distance | Tracker #546 | Untraced |
 | The whole frame white and gold from a lightmap-layer translation fault, seen in nx2android on the same GPU and driver branch | DroidPlay PR #147 / nx2android `5164b63`, not ported to Banana | Banana has the same code path; not yet seen or tested on Banana |
-| Objects no longer drawn and the frame rate collapsing late in long sessions (memory maps run out on Qualcomm's driver) | PR #776, `android` branch only; restart the game meanwhile | Open in every release (#338, awaiting a retest) |
+| Objects no longer drawn and the frame rate collapsing late in long sessions (memory maps run out on Qualcomm's driver) | PR #776, `android` branch only; restart the game meanwhile | Open in every release (#338, awaiting a retest); in the F7 build |
 
-These need changes in Banana Native, listed in [05](05-upstream-work.md). No one has yet reported Ocarina's visuals from a Fold 7, so a report made with the method in [04](04-test-and-diagnosis.md) is new information for the project.
+These need changes in Banana Native, listed in [05](05-upstream-work.md). The owner's flashing fences are the first Fold 7 observation of Ocarina's visuals, and a report made with the method in [04](04-test-and-diagnosis.md) is new information for the project.
 
 ## Files
 
