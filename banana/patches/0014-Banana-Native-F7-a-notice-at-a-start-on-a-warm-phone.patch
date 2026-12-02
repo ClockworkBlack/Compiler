@@ -1,0 +1,254 @@
+From deb0048d9d7c9b8b610000cf6a766eba825f37d7 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 14:03:41 +0000
+Subject: [PATCH] Banana Native F7: a notice at a start on a warm phone (the
+ launcher part of report 12's governor)
+
+On a Galaxy Z Fold 7 (SM-F966U1, Qualcomm 0x80320027) all three Ocarina of Time sessions of
+2026-12-01 started hot: thermal status 2, then 3, then 4 (critical, headroom 1.16) about 8.5
+minutes after the session before ended. At status 4 the system held the GPU at 160-222 MHz of
+1,200 and the 3D scenes ran 0.5-6.8 fps; at status 3, 443-607 MHz and 6.0-17.9 fps. Nothing
+said so before the start: the overlay's dot turns red only once the game runs.
+
+From research/12-fold7-heat-fix/banana-f7/0005 (its launcher part only; GameActivity heatHold,
+HeatStart.java), unchanged but for its place in this series:
+- With thermal status 2 (moderate) or more, or a thermal headroom of 0.85 or more, the start
+  shows the readings before anything of the game runs, reads them again every 2 s and says when
+  the phone has cooled. "Start anyway" is always there (a thermal service can read hot on a cool
+  phone), Back ends the start.
+- Every start's log gets one "[nxlaunch] heat at start:" line: status, headroom, battery
+  temperature, and whether the notice was shown and for how long.
+- DM_START_HOT=0 (Advanced, env.txt, the game's lines or env-<id>.txt) leaves the notice out. The
+  host names it once (vka_perf.c pace_thermal), so the switch table lists it and the launcher does
+  not call it unknown.
+
+Not taken from that patch: the host governor (GPU floor 0 from status 1, compiles one at a time
+from status 2, prewarm held from status 3, a 20 fps frame step from status 3). This build's floor
+already follows the frame (patch 0005); a held prewarm moves compiles onto the frame path (more
+skipped draws and pop-in); and at status 3 every gameplay window was already below 20 fps, so the
+step would lock nothing. Rows in docs/env_switches.tsv and docs/advanced_settings.tsv.
+---
+ .../dev/nxnative/android/GameActivity.java    | 65 ++++++++++++++++
+ .../java/dev/nxnative/android/HeatStart.java  | 78 +++++++++++++++++++
+ dm/gfx/vk_android/vka_perf.c                  |  4 +-
+ docs/advanced_settings.tsv                    |  1 +
+ docs/env_switches.tsv                         |  1 +
+ 5 files changed, 148 insertions(+), 1 deletion(-)
+ create mode 100644 android/app/src/main/java/dev/nxnative/android/HeatStart.java
+
+diff --git a/android/app/src/main/java/dev/nxnative/android/GameActivity.java b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+index 507d700..e2c4877 100644
+--- a/android/app/src/main/java/dev/nxnative/android/GameActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+@@ -754,6 +754,69 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+         } catch (RuntimeException e) { /* no answer: left as it was */ }
+     }
+ 
++    // ---- The heat check before the host starts (Banana Native F7, HeatStart): a phone that is already warm (thermal status moderate or worse, or a thermal headroom of
++    // 0.85 or more) gets a notice with its readings before anything of the game runs. It follows the readings every 2 s and says when the phone has cooled; Start anyway
++    // is always there (never a block: a phone's thermal service can read hot while it is cool), Back ends the start, DM_START_HOT=0 (Advanced, env.txt, the game's own
++    // lines or env-<id>.txt) leaves the notice out. The screen may switch off while it waits (the display is a part of the heat); the game's start keeps it on again.
++    // The game's log gets the readings of every start as one "[nxlaunch] heat at start:" line, notice or not ----
++    private boolean heatDone;
++    private String heatLine;   // the game's log line (after the start, with the readiness check's)
++    private float batteryC() {
++        Intent b = registerReceiver(null, new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED));   // the sticky broadcast, as the overlay reads it: no receiver is registered
++        int t = b == null ? Integer.MIN_VALUE : b.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE);
++        return t == Integer.MIN_VALUE ? Float.NaN : t / 10f;
++    }
++    /** true: the start waits for the notice (it calls start() again when the player goes on) */
++    private boolean heatHold(String id) {
++        if (heatDone) return false;
++        heatDone = true;
++        final int st0 = LayerWatch.thermal(this);
++        final float head0 = LayerWatch.headroom(this), bat0 = batteryC();
++        File files = getExternalFilesDir(null);
++        List<String> lines = new ArrayList<>(AdvancedSettings.lines(this, id, PROTECTED));   // in start()'s order: the later line wins
++        lines.addAll(quietEnv(new File(files, "env.txt")));
++        lines.addAll(envLines(Prefs.gameEnv(this, id)));
++        lines.addAll(quietEnv(new File(files, "env-" + id + ".txt")));
++        boolean on = HeatStart.on(lines);
++        if (!on || !HeatStart.warm(st0, head0)) {
++            heatLine = HeatStart.logLine(st0, head0, bat0, !on ? "no notice (DM_START_HOT=0)" : "cool enough, no notice");
++            return false;
++        }
++        final long since = android.os.SystemClock.elapsedRealtime();
++        final TextView msg = new TextView(this);
++        int p = Math.round(20 * getResources().getDisplayMetrics().density);
++        msg.setPadding(p, p / 2, p, 0);
++        msg.setTextSize(15);
++        msg.setText(HeatStart.message(st0, head0, bat0, false, 0));
++        final boolean[] gone = {false};
++        final AlertDialog d = new AlertDialog.Builder(this).setTitle(HeatStart.title(st0, head0)).setView(msg).setCancelable(false)
++                .setPositiveButton(Words.s("game_heat_start_anyway", "Start anyway"), (dd, w) -> {
++                    gone[0] = true;
++                    getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
++                    heatLine = HeatStart.logLine(st0, head0, bat0, "the notice was shown; started after " + (android.os.SystemClock.elapsedRealtime() - since) / 1000 + " s at "
++                            + HeatStart.readings(LayerWatch.thermal(this), LayerWatch.headroom(this), batteryC()));
++                    start();
++                })
++                .setNegativeButton(Tx.s(R.string.common_back), (dd, w) -> { gone[0] = true; end(); })
++                .create();
++        d.show();
++        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);   // (onCreate set it for the game)
++        final int[] cool = {0};
++        ui.postDelayed(new Runnable() {
++            @Override public void run() {
++                if (gone[0] || isFinishing()) return;
++                int st = LayerWatch.thermal(GameActivity.this);
++                float head = LayerWatch.headroom(GameActivity.this);   // (asked of the system every 10 s at most, LayerWatch)
++                cool[0] = HeatStart.coolRun(cool[0], st, head);
++                boolean cooled = HeatStart.cooled(cool[0]);
++                msg.setText(HeatStart.message(st, head, batteryC(), cooled, (android.os.SystemClock.elapsedRealtime() - since) / 1000));
++                d.getButton(AlertDialog.BUTTON_POSITIVE).setText(cooled ? Words.s("game_heat_start", "Start") : Words.s("game_heat_start_anyway", "Start anyway"));
++                ui.postDelayed(this, HeatStart.POLL_MS);
++            }
++        }, HeatStart.POLL_MS);
++        return true;
++    }
++
+     // ---- Cheats (Game settings › Cheats, Cheats.java): with the switch on, the pack's profile cheat file and the player's imported ones merged into the game's cheats
+     // folder with the toggles as <build>.enabled, passed as DM_CHEATS; the in-game panel lists cheatList. Switch off: nothing passed, nothing listed ----
+     private List<Cheats.Entry> cheatList = java.util.Collections.emptyList();
+@@ -789,6 +852,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+             Pack pack = Pack.read(packDir);
+             String romfs = pack.romfsPath(game);   // a folder's RomFS folder, or <file>.nup:<selector>/romfs (NUP.md)
+             if (romfs == null) throw new IOException(Nup.isNup(game) ? game.getName() + " has no " + pack.romfsSelector() + " with a RomFS" : "no RomFS in " + game);
++            if (heatHold(id)) return;   // Banana Native F7: a phone that is already hot says so before anything of the game runs (HeatStart)
+             if (readinessHold(id)) return;   // after the pack's own checks (a missing pack says so first), before the save is locked or anything is written
+             // A .nup used where it is (PickedNup): the host gets a descriptor of it, fd:<n>/<name>, wherever it would get the file's path (DM_ROMFS, the add-on links);
+             // it stays open for this process's life, and the host duplicates it for each image it opens (nup_image.h)
+@@ -929,6 +993,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+             runIntent = new Intent(getIntent());
+             if ("java".equals(testCrash)) { Native.note("[RED] DM_TEST_CRASH=java: an exception on the main thread in 10 s"); ExitWatch.testCrash(ui); }   // =native: nxlaunch.c
+             if (readinessLine != null) Native.note(readinessLine + (triedAnyway ? "; the player chose Try anyway" : ""));   // the readiness check (readinessHold)
++            if (heatLine != null) Native.note(heatLine);   // the heat check (heatHold)
+             Native.note("[nxlaunch] game: " + game + (nupFd >= 0 ? " (.nup used where it is, descriptor " + nupFd + ")" : Nup.isNup(game) ? " (.nup)" : " (folder)") + ", DM_ROMFS " + romfs
+                     + ", pack " + packDir);
+             Native.note("[nxlaunch] save: " + save + " (" + saveHow + ")" + (saveNote != null ? "; " + saveNote : ""));
+diff --git a/android/app/src/main/java/dev/nxnative/android/HeatStart.java b/android/app/src/main/java/dev/nxnative/android/HeatStart.java
+new file mode 100644
+index 0000000..a25ecb0
+--- /dev/null
++++ b/android/app/src/main/java/dev/nxnative/android/HeatStart.java
+@@ -0,0 +1,78 @@
++package dev.nxnative.android;
++
++import java.util.List;
++import java.util.Locale;
++
++/**
++ * The heat check before a game starts (Banana Native F7; GameActivity.heatHold), the part that needs no Android classes, so a JVM test can run it: whether the phone
++ * is too warm to start a game on, the notice's words and the line for the game's log. On a Galaxy Z Fold 7 (2026-12-01) Ocarina of Time was started three times in
++ * one evening with the phone at thermal status 2, then 4: at 4 the system held the GPU at 160-222 MHz of 1,200 and the first 3D scene ran at 3-5 fps, and
++ * nothing said so before the start (the overlay's dot turns red only once the game runs). The notice never blocks: Start anyway is always there, the phone's
++ * readings are shown (a phone whose thermal service says "severe" while it is cool, docs/reference/packing.md "Prepare stays paused as too hot on a phone that is
++ * cool", must not lock its owner out), and DM_START_HOT=0 (Advanced, env.txt or the game's own lines) leaves the notice out. Every start's log gets the readings
++ * as one line ({@link #logLine}), notice or not, so a log says what state the phone was started in.
++ */
++final class HeatStart {
++    private HeatStart() {}
++
++    /** PowerManager.THERMAL_STATUS_MODERATE: the notice shows from here (the overlay's red dot, Overlay.level) */
++    static final int STATUS_WARM = 2;
++    /** getThermalHeadroom(10) from which it shows too (the overlay's yellow, LayerGuard.HEADROOM_WARM; 1.0 is the severe limit) */
++    static final float HEADROOM_WARM = 0.85f;
++    /** The notice reads the phone again this often, and says the phone has cooled after this many cool readings in a row */
++    static final long POLL_MS = 2000;
++    static final int COOL_READINGS = 5;
++
++    /** Whether a start stops for the notice. A status below 0 and a NaN headroom are "not known" and never a reason */
++    static boolean warm(int status, float headroom) { return status >= STATUS_WARM || headroom >= HEADROOM_WARM; }
++
++    /** Severe or worse, or at the severe limit (PowerManager.THERMAL_STATUS_SEVERE, LayerGuard.HEADROOM_HOT): the system throttles hard from here, and the notice says so */
++    static boolean hot(int status, float headroom) { return status >= 3 || headroom >= 1.0f; }
++
++    /** The notice's title */
++    static String title(int status, float headroom) {
++        return hot(status, headroom) ? Words.s("game_heat_title_hot", "The phone is hot") : Words.s("game_heat_title_warm", "The phone is warm");
++    }
++
++    /** Cool readings in a row after this one (run: the count before it) */
++    static int coolRun(int run, int status, float headroom) { return warm(status, headroom) ? 0 : run + 1; }
++
++    static boolean cooled(int run) { return run >= COOL_READINGS; }
++
++    /** The check is on unless the last DM_START_HOT line of the run's environment (KEY=VALUE lines, later ones win) says 0 */
++    static boolean on(List<String> env) {
++        boolean on = true;
++        for (String kv : env) if (kv.startsWith("DM_START_HOT=")) on = !kv.substring(13).trim().equals("0");
++        return on;
++    }
++
++    /** PowerManager's thermal status in a word (0 none ... 6 shutdown) */
++    static String statusName(int s) {
++        String[] n = {"none", "light", "moderate", "severe", "critical", "emergency", "shutdown"};
++        return s >= 0 && s < n.length ? n[s] : "not known";
++    }
++
++    /** "thermal status 4 (critical), headroom 1.16, battery 43 C": what the phone says, for the notice and the log (batteryC NaN: left out) */
++    static String readings(int status, float headroom, float batteryC) {
++        StringBuilder s = new StringBuilder("thermal status ").append(status).append(" (").append(statusName(status)).append(')');
++        s.append(", headroom ").append(Float.isNaN(headroom) ? "not known" : String.format(Locale.ROOT, "%.2f", headroom));
++        if (!Float.isNaN(batteryC)) s.append(String.format(Locale.ROOT, ", battery %.0f C", batteryC));
++        return s.toString();
++    }
++
++    /** The notice's text: the readings, then what they mean and what to do; cooled: the phone has read cool COOL_READINGS times in a row since */
++    static String message(int status, float headroom, float batteryC, boolean cooled, long waitedS) {
++        String r = readings(status, headroom, batteryC);
++        if (cooled) return Words.s("game_heat_cooled", "The phone has cooled (%1$s) after %2$d s. Start the game now.", r, waitedS);
++        String what = hot(status, headroom)
++                ? Words.s("game_heat_hot", "Android slows the processor and the graphics chip hard while it is this hot: the game would run at a fraction of its frame rate and keep the phone hot.")
++                : Words.s("game_heat_warm", "Android starts to slow the processor and the graphics chip from here, and a game started on a warm phone gets hot sooner.");
++        return Words.s("game_heat_message", "The phone reports %1$s. %2$s Let it cool first: out of its case, off the charger, other apps closed, the screen off. "
++                + "This notice follows the readings (%3$d s so far).", r, what, waitedS);
++    }
++
++    /** The log's line once the game has started, at every start: the readings at the start's first look, and what happened then (no notice, or how long it was shown and the readings when the player went on) */
++    static String logLine(int status, float headroom, float batteryC, String then) {
++        return "[nxlaunch] heat at start: " + readings(status, headroom, batteryC) + ": " + then;
++    }
++}
+diff --git a/dm/gfx/vk_android/vka_perf.c b/dm/gfx/vk_android/vka_perf.c
+index b9cbd41..16b43ef 100644
+--- a/dm/gfx/vk_android/vka_perf.c
++++ b/dm/gfx/vk_android/vka_perf.c
+@@ -177,7 +177,9 @@ const char *vka_floor_state(int *pct, int *res); void vka_present_rates(int *fps
+ static int pace_thermal(float *headroom) {   // the thermal status (-1: not available) and the headroom (NaN when the platform has none)
+     static int looked; static void *mgr; static int (*st)(void *); static float (*hr)(void *, int);
+     if (!looked) { looked = 1; void *h = dlopen("libandroid.so", RTLD_NOW); void *(*acq)(void) = h ? (void *(*)(void))dlsym(h, "AThermal_acquireManager") : NULL;
+-                   if (acq) { mgr = acq(); st = (int (*)(void *))dlsym(h, "AThermal_getCurrentThermalStatus"); hr = (float (*)(void *, int))dlsym(h, "AThermal_getThermalHeadroom"); } }
++                   if (acq) { mgr = acq(); st = (int (*)(void *))dlsym(h, "AThermal_getCurrentThermalStatus"); hr = (float (*)(void *, int))dlsym(h, "AThermal_getThermalHeadroom"); }
++                   // Banana Native F7: DM_START_HOT=0 is the launcher's (no notice at a start on a warm phone, HeatStart.java); named here once so a log says it was off
++                   if (!VKA_ENV("DM_START_HOT", 1)) VLOG("thermal: the launcher's notice at a start on a warm phone is off (DM_START_HOT=0)"); }
+     *headroom = mgr && hr ? hr(mgr, 0) : __builtin_nanf("");
+     return mgr && st ? st(mgr) : -1;
+ }
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index 402c0ce..0825795 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -433,6 +433,7 @@ DM_SPLIT_RESUME	internal	Diagnostics			text			both						Mac or iOS only
+ DM_SPLIT_SELECTED	developer	Packing			text			both							
+ DM_SPLIT_SPILL	developer	Diagnostics			text			both							
+ DM_SPLIT_TARGETED	developer	Packing			text			both							
++DM_START_HOT	developer	Game			text			both							
+ DM_SVC	developer	Diagnostics			text			both							
+ DM_SYMCHECK	developer	Diagnostics			text			both							
+ DM_TBUF_ALIGN	internal	Diagnostics			text			both						Mac or iOS only	
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index d5d92ae..cc64e03 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -431,6 +431,7 @@ DM_SPLIT_RESUME	path	`=<dir>` (the phone's split: `PackService`) `shader_split.p
+ DM_SPLIT_SELECTED	switch	`=1` (the phone's split of a profile with `shader_seen.tsv`: `PackService`) `shader_split.py` keeps the code of only those shaders and their paired pixel shaders; every other shader's package record is empty (the tables are a full split's) and `pkg/selected.txt` lists the kept keys
+ DM_SPLIT_SPILL	diagnostic	`=<bytes>` (default 33554432, 32 MB) `shader_split.py`: a pool worker's pickled scan result larger than this comes back through a temporary file instead of the pipe (Windows failed a very large pipe write with WinError 87, #202); `0` sends every result through a file (tests)
+ DM_SPLIT_TARGETED	switch	`=1` (the phone's split and `pack_android.py`) `shader_split.py` scans only the RomFS files the profile's `shader_map.tsv` sources and `shader_files.tsv` name, when main's build is a profile build; it keeps that result only when its tables are the profile's byte for byte, else it scans every file (log: `targeted split: not taken, <why>`)
++DM_START_HOT	switch	`0` (Android; Banana Native F7; read by the launcher from Advanced, `env.txt`, the game's own lines or `env-<title ID>.txt`) no notice at a game's start when the phone is already warm; `1` (the default): with the thermal status moderate or worse (`PowerManager.getCurrentThermalStatus` 2 or more) or a thermal headroom of 0.85 or more, the start shows the readings before anything of the game runs, follows them every 2 s and says when the phone has cooled; **Start anyway** is always there (`HeatStart.java`, `GameActivity` heatHold). Either way the game's log has one `[nxlaunch] heat at start:` line with the status, the headroom and the battery's temperature; with `0` the host says so once (`vka_perf.c` pace_thermal)
+ DM_SVC	diagnostic	`=1` logs memory SVCs (`SetHeapSize`, `MapMemory`, `Map`/`UnmapPhysicalMemory`) with their addresses and sizes
+ DM_SYMCHECK	diagnostic	`=1` checks every hashed module symbol lookup against a linear search and logs a red line for each mismatch
+ DM_TBUF_ALIGN	diagnostic	`=<bytes>` uses that value as the linear-texture alignment for buffer textures when it is larger than the device's `minimumLinearTextureAlignmentForPixelFormat`: a Mac can then reproduce a phone's larger alignment (a 64-byte one fails the buffers a device with 64 bytes cannot view), to check `tbuf_as_2d`'s aligned-row copy
+-- 
+2.43.0
+

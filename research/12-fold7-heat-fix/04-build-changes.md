@@ -2,6 +2,17 @@
 
 The F7 build lives on its own branch of this repository (`banana/`: `pins.env`, `picks.tsv`, `patches/`, and the workflow `banana-native-f7.yml`). This file says what that build should take for heat, in order of confidence. The ready pieces are in [banana-f7/](banana-f7/README.md).
 
+**State on 2 December 2026, evening.** The F7 build moved on while this report was written: its build 3 ([banana/README.md](../../banana/README.md), analysis in [banana/research/2026-12-02-build3/](../../banana/research/2026-12-02-build3/README.md)) and patch 0014 now settle every section below.
+
+| Section | State in the F7 build |
+|---|---|
+| 1. GPU clock floor | **Done another way.** Build 3's patch 0005 makes the floor follow the frame on this kernel: menus, the title and loading go to the governor, and gameplay frames keep the highest clock the system allows. PR 710 was not taken: with `DM_VK_GPU_FLOOR` unset its floor of 0 also sets the automatic floor's top to 0, so frames near the 33.3 ms period would run on the governor alone, the 20 fps trap this section warns about. The heat saving is the same: in gameplay the GPU runs at its cap either way |
+| 2. Boot hold | **Not taken.** Its condition is unmet: upstream has not run it on Qualcomm's driver, and Ocarina's 3,469 prewarm keys exceed its 300 s limit. The one-time warm-up by hand stays the way ([03-runner-cool-profile.md](03-runner-cool-profile.md), section 5) |
+| 3. Pause Prepare while a game runs | **Not needed for this build.** The launcher starts a shader update by itself only when the pack's library is older than the app's (`MainActivity` and `Ondevice.autoUpdate`); every F7 build's CI checks that all 39 pack-key inputs match the official APK, so that never happens after an F7 update |
+| 4. Heat governor | **Launcher part taken** as patch 0014: the notice at a start on a warm phone and the `[nxlaunch] heat at start:` line, unchanged, with `DM_START_HOT` named once by the host so the switch table lists it. **Host part not taken:** the floor is covered by section 1's patch; a held prewarm moves compiles onto the frame path (more skipped draws and pop-in), which build 3's analysis weighed and rejected; and at thermal status 3 every gameplay window was already below 20 fps, so the 20 fps step would lock nothing |
+| 5. Log lines | **Partly done.** Battery temperature, level and charging in the overlay's throttle line (patch 0011, with a new line at each 2 C or plug change); the panel's refresh read live (0010); the heat at start (0014). Still missing: the phone's headroom thresholds at start, a line at every thermal status change, the hardware top clocks beside the caps, the fold state |
+| 6. Smaller items | **Frame-rate vote:** both halves are opt-in A/B switches (`DM_VK_FRAME_RATE_COMPAT=1`, `DM_VK_FRAME_RATE_TOUCH=0`, patch 0010), not defaults: at 3-18 fps a lower panel rate makes a late frame wait longer for a refresh. The other three stay as described |
+
 A rule from that build's own notes holds for everything here: a change may touch the host (`dm/gfx/vk_android`, `dm/host`), the launcher and the docs, but not the packer's inputs, or the player has to run Prepare again. Every change below stays inside that rule.
 
 ## 1. Take upstream's GPU clock floor default (ready)

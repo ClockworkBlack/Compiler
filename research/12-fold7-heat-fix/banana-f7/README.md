@@ -2,6 +2,8 @@
 
 Ready pieces for the F7 build (`banana/` on its own branch of this repository). What each one is for is in [../04-build-changes.md](../04-build-changes.md).
 
+**What the F7 build took (2 December 2026, evening).** The launcher part of `0005` (the notice at a start on a warm phone) is in the build as `banana/patches/0014-…`. `picks-line-pr710.tsv` and `0004` were not used: the build's own patch 0005 makes the GPU clock floor follow the frame instead. The host part of `0005` (the governor) was not taken. Reasons for each in [../04-build-changes.md](../04-build-changes.md), "State on 2 December". The files below are kept as they were written.
+
 | File | What | State |
 |---|---|---|
 | `picks-line-pr710.tsv` | One line for `banana/picks.tsv`: upstream commit `024b2509` (pull request 710), which turns the GPU clock floor off by default on this phone's kernel path | Preferred way to take the change. The four paths it takes were rebuilt here and match upstream's byte for byte |
