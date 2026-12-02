@@ -5,6 +5,7 @@ The log says the phone runs Android 16, so One UI 8.0 or 8.5 (which one is not k
 ## 1. What is doing the throttling
 
 - **Samsung's own heat manager sets the clock caps.** Every CPU cap pair in the 1 December log (960/1017, 1152/1401, 1363/1401, 1555/1689, 1785/1689, 1996/1958 MHz) is a row of one table in the Galaxy S25+ kernel source, written by Samsung's system software as a single vote for both clusters. The caps follow the skin temperature, with some sensitivity to load: they rose in the light menu as the phone cooled and fell back when the heavy scene began.
+- **It also keeps a ceiling on the app that is not heat.** The highest CPU pair in the log is 1,996 / 1,958 MHz. A Galaxy S25 and an S25+ running this runner on One UI 9 logged the same pair at thermal status 0, one at headroom 0.62. So with the runner in front, Samsung appears to hold the CPU near 2.0 GHz of 3.53 and 4.47 whatever the temperature; heat lowers it further. No such ceiling showed on the GPU: the morning log of 1 December read the full 1,200 MHz as play began.
 - **It acts early.** Two third-party notes from a Galaxy S25 Ultra give its skin thresholds as light 40, moderate 42, severe 45 and critical 47 °C. If the Fold 7 matches, the session ran from about 48.9 °C down to about 46.5 °C. One S25 owner reports a sideloaded runner held at 222 MHz GPU and 0.96 to 1.40 GHz CPU at status 2, about 42 °C; S25 Ultra owners say throttling starts as the temperature passes about 40 °C.
 - **Status 4 means there is nothing left to give.** Android defines critical as the platform having "done everything to reduce power".
 - **The GPU cap is the kernel's thermal level.** An app's request for the highest clock is resolved to the highest level still allowed under that cap, never above it.
@@ -24,7 +25,7 @@ The Fold 7's own threshold table is not public. `adb shell dumpsys thermalservic
 
 Without root the limits cannot be lifted, so the plan is to stay under them: make less heat, shed more, start cool.
 
-One open point. On a Galaxy Tab S8 Ultra with One UI 8, Samsung's manager held a sideloaded heavy app's CPU and GPU ceilings near 60 % whatever the temperature. On the Fold 7 the morning log of 1 December read the full 1,200 MHz as play began, so no such fixed clamp showed there. The first cool-start log settles it: look at the caps at thermal status 0.
+The same behaviour was measured on a Galaxy Tab S8 Ultra with One UI 8 (an older chip, at thermal status 0): a sideloaded heavy app's ceilings stayed near 60 %, and none of the tricks in the table above moved them. Marking the app as a game in Game Booster+ was not tried there. One Galaxy S25 report points the other way for load: after its owner cut the game's load, the in-session GPU ceiling rose from 222 to 443–734 MHz. The first cool-start log on the Fold 7 shows its own ceiling: read the CPU pair at thermal status 0.
 
 ## 3. Thermal Guardian
 

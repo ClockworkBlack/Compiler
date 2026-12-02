@@ -24,7 +24,7 @@ DM_VK_PREWARM=0
 
 | Line | What it changes | Cost | Evidence | The next log must show |
 |---|---|---|---|---|
-| `DM_VK_GPU_FLOOR=0` | Our build asks the kernel to hold the GPU at the highest clock it allows, in every scene. With 0 the driver's own governor picks the clock from the load | In a scene right at the limit the game may settle at 20 fps where the top clock would have held 30. Watch for that after menus | Read in our source: the default is 100, and on this phone's driver and kernel any value above 0 means "highest". Measured upstream on another Adreno 830 phone at a 30 fps cap: 832 MHz with the floor, 342 MHz without, 30.1 fps both ways. Upstream made 0 the default for this case two days after v0.3.54 (pull request 710). Not yet measured on the Fold 7 or on Qualcomm's own driver | `GPU clock floor (KGSL): 0 % (default governor): 0` near the start, `GPU clock floor KGSL 0 % (0)` on every pace line, and on a cool phone a first `GPU MHz` number well below the second in menus |
+| `DM_VK_GPU_FLOOR=0` | Our build asks the kernel to hold the GPU at the highest clock it allows, in every scene. With 0 the driver's own governor picks the clock from the load | A trade, not a free win. In a scene right at the limit the game may settle at 20 fps where the top clock would have held 30: a sibling runner measured 26 to 29.5 fps with the floor against 21 without on a cool Galaxy Z Fold 8. Once that phone was warm the floor was the slower setting (17.6 to 17.8 against 19.9), and on a Galaxy S25 Edge it gained nothing and ran 0.6 °C warmer | Read in our source: the default is 100, and on this phone's driver and kernel any value above 0 means "highest". Measured upstream on another Adreno 830 phone at a 30 fps cap: 832 MHz with the floor, 342 MHz without, 30.1 fps both ways. Upstream made 0 the default for this case two days after v0.3.54 (pull request 710). Not yet measured on the Fold 7 or on Qualcomm's own driver | `GPU clock floor (KGSL): 0 % (default governor): 0` near the start, `GPU clock floor KGSL 0 % (0)` on every pace line, and on a cool phone a first `GPU MHz` number well below the second in menus |
 | `DM_VK_PREWARM=0` | No background threads compiling the list of pipelines from earlier runs while you play. A pipeline is made when it is first drawn; cached ones take 0.2 to 1.7 ms | A longer hitch the first time each new area is drawn. The list is not worked off, so do the warm-up in section 5 once | Measured in the 1 December log: one compile thread used 52 of the app's 178 CPU-seconds (29 %) by the first pause and a full core in the steady scene, and the list was still unfinished at the end. The saving is in the first minutes of a session: the build stops these compiles by itself once the app holds half of the system's memory-map limit (the log ended at 48 %) | `prewarm: off` in place of line 365, no `took … ms (prewarm)` lines, and `vk-prewarm` absent from the `busiest threads` lists |
 
 These two act on different parts (GPU clock, CPU threads) and each has its own line in the log, so one run tells them apart.
@@ -78,10 +78,10 @@ Leave these alone:
 
 The driver builds its pipeline cache on the phone, and a new install starts with an empty one. Until the list is done, every start compiles the rest again beside the game. Do it once, on purpose:
 
-1. Cool phone (green dot), unfolded, on a stand, other apps closed. With more than about 5.6 GB of memory available the build compiles up to four pipelines at once; with less, one.
+1. Cool phone (it passes the start check), unfolded, on a stand, other apps closed. With more than about 5.6 GB of memory available the build compiles up to four pipelines at once; with less, one.
 2. Take the `DM_VK_PREWARM=0` line out. Start the game and stay on the title screen. Turn on Controls › Show the log over the game.
 3. Wait for a line `prewarm: N of N pipeline keys in X s on 4 threads`. Expect to need several starts: the build pauses these compiles once the app holds half of the system's memory-map limit, and the log then says they are waiting for memory maps. When it does, stop the game and start it again.
-4. Stop the game and let the phone cool to a green dot again ([02-start-cool-checklist.md](02-start-cool-checklist.md)).
+4. Stop the game and let the phone cool until it passes the start check again ([02-start-cool-checklist.md](02-start-cool-checklist.md)).
 5. Play. If a start now finishes the list in seconds, leave prewarm on. If `took … ms (prewarm)` lines still appear, put `DM_VK_PREWARM=0` back.
 
 The count of `took … ms (prewarm)` lines is not a progress meter: only the first 200 slow ones are logged.
@@ -117,7 +117,7 @@ In the next log:
 
 1. The `[adv]` lines list every switch you set.
 2. The first `[overlay] throttle` line is not red.
-3. Every 5 s the pace line gives fps, GPU busy, draws, the floor, thermal status, headroom, CPU clock now / cap and GPU clock now / cap. Targets: `interval 2 100 %; 30.0 fps` in light scenes, `interval 3 100 %; 20.0 fps` outdoors, thermal 0 or 1, caps near 3532 / 4473 and the GPU cap at its top value.
+3. Every 5 s the pace line gives fps, GPU busy, draws, the floor, thermal status, headroom, CPU clock now / cap and GPU clock now / cap. Targets: `interval 2 100 %; 30.0 fps` in light scenes, `interval 3 100 %; 20.0 fps` outdoors, thermal 0 or 1, CPU caps at 1996 / 1958 or higher (Samsung's ceiling for the app; lower means heat) and the GPU cap at its top value, 1200.
 4. For the CPU each thread uses: open the in-game menu and tap **Pause the game** for two seconds every five minutes. Each pause prints the CPU-seconds used since the last one and the six busiest threads.
 
 `python3 kit/f7.py heat log <file> --table` reads all of this and prints a verdict.

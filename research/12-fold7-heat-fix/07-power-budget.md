@@ -63,7 +63,7 @@ What the table says:
 
 - **30 fps in light scenes for 30 minutes** is inside the budget, once the phone starts cool and nothing pins the clocks.
 - **20 fps outdoors for 30 minutes** is borderline to over the still-air budget as the scene is rendered today. Expect to need one of: moving air or a cooler, or about 40 % less GPU work a frame (Draw distance Medium roughly halves the draws; fewer render passes), or both in part. Battery watts on a cool phone decide which.
-- **30 fps outdoors** is out of reach without active cooling on this phone, whatever the settings.
+- **30 fps outdoors** is out of reach without active cooling on this phone, whatever the settings. The CPU side is bounded too: Samsung appears to hold this app near 2.0 GHz even when cool ([05-samsung-settings.md](05-samsung-settings.md)), the clock at which the same game ran 20 to 24 fps outdoors on a handheld with this chip.
 - Holding the GPU at its top clock (the runner's default up to v0.3.54) makes all its work run at the highest voltage with the memory bus at its top step. The extra energy for the same work is not measured anywhere; the estimate is two to four times. Between frames the GPU can power down after 300 microseconds idle whatever the clock, so the cost should be mostly in gameplay.
 
 This matches what others have measured on the runner. On the project's own test phone "the phone reached thermal status 3 within 5 minutes in every run, even after cooling to 40 degrees C first" in Hyrule Field. A Galaxy Z Fold 8 reached thermal status 2 after 8 minutes of Ocarina of Time. A cool start is necessary and, outdoors, not sufficient.

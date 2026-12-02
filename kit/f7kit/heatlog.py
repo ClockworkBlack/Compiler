@@ -31,6 +31,9 @@ GPU_TOP_MHZ = {"Adreno (TM) 830": 1200}
 # Kinds of scene by draws a frame, as the first Fold 7 session was read: under 100 is a menu or a movie,
 # under 1,000 a light scene (target 30 fps), 1,000 or more an open scene (target 20 fps).
 MENU_DRAWS, HEAVY_DRAWS = 100, 1000
+# The CPU ceiling Samsung keeps on this runner while it is in front, even on a cool phone: the same pair was
+# logged at thermal status 0 on a Galaxy S25 and an S25+ (same chip) and is the highest pair in the Fold 7's log.
+SAMSUNG_APP_CEILING_MHZ = (1996, 1958)
 TARGET_LIGHT_FPS, TARGET_HEAVY_FPS = 30.0, 20.0
 FOLD7_SCREENS = {"1080x2520": "cover screen (folded)", "2520x1080": "cover screen (folded)",
                  "1968x2184": "main screen (unfolded)", "2184x1968": "main screen (unfolded)"}
@@ -241,14 +244,30 @@ def analyze(parsed: Dict) -> Dict:
                 add(("note", f"Headroom fell by {-slope:.3f} a minute (about {-deg:.1f} degrees a minute): the phone was "
                              "cooling while the game ran, so the heat came from before this session, not from it."))
             elif slope >= 0.005:
-                add(("warn", f"Headroom rose by {slope:.3f} a minute (about {deg:.1f} degrees a minute): the session "
-                             "itself was heating the phone."))
+                last = heads[-1] if heads else None
+                to_one = (1.0 - last) / slope if last is not None and last < 1.0 else 0.0
+                rep["minutes_to_severe"] = round(to_one, 1)
+                text = (f"Headroom rose by {slope:.3f} a minute (about {deg:.1f} degrees a minute) to {last}: the session "
+                        "itself was warming the phone.")
+                if last is not None and (last >= START_HOT_HEADROOM or to_one < 30):
+                    add(("warn", text + f" At that rate it reaches 1.0, where severe throttling starts, in about "
+                                        f"{to_one:.0f} minute{'' if round(to_one) == 1 else 's'} (a straight-line guess; "
+                                        "warming usually slows)."))
+                else:
+                    add(("note", text + " At that rate it stays under 1.0 for half an hour or more."))
 
     caps = []                                   # (cap, top) per cluster from the overlay line
     if first and first["cpu_caps"]:
         caps = [(c, t) for c, t in first["cpu_caps"] if t]
         low = [f"{c} of {t} MHz ({100 * c // t} %)" for c, t in caps if c / t < CAP_FREE]
-        if low:
+        at_ceiling = len(caps) == len(SAMSUNG_APP_CEILING_MHZ) and all(
+            c >= m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
+        if low and not (hot_start or warm_start) and at_ceiling:
+            add(("note", "CPU clocks capped at the start with no heat reading: " + ", ".join(low) + ". Samsung keeps "
+                         "about this ceiling on the runner even on a cool phone (the same pair was logged at thermal "
+                         "status 0 on two Galaxy S25 models), and the overlay's dot turns red from it. It is not heat; "
+                         "a lower pair would be."))
+        elif low:
             add(("fail" if any(c / t < CAP_HARD for c, t in caps) else "warn",
                  "CPU clocks capped at the start: " + ", ".join(low) + "."))
     cpu_caps = [min(p[1] for p in r["cpu_mhz"]) for r in pace if r["cpu_mhz"]]
