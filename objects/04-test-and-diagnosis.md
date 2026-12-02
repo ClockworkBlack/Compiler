@@ -15,7 +15,7 @@
 |---|---|---|
 | Share log | Settings › Share log (Help group), or the game's page › Storage › Share log. Share right after the bad run, before starting again | The whole run: build, the settings line with each value's source, `[auto]` per-driver defaults, the driver that really ran, and statistics every 300 frames |
 | Log digest | Sent with Share log after a crash; on a PC, `python3 scripts/log_digest.py <log>` from the repository | 50–80 lines: device, driver, verdict, grouped `[RED]` lines, matching symptom entries, and the settings changed from the defaults |
-| Readiness check | Settings › Readiness check › Copy report | Driver ID (8 = Qualcomm, 18 = Turnip) and `driver.version` (about `0x80320040` on an Adreno 830), memory, missing features, last exits and memory kills |
+| Readiness check | Settings › Help › Readiness check › Copy report | Driver ID (8 = Qualcomm, 18 = Turnip) and `driver.version` (`0x80320027` on the owner's phone; `0x80320040` on newer Samsung firmware), memory, missing features, last exits and memory kills |
 | Overlay | On by default; Settings › Display › Overlay | fps, frame time, GPU ms, throttle dot, RAM. No pipeline counters |
 | In-game panel | Back button or edge swipe | Live rows: frame cap, Ocarina's distance sliders, Keep cave walls, Building shaders label, Hide everything |
 | Building shaders label | Settings › Display › Building shaders label: Full text | "Building shaders (N)": while N > 0, draws for shaders not yet built are skipped. It does not count Vulkan pipeline compiles |
