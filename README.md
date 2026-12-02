@@ -18,6 +18,20 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | 10 | [Gemini: fact-check of the research archive](research/10-gemini-fact-check-of-research-archive.md) | 2026-11-30 | Gemini's raw, unchecked response to the reports 01–09 archive, in full (it could not read the files' text): a "Fold7-OmniLayer" plan with a hardware and OS audit; per-game blueprints for GTA V (bionic Proton ARM64EC layers + FEX 2611), the Switch 2 Ocarina (Swap2-Native and a proposed "Swap2-Fold7" fork) and NFL Street Reborn ("RebornSync-Android"); a nine-patch "Fold7-Turnip" driver; a zero-copy display and fold-continuity layer; a "RecompForge-ARM64" build system; a build-vs-patch matrix and roadmap |
 | 11 | [Claude: fact-check of Gemini's F7RK-Unified document](research/11-claude-fact-check-of-gemini-f7rk-unified.md) | 2026-11-30 | Claim-by-claim check of Gemini's "F7RK-Unified" plan (D1–D28): PR #2520 merge commit, SSBS fix already shipped, ntsync and FEX cache defaults, com.tencent.ig rejected, Switch 2 runner items already upstream; keeps the thin shell plus separate apps; ranked build list, honest sustained targets and a no-root measurement plan |
 
+## Objects: Ocarina of Time on Banana Native
+
+[`objects/`](objects/README.md) (2026-12-02) covers how to make every object and item in the Switch 2 *Ocarina of Time* show properly on Banana Native on the Fold 7: no pop-in, no flicker, no objects turning gold and then back to normal.
+
+| File | Covers |
+|---|---|
+| [README](objects/README.md) | Bottom line: what to set and do now, what only upstream can fix, how the research was done |
+| [01 Symptoms, causes and fixes](objects/01-symptoms-causes-fixes.md) | Every known cause of vanishing, pop-in, flicker and wrong colours, with status as of 2 Dec 2026 and Fold 7 relevance |
+| [02 Gold flashes](objects/02-gold-flash.md) | Twelve ranked candidates for objects turning gold and back, and a step-by-step way to tell them apart |
+| [03 Settings profile](objects/03-settings-profile.md) | Visual-correctness settings for the 12 GB and 16 GB Fold 7, the driver choice, first-run procedure and trade-offs |
+| [04 Test and diagnosis](objects/04-test-and-diagnosis.md) | Tools, log lines, switches, test spots, counting methods and upstream reporting |
+| [05 Upstream work](objects/05-upstream-work.md) | Fixes merged but unreleased, changes still needed, and what other runners of the same game found |
+| [Sources](objects/sources.md) | All sources, grouped |
+
 ## Fold7 Runtime Kit
 
 [`kit/`](kit/README.md) turns the research into a working system: one ladder that decides how any release runs on the phone, one manifest per game (`compiler/manifest@2`), a no-root benchmark, repeatability check and A/B harness (report 11's *f7bench*) with the research's pass/fail rules, a daily release watcher, and patches for a GameNative fork. Every command writes a session log (each step, every adb call, errors with tracebacks, raw outputs) and `f7 bundle` zips logs with personal details removed for troubleshooting.
@@ -69,6 +83,8 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Use a com.tencent.ig build flavor to avoid Samsung throttling | 09, 10 | 11 | Rejected: no method behind the numbers, and the clamp held regardless of package name |
 | Build PC-side prepare, an Anka alias port, mesh dispatch merging, an onTrimMemory shrink and a Triforce/HOOKSHOT-ARM NDK port for Ocarina | 09, 10 | 11 | PC packing exists in Banana since v0.2.0; Banana/Swap2 already have the alias; close mesh experiments gained little; foreground apps get no RUNNING_* trim levels since Android 14; the NDK port has no basis. Ocarina targets: 30 in light scenes, 20 outdoors |
 | FEX_DISKCACHE and lazy AFP are unverified | 02–09 | 11 | Both real (FEX 2609+; K1r0h FEX-2611.1-xla, measured in FFXIV). A/B items for GTA V |
+| Banana Native's Recommended settings (Full vegetation off, Draw distance Medium) are the setup to use for Ocarina | 07 | objects/ | They are speed settings: Full vegetation off leaves plants out, and Draw distance below Auto cuts scenery off so it pops in. For every object drawn, use Draw distance Auto, Full vegetation on and Keep cave walls on (off by default, needed on Qualcomm's driver), at a frame-rate cost |
+| Banana Native lives at git.eden-emu.dev/moceure/BananaNative | 06–08, 11 | objects/ | Moved to [git.eden-emu.dev/Wick3dPhant0m/BananaNative](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) on 30 Nov 2026; old links redirect. No release since v0.3.54 / v0.3.55-preview (28 Nov); the new team's first release installs as a new app |
 
 ## Ground rules
 
