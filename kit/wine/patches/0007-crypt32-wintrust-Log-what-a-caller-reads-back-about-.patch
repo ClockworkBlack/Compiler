@@ -1,4 +1,4 @@
-From ed0a677c6a6185702bc91d0438507cb6f8b84d57 Mon Sep 17 00:00:00 2001
+From abf9d87938b8a56d689384c457c137713561814a Mon Sep 17 00:00:00 2001
 From: f7 <f7@local>
 Date: Tue, 1 Dec 2026 19:44:26 -0600
 Subject: [PATCH] crypt32, wintrust: Log what a caller reads back about a
@@ -14,13 +14,14 @@ Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
 ---
  dlls/crypt32/cert.c            | 12 +++++
  dlls/crypt32/chain.c           |  4 ++
+ dlls/crypt32/crypt32.spec      |  1 +
  dlls/crypt32/crypt32_private.h |  5 ++
- dlls/crypt32/main.c            | 35 ++++++++++++++
+ dlls/crypt32/main.c            | 44 +++++++++++++++++
  dlls/crypt32/msg.c             |  2 +
  dlls/crypt32/object.c          |  2 +
  dlls/crypt32/str.c             |  2 +
- dlls/wintrust/wintrust_main.c  | 84 ++++++++++++++++++++++++++++++++--
- 8 files changed, 142 insertions(+), 4 deletions(-)
+ dlls/wintrust/wintrust_main.c  | 88 ++++++++++++++++++++++++++++++++--
+ 9 files changed, 156 insertions(+), 4 deletions(-)
 
 diff --git a/dlls/crypt32/cert.c b/dlls/crypt32/cert.c
 index 7f8f496..7be1df7 100644
@@ -102,6 +103,15 @@ index 1b38e78..c53489c 100644
      TRACE("(%s, %p, %p, %p)\n", debugstr_a(szPolicyOID), pChainContext,
       pPolicyPara, pPolicyStatus);
      if (TRACE_ON(chain))
+diff --git a/dlls/crypt32/crypt32.spec b/dlls/crypt32/crypt32.spec
+index 4399f7c..792ff1e 100644
+--- a/dlls/crypt32/crypt32.spec
++++ b/dlls/crypt32/crypt32.spec
+@@ -244,3 +244,4 @@
+ @ stub RegQueryInfoKeyU
+ @ stub RegQueryValueExU
+ @ stub RegSetValueExU
++@ stdcall -private F7DiagQuiet(long)
 diff --git a/dlls/crypt32/crypt32_private.h b/dlls/crypt32/crypt32_private.h
 index f5918ef..3179710 100644
 --- a/dlls/crypt32/crypt32_private.h
@@ -117,13 +127,22 @@ index f5918ef..3179710 100644
 +
  #endif
 diff --git a/dlls/crypt32/main.c b/dlls/crypt32/main.c
-index b320c89..b2ae157 100644
+index b320c89..030386e 100644
 --- a/dlls/crypt32/main.c
 +++ b/dlls/crypt32/main.c
-@@ -46,6 +46,41 @@ static CRITICAL_SECTION_DEBUG prov_param_cs_debug =
+@@ -46,6 +46,50 @@ static CRITICAL_SECTION_DEBUG prov_param_cs_debug =
  };
  static CRITICAL_SECTION prov_param_cs = { &prov_param_cs_debug, -1, 0, 0, 0, 0 };
  
++static LONG f7diag_quiet_tid;
++
++/* wintrust brackets a verification with this, so that only the calls a program makes
++ * itself are logged, not the hundreds made while the chain is built */
++void WINAPI F7DiagQuiet( LONG on )
++{
++    InterlockedExchange( &f7diag_quiet_tid, on ? GetCurrentThreadId() : 0 );
++}
++
 +void WINAPIV f7diag_call( const char *func, const char *format, ... )
 +{
 +    static void (WINAPI *write_event)( const char *, const char *, const char * );
@@ -133,7 +152,7 @@ index b320c89..b2ae157 100644
 +    va_list args;
 +    int len;
 +
-+    if (state == 2) return;
++    if (state == 2 || f7diag_quiet_tid == GetCurrentThreadId()) return;
 +    if (!state)
 +    {
 +        const UNICODE_STRING *image = &NtCurrentTeb()->Peb->ProcessParameters->ImagePathName;
@@ -202,7 +221,7 @@ index 4507b02..6dfcfbe 100644
  
      if (!cert)
 diff --git a/dlls/wintrust/wintrust_main.c b/dlls/wintrust/wintrust_main.c
-index 6e0d501..1c45f48 100644
+index 6e0d501..d50334f 100644
 --- a/dlls/wintrust/wintrust_main.c
 +++ b/dlls/wintrust/wintrust_main.c
 @@ -686,16 +686,16 @@ static void f7diag_verify( const WINTRUST_DATA *data, DWORD state_action, LONG e
@@ -309,7 +328,26 @@ index 6e0d501..1c45f48 100644
  /***********************************************************************
   *		WinVerifyTrust (WINTRUST.@)
   *
-@@ -832,6 +900,8 @@ CRYPT_PROVIDER_SGNR * WINAPI WTHelperGetProvSignerFromChain(
+@@ -762,7 +830,10 @@ LONG WINAPI WinVerifyTrust( HWND hwnd, GUID *ActionID, LPVOID ActionData )
+     DWORD f7diag_state_action = ~0u;
+     LARGE_INTEGER f7diag_start;
+ 
++    void (WINAPI *f7diag_quiet)( LONG ) = (void *)GetProcAddress( GetModuleHandleW( L"crypt32.dll" ), "F7DiagQuiet" );
++
+     QueryPerformanceCounter( &f7diag_start );
++    if (f7diag_quiet) f7diag_quiet( TRUE );
+     TRACE("(%p, %s, %p)\n", hwnd, debugstr_guid(ActionID), ActionData);
+     dump_wintrust_data(ActionData);
+ 
+@@ -809,6 +880,7 @@ LONG WINAPI WinVerifyTrust( HWND hwnd, GUID *ActionID, LPVOID ActionData )
+     /* the old-style actions above do not take a WINTRUST_DATA */
+     f7diag_verify( f7diag_state_action != ~0u ? actionData : NULL, f7diag_state_action, err,
+                    &f7diag_start );
++    if (f7diag_quiet) f7diag_quiet( FALSE );
+     if (err) SetLastError(err);
+     TRACE("returning %08lx\n", err);
+     return err;
+@@ -832,6 +904,8 @@ CRYPT_PROVIDER_SGNR * WINAPI WTHelperGetProvSignerFromChain(
  {
      CRYPT_PROVIDER_SGNR *sgnr;
  
@@ -318,7 +356,7 @@ index 6e0d501..1c45f48 100644
      TRACE("(%p %ld %d %ld)\n", pProvData, idxSigner, fCounterSigner,
       idxCounterSigner);
  
-@@ -857,6 +927,8 @@ CRYPT_PROVIDER_CERT * WINAPI WTHelperGetProvCertFromChain(
+@@ -857,6 +931,8 @@ CRYPT_PROVIDER_CERT * WINAPI WTHelperGetProvCertFromChain(
  {
      CRYPT_PROVIDER_CERT *cert;
  
@@ -327,7 +365,7 @@ index 6e0d501..1c45f48 100644
      TRACE("(%p %ld)\n", pSgnr, idxCert);
  
      if (idxCert >= pSgnr->csCertChain || !pSgnr->pasCertChain)
-@@ -873,6 +945,8 @@ CRYPT_PROVIDER_PRIVDATA *WINAPI WTHelperGetProvPrivateDataFromChain(
+@@ -873,6 +949,8 @@ CRYPT_PROVIDER_PRIVDATA *WINAPI WTHelperGetProvPrivateDataFromChain(
      CRYPT_PROVIDER_PRIVDATA *privdata = NULL;
      DWORD i;
  
@@ -336,7 +374,7 @@ index 6e0d501..1c45f48 100644
      TRACE("(%p, %s)\n", pProvData, debugstr_guid(pgProviderID));
  
      for (i = 0; i < pProvData->csProvPrivData; i++)
-@@ -890,10 +964,12 @@ CRYPT_PROVIDER_PRIVDATA *WINAPI WTHelperGetProvPrivateDataFromChain(
+@@ -890,10 +968,12 @@ CRYPT_PROVIDER_PRIVDATA *WINAPI WTHelperGetProvPrivateDataFromChain(
   */
  CRYPT_PROVIDER_DATA * WINAPI WTHelperProvDataFromStateData(HANDLE hStateData)
  {
