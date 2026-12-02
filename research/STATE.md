@@ -32,7 +32,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 - **Unproven:** 0005. Diagnostic-only: 0002, 0004, 0007, 0011, 0012. A lean build for playing, without the diagnostics, has not been made.
 - **Container variable `STEAMHOST_LAUNCH_PARAMS`:** works. It replaces GameNative's stand-in with Rockstar's real launcher.
 
-**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
+**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
 
 **Banana Native F7 build 3** (`banana/`): v0.3.54 plus upstream #629, #776, #661, #697 and our patches 0001–0014. Built in CI; no log yet.
 
@@ -67,11 +67,10 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe on Wine 7014 before the Enhanced download.
 4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
 5. **Kit floor test:** the 10 gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (late-frame verdict, a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed.
-6. **GameNative patch 0001's Kotlin tests** after the 0.85 → 0.80 change: run by the *GameNative F7 build* workflow (unit tests only), not here.
-7. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run on the phone.
-8. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
-9. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
-10. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
+6. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run on the phone.
+7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
+8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
+9. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
 
 ## Stale statements fixed on 2 December 2026
 
