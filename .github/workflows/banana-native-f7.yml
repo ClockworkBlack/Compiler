@@ -20,6 +20,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash   # bash -eo pipefail: a failure before a '| tee' fails the step
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -38,7 +42,7 @@ jobs:
           path: compiler
       - name: Read banana/pins.env
         run: |
-          grep -E '^[A-Z_]+=' compiler/banana/pins.env | tee -a "$GITHUB_ENV"
+          grep -E '^[A-Z][A-Z0-9_]*=' compiler/banana/pins.env | tee -a "$GITHUB_ENV"
           mkdir -p out logs
 
       - name: Fetch Banana Native ${{ env.BASE_TAG }}

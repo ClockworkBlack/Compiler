@@ -4,7 +4,7 @@
 # Each pick takes only the listed paths of one upstream commit (its diff against its parent), applied
 # with a three-way merge. Any conflict stops the build. The combined diff is written to <diff out>.
 set -euo pipefail
-SRC=${1:?checkout}; KIT=$(cd "${2:?banana folder}" && pwd); OUT=${3:?diff out}
+SRC=${1:?checkout}; KIT=$(cd "${2:?banana folder}" && pwd); OUT=$(realpath -m "${3:?diff out}")
 cd "$SRC"
 git config user.name "banana-f7"; git config user.email "banana-f7@users.noreply.github.com"
 BASE=$(git rev-parse HEAD)
