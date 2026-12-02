@@ -220,6 +220,23 @@ jobs:
           done
           for t in $T; do echo "::group::$t (F7)"; tail -40 "test-logs/f7-$t.log"; echo "::endgroup::"; done
           exit $bad
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run the switch and profile consistency checks
+        run: |
+          # Upstream's checks that every driver-keyed default has its [auto] rule and its settings row, that every switch
+          # the code reads is listed (the launcher warns about unlisted DM_ lines), and that recommend rows are valid.
+          bad=0
+          for t in $PY_TESTS; do
+            b=PASS; (cd base && python3 -m unittest "dm/tools/tests/$t.py") > "py-base-$t.log" 2>&1 || b=FAIL
+            f=PASS; (cd bn && python3 -m unittest "dm/tools/tests/$t.py") > "py-f7-$t.log" 2>&1 || f=FAIL
+            if [ "$f" = PASS ]; then v=ok; elif [ "$b" = FAIL ]; then v="fails on the base too, not a pick's"; else v="BROKEN by the picks"; bad=1; fi
+            echo "$t: base $b, F7 $f: $v" | tee -a verdict.txt
+            [ "$f" = PASS ] || { echo "::group::$t (F7)"; tail -40 "py-f7-$t.log"; echo "::endgroup::"; }
+          done
+          (cd bn && python3 dm/tools/recommend.py) 2>&1 | tee -a verdict.txt || bad=1
+          exit $bad
       - name: Keep the test logs
         if: always()
         uses: actions/upload-artifact@v4
@@ -229,4 +246,5 @@ jobs:
             results.txt
             verdict.txt
             test-logs
+            py-*.log
           if-no-files-found: ignore
