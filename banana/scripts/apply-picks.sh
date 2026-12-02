@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Applies banana/picks.tsv and then banana/patches/*.patch to a Banana Native checkout.
 # Usage: apply-picks.sh <checkout> <banana folder> <diff out>
+# picks.tsv columns: <commit SHA> TAB <paths, space-separated> [TAB <ref to fetch it from>]
 # Each pick takes only the listed paths of one upstream commit (its diff against its parent), applied
 # with a three-way merge. Any conflict stops the build. The combined diff is written to <diff out>.
 set -euo pipefail
@@ -9,9 +10,10 @@ cd "$SRC"
 git config user.name "banana-f7"; git config user.email "banana-f7@users.noreply.github.com"
 BASE=$(git rev-parse HEAD)
 
-while IFS=$'\t' read -r sha paths; do
+while IFS=$'\t' read -r sha paths ref; do
   [[ -z "${sha// }" || "$sha" == \#* ]] && continue
-  echo "== pick $sha: $paths"
+  echo "== pick $sha: $paths${ref:+ (from $ref)}"
+  if [ -n "${ref:-}" ] && ! git cat-file -e "$sha^{commit}" 2>/dev/null; then git fetch --quiet --depth 2 origin "$ref"; fi
   git cat-file -e "$sha^{commit}" 2>/dev/null || git fetch --quiet --depth 2 origin "$sha"
   git cat-file -e "$sha^1^{commit}" 2>/dev/null || git fetch --quiet --deepen 1 origin "$sha"
   # shellcheck disable=SC2086
