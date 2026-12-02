@@ -1,0 +1,34 @@
+From ce86260dca4c5112414a9f7242b746b00e8be39d Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 02:51:23 +0000
+Subject: [PATCH] Ocarina of Time profile: Keep cave walls recommended on with
+ Qualcomm's driver (Banana Native F7)
+
+With PR #629's split at every 3rd occlusion report the option costs about 1 ms of GPU time on
+an Adreno 830 and stops rocks, walls and trees vanishing for a frame, so the Fold 7 build
+turns it on by default with Qualcomm's own driver through a recommend row. A recommended
+value is computed at each read: the player's own choice wins, and off sends no line, so the
+host default (occlusion_split_pass off) applies. Neither pack key reads recommend rows.
+---
+ dm/games/0400486024DEC000/game.tsv | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/dm/games/0400486024DEC000/game.tsv b/dm/games/0400486024DEC000/game.tsv
+index 76a4d12..85fbea1 100644
+--- a/dm/games/0400486024DEC000/game.tsv
++++ b/dm/games/0400486024DEC000/game.tsv
+@@ -104,6 +104,11 @@ recommend	driver.id=8,driver.version>=0x80320000	driver=system
+ # Qualcomm phones"); a player who never chose Resolution gets Performance (Prefs.resolutionChoice takes the recommended preset), an explicit choice stays. Not changed: the Upscaler
+ # (Native 48.7 ms, Bilinear no change, so SGSR stays), Max resolution and Texture pool x2 (more work and memory, off), Unlocked frame rate (no fps gain). No Hold 60 fps: fps_steps is not set
+ recommend	any	res_preset=performance	vegetation=off
++# Banana Native F7 (Fold 7, Adreno 830): Keep cave walls on by default with Qualcomm's own driver. Without it the driver's occlusion counts read 0 for some objects late in long
++# depth passes and the game culls them for a frame (README.md cave geometry: the Death Mountain Trail arch gone in 476 of 540 frames, a rock in 242 of 246; the Deku Tree's B1
++# wall and block, Kokiri roots, a Hyrule Field tree). With occlusion_split_every 3 (PR #629, AYN Odin 3, Adreno 830, Qualcomm 0x80320048) nothing dropped out (0 of 32, 0 of 30)
++# for about 1 ms of GPU time at the 30 cap and about 1 fps uncapped in the field. Same driver gate as the driver row. The player's own choice still wins; off sends nothing.
++recommend	driver.id=8,driver.version>=0x80320000	option.DM_VK_OQ_SPLIT_PASS=on
+ # Advanced › 3D scene (testers): fixed scales, labelled by scale (the launcher adds the size at the Advanced window where it has an output row). Names kept from before the
+ # presets: a stored choice keeps working (ResPresets.current maps it to a preset where one matches)
+ scene_scale	720p	0.6133	fixed	Fixed 0.6133
+-- 
+2.43.0
+

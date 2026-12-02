@@ -26,7 +26,7 @@
         "package": "<Banana Native's package name: 'f7 doctor' lists it>"
       },
       "settings_in_app": [
-        "Preferred build: Banana Native F7 from this repository (banana/README.md): v0.3.54 plus upstream PRs #629 (cheap Keep cave walls), #776 (memory-map crash) and #661 (Kokiri Forest shards). Installs next to the official app as dev.nxnative.android.f7; move the game with Export pack / Import pack, no new Prepare",
+        "Preferred build: Banana Native F7 from this repository (banana/README.md): v0.3.54 plus upstream PRs #629 (cheap Keep cave walls, every 3rd report), #776 (memory-map crash) and #661 (Kokiri Forest shards), with Keep cave walls on by default on Qualcomm's driver. Installs next to the official app as dev.nxnative.android.f7; move the game with Export pack / Import pack, no new Prepare (the build checks both pack keys against the official APK)",
         "Dump: a folder with base/ (and updates/<version>/, dlc/), each with exefs/ and romfs/, or a .nup file; XCI and encrypted retail NSP files do not work",
         "Allow All files access; Add game > Prepare (about 20-45 min the first time on the phone, or a PC/Mac pack placed next to the game as <title ID>-work/android-pack)",
         "The runner's Recommended settings for this game: Performance preset, Full vegetation off, Draw distance Medium",

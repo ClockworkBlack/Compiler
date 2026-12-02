@@ -25,7 +25,9 @@ while IFS= read -r line; do
     for f in $(git diff --name-only --diff-filter=U); do
       if [[ " ${union:-} " == *" $f "* ]]; then
         git show ":1:$f" > /tmp/u.base; git show ":2:$f" > /tmp/u.ours; git show ":3:$f" > /tmp/u.theirs
+        cp /tmp/u.ours /tmp/u.before
         git merge-file --union /tmp/u.ours /tmp/u.base /tmp/u.theirs || true
+        python3 -I "$KIT/scripts/union_rows.py" /tmp/u.ours /tmp/u.before /tmp/pick.diff "$f"
         cp /tmp/u.ours "$f"; git add "$f"
         echo "merged $f keeping both sides:"; git diff --cached "$BASE" -- "$f" | grep -E '^[+-][^+-]' || true
       fi

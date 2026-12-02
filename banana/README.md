@@ -6,54 +6,74 @@ A build of [Banana Native](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) 
 
 | Change | From | Why |
 |---|---|---|
-| `DM_VK_OQ_SPLIT_EVERY`: Keep cave walls closes the depth pass at only every n-th occlusion report | upstream PR #629 (merged 30 Nov 2026), first commit, code files only | v0.3.54 splits at every report: on an Adreno 830 Hyrule Field drops from 20.1 to 12.5 fps. At every 3rd report the scenery still stays put, for about 1 ms of GPU time |
-| `DM_VK_HOSTMEM_ARENA`: the Qualcomm driver's memory blocks from one arena (on by default on Qualcomm) | upstream PR #776 (merged 1 Dec 2026), code files only | Long Ocarina sessions end at the memory-map limit (about 65,530). With it, an Adreno 830 was at 45,498 maps after 185,000 frames instead of 56,846 after 144,000, same frame rate |
-| `DM_VK_PUSH_AFTER_SET`: a workaround for Qualcomm's driver reusing push descriptor state (on by default on Qualcomm) | upstream PR #661 (open, not merged yet), code files only | White, yellow and blue shards inside Kokiri Forest on Qualcomm's driver. Gone on an Adreno 830, GPU time unchanged |
+| Keep cave walls closes the depth pass at only every 3rd occlusion report (`occlusion_split_every 3`, `DM_VK_OQ_SPLIT_EVERY`) | upstream PR #629 (merged 30 Nov 2026), both commits | v0.3.54 splits at every report: on an Adreno 830 Hyrule Field drops from 20.1 to 12.5 fps. At every 3rd report the scenery stays put (0 drop-outs in 32 and 30 screenshots), for about 1 ms of GPU time at the 30 cap |
+| Keep cave walls **on by default** with Qualcomm's driver (a `recommend` row; your own choice wins) | our patch `0002` | The Fold 7 runs Ocarina on Qualcomm's driver, where rocks, walls and trees otherwise blink out |
+| `DM_VK_HOSTMEM_ARENA`: the Qualcomm driver's memory blocks from one arena (on by default on Qualcomm) | upstream PR #776 (merged 1 Dec 2026) | Long Ocarina sessions end at the memory-map limit (about 65,530). With it, an Adreno 830 was at 45,498 maps after 185,000 frames instead of 56,846 after 144,000, same frame rate |
+| `DM_VK_PUSH_AFTER_SET`: a workaround for Qualcomm's driver reusing push descriptor state (on by default on Qualcomm) | upstream PR #661 (open, not merged yet) | White, yellow and blue shards inside Kokiri Forest on Qualcomm's driver. Gone on an Adreno 830, GPU time unchanged |
+| `t_android_auto` updated for #776 and #661 together | our patch `0001` | Each PR's test expects only its own new rule |
 
-Left out on purpose: profile and shader changes (they make the app ask to Prepare again), and fixes measured only on Turnip (#523, #525, #620).
+Left out on purpose: shader, translator and code-rewriter changes (they make the app ask to Prepare again), and fixes measured only on Turnip (#523, #525, #620).
 
 ## Your prepared game keeps working (no new Prepare)
 
-The build starts from v0.3.54 and changes only the Vulkan replay (`dm/gfx/vk_android`) and the profile reader. It leaves the code rewriter, the shader translator, the shader library version and Ocarina's profile file untouched, and reuses the official APK's packer libraries byte for byte (the workflow checks). So the pack your official app prepared is expected to carry over as it is:
+Banana Native decides whether a pack is current with two keys, computed from the packer tools inside the APK:
 
-- **Shaders:** same library version, so they are not rebuilt.
-- **Game code:** if the F7 app still shows **Ready · game code update** on the card, it rewrites the code once in the background (a few minutes, and the game plays meanwhile). That is not a full Prepare. Tell me if you see it, because it means the profile reader counts towards the rewrite key.
+- **Code** (`<module>.android.key`, `scripts/pack_android.py` `rewrite_keys`): the rewriter files in `dm/tools`, the game's module, the profile's `patches.py`, and only the `build` and `fps_decouple` rows of `game.tsv`.
+- **Shaders** (`v-<DMSH_VK_CHAIN>` and `inputs.tsv`, `dm/gfx/tools/dmsh_chain.py`): the chain version, the profile's shader tables, and only its `nvn_*` and `shader_*` rows.
+
+The picks and patches change the host (`dm/gfx/vk_android`), the profile reader (`game.py`), two `game.tsv` rows that neither key reads (`occlusion_split_every`, a `recommend` row), and the switch lists. Every build runs [`scripts/check_pack_fit.py`](scripts/check_pack_fit.py), which compares every input of both keys between the official v0.3.54 APK and ours and fails the build if one differs. It also compares the whole APK entry by entry (`apk-compare.txt`), and the packer libraries are copied from the official APK byte for byte.
 
 ## Install
 
 1. In the **official** app: Ocarina's page › **Saves** › **Back up saves** (to `/sdcard/Switch2/save-backups`), then **Storage** › **Export pack…**.
-2. Download the APK: this repository's **Actions** tab › **Banana Native F7 build** › the latest green run › artifact **banana-native-f7-apk** (a zip: the APK, its SHA-256 and `build-info.txt`). Install it. The official app stays installed.
+2. Install the F7 APK. The official app stays installed.
 3. In **Banana Native F7**: **Add game** (the same dump), game page › **Storage** › **Import pack…**, then **Saves** › **Restore saves**.
-4. Game settings › **GPU driver**: System. Game settings › **Game** › **Keep cave walls (Qualcomm)**: on.
-5. Add the environment line `DM_VK_OQ_SPLIT_EVERY=3` for Ocarina (the game's settings environment lines, or `Android/data/dev.nxnative.android.f7/files/env-0400486024DEC000.txt`). The profile file is left as v0.3.54's on purpose, so this line is what sets 3.
-6. Check the game's log (⋯ › **Share log**): the `switches:` line shows `DM_VK_OQ_SPLIT_PASS=1 DM_VK_OQ_SPLIT_EVERY=3`, and there is no red line that says `DM_VK_OQ_SPLIT_EVERY` is not a switch of this build. The two Qualcomm fixes need no setting: their `[auto]` rules turn on `DM_VK_HOSTMEM_ARENA` and `DM_VK_PUSH_AFTER_SET` on Qualcomm's driver, and the log has a `driver arena:` line after each `memory maps:` line.
+4. Game settings › **GPU driver**: System. **Keep cave walls (Qualcomm)** shows as on by itself once the app has checked the driver (after the first start). Leave it on.
+5. Check the game's log (⋯ › **Share log**):
+   - the `switches:` line has `DM_VK_OQ_SPLIT_PASS=1`;
+   - `[auto]` lines show `DM_VK_HOSTMEM_ARENA=1` and `DM_VK_PUSH_AFTER_SET=1` because of driver ID 8;
+   - a `driver arena:` line follows each `memory maps:` line;
+   - there is no red line saying a switch is not part of this build.
 
-The F7 app is a test build: it doesn't offer official updates, and the official app's updates don't touch it. When the new team's first release comes out, you can switch to it the same way (export pack, back up saves).
+The F7 app is a test build: it doesn't offer official updates, and the official app's updates don't touch it. When the new team's first release comes out, you can move to it the same way (export pack, back up saves).
 
-**Signing with your own key, off GitHub:** every build also pushes its APK to the ref `refs/builds/banana-f7` (not a branch or tag). Fetch it with `git fetch origin refs/builds/banana-f7` and sign it with `scripts/sign_apk_v2.py <apk> <signed.apk> <keystore.p12>` (needs `pip install cryptography`). The script swaps in a v2 signature and leaves every file in the APK where it is. Keep the keystore out of this repository: it is public.
+## Signing
 
-**Or signing on GitHub:** set the repository secret `F7_DEBUG_KEYSTORE_B64` (the one the GameNative F7 build uses) so each new F7 build installs as an update of the last one. Without it, every run signs with a new key, and you have to uninstall the old F7 app first (back up saves first).
+**With your own key, off GitHub:** every build pushes its APK to the ref `refs/builds/banana-f7` (not a branch or tag). Fetch it with `git fetch origin refs/builds/banana-f7` and sign it with `scripts/sign_apk_v2.py <apk> <signed.apk> <keystore.p12>` (needs `pip install cryptography`). The script swaps in a v2 signature and leaves every file in the APK where it is. Keep the keystore out of this repository: it is public.
+
+**Or on GitHub:** set the repository secret `F7_DEBUG_KEYSTORE_B64` (the one the GameNative F7 build uses). Without either, every run signs with a new key, and you have to uninstall the old F7 app first (back up saves first).
 
 ## Changing the build
 
-- **Another upstream fix:** add a line to `picks.tsv` (commit SHA, a tab, the paths to take). Take only code paths unless you want a profile or shader change, because those can make the app ask to Prepare again.
+- **Another upstream fix:** add a line to `picks.tsv` (commit SHA, a tab, the paths to take, and optionally the ref to fetch it from and the row tables to merge keeping both sides). The comment at the top of `picks.tsv` lists what can't be taken without a new Prepare; `check_pack_fit.py` catches it if it is.
 - **Our own change:** put a `git format-patch` file in `patches/` (applied after the picks, in name order).
 - **Another base release, more games, another name:** edit `pins.env`.
 
-Pushing a change to this folder runs the build (`.github/workflows/banana-native-f7.yml`). The workflow:
+Pushing a change to this folder runs `.github/workflows/banana-native-f7.yml`.
 
-1. checks the base tag's commit and the official APK's SHA-256;
-2. applies the picks, then the patches, and stops on any conflict;
-3. refuses changes to the packer stage's sources;
-4. builds with NDK 28.2;
-5. checks the package name, the signer, each game's host library, that the picked switch is in the Ocarina host, and that the stage libraries match the official APK.
+**The build job:**
+1. Checks the base tag's commit and the official APK's SHA-256.
+2. Applies the picks, then the patches. A row table named in a pick's fourth column is merged keeping both sides' rows, then filtered to the pick's own rows (`scripts/union_rows.py`); any other conflict stops the build.
+3. Hands the patched source over on `refs/builds/banana-f7-review`.
+4. Refuses changes to the packer stage's sources.
+5. Builds with NDK 28.2.
+6. Checks the package name, the signer, each game's host library, that each switch in `CHECK_SWITCHES` is in the Ocarina host, and that the stage libraries match the official APK.
+7. Runs `check_pack_fit.py` and `compare_apks.py`.
+8. Hands the APK over on `refs/builds/banana-f7`.
+
+**The host-tests job** (arm64) runs upstream's host unit tests (`HOST_TESTS`) and Python consistency checks (`PY_TESTS`, `recommend.py`), each on the plain base and on the patched tree, so a failure the base already had isn't blamed on a pick.
 
 ## Files
 
 | File | What |
 |---|---|
-| `pins.env` | Upstream repository, base tag and commit, official APK and its SHA-256, NDK, games, app suffix and label |
+| `pins.env` | Upstream repository, base tag and commit, official APK and its SHA-256, NDK, games, app suffix and label, switches and tests to check |
 | `picks.tsv` | Upstream commits to apply, path by path |
 | `patches/` | Our own patches (`git am`) |
 | `scripts/apply-picks.sh` | Applies `picks.tsv` and `patches/` to a checkout and writes the combined diff |
+| `scripts/union_rows.py` | Keeps a both-sides merge of a row table to the pick's own rows |
 | `scripts/stage_from_apk.py` | Rebuilds the packer stage (`android/ondevice/build.sh`'s output, a Mac-only build) from the official APK |
+| `scripts/check_pack_fit.py` | Fails if any input of the pack's code or shader key differs from the official APK |
+| `scripts/compare_apks.py` | Lists every APK entry that differs from the official APK |
+| `scripts/run-host-tests.sh` | Builds and runs upstream host unit tests |
+| `scripts/sign_apk_v2.py` | Re-signs an APK with v2, in place |
