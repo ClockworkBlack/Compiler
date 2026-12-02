@@ -1,5 +1,7 @@
 # Upstream commits applied on top of BASE_TAG, in order. One line per commit:
-#   <commit SHA><TAB><path>[ <path> ...][<TAB><ref to fetch it from, when it is not on the android branch>]
+#   <commit SHA><TAB><path>[ <path> ...][<TAB><ref to fetch it from>[<TAB><files merged keeping both sides' lines>]]
+# The fourth column is for tables two picks both add rows to (vka_auto.h's driver rules); the build then
+# compiles and checks the result.
 # Only the listed paths are taken from each commit. Leave out profile files (dm/games/*/game.tsv), shader
 # and translator sources and the chain headers: those make the app ask to Prepare again. Tests and docs
 # are left out too (the APK build does not use them).
@@ -18,4 +20,4 @@
 # (DM_VK_PUSH_AFTER_SET, on by default on Qualcomm's driver). Removes the white, yellow and blue shards inside
 # Kokiri Forest on Qualcomm's driver; measured on an AYN Odin 3 (Adreno 830): 0 bad pixels against 2,000-5,100,
 # GPU time unchanged. #629's flicker counts were made on a build with it.
-ab60de76d32127d1e0eedd3e63c0d9bc49af0b35	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_draw.c	refs/pull/661/head
+ab60de76d32127d1e0eedd3e63c0d9bc49af0b35	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_draw.c	refs/pull/661/head	dm/gfx/vk_android/vka_auto.h
