@@ -185,7 +185,10 @@ jobs:
           for i in 1 2 3; do git fetch --quiet --unshallow origin "+refs/heads/android:refs/remotes/origin/android" && break; sleep $((i*20)); done
           git merge-base --is-ancestor "$BASE_COMMIT" origin/android && echo "base is on android" || echo "::warning::$BASE_TAG is not an ancestor of android"
           echo "commits on android since the base: $(git rev-list --count "$BASE_COMMIT..origin/android")"
-          cd .. && bash compiler/banana/scripts/apply-picks.sh bn compiler/banana changes.diff > picks.log 2>&1 || { cat picks.log; exit 1; }
+          # A patch that no longer applies does not stop the export: the picks-only tree (review/picks) is what a patch is remade on
+          cd .. && if bash compiler/banana/scripts/apply-picks.sh bn compiler/banana changes.diff > picks.log 2>&1; then echo "picks and patches applied"
+          else cat picks.log; echo "::warning::a pick or patch did not apply: review/src holds what applied, review/picks the picks alone"
+               git -C bn am --abort 2>/dev/null || true; git -C bn diff --quiet HEAD || git -C bn reset -q --hard; fi
       - name: Export
         run: |
           set -o pipefail
@@ -198,6 +201,12 @@ jobs:
           # shellcheck disable=SC2086
           git -C bn archive HEAD -- $keep | tar -x -C $R/src
           find $R/src/dm/games/0400486024DEC000 -type f -size +2M -delete   # large generated tables (shader maps) stay out
+          # The same paths with the picks alone (the last "pick" commit), where patches are made
+          PK=$(git -C bn log -1 --format=%H --grep='^pick ' HEAD); mkdir -p $R/picks
+          # shellcheck disable=SC2086
+          if [ -n "$PK" ]; then git -C bn archive "$PK" -- $keep | tar -x -C $R/picks; else git -C bn archive "$BASE_COMMIT" -- $keep | tar -x -C $R/picks; fi
+          find $R/picks/dm/games/0400486024DEC000 -type f -size +2M -delete
+          git -C bn log --oneline "$BASE_COMMIT"..HEAD > $R/applied.txt; echo "picks-only tree: ${PK:-the base}" >> $R/applied.txt
           # Upstream's android branch now: its docs and the Ocarina notes (newer measurements than BASE_TAG)
           up="docs dm/games/0400486024DEC000/README.md dm/games/0400486024DEC000/game.tsv dm/games/README.md android/README.md wiki"
           keep=""; for p in $up; do if git -C bn cat-file -e "origin/android:$p" 2>/dev/null; then keep="$keep $p"; fi; done
@@ -233,7 +242,7 @@ jobs:
           # shellcheck disable=SC2086
           git -C bn diff HEAD origin/android -- $D | gzip -9 > $R/upstream/diff-ours-to-android.patch.gz
           tail -1 $R/upstream/diff-base-to-android.stat; tail -1 $R/upstream/diff-ours-to-android.stat
-          cp changes.diff picks.log $R/
+          cp picks.log $R/; [ -f changes.diff ] && cp changes.diff $R/ || echo "no changes.diff (a patch did not apply)"
           git -C bn diff --stat "$BASE_COMMIT" HEAD > $R/changes-stat.txt
           wc -c $R/upstream/*.txt $R/upstream/*.gz; grep -c '^=== ' $R/upstream/log-since-base.txt; du -sh $R
           cd $R && git init -q && git add . \
