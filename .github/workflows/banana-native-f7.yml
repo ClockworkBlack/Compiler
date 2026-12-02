@@ -59,25 +59,6 @@ jobs:
         run: |
           bash compiler/banana/scripts/apply-picks.sh bn compiler/banana out/banana-f7-changes.diff 2>&1 | tee logs/picks.log
           git -C bn log --oneline "$BASE_COMMIT"..HEAD | sed 's/^/applied: /' >> out/build-info.txt
-      - name: Hand the patched source over for review (refs/builds/banana-f7-review)
-        # The paths the picks touch and the code that decides how they behave (switch defaults, pack checks,
-        # the launcher's options), read in the session that reviews them; eden-emu cannot be reached there.
-        run: |
-          paths="dm/gfx/vk_android dm/host dm/games/game.py dm/games/README.md dm/games/0400486024DEC000/game.tsv
-                 android/app/build.gradle android/app/src/main/java android/app/src/main/cpp/CMakeLists.txt android/host/CMakeLists.txt
-                 android/README.md android/ONDEVICE.md android/SHADERS.md scripts/pack_android.py
-                 docs/env_switches.tsv docs/advanced_settings.tsv docs/reference/memory.md docs/reference/rendering.md"
-          keep=""; for p in $paths; do if git -C bn cat-file -e "HEAD:$p" 2>/dev/null; then keep="$keep $p"; else echo "not in the tree: $p"; fi; done
-          rm -rf review && mkdir -p review/src
-          # shellcheck disable=SC2086
-          git -C bn archive HEAD -- $keep | tar -x -C review/src
-          cp out/banana-f7-changes.diff out/build-info.txt review/
-          git -C bn diff --stat "$BASE_COMMIT" HEAD > review/changes-stat.txt
-          du -sh review
-          cd review && git init -q && git add . \
-            && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 source for review, from ${{ github.sha }}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7-review
-
       - name: Stage from the official ${{ env.BASE_TAG }} APK
         run: |
           curl -sSfL --retry 4 -o official.apk "$OFFICIAL_APK_URL"
@@ -182,6 +163,57 @@ jobs:
           name: banana-native-f7-logs
           path: logs
           if-no-files-found: ignore
+
+  # The patched tree, upstream's current docs and the renderer's history since BASE_TAG, for review in the
+  # session that cannot reach git.eden-emu.dev. Fast (no build), so a review never waits for the APK.
+  review-export:
+    name: Source and upstream history for review
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+      - name: Read banana/pins.env
+        run: grep -E '^[A-Z][A-Z0-9_]*=' compiler/banana/pins.env | tee -a "$GITHUB_ENV"
+      - name: Fetch the base and upstream's android branch, apply the picks
+        run: |
+          git init -q bn && cd bn && git remote add origin "$BANANA_REPO"
+          for i in 1 2 3; do git fetch --quiet --depth 1 origin "refs/tags/$BASE_TAG:refs/tags/$BASE_TAG" && break; sleep $((i*15)); done
+          git checkout -q "$BASE_TAG"
+          git fetch --quiet --shallow-since=2026-11-01 origin android:refs/remotes/origin/android
+          cd .. && bash compiler/banana/scripts/apply-picks.sh bn compiler/banana changes.diff > picks.log 2>&1 || { cat picks.log; exit 1; }
+      - name: Export
+        run: |
+          set -o pipefail
+          R=review; rm -rf $R; mkdir -p $R/src $R/upstream
+          # Our tree (BASE_TAG + picks + patches): the renderer, the host, the launcher, profiles and docs
+          paths="dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/game.py dm/games/README.md dm/games/0400486024DEC000
+                 android/app/build.gradle android/app/src/main/java android/app/src/main/cpp/CMakeLists.txt android/host/CMakeLists.txt
+                 android/README.md android/ONDEVICE.md android/SHADERS.md scripts/pack_android.py docs"
+          keep=""; for p in $paths; do if git -C bn cat-file -e "HEAD:$p" 2>/dev/null; then keep="$keep $p"; else echo "not in our tree: $p"; fi; done
+          # shellcheck disable=SC2086
+          git -C bn archive HEAD -- $keep | tar -x -C $R/src
+          find $R/src/dm/games/0400486024DEC000 -type f -size +2M -delete   # large generated tables (shader maps) stay out
+          # Upstream's android branch now: its docs and the Ocarina notes (newer measurements than BASE_TAG)
+          up="docs dm/games/0400486024DEC000/README.md dm/games/0400486024DEC000/game.tsv dm/games/README.md android/README.md wiki"
+          keep=""; for p in $up; do if git -C bn cat-file -e "origin/android:$p" 2>/dev/null; then keep="$keep $p"; fi; done
+          # shellcheck disable=SC2086
+          git -C bn archive origin/android -- $keep | tar -x -C $R/upstream
+          git -C bn log -1 --format='upstream android: %H %cd %s' origin/android | tee $R/upstream/HEAD.txt
+          # The renderer's history since BASE_TAG on android: every commit with its message, files and diff
+          A="dm/gfx/vk_android dm/gfx/nvn dm/host android/app/src/main/java dm/games/0400486024DEC000/game.tsv"
+          # shellcheck disable=SC2086
+          git -C bn log --no-merges --format='=== %H%nDate: %ad%nAuthor: %an%n%n%B' --stat "$BASE_COMMIT..origin/android" -- $A > $R/upstream/log-since-base.txt
+          # shellcheck disable=SC2086
+          git -C bn log --no-merges -p --format='=== %H %ad %s' "$BASE_COMMIT..origin/android" -- $A > $R/upstream/patches-since-base.txt
+          git -C bn log --merges --format='%H %ad %s' "$BASE_COMMIT..origin/android" > $R/upstream/merges-since-base.txt
+          cp changes.diff picks.log $R/
+          git -C bn diff --stat "$BASE_COMMIT" HEAD > $R/changes-stat.txt
+          wc -c $R/upstream/*.txt; du -sh $R
+          cd $R && git init -q && git add . \
+            && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 review export from ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7-review
 
   # Upstream's own host unit tests for the picked code, on an arm64 machine like the phone. Each test runs on
   # the plain base and on the patched tree, so a test that already failed on the base is not blamed on a pick.
