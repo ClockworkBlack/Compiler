@@ -117,3 +117,4 @@ Pushing a change to this folder runs `.github/workflows/banana-native-f7.yml`.
 | `scripts/compare_apks.py` | Lists every APK entry that differs from the official APK |
 | `scripts/run-host-tests.sh` | Builds and runs upstream host unit tests |
 | `scripts/sign_apk_v2.py` | Re-signs an APK with v2, in place |
+| `research/2026-12-02-build3/` | The analysis behind build 3 (heat, frame rate, flicker on the Fold 7) and the patches' reviews |
