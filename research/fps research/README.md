@@ -2,8 +2,6 @@
 
 > Compiled on 2 December 2026 for a Samsung Galaxy Z Fold 7, model SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, no root, a bare phone with no cooler; the owner's 16 GB phone runs Android 16 (SDK 36) by its own logs, not One UI 9 / Android 17). One question: how to **maintain at least 30 fps**, as a floor that holds through a 20–30 minute session, in the Nintendo Switch 2 remake of *The Legend of Zelda: Ocarina of Time* run from your own dump in **Banana Native**, and in **Grand Theft Auto V** story mode in **GameNative**. General information, not legal advice. No game files, dumps, keys, drivers or packages were downloaded for this study.
 
-> **Status, 2 December 2026:** reports 02–07 are first drafts whose reviews were interrupted, and reports 01 and this page have not been reviewed either. The notes, the fact-check files and the claims ledger are final. [`handoff/HANDOFF.md`](handoff/HANDOFF.md) lists what is left.
-
 ## The short answer
 
 1. **GTA V has not been measured on a Fold 7, and Ocarina only from hot starts.** Four Ocarina sessions logged on the owner's phone on 1 December 2026 all started hot **[F7]**. For GTA V the only Fold 7 figures are uncontrolled telemetry medians, which are not gameplay rates. Every other expectation here is carried over from other devices with the same chip or from other phones, and is labelled that way. Measuring from a cool start comes first ([report 07](07-proving-a-30-fps-floor.md)).
@@ -51,6 +49,7 @@ How the study was done:
 - **Sixteen research angles**, each written up with its sources and dates in [`notes/`](notes/README.md): 752 claims in all. Three more files are ledgers of what reports 01–11 of this repository had already said, including where they contradict each other.
 - **An independent fact-check for every angle.** A second agent re-opened the source of each claim its researcher had marked as decisive and tried to refute it. Of 192 such claims, 97 were confirmed, 93 were corrected, 1 was refuted and 1 could not be confirmed. The reports use the corrected statements. The other 560 claims keep the grade their researcher gave them.
 - **Reports 02–07 were written from the notes and the fact-check files, then reviewed** by another agent that traced each number back to the evidence and fixed what it could not support.
+- **Then the reports were checked against each other.** One pass compared the facts they share and settled each disagreement on the evidence; a reader new to the study walked through the action plan as the owner would, and its gaps were fixed.
 - **The owner's own logs came in afterwards.** Four Ocarina sessions on the owner's phone on 1 December 2026, read in [report 12](../12-fold7-heat-fix/README.md), showed Android 16 (SDK 36), Qualcomm's driver 512.800.39 (`0x80320027`) and a hot start every time **[F7]**. Reports 02–07 follow those logs wherever they differ from what the study first assumed.
 - **Nothing was measured by this study.** It reads what others published up to 2 December 2026, and the owner's logs. The projects involved release weekly, so dates matter: Banana Native v0.3.54 (28 November) and GameNative v1.4.1 (25 November) were the newest releases. The owner runs this repository's Banana Native F7 build, v0.3.54 plus chosen upstream fixes and its own patches ([banana/README.md](../../banana/README.md)).
 
