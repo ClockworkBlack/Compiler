@@ -1,6 +1,6 @@
-[nxlaunch] build Banana Native test · HEAD@775548b · signer 0e6dbf77545b1dbe
-[nxlaunch] env NX_BUILD_TAG=Banana Native test · HEAD@775548b · signer 0e6dbf77545b1dbe
-[nxlaunch] env DM_ROMFS=/storage/emulated/0/Download/The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup:update/131072/romfs
+[nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
+[nxlaunch] env NX_BUILD_TAG=Banana Native test · HEAD@775548b · signer [removed]
+[nxlaunch] env DM_ROMFS=<game file>.nup:update/131072/romfs
 [nxlaunch] env DM_SAVE=/storage/emulated/0/Android/data/dev.nxnative.android.f7/files/saves/0400486024DEC000
 [nxlaunch] env DM_TEMP=/storage/emulated/0/Android/data/dev.nxnative.android.f7/files/temp/0400486024DEC000
 [nxlaunch] env DM_ROOT=/storage/emulated/0/Android/data/dev.nxnative.android.f7/files/root
@@ -46,11 +46,11 @@
 [nxlaunch] rumble: the phone's vibrator
 [nxlaunch] [readiness] 0400486024DEC000: WARN; Adreno (TM) 830, Vulkan 1.3.284; driver Qualcomm Technologies Inc. Adreno Vulkan Driver (Driver Build: 4316f069ec, I2417731fa9, 1745604389 Date: 04/25/25 Compiler Version: E031.47.18.30 Driver Branch:), driver ID 8, version 0x80320027, the system's driver; RAM 14.7 GiB, Android SDK 36; missing (degraded): Status on Android
 [dm] thread slots: tpidr_el0 + 0x10 → K18 +0 KTLS +8 KTLR +0x10 KGATE +0x18
-[nxlaunch] [nxlaunch] game: /storage/emulated/0/Download/The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup (.nup), DM_ROMFS /storage/emulated/0/Download/The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup:update/131072/romfs, pack /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/packs/0400486024DEC000
+[nxlaunch] [nxlaunch] game: <game file>.nup (.nup), DM_ROMFS <game file>.nup:update/131072/romfs, pack /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/packs/0400486024DEC000
 [nxlaunch] [nxlaunch] save: /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/saves/0400486024DEC000 (existing)
 [nxlaunch] nxnative 0.1-bringup (775548bf1a07), host libnxhost_0400486024DEC000.so; The Legend of Zelda: Ocarina of Time 0400486024DEC000 version 131072
 [dm] module arena 0x7a989bf000 +0x63f4000: 3 modules back to back in load order
-[nxlaunch] device samsung SM-F966U1, Android 16 (SDK 36), arm64-v8a; game /storage/emulated/0/Download/The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup; pack /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/packs/0400486024DEC000
+[nxlaunch] device samsung SM-F966U1, Android 16 (SDK 36), arm64-v8a; game <game file>.nup; pack /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/packs/0400486024DEC000
 [nxlaunch] [nxlaunch] DLC: 0 links in DM_AOC_DIR /data/user/0/dev.nxnative.android.f7/files/aoc/0400486024DEC000
 [nxlaunch] [nxlaunch] readiness check: ran with the game's 18 environment lines (all but the paths), set before the GPU driver's first device
 [nxlaunch] frame generation: off; Lossless.dll not found (looked in Documents/Emulation/bios, Switch2, Download and the app's files)
@@ -121,8 +121,8 @@
 [dm] >>> nnMain
 [dm] oe::SetFocusHandlingMode 2 (focus notifications)
 [nxlaunch] [overlay] throttle red: thermal status 4, headroom 1.16, CPU caps (MHz) 960/3532 1017/4473
-[dm] fs NUP /storage/emulated/0/Download/The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup:update/131072/romfs: 187186 entries, 40588 compressed files (decompressed when opened, cache 128 MiB)
-[dm] fs mount content: → /storage/emulated/0/Download/The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup:update/131072/romfs (read-only)
+[dm] fs NUP <game file>.nup:update/131072/romfs: 187186 entries, 40588 compressed files (decompressed when opened, cache 128 MiB)
+[dm] fs mount content: → <game file>.nup:update/131072/romfs (read-only)
 [dm] oe: graphics scale 2 in every operation mode (DM_GRAPHICS_SCALE)
 [dm] nv::InitializeGraphics: pool 0.00 MB, recorded (the host's graphics layer allocates its own)
 [dm] vi::GetDisplayVsyncEvent: 0x4223f088a0 signalled by the host at 60 Hz
@@ -276,7 +276,7 @@ Driver Branch:
 [dm] MapMemory 0x4217b06000 <- 0x429e2c5000 +0x10000
 [dm] MapMemory 0x421d2bc000 <- 0x429ee58000 +0x8000
 [dm] MapMemory 0x4217b8a000 <- 0x429ee96000 +0x8000
-[dm] fs NUP: 256 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 256 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x4215d7e000 <- 0x429f56c000 +0x1000
 [dm] fs mount save: → /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/saves/0400486024DEC000.work (transactional save: work directory, swapped in atomically on Commit)
 [dm] MapMemory 0x4211661000 <- 0x429f56e000 +0x8000
@@ -314,7 +314,7 @@ Driver Branch:
 [dm] MapMemory 0x421bf58000 <- 0x439b565000 +0x80000
 [dm] MapMemory 0x421088f000 <- 0x439b6b3000 +0x80000
 [dm] [mem] alias region mapped 0.50 GB (application pool 9.00 GB)
-[dm] fs NUP: 512 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 512 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x421afb6000 <- 0x439d0c5000 +0x20000
 [dm] MapMemory 0x4210e1c000 <- 0x42274b9000 +0x96000
 [dm] MapMemory 0x42178ca000 <- 0x4227550000 +0x96000
@@ -338,7 +338,7 @@ Driver Branch:
 [dm] MapMemory 0x421c1c2000 <- 0x422ac2c000 +0x10000
 [dm] MapMemory 0x42114ca000 <- 0x422ac3d000 +0x10000
 [dm] [vk] target 1280x720 VkFormat 122: 3710976 bytes (4.03 a texel)
-[dm] ToCalendarTime: first conversion 1796185829 → 2026-12-01 23:30 (time zone EST, offset -18000 s)
+[dm] ToCalendarTime: first conversion [removed] → 2026-12-01 23:30 (time zone [removed])
 [dm] [vk] placed memory: 156.4 MiB faulted in so far, 2.9 ms
 [dm] [vk] placed memory: 1280 placements: allocation 157 ms, protections read 113 ms (49 lines of /proc/self/maps a read), copy 57 ms, maps 15 ms, prefault 3 ms, protections back 6 ms; 6431 memory maps of 65530 at the last count
 [dm] [vk] subgroup shaders (built for 64 lanes; the device's 64, 64-64, pinnable in 0x20, pinned in 0): vertex one lane, tess control one lane, tess evaluation one lane, geometry one lane, fragment as built, compute as built
@@ -350,8 +350,8 @@ Driver Branch:
 [dm] [vk] asynchronous pipelines: 2 of 2 background threads (DM_VK_PSO_ASYNC): a pipeline the cache lacks is made off the frame path and its draws are skipped until then
 [dm] [vk] placed memory: 163.4 MiB faulted in so far, 3.3 ms
 [dm] [vk] placed memory: 1536 placements: allocation 232 ms, protections read 169 ms (50 lines of /proc/self/maps a read), copy 91 ms, maps 33 ms, prefault 4 ms, protections back 6 ms; 6431 memory maps of 65530 at the last count
-[dm] fs NUP /storage/emulated/0/Download/The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup:update/131072/romfs: 187186 entries, 40588 compressed files (decompressed when opened, cache 128 MiB)
-[dm] fs mount _npln: → /storage/emulated/0/Download/The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup:update/131072/romfs (read-only)
+[dm] fs NUP <game file>.nup:update/131072/romfs: 187186 entries, 40588 compressed files (decompressed when opened, cache 128 MiB)
+[dm] fs mount _npln: → <game file>.nup:update/131072/romfs (read-only)
 [dm] MapMemory 0x4217f42000 <- 0x422ac65000 +0x10000
 [dm] MapMemory 0x421c22b000 <- 0x422ac76000 +0x10000
 [dm] eventfd: served by the host (first: descriptor 512, flags 0)
@@ -393,7 +393,7 @@ Driver Branch:
 [dm] [vk] prewarm leaves out a compute pipeline of shader 04135bb812a0d66e: its compile did not finish in an earlier run on this driver
 [dm] [longframe] frame 3 (11.93 s) whole frame 140.0 ms, submit+present 0.1 ms, GPU 0.4 ms (busy; span 0.4 ms, 0.0 waiting for the recording); busiest threads over 153 ms: 'vk-pcache' 81, 'vk-rss' 20, 'vk-replay' 16; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; waits: GPU fences 0.0, acquire 94.4; this thread's CPU 0.3, process CPU 200.2; page faults 4 major / 2819 minor; files: read 0.8 MB 2.9 ms, opens 0.0 ms; write faults 0; guest waits 134.3 (longest 134.3: address, ended by 0x1001 'main thread'), sleeps 5.5, service waits 0.0; game waited for the replay worker 0.0, replay recording 61.4 (its CPU 14.8), replay waited for the encoder 0.5, cache save 205.8, waited for prewarm 0.0; pool placement 0.0 ms (0 pools, 0.0 MB), give-back 0.0 ms, the pool table's lock waited for: replay 0.0, others 0.0; new images 1, 53.3 ms with their first content
 [dm] [longframe] frame 4 (12.10 s) whole frame 167.5 ms, submit+present 0.2 ms, GPU 0.7 ms (busy; span 0.7 ms, 0.0 waiting for the recording); busiest threads over 321 ms: 'vk-pcache' 90, '0x1007 Resource' 54, 'vk-rss' 45; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; waits: GPU fences 0.0, acquire 0.0; this thread's CPU 0.2, process CPU 220.6; page faults 70 major / 4815 minor; files: read 0.8 MB 2.5 ms, opens 0.0 ms; write faults 0; guest waits 165.9 (longest 165.9: address, ended by 0x1001 'main thread'), sleeps 1.0, service waits 0.0; game waited for the replay worker 0.0, replay recording 0.4 (its CPU 0.4), replay waited for the encoder 21.6, cache save 0.0, waited for prewarm 0.0; pool placement 0.0 ms (0 pools, 0.0 MB), give-back 0.0 ms, the pool table's lock waited for: replay 0.0, others 0.0; new images 0, 0.0 ms with their first content
-[dm] fs NUP: 768 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 768 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x4211575000 <- 0x427af75000 +0x20000
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
@@ -876,7 +876,7 @@ Driver Branch:
 [dm] [vk] graphics pipeline (vertex 9323ae5d662fee27 fragment 00bcf90419fd78c5) took 997 ms (prewarm) (pipeline cache miss; vertex 346 ms, fragment 0 ms (cached))
 [dm] [vk] file-backed pools: pool 0x4074335000+0.0 MiB (shader code): 0.0 MiB of data moved to the file (0.5 ms); 183 pieces, 338.6 MiB file-backed; moved 341.0 MiB in 192 pools, read back 0.6 MiB, 2.1 MiB cut by placements or releases; file blocks 339.0 MiB (reserved at each move, written or not); process write_bytes 550.4 MiB since the first; 0 failures
 [dm] [vk] graphics pipeline (vertex 9b1e86f3733415da fragment fecf678691d3831e) took 156 ms (prewarm) (pipeline cache miss; vertex 0 ms (cached), fragment 54 ms)
-[dm] fs NUP: 1024 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 1024 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] [vk] graphics pipeline (vertex f8ead72a83b146b7 fragment 53531d1314483cca) took 626 ms (prewarm) (pipeline cache miss; vertex 1 ms (cached), fragment 0 ms (cached))
 [dm] [vk] placed memory: 901.1 MiB faulted in so far, 39.9 ms
 [dm] [vk] placed memory: 3072 placements: allocation 1637 ms, protections read 2454 ms (87 lines of /proc/self/maps a read), copy 436 ms, maps 250 ms, prefault 40 ms, protections back 8 ms; 18238 memory maps of 65530 at the last count

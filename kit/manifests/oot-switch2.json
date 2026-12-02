@@ -191,7 +191,7 @@
     {
       "date": "2026-12-01",
       "device": "Galaxy Z Fold 7 SM-F966U1, Android 16 (SDK 36), 16 GB (14.7 GiB reported)",
-      "build": "Banana Native F7 fa69b84 (v0.3.54 + PRs #629, #776, #661), signer 0e6dbf77545b1dbe",
+      "build": "Banana Native F7 fa69b84 (v0.3.54 + PRs #629, #776, #661)",
       "driver": "Qualcomm system driver 0x80320027 (build 4316f069ec, 25 Apr 2025), Adreno 830, Vulkan 1.3.284",
       "game": "0400486024DEC000 version 131072 (.nup), pack and save imported from the official v0.3.54 app",
       "observed": [
