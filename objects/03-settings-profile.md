@@ -75,7 +75,7 @@ Leave every Extra environment line empty for play. [§4](#4-leave-these-alone) l
 | Shaders while playing Off with a code-only library | Missing shaders stay skipped for good |
 | RAM saver: Strong | One compile at a time, two texture levels dropped |
 | Upscaler FSR 1 (also as the global default) | Over-bright runs on Qualcomm; the fix is not phone-confirmed |
-| Downloaded Qualcomm 891.11 / 891.14 drivers, even though the app's driver list marks 891.14 "(recommended)" | 16–49 % of draws skipped on a Kokiri path on an Adreno 840 **[M]** (the foliage compute pipeline is refused) |
+| Downloaded Qualcomm 891.11 / 891.14 drivers, even though the app's driver list marks 891.14 "(recommended)" as its general pick for Qualcomm phones | 16–49 % of draws skipped on a Kokiri path on an Adreno 840 **[M]** (the foliage compute pipeline is refused) |
 | Classic render passes, Instanced draws | No gain for Ocarina; crash reports with classic passes |
 | Switching GPU drivers back and forth | Each driver has its own pipeline cache, so each switch is a cold start |
 | On Preview with Turnip: accepting the Recommended card | Preview's Turnip row turns on the Speedhack, Hold 60 fps and Unlocked frame rate. Pick Custom and turn the Speedhack off |
