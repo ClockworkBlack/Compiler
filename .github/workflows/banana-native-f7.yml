@@ -272,7 +272,11 @@ jobs:
           bad=0
           for t in $T; do
             b=$(awk -v t="$t" '$1=="base" && $3==t {print $2}' results.txt); f=$(awk -v t="$t" '$1=="f7" && $3==t {print $2}' results.txt)
-            if [ "$f" = PASS ]; then v="ok"; elif [ "$b" != PASS ]; then v="fails on the base too ($b), not a pick's"; else v="BROKEN by the picks"; bad=1; fi
+            # A test the picks or patches add has no source on the base: it has to pass on F7.
+            if [ "$f" = PASS ]; then v="ok"
+            elif [ ! -f "base/dm/host/tests/$t.c" ]; then v="BROKEN: a test the picks or patches add fails on F7 ($f)"; bad=1
+            elif [ "$b" != PASS ]; then v="fails on the base too ($b), not a pick's"
+            else v="BROKEN by the picks"; bad=1; fi
             echo "$t: base $b, F7 $f: $v" | tee -a verdict.txt
           done
           for t in $T; do echo "::group::$t (F7)"; tail -40 "test-logs/f7-$t.log"; echo "::endgroup::"; done

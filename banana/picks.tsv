@@ -37,3 +37,11 @@ f744687a62909130a968f9e30b196b4018746602	dm/gfx/vk_android/vka.h dm/gfx/vk_andro
 # Kokiri Forest on Qualcomm's driver; measured on an AYN Odin 3 (Adreno 830): 0 bad pixels against 2,000-5,100,
 # GPU time unchanged. #629's flicker counts were made on a build with it.
 ab60de76d32127d1e0eedd3e63c0d9bc49af0b35	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_draw.c docs/env_switches.tsv docs/advanced_settings.tsv	refs/pull/661/head	dm/gfx/vk_android/vka_auto.h docs/env_switches.tsv docs/advanced_settings.tsv
+
+# PR #697 (merged 30 Nov 2026, cr1stian): the prewarm makes graphics pipelines before compute ones, and runs one
+# known-long compute compile at a time (DM_VK_PREWARM_ORDER, DM_VK_PREWARM_HEAVY_LANES). Measured upstream on an
+# AYN Odin 3 (Adreno 830, system driver, fresh cache) with the bounded waits above: worst frame after the scene opens
+# 11.2 -> 4.6 s, pipelines made on the frame path 157 -> 59, warm frames unchanged. Its dm/host/tests/Makefile hunk is
+# left out (the Makefile differs on v0.3.54); patch 0004 adds the test's rule.
+2d8a13d3208a29d03b44a4e8553fb136b9406ccc	dm/gfx/vk_android/vka_pworder.h dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_ctl.c dm/host/tests/t_android_pworder.c docs/env_switches.tsv docs/advanced_settings.tsv	refs/pull/697/head	docs/env_switches.tsv docs/advanced_settings.tsv
+745b029c076b2a7f52da63fc10de923c1650e89f	dm/gfx/vk_android/vka_pso.c	refs/pull/697/head
