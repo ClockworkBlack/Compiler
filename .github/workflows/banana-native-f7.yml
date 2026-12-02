@@ -1,0 +1,147 @@
+name: Banana Native F7 build
+
+# Builds Banana Native (GPL-3.0-or-later) from banana/pins.env: the BASE_TAG release, plus the upstream
+# commits in banana/picks.tsv and the patches in banana/patches/. The APK installs next to the official app
+# as dev.nxnative.android.<APP_SUFFIX>. No game files are in it or touched by it. banana/README.md has
+# the install steps (Export pack / Import pack: no new Prepare).
+#
+# Runs on every push that changes banana/ or this file, and by hand.
+#
+# Optional repository secret F7_DEBUG_KEYSTORE_B64 (the same one the GameNative F7 build uses): a base64
+# debug keystore (store and key password "android", alias "androiddebugkey"). With it every build is signed
+# with the same key and installs as an update of the last one; without it each run makes a new key, and a
+# new build has to replace the old one (uninstall first, after backing up saves).
+
+on:
+  push:
+    paths: ["banana/**", ".github/workflows/banana-native-f7.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          df -h /
+      - name: Add swap
+        run: |
+          sudo fallocate -l 8G /mnt/swapfile.ci && sudo chmod 600 /mnt/swapfile.ci
+          sudo mkswap /mnt/swapfile.ci && sudo swapon /mnt/swapfile.ci && free -m
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+      - name: Read banana/pins.env
+        run: |
+          grep -E '^[A-Z_]+=' compiler/banana/pins.env | tee -a "$GITHUB_ENV"
+          mkdir -p out logs
+
+      - name: Fetch Banana Native ${{ env.BASE_TAG }}
+        run: |
+          git init -q bn && cd bn
+          git remote add origin "$BANANA_REPO"
+          for i in 1 2 3; do git fetch --quiet --depth 1 origin "refs/tags/$BASE_TAG:refs/tags/$BASE_TAG" && break; sleep $((i*15)); done
+          git checkout -q "$BASE_TAG"
+          test "$(git rev-parse HEAD)" = "$BASE_COMMIT" || { echo "::error::$BASE_TAG is $(git rev-parse HEAD), pins.env says $BASE_COMMIT"; exit 1; }
+          # The picked commits (and their parents) are on the android branch after the base's date.
+          git fetch --quiet --shallow-since=2026-11-15 origin android || echo "::warning::android branch not fetched; picks are fetched by SHA"
+          git log -1 --format='base: %H %cd %s' | tee ../out/build-info.txt
+      - name: Apply picks and patches
+        run: |
+          bash compiler/banana/scripts/apply-picks.sh bn compiler/banana out/banana-f7-changes.diff 2>&1 | tee logs/picks.log
+          git -C bn log --oneline "$BASE_COMMIT"..HEAD | sed 's/^/applied: /' >> out/build-info.txt
+
+      - name: Stage from the official ${{ env.BASE_TAG }} APK
+        run: |
+          curl -sSfL --retry 4 -o official.apk "$OFFICIAL_APK_URL"
+          echo "$OFFICIAL_APK_SHA256  official.apk" | sha256sum -c -
+          # The stage has to be the base's: refuse if a pick or patch touched what build.sh builds.
+          if git -C bn diff --name-only "$BASE_COMMIT" HEAD | grep -E '^(android/ondevice/|dm/gfx/tools/dmsh_xlate|dm/third_party/zstd-zbic/|dm/gfx/tools/cra_unscramble)'; then
+            echo "::error::the changes touch the packer stage's sources: the official APK's stage no longer matches (build it with android/ondevice/build.sh on a Mac)"; exit 1
+          fi
+          python3 -I compiler/banana/scripts/stage_from_apk.py official.apk work/stage --report logs/stage.txt
+          du -sh work/stage/lib/* work/stage/python
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: temurin
+      - name: Android SDK, NDK ${{ env.NDK_VERSION }}, CMake, Ninja
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "ndk;$NDK_VERSION" "build-tools;35.0.0" > /dev/null
+          sudo apt-get install -y -qq ninja-build > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          printf 'sdk.dir=%s\nndk.dir=%s\n' "$ANDROID_HOME" "$ANDROID_HOME/ndk/$NDK_VERSION" > bn/android/app/local.properties
+          python3 --version; cmake --version | head -1
+      - name: Online services' pinned sources
+        working-directory: bn
+        run: |
+          if [ -f scripts/fetch_online_deps.py ]; then python3 scripts/fetch_online_deps.py 2>&1 | tee ../logs/online-deps.log; else echo "none in this release"; fi
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.F7_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p ~/.android && echo "$KEYSTORE_B64" | base64 --decode > ~/.android/debug.keystore
+            echo "Using the saved debug keystore"
+          else
+            echo "::warning::No F7_DEBUG_KEYSTORE_B64 secret: this APK gets a new signing key and will not update an earlier F7 build"
+          fi
+
+      - name: Build the APK
+        working-directory: bn/android/app
+        run: |
+          ./gradlew --no-daemon --stacktrace \
+            -PnxPackStage="$GITHUB_WORKSPACE/work/stage" \
+            -PnxGames="$GAMES" -PnxApp="$APP_SUFFIX" -PnxLabel="$APP_LABEL" \
+            apk 2>&1 | tee "$GITHUB_WORKSPACE/logs/gradle.log"
+          APK="out/nxnative-android-$APP_SUFFIX.apk"
+          test -f "$APK" || { echo "::error::no $APK"; ls -la out || true; exit 1; }
+          NAME="banana-native-f7-$BASE_TAG-$(git -C "$GITHUB_WORKSPACE/bn" rev-parse --short HEAD).apk"
+          cp "$APK" "$GITHUB_WORKSPACE/out/$NAME"
+          cd "$GITHUB_WORKSPACE/out" && sha256sum "$NAME" | tee SHA256SUMS
+
+      - name: Check the APK
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          APK=$(ls out/*.apk)
+          "$BT/aapt2" dump badging "$APK" | grep -E "^(package|application-label:|sdkVersion|targetSdkVersion|native-code)" | tee -a out/build-info.txt
+          PKG="$("$BT/aapt2" dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")"
+          [ "$PKG" = "dev.nxnative.android.$APP_SUFFIX" ] || { echo "::error::package is $PKG, expected dev.nxnative.android.$APP_SUFFIX"; exit 1; }
+          "$BT/apksigner" verify --print-certs "$APK" | grep -E 'SHA-256' | sed 's/^/signer /' | tee -a out/build-info.txt
+          # Each game's host library is in the APK, and the picked code is in it.
+          for g in ${GAMES//,/ }; do
+            unzip -l "$APK" "lib/arm64-v8a/libnxhost_$g.so" > /dev/null || { echo "::error::no libnxhost_$g.so in the APK"; exit 1; }
+          done
+          if grep -q 4188207a16b62411e2f61e9da3b7c692ca8af6db compiler/banana/picks.tsv; then
+            unzip -p "$APK" "lib/arm64-v8a/libnxhost_0400486024DEC000.so" | grep -aq DM_VK_OQ_SPLIT_EVERY \
+              && echo "DM_VK_OQ_SPLIT_EVERY is in the Ocarina host" | tee -a out/build-info.txt \
+              || { echo "::error::the Ocarina host does not read DM_VK_OQ_SPLIT_EVERY"; exit 1; }
+          fi
+          # The stage libraries went in unchanged.
+          for so in libnxpack.so libdmsh_xlate.so libpython3.14.so; do
+            a=$(unzip -p official.apk "lib/arm64-v8a/$so" | sha256sum | cut -d' ' -f1)
+            b=$(unzip -p "$APK" "lib/arm64-v8a/$so" | sha256sum | cut -d' ' -f1)
+            [ "$a" = "$b" ] && echo "$so: same as the official APK" || echo "::warning::$so differs from the official APK"
+          done | tee -a out/build-info.txt
+          cat out/build-info.txt
+
+      - name: Keep the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: banana-native-f7-apk
+          path: out
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: banana-native-f7-logs
+          path: logs
+          if-no-files-found: ignore

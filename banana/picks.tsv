@@ -1,0 +1,10 @@
+# Upstream commits applied on top of BASE_TAG, in order. One line per commit:
+#   <commit SHA><TAB><path>[ <path> ...]
+# Only the listed paths are taken from each commit, so profile, shader and documentation changes stay out
+# unless they are listed: a pack prepared by the official app keeps fitting.
+#
+# PR #629 (merged 30 Nov 2026): Keep cave walls closes the depth pass at only every n-th occlusion report.
+# Commit 1 adds the DM_VK_OQ_SPLIT_EVERY switch and the profile key's reader; commit 2 only moves
+# Ocarina's profile value from 4 to 3 and documents it. The profile file (game.tsv) is left out on purpose:
+# set DM_VK_OQ_SPLIT_EVERY=3 in the game's environment lines instead (banana/README.md).
+4188207a16b62411e2f61e9da3b7c692ca8af6db	dm/gfx/vk_android/vka_exec.c dm/games/game.py
