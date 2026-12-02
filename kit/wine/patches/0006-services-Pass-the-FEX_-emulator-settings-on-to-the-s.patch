@@ -1,0 +1,49 @@
+From 5c83bfb4d901495ed1b3bab8b3790994a9f69f0a Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 1 Dec 2026 18:45:15 -0600
+Subject: [PATCH 6/6] services: Pass the FEX_* emulator settings on to the
+ services it starts
+
+services.exe gave a service a fresh environment that kept only a few FEX
+variables, so services ran under FEX's defaults (for example SMC checks
+by memory tracking) instead of the container's preset.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
+---
+ programs/services/services.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/programs/services/services.c b/programs/services/services.c
+index 10a059d..79b93a6 100644
+--- a/programs/services/services.c
++++ b/programs/services/services.c
+@@ -1057,6 +1057,25 @@ found:
+                 RtlSetEnvironmentVariable( (WCHAR **)&environment, &name, &value );
+             }
+         }
++        /* Pass on every FEX_* setting too (SMC checks, TSO and the rest of the emulator's
++         * configuration), so a service runs under the same emulator settings as the program
++         * that started it instead of the defaults. */
++        {
++            WCHAR *strings = GetEnvironmentStringsW(), *p;
++
++            for (p = strings; p && *p; p += wcslen( p ) + 1)
++            {
++                WCHAR *eq;
++                UNICODE_STRING value, name;
++
++                if (wcsncmp( p, L"FEX_", 4 ) || !(eq = wcschr( p, '=' ))) continue;
++                name.Buffer = p;
++                name.Length = name.MaximumLength = (eq - p) * sizeof(WCHAR);
++                RtlInitUnicodeString( &value, eq + 1 );
++                RtlSetEnvironmentVariable( (WCHAR **)&environment, &name, &value );
++            }
++            FreeEnvironmentStringsW( strings );
++        }
+         CloseHandle(token);
+     }
+ 
+-- 
+2.43.0
+

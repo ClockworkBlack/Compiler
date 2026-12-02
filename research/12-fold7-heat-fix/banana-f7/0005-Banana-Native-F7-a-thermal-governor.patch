@@ -1,0 +1,838 @@
+From 08df6dcbc6f209ee07d91b3d62967c53b9bdc8b9 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 12:28:43 +0000
+Subject: [PATCH] Banana Native F7: a thermal governor: a notice at a hot
+ start, and less work while the phone is hot
+
+On a Galaxy Z Fold 7 (SM-F966U1, Qualcomm 0x80320027, 2026-12-01) Ocarina of Time was started
+with the phone at thermal status 4 (critical; headroom 1.16). The system held the GPU at
+160-222 MHz of 1,200 and the CPU at 960-2,000 MHz of 3,532 / 4,473; the menus held 30 fps
+and the first 3D scene ran at 3-5 fps for the 149 s the player gave it. The host went on as on
+a cool phone: a prewarm thread compiled to the end (52 of the process's 178 CPU-seconds in the
+first 85 s) and the frame step kept the 30 fps cap. Nothing said so before the start, and the
+thermal cap of hle_nvn.c never engages on Android (dm_thermal_now is the Mac's default, -1).
+
+At a start (GameActivity heatHold, HeatStart.java):
+- with thermal status 2 or more, or a thermal headroom of 0.85 or more, a notice with the
+  readings before anything of the game runs. It reads the phone every 2 s and says when it has
+  cooled; Start anyway is always there, Back ends the start. DM_START_HOT=0 leaves it out.
+- every start's log has one "[nxlaunch] heat at start:" line with the readings.
+
+In play (vka_thermal.h, vka_perf.c thermal_main: a thread of its own reads AThermal's status
+once a second and the headroom every 5 s). Each part has its own status to start from (0 =
+never) and all share one calm time before they end (DM_VK_THERMAL_CALM_S, 30 s):
+- DM_VK_THERMAL_FLOOR (new, live, default 1): the GPU clock floor is 0 (vka_dev.c floor_top).
+- DM_VK_THERMAL_COMPILE (new, live, 2): background pipeline compiles run one at a time
+  (vka_pso.c gate_slots).
+- DM_VK_THERMAL_SPEC (new, live, 3): prewarm and the optimizer wait; the compiles a draw
+  waits for go on (vka_pso.c gate_enter).
+- DM_VK_THERMAL_CAP (new, live, 3) or DM_VK_THERMAL_HEADROOM (new, live, 1.0): the frame step
+  holds 20 fps, three vsyncs a frame at full game speed (hle_fpslock.c dm_fps_heat_step_set).
+  The player's cap is not changed and comes back afterwards.
+- DM_VK_THERMAL=0 (new, live) turns the governor off.
+- DM_VK_TEST_THERMAL=<status> (new, live, diagnostic): the governor acts on that status
+  instead of the phone's, to watch each part on a cool phone.
+Every change is one "[vk] thermal governor:" log line, and the pace line carries the parts.
+
+Applies after pick 024b2509 (PR #710), which gives floor_top its floor_def form.
+Tests: t_android_thermal (new), t_android_psogate and t_fpslock extended.
+Nine rows each in docs/env_switches.tsv and docs/advanced_settings.tsv.
+Not yet built for Android and not yet run on a phone.
+---
+ .../dev/nxnative/android/GameActivity.java    |  65 ++++++++++++
+ .../java/dev/nxnative/android/HeatStart.java  |  78 ++++++++++++++
+ dm/gfx/vk_android/vka_dev.c                   |   7 +-
+ dm/gfx/vk_android/vka_perf.c                  |  87 +++++++++++++--
+ dm/gfx/vk_android/vka_pso.c                   |  17 ++-
+ dm/gfx/vk_android/vka_psogate.h               |   7 ++
+ dm/gfx/vk_android/vka_thermal.h               |  78 ++++++++++++++
+ dm/host/hle_fpslock.c                         |  28 ++++-
+ dm/host/tests/Makefile                        |   5 +
+ dm/host/tests/t_android_psogate.c             |   9 ++
+ dm/host/tests/t_android_thermal.c             | 100 ++++++++++++++++++
+ dm/host/tests/t_fpslock.c                     |  15 +++
+ docs/advanced_settings.tsv                    |   9 ++
+ docs/env_switches.tsv                         |   9 ++
+ 14 files changed, 498 insertions(+), 16 deletions(-)
+ create mode 100644 android/app/src/main/java/dev/nxnative/android/HeatStart.java
+ create mode 100644 dm/gfx/vk_android/vka_thermal.h
+ create mode 100644 dm/host/tests/t_android_thermal.c
+
+diff --git a/android/app/src/main/java/dev/nxnative/android/GameActivity.java b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+index d55cdfa..d0b7694 100644
+--- a/android/app/src/main/java/dev/nxnative/android/GameActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+@@ -754,6 +754,69 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+         } catch (RuntimeException e) { /* no answer: left as it was */ }
+     }
+ 
++    // ---- The heat check before the host starts (Banana Native F7, HeatStart): a phone that is already warm (thermal status moderate or worse, or a thermal headroom of
++    // 0.85 or more) gets a notice with its readings before anything of the game runs. It follows the readings every 2 s and says when the phone has cooled; Start anyway
++    // is always there (never a block: a phone's thermal service can read hot while it is cool), Back ends the start, DM_START_HOT=0 (Advanced, env.txt, the game's own
++    // lines or env-<id>.txt) leaves the notice out. The screen may switch off while it waits (the display is a part of the heat); the game's start keeps it on again.
++    // The game's log gets the readings of every start as one "[nxlaunch] heat at start:" line, notice or not ----
++    private boolean heatDone;
++    private String heatLine;   // the game's log line (after the start, with the readiness check's)
++    private float batteryC() {
++        Intent b = registerReceiver(null, new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED));   // the sticky broadcast, as the overlay reads it: no receiver is registered
++        int t = b == null ? Integer.MIN_VALUE : b.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, Integer.MIN_VALUE);
++        return t == Integer.MIN_VALUE ? Float.NaN : t / 10f;
++    }
++    /** true: the start waits for the notice (it calls start() again when the player goes on) */
++    private boolean heatHold(String id) {
++        if (heatDone) return false;
++        heatDone = true;
++        final int st0 = LayerWatch.thermal(this);
++        final float head0 = LayerWatch.headroom(this), bat0 = batteryC();
++        File files = getExternalFilesDir(null);
++        List<String> lines = new ArrayList<>(AdvancedSettings.lines(this, id, PROTECTED));   // in start()'s order: the later line wins
++        lines.addAll(quietEnv(new File(files, "env.txt")));
++        lines.addAll(envLines(Prefs.gameEnv(this, id)));
++        lines.addAll(quietEnv(new File(files, "env-" + id + ".txt")));
++        boolean on = HeatStart.on(lines);
++        if (!on || !HeatStart.warm(st0, head0)) {
++            heatLine = HeatStart.logLine(st0, head0, bat0, !on ? "no notice (DM_START_HOT=0)" : "cool enough, no notice");
++            return false;
++        }
++        final long since = android.os.SystemClock.elapsedRealtime();
++        final TextView msg = new TextView(this);
++        int p = Math.round(20 * getResources().getDisplayMetrics().density);
++        msg.setPadding(p, p / 2, p, 0);
++        msg.setTextSize(15);
++        msg.setText(HeatStart.message(st0, head0, bat0, false, 0));
++        final boolean[] gone = {false};
++        final AlertDialog d = new AlertDialog.Builder(this).setTitle(HeatStart.title(st0, head0)).setView(msg).setCancelable(false)
++                .setPositiveButton(Words.s("game_heat_start_anyway", "Start anyway"), (dd, w) -> {
++                    gone[0] = true;
++                    getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
++                    heatLine = HeatStart.logLine(st0, head0, bat0, "the notice was shown; started after " + (android.os.SystemClock.elapsedRealtime() - since) / 1000 + " s at "
++                            + HeatStart.readings(LayerWatch.thermal(this), LayerWatch.headroom(this), batteryC()));
++                    start();
++                })
++                .setNegativeButton(Tx.s(R.string.common_back), (dd, w) -> { gone[0] = true; end(); })
++                .create();
++        d.show();
++        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);   // (onCreate set it for the game)
++        final int[] cool = {0};
++        ui.postDelayed(new Runnable() {
++            @Override public void run() {
++                if (gone[0] || isFinishing()) return;
++                int st = LayerWatch.thermal(GameActivity.this);
++                float head = LayerWatch.headroom(GameActivity.this);   // (asked of the system every 10 s at most, LayerWatch)
++                cool[0] = HeatStart.coolRun(cool[0], st, head);
++                boolean cooled = HeatStart.cooled(cool[0]);
++                msg.setText(HeatStart.message(st, head, batteryC(), cooled, (android.os.SystemClock.elapsedRealtime() - since) / 1000));
++                d.getButton(AlertDialog.BUTTON_POSITIVE).setText(cooled ? Words.s("game_heat_start", "Start") : Words.s("game_heat_start_anyway", "Start anyway"));
++                ui.postDelayed(this, HeatStart.POLL_MS);
++            }
++        }, HeatStart.POLL_MS);
++        return true;
++    }
++
+     // ---- Cheats (Game settings › Cheats, Cheats.java): with the switch on, the pack's profile cheat file and the player's imported ones merged into the game's cheats
+     // folder with the toggles as <build>.enabled, passed as DM_CHEATS; the in-game panel lists cheatList. Switch off: nothing passed, nothing listed ----
+     private List<Cheats.Entry> cheatList = java.util.Collections.emptyList();
+@@ -789,6 +852,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+             Pack pack = Pack.read(packDir);
+             String romfs = pack.romfsPath(game);   // a folder's RomFS folder, or <file>.nup:<selector>/romfs (NUP.md)
+             if (romfs == null) throw new IOException(Nup.isNup(game) ? game.getName() + " has no " + pack.romfsSelector() + " with a RomFS" : "no RomFS in " + game);
++            if (heatHold(id)) return;   // Banana Native F7: a phone that is already hot says so before anything of the game runs (HeatStart)
+             if (readinessHold(id)) return;   // after the pack's own checks (a missing pack says so first), before the save is locked or anything is written
+             // A .nup used where it is (PickedNup): the host gets a descriptor of it, fd:<n>/<name>, wherever it would get the file's path (DM_ROMFS, the add-on links);
+             // it stays open for this process's life, and the host duplicates it for each image it opens (nup_image.h)
+@@ -915,6 +979,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+             runIntent = new Intent(getIntent());
+             if ("java".equals(testCrash)) { Native.note("[RED] DM_TEST_CRASH=java: an exception on the main thread in 10 s"); ExitWatch.testCrash(ui); }   // =native: nxlaunch.c
+             if (readinessLine != null) Native.note(readinessLine + (triedAnyway ? "; the player chose Try anyway" : ""));   // the readiness check (readinessHold)
++            if (heatLine != null) Native.note(heatLine);   // the heat check (heatHold)
+             Native.note("[nxlaunch] game: " + game + (nupFd >= 0 ? " (.nup used where it is, descriptor " + nupFd + ")" : Nup.isNup(game) ? " (.nup)" : " (folder)") + ", DM_ROMFS " + romfs
+                     + ", pack " + packDir);
+             Native.note("[nxlaunch] save: " + save + " (" + saveHow + ")" + (saveNote != null ? "; " + saveNote : ""));
+diff --git a/android/app/src/main/java/dev/nxnative/android/HeatStart.java b/android/app/src/main/java/dev/nxnative/android/HeatStart.java
+new file mode 100644
+index 0000000..15ba10a
+--- /dev/null
++++ b/android/app/src/main/java/dev/nxnative/android/HeatStart.java
+@@ -0,0 +1,78 @@
++package dev.nxnative.android;
++
++import java.util.List;
++import java.util.Locale;
++
++/**
++ * The heat check before a game starts (Banana Native F7; GameActivity.heatHold), the part that needs no Android classes, so a JVM test can run it: whether the phone
++ * is too warm to start a game on, the notice's words and the line for the game's log. On a Galaxy Z Fold 7 (2026-12-01) Ocarina of Time was started three times in
++ * one evening with the phone at thermal status 2, then 4: at 4 the system held the GPU at 160-222 MHz of 1,200 and the first 3D scene ran at 3-5 fps, and
++ * nothing said so before the start (the overlay's dot turns red only once the game runs). The notice never blocks: Start anyway is always there, the phone's
++ * readings are shown (a phone whose thermal service says "severe" while it is cool, docs/reference/packing.md "Prepare stays paused as too hot on a phone that is
++ * cool", must not lock its owner out), and DM_START_HOT=0 (Advanced, env.txt or the game's own lines) leaves the notice out. Every start's log gets the readings
++ * as one line ({@link #logLine}), notice or not, so a log says what state the phone was started in.
++ */
++final class HeatStart {
++    private HeatStart() {}
++
++    /** PowerManager.THERMAL_STATUS_MODERATE: the notice shows from here (the overlay's red dot, Overlay.level) */
++    static final int STATUS_WARM = 2;
++    /** getThermalHeadroom(10) from which it shows too (the overlay's yellow, LayerGuard.HEADROOM_WARM; 1.0 is the severe limit) */
++    static final float HEADROOM_WARM = 0.85f;
++    /** The notice reads the phone again this often, and says the phone has cooled after this many cool readings in a row */
++    static final long POLL_MS = 2000;
++    static final int COOL_READINGS = 5;
++
++    /** Whether a start stops for the notice. A status below 0 and a NaN headroom are "not known" and never a reason */
++    static boolean warm(int status, float headroom) { return status >= STATUS_WARM || headroom >= HEADROOM_WARM; }
++
++    /** Severe or worse, or at the severe limit (PowerManager.THERMAL_STATUS_SEVERE, LayerGuard.HEADROOM_HOT): the system throttles hard from here, and the notice says so */
++    static boolean hot(int status, float headroom) { return status >= 3 || headroom >= 1.0f; }
++
++    /** The notice's title */
++    static String title(int status, float headroom) {
++        return hot(status, headroom) ? Words.s("game_heat_title_hot", "The phone is hot") : Words.s("game_heat_title_warm", "The phone is warm");
++    }
++
++    /** Cool readings in a row after this one (run: the count before it) */
++    static int coolRun(int run, int status, float headroom) { return warm(status, headroom) ? 0 : run + 1; }
++
++    static boolean cooled(int run) { return run >= COOL_READINGS; }
++
++    /** The check is on unless the last DM_START_HOT line of the run's environment (KEY=VALUE lines, later ones win) says 0 */
++    static boolean on(List<String> env) {
++        boolean on = true;
++        for (String kv : env) if (kv.startsWith("DM_START_HOT=")) on = !kv.substring(13).trim().equals("0");
++        return on;
++    }
++
++    /** PowerManager's thermal status in a word (0 none ... 6 shutdown) */
++    static String statusName(int s) {
++        String[] n = {"none", "light", "moderate", "severe", "critical", "emergency", "shutdown"};
++        return s >= 0 && s < n.length ? n[s] : "not known";
++    }
++
++    /** "thermal status 4 (critical), headroom 1.16, battery 43 C": what the phone says, for the notice and the log (batteryC NaN: left out) */
++    static String readings(int status, float headroom, float batteryC) {
++        StringBuilder s = new StringBuilder("thermal status ").append(status).append(" (").append(statusName(status)).append(')');
++        s.append(", headroom ").append(Float.isNaN(headroom) ? "not known" : String.format(Locale.ROOT, "%.2f", headroom));
++        if (!Float.isNaN(batteryC)) s.append(String.format(Locale.ROOT, ", battery %.0f C", batteryC));
++        return s.toString();
++    }
++
++    /** The notice's text: the readings, then what they mean and what to do; cooled: the phone has read cool COOL_READINGS times in a row since */
++    static String message(int status, float headroom, float batteryC, boolean cooled, long waitedS) {
++        String r = readings(status, headroom, batteryC);
++        if (cooled) return Words.s("game_heat_cooled", "The phone has cooled (%1$s) after %2$d s. Start the game now.", r, waitedS);
++        String what = hot(status, headroom)
++                ? Words.s("game_heat_hot", "Android slows the processor and the graphics chip hard while it is this hot: the game would run at a fraction of its frame rate and keep the phone hot.")
++                : Words.s("game_heat_warm", "Android starts to slow the processor and the graphics chip from here, and a game started on a warm phone gets hot sooner.");
++        return Words.s("game_heat_message", "The phone reports %1$s. %2$s Let it cool first: out of its case, off the charger, other apps closed, the screen off. "
++                + "This notice follows the readings (%3$d s so far).", r, what, waitedS);
++    }
++
++    /** The log's line once the game has started, at every start: the readings at the start's first look, and what happened then (no notice, or how long it was shown and the readings when the player went on) */
++    static String logLine(int status, float headroom, float batteryC, String then) {
++        return "[nxlaunch] heat at start: " + readings(status, headroom, batteryC) + ": " + then;
++    }
++}
+diff --git a/dm/gfx/vk_android/vka_dev.c b/dm/gfx/vk_android/vka_dev.c
+index dede1a4..827bb9c 100644
+--- a/dm/gfx/vk_android/vka_dev.c
++++ b/dm/gfx/vk_android/vka_dev.c
+@@ -286,6 +286,7 @@ static int init_once(void) {
+     if (x_ph && fph.queuePerfHint) V.perf_hint = (void *)vk.vkGetDeviceProcAddr(V.dev, "vkQueueSetPerfHintQCOM");
+     VLOG("GPU clock floor (VK_QCOM_queue_perf_hint): %s", V.perf_hint ? "available (DM_VK_GPU_FLOOR)" : x_ph ? "extension without the feature" : "not on this device");
+     vka_kgsl_after(V.perf_hint != NULL);
++    { int vka_thermal_floor_off(void); vka_thermal_floor_off(); }   // Banana Native F7: the thermal governor's first reading (vka_perf.c), here and not on a frame's thread
+ #if defined(__ANDROID__)
+     { int vka_floor_adpf(void), vka_floor_kgsl(void); if (!V.perf_hint && !vka_floor_kgsl()) VLOG("GPU clock floor through ADPF: %s", vka_floor_adpf() ? "each frame's span and GPU time reported against the game's shortest period (DM_VK_GPU_FLOOR_ADPF)" : "off (DM_VK_GPU_FLOOR=0 or DM_VK_GPU_FLOOR_ADPF=0)"); }
+ #endif
+@@ -1394,7 +1395,11 @@ static int floor_mode(void) { return V.perf_hint || g_kg_n ? VKA_ENV("DM_VK_GPU_
+ // lacked KGSL_CONTEXT_PWR_CONSTRAINT, DM_VK_KGSL_FILTER), so the governor was what those phones had. The queue hint (Qualcomm's drivers) and the KGSL floor on a GMU-DCVS
+ // kernel (the Adreno 840, where Donkey Kong Bananza needs it) keep 100. Not cached with its default: Keep GPU clock up and the kernel's form are read each time
+ static int floor_def(void) { return g_kg_n && g_kg_host && !VKA_ENV("DM_VK_ADPF_SPAN_ANY", 0) ? 0 : 100; }
+-static int floor_top(void) { int s = VKA_ENV("DM_VK_GPU_FLOOR", -1); if (s < 0) s = floor_def(); return s > 100 ? 100 : s; }
++// Banana Native F7: no floor while the phone is warm (the thermal governor, vka_perf.c vka_thermal_floor_off: thermal status DM_VK_THERMAL_FLOOR or more, and the calm
++// time after it), whatever DM_VK_GPU_FLOOR and Keep GPU clock up say: the driver's governor then lowers the clock where the frame leaves room, which a floor of
++// "highest" (all a host-DCVS kernel takes) never does. Every reader of the floor goes through here (the ADPF floor, vka_floor_on's span reports, the tail mode)
++int vka_thermal_floor_off(void);
++static int floor_top(void) { if (vka_thermal_floor_off()) return 0; int s = VKA_ENV("DM_VK_GPU_FLOOR", -1); if (s < 0) s = floor_def(); return s > 100 ? 100 : s; }
+ // The floor without VK_QCOM_queue_perf_hint and without the KGSL constraint above (a driver that is not on KGSL, or DM_VK_GPU_FLOOR_KGSL=0): the ADPF session (vka_perf.c) reports each frame's span (recording start to the GPU end of
+ // its last submission) with its GPU time against the shortest period, so the system raises the clocks the frame's work runs on when the frame takes longer than the period
+ // the game could run at. Before 2026-11-05 there was no floor at all there: on Turnip DKB stayed at 20 fps with 33-36 ms of GPU time a frame, as the system driver did with
+diff --git a/dm/gfx/vk_android/vka_perf.c b/dm/gfx/vk_android/vka_perf.c
+index b9cbd41..d36b01c 100644
+--- a/dm/gfx/vk_android/vka_perf.c
++++ b/dm/gfx/vk_android/vka_perf.c
+@@ -10,6 +10,7 @@
+ #if defined(__ANDROID__)
+ #include "vka.h"
+ #include "vka_pace.h"
++#include "vka_thermal.h"
+ #include <dlfcn.h>
+ #include <stdlib.h>
+ #include <sys/resource.h>
+@@ -174,12 +175,81 @@ void vka_perf_frame(double period_s) {
+ // panel's refresh show whether the panel runs below the game's rate (vka_present.c frame_rate, DM_VK_FRAME_RATE_HOLD)
+ void vka_worker_waits(uint64_t *room_ns, uint64_t *sub_ns); uint64_t vka_worker_sub_cpu(void); void mtl_stats(uint64_t *passes, uint64_t *draws);
+ const char *vka_floor_state(int *pct, int *res); void vka_present_rates(int *fps, double *hz);
++// The phone's thermal service (AThermal_*, libandroid: the manager and the status from API 30, the headroom from 31; looked up at run time as the hint session's calls
++// are). Each call is a binder call into the system, so after the first reading (at the device's creation) none is made on a thread that carries a frame: the
++// governor's thread asks and the others read what it kept
++static struct { pthread_once_t once; void *mgr; int (*st)(void *); float (*hr)(void *, int); } TH = {.once = PTHREAD_ONCE_INIT};
++static void th_open(void) {
++    void *h = dlopen("libandroid.so", RTLD_NOW); void *(*acq)(void) = h ? (void *(*)(void))dlsym(h, "AThermal_acquireManager") : NULL;
++    if (acq) { TH.mgr = acq(); TH.st = (int (*)(void *))dlsym(h, "AThermal_getCurrentThermalStatus"); TH.hr = (float (*)(void *, int))dlsym(h, "AThermal_getThermalHeadroom"); }
++}
++static int th_status(void) { pthread_once(&TH.once, th_open); return TH.mgr && TH.st ? TH.st(TH.mgr) : -1; }
++static float th_headroom(void) { pthread_once(&TH.once, th_open); return TH.mgr && TH.hr ? TH.hr(TH.mgr, 0) : __builtin_nanf(""); }
++
++// ---------- The thermal governor (vka_thermal.h; Banana Native F7) ----------
++// A thread of its own (dm-thermal, nice 10) reads the thermal status once a second and the headroom every 5 s (the pace line's rate before, which the Fold 7 answered
++// with a number 26 times of 26 while the launcher's overlay asked every 2 s as well), steps the policy (vkth_step) and applies what changed: the GPU clock floor off
++// (vka_dev.c floor_top reads vka_thermal_floor_off), the background pipeline compiles one at a time and the speculative ones held (vka_pso.c gate_slots / gate_enter
++// read vka_thermal_compile), the frame step at 20 fps (hle_fpslock.c dm_fps_heat_step_set). Every change is one log line with the readings, and the pace line carries
++// the parts. The first reading is taken at the device's creation (vka_dev.c init_once), so a start on a hot phone holds the
++// prewarm list from its first key. While the pipeline threads are paused (the app in the background or paused, vka_pso_pause) it reads every 5 s, so a pause that cools
++// the phone ends the parts. The switches are live: DM_VK_THERMAL=0 off; DM_VK_THERMAL_FLOOR / _COMPILE / _SPEC / _CAP the status each part starts from (1, 2, 3, 3; 0
++// never); DM_VK_THERMAL_HEADROOM the headroom the cap starts from as well (1.0; 0 not used); DM_VK_THERMAL_CALM_S the calm time before a part ends (30)
++__attribute__((weak)) void dm_fps_heat_step_set(int fps) { (void)fps; }   // hle_fpslock.c (weak here: a build of the replay without the host)
++int vka_pso_paused(void);   // vka_pso.c
++static _Atomic int g_th_up, g_th_floor, g_th_compile, g_th_cap, g_th_status = -1; static _Atomic uint32_t g_th_headbits = 0x7fc00000u;   // (the headroom's bits: NaN)
++static pthread_mutex_t g_th_mu = PTHREAD_MUTEX_INITIALIZER; static vkth g_th; static uint64_t g_th_head_t;
++static vkth_cfg th_cfg(void) {
++    vkth_cfg c = vkth_defaults();
++    c.on = VKA_ENV("DM_VK_THERMAL", 1) != 0;
++    c.floor_status = VKA_ENV("DM_VK_THERMAL_FLOOR", VKTH_LIGHT); c.compile_status = VKA_ENV("DM_VK_THERMAL_COMPILE", VKTH_MODERATE);
++    c.spec_status = VKA_ENV("DM_VK_THERMAL_SPEC", VKTH_SEVERE); c.cap_status = VKA_ENV("DM_VK_THERMAL_CAP", VKTH_SEVERE);
++    c.cap_headroom = (float)VKA_ENVF("DM_VK_THERMAL_HEADROOM", 1.0);
++    int calm = VKA_ENV("DM_VK_THERMAL_CALM_S", 30); c.calm_ns = (uint64_t)(calm > 0 ? calm : 0) * 1000000000ull;
++    return c;
++}
++// DM_VK_TEST_THERMAL=<status> (live; unset or -1: the phone's own): the governor acts on that status instead of the phone's, so each part, the calm time and the
++// frame step's change can be watched on a cool phone ("env DM_VK_TEST_THERMAL=3" in ctl.txt, then "env DM_VK_TEST_THERMAL=-1"). The headroom stays the phone's, and
++// the pace line's thermal status too: only the governor's own line says "(DM_VK_TEST_THERMAL)"
++static void th_tick(void) {   // one reading: the sampler thread, and once the first caller's
++    vkth_cfg c = th_cfg(); uint64_t now = now_ns(); float h = __builtin_nanf(""); int st = -1, test = VKA_ENV("DM_VK_TEST_THERMAL", -1);
++    pthread_mutex_lock(&g_th_mu);
++    if (c.on) {
++        st = th_status();
++        if (!g_th_head_t || now - g_th_head_t >= 5000000000ull) { h = th_headroom(); g_th_head_t = now; }
++    }
++    int real = st; if (c.on && test >= 0) st = test;
++    int first = !atomic_load(&g_th_up), changed = vkth_step(&g_th, &c, st, h, now);
++    int fl = vkth_floor_off(&g_th), cp = vkth_compile(&g_th), cap = vkth_cap(&g_th); float head = vkth_headroom_known(&g_th, now) ? g_th.headroom : __builtin_nanf("");
++    atomic_store(&g_th_status, real); uint32_t hb; memcpy(&hb, &head, sizeof hb); atomic_store(&g_th_headbits, hb);
++    atomic_store(&g_th_floor, fl); atomic_store(&g_th_compile, cp); atomic_store(&g_th_cap, cap); atomic_store(&g_th_up, 1);
++    pthread_mutex_unlock(&g_th_mu);
++    if (changed) dm_fps_heat_step_set(cap);
++    if (changed || first)
++        VLOG("thermal governor: status %d (%s)%s, headroom %.2f: GPU clock floor %s, background pipeline compiles %s, frame step %s%s", st, vkth_status_name(st),
++             st != real ? " (DM_VK_TEST_THERMAL, not the phone's)" : "", (double)head,
++             fl ? "off (the driver's governor)" : "as set", cp == 3 ? "one at a time, prewarm and optimizer held" : cp == 2 ? "prewarm and optimizer held" : cp ? "one at a time" : "as memory allows",
++             cap ? "held at 20 fps" : "at the frame rate cap", !c.on ? " (off: DM_VK_THERMAL=0)" : fl || cp || cap ? " (DM_VK_THERMAL=0 turns this off)" : "");
++}
++static void *thermal_main(void *a) {
++    (void)a; pthread_setname_np(pthread_self(), "dm-thermal"); setpriority(PRIO_PROCESS, 0, 10);
++    for (;;) { usleep(vka_pso_paused() ? 5000000 : 1000000); th_tick(); }
++    return NULL;
++}
++static void th_start_once(void) {
++    th_tick();
++    pthread_once(&TH.once, th_open);
++    if (!TH.mgr || !TH.st) { VLOG("thermal governor: this system has no thermal service to ask (AThermal): nothing is governed"); return; }   // (no thread: there is nothing to read)
++    pthread_t th; if (!pthread_create(&th, NULL, thermal_main, NULL)) pthread_detach(th); else VRED("thermal governor: no thread; the first reading stays");
++}
++static void th_start(void) { static pthread_once_t once = PTHREAD_ONCE_INIT; if (!atomic_load_explicit(&g_th_up, memory_order_relaxed)) pthread_once(&once, th_start_once); }
++int vka_thermal_floor_off(void) { th_start(); return atomic_load_explicit(&g_th_floor, memory_order_relaxed); }   // vka_dev.c floor_top
++int vka_thermal_compile(void) { th_start(); return atomic_load_explicit(&g_th_compile, memory_order_relaxed); }   // vka_pso.c: bit 0 one at a time, bit 1 the speculative ones wait
++// The pace line's readings: the governor's own when it runs (no second caller of the headroom), else asked here
+ static int pace_thermal(float *headroom) {   // the thermal status (-1: not available) and the headroom (NaN when the platform has none)
+-    static int looked; static void *mgr; static int (*st)(void *); static float (*hr)(void *, int);
+-    if (!looked) { looked = 1; void *h = dlopen("libandroid.so", RTLD_NOW); void *(*acq)(void) = h ? (void *(*)(void))dlsym(h, "AThermal_acquireManager") : NULL;
+-                   if (acq) { mgr = acq(); st = (int (*)(void *))dlsym(h, "AThermal_getCurrentThermalStatus"); hr = (float (*)(void *, int))dlsym(h, "AThermal_getThermalHeadroom"); } }
+-    *headroom = mgr && hr ? hr(mgr, 0) : __builtin_nanf("");
+-    return mgr && st ? st(mgr) : -1;
++    if (atomic_load(&g_th_up) && VKA_ENV("DM_VK_THERMAL", 1)) { uint32_t hb = atomic_load(&g_th_headbits); memcpy(headroom, &hb, sizeof hb); return atomic_load(&g_th_status); }
++    *headroom = th_headroom();
++    return th_status();
+ }
+ static void pace_cpu(char *b, size_t n) {   // "now/cap" MHz of each cpufreq policy
+     size_t o = 0; b[0] = 0;
+@@ -258,15 +328,16 @@ static void pace_tick(double period_s) {
+     double s = (now - P.t0) / 1e9, nf = f > P.f0 ? (double)(f - P.f0) : 0;
+     char itv[96], cpus[160], gpus[48]; vkpace_intervals(&P, itv, sizeof itv); pace_cpu(cpus, sizeof cpus); pace_gpu(gpus, sizeof gpus);
+     int fl = -1, flr = 0; const char *fk = vka_floor_state(&fl, &flr); int wfps = 0; double hz = 0; vka_present_rates(&wfps, &hz);
+-    float head; int th = pace_thermal(&head);
++    float head; int th = pace_thermal(&head), gcp = atomic_load(&g_th_compile);
+     int pct = H.report2 && H.wd_create && H.wd_gpu && VKA_ENV("DM_VK_ADPF_GPU", 1) ? span_pct() : 0;
+     pthread_mutex_lock(&g_mu); int have = g_state > 0 && g_s; int64_t tg = g_target; pthread_mutex_unlock(&g_mu);   // (other threads join the session under g_mu)
+     char adpf[64]; if (!have) snprintf(adpf, sizeof adpf, "no session"); else if (pct) snprintf(adpf, sizeof adpf, "span against %.1f ms", tg / 1e6); else snprintf(adpf, sizeof adpf, "present period against %.1f ms", tg / 1e6);
+     char flb[48]; if (fl < 0) snprintf(flb, sizeof flb, "%s", fk); else snprintf(flb, sizeof flb, "%s %d %% (%d)", fk, fl, flr);
+     VLOG("pace up to frame %llu (%.1f s): interval %s; %.1f fps; GPU busy p50/p90 %.1f/%.1f ms, recording start to GPU end p50/p90 %.1f/%.1f ms; replay recording %.1f ms a frame (its CPU %.1f), %.0f draws; "
+-         "GPU clock floor %s; ADPF %s; window %d fps, panel %.2f Hz; thermal %d, headroom %.2f; CPU MHz %s; GPU MHz %s",
++         "GPU clock floor %s; ADPF %s; window %d fps, panel %.2f Hz; thermal %d, headroom %.2f (governor: floor %s, compiles %s, cap %d); CPU MHz %s; GPU MHz %s",
+          (unsigned long long)f, s, itv, nf / s, vkpace_pct(P.gpu_us, P.ng, 50), vkpace_pct(P.gpu_us, P.ng, 90), vkpace_pct(P.span_us, P.ns, 50), vkpace_pct(P.span_us, P.ns, 90),
+-         nf ? (rec - P.rec0) / 1e6 / nf : 0.0, nf ? (cpu - P.cpu0) / 1e6 / nf : 0.0, nf ? (draws - P.draws0) / nf : 0.0, flb, adpf, wfps, hz, th, (double)head, cpus, gpus);
++         nf ? (rec - P.rec0) / 1e6 / nf : 0.0, nf ? (cpu - P.cpu0) / 1e6 / nf : 0.0, nf ? (draws - P.draws0) / nf : 0.0, flb, adpf, wfps, hz, th, (double)head,
++         atomic_load(&g_th_floor) ? "off" : "as set", gcp == 3 ? "one, speculative held" : gcp == 2 ? "speculative held" : gcp ? "one" : "free", atomic_load(&g_th_cap), cpus, gpus);
+     pace_cost(f, nf, draws - P.draws0, nf ? (rec - P.rec0) / 1e6 / nf : 0.0);
+     vkpace_reset(&P, now, f, draws, rec, cpu);
+ }
+diff --git a/dm/gfx/vk_android/vka_pso.c b/dm/gfx/vk_android/vka_pso.c
+index 8174553..2aef227 100644
+--- a/dm/gfx/vk_android/vka_pso.c
++++ b/dm/gfx/vk_android/vka_pso.c
+@@ -27,6 +27,7 @@ static pthread_mutex_t g_mu = PTHREAD_MUTEX_INITIALIZER;
+ // submission), so a backgrounded app does not keep compiling on the CPU for minutes
+ static _Atomic int g_pso_paused;
+ void vka_pso_pause(int on) { atomic_store(&g_pso_paused, on != 0); }
++int vka_pso_paused(void) { return atomic_load_explicit(&g_pso_paused, memory_order_relaxed); }   // (vka_perf.c: the thermal governor reads the phone less often meanwhile)
+ static void pause_point(void) { while (atomic_load_explicit(&g_pso_paused, memory_order_relaxed)) usleep(100000); }
+ // The keys' hash, 8 bytes a step: the draw path hashes a pipeline key (about 1 KB) per draw, and FNV a byte at a time took 1 us of it on the Adreno 840 phone's cores
+ static inline uint64_t fnv(const void *p, size_t n, uint64_t h) { return vka_pw_fnv(p, n, h); }
+@@ -906,6 +907,7 @@ static int pw_heavy_hold(uint64_t key, uint64_t heavy_ns) {
+ // The memory and maps it reads are refreshed at most every 500 ms, by the thread that finds them stale, outside the gate's lock (/proc/self/maps takes milliseconds)
+ static uint64_t mem_avail_mb(void);
+ int plat_maps_count(int *max);
++int vka_thermal_compile(void);   // vka_perf.c, the thermal governor (vka_thermal.h vkth_compile): bit 0 one compile at a time, bit 1 the speculative ones wait
+ static pthread_mutex_t g_gate_mu = PTHREAD_MUTEX_INITIALIZER; static pthread_cond_t g_gate_cv = PTHREAD_COND_INITIALIZER;
+ static vkpg_state g_gate; static _Atomic int g_gate_slots = 1, g_gate_slots_logged, g_gate_maps = -1, g_gate_mx; static _Atomic uint64_t g_gate_spec_held; static _Atomic uint64_t g_gate_t, g_gate_frame_wait_ns, g_gate_spec_wait_ns;
+ // DM_VK_PSO_SLOTS's default: 1 on Turnip (driverID), 4 elsewhere (vka_psogate.h vkpg_cap_default)
+@@ -920,11 +922,13 @@ static int gate_slots(void) {
+         // Z Fold 7 (16 GB, Qualcomm 0x80320027, 2026-12-01) Ocarina's first save load from a fresh cache ran two compiles at 2.4-2.8 GB available while other apps held
+         // 7.4 GB in zram; 2.3 GB of the game went to swap and lmkd closed it. With the reserve, one compile runs under 4 GB available and one more per 512 MB above
+         uint64_t keep = (uint64_t)VKA_ENV("DM_VK_PSO_MEM_KEEP_MB", 2048), avs = av && keep ? (av > keep ? av - keep : 1) : av;
+-        int cap = gate_cap(), n = vkpg_slots(avs, maps, mx, cap), was = atomic_exchange(&g_gate_slots, n);
++        // Banana Native F7: on a warm phone (the thermal governor, vka_thermal.h: thermal status DM_VK_THERMAL_COMPILE or more) one at a time whatever memory allows
++        int cap = gate_cap(), heat = vka_thermal_compile(), n = vkpg_slots_heat(vkpg_slots(avs, maps, mx, cap), heat), was = atomic_exchange(&g_gate_slots, n);
+         atomic_store(&g_gate_maps, maps); atomic_store(&g_gate_mx, mx);
+         if ((n != was || !last) && atomic_fetch_add(&g_gate_slots_logged, 1) < 32)
+-            VLOG("background pipeline compiles: %d at once (was %d): MemAvailable %llu MiB, memory maps %d of %d (DM_VK_PSO_SLOTS at most %d%s)", n, was, (unsigned long long)av, maps, mx,
+-                 cap, getenv("DM_VK_PSO_SLOTS") ? "" : VKA_ENV("DM_VK_RAM_SAVER", 0) >= 2 ? ", 1 by default with RAM saver Strong" : V.driver_id == VK_DRIVER_ID_MESA_TURNIP ? ", 1 on Turnip by default" : "");
++            VLOG("background pipeline compiles: %d at once (was %d): MemAvailable %llu MiB, memory maps %d of %d (DM_VK_PSO_SLOTS at most %d%s)%s", n, was, (unsigned long long)av, maps, mx,
++                 cap, getenv("DM_VK_PSO_SLOTS") ? "" : VKA_ENV("DM_VK_RAM_SAVER", 0) >= 2 ? ", 1 by default with RAM saver Strong" : V.driver_id == VK_DRIVER_ID_MESA_TURNIP ? ", 1 on Turnip by default" : "",
++                 heat & 1 ? "; the phone is warm: one at a time (DM_VK_THERMAL_COMPILE)" : "");
+     }
+     return atomic_load(&g_gate_slots);
+ }
+@@ -934,12 +938,17 @@ static int gate_enter(int frame, int heavy) {
+     uint64_t t0 = now_ns(); int waited = 0;
+     for (;;) {
+         int slots = gate_slots();   // (outside the lock: a refresh reads /proc/self/maps)
++        int heat = frame ? 0 : vka_thermal_compile();   // (outside the lock, as the slots are)
+         pthread_mutex_lock(&g_gate_mu);
+         vkpg_state o = g_gate;   // the others: this thread's own wait left out
+         if (waited) { if (frame) { if (heavy) o.frame_heavy_wait--; else o.frame_wait--; } else { if (heavy) o.spec_heavy_wait--; else o.spec_wait--; } }
+         // a speculative compile waits while the maps are over vkpg_spec_ok's share (the count is the slots' own, read every 0.5 s); the frame's never does
+         int held = !frame && !vkpg_spec_ok(atomic_load(&g_gate_maps), atomic_load(&g_gate_mx), VKA_ENV("DM_VK_SPEC_MAPS_PCT", VKPG_SPEC_PCT));
+-        if (held && !atomic_exchange(&g_gate_spec_held, 1))
++        // Banana Native F7: ... and while the phone is hot (the thermal governor: thermal status DM_VK_THERMAL_SPEC or more); they go on when it has cooled for the calm time
++        int hot = !frame && !held && !vkpg_spec_heat_ok(heat);
++        if (hot) { static _Atomic int said; if (!atomic_exchange(&said, 1)) VLOG("speculative pipeline compiles (prewarm, optimizer) wait: the phone is hot (the thermal governor, DM_VK_THERMAL_SPEC); the frame's compiles go on"); }
++        held |= hot;
++        if (held && !hot && !atomic_exchange(&g_gate_spec_held, 1))
+             VLOG("speculative pipeline compiles (prewarm, optimizer) wait: memory maps %d of %d (from %d %% of vm.max_map_count; the driver's compiles leave maps behind), the frame's compiles go on",
+                  atomic_load(&g_gate_maps), atomic_load(&g_gate_mx), VKA_ENV("DM_VK_SPEC_MAPS_PCT", VKPG_SPEC_PCT));
+         if (!held && vkpg_may_enter(&o, slots, frame, heavy)) break;   // (with the lock held)
+diff --git a/dm/gfx/vk_android/vka_psogate.h b/dm/gfx/vk_android/vka_psogate.h
+index 5c2cb4a..8fa437e 100644
+--- a/dm/gfx/vk_android/vka_psogate.h
++++ b/dm/gfx/vk_android/vka_psogate.h
+@@ -46,6 +46,13 @@ static inline int vkpg_slots(uint64_t avail_mb, long maps, long maps_max, int ca
+ // a draw waits for them. A cause in the driver, not the host (docs/reference/memory.md "Driver compiles leave memory maps behind"); this only stops work nobody asked for
+ static inline int vkpg_spec_ok(long maps, long max, int pct) { return max <= 0 || maps < 0 || pct <= 0 || maps * 100 < (long)pct * max; }   // (pct: DM_VK_SPEC_MAPS_PCT, VKPG_SPEC_PCT by default; 0 = never held)
+ 
++// Heat (Banana Native F7; vka_thermal.h vkth_compile's bits). Bit 0, a warm phone: one background compile at a time whatever memory and the maps allow: each is
++// a core at full clock beside the game, and the gate otherwise runs up to DM_VK_PSO_SLOTS of them. Bit 1, a hot one: the speculative ones (prewarm, the optimizer)
++// wait, as they do for the maps (vkpg_spec_ok); the frame's compiles are never held: a draw waits for them. On a Galaxy Z Fold 7 started at thermal status 4
++// one prewarm thread took 52 of the process's 178 CPU-seconds in the first 85 s of a session whose 3D scene never left 3-5 fps
++static inline int vkpg_slots_heat(int slots, int heat) { return heat & 1 ? 1 : slots; }
++static inline int vkpg_spec_heat_ok(int heat) { return !(heat & 2); }
++
+ // DM_VK_PSO_SLOTS's default by driver (driverID): one on Turnip (VK_DRIVER_ID_MESA_TURNIP), as g_pw_one ran them before 2026-11-11. With the gate at 4 slots Mario Kart
+ // World lost the device on Turnip V39 twice in two runs (frames 484 and 416, `submission N: -4`), and ran on with DM_VK_PSO_SLOTS=1; the cause is not known (open in
+ // docs/reference/rendering.md), so Turnip keeps one background compile at a time until it is
+diff --git a/dm/gfx/vk_android/vka_thermal.h b/dm/gfx/vk_android/vka_thermal.h
+new file mode 100644
+index 0000000..097efcf
+--- /dev/null
++++ b/dm/gfx/vk_android/vka_thermal.h
+@@ -0,0 +1,78 @@
++// The thermal governor's policy (Banana Native F7; vka_perf.c thermal_main reads the phone once a second and applies it): what the replay gives up while the phone is hot,
++// free of Android and Vulkan so the unit test (dm/host/tests/t_android_thermal.c) can check it. On a Galaxy Z Fold 7 (SM-F966U1, Adreno 830, Qualcomm 0x80320027,
++// 2026-12-01) Ocarina of Time was started with the phone at thermal status 4: the system held the GPU at 160-222 MHz of 1,200 and the CPU at 960-2,000 MHz of
++// 3,532 / 4,473, the first 3D scene ran at 3-5 fps (GPU 200-350 ms a frame), and the host went on as on a cool phone: the GPU clock floor at its highest, a prewarm
++// thread compiling to the end (52 of the process's 178 CPU-seconds in the first 85 s), the 30 fps cap. The thermal cap of hle_nvn.c never saw a state on Android (dm_thermal_now is the Mac's default there, -1).
++// The status is Android's (AThermal_getCurrentThermalStatus / PowerManager.getCurrentThermalStatus: 0 none, 1 light, 2 moderate, 3 severe, 4 critical, 5 emergency,
++// 6 shutdown; -1 not known), the headroom AThermal_getThermalHeadroom's (1.0 = the severe limit; NaN: not known, asked too often or not on this phone).
++// Four parts, each with its own status to start from (0 = never) and all with one calm time before they end, so none flaps:
++//  - floor:   the GPU clock floor is 0, the driver's own governor (vka_dev.c floor_top), from status 1 (light);
++//  - compile: the background pipeline compiles run one at a time whatever memory allows (vka_pso.c gate_slots), from status 2 (moderate);
++//  - spec:    the speculative ones (prewarm, the optimizer) wait and only those a draw waits for go on (vka_pso.c gate_enter), from status 3 (severe);
++//  - cap:     the frame step holds 20 fps, three vsyncs a frame at full game speed (hle_fpslock.c dm_fps_heat_step_set), from status 3 or a headroom of 1.0.
++// A part starts at the first reading that is hot for it and ends once every reading has been below for the calm time (30 s, hle_nvn.c THERMAL_CALM_NS's value); a hot
++// reading in between starts the calm time over. The headroom part of the cap ends only VKTH_HEADROOM_BAND below where it starts (the readings move by 0.01), and a
++// headroom not read for VKTH_HEADROOM_STALE_NS counts as not known: the status alone decides then. A status that is not known starts nothing, so a phone without the
++// thermal service plays as before; parts already on end after the calm time. With the governor off (on = 0) everything ends at once
++#ifndef VKA_THERMAL_H
++#define VKA_THERMAL_H
++#include <math.h>
++#include <stdint.h>
++
++enum { VKTH_NONE = 0, VKTH_LIGHT = 1, VKTH_MODERATE = 2, VKTH_SEVERE = 3, VKTH_CRITICAL = 4 };
++#define VKTH_HEADROOM_BAND 0.05f
++#define VKTH_HEADROOM_STALE_NS 30000000000ull
++
++typedef struct {
++    int on;               // DM_VK_THERMAL (1)
++    int floor_status;     // DM_VK_THERMAL_FLOOR (1)
++    int compile_status;   // DM_VK_THERMAL_COMPILE (2)
++    int spec_status;      // DM_VK_THERMAL_SPEC (3)
++    int cap_status;       // DM_VK_THERMAL_CAP (3)
++    float cap_headroom;   // DM_VK_THERMAL_HEADROOM (1.0; 0 = the headroom is not used)
++    uint64_t calm_ns;     // DM_VK_THERMAL_CALM_S (30) in ns
++} vkth_cfg;
++static inline vkth_cfg vkth_defaults(void) { vkth_cfg c = {1, VKTH_LIGHT, VKTH_MODERATE, VKTH_SEVERE, VKTH_SEVERE, 1.0f, 30000000000ull}; return c; }
++
++typedef struct { int on; uint64_t calm_since; } vkth_latch;   // calm_since: the first reading below after a hot one (0 = none yet)
++typedef struct {
++    int status; float headroom; uint64_t headroom_t;   // the last status; the last headroom that was a number, and when it was read (0 = never)
++    vkth_latch floor, compile, spec, cap;
++} vkth;
++
++// One part: hot starts it at once; it ends after calm_ns of readings that are not hot, counted from the first of them
++static inline int vkth_latch_step(vkth_latch *l, int hot, uint64_t now, uint64_t calm_ns) {
++    if (hot) { l->on = 1; l->calm_since = 0; }
++    else if (l->on) {
++        if (!l->calm_since) l->calm_since = now ? now : 1;
++        if (now - l->calm_since >= calm_ns) { l->on = 0; l->calm_since = 0; }
++    }
++    return l->on;
++}
++// Whether the headroom kept is one to act on at now
++static inline int vkth_headroom_known(const vkth *t, uint64_t now) { return t->headroom_t && now - t->headroom_t < VKTH_HEADROOM_STALE_NS; }
++
++// One reading (once a second): status (-1 = not known), headroom (NaN = not read this time), the monotonic clock in ns. Returns 1 when a part changed
++static inline int vkth_step(vkth *t, const vkth_cfg *c, int status, float headroom, uint64_t now) {
++    int was = t->floor.on | t->compile.on << 1 | t->spec.on << 2 | t->cap.on << 3;
++    t->status = status;
++    if (!isnan(headroom)) { t->headroom = headroom; t->headroom_t = now ? now : 1; }
++    if (!c->on) { t->floor = t->compile = t->spec = t->cap = (vkth_latch){0, 0}; return was != 0; }
++    int known = vkth_headroom_known(t, now), use_h = c->cap_headroom > 0 && known;
++    // the cap's headroom: hot at cap_headroom; while the cap is on, anything above cap_headroom - VKTH_HEADROOM_BAND is not calm yet
++    int cap_hot = (c->cap_status > 0 && status >= c->cap_status) || (use_h && t->headroom >= c->cap_headroom);
++    int cap_near = t->cap.on && use_h && t->headroom >= c->cap_headroom - VKTH_HEADROOM_BAND;
++    vkth_latch_step(&t->floor, c->floor_status > 0 && status >= c->floor_status, now, c->calm_ns);
++    vkth_latch_step(&t->compile, c->compile_status > 0 && status >= c->compile_status, now, c->calm_ns);
++    vkth_latch_step(&t->spec, c->spec_status > 0 && status >= c->spec_status, now, c->calm_ns);
++    vkth_latch_step(&t->cap, cap_hot || cap_near, now, c->calm_ns);
++    return (t->floor.on | t->compile.on << 1 | t->spec.on << 2 | t->cap.on << 3) != was;
++}
++static inline int vkth_floor_off(const vkth *t) { return t->floor.on; }
++static inline int vkth_compile(const vkth *t) { return (t->compile.on ? 1 : 0) | (t->spec.on ? 2 : 0); }   // bit 0: one at a time, bit 1: the speculative ones wait (vka_psogate.h vkpg_slots_heat / vkpg_spec_heat_ok)
++static inline int vkth_cap(const vkth *t) { return t->cap.on ? 20 : 0; }                            // fps the frame step holds (0 = none)
++static inline const char *vkth_status_name(int s) {
++    static const char *const n[] = {"none", "light", "moderate", "severe", "critical", "emergency", "shutdown"};
++    return s >= 0 && s <= 6 ? n[s] : "not known";
++}
++#endif
+diff --git a/dm/host/hle_fpslock.c b/dm/host/hle_fpslock.c
+index f8fabe8..ef93704 100644
+--- a/dm/host/hle_fpslock.c
++++ b/dm/host/hle_fpslock.c
+@@ -735,20 +735,42 @@ static int limit_raw(void) { int l = atomic_load(&g_fps_limit); if (l < 0) l = f
+ // before (a step of 4 vsyncs is not one the games' own logic uses). 0 = no limit, or no frame step. A framework's step count (a profile's fps_steps row, steps_tick) holds the limit the
+ // same way: its steps a frame and its present interval are the limit's vsyncs
+ static int limit_step(int l) { return l >= 60 ? 60 : l >= 30 ? 30 : l >= 20 ? 20 : 0; }
+-int dm_fps_limit_step(void) { return dm_fps_state || steps_row() ? limit_step(limit_raw()) : 0; }
++// Banana Native F7: the thermal governor's step (vka_thermal.h; vka_perf.c thermal_main sets it while the phone is hot, 0 otherwise): a whole-vsync rate the frame step
++// holds as it holds the frame limit's, whichever is lower, so the game keeps its speed (20 fps = 3 vsyncs a frame) and everything that reads the limit's step follows
++// (the state page, hle_nvn.c fps_step_cap, the ADPF target, frame generation). It is not the player's limit: the in-game panel's cap stays as chosen and comes back
++// when the governor lets go. It only lowers a rate the host already holds: a limit at or under it keeps its own way (below 20 the limiter waits), a game the host
++// does not step (frame rate cap 0 and no limit: the game's own logic) and a game without a frame step or a step count are left alone
++static _Atomic int g_heat_step;
++static int limit_step_now(void) {
++    int raw = limit_raw(), l = limit_step(raw), h = atomic_load(&g_heat_step);
++    if (h <= 0 || (raw && raw <= h)) return l;
++    int t = dm_fps_target();
++    return l || t == 30 || t == 60 ? h : l;
++}
++int dm_fps_limit_step(void) { return dm_fps_state || steps_row() ? limit_step_now() : 0; }
++void dm_fps_heat_step_set(int fps) {
++    fps = limit_step(fps);   // 60, 30, 20 or 0
++    if (atomic_exchange(&g_heat_step, fps) == fps) return;
++    LOG("main: thermal governor: the frame step holds at most %d fps%s", fps, fps ? "" : " (none: the frame rate cap and the frame limit alone again)");
++    dm_fps_step_fold();
++}
+ // The frame step's cap in the state page (+0, float; 0 = the stubs run the game's own logic): the frame rate cap (fps_target, the in-game panel's cap) and the frame limit's
+ // step, whichever is lower. The stubs know 30 and 60 (several compare with 30.0): a 20 fps limit writes 30 there, and hle_nvn.c fps_step_cap takes the 20 from dm_fps_limit_step
+ void dm_fps_step_fold(void) {
+     if (!dm_fps_state) return;
++    static pthread_mutex_t mu = PTHREAD_MUTEX_INITIALIZER;   // Banana Native F7: one fold at a time (the thermal governor's thread folds too: a fold that read the cap or the limit before another's change must not store after it)
++    pthread_mutex_lock(&mu);
+     uint32_t b = __atomic_load_n((uint32_t *)dm_fps_state, __ATOMIC_RELAXED); float was; memcpy(&was, &b, sizeof was);
+     int t = dm_fps_target(), l = dm_fps_limit_step(), c = t == 30 || t == 60 ? t : 0;
+     if (l && (!c || l < c)) c = l;
+     float f = c ? (c < 30 ? 30.0f : (float)c) : 0.0f;
+     __atomic_store_n((uint32_t *)dm_fps_state, *(uint32_t *)&f, __ATOMIC_RELAXED);
++    pthread_mutex_unlock(&mu);
+     if (f != was || l) {
+         static int n; if (n++ < 16) {
+             int raw = limit_raw();
+-            if (l) LOG("main: frame limit %d fps held by the frame step at %d fps (%d vsync%s a frame%s; frame rate cap %d)", raw, l, 60 / l, l == 60 ? "" : "s", raw != l ? ", the whole-vsync rate below the limit" : "", t);
++            if (l) LOG("main: frame limit %d fps held by the frame step at %d fps (%d vsync%s a frame%s; frame rate cap %d)", raw, l, 60 / l, l == 60 ? "" : "s",
++                       l != limit_step(raw) ? ", the thermal governor's rate" : raw != l ? ", the whole-vsync rate below the limit" : "", t);
+             else LOG("main: frame step cap %g (%s)", f, f ? "fps" : "the game's own");
+         }
+     }
+@@ -798,7 +820,7 @@ static int hold60_on(void) {
+ // vsyncs, each shown as soon as it is ready, and a late frame's time is paid back one extra step a frame (game time = real time down to 30 fps) instead of the hold going to 2
+ int dm_fps_hold60(void) { return PLAT_ANDROID && hold60_on(); }
+ static struct { int32_t game, mine; uint8_t ours; int nlog; } g_st[NROWS];   // ours: the mode in is the host's (mine); game: the game's own, given back
+-static int steps_cap(int target) { int c = limit_step(target), l = limit_step(limit_raw()); return l && (!c || l < c) ? l : c; }
++static int steps_cap(int target) { int c = limit_step(target), l = limit_step_now(); return l && (!c || l < c) ? l : c; }
+ static void steps_tick(const lock_t *L, int r, int target, const char *src) {
+     uint64_t obj = row_obj(L); int32_t cur, cnt;
+     if (!obj || !rd(obj + L->scale, &cur, sizeof cur) || !rd(obj + L->field, &cnt, sizeof cnt)) return;   // not made yet
+diff --git a/dm/host/tests/Makefile b/dm/host/tests/Makefile
+index b131290..a8b49e5 100644
+--- a/dm/host/tests/Makefile
++++ b/dm/host/tests/Makefile
+@@ -119,6 +119,7 @@ run: $(B)/t_language $(B)/t_motion $(B)/t_heap_size $(B)/t_touch $(B)/t_gesture
+ 	$(B)/t_android_place
+ 	$(B)/t_android_ovl
+ 	$(B)/t_android_pace
++	$(B)/t_android_thermal
+ 	$(B)/t_lse_unaligned
+ 	$(B)/t_android_skipwarn
+ 	$(B)/t_android_placefail
+@@ -592,6 +593,10 @@ $(B)/t_android_gmem: t_android_gmem.c $(VKA)/vka_gmem.h ../../gfx/nvn/dmsh_abi.h
+ # The pace line's parts (vka_pace.h)
+ $(B)/t_android_pace: t_android_pace.c $(VKA)/vka_pace.h | $(B)
+ 	$(CLANG) -O1 -g -Wall -Werror -Wno-unused-function -fsanitize=address,undefined -I.. -o $@ t_android_pace.c -lm
++# The thermal governor's policy (Banana Native F7: vka_thermal.h; vka_perf.c thermal_main)
++run: $(B)/t_android_thermal
++$(B)/t_android_thermal: t_android_thermal.c $(VKA)/vka_thermal.h | $(B)
++	$(CLANG) -O1 -g -Wall -Werror -Wno-unused-function -fsanitize=address,undefined -I.. -o $@ t_android_thermal.c -lm
+ # Unaligned LSE atomics done in software for a core without FEAT_LSE2 (lse_unaligned.h, crash.c; issue #343)
+ $(B)/t_lse_unaligned: t_lse_unaligned.c ../lse_unaligned.h | $(B)
+ 	$(CLANG) -O1 -g -Wall -Werror -Wno-unused-function -fsanitize=address,undefined -I.. -o $@ t_lse_unaligned.c
+diff --git a/dm/host/tests/t_android_psogate.c b/dm/host/tests/t_android_psogate.c
+index a9baacd..125a340 100644
+--- a/dm/host/tests/t_android_psogate.c
++++ b/dm/host/tests/t_android_psogate.c
+@@ -160,6 +160,15 @@ int main(void) {
+     int fifo_last = (NS + NF) * 5;   // every job before the last frame one ran first, one at a time
+     CHECK(one < fifo_last / 2, "frame first beats arrival order by more than half (%d against %d)", one, fifo_last);
+ 
++    // Heat (Banana Native F7: vkpg_slots_heat, vkpg_spec_heat_ok; the bits are vka_thermal.h vkth_compile's): a warm phone (bit 0) runs one compile at a time whatever
++    // memory allows, a hot one (bit 1) holds the speculative compiles and the frame's still drain in their own compile time
++    CHECK(vkpg_slots_heat(4, 0) == 4 && vkpg_slots_heat(4, 1) == 1 && vkpg_slots_heat(4, 2) == 4 && vkpg_slots_heat(4, 3) == 1 && vkpg_slots_heat(1, 0) == 1, "a warm phone: one slot");
++    CHECK(vkpg_spec_heat_ok(0) && vkpg_spec_heat_ok(1) && !vkpg_spec_heat_ok(2) && !vkpg_spec_heat_ok(3), "a hot phone: the speculative compiles wait");
++    int warm = run(J, NF + NS, vkpg_slots_heat(vkpg_slots(6430, -1, 0, 4), 1), 2, 4, &mb, &sbf);
++    CHECK(mb == 1 && sbf == 0 && warm == one, "the market on a warm phone with 6.4 GB free: as on one slot (tick %d against %d, at most %d at once)", warm, one, mb);
++    int hot = run(J + NS, NF, vkpg_slots_heat(4, 3), 2, 4, &mb, &sbf);   // (the 700 speculative jobs held: only the frame's are in the gate)
++    CHECK(mb == 1 && hot <= NF * 5 + 5, "a hot phone: the frame's backlog alone, one at a time (tick %d, at most %d at once)", hot, mb);
++
+     // Which draws wait (bounded, DM_VK_PSO_WAIT_MS) and which are skipped under DM_VK_PSO_ASYNC (vkpg_draw_waits)
+     CHECK(vkpg_draw_waits(1, 0, 0, 0, 1, 1920, 1080) == VKPG_WAIT_MEM, "a draw that writes shader memory waits (%s)", vkpg_wait_why(VKPG_WAIT_MEM));
+     CHECK(vkpg_draw_waits(0, 1, 0, 0, 0, 1920, 1080) == VKPG_WAIT_DISCARD, "a rasterizer-discard or transform-feedback draw waits (%s)", vkpg_wait_why(VKPG_WAIT_DISCARD));
+diff --git a/dm/host/tests/t_android_thermal.c b/dm/host/tests/t_android_thermal.c
+new file mode 100644
+index 0000000..037c54e
+--- /dev/null
++++ b/dm/host/tests/t_android_thermal.c
+@@ -0,0 +1,100 @@
++// The thermal governor's policy (dm/gfx/vk_android/vka_thermal.h; vka_perf.c thermal_main): which parts start at which thermal status and headroom, the calm time
++// before each ends, the headroom's band and its age, a status that is not known, the governor switched off, and the Fold 7's session of 2026-12-01 replayed
++#include <math.h>
++#include <stdio.h>
++#include <string.h>
++#include "../../gfx/vk_android/vka_thermal.h"
++
++static int fails;
++#define CHECK(c, ...) do { if (!(c)) { fails++; printf("FAIL %s:%d: ", __FILE__, __LINE__); printf(__VA_ARGS__); printf("\n"); } } while (0)
++#define S 1000000000ull
++// the parts as one number: floor 1, compile's bits 10 (one at a time) and 20 (the speculative ones wait), cap's fps * 100
++static int parts(const vkth *t) { return vkth_floor_off(t) + 10 * vkth_compile(t) + 100 * vkth_cap(t); }
++// status and headroom held for secs seconds, one reading a second, from *now; the parts after the last reading
++static int hold(vkth *t, const vkth_cfg *c, int status, float headroom, int secs, uint64_t *now) {
++    for (int i = 0; i < secs; i++) { *now += S; vkth_step(t, c, status, headroom, *now); }
++    return parts(t);
++}
++
++int main(void) {
++    vkth_cfg c = vkth_defaults();
++    CHECK(c.on == 1 && c.floor_status == 1 && c.compile_status == 2 && c.spec_status == 3 && c.cap_status == 3 && c.cap_headroom == 1.0f && c.calm_ns == 30 * S, "defaults");
++
++    // each status starts its parts at the first reading: light the floor, moderate one compile at a time, severe the speculative hold and the 20 fps cap
++    { vkth t = {0}; uint64_t now = 100 * S;
++      CHECK(hold(&t, &c, 0, 0.70f, 5, &now) == 0, "a cool phone: nothing (%d)", parts(&t));
++      CHECK(hold(&t, &c, 1, 0.80f, 1, &now) == 1, "light: the floor is off (%d)", parts(&t));
++      CHECK(hold(&t, &c, 2, 0.90f, 1, &now) == 11, "moderate: one compile at a time too (%d)", parts(&t));
++      CHECK(hold(&t, &c, 3, 0.99f, 1, &now) == 2031, "severe: the speculative compiles wait, 20 fps (%d)", parts(&t));
++      CHECK(hold(&t, &c, 4, 1.16f, 1, &now) == 2031 && hold(&t, &c, 6, 1.50f, 1, &now) == 2031, "critical and above: the same (%d)", parts(&t)); }
++
++    // the first reading of a hot start (the Fold 7's session: status 4 on every pace line, headroom 1.13 falling to 1.05 over 149 s): everything from the first second, to the end
++    { vkth t = {0}; uint64_t now = 0; int all = 1;
++      for (int i = 0; i < 149; i++) { now += S; vkth_step(&t, &c, 4, 1.13f - 0.08f * i / 149, now); all &= parts(&t) == 2031; }
++      CHECK(all, "status 4 throughout: every part on from the first reading"); }
++
++    // the calm time: a part ends only after 30 s of readings below, counted from the first of them; a hot reading in between starts it over
++    { vkth t = {0}; uint64_t now = 50 * S;
++      hold(&t, &c, 3, 0.90f, 10, &now);
++      CHECK(hold(&t, &c, 2, 0.90f, 30, &now) == 2031, "29 s after the first calm reading: still capped (%d)", parts(&t));
++      CHECK(hold(&t, &c, 2, 0.90f, 1, &now) == 11, "30 s after it: the cap and the hold end, moderate's part stays (%d)", parts(&t));
++      hold(&t, &c, 3, 0.90f, 1, &now);
++      for (int i = 0; i < 20; i++) { hold(&t, &c, 2, 0.90f, 9, &now); hold(&t, &c, 3, 0.90f, 1, &now); }   // severe once every 10 s for 200 s
++      CHECK(parts(&t) == 2031, "a status that flips 2 / 3 every few seconds never ends the cap (%d)", parts(&t));
++      CHECK(hold(&t, &c, 0, 0.60f, 30, &now) == 2031 && hold(&t, &c, 0, 0.60f, 1, &now) == 0, "cool for 30 s: everything ends together (%d)", parts(&t)); }
++
++    // the headroom alone starts the cap at 1.0 (status moderate), and ends it only 0.05 below, after the calm time
++    { vkth t = {0}; uint64_t now = 10 * S;
++      CHECK(hold(&t, &c, 2, 0.99f, 5, &now) == 11, "headroom 0.99 at moderate: no cap (%d)", parts(&t));
++      CHECK(hold(&t, &c, 2, 1.00f, 1, &now) == 2011, "headroom 1.00: 20 fps, the speculative compiles go on one at a time (%d)", parts(&t));
++      CHECK(hold(&t, &c, 2, 0.97f, 120, &now) == 2011, "headroom 0.97, inside the band: still capped after 2 minutes (%d)", parts(&t));
++      CHECK(hold(&t, &c, 2, 0.94f, 30, &now) == 2011 && hold(&t, &c, 2, 0.94f, 1, &now) == 11, "headroom 0.94 for 30 s: the cap ends (%d)", parts(&t));
++      CHECK(hold(&t, &c, 2, 0.97f, 60, &now) == 11, "0.97 with the cap off: not capped again below 1.0 (%d)", parts(&t)); }
++
++    // a headroom that is not read (NaN) starts nothing; the last number is kept for 30 s, then the status alone decides
++    { vkth t = {0}; uint64_t now = 10 * S;
++      CHECK(hold(&t, &c, 2, NAN, 60, &now) == 11, "no headroom at all: the status alone (%d)", parts(&t));
++      hold(&t, &c, 2, 1.05f, 1, &now);
++      CHECK(hold(&t, &c, 2, NAN, 29, &now) == 2011, "the last headroom is kept while it is fresh (%d)", parts(&t));
++      CHECK(hold(&t, &c, 2, NAN, 30, &now) == 2011, "stale: the calm time runs on the status (%d)", parts(&t));
++      CHECK(hold(&t, &c, 2, NAN, 1, &now) == 11, "and the cap ends 30 s after the headroom went stale (%d)", parts(&t));
++      vkth u = {0}; now = 10 * S; hold(&u, &c, 2, 1.05f, 1, &now);
++      CHECK(hold(&u, &c, 2, NAN, 4, &now) == 2011 && hold(&u, &c, 2, 1.04f, 1, &now) == 2011 && hold(&u, &c, 2, NAN, 4, &now) == 2011, "a reading every 5 s (the sampler's pace) keeps it known (%d)", parts(&u)); }
++
++    // a status that is not known (-1: no thermal service, a failed call) starts nothing, and what is on ends after the calm time
++    { vkth t = {0}; uint64_t now = 10 * S;
++      CHECK(hold(&t, &c, -1, NAN, 100, &now) == 0, "not known from the start: nothing (%d)", parts(&t));
++      hold(&t, &c, 4, 1.10f, 5, &now);
++      CHECK(hold(&t, &c, -1, NAN, 29, &now) == 2031, "the service goes away: the parts stay through the headroom's 30 s (%d)", parts(&t));
++      CHECK(hold(&t, &c, -1, NAN, 30, &now) == 2000, "the status parts end 30 s after the last known status; the cap waits for the headroom's calm time (%d)", parts(&t));
++      CHECK(hold(&t, &c, -1, NAN, 1, &now) == 0, "and ends 30 s after the headroom went stale: a phone that stops answering plays as before (%d)", parts(&t)); }
++
++    // each part's status is its own switch: 0 = never, another status moves it; the headroom's 0 leaves the cap to the status
++    { vkth t = {0}; uint64_t now = 10 * S; vkth_cfg k = c; k.floor_status = 0; k.spec_status = 0;
++      CHECK(hold(&t, &k, 4, 1.20f, 3, &now) == 2010, "no floor part, no speculative hold (%d)", parts(&t));
++      vkth u = {0}; k = c; k.cap_status = 2; k.cap_headroom = 0;
++      CHECK(hold(&u, &k, 1, 1.30f, 3, &now) == 1 && hold(&u, &k, 2, 0.50f, 1, &now) == 2011, "the cap from moderate, the headroom not used (%d)", parts(&u));
++      vkth v = {0}; k = c; k.cap_status = 0;
++      CHECK(hold(&v, &k, 4, 0.50f, 3, &now) == 31 && hold(&v, &k, 4, 1.00f, 1, &now) == 2031, "cap status never: the headroom still caps (%d)", parts(&v));
++      vkth x = {0}; k = c; k.compile_status = 0; k.spec_status = 2;
++      CHECK(hold(&x, &k, 2, 0.50f, 2, &now) == 21, "the speculative hold from moderate with the one-at-a-time part off: each part on its own (%d)", parts(&x));
++      vkth w = {0}; k = c; k.calm_ns = 0; hold(&w, &k, 3, 0.5f, 2, &now);
++      CHECK(hold(&w, &k, 0, 0.5f, 1, &now) == 0, "calm time 0: ends at the first reading below (%d)", parts(&w)); }
++
++    // switched off (DM_VK_THERMAL=0, live): everything ends at once and nothing starts; on again it starts at the next hot reading
++    { vkth t = {0}; uint64_t now = 10 * S; vkth_cfg off = c; off.on = 0;
++      hold(&t, &c, 4, 1.10f, 5, &now);
++      CHECK(vkth_step(&t, &off, 4, 1.10f, now + S) == 1 && parts(&t) == 0, "off: ends at once, reported as a change (%d)", parts(&t));
++      now += S; CHECK(hold(&t, &off, 4, 1.10f, 10, &now) == 0, "off: nothing starts (%d)", parts(&t));
++      CHECK(hold(&t, &c, 4, 1.10f, 1, &now) == 2031, "on again (%d)", parts(&t)); }
++
++    // vkth_step says when a part changed (the caller logs and applies only then), and the clock's 0 is a time like any other
++    { vkth t = {0};
++      CHECK(vkth_step(&t, &c, 0, 0.5f, 0) == 0 && vkth_step(&t, &c, 3, 0.5f, 0) == 1 && vkth_step(&t, &c, 3, 0.5f, S) == 0, "changes");
++      CHECK(vkth_step(&t, &c, 0, 0.5f, 2 * S) == 0 && vkth_step(&t, &c, 0, 0.5f, 31 * S) == 0 && vkth_step(&t, &c, 0, 0.5f, 32 * S) == 1 && parts(&t) == 0, "the end is a change too (%d)", parts(&t)); }
++    CHECK(!strcmp(vkth_status_name(4), "critical") && !strcmp(vkth_status_name(0), "none") && !strcmp(vkth_status_name(-1), "not known") && !strcmp(vkth_status_name(9), "not known"), "names");
++
++    if (fails) { printf("t_android_thermal: %d failed\n", fails); return 1; }
++    printf("t_android_thermal: ok\n");
++    return 0;
++}
+diff --git a/dm/host/tests/t_fpslock.c b/dm/host/tests/t_fpslock.c
+index 05318a7..afdfa3a 100644
+--- a/dm/host/tests/t_fpslock.c
++++ b/dm/host/tests/t_fpslock.c
+@@ -322,7 +322,22 @@ static void step_check(void) {
+     dm_fps_target_set(0, "test"); assert(step_page(page) == 0);   // the game's own logic
+     nxhost_fps_limit_set(30); assert(step_page(page) == 30 && dm_fps_limit_step() == 30);   // the limit alone drives the step
+     nxhost_fps_limit_set(60); assert(step_page(page) == 60 && dm_fps_limit_step() == 60);
++    // Banana Native F7: the thermal governor's step (dm_fps_heat_step_set) is held as the limit's is, the lower of the two, and the player's limit comes back after it
++    dm_fps_target_set(60, "test"); nxhost_fps_limit_set(30);
++    dm_fps_heat_step_set(20); assert(step_page(page) == 30 && dm_fps_limit_step() == 20 && nxhost_fps_limit_get() == 20 && dm_fps_cap_get() == 20);   // 30 → 20: the stubs see 30, the host holds 3 vsyncs
++    nxhost_fps_limit_set(45); assert(dm_fps_limit_step() == 20);   // the player moves the cap in the panel meanwhile: still the governor's
++    nxhost_fps_limit_set(20); dm_fps_heat_step_set(30); assert(dm_fps_limit_step() == 20 && step_page(page) == 30);   // a limit under the governor's rate keeps its own
++    nxhost_fps_limit_set(15); dm_fps_heat_step_set(20); assert(dm_fps_limit_step() == 0 && nxhost_fps_limit_get() == 15);   // below 20 the limiter waits as before: the governor never raises a rate
++    nxhost_fps_limit_set(0); assert(step_page(page) == 30 && dm_fps_limit_step() == 20 && nxhost_fps_limit_get() == 20);   // no limit, cap 60: the governor's 20
++    dm_fps_heat_step_set(25); assert(dm_fps_limit_step() == 20);   // only whole-vsync rates: the one below
++    dm_fps_heat_step_set(0); assert(step_page(page) == 60 && dm_fps_limit_step() == 0 && nxhost_fps_limit_get() == 0);   // it lets go: the cap alone again
++    nxhost_fps_limit_set(30); dm_fps_heat_step_set(20); dm_fps_heat_step_set(0); assert(step_page(page) == 30 && dm_fps_limit_step() == 30 && nxhost_fps_limit_get() == 30);   // and the player's 30 comes back
++    dm_fps_target_set(0, "test"); dm_fps_heat_step_set(20); assert(step_page(page) == 30 && dm_fps_limit_step() == 20);   // (cap 0 with a limit: the limit's step drives the page, as above)
++    nxhost_fps_limit_set(0); assert(step_page(page) == 0 && dm_fps_limit_step() == 0 && nxhost_fps_limit_get() == 0);   // cap 0 and no limit: the game's own logic, which the governor leaves alone
++    dm_fps_target_set(30, "test"); assert(step_page(page) == 30 && dm_fps_limit_step() == 20 && dm_fps_cap_get() == 20);   // a cap of 30 the host holds: lowered to the governor's 20
++    dm_fps_heat_step_set(0); assert(step_page(page) == 30 && dm_fps_limit_step() == 0); dm_fps_target_set(0, "test"); nxhost_fps_limit_set(60);   // (as before this block: cap 0, limit 60)
+     dm_fps_state = NULL; nxhost_fps_limit_set(30); assert(dm_fps_limit_step() == 0 && nxhost_fps_limit_get() == 30);   // no frame step: the limiter alone
++    dm_fps_heat_step_set(20); assert(dm_fps_limit_step() == 0 && nxhost_fps_limit_get() == 30); dm_fps_heat_step_set(0);   // ... and the governor leaves such a game alone
+ }
+ 
+ // A framework's fixed steps per frame (steps_tick): the cap is the steps a frame through its mode, the game's own mode comes back, the frame limit folds in, presentation follows the game
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index 06997d0..7344858 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -433,6 +433,7 @@ DM_SPLIT_RESUME	internal	Diagnostics			text			both						Mac or iOS only
+ DM_SPLIT_SELECTED	developer	Packing			text			both							
+ DM_SPLIT_SPILL	developer	Diagnostics			text			both							
+ DM_SPLIT_TARGETED	developer	Packing			text			both							
++DM_START_HOT	developer	Game			text			both							
+ DM_SVC	developer	Diagnostics			text			both							
+ DM_SYMCHECK	developer	Diagnostics			text			both							
+ DM_TBUF_ALIGN	internal	Diagnostics			text			both						Mac or iOS only	
+@@ -758,6 +759,7 @@ DM_VK_SYNCLOG	developer	Diagnostics			text			both
+ DM_VK_TBUF	developer	Graphics			text			both							
+ DM_VK_TBUF_RECOPY	developer	Diagnostics			text			both							
+ DM_VK_TEST_HANG	developer	Diagnostics			text			both							
++DM_VK_TEST_THERMAL	developer	Diagnostics			text			both							
+ DM_VK_TEXU_ELEM	developer	Diagnostics			text			both							
+ DM_VK_TEX_MEMO	developer	Memory			text			both							
+ DM_VK_TEX_PEEK	developer	Diagnostics			text			both							
+@@ -772,6 +774,13 @@ DM_VK_TEX_STATS_DRAWS	developer	Diagnostics			text			both
+ DM_VK_TEX_STATS_LINES	developer	Diagnostics			text			both							
+ DM_VK_TEX_STATS_TABLE	developer	Diagnostics			text			both							
+ DM_VK_TEX_TRACK	developer	Diagnostics			text			both							
++DM_VK_THERMAL	developer	Performance			text			both							
++DM_VK_THERMAL_CALM_S	developer	Performance			text			both							
++DM_VK_THERMAL_CAP	developer	Performance			text			both							
++DM_VK_THERMAL_COMPILE	developer	Performance			text			both							
++DM_VK_THERMAL_FLOOR	developer	Performance			text			both							
++DM_VK_THERMAL_HEADROOM	developer	Performance			text			both							
++DM_VK_THERMAL_SPEC	developer	Performance			text			both							
+ DM_VK_TL_HOST	developer	Graphics			text			both							
+ DM_VK_TL_POLL	developer	Diagnostics			text			both							
+ DM_VK_TSCAL	developer	Diagnostics			text			both							
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index 2ac11e5..0bd55ca 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -431,6 +431,7 @@ DM_SPLIT_RESUME	path	`=<dir>` (the phone's split: `PackService`) `shader_split.p
+ DM_SPLIT_SELECTED	switch	`=1` (the phone's split of a profile with `shader_seen.tsv`: `PackService`) `shader_split.py` keeps the code of only those shaders and their paired pixel shaders; every other shader's package record is empty (the tables are a full split's) and `pkg/selected.txt` lists the kept keys
+ DM_SPLIT_SPILL	diagnostic	`=<bytes>` (default 33554432, 32 MB) `shader_split.py`: a pool worker's pickled scan result larger than this comes back through a temporary file instead of the pipe (Windows failed a very large pipe write with WinError 87, #202); `0` sends every result through a file (tests)
+ DM_SPLIT_TARGETED	switch	`=1` (the phone's split and `pack_android.py`) `shader_split.py` scans only the RomFS files the profile's `shader_map.tsv` sources and `shader_files.tsv` name, when main's build is a profile build; it keeps that result only when its tables are the profile's byte for byte, else it scans every file (log: `targeted split: not taken, <why>`)
++DM_START_HOT	switch	`0` (Android; Banana Native F7; read by the launcher from Advanced, `env.txt`, the game's own lines or `env-<title ID>.txt`) no notice at a game's start when the phone is already warm; `1` (the default): with the thermal status moderate or worse (`PowerManager.getCurrentThermalStatus` 2 or more) or a thermal headroom of 0.85 or more, the start shows the readings before anything of the game runs, follows them every 2 s and says when the phone has cooled; **Start anyway** is always there (`HeatStart.java`, `GameActivity` heatHold). Either way the game's log has one `[nxlaunch] heat at start:` line with the status, the headroom and the battery's temperature
+ DM_SVC	diagnostic	`=1` logs memory SVCs (`SetHeapSize`, `MapMemory`, `Map`/`UnmapPhysicalMemory`) with their addresses and sizes
+ DM_SYMCHECK	diagnostic	`=1` checks every hashed module symbol lookup against a linear search and logs a red line for each mismatch
+ DM_TBUF_ALIGN	diagnostic	`=<bytes>` uses that value as the linear-texture alignment for buffer textures when it is larger than the device's `minimumLinearTextureAlignmentForPixelFormat`: a Mac can then reproduce a phone's larger alignment (a 64-byte one fails the buffers a device with 64 bytes cannot view), to check `tbuf_as_2d`'s aligned-row copy
+@@ -756,6 +757,7 @@ DM_VK_SYNCLOG	diagnostic	`=<n>` (Android, live, 0 = off) logs the game's next n
+ DM_VK_TBUF	switch	`0` (Android, live: the next draw; the pool placement at texture creation at start only) binds no buffer texture (as before 2026-11-13: texel buffers and buffer textures read as images are null, and creating one places no pool); `2` binds them for reading only (storage texel buffers null); default `1` (vka_tbuf.c; docs/reference/rendering.md)
+ DM_VK_TBUF_RECOPY	diagnostic	`1` (Android, live) every dispatch copies the buffer textures it reads as images again from guest memory, to tell a copy that missed a GPU write from a wrong read (`vka_tbuf.c` vka_tbuf_refresh_force)
+ DM_VK_TEST_HANG	diagnostic	`=<mode>[,<ticket>]` (Android, restart; ticket default 600) at that present the copy waits for a timeline value no earlier batch signals: mode 1 the next fence, mode 2 a value nothing signals (a sure stall, to test the hang handling)
++DM_VK_TEST_THERMAL	diagnostic	`=<status>` (Android, live; unset or `-1`: the phone's own; Banana Native F7) the thermal governor (`DM_VK_THERMAL`) acts on this thermal status (0 none … 4 critical) instead of the phone's, so its parts, the calm time and the frame step's change to 20 fps can be watched on a cool phone; the headroom stays the phone's, and so does the pace line's thermal status: the `[vk] thermal governor:` line says `(DM_VK_TEST_THERMAL, not the phone's)`
+ DM_VK_TEXU_ELEM	diagnostic	`0` (Android, live) makes an array of handles in a uniform buffer read every element from its base instead of element k from base + 8k (A/B; default `1`)
+ DM_VK_TEX_MEMO	switch	`0` (Android, live, 1) the recording thread looks every texture and sampler ID up again instead of reusing its memo of the last view for that ID
+ DM_VK_TEX_PEEK	diagnostic	`=<hex key>[,…]` or `=all` (Android, restart) logs each texture and shader-image binding of those shaders' draws and dispatches (`tex peek`: texture ID, what it stands for, its storage address, the image it is drawn from and whether a view was made) and the colour and depth targets of every render pass that opens (`rt peek`), to follow which textures share an image
+@@ -770,6 +772,13 @@ DM_VK_TEX_STATS_DRAWS	diagnostic	`=<n>` (Android, live) with `DM_VK_TEX_STATS`,
+ DM_VK_TEX_STATS_LINES	diagnostic	`=<n>` (Android, live) with `DM_VK_TEX_STATS`, the most `tex stats:` value lines logged for one value of it (default 200; only logged lines count, so raising it later logs more); no scans once they are spent
+ DM_VK_TEX_STATS_TABLE	diagnostic	`=<sb>,<base ub>:<word>,<bias ub>:<word>,<index ub>:<word>[/<word>…],<offset>[/<offset>…]` (Android, live) with `DM_VK_TEX_STATS`, also the bindless textures each scanned draw reads through a record table of handles in a storage buffer (agl / gsys lit materials: lightmaps, baked occlusion): one `tex stats table:` line per draw and index word with the record's words and handles, then those textures' `tex stats` lines (binding 1000 + 100 × index + offset). Format in `dm/gfx/vk_android/vka_nanscan.c`
+ DM_VK_TEX_TRACK	diagnostic	`0` (Android, live: textures made from then on, 1) textures whose storage the CPU may write are filled once instead of tracked and re-uploaded when their pages change
++DM_VK_THERMAL	switch	`0` (Android, live, default 1; Banana Native F7) turns off the thermal governor (`vka_thermal.h`, `vka_perf.c` thermal_main): a thread reads the phone's thermal status once a second and its thermal headroom every 5 s (`AThermal`), and while the phone is warm the GPU clock floor is 0 (`DM_VK_THERMAL_FLOOR`), the background pipeline compiles run one at a time (`DM_VK_THERMAL_COMPILE`), prewarm and the optimizer wait (`DM_VK_THERMAL_SPEC`) and the frame step holds 20 fps (`DM_VK_THERMAL_CAP`, `DM_VK_THERMAL_HEADROOM`); a part ends after `DM_VK_THERMAL_CALM_S` of readings below its start. Each change is a `[vk] thermal governor:` log line, and the `[vk] pace` line carries the parts. On a Galaxy Z Fold 7 started at thermal status 4 the GPU was held at 160-222 MHz of 1,200 and Ocarina of Time's first 3D scene ran at 3-5 fps while the host kept the floor at its highest, a prewarm thread compiling and the 30 fps cap. Not the iOS thermal cap (`DM_THERMAL_CAP`, `hle_nvn.c` thermal_capped), which reads no state on Android
++DM_VK_THERMAL_CALM_S	switch	`=<s>` (Android, live, 30; Banana Native F7) seconds of readings below a part's start before the thermal governor ends that part (`DM_VK_THERMAL`); a hot reading in between starts the time over, so a status that flips every few seconds changes nothing (`vka_thermal.h` vkth_latch_step)
++DM_VK_THERMAL_CAP	switch	`=<status>` (Android, live, 3 = severe; `0` never; Banana Native F7) the thermal status from which the thermal governor holds a frame-step game at 20 fps, three vsyncs a frame at full game speed, whatever the frame rate cap and the frame limit above it; a limit of 20 or less stays as it is and the player's cap comes back afterwards (`hle_fpslock.c` dm_fps_heat_step_set, `dm_fps_limit_step`). A movie keeps its own rate. A game the host does not step (no frame step or step count, or frame rate cap 0 with no limit) is left alone
++DM_VK_THERMAL_COMPILE	switch	`=<status>` (Android, live, 2 = moderate; `0` never; Banana Native F7) the thermal status from which the background pipeline compiles (prewarm, asynchronous, optimizer) run one at a time whatever memory allows (`vka_pso.c` gate_slots, `vka_psogate.h` vkpg_slots_heat); not used with `DM_VK_PREWARM_OVERLAP=1`
++DM_VK_THERMAL_FLOOR	switch	`=<status>` (Android, live, 1 = light; `0` never; Banana Native F7) the thermal status from which the GPU clock floor is 0, the driver's own governor, whatever `DM_VK_GPU_FLOOR` and Keep GPU clock up say (`vka_dev.c` floor_top); the pace line then reads `GPU clock floor … 0 %`, and the ADPF reports go against the present period again (`DM_VK_ADPF_SPAN_ANY` acts only with a floor on)
++DM_VK_THERMAL_HEADROOM	switch	`=<x>` (Android, live, 1.0; `0` not used; Banana Native F7) the thermal headroom (`AThermal_getThermalHeadroom` now, 1.0 = the severe limit) from which the thermal governor holds 20 fps as from `DM_VK_THERMAL_CAP`'s status; the hold ends only once the headroom is 0.05 below it for the calm time, and a headroom not read for 30 s leaves the decision to the status
++DM_VK_THERMAL_SPEC	switch	`=<status>` (Android, live, 3 = severe; `0` never; Banana Native F7) the thermal status from which speculative pipeline compiles (prewarm, optimizer) wait, as they do for the memory maps (`DM_VK_SPEC_MAPS_PCT`); the compiles a draw waits for go on (`vka_pso.c` gate_enter, `vka_psogate.h` vkpg_spec_heat_ok). `2` holds them from moderate; not used with `DM_VK_PREWARM_OVERLAP=1`
+ DM_VK_TL_HOST	switch	`1` / `0` (Android, restart only; unset: chosen by a probe at device creation) submissions get fences and the host signals their timeline values instead of the GPU (on for drivers whose zero-timeout queries wait for the GPU: Turnip on KGSL before Mesa e984ef29)
+ DM_VK_TL_POLL	diagnostic	`1` (Android, live, off) the host's waits for the replay timeline (completion thread, present) read the counter every 0.25 ms instead of blocking in vkWaitSemaphores, to see whether a driver's blocking wait holds its submissions back
+ DM_VK_TSCAL	diagnostic	`=<n>` (Android, live, 0 = off) for the next n submissions, one `gpu clock:` line with the host's times beside the GPU's own (`vka_exec.c` `cal_log`): from the first part's submit, when each part was handed to the queue and when the submission's completion was processed (the time the game reads as a frame's GPU end); on the GPU's clock, when it began each part and how long it ran. The host span less the GPU span is time that is not GPU time: the wait before the GPU began plus the wait before the host saw its end; with `VK_KHR_calibrated_timestamps` (or the EXT form) the line tells the two apart

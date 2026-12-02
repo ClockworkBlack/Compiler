@@ -1,0 +1,84 @@
+From 9a51d0e688ee6076ce3a185edb9632bace316e44 Mon Sep 17 00:00:00 2001
+From: f7 <f7@local>
+Date: Tue, 1 Dec 2026 20:40:55 -0600
+Subject: [PATCH] services: Run services under the emulator's most exact
+ settings
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
+---
+ dlls/kernelbase/f7diag.c     |  4 ++--
+ programs/services/services.c | 35 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 37 insertions(+), 2 deletions(-)
+
+diff --git a/dlls/kernelbase/f7diag.c b/dlls/kernelbase/f7diag.c
+index f477a96..8789bcf 100644
+--- a/dlls/kernelbase/f7diag.c
++++ b/dlls/kernelbase/f7diag.c
+@@ -370,7 +370,7 @@ void f7diag_process_start(void)
+     const RTL_USER_PROCESS_PARAMETERS *params = NtCurrentTeb()->Peb->ProcessParameters;
+     UNICODE_STRING var = RTL_CONSTANT_STRING( L"WINEDLLOVERRIDES" ), value;
+     const char * (CDECL *get_build_id)(void) = NULL;
+-    UNICODE_STRING smc_var = RTL_CONSTANT_STRING( L"FEX_SMCCHECKS" );
++    UNICODE_STRING smc_var = RTL_CONSTANT_STRING( L"FEX_MULTIBLOCK" );
+     char image[256], cmdline[640], build[80] = "", overrides[320] = "", smc[32] = "";
+     PROCESS_BASIC_INFORMATION pbi;
+     IMAGE_NT_HEADERS *nt;
+@@ -400,7 +400,7 @@ void f7diag_process_start(void)
+ 
+     f7diag_event( "kernelbase", "process.start",
+                   "\"parent_pid\":%Iu,\"machine\":\"0x%04x\",\"build\":\"%s\",\"image\":\"%s\","
+-                  "\"dll_overrides\":\"%s\",\"f7\":9,\"fex_smc\":\"%s\"",
++                  "\"dll_overrides\":\"%s\",\"f7\":12,\"fex_multiblock\":\"%s\"",
+                   (ULONG_PTR)pbi.InheritedFromUniqueProcessId, nt ? nt->FileHeader.Machine : 0,
+                   build, image, overrides, smc );
+     f7diag_event( "kernelbase", "process.cmdline", "\"cmdline\":\"%s\"", cmdline );
+diff --git a/programs/services/services.c b/programs/services/services.c
+index 79b93a6..cb42ab7 100644
+--- a/programs/services/services.c
++++ b/programs/services/services.c
+@@ -1076,6 +1076,41 @@ found:
+             }
+             FreeEnvironmentStringsW( strings );
+         }
++        /* Services then get the emulator's most exact settings, whatever preset the game
++         * runs with: they are small background programs, and a protected one (the Rockstar
++         * Games Library Service) only answers its client when run that way.
++         * WINE_F7_SERVICE_FEX=inherit keeps the settings passed on above. */
++        if (!GetEnvironmentVariableW( L"WINE_F7_SERVICE_FEX", buffer, ARRAY_SIZE(buffer) ) ||
++            wcsicmp( buffer, L"inherit" ))
++        {
++            static const WCHAR *exact[][2] =
++            {
++                { L"FEX_TSOENABLED", L"1" },
++                { L"FEX_VECTORTSOENABLED", L"1" },
++                { L"FEX_MEMCPYSETTSOENABLED", L"1" },
++                { L"FEX_HALFBARRIERTSOENABLED", L"1" },
++                { L"FEX_X87REDUCEDPRECISION", L"0" },
++                { L"FEX_MULTIBLOCK", L"0" },
++            };
++            static const WCHAR *drop[] =
++            {
++                L"FEX_SMALLTSCSCALE", L"FEX_VOLATILEMETADATA", L"FEX_SMCCHECKS", L"FEX_HIDEHYPERVISORBIT",
++            };
++
++            for (size_t i = 0; i < ARRAY_SIZE(exact); i++)
++            {
++                UNICODE_STRING value, name;
++                RtlInitUnicodeString( &name, exact[i][0] );
++                RtlInitUnicodeString( &value, exact[i][1] );
++                RtlSetEnvironmentVariable( (WCHAR **)&environment, &name, &value );
++            }
++            for (size_t i = 0; i < ARRAY_SIZE(drop); i++)
++            {
++                UNICODE_STRING name;
++                RtlInitUnicodeString( &name, drop[i] );
++                RtlSetEnvironmentVariable( (WCHAR **)&environment, &name, NULL );
++            }
++        }
+         CloseHandle(token);
+     }
+ 
+-- 
+2.43.0
+

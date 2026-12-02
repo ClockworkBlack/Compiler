@@ -106,13 +106,40 @@ jobs:
           echo "WINE_COMMIT=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
       # The rest follows GameNative/proton-wine's .github/workflows/build-proton.yml (aarch64 leg).
+      - name: Cache downloaded packages
+        uses: actions/cache@v4
+        with:
+          path: ~/aptcache
+          key: apt-${{ runner.os }}-noble-wine-v1
+
       - name: Install build tools
+        timeout-minutes: 45
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
+          # The runner's package mirror sometimes crawls. Reuse packages cached by an
+          # earlier run, give a stalled download up quickly, and on a retry switch to
+          # the main Ubuntu archive instead of the same slow mirror.
+          apt_opts="-o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o DPkg::Lock::Timeout=120 -o Acquire::Queue-Mode=access"
+          pkgs="build-essential git wget curl unzip flex bison gettext autoconf automake libtool pkg-config ccache zstd mingw-w64 gcc-multilib g++-multilib libfreetype6-dev libfreetype6-dev:i386 libpng-dev libpng-dev:i386 zlib1g-dev zlib1g-dev:i386"
+          mkdir -p ~/aptcache
+          sudo cp ~/aptcache/*.deb /var/cache/apt/archives/ 2>/dev/null || true
           sudo dpkg --add-architecture i386
-          sudo apt-get update
-          sudo apt-get install -y build-essential git wget curl unzip flex bison gettext autoconf \
-            automake libtool pkg-config ccache zstd mingw-w64 gcc-multilib g++-multilib \
-            libfreetype6-dev libfreetype6-dev:i386 libpng-dev libpng-dev:i386 zlib1g-dev zlib1g-dev:i386
+          ok=0
+          for attempt in 1 2 3; do
+            if [ "$attempt" -gt 1 ]; then
+              echo "attempt $attempt: switching to archive.ubuntu.com"
+              sudo sed -i -E 's#https?://[^ ]*(archive|ports)\.ubuntu\.com/ubuntu#http://archive.ubuntu.com/ubuntu#; s#mirror\+file:[^ ]*#http://archive.ubuntu.com/ubuntu/#' /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+            fi
+            if sudo timeout 300 apt-get $apt_opts update &&
+               sudo timeout 900 apt-get $apt_opts install -y $pkgs; then
+              ok=1; break
+            fi
+            echo "apt attempt $attempt failed or stalled; retrying"
+            sleep 10
+          done
+          cp /var/cache/apt/archives/*.deb ~/aptcache/ 2>/dev/null || true
+          [ "$ok" = 1 ]
 
       - name: Download termuxfs (aarch64)
         run: |
