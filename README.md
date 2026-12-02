@@ -21,32 +21,32 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 
 ### FPS research (2 December 2026)
 
-[`research/fps research/`](research/fps%20research/README.md) is a separate study of one question: how to **maintain at least 30 fps** on the Fold 7 in the Switch 2 *Ocarina of Time* in Banana Native and in GTA V in GameNative. Sixteen research angles, each with an independent fact-check of its decisive claims (192 claims: 97 confirmed, 93 corrected, 1 refuted, 1 not confirmed). Its reports also take in the owner's own Ocarina logs of 1 December 2026 (report 12): four sessions, all started hot. GTA V has not been measured on the phone.
+[`research/fps/`](research/fps/README.md) is a separate study of one question: how to **maintain at least 30 fps** on the Fold 7 in the Switch 2 *Ocarina of Time* in Banana Native and in GTA V in GameNative. Sixteen research angles, each with an independent fact-check of its decisive claims (192 claims: 97 confirmed, 93 corrected, 1 refuted, 1 not confirmed). Its reports also take in the owner's own Ocarina logs of 1 December 2026 (report 12): four sessions, all started hot. GTA V has not been measured on the phone.
 
 | # | Report | Covers |
 |---|---|---|
-| FPS 01 | [Action plan](research/fps%20research/01-action-plan.md) | Starting each session cool, what to read off the phone, settings for each game, experiments in order, what to check when the floor breaks |
-| FPS 02 | [The Fold 7 as a heat and power problem](research/fps%20research/02-fold-7-heat-power-and-samsung-limits.md) | Ten published stress runs, what the owner's phone allowed on 1 December, the headroom rule, a watt budget, Samsung's clock clamp, software switches, coolers and charging |
-| FPS 03 | [Ocarina of Time in Banana Native](research/fps%20research/03-ocarina-of-time-in-banana-native.md) | The 60/30/20 frame step, the owner's hot Fold 7 sessions, what has been measured on Adreno 830, every lever with its measured effect, drivers, the Banana Native F7 build, expectations scene by scene |
-| FPS 04 | [GTA V in GameNative](research/fps%20research/04-gta-v-in-gamenative.md) | What limits the frame rate under translation, 30 against 40, stack and in-game settings, the Enhanced edition |
-| FPS 05 | [Frame pacing, frame generation and upscaling](research/fps%20research/05-frame-pacing-frame-generation-upscaling.md) | Quantised frame times on a 120 Hz panel, where to cap in each app, what frame generation and scaling can and cannot do |
-| FPS 06 | [Memory and platform stability](research/fps%20research/06-memory-and-platform-stability.md) | Memory kills, the memory-map crash, Android 17's memory limiter (only after a firmware update), firmware and custom-driver exposure |
-| FPS 07 | [Proving a 30 fps floor](research/fps%20research/07-proving-a-30-fps-floor.md) | A definition of "holds 30", no-root tools, where the kit falls short, the run protocol, the order of experiments |
-| FPS 08 | [Claims ledger](research/fps%20research/08-claims-ledger.md) | Every decisive claim with its fact-check verdict and source; the researchers' notes and fact-check files are in `notes/` |
+| FPS 01 | [Action plan](research/fps/01-action-plan.md) | Starting each session cool, what to read off the phone, settings for each game, experiments in order, what to check when the floor breaks |
+| FPS 02 | [The Fold 7 as a heat and power problem](research/fps/02-fold-7-heat-power-and-samsung-limits.md) | Ten published stress runs, what the owner's phone allowed on 1 December, the headroom rule, a watt budget, Samsung's clock clamp, software switches, coolers and charging |
+| FPS 03 | [Ocarina of Time in Banana Native](research/fps/03-ocarina-of-time-in-banana-native.md) | The 60/30/20 frame step, the owner's hot Fold 7 sessions, what has been measured on Adreno 830, every lever with its measured effect, drivers, the Banana Native F7 build, expectations scene by scene |
+| FPS 04 | [GTA V in GameNative](research/fps/04-gta-v-in-gamenative.md) | What limits the frame rate under translation, 30 against 40, stack and in-game settings, the Enhanced edition |
+| FPS 05 | [Frame pacing, frame generation and upscaling](research/fps/05-frame-pacing-frame-generation-upscaling.md) | Quantised frame times on a 120 Hz panel, where to cap in each app, what frame generation and scaling can and cannot do |
+| FPS 06 | [Memory and platform stability](research/fps/06-memory-and-platform-stability.md) | Memory kills, the memory-map crash, Android 17's memory limiter (only after a firmware update), firmware and custom-driver exposure |
+| FPS 07 | [Proving a 30 fps floor](research/fps/07-proving-a-30-fps-floor.md) | A definition of "holds 30", no-root tools, where the kit falls short, the run protocol, the order of experiments |
+| FPS 08 | [Claims ledger](research/fps/08-claims-ledger.md) | Every decisive claim with its fact-check verdict and source; the researchers' notes and fact-check files are in `notes/` |
 
 ## Objects: Ocarina of Time on Banana Native
 
-[`objects/`](objects/README.md) (2026-12-02) covers how to make every object and item in the Switch 2 *Ocarina of Time* show properly on Banana Native on the Fold 7: no pop-in, no flicker, no objects turning gold and then back to normal.
+[`research/objects/`](research/objects/README.md) (2026-12-02) covers how to make every object and item in the Switch 2 *Ocarina of Time* show properly on Banana Native on the Fold 7: no pop-in, no flicker, no objects turning gold and then back to normal.
 
 | File | Covers |
 |---|---|
-| [README](objects/README.md) | Bottom line: what to set and do now, what only upstream can fix, how the research was done |
-| [01 Symptoms, causes and fixes](objects/01-symptoms-causes-fixes.md) | Every known cause of vanishing, pop-in, flicker and wrong colours, with status as of 2 Dec 2026 and Fold 7 relevance |
-| [02 Gold flashes](objects/02-gold-flash.md) | Twelve ranked candidates for objects turning gold and back, and a step-by-step way to tell them apart |
-| [03 Settings profile](objects/03-settings-profile.md) | Visual-correctness settings for the 12 GB and 16 GB Fold 7, the driver choice, first-run procedure and trade-offs |
-| [04 Test and diagnosis](objects/04-test-and-diagnosis.md) | Tools, log lines, switches, test spots, counting methods and upstream reporting |
-| [05 Upstream work](objects/05-upstream-work.md) | Fixes merged but unreleased, changes still needed, and what other runners of the same game found |
-| [Sources](objects/sources.md) | All sources, grouped |
+| [README](research/objects/README.md) | Bottom line: what to set and do now, what only upstream can fix, how the research was done |
+| [01 Symptoms, causes and fixes](research/objects/01-symptoms-causes-fixes.md) | Every known cause of vanishing, pop-in, flicker and wrong colours, with status as of 2 Dec 2026 and Fold 7 relevance |
+| [02 Gold flashes](research/objects/02-gold-flash.md) | Twelve ranked candidates for objects turning gold and back, and a step-by-step way to tell them apart |
+| [03 Settings profile](research/objects/03-settings-profile.md) | Visual-correctness settings for the 12 GB and 16 GB Fold 7, the driver choice, first-run procedure and trade-offs |
+| [04 Test and diagnosis](research/objects/04-test-and-diagnosis.md) | Tools, log lines, switches, test spots, counting methods and upstream reporting |
+| [05 Upstream work](research/objects/05-upstream-work.md) | Fixes merged but unreleased, changes still needed, and what other runners of the same game found |
+| [Sources](research/objects/sources.md) | All sources, grouped |
 
 ## Fold7 Runtime Kit
 
@@ -128,9 +128,9 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Android 17 broke custom drivers, so the Fold 7 needs GameNative PR #2520 now | 08, 11, kit | FPS 06 | The owner's phone runs Android 16, so the crash cannot reach it before an update, and on Android 17 it was reproduced only on a later base than the newest SM-F966U1 firmware's (CP2A.260605.016). The fix stays the safe choice before a firmware update changes the base |
 | The kit's pass rule shows a sustained target was met | 03, kit | FPS 07 | It would pass a 30-cap run whose slowest 1% of frames take 66.7 ms. A floor needs a per-minute late-frame test, and the kit's power reading is valid only with the cable out |
 | Leave frame generation off below a 25 fps base | 06 | FPS 05 | Today's documentation has no 25 fps figure: Banana Native's documented floor is 30 fps in target-rate mode, and Lossless Scaling states a 30 fps minimum. Frame generation never raises rendered frames, it can turn Ocarina's 30 into 20, and SurfaceFlinger, the kit and GameNative's counter include the generated frames: keep it off while proving a floor |
-| Banana Native's Recommended settings (Full vegetation off, Draw distance Medium) are the setup to use for Ocarina | 07 | objects/ | They are speed settings: Full vegetation off leaves plants out, and Draw distance below Auto cuts scenery off so it pops in. For every object drawn, use Draw distance Auto, Full vegetation on and Keep cave walls on (off by default, needed on Qualcomm's driver), at a frame-rate cost |
-| Use RAM saver Strong on the 12 GB Fold 7 | 07 | objects/ | Strong drops two texture levels and compiles one pipeline at a time, so pop-in lasts longer. Keep RAM saver off; use plain RAM saver only if Android keeps killing the game |
-| Banana Native lives at git.eden-emu.dev/moceure/BananaNative | 06–08, 11 | objects/ | Moved to [git.eden-emu.dev/Wick3dPhant0m/BananaNative](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) on 30 Nov 2026; old `git.eden-emu.dev/moceure` links redirect, and the older GitHub page no longer loads. No release since v0.3.54 / v0.3.55-preview (28 Nov); the new team's first release installs as a new app |
+| Banana Native's Recommended settings (Full vegetation off, Draw distance Medium) are the setup to use for Ocarina | 07 | research/objects | They are speed settings: Full vegetation off leaves plants out, and Draw distance below Auto cuts scenery off so it pops in. For every object drawn, use Draw distance Auto, Full vegetation on and Keep cave walls on (off by default, needed on Qualcomm's driver), at a frame-rate cost |
+| Use RAM saver Strong on the 12 GB Fold 7 | 07 | research/objects | Strong drops two texture levels and compiles one pipeline at a time, so pop-in lasts longer. Keep RAM saver off; use plain RAM saver only if Android keeps killing the game |
+| Banana Native lives at git.eden-emu.dev/moceure/BananaNative | 06–08, 11 | research/objects | Moved to [git.eden-emu.dev/Wick3dPhant0m/BananaNative](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) on 30 Nov 2026; old `git.eden-emu.dev/moceure` links redirect, and the older GitHub page no longer loads. No release since v0.3.54 / v0.3.55-preview (28 Nov); the new team's first release installs as a new app |
 
 ## Ground rules
 

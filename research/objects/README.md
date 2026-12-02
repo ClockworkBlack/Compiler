@@ -6,7 +6,7 @@ Research compiled on 2 December 2026. How to make every object and item in the N
 - no flicker;
 - no objects turning gold and then back to normal.
 
-It follows [report 06](../research/06-switch-2-games-natively-alongside-windows-stack.md) and [report 07](../research/07-closing-open-challenges-banana-anka.md), which chose Banana Native on the Fold 7's own Qualcomm driver and tuned it for speed. This folder tunes it for a correct picture instead.
+It follows [report 06](../06-switch-2-games-natively-alongside-windows-stack.md) and [report 07](../07-closing-open-challenges-banana-anka.md), which chose Banana Native on the Fold 7's own Qualcomm driver and tuned it for speed. This folder tunes it for a correct picture instead.
 
 ## Bottom line
 
