@@ -34,6 +34,20 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | FPS 07 | [Proving a 30 fps floor](research/fps%20research/07-proving-a-30-fps-floor.md) | A definition of "holds 30", no-root tools, where the kit falls short, the run protocol, the order of experiments |
 | FPS 08 | [Claims ledger](research/fps%20research/08-claims-ledger.md) | Every decisive claim with its fact-check verdict and source; the researchers' notes and fact-check files are in `notes/` |
 
+## Objects: Ocarina of Time on Banana Native
+
+[`objects/`](objects/README.md) (2026-12-02) covers how to make every object and item in the Switch 2 *Ocarina of Time* show properly on Banana Native on the Fold 7: no pop-in, no flicker, no objects turning gold and then back to normal.
+
+| File | Covers |
+|---|---|
+| [README](objects/README.md) | Bottom line: what to set and do now, what only upstream can fix, how the research was done |
+| [01 Symptoms, causes and fixes](objects/01-symptoms-causes-fixes.md) | Every known cause of vanishing, pop-in, flicker and wrong colours, with status as of 2 Dec 2026 and Fold 7 relevance |
+| [02 Gold flashes](objects/02-gold-flash.md) | Twelve ranked candidates for objects turning gold and back, and a step-by-step way to tell them apart |
+| [03 Settings profile](objects/03-settings-profile.md) | Visual-correctness settings for the 12 GB and 16 GB Fold 7, the driver choice, first-run procedure and trade-offs |
+| [04 Test and diagnosis](objects/04-test-and-diagnosis.md) | Tools, log lines, switches, test spots, counting methods and upstream reporting |
+| [05 Upstream work](objects/05-upstream-work.md) | Fixes merged but unreleased, changes still needed, and what other runners of the same game found |
+| [Sources](objects/sources.md) | All sources, grouped |
+
 ## Fold7 Runtime Kit
 
 [`kit/`](kit/README.md) turns the research into a working system: one ladder that decides how any release runs on the phone, one manifest per game (`compiler/manifest@2`), a no-root benchmark, repeatability check and A/B harness (report 11's *f7bench*) with the research's pass/fail rules, a daily release watcher, and patches for a GameNative fork. Every command writes a session log (each step, every adb call, errors with tracebacks, raw outputs) and `f7 bundle` zips logs with personal details removed for troubleshooting.
@@ -114,6 +128,9 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Android 17 broke custom drivers, so the Fold 7 needs GameNative PR #2520 now | 08, 11, kit | FPS 06 | The owner's phone runs Android 16, so the crash cannot reach it before an update, and on Android 17 it was reproduced only on a later base than the newest SM-F966U1 firmware's (CP2A.260605.016). The fix stays the safe choice before a firmware update changes the base |
 | The kit's pass rule shows a sustained target was met | 03, kit | FPS 07 | It would pass a 30-cap run whose slowest 1% of frames take 66.7 ms. A floor needs a per-minute late-frame test, and the kit's power reading is valid only with the cable out |
 | Leave frame generation off below a 25 fps base | 06 | FPS 05 | Today's documentation has no 25 fps figure: Banana Native's documented floor is 30 fps in target-rate mode, and Lossless Scaling states a 30 fps minimum. Frame generation never raises rendered frames, it can turn Ocarina's 30 into 20, and SurfaceFlinger, the kit and GameNative's counter include the generated frames: keep it off while proving a floor |
+| Banana Native's Recommended settings (Full vegetation off, Draw distance Medium) are the setup to use for Ocarina | 07 | objects/ | They are speed settings: Full vegetation off leaves plants out, and Draw distance below Auto cuts scenery off so it pops in. For every object drawn, use Draw distance Auto, Full vegetation on and Keep cave walls on (off by default, needed on Qualcomm's driver), at a frame-rate cost |
+| Use RAM saver Strong on the 12 GB Fold 7 | 07 | objects/ | Strong drops two texture levels and compiles one pipeline at a time, so pop-in lasts longer. Keep RAM saver off; use plain RAM saver only if Android keeps killing the game |
+| Banana Native lives at git.eden-emu.dev/moceure/BananaNative | 06–08, 11 | objects/ | Moved to [git.eden-emu.dev/Wick3dPhant0m/BananaNative](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) on 30 Nov 2026; old `git.eden-emu.dev/moceure` links redirect, and the older GitHub page no longer loads. No release since v0.3.54 / v0.3.55-preview (28 Nov); the new team's first release installs as a new app |
 
 ## Ground rules
 
