@@ -1,16 +1,17 @@
 # FPS research 02: The Fold 7 as a heat and power problem, and what Samsung's software does to a sideloaded game
 
-> Compiled on 2 December 2026 for the Samsung Galaxy Z Fold 7, SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, One UI 9 / Android 17, no root, bare phone). It covers what the phone sustains over 20–30 minutes, the cold headroom a frame cap needs, Samsung's clock policy for sideloaded apps, the software switches, coolers, charging and passive measures. Nobody has measured *Ocarina of Time* or *GTA V* on a Fold 7, and this study measured nothing itself. Labels: **[F7]** measured on a Fold 7 · **[8E]** measured on another Snapdragon 8 Elite / Adreno 830 device · **[other]** measured on other hardware · **[doc]** source or official documentation · **[vendor]** vendor statement · **[report]** user report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
+> Compiled on 2 December 2026 for the Samsung Galaxy Z Fold 7, SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, no root, bare phone; the owner's 16 GB phone runs Android 16 by its own logs, not One UI 9 / Android 17). It covers what the phone sustains over 20–30 minutes, the cold headroom a frame cap needs, Samsung's clock policy for sideloaded apps, the software switches, coolers, charging and passive measures. Nobody has measured *GTA V* on a Fold 7; *Ocarina of Time* has been measured on the owner's phone, but only from hot starts ([report 12](../12-fold7-heat-fix/README.md)), and this study measured nothing itself. Labels: **[F7]** measured on a Fold 7 · **[8E]** measured on another Snapdragon 8 Elite / Adreno 830 device · **[other]** measured on other hardware · **[doc]** source or official documentation · **[vendor]** vendor statement · **[report]** user report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 
 ## Bottom line
 
+- **Start cool: it is the first lever.** Every Ocarina session logged on the owner's phone on 1 December started hot (thermal status 2–4), and the system, not the app, cut the GPU's 1,200 MHz to 607–967 MHz at status 2, 389–607 at status 3 and 160–222 at status 4 **[F7]**. No cool start has been logged yet. Use the start check in [report 12](../12-fold7-heat-fix/02-start-cool-checklist.md) and never test back to back.
 - **About half is left.** After about 20 minutes of full load a bare Fold 7 kept 45.4–66.9% of its best 3DMark loop in ten published runs (median about 52%), and 22% once in warmer air **[F7]**. The fall starts in the first minutes.
 - **Tune for about twice the cap.** A GPU-bound scene needs about 58 fps uncapped on a cold phone to hold a 30 cap once hot, about 77 for a 40 cap and about 38 for a 20 cap **[inferred]**. This is a break-even estimate, untested on a Fold 7.
-- **Plan on about 4 W** of whole-phone battery power (range 3–6 W) **[inferred]**. Nobody has measured what a Fold 7 can shed.
-- **Look for Samsung's clock clamp first.** On a Galaxy tablet a system service held a sideloaded launcher's clock ceilings at about 60% from about 14 s after launch, at any temperature **[other]**. A Galaxy S25 showed the same pattern **[8E]**. Nothing tried without root lifted it. Whether it hits GameNative or Banana Native on the Fold 7 is unknown.
-- **No switch is known to raise sustained performance.** Worth a test: Samsung's per-game **FPS** cap, `cmd game set --fps`, **Game optimization** Standard against Performance, **Thermal Guardian**. Do not count on the Samsung Performance SDK.
-- **A cooler is an experiment**, unmeasured on any book-style foldable. It belongs on the rear glass of the camera half. The gain could be nothing, or up to about ×1.4 **[inferred]**.
-- **Play 20–30 minute sessions on battery, in a cool room.** Bypass charging gave +4.8% average frame rate and the same floor in the one readable test on this chip family **[8E]**. Among passive measures only room temperature has a Fold 7 data point (52% against 22%, uncontrolled) **[F7]**.
+- **Plan on about 4 W** of whole-phone battery power (range 3–6 W) **[inferred]**. Nobody has measured what a Fold 7 can shed. Report 12's estimate, 3–4 W, sits in the lower half of that range.
+- **Tell Samsung's clock policy from heat.** On a Galaxy tablet a system service held a sideloaded launcher's clock ceilings at about 60% from about 14 s after launch, independent of temperature **[other]**; a warm Galaxy S25 showed a similar pattern **[8E]**. Nothing tried without root lifted it. With Banana Native on the owner's phone the GPU cap followed the thermal status, while the CPU never went above 1,996 / 1,958 MHz **[F7]**, probably a Samsung ceiling on the app (section 3.1). For GameNative it is unknown.
+- **No switch is known to raise sustained performance.** Worth a test once a cool-start baseline exists: Samsung's per-game **FPS** cap, `cmd game set --fps`, the **Light** performance profile. Keep **Game optimization** on Standard and **Thermal Guardian** at 0. Do not count on the Samsung Performance SDK.
+- **A cooler or a desk fan is an experiment**, unmeasured on any book-style foldable. A cooler belongs on the rear glass of the camera half. The gain could be nothing, or up to about ×1.4 **[inferred]**.
+- **Play 20–30 minute sessions on battery, in a cool room**, never on a wireless charger. Bypass charging gave +4.8% average frame rate and the same floor in the one readable test on this chip family **[8E]**. Among passive measures only room temperature has a Fold 7 data point (52% against 22%, uncontrolled) **[F7]**.
 
 All of this is about the phone, so it carries over to other Banana Native titles and other PC games in GameNative.
 
@@ -18,7 +19,7 @@ All of this is about the phone, so it carries over to other Banana Native titles
 
 ### 1.1 Cooling hardware
 
-The Fold 7 has no vapour chamber. Samsung's head of smartphone planning told T3 on the record that "we changed the vapour chamber to high-density graphene sheet", of more than twice the area of the Fold 6's chamber **[vendor]**. A teardown write-up describes an air gap between the mid-frame and the graphite pad over the processor **[report]**. The missing chamber is not shown to cause the low floor: in the same lab the vapour-chamber Galaxy S25 Ultra kept 54.9% in Wild Life and 50.6% in Steel Nomad Light, against the Fold 7's 51.5% and 57.8% **[8E]**.
+The Fold 7 has no vapour chamber. Samsung's head of smartphone planning told T3 on the record that "we changed the vapour chamber to high-density graphene sheet", of more than twice the area of the Fold 6's chamber **[vendor]**. A teardown write-up describes an air gap between the mid-frame and the graphite pad over the processor **[report]**. The missing chamber is not shown to cause the low floor: in the same lab the vapour-chamber Galaxy S25 Ultra kept 54.9% in Wild Life and 50.6% in Steel Nomad Light **[8E]**, against the Fold 7's 51.5% and 57.8% **[F7]**.
 
 ### 1.2 Every published stress run on a bare Fold 7
 
@@ -44,27 +45,41 @@ Each run is an uncapped 3DMark stress test. UL's guide says Wild Life "runs for 
 | Android Authority, 2026-05-28 | Wild Life Extreme | chart only | chart only | 39.2 °C peak, 37.2 °C mean |
 | Tom's Guide, 2026-08-04 | Solar Bay Extreme | not stated | not stated | Thermal camera only |
 
-The first ten rows are the runs behind the headline (median 51.75%, mean 53.4%). Three of them use the lighter Wild Life test. Only Notebookcheck states a room temperature, no reviewer says whether the phone was open or closed, and no best loop is shown to be a cold start. Every stated configuration is the 12 GB model on One UI 8. No run on One UI 8.5 or One UI 9 was found.
+The first ten rows are the runs behind the headline (median 51.75%, mean 53.4%). Three of them use the lighter Wild Life test. Only Notebookcheck states a room temperature, no reviewer says whether the phone was open or closed, and no best loop is shown to be a cold start. Every stated configuration is the 12 GB model on One UI 8. No run on One UI 8.5 or One UI 9 was found. The owner's phone is the 16 GB model on Android 16 (its own logs).
 
-### 1.3 The time course
+### 1.3 What the owner's phone allowed on 1 December
 
-The time course is not measured. Notebookcheck publishes three numbers for its Wild Life run: best 129.7, lowest 66.8 and mean 77.4 fps **[F7]**. The mean is only 16% above the lowest loop, so the phone spends most of the 20 minutes near its floor **[inferred]**. When the floor is reached is not shown. GSMArena says the CPU and GPU "start to throttle shortly after the stress tests have started"; Android Authority says the phone "slowly tapers from start to finish" **[F7]**. A thermal camera saw the open phone pass 40 °C at about 80 s **[F7]**. In a game, a bare Galaxy S25 Edge running Ocarina in the sibling runner DroidPlay Core had its GPU clock cap down to 832–734 MHz "from the first minutes" **[8E]**.
+The owner logged Ocarina sessions on 1 December: one in the official Banana Native v0.3.54 app in the morning (30 cap) and several in this repository's F7 builds of v0.3.54 in the evening, run back to back. All started hot. The runner writes Android's thermal status and the CPU and GPU caps to its log every 5 s **[F7]**:
 
-### 1.4 The temperature ceiling
+| Thermal status | GPU cap seen (top clock 1,200 MHz) | Share of the top clock |
+|---|---|---|
+| 0 | not yet logged on this phone | – |
+| 1–2, as play began (morning) | 1,200 MHz, read once | 100% |
+| 2 | 607–967 MHz | 51–81% |
+| 3 | 389–607 MHz | 32–51% |
+| 4 | 160–222 MHz | 13–19% |
 
-A throttled Fold 7 reads cool **[F7]**: a 39.2 °C peak in Android Authority's log (sensor not named), 30–40 °C in 3DMark's readout (Sogi), 39.7 °C after a 15-minute CPU test (Mobilissimo), and 42.5–43.4 °C at the hottest surface point (Notebookcheck at 22 °C; Android Headlines). Other phones of this chip family peaked at 42.3–55.8 °C by Android Authority's method **[8E]**. That this low limit sets the floor is inference: Samsung publishes no thresholds, and the S25 Ultra's hottest surface point (43.5 °C) matches the Fold 7's.
+3D frame rates followed the cap: medians of 26.6 fps at status 2 and 20.7 at status 3 in the morning; 6.0–17.9 fps in Kokiri gameplay at status 3 and 0.5–6.8 fps in 3D scenes at status 4 in the evening **[F7]**. Menus, the title and movies held 27.7–30.2 fps at every status, at 0.4–7.9 ms of GPU a frame **[F7]**. So on this phone thermal status 2 already costs a fifth to a half of the GPU clock, and a 30 fps floor in 3D needs status 0 or 1 for the whole session **[inferred]**. What heated the phone before each start is not in the logs; the day's pattern was back-to-back test runs **[inferred]**. The session-by-session reading is in [report 12](../12-fold7-heat-fix/01-log-analysis.md) (section 8); the game side is in [report 03](03-ocarina-of-time-in-banana-native.md).
 
-### 1.5 CPU: the data conflict
+### 1.4 The time course
 
-Digit's CPU Throttling Test "holds at 82%", with no duration given. Mobilissimo's gives 56% after 15 minutes. GSMArena says the CPU "throttles heavily" and shows only charts **[F7]**. The sustained CPU share is unknown within 56–82%. A RedMagic 10S Pro with the same clocks fell to 56% of its CPU peak with its fan on and 54% with it off **[8E]**.
+The time course is not measured, on reviewers' phones or on the owner's. Notebookcheck publishes three numbers for its Wild Life run: best 129.7, lowest 66.8 and mean 77.4 fps **[F7]**. The mean is only 16% above the lowest loop, so the phone spends most of the 20 minutes near its floor **[inferred]**. When the floor is reached is not shown. GSMArena says the CPU and GPU "start to throttle shortly after the stress tests have started"; Android Authority says the phone "slowly tapers from start to finish" **[F7]**. A thermal camera saw the open phone pass 40 °C at about 80 s **[F7]**. In a game, a bare Galaxy S25 Edge running Ocarina in the sibling runner DroidPlay Core had its GPU clock cap down to 832–734 MHz "from the first minutes" **[8E]**. On the owner's phone, from a start at status 2, the morning session stayed at status 1–2 for the first 4.7 minutes of play and then reached status 3 **[F7]**.
 
-### 1.6 The watt budget
+### 1.5 The temperature ceiling
+
+A throttled Fold 7 reads cool **[F7]**: a 39.2 °C peak in Android Authority's log (sensor not named), 30–40 °C in 3DMark's readout (Sogi), 39.7 °C after a 15-minute CPU test (Mobilissimo), and 42.5–43.4 °C at the hottest surface point (Notebookcheck at 22 °C; Android Headlines). Other phones of this chip family peaked at 42.3–55.8 °C by Android Authority's method **[8E]**. That this low limit sets the floor is inference: Samsung publishes no thresholds, and the S25 Ultra's hottest surface point (43.5 °C) matches the Fold 7's. Report 12 quotes third-party notes that give a Galaxy S25 Ultra's skin thresholds as light 40, moderate 42, severe 45 and critical 47 °C **[report]**; the Fold 7's own table is printed without root by `adb shell dumpsys thermalservice` ([report 12](../12-fold7-heat-fix/05-samsung-settings.md), section 1).
+
+### 1.6 CPU: the data conflict
+
+Digit's CPU Throttling Test "holds at 82%", with no duration given. Mobilissimo's gives 56% after 15 minutes. GSMArena says the CPU "throttles heavily" and shows only charts **[F7]**. The sustained CPU share is unknown within 56–82%. A RedMagic 10S Pro with the same clocks fell to 56% of its CPU peak with its fan on and 54% with it off **[8E]**. With Banana Native in front, the owner's phone never allowed the CPU above 1,996 / 1,958 MHz in any log read (thermal status 2 to 4) **[F7]**; section 3.1 says why that pair is probably not a heat step.
+
+### 1.7 The watt budget
 
 Nobody has measured what a Fold 7 can shed. Measured on a Fold 7 **[F7]**: 2.37 W at 60 FPS and 3.36 W at 89.8 FPS in two light games, one match each in a 25 °C office with the cable out and the back at 40.3 and 41.3 °C (MyDrivers); and about 4 W through 30 minutes of Genshin Impact at 59.9 fps (ZOL; tool and room not stated). On a Galaxy S25 Ultra, 60 fps mobile games draw 2.5–7.2 W by title and tester; with the GPU flat out, same-chip phones draw 9.3–15.9 W at the charger **[8E]**.
 
-Estimate **[inferred]**: roughly 3–6 W at about 22 °C; plan on about 4 W. Working: the MyDrivers points give (40.3 − 25) / 2.37 = 6.5 and (41.3 − 25) / 3.36 = 4.9 K per watt at the back hot spot, so a 42.5 °C limit in a 22 °C room allows 3.2–4.2 W. A split into "4.5 W unfolded, 3.5 W folded" has no support.
+Estimate **[inferred]**: roughly 3–6 W at about 22 °C; plan on about 4 W. Working, one of four methods in [notes/gap-power-budget.md](notes/gap-power-budget.md): the MyDrivers points give (40.3 − 25) / 2.37 = 6.5 and (41.3 − 25) / 3.36 = 4.9 K per watt at the back hot spot, so a 42.5 °C limit in a 22 °C room allows 3.2–4.2 W. No separate budget for the folded and the open phone is supported: two Fold 7 observations say the heat stays in the camera half when the phone is open. Report 12 works with 3–4 W, best estimate 3.5 W, from a battery-gauge reading of about 3.6 W during a 20-minute stress test on a Fold 7, a heat-balance check and published phone studies **[inferred]** ([report 12](../12-fold7-heat-fix/07-power-budget.md), section 1). That is inside this range, towards its low end; the owner's own run replaces both.
 
-With the kit **[inferred, untested]**: `power_w` is battery current times voltage, valid only with the cable out, over wireless debugging **[doc]**. Against a budget of about 4 W, mean power over minutes 2–5 at or below 3.6 W should last 30 minutes, above 5 W should throttle within roughly 10 minutes, and in between is marginal. Replace the 4 W with the mean of minutes 20–30 of the owner's own throttled run, and cross-check against the battery (4 W is about 2% per 5 minutes). The base draw was about 1.2 W in a 2025 review and about twice that after One UI 8.5 **[report]**: read it on the pause screen.
+With the kit **[inferred, untested]**: `power_w` is battery current times voltage, valid only with the cable out, over wireless debugging **[doc]**. Against a budget of about 4 W, mean power over minutes 2–5 at or below 3.6 W should last 30 minutes, above 5 W should throttle within roughly 10 minutes, and in between is marginal. Replace the 4 W with the mean of minutes 20–30 of the owner's own throttled run, and cross-check against the battery (4 W is about 2% per 5 minutes). The base draw was about 1.2 W in a 2025 review (derived from a measured web-browsing runtime) **[inferred]**, and owners reported about twice that after One UI 8.5 **[report]**: read it on the pause screen.
 
 ## 2. The headroom rule
 
@@ -79,13 +94,13 @@ Rule **[inferred]**: a GPU-bound scene still reaches a cap after about 20 minute
 
 Its limits:
 
-1. **Untested.** No capped-game frame log of a Fold 7 exists, and no published run is longer than 20 minutes.
+1. **Untested.** No published run is longer than 20 minutes. The only capped-game frame logs of a Fold 7 are the owner's Ocarina sessions of 1 December, all started hot, the longest with about 6 minutes of play (section 1.3); none starts cool, so none tests the rule.
 2. **Break-even, not conservative.** 3DMark loads the GPU only. A game adds CPU and screen heat to the same budget, so the real requirement can be higher.
 3. **A capped load is not a stress test.** A cap that keeps the draw under the budget may never throttle. Genshin Impact held 59.9 fps for 30 minutes in a 29 °C room on a Fold 7, while Wuthering Waves at 60 fps showed "throttling and slowdowns" **[F7]**.
-4. **CPU-bound scenes differ.** With the CPU share unknown within 56–82%, a CPU-bound scene ([report 04](04-gta-v-in-gamenative.md)) needs 30 / 0.82 = 37 to 30 / 0.56 = 54 fps cold for a 30 cap. A Xiaomi 17T Pro (Dimensity 9500, cooling not stated) kept 0.69–0.74 of its GTA V benchmark rate in sustained driving, which gives 41–43 fps **[other]**.
-5. **Ocarina rounds down** to 60, 30 or 20 fps ([report 03](03-ocarina-of-time-in-banana-native.md)). The Kokiri spot that costs 30.0 ms of GPU time at 1050 MHz on a fan-cooled AYN Odin 3 **[8E]** would take 30.0 / 0.578 = 52 to 30.0 / 0.454 = 66 ms on a hot Fold 7, so holding 30 there needs a cold cost near 15–19 ms **[inferred]**.
+4. **CPU-bound scenes differ.** With the CPU share unknown within 56–82%, a CPU-bound scene ([report 04](04-gta-v-in-gamenative.md)) needs 30 / 0.82 = 37 to 30 / 0.56 = 54 fps cold for a 30 cap. A bare Xiaomi 17T Pro (Dimensity 9500) kept 0.69–0.74 of its GTA V benchmark rate in sustained driving **[other]**, which gives 41–43 fps **[inferred]**.
+5. **Ocarina rounds down** to 60, 30 or 20 fps ([report 03](03-ocarina-of-time-in-banana-native.md)). The Kokiri spot that costs 30.0 ms of GPU time at 1050 MHz on a fan-cooled AYN Odin 3 **[8E]** would take 30.0 / 0.578 = 52 to 30.0 / 0.454 = 66 ms on a hot Fold 7, so holding 30 there needs a cold cost near 15–19 ms **[inferred]**. The owner's hot phone fits that picture: at thermal status 3, with the GPU capped at 443–607 MHz, Kokiri gameplay ran 14.7–17.9 fps in light views and 7.4–8.6 in dense village views **[F7]**. Report 12 puts outdoor play at 30 fps, as the scene is rendered today, at about 10 W or more ([07-power-budget.md](../12-fold7-heat-fix/07-power-budget.md), section 4) **[inferred]**.
 
-In practice **[inferred]**: tune until the scene runs at about 58–66 fps uncapped on a cool phone, then play with the 30 cap on from the first minute.
+In practice **[inferred]**: tune until the scene runs at about 58–66 fps uncapped on a cool phone, then play with the 30 cap on from the first minute, starting cool (section 7).
 
 ## 3. Heat or policy: Samsung's clock clamp
 
@@ -106,13 +121,15 @@ Five things left the tablet's clamp in place **[other]**: launcher builds under 
 
 On the S25, a launcher-side GPU clock pin with a 720p session was followed by 87.7 fps over 20 s **[8E]**: three changes at once, not a sustained result.
 
+**On the owner's phone, with Banana Native.** The GPU cap read the full 1,200 MHz as play began in the morning session and then fell step by step with the thermal status (section 1.3) **[F7]**: on the GPU, what the logs show is heat, not a policy clamp. Every CPU cap pair in the 23:30 log is a row of one table in the Galaxy S25+ kernel source **[doc]**, and in the logs read the caps never went above 1,996 / 1,958 MHz, about 57% and 44% of the two clusters' top clocks **[F7]**. A Galaxy S25+ running the same runner logged that pair at thermal status 0 **[8E]**, so it is probably a ceiling Samsung keeps on the app while it is in front, with heat cuts below it **[inferred]** ([report 12](../12-fold7-heat-fix/05-samsung-settings.md), section 1). Whether the pair holds at status 0 on this phone, and anything about GameNative, is unmeasured.
+
 ### 3.2 Telling policy from heat on the owner's phone
 
 - **Policy:** the ceilings drop within about 15 s of launch on a cool phone at thermal status 0, and return to the hardware maximum when the app closes.
-- **Heat:** the ceilings step down over minutes as the thermal status rises. On the bare S25 Edge the GPU cap fell from 1,200 to 832–734 MHz within minutes, and to 660 MHz after about 9 minutes of another run **[8E]**.
+- **Heat:** the ceilings step down over minutes as the thermal status rises. On the bare S25 Edge the GPU cap fell from 1,200 to 832–734 MHz within minutes, and to 660 MHz after about 9 minutes of another run **[8E]**. On the owner's phone the GPU cap followed the thermal status (the table in section 1.3) **[F7]**.
 - **Neither:** a current clock well under an open ceiling is the governor idling under a frame cap **[inferred]**.
 
-The kit's bench logs current clocks, GPU load, thermal status and temperatures every 5 s, but not the ceilings **[doc]**. Run this beside it, starting before the game launches:
+The kit's `bench` logs current clocks, GPU load, thermal status and temperatures every 5 s, but not the ceilings. `f7 heat check` reads the ceilings once before a start, and for Banana Native `f7 heat log` reads the runner's own log, which already carries the CPU and GPU caps every 5 s **[doc]** ([kit/README.md](../../kit/README.md)). For GameNative, run this beside the bench, starting before the game launches:
 
 ```sh
 adb shell 'while true; do date +%T
@@ -125,39 +142,39 @@ adb shell 'while true; do date +%T
 
 Once per run, with the game in front, also read `adb shell dumpsys vendor.perfservice` (who holds performance locks) and `adb shell dumpsys power` (a sustained-performance request from the app itself).
 
-The file names are those the tablet report and the kit use; the S25 report read `max_freq` under `kgsl-3d0`. The reads worked on the tablet's One UI 8 and on the S25's Android 17; the Fold 7's firmware may still refuse them. Compare three arms from a cool phone: app not in Gaming Hub; added, with **Game optimization** on Standard; added, on Performance. Ceilings that fall in the first minute at thermal status 0 are policy. A cooler should not move them **[inferred]**, and the cap then has to be chosen under the clamp.
+The file names are those the tablet report and the kit use; the S25 report read `max_freq` under `kgsl-3d0`. The reads worked on the tablet's One UI 8 and on the S25's Android 17; the owner's Android 16 firmware may still refuse them over adb (the kit's bench warns when the GPU clock is unreadable). Once a cool-start baseline exists, compare three arms, each from a cool phone: app not in Gaming Hub; added, with **Game optimization** on Standard; added, on Performance. Performance is a diagnostic arm here, not a setting to play on (section 4). Ceilings that fall in the first minute at thermal status 0 are policy. A cooler should not move them **[inferred]**, and the cap then has to be chosen under the clamp.
 
 ## 4. Software switches
 
-Names follow Samsung's One UI 7 pages in US English. One UI 8.5 betas showed the modes as Performance, Balanced and Battery Saver **[report]**. Nothing here has been measured on a Fold 7.
+Names follow Samsung's One UI 7 pages in US English. One UI 8.5 betas showed the modes as Performance, Balanced and Battery Saver **[report]**. The owner's phone runs Android 16, so One UI 8.0 or 8.5; report 12 reads its GPU driver build as One UI 8.0's, so items reported only for One UI 8.5 or 9 may be missing. Check the names on the phone. Nothing here has been measured on a Fold 7. Whether One UI treats Banana Native or GameNative as a game decides which Samsung settings apply at all ([report 12](../12-fold7-heat-fix/05-samsung-settings.md), section 4).
 
 | Switch | Where | What it does | Evidence | Verdict |
 |---|---|---|---|---|
-| **Add games** | Gaming Hub → My games → More options | Puts a sideloaded app under Game Booster | **[vendor]**; no effect on the clamp **[other]** | Use |
-| **Game category settings** | Good Lock → Game Booster+ | Marks any app as a game; warns it "may ... malfunction" | **[other]** (Galaxy S24, One UI 9) | Test if Game Booster refuses the app |
-| **Game optimization** | Gaming Hub → More options → Game Booster | Performance, Standard or Battery saver | **[vendor]**; no frame-rate measurement | Test Standard against Performance |
-| **Customizations for individual games** → **FPS** | Same menu, per game | Caps at 20, 30, 40, 50 or 60 (One UI 7) | **[vendor]**; values **[report]** | Test |
+| **Add games** | Gaming Hub → My games → More options | Lists an app Gaming Hub did not detect; a hand-added app can still be told it "isn't a game" | **[vendor]**; the refusal **[report]**; no effect on the clamp **[other]** | Test after a baseline; not enough on its own for bypass charging (section 6) |
+| **Game category settings** | Good Lock → Game Booster+ | Marks any app as a game; warns it "may ... malfunction" | **[other]** (Galaxy S24, One UI 9) | Test if Game Booster refuses the app, after a baseline |
+| **Game optimization** | Gaming Hub → More options → Game Booster | Performance, Standard or Battery saver. Samsung says Performance "may use battery power faster"; the Labs option it replaced "may increase heat or battery consumption" | **[vendor]**; no frame-rate measurement | Standard; Performance only as a test arm (section 3.2) |
+| **Customizations for individual games** → **FPS** | Same menu, per game | Caps at 20, 30, 40, 50 or 60 (One UI 7) | **[vendor]**; values **[report]** | Test, one limiter at a time |
 | **Gaming motion smoothness** | Game Booster (One UI 7) | 60 Hz or 120 Hz for games | **[report]** | Check |
-| **Motion smoothness** | Settings → Display | Standard caps the panel at 60 Hz | **[report]** (GSMArena's Fold 7 review) | Use Adaptive |
-| **Disable default frame rate for games** | Developer options (AOSP) | Lifts Android's 60 Hz default for game apps | **[doc]**; unknown on One UI 9 | Check |
-| `cmd game set --fps N <package>` | adb | Android's cap for game-category apps | **[doc]**; untested on One UI 9 | Test |
+| **Motion smoothness** | Settings → Display, on each screen | Standard caps the panel at 60 Hz, which saves an estimated 0.1–0.3 W | **[report]** (GSMArena's Fold 7 review); the saving **[inferred]** | A/B Standard at a 30 or 20 cap; Adaptive for a 40 cap |
+| **Disable default frame rate for games** | Developer options | Lifts Android's 60 Hz default for game apps | **[doc]**; called Pixel-only in 2024 (9to5Google) | Check whether it exists |
+| `cmd game set --fps N <package>` | adb | Android's cap for game-category apps | **[doc]**; untested on Samsung firmware | Test |
 | **In-Game Power Control** | GameNative, Power Control panel | Samsung Performance SDK levels | **[doc]**, **[other]** | Do not count on it |
-| **Thermal Guardian** | Galaxy Store → Good Guardians | Shifts the throttle threshold by at most 2 °C | **[report]** | Test |
-| **AP clock limitation** | Good Lock → Game Booster+ → CPU/GPU Control | Per-game CPU and GPU clock limiter | **[report]** | Test, to cut heat under a cap |
-| **Performance profile** | Settings → Device care | Light lowers the top speed slightly; Samsung says games are unaffected | **[vendor]** | Use Standard |
+| **Thermal Guardian** | Galaxy Store → Good Guardians | Shifts the throttle threshold by at most 2 °C | **[report]** | Leave at 0; lowering it is a later test |
+| **AP clock limitation** | Good Lock → Game Booster+ → CPU/GPU Control | Per-game CPU and GPU clock limiter; reported from One UI 8.5, so most likely missing on this phone | **[report]** | Test where present, to cut heat under a cap |
+| **Performance profile** | Settings → Device care | Light lowers the top speed slightly; Samsung says games are unaffected, so it acts only on an app Samsung does not treat as a game | **[vendor]**, **[inferred]** | Standard for the baseline; Light as a later heat test |
 | Power saving | Settings | Can limit CPU speed and hold 60 Hz | **[report]** (One UI 8.5 beta) | Keep off |
-| **Priority mode** | Game Booster | Blocks interruptions and closes other apps | **[vendor]**; no measured effect | Optional |
+| **Priority mode**; since One UI 7 its muting sits in Settings → Modes and Routines → **Game** | Game Booster; Settings | Blocks interruptions; Samsung says Priority mode also closes other apps | **[vendor]**; no measured effect | Optional |
 | **Pause USB PD charging when gaming**; **Battery protection** | Game Booster; Settings | Charging pass-through | **[vendor]** | Section 6 |
 | `cmd game mode performance`; `cmd game set --downscale`; `device_config put game_overlay` | adb | Refused unless the app declares the mode; shrinks a buffer whose render size both apps set themselves; not on AOSP's adb-writable list | **[doc]**, **[inferred]** | Skip |
 | `pm disable-user` on the GOS package; `restricted_device_performance 0,0` | adb | No effect on the clamp | **[other]** | Skip |
 | `settings put system peak_refresh_rate`, `min_refresh_rate` | adb | Reported to hold until a reboot on an unnamed Samsung phone | **[report]** | Skip |
-| `am memory-limiter status`; **RAM Plus** | adb; Settings | Memory, not frame rate; nothing new on RAM Plus | [Report 06](06-memory-and-platform-stability.md) | Read once; leave at default |
+| `am memory-limiter status`; **RAM Plus** | adb; Settings | Memory, not frame rate; the limiter exists only on Android 17, which the owner's phone does not run | [Report 06](06-memory-and-platform-stability.md) | See report 06 |
 
-**Adding the app as a game.** GameNative and Banana Native both declare `android:appCategory="game"` **[doc]**, which is what Android's game commands check. How Samsung's Gaming Hub classifies them is not documented. Game status unlocks the Game Booster panel and the per-game cap, and brings Android's 60 Hz default into play. It did not lift the clamp.
+**Adding the app as a game.** GameNative and Banana Native both declare `android:appCategory="game"` **[doc]**, which is what Android's game commands check; Android's 60 Hz game default keys on the same declaration. How Samsung's Gaming Hub classifies them is not documented, and one owner who added an APK-installed game by hand was told it "isn't a game" **[report]**. Samsung's game status unlocks the Game Booster panel, the per-game cap and bypass charging. It did not lift the clamp in the one test **[other]**. Do not change it before a baseline exists.
 
-**The per-game frame cap.** It is a system-side cap, independent of the app's limiter, and unverified on One UI 9, on a Fold 7 or with a Vulkan runner. One Galaxy S23 user found that the setting at 60 also locked the panel to 60 Hz **[report]**. For Ocarina use 30 only. Test one limiter at a time.
+**The per-game frame cap.** It is a system-side cap, independent of the app's limiter, and unverified on the owner's firmware, on a Fold 7 or with a Vulkan runner. One Galaxy S23 user found that the setting at 60 also locked the panel to 60 Hz **[report]**. For Ocarina the runner's own **Frame rate cap** comes first ([report 03](03-ocarina-of-time-in-banana-native.md)); two caps can fight. Test one limiter at a time.
 
-**The refresh rate for games.** Android 15 and later give game-category apps a 60 Hz default unless the app asks for more **[doc]**. Banana Native sets its own window rate; GameNative follows the panel's current rate **[doc]**. Samsung's game refresh setting, power saving and heat can each hold 60 Hz. 30 fps divides both 60 and 120 Hz; 40 and 24 divide only 120 Hz. Whether One UI 9 applies the default is untested. Read it with the app in front:
+**The refresh rate for games.** Android 15 and later give game-category apps a 60 Hz default unless the app asks for more **[doc]**. Banana Native sets its own window rate, so the default should not apply to it **[inferred]**; GameNative follows the panel's current rate **[doc]**. The owner's logs show Banana Native's display mode moving between 30 and 120 Hz within a session **[F7]** (report 12; the build 3 notes in [banana/research/2026-12-02-build3/README.md](../../banana/research/2026-12-02-build3/README.md)). Samsung's game refresh setting, power saving and heat can each hold 60 Hz. 30 fps divides both 60 and 120 Hz; 40 and 24 divide only 120 Hz. Whether Samsung's firmware applies the default is untested. Read it with the app in front:
 
 ```sh
 adb shell getprop ro.surface_flinger.game_default_frame_rate_override
@@ -173,9 +190,9 @@ adb shell cmd game reset <package>          # undo
 
 **The Samsung Performance SDK.** An app requests CPU, GPU and bus levels 0–4, each with a timeout, and Samsung says calls "can be limited or rejected" **[vendor]**. The one test is a developer's, on a Galaxy Z Fold 8 Ultra (SM8850, a later chip): the GPU minimum clock rose from 160 to 826 MHz, but "Samsung holds a request for at most 1 s", the bare phone reached "critical" heat about 90 s into a game, and no frame-rate gain was measured **[other]**. GameNative sends timeout 0, ignores the result of the SDK's initialise call, and starts with power control off on a Fold 7; game pinning and per-cluster tuning are unavailable on Samsung phones **[doc]**. Its "Standard" APK targets SDK 28, where no manifest declaration is needed **[doc]**.
 
-**Thermal Guardian.** A hands-on on a Galaxy S25 says "Samsung caps the adjustment at two degrees" **[report]**. A second panel picks what is restricted when hot. Version 9.0.07 supports One UI 9. No source measured its effect on frame rate.
+**Thermal Guardian.** A hands-on on a Galaxy S25 says "Samsung caps the adjustment at two degrees" **[report]**. A second panel picks what is restricted when hot. Version 9.0.07 supports One UI 9, and a US Fold 7 owner reports installing it on One UI 8 **[report]**. No source measured its effect on frame rate. Leave the slider at 0 until cool-start runs exist: on 1 December the phone started about 4 °C past Android's severe line, more than the slider can move **[inferred]**. Lowering it by 1–2 °C is a later test ([report 12](../12-fold7-heat-fix/05-samsung-settings.md), section 3).
 
-**The Good Lock clock limiter.** Android Police: "this isn't a boost". A lowered range might hold a capped 30 with less heat; nobody has measured that.
+**The Good Lock clock limiter.** Android Police: "this isn't a boost". A lowered range might hold a capped 30 with less heat; nobody has measured that. Report 12 finds it reported only from One UI 8.5 on (Game Booster+ 2.0.00.29 and later), so it is most likely missing on this phone.
 
 **Myths and unproven tips.** Package-name spoofing and disabling the GOS package did nothing where measured (section 3). A Game Booster+ "performance profile" does not exist. Game Booster's Performance mode, Thermal Guardian offsets in either direction and "Pause USB PD lowers temperature by N degrees" have no traceable measurement.
 
@@ -187,14 +204,14 @@ No measurement of an external cooler on a Fold 7, or on any other book-style fol
 |---|---|---|---|---|
 | pokde, 2024-10-11 | Galaxy S24 FE (Exynos 2400e), Cooler Master Cryo clip-on | 48.6% → 71.4% (lowest loop 1,963 → 2,807) | ×1.43 | **[other]**, one run |
 | Same | iPhone 15 Pro Max; iPhone 16; same cooler | 68.7% → 66.8% (2,487 → 2,818); 71.1% → 72% (2,972 → 3,061) | ×1.13; ×1.03 | **[other]**, one run each |
-| Trusted Reviews, 2024-11-19 | ROG Phone 9 Pro (Snapdragon 8 Elite), its own Peltier cooler | 45% → 98.5% | Not usable: the cooler also switches the phone to X Mode+; a bare unit in X Mode scored 99.2% | **[8E]** |
+| Trusted Reviews, 2024-11-19 | ROG Phone 9 Pro (Snapdragon 8 Elite), its own Peltier cooler | 45% → 98.5% (another review, cited in report 12: 63% → 98.5%) | Not usable: the cooler also switches the phone to X Mode+; a bare unit in X Mode scored 99.2% | **[8E]** |
 | GSMArena, 2025-06-07 | RedMagic 10S Pro (same clocks as the Fold 7), built-in fan off → on | "within the margin of error" | About ×1.0 | **[8E]** |
 
 **Where it must sit.** The heat is at the top of the camera half **[F7]**. Notebookcheck's surface grid at full load in a 22 °C room reads up to 42.5 °C in the top row and 29.4–30.0 °C in the bottom row. Tom's Guide's thermal camera saw the heat on the open phone bloom "right where the camera bar is", "with minimal transference over to the left half". A second reviewer (163.com) says the cover-screen half takes almost no part in shedding heat. So the cooler belongs on the rear glass of the camera half, never across the hinge **[inferred]**.
 
-**Mounting.** Open, the body is 143.2 × 158.4 × 4.2 mm. The two clip coolers checked take phones up to 90 and 92 mm wide, so neither spans it **[inferred]**. That leaves a magnetic mount, and the Fold 7 has no built-in magnets, per a press explainer **[report]**: it needs an adhesive ring or a thin magnetic case. Folded, the phone is 72.8 mm wide, inside both clip limits by dimensions only; no fit or pressure check exists. A Peltier cooler needs its own supply (30 W for the one checked **[vendor]**); the phone has one USB-C port, so use a power bank.
+**Mounting.** Open, the body is 143.2 × 158.4 × 4.2 mm. The two clip coolers checked take phones up to 90 and 92 mm wide, so neither spans it **[inferred]**; tablet-size back-clip coolers are sold, with clip ranges not checked **[lead]**. Otherwise it takes a magnetic mount, and the Fold 7 has no built-in magnets, per a press explainer **[report]**: it needs an adhesive ring or a thin magnetic case. Report 12 adds that such rings are reported to peel off the Fold's matte glass and that a magnetic case insulates and sits lower than the hot spot ([06-cooling-and-charging.md](../12-fold7-heat-fix/06-cooling-and-charging.md), section 5). Folded, the phone is 72.8 mm wide, inside both clip limits by dimensions only; no fit or pressure check exists, and the camera bump of about 5 mm probably stops a clip cooler lying flat over the chip (report 12). A Peltier cooler needs its own supply (30 W for the one checked **[vendor]**); the phone has one USB-C port, so use a power bank or a wall adapter, never the phone.
 
-**Risks.** Condensation: in a maker's test a Galaxy S25 Ultra started at 10–13 °C under a 30 W Peltier cooler **[vendor]**, and the dew point of a 22 °C room at 50% humidity is 11.1 °C (Magnus formula) **[inferred]**. Use a middle setting. Pressure: Samsung says of the folding screen "Do not apply excessive pressure to it" **[vendor]**, and a clip on the folded phone presses through it.
+**Risks.** Condensation: in a maker's test a Galaxy S25 Ultra started at 10–13 °C under a 30 W Peltier cooler **[vendor]**, and the dew point of a 22 °C room at 50% humidity is 11.1 °C (Magnus formula) **[inferred]**; one reviewer found the gap under a Peltier cooler "dripping wet" after two stress tests (report 12). Run it at a low or middle setting so the glass stays near room temperature, and stop if moisture appears. Pressure: Samsung says of the folding screen "Do not apply excessive pressure to it" **[vendor]**, and a clip on the folded phone presses through it.
 
 **Size of the gain [inferred].** The clean gains are ×1.43, ×1.13 and ×1.03: single runs of one clip-on cooler on phones without this chip. If ×1.43 carried over, the sustained share would go from 0.52 to 0.52 × 1.43 = 0.74, and the cold rate needed for a 30 cap from about 58 to 30 / 0.74 = about 40 fps. If ×1.0 applies, nothing changes. The Fold 7 falls to about half when bare, like the phone that gained most; against that stand the air gap inside the frame and a built-in fan that changed nothing on a same-clock phone. No cooler measurement covers a CPU-bound game.
 
@@ -204,25 +221,27 @@ No measurement of an external cooler on a Fold 7, or on any other book-style fol
 |---|---|---|---|
 | Battery | None | No charging heat. At about 4 W a 30-minute session uses about 12% of the battery **[inferred]**. Charging with a cooler on changed the lowest loop by −3.3% to +1.2% on three phones **[other]** | Use for 20–30 minute sessions |
 | **Pause USB PD charging when gaming** | USB PD charger of 25 W or more with PPS, connected before Gaming Hub is opened; battery at 20% or more; a game running and in front **[vendor]**. Guides add that **Fast charging** must be on **[report]** | Nothing on a Samsung phone. OnePlus 13, BGMI, 30 minutes at 25–26 °C: 92.3 against 88.1 fps average, 41 against 42 °C, and both runs fell to 80 fps; the bypass was only partly active **[8E]** | Long sessions only |
-| **Battery protection** → **Maximum** (80–95%), or Basic at 100% | Charger connected with the level at or above the limit | Nothing. Samsung: "After reaching the limit, the device runs directly on charger power" **[vendor]** | Test |
+| **Battery protection** → **Maximum** (80–95%), or Basic at 100% | Charger connected with the level at or above the limit | Nothing. Samsung: "After reaching the limit, the device runs directly on charger power" **[vendor]**. The charging converter's losses stay in the phone, and one Galaxy S24 owner reported more heat at the limit **[report]** (report 12) | A fallback to test, not an equal of unplugged |
 
 - **Sideloaded apps.** Samsung says bypass charging operates only while "a game is running" **[vendor]**. A guide reports that a non-game app added to Gaming Hub shows "This app isn't a game. Some features will not work." and keeps charging **[report]**. One user fixed that for an APK-installed game with Game Booster+ **[report]**. Nobody has tried it with GameNative or Banana Native.
 - **The Fold 7 is not named** on any Samsung page read; support "varies by model" **[vendor]**. One Galaxy S24 FE owner found the toggle greyed out after One UI 9 **[report]**.
-- **Battery protection** has no app or game condition on Samsung's page. Whether the battery current stays at zero at the limit is untested.
+- **Battery protection** has no app or game condition on Samsung's page. Whether the battery current stays at zero at the limit is untested. Report 12 notes that it cannot be combined with Pause USB PD, and that under Pause USB PD the phone keeps saying "charging" while the battery current stays near zero, so the charging status alone does not show the bypass.
+- **No wireless charging while playing.** It is the hottest way to charge, and the Fold 7's charging coil, USB-C port and one battery cell sit in the same half as the chip (report 12, [06-cooling-and-charging.md](../12-fold7-heat-fix/06-cooling-and-charging.md), sections 1 and 6).
+- **Start off the charger.** A Galaxy S25 Ultra's battery peaked at 35.3 °C during a fast charge **[8E]**, so a phone just off the charger may already be at report 12's 35 °C battery mark for a start; charge earlier, then unplug.
 - **Measuring.** A USB cable to a computer is not a PPS charger, so the battery charges during a USB bench run, and the kit's power figure is wrong whenever the phone is fed **[doc]**. Test charging over wireless debugging.
 
 ## 7. Passive measures and posture
 
 | Measure | What is measured | What is not | Verdict |
 |---|---|---|---|
-| Room temperature | 52% stability against "as low as 22% when the ambient temperatures were higher", no temperatures given **[F7]**. Genshin Impact still held 59.9 fps for 30 minutes at 29 °C **[F7]** | The slope | About 22 °C or cooler, out of the sun |
-| Case off | Nothing. Samsung advises removing the case from a hot phone **[vendor]** | Any comparison | Do it |
-| Brightness | Inner screen: 419 cd/m² at manual maximum, 1,333 on automatic in bright light **[F7]** | Watts for either screen | Moderate manual brightness |
-| Folded against unfolded | Surfaces only: open, the camera corner passed 40 °C at about 80 s; folded, the cover face read 35–37 °C late in a 10-minute run. Different faces were filmed **[F7]** | Any performance comparison | Test both at one render resolution. Open, keep the back of the camera half in free air |
-| Desk fan, stand, airplane mode | Nothing | Everything | Optional |
-| Starting state | On the Banana Native project's test phone a 30 cap ended a run at 62–64 °C where the uncapped run reached 74 °C **[other]** | The Fold 7 | Start at room temperature with the cap set |
+| Starting state (the first lever) | Every Ocarina session logged on the owner's phone on 1 December started at thermal status 2–4. The one that began at status 4, about 8.5 minutes after the previous session ended, stayed there for all of its 150 s and ran 3D scenes at 0.5–6.8 fps **[F7]**. On the Banana Native project's Adreno 840 test phone a 30 cap ended a run at 62–64 °C where the uncapped run reached 74 °C **[other]** | A cool start on the Fold 7; how long the phone takes to cool | Start cool by report 12's check (thermal status 0, headroom 0.70 or less, GPU cap 1,200 MHz, battery 35 °C or less), with the cap set before play; never back to back ([02-start-cool-checklist.md](../12-fold7-heat-fix/02-start-cool-checklist.md)) |
+| Room temperature | 52% stability against "as low as 22% when the ambient temperatures were higher", no temperatures given **[F7]**. Genshin Impact still held 59.9 fps for 30 minutes at 29 °C **[F7]**. Samsung's stated range for use is 0–35 °C **[vendor]** | The slope | About 22 °C or cooler, out of the sun |
+| Case off | Nothing on a Fold 7. On a Galaxy S26 Ultra two ordinary cases scored about 20% below a thin vented one in a 20-minute stress test, while older tests found no change **[other]** (report 12). Samsung advises removing the case from a hot phone **[vendor]** | A Fold 7 comparison | Do it |
+| Brightness | Inner screen: 419 cd/m² at manual maximum, 1,333 on automatic in bright light **[F7]**. Report 12 estimates 0.9 W (cover screen) to 1.5 W (main screen) between 200 nits and the manual maximum, scaled from other Samsung panels **[inferred]** | Watts measured on either screen | Near the middle, set by hand; Adaptive and Extra brightness off |
+| Folded against unfolded | Surfaces only: open, the camera corner passed 40 °C at about 80 s; folded, the cover face read 35–37 °C late in a 10-minute run. Different faces were filmed **[F7]**. On a Vivo X Fold 3 Pro, a different design, unfolding raised the worst stress-test loop by 33% and halved the temperature rise, one run each **[other]** (report 12) | Any performance comparison on a Fold 7 | Test both at one render resolution. Until then play open on a stand, with the back of the camera half in free air |
+| Desk fan, stand, airplane mode | Nothing on a Fold 7. A lab note on another thin foldable says a little airflow "restored some performance" **[other]** (report 12) | Everything on this phone | A desk fan across the open phone is a cheap test arm; the rest is optional |
 
-The long tables are in [notes/device-fold7-thermal-envelope.md](notes/device-fold7-thermal-envelope.md), [notes/gap-power-budget.md](notes/gap-power-budget.md), [notes/device-samsung-software-levers.md](notes/device-samsung-software-levers.md) and [notes/device-cooling-charging.md](notes/device-cooling-charging.md).
+The long tables are in [notes/device-fold7-thermal-envelope.md](notes/device-fold7-thermal-envelope.md), [notes/gap-power-budget.md](notes/gap-power-budget.md), [notes/device-samsung-software-levers.md](notes/device-samsung-software-levers.md) and [notes/device-cooling-charging.md](notes/device-cooling-charging.md). Report 12 ([../12-fold7-heat-fix/README.md](../12-fold7-heat-fix/README.md)) has the owner's logs, the start routine, Samsung's settings on One UI 8 and the runs that would prove each step ([08-proof-plan.md](../12-fold7-heat-fix/08-proof-plan.md)).
 
 ## What changes against the earlier reports
 
