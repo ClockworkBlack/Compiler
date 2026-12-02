@@ -1,7 +1,8 @@
-From c2b1c11317e05506f2592f1400a4a932cb9ad7ab Mon Sep 17 00:00:00 2001
+From 9a9a39e0e0913644f60fab792d7ea5862f62056b Mon Sep 17 00:00:00 2001
 From: banana-f7 <banana-f7@users.noreply.github.com>
 Date: Wed, 2 Dec 2026 11:30:00 +0000
-Subject: [PATCH] host tests: build and run t_android_pworder (PR #697's test)
+Subject: [PATCH 4/4] host tests: build and run t_android_pworder (PR #697's
+ test)
 
 PR #697 (merged 30 Nov 2026) adds dm/host/tests/t_android_pworder.c, the test of the
 prewarm order and heavy-compute lanes in vka_pworder.h. Its dm/host/tests/Makefile hunk is
