@@ -19,6 +19,8 @@ A term used below: the **pace line** is the summary the runner writes to its log
 
 ## 2. First test: two lines
 
+**On Banana Native F7 build 3 or later the first line is not needed:** that build's GPU clock floor follows the frame by default (menus, the title and loading on the governor; gameplay frames at the top clock the system allows), which is the same saving in light scenes without the 20 fps trap described below. Its log says `the floor follows the frame (DM_VK_GPU_FLOOR_AUTO=1 by default, fixed with Keep GPU clock up)`, and the pace lines read `GPU clock floor KGSL 0 % (0)` in menus and `KGSL 100 % (0)` in play. Use `DM_VK_GPU_FLOOR=0` only on the official v0.3.54 app or an older F7 build ([04-build-changes.md](04-build-changes.md), section 1).
+
 ```
 DM_VK_GPU_FLOOR=0
 DM_VK_PREWARM=0
@@ -31,7 +33,7 @@ DM_VK_PREWARM=0
 
 These two act on different parts (GPU clock, CPU threads) and each has its own line in the log, so one run tells them apart.
 
-How long each stays: `DM_VK_GPU_FLOOR=0` stays for good (a later build makes it the default: [04-build-changes.md](04-build-changes.md)). `DM_VK_PREWARM=0` stays until the warm-up in section 5 is done. After it, keep the line only if `took … ms (prewarm)` lines still appear.
+How long each stays: `DM_VK_GPU_FLOOR=0` stays for good on a build without the new floor (F7 build 3 has its own: see above). `DM_VK_PREWARM=0` stays until the warm-up in section 5 is done. After it, keep the line only if `took … ms (prewarm)` lines still appear.
 
 ## 3. In the game: frame cap and distances
 

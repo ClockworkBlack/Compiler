@@ -56,7 +56,7 @@ Passing in the light scene and failing outdoors is the expected first result of 
 | Run | Question | Arms | Read | Decide |
 |---|---|---|---|---|
 | A | Does a cool start alone change the picture? | The 1 December settings, cool start | The first five minutes of five-second lines | If the GPU cap is at the top clock and the opening holds 30 fps, the start state was the main fault |
-| B | What does the GPU clock floor cost? | `DM_VK_GPU_FLOOR=0` against no line, same light scene, 10 minutes each | First `GPU MHz` number in menus, headroom slope, fps | Keep 0 if fps is the same and the clock or the slope is lower. Watch for 20 fps sticking after a menu |
+| B | What does the GPU clock floor cost? | On F7 build 3 or later: `DM_VK_GPU_FLOOR_AUTO=0` (the old fixed floor) against no line (the floor follows the frame); on an older build: `DM_VK_GPU_FLOOR=0` against no line. Same light scene, 10 minutes each | First `GPU MHz` number in menus, headroom slope, fps | Keep 0 if fps is the same and the clock or the slope is lower. Watch for 20 fps sticking after a menu |
 | C | Does the cool profile hold outdoors? | Cap 20, Draw distance Medium, prewarm finished or off | The pass test | If headroom does not level off below about 0.90, or thermal status reaches 2, go to D and E |
 | D | Folded or open? | Folded on a stand against open on a stand, 15 minutes each, order A B B A, same brightness | Headroom at minute 15, GPU cap, fps | Recommend the posture with the lower headroom at the same fps |
 | E | What does airflow or a cooler buy? | Still air, desk fan, Peltier cooler in low mode | Headroom slope, minutes to thermal status 2, fps at minute 30 | Keep the cheapest arm that passes the pass test outdoors |
