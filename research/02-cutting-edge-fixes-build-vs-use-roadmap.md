@@ -1,5 +1,10 @@
 # Fold 7 PC & Console Gaming — Round 2: Cutting-Edge Fixes, Build-vs-Use Verdict and Roadmap
 
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> - In-game "VSync Half" locks 30 fps (corrected by FPS research 04, 05)
+> - Fold 7 stress stability is "roughly 45–64%" (corrected by FPS research 02)
+> - GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) (corrected by FPS research 04)
+
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md). Lightly edited for this repository: a few long quotations were shortened or paraphrased, links to repackaged driver downloads of unclear provenance were left out of the source list, and the source list was appended at the end. General information, not legal advice.
 
 > **Corrections applied on November 30, 2026.** Later reports revised several points here. They are fixed in place below, and each fix is marked "Corrected" or "superseded":

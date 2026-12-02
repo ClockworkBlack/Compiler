@@ -1,5 +1,14 @@
 # Report 06: Running Switch 2 Games Natively on the Galaxy Z Fold 7 Alongside the Windows Stack
 
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> - "Keep GPU clock up" helps thermals (corrected by report 12)
+> - Expect clocks to fall within about 10 to 15 minutes (10 to 20 in report 01) (corrected by report 12)
+> - No Adreno 830 driver exposes mesh shaders (corrected by FPS research 03)
+> - Clocks fall after about 10–15 (or 10–20) minutes (corrected by FPS research 02)
+> - Fold 7 stress stability is "roughly 45–64%" (corrected by FPS research 02)
+> - Leave frame generation off below a 25 fps base (corrected by FPS research 05)
+> - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
+
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md), [report 04](04-native-arm64-builds-vs-avx-translation.md) and [report 05](05-day-one-system-for-new-recompilations.md). It corrects several items in report 05 (table in §1). Lightly edited for this repository: quotations were shortened or paraphrased, first-person phrasing and private usernames were removed, and the source list was appended at the end. Mirrors, look-alike repositories, third-party download and launcher pages, unvetted forks and low-quality secondary sites were left out of that list. Measured facts are kept apart from inference and estimates. No dumping procedure is given or endorsed. General information, not legal advice.
 
 > **Corrections applied on November 30, 2026.** [Report 07](07-closing-open-challenges-banana-anka.md) checked several items in this report against named sources. They are fixed in place below, and each fix is marked "Corrected". The main changes:

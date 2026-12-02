@@ -42,7 +42,7 @@ python3 kit/f7.py repeat --manifest gtav-legacy --runs 2 --minutes 10
 python3 kit/f7.py ab gtav-legacy sync --runs 3 --minutes 10
 ```
 
-   If `repeat` fails, an A/B difference smaller than the spread it reports is noise: fix the scene (same spot, same time of day in game, no traffic randomness), the start temperature (`--cool-to`), the connection (USB, not Wi-Fi) and the charger state first.
+   If `repeat` fails, an A/B difference smaller than the spread it reports is noise: fix the scene (same spot, same time of day in game, no traffic randomness), the start temperature (`--cool-to`), the connection (wireless debugging with the cable out: a USB cable charges the phone, which adds heat and spoils the watt readings) and the charger state (unplugged) first.
 
 5. **Keep what wins** in the game's manifest, and put the numbers in its `results`.
 
@@ -124,7 +124,7 @@ Review a bundle before posting it: logcat can contain other apps' messages.
 
 For a Windows game in GameNative, `python3 kit/f7.py winediag collect --zip` does the same for the game's side: the F7 Wine build's events (process starts, crashes with module and offset, failed or slow signature checks), GameNative's logcat lines only, and a `report.md` with findings. See [`wine/README.md`](wine/README.md).
 
-Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` tag (with the kit's build it also logs each ladder and the thermal headroom of every cap change); its Samsung driver under `SamsungPerformanceDriver`; its launch overrides under `IntentLaunchManager`. Banana Native's own log comes from its Settings → Share log; Dolphin's from `Logs/dolphin.log` when logging is on.
+Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` tag (with the kit's build it also logs each ladder and the thermal headroom of every cap change); its Samsung driver under `SamsungPerformanceDriver`; its launch overrides under `IntentLaunchManager`. Banana Native's own log comes from the game page › Storage › Share log (or Settings › Help for the newest log of any game); Dolphin's from `Logs/dolphin.log` when logging is on.
 
 | Exit code | Meaning |
 |---|---|
@@ -141,7 +141,7 @@ Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` 
 | `no SurfaceFlinger layer for ...` | Start the game first; the layer list is saved in `raw/`; pass `--layer` if needed |
 | GPU columns empty | This firmware does not let adb read the GPU clock; frame and thermal data still work |
 | Headroom column empty | The firmware does not report a skin SEVERE threshold; skin temperature is still logged |
-| `frame window overruns` | The PC polled slower than the layer's 128-frame history; use USB rather than Wi-Fi |
+| `frame window overruns` | The PC polled slower than the layer's 128-frame history. Keep wireless debugging on a strong link (5 GHz, near the router); USB polls more reliably but charges the phone, so use it only for runs whose heat and watts do not matter |
 | `launch.package is still a placeholder` | Save the installed app's package (from `doctor`) with `f7 library set <game> --package <name>` |
 | `no launch id yet` | Import the game, run `f7 library shortcuts --save`, or `f7 library set <game> --game-source ... --app-id ...` |
 | `not enough space on the phone` | Free space, or import with GameNative's *Remove original after import* so the staged copy is moved, not doubled |

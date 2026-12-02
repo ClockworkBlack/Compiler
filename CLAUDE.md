@@ -21,6 +21,6 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 - **Label where a number comes from.** A figure not from the Fold 7's own logs names the device it came from. Reports use the FPS research labels: [F7], [8E], [other], [doc], [vendor], [report], [inferred], [lead].
 - **No game material in the repository.** No game binaries, assets, dumps, keys, firmware, caches, generated code or GPU driver blobs. The repository is public: take personal details out of logs (account names, serials, signer hashes, dump paths, time zones) *before* the first commit.
 - **Write for the owner.** They read on the phone: plain words, the result first, exact menu paths as the app shows them.
-- **Keep the memory current.** When a session learns something that changes a fact, a status, a decision or an open item, update `research/STATE.md` in the same commit, and fix its "Known stale statements" table. Add a row to the corrections log in `README.md` when an earlier report is overturned.
+- **Keep the memory current.** When a session learns something that changes a fact, a status, a decision or an open item, update `research/STATE.md` in the same commit, and when you correct a stale statement in a doc, add it to its "Stale statements fixed" table. Add a row to the corrections log in `README.md` when an earlier report is overturned.
 - **Tests:** `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`.
 - **Git:** push only to the branch the session is given; open a pull request only when the owner asks.

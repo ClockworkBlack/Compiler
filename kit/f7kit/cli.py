@@ -412,7 +412,7 @@ def cmd_repeat(args) -> int:
     name = re.sub(r"[^A-Za-z0-9._-]+", "_", name)
     s.info(f"Repeatability check on {name}: {args.runs} identical runs of {args.minutes:g} min, "
            f"tolerance {args.tolerance:g}%")
-    s.info("Use the same scene, settings, connection (USB) and charger state for every run.")
+    s.info("Use the same scene, settings and connection for every run: wireless debugging, unplugged (a USB cable charges the phone and adds heat).")
     runs: List[Dict] = []
     starts: List[Optional[float]] = []
     for i in range(1, args.runs + 1):

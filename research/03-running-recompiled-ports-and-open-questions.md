@@ -1,5 +1,9 @@
 # Report 03: Running Recompiled PC Ports on the Galaxy Z Fold 7, and Closing the Open Questions
 
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> - Fold 7 stress stability is "roughly 45–64%" (corrected by FPS research 02)
+> - The kit's pass rule shows a sustained target was met (corrected by FPS research 07)
+
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md) and [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md). Lightly edited for this repository: long quotations were shortened or paraphrased, and the source list was appended at the end. Third-party download mirrors, forks not named in the text, low-quality secondary sites and repackaged driver downloads were left out of that list. General information, not legal advice.
 
 > **Corrections applied on November 30, 2026.** Later reports revised several points here. They are fixed in place below, and each fix is marked "Corrected" or "superseded":

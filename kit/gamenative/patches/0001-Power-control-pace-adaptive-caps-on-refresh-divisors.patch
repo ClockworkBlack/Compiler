@@ -13,7 +13,7 @@ the whole divisors of that rate (120 Hz: 60, 40, 30, 24, 20), so every
 lowered cap paces evenly. Without a refresh rate the old ladder is kept.
 
 The cap also reacts to heat, not only to missed frames. When the
-platform's forecast thermal headroom stays at or above 0.85 for 20 cycles,
+platform's forecast thermal headroom stays at or above 0.80 for 20 cycles,
 the cap drops one rung before the system throttles the clocks; a second
 thermal step waits 120 cycles, and no upward probe starts for 300 cycles
 or while the headroom is at or above 0.75. Owners without a headroom
@@ -202,7 +202,7 @@ index 43679a9..4f15251 100644
          const val DEFICIT_FPS_MARGIN = 3f
  
 +        /** Forecast headroom (1.0 = severe throttling) at which the cap steps down before the clocks do. */
-+        const val THERMAL_STEP_HEADROOM = 0.85f
++        const val THERMAL_STEP_HEADROOM = 0.80f
 +
 +        /** Forecast headroom at or above which no upward probe starts. */
 +        const val THERMAL_PROBE_BLOCK_HEADROOM = 0.75f
@@ -502,7 +502,7 @@ index 0000000..3d2b4b2
 +    @Test
 +    fun `headroom below the step mark never steps down while frames are on time`() {
 +        val cap = capAt(40)
-+        assertEquals(emptyList<FpsCapChange>(), cap.run(600, 0.8f))
++        assertEquals(emptyList<FpsCapChange>(), cap.run(600, 0.77f))
 +        assertEquals(40, cap.effectiveCapFps)
 +    }
 +
@@ -530,7 +530,7 @@ index 0000000..3d2b4b2
 +        cap.run(AdaptiveFpsCap.THERMAL_CYCLES_BEFORE_STEP, 0.9f)
 +        assertEquals(30, cap.effectiveCapFps)
 +        // Past the thermal backoff, still above the probe block mark: hold.
-+        assertEquals(emptyList<FpsCapChange>(), cap.run(AdaptiveFpsCap.THERMAL_BACKOFF_CYCLES + 200, 0.8f))
++        assertEquals(emptyList<FpsCapChange>(), cap.run(AdaptiveFpsCap.THERMAL_BACKOFF_CYCLES + 200, 0.77f))
 +        assertEquals(30, cap.effectiveCapFps)
 +    }
 +

@@ -1,5 +1,7 @@
 # Report 09 (Gemini): Fact-check of report 08
 
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. This is raw Gemini output; report 11 checks it. Do not act on it directly.
+
 > Output from Gemini, committed as received on November 30, 2026. It fact-checks [report 08](08-claude-build-plan-fold7-runtime-layer.md) and proposes a revised "F7RK v2" build plan. The text opens with Gemini's working notes. Changes from the export: the Docs app banner was removed, the tables were rebuilt as markdown tables, and leftover citation markup that split words and numbers (such as `2611-gn-[span_22]…8`) was removed. The span numbers did not match the works-cited list, so no citation was lost. In the working notes, the markup that Gemini quotes as an example is kept as code. Its claims have not been checked here.
 
 ---

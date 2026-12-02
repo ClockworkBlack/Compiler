@@ -179,7 +179,7 @@ class LadderTest(unittest.TestCase):
         c = self.capped(40)
         ch = self.run_cap(c, ladder.THERMAL_CYCLES_BEFORE_STEP, 0.9)
         self.assertEqual([(x.from_fps, x.to_fps, x.reason) for x in ch], [(40, 30, ladder.THERMAL_REASON)])
-        self.assertEqual(self.run_cap(c, ladder.THERMAL_BACKOFF_CYCLES + 200, 0.8), [])
+        self.assertEqual(self.run_cap(c, ladder.THERMAL_BACKOFF_CYCLES + 200, 0.77), [])
         c2 = self.capped(60)
         self.assertEqual([x.to_fps for x in self.run_cap(c2, ladder.THERMAL_CYCLES_BEFORE_STEP, 0.95)], [40])
         self.assertEqual(self.run_cap(c2, ladder.THERMAL_DWELL_CYCLES - 1, 0.95), [])

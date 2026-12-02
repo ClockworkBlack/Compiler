@@ -1,5 +1,7 @@
 # Report 04: Getting past AVX-to-NEON translation for recompiled ports on the Galaxy Z Fold 7
 
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins.
+
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md) and [report 03](03-running-recompiled-ports-and-open-questions.md). It corrects report 03 on two points: Zelda 64: Recompiled no longer requires AVX, and AVX-to-NEON translation is a small cost for these ports, not a large one. Lightly edited for this repository: long quotations were shortened or paraphrased, and the source list was appended at the end. Third-party download pages and low-quality secondary sites were left out of that list. General information, not legal advice.
 
 > **Corrections applied on November 30, 2026.** Later research ([report 05](05-day-one-system-for-new-recompilations.md)) showed that this report's verdict on Windows ARM64 builds in Wine was out of date. The crash was fixed in GameNative's Proton 11 on November 9, 2026, and a self-built Windows ARM64 binary is now the second-choice path. The affected passages are fixed in place below and marked "Corrected".

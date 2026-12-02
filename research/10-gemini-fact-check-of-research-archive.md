@@ -1,5 +1,7 @@
 # Report 10 (Gemini): Fact-check of the Compiler research archive
 
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. This is raw Gemini output; report 11 checks it. Do not act on it directly.
+
 > Output from Gemini, committed as received on November 30, 2026, in reply to the Compiler-research.zip archive (reports 01–09, commit ac9be02). Its original title was "Unified Translation and Native Execution Architecture for Windows and Recompiled Games on Galaxy Z Fold 7 (SM-F966U1)" (document name "SM-F966U1 Windows Translation Layer"). This is the full text; an earlier commit held only the opening summary. Changes from the export: the Docs app banner was removed, the tables were rebuilt as Markdown tables, numbering was restored on the four opening routes, the two "Track" items and the roadmap steps were set as lists, leftover citation markup (such as `[span_199](start_span)`) was removed, and the works-cited list was split into one entry per line. Four works-cited links were removed because they appear to point to pirated or repacked game downloads or to piracy-themed channels; those entries keep their numbers and titles. The export carried no in-text citation numbers, so the works-cited list is not tied to specific passages. Its claims have not been checked here.
 >
 > **Note:** Gemini states that it could open the archive's file list but not the files' text, so this is an independent write-up based on the report titles, not a check of their contents.

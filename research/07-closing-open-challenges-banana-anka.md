@@ -1,5 +1,16 @@
 # Report 07: Closing the Open Challenges for Banana Native and Anka Native on the Galaxy Z Fold 7
 
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> - The Fold 7 runs Android 17 / One UI 9 (corrected by report 12)
+> - A frame cap that steps down at thermal headroom 0.85 (corrected by report 12)
+> - The Switch 2 runner accepts caps of 60/30/20/15, and a 24 fps step would help (corrected by FPS research 03, 05)
+> - Draw distance Medium cuts the Castle Town market from 3,018 to 1,885 draws (corrected by FPS research 03)
+> - No Adreno 830 driver exposes mesh shaders (corrected by FPS research 03)
+> - Test a clip-on cooler on the cover side; a cooler helps a lot (corrected by FPS research 02)
+> - Banana Native's Recommended settings (Full vegetation off, Draw distance Medium) are the setup to use for Ocarina (corrected by objects study, FPS research 01)
+> - Use RAM saver Strong on the 12 GB Fold 7 (corrected by objects study)
+> - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
+
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md), [report 04](04-native-arm64-builds-vs-avx-translation.md), [report 05](05-day-one-system-for-new-recompilations.md) and [report 06](06-switch-2-games-natively-alongside-windows-stack.md). Lightly edited for this repository: quotations were shortened or paraphrased, first-person phrasing and the names of look-alike forks were removed, and the source list was appended at the end. Game files are out of scope. Nothing derived from a game may ever be published: no packs, shaders, caches or built game packages. General information, not legal advice.
 
 > **Source pass.** The research run ended before its planned pass that replaces hedged wording with named sources. That pass was run afterwards and is folded into this text. It used web search only, because the project pages themselves could not be opened in that session. What it changed:
