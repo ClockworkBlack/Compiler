@@ -1,4 +1,4 @@
-From 3d5e1fa3444723deae7be48d96addbdae8236915 Mon Sep 17 00:00:00 2001
+From 3a039204cba36eca69b66ddd057f8641d83deffb Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 15:32:33 -0600
 Subject: [PATCH 4/5] ntdll: Add an ordered system call log for chosen programs
@@ -18,15 +18,15 @@ logged on entry and do not disturb the matching of later calls.
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01CETHS7cecYBy2K8niNwcNW
 ---
- dlls/ntdll/unix/loader.c       | 356 +++++++++++++++++++++++++++++++++
+ dlls/ntdll/unix/loader.c       | 367 +++++++++++++++++++++++++++++++++
  dlls/ntdll/unix/server.c       |   2 +-
  dlls/ntdll/unix/signal_arm64.c |   1 +
  dlls/ntdll/unix/thread.c       |   2 +-
  dlls/ntdll/unix/unix_private.h |   2 +
- 5 files changed, 361 insertions(+), 2 deletions(-)
+ 5 files changed, 372 insertions(+), 2 deletions(-)
 
 diff --git a/dlls/ntdll/unix/loader.c b/dlls/ntdll/unix/loader.c
-index f8aa468..50d5d87 100644
+index f8aa468..a9df31a 100644
 --- a/dlls/ntdll/unix/loader.c
 +++ b/dlls/ntdll/unix/loader.c
 @@ -32,7 +32,9 @@
@@ -39,7 +39,7 @@ index f8aa468..50d5d87 100644
  #include <sys/types.h>
  #include <sys/stat.h>
  #include <sys/mman.h>
-@@ -719,11 +721,362 @@ BOOLEAN KeAddSystemServiceTable( ULONG_PTR *funcs, ULONG_PTR *counters, ULONG li
+@@ -719,11 +721,373 @@ BOOLEAN KeAddSystemServiceTable( ULONG_PTR *funcs, ULONG_PTR *counters, ULONG li
      return TRUE;
  }
  
@@ -108,7 +108,7 @@ index f8aa468..50d5d87 100644
 +    {
 +        static char file_list[256];
 +        int tfd = open( "/storage/emulated/0/Download/F7/trace.txt", O_RDONLY | O_CLOEXEC );
-+        list = "RockstarService.exe";
++        list = "RockstarService.exe,Launcher.exe";
 +        builtin = TRUE;
 +        if (tfd != -1)
 +        {
@@ -123,10 +123,10 @@ index f8aa468..50d5d87 100644
 +        }
 +    }
 +    if (!strcasecmp( list, "off" ) || !strcmp( list, "0" )) return FALSE;
-+    /* with no setting, only the service itself (no arguments), not its install/start/stop helpers */
-+    if (builtin && main_argc > 1) return FALSE;
 +    app = main_argv[0];
 +    while ((p = strpbrk( app, "/\\" ))) app = p + 1;
++    /* with no setting, only the service itself (no arguments), not its install/start/stop helpers */
++    if (builtin && main_argc > 1 && !strcasecmp( app, "RockstarService.exe" )) return FALSE;
 +    for (p = list; *p; )
 +    {
 +        size_t n = strcspn( p, "," );
@@ -161,7 +161,7 @@ index f8aa468..50d5d87 100644
 +        clock_gettime( CLOCK_REALTIME, &ts );
 +        gmtime_r( &ts.tv_sec, &tm );
 +        len = snprintf( line, sizeof(line), "{\"t\":\"%04d-%02d-%02dT%02d:%02d:%02d.%03dZ\",\"pid\":0,\"tid\":0,"
-+                        "\"exe\":\"%s\",\"src\":\"ntdll.unix\",\"ev\":\"trace.start\",\"f7\":6,\"unix_pid\":%d,"
++                        "\"exe\":\"%s\",\"src\":\"ntdll.unix\",\"ev\":\"trace.start\",\"f7\":7,\"unix_pid\":%d,"
 +                        "\"log\":\"%s\",\"open_errno\":%d}\n",
 +                        tm.tm_year + 1900, tm.tm_mon + 1, tm.tm_mday, tm.tm_hour, tm.tm_min, tm.tm_sec,
 +                        (int)(ts.tv_nsec / 1000000), app, (int)getpid(),
@@ -265,7 +265,7 @@ index f8aa468..50d5d87 100644
 +    }
 +    else if (!strcmp( name, "NtDelayExecution" ) && n >= 2) { *buf = (void *)a[1]; *len = 8; }
 +    else if ((!strcmp( name, "NtOpenProcess" ) || !strcmp( name, "NtOpenThread" )) && n >= 4) { *buf = (void *)a[3]; *len = 16; }
-+    else if (!strcmp( name, "NtWriteFile" ) && n >= 7) { *buf = (void *)a[5]; *len = min( a[6], 64 ); }
++    else if (!strcmp( name, "NtWriteFile" ) && n >= 7) { *buf = (void *)a[5]; *len = min( a[6], 8 ); }
 +}
 +
 +static void __attribute__((noinline)) f7trace_line( UINT id, const ULONG_PTR *args, ULONG nargs, const char *what, ULONG_PTR retval,
@@ -307,6 +307,17 @@ index f8aa468..50d5d87 100644
 +                len += snprintf( line + len, sizeof(line) - len, " mem=" );
 +                len += f7trace_hex( line + len, sizeof(line) - len, buf, size );
 +            }
++        }
++    }
++    /* a read that completed at once: its first 8 bytes (a message's type and length), never the rest */
++    if (!what && name && !strcmp( name, "NtReadFile" ) && !status && nargs >= 7)
++    {
++        const IO_STATUS_BLOCK *io = (const IO_STATUS_BLOCK *)args[4];
++        if (io && virtual_check_buffer_for_read( io, sizeof(*io) ) && io->Information &&
++            virtual_check_buffer_for_read( (const void *)args[5], min( io->Information, 8 ) ))
++        {
++            len += snprintf( line + len, sizeof(line) - len, " head=" );
++            len += f7trace_hex( line + len, sizeof(line) - len, (const void *)args[5], min( io->Information, 8 ) );
 +        }
 +    }
 +    if (last && len < (int)sizeof(line) - 60)
@@ -402,7 +413,7 @@ index f8aa468..50d5d87 100644
      if (names && names[num])
          TRACE_(syscall)( "\1SysCall  %s(", names[num] );
      else
-@@ -743,6 +1096,9 @@ void trace_sysret( UINT id, ULONG_PTR retval )
+@@ -743,6 +1107,9 @@ void trace_sysret( UINT id, ULONG_PTR retval )
      UINT idx = (id >> 12) & 3, num = id & 0xfff;
      const char **names = syscall_names[idx];
  
