@@ -149,7 +149,7 @@ A third pass read the finished folder. Two fact-checkers compared every file wit
 - "A phone at status 4 does not cool by playing on" was a rule drawn from 26 seconds of one log. It is now stated as what that session showed.
 - The kit tool's verdict: it could call a cool but slow session hot, and a session whose clocks were cut after the start cool.
 
-A fourth pass re-read the edited folder against those points. It found two only partly applied and sixteen new small inconsistencies between files (the order of the build changes, a start check with four readings in one file and five in another, two menu paths, a stale top clock inside the governor patch). These are applied too. The reworked kit tool went to three more reviewers, each with its own way of trying to break it.
+A fourth pass re-read the edited folder against those points. It found two only partly applied and sixteen new small inconsistencies between files (the order of the build changes, a start check with four readings in one file and five in another, two menu paths, a stale top clock inside the governor patch). These are applied too. A three-reviewer check of the reworked kit tool was started and not finished; [HANDOFF.md](HANDOFF.md) says how to run it again.
 
 Limits. A usage limit stopped the first round partway, so four angles and most re-checks were run in a second round some hours later. The web research could not open every page it wanted (some sites block automated readers); those cases are marked in the evidence files. Every claim about the Fold 7 that is not from its own logs is marked as coming from another device.
 
@@ -168,5 +168,6 @@ Limits. A usage limit stopped the first round partway, so four angles and most r
 | [banana-f7/](banana-f7/README.md) | For the F7 build: the pick line and fallback patch for upstream's GPU clock floor default, the heat governor patch, its design notes |
 | [evidence/](evidence/README.md) | One file per research angle: findings, sources with dates and quotes, re-check notes |
 | [sources.md](sources.md) | Every web page cited, by angle |
+| [HANDOFF.md](HANDOFF.md) | For the next session: what is finished, what is pending, how to pick it up |
 
 The kit's side is `python3 kit/f7.py heat log | check | wait` ([kit/README.md](../../kit/README.md)).
