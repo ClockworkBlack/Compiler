@@ -47,7 +47,7 @@ Most used: [#546](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/546
 - Anka Native: [repository](https://github.com/EddizEge/AnkaNative), [Ocarina note](https://github.com/EddizEge/AnkaNative/blob/main/dm/games/0400486024DEC000/README.md), [rendering.md](https://github.com/EddizEge/AnkaNative/blob/main/docs/reference/rendering.md), [changelog](https://github.com/EddizEge/AnkaNative/blob/main/CHANGELOG_ANKA_NATIVE.md), issues [#6](https://github.com/EddizEge/AnkaNative/issues/6), [#10](https://github.com/EddizEge/AnkaNative/issues/10), [#14](https://github.com/EddizEge/AnkaNative/issues/14), PRs [#19](https://github.com/EddizEge/AnkaNative/pull/19), [#20](https://github.com/EddizEge/AnkaNative/pull/20), [commit 494973f](https://github.com/EddizEge/AnkaNative/commit/494973f)
 - Hokkaido (embeds Banana): [repository](https://github.com/pavelgajdo/Hokkaido), [0.7.1 release](https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.7.1), [issue #32](https://github.com/pavelgajdo/Hokkaido/issues/32)
 - oot-android: [repository](https://github.com/P1R4N351/oot-android), [issue #2](https://github.com/P1R4N351/oot-android/issues/2)
-- Turnip build behind the "gold" report: [Banner's Turnip v27.0.0-20261113-r4](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261113-r4)
+- Turnip build behind the "gold" report: [Banners Turnip v27.0.0-20261113-r4](https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261113-r4)
 
 ## PC recompiles of the same game build, and emulators
 
