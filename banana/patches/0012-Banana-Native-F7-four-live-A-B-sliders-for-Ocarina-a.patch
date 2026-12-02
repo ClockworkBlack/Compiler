@@ -1,0 +1,74 @@
+From 6e608543d9b40fe9b2e7d302b3b0c0d280a89d95 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 12:29:01 +0000
+Subject: [PATCH 12/13] Banana Native F7: four live A/B sliders for Ocarina,
+ and a 25 % foliage stop
+
+docs/advanced_settings.tsv only. Every published fix and split spacing for the scenery that blinks on
+Qualcomm's driver was measured on 0x80320048; the Galaxy Z Fold 7 runs 0x80320027, where fences and
+wooden things still flash with Keep cave walls on (2026-12-01). These four rows make each A/B arm a
+slider move in the in-game panel (live, stored for the game; Auto first), at a fixed camera, with no
+restart, so the occlusion flips line (every 5 s) and the recording can be compared arm by arm:
+
+- Cave walls split spacing (DM_VK_OQ_SPLIT_EVERY, the profile key occlusion_split_every): Every
+  report / Every 2nd / Every 3rd. Closer spacing costs frame rate (Odin 3, Hyrule Field: 16.2 fps at
+  every 3rd, 14.4 at every 2nd, 11.9 at every report).
+- Dynamic state resend (test) (DM_VK_DYN_FILTER): Each pass (2) / Every draw (0); rules out dynamic
+  state lost within a pass on Qualcomm's driver.
+- Drop stale LRZ depth (test) (DM_VK_LRZ_TOUCH): On; rules out a stale low-resolution depth.
+- Hold occlusion zeros (test) (DM_VK_OQ_HOLD): 1 / 2 / 4 / 6 reports; an object counted visible stays
+  drawn while its address reads 0 at most that many times in a row.
+- Foliage distance gets "Lowest (25%)", the value DM_OOT_FOLIAGE_DISTANCE already takes (-13 % GPU in
+  Kokiri Forest on an Odin 3, 9 of 9 pairs).
+
+All four are advanced rows for Ocarina only, scope game, each with a warning; the test rows say to set
+them back to Auto afterwards. No DM_VK_PUSH_AFTER_SET slider: a stored Off would undo PR #661's fix.
+---
+ docs/advanced_settings.tsv | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index 3386ded..402c0ce 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -307,7 +307,7 @@ DM_OOT_FOG_ATTEN	developer	Game			text			both
+ DM_OOT_FOG_AT_CUT	friendly	Graphics	Fog at the cut	a short Draw distance leaves a hard horizon where scenery is cut off (haze hides it)	choice	Light=1;Medium=2;Strong=3	Off (the game's own fog)	game	Works only with a Draw distance set. Far scenery fades into haze; Medium and Strong make distant hills bluish and also fog reflections.			0400486024DEC000	horizon;fog;pop-in		live
+ DM_OOT_FOG_DENSITY	developer	Game			text			both							
+ DM_OOT_FOG_START_PCT	developer	Game			text			both							
+-DM_OOT_FOLIAGE_DISTANCE	friendly	Graphics	Foliage distance	the game is slow where there is grass, bushes or trees (a shorter distance draws less of them)	choice	Long (75%)=75;Medium (50%)=50;Short (35%)=35	Full (the game's own)	game	Grass, bushes and small trees end nearer and appear as you walk.			0400486024DEC000	slow;fps;lag		live
++DM_OOT_FOLIAGE_DISTANCE	friendly	Graphics	Foliage distance	the game is slow where there is grass, bushes or trees (a shorter distance draws less of them)	choice	Long (75%)=75;Medium (50%)=50;Short (35%)=35;Lowest (25%)=25	Full (the game's own)	game	Grass, bushes and small trees end nearer and appear as you walk.			0400486024DEC000	slow;fps;lag		live
+ DM_OOT_FPS_UNLOCK	developer	Performance			text			both							
+ DM_OOT_LOD_SCALE	friendly	Graphics	Model detail distance	the game is slow in a town or field (models switch to simpler versions nearer)	choice	A little nearer (0.75)=0.75;Nearer (0.5)=0.5;Much nearer (0.3)=0.3	Full (the game's own)	game	Distant people, buildings and props look simpler and may change as you walk closer.			0400486024DEC000	slow;fps;lag		live
+ DM_OOT_MAX_RESOLUTION	developer	Game			text			both							
+@@ -517,7 +517,7 @@ DM_VK_DRIVER	advanced	Graphics	GPU driver		toggle			game		Settings > GPU driver
+ DM_VK_DRV_MEMO	developer	Memory			text			both							
+ DM_VK_DRV_STAMP	developer	Graphics			text			both							
+ DM_VK_DS_FIRST_HERE	developer	Graphics			text			both							
+-DM_VK_DYN_FILTER	developer	Diagnostics			text			both							
++DM_VK_DYN_FILTER	advanced	Diagnostics	Dynamic state resend (test)	objects flash or show the sky for a frame on Qualcomm's driver (rules out lost dynamic state)	choice	Each pass=2;Every draw=0	Skip repeated state (1)	game	A test: Each pass and Every draw cost encoder time every frame; set it back to Auto after the test			0400486024DEC000			live
+ DM_VK_EAGER_TEX	developer	Diagnostics			text			both							
+ DM_VK_ENC	developer	Graphics			text			both							
+ DM_VK_ENC_BATCH	developer	Graphics			text			both							
+@@ -613,7 +613,7 @@ DM_VK_LC_GLOBAL	developer	Graphics			text			both
+ DM_VK_LEVEL_SHARE	developer	Graphics			text			both							
+ DM_VK_LOG	internal	Diagnostics			text			both						Mac or iOS only	
+ DM_VK_LOW_RAM	developer	Memory			text			both							
+-DM_VK_LRZ_TOUCH	developer	Graphics			text			both							
++DM_VK_LRZ_TOUCH	advanced	Diagnostics	Drop stale LRZ depth (test)	objects show the sky's colour for a frame on an Adreno (rules out a stale low-resolution depth)	choice	On=1	Off (0)	game	A test: a texel read and write per depth pass; set it back to Auto after the test			0400486024DEC000			live
+ DM_VK_MAPS	developer	Graphics			text			both							
+ DM_VK_MAPS_BUDGET	developer	Graphics			text			both							
+ DM_VK_MAPS_CACHE	developer	Diagnostics			text			both							
+@@ -654,8 +654,8 @@ DM_VK_OBJCOUNT	developer	Diagnostics			text			both
+ DM_VK_OCCLUSION	developer	Graphics			text			both							
+ DM_VK_ONE_LANE	developer	Graphics			text		The game profile's one-lane shaders with Qualcomm's driver, none with others	both							
+ DM_VK_ONE_LANE_BASE	developer	Graphics			text			both							
+-DM_VK_OQ_HOLD	developer	Graphics			text			both							
+-DM_VK_OQ_SPLIT_EVERY	developer	Diagnostics			text			both							
++DM_VK_OQ_HOLD	advanced	Diagnostics	Hold occlusion zeros (test)	fences, rocks or trees blink out for a frame (an object counted visible stays drawn a few frames)	choice	1 report=1;2 reports=2;4 reports=4;6 reports=6	Off (0)	game	A test: hidden objects are drawn a few frames longer (GPU time); lights and fog may react later; set it back to Auto after the test			0400486024DEC000			live
++DM_VK_OQ_SPLIT_EVERY	advanced	Graphics	Cave walls split spacing	fences, rocks or trees still blink with Keep cave walls on (a closer split keeps more of them)	choice	Every report=1;Every 2nd=2;Every 3rd=3	Every 3rd (the game profile's)	game	Closer spacing costs frame rate: on an Odin 3 in Hyrule Field 16.2 fps at every 3rd, 14.4 at every 2nd, 11.9 at every report		occlusion_split_every	0400486024DEC000			live
+ DM_VK_OQ_SPLIT_PASS	developer	Diagnostics			text		1 with Qualcomm's driver when the game profile asks for it, 0 otherwise	both							
+ DM_VK_OVERLAY	developer	Graphics			text			both							
+ DM_VK_PACE_LOG	developer	Diagnostics			text			both							
+-- 
+2.43.0
+

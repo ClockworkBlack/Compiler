@@ -1,0 +1,334 @@
+From 73dfa5cd19f0f6b13db03313cb006d6e8dabf2af Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 11:40:34 +0000
+Subject: [PATCH 09/13] Ocarina of Time: the ground mist's NaN colour written
+ as 0 (hand port of PR #662)
+
+Open PR #662's commit 62b60498 (parent 9d7456b0), ported by hand: a picks.tsv line would not
+apply, as the PR appends its rewrite after vka_spv_quad_shuffle (#602), which v0.3.54's
+vka_spvpatch.c lacks. Only the PR's own lines, unchanged: vka_spv_fout_finite (vka_spvpatch.c,
+.h), the fs_nan_zero reader before lib_words in vka_shader.c, game.py's DM_GAME_FS_NAN_ZERO and
+DM_GAME_NFS_NAN_ZERO, the profile's rows, its 51 test lines and both table rows. Left out:
+dm/tools/docs_patches.py, both READMEs, docs/agents/symptoms.md, docs/reference/shaders.md and
+the docs-only commit a6b6a11a. The rows sit after the mesh_vegetation_cut rows, not after
+occlusion_split_every as in the PR, away from the lines patch 0002 touches.
+
+Measured upstream (PR #662): at the Kokiri Forest exit the ground mist's pixel shader
+5ad65c0eefd09c7f divides its summed position by a sum that is 0 where the density constant is 0
+and writes a NaN colour with alpha 0. Adreno keeps the NaN in the scene colour and the later
+passes spread it into a saturated white cloud that flashes off and on with the camera angle. On
+an AYN Odin 3 (Adreno 830, Qualcomm 0x80320048) and on Turnip, 0.6-0.8 % of the picture was
+saturated white with DM_VK_FS_NAN_ZERO=0 and none with the rows. The Fold 7 runs the same GPU
+with Qualcomm 0x80320027 (log3 L163). PR #629 counted every 3rd occlusion split clean on a build
+with #661 and this mist patch; F7 now has both. Not known: whether this cloud is one of the
+golden flashes reported on the Fold 7 (no screenshot).
+
+- vka_spv_fout_finite: each store into a float colour output that has a Location (the whole
+  variable, or one component through a one-index access chain) stores
+  select(isnan(v) || isinf(v), 0, v), component-wise. Depth and integer outputs are left
+  alone; a module that hands an output's pointer on is refused with a [RED] line and used as
+  it is.
+- fs_nan_zero 5ad65c0eefd09c7f and its variant without clustered lights 04574e4e5bcc2948,
+  the only 2 of the library's 42,848 entries with that ray march. Not a pack key (no build,
+  fps_decouple, nvn_* or shader_* row; game.py is not a key input): the shader chain
+  (c87c663335cf, log3 L44) and the prepared pack stay as they are; the two shaders' pipelines
+  compile once more (new modules).
+
+On by default for the profile's keys, on every driver. DM_VK_FS_NAN_ZERO=0 (restart) turns the
+rows off; =<key>[,<key>...] gives other pixel shaders the rewrite. Logged once at the first
+pixel shader: "profile fs_nan_zero (2 shader keys): on (DM_VK_FS_NAN_ZERO=0: off)". Rows in
+docs/env_switches.tsv and docs/advanced_settings.tsv.
+---
+ dm/games/0400486024DEC000/game.tsv |  7 +++
+ dm/games/game.py                   |  7 +++
+ dm/gfx/vk_android/vka_shader.c     | 29 +++++++++-
+ dm/gfx/vk_android/vka_spvpatch.c   | 86 ++++++++++++++++++++++++++++++
+ dm/gfx/vk_android/vka_spvpatch.h   |  3 ++
+ dm/host/tests/t_android_spvpatch.c | 51 ++++++++++++++++++
+ docs/advanced_settings.tsv         |  1 +
+ docs/env_switches.tsv              |  1 +
+ 8 files changed, 184 insertions(+), 1 deletion(-)
+
+diff --git a/dm/games/0400486024DEC000/game.tsv b/dm/games/0400486024DEC000/game.tsv
+index 85fbea1..434881c 100644
+--- a/dm/games/0400486024DEC000/game.tsv
++++ b/dm/games/0400486024DEC000/game.tsv
+@@ -214,6 +214,13 @@ mesh_vegetation_cut	eebdb9347d09b344	604134a5262ff670
+ mesh_vegetation_cut	d98076e4148db34f	fed302d791a4ba43
+ mesh_vegetation_cut	839241636fce850a	4c7d6be5a7717c8d
+ 
++# The ground mist's pixel shaders (the one with the clustered lights, and its variant without): their ray march divides the summed position by the summed
++# optical depth, which is 0 where the mist's density constant is 0 (the Kokiri Forest exit), and writes a NaN colour with alpha 0. Adreno keeps the NaN in
++# the scene colour and the later passes spread it into a white cloud (Qualcomm's driver and Turnip). Their NaN / infinite colour outputs are written as 0
++# (vka_spv_fout_finite). The only 2 of the library's 42,848 entries with that ray march. README, Found on this game.
++fs_nan_zero	5ad65c0eefd09c7f
++fs_nan_zero	04574e4e5bcc2948
++
+ # Optional add-ons (v131072, rewritten main required)
+ option	DM_OOT_MAX_RESOLUTION	Max resolution	Keeps the 3D scene at full size: sharper, more GPU work. Best with Resolution › Quality	restart	implies=DM_OOT_TEXTURE_POOL_X2	needs=OOT_PATCHES
+ option	DM_OOT_TEXTURE_POOL_X2	Texture pool ×2	Twice the game's starting graphics memory. Max resolution needs it	restart	needs=OOT_PATCHES
+diff --git a/dm/games/game.py b/dm/games/game.py
+index 367cc43..dc95780 100644
+--- a/dm/games/game.py
++++ b/dm/games/game.py
+@@ -406,6 +406,12 @@ def header(g):
+         if len(r) != 1 or not re.fullmatch(r'[0-9a-f]{16}', r[0]): sys.exit(f'{g.id}: subgroup_one_lane takes one shader key of 16 lowercase hex digits: {r}')
+         sol.append(f'0x{r[0]}ull')
+     if len(sol) > 16: sys.exit(f'{g.id}: subgroup_one_lane: at most 16 keys')
++    # Pixel shaders whose float colour outputs are written as 0 where they are NaN or infinite (vka_shader.c fs_nan_zero, vka_spv_fout_finite; Android): one key per row
++    fnz = []
++    for r in g.values('fs_nan_zero'):
++        if len(r) != 1 or not re.fullmatch(r'[0-9a-f]{16}', r[0]): sys.exit(f'{g.id}: fs_nan_zero takes one shader key of 16 lowercase hex digits: {r}')
++        fnz.append(f'0x{r[0]}ull')
++    if len(fnz) > 16: sys.exit(f'{g.id}: fs_nan_zero: at most 16 keys')
+     api = g.get('device_api', '55.15')   # the NVN API major.minor version nvnDeviceGetInteger reports (hle_nvn.c)
+     if not re.fullmatch(r'\d+\.\d+', api): sys.exit(f'{g.id}: device_api must be major.minor: {api}')
+     src = f'dm/games/{g.id}' if g.dir.parent == HERE else str(g.dir)
+@@ -467,6 +473,7 @@ def header(g):
+          f'#define DM_GAME_WINDOW_FN {{{", ".join(wfn) or "{\"\", 0, 0, 0, 0}"}}}', f'#define DM_GAME_NWINDOW_FN {len(wfn)}',
+          '#define DM_GAME_SHAPE_TABLE {' + (', '.join(shp) or '{"", "", {0}}') + '}', f'#define DM_GAME_NSHAPE_TABLE {len(shp)}',
+          '#define DM_GAME_SUBGROUP_ONE_LANE {' + (', '.join(sol) or '0') + '}', f'#define DM_GAME_NSUBGROUP_ONE_LANE {len(sol)}',
++         '#define DM_GAME_FS_NAN_ZERO {' + (', '.join(fnz) or '0') + '}', f'#define DM_GAME_NFS_NAN_ZERO {len(fnz)}',
+          '#define DM_GAME_MESH_VEGETATION_CUT {' + (', '.join(f'0x{k}ull' for k in vegetation) or '0') + '}',
+          f'#define DM_GAME_NMESH_VEGETATION_CUT {len(vegetation)}',
+          '#define DM_GAME_MESH_PREPASS_CUT {' + (', '.join(mpc) or '{0, 0, 0, 0}') + '}', f'#define DM_GAME_NMESH_PREPASS_CUT {len(mpc)}',
+diff --git a/dm/gfx/vk_android/vka_shader.c b/dm/gfx/vk_android/vka_shader.c
+index 141128e..d4bc7af 100644
+--- a/dm/gfx/vk_android/vka_shader.c
++++ b/dm/gfx/vk_android/vka_shader.c
+@@ -415,10 +415,37 @@ static void prep_words(const dmsh_vk_entry *e, uint64_t key, uint32_t **w, size_
+     if (e->flags & DMSH_VK_F_SUBGROUP) single_lane(key, e->stage, w, nb);
+     gs_fill(key, e->stage, w, nb);
+ }
++// Profile fs_nan_zero: pixel shaders whose float colour outputs are written as 0 where they are NaN or infinite (vka_spv_fout_finite), on every driver. For a shader that
++// divides by a sum that can be 0 and blends the result with alpha 0: Ocarina of Time's ground mist, whose NaN colour Adreno keeps and the later passes spread into a white
++// cloud (docs/reference/shaders.md "A pixel shader that writes NaN with alpha 0 left a white cloud"). DM_VK_FS_NAN_ZERO (restart; read once): 0 = the profile's keys off;
++// <key>[,<key>...] = those keys too
++static uint64_t g_fnz_env[16]; static int g_fnz_nenv, g_fnz_off;
++static void fs_nan_zero_env(void) {
++    const char *q = getenv("DM_VK_FS_NAN_ZERO");
++    if (q && !strcmp(q, "0")) g_fnz_off = 1;
++    else for (; q && *q && g_fnz_nenv < 16;) { char *e; uint64_t v = strtoull(q, &e, 16); if (e == q) break; if (v) g_fnz_env[g_fnz_nenv++] = v; q = *e ? e + 1 : e; }
++    if (DM_GAME_NFS_NAN_ZERO || g_fnz_nenv) VLOG("profile fs_nan_zero (%d shader key%s): %s%s", DM_GAME_NFS_NAN_ZERO, DM_GAME_NFS_NAN_ZERO == 1 ? "" : "s",
++                                                 g_fnz_off ? "off (DM_VK_FS_NAN_ZERO=0)" : "on (DM_VK_FS_NAN_ZERO=0: off)", g_fnz_nenv ? ", plus DM_VK_FS_NAN_ZERO's keys" : "");
++}
++static int fs_nan_zero_key(uint64_t key) {
++    static const uint64_t prof[] = DM_GAME_FS_NAN_ZERO; static pthread_once_t once = PTHREAD_ONCE_INIT;
++    pthread_once(&once, fs_nan_zero_env);
++    for (int i = 0; i < g_fnz_nenv; i++) if (g_fnz_env[i] == key) return 1;
++    if (!g_fnz_off) for (int i = 0; i < DM_GAME_NFS_NAN_ZERO; i++) if (prof[i] == key) return 1;
++    return 0;
++}
++static void fs_nan_zero(uint64_t key, uint32_t **w, size_t *nb) {
++    size_t on = 0; int sites = 0; char e[256] = ""; uint32_t *o = vka_spv_fout_finite(*w, *nb / 4, &on, &sites, e, sizeof e);
++    if (!o) { static _Atomic int n; if (atomic_fetch_add(&n, 1) < 8) VRED("pixel shader %016llx: its NaN / infinite colour outputs are not written as 0 (profile fs_nan_zero): %s", (unsigned long long)key, e[0] ? e : "no store into a float colour output"); return; }
++    static _Atomic int n; if (atomic_fetch_add(&n, 1) < 8) VLOG("pixel shader %016llx: NaN / infinite colour outputs written as 0 at %d stores (profile fs_nan_zero / DM_VK_FS_NAN_ZERO)", (unsigned long long)key, sites);
++    free(*w); *w = o; *nb = on * 4;
++}
+ // A library module's words. With the mesh draws drawn through compute (V.memu, vka_memu.c), a pixel shader of per-primitive inputs is only ever drawn behind the generated
+-// vertex shader: every module of it is made from its words with those inputs flat (vka_memu_fs_flat), so the variants and retypes made from them are too
++// vertex shader: every module of it is made from its words with those inputs flat (vka_memu_fs_flat), so the variants and retypes made from them are too. A pixel shader the
++// profile names in fs_nan_zero has its colour outputs made finite here for the same reason (fs_nan_zero)
+ static uint32_t *lib_words(const vka_shlib *L, const dmsh_vk_entry *e, const dmsh_vk_module *m, size_t *nb, char *err, size_t errn) {
+     uint32_t *w = vka_shlib_spirv(L, m, nb, err, errn);
++    if (w && e && e->stage == DMSH_VK_STAGE_FS && fs_nan_zero_key(e->key)) fs_nan_zero(e->key, &w, nb);
+     if (w && V.memu && e && e->stage == DMSH_VK_STAGE_FS && (e->flags & DMSH_VK_F_MESH_PRIM)) {
+         size_t on = 0; char e2[160]; uint32_t *o = vka_memu_fs_flat(w, *nb / 4, &on, e2, sizeof e2);
+         if (o) { free(w); w = o; *nb = on * 4; }
+diff --git a/dm/gfx/vk_android/vka_spvpatch.c b/dm/gfx/vk_android/vka_spvpatch.c
+index 2a59210..a0f98a2 100644
+--- a/dm/gfx/vk_android/vka_spvpatch.c
++++ b/dm/gfx/vk_android/vka_spvpatch.c
+@@ -1436,3 +1436,89 @@ fail:
+     free(loc); free(ptr_sc); free(ptr_to); free(var_ty); free(kind); free(o.w);
+     return NULL;
+ }
++
++// vka_spv_fout_finite: a pixel shader's float colour outputs written as 0 where the value is NaN or infinite. Each store into an Output variable with a Location that is a
++// float or a float vector (the whole variable, or one component through a one-index access chain) stores OpSelect(OpIsNan | OpIsInf, 0, value) instead, component-wise for
++// a vector. For a shader named by the profile's fs_nan_zero: Ocarina of Time's ground mist (5ad65c0eefd09c7f) divides by a sum that is 0 where the mist's density is 0 and
++// writes a NaN colour with alpha 0, which Adreno keeps in the scene colour and the later passes spread into a white cloud (docs/reference/shaders.md "A pixel shader that
++// writes NaN with alpha 0 left a white cloud"). A malloc'd copy (*out_nw words, *sites the stores rewritten); NULL with err empty when the module has no such store,
++// NULL with the reason in err when an output is used in a way this does not rewrite (an access chain of more than one index, a pointer handed on)
++enum { OpIsNan = 156, OpIsInf = 157, OpLogicalOr = 166 };
++uint32_t *vka_spv_fout_finite(const uint32_t *w, size_t nw, size_t *out_nw, int *sites, char *err, size_t errn) {
++#define FAIL(...) do { snprintf(err, errn, __VA_ARGS__); goto fail; } while (0)
++    uint32_t *cls = NULL, *loc = NULL, *ty = NULL, *ptee = NULL; vec_t o = {0};   // cls[id]: the components (1..4) a store through this pointer writes; ty[type id]: a float type's components
++    if (err && errn) err[0] = 0;
++    if (sites) *sites = 0;
++    if (nw < 5 || w[0] != 0x07230203) { snprintf(err, errn, "not SPIR-V"); return NULL; }
++    uint32_t bound = w[3];
++    if (!(cls = calloc(bound, 4)) || !(loc = calloc(bound, 4)) || !(ty = calloc(bound, 4)) || !(ptee = calloc(bound, 4))) FAIL("out of memory");
++    for (uint32_t i = 0; i < bound; i++) loc[i] = ~0u;
++    uint32_t t_f32 = 0, t_bool = 0, t_fvec[5] = {0}, t_bvec[5] = {0};
++    size_t first_fn = nw;
++    for (size_t i = 5; i < nw;) {
++        uint32_t op = w[i] & 0xffff, len = w[i] >> 16;
++        if (!len || i + len > nw) FAIL("bad instruction at word %zu", i);
++        if (op == OpDecorate && len >= 4 && w[i + 2] == DecLocation && w[i + 1] < bound) loc[w[i + 1]] = w[i + 3];
++        else if (op == OpTypeFloat && len >= 3 && w[i + 2] == 32 && w[i + 1] < bound) { t_f32 = w[i + 1]; ty[t_f32] = 1; t_fvec[1] = t_f32; }
++        else if (op == OpTypeBool && len >= 2) t_bool = w[i + 1];
++        else if (op == OpTypeVector && len >= 4 && w[i + 3] >= 2 && w[i + 3] <= 4 && w[i + 1] < bound) {
++            if (w[i + 2] == t_f32 && t_f32) { ty[w[i + 1]] = w[i + 3]; t_fvec[w[i + 3]] = w[i + 1]; }
++            if (w[i + 2] == t_bool && t_bool) t_bvec[w[i + 3]] = w[i + 1];
++        }
++        else if (op == OpTypePointer && len >= 4 && w[i + 2] == SCOutput && w[i + 1] < bound) ptee[w[i + 1]] = w[i + 3];
++        else if (op == OpVariable && len >= 4 && w[i + 3] == SCOutput && w[i + 1] < bound && w[i + 2] < bound && first_fn == nw) {
++            uint32_t pt = ptee[w[i + 1]], n = pt < bound ? ty[pt] : 0;
++            if (n && loc[w[i + 2]] != ~0u) cls[w[i + 2]] = n | 16;   // (a built-in output such as FragDepth has no Location: left as it is)
++        }
++        else if (op == OpFunction && first_fn == nw) first_fn = i;
++        i += len;
++    }
++    // The stores to rewrite, and the uses this does not follow
++    uint32_t need = 0; int nsites = 0;   // need: bit n = a store of n components
++    for (size_t i = first_fn; i < nw;) {
++        uint32_t op = w[i] & 0xffff, len = w[i] >> 16;
++        if ((op == OpAccessChain || op == OpInBoundsAccessChain) && len >= 4 && w[i + 3] < bound && cls[w[i + 3]]) {
++            if (len != 5 || !(cls[w[i + 3]] & 16) || (cls[w[i + 3]] & 7) < 2 || w[i + 2] >= bound) FAIL("an access chain of %u indexes into a colour output", len - 4);
++            cls[w[i + 2]] = 1;   // one component: a pointer to the float
++        }
++        else if (op == OpStore && len >= 3 && w[i + 1] < bound && cls[w[i + 1]]) { need |= 1u << (cls[w[i + 1]] & 7); nsites++; }
++        else if (op == OpFunctionCall || op == OpImageTexelPointer || op == OpCopyMemory || op == OpCopyMemorySized || op == OpPtrAccessChain || op == OpInBoundsPtrAccessChain ||
++                 op == OpCopyObject || op == OpSelect || op == OpPhi || op == OpReturnValue || (op >= 227 && op <= 242))
++            for (uint32_t k = 1; k < len; k++) if (w[i + k] < bound && cls[w[i + k]]) FAIL("opcode %u hands on a colour output's pointer (id %u)", op, w[i + k]);
++        i += len;
++    }
++    if (!nsites) { free(cls); free(loc); free(ty); free(ptee); return NULL; }   // (err empty: nothing to do)
++    // New ids: the bool types the module lacks, and a null constant per float type stored
++    uint32_t nb = bound, mk_bool = 0, mk_bvec[5] = {0}, zero[5] = {0};
++    if (!t_bool) t_bool = mk_bool = nb++;
++    for (int n = 2; n <= 4; n++) if ((need >> n & 1) && !t_bvec[n]) t_bvec[n] = mk_bvec[n] = nb++;
++    t_bvec[1] = t_bool;
++    for (int n = 1; n <= 4; n++) if (need >> n & 1) { if (!t_fvec[n]) FAIL("no float type of %d components", n); zero[n] = nb++; }
++    if (!put_n(&o, w, 5)) FAIL("out of memory");
++    for (size_t i = 5; i < nw;) {
++        uint32_t op = w[i] & 0xffff, len = w[i] >> 16; const uint32_t *in = w + i;
++        if (i == first_fn) {   // the new types and constants go right before the first function
++            if (mk_bool) { uint32_t x[2] = {2u << 16 | OpTypeBool, mk_bool}; if (!put_n(&o, x, 2)) FAIL("out of memory"); }
++            for (int n = 2; n <= 4; n++) if (mk_bvec[n]) { uint32_t x[4] = {4u << 16 | OpTypeVector, mk_bvec[n], t_bool, (uint32_t)n}; if (!put_n(&o, x, 4)) FAIL("out of memory"); }
++            for (int n = 1; n <= 4; n++) if (zero[n]) { uint32_t x[3] = {3u << 16 | OpConstantNull, t_fvec[n], zero[n]}; if (!put_n(&o, x, 3)) FAIL("out of memory"); }
++        }
++        if (i >= first_fn && op == OpStore && len >= 3 && w[i + 1] < bound && cls[w[i + 1]]) {
++            uint32_t n = cls[w[i + 1]] & 7, a = nb++, b = nb++, c = nb++, d = nb++;
++            uint32_t x[19] = {4u << 16 | OpIsNan, t_bvec[n], a, w[i + 2], 4u << 16 | OpIsInf, t_bvec[n], b, w[i + 2], 5u << 16 | OpLogicalOr, t_bvec[n], c, a, b,
++                              6u << 16 | OpSelect, t_fvec[n], d, c, zero[n], w[i + 2]};
++            if (!put_n(&o, x, 19) || !put_n(&o, in, len)) FAIL("out of memory");
++            o.w[o.n - len + 2] = d;
++            i += len; continue;
++        }
++        if (!put_n(&o, in, len)) FAIL("out of memory");
++        i += len;
++    }
++    o.w[3] = nb;
++    free(cls); free(loc); free(ty); free(ptee);
++    if (sites) *sites = nsites;
++    *out_nw = o.n; return o.w;
++fail:
++    free(cls); free(loc); free(ty); free(ptee); free(o.w);
++    return NULL;
++#undef FAIL
++}
+diff --git a/dm/gfx/vk_android/vka_spvpatch.h b/dm/gfx/vk_android/vka_spvpatch.h
+index a967c74..47a833a 100644
+--- a/dm/gfx/vk_android/vka_spvpatch.h
++++ b/dm/gfx/vk_android/vka_spvpatch.h
+@@ -31,6 +31,9 @@ uint32_t *vka_spv_instance(const uint32_t *w, size_t nw, uint32_t binding, uint3
+ uint32_t *vka_spv_gs_link(const uint32_t *gw, size_t gn, const uint32_t *vw, size_t vn, const uint32_t *fw, size_t fn, uint32_t *copied, uint32_t *nulled, size_t *out_nw, char *err, size_t errn);
+ // A geometry shader that may emit nothing for a primitive made to emit one degenerate primitive instead (Adreno's binning pass; vka_spvpatch.c). NULL with err empty: nothing to do
+ uint32_t *vka_spv_gs_fill(const uint32_t *w, size_t nw, size_t *out_nw, char *err, size_t errn);
++// A pixel shader's float colour outputs written as 0 where the value is NaN or infinite (the profile's fs_nan_zero; vka_spvpatch.c). A malloc'd copy (*out_nw words, *sites
++// the stores rewritten); NULL with err empty: no such store; NULL with the reason in err: an output used in a way this does not rewrite
++uint32_t *vka_spv_fout_finite(const uint32_t *w, size_t nw, size_t *out_nw, int *sites, char *err, size_t errn);
+ // A pixel shader's colour outputs: the components each location's stores can write (bit c of comp[loc]), for the colour write mask: 0, or -1 when the module is not read
+ int vka_spv_fout_comps(const uint32_t *w, size_t nw, uint8_t comp[8]);
+ // Texture-use feedback for the texture pool (vka_spvpatch.c vka_spv_pool_fb): before each read of the pool (a one-index access chain into the sampled-image array at set
+diff --git a/dm/host/tests/t_android_spvpatch.c b/dm/host/tests/t_android_spvpatch.c
+index ac908da..2a3622e 100644
+--- a/dm/host/tests/t_android_spvpatch.c
++++ b/dm/host/tests/t_android_spvpatch.c
+@@ -245,6 +245,57 @@ int main(void) {
+             1u << 16 | 253, 1u << 16 | 56};
+         CHECK(!vka_spv_fout_comps(zw, sizeof zw / 4, m) && m[0] == 0xc, "stores into z and w only: mask %x", m[0]);
+     }
++    {   // A pixel shader's NaN / infinite colour outputs written as 0 (vka_spv_fout_finite, the profile's fs_nan_zero): the selftest's whole vec4 store, and component stores
++        size_t fn = sizeof SPV_TRI_FRAG / 4; int sites = -1;
++        uint32_t *f = vka_spv_fout_finite(SPV_TRI_FRAG, fn, &on, &sites, err, sizeof err);
++        CHECK(f && sites >= 1, "selftest fragment shader: its output store rewritten (%d): %s", sites, err);
++        if (f) {
++            CHECK((int)count_op(f, on, 156) == sites && (int)count_op(f, on, 157) == sites && (int)count_op(f, on, 166) == sites, "one OpIsNan, OpIsInf and OpLogicalOr per store");
++            CHECK(count_op(f, on, 169) == count_op(SPV_TRI_FRAG, fn, 169) + (size_t)sites, "one more OpSelect per store");
++            CHECK(count_op(f, on, 62) == count_op(SPV_TRI_FRAG, fn, 62), "as many stores as before");
++            CHECK(count_op(f, on, 20) == 1 && count_op(f, on, 46) == count_op(SPV_TRI_FRAG, fn, 46) + 1, "one bool type, one null constant more");
++            if (val) CHECK(validate(f, on, "selftest fragment (finite outputs)"), "valid SPIR-V");
++            free(f);
++        }
++        // ids as in the block above: 8 the vec4 output at location 0, 9 / 10 chains to z and w, 11 const 1.0; plus 16 a second output without a Location (left alone)
++        static const uint32_t zw[] = {0x07230203, 0x00010000, 0, 17, 0,
++            2u << 16 | 17, 1,                           // OpCapability Shader
++            3u << 16 | 14, 0, 1,                        // OpMemoryModel Logical GLSL450
++            7u << 16 | 15, 4, 14, 0x6e69616d, 0, 8, 16, // OpEntryPoint Fragment %14 "main" %8 %16
++            3u << 16 | 16, 14, 7,                       // OpExecutionMode %14 OriginUpperLeft
++            3u << 16 | 16, 14, 12,                      // OpExecutionMode %14 DepthReplacing
++            4u << 16 | 71, 8, 30, 0,                    // OpDecorate %8 Location 0
++            4u << 16 | 71, 16, 11, 22,                  // OpDecorate %16 BuiltIn FragDepth
++            3u << 16 | 22, 1, 32,
++            4u << 16 | 23, 2, 1, 4,
++            4u << 16 | 32, 3, 3, 2, 4u << 16 | 32, 4, 3, 1,
++            4u << 16 | 21, 5, 32, 1,
++            4u << 16 | 43, 5, 6, 2, 4u << 16 | 43, 5, 7, 3, 4u << 16 | 43, 1, 11, 0x3f800000,
++            4u << 16 | 59, 3, 8, 3,
++            4u << 16 | 59, 4, 16, 3,                    // the depth output
++            2u << 16 | 19, 12, 3u << 16 | 33, 13, 12,
++            5u << 16 | 54, 12, 14, 0, 13, 2u << 16 | 248, 15,
++            5u << 16 | 65, 4, 9, 8, 6, 3u << 16 | 62, 9, 11,
++            5u << 16 | 65, 4, 10, 8, 7, 3u << 16 | 62, 10, 11,
++            3u << 16 | 62, 16, 11,                      // a store into FragDepth: not a colour output
++            1u << 16 | 253, 1u << 16 | 56};
++        f = vka_spv_fout_finite(zw, sizeof zw / 4, &on, &sites, err, sizeof err);
++        CHECK(f && sites == 2, "two component stores rewritten, the depth store left (%d): %s", sites, err);
++        if (f) {
++            CHECK(count_op(f, on, 156) == 2 && count_op(f, on, 169) == 2 && count_op(f, on, 20) == 1 && count_op(f, on, 46) == 1, "a scalar test and select per component store");
++            CHECK(count_op(f, on, 23) == 1, "no bool vector for scalar stores");
++            if (val) CHECK(validate(f, on, "component stores (finite outputs)"), "valid SPIR-V");
++            uint32_t *g2 = vka_spv_fout_finite(f, on, &(size_t){0}, &sites, err, sizeof err);
++            CHECK(g2 && sites == 2, "a second pass rewrites the same two stores (%d)", sites); free(g2);
++            free(f);
++        }
++        f = vka_spv_fout_retype(SPV_TRI_FRAG, fn, 1, 0, &on, err, sizeof err);   // its output as uvec4: no float colour output left
++        if (f) { size_t on2 = 0; uint32_t *g2 = vka_spv_fout_finite(f, on, &on2, &sites, err, sizeof err); CHECK(!g2 && !err[0] && !sites, "an integer output: nothing to do, no error (%s)", err); free(g2); free(f); }
++        uint32_t bad[sizeof zw / 4]; memcpy(bad, zw, sizeof zw);
++        for (size_t i = 5; i < sizeof zw / 4; i += bad[i] >> 16) if ((bad[i] & 0xffff) == 62 && bad[i + 1] == 9) { bad[i] = 3u << 16 | 63; bad[i + 2] = 10; break; }   // the z store as OpCopyMemory %9 %10
++        f = vka_spv_fout_finite(bad, sizeof bad / 4, &on, &sites, err, sizeof err);
++        CHECK(!f && err[0], "a colour output's pointer handed to OpCopyMemory is refused with a reason (%s)", err); free(f);
++    }
+     {   // A geometry shader writing only gl_Position between the selftest's vertex and pixel shaders (vka_spv_gs_link): the pixel input at location 0 added, copied
+         size_t gn = sizeof SPV_PASS_GEOM / 4, vn = sizeof SPV_TRI_VERT / 4, fn = sizeof SPV_TRI_FRAG / 4; uint32_t cp = 0, nl = 0;
+         uint32_t *g = vka_spv_gs_link(SPV_PASS_GEOM, gn, SPV_TRI_VERT, vn, SPV_TRI_FRAG, fn, &cp, &nl, &on, err, sizeof err);
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index 2e10e87..93ab503 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -546,6 +546,7 @@ DM_VK_FSR3_RESET	developer	Diagnostics			text			both
+ DM_VK_FSR3_SHARP	developer	Graphics			text			both							
+ DM_VK_FSR3_WAVE	developer	Diagnostics			text		1 (quad shuffles) with Turnip, 0 with other drivers	both							
+ DM_VK_FSR_SHARP	developer	Graphics			text			both							
++DM_VK_FS_NAN_ZERO	developer	Graphics			text			both							
+ DM_VK_GATE_EVENT	developer	Graphics			text			both							
+ DM_VK_GMEM_REACH	developer	Diagnostics			text			both							
+ DM_VK_GPL	developer	Graphics			text			both							
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index 8f2817b..cc129e4 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -544,6 +544,7 @@ DM_VK_FSR3_RESET	diagnostic	`1` (Android, live) FSR 3.1 drops its history every
+ DM_VK_FSR3_SHARP	player	`=<0-1>` (Android, live, 0.5) FSR 3.1's sharpening (RCAS): 1 the most, 0 off; the launcher's Sharpness slider sets it (its step / 30). 0.5 by default: still characters' outlines shimmer less than at 0.8 (Fortune's Weave), with most of the detail
+ DM_VK_FSR3_WAVE	diagnostic	`=0|1` (Android, at the first FSR 3.1 evaluation; default 1 on Turnip, 0 on other drivers) FSR 3.1's luma and shading pyramids reduce with quad shuffles (1, where compute reports them) or with the wave-free shader build (0); other drivers default to wave-free, since the quad-shuffle build was only tested on Turnip
+ DM_VK_FSR_SHARP	player	`=<stops>` (Android, live, 0.25) `DM_VK_FSR`'s RCAS sharpening in stops: 0 is the strongest, each stop halves it (AMD's scale, `FsrRcasCon`)
++DM_VK_FS_NAN_ZERO	switch	`0` (Android, restart) turns off the game profile's `fs_nan_zero` rows: the named pixel shaders' float colour outputs are no longer written as 0 where they are NaN or infinite (`vka_spv_fout_finite`; Ocarina of Time's ground mist then leaves its white cloud at the Kokiri Forest exit); `=<key>[,<key>...]` (16 hex digits each, at most 16) gives those pixel shaders the rewrite too, for trying it on another shader
+ DM_VK_GATE_EVENT	switch	`0` (Android, restart, on) a gate (a GPU wait for an event the CPU sets, `DM_VK_EVENT_GATE`) has no host event: the gated work waits only for the gate semaphore, so the CPU's writes before its signal, made after that work went to the queue, are not made visible to the GPU (`vka_dev.c` "Gates"); for A/B runs
+ DM_VK_GMEM_REACH	diagnostic	`=<MiB>` (Android, restart) with `DM_VK_SB_PEEK`, each 64-bit word among the first 32 of a peeked storage buffer that lies in a placed segment is taken as a pointer the shader loads (raw global memory) and it and that many MiB after it are classified as the pool table finds them (`gmem reach`: in no segment, by the 2 MiB hint, by a 6-step search of entries 0..63 as libraries built before e5c087f6 do, or only by the whole-table search)
+ DM_VK_GPL	switch	`0` (Android, restart, on where the device has them with fast linking) graphics pipeline libraries off: a pipeline the cache lacks is made whole instead of linked from stage libraries with the optimized one made in the background
+-- 
+2.43.0
+

@@ -1,0 +1,320 @@
+name: Banana Native F7 build
+
+# Builds Banana Native (GPL-3.0-or-later) from banana/pins.env: the BASE_TAG release, plus the upstream
+# commits in banana/picks.tsv and the patches in banana/patches/. The APK installs next to the official app
+# as dev.nxnative.android.<APP_SUFFIX>. No game files are in it or touched by it. banana/README.md has
+# the install steps (Export pack / Import pack: no new Prepare).
+#
+# Runs on every push that changes banana/ or this file, and by hand.
+#
+# Optional repository secret F7_DEBUG_KEYSTORE_B64 (the same one the GameNative F7 build uses): a base64
+# debug keystore (store and key password "android", alias "androiddebugkey"). With it every build is signed
+# with the same key and installs as an update of the last one; without it each run makes a new key, and a
+# new build has to replace the old one (uninstall first, after backing up saves).
+
+on:
+  push:
+    paths: ["banana/**", ".github/workflows/banana-native-f7.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only for the hand-over ref below (refs/builds/banana-f7), never a branch
+
+defaults:
+  run:
+    shell: bash   # bash -eo pipefail: a failure before a '| tee' fails the step
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          df -h /
+      - name: Add swap
+        run: |
+          sudo fallocate -l 8G /mnt/swapfile.ci && sudo chmod 600 /mnt/swapfile.ci
+          sudo mkswap /mnt/swapfile.ci && sudo swapon /mnt/swapfile.ci && free -m
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+      - name: Read banana/pins.env
+        run: |
+          grep -E '^[A-Z][A-Z0-9_]*=' compiler/banana/pins.env | tee -a "$GITHUB_ENV"
+          mkdir -p out logs
+
+      - name: Fetch Banana Native ${{ env.BASE_TAG }}
+        run: |
+          git init -q bn && cd bn
+          git remote add origin "$BANANA_REPO"
+          for i in 1 2 3; do git fetch --quiet --depth 1 origin "refs/tags/$BASE_TAG:refs/tags/$BASE_TAG" && break; sleep $((i*15)); done
+          git checkout -q "$BASE_TAG"
+          test "$(git rev-parse HEAD)" = "$BASE_COMMIT" || { echo "::error::$BASE_TAG is $(git rev-parse HEAD), pins.env says $BASE_COMMIT"; exit 1; }
+          # The picked commits (and their parents) are on the android branch after the base's date.
+          git fetch --quiet --shallow-since=2026-11-15 origin android || echo "::warning::android branch not fetched; picks are fetched by SHA"
+          git log -1 --format='base: %H %cd %s' | tee ../out/build-info.txt
+      - name: Apply picks and patches
+        run: |
+          bash compiler/banana/scripts/apply-picks.sh bn compiler/banana out/banana-f7-changes.diff 2>&1 | tee logs/picks.log
+          git -C bn log --oneline "$BASE_COMMIT"..HEAD | sed 's/^/applied: /' >> out/build-info.txt
+      - name: Stage from the official ${{ env.BASE_TAG }} APK
+        run: |
+          curl -sSfL --retry 4 -o official.apk "$OFFICIAL_APK_URL"
+          echo "$OFFICIAL_APK_SHA256  official.apk" | sha256sum -c -
+          # The stage has to be the base's: refuse if a pick or patch touched what build.sh builds.
+          if git -C bn diff --name-only "$BASE_COMMIT" HEAD | grep -E '^(android/ondevice/|dm/gfx/tools/dmsh_xlate|dm/third_party/zstd-zbic/|dm/gfx/tools/cra_unscramble)'; then
+            echo "::error::the changes touch the packer stage's sources: the official APK's stage no longer matches (build it with android/ondevice/build.sh on a Mac)"; exit 1
+          fi
+          python3 -I compiler/banana/scripts/stage_from_apk.py official.apk work/stage --report logs/stage.txt
+          du -sh work/stage/lib/* work/stage/python
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: "21"
+          distribution: temurin
+      - name: Android SDK, NDK ${{ env.NDK_VERSION }}, CMake, Ninja
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "ndk;$NDK_VERSION" "build-tools;35.0.0" > /dev/null
+          sudo apt-get install -y -qq ninja-build > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          printf 'sdk.dir=%s\nndk.dir=%s\n' "$ANDROID_HOME" "$ANDROID_HOME/ndk/$NDK_VERSION" > bn/android/app/local.properties
+          python3 --version; cmake --version | head -1
+      - name: Online services' pinned sources
+        working-directory: bn
+        run: |
+          if [ -f scripts/fetch_online_deps.py ]; then python3 scripts/fetch_online_deps.py 2>&1 | tee ../logs/online-deps.log; else echo "none in this release"; fi
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.F7_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p ~/.android && echo "$KEYSTORE_B64" | base64 --decode > ~/.android/debug.keystore
+            echo "Using the saved debug keystore"
+          else
+            echo "::warning::No F7_DEBUG_KEYSTORE_B64 secret: this APK gets a new signing key and will not update an earlier F7 build"
+          fi
+
+      - name: Build the APK
+        working-directory: bn/android/app
+        run: |
+          ./gradlew --no-daemon --stacktrace \
+            -PnxPackStage="$GITHUB_WORKSPACE/work/stage" \
+            -PnxGames="$GAMES" -PnxApp="$APP_SUFFIX" -PnxLabel="$APP_LABEL" \
+            apk 2>&1 | tee "$GITHUB_WORKSPACE/logs/gradle.log"
+          APK="out/nxnative-android-$APP_SUFFIX.apk"
+          test -f "$APK" || { echo "::error::no $APK"; ls -la out || true; exit 1; }
+          NAME="banana-native-f7-$BASE_TAG-$(git -C "$GITHUB_WORKSPACE/bn" rev-parse --short HEAD).apk"
+          cp "$APK" "$GITHUB_WORKSPACE/out/$NAME"
+          cd "$GITHUB_WORKSPACE/out" && sha256sum "$NAME" | tee SHA256SUMS
+
+      - name: Check the APK
+        run: |
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          APK=$(ls out/*.apk)
+          "$BT/aapt2" dump badging "$APK" | grep -E "^(package|application-label:|sdkVersion|targetSdkVersion|native-code)" | tee -a out/build-info.txt
+          PKG="$("$BT/aapt2" dump badging "$APK" | sed -n "s/^package: name='\([^']*\)'.*/\1/p")"
+          [ "$PKG" = "dev.nxnative.android.$APP_SUFFIX" ] || { echo "::error::package is $PKG, expected dev.nxnative.android.$APP_SUFFIX"; exit 1; }
+          "$BT/apksigner" verify --print-certs "$APK" | grep -E 'SHA-256' | sed 's/^/signer /' | tee -a out/build-info.txt
+          # Each game's host library is in the APK, and the picked code is in it.
+          for g in ${GAMES//,/ }; do
+            unzip -l "$APK" "lib/arm64-v8a/libnxhost_$g.so" > /dev/null || { echo "::error::no libnxhost_$g.so in the APK"; exit 1; }
+          done
+          # Each switch the picks and patches add is read by the Ocarina host (pins.env CHECK_SWITCHES).
+          for sw in $CHECK_SWITCHES; do
+            unzip -p "$APK" "lib/arm64-v8a/libnxhost_0400486024DEC000.so" | grep -aq "$sw" \
+              && echo "$sw is in the Ocarina host" | tee -a out/build-info.txt \
+              || { echo "::error::the Ocarina host does not read $sw"; exit 1; }
+          done
+          # The stage libraries went in unchanged.
+          for so in libnxpack.so libdmsh_xlate.so libpython3.14.so; do
+            a=$(unzip -p official.apk "lib/arm64-v8a/$so" | sha256sum | cut -d' ' -f1)
+            b=$(unzip -p "$APK" "lib/arm64-v8a/$so" | sha256sum | cut -d' ' -f1)
+            [ "$a" = "$b" ] && echo "$so: same as the official APK" || echo "::warning::$so differs from the official APK"
+          done | tee -a out/build-info.txt
+          cat out/build-info.txt
+      - name: Compare with the official APK, and check that its packs still fit
+        run: |
+          python3 -I compiler/banana/scripts/compare_apks.py official.apk out/*.apk --games "$GAMES" --out out/apk-compare.txt
+          for g in ${GAMES//,/ }; do
+            python3 -I compiler/banana/scripts/check_pack_fit.py official.apk out/*.apk --game "$g" | tee "out/pack-fit-$g.txt"
+          done
+
+      - name: Hand the APK over for signing (refs/builds/banana-f7)
+        # The signing key stays off GitHub: the APK goes to a ref outside branches and tags, where the
+        # session that holds the key fetches it, signs it and hands it to the owner.
+        run: |
+          rm -rf handover && mkdir handover && cp out/*.apk out/SHA256SUMS out/build-info.txt out/apk-compare.txt out/pack-fit-*.txt handover/
+          cd handover && git init -q && git add . \
+            && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 build of ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7
+      - name: Keep the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: banana-native-f7-apk
+          path: out
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: banana-native-f7-logs
+          path: logs
+          if-no-files-found: ignore
+
+  # The patched tree, upstream's current docs and the renderer's history since BASE_TAG, for review in the
+  # session that cannot reach git.eden-emu.dev. Fast (no build), so a review never waits for the APK.
+  review-export:
+    name: Source and upstream history for review
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+      - name: Read banana/pins.env
+        run: grep -E '^[A-Z][A-Z0-9_]*=' compiler/banana/pins.env | tee -a "$GITHUB_ENV"
+      - name: Fetch the base and upstream's android branch, apply the picks
+        run: |
+          git init -q bn && cd bn && git remote add origin "$BANANA_REPO"
+          for i in 1 2 3; do git fetch --quiet --depth 1 origin "refs/tags/$BASE_TAG:refs/tags/$BASE_TAG" && break; sleep $((i*15)); done
+          git checkout -q "$BASE_TAG"
+          # The whole history (a shallow fetch cuts it at a merge, and then everything before looks added there)
+          for i in 1 2 3; do git fetch --quiet --unshallow origin "+refs/heads/android:refs/remotes/origin/android" && break; sleep $((i*20)); done
+          git merge-base --is-ancestor "$BASE_COMMIT" origin/android && echo "base is on android" || echo "::warning::$BASE_TAG is not an ancestor of android"
+          echo "commits on android since the base: $(git rev-list --count "$BASE_COMMIT..origin/android")"
+          # A patch that no longer applies does not stop the export: the picks-only tree (review/picks) is what a patch is remade on
+          cd .. && if bash compiler/banana/scripts/apply-picks.sh bn compiler/banana changes.diff > picks.log 2>&1; then echo "picks and patches applied"
+          else cat picks.log; echo "::warning::a pick or patch did not apply: review/src holds what applied, review/picks the picks alone"
+               git -C bn am --abort 2>/dev/null || true; git -C bn diff --quiet HEAD || git -C bn reset -q --hard; fi
+      - name: Export
+        run: |
+          set -o pipefail
+          R=review; rm -rf $R; mkdir -p $R/src $R/upstream
+          # Our tree (BASE_TAG + picks + patches): the renderer, the host, the launcher, profiles and docs
+          paths="dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/game.py dm/games/README.md dm/games/0400486024DEC000
+                 android/app/build.gradle android/app/src/main/java android/app/src/main/cpp/CMakeLists.txt android/host/CMakeLists.txt
+                 android/README.md android/ONDEVICE.md android/SHADERS.md scripts/pack_android.py docs"
+          keep=""; for p in $paths; do if git -C bn cat-file -e "HEAD:$p" 2>/dev/null; then keep="$keep $p"; else echo "not in our tree: $p"; fi; done
+          # shellcheck disable=SC2086
+          git -C bn archive HEAD -- $keep | tar -x -C $R/src
+          find $R/src/dm/games/0400486024DEC000 -type f -size +2M -delete   # large generated tables (shader maps) stay out
+          # The same paths with the picks alone (the last "pick" commit), where patches are made
+          PK=$(git -C bn log -1 --format=%H --grep='^pick ' HEAD); mkdir -p $R/picks
+          # shellcheck disable=SC2086
+          if [ -n "$PK" ]; then git -C bn archive "$PK" -- $keep | tar -x -C $R/picks; else git -C bn archive "$BASE_COMMIT" -- $keep | tar -x -C $R/picks; fi
+          find $R/picks/dm/games/0400486024DEC000 -type f -size +2M -delete
+          git -C bn log --oneline "$BASE_COMMIT"..HEAD > $R/applied.txt; echo "picks-only tree: ${PK:-the base}" >> $R/applied.txt
+          # Upstream's android branch now: its docs and the Ocarina notes (newer measurements than BASE_TAG)
+          up="docs dm/games/0400486024DEC000/README.md dm/games/0400486024DEC000/game.tsv dm/games/README.md android/README.md wiki"
+          keep=""; for p in $up; do if git -C bn cat-file -e "origin/android:$p" 2>/dev/null; then keep="$keep $p"; fi; done
+          # shellcheck disable=SC2086
+          git -C bn archive origin/android -- $keep | tar -x -C $R/upstream
+          git -C bn log -1 --format='upstream android: %H %cd %s' origin/android | tee $R/upstream/HEAD.txt
+          # The renderer's history on android that BASE_TAG lacks. android's history was re-imported at the hand-over (a
+          # merge there adds the whole tree), so a BASE..android range misses most of it: every commit since a date is
+          # listed instead and each is checked against the base itself (merge-base --is-ancestor).
+          A="dm/gfx/vk_android dm/gfx/nvn dm/host android/app/src/main/java dm/games/0400486024DEC000/game.tsv"
+          # shellcheck disable=SC2086
+          git -C bn log --no-merges --full-history --since=2026-11-10 --format='%H' origin/android -- $A > cands.txt
+          : > $R/upstream/commits-not-in-base.tsv; : > notin.txt
+          while read -r c; do
+            if git -C bn merge-base --is-ancestor "$c" "$BASE_COMMIT"; then inb=yes; else inb=no; echo "$c" >> notin.txt; fi
+            printf '%s\t%s\t%s\t%s\n' "$c" "$inb" "$(git -C bn log -1 --format='%ad' --date=iso "$c")" "$(git -C bn log -1 --format='%s' "$c")" >> $R/upstream/commits-not-in-base.tsv
+          done < cands.txt
+          echo "renderer commits since 2026-11-10: $(wc -l < cands.txt), not in the base: $(wc -l < notin.txt)"
+          : > $R/upstream/log-since-base.txt
+          # shellcheck disable=SC2086
+          while read -r c; do git -C bn log -1 --format='=== %H%nDate: %ad%nAuthor: %an%n%n%B' --stat "$c" -- $A >> $R/upstream/log-since-base.txt; done < notin.txt
+          while read -r c; do git -C bn log -1 -p --format='=== %H %ad %s' "$c" -- dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/0400486024DEC000/game.tsv; done < notin.txt | gzip -9 > $R/upstream/patches-since-base.txt.gz
+          git -C bn log --merges --since=2026-11-10 --format='%H %ad %s' origin/android > $R/upstream/merges-since-base.txt
+          # android's history was squashed at the hand-over, so the content is the ground truth: the base's tree against
+          # android's, and our tree (base + picks + patches) against android's, for the renderer, the host and the profile
+          D="dm/gfx/vk_android dm/gfx/nvn dm/host dm/games/0400486024DEC000/game.tsv dm/games/game.py docs/env_switches.tsv docs/advanced_settings.tsv"
+          # shellcheck disable=SC2086
+          git -C bn diff --stat=200 "$BASE_COMMIT" origin/android -- $D > $R/upstream/diff-base-to-android.stat
+          # shellcheck disable=SC2086
+          git -C bn diff "$BASE_COMMIT" origin/android -- $D | gzip -9 > $R/upstream/diff-base-to-android.patch.gz
+          # shellcheck disable=SC2086
+          git -C bn diff --stat=200 HEAD origin/android -- $D > $R/upstream/diff-ours-to-android.stat
+          # shellcheck disable=SC2086
+          git -C bn diff HEAD origin/android -- $D | gzip -9 > $R/upstream/diff-ours-to-android.patch.gz
+          tail -1 $R/upstream/diff-base-to-android.stat; tail -1 $R/upstream/diff-ours-to-android.stat
+          cp picks.log $R/; [ -f changes.diff ] && cp changes.diff $R/ || echo "no changes.diff (a patch did not apply)"
+          git -C bn diff --stat "$BASE_COMMIT" HEAD > $R/changes-stat.txt
+          wc -c $R/upstream/*.txt $R/upstream/*.gz; grep -c '^=== ' $R/upstream/log-since-base.txt; du -sh $R
+          cd $R && git init -q && git add . \
+            && git -c user.name=banana-f7 -c user.email=banana-f7@users.noreply.github.com commit -qm "Banana Native F7 review export from ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/builds/banana-f7-review
+
+  # Upstream's own host unit tests for the picked code, on an arm64 machine like the phone. Each test runs on
+  # the plain base and on the patched tree, so a test that already failed on the base is not blamed on a pick.
+  host-tests:
+    name: Host unit tests (arm64)
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+      - name: Read banana/pins.env
+        run: grep -E '^[A-Z][A-Z0-9_]*=' compiler/banana/pins.env | tee -a "$GITHUB_ENV"
+      - name: Fetch the base and apply the picks
+        run: |
+          git init -q bn && cd bn && git remote add origin "$BANANA_REPO"
+          for i in 1 2 3; do git fetch --quiet --depth 1 origin "refs/tags/$BASE_TAG:refs/tags/$BASE_TAG" && break; sleep $((i*15)); done
+          git checkout -q "$BASE_TAG"
+          git fetch --quiet --shallow-since=2026-11-15 origin android || true
+          cd .. && git -C bn worktree add -q ../base "$BASE_TAG"
+          bash compiler/banana/scripts/apply-picks.sh bn compiler/banana changes.diff > picks.log 2>&1 || { cat picks.log; exit 1; }
+      - name: Tools
+        run: sudo apt-get install -y -qq clang lld libzstd-dev liblz4-dev zlib1g-dev > /dev/null; clang --version | head -1
+      - name: Run the tests
+        run: |
+          T="$HOST_TESTS"
+          # shellcheck disable=SC2086
+          { bash compiler/banana/scripts/run-host-tests.sh base base test-logs $T
+            bash compiler/banana/scripts/run-host-tests.sh bn f7 test-logs $T; } | tee results.txt
+          echo "--- verdict"
+          bad=0
+          for t in $T; do
+            b=$(awk -v t="$t" '$1=="base" && $3==t {print $2}' results.txt); f=$(awk -v t="$t" '$1=="f7" && $3==t {print $2}' results.txt)
+            # A test the picks or patches add has no source on the base: it has to pass on F7.
+            if [ "$f" = PASS ]; then v="ok"
+            elif [ ! -f "base/dm/host/tests/$t.c" ]; then v="BROKEN: a test the picks or patches add fails on F7 ($f)"; bad=1
+            elif [ "$b" != PASS ]; then v="fails on the base too ($b), not a pick's"
+            else v="BROKEN by the picks"; bad=1; fi
+            echo "$t: base $b, F7 $f: $v" | tee -a verdict.txt
+          done
+          for t in $T; do echo "::group::$t (F7)"; tail -40 "test-logs/f7-$t.log"; echo "::endgroup::"; done
+          exit $bad
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run the switch and profile consistency checks
+        run: |
+          # Upstream's checks that every driver-keyed default has its [auto] rule and its settings row, that every switch
+          # the code reads is listed (the launcher warns about unlisted DM_ lines), and that recommend rows are valid.
+          bad=0
+          for t in $PY_TESTS; do
+            b=PASS; (cd base && python3 -m unittest "dm/tools/tests/$t.py") > "py-base-$t.log" 2>&1 || b=FAIL
+            f=PASS; (cd bn && python3 -m unittest "dm/tools/tests/$t.py") > "py-f7-$t.log" 2>&1 || f=FAIL
+            if [ "$f" = PASS ]; then v=ok; elif [ "$b" = FAIL ]; then v="fails on the base too, not a pick's"; else v="BROKEN by the picks"; bad=1; fi
+            echo "$t: base $b, F7 $f: $v" | tee -a verdict.txt
+            [ "$f" = PASS ] || { echo "::group::$t (F7)"; tail -40 "py-f7-$t.log"; echo "::endgroup::"; }
+          done
+          (cd bn && python3 dm/tools/recommend.py) 2>&1 | tee -a verdict.txt || bad=1
+          exit $bad
+      - name: Keep the test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: banana-native-f7-host-tests
+          path: |
+            results.txt
+            verdict.txt
+            test-logs
+            py-*.log
+          if-no-files-found: ignore

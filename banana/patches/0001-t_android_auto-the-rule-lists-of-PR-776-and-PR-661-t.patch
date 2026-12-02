@@ -1,0 +1,51 @@
+From 12f6d861f481c3913ae7e796ba079db8410a554b Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 02:50:02 +0000
+Subject: [PATCH] t_android_auto: the rule lists of PR #776 and PR #661
+ together
+
+PR #776 (DM_VK_HOSTMEM_ARENA) and PR #661 (DM_VK_PUSH_AFTER_SET) each add one Qualcomm
+rule to vka_auto.h and each update this test for their own rule only. With both picked,
+an empty Qualcomm profile takes three rules: GS fill, the arena and the push after a set
+bind, in that order. Turnip takes none of them.
+---
+ dm/host/tests/t_android_auto.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/dm/host/tests/t_android_auto.c b/dm/host/tests/t_android_auto.c
+index e8e5b00..2f9d807 100644
+--- a/dm/host/tests/t_android_auto.c
++++ b/dm/host/tests/t_android_auto.c
+@@ -24,7 +24,7 @@ int main(void) {
+     CHECK((v = val(r, n, "DM_VK_FSR3_WAVE")) && !strcmp(v, "1"), "Turnip: FSR 3.1 quad shuffles");
+     CHECK((v = val(r, n, "DM_VK_SUBGROUP_GS")) && !strcmp(v, "0"), "Turnip: one-lane geometry subgroups");
+     CHECK((v = val(r, n, "DM_VK_SHUFFLE_LDS")) && !strcmp(v, "1"), "Turnip: shuffles through workgroup memory");
+-    CHECK(!val(r, n, "DM_VK_MESH") && !val(r, n, "DM_VK_GS_FILL") && !val(r, n, "DM_VK_HOSTMEM_ARENA") && !val(r, n, "DM_VK_ONE_LANE") && !val(r, n, "DM_VK_OQ_SPLIT_PASS") && !val(r, n, "DM_VK_PREWARM"),
++    CHECK(!val(r, n, "DM_VK_MESH") && !val(r, n, "DM_VK_GS_FILL") && !val(r, n, "DM_VK_HOSTMEM_ARENA") && !val(r, n, "DM_VK_PUSH_AFTER_SET") && !val(r, n, "DM_VK_ONE_LANE") && !val(r, n, "DM_VK_OQ_SPLIT_PASS") && !val(r, n, "DM_VK_PREWARM"),
+           "Turnip: no Qualcomm rule");
+     CHECK(n == 6, "Turnip: 6 rules, got %d", n);
+ 
+@@ -33,6 +33,7 @@ int main(void) {
+     CHECK((v = val(r, n, "DM_VK_MESH")) && !strcmp(v, "0"), "Qualcomm: mesh extension off");
+     CHECK((v = val(r, n, "DM_VK_GS_FILL")) && !strcmp(v, "1"), "Qualcomm: GS fill");
+     CHECK((v = val(r, n, "DM_VK_HOSTMEM_ARENA")) && !strcmp(v, "1"), "Qualcomm: the driver's blocks from the arena");
++    CHECK((v = val(r, n, "DM_VK_PUSH_AFTER_SET")) && !strcmp(v, "1"), "Qualcomm: a push of the host's own layout after a set bind");
+     CHECK((v = val(r, n, "DM_VK_ONE_LANE")) && !strcmp(v, "1"), "Qualcomm: profile's one-lane shaders");
+     CHECK((v = val(r, n, "DM_VK_OQ_SPLIT_PASS")) && !strcmp(v, "1"), "Qualcomm: profile's occlusion split pass");
+     CHECK(!val(r, n, "DM_VK_MESH_PREPASS_SKIP"), "Qualcomm through compute: the prepass cut does not apply");
+@@ -40,9 +41,10 @@ int main(void) {
+     // ... with its mesh shaders (DM_VK_MESH=1): the prepass cut is on
+     n = vka_auto_rules(&(vka_auto_in){.driver_id = VKA_DRV_QCOM, .mesh_ext = 1, .prof_prepass_cut = 3}, r, 16);
+     CHECK((v = val(r, n, "DM_VK_MESH_PREPASS_SKIP")) && !strcmp(v, "1"), "Qualcomm with mesh shaders: prepass cut");
+-    // ... a profile without those keys and a device without the mesh extension: only GS fill
++    // ... a profile without those keys and a device without the mesh extension: GS fill, the arena and the push after a set bind only
+     n = vka_auto_rules(&(vka_auto_in){.driver_id = VKA_DRV_QCOM, .memu = 1}, r, 16);
+-    CHECK(n == 2 && !strcmp(r[0].key, "DM_VK_GS_FILL") && !strcmp(r[1].key, "DM_VK_HOSTMEM_ARENA"), "Qualcomm, no mesh extension, empty profile: GS fill and the arena only (%d)", n);
++    CHECK(n == 3 && !strcmp(r[0].key, "DM_VK_GS_FILL") && !strcmp(r[1].key, "DM_VK_HOSTMEM_ARENA") && !strcmp(r[2].key, "DM_VK_PUSH_AFTER_SET"),
++          "Qualcomm, no mesh extension, empty profile: GS fill, the arena and the push after a set bind only (%d)", n);
+ 
+     // Qualcomm before 512.800: prewarm off, vertex input in the pipeline (only where the device has the dynamic state)
+     n = vka_auto_rules(&(vka_auto_in){.driver_id = VKA_DRV_QCOM, .qcom_old = 1, .vin_dyn_ext = 1, .memu = 1}, r, 16);
+-- 
+2.43.0
+

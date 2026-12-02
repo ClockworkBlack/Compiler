@@ -1,0 +1,155 @@
+From bc02d394d9f7ce5f1c192add4f779ebdc1adcced Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 11:39:40 +0000
+Subject: [PATCH 06/13] Banana Native F7: mesh arenas start at 32 MiB, and one
+ that ran out sizes them all
+
+Mesh draws through compute take their output from one arena per submission in flight
+(six). A submission that runs out of room draws none of its later mesh draws that frame:
+alloc() finds no room and place() gives each later record 0 workgroups (memu_common.glsl).
+Each arena started at 16 MiB and grew only after a submission of its own had run out. On a
+Galaxy Z Fold 7 (Qualcomm 0x80320027) Ocarina of Time's Kokiri asked 21.0-46.7 MiB a
+submission, and 1, 5 and 4 submissions ran out in three sessions (log1 L1221; log2 L915,
+L918, L932, L1100, L1103; log3 L1053, L1106, L1197, L1255).
+
+- DM_VK_MESH_EMU_START_MB (new, live at the next arena, default 32; upstream 16): the size
+  an arena is made at.
+- DM_VK_MESH_EMU_SHARE_MB (new, live at the next arena, default 64; 0 as upstream): once a
+  submission ran out, every arena is made at its next use the size that one's arena grew
+  to, up to this. One that runs out past it still grows on its own, to DM_VK_MESH_EMU_MB.
+  An arena is freed and made again only when it is reused, its last submission's fence
+  done, as growing already did.
+- An arena above the start size that cannot be made makes the shared size forgotten until
+  a submission runs out again, so the next one is made at the start, as upstream fell back
+  to 16 MiB after a failed growth. Without that, every free arena would be freed for the
+  shared size and fail in turn. That batch then tries upstream's 16 MiB once before its mesh
+  draws are skipped (a 'made 16 MiB instead' line), and the 'arena N made' line is written only
+  once an arena is made.
+- The 300-frame "mesh draws through compute" line adds the arenas' size in all, the
+  largest ask and the submissions that ran out of room since the last line.
+
+On those asks the defaults leave 0, 1 and 1 such submissions; 2 in log2 if its 32.5 and
+33.9 MiB submissions were in flight together, since the shared size takes effect at the
+first one's arena's reuse. The arenas take 192 MiB at the start (96 before) and 384 MiB
+after the first ask above 32 MiB, at 909-1,537 MiB MemAvailable in log3 (L1001, L1124,
+L1348): the image cache's limit drops by as much. DM_VK_MESH_EMU_START_MB=16 with
+DM_VK_MESH_EMU_SHARE_MB=0 is upstream's behaviour.
+
+Rows in docs/env_switches.tsv and docs/advanced_settings.tsv.
+---
+ dm/gfx/vk_android/vka_memu.c | 46 +++++++++++++++++++++++++++++-------
+ docs/advanced_settings.tsv   |  2 ++
+ docs/env_switches.tsv        |  4 +++-
+ 3 files changed, 43 insertions(+), 9 deletions(-)
+
+diff --git a/dm/gfx/vk_android/vka_memu.c b/dm/gfx/vk_android/vka_memu.c
+index d4299ed..8a324ba 100644
+--- a/dm/gfx/vk_android/vka_memu.c
++++ b/dm/gfx/vk_android/vka_memu.c
+@@ -122,10 +122,14 @@ int vka_memu_vs_feeds(vka_shader *vs, vka_shader *fs) {
+ // ---------- The arena ----------
+ // One per submission in flight: taken at the submission's first emulated batch (its counter cleared in the command buffer), given the submission's fence at its commit
+ // (vka_memu_retire), free again once that fence is done. Its control words are host-visible: before reuse, the most the last submission asked for is read, and an arena
+-// that was too small is made again larger (to DM_VK_MESH_EMU_MB, default 256 MiB; it starts at 16 MiB)
++// that was too small is made again larger (to DM_VK_MESH_EMU_MB, default 256 MiB; it starts at DM_VK_MESH_EMU_START_MB). With DM_VK_MESH_EMU_SHARE_MB the size one grew
++// to, up to that, is every arena's from its next use on (made again then, its fence done, as for growing)
+ enum { NARENA = 6 };
+ typedef struct { VkBuffer buf, ctl; VkDeviceMemory mem, cmem; volatile uint32_t *cp; uint32_t words; uint64_t fence; int used; } arena;
+ static arena g_ar[NARENA]; static int g_cur = -1;
++// Banana Native F7 (words): the size every arena is made at once a submission needed it; for the statistics line, the largest ask since its last line and the submissions
++// that ran out of room (each counted at its arena's next use). The line reads and clears those two on the game's thread (mtl_set_frame) while the replay records: atomic
++static uint32_t g_ar_hw; static _Atomic uint32_t g_ar_ask; static _Atomic uint64_t g_ar_over;
+ static void arena_free(arena *a) {
+     if (a->buf) { vk.vkDestroyBuffer(V.dev, a->buf, NULL); vk.vkFreeMemory(V.dev, a->mem, NULL); }
+     a->buf = VK_NULL_HANDLE; a->mem = VK_NULL_HANDLE; a->words = 0;
+@@ -158,17 +162,39 @@ int vka_memu_arena(VkCommandBuffer cb, VkBuffer *buf, VkBuffer *ctl, uint32_t *c
+         for (int i = 0; i < NARENA && k < 0; i++) if (!g_ar[i].buf) k = i;
+         if (k < 0) { VRED_ONCE("mesh draws through compute: more than %d submissions in flight with them; the draws of this one are skipped", NARENA); return 0; }
+         arena *a = &g_ar[k];
+-        uint32_t maxw = (uint32_t)((uint64_t)VKA_ENV("DM_VK_MESH_EMU_MB", 256) << 18), want = 4u << 20;   // (words: 16 MiB to start)
++        // Banana Native F7: an arena starts at DM_VK_MESH_EMU_START_MB (default 32; upstream 16), and once a submission ran out, every arena is made at its next use the
++        // size that one's arena grew to, up to DM_VK_MESH_EMU_SHARE_MB (default 64; 0: each grows only after it ran out itself, as upstream). A submission that runs out
++        // draws none of its later mesh draws (memu_common.glsl alloc / place: 0 workgroups). On a Galaxy Z Fold 7 (Qualcomm 0x80320027, 2026-12-01) Ocarina's Kokiri
++        // asked 21.0-46.7 MiB a submission, and each arena grew only after one of its own ran out: 1, 5 and 4 submissions in three sessions lost their later mesh draws
++        // for a frame. The six arenas take 192 MiB at the start (96 before) and 384 once a submission asked more than 32
++        int smb = VKA_ENV("DM_VK_MESH_EMU_START_MB", 32), hmb = VKA_ENV("DM_VK_MESH_EMU_SHARE_MB", 64);
++        uint64_t start = smb > 1 ? (uint64_t)smb << 18 : 1u << 18, share = hmb > 0 ? (uint64_t)hmb << 18 : 0, w0 = g_ar_hw < share ? g_ar_hw : share;   // (words: MiB << 18)
++        if (w0 < start) w0 = start;   // (the start, at least 1 MiB, or the size a submission needed)
++        uint32_t maxw = (uint32_t)((uint64_t)VKA_ENV("DM_VK_MESH_EMU_MB", 256) << 18), want;
+         uint32_t rng = V.props.limits.maxStorageBufferRange / 4; if (rng && maxw > rng) maxw = rng;   // (bound whole as a storage buffer)
+-        if (maxw < want) want = maxw;
++        want = w0 < maxw ? (uint32_t)w0 : maxw;
++        int remade = 0;   // (the arena is made again below at the shared size: logged once made)
++        if (a->buf && a->cp) { uint32_t asked = a->cp[VKA_MEMU_CTL_ASKED]; if (asked > atomic_load(&g_ar_ask)) atomic_store(&g_ar_ask, asked); if (asked > a->words) atomic_fetch_add(&g_ar_over, 1); }
+         if (a->buf && a->cp && a->cp[VKA_MEMU_CTL_ASKED] > a->words && a->words < maxw) {   // the last submission asked for more: larger, up to the limit
+             uint64_t asked = a->cp[VKA_MEMU_CTL_ASKED], w = a->words; while (w < asked && w < maxw) w *= 2; if (w > maxw) w = maxw;
+-            VLOG("mesh draws through compute: a submission asked for %.1f MiB of arena, it had %.1f: now %.1f MiB (DM_VK_MESH_EMU_MB=%u at most)", asked / 262144.0, a->words / 262144.0, w / 262144.0, maxw >> 18);
+-            arena_free(a); want = (uint32_t)w;
++            if (share && w > g_ar_hw) g_ar_hw = (uint32_t)(w < share ? w : share);   // (every arena that large from its next use)
++            if (want < w) want = (uint32_t)w;
++            VLOG("mesh draws through compute: a submission asked for %.1f MiB of arena, it had %.1f: now %.1f MiB (DM_VK_MESH_EMU_MB=%u at most)", asked / 262144.0, a->words / 262144.0, want / 262144.0, maxw >> 18);
++            arena_free(a);
+         } else if (a->buf && a->cp && a->cp[VKA_MEMU_CTL_ASKED] > a->words) VRED_ONCE("mesh draws through compute: a submission asked for %.1f MiB of arena, more than DM_VK_MESH_EMU_MB=%u: some mesh workgroups were not drawn",
+                                                                                     a->cp[VKA_MEMU_CTL_ASKED] / 262144.0, maxw >> 18);
++        else if (a->buf && a->words < want) { remade = 1; arena_free(a); }   // smaller than a submission needed (its fence done, as for growing): made again below at that size
+         else if (a->buf) want = a->words;
+-        if (!a->buf && !arena_make(a, want)) { VRED_ONCE("mesh draws through compute: no arena of %.0f MiB; the mesh draws are skipped", want / 262144.0); return 0; }
++        // (Banana Native F7: no memory for more than the start: the shared size is forgotten until a submission runs out again, so the next arena is made at the start,
++        // as upstream's after a failed growth; kept, every free arena would be freed for it and fail in turn. This batch then tries upstream's 16 MiB before its mesh draws
++        // are skipped)
++        if (!a->buf && !arena_make(a, want)) {
++            if (want > start) g_ar_hw = 0;
++            uint32_t low = 4u << 20; if (low > maxw) low = maxw;   // (words: 16 MiB)
++            if (want <= low || !arena_make(a, low)) { VRED_ONCE("mesh draws through compute: no arena of %.0f MiB; the mesh draws are skipped", want / 262144.0); return 0; }
++            VRED_ONCE("mesh draws through compute: no arena of %.0f MiB; made %.0f MiB instead", want / 262144.0, low / 262144.0); remade = 0;
++        }
++        if (remade) { static _Atomic int nl; if (atomic_fetch_add(&nl, 1) < 8) VLOG("mesh draws through compute: arena %d made %.1f MiB, the size a submission needed (DM_VK_MESH_EMU_SHARE_MB=%u at most)", k, want / 262144.0, (unsigned)(share >> 18)); }
+         a->used = 1; g_cur = k;
+         vk.vkCmdFillBuffer(cb, a->ctl, 0, 64, 0);   // (outside a pass; the batch's barrier after it)
+     }
+@@ -206,8 +232,12 @@ void vka_memu_stats(char *b, size_t n) {
+     uint64_t nr = vka_memu_n_nbar - r0;
+     b0 = vka_memu_n_batches; d0 = vka_memu_n_draws; s0 = vka_memu_n_splits; k0 = vka_memu_n_skip; c0 = vka_memu_n_cross; x0 = vka_memu_n_dropped; r0 = vka_memu_n_nbar;
+     if (!nb && !nd) { if (n) b[0] = 0; return; }
++    uint64_t all = 0; for (int i = 0; i < NARENA; i++) all += g_ar[i].words;   // (Banana Native F7: the arenas, the largest ask and the overflows since the last line)
++    uint32_t ask = atomic_exchange(&g_ar_ask, 0); uint64_t over = atomic_exchange(&g_ar_over, 0);
+     snprintf(b, n, "mesh draws through compute: %llu draws in %llu batches (%.1f a batch), %llu render passes split for one, %llu not prepared; %llu draws prepared past a game barrier "
+-             "(DM_VK_MESH_EMU_BAR), %llu of them dropped at a barrier that ended the pass; %llu compute barriers besides one full barrier a batch", (unsigned long long)nd, (unsigned long long)nb,
+-             nb ? (double)nd / (double)nb : 0.0, (unsigned long long)ns, (unsigned long long)nk, (unsigned long long)nc, (unsigned long long)nx, (unsigned long long)nr);
++             "(DM_VK_MESH_EMU_BAR), %llu of them dropped at a barrier that ended the pass; %llu compute barriers besides one full barrier a batch, arenas %.0f MiB in all, largest ask %.1f MiB, "
++             "%llu submissions out of arena room (their later mesh draws not drawn)", (unsigned long long)nd, (unsigned long long)nb,
++             nb ? (double)nd / (double)nb : 0.0, (unsigned long long)ns, (unsigned long long)nk, (unsigned long long)nc, (unsigned long long)nx, (unsigned long long)nr, all / 262144.0, ask / 262144.0,
++             (unsigned long long)over);
+ }
+ #endif
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index 88af954..b2adeb7 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -627,6 +627,8 @@ DM_VK_MESH	developer	Graphics			text		On; off with Qualcomm's driver, where mesh
+ DM_VK_MESH_EMU	developer	Graphics			text			both							
+ DM_VK_MESH_EMU_BAR	developer	Graphics			text			both							
+ DM_VK_MESH_EMU_MB	developer	Graphics			text			both							
++DM_VK_MESH_EMU_SHARE_MB	developer	Graphics			text			both							
++DM_VK_MESH_EMU_START_MB	developer	Graphics			text			both							
+ DM_VK_MESH_IND	developer	Graphics			text			both							
+ DM_VK_MESH_LOG	developer	Diagnostics			text			both							
+ DM_VK_MESH_PREPASS_DEPTH	developer	Graphics			text			both							
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index ceb3c8b..1f67c6c 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -624,7 +624,9 @@ DM_VK_MEM_LOCK_WHOLE	diagnostic	`1` (Android, restart): a memory pool placement
+ DM_VK_MESH	switch	`0` / `1` (Android, restart; default on, but off on Qualcomm's own driver, driver ID 8: its mesh pipelines draw foliage wrong, so mesh draws go through compute there) `0` leaves VK_EXT_mesh_shader off: NVN2 task and mesh shaders run through compute (DM_VK_MESH_EMU) or are skipped, as on a device without the task and mesh stages; `1` takes the extension on Qualcomm's driver too
+ DM_VK_MESH_EMU	switch	`1` / `0` (Android, restart; unset: on where the device lacks meshShader or taskShader) NVN2 task and mesh draws through compute and a generated vertex shader; `1` on a device with mesh shading too (to compare on Qualcomm's driver), `0` never (the draws are skipped without mesh shading) ([rendering.md](reference/rendering.md#mesh-draws-through-compute-android))
+ DM_VK_MESH_EMU_BAR	switch	`0` (Android, live; default 1, with `DM_VK_BAR_KEEP`) stops the mesh draws' look-ahead at every game barrier, as before 2026-11-14; with 1 it goes on past one for draws whose task and mesh shaders write no memory and sample no texture, so a mesh draw after a barrier taken inside the pass no longer ends the pass; a barrier that ends the pass drops what was prepared past it ([rendering.md](reference/rendering.md#mesh-draws-through-compute-android))
+-DM_VK_MESH_EMU_MB	switch	`=<MiB>` (Android, live at the next arena) the most arena one submission's mesh draws through compute may take (default 256; it starts at 16 MiB and grows when a submission asked for more)
++DM_VK_MESH_EMU_MB	switch	`=<MiB>` (Android, live at the next arena) the most arena one submission's mesh draws through compute may take (default 256; it starts at DM_VK_MESH_EMU_START_MB and grows when a submission asked for more)
++DM_VK_MESH_EMU_SHARE_MB	switch	`=<MiB>` (Android, live at the next arena; Banana Native F7, default 64; `0` each arena grows only when it ran out itself, as upstream) once a submission needed more, every arena is made that large at its next use, up to this; one that runs out past it still grows on its own (vka_memu.c vka_memu_arena)
++DM_VK_MESH_EMU_START_MB	switch	`=<MiB>` (Android, live at the next arena; Banana Native F7, default 32; upstream 16; at least 1) the size a mesh-draw arena is made at
+ DM_VK_MESH_IND	switch	`0` (Android, live, on) draws an indirect mesh draw from its NVN2 record itself (x = count, y = first workgroup: nothing drawn) instead of a {count, 1, 1} copy made on the GPU before the pass ([rendering.md](reference/rendering.md#indirect-mesh-draws-drew-nothing))
+ DM_VK_MESH_LOG	diagnostic	`1` (Android) logs each task / mesh / pixel shader triple of a mesh draw once, with its first draw's workgroup count and whether the mesh shader has per-primitive outputs
+ DM_VK_MESH_PREPASS_DEPTH	switch	`0` (Android, live) the `mesh_prepass_cut` workaround without its depth draw: the colour pass tests LEQUAL instead of EQUAL and the foliage writes no depth and has no cut-out, the old form (default `1`: the prepass's depth drawn with the colour pass's mesh module, [rendering.md](reference/rendering.md#depth-only-mesh-prepass-drawn-as-spikes-on-qualcomms-driver))
+-- 
+2.43.0
+

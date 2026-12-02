@@ -1,0 +1,92 @@
+From a68b04ae2250f1870ce0441710715f10189c0fa7 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 11:35:12 +0000
+Subject: [PATCH 08/13] vka_draw.c: uniform words read as the GPU will see them
+ (DM_VK_RD_GW, from upstream android)
+
+A draw's bindings (vka_walk) take storage buffer addresses and texture, image and sampler
+handles from the game's uniform buffers. rd_cb read those words as the CPU sees guest RAM
+now, with only the open pass's deferred inline updates over it (cpu_read). An inline update
+made outside a pass, or deferred in a pass that has ended since (ub_flush), goes to the GPU
+as a copy and lands only when the GPU runs it, so a draw recorded after a pass break could
+resolve an address or handle from the word's earlier value. Upstream saw that in Tears of
+the Kingdom's Depths caves (GitHub issue #316: another chunk's vertices, walls gone for a
+frame). On the Fold 7, Ocarina of Time with Keep cave walls on (DM_VK_OQ_SPLIT_PASS=1, log2
+and log3 L18) records 333-522 render passes and 57-80 inline uniform updates a frame in
+gameplay (log3 L1419, log2 L1298). Unmeasured on Ocarina: a correctness pick, not an fps
+change.
+
+- rd_cb is upstream android HEAD's, with its comment as upstream wrote it: a word in placed
+  guest RAM is read through vka_tex_gw_read (guest RAM with the copies, fills and inline
+  updates recorded before it that the GPU has not done), then the open pass's deferred
+  updates (ub_apply). A word under a GPU write in flight whose bytes are unknown at
+  recording (a shader store, a texture to buffer copy, a copy whose source has a write
+  pending), or outside placed memory, is read as before.
+- The helpers match upstream here: vka_tex_gw_read, gw_add, vka_addr, ub_apply and cpu_read
+  have no hunk in the diff to android HEAD. rd_cb runs on the replay thread (walk_all for
+  draws and dispatches, the mesh-through-compute look-ahead, the NaN scan), where ubo_desc
+  already calls vka_tex_gw_read under the texture lock.
+- DM_VK_RD_GW (new, live, default 1); DM_VK_RD_GW=0 restores the old read. Each read scans
+  the GPU writes still in flight under the texture lock: replay-thread CPU, unmeasured. A
+  draw's reads are in the pace line's 'sets: walk' (0.38-0.56 us a draw in gameplay, log2
+  L1168-L1367), part of its 'images+pass+key' phase, not of 'sets'; dispatches' and the
+  mesh-through-compute look-ahead's reads are only in 'replay thread on a core'.
+
+Rows in docs/env_switches.tsv and docs/advanced_settings.tsv (developer).
+---
+ dm/gfx/vk_android/vka_draw.c | 13 ++++++++++++-
+ docs/advanced_settings.tsv   |  1 +
+ docs/env_switches.tsv        |  1 +
+ 3 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/dm/gfx/vk_android/vka_draw.c b/dm/gfx/vk_android/vka_draw.c
+index dce2529..eda5d10 100644
+--- a/dm/gfx/vk_android/vka_draw.c
++++ b/dm/gfx/vk_android/vka_draw.c
+@@ -919,7 +919,18 @@ static int cpu_read(uint64_t addr, void *out, size_t n) {   // guest bytes as th
+     if (ok && UB.n) ub_apply(addr, out, n);
+     return ok;
+ }
+-static int rd_cb(void *ctx, uint64_t addr, void *out, size_t n) { (void)ctx; return cpu_read(addr, out, n); }
++// PEANUTS begin(upstream-candidate): a uniform word read when the draw's bindings are resolved (vka_walk: a storage buffer's address or a texture handle the shader takes
++// from its uniform buffer) is the word as the GPU will see it at the draw: guest RAM with the copies, fills and inline updates recorded before it that the GPU has not done
++// (vka_tex_gw_read), then the open pass's deferred updates. cpu_read overlays only the latter, so an update made before a pass break (the 150-draw part split, a target
++// change, or every update with DM_VK_UB_DEFER=0) went to the GPU as a copy and the read took the address the memory held before it. Tears of the Kingdom's Depths caves
++// (GitHub issue #316) pull each chunk's vertices from a storage buffer at the address in a 0x30-byte record the game writes with nvnCommandBufferUpdateUniformBuffer
++// before each draw: a stale address drew another chunk's vertices (stretched slabs, walls gone for a frame). DM_VK_RD_GW=0 (live): the read before this
++static int rd_cb(void *ctx, uint64_t addr, void *out, size_t n) {
++    (void)ctx;
++    if (n && VKA_ENV("DM_VK_RD_GW", 1) && vka_addr(addr, n, NULL, NULL, NULL) && vka_tex_gw_read(addr, n, out)) { if (UB.n) ub_apply(addr, out, n); return 1; }   // (placed memory only: inline updates go nowhere else)
++    return cpu_read(addr, out, n);
++}
++// PEANUTS end
+ int vka_cpu_read(uint64_t addr, void *out, size_t n) { return cpu_read(addr, out, n); }
+ // DM_VK_TEX_STATS_TABLE (vka_nanscan.c has the format): the bindless textures a draw reads through a record table of handles in a storage buffer, added to ims / bs / ts
+ // (m used of cap); returns the new count. Words are read as the CPU sees them now (the records are the CPU's). Every texture is scanned once a frame (the draw's own inputs too)
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index 9054e29..2e10e87 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -719,6 +719,7 @@ DM_VK_RANGE_WATCH_LINES	developer	Diagnostics			text			both
+ DM_VK_RC_LOG	developer	Diagnostics			text			both							
+ DM_VK_RC_LOG_FROM	developer	Diagnostics			text			both							
+ DM_VK_RC_QUERY_MEM	developer	Diagnostics			text			both							
++DM_VK_RD_GW	developer	Graphics			text			both							
+ DM_VK_RD_SPLIT	developer	Graphics			text			both							
+ DM_VK_RD_TOUCH	developer	Graphics			text			both							
+ DM_VK_READTEXELS	developer	Graphics			text			both							
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index f8db1c3..8f2817b 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -717,6 +717,7 @@ DM_VK_RANGE_WATCH_LINES	diagnostic	`=<n>` (Android, live) with `DM_VK_RANGE_WATC
+ DM_VK_RC_LOG	diagnostic	`=<lines>` (Android, restart; with the profile key `render_cond`) logs render conditions as the replay decides them (`rc` lines): counter resets and query reports, each condition with the two counters memory holds at record time and the last report posted to each address (this submission, written, or `PENDING`: memory is older than that report), what each conditional block ran or skipped (draws with their first keys, clears with their targets), and every clear of a 3D colour target (slices, in the pass or outside)
+ DM_VK_RC_LOG_FROM	diagnostic	`=<frame>` (Android, live) with `DM_VK_RC_LOG`, logs only from that frame on (reports before it are still recorded for the `rc cond` lines)
+ DM_VK_RC_QUERY_MEM	diagnostic	`1` (Android, live) a render condition on a report the replay writes as a constant, or on a counted samples-passed report still in flight, reads memory instead of drawing as unknown (as before the report table): an A/B against the default
++DM_VK_RD_GW	switch	`0` (Android, live, default 1) a uniform word read when a draw's bindings are resolved (a storage buffer's address or a texture handle) is read as the CPU sees it now with only the open pass's deferred updates over it, as before; by default as the GPU will see it: guest RAM with the copies, fills and inline updates recorded before it, then the open pass's deferred updates; a word under a GPU write in flight whose bytes are unknown at recording (a shader store, a texture to buffer copy, a copy whose source has a write pending), or outside placed memory, is read as before (`vka_draw.c` rd_cb)
+ DM_VK_RD_SPLIT	switch	`1` (Android, live, default 0; experimental) runs of rasterizer-discard draws (vertex shaders that write memory) get a render pass of their own, as nx2android does for Adreno binning (Xenoblade Chronicles 3 there); no game here is shown to need it yet (`vka_draw.c` rd_run)
+ DM_VK_RD_TOUCH	switch	`1` (Android, live, default 0; experimental) a 4-byte transfer read of each buffer a rasterizer-discard run wrote where the run ends (`vka_draw.c` rd_touch; with `DM_VK_RD_SPLIT`)
+ DM_VK_READTEXELS	switch	`0` (Android, live, 1) the game's CPU texel reads (`nvnTextureReadTexels`) leave its destination unwritten, as before (`vka_tex.c` `mtl_read_texels`); by default they copy the texels from the guest storage, or from the Vulkan image when the GPU wrote the texture
+-- 
+2.43.0
+

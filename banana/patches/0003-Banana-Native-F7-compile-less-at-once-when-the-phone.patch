@@ -1,0 +1,87 @@
+From 64483f0eebd88d75eded73ad4ffab74cc2addc81 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 03:54:16 +0000
+Subject: [PATCH 3/4] Banana Native F7: compile less at once when the phone is
+ short of memory
+
+On a Galaxy Z Fold 7 (16 GB, Qualcomm 0x80320027) Ocarina of Time's first save load from a
+fresh pipeline cache ran two background compiles and extra prewarm threads at 2.4-2.8 GB
+available, while other apps held 7.4 GB in zram. 2.3 GB of the game went to swap, one frame
+took 35.7 s and lmkd closed the game.
+
+- DM_VK_PSO_MEM_KEEP_MB (new, live, default 2048; 0 as upstream): that much of MemAvailable
+  is kept back before vkpg_slots counts what is left, so one compile runs under 4 GB
+  available and one more per 512 MB above.
+- DM_VK_PREWARM_MEM_MB defaults to 4096 (upstream 2048): every prewarm thread but the first
+  waits under 4 GB available.
+
+Both rows in docs/env_switches.tsv and docs/advanced_settings.tsv.
+---
+ dm/gfx/vk_android/vka_pso.c | 9 +++++++--
+ docs/advanced_settings.tsv  | 1 +
+ docs/env_switches.tsv       | 3 ++-
+ 3 files changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/dm/gfx/vk_android/vka_pso.c b/dm/gfx/vk_android/vka_pso.c
+index 6dd9e2e..be494a2 100644
+--- a/dm/gfx/vk_android/vka_pso.c
++++ b/dm/gfx/vk_android/vka_pso.c
+@@ -921,7 +921,11 @@ static int gate_slots(void) {
+     if ((!last || t - last >= 500000000ull) && atomic_compare_exchange_strong(&g_gate_t, &last, t)) {
+         int mx = 0, maps = plat_maps_count(&mx);
+         uint64_t av = mem_avail_mb();
+-        int cap = gate_cap(), n = vkpg_slots(av, maps, mx, cap), was = atomic_exchange(&g_gate_slots, n);
++        // Banana Native F7: DM_VK_PSO_MEM_KEEP_MB (live, default 2048; 0 as upstream) more of MemAvailable is kept back before a second compile starts. On a Galaxy
++        // Z Fold 7 (16 GB, Qualcomm 0x80320027, 2026-12-01) Ocarina's first save load from a fresh cache ran two compiles at 2.4-2.8 GB available while other apps held
++        // 7.4 GB in zram; 2.3 GB of the game went to swap and lmkd closed it. With the reserve, one compile runs under 4 GB available and one more per 512 MB above
++        uint64_t keep = (uint64_t)VKA_ENV("DM_VK_PSO_MEM_KEEP_MB", 2048), avs = av && keep ? (av > keep ? av - keep : 1) : av;
++        int cap = gate_cap(), n = vkpg_slots(avs, maps, mx, cap), was = atomic_exchange(&g_gate_slots, n);
+         atomic_store(&g_gate_maps, maps); atomic_store(&g_gate_mx, mx);
+         if ((n != was || !last) && atomic_fetch_add(&g_gate_slots_logged, 1) < 32)
+             VLOG("background pipeline compiles: %d at once (was %d): MemAvailable %llu MiB, memory maps %d of %d (DM_VK_PSO_SLOTS at most %d%s)", n, was, (unsigned long long)av, maps, mx,
+@@ -1295,7 +1299,8 @@ static void *pw_main(void *a) {
+     // Every thread but the first waits while the phone has less than DM_VK_PREWARM_MEM_MB (default 2048) available: compiles take the driver hundreds of MB each, and
+     // with the game's first 3D scene loaded the phone had 1.1-1.9 GB left; four threads then ran it out (Turnip run t-tur1c: MemAvailable 0.38 GB, mprotect failing with
+     // ENOMEM, a crash at 83 s). The first thread goes on as the frame path would make the same pipelines one at a time anyway
+-    uint32_t mem_mb = (uint32_t)VKA_ENV("DM_VK_PREWARM_MEM_MB", 2048);
++    // Banana Native F7: 4096 (upstream 2048), so on a phone whose other apps hold several GB the extra threads wait (DM_VK_PSO_MEM_KEEP_MB: the Fold 7's crash)
++    uint32_t mem_mb = (uint32_t)VKA_ENV("DM_VK_PREWARM_MEM_MB", 4096);
+     // Each build goes through the gate (gate_enter: the frame's compiles first, as many at once as memory allows, a known long one alone) and holds while another build
+     // of the same shader runs (gate_hold); with DM_VK_PREWARM_OVERLAP=1 each thread builds on its own and holds while any long compile runs (DM_VK_PREWARM_HEAVY_MS)
+     for (;;) {
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index 70f33cd..88af954 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -698,6 +698,7 @@ DM_VK_PROF	developer	Diagnostics			text			both
+ DM_VK_PRUNE_MS	developer	Graphics			text			both							
+ DM_VK_PSO_ASYNC	advanced	Performance	Background pipelines		toggle			game		Game settings > Background pipelines					
+ DM_VK_PSO_FAIR_MS	developer	Performance			text			both							
++DM_VK_PSO_MEM_KEEP_MB	developer	Performance			text			both							
+ DM_VK_PSO_ORDER	developer	Performance			text			both							
+ DM_VK_PSO_SLOTS	developer	Performance			text		1 with Turnip, 4 with other drivers	both							
+ DM_VK_PSO_WAIT_FRAME_MS	developer	Performance			text			both							
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index 9496968..0a7a077 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -687,7 +687,7 @@ DM_VK_PREWARM_HEAVY_LANES	switch	`=<n>` (Android, restart, 1; at least 1) prewar
+ DM_VK_PREWARM_HEAVY_MS	switch	`=<ms>` (Android, restart, 1000; `0` never) a prewarm thread holds its next compile while any pipeline build in the process has run this long, or while another build of the same vertex, mesh or compute shader runs, and a shader an earlier build found that long (kept in `<pipeline cache>.heavy`) while another such one builds: Turnip keeps thousands of 64 KiB-1 MiB blocks for a multi-second compile, each mapped apart by the allocator, and three at once took Ocarina of Time past vm.max_map_count
+ DM_VK_PREWARM_KEEP	switch	`=<n>` (Android, live: the next write, 16384; `0` no limit) the prewarm list keeps at most the newest n records when written; the oldest loaded keys (ones no recent run needed) go first
+ DM_VK_PREWARM_MAX	switch	`=<n>` (Android, restart, 8192) the prewarm threads make at most n pipelines of the list
+-DM_VK_PREWARM_MEM_MB	switch	`=<MiB>` (Android, restart, 2048; `0` never) every prewarm thread but the first waits while the phone's MemAvailable is under this: compiles take the driver hundreds of MB each, and four at once with the first 3D scene loaded ran a phone out of memory
++DM_VK_PREWARM_MEM_MB	switch	`=<MiB>` (Android, restart, 4096 in Banana Native F7, 2048 upstream; `0` never) every prewarm thread but the first waits while the phone's MemAvailable is under this: compiles take the driver hundreds of MB each, and four at once with the first 3D scene loaded ran a phone out of memory
+ DM_VK_PREWARM_ORDER	switch	`0` (Android, restart, 1) restores v0.3.51's prewarm order (mesh, compute, graphics) and ungated heavy-compute behavior; `1` makes mesh then graphics pipelines in first-made order before compute pipelines and enforces `DM_VK_PREWARM_HEAVY_LANES` (`vka_pworder.h`)
+ DM_VK_PREWARM_OVERLAP	switch	`1` (Android, restart, 0 on every driver) every background pipeline compile (prewarm, asynchronous, optimizer) runs on its own, ungated, each holding while any build has run `DM_VK_PREWARM_HEAVY_MS`; `0` they go through one gate (`vka_pso.c` gate_enter, `vka_psogate.h`): the asynchronous threads' compiles (draws skipped until made) before the speculative ones, as many at once as MemAvailable and the memory maps' headroom allow (at most `DM_VK_PSO_SLOTS`), a shader known to compile long (`<pipeline cache>.heavy`) alone. Before 2026-11-11 the default was 0 on Turnip only, and `0` meant one compile at a time
+ DM_VK_PREWARM_SEED	switch	`0` (Android, restart, 1) leaves the profile's seed list (`dm/games/<id>/vk_prewarm.bin`, compiled into the host) out of the prewarm list: a first start then makes ahead only what earlier runs on this device made
+@@ -696,6 +696,7 @@ DM_VK_PROF	diagnostic	`1` (Android, live: the next submission, off) times the dr
+ DM_VK_PRUNE_MS	switch	`=<ms>` (Android, live, default 0: all at once) the most replay-thread time one frame gives to texture cache evictions; a prune (from the limit down a sixteenth, about 900 images in Mario Kart World at a 2300 MiB limit) took 0.8-1.2 s in one frame on Turnip (Adreno 740), with a budget its evictions go on in the next frames until the target is reached (docs/reference/memory.md "A texture cache prune that holds one frame for a second")
+ DM_VK_PSO_ASYNC	switch	`=<n>` (Android, restart, 0; at most 4) threads that make the graphics pipelines the frame path misses (a cache-only try still runs on the frame path), so a new pipeline costs no unbounded frame wait; `0` off: the frame waits for it. Draws whose outputs later passes or frames depend on (shader memory writes, rasterizer discard, depth/stencil writes, multiple colour targets, small offscreen targets, opaque colour writes) wait up to `DM_VK_PSO_WAIT_MS` before skipping; blended single-target full-size overlays are skipped until made. Mesh pipelines stay on the frame path; compute pipelines go to the same threads (`DM_VK_CS_ASYNC`). The threads run at nice 10
+ DM_VK_PSO_FAIR_MS	switch	`=<ms>` (Android, restart, 2000; `0` never) with `DM_VK_PSO_ORDER` on: how long the oldest pipeline the asynchronous threads have queued waits before it takes turns with the cheapest, the turns sharing the compile time about equally (`vka_psogate.h` vkpg_take_oldest)
++DM_VK_PSO_MEM_KEEP_MB	switch	`=<MiB>` (Android, live: at the next refresh; Banana Native F7, default 2048; `0` as upstream) MiB of MemAvailable kept back before the background pipeline compiles' gate counts what is left: one compile runs while less than this plus 2048 is available, one more for each 512 above (`vka_pso.c` gate_slots, `vka_psogate.h` vkpg_slots). On a Galaxy Z Fold 7 whose other apps held 7.4 GB in zram, two compiles at 2.4-2.8 GB available took Ocarina of Time's save load into swap and Android closed it
+ DM_VK_PSO_ORDER	switch	`0` (Android, restart, 1) the asynchronous threads (`DM_VK_PSO_ASYNC`) take queued pipelines in arrival order; `1` the one of least predicted cost first (its shaders' SPIR-V bytes, a shader in `.heavy` last), the oldest in turn after `DM_VK_PSO_FAIR_MS`; the asynchronous stats line says how many each way and their mean wait
+ DM_VK_PSO_SLOTS	switch	`=<n>` (Android, live: at the next refresh, 1 on Turnip (driverID `VK_DRIVER_ID_MESA_TURNIP`), 4 on other drivers, 1 with `DM_VK_RAM_SAVER=2`; at most 8; `1` one at a time) background pipeline compiles that run at once at most; fewer while MemAvailable is under 2 GiB plus 512 MiB a compile, or the memory maps are near 75 % of vm.max_map_count (10,000 maps a compile), never fewer than one (`vka_psogate.h` vkpg_slots, vkpg_cap_default); not used with `DM_VK_PREWARM_OVERLAP=1`. One on Turnip because Mario Kart World lost the device there with 4 (open)
+ DM_VK_PSO_WAIT_FRAME_MS	switch	`=<ms>` (Android, live, 100; `0` no budget) with `DM_VK_PSO_WAIT_MS`: the most time all the draws of one frame wait for their pipelines; a draw that would wait after that is skipped and its pipeline queued, as without a wait. The pipeline summary line says the most one frame waited and how many draws the budget skipped (`vka_psogate.h` `vkpg_wait_budget`)
+-- 
+2.43.0
+
