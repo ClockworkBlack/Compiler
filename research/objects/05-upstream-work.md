@@ -6,9 +6,11 @@
 
 - **No release since 28 November.** Stable v0.3.54 and Preview v0.3.55-preview only add the hand-over notice: Stable runs v0.3.51's code, and Preview runs v0.3.53-preview's. More than 100 pull requests were merged into `android` between 30 Nov and 2 Dec; none is in an APK.
 - **The next release** is the new maintainers' first. It comes at least two weeks after 28 Nov, its date is announced first, and it has a new signing key, so it installs as a new app. The maintainer said the release rhythm is still to be decided; issue #792 (2 Dec) asks why there are no updates; the only reply, from another user, guesses at a date, and no maintainer has answered.
-- **No Fold 7 report exists** for Ocarina's visuals. The only Ocarina-specific Fold 7 observation in the repository is the lost pipeline cache that PR #659 fixes. A good report from a Fold 7 is new information for the project (see [04 §7](04-test-and-diagnosis.md#7-reporting-upstream)).
+- **One Fold 7 observation now exists,** the owner's: on driver `0x80320027` fences and wooden things flash, sometimes golden, with Keep cave walls on ([README](README.md), update). Nothing has been posted upstream. The only Ocarina-specific Fold 7 observation in the repository is the lost pipeline cache that PR #659 fixes. A good report from a Fold 7 is new information for the project (see [04 §7](04-test-and-diagnosis.md#7-reporting-upstream)).
 
 ## 2. Fixed, but waiting for a release
+
+This repository's F7 build does not wait: it carries #629, #776, #697, the 200 ms pipeline waits with the cache save, and the still-open #661 and #662 ([banana/README.md](../../banana/README.md)). It does not carry #575/#576, #620, #524 or #700.
 
 | Change | Fixes | State |
 |---|---|---|
@@ -50,7 +52,7 @@ Ranked by impact on the user's three complaints. "Owner" is who would have to do
 
 ## 4. What we can do from here
 
-1. **Report from the Fold 7.** Run the test plan in [04](04-test-and-diagnosis.md) at the listed spots, with and without Keep cave walls, and post the counts, logs and the Readiness report to #546 (flicker and patches on Qualcomm), #267 (the 3D-texture line) or a new issue. The Fold 7's system driver (about `0x80320040`, i.e. 512.800.64; read the exact value from Settings › Readiness check) has not been tested by anyone for #661's shards, the clothes colour change or the cube-face fault.
+1. **Report from the Fold 7.** Run the test plan in [04](04-test-and-diagnosis.md) at the listed spots, with and without Keep cave walls, and post the counts, logs and the Readiness report to #546 (flicker and patches on Qualcomm), #267 (the 3D-texture line) or a new issue. The owner's Fold 7 runs driver `0x80320027` (512.800.39; Settings › Help › Readiness check), which has not been tested by anyone for #661's shards, the clothes colour change or the cube-face fault.
 2. **Test fix builds when offered.** PR #661 and #662 builds would need a Fold 7 A/B. Building an APK from a PR branch is possible on a PC with the repository's Android build. Only do this with source from the official repository, and never redistribute game-derived files.
 3. **Ask for item 1** (Keep cave walls on by default for Ocarina on Qualcomm once #629 ships) with Fold 7 numbers, since its cost is the only reason it is off.
 4. **In this repository:** the kit's Ocarina manifest ([`kit/manifests/oot-switch2.json`](../../kit/manifests/oot-switch2.json)) still lists the speed-first Recommended settings and the old `moceure` repository home. It could gain a visual-correctness profile from [03](03-settings-profile.md), A/B tests for Keep cave walls and Background pipelines, and a screenshot-sampling helper (`adb exec-out screencap` every 2 s) for the counting method in [04 §6](04-test-and-diagnosis.md#6-counting-methods). The release watcher ([`kit/watch/projects.json`](../../kit/watch/projects.json)) still polls `moceure/BananaNative`. The forge redirects that path today, but it should name `Wick3dPhant0m/BananaNative` so it does not depend on the redirect. The next release is expected, if built from `android`, to carry most of these fixes.

@@ -4,6 +4,8 @@
 
 ## 1. Short answer
 
+- **Update: the owner's phone shows it.** On the F7 build, driver `0x80320027`, fences and wooden things in Kokiri Forest flash, sometimes golden for a frame, with Keep cave walls on. That build already has the fixes for rank 3 (PR #661) and for the Kokiri exit cloud (PR #662), so those two are less likely there. Two frame-long losses were measured in the logs: the mesh arena ran out in 1, 5 and 4 frames of three sessions, dropping the later mesh draws of that frame, and 52–62 draws per 300 frames were skipped while pipelines compiled on a cold cache (rank 1) **[M]**. The leading unproven candidate for the fences is occlusion counts reading 0 on this older driver. Tell them apart with the build's test sliders ([banana/README.md](../../banana/README.md), "Testing the flicker").
+
 - **Nobody has documented this exact symptom on a Qualcomm driver.** No Banana doc, issue or pull request describes objects turning gold and back on Qualcomm's driver. The nearest are steady warm-coloured faults on other Qualcomm drivers: a yellow floor stain (#301, Adreno 740) and an orange-yellow glowing bar by the Castle Town fountain (Adreno 740 on downloaded 819.2 and 837.6 drivers; cause unknown; never seen on an Adreno 830; [01 §3.8](01-symptoms-causes-fixes.md#38-castle-town-red-column-and-orange-glow)). The only report that literally says "gold" (#285) came from Banners Turnip v27 builds (The412Banner's Banners-Turnip) on an Adreno 750, and it was closed into a crash tracker without anyone examining the colour. So the ranking below rests on mechanisms that produce bright, wrongly coloured objects, not on a confirmed diagnosis. The colour "gold" itself is an inference in every case except #285 and one fault seen in another runner (§4.5).
 - **Rule out the game first.** The remake has gold and glowing things by design: Gold Skulltulas, tall narrow trees with a soft glow where a Gold Skulltula hides, faint golden webs that mark where a night-only Skulltula will appear, the Echo Gem's glow near a Skulltula, sunbeams through the Kokiri canopy, Navi's light, dawn and dusk light, glowing Fairy notes, chests that glow when opened, Big Poe objects, and whole-picture brightness changes when leaving a dark interior. These follow a light or a marker; a fault hits ordinary objects with no light nearby.
 - **Most likely on a Fold 7:** an object's lit draw is **skipped while its pipeline or shader is still being built**, so the object's shape shows the sky, fog and bloom behind it until the build finishes (ranks 1 and 2). This fits "then back to normal" well: it happens the first time something is seen in a session and fades as the cache fills. The fix is settings and patience: a full shader library, a warm pipeline cache, and Background pipelines Off once warm ([03](03-settings-profile.md)). A build with PR #660 (on the `android` branch only, in no release) shortens the skips but does not remove them.
@@ -63,7 +65,7 @@ The same skip happens one step earlier when the shader itself has not been trans
 On Qualcomm's driver a later descriptor push changed what an earlier draw read, so one object in Kokiri Forest used another object's matrix block, failed its exact depth test and showed the sky as hard-edged white, yellow and blue shards, from the first frame after loading **[M, Odin 3, `0x80320048`]**. A tester also saw Link's tunic switch between green and red at times, and not after the workaround. Turnip draws the same save correctly.
 
 - **Pattern (inferred, not tested):** PR #661 saw the shards at one Kokiri save from the first frame after loading. If the fault follows the draw order, it should appear at fixed spots on every visit, warm cache or not, change as the camera moves, and not depend on Background pipelines; none of this has been checked.
-- **Fold 7:** untested. The Fold 7's driver (`0x80320040`, 512.800.64) is an earlier build of the same 512.800 branch, and a Galaxy S25 on that version uses the same 32 push descriptors, so the triggering pattern exists.
+- **Fold 7:** the F7 build carries this fix; whether the fault exists on the owner's driver is untested. That driver (`0x80320027`, 512.800.39) is an earlier build of the same 512.800 branch, and a Galaxy S25 on that version uses the same 32 push descriptors, so the triggering pattern exists.
 - **Test:** screenshot pairs from the same save on System and on Turnip v27.0.0-R3; the definitive test needs a build of PR #661 with `DM_VK_PUSH_AFTER_SET` at 0 and 1.
 - The characters whose clothes change colour with distance (#301, #378, #546; Qualcomm only) may be the same fault; a #661 build would show it.
 
@@ -110,9 +112,9 @@ The changes that would settle this are in [05](05-upstream-work.md): ship PR #66
 
 ## 7. Open questions
 
-- What exactly does the Fold 7 player see: gold, white or sky colours; one object or the whole scene; one frame or seconds; first sight only or every visit?
+- Partly answered: the owner sees fences and wooden things flash, sometimes golden for a frame, and objects popping in and out. Still open: first sight only or every visit with a warm cache, and which test slider stops it.
 - Is the phone on Stable, Preview or an `android` build, and is its pack code-only?
-- Does Samsung's `0x80320040` driver have the push-descriptor fault, and do the clothes colour changes go away with PR #661?
+- Does the owner's `0x80320027` driver have the push-descriptor fault, and do the clothes colour changes go away with PR #661?
 - Do Banana's pipelines read texture array layers as 0 on a `0x8032004x` driver, and is that the game note's open "over-bright picture" item?
 - Does folding or unfolding the Fold 7 cause a burst of new pipelines and skipped draws? (Banana handles the screen change without restarting the game; untested with Ocarina.)
 - Console footage of the same spots has not been compared side by side.

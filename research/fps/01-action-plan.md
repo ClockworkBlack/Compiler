@@ -90,6 +90,8 @@ Keep the official Stable v0.3.54 (28 November 2026) beside it, from the project'
 
 ### 2.2 Settings
 
+These are the frame-rate settings. For light scenes on a cool phone, and for testing a flicker, the full-picture settings fit better: [objects/README.md](../objects/README.md) says which to use when.
+
 | Setting as the app shows it | Where | Value | Evidence |
 |---|---|---|---|
 | **Recommended** (card "Recommended for this phone") | Game page › Performance | Tap it: **GPU driver** System, **Performance** resolution, **Full vegetation** off; in the F7 build also **Keep cave walls** on | **[doc]**; Turnip lost every comparison on this chip, about 20% behind on an AYN Odin 3 **[8E]** |
