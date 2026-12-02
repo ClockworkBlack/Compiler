@@ -1,0 +1,204 @@
+From 8cf2f30c9b2506e89a53b99627a11187f6c9b771 Mon Sep 17 00:00:00 2001
+From: banana-f7 <banana-f7@users.noreply.github.com>
+Date: Wed, 2 Dec 2026 11:37:32 +0000
+Subject: [PATCH 10/13] Banana Native F7: live panel readings, and two panel
+ A/B switches with defaults unchanged
+
+On a Galaxy Z Fold 7 (Adreno 830, Qualcomm 0x80320027) the present read the panel's refresh at
+each swapchain and in the 300 presents after a window frame rate change, and after that only
+with frame generation, which this phone does not run. So the pace lines' "panel ... Hz" froze:
+every pace line after log1's last swapchain (L571, 120.04 Hz) repeats 120.04 Hz, and log2's
+likewise after L586. The panel changes on its own: log3 has it at 30.17 Hz (L423, L549, L1310)
+and at 120.69 and 120.05 Hz (L1375, L1478), and in log1 it went 30.00 -> 120.64 Hz within a
+second with a DualSense connected and the on-screen controls hidden (L416 -> L422, L61-L62), so
+touch is not the only cause.
+
+- vka_present.c refresh_poll: after the first 300 presents the panel is read every 240 presents,
+  with or without frame generation (one vkGetRefreshCycleDurationGOOGLE call each), so the pace
+  lines' panel value and the "[vk] display refresh" lines stay current in gameplay. A real
+  change restarts the chain of desired present times once, as it already did with frame
+  generation, whose own reading is unchanged. No switch of its own: the pacing that uses the
+  reading now uses the panel's current rate. docs/reference/frame-rate.md says so.
+- DM_VK_FRAME_RATE_COMPAT (new, default 0 = FIXED_SOURCE, as before): 1 gives the window's rate
+  as ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_DEFAULT (Android's value for game content), from the
+  next window-rate change, so set it before the start.
+- DM_VK_FRAME_RATE_TOUCH (new, restart, default 1 = Android's touch boost, as before): 0 makes
+  the launcher turn the window's touch frame-rate boost off at the start (Android 15+,
+  Window.setFrameRateBoostOnTouchEnabled) and log "[nxlaunch] touch frame-rate boost off
+  (DM_VK_FRAME_RATE_TOUCH=0)". A screen recreated while the game runs (attach) turns its new
+  window's boost off too, since a new window has Android's; before Android 15 the log says the
+  boost stayed on. The launcher reads the value's leading number, as the host's strtod does
+  ("1 # a note" is 1). The host reads it only to name it in its line, "[vk] window frame rate
+  30 fps (FIXED_SOURCE; touch boost: Android's)", and a live ctl line for it is answered
+  "restart only" (vka_ctl.c g_restart).
+
+Both switches are for one A/B session (does the panel follow the 30 fps request during touch
+play?), not defaults: a lower panel rate saves an estimated 0.1-0.3 W (Samsung's 2021 panel
+data, unmeasured on the Fold 7), but a frame that misses its 33.3 ms slot waits about half a
+refresh for the next one (about 4 ms at 120 Hz, 8 ms at 60 Hz, 17 ms at 30 Hz), and pacing at
+3-18 fps gets coarser.
+
+Rows in docs/env_switches.tsv and docs/advanced_settings.tsv (developer).
+---
+ .../dev/nxnative/android/GameActivity.java    | 22 +++++++++++++++++++
+ dm/gfx/vk_android/vka_ctl.c                   |  2 +-
+ dm/gfx/vk_android/vka_present.c               | 21 +++++++++++++-----
+ docs/advanced_settings.tsv                    |  2 ++
+ docs/env_switches.tsv                         |  2 ++
+ docs/reference/frame-rate.md                  |  2 +-
+ 6 files changed, 44 insertions(+), 7 deletions(-)
+
+diff --git a/android/app/src/main/java/dev/nxnative/android/GameActivity.java b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+index d55cdfa..507d700 100644
+--- a/android/app/src/main/java/dev/nxnative/android/GameActivity.java
++++ b/android/app/src/main/java/dev/nxnative/android/GameActivity.java
+@@ -806,6 +806,20 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+             for (String l : extra) fromFiles.add(new String[] {l, Tx.s(R.string.game_extra_environment)});
+             advNotes = AdvancedSettings.notes(this, id, PROTECTED, fromFiles);
+             user.addAll(guard(userEnv(new File(files, "env-" + id + ".txt")), "env-" + id + ".txt", testApp()));   // and env-<title ID>.txt (adb), the same for one game
++            // Banana Native F7: DM_VK_FRAME_RATE_TOUCH=0 (an A/B switch; unset or 1 keeps Android's touch boost, as before) turns the window's touch frame-rate boost off (API 35), so a
++            // touch no longer raises the panel to its top rate while the game asks for 30 fps (the Fold 7's panel went 30.17 -> 120.69 -> 30.16 Hz in one session, log3 L1310-L1405).
++            // The last line wins and the value reads as the host's VKA_ENV reads a decimal one (envInt: its leading number, cut to an integer; empty: unset); the host's window frame rate line
++            // names it (vka_present.c). A screen that attaches to the running game turns its new window's boost off too (runTouchOff); before Android 15 the log says it stayed on
++            String touch = null, touchNote = null;
++            for (String kv : user) if (kv.startsWith("DM_VK_FRAME_RATE_TOUCH=")) touch = kv.substring(23);
++            runTouchOff = false;
++            if (touch != null && !touch.isEmpty() && envInt(touch) == 0) {
++                if (Build.VERSION.SDK_INT >= 35) {   // API 35 (Android 15)
++                    getWindow().setFrameRateBoostOnTouchEnabled(false);
++                    runTouchOff = true;
++                    touchNote = "[nxlaunch] touch frame-rate boost off (DM_VK_FRAME_RATE_TOUCH=0)";
++                } else touchNote = "[nxlaunch] touch frame-rate boost left on: DM_VK_FRAME_RATE_TOUCH=0 needs Android 15 (the host's window frame rate line names it off all the same)";
++            }
+             // the save is the application's: a program pack (a Switch 2 Edition's program 1, its pack.tsv's application row) keeps the game's save, as on the console;
+             // its temp, logs and host are its own. So every start of it (the card's edition switch, a frontend, a shortcut) plays the same save
+             String saveId = pack.application.isEmpty() ? id : pack.application;
+@@ -943,6 +957,7 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+             if (shapeNote != null) Native.note(shapeNote);
+             for (String n : advNotes) Native.note(n);
+             if (sceneNote != null) Native.note(sceneNote);
++            if (touchNote != null) Native.note(touchNote);   // (decided with the user's lines above; noted here, as every launcher line, once Native.start opened the log)
+             input = Native.hasInput();
+             started = true;
+             hostSetup();
+@@ -961,11 +976,16 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+     /** The run's DM_VK_STRETCH (Game settings › Display, the in-game panel) and DM_VK_PICTURE_SIZE, as the host has them now, for a screen that attaches to the running game */
+     private static boolean runStretch;
+     private static int runPictureSize = PictureFit.SIZE_MAX;
++    /** The run's DM_VK_FRAME_RATE_TOUCH=0, taken (Android 15+): a screen that attaches to the running game turns its new window's touch frame-rate boost off too (a new window has Android's) */
++    private static boolean runTouchOff;
+     /** The run's live control file (DM_CTL), null when an env line turned it off: the in-game panel's changes then apply at the next start */
+     private static String runCtl;
+     /** A numeric switch's value as the host reads it: a number other than 0 is on */
+     static boolean envOn(String v) { return envNum(v) != 0; }
+     static double envNum(String v) { try { return Double.parseDouble(v.trim()); } catch (NumberFormatException e) { return 0; } }
++    /** A switch's value as the host's VKA_ENV reads a decimal one (strtod, then cut to an integer): its leading number, 0 when it has none; "1 # a note" is 1 here, 0 for envNum */
++    static int envInt(String v) { java.util.regex.Matcher m = LEAD_NUM.matcher(v.trim()); return m.lookingAt() ? (int) Double.parseDouble(m.group()) : 0; }
++    private static final java.util.regex.Pattern LEAD_NUM = java.util.regex.Pattern.compile("[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?");
+ 
+     /**
+      * The in-game panel's Shaders section (SidePanel › General), only for a game the layer covers (a Switch 2 title): the switch's value and the status line, which is the label's own state
+@@ -1044,6 +1064,8 @@ public final class GameActivity extends Activity implements SurfaceHolder.Callba
+         input = Native.hasInput();
+         started = true;
+         controls.setPicture(runStretch, runPictureSize);
++        // the run's DM_VK_FRAME_RATE_TOUCH=0 (start) on this screen's window too: a new window has Android's touch boost again, while the host's next window frame rate line names it off
++        if (runTouchOff && Build.VERSION.SDK_INT >= 35) { getWindow().setFrameRateBoostOnTouchEnabled(false); Native.note("[nxlaunch] touch frame-rate boost off (DM_VK_FRAME_RATE_TOUCH=0) on the new screen's window too"); }
+         hostSetup();
+         // The host is still stopped (the screen that went sent onStop; nothing runs before onStart). It stays paused when it was (the in-game panel's Pause, or a return
+         // not yet continued), and is paused when pause-on-return is on, as a return from the background is: the overlay shows whenever the host is paused, a tap continues
+diff --git a/dm/gfx/vk_android/vka_ctl.c b/dm/gfx/vk_android/vka_ctl.c
+index a0590f5..85a61a8 100644
+--- a/dm/gfx/vk_android/vka_ctl.c
++++ b/dm/gfx/vk_android/vka_ctl.c
+@@ -63,7 +63,7 @@ double vka_env_slow(vka_envc *c, const char *key, double def) {
+ static const char *const g_restart[] = {"DM_VK_VALIDATE", "DM_VK_HOSTMEM", "DM_VK_OBJCOUNT", "DM_VK_DRIVER", "DM_VK_HOOKDIR", "DM_VK_PLACED", "DM_VK_PREFAULT", "DM_VK_PCACHE", "DM_VK_GUEST_FPCR", "DM_VK_SHLIB", "DM_VK_SHLIB_CHECK", "DM_VK_GS_CLAIM", "DM_VK_GS_FILL", "DM_VK_SUBGROUP_PIN", "DM_VK_GPL", "DM_VK_MESH", "DM_VK_SUBGROUP_GS", "DM_VK_SHUFFLE_LDS", "DM_VK_ONE_LANE", "DM_VK_ONE_LANE_BASE", "DM_VK_ADPF", "DM_VK_ADPF_PIPELINE", "DM_VK_NANSCAN",
+                                         "DM_VK_NANSCAN_STEP", "DM_VK_NANSCAN_DRAWS", "DM_VK_NANSCAN_SERIAL", "DM_VK_NANSCAN_FS", "DM_VK_WORKER",
+                                         "DM_VK_WORKER_FRAMES", "DM_VK_TEST_HANG", "DM_LSFG_DLL", "DM_FPS", "NXHOST_VK_SELFTEST", "DM_CTL", "DM_VK_PREWARM", "DM_VK_PREWARM_MAX", "DM_VK_PREWARM_FILE", "DM_VK_PREWARM_ORDER", "DM_VK_PREWARM_HEAVY_LANES", "DM_VK_LC_GLOBAL",
+-                                        "DM_VK_PSO_ASYNC", "DM_VK_SPV_OVERRIDE", "DM_VK_TL_HOST", NULL};
++                                        "DM_VK_PSO_ASYNC", "DM_VK_SPV_OVERRIDE", "DM_VK_TL_HOST", "DM_VK_FRAME_RATE_TOUCH", NULL};   // (DM_VK_FRAME_RATE_TOUCH: the launcher's, set on the window at the start; the present only names it)
+ // Switches the replay reads again after a change (VKA_ENV, or at use); a table, so the log line can say which kind a key is
+ static const char *const g_live[] = {"DM_VK_DRAW", "DM_VK_STATS", "DM_VK_HANG_S", "DM_VK_HANG_EXIT", "DM_VK_FRAME_RATE", "DM_VK_FRAME_RATE_HOLD", "DM_VK_PCACHE_SAVE_S", "DM_VK_PCACHE_SAVE_SLOW_S", "DM_VK_PSO_WAIT_MS", "DM_VK_PSO_WAIT_FRAME_MS", "DM_VK_CS_WAIT_MS", "DM_VK_GPL_GIVEUP", "DM_VK_GPL_PROBE", "DM_VK_PREWARM_KEEP", "DM_VK_PRETRANSFORM", "DM_VK_FSR", "DM_VK_FSR_SHARP", "DM_VK_TEX_TRACK",
+                                      "DM_VK_CHUNK", "DM_VK_PASS_CLEARS", "DM_VK_PASS_KEEP", "DM_VK_DYN_FILTER", "DM_VK_PROF", "DM_VK_ROWS", "DM_VK_SYNCLOG", "DM_VK_UBWC", "DM_VK_IMG_UPGRADE", "DM_VK_DONE_LAST", "DM_VK_AFF_REPLAY", "DM_VK_AFF_ALL",
+diff --git a/dm/gfx/vk_android/vka_present.c b/dm/gfx/vk_android/vka_present.c
+index 6896571..bd19155 100644
+--- a/dm/gfx/vk_android/vka_present.c
++++ b/dm/gfx/vk_android/vka_present.c
+@@ -801,17 +801,28 @@ static void frame_rate(double period) {
+     if (fps == g_fps_set) return;
+     static int (*set_rate)(ANativeWindow *, float, int8_t); static int looked;   // libnativewindow (API 30), not linked: -landroid does not carry it
+     if (!looked) { looked = 1; void *h = dlopen("libnativewindow.so", RTLD_NOW); if (h) set_rate = (int (*)(ANativeWindow *, float, int8_t))dlsym(h, "ANativeWindow_setFrameRate"); }
+-    int r = set_rate ? set_rate(g_win, (float)fps, ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE) : -1;
+-    VLOG("window frame rate %d fps%s", fps, r ? " (not taken)" : "");
++    // Banana Native F7, two A/B switches whose defaults change nothing: DM_VK_FRAME_RATE_COMPAT=1 gives the rate as DEFAULT (Android's value for game content, which can run
++    // at whatever rate the system picks) instead of FIXED_SOURCE (video, pulled down at another rate); taken at the next change of the window's rate, so set before the start.
++    // DM_VK_FRAME_RATE_TOUCH=0 is the launcher's (GameActivity turns the window's touch boost off, Android 15+), read here only to name it in this line. On the Fold 7
++    // (Qualcomm 0x80320027, 2026-12-01) the panel followed the 30 fps request to 30.17 Hz and went back to 120.69 Hz in play (log3 L1310, L1375), and 30.00 -> 120.64 Hz
++    // within a second with a DualSense (log1 L416-L422), so touch is not the only cause. A lower panel rate saves an estimated 0.1-0.3 W, but a frame that misses its
++    // slot waits about half a refresh for the next one (4 ms at 120 Hz, 17 ms at 30 Hz), so neither switch is a default
++    int compat = VKA_ENV("DM_VK_FRAME_RATE_COMPAT", 0) != 0;
++    int r = set_rate ? set_rate(g_win, (float)fps, compat ? ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_DEFAULT : ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE) : -1;
++    VLOG("window frame rate %d fps (%s; touch boost: %s)%s", fps, compat ? "DEFAULT" : "FIXED_SOURCE", VKA_ENV("DM_VK_FRAME_RATE_TOUCH", 1) ? "Android's" : "off (the launcher)",
++         r ? ": not taken" : "");
+     g_fps_set = fps; g_refresh_n = 1;   // the panel may switch within a few frames
+ }
+ void vka_present_rates(int *fps, double *hz) { if (fps) *fps = g_fps_set; if (hz) *hz = g_refresh_ns ? 1e9 / (double)g_refresh_ns : 0; }   // the pace line (vka_perf.c)
+-static int g_fg_on;   // frame generation on (present thread): its generated frames follow the panel's refresh (vka_framegen.c), so the refresh is read on while it runs
++static int g_fg_on;   // frame generation on (present thread): its generated frames follow the panel's refresh (vka_framegen.c)
+ static void refresh_poll(void) {
+     if (!V.display_timing || !vk.vkGetRefreshCycleDurationGOOGLE) return;
+-    // After a window frame rate change every 30 presents until 300; with frame generation on also every 240 after that (the panel may change on its own: LTPO, thermal)
++    // After a window frame rate change every 30 presents until 300, then every 240, with or without frame generation: the panel changes on its own (LTPO, touch, the other
++    // screen). Banana Native F7: before, only frame generation read it after the first 300, so the reading froze: on the Fold 7 (2026-12-01) every pace line after the
++    // swapchain of log1 L571 repeated its 120.04 Hz, while log3 has the panel at 30.17 Hz (L423, L549, L1310) and at 120.69 / 120.05 Hz (L1375, L1478) in one session.
++    // It costs one vkGetRefreshCycleDurationGOOGLE every 240 presents; a real change logs its line and restarts the chain of desired present times once (g_last_desired)
+     static unsigned slow;
+-    if (g_refresh_n ? ++g_refresh_n % 30 : !g_fg_on || ++slow % 240) return;
++    if (g_refresh_n ? ++g_refresh_n % 30 : ++slow % 240) return;
+     VkRefreshCycleDurationGOOGLE rc;
+     // A reading within 1 % of the last is the same refresh (the driver's estimate drifts by 0.01-0.02 Hz: 60.22 / 60.23 / 60.24 Hz): taken without a line, and the chain of
+     // desired present times goes on; before 2026-11-03 each drift logged a line and restarted the chain (one frame paced from "now" instead of its slot)
+diff --git a/docs/advanced_settings.tsv b/docs/advanced_settings.tsv
+index 93ab503..3386ded 100644
+--- a/docs/advanced_settings.tsv
++++ b/docs/advanced_settings.tsv
+@@ -534,7 +534,9 @@ DM_VK_FG_REFRESH_CAP	developer	Graphics			text			both
+ DM_VK_FOUT_COMPS	developer	Graphics			text			both							
+ DM_VK_FOUT_RETYPE	developer	Graphics			text			both							
+ DM_VK_FRAME_RATE	developer	Memory			text			both							
++DM_VK_FRAME_RATE_COMPAT	developer	Memory			text			both							
+ DM_VK_FRAME_RATE_HOLD	developer	Memory			text			both							
++DM_VK_FRAME_RATE_TOUCH	developer	Memory			text			both							
+ DM_VK_FSR	developer	Graphics			text			both							
+ DM_VK_FSR3_JX	developer	Diagnostics			text			both							
+ DM_VK_FSR3_JY	developer	Diagnostics			text			both							
+diff --git a/docs/env_switches.tsv b/docs/env_switches.tsv
+index cc129e4..d5d92ae 100644
+--- a/docs/env_switches.tsv
++++ b/docs/env_switches.tsv
+@@ -532,7 +532,9 @@ DM_VK_FG_REFRESH_CAP	switch	(Android, live, 1) frame generation makes no more im
+ DM_VK_FOUT_COMPS	switch	`0` (Android, live: pixel shaders made from then on, 1) pixel shaders' colour outputs write every component of their targets, as before, instead of only the components the module stores (the others keep the target's value, as Maxwell leaves them)
+ DM_VK_FOUT_RETYPE	switch	`=0` (Android): a pixel shader's float output into a UINT / SINT attachment is not retyped (`vka_spv_fout_retype`); that target is not written, the earlier behaviour; default on
+ DM_VK_FRAME_RATE	switch	`0` (Android, live, 1) the window is not given the game's frame rate (`ANativeWindow_setFrameRate`, held by `DM_VK_FRAME_RATE_HOLD`); the panel's rate is left to the system
++DM_VK_FRAME_RATE_COMPAT	switch	`1` (Android, at the next window-rate change: set before the start; default 0 = FIXED_SOURCE) the window's frame rate is given as `ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_DEFAULT` (game content)
+ DM_VK_FRAME_RATE_HOLD	switch	`=<ms>` (Android, live, 5000) the window's frame rate is the highest the game used in that time: up at once, down only after the lower rate has held that long (DKB's 60 <-> 30 switches sent the LTPO panel to 30 Hz and back, a hitch each); `0` follows every change
++DM_VK_FRAME_RATE_TOUCH	switch	`0` (Android 15+, restart; default 1 = Android's) the launcher turns the window's touch frame-rate boost off (`Window.setFrameRateBoostOnTouchEnabled`), so touches no longer raise the panel to its top rate; the host names it in the window frame rate line
+ DM_VK_FSR	player	`1` (Android, live, off) the picture is scaled up to the window with AMD FidelityFX Super Resolution 1 (EASU, then RCAS sharpening; `vka_present.c`, `dm/third_party/fidelityfx-fsr1`) instead of the bilinear blit, when it is smaller than the window, pre-rotated or not; turns on and off from the next frame (the swapchain images always have attachment views); `DM_VK_PRESENT_SCALE`, when set, decides instead
+ DM_VK_FSR3_JX	diagnostic	`=<factor>` (Android, live, 1) multiplies the game's jitter x before FSR 3.1 (sign checks); DM_VK_FSR3_JY, DM_VK_FSR3_MX, DM_VK_FSR3_MY likewise for jitter y and the motion vector scale
+ DM_VK_FSR3_JY	diagnostic	see DM_VK_FSR3_JX
+diff --git a/docs/reference/frame-rate.md b/docs/reference/frame-rate.md
+index 811ea1e..d1fa435 100644
+--- a/docs/reference/frame-rate.md
++++ b/docs/reference/frame-rate.md
+@@ -422,7 +422,7 @@ Frame pacing: the host's frame step, engine frame limiters, present intervals an
+ 
+ - **Symptom:** (Android) with frame generation on, a 60 fps game runs at 30 fps where it would not generate (menus, title), and loads take longer in wall time: Donkey Kong Bananza reached its level 18 s later (mark 51.5 s against 33.4 s with frame generation off) at the same frame count. The level's own load time is unchanged. The log shows the swapchain refresh at 60.00 Hz although the window asked for 120.
+ - **Cause:** the window asks for the output rate (`ANativeWindow_setFrameRate`, 120 for x2), but the system may keep the panel lower (the Honor phone's LTPO panel sometimes stayed at 60 Hz). On FIFO the panel shows one image a refresh, so x2 put two images into each 60 fps game frame and held the present thread, and the game behind it, at half rate.
+-- **Fix:** `vka_framegen.c` makes no more generated frames than the refreshes in the game's own requested period leave room for (refreshes a frame - 1, from display timing, `vka_refresh_ns`); the pacer counts the capped number. While frame generation is on, `vka_present.c` reads the refresh again every 240 presents, since the panel may change on its own (LTPO, thermal). The frame-generation status says `not generating, the display runs at 60 Hz`. `DM_VK_FG_REFRESH_CAP=0` (live) generates the multiplier's count regardless, for a driver whose display timing reports a refresh the panel does not run at. Commits 56c96aa5, bbad2c10.
++- **Fix:** `vka_framegen.c` makes no more generated frames than the refreshes in the game's own requested period leave room for (refreshes a frame - 1, from display timing, `vka_refresh_ns`); the pacer counts the capped number. `vka_present.c` reads the refresh again every 240 presents, since the panel may change on its own (LTPO, thermal): in Banana Native F7 with or without frame generation, upstream only while it is on. The frame-generation status says `not generating, the display runs at 60 Hz`. `DM_VK_FG_REFRESH_CAP=0` (live) generates the multiplier's count regardless, for a driver whose display timing reports a refresh the panel does not run at. Commits 56c96aa5, bbad2c10.
+ - **Found on:** [Donkey Kong Bananza](../../dm/games/040074A01BF12000/README.md) on the Honor PNM-N49, 2026-11-03: int-792f6e4d t1 (frame generation on, panel 60 Hz) 51.5 s to the level against 33.4 s with it off; with the cap (dkb-load f1, panel 60 Hz, frame generation on) 33.6 s, menus at 60 fps not generating, the level generating 31.9 -> 59.9 fps.
+ 
+ ### Frame generation's chain larger than the picture on screen
+-- 
+2.43.0
+

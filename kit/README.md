@@ -88,6 +88,8 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
 | `bench` | Measures a running game (frames, heat, clocks, power, log events); `--cool-to` waits for a start temperature |
 | `repeat` | Runs one unchanged setup 2+ times (cool-down between runs) and passes when median fps and 1% low agree within 5% (`--tolerance`) with no crash or kill |
 | `ab MANIFEST TEST` | Alternating A/B runs with cool-downs, then a decision |
+| `heat log FILE...` | Reads a Banana Native log (the game's Share log; UTF-8, or UTF-16/32 with a byte-order mark) and gives a heat verdict: HOT, WARM, COOL or NO-DATA. It judges the start (thermal status, headroom, and from F7 build 3 the overlay's battery field: above 35 °C, or charging, is a warm start) and then every pace line, with or without a thermal status: thermal status, CPU caps against Samsung's ceiling for the app (1,996 / 1,958 MHz, or 85 % of a lower top clock), the GPU cap against 85 % of the top clock (1,020 of 1,200 MHz on the Fold 7), and headroom, whose rate and forecast come from the last ten minutes of a longer log; each with the number of windows and the first line. WARM also covers the runner's own heat makers: the GPU clock floor held at its top (a build-3 floor that follows the frame is fine), slow compiles (every form the runner logs) and swapping. A frame rate below its pass mark (29 fps at a 30 target, 19.5 at 20, each frame rate cap judged on its own) is marked `[SLOW]` and does not change the verdict; `--table` adds every pace line as a table row. With several files, a bad one is reported after the others. No phone needed. See [research/12-fold7-heat-fix](../research/12-fold7-heat-fix/README.md) |
+| `heat check`, `heat wait` | Is the phone cool enough to start: thermal status 0 (not overridden), headroom 0.70 or less (`--headroom`), battery 35 °C or less (`--battery-c`), each CPU cluster at or above Samsung's ceiling for the app (1,996 / 1,958 MHz) or 85 % of its top clock, the GPU cap at its top clock (1,200 MHz on the Fold 7: the start asks more than a session's log), not charging (a wall charger that is charging, full or in an unknown state is a FIX; plugged in with charging held is a note), 8 GB of memory available and less than 4 GB in swap? A reading with no thermal status, cut off before its end or empty is never cool; an overridden status is NOT JUDGED. `wait` polls until it is cool (`--max-min`), records the cooling curve, takes one dropped adb call as one unreadable reading and stops with an adb error after 3 in a row; with `--json` its progress lines go to stderr. A USB cable to the PC is only noted; for a measured session use wireless debugging and play unplugged |
 | `report RUN`, `compare --a ... --b ...` | Recomputes or compares run summaries |
 | `ladder show / simulate RUN` | Shows a cap ladder, or replays a run through the patched cap logic |
 | `watch` | Checks tracked projects for new releases and triages them |
@@ -128,9 +130,9 @@ Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` 
 |---|---|
 | 0 | Done |
 | 1 | Unexpected error: traceback in the session's `errors.log` |
-| 2 | Bad input (unknown manifest, placeholder still in a manifest, missing file) |
-| 3 | Phone or adb problem (not found, unauthorized, timed out, launch refused) |
-| 4 | `bench --strict`, `repeat --strict` or `nfl check`: the verdict was FAIL |
+| 2 | Bad input (unknown manifest, placeholder still in a manifest, missing file; `heat log`: a folder, an unreadable file or a file that is not a Banana Native log) |
+| 3 | Phone or adb problem (not found, unauthorized, timed out, launch refused; `heat check`: nothing came back from the phone) |
+| 4 | `bench --strict`, `repeat --strict` or `nfl check`: the verdict was FAIL; `heat log`: the heat verdict was HOT (WARM, COOL, NO-DATA and a `[SLOW]` frame rate give 0); `heat check` / `heat wait`: the phone is not ready |
 | 130 | Stopped with Ctrl-C (a bench still writes its summary) |
 
 | Symptom | What to do |

@@ -8,7 +8,7 @@ An earlier draft of this report blamed an unredeemed Steam CD key. That was wron
 
 **Title:** Rockstar stand-in: GTA V Legacy (Steam) stops at "Activation Required" although the title validation returns 200 (account without a Steam CD key)
 
-**Version and device:** GameNative 1.4.1 (Rockstar helper 20261123.2), Headless Steam, Galaxy Z Fold7 (SM-F966U1), Android 17.
+**Version and device:** GameNative 1.4.1 (Rockstar helper 20261123.2), Headless Steam, Galaxy Z Fold7 (SM-F966U1), Android 16 (SDK 36; the phone's own logs of 1 Dec 2026).
 
 **What happens**
 

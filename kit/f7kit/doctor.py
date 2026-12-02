@@ -150,11 +150,25 @@ def run(adb: Adb) -> Dict:
            f"refresh rates offered: {rates or 'unknown'}" + ("" if 120 in rates else
                                                              ": pick frame caps that divide the real rate"))
     th = thermal.parse_thermalservice(raw["thermal"])
-    rep["thermal"] = {"status": th.get("status"), "skin_c": th.get("skin_max"),
-                      "skin_severe_c": thermal.skin_severe_threshold(th)}
-    _check(checks, "info" if rep["thermal"]["skin_severe_c"] else "warn", "thermal",
-           f"status {thermal.status_name(th.get('status'))}, skin {th.get('skin_max')} C, skin SEVERE threshold "
-           f"{rep['thermal']['skin_severe_c'] or 'not reported (bench headroom column will stay empty)'}")
+    # each skin sensor with its own SEVERE threshold (the hottest one need not have the lowest threshold)
+    sensors = []
+    for t in th.get("temps", []):
+        if t.get("type") != "skin":
+            continue
+        tt = th.get("thresholds", {}).get(t["name"]) or {}
+        sev = tt.get("severe") if tt.get("type") == "skin" else None
+        sensors.append({"name": t["name"], "c": t["value"], "severe_c": sev})
+    override = bool(th.get("status_override"))
+    rep["thermal"] = {"status": th.get("status"), "skin_c": th.get("skin_max"), "status_override": override,
+                      "skin_severe_c": thermal.skin_severe_threshold(th), "skin_sensors": sensors}
+    shown = "; ".join(f"{x['name']} {x['c']:.1f} C" + (f" (SEVERE at {x['severe_c']:.1f} C)" if x["severe_c"]
+                                                        else " (no SEVERE threshold)") for x in sensors)
+    has_threshold = any(x["severe_c"] for x in sensors)
+    _check(checks, "warn" if override or not has_threshold else "info", "thermal",
+           f"status {thermal.status_name(th.get('status'))}"
+           + (" (overridden by a tester: adb shell cmd thermalservice reset)" if override else "")
+           + (f", skin {shown}" if sensors else ", no skin sensor reported")
+           + ("" if has_threshold else " (no skin SEVERE threshold: the bench headroom column will stay empty)"))
     bat = thermal.parse_battery(raw["battery"])
     rep["battery"] = bat
     ph = dict(re.findall(r"(monitor|max)=(\S*)", raw["phantom"]))

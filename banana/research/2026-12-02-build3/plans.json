@@ -1,0 +1,1025 @@
+[
+  {
+    "name": "Banana Native F7 next steps: cool the phone first, cut the measured per-frame costs, stop dropped mesh draws, then settle the occlusion trade on this driver",
+    "approach": "I ranked the steps by frames gained per unit of risk. Facts measured in the logs are kept apart from inferences.\n\n**Measured: the slowdown after 775548bf is heat, not code.**\n- That session ran at thermal status 4 the whole time. The GPU was capped at 160-222 MHz and gameplay ran at 3-7 fps (log3 L123, pace L1131-L1590).\n- fa69b84's status-3 session got 443-660 MHz and 6-18 fps.\n- GPU cycles per draw are the same in both builds (14-25k).\n- So the free phone-side steps come first:\n  - start cool, with no charging and no case, and use a clip-on cooler for long play;\n  - finish F7's pipeline cache once (the prewarm never finished; it used 29 % of process CPU in log3);\n  - free memory before each session.\n\n**Next: the player-side cuts that upstream measured on the same Adreno 830 and driver family.**\n- Foliage at 25 %: -13 % GPU in Kokiri.\n- Draw distance 150 with fog in the field and town: -25 % GPU, +23 % fps.\n- Keep cave walls off in heavy outdoor areas.\n  - On this phone the split makes about 75-90 % of the passes in dense frames, and its pass calls cost the encoder 36-42 ms a frame. Its GPU share is estimated at 10-35 %.\n  - It is a visible trade: rocks and fences can blink again.\n\n**Build 3 is one CI run of changes that keep the official pack fitting.** None of them touches the rewriter, patches.py, the build, fps_decouple, nvn_* or shader_* rows, the shader tables or the packer stage, and check_pack_fit.py must pass. It contains:\n- a GPU clock floor that follows the frame on this host-DCVS kernel: menus fall to the governor, gameplay keeps the highest clock (instead of PR #710's floor 0);\n- a fix for the mesh-compute arena losing every later mesh draw of a submission (4-5 frames a session);\n- PR #697 (graphics pipelines prewarmed first);\n- PR #662 (the Kokiri-exit mist writes NaN; it becomes 0);\n- the RD_GW uniform read;\n- touch boost off;\n- diagnostics: occlusion flips and lag, arena asks, pool reads, a live panel-rate reading;\n- in-game A/B sliders.\n\n**Then one fixed-spot A/B session on driver 0x80320027.** No upstream test covers this driver. The session ranks the remaining flicker causes and decides build 4:\n- the Keep cave walls default;\n- the split spacing;\n- PR #653's state resend;\n- or a no-query 'visible' occlusion mode.\n\n**Only after that:** the costly CPU work (an async final submit) and PR #777.\n\n**Honest limit:** a steady 30 fps minimum holds in menus at any temperature, and in light areas only while the phone is cool. Sustained play settles at status 2-3. There, light Kokiri views are CPU-bound at about 15-21 fps and dense village views GPU-bound at about 8-11 fps.",
+    "feasibility": {
+      "statement": "A steady 30 fps minimum is not reachable on this passively cooled Fold 7 in sustained play in the Kokiri village, Hyrule Field or Castle Town. No combination of the known levers gets there.\n\nMeasured:\n- At status 4 the GPU is held at 160-222 MHz and gameplay runs at 2.8-6.8 fps (log3).\n- At the sustained status 2-3 the GPU gets 443-660 MHz and the CPU caps are 1.0-2.2 GHz.\n- Dense village frames then need 45-63 million GPU cycles. 30 fps allows only 15-22 million, so that is 2.5-4x too much.\n- Light views are held back by 55-88 ms of CPU recording a frame (log2).\n- Even the fan-cooled Odin 3 runs the village and the field at 16-20 fps.\n\nReachable:\n- 30 in menus and on the title screen at any temperature.\n- 30 in interiors and the lighter Kokiri areas while the phone is cool (status 0-1: the first minutes, or with an active cooler).\n- At status 3, with Keep cave walls off and foliage at 25 %: about 15-21 fps in light Kokiri views and 9-11 in the dense village.\n- Keeping the phone out of status 4 avoids the 3-7 fps collapse.\n\n30 in the village would need about half of both the GPU work and the CPU recording time. No upstream change offers that, and active cooling is the only lever that changes the clock budget.",
+      "by_area": [
+        {
+          "area": "Title screen, menus, loading screens",
+          "expected_fps": "30 (measured 27.7-30.2)",
+          "conditions": "Any thermal status, even status 4 with the GPU at 160 MHz (log3 pace L484-L853, GPU busy 0.4-7.9 ms).",
+          "confidence": "high (measured)"
+        },
+        {
+          "area": "Interiors (Link's house, shops)",
+          "expected_fps": "Cool: 30. Status 2-3: about 20-30 with dips.",
+          "conditions": "No Fold 7 log covers an interior. Estimated from upstream's Link's house (GPU 17.6-22 ms on an Adreno 840; 37-38 fps uncapped from cool, 27-32 hot), scaled to 443-660 MHz. The CPU side at status 2-3 is unmeasured there.",
+          "confidence": "low (estimate)"
+        },
+        {
+          "area": "Kokiri Forest paths, the forest exit, Deku Tree",
+          "expected_fps": "Cool: 30 for the first minutes. Status 2-3: about 15-22. Status 4: under 10.",
+          "conditions": "The Odin 3 at 1,050 MHz held 30 with 23.9-26.2 ms of GPU work at every 3rd split. At 443-660 MHz that is about 40-60 ms, and in light views at status 3 the replay thread alone used 37-41 ms of CPU a frame. Foliage at 25 % and Keep cave walls off help; only a cool phone holds 30.",
+          "confidence": "medium-low (scaled from upstream measurements)"
+        },
+        {
+          "area": "Kokiri village (the save area), light views (800-1,200 draws)",
+          "expected_fps": "Status 3: 15-18 measured; about 17-21 with Keep cave walls off. Cool: about 30 (estimate).",
+          "conditions": "At status 3 these views are CPU-bound: recording takes 55-88 ms a frame (replay 37-62 ms plus encoder drain 11-16 ms) against 35-54 ms of GPU work (log2 L993, L1282, L1332). 30 needs near-full CPU clocks (a cool phone) or step 24.",
+          "confidence": "medium (measured at status 3; the cool figure is an estimate)"
+        },
+        {
+          "area": "Kokiri village, dense views (2,400-3,400 draws)",
+          "expected_fps": "Status 4: 2.8-4.6 measured. Status 3: 7.4-8.6 measured; about 9-11 with Keep cave walls off and foliage at 25 %. Cool: about 17-26, or 22-30 with those cuts.",
+          "conditions": "GPU-bound at 45-63 million cycles a frame (log2 L1167-L1366, log3 L1341-L1590). 30 fps would need 15-22 million at 443-660 MHz. The Odin 3 (with fan) ran the village at 17.8-20 fps.",
+          "confidence": "medium for the measured figures, low for the cool estimate"
+        },
+        {
+          "area": "Hyrule Field",
+          "expected_fps": "Status 2-3: about 8-14; 10-17 with Draw distance 150, Fog Light and Keep cave walls off. Cool: about 15-25.",
+          "conditions": "No Fold 7 field log. The Odin 3 (with fan, 1,050 MHz) ran 16.2-20.1 fps at Auto. Draw distance 150 gave +23 % fps on an Adreno 840.",
+          "confidence": "low (estimate)"
+        },
+        {
+          "area": "Castle Town market",
+          "expected_fps": "Status 2-3: about 8-13; 11-16 at Draw distance 50-80. Cool: about 15-22.",
+          "conditions": "No Fold 7 log. The Odin 3 ran 18.8 fps at every 4th split and about 22 with no split. Draw distance 50 cut GPU time from 33.4 to 24.7 ms on an Adreno 840. Memory pressure and swap add hitches here.",
+          "confidence": "low (estimate)"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "order": 1,
+        "id": "cool-start",
+        "type": "phone_action",
+        "goal": "several",
+        "title": "Start every session cool and keep the phone from heating",
+        "spec": "Before launching:\n- The phone is cool to the touch, off the charger, case off, and nothing else is running.\n- In the game, the overlay's throttle dot must be green or yellow. Red means thermal status 2 or worse, headroom 1.0 or more, or the main CPU cluster capped below 65 % (Overlay.java:44-50).\n- If the dot is red at launch, quit and let the phone cool for 20-30 minutes: screen off, on a hard surface.\n\nDuring play:\n- No back-to-back sessions. Log2 ended at status 3, and log3 started 8 minutes later at status 4.\n- Play in a cool room out of the sun, and hold the phone by its edges, away from the camera bump.\n- Don't charge while playing. If it must be plugged in:\n  - use a 25 W+ USB PD charger with PPS, with the battery at 20 % or more;\n  - connect it before launching;\n  - turn on Gaming Hub › More (⋮) › Game Booster › Pause USB PD charging when gaming.\n  Banana Native F7 must be in Gaming Hub's game list; its manifest declares appCategory=game.\n- For more than about 5 minutes in the village, the field or Castle Town, put a clip-on (Peltier) cooler on the back.",
+        "expected_effect": "Measured across the three sessions at the same GPU work per draw (14-25k cycles):\n- Status 4 held the GPU at 160-222 MHz and gameplay at 0.5-6.8 fps (log3).\n- Status 3 allowed 443-660 MHz and 6.0-17.9 fps (log2): 2.0-4.1x the GPU clock.\n- The first frame took 11.7 s at status 4 against 4.8-5.5 s.\n\nFrom status 0-1 the Adreno 830 can run near 1.1-1.2 GHz for the first minutes. These logs never show it; estimated GPU work is 13-22 ms for light Kokiri views and 38-57 ms for dense village views.\n\nThis is the largest single lever for both frame rate and heat. It does not by itself reach 30 fps in the dense village or the field.",
+        "evidence": "H1-H5, G1, C3, S1-S3.\n- log3 L123: 'throttle red: thermal status 4, headroom 1.16, CPU caps (MHz) 960/3532 1017/4473'; pace L1131-L1590 'GPU MHz 160/160' (222/222 in 3 windows).\n- log2 L212 (status 3) and pace L993-L1366 (443-607 MHz); log1 L215 (status 2).\n- First frames: log1 L393 4.78 s, log2 L395 5.51 s, log3 L390 11.73 s.\n- Upstream dm/games/0400486024DEC000/README.md line 156: status 3 within 5 minutes in every run, even after cooling to 40 C.\n- samsung.com: 'Pause USB PD charging when gaming' needs 25 W PPS and 20 % battery.\n- Fold 7 3DMark stress stability 45-64 % (HotHardware, SlashGear).",
+        "risk": "None to the game. With passive cooling the phone still reaches status 2-3 within minutes at GPU-bound load; only active cooling holds status 0-1 (unmeasured on the Fold 7). Pause USB PD charging is greyed out if Gaming Hub does not count the app as a game.",
+        "verify_on_phone": "- At launch: '[nxlaunch] [overlay] throttle green: thermal status 0, headroom …' (below 0.85), or 'yellow: thermal status 1'.\n- Every gameplay '[vk] pace up to frame …' line reads 'thermal 0-2' and 'GPU MHz N/N' with N of 443 or more, never 160/160 or 222/222.\n- '[longframe] frame 1 (about 5 s)'."
+      },
+      {
+        "order": 2,
+        "id": "warm-cache",
+        "type": "user_action",
+        "goal": "several",
+        "title": "Finish F7's pipeline cache once, before playing",
+        "spec": "(a) Optional, with a PC and adb, both apps closed:\n1. Run `adb shell ls -l /sdcard/Android/data/dev.nxnative.android/files/temp/0400486024DEC000/ /sdcard/Android/data/dev.nxnative.android.f7/files/temp/0400486024DEC000/`.\n2. Go on only if the official app's vk_pipelines-fp0.bin is larger than F7's. F7 read 66.5 MB at log3 L361 and saved 66-77 MB later.\n3. Back up F7's vk_pipelines-fp0.bin, .bin.lib, .bin.heavy, .bin.unfinished and vk_pipelines-system.keys with adb pull.\n4. adb shell cp the official app's vk_pipelines-fp0.bin, vk_pipelines-fp0.bin.lib and vk_pipelines-fp0.bin.heavy into F7's folder. The .lib stamp must travel with the cache: the host reads a cache only with its stamp (vka_pso.c:146-155).\n5. Keep F7's own vk_pipelines-system.keys.\n\n(b) Either way, once:\n1. Restart the phone, open nothing else, and make sure it is cool (step 1).\n2. Start Ocarina in F7 and stay on the title screen without loading the save.\n3. Wait until Share log shows the prewarm end line, or until a full minute passes with no new '(prewarm)' compile lines.\n4. Quit normally. The cache is saved at the end of a run and every 20 s while compiling.\n\nRepeat (b) only after an update that changes the shader library.",
+        "expected_effect": "No session so far finished the prewarm:\n- Logged prewarm compiles took 99.1 s in log2 (193 lines) and 120.8 s in log3 (200 lines; the log stops these lines at 200).\n- 'vk-prewarm' used 51.98 s of 178.09 s of process CPU in log3: 29 %, about one core at 1-2 GHz caps, during gameplay.\n\nWith a warm cache a key costs a few ms (the vka_pso.c comment above pw_start: 297 keys in 0.1 s on 2 threads). Later sessions lose:\n- that core of compiling, which is CPU heat;\n- the 66-77 MB cache rewrites every ~20 s;\n- most of the 32-43 pipelines a run made on the frame path (hitches and first-visit pop-in).\n\nFrame rate itself changes little, since gameplay was GPU-bound.",
+        "evidence": "H14, C6, CL1, CL2, S12, SL11.\n- log3 L361: 66,505,497 bytes read, the stamp lists 2106 shaders.\n- log3 L363-L365: 3,469 keys on 4 threads.\n- log3 L1229: lifecycle line.\n- log3 L1413: '32 on the frame path', '95861 ms creating'.\n- log2 L1292.\n- vka_pso.c:142-155: file names, the stamp rule, DM_VK_PCACHE_KEEP.",
+        "risk": "The warm-up heats the phone: do it before a session, not between sessions. If a copied file's stamp is refused, the run starts empty and its first save overwrites the file; restore the backup then. Android/data needs adb on Android 16.",
+        "verify_on_phone": "- In the warm-up run: '[vk] prewarm: N of 3469 pipeline keys in X s on T threads: … made, … already there, … dropped …'.\n- In the next session:\n  - that end line appears within the first minute, with 'made' small;\n  - almost no '… took N ms (prewarm) (pipeline cache miss …)' lines;\n  - '[lifecycle] background: … busiest:' is no longer led by 'vk-prewarm'."
+      },
+      {
+        "order": 3,
+        "id": "free-memory",
+        "type": "phone_action",
+        "goal": "stability",
+        "title": "Free memory before each session",
+        "spec": "- Restart the phone before a session, open nothing else, and clear Recents.\n- Optional: Settings › Device care › Memory › RAM Plus › Off, then restart. Log2 started with 4,096 MiB of swap and 8,159 MiB available; the other sessions had 20,480 MiB of swap and 4.4-4.5 GB available.\n- Don't switch to other apps mid-session. Log1 was killed after the game went to the background.",
+        "expected_effect": "More free memory:\n- keeps patch 0003's compile gate open: one compile under 4 GB available, one more per 512 MB above. Log2 ran 4 at once at 8.2 GB; log3 ran one.\n- keeps the texture cache's limit higher (images + MemAvailable - 512 MiB). Log3 evicted images unused for only 9-10 frames, which is a candidate for one-frame wrong colours.\n- puts less of the game in zram. 1.1-4.4 GB of it was in swap in logs 2-3, with frames of 18,356-28,556 major page faults.\n\nThe effect on heat and stalls is small and unmeasured.",
+        "evidence": "H15, S11, F6, HL11.\n- log2 L355: '4 at once (was 1): MemAvailable 8217 MiB'; log2 L386.\n- log3 L368, L380, L1001, L1124; L1295: 'evicted 269 images unused for 10+ frames'.\n- log1 L1123-L1130: 'oe focus state → 3', 'audio suspended (background / interruption)', then killed.",
+        "risk": "With RAM Plus off, Android may close background apps sooner, and One UI updates can turn it back on. Not a flicker fix by itself.",
+        "verify_on_phone": "- Near the start: '[vk] image cache limit …: … MemAvailable 7000+ MiB' (log3 L368 read 4,502) and '[vk] background pipeline compiles: 3-4 at once'.\n- In gameplay: '[mem] rss: total … (pss …, in swap <1000)', and no '[vk] image cache pruned: evicted … images unused for 9+ frames' lines."
+      },
+      {
+        "order": 4,
+        "id": "foliage-25",
+        "type": "user_action",
+        "goal": "fps",
+        "title": "Kokiri: Foliage distance 25 %",
+        "spec": "Now:\n- The game page › Performance › Advanced › Extra environment: add DM_OOT_FOLIAGE_DISTANCE=25.\n- It applies at the next start. The host reads it at every gate and accepts 25..200 (oot_foliage.c:37-44).\n\nAfter build 3 (step 11):\n- Use the in-game panel › Performance › Foliage distance › Lowest (25%) instead.\n- Delete the Extra environment line, since an Extra environment line wins over the slider.\n\nStronger, if haze is acceptable: the five issue-#636 values, all sliders in the same panel:\n- Draw distance Short (80);\n- Fog at the cut Strong;\n- Foliage Short (35);\n- Model detail Nearer (0.5);\n- Shadow range Very short (50).",
+        "expected_effect": "Measured on an AYN Odin 3 (Adreno 830, system driver, Kokiri standing, 1,050 MHz):\n- GPU busy p50 30.0 -> 26.2 ms (-13 %, lower in 9 of 9 pairs).\n- The #636 set: 30.0 -> 19.9 ms (-34 %).\n\nScaled to this phone's sustained 443-525 MHz:\n- about -7 to -9 ms a frame in light views;\n- about -14 to -17 ms in dense village frames (108-131 ms of GPU work at status 3), so roughly 8 -> 9-10 fps.\n\nLight views at status 3 are CPU-bound (recording 55-68 ms) and gain little until the phone is cool, where this helps hold 30. Foliage is culled on the GPU, so draws and CPU do not change.",
+        "evidence": "S9, S15, SL2, GL4, GL6, U10. Upstream dm/games/0400486024DEC000/README.md 'Measured in Kokiri Forest (2026-11-26, Odin 3, system driver)', lines 173-175. Forgejo issue #636.",
+        "risk": "Near grass, ferns and small undergrowth end nearer to Link and fade in as he walks. This is distance pop-in, not flicker. The #636 set also leaves bare distance, background trees reduced to trunks and a thick white haze.",
+        "verify_on_phone": "- 'oot foliage: <field> <v> -> <nv> (25 %)' lines after the save loads.\n- At one standing spot and the same thermal status, pace 'GPU busy p50' about 10-15 % lower than at Auto. If the clock differs, compare GPU busy × GPU MHz."
+      },
+      {
+        "order": 5,
+        "id": "field-town-distance",
+        "type": "user_action",
+        "goal": "fps",
+        "title": "Hyrule Field and Castle Town: Draw distance Medium, Fog at the cut Light, Shadow range Short",
+        "spec": "In-game panel › Performance (live sliders, kept for the next start):\n- Hyrule Field: Draw distance › Medium (150), or Short (80) if still slow.\n- Castle Town market: Draw distance › Short (80) or Very short (40).\n- Fog at the cut › Light.\n- Shadow range › Short (100).\n\nSet them back to Auto in Kokiri and indoors.",
+        "expected_effect": "Measured upstream on an Adreno 840 (system driver):\n- Hyrule Field walk at 150: draws 2,600-2,760 -> 1,445, GPU 33 -> 24.8 ms, 21.6 -> 26.5 fps (+23 %).\n- Field standing at 100: GPU 27.5 -> 16.3 ms.\n- Castle market at 50: 3,018 -> 1,885 draws, GPU 33.4 -> 24.7 ms.\n- Shadow range 100: 2,382 draws in the field (-10 %).\n\nIn every log here the game's last shadow split is 160, so Long (500) and Medium (200) do nothing; Short is the first step that acts.\n\nFewer draws also cut the replay thread's work (4.4-7.6 us a draw) and the encoder's. Those two limit the frame at status 2-3.",
+        "evidence": "S8, S9, SL4, SL5, GL3, GL7, CL5.\n- Upstream README 'Draw distance' (Measured) and 'Measured with all levers (2026-11-16)'.\n- log3 L895, log2 L771, log1 L733: 'oot shadow: 3 cascades, the game's splits 0.1 7.0 30.0 160.0 -> kept'.\n- oot_shadow.c:52-60.",
+        "risk": "Far scenery is cut and pops in as Link walks. Fog Light turns the hard horizon into haze. A 16:9 cutscene camera is capped too. Shadows end at a visible line at Short.",
+        "verify_on_phone": "- 'oot far: projection near 0.100 far … (draw distance 150)'.\n- 'oot shadow: 3 cascades, the game's splits 0.1 7.0 30.0 160.0 -> 0.1 7.0 30.0 100.0 (shadow range 100)'.\n- Pace 'N draws' about 40 % below Auto at the same field spot, with 'GPU busy p50' down accordingly."
+      },
+      {
+        "order": 6,
+        "id": "cave-walls-per-area",
+        "type": "user_action",
+        "goal": "fps",
+        "title": "Keep cave walls off where frame rate matters more than a blinking rock",
+        "spec": "In-game panel › Performance › 'Keep cave walls (Qualcomm)':\n- Off in the Kokiri village, Hyrule Field and Castle Town.\n- On in the Deku Tree, in caves and on Death Mountain Trail.\n\nThe switch is live (env DM_VK_OQ_SPLIT_PASS through ctl.txt). It becomes your own choice for the next start, which wins over the recommend row. Use this until step 20 decides the default.",
+        "expected_effect": "On this phone, in dense frames, the split makes about 75-90 % of the 870-960 render passes and 60-70 % of the 1,000-1,330 full barriers. Its pass calls cost the encoder about 36-42 ms of 70-78 ms a frame (20-23 us a call).\n\nWith it off:\n- encoder pass time drops from about 34-46 ms to 6-10 ms a frame;\n- GPU work is an estimated 10-35 % lower in dense frames (unmeasured here; step 19 measures it);\n- estimated roughly 8 -> 9-11 fps in the dense village at status 3, and +10-15 % in CPU-bound light views.\n\nMeasured on a fan-cooled Odin 3: village 17.8 fps (split at every 4th report) -> 20.0 (no split); field 16.2 (every 3rd) -> 20.1. Less CPU and GPU work also means less heat.",
+        "evidence": "G2-G5, C4, C5, U4, S5.\n- log2 pace cost L1168 ('passes 42.12 (1801)', encoder 75.1 ms) and L1367 ('passes 45.74 (1985)', 'encoder on a core 77.9 ms').\n- log2 L1298: 522 render passes and 669 full barriers a frame over frames 900-1200.\n- log3 L1591: 'passes 34.23 (1625)', encoder 61.2 ms.\n- Upstream README cave geometry: the n-table and 'Cost of 3 against 4'.",
+        "risk": "Contested trade. Where the split is off, the occlusion false zeros come back: rocks, walls, roots, fences and distant trees can blink out for a frame. The official v0.3.54 app showed this ('rocks flashed'), and upstream saw the Death Mountain Trail arch missing in 476 of 540 frames. The fences already flash with the split on, so on this driver it may not be what protects them; step 19 tests it.",
+        "verify_on_phone": "- '[vk] ctl: env DM_VK_OQ_SPLIT_PASS=0 applied at frame N'.\n- The next '[vk] replay up to frame …' line: render passes a frame down from 333-522 to about 150-200, and full barriers down by more than half.\n- Pace cost 'passes X (N)': N down from 1,370-1,985 to about 300-450.\n- Pace fps up at the same spot and thermal status."
+      },
+      {
+        "order": 7,
+        "id": "floor-auto-now",
+        "type": "user_action",
+        "goal": "heat",
+        "title": "GPU clock floor follows the frame now: DM_VK_GPU_FLOOR_AUTO=1",
+        "spec": "- Game settings › Advanced › Advanced switches › Dev on › search DM_VK_GPU_FLOOR_AUTO › 1. It applies at the next start.\n- Or add the Extra environment line DM_VK_GPU_FLOOR_AUTO=1.\n- Leave DM_VK_GPU_FLOOR unset and Keep GPU clock up off.\n- Remove the setting once build 3 (step 9) makes it the default.",
+        "expected_effect": "Today the KGSL floor ('host DCVS: highest clock only') holds the GPU at the system's cap in every frame. In log2's menus that was 607-660 MHz, with GPU busy 0.1-2.7 ms and span p90 2.3-5.7 ms. Logs 1-2 spent about 25-38 s a session in light frames at 443-660 MHz.\n\nWith AUTO=1 the floor follows the span p90 against the 33.3 ms period of the 30 cap (vka_dev.c floor_auto):\n- menus step down to 0, the governor, after 4 steps of at least 60 light frames (about 8 s);\n- a frame near or over 33 ms goes back to the highest clock at once, so gameplay clocks and frame rate stay as they are.\n\nThe result is less GPU power on the title screen, in menus, during loading and in cutscenes. For scale, PR #548 measured battery draw falling from 4.10 to 2.75 W when an auto floor went 100 -> 0 % (Donkey Kong Bananza, Odin 3); not directly comparable. No effect at status 4, where 160 MHz is already the cap.",
+        "evidence": "H6, H7, S6, HL2, HL13.\n- log3 L146-L148 and L240: 'GPU clock floor (KGSL): 100 % (highest): 0'.\n- log2 pace L521-L767.\n- vka_dev.c:1168-1192 (floor_auto), 1387 (floor_mode), 1402-1411 (vka_gpu_floor).\n- Upstream frame-rate.md 'A GPU clock floor that holds the highest clock in every game (Android)'.",
+        "risk": "In a borderline scene the floor can step down and back; a drop taken back within 60 frames waits 300-4,800 frames before the next try. Upstream found AUTO=1 did nothing where recording alone makes the span 29-39 ms (Xenoblade X); in Ocarina's menus here the span is 2-6 ms. If a session sticks at a lower frame rate after a menu, turn on Game settings › Keep GPU clock up.",
+        "verify_on_phone": "- At start: '[adv] DM_VK_GPU_FLOOR_AUTO=1 (Advanced, …)'.\n- The replay statistics line 'GPU clock floor (auto): frames at 0/25/50/75/100 %: …' shows menu windows mostly at 0 and gameplay at 100.\n- Menu pace lines read 'GPU clock floor KGSL 0 % (0)', with 'GPU MHz' below the cap.\n- Gameplay pace lines are unchanged: 'KGSL 100 %', GPU MHz equal to the cap."
+      },
+      {
+        "order": 8,
+        "id": "panel-60hz",
+        "type": "phone_action",
+        "goal": "heat",
+        "title": "Panel at 60 Hz and lower brightness while playing",
+        "spec": "- Before a session: Settings › Display › Motion smoothness › Standard (60 Hz).\n- If Banana Native F7 is in Gaming Hub: Game Booster › Gaming motion smoothness › 60 Hz.\n- Brightness as low as is comfortable, with Extra brightness off.\n- Check with Settings › Developer options › Show refresh rate.",
+        "expected_effect": "The game asks for 30 fps (ANativeWindow_setFrameRate with FIXED_SOURCE, vka_present.c:786-807), yet the panel read about 120 Hz in most windows (log3 L1375 120.69 Hz, L1478 120.05; log1 L422 120.64, one second after 30.00).\n\nAt 60 Hz each frame is held for 2 refreshes instead of 4. Samsung's 2021 panel data suggests roughly 0.1-0.3 W less display power; unmeasured on the Fold 7. No frame-rate cost.",
+        "evidence": "H10, H12, H17, HL8. Log1 L416 and L422; log3 L423, L549, L1375, L1478.",
+        "risk": "System UI scrolls at 60 Hz. Samsung's game policy may still force 120 Hz, in which case only the Game Booster setting helps.",
+        "verify_on_phone": "- Show refresh rate reads 60 (or 30) during gameplay.\n- After build 3's live panel readings (step 10): gameplay pace lines read 'panel 60.xx Hz' (or 30.xx), and '[vk] display refresh 60.xx Hz' lines appear."
+      },
+      {
+        "order": 9,
+        "id": "floor-auto-default",
+        "type": "code_default",
+        "goal": "heat",
+        "title": "Build 3: the GPU floor follows the frame by default on host-DCVS KGSL (instead of PR #710's floor 0)",
+        "spec": "patches/0004, on dm/gfx/vk_android/vka_dev.c:\n\n(a) floor_mode() (line 1387): make the default `VKA_ENV(\"DM_VK_GPU_FLOOR_AUTO\", !V.perf_hint && g_kg_host ? 1 : 0)`.\n\n(b) floor_auto() (line 1168): take upstream android HEAD's host-DCVS hunk (review7/upstream/diff-ours-to-android.patch.gz, vka_dev.c @@ -1177,14 +1222,19 @@):\n- `int host_bin = !V.perf_hint && g_kg_host;`\n- DM_VK_GPU_FLOOR_HI defaults to `host_bin ? 1.0 : 2.0`.\n- `int step = host_bin ? top : 25;`, used for both the raise and the drop.\n- A drop taken back within 300 frames (not 60) starts the back-off.\n- As upstream does, declare `static int g_kg_host;` above floor_auto and remove it from line 1223's `static int g_kg_n, g_kg_host;`.\n\n(c) vka_kgsl_after's log text (line 1340): 'host DCVS: highest clock only; the floor follows the frame (DM_VK_GPU_FLOOR_AUTO=1 by default)'.\n\n(d) docs/env_switches.tsv:\n- DM_VK_GPU_FLOOR_AUTO: 'default 1 with the KGSL floor on a host-DCVS kernel (Banana Native F7), 0 otherwise'.\n- DM_VK_GPU_FLOOR_HI: 'default 1 on host DCVS, 2 otherwise'.\n\nNo new switch and no pack input. Do not pick PR #710 (024b2509): its floor_def makes an unset DM_VK_GPU_FLOOR 0 on this kernel, which also makes the auto floor's top 0.",
+        "expected_effect": "Step 7 without a user setting:\n- title, menus, loading and cutscenes run on the governor after about 60 light frames (one step on host DCVS);\n- gameplay stays at the cap as now;\n- a borderline-30 scene keeps the highest clock.\n\nDM_VK_GPU_FLOOR_AUTO=0 restores today's fixed floor, and DM_VK_GPU_FLOOR=0 gives #710's behaviour.",
+        "evidence": "H6-H8, HL1, HL13, S6, U2, U9.\n- vka_dev.c:1163-1192, 1223, 1340, 1387-1411.\n- Forgejo pulls/710: merged 30 Nov as 024b2509 (vka_dev.c +14/-5); Xenoblade X on Turnip went from 832 to 342 MHz at 30.1 fps.\n- Upstream frame-rate.md 'A GPU clock floor that follows the present period holds a dynamic interval at its slowest': Donkey Kong Bananza stuck at 20 fps with the floor at 0 on an Adreno 840.\n- Log3: the game set its present interval 2 <-> 3 76 times (from L369).",
+        "risk": "Unmeasured on Qualcomm's driver with host DCVS. The span includes recording, so a scene whose span p90 sits at 28-33 ms keeps the highest clock: no saving there, but no harm. No unit test covers vka_dev.c; the CI build and the phone log are the checks.",
+        "verify_on_phone": "- '[vk] GPU clock floor through KGSL: the queue's kernel context … host DCVS: highest clock only; the floor follows the frame (DM_VK_GPU_FLOOR_AUTO=1 by default) …', with '[adv] none'.\n- Replay statistics: 'GPU clock floor (auto): frames at 0/25/50/75/100 %: x/0/0/0/y' (only 0 and 100 on host DCVS).\n- Menu pace lines: 'GPU clock floor KGSL 0 % (0)', with 'GPU MHz' below the cap.\n- Gameplay pace lines: 'KGSL 100 % (0)'."
+      },
+      {
+        "order": 10,
+        "id": "diagnostics",
+        "type": "fork_patch",
+        "goal": "flicker",
+        "title": "Build 3: diagnostics that rank the flicker causes from one log",
+        "spec": "patches/0005, no new switches:\n\n(1) vka_exec.c oq_report() line 268: `post((pop){5, (uint32_t)g_oq_fresh, g_oq_lost, (uint32_t)vka_frame(), ad, g_oq_seg0, g_oq_head})`. Neither oq_done nor post_run reads the type field for kind 5.\n\n(2) oq_done(), kind 5, under g_oq_mu after g_oq_acc is updated:\n- A direct-mapped table `static struct { uint64_t addr; uint8_t nz; } g_oqf[1u << 15]`, indexed by `(o->addr >> 4) & 0x7fff`.\n  - Same address, nonzero before and 0 now: `g_oqs_lost++`.\n  - Same address, 0 before and nonzero now: `g_oqs_back++`.\n  - Another address: take the slot.\n- A lag histogram `g_oqs_lag[4]` of `(uint32_t)vka_frame() - o->type`, in buckets 0, 1, 2, 3+.\n\n(3) oq_stats() line 307: append '; flips per frame: %.1f read 0 after a nonzero count at their address, %.1f the reverse; results landed 0/1/2/3+ frames after recording: %.0f/%.0f/%.0f/%.0f %%'.\n\n(4) vka_tex.c:2552: print the 'texture pool reads' line every 300 readbacks instead of every 1,800.\n\n(5) vka_memu.c:\n- In vka_memu_arena()'s reuse path (about line 165): count g_ar_over when `cp[VKA_MEMU_CTL_ASKED] > words`, and keep g_ar_maxask.\n- vka_memu_stats() (line 203) appends ', largest arena ask %.1f MiB, %llu submissions out of arena room (their later mesh draws not drawn)'.\n\n(6) vka_present.c:814 refresh_poll(): `if (g_refresh_n ? ++g_refresh_n % 30 : ++slow % 150) return;`. The panel is then read every 150 presents, not only after a rate change.",
+        "expected_effect": "The next log shows, every 300 frames:\n- how many reports flip between visible and 0 at a still camera, which separates driver false zeros from real occlusion;\n- whether results land 2+ frames after recording at 3-7 fps (F10);\n- how many submissions lost mesh draws to the arena (F3);\n- pool images that were evicted and read again (F6);\n- the panel's real refresh rate during gameplay (H11).\n\nThe picture and the frame rate do not change: one table probe per report on the completion thread, at 820-1,290 reports a frame.",
+        "evidence": "F1-F3, F6, F10, FL3, HL4.\n- log3 L965: the pool-read line printed once in the whole run.\n- log3 L1053-L1255: the arena logs only growth.\n- log3 L1423.\n- vka_exec.c:250-298.\n- vka_present.c:810-824: the panel stops being read 300 presents after a change.",
+        "risk": "Logging only. The flip counter assumes an address names the same object from frame to frame, and that is what it tests: if addresses are reused, flips read high at a still camera with no visible flashing.",
+        "verify_on_phone": "- The 'occlusion queries per frame (counted, precise): …' line ends with '; flips per frame: …; results landed 0/1/2/3+ frames …'.\n- The 'mesh draws through compute: …' line ends with ', largest arena ask … MiB, N submissions out of arena room'.\n- A 'texture pool reads: …' line about every 300 readbacks.\n- '[vk] display refresh … Hz' lines during gameplay, and changing 'panel … Hz' values in pace lines."
+      },
+      {
+        "order": 11,
+        "id": "ab-sliders",
+        "type": "doc_row",
+        "goal": "flicker",
+        "title": "Build 3: in-game A/B sliders for the occlusion and state switches, and a 25 % foliage stop",
+        "spec": "patches/0006, docs/advanced_settings.tsv only. The rows exist; set tier, area, label, try_if, type, choices, default, scope, warn, games and live as follows.\n\nDM_VK_OQ_SPLIT_EVERY:\n- tier advanced, area Graphics, label 'Cave walls split spacing'.\n- try_if: 'fences, rocks or trees still blink with Keep cave walls on (a closer split keeps more of them)'.\n- type choice: 'Every report=1;Every 2nd=2;Every 3rd=3;Every 4th=4;Every 8th=8'.\n- default 'The profile (every 3rd)', scope game.\n- warn: 'Closer spacing costs frame rate (Odin 3, Hyrule Field: 16.2 fps at every 3rd, 14.4 at every 2nd, 11.9 at every report)'.\n- games 0400486024DEC000, live.\n\nDM_VK_DYN_FILTER:\n- tier advanced, area Diagnostics, label 'Dynamic state resend (test)'.\n- try_if: 'objects flash or show the sky for a frame on Qualcomm's driver (rules out lost depth state)'.\n- type choice: 'Each pass=2;Every draw=0'.\n- default 'Skip repeated state', scope game.\n- warn: 'A test: Every draw costs a few ms of CPU a frame'.\n- games 0400486024DEC000, live.\n\nDM_VK_PUSH_AFTER_SET:\n- tier advanced, area Graphics, label 'Push descriptor fix (test)'.\n- try_if: 'shards of sky between the Kokiri roots, or an object in another object's place, on Qualcomm's driver'.\n- type choice: 'Off=0;On=1'.\n- default 'On with Qualcomm's driver', scope game.\n- warn: 'A test: Off brought back the root shards on an Odin 3'.\n- games 0400486024DEC000, live.\n\nDM_OOT_FOLIAGE_DISTANCE: choices 'Long (75%)=75;Medium (50%)=50;Short (35%)=35;Lowest (25%)=25'.\n\nPY_TESTS test_advanced_settings checks the rules in dm/tools/advanced_switches.py:147-170: a label of at most 32 ASCII characters, a try_if of at most 110 characters that starts with the symptom, and live only on friendly or advanced choice rows.",
+        "expected_effect": "Each arm of step 19 becomes a live slider move at a fixed camera instead of a restart; the Advanced page only applies at the next start. 25 % foliage becomes one tap in the panel.",
+        "evidence": "- SidePanel.java:756-776 (liveChoices): rows with `live` and choices for this game, sent as env NAME=value through ctl.txt.\n- env_switches.tsv: DM_VK_OQ_SPLIT_EVERY is live, DM_VK_DYN_FILTER is 'live: the next submission', DM_VK_PUSH_AFTER_SET is live.\n- oot_foliage.c accepts 25..200.",
+        "risk": "None to the game. The sliders also store the game's Advanced choice for later starts, so set them back to Auto after the test.",
+        "verify_on_phone": "- In-game panel › Performance shows 'Cave walls split spacing', 'Dynamic state resend (test)', 'Push descriptor fix (test)', and 'Lowest (25%)' under Foliage distance.\n- Moving one logs '[vk] ctl: env DM_VK_OQ_SPLIT_EVERY=2 applied at frame N'."
+      },
+      {
+        "order": 12,
+        "id": "mesh-arena",
+        "type": "fork_patch",
+        "goal": "flicker",
+        "title": "Build 3: the mesh-compute arena starts at 32 MiB, and every slot grows after one overflow",
+        "spec": "patches/0007, on dm/gfx/vk_android/vka_memu.c vka_memu_arena() (line 154):\n\n(a) Add `static uint32_t g_hw` (in words). Replace `want = 4u << 20` (line 161) with `start = VKA_ENV(\"DM_VK_MESH_EMU_START_MB\", V.driver_id == VK_DRIVER_ID_QUALCOMM_PROPRIETARY ? 32 : 16) << 18` and `want = max(start, g_hw)`, capped by maxw as now.\n\n(b) In the existing growth branch, after w is computed: `if (w > g_hw) g_hw = (uint32_t)w;`.\n\n(c) A new branch before `else if (a->buf) want = a->words;`: `else if (a->buf && a->words < g_hw) { VLOG(\"mesh draws through compute: arena slot made %.1f MiB (another submission needed that much)\", g_hw / 262144.0); arena_free(a); want = g_hw; }`.\n\nDocs:\n- env_switches.tsv row: `DM_VK_MESH_EMU_START_MB<TAB>switch<TAB>`=<MiB>` (Android, live at the next arena; 32 with Qualcomm's driver in Banana Native F7, 16 otherwise) the size each mesh-draw arena starts at; once a submission asked for more, every arena is made that large at its next use (vka_memu.c vka_memu_arena)`.\n- advanced_settings.tsv row: `DM_VK_MESH_EMU_START_MB developer Graphics text both`.\n\nt_android_memu stays in HOST_TESTS.",
+        "expected_effect": "A submission whose arena ran out drew none of its later mesh draws (houses, foliage) for that frame: alloc() keeps counting past the end, so every later place() gets total 0 (memu_common.glsl:11-32).\n- This happened 4 times in log3 (asks of 21.0, 22.5, 33.0 and 46.7 MiB) and 5 times in log2 (21.0, 21.0, 22.5, 32.5, 33.9).\n- The cause: each of the 6 slots grows only after it has overflowed itself.\n\nWith a 32 MiB start and the high-water mark: 1 such frame in log3's pattern, 1-2 in log2's.\n\nThese frames are a likely source of objects that show the sky's (golden) colour for a frame and then pop out, because their query read 0.",
+        "evidence": "F2-F4, FL4. vka_memu.c:122-176. memu_common.glsl:11-32. log3 L1053, L1106, L1197, L1255. log2 L915, L918, L932, L1100, L1103. log1 L1221.",
+        "risk": "More device memory:\n- 6 × 32 = 192 MiB at the start instead of 96;\n- 6 × 64 = 384 MiB once any submission asks for more than 32 (log3 ended near 224 MiB).\n\nAt 0.9-1.5 GB available this lowers the texture cache's limit by the same amount. If memory becomes the problem, the alternative is PR #620 (open, head 33225fa4, one arena per batch), a manual port.",
+        "verify_on_phone": "- At most one 'mesh draws through compute: a submission asked for … MiB of arena, it had …' line a session, followed by at most six 'arena slot made 64.0 MiB …' lines.\n- Step 10's 'N submissions out of arena room' reads 0 in later windows.\n- The '[vk] image cache limit' value is no more than about 300 MiB below comparable windows of log3."
+      },
+      {
+        "order": 13,
+        "id": "pr697-prewarm-order",
+        "type": "upstream_change",
+        "goal": "stability",
+        "title": "Build 3: PR #697 (merged): prewarm builds graphics pipelines before compute, one known-long compute at a time",
+        "spec": "picks.tsv, after the 7a62dac9 row:\n`2d8a13d3208a29d03b44a4e8553fb136b9406ccc<TAB>dm/gfx/vk_android/vka_pworder.h dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_ctl.c dm/host/tests/t_android_pworder.c docs/env_switches.tsv docs/advanced_settings.tsv<TAB>refs/pull/697/head<TAB>docs/env_switches.tsv docs/advanced_settings.tsv`\n`745b029c076b2a7f52da63fc10de923c1650e89f<TAB>dm/gfx/vk_android/vka_pso.c<TAB>refs/pull/697/head`\n\n- 2d8a13d3's parent is 7a62dac9, our last pick, so vka_pso.c applies on it.\n- The commit's dm/host/tests/Makefile hunk is left out (our Makefile is v0.3.54's). Instead, patches/0008 adds `$(B)/t_android_pworder: t_android_pworder.c $(VKA)/vka_pworder.h $(VKA)/vka_pwlist.h $(VKA)/vka_gkey.h | $(B)` with the recipe `$(CLANG) -O1 -g -Wall -Werror -Wno-unused-function -fsanitize=address,undefined -I.. -o $@ t_android_pworder.c`.\n- Patch 0003 applies on top. Its pw_main context (the three comment lines and `uint32_t mem_mb = …`) is unchanged in #697, as upstream HEAD shows. Regenerate it only if `git am --3way` fails.",
+        "expected_effect": "Measured on an Odin 3 (Adreno 830, system driver), fresh cache, on top of #660 (the bounded waits we already have):\n- worst frame after the scene opens 11.2 -> 4.6 s;\n- pipelines made on the frame path 157 -> 59;\n- frames of 1 s or more 19.6 -> 5.1 s;\n- warm steady frames unchanged (40.7 vs 40.3 ms).\n\nHere F7's 3,469-key list still holds uncompiled keys (log3: 200 prewarm compiles, 32 frame-path pipelines). On first visits to new areas, gameplay's graphics pipelines then come first, which means fewer skipped-then-popped draws. Fewer long compute compiles overlap, which lowers memory peaks.",
+        "evidence": "U5. PR #697 body. Forgejo pulls/697/commits: 2d8a13d3 (parent 7a62dac9) and 745b029c (parent 2d8a13d3). log3 L363-L365 and L1413.",
+        "risk": "Low. If its queue allocation fails it falls back to the list's order with a [RED] line, and DM_VK_PREWARM_ORDER=0 (restart) restores the old order. Only the Makefile rule and patch 0003 may need hand work.",
+        "verify_on_phone": "- '[vk] prewarm: 3469 pipeline keys of earlier runs made ahead on N background threads (graphics first, 1 heavy compute lane; DM_VK_PREWARM=0 off, DM_VK_PREWARM_ORDER=0 off)'.\n- No '[RED] prewarm order' line.\n- Fewer 'N on the frame path' in the pipeline summary on a first visit.\n- In CI: host-tests 't_android_pworder PASS'."
+      },
+      {
+        "order": 14,
+        "id": "pr662-mist-nan",
+        "type": "upstream_change",
+        "goal": "flicker",
+        "title": "Build 3: PR #662 (open): the Kokiri-exit mist's NaN colour written as 0",
+        "spec": "picks.tsv:\n`62b604981c6ea0485aaccae689c261bc6bf60302<TAB>dm/gfx/vk_android/vka_spvpatch.c dm/gfx/vk_android/vka_spvpatch.h dm/gfx/vk_android/vka_shader.c dm/games/game.py dm/games/0400486024DEC000/game.tsv dm/host/tests/t_android_spvpatch.c docs/env_switches.tsv docs/advanced_settings.tsv<TAB>refs/pull/662/head<TAB>docs/env_switches.tsv docs/advanced_settings.tsv dm/games/0400486024DEC000/game.tsv`\n\n- Leave out dm/tools/docs_patches.py (a dm/tools file) and the docs-only commit a6b6a11a.\n- The commit's parent is the post-squash 9d7456b0, so vka_shader.c, game.py and t_android_spvpatch.c may not apply 3-way on v0.3.54. In that case, make patches/0009 by hand with only the PR's own lines:\n  - vka_spv_fout_finite in vka_spvpatch.c and .h;\n  - its call in vka_shader.c when a pixel module listed by the profile's fs_nan_zero rows loads;\n  - the fs_nan_zero key in game.py's host rows, as PR #629's pick did for occlusion_split_every;\n  - the rows 'fs_nan_zero<TAB>5ad65c0eefd09c7f' and 'fs_nan_zero<TAB>04574e4e5bcc2948';\n  - the test cases;\n  - the DM_VK_FS_NAN_ZERO env and advanced rows.\n- check_pack_fit.py must PASS. fs_nan_zero is not a build, fps_decouple, nvn_* or shader_* row.",
+        "expected_effect": "Removes the white saturated cloud that flashes on and off at the Kokiri Forest exit: 0.6-0.8 % of the picture saturated -> 0.0 % (Odin 3 with Qualcomm 0x80320048, and Turnip).\n\nIt also brings F7 to the build on which PR #629 counted every 3rd split as clean (#661 plus the mist fix). Two pipelines are rebuilt once.",
+        "evidence": "F11, U6, FL7. PR #662 body and commits (pulls/662/commits: 62b60498, parent 9d7456b0). Upstream README cave geometry: 'The flicker was counted on a build that also carries the push descriptor workaround of pull request #661 and a patch of the mist shader'.",
+        "risk": "An open PR whose final form may change. A hand port is likely. It adds a profile key that the host reads; the pack keys do not read it, and check_pack_fit proves that.",
+        "verify_on_phone": "- The PR's load-time line naming pixel shader 5ad65c0eefd09c7f and its rewritten stores (the PR counts 16).\n- In CI: check_pack_fit 'PASS'.\n- At the Kokiri Forest exit, no white ground cloud flashing at any camera angle."
+      },
+      {
+        "order": 15,
+        "id": "rd-gw",
+        "type": "fork_patch",
+        "goal": "flicker",
+        "title": "Build 3: uniform words read as the GPU will see them (DM_VK_RD_GW, from upstream android HEAD)",
+        "spec": "patches/0010, on dm/gfx/vk_android/vka_draw.c:922. Replace `static int rd_cb(void *ctx, uint64_t addr, void *out, size_t n) { (void)ctx; return cpu_read(addr, out, n); }` with upstream android HEAD's version (f885e9e7, from PR #772's series):\n\n```c\nstatic int rd_cb(void *ctx, uint64_t addr, void *out, size_t n) {\n    (void)ctx;\n    if (n && VKA_ENV(\"DM_VK_RD_GW\", 1) && vka_addr(addr, n, NULL, NULL, NULL) && vka_tex_gw_read(addr, n, out)) {\n        if (UB.n) ub_apply(addr, out, n);\n        return 1;\n    }\n    return cpu_read(addr, out, n);\n}\n```\n\nvka_tex_gw_read (vka_tex.c:937) and vka_addr (vka_mem.c:805) exist here with these signatures.\n\nDocs:\n- env_switches.tsv: `DM_VK_RD_GW switch `0` (Android, live, default 1) a uniform word read when a draw's bindings are resolved (a storage buffer's address or a texture handle) is read as the GPU will see it (guest RAM with the copies and inline updates recorded before it), not as the CPU sees it now`.\n- advanced_settings.tsv: `DM_VK_RD_GW developer Graphics text both`.",
+        "expected_effect": "Keep cave walls adds hundreds of pass breaks a frame, and there are 57-80 inline uniform updates a frame (log3 L1419, log2 L1298). With this, draws after a pass break resolve addresses and handles from the updated words instead of stale ones.\n\nIn Tears of the Kingdom it fixed walls that were gone for a frame; unmeasured on Ocarina. It is a cheap correctness pick, not an fps change.",
+        "evidence": "F8, FL6, U17. vka_draw.c:917-922: cpu_read overlays only the open pass's deferred updates, and ub_flush sends earlier ones as copies (vka_draw.c:241-260).",
+        "risk": "Low. Each word read scans the queued GPU writes under the texture lock, adding replay CPU (unmeasured). DM_VK_RD_GW=0 (live) restores the old read.",
+        "verify_on_phone": "- At the same spot and thermal status, pace cost 'draw path … sets: walk X' and 'replay thread on a core' change by less than 1 ms.\n- In step 19, the flash count with DM_VK_RD_GW=1 against =0 (set in Extra environment)."
+      },
+      {
+        "order": 16,
+        "id": "panel-touch-boost",
+        "type": "fork_patch",
+        "goal": "heat",
+        "title": "Build 3: no touch boost of the panel, and an A/B switch for the frame-rate compatibility",
+        "spec": "patches/0011:\n\n(a) android/app/src/main/java/dev/nxnative/android/GameActivity.java onCreate, right after `Native.load(id)` succeeds (line 116):\n`if (Build.VERSION.SDK_INT >= 35) { getWindow().setFrameRateBoostOnTouchEnabled(false); Native.note(\"[nxlaunch] touch frame-rate boost off (Window.setFrameRateBoostOnTouchEnabled)\"); }`\ncompileSdk is 36 (build.gradle:242).\n\n(b) dm/gfx/vk_android/vka_present.c:804 frame_rate():\n- Pass `VKA_ENV(\"DM_VK_FRAME_RATE_COMPAT\", 1) ? ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE : ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_DEFAULT`.\n- Name it in the 'window frame rate %d fps' line.\n- Read at each rate change; restart to apply.\n- The default is unchanged.\n- Add the env and advanced (developer) rows.",
+        "expected_effect": "In logs 2-3 the user played with on-screen touch controls. With this, touches should stop raising the panel to 120 Hz. DM_VK_FRAME_RATE_COMPAT=0 tests whether a DEFAULT vote, which Android's reference names for game content, lets the inner screen follow 30 Hz.\n\nRoughly 0.1-0.3 W saved if the panel then stays at 30-60 Hz (unmeasured).",
+        "evidence": "H10-H12, HL3. vka_present.c:786-807. developer.android.com: Window.setFrameRateBoostOnTouchEnabled (API 35); Surface FRAME_RATE_COMPATIBILITY_DEFAULT ('game content').",
+        "risk": "Samsung's own policy may keep 120 Hz anyway. At a 30 Hz panel, touch-to-photon latency rises by up to one 33 ms refresh. DEFAULT changes how SurfaceFlinger ranks rates, so it stays an A/B only.",
+        "verify_on_phone": "- The '[nxlaunch] touch frame-rate boost off' line.\n- '[vk] window frame rate 30 fps (FIXED_SOURCE)', or '(DEFAULT)' with the switch at 0.\n- With step 10's live readings, the pace 'panel … Hz' value stays at 30.x or 60.x during touch play."
+      },
+      {
+        "order": 17,
+        "id": "docs-costs",
+        "type": "doc_row",
+        "goal": "several",
+        "title": "Build 3: correct the stated cost of Keep cave walls and the manifest's expectations",
+        "spec": "(1) Regenerate patches/0002 with its game.tsv comment corrected (comments are not key rows). Replace 'for about 1 ms of GPU time at the 30 cap and about 1 fps uncapped in the field' with the costs against no split:\n- Odin 3: village 20.0 -> 17.8 fps at every 4th report; field 20.1 -> 16.2 at every 3rd.\n- Fold 7 dense frames: about 75-90 % of the passes and 36-42 ms of encoder CPU.\n\n(2) patches/0012: game.tsv line 221 (option DM_VK_OQ_SPLIT_PASS), description 'Costs about 2 fps in the field and the village' -> 'Costs 2-4 fps in the field and the village on a cooled Adreno 830, more CPU on a hot phone'.\n\n(3) /home/user/Compiler/banana/README.md: the Keep cave walls row ('about 1 ms') and Install step 4 ('Leave it on') become 'live per area: off in the village, the field and Castle Town if frame rate matters more'.\n\n(4) /home/user/Compiler/kit/manifests/oot-switch2.json: replace 'Draw distance Medium' in settings_in_app, which no recommend row sets, and 'Kokiri about 26-30 fps' with the measured Fold 7 numbers: status 3 6-18 fps, status 4 3-7.",
+        "expected_effect": "No runtime change. The docs stop promising what this phone cannot do.",
+        "evidence": "G5, S5, S16. patches/0002 commit text. game.tsv:221. banana/README.md 'What this build adds'. kit/manifests/oot-switch2.json.",
+        "risk": "None. Only comments and an option description change; no key row.",
+        "verify_on_phone": "- In CI: check_pack_fit.py 'PASS'.\n- The next log's '[nxlaunch] settings:' line is unchanged apart from the option's text in the launcher."
+      },
+      {
+        "order": 18,
+        "id": "pins-build3",
+        "type": "workflow_change",
+        "goal": "several",
+        "title": "Build 3: pins.env switch and test lists",
+        "spec": "/home/user/Compiler/banana/pins.env:\n- CHECK_SWITCHES=DM_VK_OQ_SPLIT_EVERY DM_VK_HOSTMEM_ARENA DM_VK_PUSH_AFTER_SET DM_VK_PSO_WAIT_MS DM_VK_PSO_WAIT_FRAME_MS DM_VK_PSO_MEM_KEEP_MB DM_VK_PREWARM_ORDER DM_VK_PREWARM_HEAVY_LANES DM_VK_MESH_EMU_START_MB DM_VK_FS_NAN_ZERO DM_VK_RD_GW DM_VK_FRAME_RATE_COMPAT\n- HOST_TESTS=t_android_auto t_android_hostmem t_android_memu t_android_psogate t_android_pworder t_android_spvpatch\n- PY_TESTS unchanged; recommend.py still runs.\n\nPicks from refs/pull/N/head need no workflow change: apply-picks.sh fetches the ref when a SHA is missing and deepens to the parent.\n\nBuild order: picks (#697 ×2, #662), then patches 0001-0012 in name order.",
+        "expected_effect": "The build fails if any new switch is missing from the Ocarina host, and the new and changed host tests run on the base and on the patched tree.",
+        "evidence": "pins.env (CHECK_SWITCHES, HOST_TESTS, PY_TESTS); banana-native-f7.yml lines 126-135 (switch check) and 264-295 (host tests); apply-picks.sh (ref fetch, union merge).",
+        "risk": "None at runtime. A pick that does not apply stops the build; the hand-port fallbacks are in steps 13-14.",
+        "verify_on_phone": "- In CI: the switch check passes; host-tests verdict 'ok' for t_android_pworder and t_android_spvpatch; check_pack_fit 'PASS'.\n- On the phone: '[nxlaunch] env DM_BUILD_COMMIT=<new>' and no '[RED]' line saying a switch is not part of this build."
+      },
+      {
+        "order": 19,
+        "id": "ab-session",
+        "type": "user_action",
+        "goal": "flicker",
+        "title": "One fixed-spot A/B session on build 3 at the Kokiri fences",
+        "spec": "Preconditions: steps 1-3 done (cool phone, warm cache, fresh restart), the overlay on, and the save at a Kokiri spot where fences or wooden objects flash. Stand still with the camera fixed.\n\nFor each arm, run 60 s:\n- Record the screen, or take 30 screenshots about 2 s apart.\n- Count the frames where a fence, wooden object, house or plant is missing, flashes or turns golden, and note the lights and fog.\n- Compare frame cost as GPU busy × MHz, not fps, because the phone warms during the session.\n\nArms 1-7 in the in-game panel › Performance (live; wait 5 s after each move):\n1. Default: Keep cave walls on, split spacing Auto.\n2. Split spacing Every 2nd.\n3. Split spacing Every report.\n4. Keep cave walls off.\n5. Keep cave walls on, spacing Auto, Dynamic state resend Each pass.\n6. As arm 5, with Dynamic state resend Every draw.\n7. Dynamic state Auto, Push descriptor fix Off.\n\nThen set every slider back to Auto. With restarts, using the Extra environment:\n- 8. DM_VK_OCCLUSION=0: every report reads 1, so no culling, no queries and no splits. Watch the lanterns, lights and fog.\n- 9. DM_VK_RD_GW=0.\n- 10. Optional: Game settings › Speedhack on (drops pixel shader 47eb514f6d5e9faf). Compare GPU busy only.\n\nRemove these lines afterwards and Share log.\n\nDecision for build 4:\n- Fences flash in arm 1 but not in arms 2-3: false zeros at every 3rd split on this driver. Go to step 22.\n- Arm 4 is no worse than arm 1: the split does not save the fences here. Go to step 20.\n- Only arm 8 removes the flashing: go to step 23.\n- Arms 5-6 remove it: go to step 21.\n- Arm 7 is worse: keep the push fix, as now.\n- Nothing helps: match the flash times to step 10's 'out of arena room' and pool-read lines.",
+        "expected_effect": "One session ranks the remaining flicker causes on driver 0x80320027, which no upstream measurement covers, and gives the frame cost of each fix at the same spot.",
+        "evidence": "FL1, FL9, UL5, F1, F7.\n- Upstream README cave geometry: the n-table, and 'Ruled out on the way: DM_VK_OCCLUSION=0: the geometry stays, but lights and fog flicker' (Odin 3).\n- log3 L1423: 818.1 reports a frame, 500.6 of them reading 0.",
+        "risk": "Nothing lasts if the sliders are set back to Auto. Arm 7 may show the #661 root shards. Arm 8 draws everything, so fps may fall or rise, and lights or fog may flicker for that run. Arms 2-3 cost frame rate while they run.",
+        "verify_on_phone": "For each arm:\n- '[vk] ctl: env DM_VK_OQ_SPLIT_EVERY=2 applied at frame N' (and likewise for the other switches);\n- the 'replay up to frame' render passes a frame;\n- step 10's 'flips per frame' (lost / regained);\n- pace GPU busy and GPU MHz.\n\nFor arm 8: 'occlusion queries: off (DM_VK_OCCLUSION=0): every samples-passed report writes 1'."
+      },
+      {
+        "order": 20,
+        "id": "cave-walls-default",
+        "type": "recommend_row",
+        "goal": "fps",
+        "title": "Build 4: Keep cave walls default from the A/B (remove patch 0002's row if the split doesn't save the fences)",
+        "spec": "Condition: in step 19, arm 4 (off) showed the fences flashing in no more frames than arm 1, and the flip counts with the split on were not lower.\n\nThen delete patches/0002-Ocarina-of-Time-profile-Keep-cave-walls-recommended-.patch, which removes game.tsv line 111: `recommend<TAB>driver.id=8,driver.version>=0x80320000<TAB>option.DM_VK_OQ_SPLIT_PASS=on`.\n- Keep cave walls is then off by default, as upstream (occlusion_split_pass off).\n- It stays a live checkbox for the Deku Tree, caves and Death Mountain Trail.\n- A choice the user made in step 6 still wins.\n\nOtherwise keep the row.",
+        "expected_effect": "Step 6's gain without toggling, in dense village and field frames:\n- about 75-90 % fewer passes;\n- about 36-42 ms less encoder CPU a frame;\n- an estimated 10-35 % less GPU work.\n\nOn the Odin 3 that was +12-24 % fps.",
+        "evidence": "G1-G5, C5, U4. Upstream README n-table. Step 19's arms 1 and 4.",
+        "risk": "Rocks and walls blink again where the split mattered, such as the Death Mountain Trail arch and the Deku Tree B1 wall; the player turns it on there.",
+        "verify_on_phone": "- The settings line reads '… Keep cave walls (Qualcomm) off (default)'.\n- The switches line has no DM_VK_OQ_SPLIT_PASS=1.\n- Replay statistics show about 150-200 render passes a frame in the village."
+      },
+      {
+        "order": 21,
+        "id": "pr653-ds-resend",
+        "type": "upstream_change",
+        "goal": "flicker",
+        "title": "Build 4, only if A/B arms 5-6 removed the flashing: PR #653 plus the Qualcomm pass-begin depth/stencil resend",
+        "spec": "picks.tsv: `16a21323410894936c28258f129631b8e658c273<TAB>dm/gfx/vk_android/vka_draw.c<TAB>refs/pull/653/head`. It was merged 30 Nov (parent 1f5c4a60) and calls dy_forget_ds() after each graphics pipeline bind.\n\nThen a patch, in rp_begin: replace vka_draw.c:722 `R.on = 1; vka_n_rp++; if (g_dyn_filter == 2) vka_dyn_invalidate();` with:\n`R.on = 1; vka_n_rp++; if (g_dyn_filter == 2) vka_dyn_invalidate(); else if (V.driver_id == VK_DRIVER_ID_QUALCOMM_PROPRIETARY) dy_forget_ds();`\nThis is PR #772 commit 4dba2b85's line. Add a forward declaration `static void dy_forget_ds(void);` above rp_begin, as upstream has near the top.",
+        "expected_effect": "If Qualcomm 512.800.39 drops depth or stencil state at binds or pass begins, this removes the one-frame wrong depth tests: objects missing or showing the sky.\n\nThe cost is about 10-15 states sent again per bind (816-839 binds a frame) and per pass begin (333-522 a frame): roughly 1 ms of encoder CPU a frame.",
+        "evidence": "U7, UL4. PR #653 body: Princess Peach hung in more than 20 of 20 runs on 0x802a4035 before, 0 of 4 after. rendering.md 'Cached dynamic state dropped within a pass on older Qualcomm drivers'. log3 L1591: 'pipelines 0.06 (816)', 'dynamic state 0.04 (568)'.",
+        "risk": "No evidence that this driver drops the state. If arms 5-6 did not help, skip it.",
+        "verify_on_phone": "- Pace cost 'dynamic state X ms (N)': N rises from about 570 to several thousand a frame.\n- The flash count at the spot matches arm 5's."
+      },
+      {
+        "order": 22,
+        "id": "split-every-2",
+        "type": "profile_row",
+        "goal": "flicker",
+        "title": "Build 4, only if A/B arm 2 was clean and arm 1 was not: occlusion_split_every 2",
+        "spec": "dm/games/0400486024DEC000/game.tsv line 135: `occlusion_split_every<TAB>3` -> `occlusion_split_every<TAB>2`. Update the comment above it with the step-19 counts for Fold 7 driver 0x80320027. Not a key row. A zero-hold filter (FL2) is the alternative only if step 10 shows stable addresses and isolated one-frame zeros.",
+        "expected_effect": "Removes the remaining false-zero drops that arm 2 removed.\n\nThe cost, measured in the Odin 3 field sweep: 16.2 -> 14.4 fps (-11 %) and 763 -> 1,070 passes (+40 %). On this phone that is also about 10-15 ms more encoder CPU in dense frames.",
+        "evidence": "FL1, FL11. PR #629 tables. Upstream README 'Cost of 3 against 4': n=2 had 0 of 16 and 0 of 30 drop-outs.",
+        "risk": "Lower fps on a phone that is already far below 30, so weigh it against step 20. Measured only on another driver build until step 19 confirms it here.",
+        "verify_on_phone": "- Replay statistics show about 40 % more render passes a frame than at every 3rd.\n- Step 10's 'flips per frame' at the fence spot near 0."
+      },
+      {
+        "order": 23,
+        "id": "occlusion-visible-mode",
+        "type": "fork_patch",
+        "goal": "several",
+        "title": "Build 4, only if A/B arm 8 alone kept the fences: a no-query 'fully visible' occlusion mode (DM_VK_OCCLUSION=2) to test, then maybe default",
+        "spec": "In vka_exec.c:\n- oq_on() (line 211): `int m = VKA_ENV(\"DM_VK_OCCLUSION\", 1); if (m == 2) { g_oq_vis = 1; VLOG(\"occlusion queries: off (DM_VK_OCCLUSION=2): every samples-passed report reads fully visible\"); return 0; }`.\n- post_run's constant for SAMPLES_PASSED (about line 389): `g_oq_vis ? (uint64_t)1 << 24 : 1` instead of 1.\n- Update the DM_VK_OCCLUSION env_switches row.\n\nA/B on the phone: lights, lanterns, flares and fog against arms 1 and 8. Only if they look right, make 2 the F7 default on driverID 8: `VKA_ENV(\"DM_VK_OCCLUSION\", V.driver_id == VK_DRIVER_ID_QUALCOMM_PROPRIETARY ? 2 : 1)`. Keep cave walls is then irrelevant.",
+        "expected_effect": "No occlusion queries (838-1,333 a frame) and no splits. No false culls: fences, rocks and walls stay.\n\nThe game then also draws what it really occludes (61 % of reports read 0 in log3), so GPU work moves both ways:\n- an Adreno 840 with the split off measured -6.9 ms of 42.7 (-16 %) with queries off;\n- on this phone, with the split on, the gain adds the split's estimated 10-35 % of GPU work and 36-42 ms of encoder CPU in dense frames.",
+        "evidence": "G7, GL2, F1, FL9. vka_exec.c:198-214, 250-272, 386-390. Upstream README line 102 ('occlusion queries off saved 6.9 ms'), line 305 ('DM_VK_OCCLUSION=0: the geometry stays, but lights and fog flicker') and line 414 (the constant 1 is 'a third state').",
+        "risk": "Research grade, unmeasured anywhere. Lights, flares and fog volumes that use the counts may show through walls or still flicker, and dense views draw more. Make it the default only after a phone A/B shows lights and fog right.",
+        "verify_on_phone": "- 'occlusion queries: off (DM_VK_OCCLUSION=2): every samples-passed report reads fully visible'.\n- The occlusion stats line reads '(not counted: …)'.\n- Replay statistics show about 140-200 render passes a frame.\n- Draws a frame and pace GPU busy against arm 1."
+      },
+      {
+        "order": 24,
+        "id": "async-commit",
+        "type": "fork_patch",
+        "goal": "fps",
+        "title": "Later, only if light views stay recording-bound after the split is off: asynchronous final submit",
+        "spec": "Condition: after steps 6 and 20, a status-2/3 log still shows 'encoder drain' of 10 ms or more in windows where 'replay recording' exceeds GPU busy p50.\n\nIn vka_exec.c sub_commit (lines 915-945):\n- Stop waiting for the encoder at commit (vka_enc_stop).\n- Hand vkEndCommandBuffer, the timestamp write and vka_submit_fence to the encoder ring as one call, as part_submit already does for chunk parts (lines 723-737, 824).\n- Keep vka_up_flush first, on the replay thread, so queue order holds.\n- At the next vka_rp_sub_begin, queue the new command buffer's reset and begin through the encoder (as vka_enc_switch does) instead of syncing.\n- Route the direct qf.reset and qf.write calls through the encoder too.\n\nAdd a live switch DM_VK_ENC_ASYNC_COMMIT (1 new, 0 the old drain) with env and advanced rows.",
+        "expected_effect": "Takes the encoder drain off the replay thread's critical path: 11-16 ms a frame in light windows. Estimated: log2 f1184 17.9 -> about 21 fps and f1259 14.7 -> about 18.5, up to the GPU limit (47-54 ms p50 at status 3). Nothing in GPU-bound windows.",
+        "evidence": "C1, C8, CL8. log2 L1283 and L1333 (drain 12.0 and 16.2 ms); log2 longframe L960.",
+        "risk": "Medium-high complexity: ordering across uploads, gates, timeline signals, hang reports and every caller of vka_enc_sync (vka_tex.c:154, vka_draw.c:2199, chunk()). It cannot be tested here and needs a long phone run with the switch A/B. After step 20 removes most pass calls, its value is unknown.",
+        "verify_on_phone": "- At the same light spot, pace cost 'commit X (encoder drain Y)' has Y near 0, and 'replay recording' falls by the old drain.\n- No '[RED]' fence or hang lines.\n- fps rises only in CPU-bound windows."
+      },
+      {
+        "order": 25,
+        "id": "pr777-keepalive",
+        "type": "upstream_change",
+        "goal": "stability",
+        "title": "Later, optional: PR #777 (open): keep a suspended game from being the low-memory killer's first target",
+        "spec": "picks.tsv: `fd4029315734e582a24547e5e90ea031051ee653<TAB>android/app/src/main/java/dev/nxnative/android/GameKeepAlive.java android/app/src/main/java/dev/nxnative/android/GameActivity.java android/app/src/main/AndroidManifest.xml<TAB>refs/pull/777/head`\n\n- Its parent is the post-squash 9d7456b0. If GameActivity.java or the manifest conflict, port by hand: a specialUse foreground service in the :game process, started once the game runs and its screen is resumed, with its permission and property entries.\n- Apply it before step 16's GameActivity patch.",
+        "expected_effect": "A backgrounded Ocarina ranks as perceptible: oom_score_adj 700 -> 50, or 200 with another app in front (Odin 3). Log1's kill came after the app went to the background in the middle of a 35.7 s frame. No fps or heat change.",
+        "evidence": "U20. PR #777 commit message (fd402931). log1 L1123-L1130.",
+        "risk": "An open PR. It shows a notification while playing (with the notification permission), Android 16's foreground-service rules are untested here, and it has no off switch.",
+        "verify_on_phone": "- After a minute in another app, the game resumes in place, with no new launch header in its log.\n- Optional: `adb shell cat /proc/<game pid>/oom_score_adj` reads 50-200 while the game is in the background."
+      }
+    ],
+    "tradeoffs": [
+      "Keep cave walls (steps 6, 20, 22): turning it off saves an estimated 10-35 % of GPU work and 36-42 ms of encoder CPU in dense frames, but occlusion false zeros can again blink out rocks, walls and fences. Splitting at every 2nd report removes more of those drops for about 11 % fps.",
+      "Distance levers (steps 4-5): 13-41 % less GPU work at the measured spots. The price is grass and scenery popping in nearer, a haze at the cut and visible shadow lines. They lower heat only once frames fit under the 30 cap.",
+      "GPU floor that follows the frame (steps 7, 9): cooler menus and loading screens. The cost is a short ramp when a light scene turns heavy, and possibly a floor that oscillates in scenes near 33 ms. Gameplay clocks are unchanged.",
+      "Mesh arena (step 12): fewer one-frame mesh losses, for 100-290 MiB more device memory on a phone that already ran at 0.9-1.5 GB available, so more texture evictions.",
+      "Copying the official cache (step 2): it saves the first sessions' compile heat, but a refused stamp overwrites F7's own compiled pipelines. That is why the backup comes first.",
+      "RD_GW (step 15) and #653 (step 21): correctness on the replay thread, which is CPU-bound, at a CPU cost that is unmeasured for RD_GW and about 1 ms a frame for #653.",
+      "No-query visible mode (step 23): it could remove both the splits and the queries and keep every object, but lights, flares and fog may show through walls. It is research until a phone A/B.",
+      "Panel at 30-60 Hz (steps 8, 16): about 0.1-0.3 W saved, for up to one 33 ms refresh more touch-to-photon latency.",
+      "Async commit (step 24): an estimated +15-25 % in CPU-bound light views at status 2-3, with a medium-high ordering risk that only a phone run can check.",
+      "Playing time against clocks: a cool start buys a few minutes near full clocks. Long sessions still settle at thermal status 2-3 without an active cooler."
+    ],
+    "not_doing": [
+      {
+        "item": "PR #710 as merged (024b2509, floor_def)",
+        "why": "On this host-DCVS kernel it makes an unset DM_VK_GPU_FLOOR 0, which also sets the auto floor's top to 0. Borderline-30 scenes would then run on the governor alone. That is the state in which Donkey Kong Bananza stuck at 20 fps on an Adreno 840 (frame-rate.md), and Ocarina's own controller already toggled interval 2 <-> 3 76 times in log3. Step 9 gets the same savings in menus and keeps the floor in frames near the period. No measurement of #710 on Qualcomm's driver exists."
+      },
+      {
+        "item": "Holding the prewarm while the phone is hot (HL5, CL3, SL10)",
+        "why": "Contested. It saves little CPU at status 4, where log3 already ran one compile at a time. The missing pipelines move to the frame path or the async threads, which means more pop-in; upstream chose the opposite. Step 2 removes the same compile heat without the pop-in."
+      },
+      {
+        "item": "Frame rate cap 20, or Hold 60 at the 30 cap (SL1, SL18, CL14)",
+        "why": "Refuted in verification. At status 3 no gameplay window reached 20 fps (6.0-17.9), so a 20 cap would neither lock 20 fps nor save heat."
+      },
+      {
+        "item": "Thermal-adaptive draw distance, or a thermal 20-fps step (HL14, SL9)",
+        "why": "Contested, with no adaptive benefit shown on this phone. Defining dm_thermal_now() on Android would also trigger the iOS 30-fps cap at state 2 and change the probe gates. Cuts that change in mid-play add pop-in."
+      },
+      {
+        "item": "Classic render passes (DM_VK_CLASSIC_RP=1)",
+        "why": "Every graphics pipeline would be rebuilt against VkRenderPasses: minutes of hot compiles at one compile at a time under 4 GB free, with draws skipped until their pipelines exist. GPU time was unchanged on an Adreno 840, and it did not fix the vanishing tree. Revisit only after steps 2 and 20, as a CPU A/B."
+      },
+      {
+        "item": "PR #523 (mesh look-ahead across render conditions; open, head c1dfd152)",
+        "why": "About 1-2 ms of GPU work at throttled clocks (Odin 3: -0.7 ms), and the PR does not merge cleanly onto our vka_exec.c. A wrong condition evaluation would skip or draw model draws and clears: a flicker risk for a small gain."
+      },
+      {
+        "item": "PR #620 (one mesh arena per batch; open, head 33225fa4)",
+        "why": "A manual port with reuse-ordering risk. Step 12 removes most overflow frames first. Take #620 if step 12's memory cost or remaining overflows show up."
+      },
+      {
+        "item": "PR #700's texture-cache give-back switches as defaults",
+        "why": "They are off upstream and were measured on Turnip in 2 runs. An evicted GPU-written image comes back empty when reused, a one-frame glitch that works against the flicker goal. At 0.9-1.5 GB available, IMG_GPU_AVAIL_MB=1536 would evict during most of play."
+      },
+      {
+        "item": "PRs #601, #603, #604, #590, #612/#642, #576/#575, #754",
+        "why": "- #601: our logs bound its gain to 12-18 pass ends a frame.\n- #603: rebased after the hand-over, and it gains little while the GPU is capped.\n- #604: improves latency only.\n- #590: nothing shows that Ocarina writes FragDepth.\n- #612/#642: no host hold sticks here (pace 'interval 2 100 %'), and it is a large hle_nvn.c port.\n- #576 boot hold: Ocarina's 3,469 keys exceed its 300 s limit.\n- #754: rebuilds every pipeline, and GPU time barely follows pixels."
+      },
+      {
+        "item": "Incremental push descriptors (DM_VK_PUSH_DELTA, PR #772's default)",
+        "why": "This driver already needs PR #661's push workaround. The saving is unmeasured: pushes cost 4.6-7.6 ms of encoder time a frame, and a partial push still makes the call."
+      },
+      {
+        "item": "Changes that would need a new Prepare",
+        "why": "Hard constraint: the official app's pack must keep fitting, and check_pack_fit.py would fail the build. This rules out:\n- #762's build row and #657's patches.py;\n- translator and chain PRs #648, #765, #726, #733, #722, #608;\n- rewriter PRs #616, #611, #694, #756, #586;\n- any nvn_* or shader_* row, the shader tables, and the packer stage."
+      },
+      {
+        "item": "Resolution, upscaler or vegetation changes",
+        "why": "Performance, SGSR1 and Full vegetation off are already the fastest measured choices, and GPU time barely follows scene size (Max performance 37.2 ms against Performance 39.0 ms)."
+      },
+      {
+        "item": "DM_VK_ENC_SPIN=0, DM_VK_EVENT_WAIT=0, DM_VK_PCACHE_SAVE_S / DM_MEM_RSSLOG tweaks, Instanced draws, larger DM_VK_CHUNK",
+        "why": "Unmeasured or small:\n- spinning off may slow the hand-off in recording-bound light views;\n- event waits off brings back the lighting order bugs;\n- the save and rss tweaks are 1-3 % of a core and remove diagnostics;\n- instanced runs end at every occlusion report (1,286 reports for 1,805 draws a frame);\n- larger chunks mostly move End work to the commit."
+      },
+      {
+        "item": "A zero-hold filter for occlusion counts (FL2), now",
+        "why": "Unverified. It needs step 10 to show stable report addresses and isolated one-frame zeros first, and held zeros could also hide light and fog changes."
+      },
+      {
+        "item": "Turnip as the daily driver, or a Turnip control run now",
+        "why": "About 20 % slower than the system driver in Kokiri on an Odin 3, and it would start with a cold cache. Use it as a control run only if step 19 leaves the cause open."
+      },
+      {
+        "item": "PR #703 (thermal relief)",
+        "why": "Open and stacked on the FSR4-NPU PR #675. Its spin-off part has not been measured on its own."
+      }
+    ]
+  },
+  {
+    "name": "Banana Native F7 b4/b5: fix the dropped draws first, measure the fence flash on driver 0x80320027, then cool the phone",
+    "approach": "The plan puts visual correctness first. It uses two builds and one phone session.\n\n**Build b4 (one CI run): fixes**\nThese are cheap and backed by upstream. Each targets a draw loss that the logs show, or one that upstream now handles on Qualcomm:\n- PR #620: the mesh arena per batch, plus a shared high-water mark. Arena overflow cost whole mesh draws in 4-5 frames per session (6aaa2771 L1053/L1106/L1197/L1255; b808f6f8 L915-L1103).\n- PR #653, plus upstream's re-send of depth/stencil state at each pass begin on Qualcomm. Keep cave walls adds 300-900 pass begins a frame.\n- Upstream's DM_VK_RD_GW uniform-word read.\n- PR #662's fix for the mist NaN.\n\n**Build b4: instruments**\nThe fence and wood flash on this phone's driver 0x80320027 (512.800.39) has no proven cause. Every clean upstream count comes from 0x80320048. So b4 adds measurement instead of guesses:\n- Per-address counters in the log for occlusion counts that flip between zero and nonzero.\n- An opt-in zero-hold (DM_VK_OQ_HOLD).\n- The A/B switches as live sliders in the in-game panel.\n\nb4 also takes PR #710 (the GPU clock floor goes to the governor on this host-DCVS kernel), a panel-rate patch behind a switch, and PR #697 if it applies cleanly.\n\n**The phone session**\nOne A/B session of about 15 minutes at two fixed Kokiri spots, plus two short restart runs: DM_VK_OCCLUSION=0, and DM_VK_NANSCAN for the golden flashes. The results fill a decision table for b5's defaults. One open question is whether Keep cave walls can go off by default. That would be the only large fps and CPU gain that costs nothing visually, and only if a cheaper cure keeps the walls.\n\n**Heat and frame rate**\nThese come mostly from the phone:\n- Keep it out of thermal status 4. That 160-222 MHz GPU clamp is behind the 3-7 fps.\n- Finish the pipeline cache once.\n- Charging and case habits.\n- #710 cools menus and loading.\n\n**Constraints**\nEverything stays inside the pack-fit rules: host renderer, launcher Java, docs/*.tsv, and game.tsv rows that neither key reads. Proof is check_pack_fit.py plus an unchanged 'shader chain c87c663335cf' log line.\n\n30 fps is promised only for menus and loading. Kokiri gameplay stays well below it on this passively cooled phone.",
+    "feasibility": {
+      "statement": "**Where 30 fps holds:** title, menus and loading, at any temperature (27.7-30.2 fps measured even at thermal status 4 with the GPU at 160 MHz).\n\n**Where it does not:** no Kokiri gameplay view on this phone holds a steady 30 fps minimum.\n- A dense village frame costs 45-63 M GPU cycles. That is 68-142 ms at the sustained 443-660 MHz, and still 38-57 ms at the 1.1-1.2 GHz peak, which these logs never reached.\n- The replay and encoder need 48-78 ms of CPU at the throttled 1-2 GHz caps.\n- 30 fps at sustained clocks allows only 15-22 M cycles a frame.\n- Even the fan-cooled Odin 3 (same Adreno 830, 1,050 MHz) runs the village and Hyrule Field at 16-20 fps.\n\n**The largest frame-rate lever is temperature.** Status 3 gave 6-18 fps in Kokiri; status 4 gave 3-7 fps. That is a 2.0-4.1x difference in GPU clock at the same cost per draw.\n\n**Visual fixes cost frame rate.** They cost a little (the depth-state re-send, about 1 ms of encoder time), or a lot (keeping the occlusion split, about 20% of GPU time and 36-42 ms of encoder CPU in a heavy frame). Build b5 can win that back only if S7 shows the walls hold without the split.\n\n**Realistic best at thermal status 2-3:**\n- Kokiri light views: 15-20 fps.\n- Dense village views: 7-12 fps.\n- Hyrule Field and Castle Town: roughly 5-15 fps, with distance cuts the user chooses.\n- Any 3D area at status 4: 3-7 fps.",
+      "by_area": [
+        {
+          "area": "Title screen, menus, loading",
+          "expected_fps": "30 (measured 27.7-30.2)",
+          "conditions": "Any thermal status, even 4 at 160 MHz (6aaa2771 pace L484-L853). With #710 the GPU stops sitting at its cap there (it read 660/660 at 0.1 ms GPU busy, 659ef007 L503).",
+          "confidence": "high (measured)"
+        },
+        {
+          "area": "Kokiri Forest light views (about 800-1,200 draws: paths, looking into the woods)",
+          "expected_fps": "15-20 sustained; 3-7 at status 4; low-to-mid 20s for the first minutes from a cool start",
+          "conditions": "At status 3 these views are CPU-bound: recording 55-88 ms against 35-54 ms of GPU (b808f6f8 L1282, L1332). The cool-start figure assumes CPU and GPU clocks about twice those of status 3 (not measured). Not a steady 30.",
+          "confidence": "medium (measured at status 3; cool-start figure estimated)"
+        },
+        {
+          "area": "Kokiri village dense views (about 2,400-3,400 draws)",
+          "expected_fps": "7-12 sustained; 3-5 at status 4; +15-25% only if b5 can turn Keep cave walls off",
+          "conditions": "GPU-bound at 45-63 M cycles a frame (b808f6f8 L1167-L1366: 7.4-8.6 fps at status 3; 6aaa2771 L1341-L1590: 2.8-4.6 fps at status 4). Even at the peak clock this is 38-57 ms.",
+          "confidence": "medium-high"
+        },
+        {
+          "area": "Interiors (Link's house, shops)",
+          "expected_fps": "About 18-25 sustained; 30 while the phone is cool",
+          "conditions": "Not measured on this phone. Scaled from upstream's Adreno 840 house at the Performance preset (17.6-22 ms of GPU). No log here has an interior window.",
+          "confidence": "low"
+        },
+        {
+          "area": "Deku Tree",
+          "expected_fps": "About 16-24 sustained; 30 while cool",
+          "conditions": "Scaled from the Odin 3 (26.1 ms of GPU at n=3, 1,050 MHz) to 443-660 MHz. Needs Keep cave walls on.",
+          "confidence": "low"
+        },
+        {
+          "area": "Hyrule Field",
+          "expected_fps": "About 8-12 sustained; about 10-15 with Draw distance Medium (150) plus Fog at the cut Light",
+          "conditions": "Odin 3: 16.2 fps at n=3, warm and at status 3. The distance cut saves about 25% of GPU time (upstream, Adreno 840), but far scenery pops in at the cut.",
+          "confidence": "low-medium"
+        },
+        {
+          "area": "Castle Town market",
+          "expected_fps": "About 5-12 sustained",
+          "conditions": "Odin 3: 18.8 fps at n=4. Upstream also saw 4-5 fps at status 3 under memory pressure. This phone already runs with 0.9-1.5 GB available, so swap stalls and low-memory kills are a risk.",
+          "confidence": "low"
+        },
+        {
+          "area": "Any 3D area at thermal status 4",
+          "expected_fps": "3-7 (measured 0.5-6.8)",
+          "conditions": "The system clamps the GPU at 160-222 MHz (6aaa2771 L123, pace L1131-L1590). Nothing in Banana raises that cap: only a cooler phone does.",
+          "confidence": "high (measured)"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "order": 1,
+        "id": "arena-620",
+        "type": "upstream_change",
+        "goal": "flicker",
+        "title": "Take PR #620 (mesh-through-compute arena handed out per batch) plus a shared high-water mark, so no submission drops its mesh draws",
+        "spec": "**picks.tsv** — append after the #661 row; both from refs/pull/620/head (open PR by drew2388, head 33225fa418aa):\n- 281aaf2a232f843a543234a2a927a4d902684d14<TAB>dm/gfx/vk_android/vka_exec.c dm/gfx/vk_android/vka_memu.c dm/gfx/vk_android/vka_memu.h dm/gfx/vk_android/vka_memu_abi.h dm/gfx/vk_android/vka_memu_draw.inc docs/env_switches.tsv<TAB>refs/pull/620/head<TAB>docs/env_switches.tsv\n- 33225fa418aa43409789c8402c8931aabc8b41eb<TAB>dm/gfx/vk_android/vka_exec.c dm/gfx/vk_android/vka_memu.c docs/env_switches.tsv<TAB>refs/pull/620/head<TAB>docs/env_switches.tsv\n\nLeave out dm/tools/tests/test_vka_memu.py, docs/agents/symptoms.md and docs/reference/rendering.md.\n\nNeither upstream/diff-base-to-android.stat nor diff-ours-to-android.stat lists a vka_memu* file, so those four files are the same in v0.3.54, in our tree and in android HEAD. Only vka_exec.c (memu_walk reading vka_memu_batch_cap) can conflict. If it does, hand-port those lines into the fork patch below.\n\n**Fork patch 0004** (dm/gfx/vk_android/vka_memu.c, vka_memu_arena()):\n- Add `static uint32_t g_ar_hw;` (in words).\n- Where a reused slot's VKA_MEMU_CTL_ASKED exceeds its words and it grows to w, set g_ar_hw = max(g_ar_hw, w).\n- At every take, if a->buf && a->words < g_ar_hw, call arena_free(a) and remake it at g_ar_hw.\n- A new slot starts at max(4u<<20, g_ar_hw).\n- The growth line adds 'for every arena'.\n\nToday each of the NARENA=6 slots grows on its own. That is why the logs need 4-5 overflow frames before all slots are big enough.\n\n**docs/advanced_settings.tsv:** add developer rows DM_VK_MESH_EMU_RESET and DM_VK_MESH_EMU_BATCH. test_advanced_settings needs one row for each env row.\n\n**pins.env:** CHECK_SWITCHES += DM_VK_MESH_EMU_RESET DM_VK_MESH_EMU_BATCH. t_android_memu is already in HOST_TESTS.",
+        "expected_effect": "**The cause.** When a submission's mesh output did not fit the arena, every later mesh record in it was drawn with 0 workgroups (memu_common.glsl alloc() returns 0xffffffff, and place() sets the total to 0). Houses, plants and foliage go missing for that frame. Their samples-passed reports read 0, so the game culls them for the next frames: a pop out and back, and a sky-coloured silhouette where the depth prepass already ran.\n\n**How often:**\n- 4 such frames in 775548bf (6aaa2771 L1053, L1106, L1197, L1255).\n- 5 in fa69b84 (b808f6f8 L915, L918, L932, L1100, L1103).\n- 1 in 659ef007 (L1221).\n\n**Expected after the fix.** Batches here hold 2.1-2.3 draws (b808f6f8 L1304, 6aaa2771 L1425), so an arena handed out per batch should stay at 16 MiB. On Turnip, #620 saw no batch above 16 MiB in Castle Town, where whole submissions had asked for 76.3 MiB.\n- 0 overflow frames, or at most 1 per session with the high-water mark.\n- Up to about 288 MiB less device memory than six 64 MiB slots.\n- GPU time unchanged (the PR's medians were as before).",
+        "evidence": "Flicker dossier F3 and F2. Source: vka_memu.c:122-176 (NARENA 6, a 16 MiB start, growth only when a slot is reused); memu_common.glsl alloc() L12-17 and place() L20-32. PR #620: body, commit 281aaf2a (parent ba6094da) and commit 33225fa4. The dossier's FL4/FL5 notes say to expect fewer overflows, not none; the high-water mark covers the rest.",
+        "risk": "- The PR is open and listed mergeable:false against android HEAD.\n- On Qualcomm it ran only 12 minutes, on driver 819.2.\n- Reusing the arena depends on the next batch's first full barrier ordering the earlier draws.\n\nDM_VK_MESH_EMU_RESET=0 (live) restores one arena per submission. The high-water mark costs memory only after an overflow.",
+        "verify_on_phone": "In a 10-minute Kokiri session:\n- No line contains both 'of arena' and 'not drawn'.\n- At most one 'asked for … MiB of arena' growth line appears.\n- The 300-frame line 'mesh draws through compute: N draws in M batches (… a batch), … 0 not prepared' is still there with similar counts.\n- 'mesh look-ahead stops per frame' names the batch size in force.\n- A screen recording across area loads and camera turns shows no frame with houses or plants missing."
+      },
+      {
+        "order": 2,
+        "id": "depth-state-653",
+        "type": "upstream_change",
+        "goal": "flicker",
+        "title": "Set depth and stencil state again after each pipeline bind and at every pass begin on Qualcomm (PR #653 plus upstream's rp_begin line)",
+        "spec": "**picks.tsv:** 16a21323410894936c28258f129631b8e658c273<TAB>dm/gfx/vk_android/vka_draw.c<TAB>refs/pull/653/head\n- Merged 30 Nov; the second commit, 8b065c57, is docs only.\n- It adds static dy_forget_ds() after the DY_SET macros.\n- It calls dy_forget_ds() after the three graphics pipeline binds in draw_body (our vka_draw.c:2699, 2713, 2731). The context there is identical to upstream's.\n\n**Fork patch 0005** (vka_draw.c):\n- Add the forward declaration `static void dy_forget_ds(void);` next to `void vka_dyn_invalidate(void);` at line 161.\n- In rp_begin, line 722 now reads `R.on = 1; vka_n_rp++; if (g_dyn_filter == 2) vka_dyn_invalidate();`. Change it to `R.on = 1; vka_n_rp++; if (g_dyn_filter == 2) vka_dyn_invalidate(); else if (V.driver_id == VK_DRIVER_ID_QUALCOMM_PROPRIETARY) dy_forget_ds();`.\n- This is upstream android HEAD's line, from #772 commit 4dba2b85. Nothing else of #772 is taken, incremental pushes included.",
+        "expected_effect": "Applies if driver 0x80320027 (512.800.39) drops depth test, write or compare state, or stencil state, at a pipeline bind or when rendering begins. Most of the 333-522 pass begins a frame come from Keep cave walls' splits (6aaa2771 L1419, b808f6f8 L1298).\n\nWith stale depth state, an EQUAL-tested lit draw fails and shows the sky (yellow-white in Kokiri), and its report reads 0: a golden flash, then a pop. After the fix, the draws following each pass begin no longer run with stale depth state.\n\nCost: about 10-15 more state calls per bind and per pass, about 1 ms of encoder time in a heavy frame.",
+        "evidence": "- #653 commit 16a21323: on an Adreno 740 (driver 0x802a4035) Princess Peach hung in every run without it.\n- Upstream vka_draw.c hunks @@ -719 (rp_begin) and @@ -1881 (dy_forget_ds) in review7/upstream/diff-ours-to-android.patch.gz.\n- rendering.md: 'Cached dynamic state dropped within a pass on older Qualcomm drivers'.\n\nContested:\n- On 512.800.72 upstream counted 0 drop-outs at n=3 without either change (README cave geometry).\n- On 512.762.41 a per-pass reset did not fix OCTOPATH.\n- Nobody has shown that 512.800.39 drops this state.",
+        "risk": "Low. This is upstream's current behaviour on every Qualcomm driver. It costs about 1 ms of encoder time and may fix nothing on its own; S7 arm B (Every draw) then tests the superset.",
+        "verify_on_phone": "- In the pace cost line 'encoder calls ms (count): … dynamic state X (N)', N rises from about 560 (6aaa2771 L1342) to several thousand at the same spot.\n- 'passes' and fps stay the same within noise.\n- The visual result is judged in S7 arm A against the 775548bf session."
+      },
+      {
+        "order": 3,
+        "id": "oq-flips-hold",
+        "type": "fork_patch",
+        "goal": "flicker",
+        "title": "Occlusion flip counters in the log, and an opt-in zero-hold DM_VK_OQ_HOLD (off by default in b4)",
+        "spec": "**Fork patch 0006** — dm/gfx/vk_android/vka_exec.c, all under g_oq_mu as now:\n\n(1) After the statistics on line 210, add:\n`enum { OQH_N = 1 << 15 }; static struct { uint64_t addr, f_nz; uint8_t nz; } g_oqh[OQH_N]; static uint64_t g_oqs_lost, g_oqs_regain, g_oqs_held;`\n\n(2) In oq_done() (line 278), kind 5, after `g_oq_acc += sum;` (line 290), add:\n`uint64_t out = g_oq_acc, f = vka_frame(); uint32_t h = (uint32_t)(((o->addr >> 4) * 0x9E3779B97F4A7C15ull) >> 49); if (g_oqh[h].addr == o->addr) { if (g_oqh[h].nz && !g_oq_acc) g_oqs_lost++; else if (!g_oqh[h].nz && g_oq_acc) g_oqs_regain++; int hold = o->mode ? VKA_ENV(\"DM_VK_OQ_HOLD\", 0) : 0; if (!g_oq_acc && hold > 0 && f - g_oqh[h].f_nz <= (uint64_t)hold) { out = 1; g_oqs_held++; } } else { g_oqh[h].addr = o->addr; g_oqh[h].f_nz = 0; } g_oqh[h].nz = g_oq_acc != 0; if (g_oq_acc) g_oqh[h].f_nz = f;`\nThen write `{out, ticks}` on line 292 instead of `{g_oq_acc, ticks}`. Declare `uint64_t vka_frame(void);` if needed.\n- g_oq_acc keeps the true count.\n- Only a count that started at a reset is held (o->mode: one object's own count). Ocarina resets before every report: 818.1 resets and 818.1 reports a frame (6aaa2771 L1423).\n\n(3) Every 5 s, with a now_ns() check in oq_done, log:\n`VLOG(\"occlusion flips up to frame %llu (%.1f s): %.1f reports a frame; %.1f lost and %.1f regained a frame (an address whose last count was above 0 reads 0, and the reverse); %.1f zeros held a frame (DM_VK_OQ_HOLD=%d)\")`\nAppend the same three per-frame numbers to oq_stats' 300-frame line (line 300).\n\n(4) dm/gfx/vk_android/vka_tex.c:2552: change `g_pfb_logged + 1800` to `+ 300`. The 'texture pool reads' line then reports 'evicted and read again' often enough to test the eviction lead.\n\n(5) docs/env_switches.tsv: add a switch row DM_VK_OQ_HOLD: '=<frames> (Android, live, Banana Native F7, default 0 = off) a counted samples-passed report that started at a reset and reads 0, at an address whose last count above 0 is at most that many frames old, writes 1'. The docs/advanced_settings.tsv row is in S6. pins.env: CHECK_SWITCHES += DM_VK_OQ_HOLD.",
+        "expected_effect": "**The counters.** Each A/B arm gets one objective number. With correct counts, a still camera shows few flips (moving NPCs and insects only). The driver's false zeros show up as lost ≈ regained > 0.\n\n**The hold, at DM_VK_OQ_HOLD=6.** An isolated false zero writes 1, so the game does not cull the fence or canopy two frames later. Upstream README L298: at n=4 two forest reports read 0 in 18% of frames, and at n=5-8 in 29-43%. A 6-frame hold covers runs of up to 6 frames.\n\n**What it cannot fix: persistent zeros:**\n- the cave hole, in 476 of 540 frames;\n- the run of reports at positions 370-415 of one long pass that read 0 in 60-95% of frames with the split off.\nSo Keep cave walls stays on.\n\n**Cost:** an object that is really hidden is drawn for up to 6 more frames. That costs GPU time only.\n\nThe same hold also covers light reports, if a light's report flipping to 0 is behind the golden flashes.",
+        "evidence": "- Flicker dossier F1 and F2 (levers FL2 and FL3).\n- Source: vka_exec.c:243-298 (oq_reset, oq_report, oq_done) and :300 (oq_stats).\n- 6aaa2771 L1423: 500.6 of 818.1 reports read 0. b808f6f8 L1302: 603.4 of 1,285.9.\n- Upstream README, cave geometry: the n-table and the screenshot counts at n=3 and n=4.",
+        "risk": "Contested.\n- Nobody knows yet whether Ocarina's report addresses stay with one object. If several objects share an address, 'held' and the draw count rise. No geometry is lost, only GPU time, and the counter shows it as hundreds of flips a frame at a still camera.\n- Lights, flares and fog that read the count see 1 instead of 0 for up to the hold length after they become occluded. Upstream's constant 1 made lights and fog flicker.\n\nThat is why the default is 0 in b4.",
+        "verify_on_phone": "- A new 'occlusion flips up to frame …' line every 5 s.\n- At a still camera, a baseline with lost and regained a frame above 0 means false zeros are present.\n- With the S6 slider at '6 frames', 'held' is above 0 and the fence and canopy flashes stop.\n- 'replay up to frame … per frame N draws' rises by less than 5%."
+      },
+      {
+        "order": 4,
+        "id": "rd-gw",
+        "type": "fork_patch",
+        "goal": "flicker",
+        "title": "Read uniform words as the GPU will see them after a pass break (upstream's DM_VK_RD_GW)",
+        "spec": "**Fork patch 0007** — dm/gfx/vk_android/vka_draw.c:922.\n\nReplace:\n`static int rd_cb(void *ctx, uint64_t addr, void *out, size_t n) { (void)ctx; return cpu_read(addr, out, n); }`\n\nwith upstream android HEAD f885e9e7's version (diff-ours-to-android, vka_draw.c hunk @@ -919, marked 'PEANUTS begin(upstream-candidate)'):\n`static int rd_cb(void *ctx, uint64_t addr, void *out, size_t n) { (void)ctx; if (n && VKA_ENV(\"DM_VK_RD_GW\", 1) && vka_addr(addr, n, NULL, NULL, NULL) && vka_tex_gw_read(addr, n, out)) { if (UB.n) ub_apply(addr, out, n); return 1; } return cpu_read(addr, out, n); }`\n\nThe helpers it calls exist with these signatures in our tree: vka_tex_gw_read at vka_tex.c:937, vka_addr at vka_mem.c:805, ub_apply at vka_draw.c:232.\n\nAlso:\n- docs/env_switches.tsv: row DM_VK_RD_GW (live, default 1).\n- docs/advanced_settings.tsv: a developer row.\n- pins.env: CHECK_SWITCHES += DM_VK_RD_GW.",
+        "expected_effect": "**The bug.** Some draws read a storage-buffer address or a texture handle from their uniform block. When the game updated those words just before a pass end, the update went to the GPU as a copy at that pass end (ub_flush, vka_draw.c:241-260). The CPU-side read then still saw the old value.\n\n**With the fix,** the read gets the value the GPU will use.\n\nKeep cave walls adds hundreds of pass ends a frame, with 57-80 inline updates a frame (6aaa2771 L1419, b808f6f8 L1298). Upstream fixed 'stretched slabs, walls gone for a frame' in Tears of the Kingdom with this change. It has not been measured on Ocarina.",
+        "evidence": "Flicker dossier F8 and FL6. Source: vka_draw.c:917-922 (cpu_read and rd_cb) and :241-260 (ub_flush). Upstream's comment on rd_cb in the android HEAD diff.",
+        "risk": "Low. It adds CPU on the replay thread: scanning the queued GPU writes under the texture lock. DM_VK_RD_GW=0 (live) turns it off.",
+        "verify_on_phone": "- The pace cost line's 'replay thread on a core … ms' stays within ±5% of S7 arm A at the same spot.\n- No new [RED] lines.\n- Optional: an A/B with DM_VK_RD_GW=0 shows whether flips or flashes change."
+      },
+      {
+        "order": 5,
+        "id": "mist-nan-662",
+        "type": "upstream_change",
+        "goal": "flicker",
+        "title": "Take PR #662: the Kokiri ground mist's NaN colour is written as 0",
+        "spec": "**picks.tsv:** 62b604981c6ea0485aaccae689c261bc6bf60302<TAB>dm/gfx/vk_android/vka_spvpatch.c dm/gfx/vk_android/vka_spvpatch.h dm/gfx/vk_android/vka_shader.c dm/games/game.py dm/games/0400486024DEC000/game.tsv dm/host/tests/t_android_spvpatch.c docs/env_switches.tsv docs/advanced_settings.tsv<TAB>refs/pull/662/head<TAB>docs/env_switches.tsv docs/advanced_settings.tsv\n\nThe PR is open (by claytown). Leave out dm/tools/docs_patches.py, both READMEs, docs/agents/symptoms.md, docs/reference/shaders.md, and the docs-only commit a6b6a11a.\n\n**Expect conflicts.** The commit's parent is the post-squash 9d7456b0. Against it, our vka_spvpatch.c, vka_shader.c, t_android_spvpatch.c and game.py differ by +342, +96, +245 and +121 lines.\n\n**If it conflicts, hand-port as a fork patch:**\n- vka_spv_fout_finite(): +86 lines in vka_spvpatch.c, +3 in vka_spvpatch.h.\n- Its hook where vka_shader.c makes a pixel module: +28.\n- The fs_nan_zero key in game.py: +7.\n- Two Ocarina game.tsv rows: `fs_nan_zero<TAB>5ad65c0eefd09c7f` and `fs_nan_zero<TAB>04574e4e5bcc2948`.\n- The t_android_spvpatch.c cases: +51.\n\n**pins.env:** HOST_TESTS += t_android_spvpatch; CHECK_SWITCHES += DM_VK_FS_NAN_ZERO.\n\ncheck_pack_fit.py must stay green. fs_nan_zero is neither a build/fps_decouple row nor an nvn_*/shader_* row.",
+        "expected_effect": "At the exit of Kokiri Forest, at certain camera angles, a saturated white cloud flashed on and off over the ground. Pixel shader 5ad65c0eefd09c7f computes 0 × inf. This removes it: on an Adreno 830 with driver 0x80320048, 0.6-0.8% of the picture was saturated before and 0.0% after.\n\nIt also puts F7 in the configuration where #629 counted n=3 clean. Two pipelines are rebuilt once.",
+        "evidence": "PR #662: body, commit 62b60498 (+198/-1, 13 files, parent 9d7456b0) and commit a6b6a11a. PR #629's body: the flicker counts came from 'a build that also has the push descriptor workaround of #661 and a patch of the mist shader'.",
+        "risk": "- The PR is open, so its final form may change.\n- A hand-port is likely.\n- Whether this cloud is part of the user's 'golden' report is unknown. S7's recording and NANSCAN run decide.",
+        "verify_on_phone": "- At the forest exit, no white ground cloud flashes.\n- An A/B with DM_VK_FS_NAN_ZERO=0 brings it back.\n- The rewrite's log line for 5ad65c0eefd09c7f appears once a run."
+      },
+      {
+        "order": 6,
+        "id": "ab-sliders",
+        "type": "doc_row",
+        "goal": "flicker",
+        "title": "Put the flicker A/B switches on the in-game panel as live sliders",
+        "spec": "In **docs/advanced_settings.tsv** (columns: name, tier, area, label, try_if, type, choices, default, scope, warn, owner, profile_key, games, fixes, reason, live), give these four rows:\n- type choice, scope game, games 0400486024DEC000, live 'live';\n- area Diagnostics;\n- warn 'A/B test switch; set back to Auto afterwards'.\n\nKeep tier developer if test_advanced_settings refuses another tier. AdvancedTable.Row.live() checks only live, choice and editable, and SidePanel.liveChoices shows any such row in the Performance tab.\n\nThe rows:\n- **DM_VK_OQ_SPLIT_EVERY** — label 'A/B: split at every n-th report'; choices 'Every report=1;Every 2nd=2;Every 3rd=3;Every 4th=4;Every 6th=6'; default 'the profile's 3'.\n- **DM_VK_DYN_FILTER** — label 'A/B: dynamic state'; choices 'Every draw=0;Each pass=2;Skip repeats=1'; default '1'.\n- **DM_VK_LRZ_TOUCH** — label 'A/B: drop stale LRZ'; choices 'On=1;Off=0'; default 'off'.\n- **DM_VK_OQ_HOLD** — label 'A/B: hold occlusion zeros'; choices 'Off=0;2 frames=2;6 frames=6;12 frames=12'; default 'off'.\n\nAll four are live in the host: env_switches.tsv:518, :611 and :650, and S3. Run test_env_switches and test_advanced_settings (PY_TESTS).",
+        "expected_effect": "Each arm of S7 becomes one slider move in the running game, with no restart and no re-warm. The panel stores the choice for the next start, so the protocol sets each slider back to Auto afterwards.",
+        "evidence": "- Source: SidePanel.java:754-776 (liveChoices sends 'env NAME=value' through ctl.txt and stores the choice) and AdvancedTable.java:27 (live()).\n- vka_ctl.c:83 and :99 log 'ctl: env … queued' and 'applied at frame …'.\n- docs/advanced_settings.tsv:305-314: the Ocarina distance rows use the same columns.",
+        "risk": "Docs only. The table check may want other column values. Four test sliders are visible to the player; this is a single-user build.",
+        "verify_on_phone": "- In-game panel › Performance lists the four 'A/B:' sliders below the distance sliders.\n- Moving one logs 'ctl: env DM_VK_DYN_FILTER=0 applied at frame N (…)'."
+      },
+      {
+        "order": 7,
+        "id": "build-b4",
+        "type": "workflow_change",
+        "goal": "several",
+        "title": "Build b4 in one CI run: picks, patches and pins in this order",
+        "spec": "**picks.tsv** — append after the #661 row, in this order:\n1. 16a21323 (#653)\n2. 024b2509 (#710, S12)\n3. 281aaf2a and 33225fa4 (#620)\n4. 62b60498 (#662), if it applies; otherwise its patch\n5. 2d8a13d3 and 745b029c (#697, S10)\n\nIf #697 conflicts, drop it from b4 rather than delay the build.\n\n**patches/:**\n- Keep 0001 and 0002.\n- Regenerate 0003 against the picked tree if #697 is in.\n- Add, in name order:\n  - 0004 mesh-arena high-water mark (S1)\n  - 0005 rp_begin depth-state forget (S2)\n  - 0006 occlusion flips, hold and pool-reads interval (S3)\n  - 0007 RD_GW (S4)\n  - the #662 hand-port, if needed\n  - the panel-rate patch (S13)\n  - the docs rows (S6)\n\n**pins.env:**\n- CHECK_SWITCHES += DM_VK_MESH_EMU_RESET DM_VK_MESH_EMU_BATCH DM_VK_OQ_HOLD DM_VK_RD_GW DM_VK_FS_NAN_ZERO DM_VK_PREWARM_ORDER DM_VK_FRAME_RATE_COMPAT\n- HOST_TESTS += t_android_spvpatch t_android_pworder\n- PY_TESTS unchanged.\n\n**Gates:**\n- check_pack_fit.py exits 0.\n- The packer-stage refusal step passes (no android/ondevice, dmsh_xlate, zstd-zbic or cra_unscramble path).\n- compare_apks.py lists only host, launcher and docs entries.\n- Host tests pass on the patched tree wherever they pass on the base.",
+        "expected_effect": "One APK carries every fix and instrument the S7 session needs. It still fits the pack the official app prepared, so there is no new Prepare.",
+        "evidence": "banana/README.md 'Changing the build' and 'The build job'. scripts/apply-picks.sh: per-commit 3-way apply, with a union only for files in the fourth column. The workflow's stage refusal at banana-native-f7.yml:66-68.",
+        "risk": "- #620's vka_exec.c, #662 and #697 may need hand-ports.\n- union_rows.py handles only the docs tables. A Makefile conflict from #697 must be resolved by hand in the regenerated patch.",
+        "verify_on_phone": "The game log's first lines read '[dm] build: commit <b4 sha>, shader chain c87c663335cf'. That is the same chain as 775548bf (6aaa2771 L44), so no new Prepare. There is no '[RED]' line saying a switch is not part of this build. '[auto] DM_VK_PUSH_AFTER_SET=1' and '[auto] DM_VK_HOSTMEM_ARENA=1' are still present."
+      },
+      {
+        "order": 8,
+        "id": "ab-session",
+        "type": "phone_action",
+        "goal": "flicker",
+        "title": "One 15-minute A/B session at two fixed Kokiri spots, plus two short restart runs",
+        "spec": "**Before starting**\n- The overlay throttle dot is green or yellow (Overlay.java:44-53).\n- Case off, not charging, DualSense connected.\n- 2 minutes on the title screen.\n- Start Android's screen recorder: Quick settings › Screen recorder, no sound.\n\n**The spots** — camera still at each:\n- Spot 1: where fences and wooden objects flash.\n- Spot 2: the roots at the forest entrance, or the canopy seen from the path (upstream's known drop-out spots).\n\nSliders are in the in-game panel › Performance; Keep cave walls is in the General tab. Run each arm for 30 s, then set the slider back to Auto.\n\n**Spot 1 arms**\n- A: baseline.\n- B: 'A/B: dynamic state' Every draw.\n- C: 'A/B: drop stale LRZ' On.\n- D: 'A/B: hold occlusion zeros' 6 frames.\n- E: 'A/B: split at every n-th report' Every report.\n\n**Spot 2 arms**\n- F: Keep cave walls Off.\n- F+B, F+C, F+D.\n- Then turn Keep cave walls back On.\n- Also in the village: Keep cave walls on and off for 30 s each, to measure the split's cost from the pace lines.\n\n**Restart run G**\nGame settings › Advanced (Show developer options) › DM_VK_OCCLUSION = 0. Spend 60 s at spot 1: do fences still flash, and do lights or fog flicker? Then clear it.\n\n**Restart run H** (only if golden flashes were seen)\nDM_VK_NANSCAN = 1 and DM_VK_NANSCAN_FROM = 900. Spend 2 minutes where they appear; it is slow and not for play. Then clear both.\n\n**Afterwards:** share the log (game page ⋯ › Share log) and the recording.",
+        "expected_effect": "The session separates the possible causes on this driver:\n- B fixes it: state loss.\n- C fixes it: stale low-resolution depth (LRZ).\n- D fixes it: isolated occlusion zeros.\n- E fixes it: the split cadence.\n- G still flashes: not occlusion at all. Then it is the arena, state loss, or aliasing of thin fences at 960x540.\n- H names the passes and pixel shaders that write NaN or infinite colour.\n\nF+B, F+C and F+D show whether the walls and roots stay with the split off. That is the condition for the big fps step in S9.",
+        "evidence": "Flicker dossier FL1, FL3, FL9 and FL12, and the open questions. Upstream README 'Ruled out on the way' tried PRECISE off, classic render passes, RC_QUERY_MEM and OCCLUSION=0, but not DYN_FILTER or LRZ_TOUCH. DM_VK_NANSCAN is env_switches.tsv:634.",
+        "risk": "- The session heats the phone; stop at a red dot.\n- Results at one spot at 3-18 fps are noisy, so the flip counters decide and the recording confirms.\n- NANSCAN is slow.",
+        "verify_on_phone": "- For each arm, the log has 'ctl: env <NAME>=<value> applied at frame N', followed by at least 4 'occlusion flips up to frame …' lines.\n- Run G has 'occlusion queries: off (DM_VK_OCCLUSION=0)'.\n- Run H has 'DM_VK_NANSCAN: every pass's float attachments are scanned…' and any 'NaN scan:' result lines."
+      },
+      {
+        "order": 9,
+        "id": "defaults-b5",
+        "type": "code_default",
+        "goal": "several",
+        "title": "Build b5: set the defaults that S8 proved (decision table)",
+        "spec": "Each branch applies only on S8's evidence: at a still camera, that arm's lost+regained a frame is at or near 0, and the recording shows no flash.\n\n**B (Every draw) cures it:**\n- vka_auto.h gets a new vka_auto_in field qcom_ver (V.props.driverVersion on driver 8, filled in vka_dev.c) and the rule `VKA_AUTO_ADD(q && in->qcom_ver && in->qcom_ver < 0x80320048u, \"DM_VK_DYN_FILTER\", 0, \"driver version before 512.800.72\")`.\n- vka_draw.c:169 default becomes `!(V.driver_id == VK_DRIVER_ID_QUALCOMM_PROPRIETARY && V.props.driverVersion < 0x80320048)`.\n- Add a CHECK in dm/host/tests/t_android_auto.c, as patch 0001 does.\n- Update the advanced row's default text (test_auto_defaults).\n\n**C (LRZ On) cures it:** the same mechanism sets DM_VK_LRZ_TOUCH=1 on driver 8 (the default at vka_draw.c:678).\n\n**D (hold) cures it**, with 'held' under about 10% of the zero reports and draws up less than 5%: the vka_exec.c default becomes VKA_ENV(\"DM_VK_OQ_HOLD\", 6). The APK is Ocarina-only (pins.env GAMES).\n\n**Only E, or n=2, cures it:** set the game.tsv profile row `occlusion_split_every 2` (not a pack-key input).\n\n**F+B, F+C or F+D keeps the walls:** delete patch 0002, the recommend row `driver.id=8,driver.version>=0x80320000 option.DM_VK_OQ_SPLIT_PASS=on`. Keep cave walls is then off by default again, and still live in the General tab for Death Mountain Trail and the Deku Tree.\n\n**D cures it, and with the hold on n=6 shows no more flips than n=3 at both spots:** set `occlusion_split_every 6` (contested).\n\n**H names NaN shaders other than 5ad65c0eefd09c7f and 04574e4e5bcc2948:** add one `fs_nan_zero <key>` row each (needs S5).\n\n**G still flashes and the recording shows edge shimmer, not whole objects missing:** that is aliasing at 960x540. Game settings › Resolution › Balanced (fixed 1280x720 scene, at the next start) costs about 5-10% more GPU.\n\n**Docs in all cases:** fix the '~1 ms' cost in patch 0002's comment and in banana/README.md, and the 'Kokiri about 26-30 fps' in kit/manifests/oot-switch2.json.",
+        "expected_effect": "The flash's cause is fixed by default for this driver.\n\nIf the walls hold without the split, a heavy village frame loses 600-900 render passes and as many full barriers. That is about 20-26 ms less GPU time at 443-525 MHz and 36-42 ms less encoder CPU. On the Odin 3 the same change took the village from 17.8 to 20.0 fps and the field from 16.2 to 20.1.",
+        "evidence": "- The S8 log.\n- vka_auto.h's rule pattern: the qcom_old rows and test_auto_defaults.py.\n- Upstream sets DM_VK_DYN_FILTER=0 on Qualcomm drivers before 512.800 (vka_auto.h hunk in diff-ours-to-android).\n- Upstream README n-table; GPU dossier G2-G5; CPU dossier C5.",
+        "risk": "Each branch costs what its arm cost:\n- DYN_FILTER=0: a few ms of encoder time.\n- n=2: about 11% fps (Odin 3 field 16.2 → 14.4).\n- The hold: a few % more draws.\n\nTurning Keep cave walls off by default risks the cave holes if F was checked at too few spots. Keep the option live, and in caves turn it on in the General tab.",
+        "verify_on_phone": "In the b5 log:\n- The chosen rule's '[auto] … because driver_id=8 …' line.\n- If 0002 was deleted: no '[nxlaunch] env DM_VK_OQ_SPLIT_PASS=1' line, and the settings line reads 'Keep cave walls (Qualcomm) off'.\n- The 'occlusion flips' lost and regained near 0 at the S8 spots.\n- A 10-minute recording with no flashes."
+      },
+      {
+        "order": 10,
+        "id": "warm-cache",
+        "type": "user_action",
+        "goal": "several",
+        "title": "Finish F7's pipeline cache once: copy the official app's, or do one idle warm-up",
+        "spec": "**Option A — preferred, needs a PC with adb**\n1. `adb shell am force-stop dev.nxnative.android` and `adb shell am force-stop dev.nxnative.android.f7`.\n2. Back up F7's /sdcard/Android/data/dev.nxnative.android.f7/files/temp/0400486024DEC000/vk_pipelines-fp0.bin* to /sdcard/Download/f7-cache-backup/.\n3. From /sdcard/Android/data/dev.nxnative.android/files/temp/0400486024DEC000/, cp vk_pipelines-fp0.bin, vk_pipelines-fp0.bin.lib (its stamp) and vk_pipelines-fp0.bin.heavy into F7's folder.\n\nIt is the same phone, driver and imported shader library, so the stamp should match (vka_pso.c:147, vka_pckeep.h). If it does not, the run starts empty and its first save overwrites the file; restore the backup.\n\n**Option B — no PC**\n1. Cool phone, other apps closed.\n2. Start Ocarina in F7 and stay on the title screen. About 4.4 GB is free there (6aaa2771 L380).\n3. For this run only, add DM_VK_PSO_MEM_KEEP_MB=0 in Extra environment. It is live and lets 2-4 compiles run instead of 1. Remove it afterwards.\n4. Wait for the line 'prewarm: N of 3469 pipeline keys in … s on 4 threads: … made, … already there …' (vka_pso.c:1302-1307), or for one minute with no '(prewarm)' compile lines.\n5. Quit from the game's menu, so the cache is saved.",
+        "expected_effect": "No session so far has finished its prewarm:\n- About 200 cache-miss compiles a session (99.1 s in b808f6f8, 120.8 s in 6aaa2771).\n- vk-prewarm took 51.98 of 178.09 s of process CPU (6aaa2771 L1229).\n- 32 pipelines were built on the frame path by frame 1800 (L1413).\n\nWith a warm cache a key costs a few ms (vka_pso.c:1310). Later sessions lose about one busy core in their first minutes: less heat and more CPU for the replay. They also get fewer hitches, and on revisits fewer draws that wait for, or are skipped for, their pipelines (pop-in). New areas still add keys.",
+        "evidence": "Heat dossier H14 and HL6; CPU dossier C6, CL1 and CL2; settings dossier S12 and SL11; 6aaa2771 L361-365, L1229, L1413.",
+        "risk": "- Option A: files adb writes into another app's folder may need their ownership fixed.\n- Option B heats the phone once and may take 10-30 minutes. Do it at least 30 minutes before playing.",
+        "verify_on_phone": "In the next session:\n- 'pipeline cache …vk_pipelines-fp0.bin: N bytes read (its stamp lists M shaders, 0 stale)', with M well above 2106.\n- The prewarm end line within 1-2 minutes, with 'made' small and 'already there' near 3,400.\n- Few or no '(prewarm) (pipeline cache miss' lines.\n- The lifecycle line's vk-prewarm far below 52 s."
+      },
+      {
+        "order": 11,
+        "id": "prewarm-order-697",
+        "type": "upstream_change",
+        "goal": "several",
+        "title": "Take PR #697: prewarm graphics pipelines first, with one known-long compute compile at a time",
+        "spec": "**picks.tsv** — both from refs/pull/697/head, merged 30 Nov. The first commit's parent is our last pick, 7a62dac9:\n- 2d8a13d3208a29d03b44a4e8553fb136b9406ccc<TAB>dm/gfx/vk_android/vka_pworder.h dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_ctl.c dm/host/tests/t_android_pworder.c dm/host/tests/Makefile docs/env_switches.tsv docs/advanced_settings.tsv<TAB>refs/pull/697/head<TAB>docs/env_switches.tsv docs/advanced_settings.tsv\n- 745b029c076b2a7f52da63fc10de923c1650e89f<TAB>dm/gfx/vk_android/vka_pso.c<TAB>refs/pull/697/head\n\n**Then:**\n- Regenerate patch 0003 against the picked tree. Its gate_slots DM_VK_PSO_MEM_KEEP_MB hunk and the 4096 default in pw_main's DM_VK_PREWARM_MEM_MB line move. Upstream keeps that line, so only the context changes.\n- pins.env: HOST_TESTS += t_android_pworder; CHECK_SWITCHES += DM_VK_PREWARM_ORDER.\n\nThe PR's base lineage is v0.3.51 plus our 4 picks; ours is v0.3.54. If vka_pso.c conflicts, defer this step to b5.",
+        "expected_effect": "Measured on an Odin 3 (Adreno 830, system driver) with a fresh cache, on top of the bounded waits:\n- Worst frame after the scene opens: 11.2 → 4.6 s.\n- Pipelines made on the frame path: 157 → 59.\n- Warm frames unchanged (40.7 vs 40.3 ms).\n\nHere: fewer long frames on first visits to Hyrule Field, Castle Town and Lon Lon Ranch. Also fewer draws that wait or are skipped (pop-in, or a glow until the pipeline arrives), and lower memory peaks from overlapping long compute compiles.",
+        "evidence": "Upstream dossier U5 and UL3; PR #697 body and commits 2d8a13d3 (+515/-80) and 745b029c (+14/-8); 6aaa2771 L363-365 and L1413 (1,441 graphics + 399 compute pipelines, 95,861 ms creating, 32 on the frame path).",
+        "risk": "Little behaviour risk:\n- DM_VK_PREWARM_ORDER=0 restores the old order.\n- A failed queue allocation falls back to list order with a [RED] line.\n\nThe real cost is the 515-line vka_pso.c merge and rebasing 0003.",
+        "verify_on_phone": "- 'prewarm: 34xx pipeline keys of earlier runs made ahead on N background threads (graphics first, 1 heavy compute lane; …)'.\n- On a first visit to a new area, the pipeline summary's 'made on the frame path' count is lower than in 6aaa2771."
+      },
+      {
+        "order": 12,
+        "id": "keep-cool",
+        "type": "phone_action",
+        "goal": "heat",
+        "title": "Keep the phone out of thermal status 4, the 160-222 MHz GPU clamp",
+        "spec": "**When to start**\n- Only when the overlay throttle dot is green or yellow. Red means thermal status 2 or more, or headroom 1.0 or more (Overlay.java:44-53).\n- After a session, wait until the dot is green again. 8 minutes was not enough: b808f6f8 ended at status 3 and 6aaa2771 began at status 4.\n\n**While playing**\n- Case off, cool room, hands off the camera half.\n- DualSense rather than the on-screen touch controls.\n\n**Charging:** don't charge while playing, or turn on Gaming Hub › More (⋮) › Game Booster › Pause USB PD charging when gaming. It needs a 25 W+ PPS charger and battery at 20% or more. Add Banana Native F7 to Gaming Hub's library if it is not listed.\n\n**Game Booster:** Game optimization Balanced. Per-game resolution 100%, no Samsung FPS limit.\n\n**Display:** Settings › Display › Motion smoothness Standard (60 Hz), or Game Booster › Gaming motion smoothness 60 Hz. Brightness as low as is comfortable.\n\n**Memory:** restart the phone before a session and open nothing else. Optionally turn off Settings › Device care › Memory › RAM Plus (then restart).\n\nOnly a clip-on fan or Peltier cooler can keep a GPU-bound session below status 2.",
+        "expected_effect": "The cost per draw was the same in both builds: 16-20 k GPU cycles (heat dossier H5, GPU dossier G1).\n- Status 3: GPU cap 443-660 MHz, 6-18 fps in Kokiri.\n- Status 4: GPU cap 160-222 MHz, 3-7 fps. The clock difference is 2.0-4.1x.\n- Boot to the first frame: 4.8-5.5 s instead of 11.7 s.\n\nThis is the largest frame-rate lever this phone has, and the main heat lever in gameplay.",
+        "evidence": "Heat dossier H1-H4, H16 and HL7-HL11; 659ef007 L215, b808f6f8 L212, 6aaa2771 L123. First frame: 6aaa2771 L390, against 659ef007 L393 and b808f6f8 L395.",
+        "risk": "- No build risk.\n- It does not reach 30 fps in Kokiri.\n- Samsung's options vary by model; Pause USB PD may be missing on the SM-F966U1.\n- With RAM Plus off, Android may close background apps sooner.",
+        "verify_on_phone": "- The launch line reads '[overlay] throttle green' or 'yellow', not 'throttle red: thermal status 4'.\n- Gameplay pace lines read 'thermal' at 3 or below and 'GPU MHz' at 443 or above."
+      },
+      {
+        "order": 13,
+        "id": "gpu-floor-710",
+        "type": "upstream_change",
+        "goal": "heat",
+        "title": "Take PR #710: the GPU clock floor goes to the governor on this host-DCVS kernel (today: DM_VK_GPU_FLOOR=0)",
+        "spec": "**Today, without a build**\n- Game settings › Advanced (Show developer options) › DM_VK_GPU_FLOOR = 0 (docs/advanced_settings.tsv:557; live), or the line DM_VK_GPU_FLOOR=0 in Extra environment.\n- Keep Game settings › Speed › Keep GPU clock up off.\n\n**In build b4:** picks.tsv 024b2509d82e4341df886b0f02c477ebdc5e12e2<TAB>dm/gfx/vk_android/vka_dev.c docs/env_switches.tsv<TAB>refs/pull/710/head<TAB>docs/env_switches.tsv\n\nMerged 30 Nov as 74d72d85. Leave out GameSettings.java, Prefs.java, Recommend.java, build.gradle, dm/tools/recommend.py and its tests, the Mario Tennis profile and the READMEs.\n\n**What it changes in vka_dev.c:**\n- Adds floor_def(): 0 when g_kg_n && g_kg_host && !DM_VK_ADPF_SPAN_ANY.\n- floor_top() reads VKA_ENV(\"DM_VK_GPU_FLOOR\", -1) and falls back to floor_def().\n- vka_gpu_floor() uses floor_top() (our vka_dev.c:1388 and :1404).\n- The KGSL log line gets longer.\n\nIf the 3-way apply fails (parent f0789b33), hand-port those four hunks. Remove the env line once b4 is installed.",
+        "expected_effect": "Light frames run on the governor instead of at the 443-660 MHz cap. Title, menus and loading spent 25-38 s a session at the cap with the GPU busy 7% of the time or less (659ef007 L503-L710, b808f6f8 L521-L767).\n\nFor comparison:\n- Upstream: 832 → 342 MHz at the same 30.1 fps (Xenoblade X, Adreno 830).\n- PR #548: battery draw 4.10 → 2.75 W with an auto floor going from 100 to 0 (Odin 3).\n\nNo change in GPU-bound Kokiri gameplay, or at status 4, where the cap was already 160 MHz. The result is a cooler start, not cooler gameplay.",
+        "evidence": "Heat dossier H6-H8, HL1 and HL2; 6aaa2771 L146-148 and L240. Source: vka_dev.c:1347-1353 (kg_apply sends level 1, 'highest', on host DCVS), :1388 and :1404. PR #710's commit 024b2509 and body.",
+        "risk": "The governor may lag in borderline scenes. vka_dev.c:1129-1134 records 85% of frames at 30 fps with the floor at 100, against 0-16% with the governor (Adreno 840).\n\nIf an interior or the Deku Tree sticks at 20 fps on a cool phone:\n1. First try DM_VK_GPU_FLOOR=100 with DM_VK_GPU_FLOOR_AUTO=2 (the floor only while a submission with draws runs; unmeasured).\n2. Then Game settings › Speed › Keep GPU clock up, which brings back the old behaviour and its heat.",
+        "verify_on_phone": "- 'GPU clock floor through KGSL: … host DCVS: highest clock only, so off unless Keep GPU clock up (DM_VK_ADPF_SPAN_ANY) or DM_VK_GPU_FLOOR is set'.\n- 'GPU clock floor (KGSL): 0 % (default governor): 0'.\n- Pace lines read 'GPU clock floor KGSL 0 %'.\n- In title and menus, 'GPU MHz a/b' with a < b (it read 660/660 at 0.1 ms of GPU busy in 659ef007 L503).\n- No pace window stuck at 20.x fps with GPU busy p50 under 30 ms."
+      },
+      {
+        "order": 14,
+        "id": "panel-rate",
+        "type": "fork_patch",
+        "goal": "heat",
+        "title": "Let the panel follow the 30 fps request, and keep its reading in the log fresh (contested; behind a switch)",
+        "spec": "**Fork patch:**\n\n(a) dm/gfx/vk_android/vka_present.c, frame_rate() line 804: pass `VKA_ENV(\"DM_VK_FRAME_RATE_COMPAT\", 0) ? ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE : ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_DEFAULT`. DEFAULT is Android's value for game content; the ONLY_IF_SEAMLESS behaviour is kept. Name the choice in the 'window frame rate' log line.\n\n(b) refresh_poll() line 814: change the test to `if (g_refresh_n ? ++g_refresh_n % 30 : ++slow % 240) return;`. The panel is then read every 240 presents. Today the reading freezes 300 presents after the last change.\n\n(c) android/app/src/main/java/dev/nxnative/android/GameActivity.java, onCreate after FLAG_KEEP_SCREEN_ON (line 103): add `if (android.os.Build.VERSION.SDK_INT >= 35) getWindow().setFrameRateBoostOnTouchEnabled(false);`. compileSdk is 36.\n\nAdd DM_VK_FRAME_RATE_COMPAT rows to both docs tsv files, and CHECK_SWITCHES += DM_VK_FRAME_RATE_COMPAT.",
+        "expected_effect": "In AOSP, a DEFAULT (ExplicitDefault) vote stops SurfaceFlinger's touch boost to 120 Hz.\n\nThe panel already followed the request at times:\n- 30.00-30.17 Hz: 659ef007 L416, b808f6f8 L567, 6aaa2771 L423/L549/L1310.\n- But it went back to about 120 Hz: 659ef007 L422, 6aaa2771 L1375.\n\nIf it now stays at 30-60 Hz, display power drops by roughly 0.1-0.3 W (from Samsung 2021 panel data; not measured here), at no fps cost. Part (b) alone makes this lever measurable from the log.",
+        "evidence": "Heat dossier H10-H12, H17, HL3 and HL4, contested notes included. Source: vka_present.c:786-824. developer.android.com references for Surface and Window. In log 1 the panel went 30 → 120.64 Hz while playing on the DualSense with no touch, so touch is not the only cause.",
+        "risk": "Contested.\n- Samsung's policy may hold 120 Hz anyway.\n- DEFAULT may let the system pick 60 or 120 Hz.\n- At 30 Hz, touch latency can grow by up to one more 33 ms refresh.\n\nDM_VK_FRAME_RATE_COMPAT=1 restores the old request.",
+        "verify_on_phone": "- During gameplay, 'display refresh 30.xx Hz' (or 60.xx) lines appear at least every 8 s or so.\n- Pace lines read 'panel 30.x Hz' while touching the on-screen controls.\n- Developer options › Show refresh rate agrees."
+      },
+      {
+        "order": 15,
+        "id": "optional-speed",
+        "type": "user_action",
+        "goal": "fps",
+        "title": "Optional speed settings, each with its visual cost (not defaults)",
+        "spec": "In the in-game panel › Performance tab (live; the same rows are in Game settings › Advanced):\n\n**Anywhere:** Shadow range Short (100). On this game version the game's last shadow split is 160 (6aaa2771 L895, b808f6f8 L771), so Long (500) and Medium (200) change nothing.\n\n**Hyrule Field only:** Draw distance Medium (150) with Fog at the cut Light.\n\n**Castle Town only:** Draw distance Short (80) with Fog at the cut Light.\n\nSet both back to Auto in Kokiri and indoors.\n\n**Kokiri only, if grass pop-in is acceptable:** Foliage distance Short (35%). 25% is the measured best, and only reachable as DM_OOT_FOLIAGE_DISTANCE=25 in Extra environment.\n\n**Leave as is:** Resolution Performance and Full vegetation off are already the fastest measured choices. A lower scene resolution would make thin fences shimmer more.",
+        "expected_effect": "Upstream measured:\n- Hyrule Field at Draw distance 150: draws 2,600 → 1,445, and 21.6 → 26.5 fps (25% less GPU time; 41% less at 100).\n- Castle Town market at distance 50: GPU 33.4 → 24.7 ms.\n- Kokiri on the Odin 3, foliage at 25%: 3.8 ms less of 30.0 (−13%).\n- Shadow range Short: 10% fewer draws in the field.\n\nOn this phone that buys frame rate, not heat, because frames stay over the 30 cap. Dense village views still do not reach 30.",
+        "evidence": "Settings dossier S8 and S9; GPU dossier GL3, GL6 and GL7. Upstream Ocarina README: 'Draw distance', 'Measured with all levers' and 'Measured in Kokiri Forest (2026-11-26, Odin 3, system driver)'.",
+        "risk": "- Draw distance and foliage cuts add pop-in: far scenery and near grass appear as Link walks. That works against the no-popping goal, which is why they are not defaults.\n- At Short, shadows end at a line.",
+        "verify_on_phone": "- Moving the slider logs 'ctl: env DM_OOT_SHADOW_RANGE=100 applied …', and the next 'oot shadow:' line shows the last split at 100.\n- At the same spot, pace lines show fewer draws a frame and a lower GPU busy p50."
+      }
+    ],
+    "tradeoffs": [
+      "Visual first. Keep cave walls stays on at n=3 (or 2) until S8 proves a cheaper cure. In a heavy village frame it costs 600-900 extra passes, about 20% of GPU time and 36-42 ms of encoder CPU (GPU dossier G2-G5). That frame rate comes back only if b5's walls-off branch is proven.",
+      "S2's depth and stencil re-send costs about 1 ms of encoder time in a heavy frame. The cause it targets is only plausible on 512.800.39, not shown.",
+      "If the zero-hold is adopted, objects that really became hidden are drawn for up to 6 more frames (GPU time only). A light, flare or fog report can also read 1 for that long after it is occluded.",
+      "#710 cools menus and loading, not GPU-bound gameplay. Where the game is borderline, it may drop from 30 to 20 fps because the governor lags. Keep GPU clock up fixes that, at the cost of more heat.",
+      "It takes two builds and a 15-minute A/B session. The logs do not establish what makes the fences flash on 0x80320027, so b4 ships instruments and switches, and b5 sets the defaults.",
+      "Distance and foliage cuts would raise frame rate, but they add exactly the pop-in the user complains about. They are offered, not set as defaults.",
+      "Copying the official app's cache needs a PC with adb. The idle warm-up heats the phone once.",
+      "PRs #620 and #662 are still open upstream, and #662 will probably need a hand-port. Their final form may change, and any hand-port becomes a fork patch to maintain.",
+      "The panel-rate patch is low-value and its evidence is contested, so it ships behind DM_VK_FRAME_RATE_COMPAT."
+    ],
+    "not_doing": [
+      {
+        "item": "Keep cave walls off by default now (GL1, CL4, UL8)",
+        "why": "It brings back the rocks, walls and roots dropping out that the user already saw on v0.3.54. Upstream measured the Death Mountain Trail arch missing in 476 of 540 frames without the split, plus the Deku Tree B1 wall and the Kokiri roots. It is reconsidered only in b5, and only if S8's F+B, F+C or F+D arm holds the walls."
+      },
+      {
+        "item": "Raising occlusion_split_every to 4-8 without the hold (GL5, UL9)",
+        "why": "At n=4 the field stump was gone in 11 of 48 screenshots and the canopy in 15 of 80. At n=5-8 the at-risk reports read 0 in 29-43% of frames. That trades known pop-outs for at most about 1 ms at the 30 cap."
+      },
+      {
+        "item": "DM_VK_OCCLUSION=0 as a default",
+        "why": "Upstream ('Ruled out on the way'): the geometry stays, but lights and fog flicker. It is used only as diagnostic arm G."
+      },
+      {
+        "item": "Holding the prewarm or the asynchronous compiles while the phone is hot (HL5, CL3, SL10)",
+        "why": "It moves compiles onto the frame path and the asynchronous threads. That means more skipped draws (pop-in) for a small, unmeasured heat gain. Upstream chose the opposite (LayerGuard). Finishing the cache once (S11) removes the same heat."
+      },
+      {
+        "item": "A 20 fps cap, or a thermal 20 fps step (SL1, SL9, CL14)",
+        "why": "Those claims were refuted or contested in review. At status 3 every Kokiri gameplay window was already below 20 fps (6.0-17.9), so a 20 cap holds nothing there and only costs menus and interiors."
+      },
+      {
+        "item": "Classic render passes (CL9, GL10, SL14, UL16)",
+        "why": "- Every pipeline would be rebuilt against VkRenderPass: minutes of compiles at one at a time, with the memory risk that ended log 1's session.\n- The Qualcomm crash fix has not been run on a phone.\n- Upstream saw no GPU gain."
+      },
+      {
+        "item": "Incremental descriptor pushes, and the rest of PR #772 (CL7, U17)",
+        "why": "This driver already needs #661's push workaround, and incremental pushes risk wrong textures. Only #772's rp_begin line (S2) and the RD_GW read (S4) are taken."
+      },
+      {
+        "item": "PRs #523, #601, #603, #604, #612+#642, the #576 boot hold and #754 VRS",
+        "why": "Each has a small or unmeasured gain here for a large hand-port:\n- #523: about 1.5 ms at 480 MHz.\n- #601: bounded by the 12-18 pass ends a frame where a draw samples its targets.\n- #604: latency only.\n- #576: the 3,469-key list would exceed its 300 s hold.\nRevisit after b5."
+      },
+      {
+        "item": "PR #700's texture-cache give-back defaults, and PR #777's keep-alive service",
+        "why": "Both are stability and memory work, measured on Turnip and on a 12 GB Odin 2. #700 can hand back an evicted GPU-written image empty, a one-frame glitch, which works against the visual goal. Neither addresses the three goals directly."
+      },
+      {
+        "item": "#590 (NoContraction on FragDepth)",
+        "why": "Nothing shows that Ocarina writes FragDepth, and there is no evidence that it touches these symptoms."
+      },
+      {
+        "item": "An asynchronous final submit, or a second encoder thread (CL8, CL15)",
+        "why": "Complex ordering work that nobody here can test on a phone. The heavy windows are GPU-bound, so they would not gain, and a second busy core adds heat."
+      },
+      {
+        "item": "Anything that changes the pack",
+        "why": "This covers the community 'Occlusion Off' game patch, #657, #762, the translator, chain and shader-library PRs, patches.py, and the build, fps_decouple, nvn_* and shader_* rows. Hard constraint: a pack prepared by the official app must keep fitting."
+      },
+      {
+        "item": "DM_VK_ENC_SPIN=0, larger DM_VK_CHUNK parts (CL11), rarer cache saves (CL12), DM_VK_ADPF=0",
+        "why": "Their effects are unmeasured or small. Some could cost frame rate in the light views, which are limited by the replay recording. The cache-save gain fades once the cache is warm (S11)."
+      }
+    ]
+  },
+  {
+    "name": "Banana Native F7 r4: cool first, cheaper frames, then measured flicker fixes",
+    "approach": "Treat heat as the root cause. All three sessions started hot: thermal status 2 (log1 L215), 3 (log2 L212) and 4 (log3 L123). Kokiri gameplay is GPU-bound at whatever cap the thermal manager allows (busy 85-100 %). So the 3-7 fps of 775548bf comes from the status-4 clamp (GPU 160-222 MHz), not from the new code: the per-draw GPU cost is 16-20 k cycles in both builds.\n\nThe steps are ordered by how much sustained performance they buy.\n\n1. Remove heat that buys no frames:\n   - hot, charging and back-to-back starts (step 1);\n   - the cold-cache compile storm, about one core for the whole session (step 2);\n   - the KGSL floor that pins the GPU at its cap in menus (step 4, upstream #710).\n2. Cut the host-added cost per frame where it is largest. Keep cave walls' split makes about 75-90 % of the passes in heavy views and about half the encoder time, yet the user still sees flashing with it on (step 3). Then add the measured content levers (steps 5-7).\n3. Fix flicker without spending that budget again:\n   - fix the one measured fault: mesh-arena overflow drops whole mesh draws 4-5 times a session (step 8);\n   - ship occlusion diagnostics and a near-zero-cost zero-hold behind live in-game sliders (steps 9-10);\n   - run one fixed-spot A/B on this driver (0x80320027; every published cadence is from 0x80320048) (step 11);\n   - make the cheapest arm that works the default (step 12), with #662 as an optional extra (step 13).\n\nThere are two CI builds:\n- Build A: steps 3, 4, 7, 8, 9 and 10 in one push.\n- Build B: step 12 (and 13) after the A/B session.\n\nSteps 1, 2, 5 and 6, and the 'today' parts of steps 3 and 4, need no build. Everything stays inside the pack-fit rules: host code (dm/gfx/vk_android), launcher Java, docs/*.tsv, and game.tsv rows neither pack key reads. check_pack_fit.py must stay green in both builds. Measured facts and inferences are kept apart in each step's evidence.",
+    "feasibility": {
+      "statement": "A steady 30 fps minimum is not reachable in Kokiri village, Hyrule Field, Castle Town or the Deku Tree on this passively cooled phone, whatever the software does.\n\nWhy (measured):\n- Dense Kokiri views cost 45-63 M GPU cycles a frame today (GPU busy x clock: log2 L1167-L1366, log3 L1297-L1590).\n- In play the phone sustains 443-607 MHz at thermal status 3 (160-222 MHz at status 4). 30 fps would need 15-20 M cycles a frame at those clocks.\n- The replay and encoder threads also need 45-78 ms of CPU a frame at the 1.0-2.0 GHz caps, already over 33 ms on their own.\n- Even the fan-cooled AYN Odin 3 (same Adreno 830, 1,050 MHz) runs the village at about 20 fps and the field at 16-20.\n\nWhat this plan can deliver:\n- Sessions that stay out of status 4.\n- About 20-35 % cheaper Kokiri frames (Keep cave walls off, foliage 25 %).\n- No compile storm during play.\n- About 10-14 fps in the village's dense views and 18-25 on its paths at status 3, against 6-18 and 3-7 fps today.\n- A steady 30 in menus at any temperature, and in interiors and light Kokiri views only while the phone is at status 2 or below (the first minutes from a cool start).\n\nThe phone will still sit at its thermal limit (status 3) whenever a scene is slower than 30 fps. A cooler phone than that, with 30 everywhere, needs active cooling (a clip-on fan or Peltier cooler, unmeasured on the Fold 7) or a renderer about 2x cheaper per frame. No upstream change offers that.",
+      "by_area": [
+        {
+          "area": "Title, menus, file select, loading",
+          "expected_fps": "30 steady",
+          "conditions": "Any thermal status. Measured 27.7-30.2 fps with the GPU at 160 MHz at status 4 (log3 L484-L853). With step 4 the GPU also drops below its cap here, which saves heat.",
+          "confidence": "high"
+        },
+        {
+          "area": "Interiors (Link's house, shops)",
+          "expected_fps": "30 on a cool phone; about 20-28 once at thermal status 3",
+          "conditions": "After steps 1-5. No interior window exists in these logs. This is an estimate from upstream (Adreno 840 house: 17.6-25.5 ms of GPU, 30-33 fps at its status 2) and from this phone's light-view CPU cost.",
+          "confidence": "low"
+        },
+        {
+          "area": "Kokiri Forest paths, forest exit, light village views (800-1,200 draws)",
+          "expected_fps": "25-30 at status 2 or below; 18-25 at status 3",
+          "conditions": "After steps 2-5. Measured today at status 3: 14.7-17.9 fps, GPU 46.8-53.8 ms at 443 MHz, replay CPU 37-41 ms a frame at 1.36-1.40 GHz caps (log2 L1282-L1333). At status 3 the CPU alone stays above 33 ms, so 30 needs status 2 or better (CPU about 2.2 GHz, GPU 660 MHz or more).",
+          "confidence": "medium"
+        },
+        {
+          "area": "Kokiri village dense views (the save area, 2,400-3,400 draws)",
+          "expected_fps": "10-14 at status 3; 15-22 at status 2 or below; 3-8 if a session starts at status 4",
+          "conditions": "Frames still need about 30-44 M GPU cycles after steps 3-5 (45-63 M now). The encoder falls to about 35-42 ms and the replay stays at about 45-60 ms of CPU, which caps the CPU side at about 17-22 fps. Measured today: 7.4-8.6 fps at status 3 (log2 L1167-L1366), 2.8-4.6 at status 4 (log3 L1341-L1590).",
+          "confidence": "medium"
+        },
+        {
+          "area": "Deku Tree interior (Keep cave walls ticked)",
+          "expected_fps": "15-22 at status 3; up to about 25 cool",
+          "conditions": "The split stays on here, so its cost stays. Odin 3 at 1,050 MHz: 26.1 ms of GPU at n=3, about 27 M cycles, which is 45-60 ms at 443-607 MHz.",
+          "confidence": "low"
+        },
+        {
+          "area": "Hyrule Field",
+          "expected_fps": "10-14 at Auto; 14-20 with Draw distance 100-150 plus Fog at the cut Light (status 3)",
+          "conditions": "Odin 3 (fan, 1,050 MHz) ran 20.1 fps with no split at Auto. Draw distance 150 gave 45 % fewer draws and about 25 % less GPU time (Adreno 840). Not run on this phone.",
+          "confidence": "low"
+        },
+        {
+          "area": "Castle Town market",
+          "expected_fps": "10-15 with Draw distance 50-125 (status 3)",
+          "conditions": "Odin 3 ran about 22 fps with no split. Adreno 840 GPU: 33.4 ms at Auto, 24.7 ms at a draw distance of 50. Swap stalls are likely at the 0.9-1.5 GB MemAvailable seen in log3.",
+          "confidence": "low"
+        },
+        {
+          "area": "Any 3D area at thermal status 4",
+          "expected_fps": "3-8",
+          "conditions": "The GPU is capped at 160-222 MHz (log3, every gameplay pace line). No software lever raises that cap. Step 1, and the heat cuts in steps 2-4, are there to keep sessions out of this state.",
+          "confidence": "high"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "order": 1,
+        "id": "S1-cool-start",
+        "type": "phone_action",
+        "goal": "heat",
+        "title": "Start every session cool, unplugged and without a case",
+        "spec": "On the phone, before every session (no build needed):\n(1) After a game session or charging, leave the screen off for at least 15 minutes. log2 ended at status 3 around 23:22 and log3 started at status 4 at 23:30:21.\n(2) Launch, then look at the overlay's throttle dot. Play only when it is green or yellow. Red means thermal status 2 or worse, headroom 1.0 or more, or the main CPU cluster capped below 65 % (Overlay.java:44-50). If the first '[overlay] throttle' line reads red, stop and cool the phone first.\n(3) Do not play while charging. If you must play plugged in, connect a 25 W or stronger PD/PPS charger first, then turn on Gaming Hub > More (the three dots) > Game Booster > 'Pause USB PD charging when gaming'. This needs a battery of at least 20 %. If Banana Native F7 is missing from Gaming Hub's library, add it there; the APK declares appCategory=game.\n(4) Take the case off, keep your hands off the camera half, and play in a cool room out of the sun.\n(5) Close other apps (Recents > Close all). Optionally turn off Settings > Device care > Memory > RAM Plus and restart: in log1 other apps held 7.4 GB in zram.\n(6) Leave Game Booster's game optimization at its default, not a Performance profile, and leave Motion smoothness on Adaptive (see not_doing).",
+        "expected_effect": "Measured at the same GPU cost per draw:\n- Status 4: GPU cap 160-222 MHz and 3-7 fps (log3).\n- Status 2-3: 443-660 MHz and 6-18 fps (log1, log2).\nThat is 2.0-4.1x the GPU clock. The first frame came at 4.8-5.5 s instead of 11.7 s.\n\nA cool start should also give some minutes above 660 MHz. That is unmeasured on this phone: no log started cooler than status 2, and upstream's phone reached status 3 within 5 minutes even from 40 C. Charging heat (several watts in the battery and charger circuit, estimated) and zram CPU go away.",
+        "evidence": "H1-H4 (H4's ratio as corrected to 2.0-4.1x), H15, H16, G9, U3. Log lines: log1 L215 'throttle red: thermal status 2, headroom 0.89'; log2 L212 'status 3, headroom 1.00'; log3 L123 'status 4, headroom 1.16, CPU caps (MHz) 960/3532 1017/4473'. First frame: log3 L390 11.73 s against log1 L393 4.78 s. Upstream Ocarina README L156 (status 3 within 5 minutes). samsung.com 'Pause USB PD charging when gaming' (2024-05-21).",
+        "risk": "None to the build. Pause USB PD varies by model and needs Gaming Hub to treat Banana as a game. With RAM Plus off, Android may close background apps sooner. On its own this does not reach 30 fps in Kokiri (feasibility).",
+        "verify_on_phone": "- The log's first '[nxlaunch] [overlay] throttle green: thermal status 0 ...' (or 'yellow ... status 1') line. Today all three logs read red.\n- The first gameplay '[vk] pace up to frame' lines read 'thermal 0'-'2' with 'GPU MHz x/y', y at least 660.\n- Over a 20-minute run, no pace line reads 'thermal 4'. log3 read 4 in every line.\n- With Build A (step 10), the throttle line ends with '; battery NN C, NN %, on battery'."
+      },
+      {
+        "order": 2,
+        "id": "S2-warm-cache",
+        "type": "user_action",
+        "goal": "heat",
+        "title": "Warm F7's pipeline cache once, before playing",
+        "spec": "Option A (needs adb):\n(1) Force-stop both apps: 'adb shell am force-stop dev.nxnative.android' and 'adb shell am force-stop dev.nxnative.android.f7'.\n(2) Back up F7's cache, then copy the official app's warm one over it: adb shell 'S=/sdcard/Android/data/dev.nxnative.android/files/temp/0400486024DEC000; D=/sdcard/Android/data/dev.nxnative.android.f7/files/temp/0400486024DEC000; mkdir -p /sdcard/f7-pcache-backup && cp $D/vk_pipelines-fp0.bin* /sdcard/f7-pcache-backup/ && cp $S/vk_pipelines-fp0.bin $S/vk_pipelines-fp0.bin.lib $S/vk_pipelines-fp0.bin.heavy $D/'.\n(3) Keep F7's own vk_pipelines-system.keys (its 3,469-key prewarm list).\nThe host reads the copy because its .lib stamp names the same shader library: F7 imported the official pack v-6eaa66f9f1e4, on the same driver (vka_pso.c:142-155).\n\nOption B (no PC):\n(1) Close other apps, so more than one background compile runs (patch 0003 holds the extra prewarm threads under 4 GB available).\n(2) Start Ocarina in F7 and stay on the title or file-select screen.\n(3) Wait for the log's prewarm end line, or 30 minutes.\n(4) Quit normally (the cache is saved when the run ends) and let the phone cool for 15 minutes before playing.",
+        "expected_effect": "No session so far finished its prewarm.\n- In log3 vk-prewarm used 51.98 s of 178.09 s of process CPU (29 %) and was the busiest thread in most gameplay long frames, about one core.\n- Logs 2-3 spent 99-121 s on 193-200 cold compiles (mean 0.5-0.6 s) during play.\n\nWith the cache warm, those become cache reads, and the prewarm ends during the title and menus while the GPU is idle. That is about one core less in the first minutes of play, fewer frame-path compiles and less pop-in.\n\nThis is an upper bound, not a measured gain: cache hits on this driver can still take about 70 ms for big pipelines (log3 L497). Areas never visited are not in the list and still compile.",
+        "evidence": "H14, C6, S12, CL1, CL2. log3 L361 (66.5 MB read, its stamp lists 2,106 shaders); L363-365 (3,469 keys, 4 threads); L1229 lifecycle; L1413 (95,861 ms creating pipelines by frame 1,800, 'background compiles 1 at once (by memory)'). Prewarm end line: vka_pso.c:1302-1307. README: the pack's cache does not travel with Export pack.",
+        "risk": "Option A: if the stamp or driver does not match, the run starts empty. That is harmless once the backup is copied back. F7-only pipelines are rebuilt.\nOption B: the warm-up heats the phone, so do it long before playing, not right before.\nA cold first visit to new areas still compiles in either case.",
+        "verify_on_phone": "- Option B's warm-up log: '[vk] prewarm: 3469 of 3469 pipeline keys in ... s on N threads: ... made, ... already there ...'.\n- Next play session: 'pipeline cache .../dev.nxnative.android.f7/.../vk_pipelines-fp0.bin: ... bytes read (its stamp lists N shaders, 0 stale)', and the prewarm end line within the first 2-3 minutes, before gameplay.\n- At most about 10 '(prewarm) (pipeline cache miss' lines (log3: 199).\n- '[lifecycle] ... vk-prewarm' at about 10 s or less (log3: 51.98 s).\n- 'pipelines up to frame 1800: ... ms creating' far below log3's 95,861 ms.\n- If the cache line says the file was not read, copy the backup back."
+      },
+      {
+        "order": 3,
+        "id": "S3-cave-walls-off",
+        "type": "recommend_row",
+        "goal": "several",
+        "title": "Keep cave walls off by default again; tick it only where walls vanish",
+        "spec": "Today (no build): in-game panel > Performance tab, untick 'Keep cave walls (Qualcomm)' in Kokiri Forest, Hyrule Field and Castle Town. The switch is live. Tick it in Death Mountain Trail, the Deku Tree and caves where walls or arches open to the sky.\n\nBuild A:\n- Delete banana/patches/0002-Ocarina-of-Time-profile-Keep-cave-walls-recommended-.patch. This removes game.tsv:111 'recommend<TAB>driver.id=8,driver.version>=0x80320000<TAB>option.DM_VK_OQ_SPLIT_PASS=on' and its 4 comment lines.\n- Change banana/README.md's table row and install step 4 ('Leave it on') to say it is off by default and is a per-area live switch.\n- Keep the profile option row (game.tsv:221, 'live') and occlusion_split_every 3 (game.tsv:135).\n\nNo pack-key input changes (neither key reads recommend rows), and patches 0001 and 0003 do not touch game.tsv.",
+        "expected_effect": "Encoder CPU (measured on this phone):\n- In heavy windows the split makes about 600-900 of 655-960 passes a frame and 60-70 % of the full barriers.\n- Pass begin/end calls cost Qualcomm's driver 20-30 us each. Turning the split off removes about 1,600-1,800 calls, about 25-42 ms of encoder CPU per heavy frame. log2 L1367: 'passes 45.74 (1985)' of 77.9 ms on a core.\n\nGPU (estimated):\n- Central estimate about -11 M cycles a frame, about -20-26 ms at 443-525 MHz and -50-73 ms at 160 MHz.\n- Upstream spots put the split at 10-50 % of heavy-frame GPU time. Upstream Odin 3: the village had 140 passes at 20.0 fps with no split against 939 at 17.8 fps at n=4; the field 136 at 20.1 against 763 at 16.2 at n=3.\n\nResult: expect +15-25 % fps at the same GPU clock in the village and field, and little change on forest paths (-0.5 to -3 M cycles). The phone stays GPU-bound, so heat is the same, but each joule buys more frames and the encoder core works about half as much.",
+        "evidence": "G2-G5, C4, C5, U4, S5. log2 L1298 (1,805 draws, 522 passes, 669 full barriers), L1302 (1,285.9 reports), L1367. log3 L1419 (333 passes), L1591 ('passes 34.23 (1625)' of 61.2 ms). Upstream README cave geometry table and 'Cost of 3 against 4'. Patch 0002's 'about 1 ms' is n=3 against n=4 at low-report spots, not against off. The user saw fences still flash with the split on.",
+        "risk": "The occlusion false zeros come back: rocks, walls, fences and trees blink out, as the user saw with the official v0.3.54. Upstream measured the Death Mountain Trail arch missing in 476 of 540 frames with the split off.\n\nUntil steps 9-12 find a cheaper cure, the user must tick the switch in caves by hand.\n\nContested: whether n=3 even helps on 0x80320027 is unmeasured. Step 11's A4/A5 arms measure it.",
+        "verify_on_phone": "- The '[nxlaunch] settings:' line reads 'Keep cave walls (Qualcomm) off (default)' or '(yours)', and there is no '[nxlaunch] env DM_VK_OQ_SPLIT_PASS=1' line.\n- In Kokiri, 'replay up to frame' lines show at most about 250 render passes a frame (log2 L1298: 522; log3 L1419: 333).\n- In heavy windows the 'pace cost' encoder 'passes' figure is at most about 10 ms and about 500 calls (now 34-46 ms and 1,370-1,985 calls).\n- With step 9, the occlusion line shows '0.0 passes closed by the split'.\n- GPU busy p50 x GPU MHz / draws falls from 16-20 k cycles a draw to about 13-16 k."
+      },
+      {
+        "order": 4,
+        "id": "S4-gpu-floor-governor",
+        "type": "upstream_change",
+        "goal": "heat",
+        "title": "GPU clock floor to the governor on this host-DCVS kernel (PR #710); DM_VK_GPU_FLOOR=0 until then",
+        "spec": "Today: game page > Performance > Advanced > Extra environment, add the line DM_VK_GPU_FLOOR=0 (a live switch). Leave game page > Performance > Speed > 'Keep GPU clock up' off.\n\nBuild A: add one picks.tsv line after the #661 line:\n'024b2509d82e4341df886b0f02c477ebdc5e12e2<TAB>dm/gfx/vk_android/vka_dev.c docs/env_switches.tsv<TAB>refs/pull/710/head<TAB>docs/env_switches.tsv'\nPR #710 merged on 2026-11-30 as 74d72d85, from a single commit with parent f0789b33. Its vka_dev.c part is +14/-5:\n- floor_def() returns 0 when g_kg_n && g_kg_host && !DM_VK_ADPF_SPAN_ANY, and 100 otherwise;\n- floor_top() reads VKA_ENV(\"DM_VK_GPU_FLOOR\", -1) and falls back to floor_def() when unset;\n- vka_gpu_floor() uses floor_top() instead of the hard-coded 100 at our vka_dev.c:1404;\n- a forward declaration of floor_def() goes before vka_kgsl_after;\n- the KGSL log line gains 'so off unless Keep GPU clock up ...'.\nLeave out the PR's GameSettings.java, Prefs.java, Recommend.java, build.gradle, dm/tools files and tests, the Mario Tennis rows, docs/reference/frame-rate.md (it would conflict) and android/README.md.\n\nAdd a README row. Once Build A is installed, remove the Extra environment line.",
+        "expected_effect": "Light frames (title, menus, loading, cutscenes) run at the governor's clock instead of the thermal cap. In logs 1 and 2 that was about 38 s and 25 s a session at 443-660 MHz, with the GPU busy only 0.1-2.2 ms a frame (7 % or less).\n\nUpstream (Adreno 830, host DCVS, Turnip): 832 MHz became 342 MHz at the same 30.1 fps. PR #548 measured -33 % battery power when an auto floor went from 100 to 0 in another game.\n\nGPU-bound Kokiri gameplay is unchanged, because the governor chooses the cap there anyway, and so is a status-4 session already capped at 160 MHz. Expect a small heat saving in the phases where the phone should be cooling, with no expected fps cost.",
+        "evidence": "H6-H8, U2, S6. log3 L146 'GPU clock floor (VK_QCOM_queue_perf_hint): not on this device'; L147 'host DCVS: highest clock only'; L240 'GPU clock floor (KGSL): 100 % (highest): 0'. src vka_dev.c:1388 floor_top and :1404 vka_gpu_floor (default 100), :1347-1353 kg_apply (any level above 0 is 'highest' on host DCVS). Forgejo pulls/710/files and pulls/710/commits (fetched 2026-12-02). upstream diff-ours-to-android vka_dev.c floor_def hunk.",
+        "risk": "The governor may clock down in a light scene so that a frame near 33 ms runs late; that is why the floor exists for other games. The frame step's GPU-slowed probe (hle_nvn.c:2444) is meant to step back.\n\n'Keep GPU clock up' brings the floor back: floor_def() returns 100 then.\n\nThis is not measured on a Qualcomm system driver. No unit test covers vka_dev.c; CI compiles it, and union_rows.py merges the env row.",
+        "verify_on_phone": "Today:\n- An '[adv]' line listing DM_VK_GPU_FLOOR=0 from Extra environment.\n- '[vk] GPU clock floor (KGSL): 0 % (default governor): 0'.\nBuild A, with no Extra environment line:\n- 'GPU clock floor through KGSL: ... host DCVS: highest clock only, so off unless Keep GPU clock up (DM_VK_ADPF_SPAN_ANY) or DM_VK_GPU_FLOOR is set'.\n- '... (KGSL): 0 % (default governor): 0'.\nBoth:\n- Title and menu pace lines read 'GPU clock floor KGSL 0 % (0)' with 'GPU MHz now/cap' below the cap. In all three logs now equals the cap everywhere.\n- In an interior at 30 fps, the pace fps stays at 29.5 or more, and the '[nvn] on-screen ... dropped N' count is no higher than with DM_VK_GPU_FLOOR=100 at the same spot."
+      },
+      {
+        "order": 5,
+        "id": "S5-foliage-shadow",
+        "type": "user_action",
+        "goal": "fps",
+        "title": "Foliage distance 25 % in Kokiri (Shadow range Short where still slow)",
+        "spec": "Today: game page > Performance > Advanced > Extra environment, add DM_OOT_FOLIAGE_DISTANCE=25. The slider only goes down to Short (35 %); step 7 adds a 25 % stop.\n\nOptionally, where it is still slow, set in-game panel > Performance tab > Shadow range to Short (100), or Very short (50). Long (500) and Medium (200) do nothing in this game build, whose last split is 160.\n\nKeep Draw distance on Auto in Kokiri and indoors.\n\nThe gates are in the official v0.3.54 pack (patches.py OBS rows _OOT_FOLIAGE 0x568be8-0x56927c, _OOT_SHADOW 0x712f60), so no new Prepare is needed.",
+        "expected_effect": "Foliage (measured upstream on the Odin 3, Adreno 830, system driver, Kokiri standing): 25 % took GPU busy p50 from 30.0 to 26.2 ms (-13 %, lower in 9 of 9 pairs). That is about -4 M cycles, about -8 ms at 480 MHz and -25 ms at 160 MHz.\n\nShadow: Short cuts the last cascade from 30-160 to 30-100. The gain is small, under about 1-3 M cycles; in Hyrule Field draws fell 10 % at 100.\n\nThe phone stays GPU-bound, so these raise fps at the same heat. Once a light view fits under 33 ms, the GPU idles and the phone cools.",
+        "evidence": "S8, S9, S15, GL6, GL7, UL15. Upstream Ocarina README 'Measured in Kokiri Forest (2026-11-26, Odin 3, system driver)' and 'Measured with all levers'. oot_foliage.c foliage_pct (accepts 25-200). log3 L895: 'oot shadow: 3 cascades, the game's splits 0.1 7.0 30.0 160.0 -> kept (shadow range 0)'.",
+        "risk": "Near grass, ferns and small bushes end closer and pop in as Link walks, a pop-in of its own that the user dislikes. At Short, dynamic shadows end at a line, and Kokiri trees beyond 100 lose theirs: Kokiri has no static shadow.",
+        "verify_on_phone": "- 'oot foliage: Dist_LowTree 135.0 -> 33.8 (25 %)' and the other fields' lines.\n- With Short: 'oot shadow: 3 cascades, the game's splits 0.1 7.0 30.0 160.0 -> 0.1 7.0 30.0 100.0 (shadow range 100)'.\n- At the same Kokiri spot and the same 'GPU MHz', GPU busy p50 in the pace line is 10-15 % lower than without them."
+      },
+      {
+        "order": 6,
+        "id": "S6-draw-distance-outdoors",
+        "type": "user_action",
+        "goal": "fps",
+        "title": "Shorter Draw distance plus Fog at the cut in Hyrule Field and Castle Town only",
+        "spec": "In-game panel > Performance tab (live sliders):\n- Hyrule Field: Draw distance Medium (150), or Short (80) where still slow, with Fog at the cut Light.\n- Castle Town market: Draw distance 150, down to Very short (40) in the market's busiest views.\n- Back to Auto in Kokiri, interiors and dungeons.\nThe gates (OBS_OOT_WIDE far_fix) are in the v0.3.54 pack.",
+        "expected_effect": "Measured upstream:\n- Hyrule Field: draws 2,600-2,760 down to 1,445 at 150 (-45 %); in a field walk fps went 21.6 to 26.5 and GPU 33 to 24.8 ms. At 100, GPU went 27.5 to 16.3 ms (Adreno 840).\n- Castle market at a draw distance of 50: GPU 33.4 to 24.7 ms.\nFewer draws also cut replay and encoder CPU, by about 7.7-11 us a draw (inferred from this phone's per-draw costs). On this phone that means about 10-14 fps becoming 14-20 in the field (estimate).",
+        "evidence": "GL3, CL5, SL5. Upstream Ocarina README 'Draw distance' (Measured) and 'Measured with all levers (2026-11-16)'. No Fold 7 field or town log exists.",
+        "risk": "Far scenery is cut and pops in, and the field shows a hard horizon; Fog at the cut softens it into haze, checked upstream by screenshot only. A 16:9 cutscene camera is capped too.",
+        "verify_on_phone": "- 'oot far: projection near 0.100 far 150.1 (draw distance 150)'.\n- Hyrule Field pace lines show about 1,300-1,600 draws instead of about 2,600, with a lower GPU busy p50 at the same 'GPU MHz'."
+      },
+      {
+        "order": 7,
+        "id": "S7-foliage-25-stop",
+        "type": "doc_row",
+        "goal": "fps",
+        "title": "Add a 'Lowest (25%)' stop to the Foliage distance slider (Build A)",
+        "spec": "Build A, patch 0007:\n- In docs/advanced_settings.tsv, row DM_OOT_FOLIAGE_DISTANCE (currently line 310), change the choices column to 'Long (75%)=75;Medium (50%)=50;Short (35%)=35;Lowest (25%)=25'.\n- Leave the other columns as they are; the row is friendly and live.\n- Run python3 dm/tools/advanced_switches.py in the patched tree, which rewrites the canonical form, and keep PY_TESTS test_advanced_settings and test_env_switches green.\n- No code change: oot_foliage.c already accepts 25-200.\nAfter Build A the user can remove the DM_OOT_FOLIAGE_DISTANCE=25 Extra environment line and use the slider.",
+        "expected_effect": "The same -13 % Kokiri GPU time as step 5, as a live slider stop the user can move per area, with no typing and no Extra environment line overriding it.",
+        "evidence": "S15 and SL3 (the contested note prefers a slider stop to a new default). docs/advanced_settings.tsv:310. oot_foliage.c:37-44 foliage_pct.",
+        "risk": "None beyond step 5's visuals. A friendly row's label must stay named in wiki/Settings-Advanced.md; the label does not change.",
+        "verify_on_phone": "- The in-game panel's Foliage distance slider shows 'Lowest (25%)'.\n- Moving to it logs 'ctl: env DM_OOT_FOLIAGE_DISTANCE=25 applied at frame N', followed by 'oot foliage: ... (25 %)' lines."
+      },
+      {
+        "order": 8,
+        "id": "S8-mesh-arena",
+        "type": "fork_patch",
+        "goal": "flicker",
+        "title": "Size the compute-mesh arena so one overflow cannot drop later submissions' mesh draws (Build A)",
+        "spec": "Build A, patch 0004, in dm/gfx/vk_android/vka_memu.c, function vka_memu_arena():\n(1) Replace the fixed start 'want = 4u << 20' (16 MiB) with 'want = (uint32_t)((uint64_t)VKA_ENV(\"DM_VK_MESH_EMU_START_MB\", 32) << 18)', at least 1 MiB, then the existing clamp to maxw. This is a plain default, not keyed on the driver, so test_auto_defaults needs no vka_auto.h rule.\n(2) Add 'static uint32_t g_ask_hw;' holding the largest VKA_MEMU_CTL_ASKED any reused arena reported. When a slot is reused, update g_ask_hw from its control word. Compute need = want, doubled while it is below g_ask_hw and below maxw. If a->buf && a->words < need, log 'mesh draws through compute: arena grown to %.1f MiB to match the largest submission so far (%.1f MiB; DM_VK_MESH_EMU_START_MB=%u)', call arena_free(a) and make it at need. A fresh slot is made at need too, so every slot follows the mark, not only the one that overflowed. Keep the existing 'a submission asked for ...' line.\n(3) In vka_memu_stats(), append ', largest arena ask %.1f MiB since the last line'.\nAlso:\n- Add a DM_VK_MESH_EMU_START_MB row to docs/env_switches.tsv (switch, '`=<MiB>` (Android, live at the next arena, 32 in Banana Native F7; upstream 16) ...') and a developer row in docs/advanced_settings.tsv.\n- Update the DM_VK_MESH_EMU_MB text: it starts at DM_VK_MESH_EMU_START_MB.\n- Add DM_VK_MESH_EMU_START_MB to pins.env CHECK_SWITCHES.",
+        "expected_effect": "Each overflow today is one frame in which a submission's later mesh draws (houses, plants) get no room and draw nothing (memu_common.glsl place: total = 0). By inference their colour pass is missing over a depth prepass that drew, so the sky shows through, which matches 'objects flash golden'. The follow-on zero count can then cull them, which matches the popping.\n\nApplying the new rule to the logged asks (21.0, 22.5, 33.0, 46.7 MiB in log3; 21.0, 21.0, 22.5, 32.5, 33.9 in log2) leaves 1 overflow a session instead of 4-5. The remaining one is the first ask above 32 MiB.",
+        "evidence": "F3, F2, F4 (the golden look is inferred, unchecked), FL4 with the skeptic's note (keep a modest start, add a high-water mark), FL5. log3 L1053, L1106, L1197, L1255; log2 L915, L918, L932, L1100, L1103; log1 L1221. src vka_memu.c:122-176 and memu/memu_common.glsl alloc()/place() (no room means nothing drawn).",
+        "risk": "More device memory: +96 MiB at start (6 slots of 32 instead of 16), and up to about 160 MiB more than log3's mix (6 x 64 = 384 MiB against about 224) after one ask above 32 MiB. That is on a phone at 0.9-1.5 GB available, so it means more texture evictions or a higher lmkd risk. Watch '[mem] rss' and MemAvailable.\n\nIt does not reduce what a submission needs (PR #620 would, but it is unmerged and not tested on Qualcomm).",
+        "verify_on_phone": "- At most 1 'mesh draws through compute: a submission asked for ... of arena' line a Kokiri session (now 4-5).\n- 'arena grown to ... to match the largest submission so far' lines instead.\n- The 'mesh draws through compute: ... largest arena ask X MiB' field.\n- The user reports fewer golden flashes. If one still happens, a screenshot and its time, matched against those lines and nearby '[longframe]' lines."
+      },
+      {
+        "order": 9,
+        "id": "S9-occlusion-diag-hold",
+        "type": "fork_patch",
+        "goal": "flicker",
+        "title": "Occlusion flip counters, a zero-hold behind a live slider, and live test sliders for the A/B (Build A)",
+        "spec": "Build A, patch 0005, in dm/gfx/vk_android/vka_exec.c:\n(1) Statics near g_oqs_*: 'static uint64_t g_oqs_split; static _Atomic uint64_t g_oqs_lost, g_oqs_back, g_oqs_held, g_oqs_hit;' and a 2^15-entry table 'static struct { uint64_t addr; uint32_t zrun; } g_oqh[1 << 15];'. zrun is 0 when the last report counted above 0, n after n zeros in a row, and UINT32_MAX when no nonzero was seen. g_oq_mu guards it.\n(2) In oq_report(), change 'if (split) vka_rp_end();' to 'if (split) { g_oqs_split++; vka_rp_end(); }'.\n(3) In oq_done() for kind 5, after g_oq_acc is final:\n- Hash o->addr with (addr * 0x9E3779B97F4A7C15) >> 49.\n- On a hit: count g_oqs_hit; if g_oq_acc == 0 and zrun == 0, count lost; if g_oq_acc > 0 and 0 < zrun < UINT32_MAX, count back.\n- Set the entry's addr. Set zrun to 0 when g_oq_acc > 0; otherwise add 1 (UINT32_MAX stays UINT32_MAX for an address never seen counted).\n- Write out = g_oq_acc, except: when g_oq_acc == 0, hold = VKA_ENV(\"DM_VK_OQ_HOLD\", 0) > 0 and zrun <= hold, write out = 1 and count held.\n- Store rec = {out, ticks}. g_oq_acc keeps the true count, so later reports without a reset stay exact.\n(4) In oq_stats(), append to the counted line: '; %.1f passes closed by the split; %.0f %% of reports at an address seen before: %.1f went from counted to 0, %.1f came back from 0, %.1f zeros written 1 (DM_VK_OQ_HOLD=%d)'.\nDocs:\n- docs/env_switches.tsv: a DM_VK_OQ_HOLD switch row (live, default 0 = off) saying that the first n zeros in a row after a counted report at the same address are written as 1, and that addresses never counted are never held.\n- docs/advanced_settings.tsv: four advanced, live choice rows with games=0400486024DEC000 and scope game:\n  - DM_VK_OQ_HOLD: label 'Hold occlusion zeros (test)'; choices '1 report=1;2 reports=2;4 reports=4'; default 'Off'.\n  - DM_VK_OQ_SPLIT_EVERY, from developer to advanced: label 'Cave walls: split spacing'; choices 'Every report=1;Every 2nd=2;Every 4th=4;Every 6th=6'; default 'Every 3rd (the profile's)'.\n  - DM_VK_DYN_FILTER: label 'Re-send depth state (test)'; choices 'At each pass=2;At every draw=0'; default 'Skip repeated state'.\n  - DM_VK_LRZ_TOUCH: label 'Drop stale depth (LRZ, test)'; choices 'On=1'; default 'Off'.\n  Each row gets a try_if starting with the symptom (for example 'objects blink out for a frame on Qualcomm's driver') and a warn ('A test setting; costs frame rate' where it does). All four are already read live by the host.\n- Run dm/tools/advanced_switches.py for the canonical form, and add DM_VK_OQ_HOLD to pins.env CHECK_SWITCHES.",
+        "expected_effect": "With the hold off, this is diagnostics only:\n- the next log measures directly how many split passes there are, and how often an object's count flips to 0 and back at a still camera, which is the blink rate;\n- the four sliders let one session A/B the candidate causes live, without restarts or nxctl.\n\nThe zero-hold aims to hide isolated one-frame false zeros at zero GPU cost. An object that is really hidden is drawn 1-2 reports longer, and the depth test still hides it. That could make Keep cave walls unnecessary outside caves. It does not fix the persistent holes, such as the cave arch.",
+        "evidence": "FL3, FL2 (unchecked: needs stable per-object addresses and isolated losses, which this patch measures), F1, F2, F10. Upstream README cave geometry: two forest reports read 0 in 18 % of frames at n=4, 0 of 315 at n=3, 8 of 309 with the split off; zeros are intermittent, and 'a run of about 15 queries ... reads 0 in 60-95 % of the frames' with the split off. src vka_exec.c:211-298 (oq_on, oq_report, oq_done), :300-313 oq_stats. env_switches.tsv:518, :611, :650 (the three switches are live). SidePanel.liveChoices (live rows become in-game sliders). advanced_switches.py rules (live only on friendly or advanced choice rows).",
+        "risk": "- Hold off: one table probe per report on the completion thread (818-1,286 a frame) and 512 KiB of statics.\n- Hold on: if Ocarina reuses report addresses across objects, real culls are delayed and draws rise. The '% of reports at an address seen before' field and the draws per frame tell, and the hold stays off by default until step 12.\n- Light, fog and flare logic sees 1 instead of 0 for up to n reports.",
+        "verify_on_phone": "- The 'occlusion queries per frame (counted, precise): ...' line ends with the new fields.\n- The in-game panel's Performance tab shows the four test sliders.\n- Moving one logs 'ctl: env DM_VK_OQ_HOLD=2 applied at frame N' (or DM_VK_OQ_SPLIT_EVERY, DM_VK_DYN_FILTER, DM_VK_LRZ_TOUCH).\n- With the hold at 2, 'zeros written 1' is above 0 and the draws per frame rise by less than 5 %."
+      },
+      {
+        "order": 10,
+        "id": "S10-heat-diagnostics",
+        "type": "fork_patch",
+        "goal": "heat",
+        "title": "Keep the panel reading current and log battery temperature and charging (Build A)",
+        "spec": "Build A, patch 0006:\n(1) dm/gfx/vk_android/vka_present.c refresh_poll(): change 'if (g_refresh_n ? ++g_refresh_n % 30 : !g_fg_on || ++slow % 240) return;' to 'if (g_refresh_n ? ++g_refresh_n % 30 : ++slow % 240) return;' and update its comment: after the 300 presents, read every 240 presents with or without frame generation, because the panel changes on its own (LTPO, touch, thermal).\n(2) android/app/src/main/java/dev/nxnative/android/Overlay.java:\n- call readBattery() on every tick, whether or not the battery item is shown (it already limits itself to every 2 s);\n- in note(), append String.format(Locale.ROOT, \"; battery %.0f C, %d %%, %s\", batTemp, batLevel, charging ? \"charging or plugged in\" : \"on battery\");\n- also log, still at most every 10 s, when 'charging' flips or batTemp moves 2 C or more since the last line.\nLauncher Java and host code only.",
+        "expected_effect": "Diagnostic only. The cost is one vkGetRefreshCycleDurationGOOGLE call about every 8 s at 30 fps, plus a log line per 2 C.\n\nIt answers what the heat dossier could not:\n- whether the phone was charging, and how fast it heats from a cool start;\n- whether late frames are being shown at 30, 60 or 120 Hz.\nToday the gameplay 'panel ... Hz' value is a stale reading from 300 presents after the last rate change.",
+        "evidence": "H11, H12 and HL4; the open questions on charging and heat between sessions. src vka_present.c:810-824 (refresh_poll), :727-730, :806; Overlay.java:158-170 (readBattery) and :325-333 (note). log1 L571 then 120.04 Hz on every later line; log3 L1310-L1405, with 30.17 Hz, 120.69 Hz and 30.16 Hz readings.",
+        "risk": "Negligible. A real refresh change resets g_last_desired, so one frame is paced from 'now', which is existing behaviour. With everything hidden ('clean picture'), no overlay lines are written.",
+        "verify_on_phone": "- '[vk] display refresh NN.NN Hz' lines also appear in mid-gameplay, and the pace lines' 'panel ... Hz' follows them.\n- '[nxlaunch] [overlay] throttle ...; battery 38 C, 76 %, on battery' at launch, then a line each time the battery moves 2 C."
+      },
+      {
+        "order": 11,
+        "id": "S11-flicker-ab",
+        "type": "phone_action",
+        "goal": "flicker",
+        "title": "One fixed-spot A/B session on Build A to find what makes fences flash on this driver",
+        "spec": "Setup:\n- Build A installed, phone cool (step 1), cache warm (step 2).\n- Kokiri Forest, at a spot where you saw fences or wooden objects flash.\n- Camera still, no stick or touch input during an arm.\n- Screen recording on (quick panel > Screen recorder).\nThe in-game panel > Performance tab sets each arm. Hold each arm for at least 90 s: the occlusion line prints every 300 frames.\nArms:\n- A0: Keep cave walls off, every test slider on Auto.\n- A1: A0 plus Hold occlusion zeros = 2 reports.\n- A2: A0 plus Re-send depth state = At each pass.\n- A3: A0 plus Drop stale depth (LRZ) = On.\n- A4: Keep cave walls on, split spacing Auto (every 3rd).\n- A5: Keep cave walls on, split spacing = Every report.\n- A6 (restart): game page > Performance > Advanced > Extra environment, add DM_VK_OCCLUSION=0, with Keep cave walls off. Remove the line afterwards.\nFor each arm, count in 60 s of video the fence or wood flashes, the golden flashes and the pops. In A6, also note whether lights, fog or leaves flicker. If a golden flash happens, keep its timestamp. Share the log and the counts.",
+        "expected_effect": "This ranks the candidate causes on 0x80320027, which has never been measured:\n- occlusion false zeros: A1 or A5 clean, flips fall;\n- cached depth state lost: A2 clean;\n- stale LRZ: A3 clean;\n- the split's own effect: A4 vs A0;\n- not occlusion at all: fences still flash in A6.\nIt also gives this phone's own cost of the split: A0 vs A4 'passes closed by the split', GPU busy and fps at the same clock.\nNo visual fix by itself.",
+        "evidence": "FL1, FL9, UL5, F1 (with the note to run the state and LRZ arms before any cadence change), F7. Upstream README: 'DM_VK_OCCLUSION=0: the geometry stays, but lights and fog flicker'. rendering.md: Lichii links the constant to fog over Link and flickering leaves and lights. All published cadence data is from 0x80320048 (PR #629); this phone runs 0x80320027 (log3 L149-153).",
+        "risk": "A5 and A2 cost frame rate and A6 changes lights, but each is reset afterwards. The phone warms during about 12 minutes of arms, so compare fps only between arms that sit next to each other in time. The flicker counts and flip counters do not depend on heat.",
+        "verify_on_phone": "- Each arm begins with 'ctl: env DM_VK_... applied at frame N', or the DM_VK_OQ_SPLIT_PASS line for A4/A5.\n- Each 300-frame window's 'occlusion queries per frame' line gives the per-frame 'went from counted to 0', 'came back from 0' and 'zeros written 1' counts; a clean arm sits near 0 lost at a still camera.\n- 'passes closed by the split' is above 0 only in A4 and A5.\n- A6 logs 'occlusion queries: off (DM_VK_OCCLUSION=0): every samples-passed report writes 1'.\n- The user's per-arm flash counts from the recording."
+      },
+      {
+        "order": 12,
+        "id": "S12-flicker-default",
+        "type": "code_default",
+        "goal": "flicker",
+        "title": "Build B: make the cheapest arm that removed the flashing the default",
+        "spec": "Pick one branch from step 11's counts.\n\n(a) A1 clean, and lost counts become mostly 'zeros written 1' with draws up less than 5 %: in dm/gfx/vk_android/vka_exec.c oq_done, change VKA_ENV(\"DM_VK_OQ_HOLD\", 0) to VKA_ENV(\"DM_VK_OQ_HOLD\", 2). Use a plain default, not keyed on the driver, so no vka_auto.h or t_android_auto change is needed. Update the env row ('2 in Banana Native F7') and the README. Keep cave walls stays off by default.\n\n(b) A2 clean but not A1:\n- Add picks.tsv '16a21323410894936c28258f129631b8e658c273<TAB>dm/gfx/vk_android/vka_draw.c<TAB>refs/pull/653/head'. This is PR #653, merged 2026-11-30 with parent 1f5c4a60. It adds dy_forget_ds(), which resets the cached depth and stencil state after each pipeline bind.\n- Add a fork patch porting #772's rp_begin hunk (commit 4dba2b85, refs/pull/772/head): declare 'static void dy_forget_ds(void);' before rp_begin, and replace vka_draw.c:722 with 'R.on = 1; vka_n_rp++; if (g_dyn_filter == 2) vka_dyn_invalidate(); else if (V.driver_id == VK_DRIVER_ID_QUALCOMM_PROPRIETARY) dy_forget_ds();'.\n\n(c) A3 clean: at vka_draw.c:678, change VKA_ENV(\"DM_VK_LRZ_TOUCH\", 0) to 1, and update the env row.\n\n(d) Only A4 or A5 clean: Keep cave walls stays a per-area switch. If A4 still flashes and A5 does not, set game.tsv:135 to 'occlusion_split_every 2'. That is a profile row neither key reads; it cost 11 % fps against n=3 on the Odin 3.\n\n(e) Nothing clean, A6 included: the fences are not occlusion zeros. Go to step 13, an A/B of DM_VK_PUSH_AFTER_SET=0, and a screenshot of a flash.",
+        "expected_effect": "(a) removes isolated fence, wood and rock blinks and the pops that follow them, at about 0 GPU cost, keeping step 3's 20-25 % in the village and field.\n(b) costs about 10-15 state calls per pipeline bind and pass begin, about 1 ms of encoder time.\n(c) costs a texel copy per depth pass.\n(d) brings back the split's cost (step 3) wherever the switch is on.",
+        "evidence": "FL2, FL11, UL4, UL5, FL9, F1, F2, F7, U7 (with its note that a pass-begin reset did not fix OCTOPATH on 512.762.41). src vka_draw.c:722 (rp_begin), :678 (LRZ), vka_auto.h:33-49 and test_auto_defaults (rules are needed only for driver-keyed defaults). upstream diff-ours-to-android vka_draw.c (dy_forget_ds at #653, and the rp_begin re-send). Upstream README 'Cost of 3 against 4' table (n=2: 14.4 fps against 16.2 at n=3).",
+        "risk": "Every branch is unverified until the A/B; choose only what the counts support. (a) is wrong if addresses are not per object, so read step 9's 'seen before' share and the draws per frame first. (b) and (d) cost CPU or GPU on a phone already over budget.",
+        "verify_on_phone": "After Build B, at the step-11 spot with Keep cave walls off:\n- the occlusion line shows 'went from counted to 0' near 0, or all of it 'written 1';\n- the recording shows no fence or wood flashing;\n- fps and GPU busy are within plus or minus 3 % of A0 at the same 'GPU MHz';\n- for (a), each start's occlusion line shows 'DM_VK_OQ_HOLD=2';\n- for (b) or (c), the encoder's 'dynamic state' calls rise as expected in the 'pace cost' line."
+      },
+      {
+        "order": 13,
+        "id": "S13-mist-nan",
+        "type": "upstream_change",
+        "goal": "flicker",
+        "title": "Optional: port PR #662 (the ground mist's NaN colour written as 0) if a white or gold glow flashes on the ground",
+        "spec": "Only if the user sees a soft white-gold cloud on the ground at the Kokiri Forest exit flashing on and off (PR #662's symptom), or if branch (e) of step 12 applies.\n\nPort by hand from refs/pull/662/head: head a6b6a11a679d885f481f4fc1f0b4cbfbfcfb7c0e, commits 62b604981c6e and a6b6a11a679d. Its base carries post-squash context (vka_spvpatch.c is +342 lines against ours), so a picks.tsv line would likely fail. Take:\n- vka_spv_fout_finite in dm/gfx/vk_android/vka_spvpatch.c (+86) and .h (+3), and its hook in vka_shader.c (+28/-1);\n- the fs_nan_zero key in dm/games/game.py (+7);\n- two game.tsv rows: 'fs_nan_zero<TAB>5ad65c0eefd09c7f' and 'fs_nan_zero<TAB>04574e4e5bcc2948';\n- dm/host/tests/t_android_spvpatch.c (+51), added to pins.env HOST_TESTS;\n- the DM_VK_FS_NAN_ZERO rows in docs/env_switches.tsv and docs/advanced_settings.tsv, plus pins.env CHECK_SWITCHES.\nLeave out dm/tools/docs_patches.py. check_pack_fit.py must stay green: fs_nan_zero is neither a build or fps_decouple row nor an nvn_* or shader_* row.",
+        "expected_effect": "Measured upstream on the Odin 3 (Adreno 830, Qualcomm 0x80320048) and Turnip: saturated pixels at the forest exit fell from 0.6-0.8 % to 0.0 %. Two pipelines are rebuilt once. This also matches the build on which PR #629's 'n=3 is clean' counts were made (#661 plus the mist fix).",
+        "evidence": "F11, FL7, U6, U12 (with its note to move #662 to the hand-port class). PR #662 body and files. PR #629: 'shards of sky and a white cloud cover those views' without #661 and the mist patch.",
+        "risk": "The PR is open and its form may change. Its helper calls may need code from #590 or #602 that our tree lacks, so CI's compile and host test decide. Whether this glow is among the user's flashes is unknown: the user described objects, not ground.",
+        "verify_on_phone": "- The rewrite's module-load line naming 5ad65c0eefd09c7f (the PR changes 16 stores).\n- No new '[RED]' shader line.\n- Screenshots at the forest exit show no saturated cloud.\n- In CI, pack-fit-0400486024DEC000.txt still says both keys match."
+      }
+    ],
+    "tradeoffs": [
+      "Heat against cave walls: with Keep cave walls off by default (step 3), the rock, wall and fence drop-outs the user saw on v0.3.54 come back until step 12 finds a cheaper cure. In caves the switch has to be ticked by hand, and with it on the split's cost is back there.",
+      "Frame rate against pop-in: foliage 25 %, Shadow range Short and a shorter outdoor draw distance pull grass, shadows and far scenery in closer. That is a visible pop-in of its own, so they are per-area choices, not defaults.",
+      "Floor off (step 4): lower GPU clocks in light scenes save heat, but a borderline interior frame can now run late. Keep GPU clock up brings the old behaviour back.",
+      "Memory against flicker: the 32 MiB arena start and its high-water mark use about 96 MiB more at start, and up to about 160 MiB more after one large ask, on a phone that ran at 0.9-1.5 GB available.",
+      "Zero-hold (steps 9 and 12): an object that becomes hidden is drawn 1-2 reports longer, a little GPU work. If report addresses are not stable per object, real culls would be delayed. That is why it ships off and is measured first.",
+      "The diagnostics cost a table probe per occlusion report (about 800-1,300 a frame) on the completion thread, plus a few log lines.",
+      "The one-time cache warm-up (step 2) heats the phone once and takes 15-30 minutes without a PC.",
+      "The panel is left free to run at 120 Hz. That costs an estimated 0.1-0.3 W over 60 Hz, unmeasured on the Fold 7, but a late frame is then shown about 8 ms late instead of 17-33 ms.",
+      "Honest ceiling: even with every step, the village, field and town stay at about 10-20 fps at the sustained clocks. 30 everywhere needs active cooling or a renderer about 2x cheaper."
+    ],
+    "not_doing": [
+      {
+        "item": "Forcing the panel to 30 or 60 Hz: the DEFAULT frame-rate compatibility instead of FIXED_SOURCE, setFrameRateBoostOnTouchEnabled(false), Motion smoothness Standard, Game Booster 60 Hz",
+        "why": "It saves an estimated 0.1-0.3 W, unmeasured on this phone, and costs frames here. A frame that misses its 33.3 ms slot is shown at the next refresh: 66.7 ms on a 30 Hz panel and 50 ms at 60 Hz, against 41.7 ms at 120 Hz. That is exactly the borderline case steps 3-5 create in light views. Step 10 makes the panel reading current so this can be judged from real data later."
+      },
+      {
+        "item": "Holding prewarm compiles while hot (HL5, CL3, SL10), and the boot hold (#576, #575)",
+        "why": "A one-time warm cache (step 2) removes the compile heat without new pop-in. A hold moves compiles to the frame path or skips draws, which is the user's pop-in complaint; upstream's LayerGuard notes one worker 'left a blank scene for many minutes'. The boot hold would hit its 300 s limit with 3,469 keys."
+      },
+      {
+        "item": "A 20 fps cap, or a thermal step to 20 fps (SL1 refuted, SL9 contested)",
+        "why": "At status 3 every measured gameplay window was already below 20 fps (6.0-17.9, log2 L993-L1366), so a cap would not hold 20 there, and it gives up the 30 goal in light scenes. Defining dm_thermal_now() on Android would also trigger the iOS-scale 30 cap and the frame-step probe gates. The user can still pick 20 in the in-game panel."
+      },
+      {
+        "item": "DM_VK_OCCLUSION=0 as a default",
+        "why": "Upstream: 'the geometry stays, but lights and fog flicker'. Lichii's research ties the constant 1 to fog over Link and flickering leaves and lights. It is kept only as diagnostic arm A6."
+      },
+      {
+        "item": "Raising occlusion_split_every to 4-8 (GL5, UL9)",
+        "why": "Upstream measured objects lost at n=4 (11 of 48 and 15 of 80 screenshots), and two forest reports reading 0 in 18 % of frames at n=4 and 29-43 % at n=5-8. That is more flicker, to save a cost step 3 already removes outside caves."
+      },
+      {
+        "item": "Classic render passes (DM_VK_CLASSIC_RP=1)",
+        "why": "Every graphics pipeline is remade against VkRenderPasses, about 1,800 a run (log3 L1413): a second cold-cache warm-up with its heat and log1's memory-kill risk. GPU time was unchanged on an Adreno 840, and with Keep cave walls off most of the pass calls it would speed up are gone."
+      },
+      {
+        "item": "#697 (prewarm graphics first)",
+        "why": "Its measured gain (worst fresh-cache frame 11.2 to 4.6 s) is for a cold prewarm list. After step 2 the list is warm, and new areas' keys are not in it. It also rewrites the pw_main region that patch 0003 edits. Revisit after a driver or pack change."
+      },
+      {
+        "item": "#700 texture-cache give-back with the measured set (IMG_GPU_AVAIL_MB=1536 and others)",
+        "why": "MemAvailable already sits near 1.5 GB in play (log3 L1001), so GPU-written images would be evicted and come back empty: one-frame glitches, against the flicker goal. It was tested only with Turnip on a 12 GB Odin 2, and vka_tex.c differs from upstream by about 711 lines."
+      },
+      {
+        "item": "#523, #601, #603, #604, #612 and #642, #754, #772 beyond the rp_begin line, #620, #777",
+        "why": "Small or unmeasured gains here:\n- #523: mesh look-ahead, about 1-2 ms;\n- #601: limited to 12-18 pass ends a frame;\n- #604: latency only;\n- #612 and #642: large hle_nvn.c ports with no Android reproduction;\n- #754: rebuilds every pipeline;\n- #772: PUSH_DELTA risks wrong textures next to #661;\n- #620: replaced by step 8;\n- #777: a background kill, not heat, fps or flicker."
+      },
+      {
+        "item": "DM_VK_EVENT_WAIT=0 (upstream saved 3.5 ms in a diagnostic run)",
+        "why": "It lets every cross-queue GPU wait pass, so submissions run in the game's order only and results can be read before they are written. That is a correctness and flicker risk."
+      },
+      {
+        "item": "Turning ADPF off (DM_VK_ADPF=0) or the encoder's WFE spin off (DM_VK_ENC_SPIN=0)",
+        "why": "Both are unmeasured. Busy threads (prewarm, encoder) hold the CPU clusters at their caps anyway, and light views are limited by recording, where both can cost fps. Revisit with step 10's logs once the cache is warm."
+      },
+      {
+        "item": "Resolution, upscaler, Full vegetation and model-detail changes",
+        "why": "Performance, SGSR1 and vegetation off are already the fastest measured choices ('GPU time barely follows the scene size'). Model detail 0.5 was not separable from stock on the Odin 3."
+      },
+      {
+        "item": "Shader, translator, rewriter, patches.py or build-row changes (#762, #657, #648, #765, #726, #733, #722, #608, #616, #611, #694, #756, #586)",
+        "why": "They change an input of a pack key, so the official pack would need a new Prepare (hard constraints 1-2)."
+      },
+      {
+        "item": "The DM_VK_RD_GW uniform-read port (FL6)",
+        "why": "Its trigger is pass breaks. With Keep cave walls off by default they fall from about 700-900 to about 150-200 a frame. Take it in Build B if step 11 shows golden flashes only with Keep cave walls on."
+      },
+      {
+        "item": "Speedhack (skip_layers 47eb514f6d5e9faf)",
+        "why": "Its GPU cost on Qualcomm's driver is unmeasured, and it was judged by eye at only two spots. It can be an extra restart arm later, not a default."
+      }
+    ]
+  }
+]
