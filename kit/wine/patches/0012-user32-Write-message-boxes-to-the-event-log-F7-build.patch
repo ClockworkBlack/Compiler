@@ -1,0 +1,115 @@
+From c5d1f8a9cc9cd37287a681fa90416bbe4c910fb5 Mon Sep 17 00:00:00 2001
+From: f7 <f7@local>
+Date: Tue, 1 Dec 2026 23:03:46 -0600
+Subject: [PATCH] user32: Write message boxes to the event log (F7 builds)
+
+A game's fatal error, GTA V's ERR_GFX_* ones among them, usually arrives as
+a message box. Record its caption, text and style when it opens, and the
+button pressed when it closes, through kernelbase's F7DiagWriteEvent, so a
+run can be read from wine-events.log without a screenshot.
+---
+ dlls/user32/msgbox.c | 77 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+
+diff --git a/dlls/user32/msgbox.c b/dlls/user32/msgbox.c
+index 009f385..801c4b8 100644
+--- a/dlls/user32/msgbox.c
++++ b/dlls/user32/msgbox.c
+@@ -20,6 +20,7 @@
+  */
+ 
+ #include <stdarg.h>
++#include <stdio.h>
+ #include <string.h>
+ 
+ #include "windef.h"
+@@ -512,10 +513,86 @@ INT WINAPI MessageBoxIndirectA( LPMSGBOXPARAMSA msgbox )
+     return ret;
+ }
+ 
++/* F7 builds: a game's fatal error, GTA V's ERR_GFX_* ones among them, usually arrives as a
++ * message box. The event log (kernelbase's F7DiagWriteEvent) keeps its caption and text and
++ * the button pressed, so a run can be read without a screenshot. */
++static int f7_msgbox_json( char *dst, int size, const WCHAR *src, int max_chars )
++{
++    static const char hex[] = "0123456789abcdef";
++    int pos = 0, i;
++
++    for (i = 0; src[i] && i < max_chars; i++)
++    {
++        WCHAR c = src[i];
++        char tmp[6];
++        int n;
++
++        if (c == '"' || c == '\\') { tmp[0] = '\\'; tmp[1] = (char)c; n = 2; }
++        else if (c >= 0x20 && c < 0x7f) { tmp[0] = (char)c; n = 1; }
++        else
++        {
++            tmp[0] = '\\'; tmp[1] = 'u';
++            tmp[2] = hex[(c >> 12) & 0xf]; tmp[3] = hex[(c >> 8) & 0xf];
++            tmp[4] = hex[(c >> 4) & 0xf]; tmp[5] = hex[c & 0xf];
++            n = 6;
++        }
++        if (pos + n >= size) break;
++        memcpy( dst + pos, tmp, n );
++        pos += n;
++    }
++    dst[pos] = 0;
++    return pos;
++}
++
++static void f7_msgbox_event( const MSGBOXPARAMSW *msgbox, const char *event, int result )
++{
++    static void (WINAPI *write_event)( const char *, const char *, const char * );
++    static LONG state;  /* 0 unknown, 1 on, 2 off */
++    char detail[1300];
++    int len;
++
++    if (state == 2) return;
++    if (!state)
++    {
++        HMODULE kernelbase = GetModuleHandleW( L"kernelbase.dll" );
++
++        if (kernelbase) write_event = (void *)GetProcAddress( kernelbase, "F7DiagWriteEvent" );
++        state = write_event ? 1 : 2;
++        if (!write_event) return;
++    }
++    len = snprintf( detail, sizeof(detail), "\"style\":\"0x%x\"", (unsigned int)msgbox->dwStyle );
++    if (result >= 0) len += snprintf( detail + len, sizeof(detail) - len, ",\"result\":%d", result );
++    if (msgbox->lpszCaption && !IS_INTRESOURCE(msgbox->lpszCaption) && len < (int)sizeof(detail) - 16)
++    {
++        len += snprintf( detail + len, sizeof(detail) - len, ",\"caption\":\"" );
++        len += f7_msgbox_json( detail + len, sizeof(detail) - len - 2, msgbox->lpszCaption, 160 );
++        len += snprintf( detail + len, sizeof(detail) - len, "\"" );
++    }
++    if (result < 0 && msgbox->lpszText && !IS_INTRESOURCE(msgbox->lpszText) && len < (int)sizeof(detail) - 16)
++    {
++        len += snprintf( detail + len, sizeof(detail) - len, ",\"text\":\"" );
++        len += f7_msgbox_json( detail + len, sizeof(detail) - len - 2, msgbox->lpszText, 900 );
++        snprintf( detail + len, sizeof(detail) - len, "\"" );
++    }
++    write_event( "user32", event, detail );
++}
++
++static INT MessageBoxIndirectW_impl( LPMSGBOXPARAMSW msgbox );
++
+ /**************************************************************************
+  *		MessageBoxIndirectW (USER32.@)
+  */
+ INT WINAPI MessageBoxIndirectW( LPMSGBOXPARAMSW msgbox )
++{
++    INT ret;
++
++    f7_msgbox_event( msgbox, "msgbox.show", -1 );
++    ret = MessageBoxIndirectW_impl( msgbox );
++    f7_msgbox_event( msgbox, "msgbox.closed", ret );
++    return ret;
++}
++
++static INT MessageBoxIndirectW_impl( LPMSGBOXPARAMSW msgbox )
+ {
+     LPVOID tmplate;
+     HRSRC hRes;
+-- 
+2.43.0
+

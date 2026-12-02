@@ -6,8 +6,9 @@ name: F7 proton-wine build
 # containers switched to it use it. No game files are in it or touched by it. kit/wine/README.md has
 # the install steps.
 #
-# The SHA-256 check runs on every push that changes kit/wine. The build is manual and takes one to
-# three hours (most of it compiling Wine three times: arm64ec, aarch64 and i386).
+# The SHA-256 check and the DirectX 12 probe (kit/wine/tools/d3d12probe, artifact f7d3d12probe) build
+# on every push that changes kit/wine. The Wine build is manual and takes one to three hours (most of
+# it compiling Wine three times: arm64ec, aarch64 and i386).
 
 on:
   push:
@@ -68,6 +69,50 @@ jobs:
             -I wine/libs/tomcrypt/src/headers wine/libs/tomcrypt/src/hashes/sha2/sha256.c \
             compiler/kit/wine/tests/sha256_armv8_test.c -o sha256_armv8_test
           ./sha256_armv8_test 256
+
+  d3d12probe:
+    name: Build the DirectX 12 probe (f7d3d12probe.exe)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: compiler
+
+      - name: Cache LLVM MinGW
+        id: cache-llvm-mingw
+        uses: actions/cache@v4
+        with:
+          path: ~/toolchains/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64
+          key: bylaws-llvm-mingw-20250920
+
+      - name: Set up LLVM MinGW (bylaws 20250920)
+        if: steps.cache-llvm-mingw.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/toolchains"
+          cd "$HOME/toolchains"
+          wget -q https://github.com/bylaws/llvm-mingw/releases/download/20250920/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64.tar.xz
+          tar -xf llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64.tar.xz
+          rm llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64.tar.xz
+
+      - name: Compile
+        run: |
+          set -e
+          tc="$HOME/toolchains/llvm-mingw-20250920-ucrt-ubuntu-22.04-x86_64/bin"
+          src=compiler/kit/wine/tools/d3d12probe
+          mkdir -p probe
+          "$tc/x86_64-w64-mingw32-clang" -O2 -Wall -Wextra -Werror -Wno-unused-parameter -Wno-missing-field-initializers \
+            -municode -mwindows -static -o probe/f7d3d12probe.exe "$src/f7d3d12probe.c" -luser32
+          "$tc/llvm-objdump" -p probe/f7d3d12probe.exe | grep -E 'Machine|DLL Name|Subsystem' | head -20
+          cp "$src/README.md" probe/README.md
+          sha256sum probe/f7d3d12probe.exe | tee probe/SHA256SUMS
+
+      - name: Upload the probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: f7d3d12probe
+          path: probe/
+          retention-days: 30
 
   build:
     name: Build proton-11.0-2-arm64ec-${{ inputs.version_code }}.wcp
@@ -255,8 +300,12 @@ jobs:
             grep -c F7DiagWriteEvent "$kb" >/dev/null || { echo "no F7DiagWriteEvent in $kb"; exit 1; }
             grep -c 'image_name.drive_case_fixed' "$kb" >/dev/null || { echo "no f7diag events in $kb"; exit 1; }
             grep -c 'union_choice' "$out/lib/wine/$dir/wintrust.dll" >/dev/null || { echo "no verify event in $dir/wintrust.dll"; exit 1; }
-            echo "$dir: kernelbase and wintrust carry the F7 changes"
+            grep -c 'dll.load' "$kb" >/dev/null || { echo "no dll.load event in $kb"; exit 1; }
+            grep -c 'msgbox.show' "$out/lib/wine/$dir/user32.dll" >/dev/null || { echo "no msgbox event in $dir/user32.dll"; exit 1; }
+            echo "$dir: kernelbase, user32 and wintrust carry the F7 changes"
           done
+          grep -c 'rockstar games' "$out/lib/wine/aarch64-unix/ntdll.so" >/dev/null || { echo "no launcher Direct3D default in ntdll.so"; exit 1; }
+          echo "aarch64-unix/ntdll.so carries the launcher Direct3D default"
           for dll in rsaenh bcrypt; do
             if "$objdump" -d "$out/lib/wine/aarch64-windows/$dll.dll" > "$RUNNER_TEMP/$dll.txt" 2>&1; then
               n=$(grep -cE 'sha256(h|h2|su0|su1)' "$RUNNER_TEMP/$dll.txt" || true)

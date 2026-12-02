@@ -1,0 +1,80 @@
+# GTA V Enhanced on the Fold 7 (DirectX 12)
+
+GTA V Legacy stops at Rockstar's activation code screen: Rockstar finds no licence on the account, and Steam has issued it no CD key to redeem (see *Device results* in [`README.md`](README.md)). GTA V Enhanced (Steam app 3240220) is part of the same purchase and Steam lists no CD key for it at all, so Rockstar should activate it from the Steam link alone. Enhanced is a separate download of about 105 GB and runs only on DirectX 12. This page is how to try it, in the order that wastes the least time.
+
+## What is known
+
+- **Enhanced asks for DirectX 12 at feature level 12_0.** Its start-up error, `ERR_GFX_D3D_NOD3D12`, asks for "DirectX 12 (feature level 12_0)" and a Windows that "supports DirectX 12 Agility SDK". It also ships Microsoft's DirectStorage (`dstorage.dll`).
+- **In GameNative, DirectX 12 is vkd3d-proton** (Graphics > DX Wrapper > VKD3D), which translates it to Vulkan for the phone's Adreno 830 driver (Turnip, or Qualcomm's through a wrapper).
+- **vkd3d-proton's feature level can be claimed rather than real.** GameNative always sets `VKD3D_FEATURE_LEVEL` (12_1 unless changed). vkd3d-proton then reports that level and raises the matching abilities to it, whatever the GPU has: from 12_0, tiled resources tier 2, binding tier 2, shader model 6.0 and typed UAV loads; from 12_1 also rasterizer-ordered views and conservative rasterization. Turnip has been reported without the sparse memory that tiled resources need (on the Adreno 740), which keeps vkd3d-proton's own answer at 11_x. A game that only checks the level then starts; one that uses what is missing fails later. 12_0 claims no more than Enhanced asks for, so it is the setting to start with.
+- **Story mode runs without BattlEye** (Rockstar's `-nobattleye`); GTA Online does not run under Wine at all.
+- **Performance is unknown.** Legacy reaches 60 frames per second at low settings on Snapdragon 8 phones; Enhanced is heavier. Nobody has reported it on this phone yet.
+
+## What this kit adds for it
+
+Wine package **7014** ([`README.md`](README.md), patches `0010` to `0012`):
+
+- Rockstar's own launcher gets Wine's Direct3D for its window by itself, so a container no longer needs `WINEDLLOVERRIDES`, and the game keeps DXVK and vkd3d-proton.
+- vkd3d-proton's and DXVK's warnings for `GTA5_Enhanced.exe` (and Legacy's `GTA5.exe`) are written to `Download/F7/` (`vkd3d-GTA5_Enhanced.log`, `GTA5_Enhanced_dxgi.log`), where GameNative otherwise turns DXVK's log off.
+- `wine-events.log` records every graphics library each program loads (`dll.load`: Wine's own or native, path), and every message box with its text (`msgbox.show`), which is how GTA V reports its fatal errors.
+- `WINE_F7_FEX_EXACT=...,GTA5_Enhanced.exe:tso` gives the game alone FEX's TSO memory ordering, if it crashes at random on the Performance preset.
+
+The **DirectX 12 probe** ([`tools/d3d12probe`](tools/d3d12probe)) answers, before the download, whether this phone's DirectX 12 can create the device Enhanced asks for, which of its abilities are real and which only claimed, and whether a swap chain presents.
+
+## Step 1: install Wine 7014
+
+As for the earlier builds: the **F7 proton-wine build** run with `version_code` 7014 > artifact `proton-11.0-2-arm64ec-7014` > extract > GameNative **Settings** > **Emulation** > **Wine/Proton Manager** > **Import .wcp Package** > **Install Package** (**Install Anyway** if asked).
+
+## Step 2: run the probe (about 10 minutes, no download)
+
+1. From the same workflow run, download the artifact **f7d3d12probe** and extract it. Make a folder `F7probe` in **Download** and put only `f7d3d12probe.exe` in it.
+2. GameNative > Library > **Add custom game** (+) > pick `Download/F7probe`.
+3. Open it > **Edit container**:
+   - General: **Wine Version** proton-11.0-2-arm64ec-7014.
+   - Graphics: **DX Wrapper** VKD3D; **VKD3D Version** 2.14.1; **VKD3D Feature Level** 12_0; **Graphics Driver** Wrapper; **Graphics Driver Version** Turnip_Gen8_V25 (the Turnip build for Adreno 8xx).
+   - Emulation: **FEXCore Preset** Performance.
+4. **Play**. Three seconds of colour, then a summary. Tap **OK**.
+5. Change one thing and **Play** again, so there is a comparison: **VKD3D Version** 3.0b, then **Graphics Driver Version** turnip26.0.0_R8. Each run overwrites `Download/F7/d3d12-probe.txt`; rename it in the Files app between runs.
+6. Send the `d3d12-probe*.txt` files, `vkd3d-f7d3d12probe.log` and `wine-events.log`.
+
+| Summary says | Then |
+|---|---|
+| Feature level 12_0: yes, present test passes | Go on to step 3 with the combination that passed |
+| 12_0 yes, but "only claimed" and tiled texture FAILS | Still worth trying: Enhanced may not use tiled resources. Go on, knowing a crash on loading the map points here |
+| 12_0: NO, or the present test fails with every driver | Enhanced will not start on this driver stack. Do not download it yet |
+
+## Step 3: download Enhanced
+
+GameNative > Library > **Grand Theft Auto V Enhanced** > **Install**. About 105 GB: use Wi-Fi and keep the phone on the charger. Legacy stays installed; nothing of it is downloaded again.
+
+## Step 4: set Enhanced's container
+
+GameNative gives each game its own container, so Legacy's settings stay as they are.
+
+- General: **Launch Steam Client** on, Steam type **Headless**; **Wine Version** proton-11.0-2-arm64ec-7014.
+- Graphics: the DX Wrapper, VKD3D Version, Feature Level and driver that passed the probe; screen size 1280x720 to start.
+- Emulation: FEXCore Preset **Performance**.
+- Environment: nothing. No `STEAMHOST_LAUNCH_PARAMS`, so GameNative's own Rockstar stand-in signs in and starts the game (the quicker route), and no `WINEDLLOVERRIDES`.
+
+## Step 5: play
+
+- GameNative's Rockstar sign-in window may open; sign in there yourself if it does. Enhanced needs no code: if a code screen appears, close it and send the logs instead of typing anything.
+- First start compiles shaders and can sit on a black or loading screen for several minutes.
+- In the game: lowest graphics preset, ray tracing off, FSR on at its fastest setting.
+
+If GameNative's stand-in does not get the game started, use Rockstar's own launcher, which works on 7014: one **Play** with `STEAMHOST_LAUNCH_PARAMS=-nobattleye` so `PlayGTAV.exe` installs it, then `STEAMHOST_LAUNCH_PARAMS=-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`. No `WINEDLLOVERRIDES` is needed any more.
+
+## What to send after a run
+
+From `Download/F7/`: `wine-events.log`, `vkd3d-GTA5_Enhanced.log`, `GTA5_Enhanced_dxgi.log`, and, if the launcher ran, `launcher.log` and `service_log.txt` copied out as before.
+
+| In the logs | Means |
+|---|---|
+| `msgbox.show` with `ERR_GFX_D3D_NOD3D12` | Enhanced did not get its DirectX 12 device: the `dll.load` events show whether `d3d12.dll` was native (vkd3d-proton) or Wine's own; check DX Wrapper and the feature level |
+| `dll.load` of `d3d12.dll` with `"kind":"builtin"` | The container is not on VKD3D: Graphics > DX Wrapper |
+| `exception.unhandled` in `libvkd3d`, `d3d12` or the driver | A crash in the DirectX 12 path; the vkd3d log says what it was doing |
+| Code screen or *Activation Required* | Rockstar did not activate Enhanced from the Steam link: a different problem from the graphics, and the logs show which request answered what |
+
+## Afterwards: Legacy once more
+
+Once Enhanced has been activated, start Legacy once with the settings that reached the code screen. If Rockstar's licence for Enhanced covers Legacy, the code screen is gone. That costs one start and settles the question.
