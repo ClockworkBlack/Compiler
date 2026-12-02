@@ -94,7 +94,7 @@ These still say things that newer work overturned.
 
 ## Housekeeping
 
-- **One branch.** Every branch up to 2 December is merged. New sessions start from the default branch `claude/fold7-research`, so this work reaches them only once it is merged there.
+- **One branch.** Every branch up to 2 December 16:00 is merged, and the default branch `claude/fold7-research` holds it all, so new sessions start with this file. The old session branches were left in place, unchanged.
 - **Open PR #1** (`claude/oot-fold7-first-session`): its result is already in `oot-switch2.json`, so the PR can be closed.
 - **Privacy.** The repository is public. Commit `a3ec443` holds the 23:30 Ocarina log before its signer hash, dump file name and path, and time zone were removed (`23f0312`). Removing it from history needs a history rewrite, which is the owner's decision.
 - **Ground rules:**
