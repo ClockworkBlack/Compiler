@@ -15,7 +15,7 @@ Status: nothing in this folder has yet been measured on the Fold 7 from a cool s
 5. **Outdoors the game also has to do less work.** Cap 20 before open areas, Draw distance Medium, Keep cave walls off in open fields. On this chip open areas reach about 20 fps even in a fan-cooled handheld.
 6. **Outdoors it will probably also need moving air or a cooler.** The estimate for a 20 fps cap outdoors is 3.6 to 5.6 W against a 3 to 4 W budget. A Galaxy Z Fold 8, the Fold 7's successor with the same kind of cooling, reached thermal status 2 within two minutes of a forest route from a cool start ([06-cooling-and-charging.md](06-cooling-and-charging.md)).
 7. **No Samsung setting lifts the limits, and none should be raised.** Thermal Guardian moves a threshold by 2 °C at most; the phone was about 4 to 5 °C past the severe line at launch. Useful Samsung settings are few: play unplugged, mid brightness, restart before a session ([05-samsung-settings.md](05-samsung-settings.md)).
-8. **Four changes belong in our build**: upstream's GPU clock floor default (a ready pick), a hold that finishes compiles before play, a heat governor for Android (start warning, cap step, compile pause), and log lines for battery temperature and charging ([04-build-changes.md](04-build-changes.md)).
+8. **Four changes belong in our build**: upstream's GPU clock floor default (a ready pick), a heat governor for Android (a start notice, a step to 20 fps, held compiles: a patch is ready, host-tested, not yet built for Android), a hold that finishes compiles before play, and log lines for battery temperature and charging ([04-build-changes.md](04-build-changes.md)).
 9. **Honest targets.** 30 fps in light scenes for 30 minutes: expected from a cool start without accessories. 20 fps outdoors for 30 minutes: expected only with the work cuts plus airflow or a cooler; unproven. 30 fps outdoors: not on this phone.
 10. **Proof is one log per step.** The runner's own log already carries what is needed, and `python3 kit/f7.py heat log <file>` reads it and prints a verdict.
 
@@ -35,7 +35,7 @@ The full reading, with every five-second summary, is in [01-log-analysis.md](01-
 
 | # | Source | Evidence | Kind |
 |---|---|---|---|
-| 1 | **The start state.** The phone was hot before the game ran. What heated it is not in the log; the day's pattern is back-to-back test runs, each with a compile burst | Status 2, 2, 4 at three starts | measured on this phone |
+| 1 | **The start state.** The phone was hot before the game ran. What heated it is not in the log; the day's pattern is back-to-back test runs, each with a compile burst, on a phone with its memory full. Android's own work after an app install lasts seconds and is held back on a hot phone, so it is not the cause | Status 2, 2, 4 at three starts | measured on this phone; the cause is inferred |
 | 2 | **The body.** No vapor chamber; heat stays in the top of the camera-side half; reviewers measured 45 to 67 % of first-loop speed after 20 minutes from a cool start, 22 % once in a warmer room | Two teardowns, Samsung's own statement, six reviews | measured by others, re-checked |
 | 3 | **Samsung's policy.** Its heat manager caps CPU and GPU from skin temperature, early: about 40 °C on same-chip phones. It also appears to hold this app's CPU near 2.0 GHz even on a cool phone | The log's cap pairs are rows of a table in Samsung's kernel source; two Galaxy S25 models logged 1,996 / 1,958 MHz at thermal status 0 | read in source; thresholds and the cool-phone ceiling come from S25 models, not this phone |
 | 4 | **Background compiles.** One compile thread used 29 % of the app's CPU time by the first pause and ran for the whole session; 1,930 of 3,469 pipelines were made | The log | measured on this phone |
@@ -57,7 +57,7 @@ Do the steps in this order. Each later step assumes the earlier ones.
 | D | **In the game**: cap 20 before open areas, Draw distance Medium with Fog at the cut, Keep cave walls off in open fields, Keep GPU clock up off | nothing | [03](03-runner-cool-profile.md), section 3 |
 | E | **Posture and room**: open on a stand with a separate controller, hands off the camera-side half, coolest room, brightness near the middle | a stand | [06](06-cooling-and-charging.md) |
 | F | **Air**: a desk fan across the open phone, or a magnetic Peltier cooler by the camera bar in its low mode, powered from the wall | a fan or a cooler | [06](06-cooling-and-charging.md), section 5 |
-| G | **Build**: take upstream's floor default; then the compile hold and the heat governor | a new F7 build | [04](04-build-changes.md) |
+| G | **Build**: take upstream's floor default and the heat governor patch; then the compile hold | a new F7 build | [04](04-build-changes.md) |
 | H | **Measure** each step with one logged session and keep what passes | the log, optionally a PC | [08](08-proof-plan.md) |
 
 Steps A to D cost nothing and can be tried tonight. A alone would have changed the 23:30 session more than everything else together.
@@ -140,12 +140,12 @@ Limits. A usage limit stopped the first round partway, so four angles and most r
 | [01-log-analysis.md](01-log-analysis.md) | The 1 December session line by line; the day's three sessions; what a passing log looks like |
 | [02-start-cool-checklist.md](02-start-cool-checklist.md) | The routine before, during and after a session. No computer needed |
 | [03-runner-cool-profile.md](03-runner-cool-profile.md) | Banana Native F7 settings and text lines, the one-off warm-up, what each line must show in the next log |
-| [04-build-changes.md](04-build-changes.md) | What to change in the F7 build, with a ready patch for the first change |
+| [04-build-changes.md](04-build-changes.md) | What to change in the F7 build, in order of confidence |
 | [05-samsung-settings.md](05-samsung-settings.md) | What throttles the phone, which One UI settings help, which to test, which to leave |
 | [06-cooling-and-charging.md](06-cooling-and-charging.md) | The body, posture, room, coolers, charging |
 | [07-power-budget.md](07-power-budget.md) | What the phone can shed and what the game needs, as estimates |
 | [08-proof-plan.md](08-proof-plan.md) | The runs that prove or disprove each step |
-| [banana-f7/](banana-f7) | The pick line and fallback patch for upstream's GPU clock floor default |
+| [banana-f7/](banana-f7/README.md) | For the F7 build: the pick line and fallback patch for upstream's GPU clock floor default, the heat governor patch, its design notes |
 | [evidence/](evidence/README.md) | One file per research angle: findings, sources with dates and quotes, re-check notes |
 | [sources.md](sources.md) | Every web page cited, by angle |
 

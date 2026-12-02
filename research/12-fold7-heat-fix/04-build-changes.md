@@ -1,6 +1,6 @@
 # Changes for the Banana Native F7 build
 
-The F7 build lives on its own branch of this repository (`banana/`: `pins.env`, `picks.tsv`, `patches/`, and the workflow `banana-native-f7.yml`). This file says what that build should take for heat, in order of confidence. The two ready pieces are in [banana-f7/](banana-f7).
+The F7 build lives on its own branch of this repository (`banana/`: `pins.env`, `picks.tsv`, `patches/`, and the workflow `banana-native-f7.yml`). This file says what that build should take for heat, in order of confidence. The ready pieces are in [banana-f7/](banana-f7/README.md).
 
 A rule from that build's own notes holds for everything here: a change may touch the host (`dm/gfx/vk_android`, `dm/host`), the launcher and the docs, but not the packer's inputs, or the player has to run Prepare again. Every change below stays inside that rule.
 
@@ -45,28 +45,34 @@ Upstream pull request 655, "android: pause Prepare (:pack) while a game (:game) 
 
 ## 4. A heat governor for Android (a patch exists; not yet built or run)
 
-Today the runner on Android only shows heat. Its 30 fps heat cap is iOS code: on Android the hook it reads returns "unknown", so the cap never engages. Nothing warns when a game is started on a hot phone.
+Today the runner on Android only shows heat. Its 30 fps heat cap is iOS code: on Android the hook it reads returns "unknown", so the cap never engages, and at a 30 cap it would do nothing anyway. Nothing warns when a game is started on a hot phone.
 
-A patch for the F7 build was written and host-tested in this session. Its parts:
+[banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch](banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch) adds a governor (14 files, 498 lines added, about 200 of them tests). Its parts:
 
 | Part | Rule | Switch |
 |---|---|---|
-| A notice at a hot start | With thermal status 2 or more, or headroom 0.85 or more, the launcher shows the readings before the game starts, re-reads them every 2 s and says when the phone has cooled. "Start anyway" is always there | `DM_START_HOT=0` leaves it out |
+| A notice at a hot start | With thermal status 2 or more, or headroom 0.85 or more, the launcher shows the readings before the game starts, re-reads them every 2 s and says when the phone has cooled. "Start anyway" is always there: it never blocks | `DM_START_HOT=0` leaves it out |
 | A log line at every start | `[nxlaunch] heat at start:` with the readings, notice or not | — |
 | GPU clock floor | 0 from thermal status 1 | `DM_VK_THERMAL_FLOOR` |
 | Background compiles | one at a time from status 2 | `DM_VK_THERMAL_COMPILE` |
 | Prewarm and the optimizer | wait from status 3; compiles a draw is waiting for go on | `DM_VK_THERMAL_SPEC` |
-| Frame step | holds 20 fps from status 3 or headroom 1.0, at full game speed; the player's own cap is untouched and comes back | `DM_VK_THERMAL_CAP`, `DM_VK_THERMAL_HEADROOM` |
-| Calm time | every part ends 30 s after the reading has fallen back | `DM_VK_THERMAL_CALM_S` |
-| Off switch | | `DM_VK_THERMAL=0` |
+| Frame step | holds 20 fps from status 3 or headroom 1.0, at full game speed, and lets go only below 0.95; the player's own cap is untouched and comes back | `DM_VK_THERMAL_CAP`, `DM_VK_THERMAL_HEADROOM` |
+| Calm time | every part ends 30 s after the reading has fallen back, so none flaps | `DM_VK_THERMAL_CALM_S` |
+| Off switch, test switch | | `DM_VK_THERMAL=0`; `DM_VK_TEST_THERMAL=<status>` makes it act on a chosen status |
 
-Every change writes one `[vk] thermal governor:` log line, and the pace line carries the state.
+Every change writes one `[vk] thermal governor:` log line, and the pace line carries the state. The kit's log reader still reads pace lines with that addition.
 
-**State.** It adds a host test of its own and extends two of upstream's; those pass on a PC. It has not been built for Android and not been run on a phone. It applies after change 1. The patch and its design notes are being re-checked; they are added to [banana-f7/](banana-f7) when that is done.
+**Checked here.** It applies with `git am` after change 1 (pick or fallback patch). Its policy test (36 checks) and the extended compile-gate test pass with address and undefined-behaviour checks on; the frame-step test passes with stand-ins for the platform layer; the changed native functions type-check against stand-ins. A second pass repeated all of that independently.
 
-**Tuning to expect.** The step values are starting points. On a Galaxy S25 Ultra's thresholds, Samsung's light and moderate lines sit at headroom 0.83 and 0.90, and on 1 December thermal status 2 already cost this phone a fifth to a half of its GPU clock. Once the Fold 7's own thresholds are read ([08-proof-plan.md](08-proof-plan.md), section 2), the notice and the first step should sit below its light line, near 0.80.
+**Not checked.** It has not been built for Android: the launcher's Java part has not been through a compiler, and two host files were only checked function by function. It has not run on a phone. The build's workflow is the first real check ([banana-f7/README.md](banana-f7/README.md)).
 
-**What a governor cannot do.** It cannot make a phone that starts at status 4 playable; only cooling does. Its use is to keep a session that started cool from sliding through status 2 into the cuts, and to stop the app from adding compile work on a warm phone.
+**What it would and would not have done on 1 December.** The start notice would have shown: status 4, headroom 1.16. The prewarm hold would have stopped the compile thread that ran for the whole session. The 20 fps step would have engaged, to no visible effect at 3 to 5 fps. The one-at-a-time rule would have changed nothing, because short memory had already put compiles in single file. A governor cannot make a phone that starts at status 4 playable; only cooling does. Its use is to keep a session that started cool from sliding into the cuts, and to stop the app adding compile work on a warm phone.
+
+**Known costs.** While prewarm is held, even pipelines that are already in the cache are made when first drawn instead of ahead of time: more pop-in on a hot phone. With the floor part on at status 1, Keep GPU clock up stops working from that status; if the game ever needs that setting, set `DM_VK_THERMAL_FLOOR=3`. A long wait at the start notice with the screen off may end in the launcher's "stopped in the background" message although nothing was running.
+
+**Tuning to expect.** The step values are starting points. On a Galaxy S25 Ultra's thresholds Samsung's light and moderate lines sit at headroom 0.83 and 0.90, and on 1 December thermal status 2 already cost this phone a fifth to a half of its GPU clock. So on this phone the governor's cap step (status 3) acts after Samsung has begun cutting. Once the Fold 7's own thresholds are read ([08-proof-plan.md](08-proof-plan.md), section 2), try `DM_VK_THERMAL_CAP=2` and `DM_VK_THERMAL_HEADROOM=0.85`: they are live switches, no rebuild.
+
+The design, with every risk and the proof steps, is in [banana-f7/thermal-governor-design.md](banana-f7/thermal-governor-design.md).
 
 ## 5. Log what the proof needs
 
@@ -91,5 +97,5 @@ The 1 December log could not say whether the phone was charging, what the batter
 
 1. Change 1 now: it is one line in `picks.tsv`.
 2. Changes 3 and 5 with the next build.
-3. Change 4 after its re-check, built once and tried with `adb shell cmd thermalservice override-status 3` on a cool phone to see each part engage, then `reset`.
+3. Change 4 next: build it, then try it on a cool phone with `DM_VK_TEST_THERMAL=3` in the game's Extra environment to see each part engage.
 4. Change 2 when upstream has run it on Qualcomm's driver, or sooner if the manual warm-up proves tedious.

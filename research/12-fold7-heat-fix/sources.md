@@ -39,6 +39,8 @@ Quotes and re-check notes: [evidence/L2-the-runners-gpu-clock-floor.md](evidence
 
 Quotes and re-check notes: [evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md](evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md)
 
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/703.patch
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/703
 
 ## L4: Where the runner uses the CPU, and the cool profile
 
@@ -60,8 +62,8 @@ Quotes and re-check notes: [evidence/L5-the-runner-projects-own-guidance-and-dev
 - https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/wiki/Heat-and-Battery — page edited 2026-11-22; same text
 - https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/627 — 2026-11-23, user report, AYN Thor
 - https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/655
-- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/703
-- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/703.patch
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/703 (also above)
+- https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/703.patch (also above)
 - https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases — v0.3.54, 2026-11-28
 - https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/264 (also above)
 - https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/338
@@ -465,6 +467,43 @@ Quotes and re-check notes: [evidence/W10-folded-against-unfolded-and-display-pow
 - https://news.samsung.com/global/samsung-galaxy-z-flip5-and-galaxy-z-fold5-delivering-flexibility-and-versatility-without-compromise — 2023-07-26
 - https://news.samsung.com/global/samsung-galaxy-z-fold-6-and-z-flip-6-elevate-galaxy-ai-to-new-heights — 2024-07-10
 - https://news.samsung.com/us/253g-201g-engineering-behind-thinner-lighter-galaxy-z-fold/ — 2026-09-08
+
+## W11: Hidden heat sources and cooling down
+
+Quotes and re-check notes: [evidence/W11-hidden-heat-sources-and-cooling-down.md](evidence/W11-hidden-heat-sources-and-cooling-down.md)
+
+- https://none.cs.umass.edu/papers/pdf/buildsys19.pdf — Breda et al., BuildSys '19, 13-14 Nov 2019
+- https://mpedram.com/Papers/DTM-Batt-AppProc-Coupling-iccad13.pdf — Xie et al., ICCAD 2013
+- https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/apex/jobscheduler/service/java/com/android/server/job/restrictions/ThermalStatusRestriction.java
+- https://raw.githubusercontent.com/aosp-mirror/platform_build/android16-release/target/product/runtime_libart.mk
+- https://raw.githubusercontent.com/LineageOS/android_art/lineage-23.0/libartservice/service/java/com/android/server/art/BackgroundDexoptJob.java
+- https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/services/core/java/com/android/server/pm/VerificationUtils.java
+- https://source.android.com/docs/core/power/thermal-mitigation — undated, read 2 Dec 2026 (also above)
+- https://benchmarks.ul.com/en/support/how-to-benchmark — undated, read 2 Dec 2026
+- https://support.benchmarks.ul.com/support/solutions/articles/44002199257-how-to-benchmark-the-performance-of-your-mobile-device- — undated
+- https://ar5iv.labs.arxiv.org/html/2012.02328 — MLPerf Mobile paper, arXiv 2012.02328
+- https://www.91mobiles.com/testing-methodology — undated, read 2 Dec 2026
+- https://raw.githubusercontent.com/catapult-project/catapult/main/telemetry/telemetry/internal/story_runner.py
+- https://arxiv.org/html/2502.12826v1 — Liang et al., HPCA 2025; arXiv Feb 2025
+- https://raw.githubusercontent.com/lz4/lz4/dev/README.md — fetched 2 Dec 2026
+- https://developer.android.com/topic/performance/memory/guide/kswapd-lmkd-interaction — Last updated 2026-10-23 UTC
+- https://support.google.com/googleplay/work/answer/9350374 — Managed Google Play Help, undated, read 2 Dec 2026
+- https://www.samsung.com/uk/support/mobile-devices/what-to-do-when-your-phone-heats-up/ — Updated 4 August 2026
+- https://www.samsung.com/us/support/answer/ANS10003632/ — 20 Aug 2026
+- https://gadgets.beebom.com/guides/samsung-secret-codes-list — 20 May 2026
+- https://www.samsung.com/uk/support/basic-product-guide-phone/ — 24 June 2025
+- https://www.samsung.com/levant/support/galaxy-battery/care-and-maintenance/ — 26 May 2026
+- https://www.bbc.com/news/articles/clywkjwmw2jo — 14 July 2026
+- https://www.tomsguide.com/phones/samsung-phones/i-used-a-thermal-camera-to-see-how-hot-the-galaxy-z-fold-8-ultra-gets-compared-to-the-galaxy-s26-ultra-heres-what-happened — 4 Aug 2026 (also above)
+- https://www.androidauthority.com/phone-out-of-ram-3565667/ — 28 June 2025; Internet Archive copy read in the first pass, not reopened in the second
+- https://www.samsung.com/ca/support/mobile-devices/use-ram-plus-on-your-samsung-galaxy/ — 3 Nov 2026 (also above)
+- https://www.sammyfans.com/2026/11/09/is-samsung-ram-plus-damaging-your-phone/ — 9 Nov 2026
+- https://www.sammyfans.com/2026/03/10/is-galaxy-s26-ultras-16gb-ram-plus-feature-actually-useful/ — 10 Mar 2026; opinion, not a test
+- https://raw.githubusercontent.com/LineageOS/android_device_google_caimito/lineage-22.2/caiman/overlay/frameworks/base/core/res/res/xml/power_profile.xml
+- https://source.android.com/docs/core/graphics/layers-displays — undated, read 2 Dec 2026
+- https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/core/res/res/xml/power_profile.xml
+- https://www.notebookcheck.net/WiFi-vs-5G-Test-shows-major-differences-in-battery-drain.1223624.0.html — 10 Feb 2026
+- https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/core/res/res/values/config.xml
 
 ## W12: Firmware and driver state of the SM-F966U1
 
