@@ -52,7 +52,7 @@ Two related gaps in our base, read in its source:
 
 Today the runner on Android only shows heat. Its 30 fps heat cap is iOS code: on Android the hook it reads returns "unknown", so the cap never engages, and at a 30 cap it would do nothing anyway. Nothing warns when a game is started on a hot phone.
 
-[banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch](banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch) adds a governor (14 files, 498 lines added, about 200 of them tests). Its parts:
+[banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch](banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch) adds a governor (14 files, 498 lines added, about 130 of them tests). Its parts:
 
 | Part | Rule | Switch |
 |---|---|---|
@@ -75,7 +75,7 @@ Every change writes one `[vk] thermal governor:` log line, and the pace line car
 
 **Known costs.** While prewarm is held, even pipelines that are already in the cache are made when first drawn instead of ahead of time: more pop-in on a hot phone. With the floor part on at status 1, Keep GPU clock up stops working from that status; if the game ever needs that setting, set `DM_VK_THERMAL_FLOOR=3`. A long wait at the start notice with the screen off may end in the launcher's "stopped in the background" message although nothing was running.
 
-**Tuning to expect.** The step values are starting points. On a Galaxy S25 Ultra's thresholds Samsung's light and moderate lines sit at headroom 0.83 and 0.90, and on 1 December thermal status 2 already cost this phone a fifth to a half of its GPU clock. So on this phone the governor's cap step (status 3) acts after Samsung has begun cutting. Once the Fold 7's own thresholds are read ([08-proof-plan.md](08-proof-plan.md), section 2), try `DM_VK_THERMAL_CAP=2` and `DM_VK_THERMAL_HEADROOM=0.85`: they are live switches, no rebuild.
+**Tuning to expect.** The step values are starting points. On a Galaxy S25 Ultra's thresholds Samsung's light and moderate lines sit at headroom 0.83 and 0.90, and on 1 December thermal status 2 already cost this phone a fifth to a half of its GPU clock. So on this phone the governor's cap step (status 3) acts after Samsung has begun cutting. Once the Fold 7's own thresholds are read ([08-proof-plan.md](08-proof-plan.md), section 2), try `DM_VK_THERMAL_CAP=2` and `DM_VK_THERMAL_HEADROOM=0.80`, just under Samsung's light line on that table: they are live switches, no rebuild.
 
 The design, with every risk and the proof steps, is in [banana-f7/thermal-governor-design.md](banana-f7/thermal-governor-design.md).
 
@@ -101,6 +101,6 @@ The 1 December log could not say whether the phone was charging, what the batter
 ## 7. Order
 
 1. Change 1 now: it is one line in `picks.tsv`.
-2. Changes 3 and 5 with the next build.
-3. Change 4 next: build it, then try it on a cool phone with `DM_VK_TEST_THERMAL=3` in the game's Extra environment to see each part engage.
+2. Change 4 in the same build or the one after: the patch is ready. Build it, then try it on a cool phone with `DM_VK_TEST_THERMAL=3` in the game's Extra environment to see each part engage. If its Java part does not compile, split the start notice into a patch of its own and ship the host governor first ([banana-f7/README.md](banana-f7/README.md)).
+3. Changes 3 and 5 with the build after that: the pick for pull request 655 still has to be written, and the log lines are new code.
 4. Change 2 when upstream has run it on Qualcomm's driver, or sooner if the manual warm-up proves tedious.

@@ -31,7 +31,7 @@ A run that starts at thermal status 2 or worse is not a measurement. Throw it aw
 
 ## 3. The pass test
 
-One 30-minute session: 10 minutes in the light scene, 20 minutes outdoors, with the cool profile ([03-runner-cool-profile.md](03-runner-cool-profile.md)).
+Each target is "for 30 minutes", so the full test is two sessions with the cool profile ([03-runner-cool-profile.md](03-runner-cool-profile.md)), each from a cool start: 30 minutes in the light scene, and 30 minutes outdoors. A shorter first try is one session with 10 minutes in the light scene and 20 outdoors. It can fail a target; it cannot prove one.
 
 | Reading in the log | Pass |
 |---|---|
@@ -44,11 +44,12 @@ One 30-minute session: 10 minutes in the light scene, 20 minutes outdoors, with 
 | fps, light scene, 30 cap | 29 or more |
 | fps, outdoors, 20 cap | 19.5 or more |
 | `GPU clock floor` | `KGSL 0 % (0)` |
+| `prewarm:` | either `prewarm: off` or a completion line early in the log, and no `took … ms (prewarm)` lines during play |
 | `[mem] rss` lines | MemAvailable above about 2 GiB (what an 8 GiB start leaves after the game's roughly 6 GiB), and swap in use not climbing after the first scene load |
 
 `f7 heat log` prints HOT, WARM or COOL. It judges the start line and, on every five-second line, the thermal status, the CPU caps against 1996 / 1958, the GPU cap against the top clock and the headroom. COOL is the pass on heat. It prints WARM also for a known heat maker in the log: the GPU clock floor at 100 %, long compiles beside the game, or short memory. A frame rate under its mark is printed as `[SLOW]` and does not change the heat verdict. The first `GPU MHz` number is not judged: read it in the `--table` output.
 
-If the run passes in the light scene and fails outdoors, that is the expected first result: go on to runs C, D and E.
+Passing in the light scene and failing outdoors is the expected first result of run C. Go on to runs D and E.
 
 ## 4. The runs, in order
 
@@ -56,7 +57,7 @@ If the run passes in the light scene and fails outdoors, that is the expected fi
 |---|---|---|---|---|
 | A | Does a cool start alone change the picture? | The 1 December settings, cool start | The first five minutes of five-second lines | If the GPU cap is at the top clock and the opening holds 30 fps, the start state was the main fault |
 | B | What does the GPU clock floor cost? | `DM_VK_GPU_FLOOR=0` against no line, same light scene, 10 minutes each | First `GPU MHz` number in menus, headroom slope, fps | Keep 0 if fps is the same and the clock or the slope is lower. Watch for 20 fps sticking after a menu |
-| C | Does the cool profile hold outdoors? | Cap 20, Draw distance Medium, prewarm finished or off | The pass test | If headroom still climbs through 1.0, go to D and E |
+| C | Does the cool profile hold outdoors? | Cap 20, Draw distance Medium, prewarm finished or off | The pass test | If headroom does not level off below about 0.90, or thermal status reaches 2, go to D and E |
 | D | Folded or open? | Folded on a stand against open on a stand, 15 minutes each, order A B B A, same brightness | Headroom at minute 15, GPU cap, fps | Recommend the posture with the lower headroom at the same fps |
 | E | What does airflow or a cooler buy? | Still air, desk fan, Peltier cooler in low mode | Headroom slope, minutes to thermal status 2, fps at minute 30 | Keep the cheapest arm that passes the pass test outdoors |
 | F | Keep cave walls outdoors | On (every 3rd report), `DM_VK_OQ_SPLIT_EVERY=4`, off | fps, render passes a frame, flicker seen | Use the lightest setting whose flicker is acceptable in open fields |

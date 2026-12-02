@@ -14,7 +14,7 @@ Three terms used below:
 |---|---|---|
 | 0 | not yet seen on this phone | — |
 | 1 to 2, as play began in the morning session | 1,200 MHz, read once | light scenes held about 30 fps at every status |
-| 2 (moderate) | 607 to 967 MHz (525 in one menus-only run) | 26.6 fps median in 3D |
+| 2 (moderate) | 607 to 967 MHz (525 in one menus-only run; cap not confirmed) | 26.6 fps median in 3D |
 | 3 (severe) | 389 to 607 MHz | 20.7 fps median in 3D |
 | 4 (critical) | 160 to 222 MHz | 3 to 5 fps in 3D |
 
@@ -26,7 +26,7 @@ Do these in order. The first four remove heat; the rest stop new heat from arriv
 
 1. **Charge earlier, then unplug.** A 30-minute session uses under a quarter of the battery. Never play on a wireless charger. Let the phone cool off the charger too: a phone resting on a charger with the screen off is where Google Play installs app updates. If the phone must stay on a cable, set Settings › Battery › Battery protection to Maximum 80 % and start above that level, so the battery is not being charged; this is an unmeasured fallback, not an equal of unplugged.
 2. **Take the phone out of its case.**
-3. **Restart the phone, wait two minutes, and open nothing else.** On 1 December only 4.4 GB of 16 GB was available at the start and 7.8 GB went into compressed memory in two and a half minutes. Compressing memory is CPU work. Aim for 8 GB or more available, better 10 (Settings › Device care › Memory shows it): the game added about 6 GB after its first frame, so 8 leaves about 2.
+3. **Restart the phone, wait two minutes, and open nothing else.** On 1 December only 4.4 GiB was available at the start and 7.6 GiB went into compressed memory in two and a half minutes. Compressing memory is CPU work. Aim for 8 GB or more available, better 10 (Settings › Device care › Memory shows it): the game added about 6 GB after its first frame, so 8 leaves about 2.
 4. **Let it rest until it is cool**: screen off, unfolded, standing on a hard surface or a stand, in the coolest room you have, out of sun. A desk fan shortens the wait. No fridge, freezer or ice: moisture condenses inside the phone.
 5. **Check that nothing is working in the background.**
    - In Banana Native, the game's card must read plain **Ready**: not "Ready · updating shaders", "Ready · checking shaders", "Checking shaders", "Waiting to check shaders" or a Prepare job in progress. After installing a new build of the app, open the launcher once and give it time to finish: the app may rewrite the game's code (a few minutes) and update shaders on up to four cores, and in our build heat never pauses that job. Then let the phone cool again. Our build has no switch that turns these updates off (upstream added "Update shaders automatically" later).
@@ -84,5 +84,5 @@ Two other gauges on the phone:
 
 - Stop if the phone shows a heat warning, dims the screen by itself or closes apps. Samsung's order of events is a warning, then a dimmer screen, slower clocks and paused charging, then closed apps, then power off. Samsung states no temperatures for these steps.
 - Samsung's stated room range for use is 0 to 35 °C.
-- Do not raise Thermal Guardian's threshold to get through a hot start. The most it can raise is 2 °C; the phone on 1 December was about 4 °C past the severe line at its first reading (if the Fold 7 uses the Galaxy S25 Ultra's thresholds).
+- Do not raise Thermal Guardian's threshold to get through a hot start. The most it can raise is 2 °C; the phone on 1 December was about 4 °C past the severe line in its first five-second summary (headroom 1.13; this assumes Samsung keeps Android's scale of 3 °C per 0.1 of headroom).
 - Never charge a phone that has been chilled below room temperature.

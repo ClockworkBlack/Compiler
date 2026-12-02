@@ -9,11 +9,11 @@ Two limits to keep in mind:
 
 ## 1. Where the text lines go
 
-Open the game's page (tap or long-press its card), then **Performance** › **Advanced** (tap **Show**) › **Extra environment**. Type one `KEY=VALUE` per line. Lines that start with `#` are ignored. Do not put a comment after a value on the same line: it becomes part of the value.
+Open the game's page (tap or long-press its card), then **Performance** › **Advanced** › **Extra environment**. On the cover screen Advanced is folded: tap **Show**. On the open screen pick Advanced in the list at the left. Type one `KEY=VALUE` per line. Lines that start with `#` are ignored. Do not put a comment after a value on the same line: it becomes part of the value.
 
 The lines apply at the next start. The log then begins with one `[nxlaunch] env KEY=VALUE` line and one `[adv] KEY=VALUE (Extra environment)` line for each. The 1 December log has `[adv] none` at that place (line 60). A name the build does not know gets a red line and a toast.
 
-The same lines also work in `env.txt` in the app's files folder (all games) and as rows under Settings › Advanced. Extra environment wins over both.
+The same lines also work in `env.txt` in the app's files folder (all games) and as rows under Settings › System › Advanced. Extra environment wins over both.
 
 A term used below: the **pace line** is the summary the runner writes to its log every five seconds. It starts `[vk] pace up to frame` and ends with `thermal N, headroom H; CPU MHz now/cap now/cap; GPU MHz now/cap`.
 
@@ -35,7 +35,7 @@ How long each stays: `DM_VK_GPU_FLOOR=0` stays for good (a later build makes it 
 
 ## 3. In the game: frame cap and distances
 
-Set these in the in-game panel (the phone's Back, or a swipe in from the right edge). They are live sliders and switches; no restart.
+Set these in the in-game panel (the phone's Back, or a swipe in from the right edge). They are live sliders and switches; no restart. Two rows of the table are elsewhere: Keep GPU clock up is on the game's page (Performance › Speed) and applies at the next start, and the Upscaler row shows only with Settings › Help › Tester settings on.
 
 | Setting | 1 December | Use | Why |
 |---|---|---|---|
