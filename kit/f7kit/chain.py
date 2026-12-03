@@ -64,9 +64,11 @@ OUTSIDE_STRICT = ("CLAUDE.md", "README.md", "research/STATE.md", "research/READM
 # Where `uses` also looks for a line's ID: every page or file that may restate a line (not the tests' fixtures).
 OUTSIDE_GLOBS = ("*.md", "research/**/*.md", "kit/**/*.md", "kit/**/*.json", "kit/**/*.py", "banana/**/*.md",
                  "templates/**/*.json")
-# Bytes. The spine is loaded into every session; a link longer than this continues in a new link.
+# Bytes. The spine is loaded into every session; a link longer than this continues in a new link. 56 KB of link
+# text is about 18,000 tokens, so a whole link still fits in one read (raised from 48 KB on 3 Dec 2026, when the
+# source check and the desk reads filled the links).
 BUDGETS = {"README.md": 14 * 1024}
-LINK_BUDGET = 48 * 1024
+LINK_BUDGET = 56 * 1024
 # STATE.md is loaded into every session as well; its history tables live in research/STALE-FIXED.md.
 OUTSIDE_BUDGETS: Dict[str, int] = {"research/STATE.md": 32 * 1024}
 
