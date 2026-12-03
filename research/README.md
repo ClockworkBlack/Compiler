@@ -35,6 +35,7 @@ These hold the device results and how-tos; they are not opinion.
 | [../kit/wine/results/](../kit/wine/results) | Raw device output from the kit's Wine tools (the DirectX 12 probe, 2 Dec: passed) |
 | [../kit/gamenative/README.md](../kit/gamenative/README.md) | GameNative F7 patches; the "Activation Required" investigation |
 | [../kit/gamenative/upstream-report-gta5-activation.md](../kit/gamenative/upstream-report-gta5-activation.md) | Two reports ready to file with GameNative (not filed): the Rockstar launcher fixes, and Activation Required |
+| [../kit/gamenative/FULL-STEAM.md](../kit/gamenative/FULL-STEAM.md) | Starting GTA V Legacy once through Valve's full Steam client on the phone: the 2 s exit, one logging run, the patch it decides |
 | [../kit/tools/steam-cdkey/README.md](../kit/tools/steam-cdkey/README.md) | Asking Steam for a game's CD key |
 | [../banana/README.md](../banana/README.md) | Banana Native F7: what each pick and patch does, install, signing, the flicker A/B |
 | [../kit/README.md](../kit/README.md) | The `f7` command line |

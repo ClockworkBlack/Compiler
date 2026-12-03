@@ -106,4 +106,4 @@ Steam's public app information fits that:
 
 ## Related, same device (not part of either issue)
 
-With *Steam Type* **Normal** on the same container, the Steam client logs on, starts updating Steamworks Common Redistributables (app 228980, depots 228984 and 228990), and is gone about two seconds later with no shutdown line in `bootstrap_log.txt`. GameNative logs `gamescopereaper: No guest process left. Ending session.` Four runs, the same point each time. Not investigated further.
+With *Steam Type* **Normal** on the same container, the Steam client logs on, starts updating Steamworks Common Redistributables (app 228980, depots 228984 and 228990), and is gone about two seconds later with no shutdown line in `bootstrap_log.txt`. GameNative logs `gamescopereaper: No guest process left. Ending session.` Four runs, the same point each time. A lead from the source: before each launch GameNative writes a stand-in `appmanifest_228980.acf` with build 1 and no depots, which the headless host ignores but the full client must bring up to date first. The plan to test it is in [`FULL-STEAM.md`](FULL-STEAM.md).
