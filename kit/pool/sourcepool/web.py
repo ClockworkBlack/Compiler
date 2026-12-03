@@ -62,6 +62,26 @@ def text_hash(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()[:16]
 
 
+def bot_check(r) -> str:
+    """Why this answer is a bot check and not the page ("" when it is not). OpenCrawl 1.0 and 1.1 recognise
+    challenges sent as 401, 403, 429 or 503; AWS WAF sends its challenge as HTTP 202 and its CAPTCHA as 405
+    (NFL Street Reborn's site, 3 Dec 2026). A web page is never sent as 202."""
+    headers = {str(k).lower(): v for k, v in (getattr(r, "headers", None) or {}).items()}
+    waf = headers.get("x-amzn-waf-action") or ""
+    if r.status == 202 or (r.status == 405 and (waf or b"awswaf" in (r.content or b"")[:6000])):
+        return f"HTTP {r.status} bot check" + (f" (AWS WAF {waf})" if waf else "")
+    return ""
+
+
+def leave_alone(fetcher, url: str, reason: str, source_id: str) -> None:
+    """What OpenCrawl does with a challenge it recognises: the site goes on its block list (left alone for
+    blocked_ttl_days), and the source stops as blocked."""
+    blocklist = getattr(fetcher, "blocklist", None)
+    if blocklist is not None:
+        blocklist.add(url, reason, source_id)
+    raise Blocked(urlsplit(url).hostname or "", reason)
+
+
 class _Pinned:
     """Sources are pinned by collect.py (channel and endpoint), so nothing is detected or probed."""
     NAME = ""
@@ -89,6 +109,9 @@ class PageWatch(_Pinned):
         except TooLarge:
             yield Record(src["id"], "page", url, channel="api", meta={**meta, "status": "too large"}, evidence="reported")
             return
+        reason = bot_check(r)
+        if reason:
+            leave_alone(fetcher, url, reason, src["id"])
         if r.status != 200:
             yield Record(src["id"], "page", url, channel="api", evidence="reported",
                          meta={**meta, "status": "gone" if r.status in (404, 410) else "error", "http": r.status})
@@ -130,6 +153,9 @@ class NewsFeed(_Pinned):
     def crawl(self, fetcher, src, client, since, modified_since, ctx, limits):
         cfg = src.get("pool", {})
         r = fetcher.get(src["url"])
+        reason = bot_check(r)
+        if reason:
+            leave_alone(fetcher, src["url"], reason, src["id"])
         if r.status != 200:
             raise RuntimeError(f"the feed answered HTTP {r.status}")
         try:
@@ -218,6 +244,14 @@ class LinkCheck(_Pinned):
                 meta.update(status="error", error=type(exc).__name__)
             else:
                 meta["http"] = r.status
+                reason = bot_check(r)
+                if reason:
+                    blocklist = getattr(fetcher, "blocklist", None)
+                    if blocklist is not None:
+                        blocklist.add(url, reason, src["id"])
+                    meta["status"] = "blocked"
+                    yield Record(src["id"], "link", url, channel="api", meta=meta, evidence="reported")
+                    break                          # as for the challenges OpenCrawl recognises itself
                 if r.status == 200:
                     meta["status"] = "ok" if same_place(url, r.url) else "moved"
                     if meta["status"] == "moved":

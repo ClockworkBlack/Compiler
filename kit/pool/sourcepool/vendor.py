@@ -93,7 +93,7 @@ class SteamNews(_Pinned):
             raise RuntimeError(f"Steam answered HTTP {r.status}")
         items = ((r.json() or {}).get("appnews") or {}).get("newsitems") or []
         for it in items:
-            gid, url = str(it.get("gid") or ""), str(it.get("url") or "")
+            gid, url = str(it.get("gid") or ""), str(it.get("url") or "").strip().replace(" ", "%20")
             if not gid or not url.startswith("https://"):
                 continue
             own = it.get("feedname") == "steam_community_announcements" or it.get("feed_type") == 1

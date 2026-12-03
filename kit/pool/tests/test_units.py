@@ -279,6 +279,47 @@ class Parsers(unittest.TestCase):
             list(web.NEWSFEED.crawl(Fetcher(), src, None, None, None, None, None))
         self.assertIn("no items", str(cm.exception))
 
+    def test_a_bot_check_is_left_alone(self):
+        class Answer:
+            def __init__(self, status, headers=None, content=b"<html>please wait</html>"):
+                self.status, self.headers, self.content, self.url = status, headers or {}, content, ""
+
+        class Fetcher:
+            def __init__(self, answers):
+                self.answers, self.blocked, self.asked = list(answers), [], []
+                self.blocklist = self
+
+            def add(self, url, reason, source_id=None):
+                self.blocked.append((url, reason, source_id))
+
+            def get(self, url, **kw):
+                self.asked.append(url)
+                return self.answers.pop(0)
+
+        self.assertEqual(web.bot_check(Answer(202, {"X-Amzn-Waf-Action": "challenge"})),
+                         "HTTP 202 bot check (AWS WAF challenge)")
+        self.assertEqual(web.bot_check(Answer(405, content=b"<script src='x.token.awswaf.com'>")), "HTTP 405 bot check")
+        self.assertEqual(web.bot_check(Answer(405)), "")          # a plain 405 is the server's own answer
+        self.assertEqual(web.bot_check(Answer(200)), "")
+        # a watched page: the site goes on the block list and the source stops as blocked, not as a page error
+        f = Fetcher([Answer(202)])
+        src = {"id": "page:nfl", "url": "https://www.example.org/", "pool": {"label": "doc"}}
+        with self.assertRaises(web.Blocked):
+            list(web.PAGEWATCH.crawl(f, src, None, None, None, None, None))
+        self.assertEqual(f.blocked, [("https://www.example.org/", "HTTP 202 bot check", "page:nfl")])
+        # a feed likewise
+        f = Fetcher([Answer(202)])
+        with self.assertRaises(web.Blocked):
+            list(web.NEWSFEED.crawl(f, {"id": "feed:x", "url": "https://news.example/feed", "pool": {}},
+                                    None, None, None, None, None))
+        # the link check marks the page blocked and leaves the rest of the site for later
+        f = Fetcher([Answer(202), Answer(200)])
+        src = {"id": "links:example.org", "pool": {"host": "example.org", "urls": ["https://example.org/a",
+                                                                                 "https://example.org/b"]}}
+        recs = list(web.LINKS.crawl(f, src, None, None, None, None, None))
+        self.assertEqual([r.meta["status"] for r in recs], ["blocked"])
+        self.assertEqual(len(f.asked), 1)
+
     def test_firmware_listing(self):
         xml = (b'<?xml version="1.0"?><versioninfo><firmware><version><latest o="16">A1B2C3D4/E5F6/A1B2C3D4/A1</latest>'
                b'<upgrade><value>OLD1OLD2/X/Y/</value></upgrade></version></firmware></versioninfo>')

@@ -38,6 +38,9 @@ It reads what the sources publish about themselves: release lists, pull request 
 - dolphin-emu.org: Dolphin's releases are its GitHub tags.
 - SamMobile (a bot check) and Samsung Newsroom's feed (its robots.txt): Samsung's firmware listing and security bulletins cover the phone.
 - Rockstar's support articles (its robots.txt): [pages/](pages/README.md) lists the three the research relies on under "Check by hand".
+- Reddit (its robots.txt turns away every crawler it has not approved): the threads the research cites are never checked ([links/](links/README.md) counts them).
+
+NFL Street Reborn's site sometimes answers with a bot check (it did on the third check, not on the second): the pool then leaves it alone for a week and tries again.
 
 The pool never tries to get past a refusal: the whole sites are in registry/settings.yaml `refused_hosts`, single pages in `by_hand` in registry/pages.yaml.
 

@@ -236,7 +236,8 @@ def project_md(reg: Registry, p, e: dict) -> str:
     elif e.get("tags"):
         lines += ["", "## Tags (newest first)", ""]
         for t in e["tags"]:
-            lines.append(f"- {link(q(t.get('tag'), 60), t.get('url'))} · {nice(t.get('date'))}")
+            when = f" · {nice(t.get('date'))}" if t.get("date") else ""     # only the newest few are dated
+            lines.append(f"- {link(q(t.get('tag'), 60), t.get('url'))}{when}")
     items = e.get("items") or {}
     if items:
         lines += ["", "## Pull requests and issues the research follows", ""]
