@@ -2,6 +2,8 @@
 
 Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 recompiles (Ocarina of Time in Banana Native) and emulated games (NFL Street Reborn in Dolphin) on the owner's Galaxy Z Fold 7 (SM-F966U1, 16 GB, Android 16, no root).
 
+**Open handoff (3 Dec 2026):** a session was stopped mid-work. Read [handoff/2026-12-03/HANDOFF.md](handoff/2026-12-03/HANDOFF.md) first and carry on from its plan; delete the folder and this line when it is finished.
+
 ## Where things are
 
 - **The current state, loaded below:** [research/STATE.md](research/STATE.md). Read it before answering anything about the phone, a game or a fix.

@@ -1,0 +1,145 @@
+{
+ "1": {
+  "file": "01-routes.md",
+  "bytes_now": 53882,
+  "items": [
+   "[Round 4 queue] link 12, 19, 1: exam fixes (their fold-ins started before the exam).",
+   "[From link 7 (committed 69ba590)] link 1: L1.6 to name D7.38 (exam11).",
+   "[From link 4 (committed 464addd)] links 1 and 19: notes added to round 4a's brief before they started (D4.41 for the Reborn fork; L1.6 to name D7.38; cite D4.14).",
+   "[Round 4c, from link 1's round 4a] STALE-FIXED rows from link 1: D1.10 ('without WINEESYNC 5.7 fps' -> a run with no fast sync path, not esync against ntsync); D1.16 and L1.18 ('PC, Mac and Steam Deck only' -> the FAQ's list, with 64-bit Linux); C1.9 and its last bullet (the manifest's driver order, once pass 4's rewrite lands); the manifest's 'sync' note once fixed."
+  ]
+ },
+ "2": {
+  "file": "02-recompiled-ports.md",
+  "bytes_now": 38958,
+  "items": [
+   "[Round 4 queue] link 2 (round 3 now): L2.12 cite D15.37, D15.38 not 'by its name (D15.35)'; take the VKD3D-Proton ARM64X recipe line from desk O14.9.",
+   "[From link 15 (committed 51afb72)] link 2 (round 4c, after its current round): D2.22's last sentence ('Valve's ARM64 Proton 11 builds DXVK and vkd3d-proton for arm64ec, not ARM64X (Makefile.in, proton_11.0)') is overturned by D15.43: Makefile.in lines 736-737 and 861-862 build both with -marm64x (ARM64X) since 784ab1c (23 Jul 2026) and d5b5b76 (6 Aug), 11.0-3 included; only dxvk-nvapi stays ARM64EC (checked by the main session on 3 Dec at raw Makefile.in, proton_11.0). Mark that sentence 'Replaced by D15.43'; redo L2.12 ('has no vkd3d-proton such a program can load: Valve's is ARM64EC') and C2.7, and the later-links note (line 108): by format a self-built ARM64 Direct3D 12 program could load Valve's vkd3d-proton, which reaches the phone only through DroidDeck (L13.24); 11.0-3's lacks the hook fix (L15.18); no run has checked this."
+  ]
+ },
+ "3": {
+  "file": "03-ocarina-runner.md",
+  "bytes_now": 48986,
+  "items": [
+   "[From link 7 (committed 69ba590)] link 3: L3.19 'Below 30 the frame step holds 20 fps at real-time game speed (D7.1)': real-time speed holds down to 20 fps (D7.33), 'holds 20' does not at a 30 cap; name D7.33.",
+   "[Round 4c, from links 14 and 18 (c880aee)] Link 3: D3.6 says v0.3.54 is the last release under the old key; v0.3.55-preview, the same day, shares that key (research/adreno-830/README.md section 8.4; D18.3)."
+  ]
+ },
+ "4": {
+  "file": "04-what-to-build.md",
+  "bytes_now": 56745,
+  "items": [
+   "[From link 4 (committed 464addd)] link 4 is at 56,745 of 57,344."
+  ]
+ },
+ "5": {
+  "file": "05-heat.md",
+  "bytes_now": 57323,
+  "items": [
+   "[From link 6 (committed c8b996d)] link 5: L5.13's \"under 20 fps at status 3, a step to 20 would lock nothing\" holds for 23:20 only (08:05 read 20.7, D5.4); link 6 no longer rests on it. C5.2, C5.9 and B18.7 still name it. Only if link 5's round-3 fold-in did not already.",
+   "[From link 5 (committed bfd8d95)] STALE-FIXED rows for link 5's in-place corrections: D5.19 said 'the thermal cap' for the second GPU number (it is KGSL's max_gpuclk, the stricter of the thermal and PM QoS caps); D5.20 was labelled [8E] 'read in the Galaxy S25+ kernel tree'; D5.13 said only 'accepted' (now: accepted, the hold unshown).",
+   "[From link 7 (committed 69ba590)] link 5: L5.2 rests on D7.1's overturned 'whole 60 Hz ticks (60, 30 or 20)': name D7.33; its 'about 20 fps' holds on a 60 Hz panel only (24 at 120 Hz, 15 at 30 Hz for 38-41 ms frames at a 30 cap). Link 5 is at 57,169: trim first.",
+   "[Round 4c, from link 1's round 4a] Link 5: D5.53 never says 'bypass', so `f7 chain find bypass` finds only adrenotools' linker-namespace bypass. Add 'bypass charging' to D5.53. FPS 02 section 6 says 'a guide' reported 'isn't a game'; 12/06 section 6 says 'one owner': D5.53's 'reportedly' covers both.",
+   "[From stale pass 4 group B's checker (e4c676e)] Link 5 (4c): L5.13 still says 'at status 3 every gameplay window was already under 20 fps, so a step to 20 would lock nothing' without D5.27's limit (the 23:20 session only; the 08:05 session read a median of 20.7 fps at status 3).",
+   "[Round 4c, from links 14 and 18 (c880aee)] Links 5, 6, 9: D5.29 and C5.12 (link 5), C6.6 (link 6) and O9.2 (link 9) wait for 'prewarm: N of N pipeline keys'; v0.3.54 logs 'prewarm: N of M pipeline keys in X s ...; K left out', and N can stay below M (D18.44). Name D18.44.",
+   "[Round 4c, from links 14 and 18 (c880aee)] Link 5 (optional, budget): no data line holds the cooler's specifications; S18.16 restates S5.1 (13/03 section 3.5)."
+  ]
+ },
+ "6": {
+  "file": "06-ocarina-picture-and-build.md",
+  "bytes_now": 45346,
+  "items": [
+   "[From link 4 (committed 464addd)] after links 18, 7, 6, 12, 13 are committed: recheck link 4's grounds with f7 chain uses: D7.23 and C6.1 (B4.19); B7.1, B18.5, O9.6 (L4.15); D18.12 (B4.3: the desk reworded it, Recommended gates only the driver); D18.14 and D12.41 (D4.39, B4.13); D13.1 (B4.22); D18.39 (D4.23).",
+   "[Round 4c, from links 14 and 18 (c880aee)] Links 5, 6, 9: D5.29 and C5.12 (link 5), C6.6 (link 6) and O9.2 (link 9) wait for 'prewarm: N of N pipeline keys'; v0.3.54 logs 'prewarm: N of M pipeline keys in X s ...; K left out', and N can stay below M (D18.44). Name D18.44."
+  ]
+ },
+ "7": {
+  "file": "07-thirty-fps-floor.md",
+  "bytes_now": 57325,
+  "items": [
+   "[From links 1 and 19 (committed ed64a8f)] link 7: FPS 07 section 5 sets 15-20 min per A/B arm, but the floor test needs 20 judged minutes from minute 2 (FLOOR_MIN_MINUTES = 20, stats.py line 80; bench times from the first frame, bench.py 283-288 and 415), so --minutes 20 judges 19 and is void; link 19's O19.2 uses 21. Fix link 7's A/B length lines (and FPS 07 / kit docs).",
+   "[From link 17 (committed 4a35818)] chain/07-thirty-fps-floor.md: Line 144: 'the container's DXVK frame-rate field reaches no DXVK version' -> 'GameNative has no DXVK frame-rate field, and DXVK_FRAME_RATE is removed before launch (D17.42)'",
+   "[From link 16 (committed ce6447c)] link 7: C7.3's status 'keep Enable anti-cheat off as it turns ntsync off (L13.23)' -> the release APK (f674209) keeps userspace ntsync; only master's code of 1-2 Dec (CI test APKs) turned it off; the mode is still a slower, unmeasured fallback (L13.23 as redone).",
+   "[From link 5 (committed bfd8d95)] link 7: L7.8 can name D5.55.",
+   "[From link 7 (committed 69ba590)] link 7's L7.8 names link 10's D10.55 (RAM Plus): check the ID once link 10 is committed.",
+   "[From link 7 (committed 69ba590)] link 7 is at 57,326 of 57,344: any further line there must move D7.33's code detail into FPS 05 section 1 first.",
+   "[From link 4 (committed 464addd)] after links 18, 7, 6, 12, 13 are committed: recheck link 4's grounds with f7 chain uses: D7.23 and C6.1 (B4.19); B7.1, B18.5, O9.6 (L4.15); D18.12 (B4.3: the desk reworded it, Recommended gates only the driver); D18.14 and D12.41 (D4.39, B4.13); D13.1 (B4.22); D18.39 (D4.23).",
+   "[From links 10, 11 and 12 (committed 50b4e78, 9ca3554, 0f957d6)] link 7: L7.8 names D10.55 but not D10.56 (zram's cost on a Pixel 7: 2.6x reclaim CPU, 12-20 % more energy); exam android Q4 asked for both. Link 7 is at 57,325: only if room.",
+   "[Round 4c, from link 1's round 4a] Link 7: D7.5 could give the per-call split of the main thread's 40.3 % ntdll samples: NtWaitForSingleObject 41 %, NtReleaseSemaphore 26 %, NtSetEvent 12 % (translation-stack-07; exam wine Q4). And with D13.56, D7.7's ntsync-off figure (Xiaomi 17T Pro, 17 Oct) compares esync with ntsync only if that run's Proton had esync (proton-11.0-1 does, 11.0-2 and 11.0-3 do not, where ntsync off falls back to the wineserver); GameNative discussion #2173's container list would settle it. research/fps/notes/gtav-measurements.md 'Contradictions', item 7 rests on it (stale pass 5, group C, if not already there).",
+   "[From stale pass 4 group A's checker (1f807dd)] Link 7 (4c): C7.3's 'Enable anti-cheat' -> 'Enable Anti-Cheat'. Link 15 (4c): C15.8's likewise.",
+   "[Round 4c, from links 14 and 18 (c880aee)] Link 7: L7.26 says Banana Native F7 has the game category 'only by the repository's reading of its APK': the official v0.3.54 manifest declares android:appCategory=\"game\" (line 24), and no F7 patch touches the manifest (D18.29)."
+  ]
+ },
+ "8": {
+  "file": "08-gta-v-on-the-phone.md",
+  "bytes_now": 54217,
+  "items": [
+   "[Round 4 queue] link 8 (round 3 after its verifier): C8.2 status -> during Wine 12.0's code freeze (from Fri 4 Dec 2026) with a description naming error 433, or after 12.0 (C13.3)."
+  ]
+ },
+ "10": {
+  "file": "10-phone-platform.md",
+  "bytes_now": 57306,
+  "items": [
+   "[From link 5 (committed bfd8d95)] link 10: L10.22 can name D5.49 (exam fix 14's C10.1 and L10.3 naming D5.16 is in link 10's own round).",
+   "[From link 7 (committed 69ba590)] link 7's L7.8 names link 10's D10.55 (RAM Plus): check the ID once link 10 is committed.",
+   "[From link 7 (committed 69ba590)] links 12 and 10: D12.5 and L10.5 still say Android 17 breaks adrenotools' bypass; D7.29 now gives the base-build dependence (Google: not reproducible on Android 17 public builds yet; reproduced on QPR3 Beta 4; a Galaxy S23+ on Samsung's Android 17 ran custom drivers)."
+  ]
+ },
+ "11": {
+  "file": "11-gpu-and-qualcomm-driver.md",
+  "bytes_now": 57306,
+  "items": [
+   "[From links 1 and 19 (committed ed64a8f)] links 11, 12: no line should call the 842.x packages Adreno 840 packages; GameNative's manifest IDs are '8Elite2-842.6' and '8eGen5-842.8' (IDs, not a stated target).",
+   "[From link 5 (committed bfd8d95)] link 11: L11.5 may add that a user max_pwrlevel cap lowers only the first GPU MHz number and does not show in max_gpuclk (D5.19).",
+   "[From link 7 (committed 69ba590)] link 11: C11.9 cites B18.9 for native runners: say Banana Native already paces with display timing (D7.33).",
+   "[Round 4c, from links 14 and 18 (c880aee)] Link 11: O11.4 ('the official app unknown') is partly answered by D18.29 (keep its We expect word for word); S11.4's menu path can cite D18.21 (Settings › Defaults for all games › Upscaler, shown on Ocarina's page only with Help › Tester settings on)."
+  ]
+ },
+ "13": {
+  "file": "13-wine-proton-fex.md",
+  "bytes_now": 57339,
+  "items": [
+   "[Round 4 queue] link 13: D13.19 FEX 2611.1 (xla) date 27 Nov vs D4.14 and K1r0h/FEX-xla tags page 28 Nov (commit 56435ea) - settle. Plus exam fixes for 13. Budget: 56,353 of 57,344.",
+   "[From links 1 and 19 (committed ed64a8f)] link 13: S13.9 ('Wine Version, in the 1.4.2 prerelease only'): 1.4.1 offers Proton 11.0-3 via master's manifest (D1.28); whether 1.4.1 runs it is unchecked; the anti-cheat switch itself is 1.4.2 only. Code-maps default as for link 17.",
+   "[From link 17 (committed 4a35818)] chain/13-wine-proton-fex.md: S13.2–S13.6: 'The game's menu › Edit container › Environment › Environment Variables' -> 'The game's menu › Edit container › Environment › +, then Name and Value'",
+   "[From link 8 (committed 97182cb)] link 13 (optional, exam): FEX's own words on the cost of TSO; then L8.9 can cite it.",
+   "[From link 7 (committed 69ba590)] link 13: can name D7.39 for #142's in-process-sync condition instead of restating it.",
+   "[From link 4 (committed 464addd)] link 13 (round 4a running; else round 4b): D4.14 holds ntsync-android's spin details (exam wine Q4 fix 4): link 13 cites D4.14, adds no second line; D13.19's FEX-2611.1-xla date (27 Nov) should be the UTC date, 28 Nov 2026 03:36 UTC (tag 56435ea).",
+   "[From link 4 (committed 464addd)] after links 18, 7, 6, 12, 13 are committed: recheck link 4's grounds with f7 chain uses: D7.23 and C6.1 (B4.19); B7.1, B18.5, O9.6 (L4.15); D18.12 (B4.3: the desk reworded it, Recommended gates only the driver); D18.14 and D12.41 (D4.39, B4.13); D13.1 (B4.22); D18.39 (D4.23)."
+  ]
+ },
+ "14": {
+  "file": "14-dxvk.md",
+  "bytes_now": 57262,
+  "items": [
+   "[From link 17 (committed 4a35818)] chain/14-dxvk.md: C14.5: 'the container's DXVK frame-rate field does nothing with any version' (also line 154, 'Does the DXVK frame-rate field work up to 2.x?') -> 'GameNative has no DXVK frame-rate field; its framerate key is set by no screen and DXVK_FRAME_RATE is removed before launch (D17.8, D17.42)'",
+   "[Round 4c, from link 2's fold-in (14a94a8)] Link 14: O14.9 is answered by D2.33 and D2.34 (its We expect was 'No basis': nothing to mark Held or Failed). Mark it 'Answered by D2.33, D2.34 (desk read, 3 Dec)', and add D2.34 to B14.5's grounds. Check first whether link 14's running fold-in already did.",
+   "[From stale pass 4 group A's checker (1f807dd)] Link 14 (4c): C14.5 must keep the typed DXVK_CONFIG route (L14.13, S14.3): no container field caps DXVK, but a typed DXVK_CONFIG = dxgi.maxFrameRate=30 reaches DXVK's own limiter, as a fallback.",
+   "[Round 4c, from links 14 and 18 (c880aee)] Links 14 and 18 are at 57,262 and 57,331 of 57,344: any 4c line there must first move detail into a report."
+  ]
+ },
+ "15": {
+  "file": "15-vkd3d-proton.md",
+  "bytes_now": 57330,
+  "items": [
+   "[Round 4 queue] link 15: S15.4 'V38 most likely still runs 128-wide waves' - drop 'most likely' if links 12/17 moved D12.21/D17.6 to [doc] (desk O12.4); L15.14 may list V38's other differences. Plus exam fixes for 15. Budget: 56,024 of 57,344.",
+   "[From link 17 (committed 4a35818)] links 12, 15, 17: V38's place in the driver order: C17.6 has V30 first and V38 after its probe; C12.3 and C15.9 put a Banners-AIO of 24 Nov or later first. C17.6's status now points at C12.3. Settle once (one order, the others name it).",
+   "[From link 15 (committed 51afb72)] link 15: D15.27 still unchecked: does VKD3D-Proton 3.1 (tag v3.1, 4522cc1) hold the 26 Oct commit 'Add optimized vtable for descriptor heap copies on Turnip'? A git read settles it (round 4c if time).",
+   "[From link 15 (committed 51afb72)] link 15 at 57,330 of 57,344: next addition must move D15.38/D15.41's line ranges and blob hashes to research/13-wine-proton/02 section 1 or research/fps/notes/gap-gtav-enhanced.md."
+  ]
+ },
+ "18": {
+  "file": "18-banana-native.md",
+  "bytes_now": 57331,
+  "items": [
+   "[From link 6 (committed c8b996d)] link 18: B18.8 to name D6.31 (the reopen rule for the held-back PR #620); L18.2 to name D6.22 (PR #697's engine-side fixes reachable from link 18). Only if link 18's round-3 fold-in did not already.",
+   "[From link 5 (committed bfd8d95)] link 18: L18.7 ('holds the top clock in every scene') and D18.24 rest on D5.13, which now says the hold is unshown: name D5.50 (the hold is [inferred]); O18.4 can name D5.55 (the 08:05 background kill).",
+   "[From link 7 (committed 69ba590)] link 18: B18.9 is answered in part: v0.3.54's present thread already paces with VK_GOOGLE_display_timing when the panel runs faster than the game (vka_present.c lines 7, 1021-1024), plain FIFO at 30 Hz; B18.9 stays only for Swappy or the 30 Hz panel. exam07's proposed lines on patch 0005's floor and PR #710 must cite D7.33 and D7.34 (28.3 ms, and the controller's 3-vsync requests were not honoured at a 30 cap), not D7.17's 31.7 ms.",
+   "[From link 4 (committed 464addd)] after links 18, 7, 6, 12, 13 are committed: recheck link 4's grounds with f7 chain uses: D7.23 and C6.1 (B4.19); B7.1, B18.5, O9.6 (L4.15); D18.12 (B4.3: the desk reworded it, Recommended gates only the driver); D18.14 and D12.41 (D4.39, B4.13); D13.1 (B4.22); D18.39 (D4.23).",
+   "[Round 4c, from link 3's fold-in (acdcb0f)] Link 18: D18.9's 'the app's docs say a driver change resets the cache' is partly replaced by D3.21 (v0.3.54 vka_pso.c line 172: one cache file per driver; a switch leaves the other's alone). Only a driver's first start, or a new build of it, starts empty. Mark it 'Partly replaced by D3.21' and redo what rests on it (uses D18.9).",
+   "[Round 4c, from links 14 and 18 (c880aee)] Link 18: D18.9 still says 'the app's docs say a driver change resets the cache': partly replaced by D3.21 (one cache file per driver, v0.3.54 vka_pso.c line 172). Link 18 is at 57,331: move detail first.",
+   "[Round 4c, from links 14 and 18 (c880aee)] Links 14 and 18 are at 57,262 and 57,331 of 57,344: any 4c line there must first move detail into a report."
+  ]
+ }
+}

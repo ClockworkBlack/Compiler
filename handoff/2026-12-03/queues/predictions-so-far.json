@@ -1,0 +1,140 @@
+[
+ [
+  10,
+  "partly held",
+  "O10.9",
+  "Predicted the same 15 clock steps and limiter table as the S25+. Both held where they could be read. The GPU device tree (tree f6373ed3, with sun-v2-gpu-pwrleve"
+ ],
+ [
+  10,
+  "held",
+  "O10.10",
+  "Predicted that r28 rejects `-mcpu=oryon-1`. By source, r28, r28b and r28c ship clang-r530567b, d and e, all built from LLVM 3b5e7c83. That LLVM has no oryon-1, "
+ ],
+ [
+  11,
+  "partly held",
+  "O11.10: does the Fold 7's own kernel match the S25+ tree (clock table, busy burst, GPU cache slice, AQE)",
+  "The prediction 'The same, since the modules are Qualcomm's shared code' is kept unchanged. It holds as far as read:\n- all four items are byte-identical in three"
+ ],
+ [
+  12,
+  "held",
+  "O12.11",
+  "Prediction: 'V30 may stay the default until Mesa 27.0 [inferred]'. It holds so far. On 3 Dec (rechecked at 18:04 UTC) V30 is still GameNative's Adreno 83x defau"
+ ],
+ [
+  15,
+  "held",
+  "O15.2: are GameNative's VKD3D 3.1 and DXVK x64?",
+  "Recorded at the desk read (D15.37, D15.38, D15.41): both are x64, DXVK by its DLL headers and VKD3D 3.1 by its build recipe and version id, and the manifest has"
+ ],
+ [
+  16,
+  "failed",
+  "O16.2",
+  "Predicted 'No APK [inferred]' from the two assets (source archives) seen on 2 Dec. That held for 2 Dec: no release existed, because run #72 on 645da3f was cance"
+ ],
+ [
+  17,
+  "held",
+  "O15.2 (link 15): are GameNative's DXVK and VKD3D 3.1 x64 or ARM64EC",
+  "Both are x64, as expected; link 15 already records this as Held (D15.37–D15.41). Folded here into D17.4 (partly replaced), D17.38 and S17.9. The header of the h"
+ ],
+ [
+  17,
+  "failed",
+  "O17.3: VKD3D 2.14.1 against 3.1 in the probe",
+  "Only in part. The clause 'Enhanced still needs 3.1 for the hook fix' failed, because GameNative's 3.1 is the x64 build, which neither has nor needs the fix (L15"
+ ],
+ [
+  4,
+  "partly held",
+  "O18.8 (desk read: the 0x80320000 gate, the pack keys, lsfg-vk's licence)",
+  "The gate exists: it is game.tsv line 102, applied by Recommend.java, and this phone's 0x80320027 passes it. It gates only the driver choice: the Performance pre"
+ ],
+ [
+  5,
+  "held",
+  "O10.9 (link 10; used here for D5.20 and D5.49)",
+  "Held as far as it could be read. The GPU files (sun-v2-gpu-pwrlevels.dtsi, blob 3f05ecd8) and the 23-row limiter table are the same in three S25 and S25+ releas"
+ ],
+ [
+  7,
+  "failed",
+  "D7.17, old text: at a 30 cap, frames that steadily cost more than about 34.3-35.0 ms are shown for 50 ms, 20 f",
+  "The code caps the hold at 2 vsyncs at a 30 cap (hle_nvn.c line 2438, kmax; D7.33). The 23:30 session at a 30 cap logged no 'frame step: hold' line while its win"
+ ],
+ [
+  7,
+  "failed",
+  "D7.1, old text: Ocarina shows 60, 30 or 20 fps and nothing between",
+  "At a 30 cap, windows of 27.7-29.3 and 21.6 fps came with every present at 2 vsyncs (D7.34): late frames show at the panel's next refresh. The caps themselves st"
+ ],
+ [
+  7,
+  "failed",
+  "FPS 07, section 1: a step-down at a 30 cap shows as a 'frame step: hold 2 → 3' line",
+  "No such line can be written at a 30 cap, where kmax is 2, and none appears in the 23:30 log (D7.33, D7.34). L7.6 now says there is no step line to look for."
+ ],
+ [
+  7,
+  "failed",
+  "FPS 07, section 3, row 9 [inferred]: the pace lines' interval shares give the share of frames held three vsync",
+  "They count each present's period, which is the host's hold. All 26 read interval 2 at 100% even at 0.5 fps (D7.34), and heat log uses them only to work out the "
+ ],
+ [
+  7,
+  "held",
+  "FPS 07, section 3, rows 2, 4, 5 and 7: the kit's gaps as described (one target, a cool-down on temperature onl",
+  "The code reads as described (D7.36, D7.37). The wrong claims the exam found were the answer's, not the report's: f7 ab does wait to cool (34 °C, up to 15 min), "
+ ],
+ [
+  8,
+  "partly held",
+  "B8.2, Proof: what Show CD key shows for the owner's GTA V",
+  "From reading patch 0004's code, not from a run. As expected, it gets no key, the same answer steam-cdkey got. But it shows Steam's Fail as 'Could not get the CD"
+ ],
+ [
+  14,
+  "no prediction",
+  "O14.9",
+  "Its We expect was 'No basis.' Answered by D2.34: neither release holds arm64x/, and DXVK 3.2's archive has only x32/ and x64/ with plain i386 and x86-64 DLLs. Also by D2.33: VKD3D-Proton's ARM64X recipe is in tag v3.1. And by D14.42: DXVK's CI run #9562 for 1011dd9 kept one merged artifact; that it holds arm64x/ is inferred, not listed. The row now reads 'No basis. Neither held nor failed: …'."
+ ],
+ [
+  14,
+  "held",
+  "O15.2 (link 15's item, used by link 14)",
+  "Link 15 records it as partly answered, the DXVK half held: every DXVK GameNative bundles or lists is x86-64 by its DLL headers (D15.41), and the probe's dxgi.dll comes from the container's DXVK .tzst (D15.40). Link 14 now cites these in D14.15, D14.18, D14.40 and L14.17 instead of reasoning 'by elimination'. The hosted vkd3d-proton-3.1-gn1.wcp header is still unread; that stays with link 15."
+ ],
+ [
+  18,
+  "no prediction",
+  "O18.8: lsfg-vk's own licence (desk read)",
+  "We expect was 'no basis'. Answered by D18.48: MIT for v1, GPL-3.0-or-later from the v2 rewrite (17 Nov 2025), CC BY-NC-ND 4.0 since 27 Aug 2026. The sources saying MIT and those saying GPL were each right for their time."
+ ],
+ [
+  18,
+  "held",
+  "O10.10: does NDK r28's Clang reject -mcpu=oryon-1, and what is r30's version string",
+  "Held by source; no compiler was run. r28, r28b and r28c use LLVM 3b5e7c83, which has no Oryon and rejects an unknown -mcpu. r30 is 30.0.16248370. B18.10 now targets r30, since r29 is unsupported (D10.52, D10.53)."
+ ],
+ [
+  18,
+  "failed",
+  "O18.7: does Banana Native take a launch extra",
+  "We expected no documented extra. v0.3.54's FRONTENDS.md documents -e game and -e title_id on the exported .Launch alias (D18.50). Dolphin's two forms, and a start on the phone, are still open."
+ ],
+ [
+  18,
+  "partly held",
+  "Recommended's driver gate (O18.8's earlier answered part, D18.12)",
+  "The gate exists and 0x80320027 passes it: the log reads 'GPU driver system (recommended)'. But only the driver is gated: the Performance preset and Full vegetation off apply on every phone (game.tsv line 106). A separate renderer gate (vka_dev.c line 338) keeps the prewarm on here."
+ ],
+ [
+  18,
+  "no prediction",
+  "O18.2: a finished warm-up",
+  "Still open. Only the line it waits for changed: the end line reads 'prewarm: N of M pipeline keys in X s …; K left out', and N can stay below M (D18.44). Waiting for 'N of N' could wait forever."
+ ]
+]
