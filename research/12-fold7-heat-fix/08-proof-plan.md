@@ -57,7 +57,7 @@ Passing in the light scene and failing outdoors is the expected first result of 
 
 | Run | Question | Arms | Read | Decide |
 |---|---|---|---|---|
-| A | Does a cool start alone change the picture? | The 1 December settings, cool start | The first five minutes of five-second lines | If the GPU cap is at the top clock and the opening holds 30 fps, the start state was the main fault |
+| A | Does a cool start alone change the picture? | The 1 December settings, cool start. *Corrected 3 Dec 2026:* those of the 08:05 session, the one full record (Recommended, cap 30, Draw distance 150, Fog Light); at 23:30 Draw distance was left to the game (chain O9.2) | The first five minutes of five-second lines | If the GPU cap is at the top clock and the opening holds 30 fps, the start state was the main fault |
 | B | What does the GPU clock floor cost? | On F7 build 3 or later: `DM_VK_GPU_FLOOR_AUTO=0` (the old fixed floor) against no line (the floor follows the frame); on an older build: `DM_VK_GPU_FLOOR=0` against no line. Same light scene, 10 minutes each | First `GPU MHz` number in menus, headroom slope, fps | Keep 0 if fps is the same and the clock or the slope is lower. Watch for 20 fps sticking after a menu |
 | C | Does the cool profile hold outdoors? | Cap 20, Draw distance Medium, prewarm finished or off | The pass test | If headroom does not level off below about 0.90, or thermal status reaches 2, go to D and E |
 | D | Folded or open? | Folded on a stand against open on a stand, 15 minutes each, order A B B A, same brightness | Headroom at minute 15, GPU cap, fps | Recommend the posture with the lower headroom at the same fps |

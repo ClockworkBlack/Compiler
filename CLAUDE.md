@@ -8,6 +8,7 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 - **The map of every report and evidence file:** [research/README.md](research/README.md).
 - **The chain of thought, loaded below:** [chain/README.md](chain/README.md). Nineteen links: 1–9 the story from the first question to today, 10–19 the disciplines under it (the phone, the GPU and its driver, Turnip, Wine and FEX, DXVK, VKD3D-Proton, GameNative's app and its settings, Banana Native, Dolphin and the ports). Each link's file holds its data (D), logic (L), conclusions (C), settings (S), builds (B), open items (O, each with what we expect) and a map (M) into the reports, with IDs that trace a conclusion back to its evidence. `python3 kit/f7.py chain` queries it (`find`, `trace`, `uses`, `read`, `open`, `depth`). Reason from it; open the reports for detail.
 - **The exam:** [chain/exam/](chain/exam/README.md), 52 questions answered from the chain alone and graded at the sources (3 Dec: 16 correct, 35 partly, none wrong; the fixes are folded in). Sit it again after a large change to the chain.
+- **The audit of 3 Dec:** [audit/2026-12-03/](audit/2026-12-03/README.md), every chain line checked at its sources, ratings per discipline and a fix queue, in order. Work the queue before adding to a full link.
 - **Tools:**
   - `kit/`: the `f7` command line, manifests, the F7 Wine and GameNative patches;
   - `banana/`: the Banana Native F7 build.
