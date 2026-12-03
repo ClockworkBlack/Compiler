@@ -63,6 +63,8 @@ The full client GameNative ships for *Normal* is from December 2022. GameNative'
 
 **The catch: storage.** The F7 build is a separate app (`app.gamenative.f7`) with its own storage. GTA V lives in the official app's private storage, which the F7 build cannot reach (README, "Why this is a setting and not an F7 build"). Using 0005 means downloading GTA V Legacy again inside GameNative F7, so try C first.
 
+**A second catch: games in the F7 app.** GameNative's code (read at `c1dc119`, 3 Dec) writes `/data/data/app.gamenative` in four places: the controller's gamepad files, DXVK's state cache, drive E: and the media-converter files. No F7 patch changes them, and the workflow's own comment says games are not expected to run right in the side-by-side build. So before downloading GTA V there, get a small game running in GameNative F7. *Added 3 Dec 2026 (chain D16.31, O16.6).*
+
 ## The one-time start (C or B)
 
 1. *Steam Type* **Normal**, no `STEAMHOST_LAUNCH_PARAMS`, FEXCore preset Performance.

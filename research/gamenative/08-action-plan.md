@@ -35,12 +35,12 @@ This gives GameNative runs the same cool-start check that report 12 built for Ba
 ## Step 3. Try 1.4.2 as the F7 build
 
 1. GitHub → ClockworkBlack/Compiler → **Actions** → **GameNative F7 build** → **Run workflow**.
-2. `upstream_ref`: `645da3f105a03fd8d48e17361d81b15650fd46c1` (the 1.4.2 prerelease). Leave `side_by_side` on.
+2. `upstream_ref`: `645da3f105a03fd8d48e17361d81b15650fd46c1` (the 1.4.2 prerelease). Leave `side_by_side` on. *Corrected 3 Dec 2026:* the prerelease tag moved on 3 Dec; use `f674209e7dc2130f4f1495d51a1d7cb7da7550b1`, the commit the official prerelease APK was built from. If the tag moves again, take the commit it shows then (GitHub › GameNative › Releases › v1.4.2-prerelease), written out in full: the workflow's `git fetch --depth 1` cannot fetch a short hash.
 3. Install the APK as before ([kit/gamenative/README.md](../../kit/gamenative/README.md), "Build" and "Before installing"). It appears as **GameNative F7** next to the official app.
 
 The four patches apply to that commit without conflicts (2 Dec, `git am`) **[doc]**; the build itself has not been run, so a compile failure is possible **[inferred]**. *Corrected 3 Dec 2026 ([01](01-builds-and-versions.md), section 4):* there are five patches now; the fifth, 0005 (the full Steam client gets Steam's current redistributables manifest), applies to that commit too (3 Dec, plain `git am`; not built). The F7 app has its own storage: a game played there is downloaded or imported there.
 
-What to look at first in it: that Steam signs in; **Settings › Downloads & Storage › Write to external storage** is offered when a USB-C drive is plugged in; a small game starts with **Audio Driver** GNAudio; `adb logcat -s SamsungPerformanceDriver PowerManager` shows "Samsung Performance SDK initialized successfully" when the app starts (GameNative picks its power driver at start-up).
+What to look at first in it: that Steam signs in; **Settings › Interface › Downloads & Storage › Write to external storage** is offered when a USB-C drive is plugged in; a small game starts with **Audio Driver** GNAudio; `adb logcat -s SamsungPerformanceDriver PowerManager` shows "Samsung Performance SDK initialized successfully" when the app starts (GameNative picks its power driver at start-up).
 
 ## Step 4. Moving the official app to 1.4.2
 
