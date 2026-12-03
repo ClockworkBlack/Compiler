@@ -91,7 +91,7 @@
       },
       "b": {
         "label": "keep GPU clock up on",
-        "in_app": "Settings > Keep GPU clock up: on"
+        "in_app": "Game settings (tap the game's tile) > Performance > Speed > Keep GPU clock up: on"
       }
     },
     {
@@ -102,7 +102,7 @@
       },
       "b": {
         "label": "Turnip",
-        "in_app": "Game settings > GPU driver: Turnip"
+        "in_app": "Game settings (tap the game's tile) > Performance > Speed > GPU driver: Turnip (installed first under Settings > System > GPU driver > Install...)"
       }
     },
     {

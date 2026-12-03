@@ -1,5 +1,7 @@
 # Objects: every object and item drawn in Ocarina of Time on Banana Native
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 Research compiled on 2 December 2026. How to make every object and item in the Nintendo Switch 2 *The Legend of Zelda: Ocarina of Time* (title ID `0400486024DEC000`, update 2.0, which is v131072; Banana's notes call the same build 1.1.1 in places) show properly on **Banana Native**, the Android runner, on a **Samsung Galaxy Z Fold 7** (Snapdragon 8 Elite for Galaxy, Adreno 830), in normal gameplay:
 
 - no pop-in;
@@ -42,11 +44,11 @@ Two sets of settings exist for this game. This folder's set draws everything (th
 | Open areas when the picture matters more than speed: looking around, screenshots, a short visit | **Picture profile at cap 20** | As the first row, cap 20 | Accept 20 or lower. Watch the five-second line and stop when the GPU cap falls below 1200 |
 | Testing a flicker, flash or pop-in, or reporting one upstream | **Picture profile** | Everything on Auto | Reduced distances cut scenery off on purpose, which looks like the fault being hunted |
 | Mid-session, when `thermal` passes 1 or the GPU cap falls | **Frame-rate profile**, or stop | Move the distance sliders in the in-game panel; they are live | Once the phone is hot the system sets the clocks, and no setting brings them back |
-| First sessions after an install or a driver change | **Warm-up first** | Background pipelines on; prewarm left to finish at the title screen | Both profiles need the warm cache ([FPS 01](../fps/01-action-plan.md), section 2.2) |
+| First sessions after an install or a driver change (*corrected 3 Dec 2026*, chain D3.21: a change to a driver with no cache of its own yet, or to a new build of it; each driver keeps its own cache, so switching back to a driver already warmed needs no warm-up) | **Warm-up first** | Background pipelines on; prewarm left to finish at the title screen | Both profiles need the warm cache ([FPS 01](../fps/01-action-plan.md), section 2.2) |
 
 Three details:
 
-- **Full vegetation** applies at the next start, so choose it before the session: on for a picture session, off (as Recommended sets it) for an outdoor frame-rate session. At the one tight Kokiri spot the margin under 33.3 ms was 1.4–3.3 ms **[M, Odin 3]**; if play there steps to 20, turn it off first.
+- **Full vegetation** applies at the next start, so choose it before the session: on for a picture session, off (as Recommended sets it) for an outdoor frame-rate session. At the one tight Kokiri spot the margin under 33.3 ms was 1.4–3.3 ms **[M, Odin 3]**; if play there steps to 20, turn it off first (*corrected 3 Dec 2026*, [chain link 7](../../chain/07-thirty-fps-floor.md), D7.33: at a 30 cap play does not step to 20; frames over 33.3 ms show late, unevenly under 30, so turn it off first if play there falls under 30).
 - **Background pipelines.** This folder turns them off once the cache is warm, so a new pipeline holds the frame instead of leaving an object out. That suits the picture profile, at the price of a hitch (seconds for a new effect on an Odin 3 **[M]**). For the frame-rate profile leave them on: the F7 build already waits up to 200 ms for a pipeline before it skips a draw.
 - **`DM_VK_PREWARM=0`.** Report 12 sets it only until the one-off warm-up is done; this folder says never to set it. After the warm-up both agree: prewarm stays on.
 

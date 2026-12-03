@@ -1,5 +1,7 @@
 # 04. Test and diagnosis on the phone
 
+> *Corrected 3 Dec 2026:* 1 statement below was overturned by later work; it is marked where it stands.
+
 > Status date: 2 December 2026. How a Fold 7 owner can tell which cause is behind pop-in, flicker, vanishing objects or objects turning a wrong colour in *Ocarina of Time* on Banana Native, using only the release app (no root). A few steps need adb and a computer; those are marked. Everything here was checked against Banana Native's own docs, wiki and code on the `android` branch at commit `f885e9e7`. Where a log line or switch only exists in builds newer than v0.3.54 / v0.3.55-preview, that is said.
 
 ## 1. Before testing
@@ -59,7 +61,7 @@ Safe for play:
 | Switch | How | Isolates |
 |---|---|---|
 | Keep cave walls on / off | Game settings › Game, or the in-game panel (live) | Geometry the game culls because Qualcomm's occlusion counts read 0. No visible effect on Turnip (the switch still splits passes there) |
-| GPU driver System / Turnip v27.0.0-R3 | Settings › GPU driver › Install… › Download…, then the game's GPU driver row; warm each driver's cache first | Qualcomm-driver faults (lost counts, push-descriptor shards, clothing colour flips) against host or game issues |
+| GPU driver System / Turnip v27.0.0-R3 | Settings › GPU driver › Install… › Download…, then the game's GPU driver row; warm each driver's cache first. *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `MainActivity.java` lines 827–828 and 893–894, `GameSettings.java` lines 353 and 427, read 3 Dec 2026; chain D3.22):* install under Settings › System › GPU driver › Install… › Download…, then pick it on the game's page › Performance › Speed › GPU driver; the all-games pick does not reach Ocarina while its recommendation applies | Qualcomm-driver faults (lost counts, push-descriptor shards, clothing colour flips) against host or game issues |
 | Background pipelines off | Game settings › Performance › Advanced (restart) | Pop-in and coloured shapes from skipped draws |
 | Hidden layers off: keep it Off | Game settings › Game | Objects glowing because a dropped shader was a lit material |
 | Distance sliders to Auto | In-game panel (live); check the `oot …` log lines | Pop-in by design against a fault |

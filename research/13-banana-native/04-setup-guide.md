@@ -1,6 +1,6 @@
 # 13.4 Setting Banana Native up on the Fold 7
 
-> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 7 statements below were overturned by later work; each is marked where it stands.
 
 > Part of [report 13](README.md). Read its status box first: where this file and [STATE.md](../STATE.md) disagree, STATE.md wins. On the owner's phone the official app is the pack source and the [Banana Native F7 build](../../banana/README.md) is the one to play on; for caps and scenery settings use [FPS 03](../fps/03-ocarina-of-time-in-banana-native.md) and [objects/README.md](../objects/README.md).
 
@@ -35,23 +35,23 @@ Supported inputs: a dump folder, a `.nup` file, a plain NSP written by NSP Box, 
 ### 4.3 First run
 
 1. Install the APK and grant **All files access**.
-2. Settings › **Readiness check**: confirms the GPU, driver, RAM and Android version.
+2. Settings › **Readiness check**: confirms the GPU, driver, RAM and Android version. *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `MainActivity.java` lines 902–905, read 3 Dec 2026; chain D18.21):* it is under Settings › Help › **Readiness check**.
 3. **Add game** → pick the folder or `.nup` → **Prepare**. Keep the phone charging and cooled; Prepare can pause itself when the phone is too hot ("Go on anyway" overrides this). For MKW, prepare on a PC or Mac instead (Mac is tested; the Windows packer is "new and not yet tested on a real PC").
-4. Open the game's ⋯ page and tap **Recommended** if it is shown. For OoT on Qualcomm drivers from version 0x80320000 on, this picks the system driver, the Performance preset and Full vegetation off.
+4. Open the game's ⋯ page and tap **Recommended** if it is shown. For OoT on Qualcomm drivers from version 0x80320000 on, this picks the system driver, the Performance preset and Full vegetation off. *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `dm/games/0400486024DEC000/game.tsv` lines 98–106, `Recommend.java`, `GpuDriver.java` lines 93–100, read 3 Dec 2026; chain D18.12):* only the driver is gated: on Qualcomm's own driver (ID 8) from 0x80320000 it picks the system driver. It sets the Performance preset and Full vegetation off on every phone, with no cap or distance; the F7 build also turns Keep cave walls on, under the same driver gate. It fills every setting not set for the game, so its driver beats the all-games pick under Settings › System › GPU driver. This phone's `0x80320027` passes the gate.
 5. Let the first sessions run untouched. On a cold pipeline cache, OoT takes about 2.5–3 minutes to reach gameplay and stutters for a while; a warm start takes about 40 s. The wiki says: "Do not tune a game during this period."
 
 ### 4.4 GPU driver selection for Adreno 830
 
 | Driver | Version / date | Use on the Fold 7 |
 |---|---|---|
-| System (Samsung/Qualcomm stock) | Ships with the firmware | **Default for OoT** (1.5–2× faster than Turnip there); fine for DK Bananza and Pokopia |
+| System (Samsung/Qualcomm stock) | Ships with the firmware | **Default for OoT** (1.5–2× faster than Turnip there); fine for DK Bananza and Pokopia. *Corrected 3 Dec 2026 ([chain link 3](../../chain/03-ocarina-runner.md), D3.1, L3.15):* 1.5–2× is the wiki's figure from an Adreno 840 phone, whose one same-test pair gave 22–25.6 against 18 fps, about 1.2–1.4× [other]; on this chip an AYN Odin 3 ran Turnip v27.0.0-R3 about 20 % behind Qualcomm's driver [8E] |
 | **Qualcomm 891.14** (StevenMXZ/Adreno-Tools-Drivers, credited to OnickerMeow) | Released 2026-11-06 | The wiki's "best results we saw" and listed as "(recommended)" in the app; known fault: OoT cave walls on Death Mountain Trail (enable **Keep cave walls**); 16–49% of foliage draws skipped in one test |
 | Turnip Gen8 **V39** / v27.0.0-R2 (patched and unpatched builds) | 2026-11-07, Vulkan 1.4.367 | **Mario Tennis Fever** (about 60 fps); Splatoon Raiders (white scene on System); fallback when System crashes |
 | Turnip Gen8 V38 / v27.0.0-R1 | 2026-10-19 | Older; lists A830 explicitly |
 | Qualcomm 891.11 / 891.17 / 886.6, Turnip v27.0.0-R3 | 891.11 from Xiaomi sources; others newer (dates not verified) | Untested in Banana Native docs; try only for testing |
 | Banners-Turnip hourly A8xx (The412Banner) | e.g. `Turnip-v27.0.0-20261201-A8xx` | Bleeding edge, CI-checked only; on 2026-11-05 the maintainer found that a gen8-stack config caused wrong subgroup math on Adreno 830 and fixed it |
 
-Install a driver: Settings › GPU driver › **Install… › Download…** (lists StevenMXZ releases) or **Pick a zip…**. Set it globally or per game. **Every driver change resets the pipeline cache**, so expect another slow first start.
+Install a driver: Settings › GPU driver › **Install… › Download…** (lists StevenMXZ releases) or **Pick a zip…**. Set it globally or per game. **Every driver change resets the pipeline cache**, so expect another slow first start. *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `MainActivity.java` lines 893–894, `GpuDriver.java` lines 93–101 and 206–235, `GameSettings.java` lines 427 and 1031–1046, `DriverFetch.java` lines 38–46, `dm/gfx/vk_android/vka_pso.c` lines 141–238, read 3 Dec 2026; chain D3.21, D3.22, D18.12, D18.18):* install a driver with Settings › System › GPU driver › **Install…** › **Pick a zip…** or **Download…** (the releases of six driver repositories, StevenMXZ's among them). That list picks the driver for every game. One game's driver is its page's Performance › Speed › **GPU driver**, and a recommended driver beats the all-games pick: Ocarina's recommendation names the system driver on this phone, so pick a test driver on Ocarina's own page. Each driver keeps its own pipeline cache, so only a driver's first start, or a new build of it (as after a firmware update), is slow; switching back to a driver already warmed is not.
 
 ### 4.5 Recommended per-game settings for the Fold 7
 
