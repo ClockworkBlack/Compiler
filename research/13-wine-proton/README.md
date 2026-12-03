@@ -22,6 +22,8 @@
   - The F7 builds start at `a23e5548d1`, the commit the tag `proton-11.0-2-20261120` points at. GameNative built its own 20261120 release one commit later, from `63a44331fa`.
   - That commit adds PR #142, which recycles semaphores without a trip to wineserver. Its author measured +35 % in a Unity game on an 8 Elite handheld [8E].
   - Changing one field in the build workflow brings it back. A dry run shows every patch still applies [doc].
+  - Confirmed inside the packages ([03](03-error-433-upstream-and-default-build.md)). GameNative's default `proton-11.0-2-arm64ec-13`, which GTA V's container ran until 1 December, has #142's switch in its `ntdll.so`; F7 7014 does not. Moving the container to F7 Wine therefore also removed semaphore recycling [doc].
+- **Nobody upstream knows about the error-433 bug.** It has never been reported to WineHQ, and no merge request, wine-staging patch or Valve Proton branch fixes it. F7 patch 0001 is the only fix [doc; 03].
 - **GTA V Enhanced's ARM64EC hook problem has a fix, and GameNative already ships it.**
   - The fix is VKD3D-Proton 3.1 (PR #3217, merged 19 Aug 2026) [doc]. The deep-research report missed it.
   - Valve's own Proton 11.0-3 lacks it; Proton Experimental and bleeding-edge have it [doc]. That matters only for a DroidDeck test.
@@ -43,7 +45,7 @@
    - It adds PR #142 and nothing else. Run Rockstar's launcher once on it before using it for the game.
    - It pairs well with STATE.md's open item 6, the lean F7 build without the diagnostics.
 4. **When GameNative 1.4.2 ships as an APK**, read its notes. It brings #2520 (Android 17), #2548 (x86-64 Wine processes, needs Proton 11.0-3) and a much larger "Upload FEX code data" feature. Keep that switch off; the F7 GameNative build already defaults it off.
-5. **Upstream, the owner's call:** send F7 patch 0001 (the error-433 fix) to WineHQ before 12.0-rc1, expected on 4 or 11 Dec.
+5. **Upstream, the owner's call:** send F7 patch 0001 (the error-433 fix) to WineHQ before 12.0-rc1, expected on 4 or 11 Dec. Nobody else has reported or fixed it; [03](03-error-433-upstream-and-default-build.md) has a draft summary and what to include.
 6. **Watch for:**
    - FEX-2612;
    - Wine 12.0-rc1;
@@ -88,6 +90,7 @@
 |---|---|
 | [01-deep-research-report.md](01-deep-research-report.md) | The deep-research report as delivered on 2 December 2026, raw, with a note of what 02 overturned |
 | [02-open-questions-answered.md](02-open-questions-answered.md) | Twenty questions answered from primary sources, each with labels, sources and what it means for the Fold 7 |
+| [03-error-433-upstream-and-default-build.md](03-error-433-upstream-and-default-build.md) | The two checks 02 left open. The error-433 bug was never reported to WineHQ and nothing fixes it upstream, with a draft for filing it. GameNative's default `proton-11.0-2-arm64ec-13` contains PR #142 and F7 7014 does not, shown inside the packages |
 | [sources.md](sources.md) | Every source: git objects read (repository, commit or tag, date), release pages, vendor pages, news and user reports |
 
 ## 6. How this was checked
@@ -99,5 +102,7 @@
   - Mesa (gitlab.freedesktop.org);
   - the Turnip build repositories, the Android front-ends, and bylaws/liblinkernsbypass.
 - **One dry run:** the 12 F7 patches plus the build's 93 patches applied at `63a44331fa`. The patches were applied but not compiled.
-- **Web:** release pages, vendor pages and news. WineHQ's Bugzilla and GitLab pages sit behind an anti-bot check and could not be read; Reddit and YouTube could not be read either.
+- **WineHQ:** the Bugzilla and GitLab web pages sit behind an anti-bot check, but their APIs answer plain clients. Bug summaries and comments, and merge requests in every state, were searched through them. The heads of all 773 open merge requests were also fetched with git and checked by content ([03](03-error-433-upstream-and-default-build.md)).
+- **Packages:** GameNative's default `proton-11.0-2-arm64ec-13`, its GitHub twin and F7 7014 were downloaded, opened as archives and searched for text. Nothing in them was run, and they are not stored here.
+- **Web:** release pages, vendor pages and news. Reddit and YouTube could not be read.
 - **Not done:** anything on the phone.

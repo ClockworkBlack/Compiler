@@ -2,7 +2,7 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026, evening (report 13: Wine/Proton research; F7 Wine lacks GameNative's semaphore patch #142).
+**Last updated:** 2 December 2026, late evening (report 13 and its 03: F7 Wine lacks GameNative's semaphore patch #142, confirmed inside the packages; the error-433 bug was never reported to WineHQ).
 
 ## The phone (from its own logs)
 
@@ -30,7 +30,9 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
   - patches 0006, 0008 and 0009, the actual cure: `services.exe` now passes the FEX settings on, and the launcher and its service get FEX's exact (TSO) memory ordering.
 - **7014 has run on the phone** (the DirectX 12 probe, 2 Dec; downloadable on the phone from the prerelease `f7-proton-11.0-2-arm64ec-7014-run46`). The launcher has not been run on it, so 0010 (Wine's own Direct3D for the launcher's window) is still unproven; 0011 and 0012 are graphics and message-box logging.
 - **Unproven:** 0005. Diagnostic-only: 0002, 0004, 0007, 0011, 0012. A lean build for playing, without the diagnostics, has not been made.
-- **Base (report 13):** F7 builds 7001–7014 start from `a23e5548d1`, the commit the tag `proton-11.0-2-20261120` points at. GameNative built its own 20261120 release one commit later, from `63a44331fa`, which adds PR #142 (semaphore recycling, +35 % in a Unity game on an Odin 3). **So F7 Wine lacks #142.** A dry run applies all 12 patches and the build's own patches on `63a44331fa`, with no failure beyond one GameNative already has (not compiled).
+- **Base (report 13):** F7 builds 7001–7014 start from `a23e5548d1`, the commit the tag `proton-11.0-2-20261120` points at. GameNative built its own 20261120 release one commit later, from `63a44331fa`, which adds PR #142 (semaphore recycling, +35 % in a Unity game on an Odin 3). **So F7 Wine lacks #142.** A dry run applies all 12 patches and the build's own patches on `63a44331fa`, with no failure beyond one GameNative already has (not compiled). Confirmed inside the packages (report 13, 03):
+  - GameNative's default `proton-11.0-2-arm64ec-13` (what GTA V's container ran until 1 Dec) is that release, identical except its version number;
+  - its `ntdll.so` contains #142's switch `WINE_SEMAPHORE_RECYCLE`, and F7 7014's does not.
 - **Container variable `STEAMHOST_LAUNCH_PARAMS`:** works. It replaces GameNative's stand-in with Rockstar's real launcher.
 
 **GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
@@ -68,7 +70,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right.
 2. **Ocarina run A** on build 4 with Automatic settings off, then the flicker A/B (`banana/README.md`, "Testing the flicker"), which decides whether Keep cave walls stays on by default.
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe passed, so next is the Enhanced download and its first start (`kit/wine/ENHANCED.md` steps 3–5).
-4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
+4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine. Nobody else has reported or fixed the bug: no WineHQ bug or merge request, no wine-staging patch, no Valve Proton branch. Report 13's 03 has a draft for filing it, and WineHQ's 12.0 freeze is expected around 4–11 Dec.
 5. **Kit floor test:** done: the late-frame verdict (`f7kit/stats.py` `floor_test`, 2 Dec). Still open: the remaining gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed.
 6. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run the launcher or a game on the phone. Build it with `base_ref` `63a44331fa731813d55cea5f5e914c5995e4033b` so it keeps GameNative's semaphore patch #142 (report 13, 02 question 9), and run the launcher once on it.
 7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").

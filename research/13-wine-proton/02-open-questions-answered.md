@@ -18,11 +18,11 @@
 | 6 | Does the Oryon CPU have a hardware TSO mode? | **No evidence of one.** Only Apple's chips have it. FEX uses ARM's LRCPC instructions instead |
 | 7 | Official Qualcomm drivers newer than 512.800.39? | Only inside Samsung firmware: One UI 8.5 (V@0800.64.7) and One UI 9 (V@0800.64.8). There is no official standalone driver channel for phones |
 | 8 | Current GameHub, MiceWine, YurNLator and WinNative versions? | GameHub 6.3.2; GameHub Lite 5.1.8; MiceWine's app repository is no longer public; YurNLator 1.2.0 (2 Dec); WinNative 0.8.0-beta (11 Oct) |
-| 9 | Status of proton-wine PRs #142 and #122? | Both merged. #122 is in F7 Wine. **#142 is not**: F7 Wine is built from `a23e5548d1`, GameNative's own release from `63a44331fa` |
+| 9 | Status of proton-wine PRs #142 and #122? | Both merged. #122 is in F7 Wine. **#142 is not**: F7 Wine is built from `a23e5548d1`, GameNative's own release from `63a44331fa`. GameNative's default `proton-11.0-2-arm64ec-13` is that release and contains #142 (confirmed inside the package, [03](03-error-433-upstream-and-default-build.md)) |
 | 10 | Mesa A8xx state, and the newest Turnip builds? | Mesa 26.3.0 (9 Nov) has the 8 October KGSL wait fixes; most A8xx fixes since mid-October are only on Mesa main. Newest builds: StevenMXZ v40 (23 Nov), Banners-Turnip 20261202 (2 Dec) |
 | 11 | Any FEX-vs-Box64 benchmark on a Snapdragon 8 Elite? | **Still none** |
 | 12 | Wine 12.0 schedule? | No freeze announced by 2 Dec. By precedent, 12.0-rc1 on 4 or 11 Dec, final in mid-January 2027 |
-| 13 | Is the error-433 bug (F7 patch 0001) fixed upstream? | **No.** Wine master of 2 Dec still rejects lowercase drive letters |
+| 13 | Is the error-433 bug (F7 patch 0001) fixed upstream? | **No.** Wine master of 2 Dec still rejects lowercase drive letters. It has never been reported to WineHQ, and no merge request, wine-staging patch or Valve Proton branch fixes it ([03](03-error-433-upstream-and-default-build.md)) |
 | 14 | What is the state of Wine's own Android driver? | Active again in 2026. The Android front-ends do not use it |
 | 15 | Is lazy AFP upstream? Can FEX use TPIDRRO_EL0 for RDTSCP? | Lazy AFP is still only in K1r0h's `xla` branch. FEX uses TPIDRRO_EL0 only when the kernel fills it, which Android kernels do not |
 | 16 | Which of Valve's ARM64 Proton DLLs are ARM64EC, which ARM64X? | Wine's own DLLs are ARM64X; DXVK, dxvk-nvapi and vkd3d-proton are ARM64EC |
@@ -181,7 +181,7 @@ None of these changes the choice of GameNative for the Fold 7. DroidDeck remains
   - The tag `proton-11.0-2-20261120` points at `a23e5548d1` (15 Nov), the same commit as the tag `proton-11.0-2-20261115`.
   - The release page of 20 Nov says it was "Built from commit: 63a4433". So GameNative's own 20261120 build has #142.
   - The F7 workflow's default `base_ref` is `a23e5548d1`. So F7 Wine 7001–7014 have #119 and #122 but **not #142**.
-  - That GameNative's in-app default `proton-11.0-2-arm64ec-13` is this 20261120 build is likely but was not read from the app's manifest [inferred].
+  - *Confirmed later the same night ([03](03-error-433-upstream-and-default-build.md), part B):* GameNative's in-app default `proton-11.0-2-arm64ec-13` is this 20261120 build. It is identical file for file except its version number, and its `ntdll.so` contains #142's switch `WINE_SEMAPHORE_RECYCLE`; F7 7014's does not [doc].
 - **The 11.0-3 builds** (`proton-11.0-3-20261126` to `-20261201`) carry #142's and #122's patch files and apply them in the ARM64EC build script [doc].
 - **Dry run in this session** (no compile) [doc]:
   1. Checked out `63a44331fa`.
@@ -249,14 +249,14 @@ FEX stays the choice for GTA V because Rockstar's launcher works under FEX with 
 
 - The latest development releases are `wine-11.22` (13 Nov) and `wine-11.23` (27 Nov). Master was still taking changes on 2 Dec (`7736055`) [doc].
 - **Last year's pattern** [doc: WineHQ news]: 10.20 came on 28 Nov 2025, 11.0-rc1 a week later on 5 Dec, weekly release candidates after that, and 11.0 on 13 Jan 2026.
-- WineHQ's GitLab and Bugzilla now sit behind an anti-bot check and could not be read.
+- WineHQ's GitLab and Bugzilla web pages sit behind an anti-bot check, but their APIs answer plain clients ([03](03-error-433-upstream-and-default-build.md)). Neither showed a 12.0 freeze announcement here.
 
 ## 13. The error-433 bug upstream (F7 patch 0001)
 
 **Answer: still present in upstream Wine.**
 - In Wine master `7736055` (2 Dec 2026), `QueryFullProcessImageNameW` in `dlls/kernelbase/debug.c` still fails with `STATUS_NO_SUCH_DEVICE` unless the first character is `'A'`–`'Z'` [doc].
 - No 2026 commit touched that code [doc: Wine's 2026 history].
-- Whether a WineHQ bug report exists could not be checked, because Bugzilla is behind the anti-bot wall.
+- *Settled later the same night ([03](03-error-433-upstream-and-default-build.md), part A):* WineHQ's Bugzilla and GitLab APIs answer plain clients. No bug report and no merge request in any state covers it; all 773 open merge requests still carry the check; wine-staging and Valve's three Proton Wine branches do too [doc].
 
 Patch 0001 already carries a conformance test, so it can go upstream as it is. Filing it is the owner's call (STATE.md, open item 4); before 12.0-rc1 is the natural moment.
 

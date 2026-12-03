@@ -73,8 +73,20 @@ Read on 2 December 2026. Git objects were read with `git` (`ls-remote`, shallow 
 - `research/fps/notes/gap-gtav-enhanced.md` (earlier reading of PR #3217 and of GameNative's VKD3D 3.1 build)
 - `kit/wine/README.md`, `kit/wine/ENHANCED.md`, `kit/gamenative/patches/0003-Turn-FEX-code-data-upload-off-by-default.patch`, `.github/workflows/f7-proton-wine.yml`
 
+## Added for 03 (read 3 December 2026, 02:00–03:00 UTC)
+
+| Source | What was read | Result |
+|---|---|---|
+| WineHQ Bugzilla REST API, `https://bugs.winehq.org/rest/bug` | Quicksearch, summary and comment-text searches listed in [03](03-error-433-upstream-and-default-build.md), part A; bugs 18573, 47242, 50430, 57047, 59411, 59624 | No bug covers the lowercase-drive failure |
+| WineHQ GitLab API, `https://gitlab.winehq.org/api/v4/projects/wine%2Fwine/merge_requests` | Keyword searches across all states; 773 open merge requests listed; [!11829](https://gitlab.winehq.org/wine/wine/-/merge_requests/11829) and its diff (its notes need a login) | No merge request changes the check |
+| [wine/wine on GitLab](https://gitlab.winehq.org/wine/wine), git | `refs/merge-requests/<n>/head` for all 773 open merge requests; `dlls/kernelbase/debug.c` in each | All 773 keep the uppercase-only check |
+| [wine/wine-staging](https://gitlab.winehq.org/wine/wine-staging), git | `patches/` at `790f9f2` (1 Dec 2026) | Nothing on this function |
+| [ValveSoftware/wine](https://github.com/ValveSoftware/wine), git | `dlls/kernelbase/debug.c` on `proton_11.0` `957ac7c`, `experimental_11.0` `4c5e47d`, `bleeding-edge` `e7268db` | All keep the check |
+| [utkarshdalal/GameNative](https://github.com/utkarshdalal/GameNative), git | `manifest.json`, `ContainerUtils.kt`, `DefaultVersion.java` at `v1.4.1` and `645da3f`; PRs #2483 (`973d31f`), #2488 (`44dced0`), #2454 (`0b1567f`) | `proton-11.0-2-arm64ec-13` is the default for new containers; it downloads from `downloads.gamenative.app` |
+| Packages, opened and searched, not run | `downloads.gamenative.app/proton-11.0-2-arm64ec-13.wcp` (sha256 `2c53d73c…`); release `proton-11.0-2-20261120` asset `proton-11.0-2-arm64ec.wcp` (`9cda61b7…`); F7 `proton-11.0-2-arm64ec-7014.wcp` (`0b1a302d…`, matches its `SHA256SUMS`) | The first two are identical except `profile.json`; both contain `WINE_SEMAPHORE_RECYCLE`, F7 7014 does not |
+
 ## Could not be read
 
-- WineHQ Bugzilla and gitlab.winehq.org: an anti-bot check ("Making sure you're not a bot") blocks automated readers, so whether a bug report for the error-433 issue exists is unknown.
+- WineHQ's Bugzilla and GitLab *web pages* sit behind an anti-bot check ("Making sure you're not a bot"). Their APIs answer, and 03 uses them. The review notes of merge request !11829 need a WineHQ login.
 - Reddit and YouTube pages (blocked or rate-limited), including a Box64 vs FEXCore comparison on a Snapdragon 8 Gen 2.
 - The full asset list of GameNative's `v1.4.2-prerelease` page (the expanded-assets fetch failed; the page shows two assets).
