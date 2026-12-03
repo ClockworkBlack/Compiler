@@ -46,11 +46,11 @@ Other top-level `src/` directories (`amd`, `intel`, `nouveau`, `panfrost`, `asah
 
 ## 3. `src/freedreno/`, directory by directory
 
-`src/freedreno/meson.build` enters the sub-directories in this order: `registers`, `common`, `isa`, `ir2`, `ir3`, `fdl`, then `drm` and `computerator` (only when `system_has_kms_drm`), `perfcntrs`, `ds` (only with Perfetto), the libxml2 tools `rnn`, `decode`, `qrisc` (only with `-Dtools=freedreno`), `drm-shim` (only with `-Dtools=drm-shim`), and last `vulkan` (only when `with_freedreno_vk`). The order matters because later directories use the generated headers of earlier ones.
+`src/freedreno/meson.build` enters the sub-directories in this order: `registers`, `common`, `isa`, `ir2`, `ir3`, `fdl`, then `drm` (only when `system_has_kms_drm`), `perfcntrs`, `computerator` (only when `system_has_kms_drm`), `ds` (only with Perfetto), the libxml2 tools `rnn`, `decode`, `qrisc` (only with `-Dtools=freedreno`), `drm-shim` (only with `-Dtools=drm-shim`), and last `vulkan` (only when `with_freedreno_vk`). The order matters because later directories use the generated headers of earlier ones.
 
 | Directory | What it is | Used by Turnip? |
 |---|---|---|
-| `src/freedreno/registers/` | `gen_header.py`, the schema `rules-fd.xsd`, `adreno.xml`, and `src/freedreno/registers/adreno/` with one XML file per generation. **A7xx and A8xx registers are in `a6xx.xml`**; only their enums, descriptors and performance counters have their own files (`a7xx_enums.xml`, `a8xx_enums.xml`, `a8xx_descriptors.xml`, `a8xx_perfcntrs.xml`). Packet definitions are in `adreno_pm4.xml` | Yes: every register write |
+| `src/freedreno/registers/` | `gen_header.py`, the schema `rules-fd.xsd`, `adreno.xml`, and `src/freedreno/registers/adreno/` with one XML file per generation. **A7xx and A8xx registers are in `a6xx.xml`**; only their enums, descriptors and performance counters have their own files (`a7xx_enums.xml`, `a7xx_perfcntrs.xml`, `a8xx_enums.xml`, `a8xx_descriptors.xml`, `a8xx_perfcntrs.xml`). Packet definitions are in `adreno_pm4.xml` | Yes: every register write |
 | `src/freedreno/common/` | The device table (`freedreno_devices.py`, `freedreno_dev_info.py`), the per-generation wrapper headers (`fd6_hw.h`, `fd6_pack.h`, `fd_hw_common.h`), `freedreno_common.h` (`FD_GENX`), UBWC, LRZ, guardband and rd-dump helpers | Yes |
 | `src/freedreno/isa/` | The ir3 instruction set as isaspec XML (`ir3.xml`, `ir3-cat0.xml` … `ir3-cat7.xml`), `encode.c`, `ir3-disasm.c` | Yes, through ir3 |
 | `src/freedreno/ir3/` | The shader compiler: NIR to ir3, scheduling, register allocation, assembly ([09](09-ir3-compiler.md)) | Yes |
@@ -71,7 +71,7 @@ What Turnip links (`src/freedreno/vulkan/meson.build`, `libvulkan_freedreno`): `
 
 **Which kernel back ends are compiled** (same file): `msm` adds `tu_knl_drm_msm.cc`, `tu_knl_drm.cc`, `-DTU_HAS_MSM` and libdrm; `kgsl` adds `tu_knl_kgsl.cc` and `-DTU_HAS_KGSL`; `virtio` adds `tu_knl_drm_virtio.cc` and `libvdrm`. `tu_wsi.cc` is compiled only for X11, Wayland, or KMS without Android.
 
-**Why some files are C++.** Every Turnip source is `.cc`, and so are a few in `src/freedreno/fdl/` and `src/freedreno/common/`. The reason visible in the code is templates over the GPU generation: functions are written once as `template <chip CHIP>` and instantiated for A6xx, A7xx and A8xx through `TU_GENX()` / `FD_GENX()` (`src/freedreno/common/freedreno_common.h`). The C++ is restricted: `-fno-exceptions` and `-fno-rtti`, and a long list of warnings is turned off so that C idioms compile (`tu_cpp_args`). [02](02-contributing-and-style.md) has the style.
+**Why some files are C++.** Every Turnip source is `.cc`, and so are two files in `src/freedreno/fdl/` (`fd6_view.cc`, `fd6_tiled_memcpy.cc`); `src/freedreno/common/` has only C and headers. The reason visible in the code is templates over the GPU generation: functions are written once as `template <chip CHIP>` and instantiated for A6xx, A7xx and A8xx through `TU_GENX()` / `FD_GENX()` (`src/freedreno/common/freedreno_common.h`). The C++ is restricted: `-fno-exceptions` and `-fno-rtti`, and a long list of warnings is turned off so that C idioms compile (`tu_cpp_args`). [02](02-contributing-and-style.md) has the style.
 
 ## 4. The top-level build: defaults and what a build type turns on
 
@@ -92,14 +92,14 @@ What each of the two switches controls, as read in the code:
 
 | Under `!NDEBUG` (debug and debugoptimized) | Under `MESA_DEBUG=1` (debug only) |
 |---|---|
-| `assert()` everywhere, including `__assert_eq` in `tu_cs_emit_regs` packing, which checks that registers are written in order (`src/freedreno/vulkan/tu_cs.h`) | `mesa_logd()` and `debug_printf()` print; without it they compile to nothing (`src/util/log.h`, `src/util/u_debug.h`) |
+| `assert()` everywhere, including `__assert_eq` in `tu_cs_emit_regs` packing, which checks that registers are written in order (`src/freedreno/vulkan/tu_cs.h`; that copy still prints the mismatch to stderr under `NDEBUG`, only the abort is compiled out) | `mesa_logd()` and `debug_printf()` print; without it they compile to nothing (`src/util/log.h`, `src/util/u_debug.h`) |
 | `nir_validate_shader()` after every NIR pass that reports progress, inside `NIR_PASS` (`src/compiler/nir/nir.h`); `NIR_DEBUG=novalidate` turns it off at run time | The default log level is `MESA_LOG_DEBUG` instead of `MESA_LOG_INFO` |
 | The `NIR_DEBUG` variable at all: `nir_process_debug_variable()` and every `NIR_DEBUG(flag)` are compiled out under `NDEBUG` | `IR3_SHADER_DEBUG=schedmsgs` and `ramsgs` exist (`src/freedreno/ir3/ir3_compiler.c`) |
 | `NIR_SKIP`, `NIR_PASS_ASSERT_NO_PROGRESS` | Extra bookkeeping fields in `struct ir3_instruction` (`srcs_max`, `dsts_max`) |
 | `ir3_validate()`, `ir3_ra_validate()` and the copy-lowering validator actually run (`ir3_validate.c`, `ir3_ra_validate.c`) | `vk_log` messages are formatted even with no debug callback (`src/vulkan/runtime/vk_log.c`) |
 | `mesa_log_if_debug()` prints unless `MESA_DEBUG=silent`; under `NDEBUG` it prints only if `MESA_DEBUG` is set (`src/util/log.c`) | `GALLIUM_LOG_FILE` is honoured (`src/util/os_misc.c`) |
 
-**What a debug build costs.** `buildtype=debug` is `-O0`, and NIR validation runs after every successful pass in both debug and debugoptimized, so shader compilation is the part that slows down most `[inferred]` (no measurement in the tree). A `release` build is the only one without assertions and validation, which is why CI's performance jobs pin the release artifact (`S3_ARTIFACT_NAME: mesa-${ARCH}-default-release` in `.gitlab-ci/test-source-dep.yml`, `.piglit-performance-base`).
+**What a debug build costs.** `buildtype=debug` is `-O0`, and NIR validation runs after every successful pass in both debug and debugoptimized, so shader compilation is the part that slows down most `[inferred]` (no measurement in the tree). A `release` build is the only one without assertions and validation. CI's performance jobs pin the release artifact (`S3_ARTIFACT_NAME: mesa-${ARCH}-default-release` in `.gitlab-ci/test-source-dep.yml`, `.piglit-performance-base`); the YAML comment says only "Ensure that we are using the release build artifact", so that this is for the missing assertions is `[inferred]`.
 
 **What CI builds.** The hardware jobs test the `debian-arm64` build, whose `.meson-arm` base sets `BUILDTYPE: "debugoptimized"`: conformance runs with assertions and NIR validation on. Every CI build adds `-D werror=true` and `-Wl,--fatal-warnings` (`.gitlab-ci/meson/build.sh`), and Turnip and the other Vulkan drivers add the Soong warning set `soong_compat_cpp_args` (`190ce8280f4`). A warning that a local build prints is a CI build failure.
 
@@ -111,7 +111,7 @@ All from `meson.options`; the "what it switches" column is from `meson.build` or
 |---|---|---|
 | `vulkan-drivers` | `['auto']` | `auto` on aarch64 with KMS means `['swrast', 'intel', 'panfrost', 'freedreno', 'asahi']`, which pulls in LLVM (lavapipe) and the CL compiler (intel, panfrost, asahi). Pass `freedreno` alone |
 | `gallium-drivers` | `['auto']` | Empty (`-Dgallium-drivers=`) means `with_gallium` is false, so `with_dri` is false and GL, GLES and GLX switch off by themselves |
-| `freedreno-kmds` | `['msm']` | `msm`, `kgsl`, `virtio`, `wsl` (WSL is for the replay tool only). With anything other than plain `msm`, Turnip alone and no Gallium DRM driver, `system_has_kms_drm` is cleared so libdrm is not linked; otherwise a warning says Turnip will need libdrm at run time |
+| `freedreno-kmds` | `['msm']` | `msm`, `kgsl`, `virtio`, `wsl` (WSL is for the replay tool only). When the list does not contain `msm`, Turnip is the only Vulkan driver and no Gallium DRM driver is built, `system_has_kms_drm` is cleared so libdrm is not linked. A list other than plain `msm` that fails one of those conditions (`msm,kgsl`, for example) gets a warning that Turnip will need libdrm at run time |
 | `platforms` | `['auto']` | `auto` on a KMS system means `x11` and `wayland`. `android` cannot be combined with any other platform |
 | `buildtype`, `b_ndebug` | `debugoptimized`, `if-release` | Section 4 |
 | `b_sanitize` | (Meson's) | `address` defines `-DBUILT_WITH_ASAN=1` (skips `dlclose` so leak reports decode); `thread` defines `THREAD_SANITIZER=1` and loads `build-support/tsan-blacklist.txt` |
@@ -210,7 +210,9 @@ So a NIR, `src/util/` or runtime change runs the Turnip boards too, and a change
 | `a660-vk-traces-restricted` | sm8350 HDK | | Only for a fixed list of GitLab logins (`.restricted-rules`), `allow_failure: true` |
 | `a618-angle`, `a618-android-cts`, `a660-vk-full`, `a702-vk` (qrb2210 RB1, Qualcomm's farm), `a750-angle` | | | No: manual in MRs, automatic nightly |
 
-The A618 and A660 jobs set `DRIVER_NAME: freedreno-a6xx`, so they also read `freedreno-a6xx-skips.txt` (and `freedreno-a6xx-fails.txt`, empty at the pin). **The only Turnip GPUs in CI are the A618, A660, A702 and A750. No job runs on any A8xx GPU, and none runs Turnip on KGSL**: the `debian-no-libdrm` build compiles `-D freedreno-kmds=kgsl` in release mode and nothing executes it [11](11-debugging-and-testing.md#12-tests). A fix for the Adreno 830 is proved only by the person who runs it on one.
+The board definitions of all four GPUs (A618, A660, A702, A750) in `src/freedreno/ci/gitlab-ci-inc.yml` set `DRIVER_NAME: freedreno-a6xx`, so their jobs also read `freedreno-a6xx-skips.txt` (and `freedreno-a6xx-fails.txt`, empty at the pin); the ANGLE jobs reset it to null.
+
+Turnip also runs under other drivers' jobs that use the same rules: `zink-tu-a618`, `zink-tu-a618-traces` and `zink-tu-a750` (`src/gallium/drivers/zink/ci/gitlab-ci.yml`, `.zink-turnip-collabora-rules` and `.zink-turnip-valve-rules`, which include `.collabora-turnip-rules` and `.valve-turnip-rules`) run OpenGL through Zink on Turnip with their own `zink-tu-*` expectation files, and `android-angle-venus-tu-a618` (`src/virtio/ci/gitlab-ci.yml`, manual) runs Venus over Turnip. A Turnip fix can change those files too (`51b547df505` edits `zink-tu-a750-fails.txt`). **The only Turnip GPUs in CI are the A618, A660, A702 and A750. No job runs on any A8xx GPU, and none runs Turnip on KGSL**: the `debian-no-libdrm` build compiles `-D freedreno-kmds=kgsl` in release mode and nothing executes it [11](11-debugging-and-testing.md#12-tests). A fix for the Adreno 830 is proved only by the person who runs it on one.
 
 ### 7.4 Suites and expectation files
 
@@ -221,7 +223,7 @@ The job's `DEQP_SUITE` names `src/freedreno/ci/deqp-<suite>.toml`, a deqp-runner
 | File | Format | Meaning | How a patch changes it |
 |---|---|---|---|
 | `<prefix>-fails.txt` | `test-name,Status` (statuses in use: `Fail`, `Crash`, `Timeout`); `#` comments | All `fails` files are concatenated into one baseline (`--baseline /fails.txt`). A listed test must produce exactly that status: a pass is an unexpected improvement and fails the job unless `allow_improvements_over_expectations` | A fix **deletes** the line in the same commit (`24d7df7bc96` removes dEQP-VK.subgroups.shader_quad_control.terminated_invocation from the a660 and a750 lists). A known new failure adds a line with a comment saying why |
-| `<prefix>-flakes.txt` | One regular expression per line | Results are accepted either way; CI reports hits to IRC when the job sets `FLAKES_CHANNEL` (`a750` since `7e9f4cb0db6`) | `docs/ci/index.rst` asks maintainers to add tests reported as NEW flakes |
+| `<prefix>-flakes.txt` | One regular expression per line (the header of `src/freedreno/ci/freedreno-a306-flakes.txt` says the lines "will regex match", and the files use patterns such as `KHR-.*.` and `(proj)?`) | Results are accepted either way; CI reports hits to IRC when the job sets `FLAKES_CHANNEL` (`a750` since `7e9f4cb0db6`) | `docs/ci/index.rst` asks maintainers to add tests reported as NEW flakes |
 | `<prefix>-skips.txt` | Regular expressions | "will regex match to delete lines from the test list. Be careful." (`.gitlab-ci/all-skips.txt`) | Used for hangs and redundant coverage; a broad pattern can silently drop whole groups |
 | `<prefix>-slow-skips.txt` | Regular expressions | Added only when the job name does not contain `full` | |
 | `<prefix>-single-thread.txt` | | Tests run without parallelism | |
@@ -230,7 +232,7 @@ The files are installed with the build (`$INSTALL/…`), so a change to them onl
 
 ### 7.5 Traces, fossils and performance
 
-- **GL traces** (`traces-freedreno.yml`, piglit replay, checksum per device) run on the GL driver (`a618-traces`), not Turnip. Turnip's trace jobs replay ANGLE traces on Vulkan (`traces-freedreno-restricted.toml`, restricted, `allow_failure`). `bin/ci/update_traces_checksum.py` refreshes checksums after an intended rendering change (`3a47cb170f3`, `34d9ed80fc6`).
+- **GL traces** (`traces-freedreno.yml`, piglit replay, checksum per device) run on the GL driver (`a618-traces`), and on Turnip only through Zink (`zink-tu-a618-traces`). Turnip's trace jobs replay ANGLE traces on Vulkan (`traces-freedreno-restricted.toml`, restricted, `allow_failure`). `bin/ci/update_traces_checksum.py` refreshes checksums after an intended rendering change (`3a47cb170f3`, `34d9ed80fc6`).
 - **Fossils.** `.gitlab-ci/fossils.yml` lists Sascha Willems and parallel-rdp fossils from an external fossils-db; no Turnip job uses it. Compiler changes for Turnip are not statistically checked in CI ([11](11-debugging-and-testing.md#12-tests)); authors quote their own numbers ([02](02-contributing-and-style.md)).
 - **Performance jobs** (`a618-traces-performance`) run only from Marge's merge pipelines, are triggered by a separate script, and never block a merge (`.performance-rules`, `allow_failure: true`).
 
@@ -240,7 +242,7 @@ Assigning an MR to `@marge-bot` is the only way code lands on `main`. Marge reba
 
 ## 8. Building for Turnip
 
-**Linux arm64, Turnip alone** `[inferred]` from the option logic in section 5 (no Meson in the writer's environment; this exact set was not configured):
+**Linux arm64, Turnip alone** `[inferred]` from the option logic in section 5. Every option name and value below was checked against `meson.options` (names, types and `choices`), but Meson was not available, so this exact set was never configured:
 
 ```sh
 # illustrative: options read from meson.options; not run at the pin
@@ -266,7 +268,7 @@ The closest configuration CI really builds is `debian-arm64` (`.gitlab-ci/build/
 | | |
 |---|---|
 | `main` | `VERSION` = `27.0.0-devel` |
-| Newest release tag | `mesa-26.3.1`, 18 Nov 2026 (`fec8830e9c9`). 26.3.0 was 9 Nov; the branch point `26.3-branchpoint` and `mesa-26.3.0-rc1` were 15 Oct |
+| Newest release tags | `mesa-26.3.1`, 18 Nov 2026 (`fec8830e9c9`), the newest on 26.3; `mesa-26.2.8` (25 Nov) is the newest tag of all. 26.3.0 was 9 Nov; the branch point `26.3-branchpoint` and `mesa-26.3.0-rc1` were 15 Oct |
 | Still receiving releases | 26.3 only: 26.3.2 planned for 2 Dec 2026, then every two weeks to 26.3.8 on 24 Feb 2027, "the last planned release of the 26.3.x series". 26.2.8 (25 Nov) is not in the calendar any more |
 | Next feature release | 27.0: rc1 13 Jan 2027, rc2 20 Jan, rc3 27 Jan, rc4 "or 27.0.0 final" 3 Feb |
 
@@ -284,7 +286,7 @@ The acceptance criteria (`docs/submittingpatches.rst`, "Criteria for accepting c
 
 - **I1.** Turnip is built only when `vulkan-drivers` contains `freedreno`, and its sub-directory is entered last (`src/freedreno/meson.build`). Every generated register, ISA and device header must exist before it. A new generated header that Turnip needs must be listed in the `shared_library('vulkan_freedreno', ...)` sources or a dependency's `sources`, or parallel builds race (symptom: a missing header on a clean build only). CI catches this: `.gitlab-ci/meson/build.sh` runs `ninja -t missingdeps` after every build and fails on any "Missing dep:" line.
 - **I2.** Only the wrapper headers in `check_xml_includes.awk` include `*.xml.h` directly. Enforced at `meson setup` (`src/freedreno/meson.build`) and by the `check-xml-includes` test.
-- **I3.** The driver exports only the loader symbols in `src/vulkan/vulkan-icd-symbols.txt` (`HMI` on Android). Enforced by the version script and `tu symbols check`. A non-`static` helper without hidden visibility breaks it.
+- **I3.** The driver exports only the loader symbols in `src/vulkan/vulkan-icd-symbols.txt` (`HMI` on Android). Enforced by the version script, whose `local: *` demotes every other symbol (`src/vulkan/vulkan.sym`, `src/vulkan/vulkan-android.sym`), and checked by `tu symbols check`, which also fails when a required entry point is missing. A leak is only possible where the linker lacks version-script support (`with_ld_version_script` false) `[inferred]`.
 - **I4.** A test listed in `*-fails.txt` must still fail with that status on every pipeline. `deqp-runner` compares against the concatenated baseline in `.gitlab-ci/deqp-runner.sh`. A fix without the expectation update fails its own merge pipeline.
 - **I5.** Every commit must build and pass on its own (`docs/submittingpatches.rst`, "Basic guidelines"). Marge tests the top of the series only, so an intermediate breakage is found later by bisection, not by CI `[inferred]` from the merge pipeline running once per MR.
 - **I6.** A stable nomination with `Fixes:` depends on the fixed commit being in the release branch (`resolve_nomination()`); `Backport-to:` is ignored when `Fixes:` is present.
@@ -326,7 +328,7 @@ grep -n -A4 "^  '" meson.options | less
 meson configure build | grep -E 'vulkan-drivers|freedreno-kmds|buildtype|b_ndebug'
 # where a generated name comes from
 grep -rn "name=\"RB_DEPTH_CNTL\"" src/freedreno/registers/
-grep -n "'fadd'" src/compiler/nir/nir_opcodes.py
+grep -n '"fadd"' src/compiler/nir/nir_opcodes.py
 # which CI files a path change triggers
 grep -n -A20 "freedreno_core_file_list" src/freedreno/ci/gitlab-ci-inc.yml
 # the newest releases and the calendar
@@ -362,7 +364,7 @@ A good result for a change: the configure step finishes without "XML include che
 ## Not covered
 
 - The container images, image tags and `bin/ci/update_tag.py` (`docs/ci/structured-tagging.rst`) beyond their existence; the LAVA and ci-tron job submitters.
-- deqp-runner's own documentation (not in the tree): the exact matching rules for flakes and the full list of statuses come from its source, which was not read. The regular-expression nature of skips is from `.gitlab-ci/all-skips.txt`; that flakes are regular expressions is `[inferred]` from the same tool handling both.
+- deqp-runner's own documentation (not in the tree): the exact matching rules for flakes and the full list of statuses come from its source, which was not read. That skips and flakes are regular expressions is from the headers of `.gitlab-ci/all-skips.txt` and `src/freedreno/ci/freedreno-a306-flakes.txt` and the patterns in the files.
 - The cost of a debug build in numbers: nothing in the tree measures it.
 - The section 8 Linux command was not run; Meson is not installed where this was written.
 - Windows, macOS and the Rust build (`docs/rust.rst`); the AOSP `android/Android.mk` route beyond its first lines.

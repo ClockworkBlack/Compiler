@@ -9,12 +9,12 @@
 
 1. **A change is a GitLab merge request (MR)** on gitlab.freedesktop.org. No patches by e-mail (`docs/submittingpatches.rst`, "Submitting Commits").
 2. **Every commit builds and works on its own**, has a `prefix: Summary` subject, a body that says why, and the trailers in section 5. No fixup commits in the pushed series.
-3. **Review happens on the MR.** For NIR and the Vulkan runtime three commits in four or more carry `Reviewed-by:` or `Acked-by:`; for Turnip and ir3 about one in eight does, so driver-internal review is mostly recorded in GitLab, not in the log (section 7).
+3. **Review happens on the MR.** For NIR (80%) and the Vulkan runtime (73%) most commits carry `Reviewed-by:` or `Acked-by:`; for Turnip and ir3 about one in eight does, so driver-internal review is presumably recorded in GitLab, not in the log `[inferred]` (section 7).
 4. **The author merges** by assigning the MR to `@marge-bot` once it is reviewed, which needs `Developer` access. Marge rebases, appends `Part-of:`, runs the merge pipeline and pushes. The merge buttons are not used.
 5. **Stable fixes** carry `Fixes: <sha> ("subject")` or `Backport-to: YY.N` ([01](01-tree-build-ci.md#9-releases-and-stable-branches)).
 6. **For an AI-assisted commit**: `Assisted-by: LLM` or `Generated-by: LLM`, no model name, no `Co-authored-by`; the commit message, code comments and MR text must end up in the human's own words; the AI never opens the MR or comments ([00](../00-ai-rules.md#mesa), and section 10 here).
 
-Formatting: 3-space indent, no tabs, braces on the statement line, return type on its own line before the function name. Turnip allows 120 columns; ir3 80; the rest of Mesa about 78. clang-format files exist for `src/freedreno/`, `src/freedreno/vulkan/` and `src/compiler/nir/`, but **none of the three is in `.clang-format-include`**, so formatting there is not enforced by CI: match the neighbouring code.
+Formatting: 3-space indent, no tabs, braces on the statement line, return type on its own line before the function name. Turnip allows 120 columns; ir3 80; the rest of Mesa about 78. clang-format files exist for `src/freedreno/`, `src/freedreno/vulkan/` and `src/compiler/nir/`, but **none of the three is in `.clang-format-include`**, and at the pin no CI job runs clang-format at all (the job was deleted before January 2025, `6d76c4f4762`): match the neighbouring code.
 
 ## 2. Map
 
@@ -34,7 +34,7 @@ Formatting: 3-space indent, no tabs, braces on the statement line, return type o
 
 ## 3. Formatting, as configured
 
-**Mesa-wide** (`docs/codingstyle.rst`): 3-space indentation, no tabs; lines of 78 characters or fewer; opening braces on the same line as `if`/`for`/`while`; spaces around operators; the return type and qualifiers on one line and the function name on the next, "so that `grep ^function_name dir/*` finds definitions", with the function's opening brace on its own line; `/* */` comments, Doxygen-style function comments; constants, macros and enum values `ALL_UPPERCASE`; `bool`/`true`/`false`; no global variables ("Mesa should be thread-safe"). When the guide is silent: "follow the format of existing, neighboring code".
+**Mesa-wide** (`docs/codingstyle.rst`): 3-space indentation, no tabs; lines of 78 characters or fewer; opening braces on the same line as `if`/`for`/`while`; spaces around operators; the return type and qualifiers on one line and the function name on the next, so that `grep ^function_name dir/*` finds definitions, with the function's opening brace on its own line; `/* */` comments, Doxygen-style function comments; constants, macros and enum names `ALL_UPPERCASE`; `bool`/`true`/`false`; global variables "almost never used because Mesa should be thread-safe". When the guide is silent: "try following the format of existing, neighboring code".
 
 **Per directory:**
 
@@ -43,18 +43,18 @@ Formatting: 3-space indent, no tabs, braces on the statement line, return type o
 | root (`.editorconfig`) | C, C++, GLSL, CL: spaces, indent 3, `max_line_length = 78`; Python 4; Meson files 2; YAML 2; `.rst` 3 | `.clang-format` at the root is empty |
 | `src/` | | `IndentWidth: 3`, `ColumnLimit: 0`, `AlwaysBreakAfterReturnType: TopLevelDefinitions`, braces after functions only, `PointerAlignment: Right`, a long `ForEachMacros` list. Ends with **`DisableFormat: true`**: a directory must re-enable formatting itself |
 | `src/freedreno/` | `*.{c,h}`: indent 3, `tab_width = 3`, 78 columns | `DisableFormat: false`, `ColumnLimit: 80`, `AlignConsecutiveBitFields`, `BreakStringLiterals: false` |
-| `src/freedreno/vulkan/` | C and C++: indent 3, `tab_width = 8`, **120 columns** | `ColumnLimit: 120` (`4897b6d6064`), `BinPackParameters: false`, `AlwaysBreakAfterReturnType: TopLevel`, `SpaceAfterCStyleCast: true`, `Cpp11BracedListStyle: false`, `IncludeBlocks: Regroup` with `"tu_common.h"` first, then `<...>`, then Mesa-wide headers (util, `vk_*`, nir, …), then freedreno ones (common, fdl, ir3, tu_…) (`ef0de292920`) |
+| `src/freedreno/vulkan/` | C and C++: indent 3, `tab_width = 8`, **120 columns** | `ColumnLimit: 120` (`4897b6d6064`), `BinPackParameters: false`, `AlwaysBreakAfterReturnType: TopLevel`, `SpaceAfterCStyleCast: true`, `Cpp11BracedListStyle: false`, `IncludeBlocks: Regroup` with `"tu_common.h"` first, then quoted headers that match no other rule, then `<...>`, then Mesa-wide headers (util, `vk_*`, nir, …), then freedreno ones (common, fdl, ir3, tu_…) (`ef0de292920`) |
 | `src/freedreno/ir3/` | C and C++: indent 3, `tab_width = 3`, 80 columns | none of its own (uses `src/freedreno/.clang-format`) |
 | `src/compiler/nir/` | none of its own | `DisableFormat: false`, `ColumnLimit: 0`, `Cpp11BracedListStyle: false`, `SpaceBeforeParens: ControlStatementsExceptControlMacros` |
 | `src/vulkan/` | none | none: formatting disabled (inherits `DisableFormat: true`) |
 
-**Enforcement.** `.clang-format-include` lists the trees "opted into `ninja clang-format` and enforcement in the CI": parts of `src/gallium/drivers/`, `src/amd/vulkan/`, `src/amd/compiler/`, `src/egl/`, `src/etnaviv/`, `src/imagination/`, `src/kosmickrisp/`, `src/gfxstream/`. Freedreno, NIR and the Vulkan runtime are absent. The CI job that runs the check was not found in the pinned `.gitlab-ci/` (only the `rustfmt` job uses `.formatting-check`) `[lead]`: if it matters, read `.gitlab-ci/test/gitlab-ci.yml` at the next pin. What follows is practical: run `clang-format` on the lines you changed in Turnip, do not reformat untouched code, and never mix a reformat with a functional change ("Commits should not mix code changes with code formatting changes", `docs/submittingpatches.rst`).
+**Enforcement.** `.clang-format-include` lists the trees "opted into `ninja clang-format` and enforcement in the CI": parts of `src/gallium/` (some drivers and Teflon), `src/amd/vulkan/`, `src/amd/compiler/`, `src/egl/`, parts of `src/etnaviv/`, `src/imagination/`, `src/kosmickrisp/`, `src/gfxstream/`. Freedreno, NIR and the Vulkan runtime are absent. The file's "enforcement in the CI" is stale: no job in the pinned `.gitlab-ci.yml` or `.gitlab-ci/` runs clang-format (only the `rustfmt` job uses `.formatting-check`), and `6d76c4f4762` (Jan 2025) removed the `clang-format` job from `.required-for-hardware-jobs` because it "got deleted" `[log]`. Editing a `.clang-format*` file only triggers the build jobs (`all_paths` in `.build-rules`). What follows is practical: run `clang-format` on the lines you changed in Turnip, do not reformat untouched code, and never mix a reformat with a functional change ("Commits should not mix code changes with code formatting changes", `docs/submittingpatches.rst`).
 
-**Licence header on a new file.** All but three Turnip and ir3 sources carry an `SPDX-License-Identifier:` line below the copyright lines, in a `/* */` block, and all of those say MIT except one. New files in 2026 use the short form (`src/freedreno/vulkan/tu_subsampled_image.cc`, `src/freedreno/ir3/ir3_lower_copies_validate.c`); a file derived from another driver keeps that driver's copyright lines (`tu_tile_config.cc` keeps the anv notice). The one GPL header is the kernel uAPI copy `msm_kgsl.h`, "GPL-2.0 WITH Linux-syscall-note". The submitter is responsible for the code being submittable under MIT (`docs/submittingpatches.rst`).
+**Licence header on a new file.** All but six of the 143 Turnip and ir3 C and C++ files carry an `SPDX-License-Identifier:` line below the copyright lines, in a `/* */` block (three of the six are in `src/freedreno/vulkan/ion/` and `src/freedreno/vulkan/bvh/`), and all of those say MIT except one. New files in 2026 use the short form (`src/freedreno/vulkan/tu_subsampled_image.cc`, `src/freedreno/ir3/ir3_lower_copies_validate.c`); a file derived from another driver keeps that driver's copyright lines (`tu_tile_config.cc` keeps the anv notice). The one GPL header is the kernel uAPI copy `msm_kgsl.h`, "GPL-2.0 WITH Linux-syscall-note". The submitter is responsible for the code being submittable under MIT (`docs/submittingpatches.rst`).
 
 ## 4. How Turnip's C++ is written
 
-Every Turnip source is `.cc`. The visible reason is generation templates: 396 `template <chip CHIP>` declarations in `src/freedreno/vulkan/` at the pin, instantiated per generation through `TU_GENX()` / `FD_GENX()` (`src/freedreno/common/freedreno_common.h`) and dispatched through generated per-generation entry-point tables ([01](01-tree-build-ci.md#6-code-generated-at-build-time)). Branches inside a template test `CHIP` directly, often as `if constexpr (CHIP >= A7XX)` (`tu_cmd_buffer.cc`). The commit that converted the driver predates the local history (June 2024), so its own justification was not read.
+Every Turnip source is `.cc`. The visible reason is generation templates: 396 `template <chip CHIP>` declarations in `src/freedreno/vulkan/` at the pin, instantiated per generation through `TU_GENX()` / `FD_GENX()` (`src/freedreno/common/freedreno_common.h`) and dispatched through generated per-generation entry-point tables ([01](01-tree-build-ci.md#6-code-generated-at-build-time)). Branches inside a template test `CHIP` directly, almost always as a plain `if (CHIP >= A7XX)` (84 lines compare `CHIP` with `A6XX`, `A7XX` or `A8XX` in `tu_cmd_buffer.cc`); `if constexpr` appears only five times in the driver. The commit that converted the driver predates the local history (June 2024), so its own justification was not read.
 
 What the code uses and avoids, counted at the pin:
 
@@ -62,7 +62,7 @@ What the code uses and avoids, counted at the pin:
 |---|---|
 | Templates on `chip`, `constexpr`, `static_assert` (22), `auto` (49), `nullptr` (25, beside 407 `NULL`) | Exceptions and RTTI: compiled with `-fno-exceptions -fno-rtti` (`tu_cpp_args` in `src/freedreno/vulkan/meson.build`) |
 | C-style `struct tu_*` objects with `vk_object_base`, allocated through the Vulkan runtime (`vk_zalloc()`, `vk_object_alloc()`, cast with `static_cast<struct tu_... *>`) | `namespace` (none), `new`/`delete` outside the autotuner |
-| `goto` for error unwinding (102 uses) | Standard containers outside `tu_autotune.cc`/`tu_autotune.h`, which alone use `std::unordered_map`, `std::vector`, `std::unique_ptr`, `std::shared_ptr`, `virtual` and `class` |
+| `goto` for error unwinding (102 uses) | Standard containers outside `tu_autotune.cc`/`tu_autotune.h`, which alone use `std::unordered_map`, `std::vector`, `std::unique_ptr`, `std::shared_ptr` and `virtual`. `class` and inheritance also appear in the packet builders of `tu_cs.h` (`tu_pkt7`, `tu_crb`, since `bd919c0332e`) and in `tu_perfetto.cc` |
 | `std::atomic` with explicit `std::memory_order_relaxed` and `std::memory_order_acquire`, `std::scoped_lock` | |
 
 The `-Wno-*` list in `tu_cpp_args` (`-Wno-c99-designator`, `-Wno-missing-braces`, `-Wno-narrowing`, `-Wno-pointer-arith`, `-Wno-writable-strings`, …) exists so that C idioms such as designated initialisers out of order and pointer arithmetic on `void *` compile as C++. Keep writing C-like C++: the reviewers' code does.
@@ -71,7 +71,7 @@ Two C++ traps from the log:
 - Standard containers of a forward-declared type compile with new GCC and fail with GCC 11 ("'std::pair<_T1, _T2>::second' has incomplete type"), fixed by holding a `std::unique_ptr` instead (`ddccd844257`, `tu_autotune.h`). CI builds with GCC and clang, so test both when you add STL use.
 - GCC's `-Wmisleading-indentation` is turned off for Turnip only (`8cd6e3ac08b`); clang does not have that exception to hide behind.
 
-**Naming in Turnip** (from the code): every external symbol starts with `tu_`; functions written for a specific hardware generation's state use `tu6_` (581 uses) or `tu7_` (124); Vulkan entry points keep the API's spelling after the prefix (`tu_CmdDraw`, `tu_CreateDevice`); headers are guarded with `#ifndef TU_<NAME>_H` (31 of 33 headers) and include `tu_common.h` first. ir3 uses `ir3_`; NIR uses `nir_` and, for passes, `nir_lower_*` and `nir_opt_*`.
+**Naming in Turnip** (from the code): every external symbol starts with `tu_`; functions written for a specific hardware generation's state use `tu6_` (581 uses) or `tu7_` (124); Vulkan entry points keep the API's spelling after the prefix (`tu_CmdDraw`, `tu_CreateDevice`); headers are guarded with `#ifndef TU_<NAME>_H` (31 of 33 headers), and most (18 of 32 `tu_*.h`) include `tu_common.h` first. ir3 uses `ir3_`; NIR uses `nir_` and, for passes, `nir_lower_*` and `nir_opt_*`.
 
 ## 5. Commit messages, as the log shows them
 
@@ -89,8 +89,8 @@ The rule (`docs/submittingpatches.rst`): "prefixed with a module name"; "If you 
 
 ### 5.2 Body
 
-Lines of 75 characters or fewer ("4 + 75 < 80"). Say why, not only what. Mention revisions as `v2: …` only if the history of review matters. The log's habits for these areas:
-- **Name the tests a fix fixes**, as a sentence or a fenced list: "Fixes dEQP-VK.subgroups.shader_quad_control.terminated_invocation." (`24d7df7bc96`); "Fixes flaky:" with a fenced pattern (`a21787b3a3d`). 41 Turnip commits in 2026 name a dEQP-VK test.
+Lines of 75 characters or fewer ("4 + 75 < 80"). Say why, not only what. The guide asks for revisions made during review to be noted as `v2: …`, `v3: …`. The log's habits for these areas:
+- **Name the tests a fix fixes**, as a sentence or a fenced list: "Fixes dEQP-VK.subgroups.shader_quad_control.terminated_invocation." (`24d7df7bc96`); "Fixes flaky:" with a fenced pattern (`a21787b3a3d`). 40 Turnip commits in 2026 name a dEQP-VK test.
 - **Explain the hardware behaviour** that makes the change necessary, and where it came from: "The GMEM blit event store doesn't seem to average samples for the 4444 and 1555 formats. Use the CP_BLIT fallback path for these formats, as the blob driver does." (`51b547df505`). "The blob" (Qualcomm's proprietary driver) is cited as evidence in 6 Turnip and 12 ir3 commits in 2026.
 - **A revert** says why and keeps git's "This reverts commit …" line, plus a `Fixes:` for the reverted commit so the revert is backported too (`6d453f2636f`).
 
@@ -102,11 +102,11 @@ Counted in the 2,301 commits of the four areas in 2026:
 |---|---|---|
 | `Part-of: <MR URL>` | 2,301 | Added by Marge on merge. **Never add it yourself**; its absence is how Marge knows to push (`docs/submittingpatches.rst`, "Common issues when merging") |
 | `Reviewed-by: Name <mail>` | 1,516 | The named person reviewed this commit. Given on the MR in backticks, then amended into the commit by the author before merging |
-| `Signed-off-by:` | 1,076 | "not required, but not discouraged either". Most Turnip commits have it (423 of 607) |
-| `Fixes: <sha> ("subject")` | 307 | This commit fixes a bug introduced by `<sha>`. Also the preferred stable nomination ([01](01-tree-build-ci.md#9-releases-and-stable-branches)). **Not** for issues: use `Closes:`. `git config --global alias.fixes "show -s --pretty='format:Fixes: %h (\"%s\")'"` prints the line |
+| `Signed-off-by:` | 1,076 | "not required, but not discouraged either". Most Turnip commits have it (421 of 607) |
+| `Fixes: <sha> ("subject")` | 312 (in 303 commits) | This commit fixes a bug introduced by `<sha>`. Also the preferred stable nomination ([01](01-tree-build-ci.md#9-releases-and-stable-branches)). **Not** for issues: use `Closes:`. `git config --global alias.fixes "show -s --pretty='format:Fixes: %h (\"%s\")'"` prints the line |
 | `Acked-by:` | 153 | The person agrees with the change without a full review (typical for a cross-driver change touching their driver) |
-| `Assisted-by: LLM` / `Generated-by: LLM` | 141 / 52 | AI disclosure ([00](../00-ai-rules.md#mesa)). Before the rule of 20 Oct 2026 (`cd876c445d8`), some trailers named a tool or model; that is no longer allowed, so do not copy them |
-| `Cc: mesa-stable` | 98 | Deprecated stable nomination (to every active branch). `docs/submittingpatches.rst` stopped documenting it on 25 Nov 2026 (`b04ce90cac2`); `bin/pick/core.py` still reads it. Use `Backport-to: *` instead |
+| `Assisted-by: LLM` / `Generated-by: LLM` | 82 / 49 exactly so; another 59 / 3 name a tool or model | AI disclosure ([00](../00-ai-rules.md#mesa)). Before the rule of 20 Oct 2026 (`cd876c445d8`), some trailers named a tool or model; that is no longer allowed, so do not copy them |
+| `Cc: mesa-stable` | 106 (98 in exactly that case; `IS_CC` ignores case) | Deprecated stable nomination (to every active branch). `docs/submittingpatches.rst` stopped documenting it on 25 Nov 2026 (`b04ce90cac2`); `bin/pick/core.py` still reads it. Use `Backport-to: *` instead |
 | `Closes: <issue URL>` | 70 | Closes a GitLab issue; the full URL is preferred over `#N` |
 | `Backport-to: YY.N` or `*` | 21 | Nominate for that branch and newer, or every active one |
 | `Co-authored-by:` | 10 | **Human** co-authors only |
@@ -142,7 +142,7 @@ From `docs/submittingpatches.rst`:
 
 Inferred from the 2026 log; each point names the commits it rests on.
 
-- **Review is on the MR, and trailers are sparse in drivers.** Of 607 Turnip commits in 2026, 66 carry `Reviewed-by:` or `Acked-by:`; of 323 ir3 commits, 50. NIR (953 of 1,185) and the Vulkan runtime (210 of 289) carry them on most commits. A change to shared code (NIR, `src/vulkan/`, `src/util/`) is expected to collect reviews from other drivers' developers; a change inside Turnip is reviewed by Turnip's developers through GitLab approvals.
+- **Review is on the MR, and trailers are sparse in drivers.** Of 607 Turnip commits in 2026, 66 carry `Reviewed-by:` or `Acked-by:`; of 323 ir3 commits, 50. NIR (953 of 1,185) and the Vulkan runtime (210 of 289) carry them on most commits. A change to shared code (NIR, `src/vulkan/`, `src/util/`) is expected to collect reviews from other drivers' developers; a change inside Turnip is reviewed by Turnip's developers on the MR. Whether that takes the form of GitLab approvals or of discussion alone cannot be read from the tree `[lead]` (verify by reading a few merged Turnip MRs on GitLab).
 - **Conformance tests are the evidence for correctness.** The test is named in the message (`24d7df7bc96`, `a21787b3a3d`, `6d453f2636f`), and the expectation lines are removed in the same commit ([01](01-tree-build-ci.md#74-suites-and-expectation-files)).
 - **Performance claims come with numbers, the hardware, the workload and the regressions.** `f7ca1f55151` (an A750 tuning bit): 2.4% better frame time on one game, 3.5% and 4.7% slower on two others, hence enabled for one game only. `5529f15f31b` (concurrent binning made opt-in): explains the hardware reason (fewer vertex-fetch resources in the binning pipe) and why the cost cannot be predicted statically. `07f3b0b45d3`: "each preloaded element costs ~30-40ns of CP time per draw", "after 16 elements no performance benefit was observed". The stable rules say the same: "Commits for performance regressions are considered only if they provide information about the hardware, program in question and observed improvement. Use numbers" (`docs/submittingpatches.rst`).
 - **Game workarounds go in drirc, scoped to the game, with the cause.** They are entries in `src/freedreno/vulkan/00-turnip-defaults.conf` matched by application or engine name, and the message says what the game does wrong: RDR2's FSR2 back end skipping host-visible memory types on a unified-memory GPU (`c6b3e52a9e5`); a game using device-generated commands that breaks shadows, worked around by reporting AMD's vendor ID because the game already has AMD workarounds (`190d227a722`); two games losing geometry at the 128 MiB SSBO limit (`a58e5881f5c`). Where a workaround might help or hurt depending on content, the commit restricts it to the measured game (`f7ca1f55151`).
@@ -155,7 +155,7 @@ Inferred from the 2026 log; each point names the commits it rests on.
 
 | Path | Handle(s) in `CODEOWNERS` |
 |---|---|
-| `meson.build`, `/meson.options`, `/docs/meson.rst` | `@dbaker`, `@eric` |
+| `meson.build` (no leading `/`, so every `meson.build`, Turnip's included), `/meson.options`, `/docs/meson.rst` | `@dbaker`, `@eric` |
 | `/docs/` | `@eric`, `@xexaxo` |
 | `/src/compiler/nir/` | `@gfxstrand` |
 | `/src/vulkan/`, `/include/vulkan/` | `@gfxstrand` |
@@ -192,7 +192,7 @@ The rules are in [00](../00-ai-rules.md#mesa). What they mean for a patch handed
 ## Invariants
 
 - **I1.** One commit, one component where possible, never formatting mixed with behaviour (`docs/submittingpatches.rst`, "Basic guidelines"). Symptom when broken: review asks to split; `git blame` becomes useless.
-- **I2.** `Part-of:` is Marge's. An MR whose top commit already has it and needs no rebase fails with "Manual Step encountered with run-manual-jobs set to False" (`docs/submittingpatches.rst`).
+- **I2.** `Part-of:` is Marge's. An MR that needs no rebase and whose commits all already carry it fails with "Manual Step encountered with run-manual-jobs set to False" (`docs/submittingpatches.rst`).
 - **I3.** `Fixes:` names a commit, `Closes:` an issue. Mixing them up nominates the wrong thing for stable or nothing at all (`IS_FIX` in `bin/pick/core.py` matches only hex).
 - **I4.** AI trailers carry exactly `LLM` (`AGENTS.md`).
 - **I5.** Turnip compiles as C++ without exceptions or RTTI (`tu_cpp_args`); code that throws, or uses `typeid`, is rejected by the compiler under those flags `[inferred]`.
@@ -204,7 +204,7 @@ The rules are in [00](../00-ai-rules.md#mesa). What they mean for a patch handed
 - **P3.** Writing `Fixes: #1234` for an issue. Use `Closes: https://gitlab.freedesktop.org/mesa/mesa/-/work_items/1234`.
 - **P4.** Writing `Cc: mesa-stable` because most 2026 Turnip fixes do: it still works but is undocumented since `b04ce90cac2`. Prefer `Backport-to: *` or a `Fixes:`.
 - **P5.** Adding STL containers of forward-declared types: builds with a new GCC or clang, breaks GCC 11 (`ddccd844257`).
-- **P6.** A performance change justified by one game's frame rate on one device: reviewers have asked for the losers too (`f7ca1f55151`, `5529f15f31b`). Measure more than one workload, report regressions, scope by drirc if needed.
+- **P6.** A performance change justified by one game's frame rate on one device: the exemplars report the losers too (`f7ca1f55151`, `5529f15f31b`). Measure more than one workload, report regressions, scope by drirc if needed.
 - **P7.** A game workaround in driver code keyed on a heuristic. The log's pattern is a drirc option, default off, enabled per application in `00-turnip-defaults.conf` (`c6b3e52a9e5`, `a58e5881f5c`).
 - **P8.** An ir3 change with statistics from one small capture. The exemplars quote totals over 10⁵ to 10⁶ shaders (`9e285a37f99`: 176,258; `1e4254967a8`: 1,513,223). Say what the corpus is when it is small.
 - **P9.** Leaving fixup commits in the pushed series, or a series where an intermediate commit does not build: both are refused by the guidelines, and CI only builds the top.
@@ -243,7 +243,7 @@ A commit is ready when its subject prefix matches the log, its body says why and
 ## In flux at the pin
 
 - **`Cc: mesa-stable`** was removed from the docs on 25 Nov 2026 (`b04ce90cac2`) but is still parsed by `bin/pick/core.py`; expect the parser to drop it eventually.
-- **The AI rules** changed four times between 15 Sep and 7 Nov 2026 ([00](../00-ai-rules.md#mesa)); re-read `AGENTS.md` and `docs/submittingpatches.rst` before preparing a commit.
+- **The AI rules** keep moving: after `AGENTS.md` was added on 15 Sep 2026 it changed in seven more commits up to 7 Nov, and `docs/submittingpatches.rst` gained its AI paragraphs on 25 Aug and 20 Oct (`2a54dde0477`, `cd876c445d8`) ([00](../00-ai-rules.md#mesa)); re-read `AGENTS.md` and `docs/submittingpatches.rst` before preparing a commit.
 - **Turnip's `.clang-format`** changed in Oct 2025 (column limit) and Apr 2026 (include order, `ef0de292920`).
 - **`CODEOWNERS`** has no `src/freedreno/` entry; if one is added, it supersedes section 8.
 
@@ -262,7 +262,7 @@ A commit is ready when its subject prefix matches the log, its body says why and
 ## Not covered
 
 - The GitLab permission model beyond "`Developer` access is needed to assign Marge"; how one gets that role.
-- The enforcing CI job for `.clang-format-include` (not found in the pinned `.gitlab-ci/`).
+- Whether a CI job for `.clang-format-include` will be restored: none exists at the pin (section 3).
 - Why Turnip was converted to C++: the conversion predates the local history (June 2024).
 - The fossil-db report tool and the exact source of the statistic names in commit messages (external to the tree).
 - Review norms visible only on GitLab (approvals, discussions), which cannot be read here.
