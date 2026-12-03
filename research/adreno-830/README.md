@@ -1092,3 +1092,87 @@ Each row gives the line as read on 3 December, a short quote of what it says, an
 | `research/10-…` 110 | "(0/660 → 660/660 CTS pass)" | 0 of 660 with double threadsize on, 629 of 660 with Mesa's setting **[report]** ([Silicon check] statement 6) |
 
 The probe's result file itself (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`) stays as recorded; its reading is in section 4.1.
+
+## 11. How this was checked
+
+**Eight notes, eight independent checks.** One research note per angle ([notes/](notes/README.md)), each claim graded by where it came from. A second agent, working separately, then re-opened the source of each decisive claim in each note, checked the number, device, date and conditions, searched for newer or contradicting evidence, and gave a verdict ([notes/verification/](notes/verification/README.md)). Where they disagree, this report follows the check.
+
+**The verdicts, in all:** 375 checked; 304 confirmed, 58 corrected, 5 refuted, 8 not confirmed. Three of the eight files count table rows rather than single claims (some rows group several claims); the fact-check index says which.
+
+**What the checks changed most:**
+- the probe ran on Turnip, not on the phone's own driver, and most of its "create … ok" lines test nothing (sections 4.1 and 10.1);
+- V30 runs 128-wide waves and concurrent binning that current Mesa does not, and lacks the KGSL wait fix (section 3.2);
+- the six "new" One UI 9 extensions come from Android 17's own Vulkan loader (section 7);
+- the phone's own driver build has no public profile (sections 1 and 9, test 10);
+- Dolphin 2609b's colour fix covers the phone's driver, and the kit's per-game Vulkan line is honoured (section 4.4);
+- heat reaches the GPU by two paths, and one of them leaves every cooling device at 0 (section 6.1).
+
+**What was downloaded, and how it was handled.**
+- Driver packages (V30, V38, R1, T30, Rutabaga-26.10.10 and Qualcomm 891.14, from their public release pages) were downloaded into an empty scratch folder and read as data only: zip listings, strings and disassembly. Nothing was run.
+- Source code was read from blobless git clones of public repositories in a scratch folder: GameNative (master `3b608bb8`, tags v1.4.0, v1.4.1 and v1.4.2-prerelease), Dolphin, libadrenotools and others. Nothing was built or run from them.
+- GameNative's own download server was blocked, so its wrapper packages were never opened. What section 4.1 says about the wrapper rests on its public sources.
+
+**What could not be reached, and what was used instead.**
+- Mesa's merge requests on gitlab.freedesktop.org: Mesa's release notes, a GitHub mirror of Mesa's source (chaotic-cx/mesa-mirror), community build notes and Phoronix.
+- android.googlesource.com raw files: the LineageOS and GrapheneOS copies of AOSP and aosp-mirror.
+- lore.kernel.org: Phoronix's quotes of Qualcomm's patch cover letter.
+- Some sessions could not open Qualcomm's own pages, docs.mesa3d.org, FauxVkDB, vulkan.gpuinfo.org, Android Authority or Reddit; others could. What came only through a search summary is graded as such in the notes.
+
+**Nothing new was measured on the phone for this report.** The phone's facts come from its own Banana Native log of 1 December (line numbers as cited), the DirectX 12 probe of 2 December, and STATE. Web sources were read on 2–3 December 2026; the last sweep ended at about 03:55 UTC on 3 December.
+
+**The labels** (the FPS research's set, as in `research/fps/`):
+
+| Label | Meaning |
+|---|---|
+| **[F7]** | Measured on a Galaxy Z Fold 7 |
+| **[8E]** | Measured on another Snapdragon 8 Elite / Adreno 830 device, which the text names |
+| **[other]** | Measured on different hardware, which the text names |
+| **[doc]** | Read in a project's source, release notes, wiki or official platform documentation |
+| **[vendor]** | A vendor's statement about its own product |
+| **[report]** | A user report without a stated method |
+| **[inferred]** | Reasoning from sourced facts, with the working shown |
+| **[lead]** | Unverified |
+
+This report adds **[F7, review unit]** and **[F7, another unit]** for Fold 7s that are not the owner's.
+
+## 12. Files in this folder
+
+| File | What it is |
+|---|---|
+| `README.md` | this report |
+| `notes/README.md` | index of the eight research notes |
+| `notes/*.md` | the eight notes, one per angle |
+| `notes/verification/README.md` | index of the fact-checks, with the counts per verdict |
+| `notes/verification/*.verify.md` | the eight fact-checks |
+| `tools/a830_tiles.py` | Turnip's tile layout for the Adreno 830, re-derived |
+
+**`tools/a830_tiles.py`** re-derives how Turnip splits a frame into tiles on the Adreno 830, from Mesa main as read on 3 December (`fd6_gmem_cache.h`, `freedreno_devices.py`, `tu_pass.cc`, `tu_util.cc`). It needs only Python 3:
+
+```sh
+cd research/adreno-830/tools
+python3 a830_tiles.py
+```
+
+- It prints the usable tile memory ("usable GMEM for tiles: 10272768 B = 10032 KiB"), then, for six attachment formats, the pixels per tile and the tile count, size and grid for seven frame sizes.
+- A star marks 2 tiles or fewer, where Turnip runs no binning pass.
+- It assumes one subpass, one layer, no fragment density map and no `TU_DEBUG` flags. The Dolphin frame sizes (2×: 1280×1056, 3×: 1920×1584) assume a 640×528 frame buffer, which was not checked.
+- It does not apply to GTA V: Turnip renders DXVK and VKD3D-Proton games directly, not in tiles (section 2).
+
+[Silicon]: notes/silicon-architecture.md
+[Silicon check]: notes/verification/silicon-architecture.verify.md
+[Stock]: notes/stock-driver.md
+[Stock check]: notes/verification/stock-driver.verify.md
+[Custom]: notes/custom-drivers.md
+[Custom check]: notes/verification/custom-drivers.verify.md
+[Translation]: notes/translation-layers.md
+[Translation check]: notes/verification/translation-layers.verify.md
+[Power]: notes/performance-power-observability.md
+[Power check]: notes/verification/performance-power-observability.verify.md
+[Platform]: notes/platform-vendor-features.md
+[Platform check]: notes/verification/platform-vendor-features.verify.md
+[Emulators]: notes/emulator-ecosystem.md
+[Emulators check]: notes/verification/emulator-ecosystem.verify.md
+[Horizon]: notes/horizon.md
+[Horizon check]: notes/verification/horizon.verify.md
+[ENHANCED]: ../../kit/wine/ENHANCED.md
+[probe]: ../../kit/wine/results/2026-12-02-d3d12-probe-1.txt
