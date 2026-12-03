@@ -12,6 +12,9 @@
 > - Banana Native was measured at about 26–30 fps in Kokiri Forest on an Adreno 840 (corrected 3 December 2026: that is its wiki's figure; the one test in its game note gave 22–25.6 fps against 18 on Turnip)
 > - The A830 may share a native mesh path with the 8 Elite Gen 5 (still unverified, and less likely: the AQE firmware files differ; refined by the Adreno 830 report)
 > - The kernel's page size and version are open (answered from the firmware by [report 13, firmware and Android](13-fold7-firmware-and-android/06-open-questions-answered.md), answer 3: 6.6.57-android15-8 with 4 KB pages on One UI 8.0; not yet read on the owner's phone)
+> - F966U1UESECZK2 came out on 7 Nov 2026, per samdb (corrected by [report 13, firmware and Android](13-fold7-firmware-and-android/01-firmware.md), section 1.7: 17 Nov 2026 on Samsung's update page; the owner's phone is on F966U1UES5AYJ3, One UI 8.0 on Android 16)
+> - Whether PR #2520 has shipped in a release is open (answered on 3 December 2026 from GameNative's tags: it is only in the v1.4.2-prerelease of 2 Dec; v1.4.1 is still the newest release and lacks it)
+> - Whether GameNative's FEX build is "2611-gn-7" or "-gn-8" is open (answered on 3 December 2026 from GameNative's source: gn-7 is v1.4.1's default for new containers, and gn-8 was never the default)
 
 > Research report compiled by Claude on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md) through [report 07](07-closing-open-challenges-banana-anka.md). Device: Samsung Galaxy Z Fold 7, model **SM-F966U1** (US unlocked). It turns reports 01–07 into a buildable plan for a "Wine/Proton-like" layer covering GTA V, the Switch 2 *Ocarina of Time* recompiles and NFL Street Reborn. Labels: **measured** = a named source measured it; **estimate** = a projection; **unverified** = claimed, not reproduced. General information, not legal advice.
 
@@ -242,10 +245,10 @@ Own every game. Never redistribute or commit game images, ROMs, recompiled or li
 
 ## 10. Open questions
 
-- Does GameNative 1.4.1 start cleanly on F966U1UESECZK2, and has PR #2520 shipped in a release?
+- Does GameNative 1.4.1 start cleanly on F966U1UESECZK2, and has PR #2520 shipped in a release? *Corrected 3 Dec 2026 ([report 13, firmware and Android](13-fold7-firmware-and-android/01-firmware.md), section 1.7; [STATE.md](STATE.md), "The phone"; [GameNative 01](gamenative/01-builds-and-versions.md), sections 1 and 3):* answered. The phone is not on that build. F966U1UESECZK2 (One UI 9, Android 17) is the newest SM-F966U1 security build, released on 17 Nov 2026 by Samsung's update page, not 7 Nov; the owner's phone is on F966U1UES5AYJ3 (One UI 8.0, Android 16; `f7 doctor`, 2 Dec) **[F7]**, and GameNative 1.4.1 runs there (GTA V's container, 1 Dec; [`kit/gamenative/README.md`](../kit/gamenative/README.md)) **[F7]**. PR #2520 is in no release yet: only in the v1.4.2-prerelease, tagged on 2 Dec at `645da3f` (on 3 Dec the tag moved to `f674209`, which has it too). The newest release, v1.4.1, lacks it (GameNative's tags and history, read 3 Dec) **[doc]**.
 - Does the Fold 7 kernel use 4 KB or 16 KB pages, and which kernel version does it run? *Corrected 3 Dec 2026 ([report 13, firmware and Android](13-fold7-firmware-and-android/06-open-questions-answered.md), answer 3):* answered from the firmware: 6.6.57-android15-8 with 4 KB pages on One UI 8.0 (another Fold 7 reports a 4,096-byte page size); One UI 8.5 and 9 keep the branch and the page size. Still to read on the owner's phone: `adb shell uname -r` and `adb shell getconf PAGE_SIZE`.
 - Can a VSync-on gamescope-WSI path on Turnip A8xx or the stock driver meet DXVK 3.2's present-timing conditions?
-- Is GameNative's FEX build "2611-gn-7" or "-gn-8"?
+- Is GameNative's FEX build "2611-gn-7" or "-gn-8"? *Corrected 3 Dec 2026 (GameNative's `DefaultVersion.java` and `manifest.json` at each commit, read 3 Dec; [GameNative 01](gamenative/01-builds-and-versions.md), section 3):* answered. The FEX that new containers get is 2611-gn-7 in v1.4.1, the version on the phone; 2611-gn-9 at `c1dc119`, the base of the F7 build; 2611-gn-13 in the v1.4.2-prerelease. A container keeps the FEX it was made with. gn-8 was never the default: it was in GameNative's component list only from 22 to 26 Nov (#2489 added it, #2518 took it out) **[doc]**.
 - Does Reborn 3.0's patched image run in Dolphin 2609b on Android?
 - Is the claimed A830 native mesh path real?
 - Is FEX 2611's RDPID kernel patch in any Android GKI kernel?
