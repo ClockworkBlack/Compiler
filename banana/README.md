@@ -44,7 +44,7 @@ The picks and patches change the host (`dm/gfx/vk_android`), the profile reader 
 1. In the **official** app: Ocarina's page › **Saves** › **Back up saves** (to `/sdcard/Switch2/save-backups`), then **Storage** › **Export pack…**.
 2. Install the F7 APK. The official app stays installed.
 3. In **Banana Native F7**: **Add game** (the same dump), game page › **Storage** › **Import pack…**, then **Saves** › **Restore saves**.
-4. Game settings › **GPU driver**: System. **Keep cave walls (Qualcomm)** shows as on by itself once the app has checked the driver (after the first start). It is live: the in-game panel's General tab turns it on and off.
+4. Game settings › **GPU driver**: System. **Keep cave walls (Qualcomm)** shows as on by itself once the app has checked the driver (after the first start). It is live: during play, Back opens the in-game panel, and its **Performance** section has it as a checkbox, above the test sliders.
 5. Check the game's log (⋯ › **Share log**):
    - the `switches:` line has `DM_VK_OQ_SPLIT_PASS=1`;
    - `[auto]` lines show `DM_VK_HOSTMEM_ARENA=1` and `DM_VK_PUSH_AFTER_SET=1` because of driver ID 8;
@@ -88,7 +88,7 @@ camera fixed and the screen recorder on, and give each step about 45 s (the log'
 3. **Dynamic state resend (test)** › Each pass. Then Auto.
 4. **Drop stale LRZ depth (test)** › On. Then Auto.
 5. **Cave walls split spacing** › Every 2nd. Then Auto.
-6. General tab › Keep cave walls off, then on again.
+6. In-game panel › Performance › **Keep cave walls (Qualcomm)** off, then on again.
 
 Note which steps the flashing stopped or got worse in (and a screenshot of a golden flash, if one comes), set everything back to Auto, and share the log
 (game page ⋯ › **Share log**). The slider moves are in the log with their frame numbers, so each step's counts can be read from it.

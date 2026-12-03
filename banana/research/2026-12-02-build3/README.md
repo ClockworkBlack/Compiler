@@ -613,7 +613,7 @@ There is deliberately no DM_VK_PUSH_AFTER_SET slider: a stored Off would silentl
 (2) /home/user/Compiler/banana/README.md:
 - In the #629 row, 'for about 1 ms of GPU time at the 30 cap' becomes: about 1 ms against every 4th report at low-report spots. Against no split it is 11-15 % fewer fps in the village and field on an Odin 3 (20.0 → 17.8 at every 4th, 20.1 → 16.2 at every 3rd), and about 36-42 ms of encoder CPU in dense frames on the Fold 7. (*Corrected* 3 Dec: measured, about 10 % at every 4th report (village 20.0 → 17.8, field 20.1 → 18.2); the field's 16.2 at every 3rd is from a separate warm sweep, so 20.1 → 16.2 is not a like-for-like pair, and the village was not measured at every 3rd: the checks of S5 and SL6 in `dossiers.json`.)
 - The 'on by default' row adds: under test on this phone's older driver; build 4 decides.
-- Install step 4, 'Leave it on.', becomes 'It is on by default and live (in-game panel, General tab).'
+- Install step 4, 'Leave it on.', becomes 'It is on by default and live (in-game panel, Performance section).' *Corrected 3 Dec 2026 (v0.3.54 `SidePanel.java` and `game.tsv` line 210; no F7 patch changes the panel): Keep cave walls is a live checkbox in the in-game panel's Performance section, above the test sliders; General holds the panel's own settings, cheats, shaders, Hide everything and Pause.*
 - Add rows for build 3's changes.
 
 (3) /home/user/Compiler/kit/manifests/oot-switch2.json:
@@ -908,7 +908,7 @@ Set Draw distance and Shadow range back to Auto in Kokiri and indoors.
 
 The costs are visible pop-in nearer to Link and haze at the cut. These raise fps first, and lower heat only once frames fit under the 30 cap.
 
-6. Keep cave walls (in-game panel, General tab, live), until build 4 decides its default:
+6. Keep cave walls (in-game panel, Performance section, live), until build 4 decides its default: *Corrected 3 Dec 2026 (v0.3.54 `SidePanel.java` and `game.tsv` line 210; no F7 patch changes the panel): Keep cave walls is a live checkbox in the in-game panel's Performance section, above the test sliders; General holds the panel's own settings, cheats, shaders, Hide everything and Pause.*
 - Keep it on everywhere if blinking scenery bothers you more than frame rate.
 - If frame rate matters more in the village, the field or Castle Town, turn it off there, knowing rocks, walls and fences may blink more.
 - Always on in the Deku Tree, caves and Death Mountain Trail.
@@ -944,7 +944,7 @@ Setup:
 - Turn on the screen recorder (Quick panel › Screen recorder, no sound).
 - Stand still with the camera fixed and no input during an arm. Hold each arm 45-60 s (the flips line prints every 5 s).
 - Compare frame cost only between arms next to each other in time, as GPU busy p50 × GPU MHz from the pace lines.
-- Sliders are in the in-game panel › Performance; Keep cave walls is in the General tab.
+- Sliders are in the in-game panel › Performance; Keep cave walls is there too, as a checkbox above them. *Corrected 3 Dec 2026 (v0.3.54 `SidePanel.java` and `game.tsv` line 210; no F7 patch changes the panel): Keep cave walls is a live checkbox in the in-game panel's Performance section, above the test sliders; General holds the panel's own settings, cheats, shaders, Hide everything and Pause.*
 
 Session 1, spot S1 (where fences or wooden objects flash):
 - A1: baseline (all Auto, Keep cave walls on).
