@@ -340,6 +340,6 @@ Read in `D3D11Options::D3D11Options()` and `DxgiOptions::DxgiOptions()`. Per-gam
 - `d3d11_swapchain.cpp` is only summarised; [08](08-presentation-and-frame-pacing.md) owns it.
 - `d3d11_video.cpp` shaders and colour handling, `d3d11_gdi.cpp` internals, D3DKMT shared-handle code, and the D3D10 wrappers method by method were not read.
 - Tiled-resource mapping (`UpdateTileMappings()`) was read only for its entry points.
-- Nothing here was measured on the phone; Turnip memory types and heaps were not read for this file.
+- Nothing here was measured on the phone except the vendor ID and memory figures quoted from the probe's DXGI log (section 12); Turnip memory types and heaps were not read for this file.
 
 <!-- anchors-ignore: D3D11On12Device ID3D11On12Device1_DXVK IDXGIVkInteropBuffer | GUID names declared in the project's own headers are fine; listed in case the checker's tokeniser splits them -->

@@ -153,11 +153,11 @@ Why the split [inferred]: SM2/3 vertex shaders address `c[a0.x + n]`; only those
 6. `DISCARD` on a direct or read-back buffer: count it, `ThrottleAllocation()`, take a new slice (`DiscardMapSlice()`), record `invalidateBuffer`.
 7. Otherwise skip the wait when nothing must be read back and the lock is read-only or not direct, or when `NOOVERWRITE`; else `WaitForResource()`, which returns `D3DERR_WASSTILLDRAWING` under `DONOTWAIT`.
 
-A `BUFFER`-mode lock never waits for the GPU because the GPU never reads the staging copy: `UnlockBuffer()` copies the dirty range into a fresh staging slice (`FlushBuffer()`, `AllocStagingBuffer()`) and records `copyBuffer`. That happens at unlock only for the default pool and only when the lock count reaches 0; managed and system-memory buffers, and every buffer under `d3d9.forceDrawTimeBufferUpload` (`817081a9`, for Source games that write after unlocking), upload in `PrepareDraw()`.
+A `BUFFER`-mode lock does not wait for the GPU unless the buffer needs a readback (it was a `ProcessVertices()` destination, `SetNeedsReadback(true)`), because the GPU never reads the mapping copy: `UnlockBuffer()` copies the dirty range into a fresh staging slice (`FlushBuffer()`, `AllocStagingBuffer()`) and records `copyBuffer`. That happens at unlock only for the default pool and only when the lock count reaches 0; managed and system-memory buffers, and every buffer under `d3d9.forceDrawTimeBufferUpload` (`817081a9`, for Source games that write after unlocking), upload in `PrepareDraw()`.
 
 **ThrottleAllocation.** Staging allocations above 30 MiB per submission (10 MiB in a 32-bit process, `env::is32BitHostPlatform()`) ask for a flush; above three times that, `ExecuteFlush()` is forced, because `ConsiderFlush()` may decline and the wait on `m_stagingBufferFence` would then never end (`d7ac2580`, SpellForce 2).
 
-**Draw paths.** `UploadPerDrawData()` handles system-memory dynamic vertex buffers (`DoPerDrawUpload()`: `D3DPOOL_SYSTEMMEM` plus `D3DUSAGE_DYNAMIC`) by copying only the vertex range the draw uses into an up-buffer. `DrawPrimitiveUP()` and `DrawIndexedPrimitiveUP()` copy the game's pointer data into the same up-buffer path. Why: D3D9 games stream geometry through system memory every frame, and uploading whole buffers would multiply bandwidth.
+**Draw paths.** `UploadPerDrawData()` handles system-memory dynamic vertex buffers (`DoPerDrawUpload()`: `D3DPOOL_SYSTEMMEM` plus `D3DUSAGE_DYNAMIC`) by copying only the vertex range the draw uses into an up-buffer. `DrawPrimitiveUP()` and `DrawIndexedPrimitiveUP()` copy the game's pointer data into the same up-buffer path. Why [inferred]: D3D9 games stream geometry through system memory every frame, and uploading whole buffers would multiply bandwidth.
 
 ## 8. Textures, surfaces and locking
 
@@ -167,9 +167,9 @@ A `BUFFER`-mode lock never waits for the GPU because the GPU never reads the sta
 
 **LockImage rules.** `DISCARD` with `READONLY` on the default pool is invalid; `DONOTWAIT` is always cleared; `DISCARD` with `NOOVERWRITE` drops `DISCARD`; partial locks and non-default pools drop `DISCARD`; write-only usage drops `READONLY`; block-compressed boxes on level 0 must be block aligned. Render targets and depth-stencil textures always read back: `copyImageToBuffer` on the CS thread, then `WaitForResource()`. Readback of converted formats is not supported and logs an error. The dirty box is scaled to level 0 for mip locks.
 
-**Unlock and upload.** `UnlockImage()` adds the texture to the mapped list (`MapTexture()`) and calls `FlushImage()` for `BACKED`, non-managed textures with a non-empty dirty box. Managed textures set `NeedsUpload` per subresource and are uploaded by `UploadManagedTextures()` at the next draw that uses them. Why: games lock managed textures many times per frame; uploading once at use avoids repeated copies.
+**Unlock and upload.** `UnlockImage()` adds the texture to the mapped list (`MapTexture()`) and calls `FlushImage()` for `BACKED`, non-managed textures with a non-empty dirty box. Managed textures set `NeedsUpload` per subresource and are uploaded by `UploadManagedTextures()` at the next draw that uses them. Why [inferred]: games lock managed textures many times per frame; uploading once at use avoids repeated copies.
 
-**Address space (32-bit only).** `DXVK_USE_UNMAPPABLE_MEMORY` is defined when `_WIN32 && !_WIN64` (`src/util/util_unmap.h`). Texture data then lives in Windows file mappings (`MemoryFilePool`, `MemoryFile`, `CreateFileMappingA`/`MapViewOfFile`) that are mapped only while needed. `UnmapTextures()` runs after locks: when mapped memory exceeds `d3d9.textureMemory` (100 MB) it unmaps least-recently-used unlocked textures (`m_mappedTextures`, an `lru_list`) until it is under three quarters of the limit. This replaced the D3D9-only allocator files the outline calls d3d9_mem (`d117019f`, "Remove old unmapping code", July 2026). `d3d9.textureMemory = 0` turns it off, used for Saints Row 2 ("prevents unmap crash") and Final Fantasy XIV. On the phone a 32-bit D3D9 game runs the 32-bit DXVK build under Wine's WoW64, so this path is live there [inferred].
+**Address space (32-bit only).** `DXVK_USE_UNMAPPABLE_MEMORY` is defined when `_WIN32 && !_WIN64` (`src/util/util_unmap.h`). Texture data then lives in Windows file mappings (`MemoryFilePool`, `MemoryFile`, `CreateFileMappingA`/`MapViewOfFile`) that are mapped only while needed. `UnmapTextures()` runs after locks: when mapped memory reaches `d3d9.textureMemory` (100 MiB; the option is read in MiB and shifted by 20) it unmaps least-recently-used unlocked textures (`m_mappedTextures`, an `lru_list`) until it is under three quarters of the limit. The shared helper came in `0819d1dd` (3 July 2026), textures and shaders moved to it in `d31ba3e1` and `76801f2f`, and `d117019f` ("Remove old unmapping code", 4 July 2026) deleted the D3D9-only files d3d9_mem.cpp and d3d9_mem.h [log]. `d3d9.textureMemory = 0` turns it off, used for Saints Row 2 ("Prevents unmap crash") and Final Fantasy XIV; Guitar Hero World Tour lowers it to 16. Whether this path is live on the phone is [lead]: it runs only in a 32-bit `d3d9.dll` built from DXVK, and which `d3d9.dll` GameNative puts in the container's 32-bit system folder was not checked; a `d3d9.log` from a 32-bit game on the phone would settle it.
 
 **Mip generation.** `D3DUSAGE_AUTOGENMIPMAP` textures are marked by `MarkTextureMipsDirty()` and regenerated by `GenerateTextureMips()` when next bound, unless the texture is still bound as an attachment.
 
@@ -178,7 +178,7 @@ A `BUFFER`-mode lock never waits for the GPU because the GPU never reads the sta
 `D3D9VkFormatTable::ConvertFormatUnfixed()` maps each `D3D9Format`; the constructor adjusts for the device:
 
 - **Unsupported:** `R3G3B2`, `A8R3G3B2`, `A8P8`, `P8` (D3D8 can put P8 in scratch with `d3d8.placeP8InScratch`), `D32`, `D15S1`, `D24X4S4`, `CxV8U8`, `A1`, `MULTI2_ARGB8`, and the lockable 32-bit depth and stencil formats.
-- **Converted on upload** by compute shaders (`D3D9FormatHelper::ConvertFormat()`, one compute shader each in `src/d3d9/shaders/`, such as `d3d9_convert_nv12.comp`): `YUY2`, `UYVY`, `L6V5U5`, `X8L8V8U8`, `A2W10V10U10`, `W11V11U10` (D3D8 only), `NV12`, `YV12`, all to an RGBA image. The YUV integer maths was fixed in `9c5551cb`.
+- **Converted on upload** by compute shaders (`D3D9FormatHelper::ConvertFormat()`, shaders in `src/d3d9/shaders/` such as `d3d9_convert_nv12.comp`; `YUY2` and `UYVY` share `d3d9_convert_yuy2_uyvy.comp`): `YUY2`, `UYVY`, `L6V5U5`, `X8L8V8U8`, `A2W10V10U10`, `W11V11U10` (D3D8 only), `NV12`, `YV12`, each to a four-channel image (`VK_FORMAT_B8G8R8A8_UNORM` for the YUV formats, 16-bit float or snorm for the bump-map formats). The YUV integer maths was fixed in `9c5551cb`.
 - **Depth:** `D24S8`, `D24X8`, `INTZ`, `DF24` and `D24FS8` use `VK_FORMAT_D24_UNORM_S8_UINT` when the device supports it as attachment and sampled image and `d3d9.useD32forD24` is off, otherwise `VK_FORMAT_D32_SFLOAT_S8_UINT`; `D16` with stencil falls back the same way. `INTZ`, `DF16` and `DF24` are the formats games sample as depth textures; `d3d9.supportDFFormats` turns DF off (Borderlands 2, Gothic 3), and cube depth textures need `d3d9.supportCubeDepthFormats`.
 - **Driver-hack formats** (`NULL`, `NVDB`, `A2M0`, `A2M1`, `ATOC`, `SSAA`) map to nothing; they are values of render states, handled in `SetRenderState()` (section 3). `NULL` render targets get map mode `NONE`.
 - **RESZ.** `ResolveZ()` copies (or resolves, if multisampled) the current depth-stencil surface into the texture bound at stage 0 when the game writes `RESZ` to `D3DRS_POINTSIZE`. It is offered only when the reported vendor is AMD, which on the phone it is (section 3).
@@ -187,13 +187,13 @@ A `BUFFER`-mode lock never waits for the GPU because the GPU never reads the sta
 
 - `CanSWVP()` is true for devices created with mixed or software vertex processing, `CanOnlySWVP()` for software only. `SetSoftwareVertexProcessing()` refuses impossible switches.
 - In SWVP mode caps report 8,192 float constants (`MaxFloatConstantsSoftware`, not in D3D8 mode) and 255 blend-matrix indices; vertex constant buffers then also get storage-buffer usage because they can exceed the uniform-buffer size limit (`DetermineUsage()`; full constant set since `66f252f0`).
-- `ProcessVertices()` needs `vertexPipelineStoresAndAtomics` (`SupportsSWVP()`); without it the call logs once and returns `D3D_OK` with nothing written. With it, it draws the source vertices as a point list through a geometry shader built by `D3D9SWVPShaderGenerator` (dxbc-spirv IR, `src/d3d9/d3d9_swvp_emu.cpp`), which writes the transformed vertices into the destination buffer bound as a storage buffer at `getSwvpBufferIndex()`. Instancing is not supported (warning). Turnip exposes geometry shaders and vertex stores on this GPU generation [lead: check `vertexPipelineStoresAndAtomics` in the phone's `vulkaninfo`].
+- `ProcessVertices()` needs `vertexPipelineStoresAndAtomics` (`SupportsSWVP()`); without it the call logs once and returns `D3D_OK` with nothing written. With it, it draws the source vertices as a point list through a geometry shader built by `D3D9SWVPShaderGenerator` (dxbc-spirv IR, `src/d3d9/d3d9_swvp_emu.cpp`), which writes the transformed vertices into the destination buffer bound as a storage buffer at `getSwvpBufferIndex()`. Instancing is not supported (warning). Upstream Turnip sets `vertexPipelineStoresAndAtomics` to true unconditionally and `geometryShader` on every chip but A702 (Mesa, src/freedreno/vulkan/tu_device.cc, at the Mesa pin), so on Turnip `ProcessVertices()` takes the geometry-shader path. For the phone's Turnip fork through GameNative's wrapper this is [lead: check `vertexPipelineStoresAndAtomics` in the phone's `vulkaninfo`, or the absence of "SWVP emu unsupported" in a `d3d9.log`].
 
 ## 11. State blocks, queries and presentation objects
 
 **State blocks.** `D3D9StateBlock` (`src/d3d9/d3d9_stateblock.h`) records which state it owns with `D3D9CapturedStateFlag` bits plus per-index masks. `Apply()` replays through the device's public setters (`ApplyOrCapture<D3D9StateFunction::Apply, false>()`), so redundancy filtering and dirty flags work the same as for the game's own calls; `Capture()` reads the device state and ignores stream offsets. Types are validated at creation (`55ca713b`).
 
-**Queries.** `D3D9Query` supports event, occlusion, timestamp, timestamp-disjoint and frequency, and vertex-cache on NVIDIA. `Issue()` begins and ends without flushing; `GetData()` with `D3DGETDATA_FLUSH` that finds no data calls `NotifyStall()` and `ConsiderFlush(GpuFlushType::ImplicitSynchronization)`. Results are cached after the first success (`D3D9_VK_QUERY_CACHED`). A lost device returns `D3DERR_DEVICELOST` with the flush flag, `S_FALSE` without.
+**Queries.** `D3D9Query` supports event, occlusion, timestamp, timestamp-disjoint and frequency, and vertex-cache on NVIDIA. `Issue()` itself does not flush, but `D3D9DeviceEx::End()` does: an event query flushes at once when it is stalling and gives a strong hint otherwise, and any other stalling query gives a weak hint; `GetData()` with `D3DGETDATA_FLUSH` that finds no data calls `NotifyStall()` and `ConsiderFlush(GpuFlushType::ImplicitSynchronization)`. Results are cached after the first success (`D3D9_VK_QUERY_CACHED`). A lost device returns `D3DERR_DEVICELOST` with the flush flag, `S_FALSE` without.
 
 **Swap chains.** The implicit swap chain plus `m_groupHeads` for adapter-group devices (`D3DCREATE_ADAPTERGROUP_DEVICE`, `d3d9.adapterGroups`, `be844abf`, November 2026): one `D3D9SwapChainEx` per head, `GetHeadSwapChain()` maps `iSwapChain`, subordinate heads are reset after head 0. Additional swap chains are ordinary `D3D9SwapChainEx` objects. The present path is [08](08-presentation-and-frame-pacing.md).
 
@@ -209,8 +209,8 @@ A `BUFFER`-mode lock never waits for the GPU because the GPU never reads the sta
 - **Objects** wrap their D3D9 twins (`D3D8Texture2D`, `D3D8Surface`, `D3D8VertexBuffer` and so on) and forward calls. The device bridge `IDxvkLegacyD3DDeviceBridge` adds `CopyRects()` (reimplemented in the bridge, `227b83b3`) and `IsSupportedSurfaceFormat()`.
 - **Render states.** `D3D8Device::SetRenderState()` maps D3D8 states to D3D9 ones: `D3DRS_ZBIAS` (0–16) becomes `D3DRS_DEPTHBIAS` times `ZBIAS_SCALE` (−1/65535, "consider D16 precision", `src/d3d8/d3d8_caps.h`, adjusted in `2cb1816f` and `c10c75ef`); `D3DRS_PATCHSEGMENTS` uses `SetNPatchMode()`.
 - **Shaders.** `TranslateVertexShader8()` (`src/d3d8/d3d8_shader.cpp`) turns the D3D8 declaration tokens into `D3DVERTEXELEMENT9`s, inserts `dcl` instructions for the used input registers and `def`s for `D3DVSD_TOKEN_CONSTMEM`, and forces a `.w` replicate swizzle on `rsq`, `rcp`, `exp`, `log`, `expp`, `logp` sources that have none. Tessellator tokens are warned about and ignored. `d3d8.forceVsDecl` replaces the declaration for games that pass a wrong one.
-- **Batching is gone.** The D3D8 draw batcher (its own header and the `d3d8.batching` option, used by Motor City Online and Need for Speed III) was removed on 30 November 2026 (`2fd91e36`); D3D9's own draw batching (section 4) covers the case.
-- **Legacy buffers.** `d3d8.forceLegacyBuffers` makes write-only default-pool vertex buffers dynamic so they map directly, and ignores `DISCARD` except on dynamic write-only buffers (`c833ea7e`).
+- **Batching is gone.** The D3D8 draw batcher (its own header, d3d8_batch.h, and the `d3d8.batching` option, used by Motor City Online, Need for Speed III and Need for Speed: High Stakes) was removed on 30 November 2026 (`2fd91e36`, no message body); that D3D9's own draw batching (section 4) covers the case is [inferred].
+- **Legacy buffers.** `d3d8.forceLegacyBuffers` makes write-only default-pool vertex and index buffers dynamic so they map directly, and ignores `DISCARD` except on dynamic write-only buffers (`c833ea7e`).
 
 ## 13. Options
 
@@ -234,8 +234,8 @@ Defaults as read in `D3D9Options::D3D9Options()` and `D3D8Options`; "profiles" c
 | `d3d9.forceDrawTimeBufferUpload` | false | default-pool upload at draw, not unlock | 2 |
 | `d3d9.ignoreDefaultBufferLockRange` | false | whole buffer dirty on lock | 2 |
 | `d3d9.deviceLocalConstantBuffers` | Auto | DMA constant uploads; Auto = discrete GPUs only | – |
-| `d3d9.textureMemory` | 100 (MB) | mapped-texture budget, 32-bit only; 0 = off | 5 |
-| `d3d9.maxAvailableMemory` | 4096 (MB) | `GetAvailableTextureMem()` start | 8 |
+| `d3d9.textureMemory` | 100 (MiB) | mapped-texture budget, 32-bit only; 0 = off | 5 |
+| `d3d9.maxAvailableMemory` | 4096 (MiB) | cap on the `GetAvailableTextureMem()` starting value (section 3) | 8 |
 | `d3d9.memoryTrackTest` | false | fail allocations past the budget | 17 |
 | `d3d9.supportDFFormats`, `supportX4R4G4B4`, `supportCubeDepthFormats` | true, true, false | format exposure | 5, 1, 1 |
 | `d3d9.useD32forD24` | false | always D32 for D24 | – |
@@ -275,7 +275,7 @@ How to add one: field and comment in `d3d9_options.h`, read in `d3d9_options.cpp
 - **P3. Ignoring the lock range globally.** `3972f883` did it for all static default buffers and was reverted for a large slowdown (`cc13f9de`); use the per-game option.
 - **P4. A throttle that only asks.** `ThrottleAllocation()` must force a submission past the in-flight limit, or it waits forever (`d7ac2580`).
 - **P5. Vendor quirks as defaults.** Returning a null vector for a null texture in FF matched AMD but broke other games (`0b49a398`, reverted in `7d248817`).
-- **P6. Reading back converted formats.** When a texture in a converted format (`YUY2`, `NV12`, the bump-map formats) needs a readback, `LockImage()` logs an error and returns the unconverted upload data, not what the GPU holds.
+- **P6. Reading back converted formats.** When a texture in a converted format (`YUY2`, `NV12`, the bump-map formats) needs a readback, `LockImage()` logs an error and carries on: if an image exists it still copies the image, which holds the converted format, into the mapping buffer, so the game does not get data in the format it created [inferred from `LockImage()`]. `UnlockImage()` never drops the mapping buffer of such textures, because "the texture converter cannot handle converting back".
 - **P7. `ProcessVertices()` returning success with no output** when `vertexPipelineStoresAndAtomics` is missing.
 - **P8. `textureMemory` on 64-bit.** It does nothing there (`DetermineMapMode()` only uses `UNMAPPABLE` in 32-bit builds); setting it cannot fix a 64-bit game.
 
@@ -296,7 +296,7 @@ How to add one: field and comment in `d3d9_options.h`, read in `d3d9_options.cpp
 ## In flux at the pin
 
 - The whole shader side changed in May–June 2026: DXSO removed (`aeb0f217`), FF builder and keys removed (`cf983c1a`, `56b54d8f`), spec constants to the backend (`058fd7fe`), constant buffers rebuilt (`5a78c391`, `68799dbf`), typed commands and draw batching (`d4b5dff4`, `4322877d`).
-- Adapter groups and multi-head devices are new (`be844abf`, November 2026); the D3D8 batcher was removed three days before the pin (`2fd91e36`).
+- Adapter groups and multi-head devices are new (`be844abf`, November 2026); the D3D8 batcher was removed two days before the pin (`2fd91e36`).
 - The device lock became `sync::ScopedDeviceLock` in September 2026 (`e5bf902d`, `624635c6`).
 
 ## Terms
@@ -315,4 +315,4 @@ How to add one: field and comment in `d3d9_options.h`, read in `d3d9_options.cpp
 - `d3d9_swapchain.cpp`, `d3d9_window.cpp`, `d3d9_cursor.cpp` and the HUD were read only where the device calls them; [08](08-presentation-and-frame-pacing.md) owns presentation.
 - `StretchRect()`, `UpdateSurface()`, `UpdateTexture()`, `ColorFill()`, `Clear()` (`d3d9.lenientClear`) and `GetFrontBufferData()` were not read in depth.
 - `BindInputLayout()`'s attribute matching, `d3d9_shader_analysis.cpp`, `d3d9_on_12.cpp`, `d3d9_interop.cpp` and the D3D8 state-block wrapper were not read.
-- Nothing here was measured on the phone; whether GameNative ships the 32-bit DXVK build for D3D9 games is not checked.
+- Nothing here was measured on the phone except the vendor ID quoted from the probe's DXGI log (section 3); whether GameNative ships the 32-bit DXVK build for D3D9 games is not checked.

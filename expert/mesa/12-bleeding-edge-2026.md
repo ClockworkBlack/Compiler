@@ -14,7 +14,7 @@ Dates in this file are the dates a commit **landed** (git's committer date, `%cd
 - **Turnip's Vulkan surface** grew by about two dozen extensions in 2026, mostly Qualcomm and Valve extensions for tiled and foveated rendering, subgroup extensions, and maintenance extensions up to `VK_KHR_maintenance9`. It still lacks mesh shaders, ray-tracing pipelines, shader objects, descriptor heaps and maintenance 10 to 12 (section 5).
 - **Tiling** gained concurrent binning (on, then off by default), bin merging and skipping for fragment density maps, subsampled images and a C++ autotuner with a new mode; most 2026 Turnip fixes are in these areas ([14](14-pitfalls-and-review-checklist.md#2-the-taxonomy-counted)).
 - **NIR's core API changed under every out-of-tree pass**: `nir_def` lost `parent_instr`, `nir_src_parent_instr` became `nir_src_use_instr`, `exact` became `fp_math_ctrl`, `ffma` became strictly fused. **The Vulkan runtime** changed `vk_foreach_struct` and its extension generators (sections 9 and 10).
-- **AI disclosure** went from nothing to about 29 % of all commits in November 2026, under a rule that was added in April and changed in October (section 11).
+- **AI disclosure** went from nothing to about 29 % of all commits in November 2026, under a rule that was added in April and tightened in October (section 11).
 
 ## 2. Map
 
@@ -128,7 +128,7 @@ KGSL is the kernel interface on Android phones, the Fold 7 included ([15](15-tur
 - **Fixes for allocation and lifetime**: `9f955af118d` (dma-buf fds of internal allocations leaked), `a1e9f888421` (KGSL frees addresses late, so capture/replay addresses collided), `df911094d36` and `cc656a6ce1e` (low-4 GiB placement, section 4), `b10b47de3d9` (a 256 GiB address-space fallback when the kernel does not report its size).
 - **Features**: `75fad9e2c4e` UBWC 5 and 6, `e4415d24616` calibrated timestamps, `458b5869369` the Perfetto clock-sync rework.
 
-Eleven of the 2026 KGSL fixes carry an AI trailer `[log]`. The KGSL code is written by a handful of people (Danylo Piliaiev, Valentine Burley, Zan Dobersek, Karmjit Mahil in the 2026 log) and tested by no CI job.
+21 of the 2026 commits to `tu_knl_kgsl.cc` carry an AI trailer, two of them with a `Fixes:` `[log]`. The KGSL code is written by a handful of people (Danylo Piliaiev, Valentine Burley, Zan Dobersek, Karmjit Mahil in the 2026 log) and tested by no CI job.
 
 ## 8. ir3 in 2026
 
@@ -169,9 +169,9 @@ The semantic trap is `ffma`: old code that emitted `ffma` for "multiply-add, fus
 
 The rules are in [00](../00-ai-rules.md#mesa). The history adds three facts `[log]`:
 
-1. **The disclosure rule is older than `AGENTS.md`.** `f015600c89a` ("docs: add AI disclosure requirements", landed 6 Apr 2026) added the trailers to `docs/submittingpatches.rst` in the form `Assisted-by: TOOL (OPTIONAL: MODEL)`. `015ae9847e4` added `AGENTS.md` on 16 Sep, and `cd876c445d8` changed the docs to "Do not advertise the model" on 20 Oct. Trailers that name a tool or model are therefore legitimate before 20 Oct 2026 and wrong after it.
+1. **The disclosure rule is older than `AGENTS.md`.** `f015600c89a` ("docs: add AI disclosure requirements", landed 6 Apr 2026) added the trailers to `docs/submittingpatches.rst` in the form `Assisted-by: TOOL (OPTIONAL: MODEL)`. `015ae9847e4` added `AGENTS.md` on 16 Sep, and `cd876c445d8` ("docs: prohibit advertising the model", written 20 Oct, landed 22 Oct) changed the scheme from "suggest" to "require", fixed the trailer text to `Assisted-by: LLM` and `Generated-by: LLM`, and added "Do not advertise the model." Trailers that name a tool or model are therefore legitimate before 22 Oct 2026 and wrong after it.
 2. **Adoption.** Commits with an `Assisted-by:` or `Generated-by:` trailer, tree-wide, by landing month: 0 in January to March, 18 of 1,308 in April, 212 of 1,769 in September, 548 of 2,204 in October, 663 of 2,275 in November. Under `src/freedreno/`, 292 of 1,434 commits in 2026 carry one.
-3. **The rule is not enforced by tooling.** 62 commits landed after 20 Oct 2026 still carry a trailer that names a tool or a model. Do not copy a trailer from a recent commit; write `Assisted-by: LLM` or `Generated-by: LLM` exactly. `afe1e0d5026` shows the correct form.
+3. **The rule is not enforced by tooling.** 62 commits that landed after `cd876c445d8` (22 Oct 2026) still carry a trailer that names a tool or a model. Do not copy a trailer from a recent commit; write `Assisted-by: LLM` or `Generated-by: LLM` exactly. `afe1e0d5026` shows the correct form.
 
 ## 12. Who works on what (2026, from the log)
 
@@ -185,7 +185,7 @@ Only to tell a reader whose commits to study and who reviews an area. Counts are
 | `src/compiler/nir/` | Georg Lehmann 279, Rhys Perry 93, Marek Olšák 86 | Georg Lehmann 194, Alyssa Rosenzweig 194, Rhys Perry 117 |
 | `src/vulkan/runtime/` | Samuel Pitoiset 47, Konstantin Seurer 35, Lionel Landwerlin 20 | Samuel Pitoiset 37, Natalie Vock 32, Yiwei Zhang 21 |
 
-Turnip commits rarely carry `Reviewed-by:` (about 60 trailers on 607 commits): review happens as GitLab approvals that the log does not record `[inferred]`. NIR, by contrast, records review in trailers. By topic in the Turnip log: Danylo Piliaiev (KGSL, LRZ, blits, queries, most bug fixes), Connor Abbott (FDM, tiling, concurrent binning, the CP), Rob Clark (gen8, registers, decode tools), Valentine Burley (subgroups, A702, Android, CI), Dhruv Mark Collins (autotune, visibility streams), Karmjit Mahil (MSRTSS, Perfetto), Emma Anholt (sparse, formats, A5xx), Job Noorman (ir3 RA, scheduler, aliases). [02, section 8](02-contributing-and-style.md#8-who-reviews-these-areas) has `CODEOWNERS`, which has no entry for `src/freedreno/`.
+Turnip commits rarely carry `Reviewed-by:` (87 trailers on 607 commits): review happens as GitLab approvals that the log does not record `[inferred]`. NIR, by contrast, records review in trailers. By topic in the Turnip log: Danylo Piliaiev (KGSL, LRZ, blits, queries, most bug fixes), Connor Abbott (FDM, tiling, concurrent binning, the CP), Rob Clark (gen8, registers, decode tools), Valentine Burley (subgroups, A702, Android, CI), Dhruv Mark Collins (autotune, visibility streams), Karmjit Mahil (MSRTSS, Perfetto), Emma Anholt (sparse, formats, A5xx), Job Noorman (ir3 RA, scheduler, aliases). [02, section 8](02-contributing-and-style.md#8-who-reviews-these-areas) has `CODEOWNERS`, which has no entry for `src/freedreno/`.
 
 ## 13. Outside the tree
 
@@ -204,7 +204,7 @@ GitLab could not be reached, so merge requests in flight, issue threads and revi
 - **P3. Trusting the release notes' feature list.** It named five Turnip items in 2026; section 3 lists over thirty.
 - **P4. Trusting `features.txt` for a per-GPU answer.** It has no column for KGSL or for the fuse-dependent ray tracing; `get_device_extensions()` has.
 - **P5. Porting an out-of-tree patch by fixing compile errors one at a time.** The `ffma` change compiles and changes meaning; read section 9's table first.
-- **P6. Copying a trailer from a recent commit.** 62 commits after 20 Oct 2026 name a tool (section 11).
+- **P6. Copying a trailer from a recent commit.** 62 commits that landed after 22 Oct 2026 name a tool (section 11).
 
 ## How to check
 
