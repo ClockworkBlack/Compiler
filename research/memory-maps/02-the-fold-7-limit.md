@@ -76,7 +76,7 @@ A raised limit would put crashes far above 66,300; a lowered one, below 65,530. 
 ## 5. What happens at the limit
 
 - A split is refused once the process holds the limit (`map_count >= limit`). So a change of access rights, or unmapping the middle of a range, fails with `ENOMEM`. A new map is refused only above the limit (`map_count > limit`), so one more fits that way. The count can therefore end one above the limit [doc] (`maps-limit-check-split`, `maps-limit-check-mmap`).
-- f7-maplimit saw exactly this on Linux 6.18 (this repository's test machine, x86-64): splits stopped at 65,530 with the limit at 65,530, and at 70,001 with it raised to 70,001; then one more new map fit each time [other] (`maps-probe-method`).
+- f7-maplimit saw exactly this on two Linux machines, x86-64 (this repository's test machine, Linux 6.18, and GitHub's runner, Linux 7.0): splits stopped at 65,530 with the limit at 65,530, and at 70,001 with it raised to 70,001; then one more new map fit each time [other] (`maps-probe-method`).
 - In Banana Native the first refusal usually lands in a memory allocation: the driver's, or malloc's own new map. It surfaces as `std::bad_alloc` and an abort (SIGABRT), often at an area change, when many maps are made at once [8E] (`ledger:memory-stability-10`). A refused split in Banana Native's own write tracking fails the same way [inferred].
 - The count belongs to one process. When the game is closed and started again, it starts from about 6,000 [F7] (the first reading, line 301: 6,431 lines).
 

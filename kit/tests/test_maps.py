@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from unittest import mock
 
 from helpers import FIXTURES, FakeAdb
 
@@ -141,6 +142,7 @@ class ProbeTest(unittest.TestCase):
     def test_probe_builds_and_runs(self):
         cc = shutil.which("cc") or shutil.which("gcc")
         d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, ignore_errors=True)
         exe = os.path.join(d, "f7-maplimit")
         subprocess.run([cc, "-O2", "-Wall", "-Wextra", "-Werror", "-std=c11", "-o", exe, PROBE_C], check=True)
         out = subprocess.run([exe, "--max", "3000"], check=True, capture_output=True, text=True, timeout=60).stdout
@@ -172,6 +174,7 @@ class CliTest(unittest.TestCase):
 
     def setUp(self):
         self.root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
 
     def test_maps_log(self):
         path = os.path.join(FIXTURES, "runner-maps.log")
@@ -184,13 +187,11 @@ class CliTest(unittest.TestCase):
         rc, out = self.run_cli("maps", "log", path, "--json")
         self.assertEqual(json.loads(out)[0]["report"]["peak"]["real"], 31063)
 
-
-class LimitCliTest(CliTest):
     def test_maps_limit(self):
-        from unittest import mock
-
         class PushAdb(FakeAdb):
-            pushed = []
+            def __init__(self, table):
+                super().__init__(table)
+                self.pushed = []
 
             def push(self, local, remote):
                 self.pushed.append((local, remote))

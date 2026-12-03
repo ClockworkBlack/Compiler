@@ -17,9 +17,10 @@ The sources for [memory-maps](README.md), with the passage that carries each fac
   - 622, 1181: `[longframe]` lines naming the `vk-maps` thread among the busiest
 - [FPS 06](../fps/06-memory-and-platform-stability.md) §3.4: the owner's other two sessions of 1 December (official v0.3.54, and the F7 build at 22:23). Those logs are not in the repository.
 
-## This repository's test machine [other]
+## Test machines [other]
 
 - **[probe-run-2026-12-03]** [`results/2026-12-03-maplimit-linux-test-machine.txt`](results/2026-12-03-maplimit-linux-test-machine.txt): f7-maplimit at the machine's limit (65,530) and at 70,001, and with its cap; the arm64 build without warnings.
+- **[ci-run-2026-12-03]** [`results/2026-12-03-maplimit-github-runner.txt`](results/2026-12-03-maplimit-github-runner.txt): the Kit tests workflow on GitHub's runner (Linux 7.0, run 47126711369): the same two limits found exactly, one more new map after the refusal both times, and the Android arm64 build (NDK r30) that the owner downloads.
 
 ## Linux and Android's kernel [doc]
 

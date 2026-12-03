@@ -42,6 +42,12 @@
    "where": "research/memory-maps/results/2026-12-03-maplimit-linux-test-machine.txt",
    "about": "f7-maplimit on the Linux test machine"
   },
+  "ci-run-2026-12-03": {
+   "kind": "result",
+   "label": "[other]",
+   "where": "research/memory-maps/results/2026-12-03-maplimit-github-runner.txt",
+   "about": "f7-maplimit in the Kit tests workflow on GitHub's runner (run 47126711369), and its Android arm64 build"
+  },
   "fps06": {
    "kind": "report",
    "where": "research/fps/06-memory-and-platform-stability.md"
@@ -192,11 +198,16 @@
      "ref": "probe-run-2026-12-03",
      "at": "runs 1 and 2",
      "quote": "maps_at_stop=65530 (limit 65530); maps_at_stop=70001 (limit 70001)"
+    },
+    {
+     "ref": "ci-run-2026-12-03",
+     "at": "runs 1 and 2",
+     "quote": "maps_at_stop=65530 (limit 65530); maps_at_stop=70001 (limit 70001)"
     }
    ],
    "rests_on": [],
    "doc": "01-why-the-maps-fill.md#1-what-the-kernel-counts",
-   "note": "Also measured on Linux 6.18 [other] by f7-maplimit."
+   "note": "Also measured on Linux 6.18 and 7.0 [other] by f7-maplimit."
   },
   {
    "id": "maps-limit-check-mmap",
@@ -214,11 +225,16 @@
      "ref": "probe-run-2026-12-03",
      "at": "runs 1 and 2",
      "quote": "mmap_after_refusal=1"
+    },
+    {
+     "ref": "ci-run-2026-12-03",
+     "at": "runs 1 and 2",
+     "quote": "mmap_after_refusal=1"
     }
    ],
    "rests_on": [],
    "doc": "01-why-the-maps-fill.md#1-what-the-kernel-counts",
-   "note": "Also measured on Linux 6.18 [other] by f7-maplimit."
+   "note": "Also measured on Linux 6.18 and 7.0 [other] by f7-maplimit."
   },
   {
    "id": "maps-merge-rules",
@@ -397,15 +413,19 @@
   },
   {
    "id": "maps-probe-method",
-   "statement": "f7-maplimit finds the limit without root by splitting one reserved range until the kernel refuses, then counting its own maps without the lines that are not maps. On the test machine it found exactly the set limit (65,530, and 70,001 after raising it) in 0.2 s, and one more new map fit after the refusal.",
+   "statement": "f7-maplimit finds the limit without root by splitting one reserved range until the kernel refuses, then counting its own maps without the lines that are not maps. On this repository's test machine and on GitHub's runner (Linux 6.18 and 7.0) it found exactly the set limit (65,530, and 70,001 after raising it), and one more new map fit after the refusal; a run takes 0.2 s on the test machine. It has not run on the phone yet.",
    "label": "[other]",
    "status": "measured",
-   "device": "this repository's Linux test machine: a cloud VM, x86-64, Linux 6.18.44",
+   "device": "this repository's Linux test machine: a cloud VM, x86-64, Linux 6.18.44; and GitHub's runner for the Kit tests workflow: x86-64, Linux 7.0.0-1020-azure",
    "date": "2026-12-03",
    "source": [
     {
      "ref": "probe-run-2026-12-03",
      "at": "runs 1 to 3"
+    },
+    {
+     "ref": "ci-run-2026-12-03",
+     "at": "runs 1 and 2"
     }
    ],
    "rests_on": [

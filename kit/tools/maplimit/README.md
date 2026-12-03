@@ -6,7 +6,7 @@ Why it matters, and what the number means: [research/memory-maps/02](../../../re
 
 ## Get it
 
-- **Download:** on GitHub, open **Actions** > **Kit tests**, then the newest green run. Under **Artifacts**, download `f7-maplimit-android-arm64`, built with the Android NDK for arm64.
+- **Download:** on GitHub, open **Actions** > **Kit tests**, then the newest green run. Under **Artifacts**, download `f7-maplimit-android-arm64`, built with the Android NDK for arm64. GitHub keeps it for 90 days; if a run has none, open **Kit tests** > **Run workflow** on the web page and wait for it to finish.
 - **Build on the Chromebook** (ChromeOS Linux, Debian): a static arm64 program, which runs from `adb shell`:
   ```sh
   sudo apt install -y gcc-aarch64-linux-gnu
@@ -66,8 +66,10 @@ On this repository's Linux test machine (Linux 6.18, x86-64), it found:
 - the same answer in 40 runs out of 40;
 - 0.2 s per run.
 
+On GitHub's runner (Linux 7.0, x86-64, the *Kit tests* workflow, 3 December): 65,530 and 70,001 again, and one more new map after the refusal both times. The same job built the Android program with NDK r30: a 64-bit ARM program for Android 10 and later, which runs from `adb shell`.
+
 An earlier version set its free spot aside before the large reservation, which the kernel could then place over it. It missed the extra-map check in 4 runs of 60. The spot is now chosen after the reservation.
 
-Raw output: [research/memory-maps/results/](../../../research/memory-maps/results/2026-12-03-maplimit-linux-test-machine.txt).
+Raw output: [the test machine](../../../research/memory-maps/results/2026-12-03-maplimit-linux-test-machine.txt) and [GitHub's runner](../../../research/memory-maps/results/2026-12-03-maplimit-github-runner.txt).
 
 The *Kit tests* workflow does the same on GitHub's runner at two settings, then builds the Android program with the NDK. `kit/tests/test_maps.py` builds it with the local C compiler, where there is one, and checks a short run. It has not run on the Fold 7 yet.

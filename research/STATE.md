@@ -39,7 +39,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 **Banana Native F7 build 4** adds patch 0015, **Settings › Automatic settings** (off by default): in open areas or while the phone is warm the game holds 20 fps and, in Ocarina, sets Draw distance Medium (Short when warm) with Fog Light, then gives the player's settings back after 30 s calm. Keep it off for run A and the flicker A/B.
 
-**Kit** (`kit/`): 168 tests pass. `f7 maps log` reads a Banana Native log's memory maps without the lines that are not maps. `f7 maps limit` measures the phone's limit with the f7-maplimit probe (`kit/tools/maplimit`, built for the phone by the Kit tests workflow). `f7 doctor` now reports a refused read of the limit as expected. `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` now gives the late-frame floor verdict of FPS report 07 (strict, practical, fail or void, per minute); the other gaps of open item 5 remain.
+**Kit** (`kit/`): 167 tests pass. `f7 maps log` reads a Banana Native log's memory maps without the lines that are not maps. `f7 maps limit` measures the phone's limit with the f7-maplimit probe (`kit/tools/maplimit`, built for the phone by the Kit tests workflow; it found the set limit exactly on two Linux machines and has not run on the phone). `f7 doctor` now reports a refused read of the limit as expected. `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` now gives the late-frame floor verdict of FPS report 07 (strict, practical, fail or void, per minute); the other gaps of open item 5 remain.
 
 ## Decisions already made (do not reopen without new evidence)
 

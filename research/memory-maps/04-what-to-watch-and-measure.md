@@ -42,7 +42,7 @@ Do it on a cool phone, any time, with no game running. It needs adb over wireles
 
 **a. Download it** (no compiler needed):
 1. On GitHub, open the repository > **Actions** > **Kit tests**, then the newest run with a green tick.
-2. Under **Artifacts**, download `f7-maplimit-android-arm64`, unzip it into the repository folder, and you have the file `f7-maplimit`.
+2. Under **Artifacts**, download `f7-maplimit-android-arm64`, unzip it into the repository folder, and you have the file `f7-maplimit`. GitHub keeps it for 90 days; if the run has no artifact, open **Kit tests** > **Run workflow** on the web page and wait for the green tick.
 
 **b. Build it on the Chromebook** (ChromeOS Linux):
 ```sh

@@ -38,7 +38,7 @@ These hold the device results and how-tos; they are not opinion.
 | [../kit/gamenative/upstream-report-gta5-activation.md](../kit/gamenative/upstream-report-gta5-activation.md) | Two reports ready to file with GameNative (not filed): the Rockstar launcher fixes, and Activation Required |
 | [../kit/tools/steam-cdkey/README.md](../kit/tools/steam-cdkey/README.md) | Asking Steam for a game's CD key |
 | [../kit/tools/maplimit/README.md](../kit/tools/maplimit/README.md) | Measuring the phone's memory-map limit without root (f7-maplimit) |
-| [memory-maps/results/](memory-maps/results) | Raw output of f7-maplimit (3 Dec: the Linux test machine; not yet the phone) |
+| [memory-maps/results/](memory-maps/results) | Raw output of f7-maplimit (3 Dec: the Linux test machine and GitHub's runner; not yet the phone) |
 | [../banana/README.md](../banana/README.md) | Banana Native F7: what each pick and patch does, install, signing, the flicker A/B |
 | [../kit/README.md](../kit/README.md) | The `f7` command line |
 | [../kit/manifests/](../kit/manifests) | Per-game settings and the `results` measured so far |
