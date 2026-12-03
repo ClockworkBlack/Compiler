@@ -1,0 +1,259 @@
+list	section	line	game	regex	options
+g_profiles	D3D12 GAMES (vkd3d-proton with dxvk dxgi)	30	Diablo 4	\\Diablo IV\.exe$	dxgi.hideNvidiaGpu=False; dxvk.hideIntegratedGraphics=True
+g_profiles	D3D12 GAMES (vkd3d-proton with dxvk dxgi)	36	Ratchet & Clank	\\RiftApart\.exe$	dxgi.hideNvidiaGpu=False
+g_profiles	D3D12 GAMES (vkd3d-proton with dxvk dxgi)	41	Persona 3 Reload	\\P3R\.exe$	dxgi.syncInterval=1
+g_profiles	D3D12 GAMES (vkd3d-proton with dxvk dxgi)	46	World of Warcraft	\\Wow(Classic)?\.exe$	dxvk.hideIntegratedGraphics=True
+g_profiles	D3D12 GAMES (vkd3d-proton with dxvk dxgi)	51	Bright Memory	\\BrightMemory_EP1-Win64-Shipping\.exe$	dxvk.hideIntegratedGraphics=True
+g_profiles	D3D12 GAMES (vkd3d-proton with dxvk dxgi)	56	AC Shadows	\\ACShadows\.exe$	dxgi.enableDummyCompositionSwapchain=True
+g_profiles	D3D12 GAMES (vkd3d-proton with dxvk dxgi)	60	Anno 117	\\Anno117\.exe$	dxgi.enableDummyCompositionSwapchain=True
+g_profiles	D3D11 GAMES	70	Batman Arkham Knight	\\BatmanAK\.exe$	dxgi.hideIntelGpu=True
+g_profiles	D3D11 GAMES	74	Assassin's Creed Syndicate	\\ACS\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	78	Dissidia Final Fantasy NT Free Edition	\\dffnt\.exe$	dxgi.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	83	Elite Dangerous	\\EliteDangerous64\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	89	EVE Online	\\evelauncher\.exe$	d3d11.maxFeatureLevel=12_1
+g_profiles	D3D11 GAMES	94	The Evil Within	\\EvilWithin(Demo)?\.exe$	d3d11.cachedDynamicResources=vi
+g_profiles	D3D11 GAMES	102	Far Cry 3	\\(farcry3|fc3_blooddragon)_d3d11\.exe$	dxgi.hideNvidiaGpu=False; dxgi.hideIntelGpu=True
+g_profiles	D3D11 GAMES	107	Far Cry 4 and Primal	\\(FarCry4|FCPrimal)\.exe$	dxgi.hideNvidiaGpu=False; dxgi.hideIntelGpu=True
+g_profiles	D3D11 GAMES	114	Far Cry 5 and New Dawn	\\FarCry(5|NewDawn)\.exe$	d3d11.forceComputeLdsBarriers=True
+g_profiles	D3D11 GAMES	119	Frostpunk	\\Frostpunk\.exe$	dxgi.deferSurfaceCreation=True; d3d11.cachedDynamicResources=c
+g_profiles	D3D11 GAMES	124	Nioh	\\nioh\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	128	Anno 1800	\\Anno1800\.exe$	d3d11.cachedDynamicResources=c
+g_profiles	D3D11 GAMES	133	Fifa '19+	\\FIFA(19|20|21|22)(_demo)?\.exe$	dxvk.useRawSsbo=True
+g_profiles	D3D11 GAMES	137	Resident Evil 2/3	\\re(2|3|3demo)\.exe$	d3d11.relaxedBarriers=True
+g_profiles	D3D11 GAMES	141	Devil May Cry 5	\\DevilMayCry5\.exe$	d3d11.relaxedBarriers=True
+g_profiles	D3D11 GAMES	145	Call of Duty WW2	\\s2_sp64_ship\.exe$	dxgi.hideNvidiaGpu=False
+g_profiles	D3D11 GAMES	149	Call of Duty Ghosts	\\iw6sp64_ship\.exe$	dxvk.zeroShaderScratchMemory=True
+g_profiles	D3D11 GAMES	153	Need for Speed 2015	\\NFS16\.exe$	dxgi.hideNvidiaGpu=False
+g_profiles	D3D11 GAMES	157	Mass Effect Andromeda	\\MassEffectAndromeda\.exe$	dxgi.hideNvidiaGpu=False
+g_profiles	D3D11 GAMES	161	Mirror`s Edge Catalyst	\\MirrorsEdgeCatalyst(Trial)?\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	165	Star Wars Battlefront (2015)	\\starwarsbattlefront(trial)?\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	169	NieR Replicant	\\NieR Replicant ver\.1\.22474487139\.exe	d3d11.cachedDynamicResources=vi
+g_profiles	D3D11 GAMES	173	Hitman 2	\\HITMAN2\.exe$	dxgi.customVendorId=10de; d3d11.cachedDynamicResources=c
+g_profiles	D3D11 GAMES	178	Modern Warfare Remastered	\\h1(_[ms]p64_ship|-mod)\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	182	H2M-Mod	\\h2m-mod\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	187	HMW-Mod	\\hmw-mod\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	192	Infinite Warfare	\\iw7(_ship|-mod)\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	197	Modern Warfare 2 Campaign Remastered	\\MW2CR\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	204	Crysis 3	\\Crysis3\.exe$	dxgi.hideNvidiaGpu=False; d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	211	Crysis 3 Remastered	\\Crysis3Remastered\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	217	Atelier series	\\Atelier_(Ayesha|Escha_and_Logy|Shallie)(_EN)?\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	221	Atelier Firis	\\A18\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	225	Atelier Rorona/Totori/Meruru	\\A(11R|12V|13V)_x64_Release(_en)?\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	229	Atelier_(Lulua|Lydie_and_Suelle|Ryza(_2|_3)?|Sophie_2) (from exe name)	\\Atelier_(Lulua|Lydie_and_Suelle|Ryza(_2|_3)?|Sophie_2)\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	233	Atelier_(Lydie_and_Suelle|Firis|Sophie)_DX (from exe name)	\\Atelier_(Lydie_and_Suelle|Firis|Sophie)_DX\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	237	Fairy Tail	\\FAIRY_TAIL\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	241	Nights of Azure	\\CNN\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	245	Star Wars Battlefront II	\\starwarsbattlefrontii\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	250	F1 games	\\F1_20(1[89]|[2-9][0-9])\.exe$	d3d11.forceComputeLdsBarriers=True
+g_profiles	D3D11 GAMES	255	Darksiders Warmastered	\\darksiders1\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	259	Monster Hunter World	\\MonsterHunterWorld\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	263	Kingdome Come	\\KingdomCome\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	267	Homefront	\\Homefront2_Release\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	271	Sniper Ghost Warrior Contracts	\\SGWContracts\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	275	Armored Warfare	\\armoredwarfare\.exe$	d3d11.cachedDynamicResources=c
+g_profiles	D3D11 GAMES	279	Nioh 2	\\nioh2\.exe$	dxgi.deferSurfaceCreation=True; dxvk.zeroMappedMemory=True
+g_profiles	D3D11 GAMES	285	Crazy Machines 3	\\cm3\.exe$	dxgi.customDeviceDesc=DXVK Device
+g_profiles	D3D11 GAMES	292	World of Final Fantasy	\\WOFF\.exe$	d3d11.disableMsaa=True; dxgi.customDeviceDesc=DXVK Device
+g_profiles	D3D11 GAMES	297	Mary Skelter 2	\\MarySkelter2\.exe$	d3d11.disableMsaa=True
+g_profiles	D3D11 GAMES	302	Final Fantasy XIV	\\ffxiv_dx11\.exe$	d3d11.cachedDynamicResources=vi
+g_profiles	D3D11 GAMES	307	Final Fantasy XV	\\ffxv_s\.exe$	d3d11.relaxedGraphicsBarriers=True
+g_profiles	D3D11 GAMES	312	God of War	\\GoW\.exe$	d3d11.relaxedBarriers=True; dxgi.hideNvidiaGpu=False; dxgi.maxFrameLatency=1
+g_profiles	D3D11 GAMES	318	AoE 2 DE	\\AoE2DE_s\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	322	Assassin's Creed 3 and 4	\\ac(3|4bf)[sm]p\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	326	Stranger of Paradise	\\SOPFFO\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	330	Small Radios Big Televisions	\\SRBT\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D11 GAMES	334	A Way Out	\\AWayOut(_friend)?\.exe$	dxgi.maxFrameLatency=1
+g_profiles	D3D11 GAMES	339	Garden Warfare 2	\\GW2\.Main_Win64_Retail\.exe$	dxgi.customVendorId=10de
+g_profiles	D3D11 GAMES	343	DayZ	\\DayZ_x64\.exe$	d3d11.cachedDynamicResources=cr
+g_profiles	D3D11 GAMES	349	Stray	\\Stray-Win64-Shipping\.exe$	d3d11.relaxedGraphicsBarriers=True
+g_profiles	D3D11 GAMES	354	Metal Gear Solid V	\\MgsGroundZeroes\.exe$	dxgi.maxDeviceMemory=4095
+g_profiles	D3D11 GAMES	359	Shantae and the Pirate's Curse	\\ShantaeCurse\.exe$	dxgi.maxFrameRate=-60
+g_profiles	D3D11 GAMES	364	Mighty Switch Force! Collection	\\MSFC\.exe$	dxgi.maxFrameRate=-60
+g_profiles	D3D11 GAMES	369	The Evil Within 2	\\TEW2\.exe$	dxgi.maxFrameRate=-120
+g_profiles	D3D11 GAMES	374	Sonic Frontiers	\\SonicFrontiers\.exe$	dxgi.maxFrameLatency=1
+g_profiles	D3D11 GAMES	379	SpellForce 3 Reforced & expansions	\\SF3ClientFinal\.exe$	d3d11.cachedDynamicResources=v
+g_profiles	D3D11 GAMES	383	Tom Clancy's Ghost Recon Breakpoint	\\GRB\.exe$	dxgi.hideNvidiaGpu=False
+g_profiles	D3D11 GAMES	387	GTA V performance issues	\\GTA5\.exe$	d3d11.cachedDynamicResources=vi
+g_profiles	D3D11 GAMES	392	Crash Bandicoot N	\\CrashBandicootNSaneTrilogy\.exe$	dxgi.syncInterval=1
+g_profiles	D3D11 GAMES	405	Fallout 76	\\Fallout76\.exe$	dxgi.syncInterval=1
+g_profiles	D3D11 GAMES	411	Bladestorm Nightmare	\\BLADESTORM Nightmare\\Launch_(EA|JP)\.exe$	dxgi.maxFrameRate=-60
+g_profiles	D3D11 GAMES	417	Vindictus d3d11 CPU bound perf	\\Vindictus(_x64)?\.exe$	d3d11.cachedDynamicResources=cr; dxvk.zeroMappedMemory=True
+g_profiles	D3D11 GAMES	422	Riders Republic	\\RidersRepublic(_BE)?\.exe$	dxgi.hideAmdGpu=True
+g_profiles	D3D11 GAMES	427	Kenshi	\\kenshi_x64\.exe$	d3d11.cachedDynamicResources=v
+g_profiles	D3D11 GAMES	433	Granblue Relink	\\granblue_fantasy_relink\.exe$	d3d11.relaxedGraphicsBarriers=True; d3d11.exposeDriverCommandLists=False; dxgi.hideNvidiaGpu=False
+g_profiles	D3D11 GAMES	440	Crysis 1/Warhead	\\Crysis(64)?\.exe$	d3d9.maxFrameRate=-1; dxgi.maxFrameRate=-1
+g_profiles	D3D11 GAMES	445	EDF6	\\EDF6\.exe$	d3d11.enableContextLock=True
+g_profiles	D3D11 GAMES	450	Kena	\\Kena-Win64-Shipping\.exe$	dxgi.hideIntelGpu=True
+g_profiles	D3D11 GAMES	455	GTA Definitive Edition trilogy	\\(LibertyCity|ViceCity|SanAndreas)\.exe$	dxgi.enableUe4Workarounds=True
+g_profiles	D3D11 GAMES	460	Warcraft 3 Reforged	\\x86_64\\Warcraft III\.exe$	dxvk.hideIntegratedGraphics=True
+g_profiles	D3D11 GAMES	464	Earth Defense Force 5	\\EDF5\.exe$	dxgi.tearFree=False; dxgi.syncInterval=1
+g_profiles	D3D11 GAMES	470	The Hurricane of the Varstray	\\Varstray_steam(_demo)?\.exe$	dxgi.maxFrameRate=-60
+g_profiles	D3D11 GAMES	475	Watch Dogs 2	\\WatchDogs2\.exe$	d3d11.forceComputeUavBarriers=True
+g_profiles	D3D11 GAMES	480	Rocketbirds 2	\\Rocketbirds 2\\Game\.exe$	d3d11.disableDirectImageMapping=True
+g_profiles	D3D11 GAMES	485	LEGO City Undercover	\\LEGOLCUR_DX11\.exe$	d3d11.disableDirectImageMapping=True
+g_profiles	D3D11 GAMES	490	Wargame	\\Wargame European Escalation\\WarGame\.exe$	dxgi.hideNvidiaGpu=True
+g_profiles	D3D11 GAMES	494	Guilty Gear	\\GuiltyGear\.exe$	dxgi.maxFrameRate=-60
+g_profiles	D3D11 GAMES	498	Everybody's Gone to the Rapture	\\Rapture_Release\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D11 GAMES	507	Total War Pharaoh Dynasties	\\Pharaoh\.exe$	d3d11.disableDirectImageMapping=True; d3d11.forceComputeLdsBarriers=True; dxvk.enableImplicitResolves=False; dxvk.zeroMappedMemory=True
+g_profiles	D3D11 GAMES	514	Skyrim Speshul Edition	\\SkyrimSE\.exe$	d3d11.cachedDynamicResources=a
+g_profiles	D3D9 GAMES	523	A Hat in Time	\\HatinTimeGame\.exe$	d3d9.lenientClear=True
+g_profiles	D3D9 GAMES	527	Anarchy Online	\\anarchyonline\.exe$	d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	531	Borderlands	\\Borderlands\.exe$	d3d9.lenientClear=True
+g_profiles	D3D9 GAMES	537	Borderlands 2	\\Borderlands2\.exe$	d3d9.lenientClear=True; d3d9.supportDFFormats=False; d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	543	Borderlands	\\BorderlandsPreSequel\.exe$	d3d9.lenientClear=True; d3d9.supportDFFormats=False
+g_profiles	D3D9 GAMES	548	Gothic 3	\\Gothic(3|3Final| III Forsaken Gods)\.exe$	d3d9.supportDFFormats=False
+g_profiles	D3D9 GAMES	552	Sonic Adventure 2	\\Sonic Adventure 2\\(launcher|sonic2app)\.exe$	d3d9.floatEmulation=Strict; d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	577	Dead Space	\\Dead Space\.exe$	d3d9.supportDFFormats=False; d3d9.maxFrameRate=-60; d3d9.presentInterval=1
+g_profiles	D3D9 GAMES	585	Dead Space 2	\\deadspace2\.exe$	d3d9.maxFrameRate=-60; d3d9.presentInterval=1
+g_profiles	D3D9 GAMES	590	Halo CE/HaloPC	\\halo(ce)?\.exe$	d3d9.customVendorId=1002; d3d9.customDeviceId=4172; d3d9.forceSamplerTypeSpecConstants=True; d3d9.ignoreDefaultBufferLockRange=True
+g_profiles	D3D9 GAMES	616	Counter Strike	\\csgo\.exe$	d3d9.hideNvidiaGpu=True; d3d9.forceDrawTimeBufferUpload=True
+g_profiles	D3D9 GAMES	621	Vampire	\\vampire\.exe$	d3d9.deferSurfaceCreation=True; d3d9.memoryTrackTest=True; d3d9.maxAvailableMemory=1024
+g_profiles	D3D9 GAMES	627	Senran Kagura Shinovi Versus	\\SKShinoviVersus\.exe$	d3d9.forceAspectRatio=16:9
+g_profiles	D3D9 GAMES	631	Skyrim (NVAPI)	\\TESV\.exe$	d3d9.hideNvidiaGpu=True
+g_profiles	D3D9 GAMES	635	Hyperdimension Neptunia U	\\Neptunia\.exe$	d3d9.forceAspectRatio=16:9
+g_profiles	D3D9 GAMES	646	GTA IV (NVAPI)	\\(GTAIV|EFLC)\.exe$	d3d9.hideNvidiaGpu=True; dxgi.maxDeviceMemory=128; d3d9.supportDFFormats=False; d3d9.deviceLossOnFocusLoss=True
+g_profiles	D3D9 GAMES	657	Battlefield 2 & Battlefield 2142	\\(BF2|BF2142|PRBF2)\.exe$	d3d9.deviceLossOnFocusLoss=True; d3d9.countLosableResources=False
+g_profiles	D3D9 GAMES	662	SpellForce 2 Series	\\SpellForce2.*\.exe$	d3d9.forceSamplerTypeSpecConstants=True
+g_profiles	D3D9 GAMES	670	Tomb Raider	\\(trl|tra|tru)\.exe$	d3d9.cachedWriteOnlyBuffers=True; d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	675	Everquest	\\eqgame\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	679	Dark Messiah of Might & Magic	\\mm\.exe$	d3d9.deferSurfaceCreation=True; d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	684	Mafia 2	\\mafia2\.exe$	d3d9.customVendorId=10de; d3d9.customDeviceId=0402
+g_profiles	D3D9 GAMES	690	Warhammer	\\(WAR(-64)?|WARTEST(-64)?)\.exe$	d3d9.hideNvidiaGpu=True
+g_profiles	D3D9 GAMES	694	Dragon Nest	\\DragonNest_x64\.exe$	d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	698	Dal Segno	\\DST\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D9 GAMES	702	Kohan II	\\k2\.exe$	d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	706	Time Leap Paradise SUPER LIVE	\\tlpsl\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D9 GAMES	710	Ninja Gaiden Sigma 1/2	\\NINJA GAIDEN SIGMA(2)?\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D9 GAMES	714	Demon Stone	\\Demonstone\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	719	Far Cry 1	\\FarCry\.exe$	d3d9.hideAmdGpu=True
+g_profiles	D3D9 GAMES	723	Sine Mora EX	\\SineMoraEX\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	727	Red Orchestra 2	\\ROGame\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	731	Dark Souls II	\\DarkSoulsII\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	735	Dogfight 1942	\\Dogfight1942\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	739	Bayonetta	\\Bayonetta\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	743	Rayman Origins	\\Rayman Origins\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	747	Guilty Gear Xrd -Relevator	\\GuiltyGearXrd\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	751	Richard Burns Rally	\\RichardBurnsRally_SSE\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	755	BlazBlue Centralfiction	\\BBCF\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	759	Limbo	\\limbo\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	764	Escape from Tarkov launcher	\\BsgLauncher\.exe$	d3d9.shaderModel=1
+g_profiles	D3D9 GAMES	771	Star Wars The Force Unleashed 2	\\SWTFU2\.exe$	d3d9.forceSamplerTypeSpecConstants=True
+g_profiles	D3D9 GAMES	777	Myst V End of Ages	\\eoa\.exe$	d3d9.cachedWriteOnlyBuffers=True; d3d9.countLosableResources=False
+g_profiles	D3D9 GAMES	782	Supreme Commander & Forged Alliance Forever	\\(SupremeCommander|ForgedAlliance)\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	787	Bionic Commando	\\bionic_commando\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	792	Beyond Good And Evil	\\BGE\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	797	King Of Fighters XIII	\\kof(xiii|13_win32_Release)\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	802	YS Origin	\\yso_win\.exe$	d3d9.maxFrameLatency=1
+g_profiles	D3D9 GAMES	806	Saints Row 2	\\SR2_pc\.exe$	d3d9.textureMemory=0
+g_profiles	D3D9 GAMES	811	The Witcher (2007)	\\witcher\.exe$	d3d9.maxFrameRate=-300
+g_profiles	D3D9 GAMES	816	Guitar Hero World Tour	\\(GHWT|GHWT_Definitive)\.exe$	d3d9.textureMemory=16
+g_profiles	D3D9 GAMES	820	The Ship (2004)	\\ship\.exe$	d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	824	SiN Episodes Emergence	\\SinEpisodes\.exe$	d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	828	Hammer World Editor	\\(hammer(plusplus)?|mallet|wc)\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	834	Sonic & All-Stars Racing Transformed	\\ASN_App_PcDx9_Final\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	839	Final Fantasy XIV	\\ffxiv\.exe$	d3d9.textureMemory=0
+g_profiles	D3D9 GAMES	844	Alien Rage	\\(ShippingPC-AFEARGame|ARageMP)\.exe$	d3d9.customVendorId=10de; d3d9.customDeviceId=05E0; dxgi.hideNvidiaGpu=False
+g_profiles	D3D9 GAMES	851	Battle Fantasia Revised Edition	\\bf10\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	857	Codename Panzers Phase One/Two	\\(PANZERS|PANZERS_Phase_2)\.exe$	d3d9.deferSurfaceCreation=True; d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	863	DC Universe Online	\\DCGAME\.EXE$	d3d9.deviceLossOnFocusLoss=True
+g_profiles	D3D9 GAMES	868	Halo Online	\\eldorado\.exe$	d3d9.floatEmulation=Strict; d3d9.allowDirectBufferMapping=False
+g_profiles	D3D9 GAMES	874	Injustice	\\injustice\.exe$	d3d9.allowDirectBufferMapping=False
+g_profiles	D3D9 GAMES	878	STEINS;GATE ELITE	\\SG_ELITE\\Game\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	882	The Incredibles	\\IncPC\.exe$	d3d9.maxFrameRate=59
+g_profiles	D3D9 GAMES	886	Conflict Vietnam	\\Vietnam\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	890	Project	\\Snowblind\.(SP|MP|exe)$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	894	Aviary Attorney	\\Aviary Attorney\\nw\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	898	Drakensang	\\drakensang\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D9 GAMES	902	Age of Empires 2	\\AoK HD\.exe$	d3d9.maxFrameLatency=1
+g_profiles	D3D9 GAMES	906	Battlestations Midway	\\Battlestationsmidway\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	915	Sonic CD	\\soniccd\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	919	UK Truck Simulator 1	\\UK Truck Simulator\\bin\\win_x86\\game\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	925	d3d9 Supreme Ruler game series	\\SupremeRuler(Ultimate|GreatWar|1936|CW)\.exe$	d3d9.countLosableResources=False
+g_profiles	D3D9 GAMES	930	Operation Flashpoint	\\RedRiver\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	934	Dark Void	\\ShippingPC-SkyGame\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	940	9th Dawn II	\\ninthdawnii\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D9 GAMES	944	Delta Force	\\(DFX|dfx2)\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	950	Prototype	\\prototypef\.exe$	d3d9.hideAmdGpu=True; dxgi.maxDeviceMemory=2047
+g_profiles	D3D9 GAMES	956	STAR WARS	\\SWTFU\.exe$	d3d9.deviceLossOnFocusLoss=True
+g_profiles	D3D9 GAMES	963	Fallout New Vegas	\\Fallout( -)? New Vegas.*\\(FalloutNV)?(Launcher)?\.exe$	d3d9.floatEmulation=Strict; d3d9.customVendorId=1002
+g_profiles	D3D9 GAMES	969	Dungeons and Dragons	\\Dragonshard\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	979	WRC4	\\WRC4\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	984	Splinter Cell Conviction	\\conviction_game\.exe$	dxgi.customVendorId=10de; dxgi.customDeviceId=05e0; dxgi.customDeviceDesc=GeForce GTX 295
+g_profiles	D3D9 GAMES	990	Resident Evil	\\RaccoonCity\.exe$	d3d9.textureMemory=0
+g_profiles	D3D9 GAMES	995	APB	\\APB\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	999	Battle Mages	\\Battle Mages\\mages\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	1004	Prince of Persia (2008)	\\Prince( of Persia|OfPersia_Launcher)\.exe$	d3d9.maxFrameRate=240
+g_profiles	D3D9 GAMES	1009	F.E.A.R 1 & expansions	\\FEAR(MP|XP|XP2)?\.exe$	d3d9.maxFrameRate=-360
+g_profiles	D3D9 GAMES	1014	Secret World Legends	\\SecretWorldLegends\.exe$	d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	1020	Far Cry 2	\\(FarCry2|farcry2game)\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	1025	Arcana Heart 3 Love Max + Xtend version	\\(AH3LM|AALib)\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	1030	May Payne 3	\\MaxPayne3\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	1036	Star Wars Empire at War & expansion	\\(StarWarsG|sweaw|swfoc)\.exe$	d3d9.maxAvailableMemory=2048; d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	1042	CivCity	\\CivCity Rome\.exe$	d3d9.customVendorId=10de
+g_profiles	D3D9 GAMES	1052	Silent Hill 2 (2001)	\\sh2pc\.exe$	d3d9.extraFrontbuffer=True
+g_profiles	D3D9 GAMES	1057	Lego Indiana Jones	\\LEGOIndy\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	1062	Lego Batman	(\\LEGOBatman|LegoBatman\\Game)\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D9 GAMES	1066	Thumper	\\THUMPER_dx9\.exe$	d3d9.floatEmulation=Strict
+g_profiles	D3D9 GAMES	1071	Red Orchestra	\\RedOrchestra\.exe$	d3d9.deviceLossOnFocusLoss=True; d3d9.countLosableResources=False
+g_profiles	D3D9 GAMES	1076	Pirate Hunter	\\PH\.exe$	d3d9.memoryTrackTest=True; d3d9.maxAvailableMemory=2048
+g_profiles	D3D9 GAMES	1082	Battle Engine Aquila	\\BEA\.exe$	d3d9.customVendorId=10de; d3d9.customDeviceId=0330; d3d9.customDeviceDesc=NVIDIA GeForce FX 5900 Ultra
+g_profiles	D3D9 GAMES	1090	Astebreed	\\Astebreed\.exe$	d3d9.countLosableResources=False; d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	1095	Dungeon Lords	\\(DLSteamEdition|dlords)\.exe$	d3d9.textureMemory=0
+g_profiles	D3D9 GAMES	1100	Test Drive Unlimited 2	\\TestDrive2\.exe$	d3d9.deviceLossOnFocusLoss=True
+g_profiles	D3D9 GAMES	1107	Perilous Warp	\\Perilous Warp\\system(64)?\\game\.exe$	d3d9.hideNvidiaGpu=True
+g_profiles	D3D9 GAMES	1112	AquaNox 2	\\AN2\.dat$	d3d9.modeCountCompatibility=True
+g_profiles	D3D9 GAMES	1117	Psi-Ops	\\PsiOps\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	1123	Alone in the Dark (2008)	\\Alone\.exe$	d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	1128	Scarface	\\Scarface\.exe$	d3d9.allowDiscard=False
+g_profiles	D3D9 GAMES	1134	Heroes of Annihilated Empires	\\Heroes of Annihilated Empires.*\\engine\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D9 GAMES	1139	RaceRoom Racing Experience	\\RRRE(64)?\.exe$	d3d9.hideNvidiaGpu=True
+g_profiles	D3D9 GAMES	1143	Blitzkrieg 2	\\Blitzkrieg 2( - Fall of the Reich| - Liberation)?\\bin\\game\.exe$	d3d9.memoryTrackTest=True
+g_profiles	D3D9 GAMES	1149	(BioDungeon|BioLab2|MineDungeon2) (from exe name)	\\(BioDungeon|BioLab2|MineDungeon2)\.exe$	d3d9.countLosableResources=False
+g_profiles	D3D9 GAMES	1153	Ridge Racer Unbounded	\\RRU(_demo)?\.exe$	dxvk.zeroMappedMemory=True
+g_profiles	D3D9 GAMES	1158	Sims 3	\\TS3(W)?\.exe$	d3d9.customVendorId=10de; d3d9.customDeviceId=1080; d3d9.customDeviceDesc=Geforce GTX 580
+g_profiles	D3D9 GAMES	1165	Sid Meier's Pirates!	\\Pirates!\.exe$	d3d9.countLosableResources=False
+g_profiles	D3D9 GAMES	1170	Warhammer 40,000	\\W40k(_gog)?\.exe$	dxvk.zeroMappedMemory=True
+g_profiles	D3D9 GAMES	1175	Insurgency	\\insurgency\.exe$	d3d9.forceDrawTimeBufferUpload=True
+g_profiles	D3D9 GAMES	1181	SimCity Societies	\\SCSDestinations\.exe$	d3d9.supportCubeDepthFormats=True
+g_profiles	D3D9 GAMES	1186	Splinter Cell	\\(SplinterCell4|SCDA_online)\.exe$	d3d9.hideAmdGpu=True
+g_profiles	D3D9 GAMES	1191	Splinter Cell	\\splintercell3\.exe$	d3d9.ignoreDefaultBufferLockRange=True
+g_profiles	D3D8 GAMES	1200	Duke Nukem Forever (2001)	\\DukeForever\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D8 GAMES	1204	Anito	\\Anito\.exe$	d3d9.memoryTrackTest=True; d3d9.maxAvailableMemory=1024
+g_profiles	D3D8 GAMES	1209	Railroad Tycoon 3	\\RT3\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D8 GAMES	1216	Pure Pinball 2.0 REDUX	\\Pure Pinball 2\.0 REDUX\.exe$	d3d8.forceVsDecl=0:2,4:2,7:4,9:1,8:1
+g_profiles	D3D8 GAMES	1223	Need for Speed	\\nfs4\.exe$	d3d9.memoryTrackTest=True; d3d9.maxAvailableMemory=1024
+g_profiles	D3D8 GAMES	1228	Need for Speed	\\NFSHP2\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D8 GAMES	1233	Project I.G.I	\\igi2\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D8 GAMES	1238	Treasure Planet	\\TP_Win32\.exe$	d3d8.forceVsDecl=0:2,3:2,6:4,7:1
+g_profiles	D3D8 GAMES	1242	Scrapland (Remastered)	\\Scrap\.exe$	d3d9.deferSurfaceCreation=True
+g_profiles	D3D8 GAMES	1246	V-Rally 3	\\VRally3(Demo)?\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D8 GAMES	1252	Soldiers	\\Soldiers\.exe$	d3d9.memoryTrackTest=True; d3d9.maxAvailableMemory=512
+g_profiles	D3D8 GAMES	1258	Cossacks II	\\Cossacks II.*\\engine\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D8 GAMES	1262	Alexander	\\Alexander\\Data\\engine\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D8 GAMES	1268	3DMark2001 (SE)	\\3DMark2001(SE)?\.exe$	d3d9.allowDirectBufferMapping=False
+g_profiles	D3D8 GAMES	1272	Delta Force	\\dfbhd\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D8 GAMES	1276	X2	\\X2\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D8 GAMES	1281	The Lord of the Rings	\\Fellowship\.exe$	d3d9.maxFrameRate=-60; d3d8.placeP8InScratch=True
+g_profiles	D3D8 GAMES	1287	Inquisitor (2009)	\\Inquisitor\.exe$	d3d9.countLosableResources=False
+g_profiles	D3D8 GAMES	1291	Art of Murder FBI Confidential	\\Art of Murder - FBI Confidential\\game\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D8 GAMES	1295	Max Payne 1	\\MaxPayne\.exe$	d3d9.allowDirectBufferMapping=False
+g_profiles	D3D8 GAMES	1299	FIFA Football 2003	\\fifa2003(demo)?\.exe$	d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D8 GAMES	1305	Splinter Cell	\\offline\\system\\SplinterCell2\.exe$	d3d9.maxFrameRate=-60; d3d8.scaleDref=24
+g_profiles	D3D8 GAMES	1311	Splinter Cell	\\Splinter Cell Pandora Tomorrow\\system\\SplinterCell2\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D8 GAMES	1316	Chrome	\\Chrome(Single|Net)\.exe$	d3d9.maxFrameRate=-60
+g_profiles	D3D8 GAMES	1322	Rayman 3	\\Rayman3\.exe$	d3d9.maxFrameRate=-60; d3d8.forceLegacyBuffers=True
+g_profiles	D3D8 GAMES	1329	Tom Clancy's Splinter Cell	\\splintercell\.exe$	d3d9.hideAmdGpu=True; d3d9.maxFrameRate=-60; d3d9.deviceLossOnFocusLoss=True; d3d8.scaleDref=24; d3d8.shadowPerspectiveDivide=True
+g_profiles	D3D8 GAMES	1338	Trainz v1.3 (2001)	\\bin\\trainz\.exe$	d3d9.deviceLossOnFocusLoss=True
+g_profiles	D3D8 GAMES	1344	A.I.M	\\AIM\.exe$	d3d9.deviceLossOnFocusLoss=True
+g_profiles	D3D8 GAMES	1350	Star Trek	\\SFC3\.exe$	d3d9.countLosableResources=False
+g_profiles	D3D8 GAMES	1356	GTR	\\GTR (- FIA GT Rac(e)?ing Game|Demo)\\(GTR(Demo)?|(3D)?Config)\.exe$	d3d9.maxAvailableMemory=1024; d3d9.memoryTrackTest=True; d3d9.cachedWriteOnlyBuffers=True
+g_profiles	D3D8 GAMES	1363	Comanche 4	\\c4(lan)?\.exe$	d3d9.customVendorId=10de; d3d9.customDeviceId=0250; d3d9.customDeviceDesc=NVIDIA GeForce4 Ti 4600
+g_profiles	D3D8 GAMES	1370	AquaNox	\\Aqua\.exe$	d3d9.modeCountCompatibility=True
+g_profiles	D3D8 GAMES	1375	Top Spin (2005)	\\TopSpin\.exe$	d3d8.forceLegacyBuffers=True
+g_profiles	D3D8 GAMES	1380	Lego Racers 2	\\LEGO Racers 2\.exe$	d3d9.allowDirectBufferMapping=False
+g_profiles	D3D8 GAMES	1385	Smash Up Derby	\\Smash up Derby\\cars\.exe$	d3d9.allowDirectBufferMapping=False
+g_profiles	D3D8 GAMES	1390	Age of Pirates	\\(Age of Pirates|Sea Dogs).*Caribbean Tales\\ENGINE\.exe$	d3d8.textureUAFGuard=True
+g_profiles	D3D8 GAMES	1395	Age of Pirates 2	\\(Age of Pirates|Sea Dogs).*City of Abandoned Ships\\START\.exe$	d3d8.textureUAFGuard=True
+g_profiles	D3D8 GAMES	1399	Mafia	\\Mafia\\Game\.exe$	d3d9.samplerAnisotropy=16
+g_profiles	D3D8 GAMES	1404	Manhunt	\\manhunt\.exe$	d3d9.maxFrameRate=-60
+g_deckProfiles		1413	Fallout 4	\\Fallout4\.exe$	dxgi.syncInterval=1; dxgi.maxFrameRate=-60

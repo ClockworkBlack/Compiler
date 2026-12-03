@@ -204,6 +204,7 @@ Refinements:
 3. Does the Fold 7's Android 17 kernel expose /dev/ntsync, or does it use the userspace backend like the Odin 3?
 4. Is GameNative's "Turnip Gen8 V30" file the 1 May 2026 StevenMXZ build, and does it have the KGSL zero-timeout fault?
 5. Are GameNative's "DXVK 3.1.1" and "DXVK-GPLASYNC 2.7.1-1" packages ARM64EC while the bundled 2.4.1-gplasync is x86-64? If so, a DXVK A/B also changes the architecture of the DLL (claim 09).
+   *Answered (2 Dec 2026, [upstream DXVK research 20](../../upstream-dxvk/20-dxvk-on-the-fold-7.md)):* no. GameNative's `manifest.json` points both at the WCP hub's standard packages (`DXVK/dxvk-3.1.1.wcp`, `DXVK-GPLASYNC/dxvk-gplasync-2.7.1-1.wcp`), not at the hub's separate ARM64EC releases, so a DXVK version A/B keeps the DLL architecture [doc]; that they are x86-64 like the default is inferred from the hub's naming.
 6. Does DXVK 3.x start under GameNative's wrapper with "Vulkan Version" 1.3, or must it be set to 1.4?
    *Partly answered (2 Dec 2026, [Vulkan research 07](../../vulkan/07-translation-layers.md), section 2):* DXVK's code (the v3.0 tag and main) only requires `apiVersion` 1.3 or higher, plus a fixed list of features; "Vulkan Version" 1.3 passes the version check. Whether the wrapper passes every required feature through is still unknown. A rejected device is logged as `Skipping: Device does not support required feature '…'`.
 7. Does FEX_DISKCACHE=1 work on FEX 2611-gn-13 in an ARM64EC container, and does it collide with GameNative's own code cache?
@@ -229,7 +230,7 @@ Read 2 December 2026 unless a date is given.
 - The412Banner/proton-wine build-p11-20260821: https://github.com/The412Banner/proton-wine/releases/tag/build-p11-20260821
 - GameNative/ntsync-android README (v0.2.0): https://github.com/GameNative/ntsync-android
 - tarikbc/gtav-android README and docs/how-it-works/PERFORMANCE.md (10 and 13 Oct 2026): https://github.com/tarikbc/gtav-android ; https://raw.githubusercontent.com/tarikbc/gtav-android/main/docs/how-it-works/PERFORMANCE.md
-- DXVK releases 2.5, 3.0, 3.0.1 (23 Jul 2026), 3.1 (28 Aug 2026), 3.2 (26 Nov 2026): https://github.com/doitsujin/dxvk/releases ; dxvk.conf and dxvk_device.cpp on master: https://raw.githubusercontent.com/doitsujin/dxvk/master/dxvk.conf ; https://raw.githubusercontent.com/doitsujin/dxvk/master/src/dxvk/dxvk_device.cpp ; driver support wiki: https://github.com/doitsujin/dxvk/wiki/Driver-support
+- DXVK releases 2.5, 3.0, 3.0.1 (tagged 5 Jul 2026; its binaries were re-uploaded on 23 Jul), 3.1 (tagged 27 Aug, published 28 Aug 2026), 3.2 (26 Nov 2026): https://github.com/doitsujin/dxvk/releases ; dxvk.conf and dxvk_device.cpp on master: https://raw.githubusercontent.com/doitsujin/dxvk/master/dxvk.conf ; https://raw.githubusercontent.com/doitsujin/dxvk/master/src/dxvk/dxvk_device.cpp ; driver support wiki: https://github.com/doitsujin/dxvk/wiki/Driver-support
 - VKD3D-Proton 3.1 (28 Oct 2026): https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.1
 - athei/mach9 issue #260 (30 Nov 2026): https://github.com/athei/mach9/issues/260 ; ValveSoftware/Proton issue #8495 (opened 4 Mar 2025): https://github.com/ValveSoftware/Proton/issues/8495
 - Arihany/WinlatorWCPHub README (note of 28 Aug 2026): https://github.com/Arihany/WinlatorWCPHub

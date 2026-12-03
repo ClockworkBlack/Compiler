@@ -1,0 +1,25 @@
+variable	read_at
+DXVK_CAPTURE_FRAMES	src/dxvk/dxvk_context.cpp:10949
+DXVK_CONFIG	src/util/config/config.cpp:1749
+DXVK_CONFIG_FILE	src/util/config/config.cpp:1748
+DXVK_DEBUG	src/dxvk/dxvk_instance.cpp:168
+DXVK_ENABLE_NVAPI	src/dxgi/dxgi_options.cpp:139
+DXVK_FILTER_DEVICE_NAME	src/dxvk/dxvk_device_filter.cpp:20
+DXVK_FILTER_DEVICE_UUID	src/dxvk/dxvk_device_filter.cpp:21
+DXVK_FORCE_WINDOWED	src/d3d9/d3d9_swapchain.cpp:859
+DXVK_HDR	src/dxgi/dxgi_options.cpp:238
+DXVK_HUD	src/dxvk/hud/dxvk_hud_item.cpp:31
+DXVK_LOG_LEVEL	src/util/log/log.cpp:155
+DXVK_LOG_PATH	src/dxvk/dxvk_hang.cpp:349 src/util/log/log.cpp:125
+DXVK_NO_VR	src/dxvk/dxvk_openvr.cpp:26
+DXVK_SHADER_CACHE	src/dxvk/dxvk_device.cpp:39
+DXVK_SHADER_CACHE_PATH	src/dxvk/dxvk_shader_cache.cpp:613
+DXVK_SHADER_DUMP_PATH	src/d3d11/d3d11_options.cpp:60 src/d3d9/d3d9_options.cpp:113 src/dxvk/dxvk_shader.cpp:74
+DXVK_WSI_DRIVER	src/wsi/wsi_platform.cpp:36
+ENABLE_GAMESCOPE_WSI	src/dxvk/dxvk_presenter.cpp:52
+ENABLE_VULKAN_RENDERDOC_CAPTURE	src/dxvk/dxvk_instance.cpp:171
+HOME	src/dxvk/dxvk_shader_cache.cpp:624
+LOCALAPPDATA	src/dxvk/dxvk_shader_cache.cpp:617
+MESA_VK_TRACE	src/dxvk/dxvk_instance.cpp:172
+SteamDeck	src/util/config/config.cpp:1721
+XDG_CACHE_HOME	src/dxvk/dxvk_shader_cache.cpp:621
