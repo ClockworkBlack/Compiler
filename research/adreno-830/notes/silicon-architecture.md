@@ -556,7 +556,7 @@ Assumptions:
 ### Inferences
 - **GMEM left for tiles:** 12,288 KiB − 6 × (32 + 48 + 24 + 16 + 256) KiB = 12,288 − 2,256 = **10,032 KiB** (10,272,768 B) = 418 blocks of 24,576 B.
 - **Pixels per tile at 8 B per pixel:** 209 blocks each for colour and depth, × 24,576 B ÷ 4 B = **1,284,096 px**. The other formats are in Table 4.
-  - The script `/tmp/claude-0/-home-user-Compiler/eca3c2f2-ed9e-5014-bb39-1e823b19d7ac/scratchpad/scripts/a830_bins.py` reproduces Turnip's two functions. Hand checks agree: inner screen 2×2 tiles of 1152×992; cover screen 3×1 of 1056×1088.
+  - The script [`../tools/a830_tiles.py`](../tools/a830_tiles.py) (the fact-check's independent rebuild; this researcher's own script was not kept) reproduces Turnip's two functions. Hand checks agree: inner screen 2×2 tiles of 1152×992; cover screen 3×1 of 1056×1088.
 - **GMEM per slice:** about 4 MiB (12 ÷ 3), if Qualcomm's "dedicated memory for each slice" means an equal split. How tiles are spread over slices is not documented.
 - **The preemption record holds the GMEM.** It is GMEM plus about 1.1–1.3 MiB on all three generations:
 
