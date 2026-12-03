@@ -619,4 +619,4 @@ To refresh this file for a new pin:
 - The launcher's build scripts and the contents of its `.wcp` packages: [lead].
 - Commits of 2025 before FEX-2512.
 
-<!-- anchors-ignore: YYMM FEX-YYMM FEX_MAXINST X86_TRAPNO_DE FEXMem_BlockLinks DST_RAX SRC_RCX SRC_RAX DST_RDX TOP_DOWN DCZID_EL0 tu_override_uncached_as_cache_coherent DefaultVersion.java FEXCORE ExitFunctionLink State.rip clzero | release names, decoder flag names that no longer exist, Windows and launcher names quoted from commit titles, issue titles and the launcher's code -->
+<!-- anchors-ignore: CompileService CONTEXT_ARM64_FEX_YMMSTATE ExitOnHLT YYMM FEX-YYMM FEX_MAXINST X86_TRAPNO_DE FEXMem_BlockLinks DST_RAX SRC_RCX SRC_RAX DST_RDX TOP_DOWN DCZID_EL0 tu_override_uncached_as_cache_coherent DefaultVersion.java FEXCORE ExitFunctionLink State.rip clzero | names removed in 2026, release names, decoder flag names that no longer exist, Windows and launcher names quoted from commit titles, issue titles and the launcher's code -->
