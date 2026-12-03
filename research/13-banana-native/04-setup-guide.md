@@ -1,12 +1,14 @@
 # 13.4 Setting Banana Native up on the Fold 7
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 > Part of [report 13](README.md). Read its status box first: where this file and [STATE.md](../STATE.md) disagree, STATE.md wins. On the owner's phone the official app is the pack source and the [Banana Native F7 build](../../banana/README.md) is the one to play on; for caps and scenery settings use [FPS 03](../fps/03-ocarina-of-time-in-banana-native.md) and [objects/README.md](../objects/README.md).
 
 ## 4. Step-by-Step Setup on the Fold 7
 
 ### 4.1 Get a legitimate build
 
-1. Download **only** from the official releases page: `https://git.eden-emu.dev/moceure/BananaNative/releases` (or Wick3dPhant0m/BananaNative after the transfer). The README warns: "Nobody from the project will ask you for money, keys or game files." Mirror sites such as "switch2e.com", APK-hosting pages and GitHub copies are not official.
+1. Download **only** from the official releases page: `https://git.eden-emu.dev/moceure/BananaNative/releases` (or Wick3dPhant0m/BananaNative after the transfer). *Corrected 3 Dec 2026 ([01](01-identity-and-history.md), section 1.1, and [banana/pins.env](../../banana/pins.env)):* the transfer took place on 30 Nov 2026, so the releases page is now `https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases`, where the F7 build downloads v0.3.54 from; the old address redirects. The README warns: "Nobody from the project will ask you for money, keys or game files." Mirror sites such as "switch2e.com", APK-hosting pages and GitHub copies are not official.
 2. **Check the SHA-256** before installing:
 
 | APK | Date | SHA-256 |
@@ -55,7 +57,7 @@ Install a driver: Settings › GPU driver › **Install… › Download…** (li
 
 | Setting | Recommended starting value | Notes |
 |---|---|---|
-| Frame-rate cap | **30** (OoT ships with a 60 cap) | "A steady 30 beats 25 to 40"; since v0.3.51 the GPU clock floor follows the cap, so less heat. *Repository:* 20 before open areas |
+| Frame-rate cap | **30** (OoT ships with a 60 cap) | "A steady 30 beats 25 to 40"; since v0.3.51 the GPU clock floor follows the cap, so less heat. *Corrected 3 Dec 2026 ([report 12](../12-fold7-heat-fix/04-build-changes.md), section 1):* not on this phone's kernel, which takes only the highest clock: up to v0.3.54 the floor asked for the top GPU clock in every scene at the 30 cap. The F7 build's patch 0005 lets menus, the title and loading go to the governor. *Repository:* 20 before open areas |
 | Resolution | **Performance** preset (OoT: 1280×720 window, about 960×540 scene) | Then try Balanced once the phone runs cool |
 | Aspect | **10:9** or Screen shape (inner), **21:9** (cover) | Where the game supports it |
 | OoT Draw distance | **Medium (150)** | The biggest saving: about 2,600 → about 1,400 objects drawn per frame (Hyrule Field, Adreno 840). *Repository:* it cuts scenery; see objects/README.md |

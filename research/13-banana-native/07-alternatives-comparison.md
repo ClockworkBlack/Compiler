@@ -6,7 +6,7 @@
 
 | Tool | What it runs | Engine | Openness | Use it for |
 |---|---|---|---|---|
-| **Banana Native** v0.3.54 | Switch 2 / Switch, from your own dumps | Native ARM64 + HLE + NVN→Vulkan | MIT, full source | OoT (Switch 2), DK Bananza, Pokopia, MKW |
+| **Banana Native** v0.3.54 | Switch 2 / Switch, from your own dumps | Native ARM64 + HLE + NVN→Vulkan | MIT, full source. *Corrected 3 Dec 2026 ([design-patterns study, 06](design-patterns-and-engines/06-licensing-and-legal.md), section 1):* GPL-3.0-or-later as a whole, full source | OoT (Switch 2), DK Bananza, Pokopia, MKW |
 | **Hokkaido** 0.8.0 | Switch 2 | Eden-lineage emulator **plus** embedded Banana Native | Open (GitHub) | One app with a per-game engine choice; Exynos/Xclipse focus but Snapdragon works |
 | **Peanuts Native** (igawa6) | Switch 1 | Banana Native fork | Open | Switch 1 titles natively (dual-screen extras) |
 | **GameNative** v0.8.x | Windows PC games | Wine + Box64/FEX + DXVK/VKD3D; Steam, Epic, GOG, Amazon integration; v0.8.1 added Steam achievements and a performance HUD | Open source | GTA V (owned on Steam/Epic), store-integrated library |

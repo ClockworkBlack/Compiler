@@ -1,5 +1,7 @@
 # 08. What to do on the Fold 7, in order
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 Each step names the menu as GameNative shows it. Nothing here changes a decision in [STATE.md](../STATE.md); where a step touches GTA V, STATE.md and [kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md) come first. Labels as in the [README](README.md#how-sure-is-this).
 
 ## The answer first
@@ -36,7 +38,7 @@ This gives GameNative runs the same cool-start check that report 12 built for Ba
 2. `upstream_ref`: `645da3f105a03fd8d48e17361d81b15650fd46c1` (the 1.4.2 prerelease). Leave `side_by_side` on.
 3. Install the APK as before ([kit/gamenative/README.md](../../kit/gamenative/README.md), "Build" and "Before installing"). It appears as **GameNative F7** next to the official app.
 
-The four patches apply to that commit without conflicts (2 Dec, `git am`) **[doc]**; the build itself has not been run, so a compile failure is possible **[inferred]**. The F7 app has its own storage: a game played there is downloaded or imported there.
+The four patches apply to that commit without conflicts (2 Dec, `git am`) **[doc]**; the build itself has not been run, so a compile failure is possible **[inferred]**. *Corrected 3 Dec 2026 ([01](01-builds-and-versions.md), section 4):* there are five patches now; the fifth, 0005 (the full Steam client gets Steam's current redistributables manifest), applies to that commit too (3 Dec, plain `git am`; not built). The F7 app has its own storage: a game played there is downloaded or imported there.
 
 What to look at first in it: that Steam signs in; **Settings › Downloads & Storage › Write to external storage** is offered when a USB-C drive is plugged in; a small game starts with **Audio Driver** GNAudio; `adb logcat -s SamsungPerformanceDriver PowerManager` shows "Samsung Performance SDK initialized successfully" when the app starts (GameNative picks its power driver at start-up).
 
@@ -62,7 +64,7 @@ Each one: the same game, the same place in it, 10 minutes or more, FPS limiter a
 | 6 | **In-Game Power Control** on, GPU and CPU max level 3 of 4 | Quick Menu › Power Control | Less heat for the same capped frame rate, if Samsung's SDK obeys **[inferred]** | The SDK does not start, or `time_to_throttle_s` does not improve |
 
 Not on this list, on purpose:
-- **DXVK 3.x as a default**: it needs Vulkan 1.4 and GameNative passes 1.3 ([03](03-components-for-the-adreno-830.md), section 4). One A/B run on a game that already works is fine.
+- **DXVK 3.x as a default**: it needs Vulkan 1.4 and GameNative passes 1.3 ([03](03-components-for-the-adreno-830.md), section 4). One A/B run on a game that already works is fine. *Corrected 3 Dec 2026 ([03](03-components-for-the-adreno-830.md), section 4):* the reason is wrong: DXVK's code asks for Vulkan 1.3, so GameNative's 1.3 does not block it. It stays off this list because 2.4.1-gplasync is the baseline until a first GTA V run exists; after that, newer versions go one at a time in the order given there.
 - **Enable anti-cheat** on a Steam account you care about ([05](05-anti-cheat-mode.md)).
 - **Frame generation** (LSFG-VK) and **Automatic FPS reduction** while proving a frame-rate floor (STATE.md decisions).
 - **Optimize**: it changes things in an order you do not control and judges sessions without checking for a cool start ([04](04-features-and-settings.md), section 2) **[inferred]**. If you try it, use it on a game that is not under test here.

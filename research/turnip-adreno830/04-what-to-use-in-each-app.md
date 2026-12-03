@@ -7,7 +7,7 @@ For the owner's apps on the SM-F966U1, with the menu paths as the apps name them
 | App and game | Driver now | Turnip's role | Why |
 |---|---|---|---|
 | GameNative, GTA V Legacy and Enhanced | **Wrapper + Turnip Gen8 V30** (GameNative's default) | One A/B against a current build, once the game runs | V30 passed the DirectX 12 probe **[F7]** but misses six months of A830 and KGSL fixes ([03](03-community-builds.md)) |
-| Banana Native, Ocarina (Switch 2) | **System** (Qualcomm) | Test arm only | The best Turnip measured on this chip is about 20% slower at Kokiri **[8E]** |
+| Banana Native, Ocarina (Switch 2) | **System** (Qualcomm) | Test arm only | The best Turnip measured on this chip is about 20% slower at Kokiri **[8E]**. *Corrected 3 Dec 2026 (section 2 below):* measured on an AYN Odin 3, a fan-cooled handheld, not a Fold 7 **[8E: AYN Odin 3]** |
 | Dolphin, NFL Street Reborn | **System**, Vulkan backend | Only to clear a glitch | Same advice in this kit's Dolphin template and in a 2026 handheld guide **[other]** |
 | Ship of Harkinian | The app's default | None | No driver choice is documented |
 | Termux / Linux builds | lfdevs or Termux Mesa | The only driver there | Not adrenotools: a system Mesa inside the container |

@@ -21,7 +21,7 @@ Plain-word meanings as used in this folder. "Chapter" points to where a term is 
 | **DXVK Native** | DXVK built as Linux libraries for ports, without Wine (chapter 15) |
 | **Dynamic rendering** | Vulkan 1.3's way of rendering without render-pass objects; DXVK uses only this |
 | **Fast-link** | Joining precompiled pipeline libraries into a usable pipeline at draw time, in microseconds (chapter 07) |
-| **Feature level** | The D3D capability tier a device reports (10_0 … 12_1); the Fold 7 reaches 12_0 in D3D12 |
+| **Feature level** | The D3D capability tier a device reports (10_0 … 12_1); the Fold 7 reaches 12_0 in D3D12. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.1 and 4.1):* on Turnip Gen8 V30 behind GameNative's Wrapper; with the phone's own Qualcomm driver it would most likely stop at 11_1, for want of sparse aliasing **[inferred]** |
 | **FIFO, MAILBOX, IMMEDIATE** | Vulkan present modes: wait for vblank (VSync on), replace the queued frame, or show at once with tearing |
 | **Frame latency** | How many frames the CPU may run ahead of the GPU; DXGI's default is 3 |
 | **GMEM** | Adreno's on-chip tile memory (12 MiB on the A830) used for tiled rendering |

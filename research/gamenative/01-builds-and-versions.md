@@ -1,11 +1,13 @@
 # 01. Which GameNative to run on the Fold 7
 
+> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+
 Written 2 December 2026 from GameNative's own repository (tags, commits and build files read at `645da3f`) and the coverage listed in [sources.md](sources.md). Labels as in the [README](README.md#how-sure-is-this).
 
 ## The answer first
 
 - **Keep the official v1.4.1 for the GTA V work that is in progress.** It is the newest release (25 Nov 2026), and every recorded run on the owner's phone was made on it **[F7]**. Changing the app in the middle of the GTA V tests would change two things at once.
-- **Try v1.4.2 first as our side-by-side F7 build, not over the official app.** The 1.4.2 prerelease was tagged on 2 December (`645da3f`) **[doc]**. Our four GameNative patches apply to it without a single conflict (checked with `git am` on 2 December; not compiled) **[doc]**. The *GameNative F7 build* workflow takes the commit as its `upstream_ref` input, so it is one workflow run (section 5).
+- **Try v1.4.2 first as our side-by-side F7 build, not over the official app.** The 1.4.2 prerelease was tagged on 2 December (`645da3f`) **[doc]**. Our four GameNative patches apply to it without a single conflict (checked with `git am` on 2 December; not compiled) **[doc]**. *Corrected 3 Dec 2026 (section 4):* there are five patches now, and the fifth, 0005, applies to it too. The *GameNative F7 build* workflow takes the commit as its `upstream_ref` input, so it is one workflow run (section 5).
 - **Do not uninstall the official app to switch builds.** Uninstalling deletes its containers and downloads, which includes GTA V **[doc]** ([kit/gamenative/README.md](../../kit/gamenative/README.md)).
 
 ## 1. The release line
@@ -19,7 +21,7 @@ Written 2 December 2026 from GameNative's own repository (tags, commits and buil
 | v1.4.1 | 25 Nov | Gamescope fixes (FPS limit, LSFG, cursor, OpenGL games); Proton 11.0-2 rebuild 13 as default; "Rockstar: launch without internet" **[doc]** |
 | **v1.4.2-prerelease** | **2 Dec** | 42 changes on top of 1.4.1; the Fold 7 items are listed in section 3 **[doc]** |
 
-A prerelease has come about a week before each release this autumn (19 → 25 Nov; 22 Oct → 5 Nov) **[inferred]** from the tag dates. On that pattern 1.4.2 would follow in about a week; nothing published says when **[inferred]**.
+A prerelease has come about a week before each release this autumn (19 → 25 Nov; 22 Oct → 5 Nov) **[inferred]** from the tag dates. On that pattern 1.4.2 would follow in about a week; nothing published says when **[inferred]**. *Corrected 3 Dec 2026 (the dates in the table above):* the gaps were 6 days for 1.4.1 and 14 days for 1.4.0, so on that pattern 1.4.2 would follow in one to two weeks.
 
 Members get "early access to builds" as well as the paid features (the in-app membership text) **[doc]**. Those builds were not examined here.
 
@@ -46,7 +48,7 @@ All 42 commits between `v1.4.1` and `v1.4.2-prerelease` were read **[doc]**. The
 | **No crash on Android 17** when a custom driver loads (the adrenotools linker trick moved out of a library constructor; the five wrapper archives were replaced) | #2520 (27 Nov) | The owner's phone is on Android 16, so this only matters after a One UI 9 update. STATE.md says not to update yet |
 | **USB drives as install targets on Samsung phones**, and Steam downloads that finish on them | #2527 (30 Nov), #2542 (2 Dec) | Samsung mounts a USB drive only at `/mnt/media_rw/<id>`; before this, *Write to external storage* stayed greyed out, then every Steam download to the drive stopped at 0% on its first file. The commits name a Galaxy S25 Ultra and a Z Fold6. The Fold 7 has no memory-card slot, so a USB-C drive is its only external storage |
 | **GNAudio**, a third audio driver ("pulseaudio equivalent features and lower cpu usage") | #2476 (30 Nov) | Less CPU for sound is less heat. Bionic containers only. Unmeasured anywhere in this repository |
-| **FEX 2611-gn-13** the default for new containers | #2549, #2550, #2552 (1–2 Dec) | Existing containers keep their FEX. gn-10 to gn-13 add code-map recording (see [06](06-privacy-and-uploads.md)) |
+| **FEX 2611-gn-13** the default for new containers | #2549, #2550, #2552 (1–2 Dec) | Existing containers keep their FEX. gn-10 to gn-13 add code-map recording (see [06](06-privacy-and-uploads.md)). *Corrected 3 Dec 2026 ([03](03-components-for-the-adreno-830.md), section 3; [report 13, Wine and Proton, 02](../13-wine-proton/02-open-questions-answered.md), section 2):* gn-9 to gn-13 add it; gn-9 (targets of indirect jumps) became the default with #2518 on 26 Nov, also after 1.4.1 |
 | **Proton 11.0-3** in the download list | #2548 (1 Dec) | Needed for the anti-cheat mode; otherwise a newer base to try |
 | **"Enable anti-cheat"**: a Steam game's 64-bit programs run as x86-64 Wine processes under FEX | #2548 (1 Dec) | Experimental. Read [05](05-anti-cheat-mode.md) before switching it on |
 | .NET Framework installed from a game's own installer; quoted programs in pre-install steps | #2551 (2 Dec) | Fewer first-launch failures for games that bring their own .NET installer |
@@ -65,7 +67,7 @@ What happens to an existing install when 1.4.2 goes over 1.4.1 **[doc]**:
 
 ## 4. Builds this repository already makes
 
-The *GameNative F7 build* workflow ([kit/gamenative/README.md](../../kit/gamenative/README.md)) builds GameNative plus patches 0001–0004 as a separate app, `app.gamenative.f7`, signed with the owner's key. Its last build (`GameNative-F7-3686bc9`, 2 Dec) is on `c1dc119` (30 Nov). That base already has the Android 17 fix, USB drives as install targets, GNAudio and the Rockstar-on-Epic change. It lacks the 11 commits after it: the anti-cheat mode with Proton 11.0-3 in the list, FEX gn-10 to gn-13, the fix that lets Steam downloads finish on a Samsung USB drive, the .NET step, the keyboard fix and three HTML5 fixes **[doc]**.
+The *GameNative F7 build* workflow ([kit/gamenative/README.md](../../kit/gamenative/README.md)) builds GameNative plus patches 0001–0004 as a separate app, `app.gamenative.f7`, signed with the owner's key. Its last build (`GameNative-F7-3686bc9`, 2 Dec) is on `c1dc119` (30 Nov). *Corrected 3 Dec 2026 ([kit/gamenative/README.md](../../kit/gamenative/README.md)):* patch 0005 (the full Steam client gets Steam's current redistributables manifest) came on 3 Dec. The last build is now `GameNative-F7-51f07a6`, patches 0001–0005 on `c1dc119` (workflow run 47017894477), not yet signed with the owner's key or run on the phone; `3686bc9` (0001–0004) is the build signed with the owner's key on 2 Dec. That base already has the Android 17 fix, USB drives as install targets, GNAudio and the Rockstar-on-Epic change. It lacks the 11 commits after it: the anti-cheat mode with Proton 11.0-3 in the list, FEX gn-10 to gn-13, the fix that lets Steam downloads finish on a Samsung USB drive, the .NET step, the keyboard fix and three HTML5 fixes **[doc]**.
 
 | Patch | Applies to `645da3f` (1.4.2-prerelease)? | Still needed upstream? |
 |---|---|---|
@@ -75,6 +77,8 @@ The *GameNative F7 build* workflow ([kit/gamenative/README.md](../../kit/gamenat
 | 0004 Show CD key | Yes | Upstream has no equivalent |
 
 (Checked on 2 December 2026 by applying each patch with plain `git am` to a branch at `645da3f`. The Kotlin was not compiled and no APK was built.)
+
+*Corrected 3 Dec 2026:* the table lacks 0005, Full Steam client: Steam's current Steamworks Common Redistributables manifest. It applies to `645da3f` too: on 3 December all five patches applied with plain `git am`, in order, to the files they touch, fetched at `645da3f`. 0005 changes only `SteamService.kt` and `SteamUtils.kt`, which are the same at `c1dc119` and `645da3f`, so upstream there still writes the old stand-in manifest. Not compiled.
 
 ## 5. How to get each build
 

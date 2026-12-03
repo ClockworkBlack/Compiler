@@ -1,5 +1,7 @@
 # 03. Components: which drivers, Wine, FEX, DXVK and VKD3D the Fold 7 can use
 
+> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+
 Everything GameNative offers for download comes from one list, `manifest.json` in its repository. This page sorts that list (read at `645da3f`, 2 Dec 2026) for an Adreno 830, then adds what is newer outside the app. Labels as in the [README](README.md#how-sure-is-this).
 
 ## The answer first
@@ -9,7 +11,7 @@ Everything GameNative offers for download comes from one list, `manifest.json` i
 | GPU driver | **Turnip Gen8 V30** (the default) | Turnip Gen8 V38; "System" (the phone's own 512.800.39); Qualcomm **qcom-800.64** | Drivers for Adreno 6xx/7xx, 840 and 85x (section 1) |
 | Wine | **proton-11.0-2-arm64ec-13** (default), or our F7 Wine 7014 for GTA V | proton-11.0-3-arm64ec-1 | The x86-64 builds, except as a last resort |
 | FEX | The container's version; **2611-gn-13** for new containers | — | Older than 2611 |
-| DXVK (DirectX 8–11) | **2.4.1-gplasync** (default) | DXVK-GPLASYNC 2.7.1-1 | **DXVK 3.x until tested**: it needs Vulkan 1.4, and GameNative tells games 1.3 (section 4) |
+| DXVK (DirectX 8–11) | **2.4.1-gplasync** (default) | DXVK-GPLASYNC 2.7.1-1 | **DXVK 3.x until tested**: it needs Vulkan 1.4, and GameNative tells games 1.3 (section 4). *Corrected 3 Dec 2026 (section 4):* DXVK's code asks for Vulkan 1.3, so 1.3 does not block 3.x; it waits for a GTA V baseline on 2.4.1-gplasync |
 | VKD3D (DirectX 12) | **VKD3D 3.1** | 2.14.1 (default) for a one-launch comparison | Older than 2.13 |
 
 Nothing on this page was measured on the owner's phone except where it says **[F7]**.
@@ -22,7 +24,7 @@ The Fold 7 runs Qualcomm's driver **512.800.39** (`0x80320027`) **[F7]** ([STATE
 
 | Driver | What it is | Note for the Fold 7 |
 |---|---|---|
-| **Turnip Gen8 V30** | Community A8xx Turnip | GameNative's default for Adreno 830–839 since at least 1.4.0 (840s get T26, 850s Rutabaga); the owner's DirectX 12 probe passed on it **[F7]** |
+| **Turnip Gen8 V30** | Community A8xx Turnip | GameNative's default for Adreno 830–839 since at least 1.4.0 (840s get T26, 850s Rutabaga); the owner's DirectX 12 probe passed on it **[F7]**. *Corrected 3 Dec 2026 ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)):* on the set-up as recorded; the probe's file names no driver and proves only a "gen8" driver name |
 | **Turnip Gen8 V38** | StevenMXZ's A8xx build, Mesa 27.0.0, Vulkan 1.4.363 (#2343, 4 Nov) | The newest A8xx Turnip in the app. Not the default anywhere (an earlier report here said it was; see the README) |
 | Turnip Gen8 V37, V34, V28, V25, V23; "A8XX MR v25.1"; "a8xx-gen8-V22" | Older A8xx builds | Fallbacks for a game that broke on a newer one |
 | Turnip Adreno Driver T30 and T26 (@Mr_Purple_666) | Community 8xx Turnip | T26 is GameNative's default for Adreno 840 (8 Elite Gen 5). A guide says these "are now supported" on 8xx GPUs **[report]**; no Adreno 830 result found **[lead]** |
@@ -48,7 +50,7 @@ Order to try on a game that misbehaves (one change per test, cool start each tim
 
 | In the list | Kind | Note |
 |---|---|---|
-| **proton-11.0-2-arm64ec-13** | ARM64EC | The default (since #2488, 22 Nov). Our F7 Wine 7013/7014 is this build plus our patches ([kit/wine/README.md](../../kit/wine/README.md)) |
+| **proton-11.0-2-arm64ec-13** | ARM64EC | The default (since #2488, 22 Nov). Our F7 Wine 7013/7014 is this build plus our patches ([kit/wine/README.md](../../kit/wine/README.md)). *Corrected 3 Dec 2026 ([kit/wine/README.md](../../kit/wine/README.md); [report 13, Wine and Proton, 02](../13-wine-proton/02-open-questions-answered.md), section 9):* not quite. F7 builds 7001–7014 start one commit earlier, at `a23e5548d1`, where the release tag points; GameNative built this one from `63a44331fa`, which adds PR #142 (semaphore recycling), so F7 Wine lacks #142 |
 | proton-11.0-2-arm64ec-12, -9, -1 | ARM64EC | Earlier rebuilds; a container keeps the one it was made with |
 | **proton-11.0-3-arm64ec-1** | ARM64EC | New in 1.4.2 (#2548). Valve released Proton 11.0-3 on 24 Nov 2026 **[doc]**; GameNative's builds of it are tagged 26 Nov to 1 Dec. Needed for the anti-cheat mode ([05](05-anti-cheat-mode.md)) |
 | proton-11.0-1-arm64ec-1, proton-10.0-4-arm64ec-1, proton-10.0-arm64ec-2 | ARM64EC | Older bases, for a game that regressed on 11 |
@@ -92,13 +94,13 @@ The repository's decision for GTA V stands: leave TSO and Multiblock on ([STATE.
 | DXVK 1.10.9-sarek, 1.12.0-sarek | The "sarek" line is for older GPUs (GameNative's Adreno 6xx default is 1.11.1-sarek); not needed here |
 | **DXVK 3.1.1** | A community build (Arihany/WinlatorWCPHub `.wcp`, #2343). See below |
 
-**Why not DXVK 3.x yet.** DXVK 3.0 (25 Jun 2026) "now requires Vulkan 1.4 driver level support" (Phoronix) **[doc]**. GameNative's **Vulkan Version** setting offers 1.1, 1.2 and 1.3 (`arrays.xml`) **[doc]**, and on the owner's phone the wrapper reported Vulkan 1.3.284 to the game **[F7]**. So DXVK 3.1.1 may refuse to start or fall back on this stack unless the community build was changed to accept 1.3; that was not checked **[inferred]**. DXVK 3.2 (26 Nov 2026, present timing; [report 08](../08-claude-build-plan-fold7-runtime-layer.md)) is not in GameNative's list. Test a 3.x build only as one A/B run on a game that already works on 2.4.1.
+**Why not DXVK 3.x yet.** DXVK 3.0 (25 Jun 2026) "now requires Vulkan 1.4 driver level support" (Phoronix) **[doc]**. GameNative's **Vulkan Version** setting offers 1.1, 1.2 and 1.3 (`arrays.xml`) **[doc]**, and on the owner's phone the wrapper reported Vulkan 1.3.284 to the game **[F7]**. So DXVK 3.1.1 may refuse to start or fall back on this stack unless the community build was changed to accept 1.3; that was not checked **[inferred]**. DXVK 3.2 (26 Nov 2026, present timing; [report 08](../08-claude-build-plan-fold7-runtime-layer.md)) is not in GameNative's list. Test a 3.x build only as one A/B run on a game that already works on 2.4.1. *Corrected 3 Dec 2026 ([DXVK track, 03](../upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1; [20](../upstream-dxvk/20-dxvk-on-the-fold-7.md), sections 2 and 7):* "Vulkan 1.4" is DXVK's advice about which drivers have the features it needs, not a check in its code. The code refuses a GPU only below Vulkan 1.3 or without one of 53 required features, so the wrapper's 1.3.284 passes, and a missing feature would show as a `Skipping:` line in DXVK's log. For GTA V, after a baseline on 2.4.1-gplasync, one change per session: DXVK-GPLASYNC 2.7.1-1, then DXVK 3.1.1, then 3.2 from the hub only if 3.1.1 is at least equal.
 
 ## 5. VKD3D (DirectX 12 to Vulkan)
 
 | In the list | Note |
 |---|---|
-| **VKD3D 3.1** (`vkd3d-proton-3.1-gn1`) | vkd3d-proton 3.1 plus upstream fix `563eb6ca` (Unreal Engine 5 games no longer fail on Turnip without host memory import) (#2343). The owner's probe passed with it: feature level 12_0 real, tiled resources working **[F7]** |
+| **VKD3D 3.1** (`vkd3d-proton-3.1-gn1`) | vkd3d-proton 3.1 plus upstream fix `563eb6ca` (Unreal Engine 5 games no longer fail on Turnip without host memory import) (#2343). The owner's probe passed with it: feature level 12_0 real, tiled resources working **[F7]**. *Corrected 3 Dec 2026 ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)):* VKD3D 3.1 is the set-up as recorded; the probe's file does not record the VKD3D version |
 | 3.0.1-0, 3.0.1-4559a01d (nightly), 3.0b, 2.13, 2.12, 2.6 | Older |
 | 2.14.1 | The default; bundled, not in the download list |
 

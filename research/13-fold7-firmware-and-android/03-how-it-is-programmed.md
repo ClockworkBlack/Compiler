@@ -1,5 +1,7 @@
 # 03 How it is programmed
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 The languages, build systems and compilers behind the Fold 7's software, and how Samsung keeps it up to date. Checked text; each claim's check is in [07-verification-ledger.md](07-verification-ledger.md).
 
 **The short version:** the kernel is C built with Clang r510928 through Kleaf; Android is C++, Rust, Java and Kotlin built with Soong (the Bazel move was cancelled); the GPU driver compiles shaders with Qualcomm's own LLVM-based compiler, E031.47.18.30 on the owner's phone; and for our own code, `-mcpu=oryon-1` needs NDK r29 or newer.
@@ -9,7 +11,7 @@ The languages, build systems and compilers behind the Fold 7's software, and how
 - **Kernel:** C and assembly. The same-chip Galaxy S25+ source has no Rust drivers [8E].
 - **Native user space and HALs:** C++, with a growing share of Rust in Android's own code (Binder, Keystore, virtualization, the Bluetooth stack) [doc]. **Framework:** Java and Kotlin. **Vendor binaries:** C and C++.
 - **Hardening in Android's builds:** control-flow integrity, ShadowCallStack, PAC and BTI on arm64, stack protector, FORTIFY_SOURCE, and HWASan builds for testing [doc: source.android.com]. The kernel side (S25+ generic config) uses ShadowCallStack, Clang CFI and PAC, with kernel BTI off [8E].
-- **MTE (memory tagging): not on this CPU.** LLVM's `oryon-1` model leaves MTE out [doc: LLVM], the SM8750's flags in hrw's table have no `mte` (report 03, B5) [8E], and neither has the Snapdragon X Elite's first-generation Oryon [other]. The Fold 7's own `Features` line (open question 4) confirms it.
+- **MTE (memory tagging): not on this CPU.** LLVM's `oryon-1` model leaves MTE out [doc: LLVM], the SM8750's flags in hrw's table have no `mte` (report 03, B5) [8E], and neither has the Snapdragon X Elite's first-generation Oryon [other]. The Fold 7's own `Features` line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), "The phone"):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.
 
 ## 3.2 Build systems
 
@@ -50,4 +52,4 @@ The languages, build systems and compilers behind the Fold 7's software, and how
    - `vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi`: the GPU clock steps (chapter 02, 2.1);
    - `sun_perf.config` and `sun_sec.config`: WALT, Gunyah, zram write-back, Samsung's CPU limiter;
    - `drivers/cpufreq/cpufreq_limit.c`: how Samsung caps CPU clocks;
-   - the thermal zones, and which `/sys/class/kgsl/kgsl-3d0/*` and `/sys/devices/system/cpu/cpufreq/*` nodes adb's shell can read (open question 13).
+   - the thermal zones, and which `/sys/class/kgsl/kgsl-3d0/*` and `/sys/devices/system/cpu/cpufreq/*` nodes adb's shell can read (open question 13). *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* partly read: `f7 doctor` (2 Dec) found the GPU clock unreadable over adb on this firmware, and it read each CPU policy's cores and top clock [F7].

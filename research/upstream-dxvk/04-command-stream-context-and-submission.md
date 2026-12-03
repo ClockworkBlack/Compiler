@@ -142,7 +142,7 @@ Submission errors are sticky: `getLastError()` lets the frontends report device 
 | `dxvk-cache` | shader cache | Appends compiled IR to the on-disk cache (chapter 06) |
 | `dxvk-adapter-N` | DXGI adapter, once a game registers a budget-change event | Polls the heap budget every 1.5 s and signals events registered with `RegisterVideoMemoryBudgetChangeNotificationEvent` |
 
-The CS thread plus the game's render thread are the two CPU-heavy threads in a CPU-bound DXVK game; on the Fold 7's GTA V profile the repository measured `dxvk-cs` at 39% of a core (see [fps notes](../fps/notes/gtav-translation-stack.md)) **[other]**.
+The CS thread plus the game's render thread are the two CPU-heavy threads in a CPU-bound DXVK game; on the Fold 7's GTA V profile the repository measured `dxvk-cs` at 39% of a core (see [fps notes](../fps/notes/gtav-translation-stack.md)) **[other]**. *Corrected 3 Dec 2026 ([FPS notes](../fps/notes/gtav-translation-stack.md), claims translation-stack-06 and translation-stack-07):* that profile is another project's, measured on an AYN Thor (Snapdragon 8 Gen 2, Adreno 740), not on the Fold 7 and not by this repository.
 
 ## 8. Synchronisation primitives used across the stack
 

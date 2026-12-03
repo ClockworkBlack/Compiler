@@ -87,7 +87,7 @@ The guidelines recommend waitable swap chains for pacing and expect them to work
 
 **Consequences** **[inferred]** from the above:
 
-- With DXVK 3.x, front ends that set `DXVK_FRAME_RATE` (GameNative's DXVK "framerate" field does, per the [FPS notes](../fps/notes/gtav-translation-stack.md)) silently stop limiting. The replacement is `DXVK_CONFIG="dxvk.maxFrameRate=30"` (or a `dxvk.conf` next to the game), which goes through this presenter path.
+- With DXVK 3.x, front ends that set `DXVK_FRAME_RATE` (GameNative's DXVK "framerate" field does, per the [FPS notes](../fps/notes/gtav-translation-stack.md)) silently stop limiting. The replacement is `DXVK_CONFIG="dxvk.maxFrameRate=30"` (or a `dxvk.conf` next to the game), which goes through this presenter path. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 4.2):* GameNative's field never reaches DXVK, 2.x included: GameNative sets `DXVK_FRAME_RATE` from it, then removes that variable and `VKD3D_FRAME_RATE` before launch, the container's own included. `DXVK_CONFIG` does reach DXVK. That DXVK 3.0 removed the variable still stands.
 - `dxvk.conf` itself says the built-in limiter is for games whose physics break at high FPS and to prefer Gamescope/MangoHud limiters "if available"; on a phone without those, it is the only limiter inside the game process **[doc]** + **[inferred]**.
 - About 40 app profiles set `d3d9.maxFrameRate` and 8 set `dxgi.maxFrameRate` (mostly `-60`) to keep old games' simulations sane (chapter 14) **[doc]**.
 

@@ -1,15 +1,17 @@
 # GTA V Legacy: start it once through Valve's full Steam client, on the phone
 
-**Goal.** Do on the Fold 7 what people with *Activation Required* say fixes it on a Windows PC: start GTA V Legacy once through Valve's full Steam client (not GameNative's headless host), with Rockstar's own launcher, then go back to the normal fast setup.
+> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+
+**Goal.** Do on the Fold 7 what people with *Activation Required* say fixes it on a Windows PC: start GTA V Legacy once through Valve's full Steam client (not GameNative's headless host), with Rockstar's own launcher, then go back to the normal fast setup. *Corrected 3 Dec 2026 ([README](README.md), "What is established"):* no source says a start through Steam on a PC clears this message; the one report (a Windows 11 PC) was cleared only by redeeming Steam's CD key in Rockstar's launcher. The reasons that stand: Rockstar Support's own steps need Legacy installed in Valve's client ([README](README.md), "Before asking Steam Support"), and, unproven, Valve's own `steam.exe` running next to Rockstar's launcher.
 
 **Status (3 December 2026):**
 - The logging run is done: two sessions on the evening of 2 December, official GameNative, F7 Wine 7013.
 - Steam does not crash. It waits on a download it cannot authorise, so it never starts the game.
-- GameNative patch 0005 removes the need for that download. Its APK, `GameNative-F7-51f07a6` (all five patches, side by side as `app.gamenative.f7`), built on 3 Dec (workflow run 47017894477) and is on `refs/builds/gamenative-f7` for signing. Not yet run on the phone.
+- GameNative patch 0005 removes the need for that download. Its APK, `GameNative-F7-51f07a6` (all five patches, side by side as `app.gamenative.f7`), built on 3 Dec (workflow run 47017894477) and is on `refs/builds/gamenative-f7` for signing. Not yet run on the phone. *Corrected 3 Dec 2026 ([README](README.md), "How they were checked"):* 0005 is written to remove that download; whether Valve's client accepts its manifest and skips the download is untested.
 
 ## Be clear about the odds first
 
-- Steam already answered `Fail` when asked for this account's Legacy CD key (`kit/tools/steam-cdkey`, 1 Dec). The full client asks the same server. **The Steam Support request stays the main route.**
+- Steam already answered `Fail` when asked for this account's Legacy CD key (`kit/tools/steam-cdkey`, 1 Dec). The full client asks the same server. **The Steam Support request stays the main route.** *Corrected 3 Dec 2026 ([STATE.md](../../research/STATE.md), GTA V Legacy row; [README](README.md), "Before asking Steam Support"):* Rockstar Support's own steps come first. With Legacy installed in Valve's client: **Library**, right-click the game, **Manage** › **CD Key**; if it is empty, **Properties...** › **Installed Files** › **Verify integrity of game files**, restart Steam and look again. Steam Support comes after those.
 - What the full client might add is unproven: Valve's own `steam.exe` running next to Rockstar's launcher, as on a PC.
 - One more warning sign from these logs: the full client's sign-in is not fully trusted by Steam. It logged `AppID 7 failed to update ownership ticket (Access Denied)`, and every download asked Steam for permission and was refused (see below). If Rockstar's launcher needs an ownership ticket from this client, it may hit the same refusal.
 
@@ -69,4 +71,4 @@ The full client GameNative ships for *Normal* is from December 2022. GameNative'
 2. **Play**. Steam starts `PlayGTAV.exe`, which starts Rockstar's installed launcher. The launcher signs in and either starts the game (success) or shows **Rockstar Activation Code** again.
 3. Either way, set *Steam Type* back to **Headless** afterwards. Remove `WINEDLLOVERRIDES` before playing, so the game keeps DXVK.
 
-If the code screen comes back under the full client too, the phone has done everything a PC would. The block is then on Steam's side, and the Steam Support request is the only route left.
+If the code screen comes back under the full client too, the phone has done everything a PC would. The block is then on Steam's side, and the Steam Support request is the only route left. *Corrected 3 Dec 2026 ([README](README.md), "Before asking Steam Support"):* not everything. Rockstar's own steps (see "Be clear about the odds first") are not part of this start, because GameNative starts the client with `-silent`, straight into the game. Steam Support comes after those steps.

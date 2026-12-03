@@ -1,5 +1,7 @@
 # Vulkan research: claims ledger
 
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
+
 > The decisive claims behind files 01–11, with their label, source (numbers from [sources.md](sources.md)) and how each was checked. Compiled on 2 December 2026.
 
 **How this was checked.** Unlike the FPS study, no second, independent agent re-checked these claims. Instead every claim marked "primary" was read in the primary source itself: the cloned specification, registry or code (S1–S3), or the project's own release page. Where only a press article or summary was available the check column says "secondary", and the reports use the claim with that caution. Dates were checked against release pages, not feed timestamps: the DXVK feed showed edit dates, and the reports use the release dates (see X-04).
@@ -30,7 +32,7 @@
 | P-01 | `VK_EXT_present_timing` arrived in 1.4.335 (28 Nov 2025): past-present feedback and target times, offered separately; four present stages; depends on present_id2, surface capabilities 2 and calibrated timestamps | [doc] | S1, K3 | primary |
 | P-02 | Mesa 26.1 enabled present timing in RADV, NVK, Turnip, ANV, Honeykrisp and panvk; X11 followed in 26.2 | [doc] | M1 | primary |
 | P-03 | Android documents present timing as introduced in Android 17 (API 37) | [doc] | A1 | primary |
-| P-04 | The One UI 9 Adreno 830 driver lists `VK_EXT_present_timing`, present_id2, present_wait2 and `GOOGLE_display_timing`, but not `KHR_present_wait` | [doc] | M9 | primary (FauxVkDB's copy of the driver's list); the owner's Android 16 driver is unchecked |
+| P-04 | The One UI 9 Adreno 830 driver lists `VK_EXT_present_timing`, present_id2, present_wait2 and `GOOGLE_display_timing`, but not `KHR_present_wait`. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.1 and 7):* the first three come from Android 17's own Vulkan loader, for any driver; `GOOGLE_display_timing` is there on Android 16 too, the owner's phone included **[F7]** | [doc] | M9 | primary (FauxVkDB's copy of the driver's list); the owner's Android 16 driver is unchecked |
 | P-05 | DXVK 3.2 uses present timing only with VSync on and Gamescope WSI or Wayland with `commit-timing-v1` | [doc] | T1 | primary |
 | P-06 | vkd3d-proton 3.0.1 (6 May 2026) uses present timing for SyncInterval above 1 | [doc] | T3 | primary |
 
@@ -68,7 +70,7 @@
 | X-12 | The Steam Frame uses Turnip for Vulkan and Zink for all OpenGL | [doc] | M2, M4 | secondary (Phoronix quoting Valve's developer; Igalia) |
 | X-13 | GameNative's container on the owner's phone ran with `WRAPPER_VK_VERSION=1.3.284`, `WRAPPER_EMULATE_BCN=3` and `TU_DEBUG=noconform,nolrz` | [F7] | F1 | phone output |
 | X-14 | LRZ is Adreno's binning-time coarse depth rejection | [doc] | Q4 | primary (Qualcomm documentation) |
-| X-15 | Removing `nolrz` on a post-26.1 Turnip is worth an A/B | [inferred] | F4, Q4 | reasoning in file 07, section 7 |
+| X-15 | Removing `nolrz` on a post-26.1 Turnip is worth an A/B. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.4 and 9.3, test 14):* not on V30 or V38: GameNative appends `nolrz` again for every driver name containing "gen8"; the A/B runs on Turnip T30 or Rutabaga-26.10.10 | [inferred] | F4, Q4 | reasoning in file 07, section 7 |
 
 ## Android, Adreno and Snapdragon
 
@@ -101,5 +103,5 @@
 | L-01 | A Reddit post said Mesa 26.2 turns descriptor heaps on by default | Confirmed only for RADV (26.2 notes); other Mesa drivers are experimental or absent |
 | L-02 | DirectX is moving away from work graphs | Only an interviewer's summary; no Microsoft statement found |
 | L-03 | A llama.cpp change tuned KHR cooperative-matrix support for Adreno, implying an Adreno driver exposes it | Read in a mirror of the release notes; which driver was not found |
-| L-04 | The owner's Android 16 driver (512.800.39) has the same extensions as the One UI 9 build | Not read; see file 11, item 1 |
+| L-04 | The owner's Android 16 driver (512.800.39) has the same extensions as the One UI 9 build | Not read; see file 11, item 1. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.1 and 7):* most likely not: six One UI 9 entries come from Android 17's loader and one (`VK_EXT_rasterization_order_attachment_access`) is newer than this April 2025 build, so it most likely lists 164 **[inferred]**. The phone's own log of 1 Dec already shows display timing, but no sparse aliasing, graphics pipeline library or mesh shaders **[F7]**; the full list is still unread |
 | L-05 | The Steam Frame has shipped | Not checked after August 2026 reports of "later this year" |

@@ -1,5 +1,7 @@
 # Vulkan research (December 2026)
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 A separate research track on **Vulkan itself**: where the API stands, what changed in 2025–2026, how the drivers and translation layers use it, how to get speed out of a tile-based phone GPU, and what all of it means for the owner's Galaxy Z Fold 7 (Adreno 830). Compiled on 2 December 2026 from the specification sources, registry and code (cloned and read directly), release notes, vendor material and the repository's own phone results.
 
 **Reading order:** this page, then [file 11](11-what-it-means-for-the-fold-7.md) (what to do on the phone), then any topic file below. [STATE.md](../STATE.md) still wins wherever it and these files differ.
@@ -11,10 +13,10 @@ A separate research track on **Vulkan itself**: where the API stands, what chang
 3. **Frame pacing finally has a standard API:** `VK_EXT_present_timing` (November 2025), in Mesa since May 2026 and in Android 17 **[doc]** ([file 04](04-presentation-and-frame-pacing.md)).
 4. **97 new extensions in 2025–2026,** with a strong turn toward simpler synchronization, mobile tilers and machine learning **[doc]** ([file 02](02-new-extensions-2025-2026.md)).
 5. **Valve is now invested in the Fold 7's kind of hardware:** its Snapdragon-based Steam Frame runs Turnip, Zink, FEX and Arm64 Proton, and vkd3d-proton 3.1 added Qualcomm fixes for it **[doc]** ([file 07](07-translation-layers.md)).
-6. **The Fold 7's drivers are "Vulkan 1.3 plus most of 1.4":** enough for DXVK and vkd3d-proton (DirectX 12 level 12_0 is real on the phone **[F7]**), not enough for hardware mesh shaders, DXR or descriptor heaps on Qualcomm's driver or on the Turnip build GameNative ships **[doc]** **[F7]** ([file 08](08-android-and-adreno.md)).
+6. **The Fold 7's drivers are "Vulkan 1.3 plus most of 1.4":** enough for DXVK and vkd3d-proton (DirectX 12 level 12_0 is real on the phone **[F7]**), not enough for hardware mesh shaders, DXR or descriptor heaps on Qualcomm's driver or on the Turnip build GameNative ships **[doc]** **[F7]** ([file 08](08-android-and-adreno.md)). *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.1 and 4.1):* 12_0 was measured on Turnip Gen8 V30 behind GameNative's Wrapper, not on the phone's own Qualcomm driver, which has no sparse aliasing and would most likely stop at 11_1 **[inferred]**.
 7. **DXVK 3.x checks for Vulkan 1.3, not 1.4, in its code,** so GameNative's "Vulkan Version 1.3" does not block it; its feature list decides **[doc]** ([file 07](07-translation-layers.md), section 2).
 8. **Qualcomm's stock driver has no graphics pipeline libraries, shader objects or memory-budget query** **[doc]**, which predicts more first-run shader stutter under DXVK than on Turnip and blind spots about Android's memory pressure **[inferred]** ([file 09](09-performance-playbook.md)).
-9. **One new test is worth adding:** GameNative's containers run Turnip with `TU_DEBUG=nolrz`, switching off the GPU's cheap hidden-surface rejection; on a post-Mesa-26.1 Turnip it may be unnecessary **[F7]** **[inferred]** ([file 11](11-what-it-means-for-the-fold-7.md), section 4).
+9. **One new test is worth adding:** GameNative's containers run Turnip with `TU_DEBUG=nolrz`, switching off the GPU's cheap hidden-surface rejection; on a post-Mesa-26.1 Turnip it may be unnecessary **[F7]** **[inferred]** ([file 11](11-what-it-means-for-the-fold-7.md), section 4). *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.4 and 9.3):* GameNative adds `nolrz` itself, after the container's own variables, to every driver whose name contains "gen8" (V30 and V38), so the test needs Turnip T30 or Rutabaga-26.10.10 (that report's test 14). V30's own source already has LRZ on.
 
 ## Files
 

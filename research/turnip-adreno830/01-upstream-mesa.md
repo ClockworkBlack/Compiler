@@ -98,7 +98,7 @@ Commits touching `src/freedreno` from 1 June to 2 December 2026, counted by e-ma
 | 121 | gmail.com | Connor Abbott (66), Artem Peshkov (8; also "Hugo223", 3) and others |
 | 89 | collabora.com | Valentine Burley (78) |
 
-So **274 of 899 commits (30%) came from Qualcomm addresses**. Qualcomm also posted Linux kernel (msm) support for the A830 on 9 August 2026, saying Mesa support was "already available" apart from a chip-ID correction. That correction is !43878 above. This matters to Linux handhelds such as the AYN Odin 3, not to the Fold 7, which keeps Samsung's KGSL kernel driver.
+So **274 of 899 commits (30%) came from Qualcomm addresses**. *Corrected 3 Dec 2026 ([data](data/freedreno-commits-by-domain.tsv)):* the data file's 20 domain rows add up to 889, not 899, and its header gives 897 unique IDs; the gap was not recounted. Either way the Qualcomm share is about 30 % (274 of 889 is 30.8 %). Qualcomm also posted Linux kernel (msm) support for the A830 on 9 August 2026, saying Mesa support was "already available" apart from a chip-ID correction. That correction is !43878 above. This matters to Linux handhelds such as the AYN Odin 3, not to the Fold 7, which keeps Samsung's KGSL kernel driver.
 
 Two community developers now also land A8xx fixes upstream: Artem Peshkov (A825, A831, VPC typos, SnapAlloc) and airidosas252 (buffer descriptors).
 

@@ -1,5 +1,7 @@
 # 01 Firmware
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 What the Fold 7's firmware is, how it starts the phone, how it updates, and what can be read or published from it. This is the checked text: every claim was compared with its source on 2 December 2026, and [07-verification-ledger.md](07-verification-ledger.md) lists each check. Labels are explained in the [README](README.md#5-labels).
 
 **The short version:** the firmware is Samsung-signed from the first stage to Android, it cannot be unlocked, and each monthly update raises a counter that makes going back impossible. Everything below that line is for reading, not changing.
@@ -67,7 +69,7 @@ Every row except the PBL is replaced by a full firmware update, and none of it c
 
 - **Over the air:** Settings › Software update › Download and install. With A/B slots the update installs in the background and a restart switches slots.
 - **Smart Switch (PC/Mac) and Odin / odin4 (Linux)** flash full packages in Download mode. Neither can go below the phone's binary.
-- **The recovery menu lost its tools in February 2026.** Samsung's February 2026 security updates removed *Apply update from ADB*, *Apply update from SD card*, *Wipe cache partition*, *View recovery logs*, *Run graphics test* and *Run locale test*; only *Reboot system now*, *Wipe data/factory reset* and *Power off* remain [report: 9to5Google, 27 Feb 2026, citing GalaxyClub; Samsung Community posts, Mar 2026; Sammy Fans lists the Fold 7]. On the SM-F966U1 that is build F966U1UES8AZB6 (26 Feb 2026) and later [inferred from the dates]. The first draft still offered "Apply update from ADB"; on current firmware it is gone. The owner's phone keeps the old menu only if its build predates UES8AZB6.
+- **The recovery menu lost its tools in February 2026.** Samsung's February 2026 security updates removed *Apply update from ADB*, *Apply update from SD card*, *Wipe cache partition*, *View recovery logs*, *Run graphics test* and *Run locale test*; only *Reboot system now*, *Wipe data/factory reset* and *Power off* remain [report: 9to5Google, 27 Feb 2026, citing GalaxyClub; Samsung Community posts, Mar 2026; Sammy Fans lists the Fold 7]. On the SM-F966U1 that is build F966U1UES8AZB6 (26 Feb 2026) and later [inferred from the dates]. The first draft still offered "Apply update from ADB"; on current firmware it is gone. The owner's phone keeps the old menu only if its build predates UES8AZB6. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* it does: `f7 doctor` read F966U1UES5AYJ3 (27 Oct 2025) on 2 Dec, so the phone should still have the full menu [inferred from the dates]; nobody has looked.
 - **"Optimizing apps" after an update:** ART recompiles apps for the new system, so first launches are slower. GameNative's and Banana Native's native code is not recompiled, but a new GPU driver starts every Vulkan pipeline cache empty (STATE.md: "a new driver empties Banana Native's pipeline cache").
 
 ## 1.7 Every SM-F966U1 build, and the binary in each
@@ -97,7 +99,7 @@ From Samsung's own update page for the SM-F966U1 (18 builds, read 2 Dec 2026) [d
 | UESECZK2 | 17 Nov 2026 | Nov 2026 | 14 (E) | 9, the newest on 2 Dec |
 
 - **The binary rose almost every month**, not in the jumps the first draft gave ("9 → 11 → 12 → 13 → 14" skipped 10). W12's "9 through 12 to 14" was a summary, not a full list.
-- **The owner's phone** runs One UI 8.0 (its driver is the launch driver, and its log says Android 16), so it is on one of the first ten builds, binary 2 to 9 [inferred]. Two update steps keep the binary: the first One UI 8.5 build (UEU9BZDN) and the first One UI 9 build (UEUCCZIH) (W12).
+- **The owner's phone** runs One UI 8.0 (its driver is the launch driver, and its log says Android 16), so it is on one of the first ten builds, binary 2 to 9 [inferred]. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* read on 2 Dec: `f7 doctor` found F966U1UES5AYJ3 (27 Oct 2025, October 2025 patch), binary 5 [F7]. Two update steps keep the binary: the first One UI 8.5 build (UEU9BZDN) and the first One UI 9 build (UEUCCZIH) (W12).
 - **Samsung's page writes "B(Android 16)" and "C(Android 17)".** Those letters are Android's own (B for 16, C for 17), not the build string's One UI letter: UES9AZC8 is One UI 8.0 (letter A in the build string) on "B(Android 16)".
 
 ## 1.8 Reading a build string

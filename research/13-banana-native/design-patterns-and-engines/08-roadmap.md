@@ -18,4 +18,4 @@
 
 - Item 1 waits for the new team's first release, no earlier than about 12 December (STATE.md, open item 9).
 - Item 4 is partly done: the kit already reads `thermalservice` and `SurfaceFlinger --latency` over wireless adb. What is new is `gfxinfo framestats` and Shizuku.
-- Item 5 is partly done: `f7 doctor` already probes GameNative. It still has to run on a cool phone (STATE.md, open item 1), and the probe still has to cover the other engines.
+- Item 5 is partly done: `f7 doctor` already probes GameNative. It still has to run on a cool phone (STATE.md, open item 1), and the probe still has to cover the other engines. *Corrected 3 Dec 2026 ([STATE.md](../../STATE.md), "The phone"):* the doctor ran on 2 Dec (thermal status none, skin 37.8 °C), with no game-mode answer recorded; test 4 of the [Adreno 830 report](../../adreno-830/README.md), section 9.1, covers every engine by hand.

@@ -16,7 +16,7 @@
 | License | **MIT**: "Copyright (c) 2026 seedds", "Swap2-Native contributors", "EddizEge (file-backed memory pools, from Anka Native)". Exception: the bundled Ryujinx shader translator is GPL-3.0-or-later ([09](09-compiler-project-relevance.md), section 9.1). *Corrected:* upstream Ryujinx's translator is MIT; the GPL-3.0-or-later parts are one Eglantine-derived translator file and the Eden-derived frame generation, and the Android app is GPL-3.0-or-later as a whole ([design-patterns study, 06](design-patterns-and-engines/06-licensing-and-legal.md)). |
 | Source availability | Full source, plus ZIP/TAR.GZ on every release; Forgejo CI (`.forgejo/workflows`) |
 | Languages (repo stats, Dec 2, 2026) | C 46.6%, Python 27.8%, Java 14.2%, Objective-C 6.1%, Assembly 1.7% |
-| Android package IDs | `dev.nxnative.android` ("Banana Native test" build) / `dev.nxnative.android.play` ("Banana Native", built with `-PnxPlay=true`) |
+| Android package IDs | `dev.nxnative.android` ("Banana Native test" build) / `dev.nxnative.android.play` ("Banana Native", built with `-PnxPlay=true`). *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* the official v0.3.54 on the owner's phone is `dev.bananative.android`, read by `f7 doctor` on 2 Dec; the F7 build installs beside it as `dev.nxnative.android.f7` |
 | AI disclosure | README: "Most of the code was written with an AI coding assistant (Claude) and tested by hand." |
 | Legal posture | "Contains no Nintendo code, firmware or keys and decrypts nothing: it reads only a dump of a game you own." No prod.keys are needed. Encrypted retail NSP and XCI are not supported. |
 

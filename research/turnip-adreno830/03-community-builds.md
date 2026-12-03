@@ -111,7 +111,7 @@ Upstream fixes for the A830 or for KGSL merged after V30 was built (1 May 2026),
 
 ## 6. Which build to try, for what
 
-- **GTA V in GameNative, as a test arm against V30:** a **Banners-Turnip "Banners-AIO"** zip dated 24 November or later. It has every upstream A830 fix, Mesa's 32 KiB and 64-lane settings, a SnapAlloc-safe gralloc path, and a recipe tested on an A830. Second choice: **StevenMXZ "Turnip v27.0.0-R3"**, which is from the same builder as V30 and was tested on an A830, but has a 23 Nov base **[inferred]**.
+- **GTA V in GameNative, as a test arm against V30:** a **Banners-Turnip "Banners-AIO"** zip dated 24 November or later. It has every upstream A830 fix, Mesa's 32 KiB and 64-lane settings, a SnapAlloc-safe gralloc path, and a recipe tested on an A830. Second choice: **StevenMXZ "Turnip v27.0.0-R3"**, which is from the same builder as V30 and was tested on an A830, but has a 23 Nov base **[inferred]**. *Corrected 3 Dec 2026 (section 1, the R3 row):* that test was Banana Native's team on an AYN Odin 3 (26 Nov), a fan-cooled handheld with the same chip, not a Fold 7 **[8E: AYN Odin 3]**.
 - **Ocarina in Banana Native:** no Turnip as the default. R3 is the Turnip that Banana Native measured on an A830 ([04](04-what-to-use-in-each-app.md)) **[8E]**.
 - **Dolphin:** the system driver. If a game glitches, try a current A8xx build, the same AIO or R3 **[inferred]**.
 - **Not for the Fold 7:**

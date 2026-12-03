@@ -24,7 +24,7 @@
       "settings_in_app": [
         "Container variant: bionic (GameNative's default on Adreno 8 Elite)",
         "Wine version: proton-11.0-2-arm64ec-13 or newer; builds after 8 Nov 2026 carry the SSBS fix (proton-wine PR #89/#123)",
-        "FEX: GameNative's default (2611-gn-9 on master) with its default preset first",
+        "FEX: GameNative's default (2611-gn-7 in v1.4.1, 2611-gn-13 on master since 2 Dec 2026, PR #2552; gn-9 to gn-13 add only code-map recording) with its default preset first",
         "Graphics driver: Wrapper with GameNative's Turnip Gen8 first, the Qualcomm wrapper second",
         "Power control: Adaptive FPS cap on; frame limiter at a divisor of 120 (60, 40 or 30)",
         "Settings: 'Upload FEX code data' off (it uploads code maps and pages of the game's own code)",

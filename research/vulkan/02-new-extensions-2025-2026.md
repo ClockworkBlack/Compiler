@@ -1,5 +1,7 @@
 # Vulkan 02: every new extension of 2025 and 2026, and what each is for
 
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
+
 > Compiled on 2 December 2026 from the Vulkan-Docs change log, registry (`vk.xml`) and proposal documents at spec 1.4.369, plus driver release notes. Labels as in [README](README.md#labels). Sources: [sources.md](sources.md).
 
 ## The short version
@@ -73,10 +75,10 @@ Driver coverage seen: maintenance9 in Turnip (26.2); maintenance10 in Honeykrisp
 
 | Extension | Date | What it does | Where it ships |
 |---|---|---|---|
-| `VK_EXT_present_timing` | Nov 2025 | Ask for a frame to be shown at a target time; read back when past frames reached each stage of the display path | NVIDIA developer drivers; Mesa 26.1 (RADV, NVK, Turnip, ANV, Honeykrisp, panvk on Wayland and direct display), X11 in 26.2; Android 17; listed by the One UI 9 Qualcomm driver build for the Adreno 830 (512.800.64, the build Fold 7 and S25 reports show) **[doc]** |
-| `VK_KHR_present_id2`, `VK_KHR_present_wait2` | Jun 2025 | Present IDs and "wait until shown", now reported per surface instead of per device (some platforms cannot know at device level) | Required by Roadmap 2026; in the One UI 9 Adreno 830 driver build **[doc]** |
+| `VK_EXT_present_timing` | Nov 2025 | Ask for a frame to be shown at a target time; read back when past frames reached each stage of the display path | NVIDIA developer drivers; Mesa 26.1 (RADV, NVK, Turnip, ANV, Honeykrisp, panvk on Wayland and direct display), X11 in 26.2; Android 17; listed by the One UI 9 Qualcomm driver build for the Adreno 830 (512.800.64, the build Fold 7 and S25 reports show) **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 7):* the entry comes from Android 17's own Vulkan loader, for any driver, not from that build. 512.800.64 is what other Fold 7s show on One UI 8.5 and 9; the owner's phone runs 512.800.39 on One UI 8.0 (Android 16) ([STATE.md](../STATE.md)) |
+| `VK_KHR_present_id2`, `VK_KHR_present_wait2` | Jun 2025 | Present IDs and "wait until shown", now reported per surface instead of per device (some platforms cannot know at device level) | Required by Roadmap 2026; in the One UI 9 Adreno 830 driver build **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 7):* added by Android 17's own loader, for any driver, not by the driver build |
 | `VK_KHR_present_mode_fifo_latest_ready` | Jul 2025 | A vsync'd mode that shows the newest finished frame at each refresh and drops older ones (mailbox-like where the platform can't do mailbox) | Required by Roadmap 2026 **[doc]** |
-| `VK_KHR_surface_maintenance1`, `VK_KHR_swapchain_maintenance1` | Jul 2025 | KHR versions of the surface and swapchain fixes (present fences, changing present mode without a new swapchain, releasing images, scaling) | Both required by Roadmap 2026; the One UI 9 Adreno 830 driver lists both the EXT and KHR swapchain versions (the surface one is an instance extension, not in a device list) **[doc]** |
+| `VK_KHR_surface_maintenance1`, `VK_KHR_swapchain_maintenance1` | Jul 2025 | KHR versions of the surface and swapchain fixes (present fences, changing present mode without a new swapchain, releasing images, scaling) | Both required by Roadmap 2026; the One UI 9 Adreno 830 driver lists both the EXT and KHR swapchain versions (the surface one is an instance extension, not in a device list) **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 7):* the KHR swapchain version is one of six entries Android 17's loader adds for any driver; the Android 16 lists have only the EXT version **[8E]** |
 | `VK_EXT_multisampled_render_to_swapchain` | Jun 2026 | MSAA rendered straight into a single-sample swapchain image, resolved on chip: a tiler win | **[doc]** |
 | `VK_GOOGLE_hdr_SMPTE_ST_2094_50_metadata` | Oct 2026 | Dynamic HDR metadata of the SMPTE ST 2094-50 kind | **[doc]** |
 | `VK_NV_present_metering` | Feb 2025 | NVIDIA frame metering (used with frame generation) | NVIDIA **[doc]** |

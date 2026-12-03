@@ -86,7 +86,7 @@ From `adreno-gpulist.h`, `adreno.c` and `adreno_gen8.c` of Samsung's SM8750 KGSL
 - **Ray-tracing pipelines:** only in airidosas252's patches (`TU_EXPERIMENTAL=rt_pipeline`), measured on an X2-90 laptop: Cyberpunk 2077 with ray-traced shadows went from 3.5 fps to about 19 fps across the series **[other]**. Qualcomm's extracted 891.14 driver offers them on an A830 **[8E]**. Upstream Turnip does not.
 - **Ray queries with Turnip on a Samsung A830:** a Galaxy Z TriFold (`F968U1UES3AZC8`, Android 16, kernel 6.6.77) ran SuperTuxKart with ray queries on Turnip 26.2.7, and the GPU context was invalidated within a minute. The reporter closed the issue on 19 November: "Actually latest main branch fixed my issue" (Mesa #16935) **[report]**.
 
-**On the Fold 7:** none of this changes Ocarina's plan. The earlier research showed mesh work is at most about a tenth of Hyrule Field's GPU time ([fps notes](../fps/notes/ocarina-adreno830-driver-mesh.md)) **[inferred]**.
+**On the Fold 7:** none of this changes Ocarina's plan. The earlier research showed mesh work is at most about a tenth of Hyrule Field's GPU time ([fps notes](../fps/notes/ocarina-adreno830-driver-mesh.md)) **[inferred]**. *Corrected 3 Dec 2026 ([the FPS notes' fact-check](../fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md), claim 24):* the "tenth" came from replays made before the grass was drawn. With the grass, the mesh fallback took 8.0 of 35.6 ms (22 %) on Qualcomm 891.14 and about 10.9 of 37.2 ms on Turnip V39 **[8E: POCO F7 Ultra]**. The plan still stands on narrower grounds: no native mesh path exists upstream or in any build tested on an A830, and the emulated one gained nothing ([03](03-community-builds.md), section 4).
 
 ## 5. Android 16 now, Android 17 later
 

@@ -1,13 +1,15 @@
 # DXVK 20: DXVK on the Fold 7
 
+> *Corrected 3 Dec 2026:* 10 statements below were overturned by later work; each is marked where it stands.
+
 > Compiled on 2 December 2026 from DXVK `master` at `736e80b` (and the `v2.4.1` tag), the owner's DirectX 12 probe ([`kit/wine/results/2026-12-02-d3d12-probe-1.txt`](../../kit/wine/results/2026-12-02-d3d12-probe-1.txt)), GameNative's `manifest.json` on `master` (read 2 December), the Adreno 830 extension lists that the Turnip research collected from FauxVkDB, the gplasync, Sarek and WCP-hub pages, and this repository's FPS notes. Labels as in the repository. Upstream DXVK does not support Android or mobile drivers at all, so everything on the phone side is community territory.
 
 ## The short version
 
 - **What runs today:** for an Adreno 83x, GameNative sets **DXVK 2.4.1-gplasync** (async on) over **Turnip Gen8 V30** through its **Wrapper** driver ([FPS 04](../fps/04-gta-v-in-gamenative.md)) **[doc]**. DXVK's own DXGI already ran on the phone: the DirectX 12 probe loaded a native `dxgi.dll` (DXVK's, by elimination) that reported the Adreno 830 with 11,327 MB **[F7]**.
-- **What DXVK decides on this phone,** read from its code: tiler mode **on** with either Adreno driver; **legacy descriptor sets** with either (no descriptor heaps or buffers); graphics pipeline libraries **only with Turnip**, because Qualcomm's Android drivers do not list the extension **[doc]** + **[8E]**; multi-draw forced **off** and constant-array lowering **on** only with Qualcomm's own driver **[doc]**.
+- **What DXVK decides on this phone,** read from its code: tiler mode **on** with either Adreno driver; **legacy descriptor sets** with either (no descriptor heaps or buffers); graphics pipeline libraries **only with Turnip**, because Qualcomm's Android drivers do not list the extension **[doc]** + **[8E]**; multi-draw forced **off** and constant-array lowering **on** only with Qualcomm's own driver **[doc]**. *Corrected 3 Dec 2026 (section 2 below; [the Adreno 830 report](../adreno-830/README.md), section 3.1):* the pipeline-library reason holds for Samsung's builds, not for every Qualcomm Android driver. Neither Samsung build lists the extension, and the phone's own 512.800.39 has no pipeline library (its 1 Dec log **[F7]**); the extracted Qualcomm 891.14, loaded as a custom driver, lists it **[8E]**.
 - **Frame pacing:** with the game's VSync off (the project's decision) DXVK neither waits for presents nor uses present timing; its limiter, if set, just sleeps. DXVK 3.2's present timing cannot work under GameNative's display path as far as anything shows **[doc]** + **[inferred]**.
-- **The cap stays GameNative's FPS limiter at 30** ([STATE](../STATE.md)). If DXVK's own limiter is ever wanted: the container's DXVK frame-rate field only works up to DXVK 2.x; for any version, add `DXVK_CONFIG=dxgi.maxFrameRate=30` under Environment Variables **[doc]**.
+- **The cap stays GameNative's FPS limiter at 30** ([STATE](../STATE.md)). If DXVK's own limiter is ever wanted: the container's DXVK frame-rate field only works up to DXVK 2.x; for any version, add `DXVK_CONFIG=dxgi.maxFrameRate=30` under Environment Variables **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 4.2):* the field works with no DXVK version, 2.x included: GameNative removes `DXVK_FRAME_RATE` and `VKD3D_FRAME_RATE` before launch, the container's own included. `DXVK_CONFIG` is the one way to DXVK's limiter.
 - **Keep 2.4.1-gplasync as the baseline for GTA V.** DXVK 2.5 moved all GPU synchronisation to timeline semaphores, which is the most likely reason a community hub warns that 2.5 and later can be slower on Turnip; Turnip's KGSL sync rework is still a draft **[doc]** + **[inferred]**. Newer versions bring real tiler work (2.6–3.1) and less memory (3.0), so they are A/B items, one at a time.
 - **ARM64EC/ARM64X DXVK** exists upstream (ARM64X CI builds since 17 Sep 2026) but GameNative's manifest offers none, and the one measurement found an ARM64EC build about 4% slower in GTA V on an 8 Gen 2 **[doc]** + **[other]**.
 - **To see what DXVK decided,** run once with `DXVK_LOG_LEVEL=info` (F7 Wine otherwise sets `warn`) and read the lines in section 9 **[doc]**.
@@ -22,7 +24,7 @@
 | Vulkan version the Wrapper reports | `WRAPPER_VK_VERSION=1.3.284` | probe **[F7]**; DXVK only needs 1.3 (chapter 03) **[doc]** |
 | Wine | Proton 11.0-2 ARM64EC (rebuild 13), or F7 Wine 7014 | FPS 04, [kit/wine](../../kit/wine/README.md) **[doc]** |
 | Display server | Gamescope for new containers | FPS 04 **[doc]** |
-| Present mode at the driver | `MESA_VK_WSI_PRESENT_MODE=mailbox` and a driver config `presentMode=mailbox` | FPS notes translation-stack-36 **[doc]** |
+| Present mode at the driver | `MESA_VK_WSI_PRESENT_MODE=mailbox` and a driver config `presentMode=mailbox`. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.4):* not under Gamescope (the row above): GameNative then removes `MESA_VK_WSI_PRESENT_MODE` and `WRAPPER_MAX_IMAGE_COUNT` before launch, and the present mode comes from the game's own request; the probe's environment shows neither variable **[F7]** | FPS notes translation-stack-36 **[doc]** |
 
 **GameNative's DXVK list** (manifest, 2 Dec 2026) **[doc]**: DXVK 1.9.2, 1.10.1, 1.10.3, 2.3.1, 2.4.1, 2.4.1 "pre-reg", 2.5.3, 2.6.2, 2.7.1, **3.1.1**; DXVK-GPLASYNC 2.3.1-1 to **2.7.1-1**; Sarek 1.10.9 and 1.12.0; and a "DXVK 2.4.1 wowfix (ARM64 only)". Every hub-hosted entry points at the WCP hub's standard packages, none at its separate ARM64EC releases. **DXVK 3.2 is not offered**; the hub publishes it as a `.wcp` **[doc]**. Importing one through GameNative's app settings (**Contents Manager**) is untested here **[lead]**.
 
@@ -38,7 +40,7 @@
 
 ## 2. What DXVK decides when it meets these drivers
 
-DXVK recognises drivers by `driverID`: Turnip is `VK_DRIVER_ID_MESA_TURNIP` (18), Qualcomm's own driver `VK_DRIVER_ID_QUALCOMM_PROPRIETARY` (8). Code facts are **[doc]**; which A830 driver lists which extension comes from FauxVkDB reports of other Adreno 830 devices, collected by the Turnip research (`research/turnip-adreno830/data/`, branch `claude/turnip-adreno830-research`, not merged when this was written) **[8E]**.
+DXVK recognises drivers by `driverID`: Turnip is `VK_DRIVER_ID_MESA_TURNIP` (18), Qualcomm's own driver `VK_DRIVER_ID_QUALCOMM_PROPRIETARY` (8). Code facts are **[doc]**; which A830 driver lists which extension comes from FauxVkDB reports of other Adreno 830 devices, collected by the Turnip research (`research/turnip-adreno830/data/`, branch `claude/turnip-adreno830-research`, not merged when this was written) **[8E]**. *Corrected 3 Dec 2026 ([the Turnip research](../turnip-adreno830/README.md)):* merged since; the lists are in [`a830-vulkan-extensions-by-driver.tsv`](../turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv).
 
 | Decision | With Turnip | With Qualcomm's driver | Where in DXVK |
 |---|---|---|---|
@@ -73,7 +75,7 @@ Adreno GPUs render in tiles through 12 MiB of on-chip memory (GMEM) when the dri
 - **MSAA resolves happen inside the pass** with fresh image memory when a whole image is written, instead of a late resolve.
 - **Override:** `dxvk.tilerMode = False` turns all of it off. There is no reason to on the Fold 7 except to diagnose a rendering fault **[inferred]**.
 
-**The driver's side:** Mesa 26.1 added a Turnip rule that prefers direct rendering to memory (sysmem) for DXVK and vkd3d-proton ([FPS notes](../fps/notes/gtav-translation-stack.md) claim translation-stack-27) **[doc]**. How strictly that preference wins over tiled rendering was not read **[lead]**, and a build older than Mesa 26.1, such as V30 (1 May 2026, from a fork), may not carry it **[inferred]**. `TU_DEBUG=sysmem` forces direct rendering for a glitch test (Turnip research) **[doc]**. DXVK's tiler mode still pays off either way through fewer submissions and barriers **[inferred]**.
+**The driver's side:** Mesa 26.1 added a Turnip rule that prefers direct rendering to memory (sysmem) for DXVK and vkd3d-proton ([FPS notes](../fps/notes/gtav-translation-stack.md) claim translation-stack-27) **[doc]**. How strictly that preference wins over tiled rendering was not read **[lead]**, and a build older than Mesa 26.1, such as V30 (1 May 2026, from a fork), may not carry it **[inferred]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 2 and 3.2):* V30 is Mesa 26.2.0-devel, and its source already sets the preference (`tu_autotune_algorithm=prefer_sysmem` for engines named DXVK or vkd3d), so on V30 GTA V renders directly to memory by default, not in tiles **[doc]**. `TU_DEBUG=sysmem` forces direct rendering for a glitch test (Turnip research) **[doc]**. DXVK's tiler mode still pays off either way through fewer submissions and barriers **[inferred]**.
 
 **Mobile and ARM work in upstream DXVK**, by release **[doc]** (git history):
 
@@ -96,19 +98,19 @@ The Proton 11 branch of DXVK (chapter 16) has the 2.6–early-3.0 tiler work but
 
 ## 4. Frame pacing, the cap and latency
 
-**Present mode.** With the game's VSync off, DXVK asks for IMMEDIATE, or MAILBOX if immediate is missing or `dxvk.tearFree = True` (chapter 09) **[doc]**. GameNative also sets `MESA_VK_WSI_PRESENT_MODE=mailbox`. Mesa documents that variable as replacing the present mode the program asks for **[doc]**, so with Turnip the swap chain is mailbox whatever DXVK requests, as long as Mesa's own window-system code handles the swap chain **[inferred]**. Whether the Wrapper passes it through unchanged was not checked **[lead]**.
+**Present mode.** With the game's VSync off, DXVK asks for IMMEDIATE, or MAILBOX if immediate is missing or `dxvk.tearFree = True` (chapter 09) **[doc]**. GameNative also sets `MESA_VK_WSI_PRESENT_MODE=mailbox`. Mesa documents that variable as replacing the present mode the program asks for **[doc]**, so with Turnip the swap chain is mailbox whatever DXVK requests, as long as Mesa's own window-system code handles the swap chain **[inferred]**. Whether the Wrapper passes it through unchanged was not checked **[lead]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.4):* under Gamescope, GameNative's default renderer on Adreno since v1.4.0, GameNative removes that variable before launch (the probe's environment shows none **[F7]**), so the present mode is the one the game, here DXVK, asks for.
 
 **Present wait** is only used in FIFO modes (VSync on), to hold each frame until it is on screen. With VSync off it never runs, so `WRAPPER_DISABLE_PRESENT_WAIT` does not matter to DXVK in the project's setup **[doc]** + **[inferred]**.
 
-**Present timing (3.2)** needs VSync on, `VK_EXT_present_timing` with present IDs and calibrated timestamps, and a window system that implements it: Gamescope's own Vulkan layer or a Wayland compositor with commit timing **[doc]**. In the FauxVkDB lists only Samsung's One UI 9 build of the Qualcomm driver has the extension; no Turnip build does **[8E]**. GameNative's Gamescope display server has not been shown to provide Gamescope's Vulkan layer **[lead]**. So: not on this phone today, and irrelevant while VSync stays off **[inferred]**.
+**Present timing (3.2)** needs VSync on, `VK_EXT_present_timing` with present IDs and calibrated timestamps, and a window system that implements it: Gamescope's own Vulkan layer or a Wayland compositor with commit timing **[doc]**. In the FauxVkDB lists only Samsung's One UI 9 build of the Qualcomm driver has the extension; no Turnip build does **[8E]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 7):* the extension comes from Android 17's own Vulkan loader, for any driver, not from that driver build: one Qualcomm build lists it on an Android 17 phone and not on two Android 16 phones **[8E]**. The owner's phone is on Android 16. GameNative's Gamescope display server has not been shown to provide Gamescope's Vulkan layer **[lead]**. So: not on this phone today, and irrelevant while VSync stays off **[inferred]**.
 
 **The cap.** The decision is GameNative's **FPS limiter** at 30 ([STATE](../STATE.md)). DXVK's own limiter is the fallback:
 
 | Way to set DXVK's limiter | Works with | Note |
 |---|---|---|
-| The container's DXVK frame-rate value | DXVK up to 2.x | GameNative passes it only as `DXVK_FRAME_RATE`, which DXVK 3.0 removed (FPS notes translation-stack-19) **[doc]** |
+| The container's DXVK frame-rate value | DXVK up to 2.x | GameNative passes it only as `DXVK_FRAME_RATE`, which DXVK 3.0 removed (FPS notes translation-stack-19) **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 4.2):* it works with no DXVK version: GameNative removes `DXVK_FRAME_RATE` before launch, the container's own included |
 | Environment Variables: `DXVK_CONFIG=dxgi.maxFrameRate=30` | Every DXVK version | Logged as `Presenter: Enabling frame rate limiter (30.0 FPS)` **[doc]** |
-| `VKD3D_FRAME_RATE=30` | vkd3d-proton (Enhanced) | vkd3d-proton 3.0 dropped `DXVK_FRAME_RATE` and kept this one **[doc]** |
+| `VKD3D_FRAME_RATE=30` | vkd3d-proton (Enhanced) | vkd3d-proton 3.0 dropped `DXVK_FRAME_RATE` and kept this one **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 4.2):* not in GameNative: it removes `VKD3D_FRAME_RATE` before launch too, typed into the container or not, so the value never reaches vkd3d-proton |
 | `dxgi.maxFrameRate` for a D3D12 game | Only if vkd3d-proton's swap chain accepts DXVK's frame-rate call (`IDXGIVkSwapChain2`) | Not checked **[lead]** |
 
 DXVK's example file itself says an external limiter (MangoHud, Gamescope) works better than its own **[doc]**, which agrees with the decision.
@@ -142,7 +144,7 @@ DXVK's example file itself says an external limiter (MangoHud, Gamescope) works 
 
 | Version | What changes for this phone | Evidence |
 |---|---|---|
-| **2.4.1-gplasync** (default) | Before timeline semaphores and before all tiler work; state cache and async; `DXVK_FRAME_RATE` works | The only build with GTA V numbers on Snapdragon (8 Gen 2, FPS notes) **[other]** |
+| **2.4.1-gplasync** (default) | Before timeline semaphores and before all tiler work; state cache and async; `DXVK_FRAME_RATE` works. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 4.2):* not in GameNative, which removes the variable before launch; use `DXVK_CONFIG` | The only build with GTA V numbers on Snapdragon (8 Gen 2, FPS notes) **[other]** |
 | 2.5.x | New memory allocator with defragmentation; **all GPU sync on timeline semaphores** (`27539fc`, Oct 2024) | The WCP hub warns 2.5+ may be slower with Turnip, without numbers **[report]**; a Turnip builder ties better 2.5+ speed to Mesa's draft KGSL timeline rework (!39751) **[doc]** (Turnip research) |
 | 2.6.x | First tiler mode; multi-draw off on Qualcomm's driver | **[doc]** |
 | 2.7.x | State cache removed (and gplasync's cache option with it); descriptor buffers and bindless samplers (not used on this phone) | **[doc]** |

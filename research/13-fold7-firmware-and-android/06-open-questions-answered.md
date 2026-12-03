@@ -1,10 +1,12 @@
 # 06 Open questions, answered
 
-The first draft ended with 15 questions for the phone. Sources and the phone's own log of 1 December now answer seven of them fully and six in part; two still need only the phone or a Samsung account. Four new questions came out of the checks (16–19). Each entry gives the answer now, its label, and the command that settles what is left. The draft's other unconfirmed points, deductions and leads are answered claim by claim in [07-verification-ledger.md](07-verification-ledger.md).
+> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+
+The first draft ended with 15 questions for the phone. Sources and the phone's own log of 1 December now answer seven of them fully and six in part; two still need only the phone or a Samsung account. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* eight fully and five in part, since `f7 doctor` (2 Dec) answered question 1. Four new questions came out of the checks (16–19). Each entry gives the answer now, its label, and the command that settles what is left. The draft's other unconfirmed points, deductions and leads are answered claim by claim in [07-verification-ledger.md](07-verification-ledger.md).
 
 | # | Question | Status |
 |---|---|---|
-| 1 | Exact firmware and One UI version | Partly answered |
+| 1 | Exact firmware and One UI version | Partly answered. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* answered by `f7 doctor` on 2 Dec (see 1) |
 | 2 | Virtual A/B | Partly answered |
 | 3 | Kernel string and page size | Answered (from the firmware) |
 | 4 | CPU features | Answered (for the chip) |
@@ -26,7 +28,7 @@ The first draft ended with 15 questions for the phone. Sources and the phone's o
 
 ## The answers
 
-**1. Exact firmware and One UI version.** One UI 8.0 on Android 16: the log says Android 16 (SDK 36) [F7], and its driver (build 4316f069ec of 25 April 2025) is the launch driver that SM-F966B phones on F966BXXS2AYGG and F966BXXS5AYJ3, and an SM-F966U1, report too [F7: DeviceInfoHW]. On the SM-F966U1 that means one of the ten One UI 8.0 builds, **UES2AYGG to UES9AZC8, binary 2 to 9** ([01-firmware.md](01-firmware.md), 1.7) [inferred]. *Phone:* `adb shell getprop ro.build.display.id` and `adb shell getprop ro.boot.rp`, or Settings › About phone › Software information › Build number.
+**1. Exact firmware and One UI version.** One UI 8.0 on Android 16: the log says Android 16 (SDK 36) [F7], and its driver (build 4316f069ec of 25 April 2025) is the launch driver that SM-F966B phones on F966BXXS2AYGG and F966BXXS5AYJ3, and an SM-F966U1, report too [F7: DeviceInfoHW]. On the SM-F966U1 that means one of the ten One UI 8.0 builds, **UES2AYGG to UES9AZC8, binary 2 to 9** ([01-firmware.md](01-firmware.md), 1.7) [inferred]. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* read on 2 Dec: `f7 doctor` found F966U1UES5AYJ3 (build BP2A.250605.031.A3), One UI 8.0 on Android 16, binary 5 [F7]. *Phone:* `adb shell getprop ro.build.display.id` and `adb shell getprop ro.boot.rp`, or Settings › About phone › Software information › Build number.
 
 **2. Virtual A/B.** A/B is confirmed: a Fold 7's properties show `ro.build.ab_update=true`, dynamic partitions and an active `_b` slot [F7: SM-F966U property dump], and its updates have installed in the background since the first one [report]. The *virtual* kind is very likely (the Galaxy S25 uses it) [inferred]. *Phone:* `adb shell getprop ro.virtual_ab.enabled` (expect `true`).
 
@@ -50,7 +52,7 @@ The first draft ended with 15 questions for the phone. Sources and the phone's o
 
 **12. The cover panel's refresh range: 1–120 Hz**, like the main panel [vendor: Samsung Newsroom]. What a given app actually gets on it is still worth reading. *Phone, folded, with the app in front:* `adb shell dumpsys display | grep -i -e refresh -e mode`.
 
-**13. KGSL files readable without root.** An app can read them: Banana Native read `gpuclk` and `max_gpuclk` on the owner's phone on 1 December (it logged 222/222 MHz) [F7]. Whether adb's shell user can is still unread; the kit's `doctor` reads `gpuclk`, `max_gpuclk`, `gpu_available_frequencies`, `max_pwrlevel`, `thermal_pwrlevel` and `gpu_busy_percentage`. *Phone:* `python3 kit/f7.py doctor` (open item 1 in STATE.md), or `adb shell ls /sys/class/kgsl/kgsl-3d0/`.
+**13. KGSL files readable without root.** An app can read them: Banana Native read `gpuclk` and `max_gpuclk` on the owner's phone on 1 December (it logged 222/222 MHz) [F7]. Whether adb's shell user can is still unread; the kit's `doctor` reads `gpuclk`, `max_gpuclk`, `gpu_available_frequencies`, `max_pwrlevel`, `thermal_pwrlevel` and `gpu_busy_percentage`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"; [doctor.py](../../kit/f7kit/doctor.py)):* read on 2 Dec: the GPU clock is not readable over adb on this firmware [F7]. `doctor` reads only `gpuclk`, `max_pwrlevel` and `thermal_pwrlevel`; the other files were not tried. *Phone:* `python3 kit/f7.py doctor` (open item 1 in STATE.md), or `adb shell ls /sys/class/kgsl/kgsl-3d0/`.
 
 **14. A One UI 9 Fold7 on Remote Test Lab: not confirmed.** Samsung's Remote Test Lab front page on 2 Dec 2026 featured the Galaxy Z Fold8, Z Flip8 and S26 Ultra, not the Fold7, and its device list needs a free Samsung account [doc]. *To settle:* sign in at developer.samsung.com › Remote Test Lab and look for "Galaxy Z Fold7"; the One UI version shows in the booking details or in Settings › About phone on the unit.
 
@@ -62,7 +64,7 @@ The first draft ended with 15 questions for the phone. Sources and the phone's o
 
 **18. RAM Plus: RAM only, or also storage? (new).** SamMobile found compressed RAM only [report]; the same-chip kernel can write compressed pages back to storage (`CONFIG_ZRAM_WRITEBACK=y`) [8E]. *Phone:* `adb shell cat /proc/swaps` (a `zram` device), and `adb shell cat /sys/block/zram0/backing_dev` if readable (a path there means write-back to storage).
 
-**19. Which recovery menu the phone has (new).** It follows from the build number: from F966U1UES8AZB6 (26 Feb 2026) on, the recovery menu has only Reboot system now, Wipe data/factory reset and Power off [report; inferred from the dates]. Nothing to try: entering recovery is never needed for this project.
+**19. Which recovery menu the phone has (new).** It follows from the build number: from F966U1UES8AZB6 (26 Feb 2026) on, the recovery menu has only Reboot system now, Wipe data/factory reset and Power off [report; inferred from the dates]. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* the phone's build, F966U1UES5AYJ3 (read 2 Dec), predates UES8AZB6, so it should still have the full menu [inferred from the dates]. Nothing to try: entering recovery is never needed for this project.
 
 ## One adb session for the rest
 

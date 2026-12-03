@@ -1,4 +1,4 @@
-# Commits touching src/freedreno in Mesa (gitlab.freedesktop.org/mesa/mesa), 1 June to 2 December 2026, grouped by the author e-mail domain. 899 commits (897 unique IDs), read through the GitLab API on 3 Dec 2026.
+# Commits touching src/freedreno in Mesa (gitlab.freedesktop.org/mesa/mesa), 1 June to 2 December 2026, grouped by the author e-mail domain. 899 commits (897 unique IDs), read through the GitLab API on 3 Dec 2026. Corrected 3 Dec 2026: the 20 domain rows below add up to 889, ten fewer than 899; the gap was not recounted.
 commits	email_domain	top_authors (commits)
 349	igalia.com	Danylo Piliaiev (113), Emma Anholt (109), Job Noorman (64), Karmjit Mahil (39), Dhruv Mark Collins (13), Zan Dobersek (8), Callum Fare (1), Sid Pranjale (1)
 228	oss.qualcomm.com	Dmitry Baryshkov (133), Rob Clark (94), Tyler Baker (1)

@@ -56,7 +56,7 @@ How to read this section: **Source** is what the research read on 2 Dec 2026. Wh
 ## P6. Frame cap that also sets clocks and power hints
 
 - **What:** the cap is not just a sleep. It also sets the GPU minimum clock and the power hint to match.
-- **How:** PR #548 introduced it and PR #710 (30 Nov 2026) changed the default [lead, report 13]. The v0.3.51 notes list "frame cap heat" among their hotfixes [doc]. This repo's patches 0001–0015 extend it with a thermal governor and the Automatic 20 fps hold.
+- **How:** PR #548 introduced it and PR #710 (30 Nov 2026) changed the default [lead, report 13]. The v0.3.51 notes list "frame cap heat" among their hotfixes [doc]. This repo's patches 0001–0015 extend it with a thermal governor and the Automatic 20 fps hold. *Corrected 3 Dec 2026 ([report 12](../../12-fold7-heat-fix/04-build-changes.md), the table at the top, row 4; [banana/README.md](../../../banana/README.md), row 0014):* only the governor's launcher part was taken (patch 0014, the notice at a warm start); its host part was not. The build has a floor that follows the frame (0005) and Automatic settings (0015, off by default), which holds 20 fps while the phone is warm.
 - **What it buys:** Banana Native has published no measurement of joules or temperature [lead]. GameNative's equivalent shows the size of the effect: Gardiner Bryant's Retroid Pocket 6 (12 GB) article cites GameNative's developer, Utkarsh Dalal, as saying Power Control left the device running much cooler and quieter, with about 20% less power draw [vendor, via press].
 - **Shell or engine:** engine. One app cannot set another app's ADPF session ([03](03-launcher-and-android.md)). The shell supplies the *policy* (`cap`, `floor_policy`, `thermal_step_at`).
 

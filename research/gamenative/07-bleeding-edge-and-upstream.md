@@ -1,11 +1,13 @@
 # 07. What is about to land
 
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
+
 GameNative's unmerged branches, its roadmap, the upstream projects it builds on, the driver scene and Qualcomm, as of 2 December 2026. Labels as in the [README](README.md#how-sure-is-this).
 
 ## The answer first
 
 - **Next in GameNative** (branches, not in any build): a faster anti-cheat mode (2 Dec), an **Xbox store** with Game Pass catalogue and Xbox sign-in (26 Nov), a Power Control GPU floor (19 Nov) **[doc]**.
-- **Newer upstream than the app:** **DXVK 3.2** (26 Nov) is not in GameNative's list, and it needs Vulkan 1.4 ([03](03-components-for-the-adreno-830.md), section 4). FEX-2611.1, vkd3d-proton 3.1 and Proton 11.0-3 are already in **[doc]**.
+- **Newer upstream than the app:** **DXVK 3.2** (26 Nov) is not in GameNative's list, and it needs Vulkan 1.4 ([03](03-components-for-the-adreno-830.md), section 4). *Corrected 3 Dec 2026 ([DXVK track, 03](../upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1):* its code asks for Vulkan 1.3 plus a list of required features, not 1.4. FEX-2611.1, vkd3d-proton 3.1 and Proton 11.0-3 are already in **[doc]**.
 - **Drivers:** community A8xx Turnip builds come out weekly or daily; the newest seen are StevenMXZ `v40` (23 Nov) and Banners-Turnip `v27.0.0-20261202` (2 Dec) **[doc]**.
 - **Qualcomm** is reported to be making its own drivers for PC games on Android, shown on a next-generation chip; nothing says the Fold 7's Adreno 830 will get them **[report]**.
 
@@ -38,8 +40,8 @@ Nothing on it names foldables or Samsung **[doc]**.
 | Proton (Valve) | **11.0-3**, 24 Nov 2026 | Yes: proton-11.0-3 (GameNative builds tagged 26 Nov–1 Dec) | Valve's changelog for 11.0-3 includes "Updated FEX to 2610" (GamingOnLinux) **[doc]** |
 | Proton 12 | Not released | — | GamingOnLinux expects it after Wine 12, next year **[report]** |
 | FEX | **FEX-2611.1**, 11 Nov 2026 | Yes, as the base of 2611-gn-13 | GameNative's series adds code-map recording ([03](03-components-for-the-adreno-830.md), section 3) |
-| DXVK | **3.2**, 26 Nov 2026 | **No** (3.1.1 is the newest) | 3.0 and later need Vulkan 1.4; 3.2 adds present-timing pacing ([report 08](../08-claude-build-plan-fold7-runtime-layer.md)) **[doc]** |
-| vkd3d-proton | **3.1** (tag commit 27 Oct 2026) | Yes, with one extra fix (3.1-gn1) | The owner's probe passed on it **[F7]** |
+| DXVK | **3.2**, 26 Nov 2026 | **No** (3.1.1 is the newest) | 3.0 and later need Vulkan 1.4; 3.2 adds present-timing pacing ([report 08](../08-claude-build-plan-fold7-runtime-layer.md)) **[doc]**. *Corrected 3 Dec 2026 ([DXVK track, 03](../upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1):* their code gate is Vulkan 1.3 plus required features |
+| vkd3d-proton | **3.1** (tag commit 27 Oct 2026) | Yes, with one extra fix (3.1-gn1) | The owner's probe passed on it **[F7]**. *Corrected 3 Dec 2026 ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)):* on the set-up as recorded; the probe's file does not record the VKD3D version |
 | Box64 | tags up to `v0.4.5-1` | 0.4.4 | Matters only for x86-64 Wine builds and old 32-bit games |
 | Mesa (Turnip) | main is 27.0.0-devel | Through community builds | Adreno 830 has been in upstream Mesa since 26.1.0; community A8xx builds still carry extra fixes (main [README](../../README.md#corrections-log)) |
 

@@ -1,5 +1,7 @@
 # GTA V Enhanced on the Fold 7 (DirectX 12)
 
+> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+
 GTA V Legacy stops at Rockstar's activation code screen: Rockstar finds no licence on the account, and Steam has issued it no CD key to redeem (see *Device results* in [`README.md`](README.md)). GTA V Enhanced (Steam app 3240220) is part of the same purchase and Steam lists no CD key for it at all, so Rockstar should activate it from the Steam link alone. Enhanced is a separate download of about 105 GB and runs only on DirectX 12. This page is how to try it, in the order that wastes the least time.
 
 ## What is known
@@ -26,6 +28,8 @@ The **DirectX 12 probe** ([`tools/d3d12probe`](tools/d3d12probe)) answers, befor
 
 On the phone: open the prerelease [f7-proton-11.0-2-arm64ec-7014-run46](https://github.com/ClockworkBlack/Compiler/releases/tag/f7-proton-11.0-2-arm64ec-7014-run46) and download `proton-11.0-2-arm64ec-7014.wcp` (and `f7d3d12probe.exe` for step 2; `SHA256SUMS` has both checksums). Then GameNative **Settings** > **Emulation** > **Wine/Proton Manager** > **Import .wcp Package** > **Install Package** (**Install Anyway** if asked). It is the same 7014 as before, rebuilt from unchanged patches on 2 December so it could be published.
 
+*Corrected 3 Dec 2026 ([STATE.md](../../research/STATE.md), "Housekeeping"):* that prerelease's tag points at a commit from before the history rewrite of 2 December, so the owner is to delete the release and its tag; a session then publishes 7014 again. Until then the link above works; once it is gone, use the workflow artifact (next paragraph).
+
 From a computer instead: the **F7 proton-wine build** run with `version_code` 7014 > artifact `proton-11.0-2-arm64ec-7014` > extract > GameNative **Settings** > **Emulation** > **Wine/Proton Manager** > **Import .wcp Package** > **Install Package** (**Install Anyway** if asked).
 
 ## Step 2: run the probe (about 10 minutes, no download)
@@ -42,8 +46,8 @@ From a computer instead: the **F7 proton-wine build** run with `version_code` 70
 
 | Summary says | Then |
 |---|---|
-| Feature level 12_0: yes, present test passes | Go on to step 3 with the combination that passed |
-| 12_0 yes, but "only claimed" and tiled texture FAILS | Still worth trying: Enhanced may not use tiled resources. Go on, knowing a crash on loading the map points here |
+| Feature level 12_0: yes, present test passes | Go on to step 3 with the combination that passed. *Corrected 3 Dec 2026 ([the Adreno 830 report](../../research/adreno-830/README.md), section 4.1):* "Feature level 12_0: yes" rests on a create call that always says ok; go on only if the line under it says the GPU reaches 12_0 |
+| 12_0 yes, but "only claimed" and tiled texture FAILS | Still worth trying: Enhanced may not use tiled resources. Go on, knowing a crash on loading the map points here. *Corrected 3 Dec 2026 ([the Adreno 830 report](../../research/adreno-830/README.md), section 4.1; the summary code in [`f7d3d12probe.c`](tools/d3d12probe/f7d3d12probe.c)):* "only claimed" does not print here, because it compares two creates that both say ok; this case shows as "the GPU reaches 11_0" or "11_1" on the line under "Feature level 12_0" |
 | 12_0: NO, or the present test fails with every driver | Enhanced will not start on this driver stack. Do not download it yet |
 
 ### Device result, 2 December 2026, 15:38 (Fold 7, Wine 7014, first probe run)
@@ -58,7 +62,7 @@ From a computer instead: the **F7 proton-wine build** run with `version_code` 70
 - **CPU as FEX presents it:** AVX and AVX2 yes, AVX-512 no; 8 processors; 5,334 MB of 15,102 MB free while the probe ran.
 - **Not tested by the probe:** whether `D3D12Core.dll` is loaded before the first device. The probe lists it only after it has made one. On one Mac Wine stack Enhanced stopped with `ERR_GFX_D3D_NOD3D12` because the game looks for it first and vkd3d-proton loads it with the first device (mach9 issue 260, 30 November 2026; FPS research notes, `gap-gtav-enhanced.md`). Whether GameNative's layout trips the same check is unknown.
 
-The comparison runs of step 5 (VKD3D 2.14.1, Turnip V38) are optional now: they only matter if Enhanced fails on these settings.
+The comparison runs of step 5 (VKD3D 2.14.1, Turnip V38) are optional now: they only matter if Enhanced fails on these settings. *Corrected 3 Dec 2026 ([STATE.md](../../research/STATE.md), GTA V Enhanced row; [report 13, Wine and Proton](../../research/13-wine-proton/README.md), section 2, item 2):* those are item 5 of step 2, not *Step 5: play* below. The VKD3D 2.14.1 run stays optional; the V38 probe does not. Report 13 advises it before Enhanced's first start, and V38 for the game if it passes, because V30 lacks Mesa's 8 October fix to how Turnip waits on the GPU. The Adreno 830 report keeps V30, the set-up that was tested. A probe on each driver settles it.
 
 ## Step 3: download Enhanced
 

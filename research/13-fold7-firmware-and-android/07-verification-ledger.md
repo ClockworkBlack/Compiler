@@ -1,5 +1,7 @@
 # 07 Verification ledger
 
+> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+
 Every claim of the first draft, each unconfirmed point, deduction and lead in it, and what the check of 2 December 2026 found. The chapters (01–05) already carry the corrected text; this file shows the working. Sources are listed in [sources.md](sources.md).
 
 **Verdicts**
@@ -24,7 +26,7 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | fw-02 | The boot loader no longer contains the unlock code | **confirmed** | As reported; cannot be checked without the boot loader | [report: GSMArena, SammyGuru] |
 | fw-03 | The Galaxy XR is the only Samsung exception | **confirmed** | Working OEM unlocking switch on the headset | [report: Android Authority 24 Oct 2025; SamMobile 26 Oct 2025] |
 | fw-04 | Binary chain 3 → 5 → 8 → 9 → 11 → 12 → 13 → 14 ("9 → 11 → 12 → 13 → 14"), refining W12's "9 → 12" | **corrected** | It rose almost monthly: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 (01, 1.7) | [doc: Samsung's SM-F966U1 page, 18 builds; samdb for UESDCZJ1] |
-| fw-05 | The owner is on One UI 8.0, binary ≤ 9 (deduction) | **answered** | One UI 8.0, binary 2–9; `getprop ro.boot.rp` reads the binary | [F7: the 1 Dec log; DeviceInfoHW]; [F7: property dump, `ro.boot.rp` matched its build]; [inferred] |
+| fw-05 | The owner is on One UI 8.0, binary ≤ 9 (deduction) | **answered** | One UI 8.0, binary 2–9; `getprop ro.boot.rp` reads the binary. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* read: F966U1UES5AYJ3, binary 5 (`f7 doctor`, 2 Dec) | [F7: the 1 Dec log; DeviceInfoHW]; [F7: property dump, `ro.boot.rp` matched its build]; [inferred] |
 | fw-06 | Decoding F966U1UESECZK2 (UE/SQ, S/U, binary, One UI letter, year, month, build) | **confirmed** | Added: Samsung's page shows Android's letter ("B(Android 16)"), not the build string's One UI letter | [doc: samdb's guide; Samsung's page] |
 | fw-07 | The Fold 7 uses virtual A/B (deduction, strong) | **phone** | A/B and dynamic partitions confirmed; "virtual" needs `getprop ro.virtual_ab.enabled` (Q2) | [F7: property dump]; [report: Sammy Fans 2 Aug 2025; Android Police Jan 2025] |
 | fw-08 | Since the February 2026 patch the recovery shows three options and no Wipe cache partition | **confirmed** | Reboot system now, Wipe data/factory reset, Power off | [report: 9to5Google 27 Feb 2026, citing GalaxyClub; Samsung Community, Mar 2026] |
@@ -101,7 +103,7 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | ID | The draft said | Verdict | Now | Label and source |
 |---|---|---|---|---|
 | prog-01 | No Rust in Samsung's kernel modules (inferred) | **confirmed** | No Rust drivers in the S25+ source | [8E] |
-| prog-02 | MTE: not known on Oryon; check `HWCAP2_MTE` | **answered** | Absent: not in LLVM's `oryon-1` model, not in the SM8750's flag table, not on first-generation Oryon; the phone confirms (Q4) | [doc: LLVM]; [8E: hrw `arm-socs-table`, via report 03 B5]; [other] |
+| prog-02 | MTE: not known on Oryon; check `HWCAP2_MTE` | **answered** | Absent: not in LLVM's `oryon-1` model, not in the SM8750's flag table, not on first-generation Oryon; the phone confirms (Q4). *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4):* the phone's own `Features` line is not read yet | [doc: LLVM]; [8E: hrw `arm-socs-table`, via report 03 B5]; [other] |
 | prog-03 | Google's Bazel migration was "scaled back" | **corrected** | Cancelled; Soong and Make stay | [report] |
 | prog-04 | Kernels build with Kleaf (Bazel) | **confirmed** | Since Android 13; Samsung's `build_kernel_GKI.sh` runs it | [doc]; [8E] |
 | prog-05 | Samsung's kernel uses clang-r510928 (report) | **confirmed** | `CLANG_VERSION` in `build.config.constants` | [8E: source] |
@@ -111,7 +113,7 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | prog-09 | `-mcpu=oryon-1` works from LLVM 19, so NDK r28 and newer | **corrected** | NDK r29 or newer: r28's Clang base commit has no Oryon | [doc: LLVM]; [inferred, strong] |
 | prog-10 | LLVM's `oryon-1` is based on Armv8.6-A (PR #91022, May 2024) | **confirmed** | Merged 6 Jun 2024 as commit 6b9753a0; full feature list in 04 | [doc: LLVM] |
 | prog-11 | NanoReview and CPU-Monkey give Armv8.7-A | **lead** | Unresolved; no effect on compiler flags | [report] |
-| prog-12 | Expected: FP16, LSE/LSE2, LRCPC/LRCPC2, AES/SHA, probably SHA3/SHA512, dotprod, i8mm, bf16, FlagM, PAC, BTI; MTE and LRCPC3 to check | **answered** | All present in the SM8750's flag table; LRCPC3 absent. The first draft missed that report 03 (B5) already had the table; the phone confirms (Q4) | [8E: hrw `arm-socs-table`, via report 03 B5]; [other]; [doc] |
+| prog-12 | Expected: FP16, LSE/LSE2, LRCPC/LRCPC2, AES/SHA, probably SHA3/SHA512, dotprod, i8mm, bf16, FlagM, PAC, BTI; MTE and LRCPC3 to check | **answered** | All present in the SM8750's flag table; LRCPC3 absent. The first draft missed that report 03 (B5) already had the table; the phone confirms (Q4). *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4):* the phone's own `Features` line is not read yet | [8E: hrw `arm-socs-table`, via report 03 B5]; [other]; [doc] |
 | prog-13 | No SVE/SVE2, no SME (inferred), no AArch32 | **confirmed** | | [doc: LLVM]; [F7: property dump] |
 | prog-14 | FEX: aligned LRCPC loads match regular loads "on Oryon" | **corrected** | Measured on Oryon 3 (Snapdragon X2 Elite), not on this chip | [other: FEX] |
 | prog-15 | FEX 2404's TSO advice; FEX #4484 stall | **confirmed** | | [doc]; [report] |
@@ -160,7 +162,7 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | ref-06 | `cmd gpu vkjson` (if present) | **confirmed** | Present; also `cmd gpu vkprofiles` and `dumpsys gpu --gpudriverinfo`, `--gpustats`, `--gpumem`, `--gpuwork` | [doc: AOSP] |
 | ref-07 | `pm list packages --apex-only --show-versioncode` | **confirmed** | | [doc] |
 | ref-08 | `getprop ro.gfx.angle.supported` | **refuted** | Not an Android property; use `ro.hardware.egl` and `persist.graphics.egl` | [doc: AOSP] |
-| ref-09 | `cat /sys/class/kgsl/kgsl-3d0/gpuclk` may be denied | **phone** | An app can read it on this phone; the shell is Q13 | [F7: Banana Native, 1 Dec] |
+| ref-09 | `cat /sys/class/kgsl/kgsl-3d0/gpuclk` may be denied | **phone** | An app can read it on this phone; the shell is Q13. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* the shell cannot read it on this firmware (`f7 doctor`, 2 Dec) | [F7: Banana Native, 1 Dec] |
 | ref-10 | `MemTotal: 15466… kB` | **confirmed** | 15,103 MiB | [F7] |
 
 ## Counts

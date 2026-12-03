@@ -1,5 +1,7 @@
 # Vulkan 07: translation layers on Vulkan (DXVK, vkd3d-proton, Proton on Arm, Zink, ANGLE)
 
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
+
 > Compiled on 2 December 2026 from release notes, project READMEs and wikis, the DXVK source code (main branch at 736e80b, 2 December 2026, and the v3.0 tag), press reports on the Steam Frame, and the DirectX 12 probe run on the owner's phone. Labels as in [README](README.md#labels). Sources: [sources.md](sources.md).
 
 ## The short version
@@ -65,11 +67,11 @@ So the "Vulkan 1.4" requirement is really "the Vulkan 1.4 features DXVK uses, on
 
 | D3D12 level | Needs (Vulkan side) | Adreno 830, Qualcomm 512.800.64 |
 |---|---|---|
-| 12_0 | The baseline set | Yes **[doc]**; the owner's probe confirms 12_0 is real on the phone (through Turnip and the Wrapper) **[F7]** |
+| 12_0 | The baseline set | Yes **[doc]**; the owner's probe confirms 12_0 is real on the phone (through Turnip and the Wrapper) **[F7]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.1; [its check of the stock driver](../adreno-830/notes/verification/stock-driver.verify.md), rows stock-driver-42 and -46):* for Qualcomm's driver most likely no. FauxVkDB's own verdict for that build is "maybe", with sparse aliasing, resource residency and min-LOD not advertised, and the phone's 512.800.39 has no sparse aliasing ("aliased 0", its 1 Dec log **[F7]**), so vkd3d-proton stops at 11_1 **[inferred]**. 12_0 is measured only on Turnip Gen8 V30 |
 | 12_1 | Rasterizer-ordered views (`VK_EXT_fragment_shader_interlock`) and conservative rasterization | No: interlock not advertised **[doc]** |
 | 12_2 ("Ultimate") | Ray-tracing pipelines, mesh shaders, sparse 3D images and more | No: `VK_KHR_ray_tracing_pipeline`, `VK_EXT_mesh_shader` and `sparseResidencyImage3D` missing **[doc]** |
 
-GTA V Enhanced asks for 12_0 ([ENHANCED.md](../../kit/wine/ENHANCED.md)), which the phone has **[F7]**.
+GTA V Enhanced asks for 12_0 ([ENHANCED.md](../../kit/wine/ENHANCED.md)), which the phone has **[F7]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 4.1):* on Turnip Gen8 V30 behind GameNative's Wrapper; with the phone's own Qualcomm driver it would most likely stop at 11_1 **[inferred]**.
 
 ## 4. Proton on Arm, and the Steam Frame
 
@@ -100,18 +102,18 @@ The D3D12 probe (2 December 2026) printed the container's graphics environment *
 | `WRAPPER_USE_BCN_CACHE`, `WRAPPER_BCN_GPU` | 1, 0 | Caches decoded BC textures; decodes on the CPU rather than the GPU **[inferred]** |
 | `WRAPPER_ASTC_BLOCK` | 8x8 | Block size when textures are re-encoded to ASTC **[inferred]** |
 | `WRAPPER_DISABLE_PRESENT_WAIT` | 0 | Present wait left on **[inferred]** |
-| `TU_DEBUG` | noconform,nolrz | Turnip: do not refuse when not conformant; **switch off LRZ** **[doc]** |
+| `TU_DEBUG` | noconform,nolrz | Turnip: do not refuse when not conformant; **switch off LRZ** **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.4 and 3.5):* `noconform` is not an upstream Mesa name; in Turnip Gen8 it only lets multiview count as supported on GPUs without hardware multiview. GameNative appends `nolrz` itself for every driver name containing "gen8" |
 | `GALLIUM_DRIVER`, `ZINK_DESCRIPTORS`, `ZINK_DEBUG`, `mesa_glthread` | zink, lazy, compact, true | OpenGL through Zink with its lazy descriptor mode and threaded GL **[doc]** |
-| `VKD3D_FEATURE_LEVEL`, `VKD3D_SHADER_MODEL` | 12_0, 6_0 | Cap what vkd3d-proton reports (the probe showed the hardware itself reaches shader model 6.6) **[F7]** |
+| `VKD3D_FEATURE_LEVEL`, `VKD3D_SHADER_MODEL` | 12_0, 6_0 | Cap what vkd3d-proton reports (the probe showed the hardware itself reaches shader model 6.6) **[F7]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.1 and 4.1):* that is Turnip Gen8 V30's reading; with the phone's own Qualcomm driver vkd3d-proton would most likely give shader model 6.0 **[inferred]** |
 
 The "most likely does" column is read from the names and from GameNative and Winlator conventions, not from the wrapper's source **[inferred]**.
 
-**LRZ is worth a test.** LRZ ("low-resolution Z") is Adreno's coarse depth buffer, built during binning, that rejects hidden geometry before full-resolution rasterization **[doc]**. Switching it off costs GPU time in scenes with heavy overdraw **[inferred]**. Builders used `nolrz` and `sysmem` to work around A830 rendering faults in 2025–2026 Turnip builds, and Mesa 26.1 re-enabled LRZ for gen8 upstream (repository notes) **[doc]**. So: on a Turnip build from after Mesa 26.1, run the same GTA V Enhanced scene with and without `nolrz` in `TU_DEBUG`, from a cool start, and keep it off only if the picture breaks **[inferred]**. This is a single A/B with the project's usual rules (cool start, `f7 bench` late-frame verdict), not a recommendation to change the default yet.
+**LRZ is worth a test.** LRZ ("low-resolution Z") is Adreno's coarse depth buffer, built during binning, that rejects hidden geometry before full-resolution rasterization **[doc]**. Switching it off costs GPU time in scenes with heavy overdraw **[inferred]**. Builders used `nolrz` and `sysmem` to work around A830 rendering faults in 2025–2026 Turnip builds, and Mesa 26.1 re-enabled LRZ for gen8 upstream (repository notes) **[doc]**. So: on a Turnip build from after Mesa 26.1, run the same GTA V Enhanced scene with and without `nolrz` in `TU_DEBUG`, from a cool start, and keep it off only if the picture breaks **[inferred]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.2, 3.4 and 9.3, test 14):* GameNative appends `nolrz` after the container's own variables for every driver name containing "gen8" (V30 and V38), so taking it out there changes nothing; the pair runs on Turnip T30 or Rutabaga-26.10.10. V30's own source already has LRZ on. This is a single A/B with the project's usual rules (cool start, `f7 bench` late-frame verdict), not a recommendation to change the default yet.
 
 ## 8. What it means for the Fold 7
 
 1. **DXVK 3.x is testable under the Wrapper with "Vulkan Version" 1.3.** The version check passes; the feature list decides. The repository's DXVK A/B (2.4.1-gplasync against 2.7.1 and 3.1.1, [FPS notes](../fps/notes/gtav-translation-stack.md)) can include 3.2, which is DXVK's own newest release **[inferred]**.
 2. **No descriptor heaps on the phone,** so DXVK and vkd3d-proton use their older binding paths ([file 03](03-descriptor-heaps.md)).
 3. **vkd3d-proton 3.1 is the right floor for DX12** (Qualcomm fixes, Wave32 workarounds); it is already what [ENHANCED.md](../../kit/wine/ENHANCED.md) uses **[doc]**.
-4. **DX12 ceiling is 12_0** on this hardware through vkd3d-proton (no interlock, no ray-tracing pipelines, no mesh shaders on Qualcomm's driver) **[doc]**.
+4. **DX12 ceiling is 12_0** on this hardware through vkd3d-proton (no interlock, no ray-tracing pipelines, no mesh shaders on Qualcomm's driver) **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.1 and 4.1):* 12_0 is the ceiling on Turnip Gen8 V30, where it was measured; on Qualcomm's own driver the ceiling is most likely 11_1, because it has no sparse aliasing **[inferred]**.
 5. **Watch Valve's Arm work:** Proton Arm64 builds, FEX releases and Turnip fixes driven by the Steam Frame are upstream improvements GameNative can pick up without anyone building new layers, which fits the project's "do not build a new Wine, Proton or translator" decision ([STATE.md](../STATE.md)).

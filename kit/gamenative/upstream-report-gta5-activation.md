@@ -1,10 +1,12 @@
 # Reports for GameNative: Rockstar's own launcher under the arm64ec Proton, and "Activation Required" for GTA V Legacy
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 Two issues ready to file at <https://github.com/utkarshdalal/GameNative/issues>. **Neither has been filed.** Before filing, check that the version and device line is still true, and attach your own log with the sign-in codes removed (the `authCode` and `loginGuid` values in the `Rockstar sign-in:` lines).
 
 What changed since earlier drafts:
 - The first draft blamed an unredeemed Steam CD key. That is wrong for this account: Steam has no key for it.
-- The second draft blamed Wine's error 433. That was a real Wine bug and its fix was needed, but it was not enough: the launcher only connected once it ran with FEX's exact memory-ordering settings itself (issue A).
+- The second draft blamed Wine's error 433. That was a real Wine bug and its fix was needed, but it was not enough: the launcher only connected once it ran with FEX's exact memory-ordering settings itself (issue A). *Corrected 3 Dec 2026 (issue A, item 4):* that its fix was needed is untested; in the build that worked, patch `0005`'s upper-case drive letters keep the 433 path from being reached.
 - Rockstar's own launcher has since run under GameNative's Proton with the patches below. It asks for an activation code too, so activation is not something the stand-in is failing to do (issue B).
 - The third draft said the service ran on FEX's defaults because `services.exe` drops the FEX variables. Wine keeps the three that point FEX at its configuration files, so the service most likely ran on GameNative's own per-program file for it, which already holds Stability's values (corrected 3 December 2026; issue A, item 1).
 
@@ -108,4 +110,4 @@ Steam's public app information fits that:
 
 ## Related, same device (not part of either issue)
 
-With *Steam Type* **Normal** on the same container, Valve's client signs in, marks Steamworks Common Redistributables (app 228980) *Update Required* because of GameNative's stand-in `appmanifest_228980.acf` (build 1, no depots), and queues GTA V behind it. The download of depots 228984 and 228990 is refused (`AuthenticateDepotID (228984) - ERROR: Failed to get CDN auth token from Steam`), so `PlayGTAV.exe` never starts. On 1 December the client seemed to quit about 2 s in; with F7 Wine 7013 on 2 December it stayed up over 2 minutes and nothing crashed. Details and a fix (writing Steam's current 228980 manifest for the full client) are in [`FULL-STEAM.md`](FULL-STEAM.md).
+With *Steam Type* **Normal** on the same container, Valve's client signs in, marks Steamworks Common Redistributables (app 228980) *Update Required* because of GameNative's stand-in `appmanifest_228980.acf` (build 1, no depots), and queues GTA V behind it. The download of depots 228984 and 228990 is refused (`AuthenticateDepotID (228984) - ERROR: Failed to get CDN auth token from Steam`), so `PlayGTAV.exe` never starts. On 1 December the client seemed to quit about 2 s in; with F7 Wine 7013 on 2 December it stayed up over 2 minutes and nothing crashed. Details and a fix (writing Steam's current 228980 manifest for the full client) are in [`FULL-STEAM.md`](FULL-STEAM.md). *Corrected 3 Dec 2026 ([`FULL-STEAM.md`](FULL-STEAM.md)):* the logs show the refusal for depot 228984 only; no attempt at 228990 is recorded. Waiting does not help: on 3 December a 29-minute session was refused every 20 s, and after about 19 minutes Steam cancelled the update and took GTA V off its schedule. Next is letting the client update itself (route C, no build), then the patch.

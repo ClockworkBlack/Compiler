@@ -1,5 +1,7 @@
 # The Adreno 830 in the Fold 7: what it can use
 
+> *Corrected 3 Dec 2026:* 11 statements below were overturned by later work; each is marked where it stands.
+
 > 3 December 2026. What the Adreno 830 GPU in the owner's Galaxy Z Fold 7 (SM-F966U1, 16 GB, Snapdragon 8 Elite for Galaxy, Android 16, no root) can use: in GameNative for GTA V Legacy (DirectX 11) and Enhanced (DirectX 12), in Banana Native for Ocarina of Time, in Dolphin for NFL Street Reborn, and in Ship of Harkinian. It covers the chip, the drivers, the translation layers, Android's own graphics features, how to measure the GPU without root, and what is coming.
 >
 > Built from eight research notes and eight independent fact-checks ([notes/](notes/README.md)). Where a fact-check corrected a note, this report uses the correction. Nothing new was measured on the phone for it.
@@ -31,7 +33,7 @@
 1. **The phone's own driver has never been profiled in public. Record it before any update.**
    - Its 1 December log names build **4316f069ec** of 25 April 2025 (512.800.39, `0x80320027`) **[F7]**. FauxVkDB holds ten stock builds for this GPU and not this one **[doc]** ([Horizon check] finding 1).
    - One UI 9 would bring Android 17's loader (six presentation extensions), one driver extension and a newer shader compiler, and no new GPU features (section 7). The update is one-way and empties Banana Native's pipeline cache (STATE). The GPU gives no reason to update.
-2. **The probe passed on Turnip, not on "the Fold 7's driver".** Three repository lines say otherwise (STATE, ENHANCED.md, the probe's README); section 10 lists the fixes.
+2. **The probe passed on Turnip, not on "the Fold 7's driver".** Three repository lines say otherwise (STATE, ENHANCED.md, the probe's README); section 10 lists the fixes. *Corrected 3 Dec 2026 ([STALE-FIXED.md](../STALE-FIXED.md), the ENHANCED.md, STATE.md and probe README rows):* all three have since been fixed and name Turnip Gen8 V30 behind the Wrapper; only the chain's D8.13 still names no driver.
 3. **GameNative's default Turnip, V30 of 1 May 2026, differs from current Mesa in three ways that can matter** **[doc]** ([Custom check]; [Silicon check]):
    - it turns on 128-wide waves, which a third-party test found gives wrong subgroup results on an Adreno 830 **[report]**;
    - it runs concurrent binning, which upstream switched off because "it regresses performance on desktop games";
@@ -39,7 +41,7 @@
 
    Each can be tested without building anything (section 9, tests 8, 12 and 13).
 4. **Check the F7 GameNative build's first log for "Found no drivers".** Its base, `c1dc119`, uses GameNative's 20261127 wrapper archives. On 1 December a fork found one of them failing to load the driver on a Samsung Galaxy Tab S12+ (Android 16, a Mali GPU) **[report]**. The archive an Adreno phone uses is a different file, and nobody has tested it ([Horizon check], "What the Fold 7 can use" item 2). If the line appears, keep GTA V in the official app.
-5. **Most GPU state is probably readable without root, but nobody has shown it on this chip.** Apps read the clock and its cap on this phone **[F7]**. A one-minute adb test settles what the shell can read (section 6). Two pitfalls: every reader shares one busy window, and a heat cap can hold the GPU while every cooling device reads 0.
+5. **Most GPU state is probably readable without root, but nobody has shown it on this chip.** *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* on this phone's firmware the adb shell cannot read the GPU clock (`gpuclk`): `f7 doctor` found it unreadable on 2 Dec **[F7]**; the other KGSL files were not reported one by one. Apps read the clock and its cap on this phone **[F7]**. A one-minute adb test settles what the shell can read (section 6). Two pitfalls: every reader shares one busy window, and a heat cap can hold the GPU while every cooling device reads 0.
 
 ## 2. The chip
 
@@ -121,7 +123,7 @@ MSAA 4x at the inner screen needs 15 tiles at 8 B/px **[inferred]**. The Dolphin
   - The probe's adapter name, "Adreno (TM) 830 ()", carries no such suffix. If V30 has that suffix code (it is in mesa-tu8 today) and nothing renamed the adapter (section 4.1), the fuse did not turn ray tracing off **[inferred, weak]**. A Banana Native or Dolphin log on Turnip prints the name and settles it.
   - DirectX ray tracing stays at tier 0 either way: VKD3D-Proton needs `VK_KHR_ray_tracing_pipeline`, which neither driver has **[F7]** ([Translation] summary 5).
   - Qualcomm's spec sheet: "The optimal ray query subgroup size on A8x is 64" **[vendor]** ([Silicon check] C66).
-- **No mesh shaders in any driver for this phone.** Qualcomm's stock driver has no `VK_EXT_mesh_shader` **[F7]** (log lines 155–156); upstream Turnip has none **[doc]**. Banana Native draws mesh work through compute on the stock driver **[F7]** (13,871 draws in 6,143 batches, log line 1425).
+- **No mesh shaders in any driver for this phone.** *Corrected 3 Dec 2026 (section 8.3):* none has them natively, but community A8xx Turnip builds such as StevenMXZ's R3 (v40) offer them by emulating them with compute. Qualcomm's stock driver has no `VK_EXT_mesh_shader` **[F7]** (log lines 155–156); upstream Turnip has none **[doc]**. Banana Native draws mesh work through compute on the stock driver **[F7]** (13,871 draws in 6,143 batches, log line 1425).
 - **The AQE is switched on in the kernel sources.** It is two helper cores in the command processor: AQE0 serves the binning pipe, AQE1 low-priority compute. Qualcomm's and Samsung's kernel sources enable it on the 830 (`gen80000_aqe.fw`), and while that flag is set the GPU's first boot fails without the firmware **[doc]** ([Silicon] C37; [Silicon check] C33–C34). Not read on the phone itself. The only native mesh path that uses it is a third-party Turnip patch tested on the 840 and X2-90, never on an 830. Do not enable it (airidosas252 patches 0009/0014) ([Silicon] recommendations).
 - **The main processor picks the clock.** The kernel's `msm-adreno-tz` governor chooses the step, and the 830's power code passes that choice to the GPU's own power controller (GMU) **[doc]** ([Power check] 18). Two readings of one flag, both true of their sources:
   - Qualcomm's current KGSL list marks both Adreno 840 entries with `ADRENO_GMU_BASED_DCVS`, and not the 830's ([Silicon check] C33–C34);
@@ -176,7 +178,7 @@ What it has and lacks, from the same log **[F7]**:
 
 | Feature | On 512.800.39 | Why it matters |
 |---|---|---|
-| Sparse aliasing | no, "aliased 0" (L141) | no tiled resources, so DirectX 12 stops at 11_1 |
+| Sparse aliasing | no, "aliased 0" (L141) | no tiled resources, so DirectX 12 stops at 11_1. *Corrected 3 Dec 2026 (the paragraph below; section 9, test 7):* most likely, **[inferred]** from VKD3D-Proton's rules; no probe has run on this driver |
 | Graphics pipeline library | no (L154) | DXVK compiles whole pipelines at first draw |
 | Mesh shaders | no (L155–156) | Banana Native draws mesh work through compute |
 | Placed memory maps | no (L144) | — |
@@ -354,7 +356,7 @@ Sources: [Custom] variable table; [Custom check] statements 5–7, findings 1, 5
 | BCn Emulation | leave **auto** |
 | Max Device Memory | leave **0** |
 | Environment (tab) | keep `VKD3D_SHADER_MODEL=6_0` for the first start |
-| Frame rate | GameNative's FPS limiter at **30** |
+| Frame rate | GameNative's FPS limiter at **30**. *Corrected 3 Dec 2026 ([ENHANCED], step 5):* the limiter stays off for the first, cold reading; set 30 once that run passes |
 
 - **Feature level.** Never pick 12_2 on Turnip: VKD3D-Proton then claims ray tracing whatever the GPU has. That is how Hitman crashed under DroidDeck 0.5.0 on an 8 Elite phone **[8E: OPPO Find X8 Ultra]**; DroidDeck stopped forcing 12_2 in 0.7.11 (30 November). 12_1 claims rasterizer-ordered views Turnip lacks ([Translation check] 05, cross-note 2; [Emulators check] 36).
 - **`VKD3D_CONFIG=nodxr`.** Do not combine it with 12_1, as the emulator note advised (its line 171). At 12_0 ray tracing already stays at tier 0, so `nodxr` adds nothing there ([Translation check] cross-note 2). The emulator check calls `nodxr` alone "a harmless first try" if Enhanced crashes on a ray-tracing check. Both are true: harmless, and most likely useless at 12_0. The translation check read the code, so its reading is stronger.
@@ -424,7 +426,7 @@ Sources: [Custom] variable table; [Custom check] statements 5–7, findings 1, 5
 
 - **The kit's per-game file works.** `GFXBackend = Vulkan` under `[Core]` in the game's INI is honoured on Android: Dolphin re-activates the backend after loading the game's settings, so the global backend can stay OpenGL **[doc]**, read in source and not tried on the phone ([Emulators check] finding 1). The kit's five `[Video_Settings]` keys are the right names.
 - **Skip EFB Access from CPU is an inverted switch.** Dolphin's own file for NFL Street 2 (GN7.ini) turns EFB access on ("Avoids broken custom character portraits"), so the switch should show off. It also keeps Immediately Present XFB off ("Avoids stuck screens during FMVs") **[doc]**.
-- **The GPU Driver item** is global only and shown only while no game runs; in 2609b it also needs Android 9 or later and the Adreno kernel device. It does not depend on the chosen backend; the driver is used only when a game runs on Vulkan **[doc]** (the emulator note's "after you pick Vulkan" is refuted). The tip to leave the settings with Back, because a force-stop lost the change, is one tester's report on an Odin 3 **[other]**. Dolphin uninstalls a driver whose `minApi` is above the phone's SDK 36; V30, V38 and R1 (28), T30 (30) and 891.14 (36) all pass ([Custom check] statement 11).
+- **The GPU Driver item** is global only and shown only while no game runs; in 2609b it also needs Android 9 or later and the Adreno kernel device. It does not depend on the chosen backend; the driver is used only when a game runs on Vulkan **[doc]** (the emulator note's "after you pick Vulkan" is refuted). The tip to leave the settings with Back, because a force-stop lost the change, is one tester's report on an Odin 3 **[other]**. *Corrected 3 Dec 2026 (section 11, labels):* the Odin 3 has the same chip, so the label is **[8E: AYN Odin 3]**, as elsewhere in this report. Dolphin uninstalls a driver whose `minApi` is above the phone's SDK 36; V30, V38 and R1 (28), T30 (30) and 891.14 (36) all pass ([Custom check] statement 11).
 - **Dolphin on Turnip skips the Qualcomm workarounds.** In 2609b's code Turnip's driver ID maps to Mesa/freedreno, and no workaround entry names freedreno. So on Turnip, Dolphin uses 32-bit float depth instead of the 24-bit substitute, and no colour fix (none is needed: the PR says newer Turnip fixes the bug) **[doc]** ([Emulators check] 09). The stock note's reading that "the same workarounds run on Turnip too" rests on a source comment ("Currently only the Qualcomm binary driver exists for Adreno") read on master ([Stock check] 50–52). The 2609b code is the stronger evidence.
 - **The OpenGL default.** 2609b starts on OpenGL because that backend is added to the list first; the "we prefer OpenGL" comment is on master only ([Emulators check] 12). Only the OpenGL backend has framebuffer fetch ([Emulators check] finding 13), one more reason to keep OpenGL as the A/B.
 - **Compile Shaders Before Starting** runs on one thread on Android, for every vendor, so starts get longer as the cache grows **[doc]**.
@@ -489,7 +491,7 @@ STATE's decisions are marked "(STATE)"; the rest come from sections 3 and 4.
 
 **Samsung's switches** ([Platform] summary 7, Q4):
 - Good Lock's **Game Booster+** has per-game PreTransform, Texture Filter and MSAA, since One UI 7 **[report]**. PreTransform is "meant for Vulkan games"; whether it reaches an emulator is untested.
-- The AP clock limitation and per-game CPU/GPU settings came with One UI 8.5. Which One UI the phone runs is open: research 12 reads its driver as One UI 8.0's. `adb shell getprop ro.build.version.oneui` settles it.
+- The AP clock limitation and per-game CPU/GPU settings came with One UI 8.5. Which One UI the phone runs is open: research 12 reads its driver as One UI 8.0's. `adb shell getprop ro.build.version.oneui` settles it. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* settled: `f7 doctor` read firmware F966U1UES5AYJ3 on 2 Dec, a One UI 8.0 build on Android 16 **[F7]**, so the two One UI 8.5 settings are most likely not on this phone **[inferred]**.
 - On Samsung, Developer options › **Graphics Driver Preferences** offers only Default and the system driver **[report]**.
 - In One UI 9 the Game Booster tools themselves are unchanged; they open by swiping right from the left edge while playing **[report]** ([Horizon] 16, Engadget).
 
@@ -513,7 +515,7 @@ STATE's decisions are marked "(STATE)"; the rest come from sections 3 and 4.
 
 ## 6. Measuring the GPU without root
 
-**The result.** Apps read the GPU clock and its cap on this phone **[F7]** (Banana Native's pace lines). Whether the adb shell can read the same files on a Samsung 8 Elite phone has never been shown in public; it is likely, because a One UI 8 tablet's shell reads `max_gpuclk` **[report]**, but unproven ([Power check] cross-note 1). The one-minute test below settles it. Run everything from the Chromebook over wireless debugging, phone unplugged and cool. All commands only read; Perfetto writes one trace file on the phone.
+**The result.** Apps read the GPU clock and its cap on this phone **[F7]** (Banana Native's pace lines). Whether the adb shell can read the same files on a Samsung 8 Elite phone has never been shown in public; it is likely, because a One UI 8 tablet's shell reads `max_gpuclk` **[report]**, but unproven ([Power check] cross-note 1). *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* on this phone the shell cannot read the GPU clock: `f7 doctor` found `gpuclk` unreadable over adb on 2 Dec **[F7]**; which other files it can read is still open. The one-minute test below settles it. Run everything from the Chromebook over wireless debugging, phone unplugged and cool. All commands only read; Perfetto writes one trace file on the phone.
 
 ### 6.1 The one-minute test (once, game closed)
 
@@ -606,7 +608,7 @@ adb pull /data/misc/perfetto-traces/gpu.perfetto-trace
   - Qualcomm's own `kgsl/*` trace events are probably closed on a retail build, unless Samsung relabels them;
   - no Qualcomm `gpu.counters` or `gpu.renderstages` source was found on any Samsung phone;
   - FrameTimeline does not cover SurfaceView windows;
-  - Android GPU Inspector's last release is 3.3.3 (20 January 2025). It needs a debuggable app and a validated device, and its GPU counters need the root-only `perfcounter` switch on Samsung Qualcomm phones.
+  - Android GPU Inspector's last release is 3.3.3 (20 January 2025). It needs a debuggable app and a validated device, and its GPU counters need the root-only `perfcounter` switch on Samsung Qualcomm phones. *Corrected 3 Dec 2026 ([Power check] 53, finding 12):* a validated device is not strictly needed: AGI 3.3.2 added "an option to bypass validation for unsupported devices", and Google's two pages disagree on whether an unlisted phone passes. The bypass does not open the `perfcounter` switch.
 
 ### 6.4 What the kit could add
 
@@ -644,7 +646,7 @@ Android 16's loader adds 8 entries ahead of the driver's list; Android 17's adds
 | 8.5 (16) | f61dec9117, 26 Mar 2026, 512.800.64 | an SM-F966U (20 Aug 2026) |
 | 9 (17) | 0603ba43d2, 22 Jun 2026, 512.800.64 | an SM-F966U (report #2484, 15 Nov); an SM-F966U1 (28 Nov) |
 
-- **This phone is most likely on One UI 8.0:** .39 on Android 16 fits 8.0 only **[inferred]**. Settings › About phone › Software information, or `adb shell getprop ro.build.display.id`, settles it.
+- **This phone is most likely on One UI 8.0:** .39 on Android 16 fits 8.0 only **[inferred]**. Settings › About phone › Software information, or `adb shell getprop ro.build.display.id`, settles it. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* settled: `f7 doctor` read firmware F966U1UES5AYJ3 (build BP2A.250605.031.A3) on 2 Dec, a One UI 8.0 build **[F7]**, so the table's first row holds for this phone.
 - **The patch number does not separate 8.5 from 9:** both report `0x80320040`. Only the build string or the compiler (.50 against .56) does.
 - **The "after" side has been measured on another Fold 7** (#2484); the "before" side, this phone's own build, has not (section 9, test 1).
 
@@ -788,7 +790,7 @@ adb shell cmd gpu vkjson > vkjson.json
 
 | Result | Means |
 |---|---|
-| One UI 8.0 | as section 7 expects for driver .39 |
+| One UI 8.0 | as section 7 expects for driver .39. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* already read: `f7 doctor` found F966U1UES5AYJ3, One UI 8.0, on 2 Dec |
 | One UI 8.5 | section 7's firmware-to-driver table does not hold for this phone |
 | `ro.gfx.driver.0` and `.1` empty | Android has no updatable GPU driver here, so no developer setting can change the system driver |
 | a driver package listed | new: record its name |

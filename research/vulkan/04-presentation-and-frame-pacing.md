@@ -1,12 +1,14 @@
 # Vulkan 04: presentation, frame pacing and latency
 
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
+
 > Compiled on 2 December 2026 from the Vulkan specification and proposals (1.4.369), the Khronos present-timing post, Android's developer documentation, Mesa and DXVK release notes, and the Fold 7 driver lists in FauxVkDB. Labels as in [README](README.md#labels). Sources: [sources.md](sources.md).
 
 ## The short version
 
 - **Smoothness is about *when* frames appear, not how many.** A game can average 30 fps and still stutter if one frame stays up for 50 ms and the next for 17 ms. Until 2025 Vulkan had no standard way to ask "show this at time T" **[doc]**.
 - **`VK_EXT_present_timing` (spec 1.4.335, 28 November 2025) fixes that.** It gives two things, which a driver may offer separately: feedback on when past frames reached each stage of the display path, and a target time for each new frame **[doc]**.
-- **Where it works:** NVIDIA developer drivers; Mesa 26.1 (May 2026) on Wayland and direct display, X11 from 26.2; Android 17 and later **[doc]**. The One UI 9 Qualcomm driver for the Adreno 830 lists it **[doc]**. Windows and XWayland do not support the timing well enough for DXVK **[doc]**.
+- **Where it works:** NVIDIA developer drivers; Mesa 26.1 (May 2026) on Wayland and direct display, X11 from 26.2; Android 17 and later **[doc]**. The One UI 9 Qualcomm driver for the Adreno 830 lists it **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 7):* the entry comes from Android 17's own Vulkan loader, for any driver: one Qualcomm build lists it on an Android 17 phone and not on two Android 16 phones **[8E]**. The owner's phone is on Android 16. Windows and XWayland do not support the timing well enough for DXVK **[doc]**.
 - **Supporting extensions, all 2025:** present IDs and "wait for present" per surface (`present_id2`, `present_wait2`), and a FIFO mode that always shows the newest finished frame (`fifo_latest_ready`). All three are required by Roadmap 2026 **[doc]**.
 - **DXVK 3.2 (26 November 2026)** uses present timing for its frame limiter and for refresh rates below the display's, but only with VSync on and only through Gamescope's own Vulkan layer or a Wayland compositor **[doc]**.
 - **On the Fold 7 today:** GTA V runs with the game's VSync off and GameNative's limiter at 30 (a project decision), so DXVK's present-timing path does not apply **[inferred]**. For native Android apps, `VK_GOOGLE_display_timing` and Google's Swappy library are the pacing tools on Android 16 **[doc]**.
@@ -31,7 +33,7 @@ The fix is to know when the next image will actually be shown and to simulate th
 | `IMMEDIATE` | Shown at once; tears | Optional **[doc]** |
 | `FIFO_LATEST_READY` | Like FIFO, but at each refresh only the most recent finished frame is shown and older ones are released | `VK_EXT_` version October 2024; `VK_KHR_` version July 2025; required by Roadmap 2026 **[doc]** |
 
-`FIFO_LATEST_READY` exists because some platforms can offer this behaviour but not a true mailbox **[doc]**. The Fold 7's One UI 9 driver lists the EXT version **[doc]**.
+`FIFO_LATEST_READY` exists because some platforms can offer this behaviour but not a true mailbox **[doc]**. The Fold 7's One UI 9 driver lists the EXT version **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 7):* that entry is one of six that Android 17's loader adds for any driver; the Android 16 lists do not have it **[8E]**.
 
 ## 3. Present IDs, waits and swapchain fixes
 
@@ -81,8 +83,8 @@ When it works, each frame stays on screen exactly as long as the time step that 
 | Mesa 26.1 (6 May 2026) | Common WSI support; enabled in RADV, NVK, Turnip, ANV, Honeykrisp and panvk; Wayland and `VK_KHR_display` back-ends **[doc]** |
 | Mesa 26.2 (5 August 2026) | Also X11; also hasvk. `VK_GOOGLE_display_timing` added for direct display across Mesa drivers, opt-in for X11 and Wayland **[doc]** |
 | Android | "Introduced in Android 17 (API level 37) and higher"; apps should fall back to `VK_GOOGLE_display_timing` or Swappy **[doc]** |
-| Adreno 830, One UI 9 driver (512.800.64) | Lists `VK_EXT_present_timing`, `VK_KHR_present_id2`, `VK_KHR_present_wait2` and `VK_GOOGLE_display_timing` **[doc]** |
-| Adreno 830, Android 16 driver (512.800.39, the owner's) | Not checked; the extension list of this build is not in the sources read **[lead]** |
+| Adreno 830, One UI 9 driver (512.800.64) | Lists `VK_EXT_present_timing`, `VK_KHR_present_id2`, `VK_KHR_present_wait2` and `VK_GOOGLE_display_timing` **[doc]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 7):* the first three come from Android 17's own Vulkan loader, for any driver, not from this driver build; `VK_GOOGLE_display_timing` is there on Android 16 too |
+| Adreno 830, Android 16 driver (512.800.39, the owner's) | Not checked; the extension list of this build is not in the sources read **[lead]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.1 and 7):* partly read from the phone's own Banana Native log of 1 Dec: display timing yes **[F7]**. Present timing, present ID 2 and present wait 2 come only with Android 17's loader, so this phone does not have them **[inferred]**; the full list is still unread |
 | Windows | Not sufficient for DXVK's use, per DXVK **[doc]** |
 
 ## 6. Translation layers
@@ -97,7 +99,7 @@ When it works, each frame stays on screen exactly as long as the time step that 
 
 **vkd3d-proton 3.0.1** (6 May 2026) already used present timing for smooth pacing when a D3D12 game presents with a sync interval above 1 (for example 30 fps on a 60 Hz display) **[doc]**.
 
-**DXVK 3.0** removed the `DXVK_FRAME_RATE` variable; only the `dxvk.maxFrameRate` option remains **[doc]**. The repository already notes that GameNative's DXVK frame-rate field sets that removed variable ([FPS notes](../fps/notes/gtav-translation-stack.md)).
+**DXVK 3.0** removed the `DXVK_FRAME_RATE` variable; only the `dxvk.maxFrameRate` option remains **[doc]**. The repository already notes that GameNative's DXVK frame-rate field sets that removed variable ([FPS notes](../fps/notes/gtav-translation-stack.md)). *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 4.2):* GameNative removes `DXVK_FRAME_RATE` and `VKD3D_FRAME_RATE` before launch, the container's own included, so the field reaches no DXVK version, 2.x included.
 
 **Latency extensions:**
 
@@ -120,6 +122,6 @@ When it works, each frame stays on screen exactly as long as the time step that 
 ## 9. What it means for the Fold 7
 
 1. **GTA V (GameNative):** the project caps at 30 with GameNative's FPS limiter and keeps the game's VSync off (decision in [STATE.md](../STATE.md)). DXVK 3.2's present-timing pacing needs VSync on plus Gamescope's WSI layer or Wayland, so it does not apply to that set-up **[inferred]**. Whether GameNative's Gamescope build passes present timing through is unknown **[lead]**.
-2. **Native Vulkan apps (Banana Native, ports):** on Android 16 the available tools are `VK_GOOGLE_display_timing` (which the Adreno 830 One UI 9 driver lists; the owner's Android 16 build is unchecked) and Swappy **[doc]** **[lead]**. A runner that targets a 33.3 ms present grid with these, rather than sleeping on the CPU, would pace 30 fps more evenly **[inferred]**.
+2. **Native Vulkan apps (Banana Native, ports):** on Android 16 the available tools are `VK_GOOGLE_display_timing` (which the Adreno 830 One UI 9 driver lists; the owner's Android 16 build is unchecked) and Swappy **[doc]** **[lead]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.1):* the owner's phone has it: "display timing yes" in its Banana Native log of 1 Dec **[F7]**. A runner that targets a 33.3 ms present grid with these, rather than sleeping on the CPU, would pace 30 fps more evenly **[inferred]**.
 3. **Android 17 adds `VK_EXT_present_timing` platform-wide** **[doc]**. That is a real reason to want One UI 9 later, but the project's rule stands: do not update until a cool-start baseline exists ([STATE.md](../STATE.md)).
 4. **Measure, don't assume:** any pacing change is judged by the late-frame verdict of `f7 bench` (FPS report 07), not by average fps.

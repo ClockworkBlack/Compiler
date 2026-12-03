@@ -34,7 +34,7 @@
       },
       "env": {},
       "settings_in_app": [
-        "Container: bionic; Wine proton-11.0-2-arm64ec-13 or newer; FEX 2611-gn-9 (GameNative's defaults on master)",
+        "Container: bionic; Wine proton-11.0-2-arm64ec-13 or newer (GameNative's defaults); FEX: keep the container's version. New containers get 2611-gn-7 in the installed v1.4.1, 2611-gn-9 in an F7 build on c1dc119 and 2611-gn-13 on master since 2 Dec 2026 (PR #2552, the v1.4.2-prerelease); gn-9 to gn-13 add only code-map recording, nothing for play (report 13, Wine and Proton)",
         "DX wrapper: keep the container's DXVK settings (GameNative's default is 2.4.1-gplasync with async shader compiling); the launch override does not touch them",
         "FPS limiter (Target FPS, in the in-session quick menu) 30 from the first minute; it starts at 60. Automatic FPS reduction (the adaptive cap) off: official GameNative's next step under 30 is 23. A cap of 40 with the adaptive cap on (official 40, 30, 20; the kit's build 40, 30, 24, 20) is only the `cap` experiment (FPS research 04)",
         "Settings: 'Upload FEX code data' off",
@@ -156,9 +156,9 @@
       },
       "b": {
         "label": "newer DXVK",
-        "in_app": "Container > DX wrapper: the newest DXVK offered"
+        "in_app": "Edit container > Graphics > DXVK Version: DXVK-GPLASYNC 2.7.1-1 first; in later pairs DXVK 3.1.1, then DXVK 3.2 (see the note)"
       },
-      "note": "Low priority: FPS research 01 found no gain from DXVK 3.x for GTA V."
+      "note": "Low priority: FPS research 01 found no gain from DXVK 3.x for GTA V. Corrected 3 Dec 2026 (research/upstream-dxvk/20, section 7): arm B is no longer 'the newest DXVK offered' (3.1.1), which changes the version and drops async in one step. Only after a baseline on 2.4.1-gplasync, one version per pair of runs: DXVK-GPLASYNC 2.7.1-1 (same async model), then DXVK 3.1.1 (no async), then DXVK 3.2 from the hub only if 3.1.1 is at least equal. A new version fills its caches on its first run, so judge the second; keep the driver unchanged."
     },
     {
       "id": "power-control",

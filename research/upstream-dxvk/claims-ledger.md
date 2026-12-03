@@ -2,7 +2,7 @@
 
 > The decisive claims behind chapters 01–22, with label, source (numbers from [sources.md](sources.md)) and how each was checked. Compiled on 2 December 2026.
 
-**How this was checked.** No second, independent agent re-checked these claims. Instead each "primary" claim was read in the code or history itself (S1, S2), usually by `grep` at `736e80b` plus `git log -S`/`git tag --contains` for dates and releases; every commit hash cited in the chapters was resolved against the clones. Two errors found this way in earlier drafts were fixed before commit (see "Corrections made while writing").
+**How this was checked.** No second, independent agent re-checked these claims. Instead each "primary" claim was read in the code or history itself (S1, S2), usually by `grep` at `736e80b` plus `git log -S`/`git tag --contains` for dates and releases; every commit hash cited in the chapters was resolved against the clones. Two errors found this way in earlier drafts were fixed before commit (see "Corrections made while writing"). *Corrected 3 Dec 2026 ("Corrections made while writing", below):* that table lists four: three found in the code or its history (chapters 12, 13 and 03) and one on the projects' own pages (chapter 19).
 
 ## History and project
 
