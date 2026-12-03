@@ -1,6 +1,6 @@
 # Sources for report 13
 
-Read on 2 December 2026. Git objects were read with `git` (`ls-remote`, shallow fetches and `log`). Hashes are abbreviated; dates are the dates recorded in git. Pages that could not be read are listed at the end. The deep-research report's own sources are listed at the end of [01](01-deep-research-report.md).
+Read on 2 December 2026. *Corrected 3 Dec 2026 ([02](02-open-questions-answered.md), questions 8 and 10):* the readings span 2–3 December 2026 (UTC); Mesa main at `a41b0ca` and the YurNLator tag are dated 3 Dec. Git objects were read with `git` (`ls-remote`, shallow fetches and `log`). Hashes are abbreviated; dates are the dates recorded in git. Pages that could not be read are listed at the end. The deep-research report's own sources are listed at the end of [01](01-deep-research-report.md).
 
 ## Read directly from git
 
