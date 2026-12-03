@@ -24,7 +24,7 @@ CPU thread reaches the host only by: QueueHostJob() → Host_Message(WMUserJobDi
 - **Five core states:** `Core::State` is `Uninitialized`, `Paused`, `Running`, `Stopping`, `Starting`. `Paused` is never stored: it is `Running` plus `CPUManager::IsStepping()` (`Core.cpp`, `s_state`).
 - **The thread that boots becomes the CPU thread.** `EmuThread()` initialises everything, spawns the video thread in dual core, and then runs the CPU loop itself (since `6416b0a6`, Oct 2025 [log]).
 - **Pausing is the universal lock.** To touch emulated state from another thread, pause the CPU thread and take its role (`CPUThreadGuard`), or queue a job for it (`RunOnCPUThread()`).
-- **Config callbacks may run on any thread.** Code that must react on the CPU thread registers with `CPUThreadConfigCallback`, which defers to the CPU thread's next check.
+- **Config callbacks may run on any thread.** Code that must react on the CPU thread registers with `CPUThreadConfigCallback`, which runs at once when the change is made on the CPU thread and otherwise defers to the CPU thread's next check.
 - **The scheduler is a min-heap of named events** (`CoreTimingManager`); its throttle is the host-side speed limiter.
 - **A save state is one linear buffer** written and read by the same `DoState(PointerWrap&)` calls, LZ4-compressed, versioned by one number, `STATE_VERSION` (192 at the pin).
 
@@ -61,9 +61,9 @@ Zone: host-side.
 1. **Host thread: `BootManager::BootCore()`** (`Source/Core/Core/BootManager.cpp`). `SConfig::SetPathsAndGameMetadata()` identifies the game (and loads its game INI layers, [08](08-config-and-game-inis.md#6-how-game-ini-files-reach-the-config-system)); NetPlay adds its layer; region, device and speed settings are forced into the `CurrentRun` layer with `Config::SetCurrent()`; `system.Initialize()`; `Core::UpdateWantDeterminism(system, true)`; SYSCONF control passes to the guest; then `Core::Init()`, wrapping the boot in `BootParameters::IPL` when the IPL is to be loaded.
 2. **Host thread: `Core::Init()`** (`Source/Core/Core/Core.cpp`). Under `s_core_mutex`: refuse with "Emu Thread already running" unless the state is `Uninitialized` (then join the old thread); drain host jobs; `VideoBackendBase::PopulateBackendInfo(wsi)` ("in case a GameINI overrides the video backend setting"); `g_video_backend->PrepareWindow()` on this thread; set `Starting`; start `EmuThread()`.
 3. **Emulation thread: `EmuThread()`.** Named "Emuthread - Starting", it calls `DeclareAsCPUThread()` at once. In order: `CPUThreadConfigCallback::CheckForConfigChanges()`; controller window and pad configs; movie; `AudioCommon::InitSoundStream()`; `HW::Init()`; `GetInitializedVideoGuard()` (in dual core this spawns "Video thread", which initialises the back end and enters `FifoManager::RunGpuLoop()`; the emulation thread waits on a `std::promise` for the result); DSP emulator; `CPU::Break()`; interpreter mode for booting; `CBoot::BootUp()` under a `CPUThreadGuard`; `FifoManager::Prepare()`; JIT or interpreter per `MAIN_CPU_CORE`; then `CpuThread()` or `FifoPlayerThread()` (for a `.dff` FIFO log).
-4. **Same thread: `CpuThread()`.** Renames itself "CPU thread" (dual core) or "CPU-GPU thread" (single core); resets performance metrics; installs the fault handler (`EMM::InstallExceptionHandler()`) when supported; loads a boot save state if one was given; moves `Starting` to `Running` with a compare-exchange, so a concurrent `Stop()` is not overwritten; starts the GDB stub if configured (not in RetroAchievements hardcore mode); `CPUSetInitialExecutionState()` (paused when `bBootToPause`); then `CPUManager::Run()`.
+4. **Same thread: `CpuThread()`.** Renames itself "CPU thread" (dual core) or "CPU-GPU thread" (single core); resets performance metrics; installs the fault handler (`EMM::InstallExceptionHandler()`) when supported; loads a boot save state if one was given; moves `Starting` to `Running` with a compare-exchange, so a concurrent `Stop()` is not overwritten; starts the GDB stub if configured (not in RetroAchievements hardcore mode); `CPUSetInitialExecutionState()` (paused when `bBootToPause`, and always paused when the GDB stub was started); then `CPUManager::Run()`.
 
-Each step that needs undoing on failure or shut-down holds a `Common::ScopeGuard` (`flag_guard`, `movie_guard`, `audio_guard`, `hw_guard`, `video_guard`, `wiifs_guard`), so shut-down runs in exactly the reverse order of start-up, and a failure part-way unwinds only what was started. `hw_guard` calls `BootManager::RestoreConfig()`: "The config must be restored only after the whole HW has shut down".
+Each step that needs undoing on failure or shut-down holds a `Common::ScopeGuard` (`flag_guard`, `sd_folder_sync_guard`, `movie_guard`, `audio_guard`, `hw_guard`, `video_guard`, `wiifs_guard`), so shut-down runs in exactly the reverse order of start-up, and a failure part-way unwinds only what was started. `hw_guard` calls `BootManager::RestoreConfig()`: "The config must be restored only after the whole HW has shut down".
 
 ### 4.2 Pause, resume, frame step
 
@@ -97,11 +97,11 @@ Zone: host-side. Names are as `Common::SetCurrentThreadName()` sets them; a debu
 | "Savestate Worker" | `State::Init()` | Compression and file writes (§10) | While a game runs |
 | "Play Time Tracker" | `CPUManager::Run()` | Play-time accounting every 30 s | `General/EnablePlayTimeTracking` (default true) |
 | Sound stream thread | The audio back end (cubeb, OpenSL ES, WASAPI handler, "Audio thread - openal") | `Mixer::MixerFifo::Mix()` ("Executed from sound stream thread") | While audio runs |
-| Others | — | "HotkeyScheduler" (Android), "resource-worker" (custom assets), "FrameDumping", controller and network threads | As features are used |
+| Others | — | "HotkeyScheduler" (Qt and Android), "resource-worker" (custom assets), "FrameDumping", controller and network threads | As features are used |
 
 **Dual core and single core as thread structure.** Dolphin.ini `Core/CPUThread` (`MAIN_CPU_THREAD`) picks whether a separate video thread exists. Its default is true on Android only ("the performance boost is really needed", `DEFAULT_CPU_THREAD` in `Source/Core/Core/Config/MainSettings.cpp`), false elsewhere. In single core, video requests run synchronously on the CPU thread (`AsyncRequests` passthrough). The settings that change how the two threads synchronise are named in [05](05-videocommon.md#43-where-the-cpu-or-the-video-thread-waits): `Core/SyncGPU`, `SyncGpuMaxDistance`, `SyncGpuMinDistance`, `SyncGpuOverclock`, `Core/GPUDeterminismMode`, `Core/SyncOnSkipIdle`. What those settings do to emulated timing is emulated behaviour and is not described here.
 
-**The DSP thread setting is rewritten at boot.** `EmuThread()` calls `Config::SetBaseOrCurrent(Config::MAIN_DSP_THREAD, ...)` with `cpu_info.num_cores > 4` on hosts with HTT, else `> 2`. `SetBaseOrCurrent()` writes the **Base** layer when Base is the active layer for that key, so the value lands in the user's Dolphin.ini at the next save; a game INI or command-line value makes it write `CurrentRun` instead (`Source/Core/Common/Config/Config.h`). The user's own choice of `DSP/DSPThread` is therefore overwritten on every boot [inferred from the two].
+**The DSP thread setting is rewritten at boot.** `EmuThread()` calls `Config::SetBaseOrCurrent(Config::MAIN_DSP_THREAD, ...)` with `cpu_info.num_cores > 4` on hosts with HTT, else `> 2`. It does so on every boot that gets that far: after `GetInitializedVideoGuard()` has started the video back end and just before the DSP emulator's `Initialize()` reads the value (a boot whose video start fails returns before it). `DSPLLE.cpp` also calls `SetBaseOrCurrent(Config::MAIN_DSP_THREAD, false)` at run time when the LLE thread is turned off (on request or when `Core::WantsDeterminism()`). `SetBaseOrCurrent()` writes the **Base** layer when Base is the active layer for that key, so the value lands in the user's Dolphin.ini at the next save; a game INI or command-line value makes it write `CurrentRun` instead (`Source/Core/Common/Config/Config.h`). The user's own choice of `DSP/DSPThread` is therefore overwritten on every boot [inferred from the two].
 
 ## 6. Touching state from another thread
 
@@ -110,7 +110,7 @@ Zone: host-side.
 | Mechanism | Where | Blocks the caller? | Use it for |
 |---|---|---|---|
 | `Core::CPUThreadGuard` | `Core.h` | Yes: pauses the CPU thread and makes the caller "temporarily" the CPU thread; does nothing on the CPU thread | Reading or writing emulated memory, PowerPC state, CoreTiming from the host or a tool. Functions taking `const CPUThreadGuard&` may run only on the CPU thread; a `CPUThreadGuard*` parameter means "has a fallback" when null |
-| `Core::RunOnCPUThread()` | `Core.cpp` | No (since `201aa659`, 3 Feb 2026 [log]); runs at once if called on the CPU thread or if the core is not running | Work that must run on the CPU thread itself: `State::SaveAs()` and `LoadAs()` use it |
+| `Core::RunOnCPUThread()` | `Core.cpp` | It does not wait for the job to run (since `201aa659`, 3 Feb 2026 [log]), but it does block briefly: it calls `PauseAndLock()`, which takes `s_core_mutex` and waits for the CPU thread to go idle, then queues the job and unpauses. Runs the function at once if called on the CPU thread or if the core is not running | Work that must run on the CPU thread itself: `State::SaveAs()` and `LoadAs()` use it |
 | `CPUManager::AddCPUThreadJob()` | `Source/Core/Core/HW/CPU.cpp` | No | The queue behind `RunOnCPUThread()`; jobs run in `ExecutePendingJobs()` at the top of the run loop and while stepping |
 | `Core::QueueHostJob()` | `Core.cpp` | No | The CPU or any thread asking the host thread to act (`Host_Message(HostMessageID::WMUserJobDispatch)` wakes it). Jobs from one thread run in order; there is "no global order guarantee across threads"; jobs not marked `run_during_stop` are dropped while stopping |
 | `CPUThreadConfigCallback::AddConfigChangedCallback()` | `CPUThreadConfigCallback.cpp` | No | Reacting to a setting change on the CPU thread: `Config::OnConfigChanged()` may run on any thread, so this sets a flag that `CheckForConfigChanges()` consumes from `CPUManager::Run()` and `CoreTimingManager::Advance()` |
@@ -123,7 +123,7 @@ Zone: host-side.
 
 **What may not be called from where.** `CPUManager::PauseAndLock()` "Cannot be used recursively. Cannot be used by System threads as it will deadlock" (`Source/Core/Core/HW/CPU.h`). Since `458bb05a` (May 2025) any thread may use `CPUThreadGuard`, but "Some functions still can't be called from the CPU thread (or threads the CPU thread might block on, like the GPU thread)" [log]: a video-thread caller that takes a `CPUThreadGuard` can deadlock against a CPU thread that waits for the video thread [inferred].
 
-**Thread identity** is two `thread_local` booleans, `tls_is_cpu_thread` and `tls_is_gpu_thread`, set by `DeclareAsCPUThread()` and `DeclareAsGPUThread()`. The header notes "It would make more sense for Core::DeclareAsCPUThread() to keep a depth counter instead of being a boolean". There is no host-thread identity any more (`068947e2`, "The core no longer cares which thread is the host thread" [log]).
+**Thread identity** is two `thread_local` booleans, `tls_is_cpu_thread` and `tls_is_gpu_thread`, set by `DeclareAsCPUThread()` and `DeclareAsGPUThread()`. A comment in `CPUManager::PauseAndLock()` (`Source/Core/Core/HW/CPU.cpp`) notes "It would make more sense for Core::DeclareAsCPUThread() to keep a depth counter instead of being a boolean". There is no host-thread identity any more (`068947e2`, "The core no longer cares which thread is the host thread" [log]).
 
 ## 7. Determinism as a host switch
 
@@ -136,7 +136,7 @@ Zone: host-side switch; what it changes inside the emulation is emulated behavio
 Zone: the data structures and API are host-side; every registered event, its period and its callback are emulated behaviour.
 
 - **Units and slices.** "Time is measured in main CPU clock cycles" (`CoreTiming.h`). The CPU executes in slices of at most `MAX_SLICE_LENGTH` (20000) cycles (`CoreTiming.cpp`); the PowerPC state's `downcount` counts down within a slice, scaled by the overclock factor (`CyclesToDowncount()`, `DowncountToCycles()`).
-- **Registration.** `RegisterEvent(name, callback)` returns an `EventType*`. Names must be unique, and the assert says "Events should only be registered during Init to avoid breaking save states". `TimedCallback` is a `Common::MoveOnlyFunction<void(Core::System&, u64 userdata, s64 cyclesLate)>` (`670a5df7`, Mar 2026 [log]). There are 39 `RegisterEvent()` calls in `Source/Core/` at the pin; `Source/Core/Core/HW/SystemTimers.cpp` holds "the main part of Dolphin's usage".
+- **Registration.** `RegisterEvent(name, callback)` returns an `EventType*`. Names must be unique, and the assert says "Events should only be registered during Init to avoid breaking save states". `TimedCallback` is a `Common::MoveOnlyFunction<void(Core::System&, u64 userdata, s64 cyclesLate)>` (`670a5df7`, Mar 2026 [log]). There are 41 `RegisterEvent()` calls in `Source/Core/` at the pin (40 outside `CoreTiming.cpp`, plus its own `_lost_event`); `Source/Core/Core/HW/SystemTimers.cpp` holds "the main part of Dolphin's usage".
 - **The queue.** `m_event_queue` is a `std::vector<Event>` kept as a min-heap with `std::ranges::push_heap` and `pop_heap`, not `std::priority_queue`, "because we need to be able to serialize, unserialize and erase arbitrary events". Ties are broken by `fifo_order`, the order of insertion.
 - **Scheduling from the CPU thread:** `ScheduleEvent(cycles_into_future, type, userdata, FromThread::CPU)` pushes `GetTicks() + cycles_into_future`; if called outside `Advance()` it shortens the current slice (`ForceExceptionCheck()`). Scheduling from a callback "will not update the downcount until the Advance() completes".
 - **From another thread:** `FromThread::NON_CPU` pushes into `m_ts_queue` (a `Common::SPSCQueue` guarded on the write side by `m_ts_write_lock`) with the relative time; `MoveEvents()` adds `global_timer` when it moves them in at the next `Advance()`. Before `c597c703` (Jun 2025) the other thread read `global_timer` itself, a race [log]. `FromThread::ANY` decides at run time; `FromThread::CPU` and `NON_CPU` assert that the caller is on that thread.
@@ -191,7 +191,7 @@ Zone: the file format, threads, slots and versioning are host-side. What any `Do
 
 ### 10.2 The order of the top-level pass
 
-`DoState()` in `Source/Core/Core/State.cpp`: Wii-or-GameCube flag; memory sizes (a mismatch aborts with "Memory size mismatch!"); `Movie` ("must be done before the video backend"); `g_video_backend->DoState()` (first, "so that it gets a chance to clear its caches"); `CoreTiming` ("before restoring Hardware"); `HW::DoState()` (the device order is in `Source/Core/Core/HW/HW.cpp`); `PowerPC`; Wii Remotes on Wii; Gecko; RetroAchievements. Each step ends with a `DoMarker()`.
+`DoState()` in `Source/Core/Core/State.cpp`: Wii-or-GameCube flag; memory sizes (a mismatch aborts with "Memory size mismatch!"); `Movie` ("must be done before the video backend"); `g_video_backend->DoState()` ("Begin with video backend, so that it gets a chance to clear its caches", although `Movie` comes before it); `CoreTiming` ("before restoring Hardware"); `HW::DoState()` (the device order is in `Source/Core/Core/HW/HW.cpp`); `PowerPC`; Wii Remotes on Wii; Gecko; RetroAchievements. Each step except the last (RetroAchievements) ends with a `DoMarker()`.
 
 ### 10.3 Saving and loading
 
@@ -246,16 +246,16 @@ Zone: host-side.
 | Qt | `Source/Core/DolphinQt/Host.cpp` | Wakes the Qt event dispatcher; `Main.cpp` runs `Core::HostDispatchJobs()` when the loop is about to block | Emits `RequestStop` |
 | NoGUI | `Source/Core/DolphinNoGUI/MainNoGUI.cpp` and the `Platform*.cpp` loops | Each platform loop calls `HostDispatchJobs()` | — |
 | Android | `Source/Android/jni/MainAndroid.cpp` | Sets `s_update_main_frame_event`; the `Run()` loop waits on it and dispatches | Queues `Core::Stop` as a host job |
-| Tool, tests | `Source/Core/DolphinTool/ToolHeadlessPlatform.cpp`, `Source/UnitTests/StubHost.cpp` | Stubs | — |
+| Tool, tests, DSP tool | `Source/Core/DolphinTool/ToolHeadlessPlatform.cpp`, `Source/UnitTests/StubHost.cpp`, `Source/DSPTool/StubHost.cpp` (built with `DSPTOOL`) | Stubs | — |
 
-A new `Host_` function must be added to all five, or one target fails to link.
+A new `Host_` function must be added to all six, or one target fails to link.
 
 ## Invariants
 
 - **I1. Only the CPU thread touches emulated state, unless the toucher holds the CPU thread's role.** Enforced by `CPUThreadGuard` and `CPUManager::PauseAndLock()`; assumed by `CoreTimingManager::GetTicks()` and `ScheduleEvent()` (asserts). Broken: torn reads of PowerPC or memory state, JIT cache corruption.
 - **I2. `PauseAndLock()` order is CPU, DSP, FIFO; unlock is DSP, then CPU** (`Core.cpp`). Broken: deadlock, because the CPU thread can wait for audio and video.
 - **I3. `m_stepping_lock` is taken before `m_state_change_lock`** (`Source/Core/Core/HW/CPU.h`). Broken: deadlock.
-- **I4. Code that blocks the CPU thread must not wait for the CPU thread.** The video thread and the DSP thread cannot use `CPUThreadGuard` safely (`458bb05a` [log]). Broken: deadlock at pause or save state.
+- **I4. Code that blocks the CPU thread must not wait for the CPU thread.** The video thread cannot use `CPUThreadGuard` safely (`458bb05a` [log]: "threads the CPU thread might block on, like the GPU thread"); the DSP thread falls under the same words, since `PauseAndLock()` says the CPU thread can wait for audio [inferred]. Broken: deadlock at pause or save state.
 - **I5. Core events are registered during init, with unique names, and carry no pointers in `userdata`** (`RegisterEvent()` assert, `CoreTiming.h` comment). Broken: "Lost event from savestate", or a crash after load.
 - **I6. Every `DoState()` reads exactly what it writes, in the same order, and a change bumps `STATE_VERSION`** (`State.cpp` comment "Don't forget to increase this"). Broken: marker mismatch on load, or silently wrong state.
 - **I7. Boot-time settings are copied into `System` once** (`System::Initialize()`). Broken expectation: a live change of dual core or MMU does nothing until the next boot.
@@ -282,7 +282,7 @@ Zone: §3–§7, §9's host mechanics, §10's container and §13 are host-side w
 - **React to a setting on the CPU thread.** Register with `CPUThreadConfigCallback::AddConfigChangedCallback()` in the owner's `Init()`, store the ID, remove it in `Shutdown()` (as `CoreTimingManager::Init()` and `Shutdown()` do).
 - **Add a host thread.** Name it with `Common::SetCurrentThreadName()`; for a queue, prefer `Common::WorkQueueThread` (or the single-producer `WorkQueueThreadSP` when one thread feeds it), started in an `Init()` and stopped in a `Shutdown()` that `EmuThread()`'s scope guards reach.
 - **Add a member that must survive a save state** (the member itself is emulated behaviour; the mechanics are these): add a `p.Do(...)` call for it to the owner's `DoState()` at a fixed place, add a `DoMarker()` if it starts a new block, and bump `STATE_VERSION` with the pull-request number in its comment, in the same commit (`82a31712` shows the shape: the `DoState()` change and the bump from 191 to 192 together) [log]. Test save, load, and load of an old state (it must be refused cleanly).
-- **Add a `Host_` function:** declare it in `Host.h`, implement it in the five front ends of §13.
+- **Add a `Host_` function:** declare it in `Host.h`, implement it in the six files of §13.
 
 ## How to check
 
@@ -296,7 +296,7 @@ Zone: §3–§7, §9's host mechanics, §10's container and §13 are host-side w
 ## In flux at the pin
 
 - The thread structure was reworked in Oct 2025 – Feb 2026: `6416b0a6` (emulation thread becomes the CPU thread), `700abd68` (AsyncRequests passthrough at start), `9f0a5c2a`, `201aa659` [log].
-- `Core::System` is still being made the owner of former globals (`f9c3f06f`, `2aba2319`, Mar 2026) [log].
+- `Core::System` is still being made the owner of former globals (`f9c3f06f`, Mar 2026; `2aba2319` the same day only moved `System.h` to forward declarations) [log].
 - `STATE_VERSION` moves often (§10.3).
 
 ## Terms

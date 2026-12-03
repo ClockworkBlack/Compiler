@@ -251,7 +251,7 @@ Zone: host-side.
 - **P4. Using `git log 2512` or `git log 2609`.** Ambiguous with hashes (§9).
 - **P5. Reformatting with the wrong clang-format.** `d9d00820` moved to 19.1 and `bf554edf` (23 Apr 2025) added three rules (InsertNewlineAtEOF, RemoveSemicolon, RequiresClausePosition) and applied them to eight files [log]; another version produces unrelated changes.
 - **P6. A Windows checkout with CRLF line endings.** `Contributing.md` asks Windows users to check out Unix line endings "to keep clang-format simple".
-- **P7. Forgetting that the debug APK is another app.** `org.dolphinemu.dolphinemu.debug` has its own user directory and settings ([08](08-config-and-game-inis.md#3-where-the-files-live)).
+- **P7. Forgetting that the debug APK is another app.** `org.dolphinemu.dolphinemu.debug` has its own external files directory, so its own user directory and settings unless both apps use the legacy shared folder [inferred] ([08](08-config-and-game-inis.md#3-where-the-files-live)).
 
 ## How to change it
 
