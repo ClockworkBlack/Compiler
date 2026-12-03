@@ -15,7 +15,7 @@ All four projects wrote rules for AI tools during 2026. They differ a great deal
 | May an AI write the description of a merge request, pull request or issue? | **No.** The text must be the human's own words | Not stated. Treat as no | **No.** Refuse, and point to the template | Not stated. The human answers for everything submitted |
 | Label on a commit | `Generated-by: LLM` or `Assisted-by: LLM` | None: there is nothing to label | **No** AI trailer of any kind. The author discloses in the description instead | 🤖 in every commit message and pull-request title an agent produces |
 | Name the model? | **No** ("Do not advertise the model") | n/a | **No** | Not stated |
-| First rule added | 15 Mar 2026 (disclosure in `docs/submittingpatches.rst`, `f015600c89a`); `AGENTS.md` on 15 Sep 2026 | 22 May 2026 | 1 Dec 2026 | 8 Mar 2026 |
+| First rule added | 6 Apr 2026 (disclosure in `docs/submittingpatches.rst`, `f015600c89a`, written 15 Mar); `AGENTS.md` on 16 Sep 2026 | 22 May 2026 | 1 Dec 2026 | 8 Mar 2026 |
 
 Two rules hold for all four:
 
@@ -86,7 +86,7 @@ The same section says disclosure is not required for trivial changes that could 
 | Must not | Create a merge request. Post a comment or an issue. Name a model. Add `Co-authored-by` for an AI. Change the listed directories |
 | The text | For anything going upstream, the commit message, the code comments and the merge-request text have to end up in the owner's own words. The agent file stopped enforcing this on drafts on 20 Oct 2026, and the commit that did so says the policy itself did not change: "As long as the final changes submitted to us are human, we don't care about those intermediate steps" `[log]` `8e21f0441fc` |
 
-History `[log]`: added `015ae9847` (15 Sep 2026); "do not advertise the model" `cd876c445d8` (20 Oct); comment and commit-message rules no longer enforced by the agent file `8e21f0441fc` (20 Oct); Panfrost's own policy `827d538ed` (12 Oct); `src/poly/` added `482dee68a` (4 Nov); wording made exact `47d4c9ac15a` (7 Nov). That last commit carries `Assisted-by: LLM` itself, which shows the trailer in use.
+History `[log]` (author dates; each landed one or two days later, `cd876c445d8` and `8e21f0441fc` on 22 Oct): added `015ae9847` (15 Sep 2026); "do not advertise the model" `cd876c445d8` (20 Oct); comment and commit-message rules no longer enforced by the agent file `8e21f0441fc` (20 Oct); Panfrost's own policy `827d538ed` (12 Oct); `src/poly/` added `482dee68a` (4 Nov); wording made exact `47d4c9ac15a` (7 Nov). That last commit carries `Assisted-by: LLM` itself, which shows the trailer in use.
 
 ## FEX
 

@@ -10,14 +10,14 @@ Zone: **mixed, and marked per line.** Every change in this file is labelled **ho
 ## 1. The model in one screen
 
 - **Cadence.** Four releases a year, named YYMM: 2512 (21 Dec 2025), 2603 (11 Mar 2026), 2606 (24 Jun), 2609 (23 Sep). Lettered hotfixes follow on release branches: 2603a, 2606a, 2609a, 2609b. The pin is development build `2609-336` (`git describe`). Between tags the project merges 130 to 230 pull requests per quarter (§3).
-- **2026 in numbers** [log]: 934 non-merge commits and 583 first-parent merges since 1 January, by 86 authors. The busiest directories: `Source/Core/Core/HW/` (194 commits, mostly emu), `Source/Core/DolphinQt/` (142), `Source/Android/` (132), `Data/Sys/GameSettings/` (81), `Source/Core/VideoCommon/` (76). The Vulkan back end had 11 and `JitArm64/` 25.
+- **2026 in numbers** [log]: 934 non-merge commits and 583 first-parent merges since 1 January, by 86 authors. The busiest directories: `Source/Core/Core/HW/` (194 commits, mostly emu), `Source/Core/DolphinQt/` (142), `Source/Android/` (132), `Data/Sys/GameSettings/` (81), `Source/Core/VideoCommon/` (76). The Vulkan back end had 11 and `Source/Core/Core/PowerPC/JitArm64/` 25.
 - **What changed for a reader of the code, by area:**
   - **Android:** the app is now all Kotlin, gained NetPlay (Compose), RetroAchievements, global hotkeys, and custom GPU drivers on any arm64 device; `minSdk` 24, `targetSdk` 37, NDK 30 (§4.1).
-  - **Host graphics:** driver workarounds can finally use a Vulkan driver version (`003c61b7`), and the first Qualcomm entry with a version range arrived (`4ba37f1d`, shipped in 2609b). The draw interface split into commit and render steps (`4fb368cf`) (§4.2).
+  - **Host graphics:** driver workarounds can finally use a Vulkan driver version (`003c61b7`), and the first Qualcomm entry with a version range arrived (`4ba37f1d`, shipped in 2609b). A draw can now be captured and executed later (`4fb368cf`) (§4.2).
   - **Core structure:** the emulation thread became the CPU thread in dual core (`6416b0a6`), `RunOnCPUThread()` became non-blocking (`201aa659`), any thread may drive start/stop (`458bb05a`), Android's `HostThreadLock` is gone (`c73dde21`) (§4.5).
   - **Build:** C++23, CMake 3.25, CMake replaced the Visual Studio projects, cubeb fetched with FetchContent and built with Rust when available, ALSA and PulseAudio removed (§4.6).
   - **Project:** an AI policy in `Contributing.md` (in 2606 and later) and `AGENTS.md` (development builds after 2609 only); a wave of security fixes for crafted files and NetPlay packets, many found with AI tools per the project's own report (§4.9, §4.10).
-- **For a Snapdragon phone, the one change that matters most:** releases 2609 and 2609a show wrong colours on Qualcomm Android drivers from `0x802bc000` (Vulkan) or 700 (OpenGL); 2609b and later carry the workaround. The Fold 7's driver `0x80320027` [F7] is in that range [inferred] (§7).
+- **For a Snapdragon phone, the one change that matters most:** releases 2609 and 2609a show wrong colours on Qualcomm Android drivers from `0x802bc000` (Vulkan) or 700 (OpenGL); 2609b and later carry the workaround. The Fold 7's driver `0x80320027` [F7] is in that range [inferred] (§8).
 
 ## 2. Map
 
@@ -63,7 +63,7 @@ What a reader of `Source/Android/` meets today that was not there a year earlier
 
 | Change | Commits (merge) | What it means for the code |
 |---|---|---|
-| All Kotlin | e.g. `82c86221`; dozens of "Convert X to Kotlin" merges by Simonx22 from Nov 2025 to May 2026 | No Java remains; `Tools/lint.sh` checks no Kotlin ([09](09-testing-debugging-tools.md#pitfalls), P7) |
+| All Kotlin | 27 commits titled "Convert … to Kotlin" since Sep 2025, from `8ee767f2` (7 Nov 2025) to `c93af1d3` (30 Apr 2026), almost all by Simonx22 | No `.java` file remains under `Source/Android/` [src: `git ls-files`]; `Tools/lint.sh` checks no Kotlin ([09](09-testing-debugging-tools.md#pitfalls), P7) |
 | Settings written at once | `82c86221` (merge `35c5b51b`, Nov 2025) | A crash no longer loses an edit made in the settings screen |
 | RetroAchievements | merge `f4f7424a` (Nov 2025) | Pausing can be refused by achievements code; `c3be0495` (Jul 2025) made `onPause` override that ([11](11-recipes-and-pitfalls.md#3-walk-throughs-of-host-side-changes)) |
 | Input hotplug reworked | `bd92388d` (merge `1cc9e835`, Feb 2026) | |
@@ -80,20 +80,20 @@ What a reader of `Source/Android/` meets today that was not there a year earlier
 
 **Exemplar, read in full: `847ac88a` ("Android: Allow custom drivers regardless of GPU vendor", 27 Nov 2026).** Before it, `SupportsCustomDriver()` in `Source/Core/VideoBackends/Vulkan/VulkanLoader.cpp` returned true only on API 28 or later and when `/dev/kgsl-3d0` (Adreno) or, since `a8fc326a`, `/dev/mali0` existed. The message gives the reason for dropping the check: a user reported custom drivers for Xclipse. The commit also deleted two JNI functions in `Source/Android/jni/GpuDriver.cpp`, `supportsForceMaxGpuClocks` and `forceMaxGpuClocks` (the latter called `adrenotools_set_turbo()`), and their Kotlin `external fun` declarations; nothing in the Kotlin code called them [log: `git grep` at `847ac88a^` finds only the declarations]. So at the pin Dolphin has no GPU-clock control at all, and the custom-driver option is offered on every arm64 device with API 28 or later. On an Adreno phone nothing changes except that dead code is gone.
 
-**Still moving:** the hotkey refactor promised in `5e03c37c`; open pull requests on driver metadata, ChromeOS keyboards and directory initialisation (§5).
+**Still moving:** the hotkey refactor promised in `5e03c37c`; open pull requests on driver metadata, ChromeOS keyboards and directory initialisation (§6).
 
 ### 4.2 Vulkan, driver workarounds and other host graphics
 
 Zone: host, except where a workaround lands in a shader generator (marked).
 
-- **Driver versions reach `DriverDetails`.** `VulkanContext::PhysicalDeviceInfo` had a `driverVersion` member that `InitDriverDetails()` passed to `DriverDetails::Init()`, but the constructor never set it. `003c61b7` (16 Aug 2026, "For use with DriverDetails") added the one line `driverVersion = properties.driverVersion;` [log]. Before it, any Vulkan bug entry with a version range compared against an unset value ([06](06-vulkan-backend.md#pitfalls), P5).
+- **Driver versions reach `DriverDetails`.** `VulkanContext::PhysicalDeviceInfo` had a `u32 driverVersion;` member, with no initialiser, that `InitDriverDetails()` passed to `DriverDetails::Init()`, but the constructor never set it. `003c61b7` (16 Aug 2026, "For use with DriverDetails") added the one line `driverVersion = properties.driverVersion;` [log]. Before it, any Vulkan bug entry with a version range compared against a value nobody had filled in ([06](06-vulkan-backend.md#pitfalls), P5).
 - **The first Android entry that uses it: `4ba37f1d`** ("Work around Adreno TEV zero input miscompilation", 1 Oct 2026; merged with `003c61b7` in `eb236466`, 4 Oct). It adds `BUG_BROKEN_TEV_COLOR_ZERO` to `Source/Core/VideoCommon/DriverDetails.h`, two rows in `m_known_bugs` (OpenGL from 700.0, Vulkan from `0x802bc000`, both Qualcomm on Android, no end), its `to_string()` name "broken-tev-color-zero", and a branch in `WriteStage()` of `Source/Core/VideoCommon/PixelShaderGen.cpp` that, when `HasBug()` is true, substitutes a uniform-backed expression for a constant operand so the driver's compiler cannot fold it. The generator branch is **emu** (shader generation); the bug entry and its gating are host. The 2609b change log lists "Fixed an issue where colors are corrupted on Adreno GPUs when using driver versions 0.7xx.xx+" [doc: progress report 2609, "Hotfix Release 2609b"].
 - **What the matcher does with the number.** `DriverDetails::Init()` stores the version as a double; an entry applies when `m_versionstart <= m_version` (or is −1) and `m_versionend > m_version` (or is −1) (`DriverDetails.cpp`, the loop over `m_known_bugs`). For Vulkan the raw `driverVersion` is cast with `static_cast<double>` in `VulkanContext::InitDriverDetails()`, so the range is in the driver's own encoding.
-- **Retiring a workaround, done properly:** `98ca6537` gave `BUG_BROKEN_DISCARD_WITH_EARLY_Z` an end version (macOS 14) and `26e58ea3` then removed the code path and put a `PanicAlertFmtT()` in `PopulateBackendInfoFeatures()` for older macOS (both 9 Jan 2026, merged `5e95d5e7`, Apr 2026) [log]. An open pull request does the same for old Adreno entries (#14819, §5).
+- **Retiring a workaround, done properly:** `98ca6537` gave `BUG_BROKEN_DISCARD_WITH_EARLY_Z` an end version (macOS 14) and `26e58ea3` then removed the code path and put a `PanicAlertFmtT()` in `PopulateBackendInfoFeatures()` for older macOS (both 9 Jan 2026, merged `5e95d5e7`, Apr 2026) [log]. An open pull request does the same for old Adreno entries (#14819, §6).
 - **Render passes and present:** `e599ae37` (Oct 2025) added `PrepareForRenderPass()` against hazards when a pass restarts; `b80e1784` (Jul 2025) one present semaphore per swap-chain image ([06](06-vulkan-backend.md#pitfalls), P2, P3).
-- **The draw interface:** `4fb368cf` (merge `d182533d`, 1 Nov 2026) split each back end's draw into `CommitBuffer()` and `BindCommittedBuffer()`-style commit and render steps ([05](05-videocommon.md#in-flux-at-the-pin)).
+- **The draw interface:** `4fb368cf` ("split draw calls into separate commit and render steps", merge `d182533d`, 1 Nov 2026, 10 files) adds `SubmittedDrawCallData` (pipeline, framebuffer, index and vertex bases, bound textures) and `DrawSubmittedDrawData()` to `Source/Core/VideoCommon/VertexManagerBase.h`, with a few lines in each back end's vertex manager, so a draw can be recorded and replayed later ([05](05-videocommon.md#in-flux-at-the-pin)).
 - **Back-end choice.** `f708ac2b` (merge `370585aa`, Oct 2026) made Vulkan the default on Linux and, in the same edit, wrote down that Android keeps OpenGL first in `VideoBackendBase::GetAvailableBackends()` "due to OpenGL supporting more features" (that order was already in effect on Android). GLX was removed in `fc470915` (Apr 2026); EGL remains.
-- **Still moving:** #14819 (old Adreno entries get end versions), #13885 (`vkGetPhysicalDeviceFeatures2`), #13222 (Vulkan DRM/KMS), #14483 (an Android Vulkan crash moving between windowed and full screen) (§5).
+- **Still moving:** #14819 (old Adreno entries get end versions), #13885 (`vkGetPhysicalDeviceFeatures2`), #13222 (Vulkan DRM/KMS), #14483 (an Android Vulkan crash moving between windowed and full screen) (§6).
 
 ### 4.3 The ARM64 JIT and the shared JIT code
 
@@ -101,14 +101,14 @@ Zone: host for data structures and the emitter; **emu** for instruction handlers
 
 - Host: `c1a26808` (Feb 2026, `RangeSet` for `physical_addresses`), `94070473` (Aug, lazy bit sets), `4c9019d6` (Sep, a vector per block in the fault maps), `819553ea` (Aug, smaller `FixupBranch`, merged 15 Nov), `c9457cf9` (Feb, Branch Watch code emitted only while it is on). The Jit64 register cache was rewritten "using a data oriented design" (`b23f8d91`, `1704baf5`, merge `44a1e006`, 25 Nov 2026): x86-64 only.
 - Emu, named only: `ffc28790` "Jit: Invalidate instruction block cache only with dcbf" (Oct 2026); `1e9c7b40` "JitArm64: Convert NaN to 0x80000000 in fctiwx" (Nov 2026); the FMA series of 2025–2026.
-- Commits touching `JitArm64/` per window: 38, 14, 3, 4, then 7 after 2609 [log]. The directory is quiet; most 2026 work there was data structures.
+- Commits touching `Source/Core/Core/PowerPC/JitArm64/` per window: 38, 14, 3, 4, then 7 after 2609 [log]. The directory is quiet; most 2026 work there was data structures.
 
 ### 4.4 Video infrastructure
 
 Zone: host unless marked. Detail in [05](05-videocommon.md#16-history-january-2025-to-the-pin).
 
 - **Presentation pacing settings:** "Rush Frame Presentation" (`16260040`) and "Smooth Early Presentation" (`c2a1dce2`), merge `3fd8d072` (Nov 2025). Neither, nor `PrecisionFrameTiming`, has an Android UI entry at the pin ([07](07-android-app.md#9-the-settings-screens-with-the-keys-behind-the-performance-relevant-items)). The same merge includes `d4f68cb1`, "HW/VideoInterface: Selectively throttle on VBlank…" (emu file).
-- **Graphics mods, resources and materials:** merge `0a3aac6d` (Dec 2025, resource vs asset), merge `798f581c` (Apr 2026, a mod that modifies EFB copies with a material, the "Bloom Blurred" feature of the 2606 report [doc]), merge `68c3fb53` (Oct 2026, the old custom-shader feature removed). iwubcode's texture-cache refactors (merges `1ab733dd`, `ad087f36`, `a1e636d7`, `0961ec1d`) are "in preparation" for more ([05](05-videocommon.md#in-flux-at-the-pin)).
+- **Graphics mods, resources and materials:** merge `0a3aac6d` (Dec 2025, resource vs asset), merge `798f581c` (Apr 2026, blur and bloom graphics mods shipped as data files under `Data/Sys/`), merge `68c3fb53` (Oct 2026, the old custom-shader feature removed). iwubcode's texture-cache refactors (merges `1ab733dd`, `ad087f36`, `a1e636d7`, `0961ec1d`) are "in preparation" for more ([05](05-videocommon.md#in-flux-at-the-pin)).
 - **ARM64 code paths:** `6103e4f5` adds `Source/Core/VideoCommon/TextureDecoder_ARM64.cpp` with a test first (`d57e2686`), merge `97b33a25` (31 Oct 2026); merge `47075151` optimises `VertexLoaderARM64.cpp`. Both decode console data formats: **emu**, though they run only on ARM64 hosts.
 - **Metrics:** `f9c3f06f` moved `PerformanceMetrics` into `Core::System`; `63557b8a` fixed the FPS figure on Windows after a multi-second delay.
 
@@ -122,7 +122,7 @@ The thread roles changed in three steps [log, messages read in full]:
 2. `6416b0a6` (merge `3d764f7b`, Oct 2025): in dual core, `EmuThread()` spawns the video thread and becomes the CPU thread, instead of the reverse; `700abd68` sets AsyncRequests passthrough once at start-up.
 3. `201aa659` (merge `64d40316`, Feb 2026): `RunOnCPUThread()` never blocks. It followed `2d9f317f` (Nov 2025), which had made a static completion flag local because two waiting callers would race.
 
-**Exemplar: `c73dde21` ("Android: Remove HostThreadLock", 29 Apr 2026).** It deleted `Source/Android/jni/Host.h` and `Host.cpp`, a 30-line RAII mutex whose own comment read "The Core only supports using a single Host thread… TODO: The above isn't true anymore", and every `HostThreadLock guard;` in `MainAndroid.cpp` and `ActivityTracker.cpp`. `068947e2` had left it in place a year earlier "to make any issues easier to bisect". So since 2606, JNI entry points such as `PauseEmulation` call `Core::SetState()` straight from the Kotlin caller's thread with no app-level serialisation [inferred from the diff]. Code written from an older memory of the app (take the lock before calling the core) is wrong at the pin.
+**Exemplar: `c73dde21` ("Android: Remove HostThreadLock", 29 Apr 2026).** It deleted `Source/Android/jni/Host.h` and its `.cpp`, a 30-line header around one static mutex whose own comment read "The Core only supports using a single Host thread… TODO: The above isn't true anymore, so we should get rid of this class", and every `HostThreadLock guard;` in `MainAndroid.cpp` and `ActivityTracker.cpp`. `068947e2` had left it in place a year earlier, "in part because the HostThreadLock in NativeConfig.cpp still serves a purpose, and in part to make any issues easier to bisect". So since 2606, JNI entry points such as `PauseEmulation` call `Core::SetState()` straight from the Kotlin caller's thread with no app-level serialisation [inferred from the diff]. Code written from an older memory of the app (take the lock before calling the core) is wrong at the pin.
 
 **Globals into `Core::System`** continue (`f9c3f06f`, Mar 2026; `1822e385`, Oct 2026, the EFB interface without a global framebuffer manager). The singleton accessor is still spreading, not shrinking: `System::GetInstance()` appears 372 times at 2509, 393 at 2603, 399 at 2609 and 405 at the pin [src: `git grep -c` over `Source/` at each tag].
 
@@ -135,12 +135,12 @@ Zone: host. Detail in [01](01-tree-build-contributing.md#6-the-build).
 | C++23 for non-MSVC compilers | `cc2db2ce` (merge `cc0ce62e`, Jan 2026) | `Contributing.md` says C++23 since merge `00beaa84` (Jul 2026) |
 | CMake 3.25 minimum | `808a82d5` | inside the Visual Studio replacement |
 | CMake replaces the Visual Studio solution | `d2833fb7` … (merge `707d3c7a`, 24 Jul 2026, 137 files, 12,161 lines removed) | presets in `CMakePresets.json` |
-| FetchContent for externals; cubeb built with Rust if available | `126e725e`, `1e616ee2` (merge `19018c42`, Nov 2026) | then a shallow clone was added (`432b41f9`) and removed a day later (`e5618dd2`): configure needs network access ([01](01-tree-build-contributing.md#pitfalls), P2) |
+| FetchContent for externals; cubeb built with Rust if available | `126e725e`, `1e616ee2` (merge `19018c42`, Nov 2026) | then a shallow clone was added (merge `432b41f9`) and removed the next day "to prevent shallow clone failures" (merge `e5618dd2`): configure needs network access ([01](01-tree-build-contributing.md#pitfalls), P2) |
 | ALSA and PulseAudio back ends removed | `2c2f3351`, `ea55bd0d` (merge `89799f7b`, 28 Nov 2026) | cubeb covers them |
 | Qt 6.2 minimum enforced | merge `10d958e6` (Oct 2026) | |
 | Android build tools | `aeb3fec0`, R8 pin `336f604b` then unpinned | [07](07-android-app.md#pitfalls), P3 |
 
-**Still moving:** open pull requests move more externals to FetchContent (libusb, liblzma, zlib-ng, mGBA) and propose replacing mbedTLS with wolfSSL (§5).
+**Still moving:** open pull requests move more externals to FetchContent (libusb, liblzma, zlib-ng, mGBA) and propose replacing mbedTLS with wolfSSL (§6).
 
 ### 4.7 The desktop user interface
 
@@ -173,23 +173,23 @@ Merge hashes are first-parent merges on master; dates are merge dates. **host** 
 | Vulkan render-pass hazards | `5f5cfda5` | host |
 | RetroAchievements on Android; settings saved at once | `f4f7424a`, `35c5b51b` | host |
 | OProfile support removed | `828e72d6` | host |
-| `UpdateMembase()` from `MSRUpdated()`; constant propagation class | `c44ea138`, `3ff49851` | host plumbing of emu events; emu |
+| JIT constant propagation; membase update on MSR change | `3ff49851`, `c44ea138` | emu |
 
 **2603** (tag 11 Mar 2026)
 
 | Change | Merge | Zone |
 |---|---|---|
 | C++23 | `cc0ce62e` | host |
-| Load games into memory setting | `cd99d488` | host |
+| Setting to load the running game into memory (`CachedBlobReader`) | `cd99d488` | host |
 | Legacy configuration support removed | `29a947ef` | host |
 | Resources separated from assets; async compiler clears work at shut-down | `0a3aac6d`, `38a89c63` | host |
-| `RunOnCPUThread()` non-blocking; save-state threading simplified | `64d40316`, `dd2b94cd` | host |
+| `RunOnCPUThread()` non-blocking; save and load never block the caller | `64d40316`, `dd2b94cd` | host |
 | Android input hotplug; Material 3 dynamic colours | `1cc9e835`, `01b4f8bc` | host |
 | `RangeSet` in the JIT cache | `f898d75b` | host |
 | Page-table fastmem | `c4b913d9` | host mechanism for an emu feature ([03](03-jit-infrastructure.md#9-fastmem-as-a-host-mechanism)) |
-| Triforce support | `23f5d096` | emu |
+| Triforce support (with an Android part) | `23f5d096` | emu |
 
-2603a (17 Mar 2026) [doc: progress report 2603]: RetroAchievements fixes, page-table fastmem disabled for one game, a macOS crash on an invalid back-end value, a hang on screenshots during FIFO playback, two build fixes (system libraries linked when disabled; an {fmt} 11 header).
+2603a (17 Mar 2026) [doc: progress report 2603]: RetroAchievements fixes, page-table fastmem disabled for one game, a macOS crash on an invalid back-end value, a hang on screenshots during FIFO playback, two build fixes (system libraries linked when disabled; an {fmt} header).
 
 **2606** (tag 24 Jun 2026)
 
@@ -204,7 +204,7 @@ Merge hashes are first-parent merges on master; dates are merge dates. **host** 
 | `HostThreadLock` removed | `eb44b64c` | host |
 | Show internal (later "XFB") resolution; custom screen crop | `379a1a71`, `d3217f65` | host |
 | NAND import path traversal | `aabea5b1` | host |
-| NAND save-state rewrite | `79322e77` | emu (security) |
+| "IOS/FS: Rewrite NAND savestating" | `79322e77` | emu |
 | Game Boy Player; Triforce JVS rewrite | `51e83dd7`, `d9544572` | emu |
 
 2606a (11 Aug 2026) [doc: progress report 2606]: security fixes for GCZ, DOL, ELF, NetPlay LZO, two HLE audio paths and an uninitialised-memory leak, a Wii save-state fix, a macOS build flag. In the clone these are the 16 commits of `release-prep-2606a` (§3).
@@ -221,9 +221,9 @@ Merge hashes are first-parent merges on master; dates are merge dates. **host** 
 | Visual Studio 2026 required on Windows | `38e70fda` | host |
 | ccache opt-in | `fd8391a8` | host |
 | Security fixes (GCZ, DOL, ELF, NetPlay) | `ad7e7935`, `a3a58341`, `00626b26`, `da1aad51`, `21f12fdc` | host |
-| Emulated memory size set automatically | `fc9fd695` | emu |
+| Emulated memory size adjusted automatically | `fc9fd695` | emu |
 
-2609a (8 Oct 2026) [doc: progress report 2609]: the Android local-network prompt (`36128b98`), the 32-bit Google Play listing (`5f395ab7`), the settings crash on Android 9 and older (`b5748b81`), a NetPlay adapter-port fix, a macOS boot crash, RetroAchievements approvals. 2609b (8 Nov 2026) [doc]: the Adreno colour fix (`4ba37f1d`), a Windows time-zone crash, a Qt slider crash, macOS translations, a crash on a corrupt graphics mod, a game patch removed, and the save-state LZO and FIFO-log bounds (`4a70679d`, `322d8b8d`). The hotfix commits themselves are not in the clone; the master commits named are their counterparts [inferred from subjects].
+2609a (8 Oct 2026) [doc: progress report 2609]: the Android local-network prompt (`36128b98`), the 32-bit Google Play listing (`5f395ab7`), the settings crash on Android 9 and older (`b5748b81`), a NetPlay adapter-port fix, a macOS boot crash. 2609b (8 Nov 2026) [doc]: the Adreno colour fix (`4ba37f1d`), a Windows time-zone crash, a Qt slider crash, macOS translations, a crash on a corrupt graphics mod, and the save-state LZO and FIFO-log bounds (`4a70679d`, `322d8b8d`). The hotfix commits themselves are not in the clone; the master commits named are their counterparts [inferred from subjects].
 
 **2609 → pin (development builds 2609-1 to 2609-336)**
 
@@ -294,7 +294,7 @@ Zone: host. For the Fold 7 (Adreno 830, Qualcomm driver `0x80320027`, Android 16
 
 1. **Release floor 2609b.** The TEV colour workaround (§4.2) is missing from 2609 and 2609a. Watch #14819: if old Adreno entries gain end versions, a Qualcomm driver this new may lose workarounds listed in [06 §4.2](06-vulkan-backend.md#42-every-vulkan-entry-that-can-match-on-the-fold-7).
 2. **Switching between the system driver and Turnip keeps the SPIR-V caches.** Cache file names carry the API, the game ID and `ShaderHostConfig` bits (`GetDiskShaderCacheFileName()` in `Source/Core/VideoCommon/ShaderGenCommon.cpp`), not the driver or the set of driver bugs. `BUG_BROKEN_TEV_COLOR_ZERO` changes generated shader text but no host-config bit [src: no reference to it outside the generator and `DriverDetails`]. Two drivers that agree on every host-config bit would therefore share a specialised-shader file whose SPIR-V was generated for whichever ran first [inferred]. The Qualcomm driver and Turnip probably differ in at least one bit, so they keep separate files ([06](06-vulkan-backend.md#13-on-disk-caches), point 3). Two Qualcomm driver versions on either side of `0x802bc000` would not. After a driver A/B, delete the game's specialised caches before judging colours.
-3. **Defaults that differ on Android.** Dual core on, precision frame timing off, OpenGL listed first (§4.4, [08](08-config-and-game-inis.md#pitfalls), P7). The presentation settings of 2025 are INI-only on Android.
+3. **Defaults that differ on Android.** Dual core on, precision frame timing off, OpenGL listed first (§4.2, §4.4, [08](08-config-and-game-inis.md#pitfalls), P7). The presentation settings of 2025 are INI-only on Android.
 4. **Threading assumptions.** Since `c73dde21` the app serialises nothing before calling the core (§4.5). A fold that recreates the activity while emulation runs ([07](07-android-app.md#7-the-emulation-screen-and-its-lifecycle)) now reaches `Core::SetState()` from whatever thread the Kotlin code uses.
 5. **Battery.** Hotkey polling stops when no hotkey is mapped (`f0ef8001`); nothing else adapts to heat or battery ([07](07-android-app.md#13-performance-related-platform-integration-what-is-there-and-what-is-not)).
 6. **JitArm64 is calm.** Few 2026 commits; a regression on the phone is likelier in video, Android or driver code than in the ARM64 JIT [inferred from §4.3's counts].
@@ -332,7 +332,7 @@ For hotfix contents: the "Hotfix Release" sections of the progress reports on do
 ## In flux at the pin
 
 - `847ac88a` merged the day before the pin; `5e03c37c` six days before; #14819 waits on review.
-- `4fb368cf` (draw interface), `44a1e006` (JSit64 register cache) and `19018c42` (FetchContent) are under five weeks old.
+- `4fb368cf` (draw interface), `44a1e006` (Jit64 register cache) and `19018c42` (FetchContent) are under five weeks old.
 - The security wave continues: three bounds fixes merged in November 2026 and #15083 ("Netplay: zero-initialize packet-relay structs", opened 3 Dec) [web].
 
 ## Terms
@@ -350,4 +350,4 @@ For hotfix contents: the "Hotfix Release" sections of the progress reports on do
 - Merges that touched only `Data/Sys/GameSettings/` or only `Languages/` (left out of the area survey).
 - Behaviour on the phone: nothing in this file was measured there.
 
-<!-- anchors-ignore: supportsForceMaxGpuClocks forceMaxGpuClocks adrenotools_set_turbo IsHostThread HostThreadLock IsDebugModeEnabled ANDROID_STUDIO_ROOT hasKeys vkGetPhysicalDeviceFeatures2 BindCommittedBuffer | removed by the commits named, an Android API, an environment variable of an open pull request, or a Vulkan entry point not called in the tree -->
+<!-- anchors-ignore: supportsForceMaxGpuClocks forceMaxGpuClocks adrenotools_set_turbo IsHostThread HostThreadLock IsDebugModeEnabled ANDROID_STUDIO_ROOT hasKeys vkGetPhysicalDeviceFeatures2 high_resolution_clock Source/Android/jni/Host.h refs/tags/2606 refs/tags/2609 | removed by the commits named, an Android API, an environment variable of an open pull request, a Vulkan entry point not called in the tree, or a git ref -->
