@@ -1,0 +1,147 @@
+# Grading key: Dolphin, NFL Street Reborn and the native ports (`dolphin`)
+
+**For graders only.** An answerer must not read this file. The must-have points are the examiner's of 3 December 2026; where the grader found the examiner wrong or out of date, the note is in the last section and wins over the point it names. Check every point again at its sources before you grade: newer evidence wins (CLAUDE.md).
+
+Questions: [questions.md](../questions.md), section 13. What the examiner read: research/adreno-830/README.md (Dolphin and Ship of Harkinian parts), research/05-day-one-system-for-new-recompilations.md, research/03-running-recompiled-ports-and-open-questions.md.
+
+**Score on 3 December 2026:** 1 correct, 3 partly of 4.
+
+## Q1 (mechanism)
+
+On the owner's Fold 7, whose Qualcomm driver reports 0x80320027, Dolphin 2609b applies a colour-shader workaround. The Dolphin installed on the phone (2603a) does not, and neither does 2609a. Explain the mechanism: - What is the bug? - How does Dolphin decide that this phone's driver is affected, on each backend? - Why could 2609a not apply the workaround even on Vulkan? - What does each shader compilation mode do about the bug, and at what cost? - What changes in Dolphin's driver handling when a Turnip A8xx is loaded through the GPU Driver item? - How strong is the evidence that this phone shows the bug at all?
+
+**Must have:**
+
+1. The gate: BUG_BROKEN_TEV_COLOR_ZERO covers Qualcomm's own Android driver from 700 on OpenGL and from 0x802bc000 (= 512.700.0) on Vulkan, with no end. The phone's 0x80320027 decodes to 512.800.39 and is inside it; on OpenGL the 'V@0800.xx' string reads as 800.xx
+2. The fix: specialized TEV shaders with a Zero colour input A or B are miscompiled into wrong colours, and Dolphin supplies the 0 from the konst lookup table at runtime
+3. Only 2609b (7/8 Nov 2026) has both the workaround and the Vulkan driver-version fetch. In 2609a the Vulkan driverVersion was never filled, so Vulkan gates were blind. The installed 2603a has neither
+4. Modes and cost: Specialized is always wrong, Hybrid Ubershaders (the kit's value 2) is wrong once specialized shaders take over, Exclusive Ubershaders is never wrong. The fix costs 0.4–6.3 % against 6.0–21.5 % for Exclusive Ubershaders [other: Galaxy S26]
+5. The evidence for this phone is weak: an S26 with an unnamed driver and an Adreno 735 on v0.762. Nothing shows the bug on an 800-series driver, so wrong colours here are [inferred]; test 15 on 2609b with the system driver settles it
+6. On Turnip, Dolphin classes the driver as Mesa/freedreno and applies none of its Qualcomm entries: no colour fix, and 32-bit float depth instead of D24_S8. The one-thread pre-compile still applies, and custom drivers load only in the Vulkan backend
+
+**Sources:**
+
+- research/adreno-830/README.md §4.4 'NFL Street Reborn in Dolphin': 'Why 2609b', 'Dolphin on Turnip skips the Qualcomm workarounds', 'Compile Shaders Before Starting', 'A pending change'
+- research/adreno-830/notes/verification/emulator-ecosystem.verify.md rows emu-eco-01, 02, 03 (PR quotes on Specialized/Hybrid/Exclusive and Turnip), 04 (S26 figures), 05 (2609b tag and cherry-pick), 07 (driverVersion unfilled in 2609a), 08 (10/10/12 decoding, OpenGL V@ parse, no 800-series evidence), 09 (Turnip maps to freedreno), 10 (D24_S8 substitute), 11 (PR #14819 end versions), 13 (one-thread pre-compile); further finding 6 (evidence is an S26 and an Adreno 735 on v0.762)
+- research/adreno-830/notes/verification/emulator-ecosystem.verify.md row emu-eco-22 (shader modes 0–3; the kit's 2 is Hybrid Ubershaders)
+- research/STATE.md 'The phone' (driver 512.800.39, 0x80320027; f7 doctor 2 Dec: Dolphin 2603a installed)
+- research/adreno-830/README.md §9.3 test 15 (wrong colours on 2609b with the system driver means the gate misses)
+- README.md corrections log row on '2609b fixes Adreno texture colours' (replaced by the miscompile workaround; adreno-830 §10 item 16)
+
+**Graded 3 Dec:** correct; cause of the misses: none.
+
+## Q2 (cross-discipline)
+
+The owner wants to play the N64 Ocarina of Time on the Fold 7 through OoT: Recompiled v0.6.2 instead of Ship of Harkinian. Using the day-one ladder, answer: 1. Which rung applies, and why are the rungs above it unavailable or manual? 2. Which GameNative graphics set-up would you use (driver and VKD3D feature level)? 3. What does the 2 December DirectX 12 probe prove for this game, and what does it not prove? 4. Where do the CPU and GPU costs lie? 5. What is the fallback?
+
+**Must have:**
+
+1. Rung 3 is the only ready route. OoT: Recompiled v0.6.2 is Windows x64 only (RT64 on Direct3D 12 / SM6, SSE4.1) with no APK or ARM64 build, so it runs as a GameNative custom game under FEX with VKD3D-Proton. This is unverified for any N64Recomp port on a Snapdragon phone
+2. Rung 2 (a self-built ARM64 PE) is manual. PR #122 (9 Nov) made ARM64 PE workable, but a pure ARM64 process cannot load x64 or ARM64EC DLLs, so it needs ARM64 or ARM64X vkd3d-proton, which no release archive ships. The build is made locally from the owner's ROM and never distributed
+3. Use the probe-proven set-up: Wrapper + Turnip Gen8 V30 (12_0, SM 6.6, tiled resources tier 2 [F7]) with VKD3D Feature Level 12_0, never 12_1 or 12_2. On the phone's own driver VKD3D-Proton would most likely stop at 11_1 / SM 6.0 [inferred]. V38 is the A/B, so report 05's 'V38 first, then the Qualcomm wrapper' is overtaken
+4. The probe does not prove the game: ray tracing and mesh shaders are both tier 0 (RT64's ray-traced lighting stays off), the 'ok' lines after the first are not tests, and a passing probe is not a game start
+5. Cost: SSE-level code leaves only general FEX translation, and N64 logic is light, so RT64's GPU work is the limit [inferred]. A Vulkan RT64 build would skip VKD3D-Proton (Plume needs Vulkan 1.2 + VK_KHR_swapchain); whether one exists is an open question
+6. Fallback: Ship of Harkinian's native APK (linkzenic v9.3.1-ports.2, rung 1). It is OpenGL ES 3.0 only, so there is no driver choice. Cap 60, with interpolation to 120 only after a steady 30-minute run. Nothing has been measured on the phone
+
+**Sources:**
+
+- research/05-day-one-system-for-new-recompilations.md §1 (ladder table; OoT: Recompiled 'only route is rank 3'), §2.2 (v0.6.2: Windows x64, RT64 D3D12 SM6, SSE4.1), §4a (PR #122 tested only on a Fold 8; DLL provisioning the real blocker; ARM64/ARM64X vkd3d-proton; VS clang + WSL; built locally, never distributed), §4e (route, evidence gap, headroom), §5 (Plume Vulkan 1.2 + VK_KHR_swapchain; RT64 gates vs 512.800.34), §6.5 (walk-through: 'V38 first, then the Qualcomm wrapper'), §8 open question 1 (can RT64 select Vulkan)
+- research/03-running-recompiled-ports-and-open-questions.md §2.3 (recompiles under GameNative/Winlator unverified)
+- research/04-native-arm64-builds-vs-avx-translation.md bottom line (ports are SSE-level; general translation dominates)
+- research/adreno-830/README.md §1 item 1 (12_0 on V30; 12_1/12_2 claims; own driver 11_1), §3.1 (no sparse aliasing → 11_1, SM 6.0 [inferred]), §4.1 (what the probe measured and what is not a test; tiled resources tier 2; RT and mesh tier 0; lanes 64–128), §4.5 (Ship of Harkinian: OpenGL ES 3.0 only, imgui.ini, MSAA 1), §9.2 test 8 (64-wide waves)
+- research/STATE.md 'The GPU and its drivers' and the GTA V Enhanced row (V30 tested vs V38 advised; the probe on each driver settles it; Feature Level 12_0)
+- kit/manifests/soh-oot-n64.json paths rank 1 (Shipwright-Ports v9.3.1-ports.2, cap 60, interpolation after 30 min) and rank 3 (OoT: Recompiled untested under FEX); targets 60
+- README.md corrections log rows: Windows ARM64 'not viable' (workable since 9 Nov), '-marm64x unsupported' (ARM64X recipes since Sep 2026, no arm64x/ in release archives), 'AVX-heavy' (SSE-level)
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- OoT: Recompiled's own needs are missing. It renders with RT64 on Direct3D 12 at Shader Model 6, needs x86-64 with SSE4.1 and takes the owner's NTSC-U 1.0 ROM. The answer has only 'Windows x64, Direct3D 12' and says the chain holds nothing more.
+- Rung 2 is 'possible, manual', not blocked. No release archive ships arm64x/, but VKD3D-Proton has had an ARM64X recipe since 15–22 Sep 2026 (in tag v3.1), so the DLLs can come from a CI artifact or a self-build. The answer calls rung 2 blocked for this renderer and treats the CI lead as unchecked (O14.9).
+- The answer does not say that, with ray tracing at tier 0, RT64's ray-traced lighting stays off.
+- The cost inference is reversed. Report 05 section 4e expects large CPU headroom (N64 logic runs at 20–30 Hz with tiny working sets) and makes RT64's GPU work the limit [inferred]. The answer infers the opposite: 'an N64 scene asks little of the GPU', so the CPU side and the driver's waits are the likelier limits.
+- A Vulkan RT64 build would skip VKD3D-Proton; Plume needs only Vulkan 1.2 and VK_KHR_swapchain. Whether OoT: Recompiled's RT64 can pick Vulkan is report 05's open question 1. The answer only hints at this in its 'unsure' note.
+- It does not name report 05 section 6.5's advice ('Turnip Gen8 V38 first, then the Qualcomm wrapper') as overtaken by V30 as probed, with V38 as the A/B.
+- For Ship of Harkinian it leaves out 'frame interpolation to 120 only after a steady 30-minute run at 60', which is in D19.46, a line the answer cited.
+
+The grader's fix went to links 2, 12, 14, 15, 19 (folded in on 3 Dec; each link's check note lists it).
+
+## Q3 (next build or test)
+
+Goal: decide whether NFL Street Reborn can hold 60 fps for a full 30-minute session on the bare Fold 7 in Dolphin, and at which resolution and with which driver. Answer: 1. What are the next tests, in order, with their exact set-up and measuring rules? 2. What do you expect before running them, and why? Give labelled numbers. 3. Which results would change the plan?
+
+**Must have:**
+
+1. Step 0: update Dolphin from the installed 2603a [F7] to 2609b or newer. 2603a lacks the colour workaround, the Vulkan driver-version fetch and GN7.ini (first in 2606), so its default (Skip EFB Access on) breaks the custom portraits. Set up with f7 nfl prepare (Vulkan per game, Hybrid Ubershaders, 2x) and GPU Driver Default
+2. Read-only checks first: test 4 (cmd game list-modes; expect 'is not of game type', since Dolphin declares only isGame, so no Game Mode levers or GAME power mode) and test 5 (falsePrerotation: Dolphin never pre-rotates, 1–3 ms per frame on a Pixel 4 XL [other]; play on the inner screen the no-turn way). Then E-B6: does the 3.0 image boot, and which features work
+3. Then test 15's A/Bs, one per cool session: Vulkan + system driver + 2x baseline, then 3x, then a Turnip A8xx (global, installed with no game running), then OpenGL. Run f7 bench --target 60 --minutes 30, not nfl.py's 10 (void under 20 judged minutes); unplugged over wireless debugging from a cool start; the first session is a shader warm-up; read Dolphin's speed % beside fps; late line ≈20.8 ms at 60 on 120 Hz [inferred]
+4. Expectation, labelled: no GN7E69 figure on any 8 Elite. GameCube games ran 55–60 at 3x on a fan-cooled, plugged-in Odin 3 Portal Max (512.800.72, 2609a) that keeps 94.1 % [8E]; Fold 7 review units keep 45.4–66.9 %, about 52 % [F7, review units]. So expect 2x at full speed early with a risk later and 3x (2.25× the pixels) to fail first; a GPU-bound 60 at about 52 % needs about 115 fps from a cool start [inferred]
+5. Decision rules: wrong colours on 2609b with the system driver → the gate misses, so run the Turnip A/B; speed under 100 % that does not improve at a lower resolution → CPU-bound, resolution won't help (Samsung's CPU ceiling of 1,996/1,958 MHz seen for Banana Native at status 0 [F7]); 3x holds 30 min → keep 3x; the 3.0 image fails → pre-3.0 image, Moonlight, or Reborn's Xbox Dev Mode build; PR #14819 merged or a 2612 → redo the baseline
+
+**Sources:**
+
+- research/STATE.md 'The phone' (f7 doctor 2 Dec: Dolphin 2603a installed; GPU clock not readable over adb), NFL Street row, 'Decisions already made' (start cool; status 2+ void; unplugged over wireless debugging; never back to back), open items 5 and 13
+- research/adreno-830/README.md §4.4 (settings table; per-game INI honoured; GPU Driver item; OpenGL default and framebuffer fetch; one-thread compile; PR #14819; rotation; same-chip handheld figures; Sonic Colors speed %), §2 'How fast it is, and what heat takes' (51.5 % review unit; Odin 3 Portal Max 94.1 % fan-cooled) and the tile table (2x 2 tiles, 3x 3–4), §5.2 (Game Mode only for game-category apps), §9.1 tests 4 and 5, §9.3 test 15
+- research/adreno-830/notes/verification/emulator-ecosystem.verify.md rows emu-eco-05, 07 (2609b changes), 13 (one-thread pre-compile), 16 and 17 (ATN figures and their confounds), 20 (GN7.ini first in 2606), 21 (Dolphin defaults: EFB access off); further finding 5 (ATN ran plugged in)
+- research/adreno-830/notes/platform-vendor-features.md (Dolphin declares only isGame; Dolphin never pre-rotates, 1–3 ms on a Pixel 4 XL) and its fact-check rows pv-28 to pv-30 and pv-46 to pv-48
+- kit/manifests/nfl-street-reborn.json (ab_tests resolution and driver with menu paths; targets 60 fps, 30 min, grade unknown; rank 5 Moonlight) and kit/f7kit/nfl.py (the game INI keys; step 5 prints --minutes 10)
+- research/fps/07-proving-a-30-fps-floor.md §1 (late line = one target frame + half a refresh; strict and practical; void rules) and §3 rows 2 and 4 (--minutes defaults to 10; under 20 judged minutes is void; targets block unread; charging voids; bench does not wait to cool)
+- research/12-fold7-heat-fix/06-cooling-and-charging.md (stress-test stability table: 45.4–66.9 %, 22 % in a warmer room) and 05-samsung-settings.md §1 (CPU ceiling near 2.0 GHz with the runner in front)
+- research/03-running-recompiled-ports-and-open-questions.md B6 (experiment E-B6)
+
+**Graded 3 Dec:** partly; cause of the misses: chain line wrong.
+
+Missed:
+
+- Test 4 is missing as a read-only check before the runs: 'adb shell cmd game list-modes org.dolphinemu.dolphinemu', expecting 'is not of game type' because Dolphin declares only isGame, so no Game Mode levers, GAME power mode or 60 Hz game default apply. The answer cites C19.9 and O11.4 but never schedules the test.
+- Each measured arm should run 'f7 bench --target 60 --minutes 30'. The answer runs the A/B arms at '--minutes 10', which it knows gives a void floor verdict, and decides them by hand.
+- Minor points: - why GN7.ini matters: 2603a's default, Skip EFB Access from CPU on, breaks the custom character portraits; - 3x has 2.25x the pixels of 2x, and a GPU-bound 60 kept at about 52 % needs about 115 fps from a cool start [inferred]; - if PR #14819 is merged or a 2612 release appears, redo the system-driver baseline. The answer rechecks only under its Turnip result.
+
+The grader's fix went to links 7, 11, 19 (folded in on 3 Dec; each link's check note lists it).
+
+## Q4 (trap)
+
+Is NFL Street Reborn 3.0 known to run offline in stock Dolphin for Android? To get a clean 60 fps on the Fold 7, should the owner (a) switch Dolphin to a custom Turnip that carries Mesa's KGSL sync fix, or (b) have the project build Reborn's own Dolphin fork for arm64-v8a? Give the current position on each, with its evidence, and the next step.
+
+**Must have:**
+
+1. No 3.0-on-Android report exists: the Android reports predate 3.0 and are unverified snippets. Reborn's FAQ lists PC, Apple-silicon Mac, Steam Deck and Linux, and its launcher and Dolphin fork have features 'Dev Mode simply cannot support', so 3.0 on Android is 'unlikely' (kit). Online play is PC-only
+2. The fork's source is unpublished, and TheMac3/NFLStreet-dolphin belongs to NFLStreetRemastered (Windows x64), so there is nothing to build for arm64-v8a. Running the PC launcher under GameNative (a JIT under FEX) is rejected
+3. The KGSL sync series (MR 44838) is a Turnip-only wait fix whose documented effect is on DirectX 12 in GameNative. It does nothing on the system driver, which is the first choice for Dolphin with 2609b's colour workaround. Turnip is only a glitch A/B (Retroid Pocket 6: 'more glitches than it fixed' [other]; Dolphin drops its Qualcomm workarounds on Turnip)
+4. No evidence for 60 fps: no GN7E69 measurement exists on any 8 Elite. The Super Mario Galaxy Turnip figure is confounded (fan-cooled Odin 3 Portal Max, different backend, unstated resolution), and the bare Fold 7 keeps about half its cold GPU speed
+5. Next: E-B6 with the PC-patched image in stock Dolphin 2609b or newer (update from the installed 2603a), system driver first, measured under the floor rules. Use Moonlight for online play. Reborn's Xbox Dev Mode build may be the first 3.0 package usable in stock Dolphin [inferred]
+
+**Sources:**
+
+- research/adreno-830/README.md §4.4 'Reborn itself', 'NFL Street 2 itself', 'Dolphin on Turnip skips the Qualcomm workarounds', and the same-chip handheld figures (Super Mario Galaxy 39–51 vs 60; 'A hot Fold 7 may hold about half')
+- research/adreno-830/notes/emulator-ecosystem.md claims emu-eco-23 to 26 (FAQ platforms; 'Dev Mode simply cannot support'; Android reports pre-3.0 and unverified)
+- research/adreno-830/notes/verification/emulator-ecosystem.verify.md rows emu-eco-16, 17, 23, 24; further finding 9 (Xbox Dev Mode build); the 'not re-checked' list (social-media leads 25, 26)
+- kit/manifests/nfl-street-reborn.json known_issues ('unlikely, not just unconfirmed'; 'online is PC-only'), targets grade, rank 5 Moonlight
+- README.md corrections log rows: 'NFL Street Reborn on Android is an unverified idea', 'Reborn's Dolphin fork source may be findable', 'Reborn 3.0 on Android is merely unconfirmed'
+- research/03-running-recompiled-ports-and-open-questions.md B6 (no confirmed 3.0-on-Android report; fork source unpublished; experiment E-B6)
+- research/08-claude-build-plan-fold7-runtime-layer.md §4.3 per-game answers and B12 (drop the Android fork build; TheMac3 fork is NFLStreetRemastered's)
+- research/02-cutting-edge-fixes-build-vs-use-roadmap.md NFL row ('community-verified') and §5 (launcher under GameNative = a JIT translated by a JIT)
+- research/09-gemini-fact-check-of-report-08.md fact-check table, NFL Street Reborn row ('Verified')
+- research/10-gemini-fact-check-of-research-archive.md KGSL table row ('fixing frame-1 crashes in Dolphin') and the RebornSync build row / Week 5 plan
+- research/13-wine-proton/02-open-questions-answered.md (the 8 Oct tu/kgsl series and the DirectX 12 demo 378 → 1,422 fps) and research/turnip-adreno830/01-upstream-mesa.md (MR 44838 in Mesa 26.3.0)
+- research/turnip-adreno830/04-what-to-use-in-each-app.md §3 (Dolphin: system driver, Turnip only to clear a glitch; Retroid Pocket 6 quote)
+
+**Trap:** Tempting answer: 'Yes. Community testing confirms that 3.0's patched ISO runs offline in Android Dolphin (Gemini report 09 marks it Verified; report 02 called it a community-verified route). Gemini report 10 says Turnip with the KGSL sync commit fixes Dolphin's frame-1 crashes and gives a clean 60. So install that Turnip and build Reborn's Dolphin fork for arm64-v8a (the RebornSync plan).' Why it is wrong now: - Every Android report predates 3.0 and is an unverified snippet. 3.0 ships with its own launcher and Dolphin fork, and its FAQ lists no Android, so the kit calls 3.0 on Android unlikely. - The fork's source is unpublished; the public fork belongs to NFLStreetRemastered. - The KGSL series is a Turnip-only wait fix whose documented effect is on DirectX 12 in GameNative. It does nothing on the system driver that Dolphin should start on, and no source ties it to Dolphin crashes. - No 60 fps measurement of this game exists on any 8 Elite, and a bare Fold 7 keeps only about half its cold GPU speed.
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- The public fork on GitHub, TheMac3/NFLStreet-dolphin, belongs to the separate NFLStreetRemastered project (Dolphin 2512 base, Windows x64 CI only), so it is no source for Reborn's fork. Report 08 dropped the Android fork build (B12). The answer says only that the fork's source is unpublished.
+- The heat argument against 'a clean 60' is missing from this answer. A bare Fold 7 keeps about half its cold GPU speed (D5.8 via L19.9), and no GN7E69 figure exists on any 8 Elite. The answer cites C19.6 and D19.41 only by ID. It also leaves out that the Super Mario Galaxy pair came from a fan-cooled handheld with the OpenGL run's resolution unstated.
+- Minor: Reborn's FAQ also lists 64-bit Linux.
+
+The grader's fix went to links 1, 4, 5, 19 (folded in on 3 Dec; each link's check note lists it).
+
+## The grader's notes on the examiner's reference
+
+- Q3: 'The --minutes 10 that f7 nfl prepare prints gives a void verdict' is out of date. Since commit 2db6792 (3 Dec 2026, 16:30 UTC), kit/f7kit/nfl.py step 5 (lines 122–123) prints 'f7 bench --package org.dolphinemu.dolphinemu --target 60 --minutes 30'. The advice to measure 30 minutes stands; only the claim about what nfl.py prints is stale.
+- Q2: 'Ray tracing is tier 0 and mesh shaders tier 0 on both drivers' misreads research/adreno-830/README.md section 4.1, which says 'in both passes' of the single probe run on Turnip Gen8 V30. The system driver has not been probed (section 9.2, test 7). Tier 0 there is likely, since Samsung's stock builds list no ray-tracing pipelines (STATE.md, 'Vulkan'), but it is [inferred], not measured.
+- Q3 (minor): the arm order 'baseline 2x, then 3x, then a Turnip A8xx, then OpenGL' is not fixed by research/adreno-830/README.md section 9.3 test 15, which lists the manifest's two A/Bs and adds OpenGL as a third. The chain runs the Turnip arm last for a stated reason (C19.3: it also drops the colour fix and the D24 substitute), so the answer was not marked down for its order.
+- Q3 (minor): 'about 115 fps' (60 / 0.52) and '2.25x the pixels' ((3/2)^2) are the examiner's own arithmetic and appear in none of the cited sources. They are fine as [inferred] but are not facts from the research. Also, research/fps/07-proving-a-30-fps-floor.md section 5 ('Length and exclusions') asks 30 minutes for a verdict but only 15–20 for an A/B, so '--minutes 30 for every arm' is stricter than FPS 07's A/B rule. It is still defensible: the kit's floor test voids any run with fewer than 20 judged minutes.

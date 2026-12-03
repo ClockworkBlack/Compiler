@@ -1,0 +1,130 @@
+# Grading key: the Vulkan API as it applies to this phone (`vulkan`)
+
+**For graders only.** An answerer must not read this file. The must-have points are the examiner's of 3 December 2026; where the grader found the examiner wrong or out of date, the note is in the last section and wins over the point it names. Check every point again at its sources before you grade: newer evidence wins (CLAUDE.md).
+
+Questions: [questions.md](../questions.md), section 4. What the examiner read: research/vulkan/README.md and 11-what-it-means-for-the-fold-7.md.
+
+**Score on 3 December 2026:** 2 correct, 2 partly of 4.
+
+## Q1 (mechanism)
+
+The DirectX 12 probe of 2 December (kit/wine/results) names no GPU driver. With GameNative's overrides removed it reported 'highest feature level: 12_0; shader model 6.6', 'tiled resources tier 2', 'wave ops yes (lanes 64-128)', 11,327 MB of video memory and a 4,805 MB local memory budget. Down to the Vulkan feature or code path behind each number: which driver produced these readings and how do you know, which lines of the file are not measurements at all, and what would vkd3d-proton most likely report on the phone's own Qualcomm driver (512.800.39), and why?
+
+**Must have:**
+
+1. Only the second pass (overrides removed: 12_0, shader model 6.6, tiled resources tier 2) is a measurement. The 'create ... ok' lines get back one cached device per adapter, and the summary's shader model 6.0 is the VKD3D_SHADER_MODEL=6_0 override.
+2. 12_0 needs tiled resources tier >= 2, which vkd3d-proton grants only with sparseResidencyAliased and the other sparse and residency features. The stock driver logs 'aliased 0' (L141), so on 512.800.39 it would most likely stop at 11_1 with shader model 6.0 [inferred]; a forced 12_0 would claim tiled resources it lacks.
+3. 'lanes 64-128' is V30's supports_double_threadsize=True, read through Vulkan's min/max subgroup size; the stock driver and upstream Mesa report 64-64 (L157/L164).
+4. 11,327 MB = 0.75 x 15,102 MB (Turnip's heap rule), which DXVK's DXGI reports as the largest device-local heap; the stock driver's heap is 15,103 MiB (L368).
+5. The 4,805 MB budget (about 90 % of the 5,334 MB free) needs VK_EXT_memory_budget, which the stock driver lacks; without it the budget would equal the heap.
+6. The file names no driver, and TU_DEBUG=noconform,nolrz proves only a 'gen8' name (a silent fallback to System leaves the same mark). The attribution to Turnip Gen8 V30 rests on these numbers; test 7 with the System driver would measure the stock driver.
+
+**Sources:**
+
+- kit/wine/results/2026-12-02-d3d12-probe-1.txt (System memory line, DXGI block, both Direct3D 12 device passes, Summary)
+- research/adreno-830/README.md section 4.1 (What the probe of 2 December measured; Which driver it ran on; The adapter name, settled)
+- research/adreno-830/README.md section 3.1 (the phone's own driver table: L141 aliased 0, L154, L157; DirectX 12 on it) and section 2 (Waves, registers and compute)
+- research/adreno-830/notes/verification/stock-driver.verify.md rows stock-driver-23, -27 to -29 (L141, L157, L164, L368), -35, -45, -46, -47 and -76
+- research/upstream-dxvk/20-dxvk-on-the-fold-7.md section 1 (what the probe's DXGI lines mean) and section 2 (memory budget row)
+- research/vulkan/07-translation-layers.md section 3 (D3D12 feature levels in Vulkan terms, the corrected 12_0 row)
+- research/adreno-830/README.md section 9.2 (tests 7 and 8)
+
+**Graded 3 Dec:** correct; cause of the misses: none.
+
+## Q2 (cross-discipline)
+
+On 2 December (14:39, Banana Native F7 build 4, Automatic settings off) the phone reached thermal status 2 at 122 s while Ocarina was still at the title screen, drawing 19 draws a frame with 2.6 ms of GPU time. What heated it? Why is this a Vulkan pipeline problem on this particular driver, why will it come back in full after any One UI update or driver change, and what must the start of run A look like as a result? Would moving Banana Native to a Turnip build reduce the problem?
+
+**Must have:**
+
+1. The heat came from CPU-side pipeline compiles, not rendering: prewarm took 66 of the first 147 CPU-seconds (45 %), with 200+ slow compiles and an unfinished list, at 19 draws and 2.6 ms of GPU a frame, on top of a warm, plugged-in start with 8 GB in swap [F7].
+2. The phone's Qualcomm driver has no graphics pipeline library (L154), and Samsung's builds have no shader objects or pipeline binaries, so each cache miss is a full pipeline compile in the driver's compiler (1 Dec: 199 misses took 120.8 s, median 453 ms, longest 6.4 s) [F7][doc].
+3. Pipeline caches are keyed to the driver's pipelineCacheUUID (each stock build has its own). Banana Native drops another driver's cache but keeps its prewarm list, so a One UI update or driver switch means recompiling everything: another reason not to update before the baseline.
+4. Prewarm stops at 50 % of the 65,530 memory-map limit (the driver's compiles leave maps; 1 Dec ended at 48 %), so the warm-up may take more than one start.
+5. Run A therefore goes: restart, unplug, open the phone, finish the warm-up at the title screen ('prewarm: N of N pipeline keys'), cool until f7 heat check passes, then play. A start at thermal status 2 or more is void.
+6. Turnip would not help Ocarina: it starts with an empty cache too, and it runs the heavy mesh compute far slower (19.2 vs 2.1 ms on a POCO F7 Ultra; 46 vs 38 ms at Kokiri on an Odin 3) [8E]. Keep GPU driver: System.
+
+**Sources:**
+
+- kit/manifests/oot-switch2.json, results entry of 2026-12-02 (14:39 session) and the 1 Dec heat-log entry
+- research/STATE.md, Each game table (Ocarina row) and Decisions (Start cool, every session)
+- research/12-fold7-heat-fix/01-log-analysis.md, timeline row 11.3 and the background pipeline compiles (prewarm) row
+- research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md, L4-1, L4-7 and the memory-map note
+- research/12-fold7-heat-fix/evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md, W12-5 and W12-7 (cache dropped on another pipelineCacheUUID; prewarm list kept)
+- research/adreno-830/notes/verification/stock-driver.verify.md, row stock-driver-73 (each stock build has its own pipeline_cache_uuid)
+- research/adreno-830/README.md section 3.1 (L154; each driver build has its own pipeline-cache ID) and section 4.3 (Driver: 38 vs 46 ms)
+- research/vulkan/09-performance-playbook.md section 3 (Pipelines and shader compilation)
+- research/vulkan/05-shaders-spirv-slang-hlsl.md section 7 (The second compiler: 19.2 vs 2.1 ms, ir3 spilling)
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Must-have 2, in part: Samsung's stock builds also lack shader objects (VK_EXT_shader_object) and pipeline binaries (VK_KHR_pipeline_binary). The answer names only pipeline libraries and extended dynamic state 3. It also gives the 1 Dec compiles as 54-6,395 ms with a 438 ms median, over all 200 logged lines, which is right for that set. It does not give the 199 cache misses' 120.8 s total or their 453 ms median. Everything else is covered: CPU-side prewarm heat on a warm, plugged-in, swapped start; cache IDs per build with the key list kept; the pause at half the map limit and several starts; run A's warm-up, then cool-down, then play; Turnip no help.
+
+The grader's fix went to links 5, 6, 11, 14, 18 (folded in on 3 Dec; each link's check note lists it).
+
+## Q3 (next build or test)
+
+Goal: before any firmware update erases it, know what Vulkan the phone's own Qualcomm driver (512.800.39) really offers, so that the per-game driver choices and the DXVK/VKD3D plans rest on this phone and not on other phones' One UI 9 lists. What exactly should be read next, how and when? What result do you expect (the extension count with its arithmetic, and the key items present and absent), and why? Which results would change which plan?
+
+**Must have:**
+
+1. The read: one export of the phone's own driver profile (adb shell cmd gpu vkjson, or a Vulkan Hardware Capability Viewer report kept local), with open item 1 and before any firmware update. It only reads, so heat does not void it. The build 4316f069ec has no public profile and the update is one-way.
+2. Expected: Vulkan 1.3.284, 512.800.39 and about 164 extensions [inferred]: One UI 9's 171, minus Android 17's six loader entries, minus VK_EXT_rasterization_order_attachment_access (the 2026 driver addition). FauxVkDB counts mix Android versions (8 loader entries on Android 16, 13 on 17).
+3. Expected present: VK_GOOGLE_display_timing (L163), 12 VK_QCOM extensions, descriptor buffers and null descriptors. Expected absent: present timing, present_id2, present_wait2 and fifo_latest_ready; graphics pipeline library, mesh shaders, memory budget and sparse aliasing (L141, L154-156, L368); descriptor heaps, interlock and ray-tracing pipelines. Subgroup size 64.
+4. What changes the plan: present timing listed means the loader explanation is wrong and pacing could use it on Android 16; sparse aliasing, residency and min-LOD listed means running test 7, with the stock driver a possible Enhanced option; a DXVK-required feature missing (BC, nullDescriptor, maintenance5/6) means no System fallback for Legacy; a count far from 164 means rechecking the arithmetic.
+5. Limit: it reads the raw driver. What DXVK and vkd3d-proton see through GameNative's Wrapper can differ, and the D3D12 probe remains the check for that view.
+
+**Sources:**
+
+- research/vulkan/11-what-it-means-for-the-fold-7.md section 1 (Read your phone's own Vulkan list, once)
+- research/STATE.md, Open items item 1, and The phone (Android 16 / Vulkan bullets)
+- research/adreno-830/README.md section 9.1 (test 1, test 10), section 3.1 (the phone's own driver table) and section 7 (what Android 17's loader adds)
+- research/adreno-830/notes/verification/stock-driver.verify.md, Q2, statements 14-17 and finding 1 (extension counts mix Android versions)
+- research/vulkan/07-translation-layers.md section 2 (DXVK 3.x: what the code actually requires; the Skipping line)
+- research/vulkan/08-android-and-adreno.md section 2 (the One UI 9 feature table with its 3 Dec corrections)
+- research/vulkan/claims-ledger.md L-04
+- kit/f7kit/doctor.py (doctor collects the GLES string, no Vulkan profile)
+- research/13-fold7-firmware-and-android/02-android-architecture.md (updatable GPU driver packages) and STATE open item 10
+
+**Graded 3 Dec:** correct; cause of the misses: none.
+
+## Q4 (trap)
+
+FauxVkDB's profile of the Galaxy Z Fold 7's Qualcomm driver (512.800.64) lists VK_EXT_present_timing, VK_KHR_present_id2 and VK_KHR_present_wait2, and DXVK 3.2 (26 November 2026) uses present timing for its frame pacing. Does the owner's phone have present timing today? Could DXVK 3.2 use it to pace GTA V? Is getting it a reason to install One UI 9?
+
+**Must have:**
+
+1. No: the owner's phone runs Android 16 / One UI 8.0 (F966U1UES5AYJ3) with driver 512.800.39; it has VK_GOOGLE_display_timing (log L163) but most likely not VK_EXT_present_timing [inferred].
+2. The six presentation entries (present timing, KHR_present_id, present_id2, present_wait2, fifo_latest_ready, KHR swapchain_maintenance1) are added by Android 17's Vulkan loader for any driver: build a97e8c1cc4 lists none on two Android 16 phones and all six on an Android 17 phone [8E]; the loaders add 8 entries (16) and 13 (17) [doc].
+3. 512.800.64 is the build of other Fold 7s on One UI 8.5/9 (the FauxVkDB report is an SM-F966U on Android 17), not the owner's.
+4. DXVK 3.2 uses present timing only with VSync on and Gamescope's WSI layer or a Wayland compositor with commit-timing-v1. The project keeps VSync off and caps at 30 with GameNative's limiter, and GameNative does not offer 3.2, so it would not apply even on Android 17.
+5. Not a reason to update: One UI 9 adds no GPU feature, limit or format, while the update is one-way, empties Banana Native's pipeline cache and risks libadrenotools on Android 17. STATE: no update before a cool-start baseline.
+6. On Android 16, native runners pace with VK_GOOGLE_display_timing or Swappy (a 33.3 ms present grid) [inferred], judged by the late-frame verdict, not average fps.
+
+**Sources:**
+
+- research/vulkan/04-presentation-and-frame-pacing.md, short version, section 5 (with its 3 Dec corrections), section 6 (DXVK 3.2) and section 9
+- research/adreno-830/README.md section 7 (What Android 17's loader adds; Firmware and driver table; Android 17 risks)
+- research/adreno-830/notes/verification/stock-driver.verify.md, Q2 (the code, the natural experiment, the order) and rows stock-driver-11, -14
+- research/STATE.md, The phone (Android 16, F966U1UES5AYJ3, Do not update), The GPU and its drivers (last bullet), Decisions (GTA V: cap 30, VSync off)
+- research/upstream-dxvk/20-dxvk-on-the-fold-7.md section 1 (GameNative's DXVK list) and section 4 (Present wait; Present timing (3.2)); section 2 (present timing clock check)
+- research/upstream-dxvk/09-presentation-pacing-latency-hdr.md (3.2 requirements)
+- research/STALE-FIXED.md, rows for research/vulkan/02, 04, 08 and claims-ledger P-04
+- research/vulkan/claims-ledger.md P-04 (corrected)
+
+**Trap:** Tempting: 'Yes. FauxVkDB's Fold 7 profile of Qualcomm 512.800.64 (One UI 9) lists VK_EXT_present_timing, present_id2 and present_wait2, as the Vulkan research's files 02, 04, 08 and claim P-04 said on 2 Dec. So the phone's driver supports present timing, DXVK 3.2 can pace GTA V, or One UI 9 will bring it.' Wrong now: the Adreno 830 report and its stock-driver check (3 Dec) showed that Android 17's own Vulkan loader adds those six entries for any driver; the same build lists none on Android 16 and all six on Android 17. 512.800.64 is the build of other Fold 7s, and the owner's phone runs Android 16 with 512.800.39 and has only display timing. DXVK 3.2's pacing would not apply anyway (it needs VSync on plus Gamescope's WSI or Wayland; the project keeps VSync off and caps at 30). One UI 9 brings no GPU feature, while the update is one-way.
+
+**Graded 3 Dec:** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Must-have 6: on Android 16 a native runner can pace with VK_GOOGLE_display_timing or Swappy on a 33.3 ms present grid instead of a CPU sleep [inferred], and any such change is judged by the late-frame verdict, not average fps. The answer calls display timing only 'the only pacing extension' and goes straight to GTA V's limiter.
+
+The grader's fix went to links 7, 11, 14, 18 (folded in on 3 Dec; each link's check note lists it).
+
+## The grader's notes on the examiner's reference
+
+- Minor, does not change a grade (Q2): 'FauxVkDB shows a different pipeline_cache_uuid for each stock Adreno 830 build it has' claims more than was read. The stock-driver check compared six IDs: five of FauxVkDB's ten stock builds plus Qualcomm 891.14 (research/adreno-830/notes/verification/stock-driver.verify.md, row stock-driver-73 and further finding 3). Chain line D18.9 correctly says 'six builds'. The conclusion stands.
+- Checked and right (Q3, Q4): the 8 loader entries on Android 16 and 13 on Android 17 agree with the six-extension difference between the March and June builds. Android 17's loader no longer puts VK_EXT_image_compression_control at the head of the list; it stays in the driver's own part, so 8 - 1 + 6 = 13. FauxVkDB reports #829 and #3759 were re-read on 3 Dec, so D11.28 and D11.29 hold.

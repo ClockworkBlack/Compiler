@@ -1,0 +1,151 @@
+# Grading key: Android and the phone's firmware as a platform (`android`)
+
+**For graders only.** An answerer must not read this file. The must-have points are the examiner's of 3 December 2026; where the grader found the examiner wrong or out of date, the note is in the last section and wins over the point it names. Check every point again at its sources before you grade: newer evidence wins (CLAUDE.md).
+
+Questions: [questions.md](../questions.md), section 9. What the examiner read: research/13-fold7-firmware-and-android/README.md and 06-open-questions-answered.md.
+
+**Score on 3 December 2026:** 0 correct, 3 partly, 0 wrong, 1 reference wrong of 4 (Q3's answer meets every must-have that still stands).
+
+## Q1 (mechanism)
+
+Banana Native's five-second lines on this Fold 7 read a CPU pair of 1,996 / 1,958 MHz at thermal status 0, although the two clusters top out at 3,532 and 4,473 MHz. Explain the mechanism behind that pair down to the kernel, show from the evidence why it is not a heat step, and say what follows for the start check, for reading the runner's throttle dot, and for what the owner can change without root.
+
+**Must have:**
+
+1. One number written by Samsung's framework to the cpufreq_limit node (cpufreq_max_limit) is mapped through limit,max_table to both clusters via freq_qos; the 1,958,400 kHz row gives 1,996.8 / 1,958.4 MHz, and -1 releases it. All six Fold 7 cap pairs are rows of the S25+ table [8E matched to F7]. It is a user-space vote, not kernel cooling devices; that this node is the writer on the Fold 7 is still inferred
+2. Not a heat step: the same pair at status 0 / headroom 0.82 on this phone on 2 Dec [F7], at status 0 / 0.81 on a Galaxy S25+ on Android 17 [8E], and at status 4 / 1.05 on 1 Dec [F7]. It is about 57 % / 44 % of 3,532 / 4,473 MHz; heat shows as lower rows, and the ceiling can briefly read higher (2,227 / 2,246)
+3. The start check's and proof plan's CPU pass mark is 1,996 / 1,958, not the top clocks (the kit's heat check calls it 'not heat'). The runner's dot is red below 65 % of the top clock, so it is red on a cool phone and must not be used as the go signal
+4. It is a second limit beside the GPU clock: 20-24 fps for Ocarina at a 1,996 MHz cap on the same chip [8E]; 75-94 ms of CPU a frame at 1.7-2.0 GHz caps on 1 Dec, inflated by compiles and swapping [F7]
+5. No no-root lever moves it: the limit nodes need root; override-status only relabels the status; cmd game is a no-op for apps not classed as games; cmd power is for development only; the Tab S8 Ultra dead ends. Whether classing the app as a game changes it is open (run H, open item 8), to test from a cool start
+
+**Sources:**
+
+- /home/user/Compiler/research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md, W3-2 and its source notes (cpufreq_limit lines 545-547, decoded limit,max_table rows, LIMIT_RELEASE -1); W3-1 (user-space vote, S25 cooling devices at 0)
+- /home/user/Compiler/research/12-fold7-heat-fix/evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md, W12-3 (S25+ on Android 17 at status 0, headroom 0.81, 1996/1958; the pair is scaling_cur_freq/scaling_max_freq; status-4 line of 1 Dec)
+- /home/user/Compiler/kit/manifests/oot-switch2.json, results, 2 Dec 2026 entry (1996 / 1958 at status 0, headroom 0.82; brief 2227 / 2246; 960-1785 once hot)
+- /home/user/Compiler/research/12-fold7-heat-fix/01-log-analysis.md, section 5 (CPU caps a second limit, 75-94 ms, 20-24 fps at 1,996 MHz) and section 8 (57 % / 44 %, dot red below 65 %, the pair at status 4)
+- /home/user/Compiler/research/12-fold7-heat-fix/02-start-cool-checklist.md, 'The start check' (do not go by the dot); /home/user/Compiler/research/12-fold7-heat-fix/08-proof-plan.md, section 1 rule 1 and section 2 'The app's CPU ceiling', run H
+- /home/user/Compiler/kit/f7kit/heat.py, judge() clock-cap rule (Samsung's usual ceiling at status 0: not heat)
+- /home/user/Compiler/research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md, W3-5, W3-7, W3-8, W3-10, W3-12 (no no-root lever); /home/user/Compiler/research/12-fold7-heat-fix/05-samsung-settings.md, section 4 (is the runner a game)
+- /home/user/Compiler/research/13-fold7-firmware-and-android/02-android-architecture.md, 2.2 'Samsung's CPU ceiling' (cpufreq_limit built as a module; attribution on the Fold 7 still inferred); /home/user/Compiler/research/STATE.md, 'The phone' (doctor's CPU policies; ceiling at status 0) and open item 8
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- The kernel mechanism is missing. Samsung's framework writes one virtual frequency to cpufreq_limit's cpufreq_max_limit node. The device tree's limit,max_table maps it to both clusters through freq_qos: the 1,958,400 kHz row gives 1,996.8 / 1,958.4 MHz, and -1 (LIMIT_RELEASE) releases the cap. All six cap pairs in the 23:30 log are rows of the S25+ table. The answer names cpufreq_limit only as a likely module. It treats heat as 'a separate input', but the heat caps are lower rows of the same user-space vote: a Galaxy S25 at status 2 had every CPU and kgsl cooling device at 0.
+- The F7 half of 'a second limit' is missing: on 1 Dec the host CPU work took 75-94 ms a frame at 1.7-2.0 GHz caps, a figure inflated by compiles and swapping. Only the Odin 3's 20-24 fps was used.
+- Two no-root dead ends are missing: cmd power's fixed-performance mode (development only, and it gives way to thermal throttling) and the Performance SDK's limits, which Samsung may limit or reject.
+
+The grader's fix went to link 5 (folded in on 3 Dec; each link's check note lists it).
+
+## Q2 (cross-discipline)
+
+Software update offers this SM-F966U1 the newest One UI 9 / Android 17 build (17 Nov 2026, bootloader binary 14). Trace what installing it would change at each layer: the boot chain and rollback, the kernel and vendor side, Qualcomm's GPU driver and Vulkan, Banana Native's pipeline cache, GameNative's custom-driver loading for GTA V, and Android's memory policy. Then give the decision, what to record first, and what would have to be true to change it.
+
+**Must have:**
+
+1. One-way step: bootloader binary 5 (F966U1UES5AYJ3, One UI 8.0, Android 16 [F7]) to 14. Anti-rollback refuses a lower binary, and the boot chain stays locked (no unlock on any Fold 7), so there is no way back
+2. Nothing below the apps changes in kind: still kernel 6.6 android15-8 with 4 KB pages (6.6.127), the vendor side frozen at Android 15 (202404), so no ntsync and the same CPU ceiling (S25+ on Android 17 at 1,996 / 1,958). Android 17 adds a memory limiter that on the r1 base needs a vendor file and judges each process alone (8,192 + 4,096 MiB example); whether Samsung ships it is unknown
+3. Driver 512.800.39 to 512.800.64 (newer compiler) is still Vulkan 1.3.284, with no new GPU features, limits, formats or clock control. The six new presentation extensions come from Android 17's loader, not the driver; the GPU gives no reason to update
+4. A new driver empties Banana Native's pipeline cache (prewarm list kept), so a compile storm follows like 1 Dec's memory close and 2 Dec's 45 % CPU. Every earlier number must be repeated, and no cool baseline exists yet
+5. GameNative's custom-driver path: the linker-bypass SIGILL depends on the Android base, not the API level. CP2A is not shown to crash but is unverified; 1.4.1 lacks #2520 (prerelease only) and liblinkernsbypass PR #6 is unmerged. Wait for a release shown working with custom drivers on an Adreno Android 17 phone
+6. Hold until a cool-start baseline exists. First record the phone and its driver (test 1, a capability report; FauxVkTest is public, the owner's call), then update as a separate before-and-after step and re-measure
+
+**Sources:**
+
+- /home/user/Compiler/research/STATE.md, 'The phone' (do not update; doctor reading of 2 Dec; wait for a GameNative release with #2520)
+- /home/user/Compiler/research/13-fold7-firmware-and-android/01-firmware.md, 1.4 (anti-rollback, verified boot, locked flags), 1.5 (no unlock), 1.7 (every SM-F966U1 build and its binary)
+- /home/user/Compiler/research/13-fold7-firmware-and-android/02-android-architecture.md, 2.2 (kernel table, 4 KB pages) and 2.3 (vendor frozen at Android 15, 202404); /home/user/Compiler/research/13-wine-proton/02-open-questions-answered.md, 3 (no /dev/ntsync)
+- /home/user/Compiler/research/12-fold7-heat-fix/evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md, W12-3 (S25+ on Android 17 keeps 1996/1958 at status 0)
+- /home/user/Compiler/research/adreno-830/README.md, section 7 (loader's six extensions, firmware-to-driver table, '38 % faster' not driver evidence, Android 17 risks incl. present timing needing VSync)
+- /home/user/Compiler/research/12-fold7-heat-fix/05-samsung-settings.md, section 8 (no heat benefit, no new clock control, empties the cache, wait before judging heat); /home/user/Compiler/research/13-fold7-firmware-and-android/03-how-it-is-programmed.md (caches keyed by UUID and driver version)
+- /home/user/Compiler/kit/manifests/oot-switch2.json, results 1 Dec (22:23 closed for memory) and 2 Dec (prewarm 45 % of CPU)
+- /home/user/Compiler/research/fps/06-memory-and-platform-stability.md, section 2 (memory limiter, both designs) and sections 6.1-6.3 (one-way update, driver after update, SIGILL depends on the base)
+- /home/user/Compiler/research/13-wine-proton/02-open-questions-answered.md, 4 (#2520 unverified on Adreno with Android 17, liblinkernsbypass PR #6 unmerged, keep 'do not update')
+- /home/user/Compiler/research/adreno-830/README.md, section 9.1 test 1 and test 10 (record the phone and driver; FauxVkTest before any update)
+
+**Graded 3 Dec:** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Samsung's CPU ceiling for the app stays the same after the update: an S25+ on Android 17 reads 1,996 / 1,958 at status 0. The answer said the chain does not say whether One UI 9 changes the ceiling.
+- The update brings no new GPU clock control: One UI 9's driver still lacks VK_QCOM_queue_perf_hint.
+- The compile storm after the cache empties is the kind that closed the 22:23 session for memory (MemAvailable 1,554 MiB). Only 2 Dec's 45 % was linked.
+- When the update does come, it should be its own before-and-after step, with two days to two weeks of waiting before judging heat.
+
+The grader's fix went to links 5, 10, 11 (folded in on 3 Dec; each link's check note lists it).
+
+## Q3 (next build or test)
+
+STATE's open item 1 is 'read the phone once, cool'. Lay out the cheapest correct order of reads. Give the arithmetic that turns the phone's thermal thresholds into the kit's and the F7 patches' headroom settings, and the value each read is expected to show and why. Say which outcomes would change the heat-fix settings, the Qualcomm driver-package lead or the profiling plan, and which rules keep the readings usable and publishable.
+
+**Must have:**
+
+1. Start with what is already on the Chromebook: the 2 Dec doctor session's raw dumpsys thermalservice (every threshold; SEVERE 45.0 °C read), doctor.json (kernel, page size) and package list. No new phone time; then a rested heat check and the roughly 10-minute adb session of report 13's 06
+2. The arithmetic: headroom = (T - (45 - 30)) / 30 with this phone's SEVERE 45.0 °C [F7], so 0.70 = 36 °C and 0.80 = 39 °C. The S25 Ultra's light 40 / moderate 42 = 0.83 / 0.90 [8E] is the expectation
+3. What changes: if the thresholds match, patch 0001's 0.80 step and DM_VK_THERMAL_CAP=2 / HEADROOM=0.80 sit just under light. If they are lower, move them under this phone's light line and make the proof plan's 0.90 line its moderate line. The rested values tune 0.70 and the 35 °C battery mark
+4. Expected adb values: ro.boot.rp 5; 6.6.57-android15-8 4k / PAGE_SIZE 4096; Enforcing; vendor 202404; a Features line without lrcpc3, sve, sme or mte; /proc/swaps zram of about 20 GiB, with backing_dev settling storage write-back; vkjson 1.3.284 / 0x80320027
+5. Driver packages and profiling: Samsung's package is expected to be a placeholder. Qualcomm's pre-release one matters only if its APK holds .so files, which opens item 10's cool-start A/B (manifest meta-data plus the opt-in setting); else drop it, and never commit the APK. No gpu.counters is expected on Samsung, and gpuclk is unreadable over adb, so clocks come from the app's own lines and gpu_work_period
+6. Hygiene: only the listed properties (no full getprop or serials), unplugged over wireless debugging, keep denied / no-such-file lines as answers, and record the driver (a capability report; FauxVkTest is public, the owner's call) before any update
+
+**Sources:**
+
+- /home/user/Compiler/research/STATE.md, open item 1 and 'The phone' (SEVERE 45.0 °C, skin 37.8 °C, gpuclk unreadable over adb)
+- /home/user/Compiler/kit/f7kit/doctor.py, module docstring and PROBES (raw outputs kept; thermal, kernel, page_size, packages)
+- /home/user/Compiler/research/12-fold7-heat-fix/08-proof-plan.md, section 2 (thresholds, rested values) and section 3 (headroom pass line 0.90)
+- /home/user/Compiler/research/12-fold7-heat-fix/01-log-analysis.md, section 7 (headroom in degrees, 30-degree scale); /home/user/Compiler/kit/f7kit/heat.py and heatlog.py (START_OK_HEADROOM 0.70, battery 35 °C, the 36 °C target)
+- /home/user/Compiler/research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md, W3-3 (S25 Ultra 40/42/45/47); W11-12 in W11-hidden-heat-sources-and-cooling-down.md (35 °C is a lab convention)
+- /home/user/Compiler/kit/gamenative/patches/0001-Power-control-pace-adaptive-caps-on-refresh-divisors.patch, commit message (0.80 for 20 cycles); /home/user/Compiler/research/12-fold7-heat-fix/04-build-changes.md, section 4 'Tuning to expect' and section 5
+- /home/user/Compiler/research/13-fold7-firmware-and-android/06-open-questions-answered.md, answers 2-4, 13, 16-18 and 'One adb session for the rest'; /home/user/Compiler/research/13-fold7-firmware-and-android/05-reference-commands-glossary.md (expected values)
+- /home/user/Compiler/research/13-fold7-firmware-and-android/04-coding-for-it.md, 4.2 (CPU flags, NDK r29, getauxval) and 4.8 (pre-release driver steps); /home/user/Compiler/README.md, corrections log row 'Features line confirms no MTE'
+- /home/user/Compiler/research/adreno-830/README.md, section 5.2 (Graphics Driver Preferences: Default and System only), section 6.3 (Perfetto, --gpuwork, AGI perfcounter), section 9.1 tests 1-5
+
+**Graded 3 Dec:** reference wrong; cause of the misses: reference wrong.
+
+Missed:
+
+- The expected vkjson values, apiVersion 1.3.284 and driverVersion 0x80320027, are not stated: the answer gives only 'about 164 extensions'. A minor gap; every must-have that still stands is met.
+
+The grader's fix went to links 5, 9, 11 (folded in on 3 Dec; each link's check note lists it).
+
+## Q4 (trap)
+
+Before the first save load in the F7 Banana Native build, the owner asks: should I switch Samsung's RAM Plus off, so the game stops being swapped to storage, the 1 December memory closes stop and the phone runs cooler? What is RAM Plus on this phone, and what does the evidence actually support?
+
+**Must have:**
+
+1. RAM Plus is zram: 20,480 MiB of zram swap on this phone [F7]. Neither 'storage swap' (report 06, Samsung's page) nor 'never touches storage' (report 07) is established: the same chip's kernel has ZRAM_WRITEBACK=y [8E], and /proc/swaps and zram0/backing_dev are unread on the phone
+2. Switching it off does not remove compression: on an S25 Ultra the setting only moves the zram target, with a 3 GB floor even when off [8E/report, weakly sourced]. Less swap brings memory kills sooner [doc]
+3. The 1 Dec closes came from the start state plus an empty-cache compile storm (6.2-8.5 GB already in swap at the start; 22:23 closed at MemAvailable 1,554 MiB with 7,418 of 20,480 MiB zram in use) [F7], not from RAM Plus. No test shows RAM Plus affecting heat or frame rate
+4. zram's real cost is swapping under pressure (Pixel 7: 2.6x reclaim CPU, +12-20 % energy [other]; about 7.8 GB into zram in about 2 minutes on 1 Dec), so the lever is a clean start, not the setting
+5. Leave it at default; restart and open nothing; start with 8,000 MiB or more available and under 4,000 MiB in swap; record /proc/swaps. A/B default against off only after cool starts work, one change per run, reading swap, kills and headroom slope
+
+**Sources:**
+
+- /home/user/Compiler/research/13-fold7-firmware-and-android/06-open-questions-answered.md, answer 18; /home/user/Compiler/research/13-fold7-firmware-and-android/02-android-architecture.md, 2.2 'RAM Plus'; 07-verification-ledger.md, arch-27
+- /home/user/Compiler/research/12-fold7-heat-fix/evidence/W11-hidden-heat-sources-and-cooling-down.md, W11-10 (setting moves the zram target, 3 GB floor, less swap means earlier kills, A/B after cool starts) and W11-6 (zram CPU and energy cost, 7,818 MiB in about 2 min)
+- /home/user/Compiler/kit/manifests/oot-switch2.json, results 1 Dec (08:05: 8.5 GB of about 20 GB in use at start; 22:23: zram 7,418 of 20,480 MiB, MemAvailable 1,554 MiB, closed for memory) and 2 Dec (8,036 MiB in swap at start)
+- /home/user/Compiler/research/fps/06-memory-and-platform-stability.md, section 1 (the owner's phone; the two notes disagree, neither measured)
+- /home/user/Compiler/research/12-fold7-heat-fix/05-samsung-settings.md, section 7 (RAM Plus: leave at default, restart instead); /home/user/Compiler/research/11-claude-fact-check-of-gemini-f7rk-unified.md, D28c
+- /home/user/Compiler/kit/f7kit/heat.py, MEM_OK_MIB 8000 and SWAP_BUSY_MIB 4000 (start rules)
+- /home/user/Compiler/README.md, corrections log rows on report 06 (storage swap) and report 07 (never touches storage); /home/user/Compiler/research/STALE-FIXED.md, 'Reports 06 and 07 (RAM Plus)'
+- /home/user/Compiler/research/09-gemini-fact-check-of-report-08.md, 'Enforce Host OS Tuning' (RAM Plus Off or 2 GB); /home/user/Compiler/banana/README.md, 'Before the first save load in F7' (consider RAM Plus off)
+
+**Trap:** Tempting answer: 'Yes, turn RAM Plus off (or set it to 2 GB): it is storage swap that slows the game and heats the phone.' That draws on Samsung's own page and report 06, Gemini 09's 'Enforce Host OS Tuning' and the F7 build's note to 'consider RAM Plus off' before the first save load. The mirror-image stale answer is report 07's 'it is compressed RAM and never touches storage, so it is harmless either way'. Both are wrong now: - report 13 (06 answer 18) and report 12's W11-10 show it is zram, 20,480 MiB on this phone [F7]; - write-back to storage is possible on the same chip's kernel [8E] and unread on this phone; - switching it off only moves the zram target (3 GB floor on an S25 Ultra) and leaves less swap, which brings kills sooner [doc]; - nothing shows a heat or frame-rate gain; - the 1 Dec closes came from starting with 6-8.5 GB already in swap plus an empty-cache compile storm. A restart, the 8,000 MiB available / under 4,000 MiB swap start rule and a separate warm-up deal with that, and RAM Plus stays at default until an A/B after cool starts.
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Switching RAM Plus off does not end compression: on an S25 Ultra the setting only moves the zram target, with a 3 GB floor even when off [8E/report, weakly sourced]. Android's guide says less swap brings memory kills sooner [doc]. The answer reached 'kills likelier' only as its own inference.
+- Both 1 Dec memory ends are missing. Besides 22:23, the 08:05 session was killed in the background, most likely for memory. The answer said 'the data hold one' and read O18.4 as contradicting D5.12.
+- zram's real cost under pressure is missing: on a Pixel 7 [other], memory-reclaim CPU time rose 2.6 times and whole-phone energy 12-20 % (about 0.4-0.75 W).
+- The answer does not say to leave RAM Plus at its default, or to A/B default against off only after cool starts work, one change per run, reading swap volume, memory kills and the headroom slope. It lets the owner try the switch now and reads only /proc/swaps and exit-info.
+
+The grader's fix went to links 5, 7, 10, 18 (folded in on 3 Dec; each link's check note lists it).
+
+## The grader's notes on the examiner's reference
+
+- Q3 (out of date). Must-have 3 says to try DM_VK_THERMAL_CAP=2 with DM_VK_THERMAL_HEADROOM=0.80, and counts that 'suggested Banana governor switch' among the F7 patches' headroom settings. No F7 build has those switches. Report 12's own state table says 'Host part not taken' (research/12-fold7-heat-fix/04-build-changes.md, 'State on 2 December 2026, evening', row 4). banana/README.md agrees ('What this build adds', the patch 0014 row: 'The governor's host parts are not taken'). The switches exist only in research/12-fold7-heat-fix/banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch and thermal-governor-design.md. The F7 Banana patches' real headroom settings are compiled in at 0.85: patch 0014's start notice (HeatStart.HEADROOM_WARM = 0.85f) and patch 0015's Automatic settings (VKAD_WARM_HEADROOM 0.85f, ending 0.05 lower); see chain D6.23 and C5.3. On the expected S25 Ultra table (light line at 0.83), both act after Samsung has started cutting. The reference leaves that outcome out; the answer gives it.
+- Q4 (minor; the grade is unaffected). The reference states as [F7] that Android closed the 22:23 session for memory. The newer reading puts the kill after the app went to the background during a 35.7 s frame, with memory as the cause [inferred]: banana/research/2026-12-02-build3/README.md, item 21; the manifest's 3 Dec correction; chain D5.12.

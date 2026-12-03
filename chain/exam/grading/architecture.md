@@ -1,0 +1,156 @@
+# Grading key: software architecture of the project: what to build and what not (`architecture`)
+
+**For graders only.** An answerer must not read this file. The must-have points are the examiner's of 3 December 2026; where the grader found the examiner wrong or out of date, the note is in the last section and wins over the point it names. Check every point again at its sources before you grade: newer evidence wins (CLAUDE.md).
+
+Questions: [questions.md](../questions.md), section 12. What the examiner read: research/11-claude-fact-check-of-gemini-f7rk-unified.md, research/13-banana-native/design-patterns-and-engines/README.md, research/STATE.md (decisions).
+
+**Score on 3 December 2026:** 0 correct, 4 partly of 4.
+
+## Q1 (mechanism)
+
+Banana Native F7 is a second app installed beside the official one. Why could it run Ocarina from the official app's exported pack with no new Prepare, yet its first save load on 1 December froze for tens of seconds and was closed by Android? And why did build 4 reach thermal status 2 on 2 December while still at the title screen? Trace both to how the app and its data are split, with the numbers, and say what rule follows for testing and for updates.
+
+**Must have:**
+
+1. The pack fits because no input of either pack key changed: F7 changes only inputs the keys don't read, CI compares all 39 pack-key inputs with the official v0.3.54 APK, and the packer libraries are copied byte for byte. So the imported 42,848-shader library loaded with no Prepare [F7].
+2. The Vulkan pipeline cache belongs to one app (its private storage) and one driver, and Export pack does not carry it. A side-by-side app, a new install or a new driver therefore starts with it empty.
+3. The 1 Dec cost [F7]: 2,545 draws and 155 misses, built on the frame path at 60-320 ms each; frames of 7.7 s and 35.7 s; 1,554 MiB available and 2,324 MiB of the game in swap. Android closed the app for memory; it did not crash.
+4. The 2 Dec heat [F7]: 3,469 prewarm keys. The compile thread took 66 of the first 147 CPU-seconds (45 %; 29 % on 1 Dec), and status 2 came at 122 s at the title. The start was warm and plugged in, with 8 GB already in swap.
+5. The fixes must sit inside the engine, since one app cannot reach another's cache: bounded waits (200 ms per draw, 100 ms per frame); patch 0003 (2,048 MB kept back, a 4,096 MB prewarm mark); PR #697 (11.2 to 4.6 s and 157 to 59 on an Odin 3 [8E]).
+6. Rule: the first session on a new cache is a warm-up, never a test. Warm up at the title until 'prewarm: N of N', cool, then do run A. A same-key F7 update keeps the cache; a firmware (driver) update or a new signing key empties it.
+
+**Sources:**
+
+- /home/user/Compiler/banana/README.md: the pack section (code and shader keys, the pack-fit check, packer libraries copied byte for byte); Install ('Before the first save load in F7', 'From an earlier F7 build'); the patch table rows for bounded pipeline waits, 0003, #697, 0005 and 0014
+- /home/user/Compiler/banana/picks.tsv: header comment (what may be taken without making the official pack stale)
+- /home/user/Compiler/research/12-fold7-heat-fix/04-build-changes.md: the status table at the top (all 39 pack-key inputs checked; boot hold not taken, 3,469 prewarm keys)
+- /home/user/Compiler/kit/manifests/oot-switch2.json: results, the 1 Dec Banana Native F7 entries (42,848 shaders from the imported pack; 272 pipelines and 7,379 skipped draws; first save load: 2,545 draws, 155 misses, 7.7 s and 35.7 s frames, memory) and the 2 Dec build 4 entry (start headroom 0.72, prewarm 45 %, status 2 at 122 s)
+- /home/user/Compiler/research/12-fold7-heat-fix/README.md: finding 4 (29 %, 1,930 of 3,469); 01-log-analysis.md, the prewarm row
+- /home/user/Compiler/research/12-fold7-heat-fix/03-runner-cool-profile.md: section 5, the one-off warm-up (the cache starts again after a driver change or a new install)
+- /home/user/Compiler/research/13-banana-native/design-patterns-and-engines/01-design-patterns.md: P1, P2, P4 (first session is a warm-up), P10 (a key change forces a new install)
+- /home/user/Compiler/research/STATE.md: 'The phone' (do not update: a new driver empties Banana Native's pipeline cache); the Ocarina row; open item 9 (the official app's key change)
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- That CI compares all 39 pack-key inputs with the official v0.3.54 APK and copies the packer libraries from it byte for byte. The answer gives only the two keys and check_pack_fit.py.
+- PR #697 is missing from the fixes inside the engine: graphics pipelines before compute ones, one long compute compile at a time, worst frame 11.2 to 4.6 s and frame-path pipelines 157 to 59 on an Odin 3 [8E]. Patch 0003 is given only by its effect, not by its 2,048 MB reserve or its 4,096 MB prewarm mark.
+- The 1 Dec prewarm share (29 % of the app's CPU time by the first pause) is not given beside 2 Dec's 45 %.
+
+The grader's fix went to links 5, 6, 18 (folded in on 3 Dec; each link's check note lists it).
+
+## Q2 (cross-discipline)
+
+The shell is meant to carry one heat-and-frame-cap policy to GameNative F7, Banana Native F7 and Dolphin. Which parts can it apply from outside the engines without root, and which must live inside each engine? What caps and heat marks does each engine use today, and where do they disagree with each other and with the phone's evidence? Which levers are dead ends on this phone?
+
+**Must have:**
+
+1. The process boundary: ADPF covers only the caller's own thread group (EINVAL/EPERM). Wine and FEX are child processes, Banana's runner is a ':game' process, and no app can set another app's layer, driver or ADPF session. So the shell holds the policy and each engine applies it (GameNative F7 0001; Banana F7 0005, 0014, 0015; Dolphin's limiter). A launcher-wide ADPF governor is impossible.
+2. Caps per engine: GameNative F7 uses 120 Hz divisors 60/40/30/24/20, with 40 and 24 only at a confirmed 120 Hz. The official ladder goes 60, 45, 30, 23, so use the limiter at 30 with Automatic FPS reduction off. Ocarina has only 60/30/20. Each engine must refuse or round f7.cap values.
+3. Heat marks disagree and are provisional: GameNative F7 steps at 0.80; Banana F7's 0014 and 0015 use 0.85 (or status 2); the kit's start gate wants headroom 0.70 or less, battery 35 C or less, unplugged. The basis is the S25 Ultra's light and moderate lines at 0.83 and 0.90 [8E]; only the 45.0 C skin SEVERE line has been read on this phone [F7].
+4. The 2 Dec start (status 0, headroom 0.72, on a cable, 8 GB in swap) passed Banana's notice silently but fails the kit's gate, and it hit status 2 at 122 s [F7]. One set of marks should come from the shell after dumpsys thermalservice is read.
+5. Outside levers that work without root: explicit launches, adb or Shizuku reads, and the kit's heat check. 'cmd game' works only for apps that declare the game category: official GameNative and Banana do; the F7 builds and Dolphin are unread; its effect is unproven.
+6. Dead ends: Samsung's CPU ceiling for the app, 1,996 / 1,958 MHz at status 0 [F7], which SSRM re-locks [other]; a com.tencent.ig flavour (the clamp held whatever the package [other]); onTrimMemory (not delivered since Android 14 [doc]); the Samsung Performance SDK (a 1 s hold [other], timeout 0, power control off); Keep GPU clock up (adds heat).
+
+**Sources:**
+
+- /home/user/Compiler/research/11-claude-fact-check-of-gemini-f7rk-unified.md: section 3 rows D6a, D10a and D16b; section 4, 'Report 08 items now out of date'; section 5 (process model; how one governor serves all back ends); section 7
+- /home/user/Compiler/research/13-banana-native/design-patterns-and-engines/03-launcher-and-android.md: 'Android mechanics' and 'Cross-app levers without root'
+- /home/user/Compiler/research/13-banana-native/design-patterns-and-engines/04-contract-profiles-day-one.md: contract f7.launch@1 and its repository note on f7.cap
+- /home/user/Compiler/kit/gamenative/README.md: patch table row 0001 (divisor ladder, step at 0.80); 'If you stay on official GameNative' (limiter 30, adaptive off, next step 23)
+- /home/user/Compiler/research/fps/05-frame-pacing-frame-generation-upscaling.md: section 2 (game category; the cap and refresh table); 'What changes against the earlier reports' (60/30/20, no 24 or 15)
+- /home/user/Compiler/banana/README.md: patch table rows 0005, 0014 (notice at status 2 or headroom 0.85) and 0015 (warm at status 2, headroom 0.85 or GPU cap under 85 %)
+- /home/user/Compiler/kit/f7kit/heat.py: module docstring and judge() (start gate: headroom 0.70, battery 35 C, not charging, swap over 4,000 MiB)
+- /home/user/Compiler/research/12-fold7-heat-fix/04-build-changes.md: section 4, 'Tuning to expect' (S25 Ultra light and moderate at 0.83 and 0.90); /home/user/Compiler/research/12-fold7-heat-fix/05-samsung-settings.md (S25 Ultra skin thresholds)
+- /home/user/Compiler/kit/manifests/oot-switch2.json: results, the 2 Dec build 4 entry (start status 0, headroom 0.72, 8,036 MiB swap, status 2 at 122 s, CPU caps 1,996 / 1,958 MHz at status 0)
+- /home/user/Compiler/research/STATE.md: 'The phone' (f7 doctor of 2 Dec: SEVERE 45.0 C; the CPU ceiling); open items 1 and 8; 'Decisions already made' (Keep GPU clock up off)
+- /home/user/Compiler/research/fps/02-fold-7-heat-power-and-samsung-limits.md: section 3.1 (SSRM on a Tab S8 Ultra) and section 4 (Samsung Performance SDK)
+- /home/user/Compiler/README.md: corrections log rows 'A frame cap that steps down at thermal headroom 0.85' and 'The Switch 2 runner accepts caps of 60/30/20/15'
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- The process model behind 'inside each engine' is missing. Wine and FEX are GameNative's child processes, and the runner is its own ':game' process (ADPF refuses other threads with EINVAL or EPERM), so report 08's launcher-wide ADPF governor is impossible. The answer gives only the thread rule.
+- The Samsung Performance SDK is not listed as a dead end. On a Galaxy Z Fold 8 Ultra, Samsung held a request for at most 1 s and no frame-rate gain was measured [other]. GameNative sends timeout 0 and starts with Power Control off on a Fold 7 [doc]. The answer names only Power Control's heat.
+- Which apps cmd game accepts: official GameNative and Banana Native declare the game category [doc], and the F7 builds do only by the repository's parse. The answer says only 'apps Android treats as games' and 'most likely refused for Dolphin'.
+
+The grader's fix went to links 4, 11, 17, 18 (folded in on 3 Dec; each link's check note lists it).
+
+## Q3 (next build or test)
+
+Route B for GTA V Legacy needs the project's GameNative F7 APK, the one with all five patches, including 0005's Steam manifest for the redistributables. What has to happen, and in what order, before Legacy is downloaded again inside that app? What do you expect at each gate and at the end, and why? What result would change the plan?
+
+**Must have:**
+
+1. Route C first (no build, about 15 min, no new app). B comes only after C fails, because the F7 app has its own private storage and Legacy (125 GB) must be downloaded again inside it.
+2. Re-sign the debug-signed APK with the owner's key before the first install. Side by side as its own package, it leaves the official app and its containers untouched; a key change later would force an uninstall that deletes the F7 app's download.
+3. It is GameNative's modern (Play) flavour: target SDK 36, ARM64 only, while the owner runs the legacy target-28 APK. That means the W^X sandbox, the Play build's feature cuts, and patch 0002 live in it; results do not transfer one-to-one, and F7 Wine must be imported again [inferred].
+4. Gate on a small game's first start: no 'Found no drivers' (Adreno test 6), and the ladder and SDK lines present. The workflow warns that games may not run right because of hard-coded /data/data/app.gamenative paths.
+5. Expected: sign-in and the library work, and Show CD key finds no key (the same question as steam-cdkey's Fail). Whether 0005 skips the 114 MB redistributables download is untested. Even if the game starts, the most likely end is the same Activation Code screen, since the block is the account's missing key.
+6. What changes the plan: if C works, skip B. If the driver or the small game fails, keep GTA V in the official app. If the activation screen comes back, do Rockstar's steps in Valve's client, then Steam Support, and make Enhanced (no CD key listed, probe passed) the main route. Read the moved prerelease tag before any rebuild.
+
+**Sources:**
+
+- /home/user/Compiler/kit/gamenative/FULL-STEAM.md: 'Be clear about the odds first'; 'What the logging run showed' (114 MB, CDN auth refusal, ownership ticket); route A (tried 3 Dec); route C; route B and 'The catch: storage'; 'The one-time start'
+- /home/user/Compiler/kit/gamenative/README.md: 'Side by side (the default)', 'Replacement', 'One F7 build over another', 'Why this is a setting and not an F7 build', 'Before asking Steam Support', the 'Look for cap:ladder' line, patch rows 0002 and 0004
+- /home/user/Compiler/.github/workflows/gamenative-f7.yml: the 'Separate package name (side by side)' step and its comment on /data/data/app.gamenative paths; 'Build the modern release APK' (assembleModernRelease)
+- /home/user/Compiler/research/gamenative/01-builds-and-versions.md: section 2 (flavour table; Play build feature cuts; why 0002 is a Play-build patch) and section 4 (the workflow signs with GameNative's debug signing setup)
+- /home/user/Compiler/research/13-fold7-firmware-and-android/02-android-architecture.md: section 2.8 (SELinux domain by target SDK; W^X)
+- /home/user/Compiler/research/fps/notes/verification/gtav-gamenative-state.verify.md: item 5 (uses-native-library is required only from target SDK 31)
+- /home/user/Compiler/research/adreno-830/README.md: section 9, test 6 (the F7 GameNative build's first log)
+- /home/user/Compiler/research/STATE.md: GTA V Legacy and Enhanced rows; 'GameNative F7 patches' (debug-signed APK, the tag has moved, the path risk); open items 7 and 12
+- /home/user/Compiler/kit/wine/ENHANCED.md: opening paragraph (Steam lists no CD key for Enhanced; about 105 GB)
+- /home/user/Compiler/research/01-windows-pc-games-on-galaxy-z-fold-7.md: the storage table (Legacy 125 GB)
+
+**Graded 3 Dec:** partly; cause of the misses: chain line wrong.
+
+Missed:
+
+- The F7 APK is GameNative's modern (Play) flavour, target SDK 36 and ARM64 only, while the owner plays on the legacy target-28 APK. That means W^X and the Play build's feature cuts, and results do not transfer one-to-one. The answer keeps only 'patch 0002 is live'.
+- Read the moved prerelease tag before any rebuild. The answer proposes an F7 build on 645da3f, the tag's commit of 2 Dec, but since 3 Dec the tag and the official APK are on f674209.
+- If the activation screen comes back, Enhanced (no CD key listed, DirectX 12 probe passed) becomes the main GTA V route. The answer has Enhanced only as a later unlock for Legacy (D8.42).
+- Legacy's size is 125 GB. The answer gives 105-125 GB and says the chain lacks the figure.
+
+The grader's fix went to links 1, 8, 16 (folded in on 3 Dec; each link's check note lists it).
+
+## Q4 (trap)
+
+Is Banana Native MIT code with one bundled GPL-3.0-or-later Ryujinx shader translator? Say what the answer means for the project's own Banana Native build, for what must be published with each of its APKs, and for the thin shell's licence.
+
+**Must have:**
+
+1. No: the Android app is GPL-3.0-or-later as a whole (its README and android/NOTICE.md). The Ryujinx translator is MIT; the GPL parts are the Eglantine-derived mesh translator file and Eden's frame generation.
+2. Any APK with the on-device packer (libdmsh_xlate.so) is GPL 'whatever nxLsfg says', so -PnxLsfg=false does not give an MIT build, and F7 copies that packer byte for byte.
+3. The project does fork and sign Banana Native (F7, with the owner's key), so report 11 section 5's 'only GameNative' no longer holds. Each published F7 APK needs its Corresponding Source in the same release (upstream tag, picks, patches 0001-0015, build scripts and CI), with the notices kept; the review export is not enough.
+4. Open item 11 (LICENSES/, NOTICE.md, a source archive per APK) is still undone. No signing key has to be disclosed, because section 6's Installation Information covers User Products only [inferred].
+5. The shell stays MIT only at arm's length (intents, files, command lines) and must not link or copy GPL code. A combined APK would be GPL-3.0, and churn, signing and the process model rule it out anyway.
+
+**Sources:**
+
+- /home/user/Compiler/research/13-banana-native/design-patterns-and-engines/06-licensing-and-legal.md: sections 1-3 and the compliance checklist
+- /home/user/Compiler/README.md: corrections log row 'Banana Native's own code is MIT, and only its bundled Ryujinx shader translator is GPL-3.0-or-later'; the reports index row for report 13 (still the old wording)
+- /home/user/Compiler/research/13-banana-native/README.md: status box, the licence correction
+- /home/user/Compiler/research/13-banana-native/09-compiler-project-relevance.md: section 9.1 and its correction note
+- /home/user/Compiler/research/STALE-FIXED.md: rows for research/13-banana-native (README, 07, and README/01/09 on the licence)
+- /home/user/Compiler/research/11-claude-fact-check-of-gemini-f7rk-unified.md: section 5, 'Licences' and 'Signing and saves'; section 3 row D1b
+- /home/user/Compiler/banana/README.md: the pack section (packer libraries copied byte for byte from the official APK) and the patch table (0001-0015)
+- /home/user/Compiler/.github/workflows/banana-native-f7.yml: the review-export job (selected paths; generated tables over 2 MB deleted)
+- /home/user/Compiler/research/STATE.md: 'Licence of the Banana Native F7 builds' and open item 11
+- /home/user/Compiler/kit/gamenative/README.md: the build note (signed with the owner's key, the same key as Banana Native F7)
+
+**Trap:** Tempting answer: yes, Banana Native is MIT and only its bundled Ryujinx shader translator is GPL-3.0-or-later. Report 13's original summary says so, Hokkaido's release notes say '(MIT licence)', and the root README's index row for report 13 still reads 'MIT with a GPL-3.0-or-later shader translator'. From that it follows that an F7 APK owes at most the translator's source, could be made MIT by building without LSFG (-PnxLsfg=false), and is covered by the review export on the build ref, and that the shell may reuse Banana's code freely; report 11 section 5 adds that only GameNative is forked and signed by the project anyway. This is wrong now. The design-patterns study (later on 2 Dec) read Banana Native's own README and android/NOTICE.md: upstream Ryujinx's translator is MIT; the GPL-3.0-or-later parts are one mesh translator file ported from Eglantine and the frame generation ported from Eden; and any APK carrying the on-device packer is GPL-3.0-or-later 'whatever nxLsfg says'. The project also now builds and signs its own Banana Native F7, whose packer libraries are byte-identical to the official APK's. The corrections log and STALE-FIXED record the overturn.
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Banana Native F7 copies the on-phone packer (libdmsh_xlate.so) from the official APK byte for byte, so every F7 APK is GPL whatever nxLsfg says.
+- The build ref's review export is not enough: it holds selected paths, and generated tables over 2 MB are deleted. The answer calls it the source CI already hands over and does not say it falls short of Corresponding Source.
+
+The grader's fix went to links 4, 18 (folded in on 3 Dec; each link's check note lists it).
+
+## The grader's notes on the examiner's reference
+
+- Question 2: the reference says the F7 builds and Dolphin 'have not been read' for the game category. Dolphin's manifest was read in source on 3 Dec: android:isGame="true" and no appCategory, so cmd game most likely refuses it unless Samsung's fallback list or the installer gives it the category (research/adreno-830/README.md, section 5.2, 'Only for apps with the game category'; research/adreno-830/notes/platform-vendor-features.md, pv-46 and 'Dolphin is probably refused'). What is still unread, for every app, is the phone's own answer (test 4, cmd game list-modes). Banana Native F7's category rests only on the repository's parse of its APK (pv-49, not confirmed). The rest of question 2's reference, and the references of questions 1, 3 and 4, check out at their sources.

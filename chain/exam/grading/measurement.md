@@ -1,0 +1,154 @@
+# Grading key: measuring and proving a frame-rate floor (`measurement`)
+
+**For graders only.** An answerer must not read this file. The must-have points are the examiner's of 3 December 2026; where the grader found the examiner wrong or out of date, the note is in the last section and wins over the point it names. Check every point again at its sources before you grade: newer evidence wins (CLAUDE.md).
+
+Questions: [questions.md](../questions.md), section 11. What the examiner read: research/fps/README.md and 07-proving-a-30-fps-floor.md, kit/README.md.
+
+**Score on 3 December 2026:** 0 correct, 4 partly of 4.
+
+## Q1 (mechanism)
+
+Ocarina of Time (Switch 2) in Banana Native at a Frame rate cap of 30 only ever shows a frame for 33.3 ms or 50 ms. Yet the owner's 08:05 log of 1 Dec has a median of 26.6 fps across its five-second windows at thermal status 2, and dense Kokiri village views ran at 20 fps or less in every logged session (8-11 fps on 2 Dec). Explain the mechanism with the phone's own numbers: start from the runner's frame-step rule and go down to the GPU clock steps and the CPU ceiling. Would a cool start alone bring dense views to 30? And light views? Then say what this means for judging a floor run: what one miss costs, what window averages and medians hide, why a single step-down fails the strict test, and which tool would see the step.
+
+**Must have:**
+
+1. The frame-step rule: holds of 1, 2 or 3 sixtieths of a second (60/30/20 fps). A frame more than 1.7 ms past its hold is late; three late in a row, with the last 30 late on average, raise the hold, so a steady cost above about 34-35 ms shows at 20 fps. The hold returns only after 30 frames within about 31.7 ms. Windows between 20 and 30 fps are mixtures of 33.3 and 50 ms frames
+2. GPU-bound play whose GPU time scales as 1/clock, with the log numbers: 285-305 ms at 160 MHz and 209-211 ms at 222 MHz both give about 38-41 ms at 1,200 MHz; on 2 Dec, dense views at 86-118 ms (443-607 MHz) give about 38-45 ms, and light views at 35-47 ms give about 13-17 ms
+3. The cool-start verdict: light views should hold 30, dense views stay at 20 even at the top clock. Caveats: the slow memory bus at the two lowest steps, and the Odin 3's 28-31 ms. Outdoor consequence: less work per frame (a 20 cap, Draw distance Medium)
+4. The CPU as a second limit: Samsung's 1,996 / 1,958 MHz ceiling for the app at thermal status 0 [F7], and 20-24 fps with the replay CPU at 1,996 MHz on the same chip [8E]
+5. Measurement consequences: a miss is a 50 ms frame; averages and medians hide misses (28.6 fps at 10% late; a 29.0 fps window has about 7% at 50 ms; 49% late still gives a 30.0 median); one step is at least about 1.7% of a minute, so strict means no step; step lines are only in the app's log, and neither bench nor heat log counts them
+
+**Sources:**
+
+- research/fps/05-frame-pacing-frame-generation-upscaling.md, section 1 (late-slot table, frame-step rule, averages under a cap)
+- research/fps/03-ocarina-of-time-in-banana-native.md, section 2 (frame step, the line for 30, back to 30), section 3.1 (45-63 M cycles against 15-20 M), section 3.2 (Odin 3 Kokiri: 30.0 ms at 1,050 MHz), section 4 ('Clocks multiply everything'; the CPU replay thread)
+- research/12-fold7-heat-fix/01-log-analysis.md, section 1 (menus 0.4-7.9 ms of GPU), section 5 ('Why 3 to 5 fps': clock scaling, memory-bus caveat, CPU caps), section 8 (status ladder; the 1,996 / 1,958 MHz ceiling)
+- kit/manifests/oot-switch2.json, results: the 2026-12-02 build 4 session (dense and light views scaled to 1,200 MHz; CPU caps at status 0) and the 2026-12-01 08:05 session (thermal2_median 26.6)
+- research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md, W5-2 (29 M against 46 M cycles; 20-24 fps at a 1,996 MHz replay CPU, frame-rate.md:580) and W5-6 (clock steps; 160 and 222 MHz on the 547 MHz bus step)
+- research/12-fold7-heat-fix/07-power-budget.md, the cases table and conclusions (3-4 W budget; outdoor load)
+- research/fps/07-proving-a-30-fps-floor.md, section 1 (Banana Native row of the limiter table; 'Report 12's pass test, and how it fits'; 'Why an average or a median cannot prove it'), section 3 rows 7 and 9
+- kit/f7kit/stats.py, floor_test() and late_line_ms() (a run with one 30-frame step at 50 ms returns 'practical')
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- The frame step's late rule: a frame is late when it runs more than 1.7 ms past its hold, and three late frames in a row raise the hold only if the last 30 frames (leaving out the longest) are late on average too
+- The 23:30 log's 222 MHz pair (209-211 ms), and that both clock steps scale to about 38-41 ms at 1,200 MHz (about 46 M cycles). The answer gave only the 160 MHz pair
+- Averages: a 29.0 fps five-second window holds about 7% of its frames at 50 ms, so a 29 fps mark cannot show a floor. Also the 10% row, 28.6 fps (the answer made the point with 5% and 25%)
+- Neither f7 bench nor f7 heat log counts the `frame step: hold 2 -> 3` lines. The answer names heat log as the tool that sees the step. It reads the shared log but skips those lines (FPS 07 section 3, rows 7 and 9), so the step must be found by reading the log by hand
+
+The grader's fix went to links 5, 7 (folded in on 3 Dec; each link's check note lists it).
+
+## Q2 (cross-discipline)
+
+GTA V in GameNative: the refresh-grid arithmetic favours a 40 cap, while the only measured comparison favours 30. Explain both sides: - what one missed refresh costs at each cap, and at which panel rate; - what GameNative's FPS limiter and Automatic FPS reduction actually do on a Fold 7, and with the kit's patch 0001; - what limits GTA V under translation, and what cold frame rate each cap would need given this phone's sustained share and Samsung's ceiling for the app. Then say how experiment 4 must be run and judged, and what `f7 ab gtav-legacy cap` would get wrong if it were run today.
+
+**Must have:**
+
+1. Grid arithmetic: at 120 Hz a 30 cap's miss is 41.7 ms (late) and a 40 cap's miss is 33.3 ms (not late); at 60 Hz, 40 alternates 16.7 and 33.3 ms and a 30 cap's miss is 50 ms
+2. The panel rate is unconfirmed: the limiter takes the current rate; Android 15+ defaults game-category apps to 60 Hz, untested on Samsung; the owner's panel moved between 30 and 120 Hz under Banana Native. How to read it: the first --latency line (8,333,333 ns), the getprop, or display_refresh_hz
+3. Ladder facts: Automatic FPS reduction is off by default on a Fold 7; official rungs 40/30/20 and 30/23, driven by frame rate only; patch 0001 gives 40/30/24/20 with a heat step at 0.80; no ladder defends 30 (40 to 30 is harmless, any second step fails)
+4. CPU-bound under translation (Thor main thread 74-78% of a core, with waits; GPU half busy). The cold-rate and heat argument, with the Xiaomi numbers and their caveats (29.5 fps / 2.8 against 32.2 / 23.7 per 1,000; DXVK's limiter; refresh rate unstated), and the unmeasured Samsung clamp for GameNative
+5. Experiment 4 protocol: only after gameplay exists and 30 passes; cool starts, unplugged, 120 Hz confirmed, VSync Off, three alternating runs per arm; both arms judged against one 30 floor by late share, frames over 50 ms, steps and minutes to the first step; B's pacing at 25.0 +/- 4.2 ms reported apart
+6. The kit's misjudgment today: one target, no --floor; decides on median, 1% low, deviation and on-pace with a 5% rule and prints the old verdict; the median favours B by construction, on-pace counts only B's misses, and compare() has no direction, so B's worse deviation reads as a win
+
+**Sources:**
+
+- research/fps/05-frame-pacing-frame-generation-upscaling.md, section 1 (late-slot table; Xiaomi case), section 2 (refresh rate; cap-by-panel table), section 3 (FPS limiter row), section 4 (Adaptive caps: rungs, step rule, patch 0001, 'No ladder defends a 30 floor')
+- research/fps/04-gta-v-in-gamenative.md, section 1 ('Off on a Fold 7'), section 2 (Thor thread and GPU readings), section 3 (measured table; 'Cold against sustained'; 'Expectation for a bare Fold 7'), section 4 (30 against 40 table; 'The A/B that would settle it')
+- research/fps/07-proving-a-30-fps-floor.md, section 1 (40-cap row of the limiter table), section 3 rows 2, 5, 7 and 8, section 4 reads 4 and 8, section 5 (Repeats; Early read), section 6 rows 2-4
+- research/fps/02-fold-7-heat-power-and-samsung-limits.md, sections 2 and 3 (sustained shares; Tab S8 Ultra policy clamp)
+- research/12-fold7-heat-fix/01-log-analysis.md, section 8, and kit/manifests/oot-switch2.json, results 2026-12-02 (the 1,996 / 1,958 MHz ceiling at thermal status 0)
+- research/gamenative/08-action-plan.md, step 2 (Export last run metrics: display_refresh_hz, fps_by_5min, frame_p99_ms, time_to_throttle_s)
+- kit/f7kit/cli.py, _bench_from_args() and cmd_ab(); kit/f7kit/stats.py, compare(), frame_stats() on_pace_pct and floor_test(); kit/manifests/gtav-legacy.json, paths frame_pacing and ab_tests 'cap'
+- research/STATE.md, 'Decisions already made' (GTA V) and the GTA V rows of 'Each game'
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- Panel rate: Android's game default of 60 Hz for game-category apps (untested on Samsung) and the owner's panel moving between about 30 and 120 Hz under Banana Native. Of the reads, only display_refresh_hz was named: missing are the first --latency line (8,333,333 ns is 120 Hz) and the getprop
+- The heat side of the cap choice: a 40 cap makes more heat early in a session, against a whole-phone budget of about 3.5 W
+- Experiment 4's judging: frames over 50 ms per 1,000 and minutes to the first step as metrics, and B's pacing reported apart as the share of frames at 25.0 +/- 4.2 ms
+- The kit: on-pace is centred on 33.3 +/- 4.17 ms, so for B it counts only its misses. stats.compare() has no direction per metric, so B's larger frame-time deviation also reads 'B wins'. The 5%-and-spread rule is also missing
+- Wrong: 'cannot judge both arms against one 30 floor'. cmd_ab benches both arms at one target (--target, else user_cap 30), so the 37.5 ms line already holds for both. What is missing is a decision on the floor test
+- Wrong: 'it does not wait to cool'. f7 ab waits for skin or battery at 34 °C before each run by default (--cool-to 34; D7.30). The real gap is that the wait is on temperature only, not on heat check's start check
+- Overstated: 'reads neither the panel's rate'. bench reads the refresh period from --latency and warns once when it is not the manifest's 120 Hz. It does not log it per poll or move the late line (gap 8)
+- Minor: patch 0001 adds a heat step and keeps the frame-rate trigger. It does not turn the trigger into heat
+
+The grader's fix went to links 7, 16, 17, 18 (folded in on 3 Dec; each link's check note lists it).
+
+## Q3 (next build or test)
+
+What is the next measurement that can give this project its first valid 30 fps floor verdict on the Fold 7? Specify: - what must happen before the run, and why the 2 Dec start did not count; - the tools and the two frame sources; - the pass rule, and the void conditions the kit will not catch for you; - the result you expect, with numbers, and what you do not expect; - which outcomes would change the plan.
+
+**Must have:**
+
+1. Names report 12's run A (STATE open item 2): F7 build 4, Automatic settings off, the 1 Dec settings, one light scene for 30 minutes. Pre-run steps: thresholds read with dumpsys thermalservice; restart, unplug, open the phone; prewarm finished ('prewarm: N of N'); cool until heat check passes (status 0, headroom 0.70 or less, battery 35 °C or less, GPU 1,200, CPU 1,996 / 1,958 or more, 8 GB free). Why 2 Dec failed: prewarm at 45% of CPU time, the cable, swap and a warm start took it to status 2 at 122 s
+2. Two frame sources: f7 bench over wireless debugging (--target 30 --minutes 30 --cool-to 35) and the shared runner log read with heat log --table; GPU caps come only from the pace lines
+3. Pass needs both halves: report 12's heat pass test (status 0-1, GPU 1,020 MHz or more, headroom levelling off below about 0.90, CPU caps held, 29 fps or more) and the late-frame strict or practical test over minutes 2-30 with no frame-step line. Voids the kit misses (warm start, kill, cable on a full battery, step lines, watts) are checked by hand. A verdict needs two passes on different occasions
+4. The expected result with numbers: a light-scene pass is likely (13-17 ms of GPU at 1,200 MHz; 29.7 fps from a warm start; 2.5 W or less against about 3.5 W), with the CPU ceiling as the risk; dense outdoor views are not expected to hold 30 (38-45 ms, so 20), which is run C at a 20 cap
+5. What changes the plan: a policy clamp leads to runs H and I; heat to runs D and E (the cooler); CPU, compile or memory trouble to runs K and B, or a void; a pass to run C and the flicker A/B
+
+**Sources:**
+
+- research/STATE.md, 'Each game' (Ocarina row), 'Open items' 1, 2 and 8, 'The phone' (SEVERE 45.0 °C, the cooler, the CPU ceiling at status 0)
+- research/12-fold7-heat-fix/08-proof-plan.md, section 1 (rules), section 2 (readings to take once), section 3 (the pass test), section 4 (runs A-K), section 7 (results)
+- research/12-fold7-heat-fix/02-start-cool-checklist.md, step 3 and 'With a computer' (the start check; 8 GB available)
+- research/12-fold7-heat-fix/07-power-budget.md, the cases table (A: menus 1.6-2.1 W; C: outdoors) and conclusions (light rooms 'likely and unproven'; 2.5 W and 3.5 W targets)
+- research/fps/07-proving-a-30-fps-floor.md, section 1 (the two tests; 'Report 12's pass test, and how it fits'), section 3 (what floor_test does not void; rows 4, 5, 7 and 9), section 5 (run protocol and commands), section 7 (reading a failed run)
+- kit/README.md, the 'heat log' and 'heat check, heat wait' rows
+- kit/manifests/oot-switch2.json, results: 2026-12-01 08:05 session (29.7 fps light scenes) and 2026-12-02 build 4 session (warm start, status 2 at 122 s, prewarm 45%, light and dense views scaled to 1,200 MHz)
+- research/fps/03-ocarina-of-time-in-banana-native.md, section 2 (Link's house 30.0 fps capped, Adreno 840) and section 4 (CPU replay thread)
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- The expected result's numbers. Missing: the 29.7 fps light-scene median of 1 Dec from a warm start. Missing too: report 12's rating of light rooms as 'likely, unproven', with a light-scene target of 2.5 W or less against about 3.5 W. The answer says only that there is no power estimate
+- The CPU ceiling named as the known risk of the light-scene run: Samsung's 1,996 MHz, at which Ocarina ran 20-24 fps on the same chip
+- Voids to check by hand: the watts (abs(current_now), unit guessed; gap 5)
+- Plan changes. A policy clamp leads to runs H and I; the answer names no run. CPU, compile or swap trouble leads to runs K and B; the answer gives H and K. A pass leads to run C and then the flicker A/B; the flicker A/B is missing
+
+The grader's fix went to links 5, 7, 9 (folded in on 3 Dec; each link's check note lists it).
+
+## Q4 (trap)
+
+GameNative's 'Will it run' pages list GTA V Legacy on the Galaxy Z Fold7 (ten model numbers, SM-F966U1 among them) at a median of 32 FPS over 219 sessions, 67% 'playable', and Enhanced at a median of 108 FPS. A press test showed 'just above 40' on a Snapdragon 8 Elite tablet. Reports 01, 02 and 08, and the kit manifest until 2 Dec, say the in-game VSync Half locks 30. Does GTA V already hold 30 fps on the owner's Fold 7, and should the owner use VSync Half to lock the floor? Say what holds now and what would prove it.
+
+**Must have:**
+
+1. No gameplay rate exists for GTA V on the owner's phone: Legacy is blocked at Activation Required (no Steam CD key; steam-cdkey Fail on 1 Dec), Enhanced has never launched, and the DirectX 12 probe is not the game
+2. The telemetry is uncontrolled and is neither a gameplay rate nor a floor: 'playable' means more than 60 s at 15 FPS or better; it counts launcher, menu, loading and Gamescope-generated frames; the 30-32 cluster recurs on other GPUs, which points to a 30 fps limit (likely VSync Half); Enhanced's 108 is not gameplay either; the press figure has no app, edition or cooling
+3. VSync Half is not a lock: it is half of the presentation path's rate (DXVK presents each frame twice; 31.3 fps on a Thor on a 60 Hz path; possibly 60 under Gamescope at 120 Hz), and the game reverts to 800x600 and Half after a crash
+4. The current decision: GameNative's FPS limiter at 30 from the first minute, in-game VSync Off (check settings.xml), Automatic FPS reduction off, one limiter; 40 only as experiment 4 on a confirmed 120 Hz panel
+5. Proof requires the per-minute late-frame test (37.5 ms line) from a cool start, unplugged, over 30 minutes, with two passes, once an edition reaches gameplay; the 37-54 fps cold-rate expectation is labelled a guess
+
+**Sources:**
+
+- research/STATE.md, 'Each game' (GTA V Legacy and Enhanced rows) and 'Decisions already made' (GTA V)
+- research/fps/04-gta-v-in-gamenative.md, 'Bottom line'; section 3 ('Crowd telemetry, uncontrolled'; Lenovo Y700 and Odin 3 rows; 'Expectation for a bare Fold 7'); section 4 ('VSync Half'; 'Recommended start'); section 8 (Enhanced telemetry, 108 FPS); 'What changes against the earlier reports'
+- research/fps/notes/gap-gtav-enhanced.md, the telemetry table and its 'Reading' (about 55% playable on every Adreno generation; Retroid Pocket 6 at 53% and 44 FPS)
+- research/fps/05-frame-pacing-frame-generation-upscaling.md, 'Bottom line' and section 3 (VSync row; FPS limiter row)
+- research/fps/07-proving-a-30-fps-floor.md, section 1 (the two tests), section 3 row 10, section 4 read 9, 'What changes against the earlier reports' ('VSync Half locks 30 fps'; 'Bench GTA V at a user cap of 40')
+- research/08-claude-build-plan-fold7-runtime-layer.md, the 3 Dec status header (corrections) and the GTA V line 'Plan on 30-40 fps sustained'
+- research/fps/README.md, 'What this changes in the earlier reports' (VSync Half row; cap 40 row)
+
+**Trap:** Tempting answer: yes. The Fold 7 telemetry is labelled [F7] and shows a 32 FPS median (108 for Enhanced), an 8 Elite tablet ran 'just above 40', so the owner should plan on 30-40 sustained (report 08) and lock the floor with VSync Half (reports 01, 02 and 08, and the kit manifest until 2 Dec). Why it is wrong now: - The telemetry is uncontrolled. It counts launcher, menu, loading and Gamescope-generated frames, and 'playable' only means more than 60 s at 15 FPS or better. - Its 30-32 cluster recurs on other GPUs, which points to a 30 fps limit (most likely VSync Half itself), not to this phone's ability. - The press figure states no app, edition or cooling. - VSync Half is half of the presentation path's rate (31.3 fps on a Thor, possibly 60 under Gamescope at 120 Hz), and the game reverts to it after crashes. - The owner's phone has never reached GTA V gameplay: Legacy is blocked at activation and Enhanced has never launched. FPS research 04 and 05 (2 Dec) set the cap at 30 with GameNative's FPS limiter, in-game VSync Off and the ladder off, with 40 only as an experiment, and a floor is proven only by the late-frame test.
+
+**Graded 3 Dec:** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- The 30-32 FPS cluster recurs on other GPUs: six of the twelve Adreno 830 devices with 40 or more sessions, and Adreno 740, 840, 650 and 610 devices. That points to a 30 fps limit. The answer reaches the VSync Half reading only from the Thor's own run
+- The telemetry counter also counts Gamescope-generated frames
+- 40 only as experiment 4, after 30 passes, on a confirmed 120 Hz panel (the Xiaomi's 23.7 against 2.8 frames over 50 ms per 1,000)
+- Check settings.xml (VSync Off) before each session
+- The cold-rate figure appears as a requirement, not as a labelled guess: FPS 04's expectation that a 30 cap is within reach with a thin margin [inferred]
+
+The grader's fix went to links 1, 7, 17 (folded in on 3 Dec; each link's check note lists it).
+
+## The grader's notes on the examiner's reference
+
+- Q2, point 2 (minor): the reference says 'Android 15 and later hold game-category apps at 60 Hz unless the app asks for more [doc]'. The chain has already marked this wording replaced (D7.18, replaced by D7.26, D7.27 and D18.27). The Adreno 830 platform fact check gives the corrected version: Android 16's game default frame rate (ro.surface_flinger.game_default_frame_rate_override, 60 only when unset) is the lowest-priority vote. It holds a game-category app's layers only when they cast no vote of their own, and Samsung's value is unread. Sources: research/adreno-830/notes/verification/platform-vendor-features.verify.md, 'Corrected statements for the final report'; research/adreno-830/README.md, section 10.5. The must-have point ('defaults to 60 Hz, untested on Samsung') still holds in substance, so the answer was graded against it.

@@ -1,0 +1,135 @@
+# Grading key: DXVK (Direct3D 8 to 11 on Vulkan) (`dxvk`)
+
+**For graders only.** An answerer must not read this file. The must-have points are the examiner's of 3 December 2026; where the grader found the examiner wrong or out of date, the note is in the last section and wins over the point it names. Check every point again at its sources before you grade: newer evidence wins (CLAUDE.md).
+
+Questions: [questions.md](../questions.md), section 6. What the examiner read: research/upstream-dxvk/README.md and 20-dxvk-on-the-fold-7.md.
+
+**Score on 3 December 2026:** 3 correct, 1 partly of 4.
+
+## Q1 (mechanism)
+
+The DirectX 12 probe of 2 December ran in GameNative on the Wrapper with Turnip Gen8 V30 and loaded a native dxgi.dll. It printed video memory 11,327 MB, shared 11,327 MB and a local memory budget of 4,805 MB, with the system at 15,102 MB total and 5,334 MB free. Explain each figure down to the code that produced it. What do the figures prove about which Vulkan driver actually ran? What would a game see on the phone's own Qualcomm driver? And what does DXVK do, and not do, with these numbers during a GTA V session?
+
+**Must have:**
+
+1. 11,327 MB is DXVK reporting the largest device-local Vulkan heap as dedicated memory. Turnip sizes that heap at three quarters of RAM above 4 GiB (0.75 × about 15,102–15,103 MiB ≈ 11,327)
+2. Shared equals 11,327 MB because the unified-memory phone has no heap that is not device-local, and DXVK then copies the dedicated figure instead of reporting zero
+3. 4,805 MB is the budget from Turnip's VK_EXT_memory_budget: heap used + 90 % of available system memory (0.9 × 5,334 ≈ 4,801). It follows free memory, not the heap
+4. The figures identify Turnip, not the stock 512.800.39. The stock driver has a 15,103 MiB heap and no VK_EXT_memory_budget (Banana Native log, 1 Dec), so on it DXVK would report about 15.1 GB as video and shared memory and the whole heap as the budget
+5. DXVK enforces no budget and never evicts on a unified-memory GPU, so Android's low-memory killer is the real limit. dxgi.maxDeviceMemory and dxgi.maxSharedMemory only change what the game is told
+
+**Sources:**
+
+- kit/wine/results/2026-12-02-d3d12-probe-1.txt, sections System, DXGI and Summary (15,102 MB total, 5,334 MB free; 11,327 / 11,327 / 4,805 MB; Enhanced lists 4,096 MB)
+- research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 1, table 'What the probe's DXGI lines mean', and section 6, 'Memory on the phone'
+- research/upstream-dxvk/11-dxgi.md, section 3, 'Memory reporting'
+- research/upstream-dxvk/claims-ledger.md, rows C-07, C-08, C-09, F-01, F-02 and F-03
+- research/adreno-830/notes/verification/translation-layers.verify.md, row translation-layers-11 (Turnip's three-quarters heap rule, the 90 % budget, DXGI summing device-local budgets)
+- research/adreno-830/notes/stock-driver.md, claims stock-driver-28 and 29 (Banana Native log L368: image heap 15103 MiB, no VK_EXT_memory_budget)
+- research/adreno-830/README.md, section 4.1 (the 'Memory' bullet, 'Which driver it ran on', the Max Device Memory bullet)
+- research/STATE.md, 'The phone' (MemTotal 15,103 MiB)
+- research/upstream-dxvk/05-memory-resources-and-synchronization.md, sections 1 and 4 (chunk sizes; enforceBudget only on discrete non-UMA GPUs; maxDeviceMemory changes only what is reported)
+- research/fps/04-gta-v-in-gamenative.md, section 7, 'DXVK memory budget' (the Mali case and the rule)
+
+**Graded 3 Dec:** correct; cause of the misses: chain line wrong.
+
+The grader's fix went to links 14, 17 (folded in on 3 Dec; each link's check note lists it).
+
+## Q2 (cross-discipline)
+
+GameNative's default for GTA V Legacy on this phone is DXVK 2.4.1-gplasync on Turnip Gen8 V30 through the Wrapper, with TU_DEBUG=noconform,nolrz. How much of DXVK's 'tiler path', and of the Adreno 830's 12 MiB tile memory (GMEM), actually works for GTA V on that set-up, and why? Use the answer to predict the planned tests: concurrent binning off on V30, LRZ on (with T30 or Rutabaga), and V38 against V30. What would a DXVK version change add on the tiler side?
+
+**Must have:**
+
+1. GameNative's default DXVK 2.4.1-gplasync predates DXVK's tiler mode (first in 2.6, extended up to 3.1), so none of DXVK's tiler path runs today. 'Tiler mode on for both Adreno drivers' describes DXVK master's code
+2. Turnip prefers sysmem (direct rendering) for engines named DXVK or vkd3d, both upstream Mesa from 26.1 and V30's own Mesa 26.2.0-devel source, so GTA V is not drawn in the 12 MiB GMEM. The 2 Dec guess that V30 lacks this was overturned on 3 Dec, and the tile counts apply to native Vulkan apps on Turnip
+3. GameNative appends nolrz for 'gen8' driver names (V30, V38), but LRZ and V30's concurrent binning matter little in direct rendering. So the nocb test on V30 and the LRZ test on T30 or Rutabaga are expected to show no difference
+4. V38 against V30 is expected to be null for Legacy. MR 44838 fixed zero-timeout waits that throttled DirectX 12 (a demo went from 378 to 1,422 fps on an Adreno 750, [other]); DXVK was not throttled
+5. DXVK 2.6 or later would add render passes in secondary command buffers, fewer flush splits, kept image barriers and (from 3.0) host-cached mapped memory. These can help without GMEM through fewer submissions and barriers: a reason for the version ladder, not proof of a gain
+
+**Sources:**
+
+- research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 3 (what tiler mode does; the 'Mobile and ARM work in upstream DXVK' table, with tiler mode from 2.6; the corrected paragraph on V30's sysmem preference) and section 7 (2.4.1-gplasync is 'before timeline semaphores and before all tiler work')
+- research/upstream-dxvk/claims-ledger.md, rows C-02 and H-06
+- research/fps/notes/gtav-translation-stack.md, claims translation-stack-21 and translation-stack-27 (Mesa 26.1.0 'Prefer SYSMEM for DXVK/VKD3D')
+- research/adreno-830/README.md, section 2, 'Tile memory (GMEM) and how each driver uses it' (prefer_sysmem in upstream and V30; the tile table; LRZ in direct rendering; concurrent binning)
+- research/adreno-830/README.md, section 3.2 (V30's source; concurrent binning; MR 44838 and 'DXVK was not throttled') and section 3.4, 'What GameNative adds by itself' (nolrz for gen8 names)
+- research/adreno-830/README.md, section 9.3 (tests 12, 13 and 14 with their expected results; 'Not yet': prefer_gmem)
+- research/STALE-FIXED.md, the row for research/upstream-dxvk/20-dxvk-on-the-fold-7.md (V30 may lack the sysmem preference, corrected to: V30's source prefers sysmem)
+- research/upstream-dxvk/04-command-stream-context-and-submission.md, section 3.2 (secondary command buffers on tilers) and section 5 (flush rules in tiler mode)
+- research/upstream-dxvk/05-memory-resources-and-synchronization.md, section 2 (tiler mode: host-cached memory)
+- research/turnip-adreno830/06-test-plan.md, section 2, and research/fps/07-proving-a-30-fps-floor.md, short version (method and late-frame verdict)
+
+**Graded 3 Dec:** correct; cause of the misses: none.
+
+The grader's fix went to links 11, 14, 15, 17, 19 (folded in on 3 Dec; each link's check note lists it).
+
+## Q3 (next build or test)
+
+Goal: decide whether GTA V Legacy should leave DXVK 2.4.1-gplasync, starting from a reading of what DXVK actually enables on the phone. What is the next DXVK measurement, and what must be in place before it? What should DXVK's log show on Turnip Gen8 V30, and what would differ if the phone's own driver had run? How should the version A/B then be run? What result do you expect, and why? Which results would change the plan?
+
+**Must have:**
+
+1. The next measurement is one run at the first Direct3D 11 start with DXVK_LOG_LEVEL=info typed in the container, after the container-wide WINEDLLOVERRIDES is removed. It needs Legacy, or a small Direct3D 11 probe while the key is blocked, because Enhanced writes no Direct3D 11 lines. Without the typed value F7 Wine 7014 sets warn; the logs go to Download/F7
+2. Expected on V30: a Turnip device block with the pipeline-library and memory-budget extensions; 'Graphics pipeline libraries supported' unless V30 lacks the independent-interpolation property (unread); legacy descriptor sets; an IMMEDIATE or MAILBOX present mode. On the stock 512.800.39: 'not supported' and no memory budget
+3. The ladder: baseline on 2.4.1-gplasync, then gplasync 2.7.1-1, then 3.1.1 (no async), then 3.2 from the hub only if 3.1.1 is at least equal. One change per pair of runs, cool starts, the same driver, the second run judged, f7 bench's late-frame verdict
+4. Expected: no large gain and a possible loss. From 2.5, timeline semaphores meet Turnip's KGSL sync path (the hub's warning has no numbers; Mesa !39751 is a draft); 3.0 is not expected to be faster; 2.7 drops the state cache
+5. What changes the plan: pipeline libraries 'not supported' on V30 means keep async builds; a 'Skipping:' line or a fallback to the System driver means fix the set-up first; 2.7.1-1 equal or better means continue the ladder; worse means stay on 2.4.1 until a Turnip carries !39751 (V38's MR 44838 is not expected to help Direct3D 11)
+
+**Sources:**
+
+- research/STATE.md, open item 3 (DXVK_LOG_LEVEL at the first Direct3D 11 start; Enhanced writes no Direct3D 11 lines; WINEDLLOVERRIDES must go; keep 2.4.1-gplasync until a baseline exists) and the GTA V Legacy row of 'Each game'
+- kit/wine/README.md, the patch table's rows 0010 and 0011, and the WINE_F7_GFXLOG row
+- research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 9 (the log lines and file names), section 2 (the pipeline-library and binding-model rows), section 5 (caches; judge the second run) and section 7 (the ladder; why 2.5 is the likely break point)
+- research/upstream-dxvk/08-descriptors-and-binding-model.md, sections 3.3 and 8 (Turnip kept off the heap allow-list; the legacy model on Adreno)
+- research/adreno-830/README.md, section 3.1 (512.800.39 has no pipeline library, log line L154), section 3.4 ('Driver not found … Falling back to System driver'), section 3.2 and section 9.3 test 13 (MR 44838: DXVK not throttled)
+- research/turnip-adreno830/04-what-to-use-in-each-app.md, 'DXVK and VKD3D on Turnip' (!39751 still a draft; keep 2.4.1)
+- research/upstream-dxvk/18-performance-guide.md, section 4 (2.5's throttling costs CPU-bound speed; 3.0 not expected to raise performance)
+- research/upstream-dxvk/19-forks-and-ecosystem.md, sections 3 and 6 (gplasync's cache option removed in v2.7-1; GameNative lists up to 3.1.1 and gplasync 2.7.1-1)
+- research/STALE-FIXED.md, the row for kit/manifests/gtav-legacy.json (the dxvk A/B test, now a ladder)
+- research/fps/07-proving-a-30-fps-floor.md, short version (late-frame thresholds); research/fps/notes/gtav-translation-stack.md, claim translation-stack-07 (GTA V's main-thread profile on an AYN Thor)
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- The re-test gate after a 2.7.1-1 loss: keep 2.4.1-gplasync and re-test once a Turnip build carries Mesa's draft KGSL timeline rework !39751, the change a builder ties to 2.5+ speed. The answer never names !39751. It plans a V38 or Banners-AIO A/B instead, and neither build is known to carry !39751.
+- In the expected result, 2.7 drops the state cache (and gplasync's DXVK_GPLASYNCCACHE option), so 2.7.1-1's first runs should stutter more. The answer describes that arm only as 'same async model'.
+
+The grader's fix went to links 14, 15 (folded in on 3 Dec; each link's check note lists it).
+
+## Q4 (trap)
+
+As a backup to GameNative's limiter, the owner proposes three steps. First, set the container's DXVK frame-rate field to 30 while GTA V Legacy is on DXVK 2.4.1-gplasync, since only DXVK 3.0 removed DXVK_FRAME_RATE. Second, type VKD3D_FRAME_RATE=30 into Enhanced's container, since vkd3d-proton kept that variable. Third, move later to DXVK 3.2 for its present-timing pacing. Which of these works on this phone, and what should be done instead?
+
+**Must have:**
+
+1. The container's DXVK frame-rate field reaches no DXVK version, 2.4.1 included. GameNative removes DXVK_FRAME_RATE (with VKD3D_FRAME_RATE) before launch, the container's own values included; that DXVK 3.0 removed the variable is beside the point
+2. VKD3D_FRAME_RATE=30 is stripped the same way, so it gives Enhanced no cap
+3. DXVK's own limiter can be reached only through a typed DXVK_CONFIG=dxgi.maxFrameRate=30: no quotes; it replaces GameNative's unreadable value, or is added with ';' to a value Optimize wrote. The log confirms it with 'Presenter: Enabling frame rate limiter (30.0 FPS)'
+4. DXVK 3.2's present timing does not apply here. It needs VSync on (kept off), VK_EXT_present_timing (which an Android phone gets only from Android 17's loader; this phone is on Android 16) and a Gamescope Vulkan layer that GameNative is not shown to provide; 3.2 is also not in GameNative's list
+5. The cap stays GameNative's FPS limiter at 30, set in each container (the quick menu defaults to 60), with the game's VSync off and Automatic FPS reduction off
+
+**Sources:**
+
+- research/adreno-830/README.md, section 4.2 (the frame-cap bullet; the DXVK_CONFIG bullet; the DXVK 3.2 pacing bullet; the quick-menu default of 60)
+- research/adreno-830/notes/verification/translation-layers.verify.md, rows translation-layers-31 (GameNative merges the container's variables, then removes DXVK_FRAME_RATE and VKD3D_FRAME_RATE) and translation-layers-30 and 31 (DXVK_CONFIG is replaced, passed raw and parsed only at ';')
+- research/adreno-830/README.md, section 7 (Android 17's loader adds VK_EXT_present_timing for any driver; the 512.800.74 comparison across Android 16 and 17 phones)
+- research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 4 (the frame-rate table with its 3 Dec corrections; 'Where to type it'; dxgi.maxFrameRate for Direct3D 12 is a lead) and section 1 (3.2 not offered)
+- research/upstream-dxvk/09-presentation-pacing-latency-hdr.md, section 4 (how the limiter works; the precedence of dxvk.maxFrameRate; the corrected 'Consequences') and section 5 (what present timing requires)
+- research/upstream-dxvk/README.md, finding 3 (as corrected on 3 Dec)
+- research/STALE-FIXED.md, the frame-rate-field rows (upstream-dxvk 09 and README, vulkan 04; fps 04, fps 05 and gtav-translation-stack)
+- research/STATE.md, 'Decisions already made' (GTA V: cap 30 with GameNative's FPS limiter, VSync off, Automatic FPS reduction off) and open item 3 (the DXVK frame-rate field does nothing with any version)
+- research/fps/04-gta-v-in-gamenative.md, section 4 ('Recommended start'; the adaptive ladder 30 / 23)
+- research/fps/notes/gtav-translation-stack.md, claim translation-stack-19 (as corrected)
+
+**Trap:** Tempting answer: steps 1 and 2 work, and step 3 is a later upgrade. That is what the DXVK track of 2 Dec said: README finding 3 as first written, chapter 20's short version and section 4 table, and chapter 09 section 4. The FPS notes said the same (claim translation-stack-19; FPS 04's DX Wrapper row): the field works up to DXVK 2.x, VKD3D_FRAME_RATE caps Enhanced, and 3.2 paces dxvk.maxFrameRate with present timing. It is wrong now. On 3 Dec the Adreno 830 report (section 4.2) read GameNative's launcher code and found that it merges the container's variables and then removes DXVK_FRAME_RATE and VKD3D_FRAME_RATE before launch, so neither reaches any DXVK or vkd3d-proton version. Present timing needs VSync on, which the project keeps off, and VK_EXT_present_timing, which an Android phone gets only from Android 17's Vulkan loader (section 7). This phone runs Android 16.
+
+**Graded 3 Dec:** correct; cause of the misses: none.
+
+The grader's fix went to link 17 (folded in on 3 Dec; each link's check note lists it).
+
+## The grader's notes on the examiner's reference
+
+- Q3, must-have 5 and the reference's 'What changes the plan': 'V38's KGSL fix (MR 44838) is not expected to close the gap, because DXVK was not throttled by the zero-timeout wait.' This does not follow for DXVK 2.5+. The 'not throttled' result was measured with DXVK 2.4.1 gplasync, and the report explains it by DXVK 'not signalling a timeline per submit the same way' (research/fps/notes/verification/gtav-translation-stack.verify.md, row translation-stack-28 and note 4). From 2.5 on, every submission signals and waits on a timeline semaphore (research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 7). The sources leave the question open. File 20, section 7: the October KGSL fixes 'may or may not close the gap ... Nobody has measured it on an A830 [lead]'. research/turnip-adreno830/04-what-to-use-in-each-app.md, 'DXVK and VKD3D on Turnip': 'Whether the October KGSL fixes remove the gap is untested [lead]'. The clause should say that whether V38's fix helps 2.5+ is untested, and that the re-test gate is a Turnip carrying !39751. Chain L14.14's last sentence generalises in the same way.
+- Q2, minor and out of date: 'V38 adds the KGSL zero-timeout fix (Mesa MR 44838) and turns binning off.' The 3 Dec correction in research/adreno-830/README.md, section 9.3, test 13 (from chain O12.4) says GameNative installs the plain Turnip_Gen8_V38.zip. A V30-to-V38 switch then changes at least five things, 'not two': KGSL polling, forced nocb, compute shared memory raised from 32 to 64 KiB, per-sample interpolation off and 128-wide waves. That section still expects a null result for Legacy, so the prediction stands.

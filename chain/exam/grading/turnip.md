@@ -1,0 +1,154 @@
+# Grading key: Turnip (Mesa) and custom GPU drivers on Android (`turnip`)
+
+**For graders only.** An answerer must not read this file. The must-have points are the examiner's of 3 December 2026; where the grader found the examiner wrong or out of date, the note is in the last section and wins over the point it names. Check every point again at its sources before you grade: newer evidence wins (CLAUDE.md).
+
+Questions: [questions.md](../questions.md), section 3. What the examiner read: research/turnip-adreno830/README.md and 06-test-plan.md.
+
+**Score on 3 December 2026:** 1 correct, 3 partly of 4.
+
+## Q1 (mechanism)
+
+On 2 December the DirectX 12 probe ran in GTA V Enhanced's GameNative container on the default driver set-up. It reported 'wave ops yes (lanes 64-128)'. Upstream Mesa gives the Adreno 830 64-lane waves only, and Samsung's own Qualcomm driver on this phone reports 64 only. (a) Where does the 128 come from, down to the code path and the hardware feature it stands in for? (b) Why is it a correctness risk and not a speed gain? Give the numbers. (c) The probe file names no driver. How do we know these readings came from Turnip, and not from a silent fallback to the system driver? (d) How can the owner get 64-only waves without building a driver? What should the probe then read, and why is switching to Turnip Gen8 V38 not the cure?
+
+**Must have:**
+
+1. Source of the 128: GameNative's default is Wrapper plus Turnip Gen8 V30 (1 May 2026, Mesa 26.2.0-devel from the out-of-tree mesa-tu8 fork), whose A8xx table sets supports_double_threadsize = True. Upstream has had 128-lane waves off for all gen 8 since 20 Jan 2026 (64-64; the A8xx's dual-wave dispatch replaces THREAD128). The stock 512.800.39 reports 64-64 [F7, 1 Dec log].
+2. Risk, with numbers: with 128-wide waves on, all 660 subgroup and reconvergence tests failed on an Adreno 830; with Mesa's value 629 of 660 passed; Qualcomm passed all; speed within ±1.5 % [report: Banners-Turnip]. VKD3D-Proton passes the range to games, so a shader model 6.6 game may request WaveSize(128) [inferred]. Untested in any game.
+3. Provenance: TU_DEBUG=noconform,nolrz proves only a 'gen8' name, and a silent fallback to System leaves the same mark. Four readings exclude the stock driver [inferred]: lanes 64-128; unforced tiled tier 2 (the stock driver has no sparse aliasing); 11,327 MB, Turnip's three quarters of RAM, against the 15,103 MiB stock heap; and the 4,805 MB budget, which needs VK_EXT_memory_budget. 'Adreno (TM) 830 ()' is Turnip Gen8's own name format.
+4. Fix without building: FD_DEV_FEATURES=supports_double_threadsize=0 in Edit container › Environment, spelled exactly (a misspelling makes the driver exit). Expect lanes 64-64 with 12_0 and shader model 6.6 kept, because VKD3D-Proton keeps 6.6 when min == max [inferred, untested]. If it still reads 64-128, the variable does not reach V30, and only a current-Mesa build (Banners-AIO, R3) gives 64.
+5. V38 is not the cure: GameNative's plain V38 zip is built by a recipe that runs 128-wide waves (and 64 KiB shared memory) [doc, 3 Dec], so it should also read 64-128 [inferred].
+
+**Sources:**
+
+- research/adreno-830/README.md, section 2 'Waves, registers and compute' (V30 turns 128-wide waves on; wrong results on an Adreno 830; nothing is lost by going back to 64)
+- research/adreno-830/README.md, section 4.1 (what the probe of 2 December measured; which driver it ran on; the adapter name, settled)
+- research/adreno-830/README.md, section 9.2 test 8 (expected readings) and section 9.3 test 13 (3 Dec correction: V38's recipe)
+- research/adreno-830/notes/verification/silicon-architecture.verify.md, statements 6–7, finding 2 and 'What a game sees' (WaveLaneCountMin/Max, WaveSize(128), the min == max quote)
+- research/adreno-830/notes/stock-driver.md, row stock-driver-23 and notes 23–25 (log line 164: 'subgroups 64 (64-64)')
+- research/turnip-adreno830/01-upstream-mesa.md, section 1 timeline (20 Jan 2026: double-wide waves off for gen 8) and the device table
+- research/turnip-adreno830/06-test-plan.md, section 1 (wave ops row: 64-64 is Mesa's setting)
+- kit/wine/results/2026-12-02-d3d12-probe-1.txt (TU_DEBUG, adapter, memory, budget and lanes lines)
+- kit/wine/ENHANCED.md, step 2 item 5 (FD_DEV_FEATURES, exact spelling)
+- research/STALE-FIXED.md, row on research/adreno-830/README.md section 9 test 13 (V38's Patchs2 recipe)
+
+**Graded 3 Dec:** correct; cause of the misses: none.
+
+## Q2 (cross-discipline)
+
+The owner's Fold 7 runs One UI 8.0 (Android 16), and One UI 9 (Android 17) is available for it. Answer four things. (a) Which per-app driver paths in GameNative, Banana Native and Dolphin could Android 17's linker change break? By what mechanism, and on which builds? (b) Which builds carry a fix? (c) What is still unproven about those fixes? (d) Taking the GPU driver, the firmware and the heat-testing facts together, what do they say about updating the phone now?
+
+**Must have:**
+
+1. Mechanism, and that it depends on the base build: the liblinkernsbypass constructor in adrenotools faults (SIGILL at libdl.so+0x1058) when the call target sits on another 4 KB page and a wrong-address mprotect leaves BTI on. It was reproduced on QPR3 Beta 4 (Pixel); Google says 'not reproducible on Android 17 public builds yet' [vendor]; an S23+ on Samsung's Android 17 worked unpatched [report]. One UI 9 is on the first-release CP2A base, so the risk starts with One UI 9.5 or later [inferred].
+2. GameNative: 1.4.1 (installed) runs the unpatched constructor at app start and in every game process. #2520 is in v1.4.2-prerelease and the F7 build's base, in no stable release; Vortek stays unpatched. Custom drivers on Android 17 are unverified. The fix cost no frames (about 13 fps in a menu [8E: AYN Odin 3]), but one new archive failed to load a driver [report], hence the 'Found no drivers' check (test 6).
+3. Other apps: Banana Native's system-driver path never opens libnxadreno.so, so Ocarina is immune; its custom-driver path is exposed. Dolphin pins the 2024 libadrenotools, so its custom-driver slot is exposed. Upstream (liblinkernsbypass PR #6, libadrenotools PR #27) is unmerged.
+4. No GPU reason to update: One UI 9's six presentation extensions come from Android 17's loader (proved by one Qualcomm build on Android 16 vs 17 phones [8E]); the driver stays Vulkan 1.3.284 with no new feature, limit or format.
+5. Costs and the rule: the update is one-way (bootloader binary up to 14 against revision 5 [F7]); a new driver empties Banana Native's cache (3,469 keys plus 128 long compiles, 6,395 ms for one cold compile [F7]); record the driver first. STATE: no update before a cool-start baseline and a stable GameNative release with #2520 proven with custom drivers on an Adreno phone on Android 17.
+
+**Sources:**
+
+- research/fps/notes/cross-android17-platform.md, summary item 4; claims android17-platform-15 to -21 and -40; contradiction 1
+- research/11-claude-fact-check-of-gemini-f7rk-unified.md, D2b–D2e (mprotect given a local variable's address)
+- research/fps/06-memory-and-platform-stability.md, Android 17 section (owner not exposed today; S23+ report; exposure from a base later than CP2A) and its stale-statement row 'Android 17 broke custom drivers'
+- research/13-wine-proton/02-open-questions-answered.md, question 4 (liblinkernsbypass PR #6 unmerged; wait for a stable GameNative release)
+- research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md, section 2 (per-app loading, no root) and section 5 (Android 16 now, Android 17 later)
+- research/adreno-830/README.md, section 7 (loader extensions, the natural experiment, firmware and driver table, Android 17 risks)
+- research/adreno-830/README.md, section 9.1 test 1, section 9.2 test 6, test 10 (public profile)
+- research/adreno-830/notes/emulator-ecosystem.md, finding 11 (Dolphin pins libadrenotools of 10 Sep 2024)
+- research/12-fold7-heat-fix/evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md, W12-7 and the re-check (3,469 keys, 128 shaders, 6,395 ms; cache dropped on a driver change)
+- research/13-fold7-firmware-and-android/02-android-architecture.md (One UI 9 = CP2A.260605.016, API 37)
+- research/STATE.md, 'The phone' (do-not-update rule, bootloader binary 14, doctor reading) and open items 1, 12, 13
+
+**Graded 3 Dec:** partly; cause of the misses: chain line wrong.
+
+Missed:
+
+- The crash depends on the Android base build, not on Android 17 as such. Google said it is 'not reproducible on Android 17 public builds yet' [vendor]. It was reproduced on QPR3 Beta 4 on a Pixel, from that build's libdl.so layout (the call target on another 4 KB page) plus a wrong-address mprotect that left BTI on. A Galaxy S23+ on Samsung's Android 17 loaded custom drivers unpatched [report]. One UI 9 is on the first-release CP2A.260605.016 base, so the risk starts with One UI 9.5 or later [inferred]. The answer instead treats every Android 17 build from UEUCCZIH on as affected, and calls One UI 9 'open'.
+- GameNative up to 1.4.1 runs the unpatched constructor at app start and in every game process, so on an affected base the app itself stops, whatever driver is chosen. The answer limits the risk to the Wrapper/Turnip path, and flags that as unsure.
+- #2520 cost no frames in its one check: Terraria's menu at about 13 fps before and after, 12.5-13 fps on the five wrapper variants [8E: AYN Odin 3, Android 15].
+- The size of the cache at stake: 3,469 pipeline keys plus 128 long compiles, one cold compile 6,395 ms [F7]. The answer gives only the 29 % CPU share.
+
+The grader's fix went to links 5, 6, 7, 10, 12, 16, 18 (folded in on 3 Dec; each link's check note lists it).
+
+## Q3 (next build or test)
+
+Goal: settle the driver for GTA V Enhanced's first start. The Adreno 830 report keeps Turnip Gen8 V30, the set-up that was tested. Report 13 (Wine and Proton) says to probe Turnip Gen8 V38 and use it if it passes, because V30 lacks Mesa's 8 October KGSL wait fix. - What should be run next, without the game, and in what order? - What readings do you expect, and why? - How must the results be read? - Which outcomes would change the plan? - What must the later in-game A/B look like?
+
+**Must have:**
+
+1. Method: probe feature reads (heat does not void them, no game needed), one change per run, the result file renamed between runs, and only the second pass's 'highest feature level' read. Must lines are 12_0, tiled ok and about 60/s. Failing one drops the driver, and V30 stays.
+2. V30 with FD_DEV_FEATURES=supports_double_threadsize=0 (test 8): expect 64-64 with 12_0 and shader model 6.6 [inferred]. Still 64-128 means the variable does not reach V30, and only a current-Mesa build gives 64.
+3. V38: expect 12_0 and the must lines, but lanes 64-128 and an automatic nolrz. Per the 3 Dec correction, GameNative's plain V38 zip changes at least five things (KGSL poll, forced nocb, 64 KiB shared memory, per-sample interpolation off, 128-wide waves). Its KGSL gain cannot show in the vsync-capped present test (180 frames in 3.00 s [F7]).
+4. Banners-AIO dated 24 Nov or later: expect 'Turnip Adreno (TM) 830', 64-64, 12_0 and no automatic nolrz (add it by hand); check for the ray-tracing fuse suffix. The System run (test 7) separates a public-code Wrapper (Wrapper(…), shader model 5.1) from a pass-through one (11_1 and shader model 6.0 expected).
+5. In-game A/B once a game runs: A, B, A, B from cool starts, settings fixed (Wine 7014, VKD3D 3.1, 30 fps cap, 1280×720), second runs counted. Switch only if B wins the late-frame verdict in both pairs (f7 ab still uses medians). Tests 12 and 13 separate binning from the KGSL wait.
+6. Expected effect: the KGSL fix matters for DirectX 12 through VKD3D-Proton (a demo went 378 → 1,422 fps [other: AYANEO Pocket FIT, Adreno 750]). For DXVK (Legacy) a null result is expected [inferred].
+
+**Sources:**
+
+- research/turnip-adreno830/06-test-plan.md, sections 0 (game must run on V30; Banners-AIO and R3; import path), 1 (probe table and must lines), 2 (arms, order, second runs, stop rules), 3 (switch rule) and 4 (fuse; repeat after One UI updates)
+- research/adreno-830/README.md, section 9 'How to run them' (tests 1–10 are reads, heat does not void them); section 9.2 tests 7 and 8; section 9.3 tests 12–14 (test 13's 3 Dec correction on V38)
+- research/adreno-830/README.md, section 4.1 (the measurement is the second pass; the 'create … ok' lines are not tests; when to re-run the probe)
+- research/adreno-830/README.md, section 3.2 (V30 against V38: KGSL zero-timeout fix, concurrent binning; AYANEO Pocket FIT figures)
+- research/adreno-830/notes/verification/custom-drivers.verify.md, custom-drivers-28 (V30 passes a 0 ms timeout to the kernel wait; V38's base polls the timestamp)
+- kit/wine/ENHANCED.md, step 2 item 5 and the 3 Dec note (report 13 against the Adreno 830 report; 'A probe on each driver settles it')
+- kit/wine/results/2026-12-02-d3d12-probe-1.txt (present test: 180 frames in 3.00 s)
+- research/turnip-adreno830/03-community-builds.md, section 1 (Banners: CI-checked, not tested on a device; the AIO recipe tested on an Adreno 830) and section 6 (which build to try)
+- research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md, section 3.4 (nolrz added only for 'gen8' names)
+- research/13-wine-proton/02-open-questions-answered.md, question 10 (V38 advice)
+- research/STALE-FIXED.md, row on research/adreno-830/README.md section 9 test 13
+- research/fps/07-proving-a-30-fps-floor.md, section 3 (late-frame verdict; the A/B still on medians) and research/fps/01-action-plan.md (check settings.xml after a driver change)
+- research/STATE.md, GTA V Enhanced row and open item 3
+
+**Graded 3 Dec:** partly; cause of the misses: chain lacks the line.
+
+Missed:
+
+- The 3 Dec correction on V38. GameNative installs the plain V38 zip, whose 'Patchs2' recipe polls KGSL, forces nocb, raises compute shared memory to 64 KiB, turns per-sample interpolation off and runs 128-wide waves. So V30 to V38 changes at least five things, and a V38 pass makes it eligible, not better: its 64 KiB and 128-wide settings are correctness risks that no probe sees. The answer counts only waves, binning, the KGSL wait and the base.
+- The must-line rule: 12_0, tiled buffer and texture ok, and about 60 presents a second. A driver that fails one is out, V30 stays, and the finding goes to kit/wine/results/. The answer gives the present rate only as an expected reading.
+- Check the new driver's adapter name for the ' (raytracing disabled)' fuse suffix.
+- f7 ab still decides on medians, so read each run's floor verdict. Tests 12 (V30 with nocb) and 13 (V38) separate binning from the KGSL wait.
+
+The grader's fix went to links 7, 12, 15 (folded in on 3 Dec; each link's check note lists it).
+
+## Q4 (trap)
+
+Report 10, a raw Gemini report, recommends a custom 'Fold7-Turnip' for the Adreno 830. Its recipe is: - Banners' A8xx driver; - the 'One UI' UBWC hint FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1 ('UBWC v6', against 'severe screen flickering and UI corruption'); - 64 KiB compute shared memory; - placed memory maps; - the KGSL wait fixes; - 128-wide waves off ('0/660 → 660/660'). Suppose GTA V in GameNative, or a Dolphin game on Turnip, shows torn, blocky or wrongly coloured frames on the Fold 7. - What is the likely cause? - What should be tried, and in what order? - What in the recipe is wrong or unnecessary?
+
+**Must have:**
+
+1. The UBWC hint is an Adreno 740 fix (on the A740, TPL1_DBG_ECO_CNTL1 must match across drivers). On the A8xx the kernel owns that programming and Mesa's A830 profile never writes the register, so it does nothing on the Fold 7 [doc].
+2. The A830 is UBWC 5, not 6 (6 is the 840's). Turnip handles versions 1–6, and only builds before Mesa 26.1 fail with 'unknown UBWC version 0x5'.
+3. 64 KiB shared memory fails conformance on an A830 (Mesa and Banners-AIO keep 32 KiB) [report]. The wave figure is 0/660 with 128-wide waves on against 629/660 with Mesa's value, not 660/660. Placed maps and the KGSL wait fixes (Mesa 26.3.0) already ship in existing builds, so no custom driver is needed.
+4. Likely cause: SnapAlloc. Mesa's fallback gralloc reader cannot read its buffer handles, adrenotools drivers are confined to that reader, and the fix (Mesa !44464) is still open [doc].
+5. Order: probe, then use a build that names a gralloc or UBWC fix (Banners-AIO dated 24 Nov or later, with IMapper 5 and compressed swapchains). Then try TU_DEBUG=sysmem (untried; costs bandwidth and heat; likely a small effect for DXVK and VKD3D-Proton, which Turnip already renders directly).
+6. The KGSL alpha bug (A2B10G10R10 alpha of 1/3 and 2/3 reads low) affects every A8xx and no Turnip build fixes it. Only a Samsung kernel or firmware update can.
+
+**Sources:**
+
+- research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md, sections 3.1 (SnapAlloc), 3.2 (KGSL alpha bug) and 3.3 (the 'One UI' UBWC hint is an Adreno 740 switch)
+- research/adreno-830/README.md, section 2 'Compression, formats, addresses' (UBWC 5) and section 10.6 (corrections to report 10: UBWC v6, the hint, 0/660 → 660/660)
+- research/turnip-adreno830/03-community-builds.md, section 1 (Banners' five drivers; AIO keeps 32 KiB; IMapper 5), section 3 (FauxVkDB table: placed memory maps in every Turnip build) and section 4 (64 KiB fails conformance; mesh emulation 46.2 against 46.45 ms)
+- research/turnip-adreno830/01-upstream-mesa.md, device table (compute shared memory 32 KiB) and timeline (26.1.0 KGSL UBWC 5/6; 26.3.0 KGSL sync fix)
+- research/10-gemini-fact-check-of-research-archive.md, status note and the Fold7-Turnip recipe rows
+- research/STALE-FIXED.md, the UBWC-hint row and the row on reports 01, 02, 08 and 10 (UBWC v6, the UBWC hint, 0/660 → 660/660)
+- research/gamenative/02-what-gamenative-sets-on-a-fold-7.md, section 5 (the hint only on Samsung Adreno 740 phones; no tip for the Fold 7, which leaves TU_DEBUG=sysmem)
+- research/turnip-adreno830/06-test-plan.md, section 2 (torn or blocky frames point to the gralloc problem; sysmem once as a stop rule)
+- research/adreno-830/README.md, section 9.3 test 13 (V38's recipe raises shared memory to 64 KiB)
+- research/03-running-recompiled-ports-and-open-questions.md ('unknown UBWC version 0x5' on older 24.1 KGSL builds)
+
+**Trap:** The tempting wrong answer follows report 10 and the 'One UI' driver variants that builders publish: set FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1 and build a custom 'Fold7-Turnip' with UBWC v6 and 64 KiB shared memory, on the grounds that One UI needs the hint to stop flicker and UI corruption. It is wrong now. The Adreno 830 and Turnip reports read Mesa's source on 2–3 Dec: - the hint is an Adreno 740 register fix that the A8xx never writes (the kernel owns it), so it changes nothing on the Fold 7; - the A830 is UBWC 5; - 64 KiB fails conformance on an A830 (and GameNative's V38 already carries it); - '660/660' is really 629/660; - the other recipe items already ship in existing builds. The real Samsung-side display fault is SnapAlloc. It needs a build with a gralloc fix (Banners-AIO), then TU_DEBUG=sysmem.
+
+**Graded 3 Dec:** partly; cause of the misses: line exists but was not found.
+
+Missed:
+
+- Turnip accepts UBWC 1-6, and only builds older than Mesa 26.1 (such as the old 24.1 KGSL builds) fail with 'unknown UBWC version 0x5'. So 'UBWC v6 detection' needs no patch, and pre-26.1 builds belong on the never-use list. The answer's never-use list drops them.
+- Only a Samsung kernel or firmware update (Qualcomm's KGSL fix) can cure the alpha bug.
+- TU_DEBUG=sysmem is untried on the phone, and it costs bandwidth, power and heat.
+
+The grader's fix went to links 11, 12 (folded in on 3 Dec; each link's check note lists it).
+
+## The grader's notes on the examiner's reference
+
+- Q2 (minor; the grade stands). The reference says 'Its driver is 512.800.64 with shader compiler .56 [8E]'. One UI 9's driver (0603ba43d2, E031.47.18.56) was read from other owners' Fold 7s (an SM-F966U in FauxVkDB report #2484 on Android 17; an SM-F966U1 in gen1recomp #3165) as well as from other 8 Elite phones. Under the project's rules the label is [F7] (other units) plus [8E]. Sources: research/adreno-830/notes/stock-driver.md, firmware table, 'One UI 9, Android 17' row ('measured-fold7, other units'); research/adreno-830/notes/verification/stock-driver.verify.md, stock-driver-11. The Adreno 830 report's section 7 carries the same [8E].
+- Q3 (minor; the grade stands). The reference says to expect the adapter 'Turnip Adreno (TM) 830' from any Banners-AIO 'dated 24 Nov or later'. Only builds of Mesa main from 30 Nov on carry that prefix (!46694, 'Device names always start with Turnip'), so an AIO zip of 24-29 Nov would load without it. Sources: research/turnip-adreno830/01-upstream-mesa.md, section 1; research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md, section 7. The test plan (06, section 1) has the same gap. The chain's O12.1 and the answer state it correctly.
