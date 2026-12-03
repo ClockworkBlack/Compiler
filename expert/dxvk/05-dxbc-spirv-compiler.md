@@ -25,7 +25,7 @@ DxvkIrShader::getCode(layout, linkage) (once per pipeline library or pipeline)
 - dxbc-spirv is a separate project by the DXVK maintainer, used as a meson subproject (`dxbc_spirv = subproject('dxbc-spirv')` in DXVK's `meson.build`). It replaced DXVK's in-tree `src/dxbc` (D3D10/11) and `src/dxso` (D3D9) compilers. D3D11 switched in September 2025 and D3D9 in May 2026; both are in 3.0 (23 June 2026) [src].
 - It has its own IR, documented in `subprojects/dxbc-spirv/ir/ir.md`, and does all the hard work as IR passes before SPIR-V generation, which is a mostly one-to-one lowering in `subprojects/dxbc-spirv/spirv/spirv_builder.cpp` [src].
 - The expensive part (parse, convert, legalise) runs **once per shader**, and its result is cached on disk; only the cheap part (link-time I/O fix-ups and SPIR-V emission) runs per pipeline [src: `DxvkIrShader::convertShader`, `DxvkIrShader::getCode`].
-- Correctness choices that used to be scattered through the old compilers (division by zero, D3D9 multiply-by-zero, float-to-int clamping, out-of-bounds scratch, NaN in saturate) are now explicit IR operations or lowering passes, each with an option. Section 6 lists them.
+- Correctness choices that used to be scattered through the old compilers (division by zero, D3D9 multiply-by-zero, float-to-int clamping, out-of-bounds scratch, NaN in saturate) are now explicit IR operations or lowering passes, each with an option. Section 7 lists them.
 
 ## 2. Map
 
@@ -44,12 +44,12 @@ DxvkIrShader::getCode(layout, linkage) (once per pipeline library or pipeline)
 | `subprojects/dxbc-spirv/ir/ir_builder.cpp` | `Builder`: the op list, uses, `add`, `addBefore`, `rewriteOp` | `class Builder` |
 | `subprojects/dxbc-spirv/ir/ir_serialize.cpp` | `Serializer` and `Deserializer` (variable-length token format) | `Serializer` |
 | `subprojects/dxbc-spirv/ir/ir_legalize.cpp` | `CompileOptions` and `legalizeIr()`: the pass order | `legalizeIr` |
-| `subprojects/dxbc-spirv/ir/ir_dominance.cpp`, `subprojects/dxbc-spirv/ir/ir_divergence.cpp` | `DominanceGraph`, `DivergenceAnalysis` | section 7 |
+| `subprojects/dxbc-spirv/ir/ir_dominance.cpp`, `subprojects/dxbc-spirv/ir/ir_divergence.cpp` | `DominanceGraph`, `DivergenceAnalysis` | section 8 |
 | `subprojects/dxbc-spirv/ir/ir_disasm.cpp` | IR disassembler (`--ir-asm`) | `Disassembler` |
 | `subprojects/dxbc-spirv/ir/passes/` | The passes (section 5) | `ir_legalize.cpp` |
 | `subprojects/dxbc-spirv/spirv/spirv_builder.cpp` | `SpirvBuilder`: IR to SPIR-V, float controls, `ResourceMapping` callbacks | `SpirvBuilder::buildSpirvBinary` |
-| `subprojects/dxbc-spirv/tools/dxbc_compiler.cpp`, `subprojects/dxbc-spirv/tools/dxbc_disasm.cpp` | Stand-alone compiler and disassembler | section 8 |
-| `subprojects/dxbc-spirv/tests/` | Unit tests, SPIR-V reference comparison, IR test shaders in `subprojects/dxbc-spirv/tests/api/` | section 8 |
+| `subprojects/dxbc-spirv/tools/dxbc_compiler.cpp`, `subprojects/dxbc-spirv/tools/dxbc_disasm.cpp` | Stand-alone compiler and disassembler | section 9 |
+| `subprojects/dxbc-spirv/tests/` | Unit tests, SPIR-V reference comparison, IR test shaders in `subprojects/dxbc-spirv/tests/api/` | section 9 |
 | DXVK `src/dxvk/dxvk_shader_ir.cpp` | `DxvkIrShader`, the options DXVK passes, `DxvkIrLowerBindingModelPass`, `DxvkShaderResourceMapping`, `DxvkDxbcSpirvLogger` | `DxvkIrShader::convertShader` |
 | DXVK `src/d3d11/d3d11_shader.cpp`, `src/d3d9/d3d9_shader.cpp` | The two `DxvkIrShaderConverter` implementations | `convertShader` |
 
@@ -113,7 +113,7 @@ What a user sees [src]:
 | 12 | `RemoveUnusedPass`, `runRemoveUnusedFloatModePass` | Last dead code; remove `SetFpMode` for unused float types "since those types may be unsupported" | Yes (f64 modes on drivers without f64 controls) |
 | 13 | `SyncPass` | "Run synchronization fix-up pass last, as this somewhat relies on CSE": ROV locks, optional LDS and UAV barriers, barrier scopes | Yes for ROVs |
 
-Not in `legalizeIr()` but called by DXVK [src: `dxvk_shader_ir.cpp`]: `LowerIoPass` (`ir_pass_lower_io.cpp`). At conversion: `resolveXfbOutputs` (stream output) and `demoteMultisampledSrv` (`d3d11.disableMsaa`). Per linkage in `getCode`: `changeGsInputPrimitiveType`, flat and sample interpolation, `swizzleOutputs`, `resolveMismatchedIo` or semantic matching, `resolvePatchConstantLocations`, `resolveUnwrittenPsOutputs` (pixel-shader outputs widened to vec4 with zeros, from c7f06970). The linkage side is in [04, section 9](04-pipelines-and-shaders.md#9-stage-interface-matching-and-the-fix-ups).
+Not in `legalizeIr()` but called by DXVK [src: `dxvk_shader_ir.cpp`]: `LowerIoPass` (`ir_pass_lower_io.cpp`). At conversion: `resolveXfbOutputs` (stream output) and `demoteMultisampledSrv` (`d3d11.disableMsaa`). Per linkage in `getCode`: `changeGsInputPrimitiveType`, flat and sample interpolation, `swizzleOutputs`, `resolveMismatchedIo` or semantic matching, `resolvePatchConstantLocations`; and for every pixel shader, linkage or not, `resolveUnwrittenPsOutputs` (outputs widened to vec4 with unwritten components set to 0, from c7f06970). The linkage side is in [04, section 9](04-pipelines-and-shaders.md#9-stage-interface-matching-and-the-fix-ups).
 
 ## 6. The options DXVK passes, and why
 
@@ -251,7 +251,7 @@ Reproducing:
 The AI rules apply: a reproducer first (a dumped shader and the bad output), bisect regressions, no speculative fixes, short commit messages that say why, and the author discloses AI help ([00](../00-ai-rules.md#dxvk)). Changes to dxbc-spirv go to that project and reach DXVK as a "[meta] Update dxbc-spirv" commit (for example `3ae9055e`).
 
 - **Fix a translation bug** (exemplar 0981a3ed, two lines in `subprojects/dxbc-spirv/dxbc/dxbc_types.h`; 4dbcde4c in `subprojects/dxbc-spirv/dxbc/`): find the handler in `dxbc_converter.cpp` or `sm3_converter.cpp`, compare `--convert-only --ir-asm` with the intended semantics, fix the front end rather than adding a pass that patches its output.
-- **Add a pass** (exemplar 4a1aba0e, `EvalCompileTimePass`): a new pass file pair (header and source) under `subprojects/dxbc-spirv/ir/passes/` with an `Options` struct and a static `runPass` returning whether it changed anything; add it to `meson.build`, to `CompileOptions` if it has options, and to `legalizeIr()` at a position whose preconditions (structured flow, SSA, types resolved, `ConsumeAs` gone) are met. Passes that may enable others belong inside the fixed-point loop and must return true only on real change, or the loop never ends.
+- **Add a pass** (exemplar 4a1aba0e, `EvalCompileTimePass`): a new pass file pair (header and source) under `subprojects/dxbc-spirv/ir/passes/` with an `Options` struct if it needs one (`EvalCompileTimePass` takes a bool instead) and a static `runPass` returning whether it changed anything; add it to `meson.build`, to `CompileOptions` if it has options, and to `legalizeIr()` at a position whose preconditions (structured flow, SSA, types resolved, `ConsumeAs` gone) are met. Passes that may enable others belong inside the fixed-point loop and must return true only on real change, or the loop never ends.
 - **Add an opcode** (exemplars d86fdbda `FLog2Legacy`, b01507df `EvalIsSame`, 281ff36d `FDotAdd`): `ir.h`, `ir.cpp`, `ir.md`, then every switch listed in I5; either emit it in `spirv_builder.cpp` or add it to the invalid list and lower it in a pass.
 - **Change what DXVK passes**: `DxvkIrShader::convertShader` and `getCode` in `src/dxvk/dxvk_shader_ir.cpp`, device flags in `DxvkDevice::determineShaderOptions()`. A change in options changes the cache key's `DxvkIrShaderCreateInfo` only if the option is part of it [lead: read `DxvkIrShaderCreateInfo` before relying on it].
 
@@ -263,7 +263,7 @@ The AI rules apply: a reproducer first (a dumped shader and the bad output), bis
 
 ## In flux at the pin
 
-- dxbc-spirv changes weekly: November 2026 brought `EvalIsSame` and the compile-time evaluation pass (30 Oct), integer range comparisons (1697321c), buffer load re-rolling, the `findmsb` pattern fix (fec65b92), and the last two commits before the pin (ffb2ce3d, 05f37887). DXVK bumped it three times in the last week of November (`5621b786`, `39c40ec7`, `3ae9055e`).
+- dxbc-spirv changes weekly: late October and November 2026 brought `EvalIsSame` and the compile-time evaluation pass (30 Oct), integer range comparisons (1697321c), buffer load re-rolling, the `findmsb` pattern fix (fec65b92), and the last two commits before the pin (ffb2ce3d, 05f37887). DXVK bumped it three times in the last week of November (`5621b786`, `39c40ec7`, `3ae9055e`).
 - `ir_pass_arithmetic.cpp` and the pattern passes see the most fixes and reverts; treat a new peephole as the first suspect in a regression.
 - The `subprojects/dxbc-spirv/sm3/` front end is six months old in DXVK (default since 27 May 2026) and was still receiving encoding fixes in October.
 

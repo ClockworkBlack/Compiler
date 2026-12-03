@@ -141,7 +141,7 @@ The heart of this file. "Policy" means `disableUnusedFeatures()` may switch it o
 
 | Extension (feature) | Switches on | Without it |
 |---|---|---|
-| VK_EXT_graphics_pipeline_library | pipeline libraries, fast-linked pipelines (`canUseGraphicsPipelineLibrary()` also needs `graphicsPipelineLibraryIndependentInterpolationDecoration` and `dxvk.enableGraphicsPipelineLibrary` not False) | every pipeline compiled whole, at first use or by the state cache; more stutter. See [04](04-pipelines-and-shaders.md) |
+| VK_EXT_graphics_pipeline_library | pipeline libraries, fast-linked pipelines (`canUseGraphicsPipelineLibrary()` also needs `graphicsPipelineLibraryIndependentInterpolationDecoration` and `dxvk.enableGraphicsPipelineLibrary` not False) | every pipeline compiled whole at first use, on the CS thread (the state cache that once pre-built them was removed in 2.7, `57d5a1e4`); more stutter. See [04](04-pipelines-and-shaders.md) |
 | VK_KHR_pipeline_library | dependency of the above ("Dependency for graphics pipeline library") | no GPL |
 | VK_EXT_extended_dynamic_state3 | dynamic depth clip, rasterization samples, sample mask, alpha to coverage, line mode, sample locations (`dxvk_graphics.cpp`, `canCreateBasePipeline()`) | more pipeline variants; with no dynamic `DepthClipEnable`, pipelines with depth clip off are compiled late |
 | VK_EXT_descriptor_heap | binding model "Descriptor heap"; waives the 256-byte push limit | policy: on only for RADV, NVK, llvmpipe, ANV and Nvidia ≥ 595.84 |

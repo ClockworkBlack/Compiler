@@ -10,7 +10,7 @@
 ```
 app ─► loader ─► vk_icdGetInstanceProcAddr ─► dispatch table (per instance / physical device / device)
                                                  slot filled by, first wins:
-                                                   [tu_rmv_*] → tu_* → tu_*<A6XX|A7XX|A8XX> → wsi_* → vk_common_*
+                                                   [tu_rmv_*] → tu_* → tu_*<A6XX|A7XX|A8XX> → wsi_* → kernel back end → vk_common_*
 vk_common_* code calls back through device->dispatch_table (never a tu_* symbol directly)
 
 struct tu_device { struct vk_device vk; ... }   every object embeds its runtime base FIRST
@@ -75,7 +75,7 @@ vk_command_buffer ── dynamic_graphics_state (set + dirty bitsets) ── rec
 - A wrapper table placed first (RMV under `MESA_VK_TRACE=rmv`, or Turnip's software-multiview draw wrappers) also sees the calls the runtime makes on the driver's behalf.
 - A common function may be entered recursively through the table; it must not hold a lock that the driver function it calls also takes [inferred from the call pattern].
 
-**Fallbacks Turnip relies on.** Turnip calls some common functions directly from its own entry points: `vk_common_CmdBindDescriptorSets()`, `vk_common_CmdSetRenderingAttachmentLocationsKHR()`, `vk_common_CmdSetRenderingInputAttachmentIndicesKHR()`, and under `TU_DEBUG=dynamic` `vk_common_CreateRenderPass2()`, `vk_common_CmdBeginRenderPass2()`, `vk_common_CmdNextSubpass2()` and `vk_common_CmdEndRenderPass2()` (`tu_cmd_buffer.cc`, `tu_pass.cc`).
+**Fallbacks Turnip relies on.** Turnip calls some common functions directly from its own entry points: `vk_common_CmdPushConstants()`, `vk_common_CmdDispatch()` and `vk_common_CmdPipelineBarrier()` in `tu_acceleration_structure.cc`, `vk_common_CmdBindDescriptorSets()`, `vk_common_CmdSetRenderingAttachmentLocationsKHR()`, `vk_common_CmdSetRenderingInputAttachmentIndicesKHR()`, and under `TU_DEBUG=dynamic` `vk_common_CreateRenderPass2()`, `vk_common_CmdBeginRenderPass2()`, `vk_common_CmdNextSubpass2()` and `vk_common_CmdEndRenderPass2()` (`tu_cmd_buffer.cc`, `tu_pass.cc`).
 
 **Application workarounds layer** (`vk_device_init_app_workarounds()`, `358c9e045a6`, Oct 2026): a dispatch layer for per-application fixes selected by the drirc option `vk_app_layer`, to be installed once after the dispatch table is final. Turnip does not call it at the pin.
 
@@ -92,7 +92,7 @@ vk_command_buffer ── dynamic_graphics_state (set + dirty bitsets) ── rec
 
 **`struct vk_dynamic_graphics_state`** has every value plus two bitsets: `set` ("this value is known", used for pipelines and for comparison) and `dirty` ("changed since the driver last looked", command buffers only). The driver must point `vi` at its own `struct vk_vertex_input_state` and `ms.sample_locations` at its own `struct vk_sample_locations_state` before the setters run (header comment); Turnip does so right after `vk_dynamic_graphics_state_init()` in `tu_cmd_buffer.cc`.
 
-**The setters.** `vk_common_CmdSet*` write through `SET_DYN_VALUE` and friends (`vk_graphics_state.c`):
+**The setters.** The common `vkCmdSet*` implementations (for example `vk_common_CmdSetLineWidth()`) write through `SET_DYN_VALUE` and friends (`vk_graphics_state.c`):
 
 ```c src=src/vulkan/runtime/vk_graphics_state.c
 #define SET_DYN_VALUE(dst, STATE, state, value) do {        \
@@ -143,7 +143,7 @@ Only one sync type may have `VK_SYNC_FEATURE_TIMELINE` (asserted). Turnip's sync
 
 **SPIR-V to NIR.** `vk_pipeline_shader_stage_to_nir()` (`vk_pipeline.c`) accepts a module, an inline `VkShaderModuleCreateInfo`, or a runtime-internal NIR shader; it calls `vk_spirv_to_nir()` and then sets the subgroup size from the properties and the stage's required size (`vk_set_subgroup_size()`). What the clean-up after `spirv_to_nir()` does is in [03, section 11](03-nir.md#11-spir-v-to-nir-and-what-runs-right-after).
 
-**Stage hash.** `vk_pipeline_hash_shader_stage()` BLAKE3-hashes: the pipeline flags that affect compilation (only `VIEW_INDEX_FROM_DEVICE_INDEX` and `UNALIGNED_DISPATCH_BIT_MESA`), the stage create flags, the stage, the module's hash (or the inline code's hash, computed so both paths give the same result, or the module identifier), the robustness state if given, the entry-point name, the specialisation map and data, descriptor-heap mappings, and the required subgroup size. Capture-replay flags are not hashed (`5758f3f5eab`, Jan 2026) [log]. Everything else a driver's compile depends on must go into the driver's own key; Turnip's `tu_shader_key` and pipeline hash are in [06, section 8](06-turnip-command-stream-and-state.md#8-pipelines-libraries-and-the-cache).
+**Stage hash.** `vk_pipeline_hash_shader_stage()` BLAKE3-hashes: the pipeline flags that affect compilation (only `VK_PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR` and `VK_PIPELINE_CREATE_2_UNALIGNED_DISPATCH_BIT_MESA`), the stage create flags, the stage, the module's hash (or the inline code's hash, computed so both paths give the same result, or the module identifier), the robustness state if given, the entry-point name, the specialisation map and data, descriptor-heap mappings, and the required subgroup size. Capture-replay flags are not hashed (`5758f3f5eab`, Jan 2026) [log]. Everything else a driver's compile depends on must go into the driver's own key; Turnip's `tu_shader_key` and pipeline hash are in [06, section 8](06-turnip-command-stream-and-state.md#8-pipelines-libraries-and-the-cache).
 
 **Cache objects.** A `struct vk_pipeline_cache` is a set of `struct vk_pipeline_cache_object`s, each with a key, a reference count and `struct vk_pipeline_cache_object_ops` (`serialize`, `deserialize`, `destroy`). Turnip registers two types, `tu_shader_ops` and `tu_nir_shaders_ops`, as `pipeline_cache_import_ops` (`cache_import_ops[]`, `tu_device.cc`); their order defines the type index written into serialised caches.
 
@@ -217,11 +217,11 @@ An Android-only Turnip build exposes no `VK_KHR_swapchain` ([15, section 6](15-t
 
 ## How to change it
 
-**Add a device entry point to Turnip.** Define `tu_Foo` (or `template <chip CHIP> tu_Foo` followed by `TU_GENX(tu_Foo);`) with the prototype the generator emits; no table edit is needed, the weak symbol becomes non-NULL. If a `vk_common_Foo` exists, check what it did that yours must also do (for example recording errors or updating dynamic state).
+**Add a device entry point to Turnip.** Define `tu_` plus the command name (or a `template <chip CHIP>` version followed by a `TU_GENX()` line) with the prototype the generator emits; no table edit is needed, the weak symbol becomes non-NULL. If a `vk_common_` version exists, check what it did that yours must also do (for example recording errors or updating dynamic state).
 
-**Add an extension or feature.** Set it in `get_device_extensions()` and the feature bits in `tu_get_features()` (`tu_device.cc`), properties in `tu_get_properties()`; the generated `vk_common_GetPhysicalDevice*2()` do the rest. If the extension adds dynamic state, the setter usually already exists in `vk_graphics_state.c`; add the consumer in Turnip's dirty tracking ([06, section 6](06-turnip-command-stream-and-state.md#6-dirty-tracking-and-tu6_draw_common)).
+**Add an extension or feature.** Set it in `get_device_extensions()` and the feature bits in `tu_get_features()` (`tu_device.cc`), properties in `tu_get_properties()`; `vk_common_GetPhysicalDeviceFeatures2()` and `vk_common_GetPhysicalDeviceProperties2()` do the rest. If the extension adds dynamic state, the setter usually already exists in `vk_graphics_state.c`; add the consumer in Turnip's dirty tracking ([06, section 6](06-turnip-command-stream-and-state.md#6-dirty-tracking-and-tu6_draw_common)).
 
-**Add a runtime dynamic state** (rare): the enum in `vk_graphics_state.h`, the field in `struct vk_dynamic_graphics_state`, the pipeline-state parsing in `vk_graphics_state.c`, the copy in `vk_dynamic_graphics_state_copy()`, the `vk_common_CmdSet*` setter, `vk_dynamic_graphic_state_to_str()`, then every driver that consumes it.
+**Add a runtime dynamic state** (rare): the enum in `vk_graphics_state.h`, the field in `struct vk_dynamic_graphics_state`, the pipeline-state parsing in `vk_graphics_state.c`, the copy in `vk_dynamic_graphics_state_copy()`, the common `vkCmdSet*` setter (a `vk_common_` function), `vk_dynamic_graphic_state_to_str()`, then every driver that consumes it.
 
 ## How to check
 
