@@ -13,8 +13,8 @@
       "app": {"package": "org.dolphinemu.dolphinemu", "min_version": "2609b"},
       "launch": {"file": "<the game's path or content:// URI as Dolphin lists it>"},
       "settings_in_app": [
-        "Dolphin 2609b or newer (it fixes Adreno texture colours)",
-        "Video backend: Vulkan; GPU driver: system first, a Turnip A8xx build from Dolphin's driver manager only if you see glitches",
+        "Dolphin 2609b or newer (it works around Qualcomm's shader miscompile that gives wrong colours, drivers from 512.700 on)",
+        "Video backend: Vulkan; GPU driver: system first, a Turnip A8xx build from Settings › Graphics Settings › GPU Driver only if you see glitches",
         "Internal resolution 2x (3x as a stretch), shader compilation: Hybrid Ubershaders",
         "The game's own frame rate (60 or 30 for most NTSC games) divides 120 Hz evenly"
       ],
@@ -24,7 +24,7 @@
   "observability": {"device_logs": "Dolphin's user folder Logs/dolphin.log, when logging is turned on in Dolphin's settings"},
   "ab_tests": [
     {"id": "resolution", "question": "Does 3x hold 60 fps for 30 minutes, or should it stay at 2x?",
-     "a": {"label": "2x"}, "b": {"label": "3x", "in_app": "Game properties > Graphics > Internal resolution: 3x"}}
+     "a": {"label": "2x"}, "b": {"label": "3x", "in_app": "long-press the game › Edit Game Settings › Graphics Settings › Enhancements › Internal Resolution: 3x"}}
   ],
   "targets": {"minutes": 30, "pass": "full speed (the game's own rate) with no stutters from shader compilation after the first minutes"},
   "results": []

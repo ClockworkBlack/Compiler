@@ -1,6 +1,6 @@
 # Report 08 (Claude): The Build Plan for a Fold 7 Translation and Runtime Layer
 
-> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> **Status on 3 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
 > - The Fold 7 runs Android 17 / One UI 9 (corrected by report 12)
 > - A frame cap that steps down at thermal headroom 0.85 (corrected by report 12)
 > - Cap GTA V at 40 with the adaptive ladder as the default (corrected by FPS research 04, 05)
@@ -9,6 +9,7 @@
 > - GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) (corrected by FPS research 04)
 > - Android 17 broke custom drivers, so the Fold 7 needs GameNative PR #2520 now (corrected by FPS research 06)
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
+> - The A830 may share a native mesh path with the 8 Elite Gen 5 (still unverified, and less likely: the AQE firmware files differ; refined by the Adreno 830 report)
 
 > Research report compiled by Claude on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md) through [report 07](07-closing-open-challenges-banana-anka.md). Device: Samsung Galaxy Z Fold 7, model **SM-F966U1** (US unlocked). It turns reports 01–07 into a buildable plan for a "Wine/Proton-like" layer covering GTA V, the Switch 2 *Ocarina of Time* recompiles and NFL Street Reborn. Labels: **measured** = a named source measured it; **estimate** = a projection; **unverified** = claimed, not reproduced. General information, not legal advice.
 

@@ -1,6 +1,11 @@
 # Report 10 (Gemini): Fact-check of the Compiler research archive
 
-> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. This is raw Gemini output; report 11 checks it. Do not act on it directly.
+> **Status on 3 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. This is raw Gemini output; report 11 checks it. Do not act on it directly. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> - The Adreno 830 has 1,536 ALUs and 3.69 TFLOPS (no primary source for the ALU count) (corrected by the Adreno 830 report)
+> - The Adreno 830 has UBWC v6 and Vulkan 1.4 (UBWC 5; the stock driver is Vulkan 1.3) (corrected by the Adreno 830 report)
+> - LPDDR5X-10667, about 85.3 GB/s, for the GPU (the GPU's top memory request is about 76 GB/s) (corrected by the Adreno 830 report)
+> - The One UI UBWC hint `enable_tp_ubwc_flag_hint=1` is needed on the Fold 7 (an Adreno 740 fix; the A8xx never writes that register) (corrected by the Adreno 830 report)
+> - Turning double threadsize off took Adreno 830 subgroup tests from 0/660 to 660/660 (0 of 660 with it on, 629 of 660 with Mesa's setting) (corrected by the Adreno 830 report)
 
 > Output from Gemini, committed as received on November 30, 2026, in reply to the Compiler-research.zip archive (reports 01–09, commit ac9be02). Its original title was "Unified Translation and Native Execution Architecture for Windows and Recompiled Games on Galaxy Z Fold 7 (SM-F966U1)" (document name "SM-F966U1 Windows Translation Layer"). This is the full text; an earlier commit held only the opening summary. Changes from the export: the Docs app banner was removed, the tables were rebuilt as Markdown tables, numbering was restored on the four opening routes, the two "Track" items and the roadmap steps were set as lists, leftover citation markup (such as `[span_199](start_span)`) was removed, and the works-cited list was split into one entry per line. Four works-cited links were removed because they appear to point to pirated or repacked game downloads or to piracy-themed channels; those entries keep their numbers and titles. The export carried no in-text citation numbers, so the works-cited list is not tied to specific passages. Its claims have not been checked here.
 >
