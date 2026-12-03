@@ -1,0 +1,112 @@
+option	section	type	code_default	in_dxvk_conf	dxvk_conf_shows	read_at
+d3d11.cachedDynamicResources	d3d11	std::string	std::string()	yes	""	src/d3d11/d3d11_options.cpp:37
+d3d11.clampNegativeLodBias	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:23
+d3d11.disableDirectImageMapping	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:31
+d3d11.disableMsaa	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:25
+d3d11.enableContextLock	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:26
+d3d11.exposeDriverCommandLists	d3d11	bool	true	yes	True	src/d3d11/d3d11_options.cpp:29
+d3d11.forceComputeLdsBarriers	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:16
+d3d11.forceComputeUavBarriers	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:17
+d3d11.forceSampleRateShading	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:24
+d3d11.ignoreExplicitFlush	d3d11	bool	false	no		src/d3d11/d3d11_options.cpp:32
+d3d11.maxFeatureLevel	d3d11	std::string		yes	12_1	src/d3d11/d3d11_device.cpp:2026
+d3d11.maxTessFactor	d3d11	int32_t	0	yes	0	src/d3d11/d3d11_options.cpp:20
+d3d11.relaxedBarriers	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:18
+d3d11.relaxedGraphicsBarriers	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:19
+d3d11.reproducibleCommandStream	d3d11	bool	false	yes	False	src/d3d11/d3d11_options.cpp:30
+d3d11.samplerAnisotropy	d3d11	int32_t	-1	yes	-1	src/d3d11/d3d11_options.cpp:21
+d3d11.samplerLodBias	d3d11	float	0.0f	yes	0.0	src/d3d11/d3d11_options.cpp:22
+d3d8.forceLegacyBuffers	d3d8	bool	false	yes	False	src/d3d8/d3d8_options.cpp:61
+d3d8.forceVsDecl	d3d8	std::string	""	yes	""	src/d3d8/d3d8_options.cpp:58
+d3d8.placeP8InScratch	d3d8	bool	false	yes	False	src/d3d8/d3d8_options.cpp:60
+d3d8.scaleDref	d3d8	int32_t	0	yes	0	src/d3d9/d3d9_options.cpp:83
+d3d8.shadowPerspectiveDivide	d3d8	bool	false	yes	False	src/d3d8/d3d8_options.cpp:62
+d3d8.textureUAFGuard	d3d8	bool	false	no		src/d3d8/d3d8_options.cpp:63
+d3d9.adapterGroups	d3d9	bool	true	yes	True	src/d3d9/d3d9_options.cpp:67
+d3d9.allowDirectBufferMapping	d3d9	bool	true	no		src/d3d9/d3d9_options.cpp:70
+d3d9.allowDiscard	d3d9	bool	true	no		src/d3d9/d3d9_options.cpp:65
+d3d9.cachedWriteOnlyBuffers	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:68
+d3d9.clampNegativeLodBias	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:77
+d3d9.countLosableResources	d3d9	bool	true	yes	True	src/d3d9/d3d9_options.cpp:78
+d3d9.customDeviceDesc	d3d9	std::string		yes	""	src/d3d9/d3d9_options.cpp:38
+d3d9.customDeviceId	d3d9	std::string		yes	0000	src/d3d9/d3d9_options.cpp:37
+d3d9.customVendorId	d3d9	std::string		yes	0000	src/d3d9/d3d9_options.cpp:36
+d3d9.deferSurfaceCreation	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:51
+d3d9.deviceLocalConstantBuffers	d3d9	Tristate	Tristate::Auto	yes	Auto	src/d3d9/d3d9_options.cpp:69
+d3d9.deviceLossOnFocusLoss	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:75
+d3d9.disableA8RT	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:58
+d3d9.dpiAware	d3d9	bool	true	yes	True	src/d3d9/d3d9_options.cpp:49
+d3d9.enumerateByDisplays	d3d9	bool	true	yes	True	src/d3d9/d3d9_options.cpp:66
+d3d9.extraFrontbuffer	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:80
+d3d9.floatEmulation	d3d9	std::string	"auto"	yes	Auto	src/d3d9/d3d9_options.cpp:95
+d3d9.forceAspectRatio	d3d9	std::string	""	yes	""	src/d3d9/d3d9_options.cpp:62
+d3d9.forceDrawTimeBufferUpload	d3d9	bool	false	no		src/d3d9/d3d9_options.cpp:71
+d3d9.forceRefreshRate	d3d9	int32_t	0u	yes	0	src/d3d9/d3d9_options.cpp:63
+d3d9.forceSampleRateShading	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:61
+d3d9.forceSamplerTypeSpecConstants	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:60
+d3d9.hideAmdGpu	d3d9	Tristate	Tristate::Auto	yes	Auto	src/d3d9/d3d9_options.cpp:42
+d3d9.hideIntelGpu	d3d9	Tristate	Tristate::True	yes	True	src/d3d9/d3d9_options.cpp:43
+d3d9.hideNvidiaGpu	d3d9	Tristate	Tristate::Auto	yes	Auto	src/d3d9/d3d9_options.cpp:40
+d3d9.hideNvkGpu	d3d9	Tristate	Tristate::Auto	yes	Auto	src/d3d9/d3d9_options.cpp:41
+d3d9.ignoreDefaultBufferLockRange	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:72
+d3d9.lenientClear	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:50
+d3d9.maxAvailableMemory	d3d9	int32_t	4096	yes	4096	src/d3d9/d3d9_options.cpp:53
+d3d9.maxFrameLatency	d3d9	int32_t	0	yes	0	src/d3d9/d3d9_options.cpp:44
+d3d9.maxFrameRate	d3d9	int32_t	0	yes	0	src/d3d9/d3d9_options.cpp:46
+d3d9.memoryTrackTest	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:59
+d3d9.modeCountCompatibility	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:64
+d3d9.presentInterval	d3d9	int32_t	-1	yes	-1	src/d3d9/d3d9_options.cpp:47
+d3d9.reproducibleCommandStream	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:79
+d3d9.samplerAnisotropy	d3d9	int32_t	-1	yes	-1	src/d3d9/d3d9_options.cpp:52
+d3d9.samplerLodBias	d3d9	float	0.0f	yes	0.0	src/d3d9/d3d9_options.cpp:76
+d3d9.seamlessCubes	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:73
+d3d9.shaderModel	d3d9	int32_t	3u	yes	3	src/d3d9/d3d9_options.cpp:48
+d3d9.supportCubeDepthFormats	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:54
+d3d9.supportDFFormats	d3d9	bool	true	yes	True	src/d3d9/d3d9_options.cpp:55
+d3d9.supportX4R4G4B4	d3d9	bool	true	yes	True	src/d3d9/d3d9_options.cpp:56
+d3d9.textureMemory	d3d9	int32_t	100	yes	100	src/d3d9/d3d9_options.cpp:74
+d3d9.useD32forD24	d3d9	bool	false	yes	False	src/d3d9/d3d9_options.cpp:57
+d3d9.useFP16	d3d9	Tristate	Tristate::False	yes	False	src/d3d9/d3d9_options.cpp:106
+dxgi.customDeviceDesc	dxgi	std::string	""	yes	""	src/dxgi/dxgi_options.cpp:209
+dxgi.customDeviceId	dxgi	std::string		yes	0000	src/dxgi/dxgi_options.cpp:208
+dxgi.customVendorId	dxgi	std::string		yes	0000	src/dxgi/dxgi_options.cpp:207
+dxgi.deferSurfaceCreation	dxgi	bool	false	yes	False	src/d3d11/d3d11_options.cpp:27
+dxgi.enableDummyCompositionSwapchain	dxgi	bool	false	yes	False	src/dxgi/dxgi_options.cpp:221
+dxgi.enableHDR	dxgi	bool	env::getEnvVar("DXVK_HDR") == "1"	yes	True	src/dxgi/dxgi_options.cpp:238
+dxgi.enableUe4Workarounds	dxgi	bool	false	yes	False	src/dxgi/dxgi_options.cpp:240
+dxgi.forceRefreshRate	dxgi	int32_t	0u	yes	0	src/dxgi/dxgi_options.cpp:218
+dxgi.hideAmdGpu	dxgi	Tristate	Tristate::Auto	yes	Auto	src/dxgi/dxgi_options.cpp:235
+dxgi.hideIntelGpu	dxgi	Tristate	Tristate::Auto	yes	Auto	src/dxgi/dxgi_options.cpp:236
+dxgi.hideNvidiaGpu	dxgi	Tristate	Tristate::Auto	yes	Auto	src/dxgi/dxgi_options.cpp:225
+dxgi.hideNvkGpu	dxgi	Tristate	Tristate::Auto	yes	Auto	src/dxgi/dxgi_options.cpp:230
+dxgi.maxDeviceMemory	dxgi	int32_t	0	yes	0	src/dxgi/dxgi_options.cpp:212
+dxgi.maxFrameLatency	dxgi	int32_t	0	yes	0	src/d3d11/d3d11_options.cpp:28
+dxgi.maxFrameRate	dxgi	int32_t	0	yes	0	src/dxgi/dxgi_options.cpp:216
+dxgi.maxSharedMemory	dxgi	int32_t	0	yes	0	src/dxgi/dxgi_options.cpp:213
+dxgi.syncInterval	dxgi	int32_t	-1	yes	-1	src/dxgi/dxgi_options.cpp:217
+dxvk.allowFse	dxvk	bool	false	yes	False	src/dxvk/dxvk_options.cpp:26
+dxvk.deviceFilter	dxvk	std::string	""	yes	""	src/dxvk/dxvk_options.cpp:27
+dxvk.enableDebugUtils	dxvk	bool	false	yes	False	src/dxvk/dxvk_options.cpp:6
+dxvk.enableDescriptorBuffer	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:11
+dxvk.enableDescriptorHeap	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:10
+dxvk.enableDescriptorUpdateTemplates	dxvk	bool	false	no		src/dxvk/dxvk_options.cpp:12
+dxvk.enableGraphicsPipelineLibrary	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:9
+dxvk.enableImplicitResolves	dxvk	bool	true	yes	True	src/dxvk/dxvk_options.cpp:14
+dxvk.enableMemoryDefrag	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:7
+dxvk.enableNvCudaInterop	dxvk	bool	true	yes	True	src/dxvk/dxvk_options.cpp:16
+dxvk.enableNvLowLatency2	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:17
+dxvk.enableNvRawAccessChains	dxvk	bool	true	yes	True	src/dxvk/dxvk_options.cpp:15
+dxvk.enablePresentTiming	dxvk	bool	true	yes	False	src/dxvk/dxvk_options.cpp:18
+dxvk.enableUnifiedImageLayouts	dxvk	bool	true	yes	True	src/dxvk/dxvk_options.cpp:13
+dxvk.hideIntegratedGraphics	dxvk	bool	false	yes	False	src/dxvk/dxvk_options.cpp:23
+dxvk.hud	dxvk	std::string	""	yes		src/dxvk/dxvk_options.cpp:21
+dxvk.lowerSinCos	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:28
+dxvk.maxFrameRate	dxvk	int32_t	config.getOption<int32_t> ("d3d9.maxFrameRate", 0)	yes	0	src/d3d9/d3d9_options.cpp:45 src/dxgi/dxgi_options.cpp:215
+dxvk.maxMemoryBudget	dxvk	int32_t	0	yes	0	src/dxvk/dxvk_options.cpp:31
+dxvk.numCompilerThreads	dxvk	int32_t	0	yes	0	src/dxvk/dxvk_options.cpp:8
+dxvk.tearFree	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:22
+dxvk.tilerMode	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:29
+dxvk.trackPipelineLifetime	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:19
+dxvk.useRawSsbo	dxvk	Tristate	Tristate::Auto	yes	Auto	src/dxvk/dxvk_options.cpp:20
+dxvk.zeroMappedMemory	dxvk	bool	false	yes	False	src/dxvk/dxvk_options.cpp:24
+dxvk.zeroShaderScratchMemory	dxvk	bool	false	no		src/dxvk/dxvk_options.cpp:25

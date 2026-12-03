@@ -66,6 +66,23 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 
 [`banana/`](banana/README.md) builds Banana Native for the Fold 7: the official v0.3.54 release plus chosen upstream fixes (first: PR #629, the cheaper Keep cave walls for Ocarina of Time) and our own patches. The APK installs next to the official app and takes the official app's exported pack, so there's no new Prepare. The build runs on every push to the folder (`.github/workflows/banana-native-f7.yml`).
 
+## Upstream DXVK
+
+[`research/upstream-dxvk/`](research/upstream-dxvk/README.md) (2026-12-02) is a separate track on DXVK itself, read from its source (`master` at `736e80b`, 16 commits past 3.2), history, wiki and release notes. Chapter 20 says what it means on the Fold 7: keep GameNative's DXVK 2.4.1-gplasync for GTA V until a baseline exists, keep Turnip for DXVK (in the Adreno 830 driver lists, only Turnip offers the pipeline libraries DXVK uses against stutter), keep the cap in GameNative's limiter, and read DXVK's own log when something looks wrong.
+
+| File | Covers |
+|---|---|
+| [README](research/upstream-dxvk/README.md) | The findings that matter most, the file list, labels and method |
+| [01–02](research/upstream-dxvk/01-what-dxvk-is-and-history.md) | What DXVK is, every release from 0.20 to 3.2, removals; the architecture |
+| [03–09](research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md) | Vulkan requirements, the command stream, memory, shaders (dxbc-spirv), pipelines, descriptors, presentation and pacing |
+| [10–12](research/upstream-dxvk/10-d3d11-and-d3d10.md) | D3D11 and D3D10, DXGI, D3D9 and D3D8 |
+| [13–14a](research/upstream-dxvk/13-configuration-reference.md) | Every option, environment variable and HUD item; all 258 built-in game profiles |
+| [15–18](research/upstream-dxvk/15-build-packaging-native-arm64x.md) | Building (ARM64X), deployment and Proton, debugging, performance |
+| [19](research/upstream-dxvk/19-forks-and-ecosystem.md) | Forks and neighbours: gplasync, GPLALL, Sarek, D7VK, WCP hubs, vkd3d-proton |
+| [20](research/upstream-dxvk/20-dxvk-on-the-fold-7.md) | DXVK on the Fold 7 |
+| [21–22](research/upstream-dxvk/21-source-map.md) | Source map and glossary |
+| [Sources](research/upstream-dxvk/sources.md), [claims ledger](research/upstream-dxvk/claims-ledger.md) | Every source; how each decisive claim was checked |
+
 ## Corrections log
 
 Later reports overturned some assumptions in earlier ones. The earlier reports have been fixed in place, with each fix marked "Corrected" or "superseded", and each has a summary of its corrections at the top. This table records what changed. Rows corrected by "FPS" come from the FPS research of 2 December 2026; reports 01–11 and the kit have not yet been edited for them.
@@ -95,6 +112,7 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Vortek is a safe last resort | 02, 07 | 08 | May crash on Android 17 (its renderer keeps the old constructor, per PR #2520); avoid until verified |
 | GameNative presents through its X server | 01–03 | 08 | Gamescope is GameNative's default renderer on Adreno since v1.4.0 |
 | DXVK 3.1.1 is current | 07 | 08 | DXVK 3.2 released 26 Nov 2026 |
+| "-marm64x" builds of DXVK/VKD3D-Proton are unsupported; no ARM64X build recipe exists | 11 (D13b) | upstream-dxvk 15 | Upstream DXVK has an ARM64X cross file and `package-release.sh --build-arm64x` since 17 Sep 2026, and its CI builds `arm64x/` DLLs on every commit (in the 3.2 tree). VKD3D-Proton was not checked. An ARM64EC DXVK was about 4% slower in GTA V on an 8 Gen 2, so it is no speed promise |
 | Reborn's Dolphin fork source may be findable | 02–07 | 08 | Still unpublished; the public TheMac3/NFLStreet-dolphin fork belongs to the separate NFLStreetRemastered project |
 | Dolphin 2609b dated 7 Nov 2026 | 02 | 08 | 8 Nov 2026 |
 | Hookshot is the main Switch 2 Ocarina project | 05, 06 | 08 | Triforce (built off Hookshot, merged with NX2navi) is consolidating; no project ships an Android build |

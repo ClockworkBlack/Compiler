@@ -2,12 +2,13 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014).
+**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014; upstream DXVK researched from its source, `research/upstream-dxvk/`).
 
 ## The phone (from its own logs)
 
 - Galaxy Z Fold 7, SM-F966U1, **16 GB** (MemTotal 15,103 MiB). Snapdragon 8 Elite for Galaxy, Adreno 830, top GPU step 1,200 MHz. No root, no cooler.
 - **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
+- **DXVK on this phone** ([upstream-dxvk/20](upstream-dxvk/20-dxvk-on-the-fold-7.md)): the D3D12 probe's native `dxgi.dll` (DXVK's, by elimination) reported Adreno 830, vendor `0x5143`, 11,327 MB as both video and shared memory (the driver's heap, three quarters of RAM) and a 4,805 MB budget. On either Adreno driver DXVK uses its tiler path and legacy descriptor sets; its pipeline libraries (the stutter fix) need Turnip, since Qualcomm's Android drivers do not list them (FauxVkDB, other A830 phones).
 - The owner plays and reads on the phone and uses a Chromebook (ChromeOS Linux) with wireless adb.
 - **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
 
@@ -67,6 +68,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right.
 2. **Ocarina run A** on build 4 with Automatic settings off, then the flicker A/B (`banana/README.md`, "Testing the flicker"), which decides whether Keep cave walls stays on by default.
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe passed, so next is the Enhanced download and its first start (`kit/wine/ENHANCED.md` steps 3–5).
+   - **At the first GTA V start**, one run with `DXVK_LOG_LEVEL=info` (the game's menu › Edit container › Environment › Environment Variables) records what DXVK enabled: pipeline libraries, binding model, present mode, any `DXVK_CONFIG` ([upstream-dxvk/20](upstream-dxvk/20-dxvk-on-the-fold-7.md), section 9). Keep DXVK 2.4.1-gplasync until a baseline exists; with DXVK 3.x the container's DXVK frame-rate field does nothing.
 4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
 5. **Kit floor test:** done: the late-frame verdict (`f7kit/stats.py` `floor_test`, 2 Dec). Still open: the remaining gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed.
 6. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run the launcher or a game on the phone.
@@ -90,6 +92,8 @@ What newer work overturned, and where it was corrected. If you find another, fix
 | `kit/gamenative/upstream-report-gta5-activation.md` | Error 433 is why the service rejects every message | Two issues: what the launcher needed (FEX settings for the service, TSO and Wine's Direct3D for `Launcher.exe`, the 433 fix), and activation, which the genuine launcher cannot do either |
 | `kit/wine/ENHANCED.md` | Turnip may lack the sparse memory that tiled resources need, so 12_0 may be only claimed | On the Fold 7's driver, tiled resources work and 12_0 is real (probe, 2 Dec); the Adreno 740 report stays as context |
 | Reports 01–11 | Android 17, 40 fps caps, Keep GPU clock up helps, and so on | Each now opens with a dated note listing its claims that later work overturned, taken from the corrections log in `README.md`; the text below it is unchanged |
+| `research/11-claude-fact-check-of-gemini-f7rk-unified.md` (D13b) | "-marm64x" builds of DXVK/VKD3D-Proton are unsupported; no build recipe exists | Upstream DXVK has built ARM64X since 17 Sep 2026 (`build-arm64x.txt`, CI, in the 3.2 tree); VKD3D-Proton not checked. Marked corrected in place, in the report's opening note and in the corrections log |
+| `research/fps/notes/gtav-translation-stack.md` | DXVK 3.0.1 dated 23 Jul 2026; open question 5 (are GameNative's DXVK 3.1.1 and gplasync 2.7.1-1 ARM64EC?) open | 3.0.1 was tagged 5 Jul 2026 and its binaries re-uploaded 23 Jul; question 5 answered from GameNative's manifest: both are the hub's standard packages, not its ARM64EC ones |
 
 ## Housekeeping
 
