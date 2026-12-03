@@ -144,7 +144,7 @@ Each file lists its other findings, its fix queue and what lay outside its scope
 | `00889c0` | The chain reader counts a page's text and prints forward slashes, so the kit's tests pass on Windows (they had failed there on every push since `7a42393`) |
 | `cb325a9` | `f7 heat log` reads the warm-up's end line on its own |
 | `8db1c65` | `f7 bench`'s floor verdict names the intervals over 1 s it left out |
-| the last commit of this audit | STATE.md; the chain (D8.48 new; C5.13, L5.20, L5.27, C8.4, C11.5, L11.6, D16.36, O17.5, O9.2; link 9's record); report 12's run A row; `chain/README.md`'s spine and tracing table; three stale rows in `README.md`; and STALE-FIXED.md's newest table, which lists every statement changed |
+| `87bf337` | STATE.md; the chain (D8.48 new; C5.13, L5.20, L5.27, C8.4, C11.5, L11.6, D16.36, O17.5, O9.2; link 9's record); report 12's run A row; `chain/README.md`'s spine and tracing table; three stale rows in `README.md`; and STALE-FIXED.md's newest table, which lists every statement changed |
 
 No build input was changed: not `banana/patches/`, `pins.env`, `picks.tsv`, `banana/scripts/`, or the GameNative and Wine patches.
 
