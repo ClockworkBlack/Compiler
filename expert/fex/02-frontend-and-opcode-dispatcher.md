@@ -15,7 +15,7 @@ Compiling one guest entry point goes through three steps. Every step is in `Cont
    - Guest registers are cached in a 64-slot register cache inside the builder.
    - Flags are kept lazily: NZCV in host flag form with CF inverted, PF and AF as raw values, DF as 1 or -1.
    - The cache is written back to the guest context at every block boundary and before every exit.
-3. **Hand-off.** `OpDispatchBuilder::Finalize()` closes the function. If IR dumping is on, the IR is dumped, then `PassManager->Run()` runs (see [03](03-ir-and-passes.md)), then the back end compiles it (see [04](04-arm64-jit-backend.md)).
+3. **Hand-off.** `OpDispatchBuilder::Finalize()` closes the function. Then `PassManager->Run()` runs, which is also where any IR dump is written (see [03](03-ir-and-passes.md) and section 4.1, step 7), then the back end compiles it (see [04](04-arm64-jit-backend.md)).
 
 The design goal is compile speed. Almost all x86 semantics are settled in the dispatcher, so the IR can stay small and the pass pipeline short [inferred from the size of `FEXCore/Source/Interface/Core/OpcodeDispatcher/` against `FEXCore/Source/Interface/IR/Passes/`].
 
@@ -28,7 +28,7 @@ On the phone (ARM64EC under Wine, Oryon cores, no SVE), the VEX table is always 
 | `FEXCore/Source/Interface/Core/Frontend.cpp` | 1,836 lines | `Decoder`: prefix, ModRM, SIB and VEX decoding (`DecodeInstructionImpl()`, `NormalOp()`), multiblock discovery (`DecodeLoop()`, `BranchTargetInMultiblockRange()`, `AddBranchTarget()`), byte fetch with executable-range checks (`ReadByte()`, `PeekByte()`, `CheckRangeExecutable()`), disk-cache relocations and data masks |
 | `FEXCore/Source/Interface/Core/Frontend.h` | 230 | `DecodedBlockStatus`, `DecodedBlocks`, `DecodedBlockInformation`, decoder state |
 | `FEXCore/Source/Interface/Core/X86Tables/X86Tables.h` | | `DecodeFlags`, `InstFlags`, `InstType`, `DecodedOperand`, `DecodedInst`, `X86InstInfo`, table sizes |
-| `FEXCore/Source/Interface/Core/X86Tables/*.cpp` | 9 files | The `consteval` tables: `BaseTables.cpp`, `SecondaryTables.cpp`, `SecondaryGroupTables.cpp`, `SecondaryModRMTables.cpp`, `PrimaryGroupTables.cpp`, `H0F38Tables.cpp`, `H0F3ATables.cpp`, `DDDTables.cpp` (3DNow), `X87Tables.cpp`, `VEXTables.cpp` |
+| `FEXCore/Source/Interface/Core/X86Tables/*.cpp` | 10 files | The `consteval` tables: `BaseTables.cpp`, `SecondaryTables.cpp`, `SecondaryGroupTables.cpp`, `SecondaryModRMTables.cpp`, `PrimaryGroupTables.cpp`, `H0F38Tables.cpp`, `H0F3ATables.cpp`, `DDDTables.cpp` (3DNow), `X87Tables.cpp`, `VEXTables.cpp` |
 | `FEXCore/Source/Interface/Core/OpcodeDispatcher/*Tables.h` | 9 files | The `DispatchTableEntry` arrays that bind handlers to opcodes (`OpDispatch_BaseOpTable`, `OpDispatch_TwoByteOpTable`, `OpDispatch_VEXTable` and the rest) |
 | `FEXCore/Source/Interface/Core/OpcodeDispatcher.h` | 2,963 | `OpDispatchBuilder`: the register cache, flag state, operand helpers, TSO choice, block and exit helpers |
 | `FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp` | 5,355 | Integer, control-flow, string, system and special-instruction handlers; `DecodeAddress()`; `GetSegment()` |
@@ -91,7 +91,7 @@ Table sizes (`FEXCore/Source/Interface/Core/X86Tables/X86Tables.h`):
 - **Legacy prefixes.**
   - LOCK, REP and REPNE set `FLAG_LOCK`, `FLAG_REP_PREFIX` and `FLAG_REPNE_PREFIX` in `DecodedInst::Flags`.
   - In 64-bit mode the ES, CS, SS and DS overrides are dropped; FS and GS always apply.
-  - 66 and 67 push `FLAG_OPERAND_SIZE_LAST` or the address-size flag onto a two-entry stack kept in the flags word. REX.W pushes `FLAG_WIDENING_SIZE_LAST`. The order of 66 and REX.W can therefore be recovered later.
+  - 66 pushes `FLAG_OPERAND_SIZE_LAST` onto a two-entry stack kept in the flags word, and REX.W pushes `FLAG_WIDENING_SIZE_LAST` (`PushOpAddr()`). The order of 66 and REX.W can therefore be recovered later. 67 only sets `FLAG_ADDRESS_SIZE`; it pushes nothing.
 - **REX.** REX counts only when it is the byte directly before the opcode. `DecodeREXIfValid()` checks the recorded `REXIndex` against the expected offset, so a REX followed by another prefix is ignored, as on hardware.
 - **Escapes.**
   - 0F 0F is 3DNow. ModRM and the displacement are read first; the trailing opcode byte then indexes `DDDNowOps`.
@@ -177,7 +177,7 @@ Other decoder duties:
    - Otherwise `DecodeLoop()` runs, then `BeginFunction()` emits the IR header and creates one IR block per decoded block (`CreateJumpBlocks()`).
 2. **Per block.** Each decoded block starts with `StartNewBlock()` (section 4.2). An empty block gets only an `ExitFunction` to its own entry.
 3. **Per instruction:**
-   1. `FlushRegisterCache(true)` writes out the cached static-register values. The comment says this flush is "not required for correctness": it is a heuristic, because the register allocator "generates bad code in common cases with tied registers otherwise". It also makes exception state more predictable. It dates from `46676ca37`.
+   1. `FlushRegisterCache(true)` writes out the cached static-register values. The comment says this flush is "not required for correctness": it is a heuristic, because the register allocator "generates bad code in common cases with tied registers otherwise". It also makes exception state more predictable. It dates from `42b5b1f64` (3 Jul 2024); the register cache itself came with `46676ca37`, was reverted by `0d06e3e47` and returned in pieces from `72d41d70b` on (all mid-2024) [log].
    2. A `_GuestOpcode` marker is emitted when extended debug information is wanted or `CanHaveSideEffects()` says the instruction can fault or exit.
    3. With `SMCChecks` set to full, or `ForceFullSMCDetection` on the block, an inline check follows: the CRC32 of the instruction bytes is compared by `_ValidateCode`, and a side block calls `_ThreadRemoveCodeEntry` and exits if the bytes changed. The default is `CONFIG_SMC_MTRACK` (see [06](06-memory-model-tso-smc-signals.md)).
    4. The TSO override is chosen (section 4.4).
@@ -188,7 +188,7 @@ Other decoder duties:
 4. **Errors.**
    - A dispatch error on the first instruction of the function returns `std::nullopt`, so nothing is compiled.
    - A dispatch error later in the function ends the block with an `ExitFunction` to the failing instruction.
-5. **Invalid instructions** (no `TableInfo` or no handler). The exception is raised only when the instruction is the first in its block. The handler is chosen by block status: `BreakpointOp()`, `InvalidOp()`, `UnimplementedOp()` or `NoExecOrPartialOp()`. Otherwise the block just ends before it. The reason, from the comment: earlier instructions in the block might be self-modifying code that patches the invalid bytes into valid ones.
+5. **Invalid instructions** (no `TableInfo` or no handler). The exception is raised only when the instruction is the first in its block. The handler is chosen by block status: `BreakpointOp()`, `InvalidOp()` (also for `BAD_RELOCATION`), `UnimplementedOp()` or `NoExecOrPartialOp()`. Otherwise the block just ends before it. The reason, from the comment: earlier instructions in the block might be self-modifying code that patches the invalid bytes into valid ones.
 6. **Ending an instruction.** `FinishOp()` closes the instruction. If it was the last in its block and did not set RIP (`BlockSetRIP`), it adds a `Jump` to the next IR block or an `ExitFunction`.
 7. **Finishing.** `Finalize()` emits an `ExitFunction` for any jump target that was created but never filled. `GenerateIR()` would dump the IR before and after `PassManager->Run()` when `ShouldDumpIR()` is true, but nothing at the pin sets it, so dumps come only from the pass manager ([03](03-ir-and-passes.md#65-validation-and-dumping)).
 
@@ -211,9 +211,9 @@ The slot layout:
 | 48–63 (`AVXHigh0Index`–`AVXHigh15Index`) | YMM upper halves |
 
 `FlushRegisterCache()` takes two arguments, `SRAOnly` and `MMXOnly`. It runs in this order:
-1. It calls `RectifyCarryInvert(CFInvertedABI)` and `CalculateDeferredFlags()`.
-2. It clears `LastDef` and `PrevDef`.
-3. It stores every written slot, walking backwards: GPRs and FPRs to their fixed static registers, PF and AF with `_StorePF` and `_StoreAF`, DF to its context byte, MMX and the AVX high halves to their context offsets (`CacheIndexToContextOffset()`). Neighbouring slots can be combined with `_StoreContextPair`.
+1. Unless `SRAOnly`: it calls `RectifyCarryInvert(CFInvertedABI)` and clears `LastDef` and `PrevDef`. So the per-instruction flush (`FlushRegisterCache(true)`, section 4.1) does not rectify the carry.
+2. Unless `MMXOnly`: it calls `CalculateDeferredFlags()`.
+3. It stores every written slot (with `SRAOnly`, only slots 0–17 and the XMM slots 32–47; with `MMXOnly`, only the MMX slots), walking backwards: GPRs and FPRs to their fixed static registers, PF and AF with `_StorePF` and `_StoreAF`, DF to its context byte, MMX and the AVX high halves to their context offsets (`CacheIndexToContextOffset()`). Neighbouring slots can be combined with `_StoreContextPair`.
 
 The flush runs before every `Jump`, `CondJump`, `ExitFunction`, `Break` and `Thunk` helper in `OpcodeDispatcher.h`. The IR therefore never carries a guest value across a block boundary in SSA form. Everything that crosses a boundary goes through the statically allocated registers or the context ([03](03-ir-and-passes.md)).
 
@@ -240,7 +240,8 @@ The operand helpers:
 
 `SelectAddressMode()` (`FEXCore/Source/Interface/Core/Addressing.cpp`) then decides whether the offset can be folded into the host instruction:
 - An unordered access can use a 9-bit signed offset or a 12-bit scaled one.
-- An ordered GPR access can fold a 9-bit offset only with `HostSupportsTSOImm9` (LRCPC2's LDAPUR and STLUR). In 32-bit mode the immediate must be under 16K.
+- An ordered GPR access can fold a 9-bit offset only with `HostSupportsTSOImm9` (LRCPC2's LDAPUR and STLUR).
+- In 32-bit mode an offset of 16K or more in either direction is never folded, for any access: the full address is computed as below.
 - Ordered vector accesses never fold, because the LRCPC3 forms are "Unsupported by FEXCore currently".
 - When `AddrSize` differs from the GPR size, `LoadEffectiveAddress()` computes the full address and masks it with `Bfe`. No folding happens then.
 
@@ -268,7 +269,7 @@ The front end decides which accesses must be ordered. The back end only emits wh
 ```
 
 `ForceTSO` is set per instruction in `GenerateIR()`.
-- **Inside a range registered with `AddForceTSOInformation()`.** These are volatile metadata, `ForceTSOValidRanges`. The instructions listed in `ForceTSOInstructions` get `ForceEnabled`, and **every other instruction in the range gets `ForceDisabled`**.
+- **Inside a range registered with `AddForceTSOInformation()`.** These are volatile metadata, `ForceTSOValidRanges`. The override applies per decoded block, and only when the whole block lies inside one valid range **and** at least one instruction listed in `ForceTSOInstructions` falls inside the block (`BlockInForceTSOValidRange` in `GenerateIR()`). Then the listed instructions get `ForceEnabled` and every other instruction of that block gets `ForceDisabled`. A block inside a range that holds no listed instruction, or a block that crosses a range edge, gets `NoOverride`: its accesses follow the global TSO options. Whether that is intended is not stated in the code or in `7a5e08c5a`, which added it [lead: compare the instruction counts of such a block with and without the metadata].
 - **Elsewhere.** `FLAG_FORCE_TSO` from the decoder's Mono hack gives `ForceEnabled`.
 
 The load and store helpers then compute `AtomicTSO = IsTSOEnabled(Class) && !A.NonTSO`. So stack accesses through RSP are never ordered, not even under `ForceEnabled`.
