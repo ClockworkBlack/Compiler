@@ -1,4 +1,4 @@
-From 99a9b92401e9360558bd99953384804e65743d6d Mon Sep 17 00:00:00 2001
+From 48b2aa78838b48c7ebf748091578b9847f0b4829 Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
 Date: Thu, 3 Dec 2026 13:54:51 +0000
 Subject: [PATCH] Keep the CPU awake while a download transfers
@@ -221,7 +221,7 @@ index a952820b3..84139296c 100644
          synchronized(queueLock) {
 diff --git a/app/src/test/java/app/gamenative/service/download/DownloadKeepAwakeTest.kt b/app/src/test/java/app/gamenative/service/download/DownloadKeepAwakeTest.kt
 new file mode 100644
-index 000000000..63bd66dd8
+index 000000000..7c35de4a9
 --- /dev/null
 +++ b/app/src/test/java/app/gamenative/service/download/DownloadKeepAwakeTest.kt
 @@ -0,0 +1,94 @@
@@ -301,7 +301,7 @@ index 000000000..63bd66dd8
 +    }
 +
 +    @Test
-+    fun `a missed stop event cannot hold it: the next check lets go`() {
++    fun `a missed stop event cannot hold it, the next check lets go`() {
 +        DownloadKeepAwake.onStatusChanged(true)
 +        activity = null
 +        checks(1)
