@@ -369,3 +369,5 @@ Host-side changes only, made by a human who discloses AI help ([00-ai-rules](../
 - `PPCSymbolDB` and symbol-map loading.
 - The Android CPU thread's actual stack size, so whether the BLR stack guard fits on the phone. The CPU thread is `s_emu_thread`, a `std::thread` started in `Core::Init()` (`Source/Core/Core/Core.cpp`) with no stack size set, so it gets the platform default [inferred]; the size itself was not read [lead: look for `Stack is too small for BLR optimization` in a logcat].
 - Nothing here was measured on the Fold 7.
+
+<!-- anchors-ignore: SA_ONSTACK | a POSIX sigaction flag that Dolphin does not use, named because its absence matters -->

@@ -79,7 +79,7 @@ The tables are in `FEXCore/Source/Interface/Core/ArchHelpers/Arm64Emitter.cpp`, 
 | Linux, WOW64 (`#ifndef ARCHITECTURE_arm64ec`) | x4 | x7 | x5 | x6 | x8 | x9 | x10 | x11 | x12 | x13 | x14 | x15 | x16 | x17 | x19 | x29 | x26 | x27 |
 | ARM64EC | x8 | x0 | x1 | x27 | x23 | x29 | x25 | x26 | x2 | x3 | x4 | x5 | x19 | x20 | x21 | x22 | x9 | x24 |
 
-- RAX and RDX sit in x4 and x5 "so we can coalesce cmpxchg": they form an even/odd pair for `CASP` (section 5 of [06](06-memory-model-tso-smc-signals.md)).
+- RAX and RDX sit in x4 and x5 "so we can coalesce cmpxchg": they form an even/odd pair for `CASP` (section 6 of [06](06-memory-model-tso-smc-signals.md)).
 - The ARM64EC column is constrained by the ARM64EC calling convention [lead: Microsoft's ARM64EC ABI document]; the source comment says RSP's slot "isn't specified by the ARM64EC ABI", so FEX chose x23. PF/AF are pinned to x9/x24 there because x26/x27 hold guest registers (the source comment says "r11/r12", the code says `r9` and `r24`: the code wins).
 - PF and AF are SRA slots 16 and 17 (`CPUState::PF_AS_GREG`, `AF_AS_GREG`) and must be last in `SRA`; they are spilled as a pair to `State.pf_raw`/`af_raw` with one `stp`.
 - 32-bit guests (`x32::SRA`) map only EAX…EDI (x4, x7, x5, x6, x8, x9, x10, x11) plus PF/AF, and give the freed x12–x17, x19 and x29 to the allocator: `x32::RA` has 14 registers against 7 for 64-bit guests.

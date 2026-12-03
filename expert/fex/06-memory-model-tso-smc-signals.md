@@ -76,9 +76,9 @@ critical section              the store at the section's end faults and delivers
 
 `ExtendedVolatileMetadata` (Misc section) adds metadata by configuration for WoW64 and ARM64EC.
 
-**Hardware TSO [src].** `TSO::SetupTSOEmulation()` in `FEXInterpreter.cpp` calls `prctl(PR_GET_MEM_MODEL)`. If the kernel supports it, `TSOEnabled` is on and the model is the default, it calls `prctl(PR_SET_MEM_MODEL, PR_SET_MEM_MODEL_TSO)`; on success `SetHardwareTSOSupport(true)` turns all emulation off. "This flag gets inherited on thread creation, so FEX only needs to set it at the start." Only kernels with that prctl and hardware with a TSO mode support this; a stock Android kernel on Snapdragon is not one [inferred: the prctl is not in mainline Linux; confirm on the phone with FEXGetConfig's TSO report, which exists since `bb4e81aa1`, [lead]].
+**Hardware TSO [src].** `TSO::SetupTSOEmulation()` in `FEXInterpreter.cpp` calls `prctl(PR_GET_MEM_MODEL)`. If the kernel supports it, `TSOEnabled` is on and the model is the default, it calls `prctl(PR_SET_MEM_MODEL, PR_SET_MEM_MODEL_TSO)`; on success `SetHardwareTSOSupport(true)` turns all emulation off. "This flag gets inherited on thread creation, so FEX only needs to set it at the start." Only kernels with that prctl and hardware with a TSO mode support this. Whether the Fold 7's kernel and cores do is a [lead]: no file in this repository shows it. FEX defines the prctl numbers itself when the system headers lack them (`FEXCore/include/FEXCore/Utils/PrctlUtils.h`), which suggests the prctl is not in standard kernel headers [inferred]. On a Linux host FEXGetConfig's TSO report (since `bb4e81aa1`) shows the answer; under Wine the same prctl is tried through `FEXUnixLib_SetHardwareTSOControlHandler` in `Source/Windows/UnixLib/FEXUnixLib.cpp` ([09](09-wine-arm64ec-and-wow64.md)).
 
-**Forced TSO by instruction [src].** `ContextImpl::AddForceTSOInformation()` stores ranges and instruction addresses. While translating a block that lies in a valid range, `Core.cpp` sets `ForceTSOMode::ForceEnabled` for listed instructions and `ForceDisabled` for all others. Outside valid ranges, an instruction with `FLAG_FORCE_TSO` gets `ForceEnabled`. The frontend sets that flag only when `AreMonoHacksActive()`: on MOV loads and stores (opcodes 0x8B and 0x89) through a register plus displacement 0x80, 0x84, 0xC0 or 0xC4, Unity's ring-buffer fields (`Frontend.cpp`).
+**Forced TSO by instruction [src].** `ContextImpl::AddForceTSOInformation()` stores ranges and instruction addresses. While translating a block that lies in a valid range *and* contains at least one listed instruction, `Core.cpp` sets `ForceTSOMode::ForceEnabled` for listed instructions and `ForceDisabled` for all others; a block in a valid range with no listed instruction keeps `NoOverride`. Otherwise, an instruction with `FLAG_FORCE_TSO` gets `ForceEnabled`. The frontend sets that flag only when `AreMonoHacksActive()`: on MOV loads and stores (opcodes 0x8B and 0x89) through a register plus displacement 0x80, 0x84, 0xC0 or 0xC4, Unity's ring-buffer fields (`Frontend.cpp`).
 
 ## 4. TSO: the generated code
 
@@ -106,7 +106,7 @@ For 16, 32 and 64 bits a `nop` follows the load: "Half-barrier once back-patched
 4. adds the returned offset to PC.
 
 **What `HandleUnalignedAccess` does [src].**
-- **Emulated without patching** (the instruction is skipped and the handler returns 4): CASPAL (CMPXCHG16B and 128-bit pairs), CASAL, the LSE atomic memory ops (`HandleAtomicMemOp`), and LDAXP pairs. These run as CAS loops in C++: `DoCAS16`, `DoCAS32` and `DoCAS64` split an access that crosses 16 bytes into two aligned CASes, which can tear. `StrictInProcessSplitLocks` puts them under `CTX->StrictSplitLockMutex`. A split across a cache line also sets telemetry `TYPE_HAS_SPLIT_LOCKS`.
+- **Emulated without patching** (the handler returns how many bytes to skip: 4 for one instruction, more for the ARMv8.0 LDAXP sequences of `HandleCASPAL_ARMv8`): CASPAL (CMPXCHG16B and 128-bit pairs), CASAL, the LSE atomic memory ops (`HandleAtomicMemOp`), LDAXP pairs, and LDAXR exclusive sequences (`HandleAtomicLoadstoreExclusive`, which falls through to back-patching when it cannot handle one). These run as CAS loops in C++: `DoCAS16`, `DoCAS32` and `DoCAS64` split an access that crosses 16 bytes into two aligned CASes, which can tear. `StrictInProcessSplitLocks` puts them under `CTX->StrictSplitLockMutex`. A split across a cache line also sets telemetry `TYPE_HAS_SPLIT_LOCKS`.
 - **Back-patched** (`LDAR*`, `LDAPR*`, `LDAPUR*`, `STLR*`, `STLUR*`):
   - under the block's `InlineTail->SpinLockFutex`, the handler rewrites the instruction into a plain `ldr`/`ldur` or `str`/`stur`;
   - for loads it writes `dmb ishld` into the `nop` slot after the load; for stores, `dmb ish` into the slot before;
@@ -116,7 +116,7 @@ For 16, 32 and 64 bits a `nop` follows the load: "Half-barrier once back-patched
 - **Another thread got there first:** if the instruction is already a plain load or store with the expected barrier, the handler returns 0 or -4 and does nothing.
 - **Anything else** logs "Unhandled JIT SIGBUS" and the fault goes to the guest.
 
-**The consequence [src, inferred].** Patching is per instruction, not per access. After one unaligned access, *every* later execution of that instruction is a plain access plus a barrier: a "half barrier", ordered like TSO but no longer single-copy atomic. That is what the `HalfBarrierTSOEnabled` description warns about. With `NonAtomic` it is not even ordered.
+**The consequence [src, inferred].** Patching is per instruction, not per access. After one unaligned access, *every* later execution of that translated instruction is a plain access plus a barrier (until the block is invalidated and translated again [inferred]): a "half barrier", ordered like TSO but no longer single-copy atomic. That is what the `HalfBarrierTSOEnabled` description warns about. With `NonAtomic` it is not even ordered.
 
 **Kernel assistance [src].** `UnalignedAtomic::SetupKernelUnalignedAtomics()` calls `prctl(PR_ARM64_SET_UNALIGN_ATOMIC, Flags)` with `PR_ARM64_UNALIGN_ATOMIC_EMULATE` always, `PR_ARM64_UNALIGN_ATOMIC_BACKPATCH` if `KernelUnalignedAtomicBackpatching`, and `PR_ARM64_UNALIGN_ATOMIC_STRICT_SPLIT_LOCKS` if `StrictInProcessSplitLocks`. That prctl "Interfaces with downstream FEX kernel patches"; on a kernel without them the call fails and the SIGBUS path above does all the work [inferred: the code ignores the return value].
 
@@ -161,8 +161,8 @@ Tests: `unittests/ASM/Atomics/` (for example `unittests/ASM/Atomics/adc_atomic64
 - `MarkGuestExecutableRange()` (only in mtrack mode) runs when code is first translated from a range. It finds the VMAs and `mprotect`s their pages `PROT_READ`, including every mirror of a shared mapping.
 - A write then raises SIGSEGV, and `SyscallHandler::HandleSegfault()` handles it:
   1. holds `VMATracking.Mutex` with signals masked ("Can't use the deferred signal lock in the SIGSEGV handler");
-  2. returns false for non-writable mappings (a real fault);
-  3. for a shared mapping, calls `TM.InvalidateGuestCodeRange()` for every mirror of the page, with a callback that makes the page `PROT_READ | PROT_WRITE` while the locks are still held; otherwise just for the page;
+  2. a fault outside every guest VMA goes to `HandleSegfaultForCodeCacheFinalization` if it hits a mapped code-cache page, otherwise returns false; a fault on a non-writable mapping returns false (a real fault);
+  3. for a shared mapping, calls `TM.InvalidateGuestCodeRange()` for every mirror of the page, with a callback that makes the page `PROT_READ | PROT_WRITE` while the locks are still held (for the writable mirrors only); otherwise just for the page, with the callback;
   4. counts `AccumulatedSMCCount`.
 - Faults in the call-return stack's guard pages are handled in the same function: it resets x25 to `CallRetStackInfo.DefaultLocation`.
 
@@ -181,7 +181,7 @@ The writing instruction then re-runs as a single-instruction block, "so any SMC 
 
 Compilation takes `CodeInvalidationMutex` *shared* (`Core.cpp`, and the linking paths in `FEXCore/Source/Interface/Core/JIT/JIT.cpp`), so an invalidation waits for compiles in flight, and a compile cannot start in the middle of one.
 
-**What invalidation does not do [inferred from the code above].** It does not interrupt other threads. A thread already executing a block from the page keeps running the old translation until the block exits to the dispatcher or to a delinked branch. Code buffers are not freed while a thread might be in them (`SignalHandlerRefCounter`, [04](04-arm64-jit-backend.md)). x86 gives a cross-thread code write no stronger guarantee without serialisation, so this is enough in practice.
+**What invalidation does not do [inferred from the code above].** It does not interrupt other threads. A thread already executing a block from the page keeps running the old translation until the block exits to the dispatcher or to a delinked branch. Code buffers are not freed while a thread might be in them (`SignalHandlerRefCounter`, [04](04-arm64-jit-backend.md)). x86 gives a cross-thread code write no stronger guarantee without serialisation, so this is enough in practice [lead: Intel's cross-modifying-code rules in the SDM, not read for this file].
 
 **Other ways in [src].** `GuestMmap`, `GuestMunmap`, `GuestMremap`, `GuestMprotect`, `GuestShmat` and `GuestShmdt` all call `InvalidateCodeRangeIfNecessary` (or the remap variant) on the affected range. A Mono backpatch write (`DEF_OP(MonoBackpatcherWrite)`, `ContextImpl::MonoBackpatcherWrite`) writes under `CodeInvalidationMutex` and then invalidates. With Mono hacks active, a block that ends in a Mono tail call gets `ForceFullSMCDetection`, so that block uses full checks whatever the mode (`Frontend.cpp`). Mono is detected only by the Windows `InvalidationTracker` (`MarkMonoDetected`).
 
@@ -204,8 +204,8 @@ Compilation takes `CodeInvalidationMutex` *shared* (`Core.cpp`, and the linking 
 - *GPRs and XMM registers.* They are exact at instruction granularity because of static register allocation: `SpillSRA()` copies the host registers named by `SRAGPRMapping` and `SRAFPRMapping` into `State.gregs` and the XMM array.
 - *Flags.* `ReconstructCompactedEFLAGS` rebuilds them from NZCV, PF raw and AF raw ([05](05-flags-x87-and-vectors.md)).
 - *Partial results.* An x86 instruction that is several ARM instructions long may have done part of its work. In particular, "FEX doesn't support partial faulting REP instructions" (`OpcodeDispatcher.cpp`).
-- *256-bit state.* With SVE256, `SpillSRA` "doesn't save the upper 128-bits of the 256-bit registers" (TODO in the code). Without SVE256 the upper halves live in `State.avx_high` and are already in memory [inferred from `AVX128_StoreXMMRegister`].
-- *Inside a syscall.* `InSyscallInfo`'s low 16 bits say which registers were already spilled; `SpillSRA` skips them.
+- *256-bit state.* With SVE256, `SpillSRA` "doesn't save the upper 128-bits of the 256-bit registers" (TODO in the code). Without SVE256 the upper halves live in `State.avx_high`, but they are context values that the frontend's register cache (`RegCache`, `LoadRegCache` in `FEXCore/Source/Interface/Core/OpcodeDispatcher.h`) may hold in a temporary within a block: the flush before each instruction (`FlushRegisterCache(true)` in `Core.cpp`) writes back only the statically allocated GPRs and FPRs, "allowing context load/stores to be optimized within a block". So at a fault in the middle of a block the memory copy can lag the guest's state [inferred; not tested].
+- *Inside a syscall.* `InSyscallInfo`'s low 16 bits say which GPRs were already spilled; `SpillSRA` skips them (the mask is not applied to FPRs).
 - *Fix.* `762932354` (1 Aug 2026) fixed an XMM bug in `SpillSRA`; the test is `unittests/FEXLinuxTests/tests/signal/signal_sra_state.32.cpp`.
 
 **Delivering a guest signal [src].** `HandleDispatcherGuestSignal()`:
@@ -256,10 +256,10 @@ The code buffer and the L2 cache are shared per process; the L1 cache and call-r
 
 | Lock | Kind | Held for | Rule |
 |---|---|---|---|
-| `ThreadCreationMutex` | `std::mutex` | the thread list | taken first in `InvalidateGuestCodeRange`, `NotifyPause`, `Stop` |
+| `ThreadCreationMutex` | `FEXCore::ForkableUniqueMutex` | the thread list | taken first in `InvalidateGuestCodeRange`, `NotifyPause`, `Stop` |
 | `CodeInvalidationMutex` | `WritePriorityMutex` | unique: invalidation and Mono writes; shared: compiling and linking | always with signals deferred (`GuardSignalDeferringSection`); taken after `ThreadCreationMutex` |
-| `CodeBufferListLock` | mutex | the list of code buffers | inside `CodeInvalidationMutex` |
-| `VMATracking.Mutex` | shared mutex | guest VMA list | `MaskSignalsAndLockMutex` in the SIGSEGV handler, `GuardSignalDeferringSection` elsewhere |
+| `CodeBufferListLock` | `std::mutex` | the list of code buffers | inside `CodeInvalidationMutex` |
+| `VMATracking.Mutex` | `FEXCore::ForkableSharedMutex` | guest VMA list | `MaskSignalsAndLockMutex` in the SIGSEGV handler, `GuardSignalDeferringSection` elsewhere |
 | `InlineTail->SpinLockFutex` | spin lock | one block during back-patching | taken inside a SIGBUS handler: never block on anything else under it |
 | `StrictSplitLockMutex` | spin lock | split-lock emulation | only with `StrictInProcessSplitLocks` |
 
@@ -273,7 +273,7 @@ The code buffer and the L2 cache are shared per process; the L1 cache and call-r
 
 `InitAllocator()` then:
 1. steals all of `[0, 4 GiB)`;
-2. drains jemalloc's reserves until a `malloc` fails, so FEX's own allocations can never land below 4 GiB;
+2. drains jemalloc's reserves until a `malloc` fails, so that FEX's own allocations do not land below 4 GiB (the code's TODO: "It's unclear how reliably this exhausts those reserves");
 3. gives the low 4 GiB back for the guest.
 
 **Guest mappings [src].** `GuestMmap` sends every 32-bit guest mapping, and every 64-bit one with `MAP_32BIT` (0x40, `X86_64_MAP_32BIT`), to `Get32BitAllocator()`, a `MemAllocator32Bit` (`Create32BitAllocator`). It is a bitmap of the 2^20 pages of 4 GiB:
@@ -293,7 +293,7 @@ The code buffer and the L2 cache are shared per process; the L1 cache and call-r
 - **I4.** Code invalidation holds `CodeInvalidationMutex` uniquely; compilation and linking hold it shared. The `try_lock() == false` asserts in `InvalidateCodeBuffersCodeRange` and `InvalidateThreadCachedCodeRange` check it.
 - **I5.** Any FEX section that takes a lock which a signal path might also take must defer signals (`GuardSignalDeferringSection`, or `MaskSignalsAndLockMutex` inside a signal handler).
 - **I6.** A guest signal handler's frame is built from spilled state; at the time of the fault, guest state is exact only at x86 instruction granularity (`RestoreRIPFromHostPC`).
-- **I7.** For a 32-bit guest, no FEX host allocation is below 4 GiB (`InitAllocator`).
+- **I7.** For a 32-bit guest, no FEX host allocation is meant to be below 4 GiB (`InitAllocator`; its own TODO doubts that the jemalloc drain is reliable).
 
 ## Pitfalls
 
