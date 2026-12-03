@@ -42,7 +42,7 @@ meson.options ──► meson.build (top) ──► src/meson.build ──► sr
 | `.ci-farms/`, `.ci-farms-disabled/` | One empty file per test farm; moving it to `.ci-farms-disabled/` turns that farm's jobs off | `.gitlab-ci/farm-rules.yml` |
 | `docs/` | reStructuredText docs; `docs/relnotes/`, `docs/release-calendar.csv`, `docs/ci/` | |
 
-Other top-level `src/` directories (`amd`, `intel`, `nouveau`, `panfrost`, `asahi`, `broadcom`, `etnaviv`, `imagination`, `gallium`, `mesa`, `glx`, `egl`, `gbm`, `kosmickrisp`, `gfxstream`, `virtio`, `microsoft`, `poly`, …) belong to other drivers and APIs. A Turnip build does not compile them. Five of them are closed to AI-written changes ([00](../00-ai-rules.md#mesa)).
+Other top-level `src/` directories (`amd`, `intel`, `nouveau`, `panfrost`, `asahi`, `broadcom`, `etnaviv`, `imagination`, `gallium`, `mesa`, `glx`, `egl`, `gbm`, `kosmickrisp`, `gfxstream`, `virtio`, `microsoft`, `poly`, …) belong to other drivers and APIs. A Turnip build does not compile them. Five of them (`asahi`, `nouveau`, `panfrost`, `imagination`, `poly`), plus Intel's Jay compiler and the Asahi, Nouveau and Panfrost Gallium drivers, are closed to AI-written changes ([00](../00-ai-rules.md#mesa)).
 
 ## 3. `src/freedreno/`, directory by directory
 
@@ -54,7 +54,7 @@ Other top-level `src/` directories (`amd`, `intel`, `nouveau`, `panfrost`, `asah
 | `src/freedreno/common/` | The device table (`freedreno_devices.py`, `freedreno_dev_info.py`), the per-generation wrapper headers (`fd6_hw.h`, `fd6_pack.h`, `fd_hw_common.h`), `freedreno_common.h` (`FD_GENX`), UBWC, LRZ, guardband and rd-dump helpers | Yes |
 | `src/freedreno/isa/` | The ir3 instruction set as isaspec XML (`ir3.xml`, `ir3-cat0.xml` … `ir3-cat7.xml`), `encode.c`, `ir3-disasm.c` | Yes, through ir3 |
 | `src/freedreno/ir3/` | The shader compiler: NIR to ir3, scheduling, register allocation, assembly ([09](09-ir3-compiler.md)) | Yes |
-| `src/freedreno/ir2/` | The A2xx compiler (only a disassembler is left here) | No |
+| `src/freedreno/ir2/` | The A2xx disassembler (`disasm-a2xx.c`) | No |
 | `src/freedreno/fdl/` | Image layout (`fd6_layout.c`), format tables (`fd6_format_table.c`), views (`fd6_view.cc`), tiled copies, LRZ layout | Yes ([08](08-turnip-images-formats-blits.md)) |
 | `src/freedreno/drm/` | `libfreedreno_drm`, the buffer and submit layer of the **Gallium** driver | No. Turnip has its own kernel back ends (`src/freedreno/vulkan/tu_knl.cc` and the files it dispatches to) |
 | `src/freedreno/perfcntrs/` | Counter tables per generation (`fd8_perfcntr.c` for A8xx) and the `fdperf` tool | Yes (`libfreedreno_perfcntrs`) |
