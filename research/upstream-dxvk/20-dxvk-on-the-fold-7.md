@@ -40,7 +40,7 @@
 
 ## 2. What DXVK decides when it meets these drivers
 
-DXVK recognises drivers by `driverID`: Turnip is `VK_DRIVER_ID_MESA_TURNIP` (18), Qualcomm's own driver `VK_DRIVER_ID_QUALCOMM_PROPRIETARY` (8). Code facts are **[doc]**; which A830 driver lists which extension comes from FauxVkDB reports of other Adreno 830 devices, collected by the Turnip research (`research/turnip-adreno830/data/`, branch `claude/turnip-adreno830-research`, not merged when this was written) **[8E]**. *Corrected 3 Dec 2026 ([the Turnip research](../turnip-adreno830/README.md)):* merged since; the lists are in [`a830-vulkan-extensions-by-driver.tsv`](../turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv).
+DXVK recognises drivers by `driverID`: Turnip is `VK_DRIVER_ID_MESA_TURNIP` (18), Qualcomm's own driver `VK_DRIVER_ID_QUALCOMM_PROPRIETARY` (8). Code facts are **[doc]**; which A830 driver lists which extension comes from FauxVkDB reports of other Adreno 830 devices, collected by the Turnip research (`research/turnip-adreno830/data/`, branch `claude/turnip-adreno830-research`, not merged when this was written) **[8E]**. *Corrected 3 Dec 2026 ([the Turnip research](../turnip-adreno830/README.md)):* merged since; the lists are in [`a830-vulkan-extensions-by-driver.tsv`](../turnip-adreno830/data/a830-vulkan-extensions-by-driver.tsv). *Corrected 3 Dec 2026 (chain D11.22, D11.30):* most of those reports are from Galaxy S25-family phones **[8E]**, but the One UI 9 build's list includes another owner's Fold 7 (an SM-F966U) **[F7]**, so the [8E] marks in this section and in section 4 cover both.
 
 | Decision | With Turnip | With Qualcomm's driver | Where in DXVK |
 |---|---|---|---|
@@ -138,7 +138,7 @@ DXVK's example file itself says an external limiter (MangoHud, Gamescope) works 
 - **What games see:** 11,327 MB of "video memory" and the same again as shared memory **[F7]**. GTA V Enhanced asks for 4 GB, so it will not complain **[inferred]**.
 - **What DXVK does with it:** nothing is enforced on a unified-memory device. DXVK allocates in 4–256 MiB chunks, frees idle chunks after a while and never evicts (chapter 05) **[doc]**. Android's low-memory killer is the real limit **[inferred]**.
 - **The lever that worked elsewhere:** `DXVK_CONFIG=dxgi.maxDeviceMemory=2048;dxgi.maxSharedMemory=2048` makes the game itself budget less. Without it, a game on a Mali phone grew to 5.4 GB and died after about 8 minutes; with it, it passed two 45-minute soaks ([FPS notes](../fps/notes/gtav-measurements.md) claim gtav-measurements-28) **[other]**. The repository's rule is to add it only if memory keeps growing ([FPS 01](../fps/01-action-plan.md)).
-- **Driver difference:** with Turnip, `QueryVideoMemoryInfo` budgets follow free memory; with Qualcomm's driver they would equal the whole heap, so a game that trusts the budget would plan for 11 GB **[doc]** + **[8E]** + **[inferred]**.
+- **Driver difference:** with Turnip, `QueryVideoMemoryInfo` budgets follow free memory; with Qualcomm's driver they would equal the whole heap, so a game that trusts the budget would plan for 11 GB **[doc]** + **[8E]** + **[inferred]**. *Corrected 3 Dec 2026 (chain L14.9):* 11 GB is Turnip's heap (three quarters of RAM). Qualcomm's driver reports a heap of 15,103 MiB with no budget (the phone's 1 Dec log), so on it such a game would plan for about 15 GB.
 
 ## 7. Which DXVK for GTA V on the Fold 7
 

@@ -31,6 +31,8 @@ Wine side: the wiki asks for **Wine 10.1+** for winevulkan support; the README's
 
 ## 2. The 53 required features, grouped, and what DXVK uses them for
 
+*Corrected 3 Dec 2026 ([data/vulkan-features.tsv](data/vulkan-features.tsv); chain D14.2):* the headings below said 15 Vulkan 1.2 rows, 9 Vulkan 1.3 rows and 6 extension entries, which makes 54. The lists under them, and the data table, hold 22 + 2 + 14 + 8 + 7 = 53; the headings now say so.
+
 The table is the `ENABLE_FEATURE(..., true)` and `ENABLE_EXT(..., true)` entries in `dxvk_device_info.cpp`. The "used for" column is my reading of how the D3D frontends and the backend use each one **[doc]** for the list, **[inferred]** where the use is not spelled out in a comment.
 
 ### Vulkan 1.0 core (22)
@@ -62,15 +64,15 @@ The table is the `ENABLE_FEATURE(..., true)` and `ENABLE_EXT(..., true)` entries
 
 `shaderDrawParameters` (`SV_VertexID`/`SV_InstanceID` with base offsets) and `storageBuffer16BitAccess` (16-bit loads/stores in raw/structured buffers).
 
-### Vulkan 1.2 (15)
+### Vulkan 1.2 (14)
 
 `bufferDeviceAddress`; `descriptorIndexing` plus `descriptorBindingSampledImageUpdateAfterBind`, `descriptorBindingUpdateUnusedWhilePending`, `descriptorBindingPartiallyBound` and `runtimeDescriptorArray` (the binding model of chapter 08); `hostQueryReset`; `samplerMirrorClampToEdge` (D3D `MIRROR_ONCE`); `scalarBlockLayout`; `shaderInt8`; `storageBuffer8BitAccess`; `timelineSemaphore` (all CPU↔GPU tracking in DXVK is timeline-based); `uniformBufferStandardLayout`; `vulkanMemoryModel` (UAV coherency, `globallycoherent`).
 
-### Vulkan 1.3 (9)
+### Vulkan 1.3 (8)
 
 `inlineUniformBlock`, `computeFullSubgroups`, `dynamicRendering` (DXVK has no `VkRenderPass` objects at all), `maintenance4`, `shaderDemoteToHelperInvocation` (D3D `discard` semantics: the pixel keeps contributing to derivatives), `shaderZeroInitializeWorkgroupMemory` (zero-initialised groupshared memory, on for every D3D11 shader since 2.7), `subgroupSizeControl`, `synchronization2` (every barrier DXVK records is a `VkDependencyInfo`).
 
-### Extensions (6 entries, 5 extensions plus the swapchain)
+### Extensions (7 entries: 5 extensions, `VK_EXT_robustness2` with two features, plus the swapchain)
 
 | Extension (feature) | Used for |
 |---|---|
