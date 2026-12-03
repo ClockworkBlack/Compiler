@@ -10,6 +10,7 @@
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
 > - Turnip is 1.5–2× slower than the system driver in Ocarina (corrected 3 December 2026: 22–25.6 against 18 fps in the one same test, on an Adreno 840)
 > - Anka issue #16 does not apply to the Fold 7 (corrected 3 December 2026: the maintainer reads it as the game's own code, like #12 on an Adreno 830)
+> - GameNative's default Proton is rebuild 12 (corrected 3 December 2026: rebuild 13 since 22 Nov, PR #2488; research/gamenative 01 and 02)
 > - Samsung RAM Plus is compressed RAM, not storage swap (corrected 3 December 2026 by [report 13, firmware and Android](13-fold7-firmware-and-android/06-open-questions-answered.md), answer 18: it is zram, and the same-chip kernel can also write compressed pages back to storage; which the owner's phone does is unread)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md), [report 04](04-native-arm64-builds-vs-avx-translation.md) and [report 05](05-day-one-system-for-new-recompilations.md). It corrects several items in report 05 (table in §1). Lightly edited for this repository: quotations were shortened or paraphrased, first-person phrasing and private usernames were removed, and the source list was appended at the end. Mirrors, look-alike repositories, third-party download and launcher pages, unvetted forks and low-quality secondary sites were left out of that list. Measured facts are kept apart from inference and estimates. No dumping procedure is given or endorsed. General information, not legal advice.
@@ -56,7 +57,7 @@ The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today 
 | NX2navi → Triforce | v0.12.0 | v0.12.0 was NX2navi's last version (15 Nov). NX2navi merged into **Triforce** (git.triforceproject.com, GPL-3.0) |
 | Banana Native | 0.3.12 era, Ocarina "experimental" | **v0.3.54 stable (28 Nov 2026)**, 11 games in the README. Ocarina is still Experimental, but the README says it plays on the system driver and on Turnip with full foliage. **The lead maintainer changes to Wick3dPhant0m on 30 Nov 2026**, with a new signing key (§2) |
 | Stock driver | neither the stock driver nor Turnip exposes mesh shaders | Still true for `VK_EXT_mesh_shader` on the A830. But Banana Native now *recommends* the system driver for Ocarina (from driver version 0x80320000) and calls Turnip 1.5–2× slower here (its game note's one test: 22–25.6 against 18 fps, about 1.2–1.4×; corrected 3 Dec 2026) |
-| GameNative Proton | 11.0-2 rebuild 10 | **Rebuild 12 + FEX 2611-gn-7** became the default for new containers (PR #2454, merged 17 Nov 2026). Proton-wine **11.0-3** builds appeared on 26 Nov 2026 |
+| GameNative Proton | 11.0-2 rebuild 10 | **Rebuild 12 + FEX 2611-gn-7** became the default for new containers (PR #2454, merged 17 Nov 2026). Proton-wine **11.0-3** builds appeared on 26 Nov 2026. **Corrected 3 Dec 2026:** rebuild 13 (`proton-11.0-2-arm64ec-13`) replaced rebuild 12 on 22 Nov (PR #2488) and is GameNative 1.4.1's default ([research/gamenative 01, 02](gamenative/02-what-gamenative-sets-on-a-fold-7.md)) |
 | Anka Native's repository | linked a look-alike copy | The author's repository is **EddizEge/AnkaNative** |
 | "25–30 fps" press figure | reported as a frame rate | It was frame-generated: about 15 fps base, per 9to5Google (§3.3) |
 | New projects | — | **Hokkaido** (an Android Switch 2 emulator that embeds Banana Native as a second engine), **Recompia v0.18.1** (an Android APK that builds *Pokopia* on the phone), **Echora** (a Rust ahead-of-time recompiler for Ocarina, PC only) |
@@ -281,7 +282,7 @@ New **path kind** `android-native-runner`, with attributes:
 
 | Category | Ladder (best first) |
 |---|---|
-| Windows store games (GTA V Legacy) | GameNative bionic container (Proton 11.0-2 rebuild 12 or 11.0-3, FEX 2611-gn-7, DXVK) → Winlator → PC streaming |
+| Windows store games (GTA V Legacy) | GameNative bionic container (Proton 11.0-2 rebuild 13 or 11.0-3, FEX 2611-gn-7, DXVK; corrected 3 Dec 2026: rebuild 12 was the default only from 17 to 22 Nov) → Winlator → PC streaming |
 | Windows recompiles and decomp ports (N64, Xbox 360-class) | Native APK → self-built Windows ARM64 binary in Proton → Windows x64 under FEX → Linux ARM64 → streaming |
 | Switch 2-class recompiles | Native runner APK → Android recompile APK → stream the PC recompile → Android emulator |
 | Console emulation (NFL Street Reborn via Dolphin) | Dolphin for Android (native) → streaming |
@@ -355,7 +356,7 @@ exclude_from_repo: [game_files, packs, pipeline_caches, keys, firmware, apks, dr
 - In-game VSync off; GPU floor and phantom-process setting unchanged.
 - Compare average fps, 1% lows and p99 frame time over 3 runs each.
 - **Pass:** within ±5% average and ±10% 1% lows of the report 05 baseline, with no new crashes.
-- Also check that the GameNative driver list and container defaults weren't altered. App updates moved new containers to rebuild 12, so pin an existing container's Proton version deliberately.
+- Also check that the GameNative driver list and container defaults weren't altered. App updates moved new containers to rebuild 12 and, on 22 Nov, to rebuild 13 (corrected 3 Dec 2026: GameNative 1.4.1's default), so pin an existing container's Proton version deliberately.
 
 ---
 
