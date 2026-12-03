@@ -21,6 +21,9 @@
 #             count for this project, and research/pool/links/ lists the citations to update
 #   not       look-alike copies and other projects easily mistaken for this one: never pooled, and a citation
 #             of one is listed under "Cites a copy" in research/pool/links/
+#   mirror_of when this entry is a project's official mirror (because its home refuses automated reading,
+#             settings.yaml refused_hosts): the home's host/owner/repo. Citations there count for this entry
+#             (quoted code files carry over; merge requests and issues stay at home, to check by hand)
 #   track     pull requests or issues to follow, besides the ones the research already cites
 #   keywords  words that make a new issue, pull request or commit worth listing (whole words, any case).
 #             Daily projects list every merge; weekly and monthly ones only merges with these words (or a rule's).
@@ -135,12 +138,14 @@ projects:
 
   - id: wine
     name: Wine
-    forge: gitlab
-    server: gitlab.winehq.org
-    repo: wine/wine
+    forge: github
+    repo: wine-mirror/wine
+    mirror_of: gitlab.winehq.org/wine/wine
     tier: b
     tags: true
     known: {release: wine-11.23}
+    learned:
+      - "Read through WineHQ's official GitHub mirror (tags and the master branch): gitlab.winehq.org refuses automated reading (settings.yaml refused_hosts). Merge requests live only on gitlab.winehq.org."
     keywords: [QueryFullProcessImageName, arm64ec, SSBS, services, wintrust]
     why: "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing."
 
@@ -155,6 +160,8 @@ projects:
     known: {release: mesa-26.3.0, note: "Adreno 830 support upstream since 26.1.0; MR 46551 merged 20 Nov 2026 (report 03)."}
     track: [46551]
     keywords: [A830, Adreno 830, A8XX, A840, gen8, KGSL]
+    learned:
+      - "gitlab.freedesktop.org refuses automated reading (settings.yaml refused_hosts), so the pool lists this project to check by hand. New Mesa releases show up through the release notes page (pages.yaml `mesa-relnotes`); Turnip builds for the phone through Banners-Turnip and AdrenoToolsDrivers."
     why: "A Turnip change for the Adreno 830 is a driver A/B arm. For Ocarina, Qualcomm's own driver stays first (Turnip was about 20% slower, FPS 03)."
 
   - id: banners-turnip

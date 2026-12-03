@@ -90,7 +90,7 @@ def link_sources(reg: Registry) -> list[dict]:
     watched = {pg.url.rstrip("/") for pg in reg.pages} | {f.url.rstrip("/") for f in reg.feeds}
     by_host: dict[str, list[str]] = defaultdict(list)
     for url, c in reg.cited.items():
-        if c.cls == "page" and c.host and url.rstrip("/") not in watched:
+        if c.cls == "page" and c.host and url.rstrip("/") not in watched and not reg.refused(c.host):
             by_host[c.host].append(url)
     per_run = int((reg.settings.get("limits") or {}).get("links_per_host", 120))
     recheck = float((reg.settings.get("recheck_days") or {}).get("links", 25))
@@ -102,7 +102,7 @@ def link_sources(reg: Registry) -> list[dict]:
 
 def sources(reg: Registry) -> list[dict]:
     over = reg.settings.get("api_overrides") or {}
-    out = [project_source(reg, p) for p in reg.projects]
+    out = [project_source(reg, p) for p in reg.projects if not p.refused]
     for pg in reg.pages:
         out.append({"id": f"page:{pg.id}", "url": pg.url, "tier": pg.tier, "channel": "api",
                     "endpoint": f"pagewatch:{pg.id}", "pool": {"label": pg.label}})
@@ -157,6 +157,12 @@ def prune(store, days: int = PRUNE_DAYS) -> int:
                               "AND meta NOT LIKE '%\"tracked\": true%'", (cutoff,))
 
 
+def chosen(sid: str, only: list[str]) -> bool:
+    """Whether `only` names this source: by id (p:gamenative), by name (gamenative), or by kind (page:*)."""
+    kind, _, name = sid.partition(":")
+    return any(w == sid or w == name or w == f"{kind}:*" for w in only)
+
+
 def run(paths: Paths, reg: Registry, minutes: float = 25, workers: int = 6, only: list[str] | None = None,
         force: bool = False, log=print) -> dict:
     """Run the due sources (all of `only`, or every source with `force`). Returns {source id: outcome}."""
@@ -165,8 +171,7 @@ def run(paths: Paths, reg: Registry, minutes: float = 25, workers: int = 6, only
         Path(d).mkdir(parents=True, exist_ok=True)
     srcs = sources(reg)
     if only:
-        wanted = set(only)
-        srcs = [s for s in srcs if s["id"] in wanted or s["id"].split(":", 1)[1] in wanted]
+        srcs = [s for s in srcs if chosen(s["id"], only)]
     progress = Progress(Path(cfg["state_dir"]) / "progress.json")
     todo = srcs if (force or only) else due(srcs, progress, cadence(reg))
     log(f"{len(todo)} of {len(srcs)} sources are due")

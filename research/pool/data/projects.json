@@ -1432,13 +1432,13 @@
    "url": "https://github.com/whitebelyash/mesa-tu8"
   },
   "wine": {
-   "forge": "gitlab",
+   "forge": "github",
    "label": "doc",
    "name": "Wine",
    "origin": "registry",
    "read": false,
    "tier": "b",
-   "url": "https://gitlab.winehq.org/wine/wine"
+   "url": "https://github.com/wine-mirror/wine"
   },
   "winebox64-winlator": {
    "forge": "github",

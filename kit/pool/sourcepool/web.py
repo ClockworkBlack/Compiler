@@ -136,6 +136,9 @@ class NewsFeed(_Pinned):
             items = parse_feed(r.content)
         except Exception as exc:  # noqa: BLE001 — a broken feed is that source's error, not the run's
             raise RuntimeError(f"the feed could not be read: {type(exc).__name__}") from None
+        if not items:
+            # a feed always lists its latest posts; none means the site sent something else (a challenge page, an error)
+            raise RuntimeError("the feed lists no items: the site may have sent a page instead of the feed")
         groups = {name: WordSet.of(spec) for name, spec in (cfg.get("groups") or {}).items()}
         own = WordSet.of(cfg.get("keywords") or [])
         skip = phrases(cfg.get("exclude") or [])

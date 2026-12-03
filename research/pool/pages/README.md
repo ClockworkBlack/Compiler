@@ -76,10 +76,6 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - NFL Street Reborn, how to play online (PC only so far)
   - https://nflstreetreborn.com/how-to-play-online
 
-- **dolphin-download** [doc] · checked weekly · not read yet
-  - Dolphin's downloads (beta and development builds, Android included)
-  - https://dolphin-emu.org/download/
-
 - **samsung-security-bulletin** [vendor] · checked weekly · not read yet
   - Samsung's monthly security bulletins
   - https://security.samsungmobile.com/securityUpdate.smsb
@@ -107,6 +103,11 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
 - **android-adpf-thermal** [doc] · checked monthly · not read yet
   - Android's thermal API for games (ADPF)
   - https://developer.android.com/games/optimize/adpf/thermal
+
+- **mesa-relnotes** [doc] · checked weekly · not read yet
+  - Mesa's release notes, newest first (Turnip is part of Mesa)
+  - *Why:* Mesa's GitLab refuses automated reading, so new Mesa releases are seen here: a new line is a new release. Read its notes for Turnip and the Adreno 830 (A8xx) before any driver A/B (FPS 03).
+  - https://docs.mesa3d.org/relnotes.html
 
 - **mesa-freedreno-doc** [doc] · checked monthly · not read yet
   - Mesa's Freedreno and Turnip driver page

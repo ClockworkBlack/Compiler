@@ -120,11 +120,8 @@ pages:
     tier: c
     about: NFL Street Reborn, how to play online (PC only so far)
 
-  - id: dolphin-download
-    url: https://dolphin-emu.org/download/
-    label: doc
-    tier: b
-    about: Dolphin's downloads (beta and development builds, Android included)
+  # Dolphin's own site (dolphin-emu.org) refuses automated reading (settings.yaml refused_hosts): its releases
+  # are followed as tags of github.com/dolphin-emu/dolphin (projects.yaml `dolphin`).
 
   # ---------------------------------------------------------------- The phone, Android and Samsung
   - id: samsung-security-bulletin
@@ -170,6 +167,13 @@ pages:
     about: Android's thermal API for games (ADPF)
 
   # ---------------------------------------------------------------- Drivers and frame generation
+  - id: mesa-relnotes
+    url: https://docs.mesa3d.org/relnotes.html
+    label: doc
+    tier: b
+    about: Mesa's release notes, newest first (Turnip is part of Mesa)
+    why: "Mesa's GitLab refuses automated reading, so new Mesa releases are seen here: a new line is a new release. Read its notes for Turnip and the Adreno 830 (A8xx) before any driver A/B (FPS 03)."
+
   - id: mesa-freedreno-doc
     url: https://docs.mesa3d.org/drivers/freedreno.html
     label: doc

@@ -1,7 +1,7 @@
 {
  "failing": [],
  "last_run": null,
- "rendered": "2026-12-03T06:44:36+00:00",
+ "rendered": "2026-12-03T07:05:14+00:00",
  "sources": {
   "feed:9to5google": {
    "status": "not read yet"
@@ -10,9 +10,6 @@
    "status": "not read yet"
   },
   "feed:androidauthority": {
-   "status": "not read yet"
-  },
-  "feed:dolphin-blog": {
    "status": "not read yet"
   },
   "feed:fex-blog": {
@@ -1362,9 +1359,6 @@
   "p:mastag-linux-cachyos-bc250": {
    "status": "not read yet"
   },
-  "p:mesa": {
-   "status": "not read yet"
-  },
   "p:methanepowered-methanekit": {
    "status": "not read yet"
   },
@@ -1623,9 +1617,6 @@
   "page:android-thermal-mitigation": {
    "status": "not read yet"
   },
-  "page:dolphin-download": {
-   "status": "not read yet"
-  },
   "page:fex-wiki-gtav-enhanced": {
    "status": "not read yet"
   },
@@ -1645,6 +1636,9 @@
    "status": "not read yet"
   },
   "page:mesa-freedreno-doc": {
+   "status": "not read yet"
+  },
+  "page:mesa-relnotes": {
    "status": "not read yet"
   },
   "page:nfl-street-reborn": {

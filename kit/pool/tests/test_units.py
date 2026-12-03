@@ -75,12 +75,15 @@ class Classify(unittest.TestCase):
             self.assertEqual(found["https://x.org/p"].files, ["research/a.md"])
 
 
-def write_registry(root: Path, projects: str, rules: str = "rules: []\n"):
+def write_registry(root: Path, projects: str, rules: str = "rules: []\n", **more: str):
+    """A registry in a temporary repository; `more` adds files by name (settings, pages, feeds)."""
     reg = root / "research" / "pool" / "registry"
     reg.mkdir(parents=True, exist_ok=True)
     (root / "kit").mkdir(exist_ok=True)
     (reg / "projects.yaml").write_text(textwrap.dedent(projects))
     (reg / "rules.yaml").write_text(textwrap.dedent(rules))
+    for name, text in more.items():
+        (reg / f"{name}.yaml").write_text(textwrap.dedent(text))
     return Paths(root)
 
 
@@ -140,6 +143,64 @@ class Registry(unittest.TestCase):
             self.assertEqual(list(bn.cited_items), [("pull", 7)])
             self.assertEqual(len(reg.projects), 2)          # the copy is never pooled
 
+    def test_refused_sites_and_mirrors(self):
+        with tempfile.TemporaryDirectory() as d:
+            paths = write_registry(Path(d), """\
+                projects:
+                  - {id: mesa, forge: gitlab, server: gitlab.freedesktop.org, repo: mesa/mesa, track: [46551]}
+                  - {id: wine, forge: github, repo: wine-mirror/wine, mirror_of: gitlab.winehq.org/wine/wine}
+                """, settings="""\
+                refused_hosts:
+                  gitlab.freedesktop.org: "robots.txt disallows everything (test)"
+                  gitlab.winehq.org: "a bot check (test)"
+                  refuses.example: "403 to crawlers (test)"
+                """)
+            found = {u: cited.classify(u) for u in (
+                "https://gitlab.winehq.org/wine/wine/-/merge_requests/9",
+                "https://gitlab.winehq.org/wine/wine/-/blob/master/dlls/ntdll/env.c",
+                "https://refuses.example/some/page", "https://www.refuses.example/other",
+                "https://fine.example/page")}
+            reg = registry.load(paths, cited=found)
+            mesa, wine = reg.project("mesa"), reg.project("wine")
+            self.assertIn("robots.txt", mesa.refused)
+            self.assertEqual(wine.refused, "")
+            self.assertEqual(len(reg.projects), 2)                 # the home address is no project of its own
+            self.assertEqual(wine.cited_items, {})                 # its merge requests stay at home...
+            self.assertEqual(list(wine.cited_files), [("master", "dlls/ntdll/env.c")])   # ...its code is mirrored
+            ids = {s["id"] for s in collect.sources(reg)}
+            self.assertNotIn("p:mesa", ids)
+            self.assertIn("p:wine", ids)
+            self.assertEqual({s["id"] for s in collect.link_sources(reg)}, {"links:fine.example"})
+            page = render.project_md(reg, mesa, {})
+            self.assertIn("refuses automated reading", page)
+            self.assertIn("https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46551", page)
+            self.assertIn("2 cited pages on refuses.example, www.refuses.example are never checked",
+                          render.links_md(reg, {}, {}))
+
+    def test_a_page_on_a_refused_site_is_an_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            paths = write_registry(Path(d), "projects: []\n", settings="""\
+                refused_hosts: {dolphin-emu.org: "403 to automated clients (test)", "not a host": ""}
+                """, pages="""\
+                pages:
+                  - {id: dl, url: "https://dolphin-emu.org/download/"}
+                """, feeds="""\
+                feeds:
+                  - {id: blog, url: "https://www.dolphin-emu.org/blog/feeds/"}
+                """)
+            with self.assertRaises(registry.RegistryError) as cm:
+                registry.load(paths, cited={})
+            msg = str(cm.exception)
+            self.assertEqual(msg.count("refuses automated reading"), 2)
+            self.assertIn("is not a host name", msg)
+            self.assertIn("needs a why", msg)
+
+    def test_choosing_sources(self):
+        self.assertTrue(collect.chosen("p:gamenative", ["gamenative"]))
+        self.assertTrue(collect.chosen("p:gamenative", ["p:gamenative"]))
+        self.assertTrue(collect.chosen("page:pcgw-gtav", ["feed:xda", "page:*"]))
+        self.assertFalse(collect.chosen("p:gamenative", ["page:*", "gamenative-gamescope"]))
+
     def test_rule_scope(self):
         r = registry.Rule("x", WordSet.of(["a"]), "why", projects=["bn"], kinds=["release"])
         self.assertTrue(r.applies("release", "bn"))
@@ -150,6 +211,19 @@ class Registry(unittest.TestCase):
 
 
 class Parsers(unittest.TestCase):
+    def test_a_feed_without_items_is_an_error(self):
+        class Answer:
+            status, content = 200, b"<html><body><p>Checking your browser</p></body></html>"
+
+        class Fetcher:
+            def get(self, url, **kw):
+                return Answer()
+
+        src = {"id": "feed:x", "url": "https://news.example/feed", "pool": {}}
+        with self.assertRaises(RuntimeError) as cm:
+            list(web.NEWSFEED.crawl(Fetcher(), src, None, None, None, None, None))
+        self.assertIn("no items", str(cm.exception))
+
     def test_firmware_listing(self):
         xml = (b'<?xml version="1.0"?><versioninfo><firmware><version><latest o="16">A1B2C3D4/E5F6/A1B2C3D4/A1</latest>'
                b'<upgrade><value>OLD1OLD2/X/Y/</value></upgrade></version></firmware></versioninfo>')

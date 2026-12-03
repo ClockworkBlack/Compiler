@@ -25,7 +25,7 @@ feeds:
   - {id: samsung-newsroom, url: "https://news.samsung.com/global/feed", site: Samsung Newsroom, label: vendor, tier: a}
   - {id: android-developers-blog, url: "https://android-developers.googleblog.com/atom.xml", site: Android Developers Blog, label: vendor, tier: b}
   - {id: fex-blog, url: "https://fex-emu.com/feed.xml", site: FEX, label: doc, tier: b, all: true}
-  - {id: dolphin-blog, url: "https://dolphin-emu.org/blog/feeds/", site: Dolphin, label: doc, tier: b, all: true}
+  # Dolphin's blog is on dolphin-emu.org, which refuses automated reading (settings.yaml refused_hosts).
 
 # Items whose title or summary has one of these words are skipped, whatever else they match (shopping posts).
 exclude: [deal, deals, discount, discounted, Black Friday, Cyber Monday, giveaway, wallpaper, wallpapers, case,

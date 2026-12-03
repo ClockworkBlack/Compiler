@@ -28,13 +28,6 @@
    "tier": "c",
    "url": "https://source.android.com/docs/core/power/thermal-mitigation"
   },
-  "dolphin-download": {
-   "about": "Dolphin's downloads (beta and development builds, Android included)",
-   "label": "doc",
-   "read": false,
-   "tier": "b",
-   "url": "https://dolphin-emu.org/download/"
-  },
   "fex-wiki-gtav-enhanced": {
    "about": "The FEX wiki's page on GTA V Enhanced (rated Unplayable, last edited 18 May 2026)",
    "label": "doc",
@@ -83,6 +76,13 @@
    "read": false,
    "tier": "c",
    "url": "https://docs.mesa3d.org/drivers/freedreno.html"
+  },
+  "mesa-relnotes": {
+   "about": "Mesa's release notes, newest first (Turnip is part of Mesa)",
+   "label": "doc",
+   "read": false,
+   "tier": "b",
+   "url": "https://docs.mesa3d.org/relnotes.html"
   },
   "nfl-street-reborn": {
    "about": "NFL Street Reborn's own site",

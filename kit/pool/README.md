@@ -6,7 +6,7 @@ The owner's guide (what it reads, labels, how to turn it on) is [research/pool/R
 
 ## How a run works
 
-1. **Registry.** `registry.py` reads `research/pool/registry/*.yaml`, adds every project in `kit/watch/projects.json` the registry doesn't list (weekly), and harvests every URL in the research's text files (`cited.py`): a repository becomes a monthly project, a pull request or issue becomes a tracked item, a code file on a branch becomes a quoted file, and any other page goes to the monthly link check. Downloads, archived copies, API addresses and content pinned to a commit or tag are never re-read. Look-alike copies (`not`) are never pooled; citations at an old address (`moved_from`) count for the project.
+1. **Registry.** `registry.py` reads `research/pool/registry/*.yaml`, adds every project in `kit/watch/projects.json` the registry doesn't list (weekly), and harvests every URL in the research's text files (`cited.py`): a repository becomes a monthly project, a pull request or issue becomes a tracked item, a code file on a branch becomes a quoted file, and any other page goes to the monthly link check. Downloads, archived copies, API addresses and content pinned to a commit or tag are never re-read. Look-alike copies (`not`) are never pooled; citations at an old address (`moved_from`) or at the home of a project read through its official mirror (`mirror_of`) count for the project. Nothing on a site in settings.yaml `refused_hosts` is ever requested: its projects are listed to check by hand.
 2. **Collect.** `collect.py` turns that into OpenCrawl sources, each pinned to an adapter, and runs the due ones (`opencrawl.scheduler.due` and `run_sources`) inside the time budget:
 
    | Source id | Adapter | Reads |
@@ -28,7 +28,7 @@ cd kit/pool
 python -m sourcepool check             # read and check the registry; count the sources (no network)
 python -m sourcepool harvest --cls item  # every cited address, by kind (no network)
 python -m sourcepool run               # read the due sources, then write research/pool/
-python -m sourcepool run --only gamenative,feed:xda --force
+python -m sourcepool run --only gamenative,feed:xda,page:* --force   # by id, name or kind
 python -m sourcepool render            # rewrite research/pool/ from the work database (no network)
 python -m sourcepool status            # what the last run did with each source
 ```
@@ -40,7 +40,7 @@ The work folder is `kit/pool/.work` (or `$POOL_WORK`): OpenCrawl's database, `pr
 [`.github/workflows/source-pool.yml`](../../.github/workflows/source-pool.yml):
 
 - **Tests** on every push or pull request that touches `kit/pool/` or the registry: the registry check and the tests below.
-- **Live check** after the tests on a push or pull request: reads one source of each kind (`--only`), commits nothing, and keeps what it wrote as the run's artifact.
+- **Live check** after the tests on a push or pull request: reads a sample (one project per forge, every watched page and feed, the vendor channels, three sites' cited pages), commits nothing, prints every page it wrote into the job log and keeps them as the run's artifact.
 - **Pool**, daily at 09:41 UTC when the repository variable `POOL_ENABLED` is `true`, or by hand (Actions › Source pool › Run workflow): restores the work folder from the Actions cache, runs for at most 30 minutes, saves the work folder, and commits `research/pool/` to the branch it ran on when anything besides `data/state.json` changed (that file alone once a week). Its job summary lists the new events and the sources that did not finish.
 
 ## Tests
@@ -57,7 +57,7 @@ Offline. `test_pipeline.py` runs the real pipeline, OpenCrawl included, against 
 - **No game material, no personal details.** Only metadata and page text are read; no release asset, firmware or game file is fetched (`cited.py` never classes a download as anything to fetch). Issue authors are not stored. The crawler's User-Agent names the tool, not the owner or this repository.
 - **No regular expressions from the registry.** Keywords and rules are plain phrases matched as whole words (`textmatch.py`), so no edit can make matching slow.
 - **Source text is escaped** before it goes into Markdown (no stray links, emphasis or HTML from a title), and only plain http(s) addresses are linked.
-- **Polite.** OpenCrawl's spacing per host (settings.yaml `host_intervals`), robots.txt for everything but the documented APIs in `api_endpoints`, and a block list: a site that answers with bot protection is left alone for a week.
+- **Polite.** OpenCrawl's spacing per host (settings.yaml `host_intervals`), robots.txt for everything but the documented APIs in `api_endpoints` (each with the reason it may be read), and a block list: a site that answers with bot protection is left alone for a week. A site that refuses automated reading goes into `refused_hosts` with what it answered and when, and is never asked again; the first live check found three (Mesa's and Wine's GitLab, and dolphin-emu.org).
 
 ## Adding a kind of source
 

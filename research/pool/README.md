@@ -19,7 +19,7 @@ Optional: GitHub answers 1,000 requests an hour for the workflow's own token, so
 
 | What | How often | Where it lands |
 |---|---|---|
-| The 14 projects in [registry/projects.yaml](registry/projects.yaml) (Banana Native, GameNative and its Wine daily; FEX, DXVK, vkd3d-proton, Wine, Mesa, drivers, Dolphin and others weekly) | daily or weekly | [projects/](projects/README.md) |
+| The 14 projects in [registry/projects.yaml](registry/projects.yaml) (Banana Native, GameNative and its Wine daily; FEX, DXVK, vkd3d-proton, Wine, drivers, Dolphin and others weekly) | daily or weekly | [projects/](projects/README.md) |
 | The projects in `kit/watch/projects.json` that the registry doesn't list | weekly | projects/ |
 | Every other repository the research cites (about 140) | monthly | projects/ |
 | Every pull request, merge request and issue the research cites (about 230): open, merged or closed | open ones every run, the rest weekly | each project's page |
@@ -30,6 +30,8 @@ Optional: GitHub answers 1,000 requests an hour for the workflow's own token, so
 | Every other page the research cites (about 930): does it still open | monthly | [links/](links/README.md) |
 
 It reads what the sources publish about themselves: release lists, pull request states, page text, feed headlines. It never downloads a release, an APK, firmware or a game file.
+
+**Not read, because the site refuses automated reading** (registry/settings.yaml `refused_hosts`): Mesa's GitLab (its project page lists the merge requests to check by hand; new Mesa releases come from its release notes page instead), Wine's GitLab (Wine is read through its official GitHub mirror), and dolphin-emu.org (Dolphin's releases are its GitHub tags). The pool never tries to get past a refusal.
 
 ## How far to trust each line
 
@@ -77,5 +79,6 @@ Edit a file in [registry/](registry) (on the phone: open the file on GitHub, the
 - **A pull request or issue to follow:** cite it in a report, or add its number to the project's `track`.
 - **A page, a feed, a word:** `pages.yaml`, `feeds.yaml`, `rules.yaml`. Each file explains its fields at the top.
 - **A copy that is not the project:** add it to the project's `not`, so it is never pooled and its citations are listed in links/.
+- **A site that refuses automated reading** (the digest lists it under "Sources that could not be read" as blocked or robots): add it to `refused_hosts` in `settings.yaml` with what it answered and when, and remove its pages and feeds. If the project has an official mirror, point the entry at the mirror and set `mirror_of`.
 
 How it works, and how to run it on a computer: [kit/pool/README.md](../../kit/pool/README.md).

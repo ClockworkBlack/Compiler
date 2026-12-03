@@ -135,7 +135,8 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("run", help="read the due sources, then write research/pool/")
     r.add_argument("--minutes", type=float, default=25, help="time budget (default 25)")
     r.add_argument("--workers", type=int, default=6)
-    r.add_argument("--only", help="comma-separated source ids or names (p:gamenative, gamenative, feed:xda, ...)")
+    r.add_argument("--only", help="comma-separated source ids, names or kinds (p:gamenative, gamenative, feed:xda, "
+                                  "page:* for every watched page)")
     r.add_argument("--force", action="store_true", help="read every source now, due or not")
     r.add_argument("--no-render", action="store_true")
     r.add_argument("--summary", help="append a Markdown report of the run to this file (e.g. $GITHUB_STEP_SUMMARY)")

@@ -60,14 +60,18 @@ jobs:
         run: python -m unittest -v
 
   smoke:
-    name: Live check (a few sources, commits nothing)
+    name: Live check (a sample of sources, commits nothing)
     needs: test
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       POOL_WORK: ${{ github.workspace }}/.pool-work
       GITHUB_TOKEN: ${{ github.token }}
+      # one project per forge (GitHub, a GitHub mirror, two Forgejo servers), every watched page and feed, the
+      # vendor channels, and the link check on three sites
+      SMOKE: >-
+        p:banana-native,p:gamenative,p:wine,p:magicbeandev-longshot,page:*,feed:*,fw:*,steam:*,links:docs.mesa3d.org,links:en.wikipedia.org,links:www.reddit.com
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -75,12 +79,16 @@ jobs:
           python-version: "3.13"
       - name: Install
         run: pip install -r kit/pool/requirements.txt
-      - name: Read one source of each kind
+      - name: Read the sample
         working-directory: kit/pool
         run: |
-          python -m sourcepool run --force --minutes 8 --summary "$GITHUB_STEP_SUMMARY" \
-            --only p:banana-native,p:gamenative,p:mesa,page:dolphin-download,feed:phoronix,fw:sm-f966u1,steam:gtav-legacy,links:docs.mesa3d.org
+          python -m sourcepool run --force --minutes 12 --summary "$GITHUB_STEP_SUMMARY" --only "$SMOKE"
           python -m sourcepool status
+      - name: Show what it wrote (what a daily run would commit)
+        run: |
+          git status --porcelain --untracked-files=all -- research/pool | cut -c4- | grep '\.md$' | while read -r f; do
+            echo "::group::$f"; cat "$f"; echo "::endgroup::"
+          done
       - name: Keep what it wrote
         if: always()
         uses: actions/upload-artifact@v4

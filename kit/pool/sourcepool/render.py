@@ -13,6 +13,7 @@ from pathlib import Path
 
 from . import build
 from .build import Events, nice, q, u
+from .forge import web_item
 from .paths import Paths
 from .registry import Registry
 
@@ -85,7 +86,9 @@ def digest_md(reg: Registry, events: list[dict], state: dict, projects: dict, ha
     from .collect import link_sources
 
     n_links = sum(len(s["pool"]["urls"]) for s in link_sources(reg)) if reg.settings.get("link_check", True) else 0
-    tiers = {t: sum(1 for p in reg.projects if p.tier == t) for t in "abc"}
+    read = [p for p in reg.projects if not p.refused]
+    tiers = {t: sum(1 for p in read if p.tier == t) for t in "abc"}
+    by_hand = len(reg.projects) - len(read)
     last = max((e["date"] for e in events), default=None)
     lines = [
         "# Source pool: what changed", "", GENERATED, "",
@@ -93,12 +96,15 @@ def digest_md(reg: Registry, events: list[dict], state: dict, projects: dict, ha
         "when you next open the repository. It never edits STATE.md or a report: check a change, then update them "
         "(and bump `known` in [registry/projects.yaml](registry/projects.yaml) when a report takes in a new release).",
         "", LABELS_LINE, "",
-        f"**Last change found:** {nice(last) if last else 'none yet'}. **What is read:** {len(reg.projects)} projects "
+        f"**Last change found:** {nice(last) if last else 'none yet'}. **What is read:** {len(read)} projects "
         f"({tiers['a']} daily, {tiers['b']} weekly, {tiers['c']} monthly), {len(reg.pages)} pages, "
         f"{len(reg.feeds)} news feeds, {len(reg.firmware)} firmware listing, {len(reg.steam)} Steam news, and "
-        f"{n_links} other cited pages once a month. Folders: [projects/](projects/README.md) · "
-        f"[pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · "
-        f"[links/](links/README.md)" + (" · [history/](history/)" if has_history else "") + " · [data/](data/).",
+        f"{n_links} other cited pages once a month" +
+        (f"; {by_hand} project{'s' if by_hand != 1 else ''} on sites that refuse automated reading "
+         f"{'are' if by_hand != 1 else 'is'} listed to check by hand" if by_hand else "") +
+        ". Folders: [projects/](projects/README.md) · "
+        "[pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · "
+        "[links/](links/README.md)" + (" · [history/](history/)" if has_history else "") + " · [data/](data/).",
     ]
     failing = [f for f in state.get("failing") or [] if not f["id"].startswith("links:")]
     if failing:
@@ -153,15 +159,18 @@ def item_sort(key: str):
 
 
 def project_md(reg: Registry, p, e: dict) -> str:
+    when = "not read (its site refuses automated reading)" if p.refused else f"checked {TIER_WORDS[p.tier]}"
     lines = [f"# {p.name}", "", GENERATED, "",
-             f"[{p.label}] {FORGE_NAMES[p.forge]} · {p.web_url} · checked {TIER_WORDS[p.tier]} · followed because "
-             f"{origin_words(p)}"]
+             f"[{p.label}] {FORGE_NAMES[p.forge]} · {p.web_url} · {when} · followed because {origin_words(p)}"]
     if p.why:
         lines += ["", f"**Why it matters:** {p.why}"]
     if p.kit_note and p.kit_note != p.why:
         lines += ["", f"**On a new release (kit/watch):** {p.kit_note}"]
     if p.learned:
         lines += ["", "**What the research learned:**"] + [f"- {x}" for x in p.learned]
+    if p.mirror_of:
+        lines += ["", f"**Official mirror of:** https://{p.mirror_of} (its home, where merge requests and issues "
+                      "live; citations there count for this project)"]
     if p.moved_from:
         lines += ["", "**Same project, old address (cite the new one):** " + " · ".join(p.moved_from)]
     if p.not_:
@@ -174,6 +183,20 @@ def project_md(reg: Registry, p, e: dict) -> str:
         lines += ["", f"**Gone:** the repository answers HTTP {repo.get('http', 404)}."]
     if repo.get("archived"):
         lines += ["", "**Archived:** read-only; nothing new will come from it."]
+    if p.refused:
+        lines += ["", f"**Not read: its site refuses automated reading.** {q(p.refused, 300)} Check it by hand: "
+                      f"{p.web_url}" + (f" (releases: {p.web_url}/-/tags)" if p.forge == "gitlab" else "")]
+        items = sorted({(k or ("pull" if p.forge == "gitlab" else "issue"), n) for (k, n) in p.cited_items} |
+                       {(k or ("pull" if p.forge == "gitlab" else "issue"), n) for (k, n) in p.track},
+                       key=lambda kn: (kn[1], kn[0]))
+        if items:
+            lines += ["", "**Pull requests and issues the research follows, to check by hand:**"] + [
+                f"- {'!' if p.forge == 'gitlab' and k == 'pull' else '#'}{n}: {web_item(p.forge, p.web_url, k, n)}"
+                for k, n in items]
+        if p.cited_files:
+            lines += ["", "**Code the research quotes from it:** " +
+                      ", ".join(f"`{path}` on {q(ref, 40)}" for ref, path in sorted(p.cited_files))]
+        return "\n".join(lines) + "\n"
     if not e.get("read"):
         lines += ["", "Not read yet: it is read on the next run that has time for it."]
         followed = sorted({f"{'!' if p.forge == 'gitlab' and k == 'pull' else '#'}{n}" for (k, n) in p.cited_items} |
@@ -258,8 +281,10 @@ def projects_index_md(reg: Registry, projects: dict) -> str:
              "One page per project: its releases, the pull requests and issues the research cites, and the code it "
              "quotes. Daily and weekly projects are in [../registry/projects.yaml](../registry/projects.yaml) or "
              "kit/watch; monthly ones are every other repository the research cites."]
-    for tier, title in (("a", "Checked daily"), ("b", "Checked weekly"), ("c", "Checked monthly (cited)")):
-        ps = sorted((p for p in reg.projects if p.tier == tier), key=lambda p: p.name.lower())
+    for tier, title in (("a", "Checked daily"), ("b", "Checked weekly"), ("c", "Checked monthly (cited)"),
+                        ("refused", "Check by hand (the site refuses automated reading)")):
+        ps = sorted((p for p in reg.projects if (p.tier == tier and not p.refused) or (tier == "refused" and p.refused)),
+                    key=lambda p: p.name.lower())
         if not ps:
             continue
         lines += ["", f"## {title}", ""]
@@ -278,7 +303,9 @@ def projects_index_md(reg: Registry, projects: dict) -> str:
                 bits.append(f"**{repo['status']}**")
             if repo.get("archived"):
                 bits.append("archived")
-            if not e.get("read"):
+            if p.refused:
+                bits.append(q(p.refused, 160))
+            elif not e.get("read"):
                 bits.append("not read yet")
             lines.append(f"- [{p.name}]({p.id}.md) · {p.host}/{p.repo}" + (" · " + " · ".join(bits) if bits else ""))
     return "\n".join(lines) + "\n"
@@ -383,6 +410,8 @@ def links_md(reg: Registry, links: dict, projects: dict) -> str:
 
     data = links.get("links") or {}
     cited_pages = [url for s in link_sources(reg) for url in s["pool"]["urls"]]
+    refused = sorted({c.host for c in reg.cited.values() if c.cls == "page" and c.host and reg.refused(c.host)})
+    n_refused = sum(1 for c in reg.cited.values() if c.cls == "page" and c.host and reg.refused(c.host))
     checked = [url for url in cited_pages if url in data]
     by = {}
     for url in checked:
@@ -392,7 +421,10 @@ def links_md(reg: Registry, links: dict, projects: dict) -> str:
              f"files are followed through the projects, and watched pages through pages/; the other "
              f"{len(cited_pages)} pages are opened once a month to see whether they still work "
              f"({len(checked)} checked so far). Downloads, archived copies and addresses pinned to a commit are "
-             f"never re-read."]
+             f"never re-read." + (f" {n_refused} cited page{'s' if n_refused != 1 else ''} on "
+                                  f"{', '.join(refused)} {'are' if n_refused != 1 else 'is'} never checked: "
+                                  f"{'those sites refuse' if len(refused) != 1 else 'the site refuses'} automated "
+                                  f"reading (registry/settings.yaml `refused_hosts`)." if n_refused else "")]
 
     def section(title: str, urls: list[str], note: str = "", extra=None):
         nonlocal lines

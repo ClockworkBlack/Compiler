@@ -38,6 +38,7 @@ DEFAULT_SETTINGS = {
     "link_check": True,
     "recheck_days": {"files": 3, "links": 25},   # quoted files (tier a; b and c wait twice as long), cited pages
     "allow_private_networks": False,
+    "refused_hosts": {},          # host -> why: sites that said no to automated reading; never sent a request
     "api_overrides": {},          # tests only: {"github": "http://127.0.0.1:port/gh", ...}
 }
 
@@ -78,6 +79,7 @@ class Project:
     learned: list = field(default_factory=list)
     not_: list = field(default_factory=list)
     moved_from: list = field(default_factory=list)
+    mirror_of: str = ""               # host/owner/repo of the project's home when this entry is its official mirror
     track: set = field(default_factory=set)            # {(kind or None, number)}; None: whichever it is
     keywords: list = field(default_factory=list)
     why: str = ""
@@ -87,6 +89,7 @@ class Project:
     cited_items: dict = field(default_factory=dict)   # (kind, number) -> [files]
     cited_files: dict = field(default_factory=dict)   # (ref, path) -> [files]
     cited_urls: int = 0
+    refused: str = ""                 # why its site is never read (settings.yaml refused_hosts), or ""
 
     @property
     def host(self) -> str:
@@ -178,6 +181,10 @@ class Registry:
     def project(self, pid: str) -> Project | None:
         return next((p for p in self.projects if p.id == pid), None)
 
+    def refused(self, host_or_url: str) -> str:
+        """Why this site is never read (settings.yaml refused_hosts), or "" when it may be."""
+        return refused_note(self.settings, host_or_url)
+
     @property
     def look_alikes(self) -> dict[str, str]:
         """lower-case 'host/owner/repo' of every look-alike copy -> the id of the project it is not."""
@@ -187,6 +194,13 @@ class Registry:
     def old_addresses(self) -> dict[str, str]:
         """lower-case 'host/owner/repo' of every old address -> the id of the project that lives on elsewhere now."""
         return {n.lower().strip("/"): p.id for p in self.projects for n in p.moved_from}
+
+
+def refused_note(settings: dict, host_or_url: str) -> str:
+    host = (urlsplit(host_or_url).hostname if "://" in host_or_url else host_or_url) or ""
+    host = host.lower().strip(".")
+    refused = settings.get("refused_hosts") or {}
+    return str(refused.get(host) or refused.get(host.removeprefix("www.")) or "")
 
 
 def _yaml(path: Path) -> dict:
@@ -263,13 +277,16 @@ def load(paths: Paths, cited: dict | None = None, strict: bool = True) -> Regist
                 errors.append(f"{where}: track entries are numbers (or issue:N, pull:N, mr:N), got {n!r}")
         not_ = [str(n).strip("/") for n in raw.get("not") or []]
         moved = [str(n).strip("/") for n in raw.get("moved_from") or []]
-        for n in not_ + moved:
-            _check(n.count("/") >= 2, errors, f"{where}: 'not' and 'moved_from' entries are host/owner/repo, got {n!r}")
+        mirror_of = str(raw.get("mirror_of") or "").strip("/")
+        for n in not_ + moved + ([mirror_of] if mirror_of else []):
+            _check(n.count("/") >= 2, errors,
+                   f"{where}: 'not', 'moved_from' and 'mirror_of' entries are host/owner/repo, got {n!r}")
         seen_ids.add(pid)
         projects.append(Project(
             id=pid, name=str(raw.get("name") or repo), forge=forge, repo=repo, server=server, tier=tier, label=label,
             branch=str(raw.get("branch", "") or ""), tags=bool(raw.get("tags", False)), known=known,
-            learned=[str(x) for x in raw.get("learned") or []], not_=not_, moved_from=moved, track=track,
+            learned=[str(x) for x in raw.get("learned") or []], not_=not_, moved_from=moved, mirror_of=mirror_of,
+            track=track,
             keywords=[str(k) for k in raw.get("keywords") or []], why=" ".join(str(raw.get("why", "")).split()),
             origin="registry"))
 
@@ -304,10 +321,11 @@ def load(paths: Paths, cited: dict | None = None, strict: bool = True) -> Regist
     # ------------------------------------------------------------------ every repository the research cites (tier c)
     look = {n.lower(): p.id for p in projects for n in p.not_}
     old = {n.lower(): p for p in projects for n in p.moved_from}
+    home = {p.mirror_of.lower(): p for p in projects if p.mirror_of}
     for key, items in sorted(cited_mod.by_repo(cited).items()):
         if key in look:
             continue
-        p = old.get(key) or by_key.get(key)
+        p = old.get(key) or home.get(key) or by_key.get(key)
         if p is None:
             first = items[0]
             if first.forge not in FORGES:
@@ -323,12 +341,31 @@ def load(paths: Paths, cited: dict | None = None, strict: bool = True) -> Regist
             by_key[key], by_id[pid] = p, p
         for c in items:
             p.cited_urls += 1
+            if key in home:
+                # cited at the project's home, read through its mirror: the same code at the same paths, but merge
+                # requests and issues stay at home (the mirror numbers its own), so only quoted files carry over
+                if c.cls == "file" and c.path:
+                    k2 = (c.ref, c.path)
+                    p.cited_files[k2] = sorted(set(p.cited_files.get(k2, [])) | set(c.files))
+                continue
             if c.cls == "item" and c.item:
                 p.cited_items.setdefault(c.item, [])
                 p.cited_items[c.item] = sorted(set(p.cited_items[c.item]) | set(c.files))
             elif c.cls == "file" and c.path:
                 k2 = (c.ref, c.path)
                 p.cited_files[k2] = sorted(set(p.cited_files.get(k2, [])) | set(c.files))
+
+    # ------------------------------------------------------------------ sites that refuse automated reading
+    refused = settings.get("refused_hosts") or {}
+    if not isinstance(refused, dict):
+        errors.append("settings.yaml refused_hosts: a mapping of host: why")
+        refused = settings["refused_hosts"] = {}
+    for host, why in refused.items():
+        _check(bool(HOST_RX.match(str(host))), errors, f"settings.yaml refused_hosts: {host!r} is not a host name")
+        _check(bool(str(why or "").strip()), errors,
+               f"settings.yaml refused_hosts: {host} needs a why (what it answered, and when)")
+    for p in projects:
+        p.refused = refused_note(settings, p.host)
 
     # ------------------------------------------------------------------ pages, feeds, vendor channels, rules
     pages = []
@@ -341,6 +378,8 @@ def load(paths: Paths, cited: dict | None = None, strict: bool = True) -> Regist
         _check(_https(pg.url), errors, f"{where}: url must be a web address")
         _check(pg.label in LABELS, errors, f"{where}: label must be one of {', '.join(LABELS)}")
         _check(pg.tier in TIERS, errors, f"{where}: tier must be a, b or c")
+        _check(not refused_note(settings, pg.url), errors,
+               f"{where}: {urlsplit(pg.url).hostname} refuses automated reading (settings.yaml refused_hosts); remove it")
         pages.append(pg)
     feeds_raw = _yaml(reg_dir / "feeds.yaml")
     feeds = []
@@ -354,6 +393,8 @@ def load(paths: Paths, cited: dict | None = None, strict: bool = True) -> Regist
         _check(_https(f.url), errors, f"{where}: url must be a web address")
         _check(f.label in LABELS, errors, f"{where}: label must be one of {', '.join(LABELS)}")
         _check(f.tier in TIERS, errors, f"{where}: tier must be a, b or c")
+        _check(not refused_note(settings, f.url), errors,
+               f"{where}: {urlsplit(f.url).hostname} refuses automated reading (settings.yaml refused_hosts); remove it")
         feeds.append(f)
     news_keywords = {str(name): WordSet.of(spec) for name, spec in (feeds_raw.get("keywords") or {}).items()}
     vendor = _yaml(reg_dir / "vendor.yaml")

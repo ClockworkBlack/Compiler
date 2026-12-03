@@ -26,7 +26,6 @@ One page per project: its releases, the pull requests and issues the research ci
 - [jfg-recompiled](jfg-recompiled.md) · github.com/VibinToast/JetForceGemini-Recompiled · not read yet
 - [lamborghini-recomp](lamborghini-recomp.md) · github.com/alondero/automobililamborghini-recomp · not read yet
 - [longshot](longshot.md) · github.com/longshot-hookshot/Longshot-Ocarina-Recomp · not read yet
-- [Mesa (Turnip)](mesa.md) · gitlab.freedesktop.org/mesa/mesa · not read yet
 - [n64recomp](n64recomp.md) · github.com/N64Recomp/N64Recomp · not read yet
 - [ntsync-android](ntsync-android.md) · github.com/GameNative/ntsync-android · not read yet
 - [oot-native](oot-native.md) · github.com/P1R4N351/oot-android · not read yet
@@ -40,7 +39,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [unleashed-recomp-android](unleashed-recomp-android.md) · github.com/SansNope/UnleashedRecomp-Android · not read yet
 - [vkd3d-proton](vkd3d-proton.md) · github.com/HansKristian-Work/vkd3d-proton · not read yet
 - [wcw-nwo-world-tour](wcw-nwo-world-tour.md) · github.com/jessetbh/WCWvsNWOWorldTourRecomp · not read yet
-- [Wine](wine.md) · gitlab.winehq.org/wine/wine · not read yet
+- [Wine](wine.md) · github.com/wine-mirror/wine · not read yet
 - [zelda64recomp](zelda64recomp.md) · github.com/Zelda64Recomp/Zelda64Recomp · not read yet
 - [zelda64recomp-android](zelda64recomp-android.md) · github.com/linkzenic/Zelda64Recomp-Android · not read yet
 
@@ -186,3 +185,7 @@ One page per project: its releases, the pull requests and issues the research ci
 - [zoerakk/qualcomm-adreno-driver](zoerakk-qualcomm-adreno-driver.md) · github.com/zoerakk/qualcomm-adreno-driver · not read yet
 - [zorrobyte/razr-fold-2026-lindroid](zorrobyte-razr-fold-2026-lindroid.md) · github.com/zorrobyte/razr-fold-2026-lindroid · not read yet
 - [zortos293/Lichii](zortos293-lichii.md) · github.com/zortos293/Lichii · not read yet
+
+## Check by hand (the site refuses automated reading)
+
+- [Mesa (Turnip)](mesa.md) · gitlab.freedesktop.org/mesa/mesa · Its robots.txt disallows the whole site for every crawler, and its API answered 403 (3 Dec 2026).

@@ -12,22 +12,28 @@ min_interval_seconds: 3
 host_intervals:
   api.github.com: 0.5
   git.eden-emu.dev: 1.5
-  gitlab.freedesktop.org: 1.5
-  gitlab.winehq.org: 1.5
   api.steampowered.com: 2
   fota-cloud-dn.ospserver.net: 2
 
 # Documented public APIs whose operators invite programmatic use. robots.txt, written for crawlers that index
-# pages, is not applied to exactly these addresses; spacing, back-off and the block list still are.
+# pages, is not applied to exactly these addresses; spacing, back-off and the block list still are, and any
+# refusal (403, a bot check, 429) stops the pool there at once. Checked on 3 Dec 2026:
 api_endpoints:
-  - api.github.com
-  - git.eden-emu.dev/api/v1
-  - git.magicbean.dev/api/v1
-  - codeberg.org/api/v1
-  - gitlab.freedesktop.org/api/v4
-  - gitlab.winehq.org/api/v4
-  - api.steampowered.com/ISteamNews
-  - fota-cloud-dn.ospserver.net/firmware
+  - api.github.com                        # GitHub's REST API (it has no robots.txt)
+  - git.eden-emu.dev/api/v1               # Forgejo API, documented at /api/swagger; Forgejo's default robots.txt
+  - git.magicbean.dev/api/v1              #   keeps search engines out of /api/
+  - api.steampowered.com/ISteamNews       # Steam Web API, documented for developers; robots.txt disallows all
+  - fota-cloud-dn.ospserver.net/firmware  # Samsung's update listing (version.xml) that phones and update tools
+                                          #   read, one small file a day; its robots.txt address answers 403
+
+# Sites that said no to automated reading. The pool never sends them a request: their projects are listed with a
+# link to check by hand, cited pages there are not checked, and a page or feed there is a registry error. Add one
+# when a run shows "blocked" or "robots" for a site and its robots.txt or its answer confirms it; remove it if the
+# site changes its mind. A project on one of these sites can often be read through an official mirror instead.
+refused_hosts:
+  gitlab.freedesktop.org: "Its robots.txt disallows the whole site for every crawler, and its API answered 403 (3 Dec 2026)."
+  gitlab.winehq.org: "Its robots.txt disallows /api/ for every crawler, and its API answers with a bot check (Anubis) (3 Dec 2026). Wine is read through its official mirror, github.com/wine-mirror/wine."
+  dolphin-emu.org: "It answers 403 to automated clients, robots.txt included, which means read nothing (3 Dec 2026). Dolphin's releases are tags on github.com/dolphin-emu/dolphin."
 
 # What one run may do.
 limits:
