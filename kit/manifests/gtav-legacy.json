@@ -19,7 +19,7 @@
       "app": {
         "package": "app.gamenative",
         "min_version": "1.4.1",
-        "android17_note": "needs GameNative PR #2520 (merged 27 Nov 2026, after v1.4.1); kit/gamenative builds it with the kit's patches"
+        "android17_note": "prefer a GameNative build with PR #2520 (merged 27 Nov 2026, after v1.4.1) as the safe choice: the crash it fixes was reproduced only on a later Android 17 base than One UI 9's (FPS research 06); kit/gamenative builds it with the kit's patches; never pick Vortek"
       },
       "launch": {
         "game_source": "STEAM",
