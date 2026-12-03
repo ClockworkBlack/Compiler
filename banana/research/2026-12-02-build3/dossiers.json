@@ -1615,7 +1615,7 @@
           "L3 line 1229 (lifecycle): 178.09 s of process CPU. vk-prewarm 51.98 s (29 %), the game's '0x105d Optimize' thread 14.21 s, vk-replay 13.16 s, main thread 9.02 s, vk-enc 6.61 s.",
           "L3 longframes: vk-prewarm is the busiest thread in most gameplay frames, e.g. line 1521 (f1848) 503 of 508 ms, line 1533 (f1860) 372 of 380 ms, line 1123 (f1629) 276 of 289 ms.",
           "Compiles over 50 ms that were logged (vka_pso.c 660-668 caps these lines at 200): L2 has 193 totalling 99.1 s (mean 513 ms); L3 has 200 totalling 120.8 s (mean 604 ms), 199 of them 'pipeline cache miss'.",
-          "None of L1-L3 contains the prewarm completion line 'prewarm: N of N pipeline keys in …' (vka_pso.c line 1303).",
+          "None of L1-L3 contains the prewarm completion line 'prewarm: N of N pipeline keys in …' (vka_pso.c line 1303). [Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), dm/gfx/vk_android/vka_pso.c lines 1245–1249 and 1275–1289, read 3 Dec 2026; the F7 build's source export, refs/builds/banana-f7-review commit 503e1228, src/dm/gfx/vk_android/vka_pso.c lines 1355–1356; chain D18.44): the completion line, written when the last prewarm thread finishes, reads 'prewarm: N of M pipeline keys in X s …; K left out'. N leaves out the keys whose compile did not finish in an earlier run, so a finished warm-up can end below M.]",
           "L1 lines 350-354: a 7.7 MB cache (231 shaders) next to a 3,456-key prewarm list. L3 lines 361-365: a 66.5 MB cache, 3,469 keys, 128 long compiles. L3 line 581: 'background compiles 1 at once (by memory)'.",
           "L3 line 1413: 95,861 ms spent creating pipelines by frame 1800. L2 line 1292: 93,716 ms by frame 1200. The fork's manifest notes that the official pack's cache does not travel with Export pack."
         ],
@@ -1632,7 +1632,7 @@
           {
             "id": "C6",
             "verdict": "confirmed",
-            "reasoning": "Checked. Lifecycle line 1229: vk-prewarm 51.98 s of 178.09 s. In gameplay long frames vk-prewarm used 199-503 ms of each 263-508 ms window (lines 1123-1533), and about 250-310 ms of about 300 ms in L2 (lines 1328-1359). Logged prewarm compiles: 193 lines, 99.1 s (L2); 200 lines (capped), 120.8 s (L3). In L3, 92.1 s of logged compiles fall before frame 1800, against 95.9 s of all pipeline creation (line 1413), so nearly all creation time was prewarm cache misses. No 'prewarm: N of N' line appears in any log.",
+            "reasoning": "Checked. Lifecycle line 1229: vk-prewarm 51.98 s of 178.09 s. In gameplay long frames vk-prewarm used 199-503 ms of each 263-508 ms window (lines 1123-1533), and about 250-310 ms of about 300 ms in L2 (lines 1328-1359). Logged prewarm compiles: 193 lines, 99.1 s (L2); 200 lines (capped), 120.8 s (L3). In L3, 92.1 s of logged compiles fall before frame 1800, against 95.9 s of all pipeline creation (line 1413), so nearly all creation time was prewarm cache misses. No 'prewarm: N of N' line appears in any log. [Corrected 3 Dec 2026 (chain D18.44): the completion line reads 'prewarm: N of M …; K left out', and N can stay below M.]",
             "correction": "Minor. 'One at a time' holds for L3 (line 380). L1 and L2 started with 4 at once (lines 356/355) and fell to 1 as MemAvailable dropped. Compile times are wall time at nice 10: line 1230 took 2,659 ms with only 588 ms of stage compiles."
           }
         ]
@@ -1873,7 +1873,7 @@
         "id": "CL2",
         "name": "One idle warm-up run to finish the prewarm",
         "kind": "user_setting",
-        "what": "If copying is not possible: start F7 with the phone cool and other apps closed (free RAM lets extra prewarm threads run past the 4,096 MiB gate), and leave it at the title screen until the log shows 'prewarm: N of N pipeline keys in … s … made'. That line comes from vka_pso.c 1303; no session has printed it so far.",
+        "what": "If copying is not possible: start F7 with the phone cool and other apps closed (free RAM lets extra prewarm threads run past the 4,096 MiB gate), and leave it at the title screen until the log shows 'prewarm: N of N pipeline keys in … s … made'. That line comes from vka_pso.c 1303; no session has printed it so far. [Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), dm/gfx/vk_android/vka_pso.c lines 1245–1249 and 1275–1289, read 3 Dec 2026; chain D18.44): wait for 'prewarm: N of M pipeline keys in … s …; K left out'. N can stay below M, since keys whose compile did not finish in an earlier run are left out: the line itself, not N reaching M, marks the end of the warm-up.]",
         "expected_effect": "Later gameplay sessions lose the roughly one core of background compiling (C6). The time needed is unknown, likely 10-30 minutes: each session so far added at least 200 compiles averaging 0.5-0.6 s, and about half of the 3,469 keys may remain (inference).",
         "evidence": "C6. L3 line 581: one compile at a time by memory. Prewarm thread setup at vka_pso.c 1214-1240 (DM_VK_PREWARM_MEM_MB 4096 from patch 0003).",
         "risk": "The phone warms during the run, so do it before playing, not between sessions. It converges only if the driver keeps what it compiled; the cache growing from 7.7 to 45 to 66.5 to 77 MB suggests it does.",

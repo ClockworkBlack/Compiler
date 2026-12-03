@@ -1,6 +1,6 @@
 # Banana Native F7 builds 3 and 4: cool the phone, measure the flicker on this driver, fix the measured draw losses, then settle Keep cave walls
 
-Multi-agent analysis of three Fold 7 logs (1 Dec 2026), our fork and upstream: 6 specialists, 2 verifiers per finding, 3 plan designers, 3 judges, 1 synthesis. Then build 3's patches were implemented, reviewed and fixed (`patch-reviews.json`). Logs: log1 659ef007 (fa69b84, crash), log2 b808f6f8 (fa69b84, thermal 3), log3 6aaa2771 (775548bf, thermal 4). Log1 and log2 are not in this repository; log3 is, as [research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log](../../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), and its line numbers below match that file.
+Multi-agent analysis of three Fold 7 logs (1 Dec 2026), our fork and upstream: 6 specialists, 2 verifiers per finding, 3 plan designers, 3 judges, 1 synthesis. Then build 3's patches were implemented, reviewed and fixed (`patch-reviews.json`). Logs: log1 659ef007 (fa69b84, crash; *Corrected* 3 Dec, chain D5.12: no crash or GPU-hang line, Android closed it after it had gone to the background), log2 b808f6f8 (fa69b84, thermal 3), log3 6aaa2771 (775548bf, thermal 4). Log1 and log2 are not in this repository; log3 is, as [research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log](../../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), and its line numbers below match that file.
 
 > **Corrections, 3 December 2026.** Checked against the stored log3, the verifiers' notes in `dossiers.json` and the patches. Fixed in place below, each marked *Corrected*; the JSON files keep their original wording:
 > - The draws skipped while pipelines compiled are running totals: log2 had 52 by frame 900 and 62 by frame 1200, not 52-62 per 300 frames (the checks of flicker F5 and FL10 in `dossiers.json`); log1 had 7,379.
@@ -9,6 +9,8 @@ Multi-agent analysis of three Fold 7 logs (1 Dec 2026), our fork and upstream: 6
 > - Log3's first gameplay pace line (L1131) has a GPU busy p50 of 27.4 ms; the 118.6-346.3 ms range starts at L1185.
 > - Log3's "0.5-6.8 fps" over L1131-L1590 joins three parts: a scene load at 3.8-6.8 fps (L1131-L1208), a window with a trip out of the app at 0.5 (L1246, the lifecycle lines after L1226) and the 3D scene after it at 2.8-4.6 (L1297-L1590). The title and menus held 27.7-30.2 (L484-L853); 21.6 at L961 as the load began.
 > - Keep cave walls' cost against no split on the Odin 3 is about 10 % at every 4th report (village 20.0 → 17.8, field 20.1 → 18.2), not "11-15 %". The field's 16.2 at every 3rd is from a separate warm sweep, and the village was not measured at every 3rd (the checks of S5 and SL6 in `dossiers.json`). Step 12 is marked below; `final.json` (step 12) and `dossiers.json` (the settings summary, S5 and lever SL6) carry a dated note in brackets.
+> - Also marked in place on 3 Dec (the JSON files unchanged): patch 0005 drops to the governor after 30-60 light frames, not about 60 (step 4); PR #548's 4.10 → 2.75 W is not the floor's saving alone (step 4); the rule to start and to stop is the start check and the five-second line, not the overlay dot, with no fixed cool-down time (user actions 1 and 9); RAM Plus stays at its default (user action 2); "a cap would lock nothing" held for log2 only (Not doing); log3's 76 present-interval switches were the game's own requests, and at the 30 cap every present kept 2 vsyncs (Root causes, and PR #710 under Not doing); and log1 has no crash line (the list of logs above).
+> - `dossiers.json` (finding C6, including its second check, and lever CL2) carries a dated note in brackets: the prewarm's end line reads 'prewarm: N of M pipeline keys in …; K left out', and N can stay below M (chain D18.44).
 
 ## Summary
 
@@ -55,7 +57,7 @@ Gameplay is GPU-bound: the replay waits 140-242 ms a frame for the GPU. GPU cycl
 
 What makes it 'less stable':
 - every frame takes 140-640 ms;
-- the game's own controller switched its present interval between 2 and 3 76 times;
+- the game's own controller switched its present interval between 2 and 3 76 times (*Corrected* 3 Dec, chain D7.34 and D7.33: those are the game's requests, 38 of them for 3 vsyncs, and none changed the presentation. At the 30 cap every present kept 2 vsyncs: all 26 pace lines of log3 read 'interval 2 100 %', and no 'frame step: hold' line was logged. The frame step raises the hold to 3 vsyncs, 20 fps, only from a 60 cap);
 - the cold F7 cache kept a prewarm thread busy on about one core (29 % of process CPU);
 - memory pressure put 1.1-4.4 GB of the game in swap.
 
@@ -328,11 +330,11 @@ Why this form:
 
 Do not pick PR #710 (024b2509). Its floor_def makes an unset DM_VK_GPU_FLOOR 0 on this kernel, which also makes the auto floor's top 0.
 
-**Expected:** Title, menus, file select, loading and cutscenes drop to the governor after about 60 light frames (one step on host DCVS). Their span p90 is 2.3-5.7 ms against the 33.3 ms period at the 30 cap (log2 pace L521-L767). Log2 held 607-660 MHz there with the GPU busy 0.1-2.7 ms. Logs 1-2 spent about 25-38 s a session like that.
+**Expected:** Title, menus, file select, loading and cutscenes drop to the governor after about 60 light frames (one step on host DCVS; *Corrected* 3 Dec: after 30-60 light frames in the patch as built, by patch 0005's header; about 60 was this step's expectation). Their span p90 is 2.3-5.7 ms against the 33.3 ms period at the 30 cap (log2 pace L521-L767). Log2 held 607-660 MHz there with the GPU busy 0.1-2.7 ms. Logs 1-2 spent about 25-38 s a session like that.
 
 A span p90 above 32.3 ms takes the highest clock at once, and the floor drops only below 28.3 ms. So gameplay (spans 80-640 ms) keeps today's clocks and fps.
 
-The power saving on this phone is not measured. For scale, PR #548 measured 4.10 → 2.75 W when an auto floor went from 100 to 0 % in another game on an Odin 3. Nothing changes at status 4, where the cap is already 160 MHz.
+The power saving on this phone is not measured. For scale, PR #548 measured 4.10 → 2.75 W when an auto floor went from 100 to 0 % in another game on an Odin 3. *Corrected 3 Dec 2026 (the verifiers' notes on this figure in `dossiers.json`; [report 12, evidence L2](../../../research/12-fold7-heat-fix/evidence/L2-the-runners-gpu-clock-floor.md), row L2-7; chain D18.23):* that is not the floor's saving alone. PR #548 measured it on an AYN Odin 3 [8E] in Donkey Kong Bananza at `DM_FPS_TARGET=60`, on battery, with a medium CPU underclock, `DM_VK_GPU_FLOOR_AUTO=1` and `DM_VK_ADPF_SPAN=100`, and the same before and after also moved the ADPF target from 8.3 to 16.7 ms, so the chain keeps the figure only as a [lead]. Nobody has measured what the floor by itself does to power or heat (row L2-7). Nothing changes at status 4, where the cap is already 160 MHz.
 
 **Risk:** - Not measured on Qualcomm's driver with host DCVS.
 - A scene whose span p90 sits between 28.3 and 32.3 ms can drop to the governor and come back. A drop taken back within 300 frames waits 300-4,800 frames before the next try.
@@ -837,8 +839,8 @@ Its parent is the post-squash 9d7456b0. If GameActivity.java or the manifest con
 
 Before launching:
 - The phone is cool to the touch, off the charger, case off, and nothing else is running.
-- Play only if the overlay's throttle dot is green or yellow. Red means thermal status 2 or worse, headroom 1.0 or more, or the main CPU cluster capped below 65 %.
-- If the dot is red, quit and let the phone cool for 20-30 minutes, screen off, on a hard surface.
+- Play only if the overlay's throttle dot is green or yellow. Red means thermal status 2 or worse, headroom 1.0 or more, or the main CPU cluster capped below 65 %. *Corrected 3 Dec 2026 ([report 12, 02](../../../research/12-fold7-heat-fix/02-start-cool-checklist.md), "The start check" and "Do not go by the dot"; chain D5.24, C5.7):* do not go by the dot. Samsung's 2.0 GHz CPU ceiling for this app is 57 % of the top clock, under the dot's red mark of 65 %, so the dot is expected to be red on this phone even when it is cool. Play only once the start check passes at the title screen: `thermal` 0, `headroom` 0.70 or less and a second `GPU MHz` number of 1200 on the five-second line, the battery at 35 °C or less and no CPU first number under 2.0 on the overlay (`f7 heat check` with a computer).
+- If the dot is red, quit and let the phone cool for 20-30 minutes, screen off, on a hard surface. *Corrected 3 Dec 2026 (report 12, 02, "Why the start matters so much" and step 4; chain C5.10, O9.8):* if any reading of the start check fails, stop the game and let the phone cool with the game closed (screen off, unfolded, case off, unplugged) until the check passes. Use no fixed wait: how fast this phone cools has not been measured.
 
 During play:
 - Never play back to back.
@@ -854,7 +856,7 @@ Log2 ended at status 3, and log3 started at status 4 only about 8 minutes later.
 
 2. Free memory before each session:
 - Restart the phone, open nothing else, and clear Recents.
-- Optional: Settings › Device care › Memory › RAM Plus › Off, then restart.
+- Optional: Settings › Device care › Memory › RAM Plus › Off, then restart. *Corrected 3 Dec 2026 ([report 12, 05](../../../research/12-fold7-heat-fix/05-samsung-settings.md), section 7; [its evidence W11-10](../../../research/12-fold7-heat-fix/evidence/W11-hidden-heat-sources-and-cooling-down.md); [report 11](../../../research/11-claude-fact-check-of-gemini-f7rk-unified.md), section 3, D28c; chain D10.55, C10.5):* leave RAM Plus at its default and record `/proc/swaps` (`adb shell cat /proc/swaps`) before the session. Off does not end compression: a Galaxy S25 Ultra kept a 3 GB zram floor with it off [8E], and Android's own guide says less swap brings its memory kills sooner [doc]. Compare default against off only once cool starts work, one change per run.
 - Don't switch to other apps mid-session.
 
    *Why:* More free memory:
@@ -978,7 +980,7 @@ Afterwards:
 - Check that the next start's '[adv]' line names none of DM_VK_OQ_SPLIT_EVERY, DM_VK_DYN_FILTER, DM_VK_LRZ_TOUCH or DM_VK_OQ_HOLD.
 - Share both logs (game page ⋯ › Share log) and the recordings.
 
-Stop at a red overlay dot.
+Stop at a red overlay dot. *Corrected 3 Dec 2026 ([report 12, 02](../../../research/12-fold7-heat-fix/02-start-cool-checklist.md), "Do not go by the dot" and "During a session"; chain D5.24, L5.20, C5.7):* do not go by the dot. Samsung's 2.0 GHz CPU ceiling for this app is 57 % of the top clock, under the dot's red mark of 65 %, so the dot is expected to be red on this phone even when it is cool: the pair read 1,996 / 1,958 MHz at thermal status 0 on 2 Dec [F7]. Start only once the start check passes (`f7 heat check` with a computer). During the session, pause or stop when the five-second line shows `thermal` 2 or more or a second `GPU MHz` number below 1200, or when the overlay's first CPU number falls below 2.0.
 
    *Why:* Every published fix and split cadence was measured on driver 0x80320048. These sessions rank the flicker causes on this phone's 0x80320027, measure the split's real cost here, and decide every build-4 default (steps 14-19). The second spot keeps Keep cave walls from being dropped on fence counts alone.
 
@@ -992,13 +994,13 @@ Stop at a red overlay dot.
 
 ## Not doing
 
-- **PR #710 as merged (024b2509, floor_def)**: On this host-DCVS kernel it makes an unset DM_VK_GPU_FLOOR 0, which also sets the auto floor's top to 0. Borderline-30 scenes would then run on the governor alone. That is the state in which DKB stuck at 20 fps on the system driver (frame-rate.md), and Ocarina's own controller toggled its interval 76 times in log3. Step 4 keeps #710's menu savings and holds the highest clock in frames near the period.
+- **PR #710 as merged (024b2509, floor_def)**: On this host-DCVS kernel it makes an unset DM_VK_GPU_FLOOR 0, which also sets the auto floor's top to 0. Borderline-30 scenes would then run on the governor alone. That is the state in which DKB stuck at 20 fps on the system driver (frame-rate.md), and Ocarina's own controller toggled its interval 76 times in log3. *Corrected 3 Dec 2026 (chain D7.33, D7.34; [FPS 05](../../../research/fps/05-frame-pacing-frame-generation-upscaling.md), "Added 3 Dec 2026 (chain link 7)"):* the 76 toggles are no sign of that state. They were the game's own requests (38 of them for 3 vsyncs), and at the 30 cap every present kept 2 vsyncs: all 26 pace lines of log3 read `interval 2 100 %`, and no `frame step: hold` line was logged [F7]. The frame step reaches 3 vsyncs (20 fps) only from a 60 cap; at a 30 cap a late frame waits for the next refresh instead. Step 4 keeps #710's menu savings and holds the highest clock in frames near the period.
 - **Keep cave walls off by default now, before the A/B**: It brings back the rock, wall and root drop-outs already seen on v0.3.54. Upstream measured the Death Mountain Trail arch missing in 476 of 540 frames without the split. That the fences still flash with it on does not show the split protects nothing. Build 4 decides it at a split-sensitive spot.
 - **Raising occlusion_split_every to 4-8**: At every 4th report, objects were lost (a stump in 11 of 48 screenshots, canopy pieces in 15 of 80), and the at-risk reports read 0 in 18-43 % of frames at n=4-8. That trades known pop-outs for little.
 - **DM_VK_OCCLUSION=0 as a default**: Upstream: the geometry stays, but lights and fog flicker. It is only restart arm R1. A 'fully visible' variant stays research (step 19).
 - **A live slider for DM_VK_PUSH_AFTER_SET**: A stored Off would silently undo PR #661's fix of the Kokiri root shards. The user did not report shards. If ever needed, an Extra environment line does it for one run.
 - **Holding the prewarm while hot, or the boot hold (#576/#575)**: Holding moves compiles to the frame path or the async threads, which means more skipped draws and pop-in. Ocarina's 3,469 keys would exceed the boot hold's 300 s limit. A one-time warm cache (user action 3) removes the same compile heat.
-- **A 20 fps cap, or a thermal 20-fps step**: At status 3 every gameplay window was already below 20 fps (6.0-17.9), so a cap would lock nothing. Defining dm_thermal_now() on Android would also trigger the iOS cap at state 2.
+- **A 20 fps cap, or a thermal 20-fps step**: At status 3 every gameplay window was already below 20 fps (6.0-17.9), so a cap would lock nothing. *Corrected 3 Dec 2026 (chain D5.4, D5.27; [report 12, 01](../../../research/12-fold7-heat-fix/01-log-analysis.md), section 8; the 08:05 record in [the Ocarina manifest](../../../kit/manifests/oot-switch2.json), `results`):* that holds for log2 (23:20), which stayed under 20 fps at status 3. The official app's 08:05 session of 1 Dec ran a median 20.7 fps in its last 80 s at status 3 [F7], so there a 20 fps step would have had a little to hold. Build 4 later took an opt-in 20 fps hold: patch 0015, Settings › Display › Automatic settings, off by default. Defining dm_thermal_now() on Android would also trigger the iOS cap at state 2.
 - **Thermal-adaptive draw distance**: No adaptive benefit is shown on this phone, and a cut that changes mid-play adds the pop-in the user complains about.
 - **Classic render passes (DM_VK_CLASSIC_RP=1)**: Every graphics pipeline (about 1,800 a run) would be remade against VkRenderPasses, one compile at a time under 4 GB free: a second cold warm-up, with log1's memory-kill risk. GPU time was unchanged on an Adreno 840. Revisit only as a CPU A/B after build 4.
 - **PR #523 (mesh look-ahead across render conditions)**: About 1-2 ms at throttled clocks (Odin 3: -0.7 ms), mergeable:false against our vka_exec.c, and a wrong condition evaluation would skip or draw model draws and clears: a flicker risk for little gain.
