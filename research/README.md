@@ -4,15 +4,16 @@
 
 Every piece of research in this repository, in one place. Start with [STATE.md](STATE.md) (what is true now and what is open). Then come here to find the document that holds the detail.
 
-**To follow the reasoning from the first question to today,** read [../chain/](../chain/README.md): the same material as a chain of thought, with each step's data, logic and conclusions.
+**To follow the reasoning from the first question to today,** read [../chain/](../chain/README.md): the same material as a chain of thought in nineteen links, each step with its data, logic and conclusions. Links 1–9 are the reasoning as it ran; links 10–19 take one layer each: the phone, the GPU and its driver, Turnip, Wine and FEX, DXVK, VKD3D-Proton, GameNative (the app, then its settings), Banana Native, and Dolphin with the native ports. `python3 kit/f7.py chain` asks it questions (`find`, `trace`, `uses`, `open`).
 
-**Reading order for a question:** STATE.md, then the newest report on the topic (the dates below), then its evidence. Older reports were corrected in place, but newer ones overrule them, and the [corrections log](../README.md#corrections-log) lists every change.
+**Reading order for a question:** STATE.md, then the newest report on the topic (the dates below), then its evidence. Older reports were corrected in place, but newer ones overrule them, and the [corrections log](../README.md#corrections-log) lists every change. Three folders of 2 December carry the number 13 (Banana Native, firmware and Android, Wine and Proton): they are parallel tracks, cited elsewhere as "report 13, <topic>".
 
 ## Newest first
 
 | Folder or file | Date | Read it for |
 |---|---|---|
-| [STATE.md](STATE.md) | kept current | The phone's facts, each game's status, fixes and whether they work, decisions, open items, the stale statements fixed, and where |
+| [STATE.md](STATE.md) | kept current | The phone's facts, each game's status, fixes and whether they work, decisions, open items |
+| [STALE-FIXED.md](STALE-FIXED.md) | kept current | Every stale statement newer work overturned, and where it was corrected (moved out of STATE.md on 3 Dec) |
 | [13-fold7-firmware-and-android/](13-fold7-firmware-and-android/README.md) | 2 Dec | **The phone itself: firmware, Android architecture, how it is programmed, coding for it.** The locked boot chain; every SM-F966U1 build and its bootloader binary; the kernel per One UI version; the Adreno driver (Vulkan 1.3.284 on the owner's phone) and the unused updatable-driver hook; the app sandbox; toolchains; profiling without root; an adb [command reference](13-fold7-firmware-and-android/05-reference-commands-glossary.md); the [open questions answered](13-fold7-firmware-and-android/06-open-questions-answered.md) with one adb session for the rest; a [ledger](13-fold7-firmware-and-android/07-verification-ledger.md) of 122 checked claims |
 | [13-banana-native/design-patterns-and-engines/](13-banana-native/design-patterns-and-engines/README.md) | 2 Dec | **Design patterns and engines**: the 14 Banana Native patterns worth copying, each engine's launch intents, config and logs, what one Android app can and cannot do to another, the `f7.launch@1` / `f7.status@1` contract, a manifest@3 sketch, shared services, the licence correction (Banana Native's app is GPL-3.0-or-later as a whole) and a roadmap |
 | [13-banana-native/](13-banana-native/README.md) | 2 Dec | **Banana Native in depth**: identity and lineage (nxnative, Peanuts Native, Hokkaido), how it works, the Fold 7's hardware and thermals, setup with APK checksums, drivers, compatibility, bleeding edge, alternatives, troubleshooting, and the patterns the Compiler project can borrow ([09](13-banana-native/09-compiler-project-relevance.md)). From public sources only: its status box lists where STATE.md overrules it |

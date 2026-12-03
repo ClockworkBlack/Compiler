@@ -646,7 +646,7 @@ None of these was tested on .39. Whether .39 has them is unknown.
 
 ## Contradictions with the repository
 
-1. **`research/STATE.md`, "Stale statements fixed", the `kit/wine/ENHANCED.md` row.**
+1. **`research/STATE.md`, "Stale statements fixed" (since 3 Dec in `research/STALE-FIXED.md`), the `kit/wine/ENHANCED.md` row.**
    - **It says:** "On the Fold 7's driver, tiled resources work and 12_0 is real (probe, 2 Dec)".
    - **What the probe measured.** It ran on Turnip Gen8 V30 through GameNative's Wrapper (`ENHANCED.md` line 51; the probe file's `WRAPPER_*` and `TU_DEBUG` environment). It did not run on the phone's own Qualcomm driver.
    - **The phone's own driver:**

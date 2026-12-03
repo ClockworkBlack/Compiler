@@ -942,7 +942,7 @@ The 1 December build read the panel only at each swapchain and for 300 presents 
 
 These are for the session that updates the repository; this report changed no other file. How to apply them:
 - Reports 01–11 keep their body text. Add each item to the dated note at the top of the report and to the corrections log in the top-level `README.md`.
-- Where a file has a "Stale statements fixed" table (STATE.md among them), add a row there too (CLAUDE.md).
+- Add a row for each fix to [STALE-FIXED.md](../STALE-FIXED.md), where STATE.md's "Stale statements fixed" tables moved on 3 Dec (CLAUDE.md).
 - The eight notes in this folder were not edited either. Where a fact-check corrects a note, the fact-check wins, and this report uses its wording.
 
 Each row gives the line as read on 3 December, a short quote of what it says, and what it should say, with the fact-check that supports it.
