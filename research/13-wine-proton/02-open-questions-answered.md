@@ -23,7 +23,7 @@
 | 9 | Status of proton-wine PRs #142 and #122? | Both merged. #122 is in F7 Wine. **#142 is not**: F7 Wine is built from `a23e5548d1`, GameNative's own release from `63a44331fa`. GameNative's default `proton-11.0-2-arm64ec-13` is that release and contains #142 (confirmed inside the package, [03](03-error-433-upstream-and-default-build.md)) |
 | 10 | Mesa A8xx state, and the newest Turnip builds? | Mesa 26.3.0 (9 Nov) has the 8 October KGSL wait fixes; most A8xx fixes since mid-October are only on Mesa main. Newest builds: StevenMXZ v40 (23 Nov), Banners-Turnip 20261202 (2 Dec) |
 | 11 | Any FEX-vs-Box64 benchmark on a Snapdragon 8 Elite? | **Still none** |
-| 12 | Wine 12.0 schedule? | No freeze announced by 2 Dec. By precedent, 12.0-rc1 on 4 or 11 Dec, final in mid-January 2027 |
+| 12 | Wine 12.0 schedule? | *Corrected 3 Dec 2026:* announced on wine-devel on 4 Nov: 12.0-rc1 and the code freeze on Friday 4 Dec, a release candidate every week, the final "likely around mid-January" 2027 (chain D13.46). Was: no freeze announced by 2 Dec; by precedent 4 or 11 Dec |
 | 13 | Is the error-433 bug (F7 patch 0001) fixed upstream? | **No.** Wine master of 2 Dec still rejects lowercase drive letters. It has never been reported to WineHQ, and no merge request, wine-staging patch or Valve Proton branch fixes it ([03](03-error-433-upstream-and-default-build.md)) |
 | 14 | What is the state of Wine's own Android driver? | Active again in 2026. The Android front-ends do not use it |
 | 15 | Is lazy AFP upstream? Can FEX use TPIDRRO_EL0 for RDTSCP? | Lazy AFP is still only in K1r0h's `xla` branch. FEX uses TPIDRRO_EL0 only when the kernel fills it, which Android kernels do not |
@@ -50,9 +50,9 @@
   - **Proton 11.0-3** (tag = `proton_11.0` head `e78e123`) pins vkd3d-proton `b5cecb2`, the head of vkd3d-proton's `proton-11` branch. That branch is built on v3.0a and **does not** contain the fix.
   - **Proton Experimental** (`experimental_11.0` head `7d2df86`, 25 Nov) pins `30b0eb9`, which **does**.
   - **Proton bleeding-edge** (head `1d3a63c`, 2 Dec) pins `f8c1cae`, which **does**.
-- **GameNative.** Its "VKD3D 3.1" component (`vkd3d-proton-3.1-gn1`) is built from 3.1, so the fix is in its source either way. The repo's earlier reading found it is the x64 build, which runs under FEX inside the ARM64EC container, where the game's hook writes x86 code over x86 code [doc, earlier reading in `research/fps/notes/gap-gtav-enhanced.md`]. Either way the hook should not crash [inferred].
+- **GameNative.** Its "VKD3D 3.1" component (`vkd3d-proton-3.1-gn1`) is built from 3.1, so the fix is in its source either way. The repo's earlier reading found it is the x64 build, which runs under FEX inside the ARM64EC container, where the game's hook writes x86 code over x86 code [doc, earlier reading in `research/fps/notes/gap-gtav-enhanced.md`]. Either way the hook should not crash [inferred]. *Settled 3 Dec 2026 (chain D15.37–D15.39, L15.9):* it is the x64 build [doc]: the gn-3.1 workflow packs `vkd3d-proton-3.1-gn1.wcp` from the x64 build (versionName 3.1-gn1), and the manifest's id 3.1-gn1-0 is that package's. The fix applies only under `#ifdef __arm64ec__`, so the x64 build compiles none of it and needs none. Only the hosted file's own header is unread (chain O15.2).
 
-**What it means for the Fold 7.** Follow [`kit/wine/ENHANCED.md`](../../kit/wine/ENHANCED.md) as written: VKD3D 3.1 in the normal ARM64EC container first. The raw report's "cheapest first" list (x86-64 `dxgi`/`d3d12` first) is not needed as a first step. GameNative's x86-64 process switch (#2548) and a fully x86-64 container stay as fallbacks [inferred]. Other start-up blockers are still possible (the `d3d12core` load check, NVAPI paths when an NVIDIA GPU is reported); see `research/fps/notes/gap-gtav-enhanced.md`. If Enhanced is ever tried in DroidDeck or another Valve-Proton app, pick **Proton Experimental or bleeding-edge**, not 11.0-3 [inferred].
+**What it means for the Fold 7.** Follow [`kit/wine/ENHANCED.md`](../../kit/wine/ENHANCED.md) as written: VKD3D 3.1 in the normal ARM64EC container first. The raw report's "cheapest first" list (x86-64 `dxgi`/`d3d12` first) is not needed as a first step. *Corrected 3 Dec 2026 (chain D15.40, D15.41, L15.11):* its first item is GameNative's normal container already, since DXVK's `dxgi.dll` and VKD3D 3.1 are both x64 builds. GameNative's x86-64 process switch (#2548, the Enable Anti-Cheat mode) and a fully x86-64 container stay as fallbacks [inferred]. Other start-up blockers are still possible (the `d3d12core` load check, NVAPI paths when an NVIDIA GPU is reported); see `research/fps/notes/gap-gtav-enhanced.md`. If Enhanced is ever tried in DroidDeck or another Valve-Proton app, pick **Proton Experimental or bleeding-edge**, not 11.0-3 [inferred].
 
 ## 2. What changed in FEX 2611-gn-13
 
@@ -209,7 +209,7 @@ None of these changes the choice of GameNative for the Fold 7. DroidDeck remains
 - a two-slice Adreno 840 chip ID (`07ea979`, 13 Oct, by GameNative's developer);
 - Danylo Piliaiev's series of `tu/kgsl` fixes of 8 Oct, for example "Correctly merge timestamps and sync files" (`1da50a1`), "Always round up the wait timeout" (`6cb65e6`) and "Correctly interpret poll result in wait_any" (`9dea49d`). Banners-Turnip credits this series (Mesa MR 44838) with the fix that stopped DirectX 12 waiting on the GPU every frame: a DX12 demo went from 378 to 1,422 fps on an Adreno 750 under X11 [doc; other].
 
-**Backported to 26.3.1:** A8XX buffer descriptors use `NUM_ELEMENTS` (`25248e6`) [doc].
+**Backported to 26.3.0** (*corrected 3 Dec 2026*: Mesa's 26.3.0 notes list it, and 26.3.1's have no A8xx line; chain D12.10): A8XX buffer descriptors use `NUM_ELEMENTS` (`25248e6`, !45930), so buffers of 1 GiB and more keep their size [doc].
 
 **Only on main (27.0-devel)** [doc]:
 - splitting very large indirect draws and indirect-count draws on A8xx (`14656ce`, `7638039`, 22 Oct, from a Qualcomm engineer);
@@ -247,11 +247,12 @@ FEX stays the choice for GTA V because Rockstar's launcher works under FEX with 
 
 ## 12. Wine 12.0 schedule
 
-**Answer: not announced. Expect 12.0-rc1 on Friday 4 or 11 Dec 2026 and the final release in mid-January 2027** [inferred from precedent].
+**Answer (corrected 3 Dec 2026): announced. Wine 12.0-rc1 and the code freeze are set for Friday 4 Dec 2026, with a release candidate every week and the final release "likely around mid-January" 2027** [vendor: wine-devel, "Code freeze", 4 Nov 2026; chain D13.46]. *Was: "not announced; expect 12.0-rc1 on Friday 4 or 11 Dec" [inferred from precedent]. This check had looked at GitLab, Bugzilla and the news pages, not at the mailing list.*
 
 - The latest development releases are `wine-11.22` (13 Nov) and `wine-11.23` (27 Nov). Master was still taking changes on 2 Dec (`7736055`) [doc].
-- **Last year's pattern** [doc: WineHQ news]: 10.20 came on 28 Nov 2025, 11.0-rc1 a week later on 5 Dec, weekly release candidates after that, and 11.0 on 13 Jan 2026.
-- WineHQ's GitLab and Bugzilla web pages sit behind an anti-bot check, but their APIs answer plain clients ([03](03-error-433-upstream-and-default-build.md)). Neither showed a 12.0 freeze announcement here.
+- **Last year's pattern** [doc: WineHQ news]: 10.20 came on 28 Nov 2025, 11.0-rc1 a week later on 5 Dec, weekly release candidates after that, and 11.0 on 13 Jan 2026. *Added 3 Dec 2026 (chain D13.47):* the announced rc1 day held every year from 2022 to 2025, and 11.0's candidates paused for two weeks over New Year [doc: the wine-mirror tags; vendor: wine-devel].
+- WineHQ's GitLab and Bugzilla web pages sit behind an anti-bot check, but their APIs answer plain clients ([03](03-error-433-upstream-and-default-build.md)). Neither showed a 12.0 freeze announcement here; it was on the wine-devel list (corrected 3 Dec 2026).
+- **The freeze rule** [vendor: wine-devel, "Welcome to code freeze!", 5 Dec 2025; chain D13.48]: during last year's freeze only small, targeted fixes that mention their bug or app were taken; the changes held back went into 11.1 (23 Jan 2026). If this year's rule is the same [inferred], 0001 can go in during the freeze.
 
 ## 13. The error-433 bug upstream (F7 patch 0001)
 
@@ -260,7 +261,7 @@ FEX stays the choice for GTA V because Rockstar's launcher works under FEX with 
 - No 2026 commit touched that code [doc: Wine's 2026 history].
 - *Settled later the same night ([03](03-error-433-upstream-and-default-build.md), part A):* WineHQ's Bugzilla and GitLab APIs answer plain clients. No bug report and no merge request in any state covers it; all 773 open merge requests still carry the check; wine-staging and Valve's three Proton Wine branches do too [doc].
 
-Patch 0001 already carries a conformance test, so it can go upstream as it is. Filing it is the owner's call (STATE.md, open item 4); before 12.0-rc1 is the natural moment.
+Patch 0001 already carries a conformance test, so it can go upstream as it is. Filing it is the owner's call (STATE.md, open item 4). *Corrected 3 Dec 2026 (chain C13.3):* during the 12.0 freeze, from Friday 4 Dec, its merge request's description must name what it fixes, error 433 in Rockstar's launcher; otherwise it waits for 12.0, about mid-January 2027. Was: "before 12.0-rc1 is the natural moment".
 
 ## 14. Wine's own Android driver
 

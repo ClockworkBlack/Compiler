@@ -59,6 +59,7 @@ WineHQ prefers a merge request with a test over a bug report alone. Patch 0001 a
 - **Merge request.** Send patch 0001 as is: `kernelbase: Accept a lowercase drive letter in QueryFullProcessImageNameW(PROCESS_NAME_NATIVE).` Its test starts the current program again from its own path with the drive letter lowered and compares the native image name with the current process's.
   - On Windows, the patch says, the device path comes back regardless of the letter's case. WineHQ's test machines would confirm that when the merge request runs.
   - Mentioning !11829's author would help, since they are working on the same code.
+  - *Added 3 Dec 2026 (chain D13.46, D13.48, B13.5):* from Friday 4 Dec 2026 Wine is in its 12.0 code freeze. Last year's freeze took only small fixes that name their bug or app, so the merge request's description must say which bug and program it fixes: error 433 in the Rockstar Games Launcher service. Otherwise it waits until after 12.0, about mid-January 2027.
 - **Or a bug report** (component `kernelbase`). Suggested summary:
 
   > QueryFullProcessImageNameW(PROCESS_NAME_NATIVE) fails with ERROR_NO_SUCH_DEVICE when a process was started with a lowercase drive letter

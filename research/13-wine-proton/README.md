@@ -26,8 +26,9 @@
   - Changing one field in the build workflow brings it back. A dry run shows every patch still applies [doc]. *Corrected 3 Dec 2026 ([02](02-open-questions-answered.md), question 9):* all 12 F7 patches and the seven semaphore patches apply; of the build script's 93 patches 92 apply, and the one failure is in GameNative's own list and fails the same way without the F7 patches.
   - Confirmed inside the packages ([03](03-error-433-upstream-and-default-build.md)). GameNative's default `proton-11.0-2-arm64ec-13`, which GTA V's container ran until 1 December, has #142's switch in its `ntdll.so`; F7 7014 does not. Moving the container to F7 Wine therefore also removed semaphore recycling [doc].
 - **Nobody upstream knows about the error-433 bug.** It has never been reported to WineHQ, and no merge request, wine-staging patch or Valve Proton branch fixes it. F7 patch 0001 is the only fix [doc; 03].
-- **GTA V Enhanced's ARM64EC hook problem has a fix, and GameNative already ships it.**
+- **GTA V Enhanced's ARM64EC hook problem has a fix, and GameNative's build cannot hit the problem.**
   - The fix is VKD3D-Proton 3.1 (PR #3217, merged 19 Aug 2026) [doc]. The deep-research report missed it.
+  - *Corrected 3 Dec 2026 (chain D15.37–D15.39, L15.9):* the fix is compiled only into ARM64EC builds. GameNative ships 3.1 as an x64 build (its build recipe and version id), run by FEX, which neither has the fix nor needs it. Only the hosted file's own header is unread (chain O15.2).
   - Valve's own Proton 11.0-3 lacks it; Proton Experimental and bleeding-edge have it [doc]. That matters only for a DroidDeck test.
 - **For DirectX 12, prefer Turnip Gen8 V38 or newer over V30.** V30 is from about May 2026 and predates Mesa's 8 October fixes to how Turnip waits on the GPU. With those fixes, a DirectX 12 demo went from 378 to 1,422 fps on an Adreno 750 [other; inferred for the dates].
 - **Still do not install One UI 9.** GameNative's Android 17 fix (#2520) is only in the 1.4.2 prerelease (its APK came on 3 Dec; corrected 3 Dec 2026, chain O16.2), nobody has reported custom drivers on an Adreno phone with Android 17, and the shared library's own fix is still unmerged [doc].
@@ -47,10 +48,10 @@
    - It adds PR #142 and nothing else. Run Rockstar's launcher once on it before using it for the game.
    - It pairs well with STATE.md's open item 6, the lean F7 build without the diagnostics.
 4. **When GameNative 1.4.2 ships as an APK**, read its notes. It brings #2520 (Android 17), #2548 (x86-64 Wine processes, needs Proton 11.0-3) and a much larger "Upload FEX code data" feature. Keep that switch off; the F7 GameNative build already defaults it off.
-5. **Upstream, the owner's call:** send F7 patch 0001 (the error-433 fix) to WineHQ before 12.0-rc1, expected on 4 or 11 Dec. Nobody else has reported or fixed it; [03](03-error-433-upstream-and-default-build.md) has a draft summary and what to include.
+5. **Upstream, the owner's call:** send F7 patch 0001 (the error-433 fix) to WineHQ. *Corrected 3 Dec 2026 (chain D13.46–D13.48, C13.3):* Wine 12.0-rc1 and its code freeze are set for Friday 4 Dec (wine-devel, 4 Nov). Last year's freeze took small fixes that name their bug or app, so 0001 can go in during the freeze with a description that names error 433 in Rockstar's launcher, or after 12.0, about mid-January 2027. Nobody else has reported or fixed it; [03](03-error-433-upstream-and-default-build.md) has a draft summary and what to include.
 6. **Watch for:**
    - FEX-2612;
-   - Wine 12.0-rc1;
+   - the tags `wine-12.0-rc1` (from Saturday 5 Dec) and `wine-12.0`: Wine's GitHub mirror has tags but no releases, and the kit's release watch reads only releases (chain B13.12);
    - Proton 11.0-4 or a new Experimental;
    - VKD3D-Proton 3.2;
    - the GameNative 1.4.2 APK;
@@ -61,7 +62,7 @@
 | The report said | Checked | Where |
 |---|---|---|
 | The `hybrid_patchable` fix "has not appeared in any vkd3d-proton release" | It is in v3.1 (commit `20c0ab2`, merged 19 Aug 2026) | 02, question 1 |
-| GTA V Enhanced workarounds, cheapest first: x86-64 `dxgi`/`d3d12` | Not needed as a first step: GameNative's VKD3D 3.1 has the fix. Follow ENHANCED.md, keep the x86-64 routes as fallbacks | 02, question 1 |
+| GTA V Enhanced workarounds, cheapest first: x86-64 `dxgi`/`d3d12` | Already GameNative's normal container: its DXVK `dxgi.dll` and VKD3D 3.1 are x64 builds, run by FEX (*corrected 3 Dec 2026*, chain D15.37–D15.41, L15.11). Follow ENHANCED.md; the fallbacks are Enable Anti-Cheat (x86-64 processes), then a fully x86-64 container | 02, question 1 |
 | Proton 11.0-3 uses "the Proton 11 branches" of DXVK and VKD3D-Proton | True, and that vkd3d-proton branch (`proton-11`) is built on v3.0a without the fix | 02, question 1 |
 | Move new containers to FEX 2611-gn-13 | gn-9 to gn-13 only add code-map recording; nothing to gain for play | 02, question 2 |
 | v1.4.1 "shipped 2611-gn-8" | v1.4.1 added gn-8 to the manifest (#2489); the default for new containers stayed gn-7 (#2454; FPS research 04) | 02, question 2 |
@@ -77,16 +78,16 @@
 | Wine, development | 11.23 | 27 Nov | GameNative's Proton 11 is based on Wine 11.0. Features from 11.2x arrive only through a rebase or a backport [inferred] |
 | Valve Proton | 11.0-3; Experimental; bleeding-edge | 24 Nov; 25 Nov; 2 Dec | On Android only through DroidDeck |
 | GameNative proton-wine | `proton-11.0-3-20261201` (testing only) | 1 Dec | 11.0-2 stays GameNative's default |
-| GameNative app | v1.4.1; `v1.4.2-prerelease` (tag only) | 25 Nov; 2 Dec | Stay on v1.4.1 |
+| GameNative app | v1.4.1; `v1.4.2-prerelease` (its APK since 3 Dec, built from `f674209`) | 25 Nov; 2 Dec (tag) | Stay on v1.4.1 for the GTA V tests; the move is one-way (STATE.md, open item 12) |
 | FEX | FEX-2611.1 | 11 Nov | FEX-2612 not out |
 | GameNative FEX | 2611-gn-13 | 2 Dec | Code maps only since gn-8 |
 | Box64 | v0.4.4 (a v0.4.5-1 tag exists, 7 Aug) | 2 Aug | Fallback only |
 | DXVK | 3.2 | 26 Nov | Keep 2.4.1-gplasync for Legacy until 3.x is tested on this phone |
-| VKD3D-Proton | 3.1 (master `55efc53`, 2 Dec) | 28 Oct | Has the Enhanced hook fix |
+| VKD3D-Proton | 3.1 (master `55efc53`, 2 Dec) | 28 Oct | Has the Enhanced hook fix (ARM64EC builds only; GameNative's 3.1 is x64) |
 | Mesa | 26.3.1; main is 27.0-devel | 18 Nov; 3 Dec | A8xx fixes made after mid-October are only on main |
 | Turnip builds | StevenMXZ v40; Banners-Turnip 20261202 | 23 Nov; 2 Dec | GameNative offers Gen8 V30 and V38 |
 | Qualcomm driver | phone 512.800.39 (V@0800.39); One UI 9 V@0800.64.8 | — | Newer only with firmware |
-| Wine 12.0 | not announced | rc1 expected 4 or 11 Dec | — |
+| Wine 12.0 | rc1 not tagged on 3 Dec | rc1 and the code freeze Fri 4 Dec (wine-devel, 4 Nov); final about mid-January 2027 | *Corrected 3 Dec 2026* (chain D13.46, D13.47) |
 
 ## 5. Files in this folder
 
