@@ -103,9 +103,9 @@ tu_cs_draw_state(struct tu_cs *sub_cs, struct tu_cs *cs, uint32_t size)
 | Group | Holds | Re-emitted when |
 |---|---|---|
 | PROGRAM_CONFIG | shader config common to all stages | pipeline bind (program) |
-| VS, VS_BINNING, HS, DS, GS, GS_BINNING, FS | per-stage shader state, CP_LOAD_STATE of instructions | shader bind |
-| VPC | varyings linkage | program |
-| VB | vertex buffer addresses and sizes | `tu_CmdBindVertexBuffers2` |
+| VS, VS_BINNING, HS, DS, GS, GS_BINNING, FS | per-stage shader state, CP_LOAD_STATE of instructions | pipeline bind (every graphics bind, unless DIRTY_DRAW_STATE is set) |
+| VPC | varyings linkage | pipeline bind |
+| VB | vertex buffer addresses and sizes | at the draw on DIRTY_VERTEX_BUFFERS, which `tu_CmdBindVertexBuffers2` sets |
 | CONST | push constants and driver consts (`tu_emit_consts`) | DIRTY_SHADER_CONSTS |
 | DESC_SETS | bindless bases (`tu6_emit_descriptor_sets`) | DIRTY_DESC_SETS |
 | DESC_SETS_LOAD | descriptor preload (built on A6xx only) | DIRTY_DESC_SETS |
