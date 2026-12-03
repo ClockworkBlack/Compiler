@@ -75,7 +75,7 @@ In an ARM64EC process, native ARM64EC code and x86-64 code share one address spa
 
 **Why FEX has its own call checker.** Syscall thunks may already be patched by the time FEX loads (the comment on `InitSyscalls()`), and the default call checker would then call into a JIT that does not exist yet. So:
 - `InitSyscalls()` finds the four syscalls FEX needs: `NtContinue`, `NtAllocateVirtualMemory`, `NtProtectVirtualMemory` and `NtRaiseException`. Under Wine it uses `__wine_syscall_dispatcher` (`ParseWineSyscallNumbers()` sorts the `Nt*` exports by address). Otherwise it uses `__arm64ec_syscall_ffs` (`GetNTSyscallNo()`).
-- FEX calls these through `DIRECT_SYSCALL_WRAPPER` stubs (`NtContinueNative` and the others), which index a table of 512 `svc #n` entries.
+- FEX calls these through `DIRECT_SYSCALL_WRAPPER` stubs (`NtContinueNative` and the others). Under Wine a stub calls `__wine_syscall_dispatcher` with the syscall number; otherwise it indexes a table of 512 `svc #n` entries (`SyscallTable` in `Module.S`).
 - `PatchCallChecker()` points FEX's own `__os_arm64x_dispatch_call`, `__os_arm64x_dispatch_icall` and `__os_arm64x_dispatch_icall_cfg` at `CheckCall`. `CheckCall` maps an ntdll fast-forward-sequence address to its native implementation through `NtDllRedirectionLUT`, built from ntdll's redirection metadata by `FillNtDllLUTs()`.
 - `aad2c969b` (Sep 2026) stopped hard-coding the NT syscall numbers [log].
 
@@ -234,7 +234,7 @@ Both kernel requests are FEX-specific prctls (`Source/Windows/UnixLib/FEXUnixLib
 
 **Extended volatile metadata** (`ExtendedVolatileMetadata`, `Source/Common/VolatileMetadata.h`).
 - The syntax is `<module>;<begin>-<end>,...;<instruction offset>,...`, with `:` between modules. A module name alone sets `ModuleTSODisabled`, which makes the whole image one valid range (`ApplyFEXExtendedVolatileMetadata()`).
-- **At the pin a range or a module-only entry changes nothing.** It lists no instructions, so its blocks never pass the second test in the table and keep the global setting [src: `GenerateIR()`].
+- **At the pin a range or a module-only entry adds no instructions of its own.** Its ranges are merged into the same lists as the image's PE metadata (`ImageTracker::HandleImageMap()`), so a block inside it changes only if it also contains an instruction listed by the image's own `VolatileAccessTable` or by the entry; in an image without PE volatile metadata the entry changes nothing, and its blocks keep the global setting [src: `GenerateIR()`, `ApplyFEXExtendedVolatileMetadata()`].
 - Before `852e93aa7` (first released in FEX-2608) such entries sometimes took effect through a dereference of `end()` [web: the PR below].
 
 **In flight** [web] https://github.com/FEX-Emu/FEX/pull/6150, opened 22 Nov 2026, open when read on 3 Dec 2026:
@@ -359,7 +359,7 @@ The whole of steps 3–9 runs inside `ScopedCallbackDisable`, which sets `InSysc
 
 **Statistics for overlays.**
 - With `ProfileStats` and only under Wine, `StatAlloc` asks the unix library for a shared-memory file `fex-<pid>-stats` (Unix pid, `shm_open`).
-- Each thread gets a slot (`AllocateSlot()` in `ThreadInit()`), and the file is deleted when the module is unloaded.
+- Each thread gets a slot (`AllocateSlot()` in `ThreadInit()`), and the file is deleted when the `StatAlloc` object is destroyed (`~StatAlloc()`, `Source/Windows/Common/SHMStats.cpp`); after a forced termination that may never run [inferred].
 - The counters are read in [07](07-code-cache-and-performance.md).
 
 **Logging** (`Source/Windows/Common/Logging.cpp` `Init()`).
@@ -424,7 +424,7 @@ The whole of steps 3–9 runs inside `ScopedCallbackDisable`, which sets `InSysc
 
 - **P1.** A malformed JSON file in the `AppConfig` folder, or a malformed Config.json, kills every process that reads it (`ERROR_AND_DIE_FMT` in `LoadJSonConfig()`), and with `SilentLog` on there is no message.
 - **P2.** `FEX_VOLATILEMETADATA=0` did nothing in FEX-2611; it is wired up from `feee41a76` on main and `0ec72ac1a` in FEX-2611.1 [log].
-- **P3.** Extended-volatile-metadata ranges are parsed and then ignored at the pin (section 7); a test that expects them to relax TSO will see no change.
+- **P3.** Extended-volatile-metadata ranges without listed instructions relax nothing at the pin in an image that has no PE volatile metadata (section 7); a test that expects them to relax TSO will see no change. In an image that does have PE metadata they widen its valid ranges, which can turn TSO off for unlisted instructions in blocks that hold a listed one.
 - **P4.** `FEX_SMCCHECKS=full` on Windows keeps the write faults and adds per-instruction checks (section 9); it is the slowest SMC mode, not a fault-free one.
 - **P5.** A service started by `services.exe` runs at FEX defaults unless its environment carries `FEX_*` variables: [F7] `kit/wine/README.md`, patch 0006.
 - **P6.** Holding locks across a blocking `NtReadFile` hung a PhysX installer; the locking variant is now reserved for `P5R.exe` (`179b4423a`) [log].
@@ -447,7 +447,7 @@ For the owner's private builds only (FEX's rule above).
 
 ## How to check
 
-- **See what FEX read.** Set `FEX_SILENTLOG=0` in the container's environment. The log then appears in Wine's debug output, with "FEX: Loaded FEXUnixLib" when the unix library loaded, "FEX: Kernel unaligned atomics enabled!" when the kernel accepted that prctl, and "Unknown configuration option" for a misspelt JSON key.
+- **See what FEX read.** Set `FEX_SILENTLOG=0` in the container's environment. The log then appears in Wine's debug output, with "FEX: Loaded FEXUnixLib" when the unix library loaded and "FEX: Kernel unaligned atomics enabled!" when the kernel accepted that prctl. A misspelt JSON key is *not* reported: the JSON files are parsed inside `LoadConfig()`, before `Logging::Init()` installs the message handler, and `LogMan` drops messages while no handler is installed (`FEXCore/Source/Utils/LogManager.cpp`), so the "Unknown configuration option" line is lost [inferred from the call order in `ProcessInit()` and `BTCpuProcessInit()`].
 - **Prove that one process got a setting.** Patch 0009's event log does this on the F7 Wine: `fex_tso` is 1 for each process that started with the TSO variables ([F7] `kit/wine/README.md`, run 7013).
 - **Attach a debugger to one program.** `FEX_STARTUPSLEEP=<seconds>` with `FEX_STARTUPSLEEPPROCNAME=<exe name>`.
 - **Count SMC faults and unaligned atomics per thread.** `FEX_PROFILESTATS=1`, then read the shared-memory file `fex-<pid>-stats` ([07](07-code-cache-and-performance.md)).

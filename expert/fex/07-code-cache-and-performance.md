@@ -22,7 +22,7 @@ FEX translates a block the first time the guest jumps to it, on the guest's own 
 
 The two persistent caches are separate systems with separate options, files and validity rules. The disk cache landed in FEX-2609 (`561c32b45`, 9 Aug 2026) and its `FormatVersion` went from 19 at FEX-2609 to 52 at the pin [log: the header at each tag]. The AOT cache is older and still marked work in progress.
 
-Where run time goes, in order of what the code shows to be expensive:
+Where run time goes, roughly in order of cost [inferred: the code counts each one but holds no measured ranking]:
 - compiles (synchronous on the guest thread; counted in `AccumulatedJITTime`);
 - the C++ lookup behind an L1 miss (`AccumulatedCacheMissCount`);
 - TSO barriers and atomics ([06](06-memory-model-tso-smc-signals.md));
@@ -56,8 +56,8 @@ Where run time goes, in order of what the code shows to be expensive:
 1. Takes `CodeInvalidationMutex` shared, so no invalidation runs while it compiles.
 2. `LookupCache::FindBlock()`: another thread may have compiled the block meanwhile.
 3. `SetupDecodeInstructionsAtEntry()`, then `LookupExecutableFileSection()` to learn whether the RIP is inside a mapped file.
-4. `DiskCache::Lookup()`, timed into `AccumulatedDiskCacheLookupTime`. On a hit, `LoadCachedCode()` copies the code into the code buffer, the guest pages are registered for SMC tracking, every entry point is added to the lookup cache, and `AccumulatedDiskCacheHitCount` goes up. Otherwise `AccumulatedDiskCacheMissCount`.
-5. On a miss, `CompileCode()` (decode, IR, passes, ARM64 emission), timed into `AccumulatedJITTime` and counted in `AccumulatedJITCount`.
+4. `DiskCache::Lookup()`, timed into `AccumulatedDiskCacheLookupTime` (the timed scope also covers loading a hit). On a hit, `LoadCachedCode()` copies the code into the code buffer, the guest pages are registered for SMC tracking, every entry point is added to the lookup cache, and `AccumulatedDiskCacheHitCount` goes up. Otherwise `AccumulatedDiskCacheMissCount`.
+5. On a miss, `CompileCode()` (decode, IR, passes, ARM64 emission), counted in `AccumulatedJITCount`. `AccumulatedJITTime` times the whole of `CompileBlock()`, so it includes the disk-cache lookup and the time spent loading hits, not only compiles.
 6. In validation mode, the fresh code is compared with the hit (`DiskCache::Validate()`).
 7. perf-map and GDB symbol registration if enabled.
 8. Guest code pages are marked for SMC tracking.
@@ -76,10 +76,12 @@ So a disk-cache hit still pays for the lookup hash and a copy, but not for decod
 `SerializeForCache()` (`FEXCore/Source/Interface/Config/Config.cpp`) writes name, number and value of every option whose `AffectsCodeGen` is true in `FEXCore/Source/Interface/Config/Config.json.in`. It skips string-enum and string-array options.
 
 The options marked as affecting code generation:
-- Multiblock, MaxInst, EnableCodeCachingWIP, SmallTSCScale, SoftwareRNG, CPUFeatureRegisters;
+- Multiblock, MaxInst, EnableCodeCachingWIP, SmallTSCScale, SoftwareRNG;
 - UndefinedFlagAcidTest, SingleStep, GdbServer, O0, ForceSVEWidth, DisableTelemetry;
 - SMCChecks, TSOEnabled, VectorTSOEnabled, MemcpySetTSOEnabled, HalfBarrierTSOEnabled, VolatileMetadata, X87ReducedPrecision, MonoHacks, ExtendedVolatileMetadata;
 - the string enums JITFeatures and HostFeatures are marked too, but skipped by the serialiser.
+
+`CPUFeatureRegisters` is marked false, with the comment "Technically affects codegen, but this is serialized in to HostFeatures": it overrides the feature registers that `HostFeatures` bits are derived from (`Source/Common/HostFeatures.cpp`), so it reaches the machine bucket.
 
 The files are laid out as `<cache dir>DiskCache/<machine bucket>/RWCacheDB_<process bucket>.foz` plus `_idx.foz`. The cache directory is chosen in this order (`FEX::Config::GetCacheDirectory()` in `Source/Common/Config.cpp`):
 1. `FEX_APP_CACHE_LOCATION`;
@@ -127,7 +129,8 @@ On a hit, the blob is read from the memory LRU, from a mapped file or by `ReadCa
 `DiskCache::Store()` returns without storing when:
 - the cache is not writable, or there is no decoded-block information;
 - `DiskCacheRelocationFilter` (default true) finds a guest-RIP relocation pointing outside the block's section and outside the same image, unless the target is in a section of the same file. The code comment calls this "outside of our jurisdiction";
-- the main file would pass `DiskCacheMaxFileSize` (1 GiB, `83d8317da`). After that `IndexedDB::Full()` stays true and nothing more is written in this process.
+- the main file would pass `DiskCacheMaxFileSize` (1 GiB, `83d8317da`). After that `IndexedDB::Full()` stays true and nothing more is written to disk in this process;
+- a decoded sub-block did not decode successfully, or the lookup key already holds `LOOKUP_KEY_MAX_BUCKET_DEPTH` (500) further entries (`DiskCache.h`).
 
 Writes go to a low-priority internal thread named "FEX:DiskCache" (`WorkQueueThread`; `e3f208f61`, `c3fb6ccaa`). On Linux that thread blocks signals (`c0b24b2f2`) [log].
 
@@ -152,8 +155,8 @@ Each store takes file locks on both Fossilize files with a 1 s timeout (`STORE_L
    - On Windows it is `FEXOfflineCompiler64.exe` (ARM64EC) or `FEXOfflineCompiler32.exe` (WOW64), and it runs each executable in a subprocess of the right bitness (`8b8000b98`, `66455b708`, Jul 2026) [log].
 3. When the file is mapped again, the frontend loads the cache (`CodeCache::LoadCache()`) and registers its blocks (`EnableLoadedSection()`).
 
-**Validity.** `CodeCacheHeader` holds the magic "FXCC", `FormatVersion` 2 and `FEXVersion`, the 20-byte commit hash (`GIT_HASH` from `git rev-parse HEAD` at configure time, or `OVERRIDE_HASH`; top-level `CMakeLists.txt`). `LoadCache()` rejects a different hash ("Cache generated from old FEX version") and an empty cache. **Nothing else is checked.**
-- The config id in the file name is the constant 0 everywhere (`CodeCacheConfigId`, with "// TODO: Make unique to active configuration" in `Source/Tools/LinuxEmulation/LinuxSyscalls/Syscalls.h`, and the same TODO in `Source/Windows/Common/ImageTracker.cpp` and `Source/Tools/FEXOfflineCompiler/Main.cpp`).
+**Validity.** `CodeCacheHeader` holds the magic "FXCC", `FormatVersion` 2 and `FEXVersion`, the 20-byte commit hash (`GIT_HASH` from `git rev-parse HEAD` at configure time, or `OVERRIDE_HASH`; top-level `CMakeLists.txt`). `LoadCache()` rejects a wrong magic ("Invalid cache file header"), a different hash ("Cache generated from old FEX version") and an empty cache. **Nothing else is checked**, not even `FormatVersion`.
+- The config id in the file name is the constant 0 everywhere (`CodeCacheConfigId`, with "// TODO: Make unique to active configuration" in `Source/Tools/LinuxEmulation/LinuxSyscalls/Syscalls.h`, a bare "// TODO" in `Source/Windows/Common/ImageTracker.cpp`, and "TODO: Compute the cache config id from the active FEX configuration" in `Source/Tools/FEXOfflineCompiler/Main.cpp`).
 - So a cache built with one set of TSO, SMC, multiblock or host-feature options is loaded under another [inferred from the code, see P2].
 
 **Loading differs by platform** (`CodeCache::LoadCache()`, `EnableLoadedSection()`):
@@ -170,8 +173,8 @@ Each store takes file locks on both Fossilize files with a 1 s timeout (`STORE_L
 - #5177 "FEX: Switch serialization to use mmap instead of write" (Dec 2025).
 - #6040 "LookupCache: Commit backing memory on demand for RLIMIT_DATA" (Oct 2026), on the lookup cache rather than the code cache.
 
-**On the phone** [F7]:
-- GameNative's "Upload FEX code data" setting "sends the FEX code maps of every session and, once per build, pages of the game's own executable code and a list of its program files". Turning it on "makes the experimental FEX code caches available again" (`kit/gamenative/patches/0003-Turn-FEX-code-data-upload-off-by-default.patch`). So GameNative's caches are this AOT system fed by uploaded code maps [inferred].
+**GameNative** (from this repository's patch and manifest, not a measurement on the phone):
+- GameNative's "Upload FEX code data" setting "sends the FEX code maps of every session and, once per build, pages of the game's own executable code and a list of its program files". Turning it on "makes the experimental FEX code caches available again" (`kit/gamenative/patches/0003-Turn-FEX-code-data-upload-off-by-default.patch`). So GameNative's caches are this AOT system fed by uploaded code maps [inferred]. Supporting it: #6072 (the WOW64 AOT fixes above) comes from the same account as FEX PR #6150, whose description says its author created GameNative [web: github.com/FEX-Emu/FEX/pull/6150, read 3 Dec 2026].
 - "GameNative's own FEX code caches were about 8 fps slower on a Xiaomi 17T Pro" [other: `kit/manifests/gtav-legacy.json`, the disk-cache test's note]. The kit's disk-cache A/B test sets `FEX_DISKCACHE=1` with those caches off. It is not run yet.
 
 ## 6. Lookup, linking and indirect branches
@@ -196,7 +199,7 @@ Each store takes file locks on both Fossilize files with a 1 s timeout (`STORE_L
 There, the L2 page table (off by default) and the L3 guest-to-host map are searched under a read lock (`AccumulatedCacheReadLockTime`), and every miss of the inline probe that reaches C++ counts in `AccumulatedCacheMissCount`. The probe uses `sub`+`cbz` rather than `cmp`, to keep the guest flags.
 
 **Dynamic L1** (`LookupCache::UpdateDynamicL1Stats()`, `f44cd9c54`, Oct 2025) [log]:
-- Every second, if the C++ path found more than `DynamicL1CacheIncreaseCountHeuristic` (250) blocks per second, L1 doubles, up to `MAX_L1_ENTRIES` (1,048,576, 16 MiB).
+- Once a second (checked on the next L2/L3 hit), if the C++ path found at least `DynamicL1CacheIncreaseCountHeuristic` (250) blocks per second in L2 or L3, L1 doubles, up to `MAX_L1_ENTRIES` (1,048,576, 16 MiB).
 - Below `DynamicL1CacheDecreaseCountHeuristic` (50) it halves, down to `MIN_L1_ENTRIES` (8,192), and gives the memory back.
 - With `DynamicL1Cache` false, L1 starts at the maximum.
 - The option texts call both L1 sizing and disabling L2 "Saving memory. Can potentially introduce more stutters." (`FEXCore/Source/Interface/Config/Config.json.in`).
@@ -230,9 +233,9 @@ There, the L2 page table (off by default) and the L3 guest-to-host map are searc
 - Compiled in only with `ENABLE_FEXCORE_PROFILER` (default off), with `FEXCORE_PROFILER_BACKEND` gpuvis (default) or tracy (top-level `CMakeLists.txt`).
 - The gpuvis backend writes markers to `trace_marker` under `/sys/kernel/tracing` or `/sys/kernel/debug/tracing`, and only with `EnableGpuvisProfiling` (`FEXCore::Profiler::Init()`). An unrooted phone cannot open those [inferred].
 - `FEX_PROFILE_TARGET_NAME`, `FEX_PROFILE_TARGET_PATH` and `FEX_PROFILE_WAIT_FOR_FORK` choose which process is profiled (`Profiler.cpp`).
-- Scopes in the code include "CompileBlock", "GenerateIR", "LoadCache", "ClearCodeCache" and "DiskCache::PruneStaleEntries".
+- Scopes in the code include "CompileBlock", "GenerateIR", "LoadCache" and "DiskCache::PruneStaleEntries"; "ClearCodeCache" is an instant marker (`FEXCORE_PROFILE_INSTANT`).
 
-**perf maps.** `BlockJITNaming`, `LibraryJITNaming` and `GlobalJITNaming` write `/tmp/perf-<pid>.map` (`JITSymbols::InitFile()`). Per-block names are `JIT_0x<guest>_<host>`; library names are the file name, with offsets. This is for `perf` on a Linux host ([10](10-testing-and-debugging.md) for Wine).
+**perf maps.** `BlockJITNaming`, `LibraryJITNaming` and `GlobalJITNaming` write `/tmp/perf-<pid>.map` (`JITSymbols::InitFile()`). Per-block names are `JIT_0x<guest>_<host>`; library names are the file name, with offsets. The pid comes from the frontend (under Wine the Unix pid, `UnixLib::GetPID()`), and the same commit dropped the Android `/data/local/tmp` path, so Android builds also write to `/tmp` (`69a3da4f3`, Sep 2026) [log]. This is for `perf` on a Linux host ([10](10-testing-and-debugging.md) for Wine).
 
 **Block statistics.** `Disassemble=stats`, in a build with the VIXL disassembler, logs guest and host instruction counts per block ("Blow-up Amt") ([10](10-testing-and-debugging.md)).
 
@@ -270,7 +273,7 @@ Instruction-count CI is the gate ([10](10-testing-and-debugging.md) section 5).
 
 What the counts do not show:
 - multi-block code;
-- TSO (CI runs with it off);
+- TSO, for most tests: CI sets `TSOEnabled` off unless a test file lists TSO in its `EnabledHostFeatures`, as three files do (for example `unittests/InstructionCountCI/FEXOpt/MultiInst_TSO.json`; `Source/Tools/CodeSizeValidation/Main.cpp`);
 - the dispatcher, linking and lookup costs;
 - the cost of a sequence on a particular core.
 
@@ -279,7 +282,7 @@ A shorter listing is evidence, not proof, of a faster game [inferred]. Speed on 
 ## 11. What is specific to the phone's CPU family
 
 The phone reports "Oryon-1" in the repository's probe ([F7] noted in [09](09-wine-arm64ec-and-wow64.md)). In `HandleErrata()` (`Source/Common/HostFeatures.cpp`):
-- **RNG.** For Qualcomm (implementer 0x51) parts 0x001 (Oryon 1) and 0x002 (Oryon 3), `SupportsRAND` is cleared, because "The RNDRRS register will never read a random number". `rdrand`/`rdseed` then take the non-RAND path.
+- **RNG.** For Qualcomm (implementer 0x51) parts 0x001 (Oryon 1) and 0x002 (Oryon 3), `SupportsRAND` is cleared, because "The RNDRRS register will never read a random number". CPUID then reports no RDRAND or RDSEED unless `SoftwareRNG` is on (`CPUID.cpp`), and the JIT's RDRAND op takes its software fallback (`FEXCore/Source/Interface/Core/JIT/MiscOps.cpp`).
 - **`dc zva`.** `PreferZVAForVZero` is set only on Ampere. The comment says that "For Oryon CPUs, it is dramatically faster to avoid `dc zva` as it has dramatic stalls around barriers".
 - **LDAPUR.** The LDAPUR erratum list (which clears `SupportsTSOImm9`) names only Arm Ltd cores (Neoverse V2/V3, Cortex-X3, X4, X925, C1). Oryon keeps the immediate-offset acquire forms. That matters for TSO cost [inferred].
 
@@ -288,7 +291,7 @@ Under Wine the MIDR comes from the registry value "CP 4000" of each `CentralProc
 **Big and small cores.**
 - `CPUIDEmu::SetupHostHybridFlag()` sees different MIDRs across cores, and `HideHybrid` (true) hides that from the guest.
 - No code in FEX pins threads to big cores. Core placement is the launcher's and Android's business; the kit's `cores` test in `kit/manifests/gtav-legacy.json` is about it [F7].
-- The disk cache's machine bucket uses the host features, not the MIDR. The ID registers enter the key only through `CPUFeatureRegisters` [src: `HashForCaching()`].
+- The disk cache's machine bucket uses the host features, not the MIDR (`CPUMIDRs` lies outside the hashed first 64 bits, `HashForCaching()`). The ID registers enter the key only through the host-feature bits derived from them, which `CPUFeatureRegisters` can override.
 
 ## Invariants
 
@@ -334,7 +337,7 @@ For the owner's private builds only (FEX's rule above).
 
 ## In flux at the pin
 
-- The disk cache moved fast. 10 commits touched `DiskCache.h` after FEX-2611 [log], and its keying was reworked in September and November (`b37aae728`, `36aec0d54`, `cbcb00342`) [log].
+- The disk cache moved fast. 10 commits touched `DiskCache.h` after FEX-2611 [log], and its keying was reworked from September to November (`b37aae728` Sep, `cbcb00342` Oct, `36aec0d54` Nov) [log].
 - A race on the store blob, visible only at `-O0`, was fixed in October (`b49837f0c`) [log].
 - The AOT cache's WOW64 fixes are an open pull request (#6072) [web].
 - `CodeCacheConfigId` is a TODO in all three frontends.

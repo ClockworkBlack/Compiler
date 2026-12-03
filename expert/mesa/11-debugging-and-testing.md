@@ -17,7 +17,7 @@ What a build can tell you depends on its meson `buildtype` (`meson.build`):
 | `debugoptimized` | 0 | no | info |
 | `release` | 0 | yes: asserts, `NIR_DEBUG` and `NIR_SKIP` are compiled out | info |
 
-Driver error text (`vk_errorf()`, `vk_device_set_lost()`) is formatted only when `MESA_DEBUG` is 1 or the app has a debug messenger, and it reaches the log only when `MESA_VK_LOG` is on (section 4).
+Driver error text (`vk_errorf()`, `vk_device_set_lost()`) is passed on only when `MESA_DEBUG` is 1 or the app has a debug messenger, and it reaches the log only when `MESA_VK_LOG` is on (section 4).
 
 Locate a bug by moving down the stack and stopping at the first layer whose switch changes the result:
 
@@ -68,7 +68,7 @@ A result is only evidence when the caches cannot hand back an old binary (sectio
    };
 ```
 
-The name is `mesa.` plus the variable, lower-cased, with `_` turned into `.`; a variable that already starts with `MESA_` gets no extra `mesa.`. So `TU_DEBUG` is `debug.mesa.tu.debug`, `IR3_SHADER_DEBUG` is `debug.mesa.ir3.shader.debug` and `MESA_SHADER_CACHE_DISABLE` is `debug.mesa.shader.cache.disable`. `ANDROID_API_LEVEL` is fixed at build time from `-Dplatform-sdk-version` (`meson.build`), so a package built for API 33 or later never looks at the bare name. `docs/android.rst` says the bare name is always queried; the source says otherwise. The same doc says `debug.` properties can be set without root and do not survive a reboot `[doc]`. The name buffer is `PROP_NAME_MAX`, redefined to 128 in `os_misc.c`; the value buffer is bionic's `PROP_VALUE_MAX` (its size is not in the tree `[lead]`: check the NDK's system-properties header).
+The name is `mesa.` plus the variable, lower-cased, with `_` turned into `.`; a variable that already starts with `MESA_` gets no extra `mesa.`. So `TU_DEBUG` is `debug.mesa.tu.debug`, `IR3_SHADER_DEBUG` is `debug.mesa.ir3.shader.debug` and `MESA_SHADER_CACHE_DISABLE` is `debug.mesa.shader.cache.disable`. `ANDROID_API_LEVEL` is fixed at build time from `-Dplatform-sdk-version` (`meson.build`), so a package built for API 33 or later never looks at the bare name. `docs/android.rst` says the bare name is always queried; the source says otherwise. The same doc says `debug.` properties can be set without root and do not survive a reboot `[doc]`. The name buffer is `PROP_NAME_MAX`, redefined to 128 in `os_misc.c` when `ANDROID_API_LEVEL` is 26 or more; the value buffer is bionic's `PROP_VALUE_MAX` (its size is not in the tree `[lead]`: check the NDK's system-properties header).
 
 `os_get_option_secure()` uses `secure_getenv()` where it exists; the SPIR-V dump and replace paths use it. Several debug outputs are also gated on `__normal_user()` (`IR3_SHADER_OVERRIDE_PATH`, `IR3_SHADER_BISECT_DUMP_IDS_PATH`, `MESA_GPU_TRACEFILE`, `MESA_LOG_FILE`).
 
@@ -78,7 +78,8 @@ The name is `mesa.` plus the variable, lower-cased, with `_` turned into `.`; a 
 
 | Switches | Read in | When |
 |---|---|---|
-| `TU_DEBUG`, `TU_DEBUG_FILE`, `FD_RD_DUMP*` | `tu_env_init()` (`tu_util.cc`), called from `tu_CreateInstance()` | first `vkCreateInstance` of the process (`call_once`) |
+| `TU_DEBUG`, `TU_DEBUG_FILE`, `FD_RD_DUMP`, `FD_RD_DUMP_PATH` | `tu_env_init()` (`tu_util.cc`), called from `tu_CreateInstance()` | first `vkCreateInstance` of the process (`call_once`) |
+| `FD_RD_DUMP_TESTNAME`, `FD_RD_DUMP_FRAMES`, `FD_RD_DUMP_SUBMITS` | `fd_rd_output_init()` (`freedreno_rd_output.c`), from Turnip's device creation | each device, when dumping is enabled |
 | `IR3_SHADER_DEBUG`, `IR3_SHADER_OVERRIDE_PATH`, `IR3_SHADER_BISECT_LO` and its siblings | `__debug_init()` (`ir3_compiler.c`) | first `ir3_compiler_create()` |
 | `NIR_DEBUG` | `nir_process_debug_variable()` (`nir.c`) | first use, `call_once`; not at all under `NDEBUG` |
 | `MESA_GPU_TRACES`, `MESA_GPU_TRACEFILE` | `u_trace_state_init_once()` (`src/util/perf/u_trace.c`) | first trace context |
@@ -134,7 +135,7 @@ The flag table belongs to [05](05-turnip-architecture.md#9-tu_debug-and-the-othe
 | Fragment density map | `nofdm`, `fdm`, `nobinmerging` | |
 | Resolves | `noconcurrentresolves`, `noconcurrentunresolves` | |
 | Render-pass emulation | `dynamic` | Old render passes become dynamic rendering |
-| Compute hangs from scheduling | `computeroundrobin` | Sets `occupancy_bounded_workgroup_fairness` in the compiler options; added "to check if games are hanging due to scheduler fairness" `[log]` `3dc789215d3` |
+| Compute hangs from scheduling | `computeroundrobin` | Sets `compute_round_robin` in the compiler options (`tu_device.cc`), which makes `tu_shader.cc` set `occupancy_bounded_workgroup_fairness` on each shader; added "to check if games are hanging due to scheduler fairness" `[log]` `3dc789215d3` |
 | What does the driver warn about? | `perf` | `perf_debug()` lines such as "VSC draw stream overflow, increasing pitch to %u" |
 | Memory per submit | `bos` | `tu_debug_bos_print_stats()` per submit from `tu_queue.cc` |
 | Is a command buffer destroyed while running? | `check_cmd_buffer_status` | Start-only (`TU_DEBUG_START`) `[log]` `d05b92d7200` |
@@ -153,7 +154,7 @@ The flag table belongs to [05](05-turnip-architecture.md#9-tu_debug-and-the-othe
 6. **Command stream.** Capture with `FD_RD_DUMP` and read it with `cffdump` (section 9). `TU_DEBUG=flushall` or `syncdraw` narrows a hang.
 7. **Kernel.** On msm, a devcoredump and `crashdec`; on KGSL, the reset status and the errno of the failing call (section 10).
 
-What each answer means: a fix by `sysmem` is a tiling bug or a race that tiling exposes; a fix by `flushall` is cache maintenance; a fix by an `IR3_SHADER_DEBUG` flag is a compiler optimisation or its scheduling; nothing helps and the fault is a GPU page fault: look at the faulting address in the dump. The freedreno docs add that "a bisected commit may expose rather than cause" a bug (`docs/graphics-debugging/debugging-misrenderings-crashes.rst`).
+What each answer means: a fix by `sysmem` is a tiling bug or a race that tiling exposes; a fix by `flushall` is cache maintenance; a fix by an `IR3_SHADER_DEBUG` flag is a compiler optimisation or its scheduling; nothing helps and the fault is a GPU page fault: look at the faulting address in the dump. Mesa's debugging guide adds that "The bisected commit may expose rather than cause the issue" (`docs/graphics-debugging/debugging-misrenderings-crashes.rst`).
 
 ## 8. Shaders: dump, replace, bisect, and the caches in the way
 
@@ -223,7 +224,7 @@ Remember section 4: on a release build these strings are not in logcat. `MESA_VK
 
 ## 12. Tests
 
-**CI at the pin** (`src/freedreno/ci/gitlab-ci.yml`). Turnip hardware jobs: `a618-vk`, `a618-vk-asan`, `a660-vk`, `a660-vk-full`, `a702-vk`, `a750-vk` (with vkd3d-proton tests), and `a618-android` (Cuttlefish with `drm_nctx_guest_angle`, suite `tu-android`). **No A8xx job exists**, and the KGSL back end is only compiled (the `debian-no-libdrm` build), never run, so nothing upstream tests the phone's combination of chip and kernel.
+**CI at the pin** (`src/freedreno/ci/gitlab-ci.yml`). Turnip hardware jobs: `a618-vk`, `a618-vk-asan`, `a660-vk`, `a660-vk-full`, `a702-vk`, `a750-vk` (with vkd3d-proton tests), and `a618-android` (Cuttlefish with `drm_nctx_guest_angle`, suite `tu-android`), plus the manual `a618-android-cts` and the restricted-trace jobs. **No A8xx job exists**, and the KGSL back end is only compiled (the `debian-no-libdrm` build), never run, so nothing upstream tests the phone's combination of chip and kernel.
 
 `deqp-freedreno-a750-vk.toml` shows how CI multiplies coverage with debug flags: the base run sets `tu_enable_softfloat32` as an environment variable (a drirc override); `gmem-` runs `TU_DEBUG=gmem,forcebin,forcecb` ("Autotuner forces sysmem on most CTS tests"); `gmem-unaligned-` adds `unaligned_store`; `gmem-cb-` plain `gmem`; `bypass-` `sysmem`; `dynamic-` `dynamic`; `multiq-` `tu_emulate_second_queue`. The spill run (`IR3_SHADER_DEBUG=spillall`) is disabled because it crashed the board into "Sahara mode".
 
@@ -248,7 +249,7 @@ The loop, with what the source says about each step ([15](15-turnip-on-android.m
 
 ## 14. RenderDoc, validation and capture replay
 
-Turnip has no RenderDoc integration of its own: `vk_instance_start_renderdoc_capture()` (`vk_instance.c`) is used only by zink. `docs/graphics-debugging/debugging-misrenderings-crashes.rst` covers `ENABLE_VULKAN_RENDERDOC_CAPTURE=1` and gfxreconstruct replay flags. The Khronos validation layer is outside Mesa; installing any layer or app debug messenger has one Mesa-side effect worth knowing: in a release build it is the only way the text of `vk_errorf()` and device-loss messages is delivered (section 4).
+Turnip has no RenderDoc integration of its own: `vk_instance_start_renderdoc_capture()` (`vk_instance.c`) has no caller in the tree at the pin (zink has its own RenderDoc code in `zink_screen.c`). `docs/graphics-debugging/debugging-misrenderings-crashes.rst` covers `ENABLE_VULKAN_RENDERDOC_CAPTURE=1` and gfxreconstruct replay flags. The Khronos validation layer is outside Mesa; installing any layer or app debug messenger has one Mesa-side effect worth knowing: in a release build it is the only way the text of `vk_errorf()` and device-loss messages is delivered (section 4).
 
 ## Invariants
 

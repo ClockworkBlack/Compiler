@@ -53,7 +53,7 @@ Zone: host-side.
 
 - **The list.** `VideoBackendBase::GetAvailableBackends()` builds a static list in this order: D3D11 and D3D12 (Windows), Vulkan, OpenGL, Software, Null. On Android OpenGL is moved to the front, "due to OpenGL supporting more features"; on Apple, Metal is. The first entry is the default (`GetDefaultBackendConfigName()`). Since `f708ac2b` (31 Aug 2026) Linux puts Vulkan first; Android still prefers OpenGL [log].
 - **On the phone.** The app's default for Dolphin.ini `Core/GFXBackend` is `NativeLibrary.GetDefaultGraphicsBackendConfigName()`, which returns that first entry (`Source/Android/jni/MainAndroid.cpp`). So a fresh install runs `"OGL"` until the user picks `"Vulkan"` [inferred from the two]. The labels and menus are in [07](07-android-app.md).
-- **The probe.** `PopulateBackendInfo()` returns at once if the core is running ("could cause the UI thread to race with the GPU thread"). Otherwise it refreshes `g_Config`, resets `g_backend_info = {}` so a back end that forgets a flag gets the default and not the last back end's value, activates the configured back end, calls its `InitBackendInfo()`, then `VerifyValidity()`.
+- **The probe.** `PopulateBackendInfo()` returns at once unless the core is uninitialised (`!Core::IsUninitialized()`: "could cause the UI thread to race with the GPU thread"). Otherwise it refreshes `g_Config`, resets `g_backend_info = {}` so a back end that forgets a flag gets the default and not the last back end's value, activates the configured back end, calls its `InitBackendInfo()`, then `VerifyValidity()`.
 - **`VerifyValidity()`** resets the adapter to 0 when out of range, MSAA to 1 when not in `AAModes`, and stereo to off without `bSupportsGeometryShaders`.
 - **Start-up order** (`InitializeShared()`): clear CP state and texture memory; install the globals; make `Presenter`, `FrameDumper`, `FramebufferManager`, `ShaderCache`, `GraphicsModManager`, `WidescreenManager`; then `Initialize()` the vertex manager, shader cache, perf query, presenter, framebuffer manager (at `iEFBScale`), texture cache, bounding box (only with `bSupportsBBox`) and mod manager. Any failure raises "Failed to initialize renderer classes". Then the emulated-hardware managers are initialised, `UpdateActiveConfig()` latches the settings, `InitializeShaderCache()` loads and queues shaders (§8.4), and `CustomResourceManager::Initialize()` starts the asset machinery.
 - **Hardware against software.** Hardware back ends get `HardwareEFBInterface` and the base `TextureCacheBase`; Software and Null pass their own.
@@ -72,7 +72,7 @@ Zone: the thread layout and the request queue are host-side. The FIFO, the comma
 | Deterministic GPU thread | `Core/GPUDeterminismMode`: "auto" (default) uses it only when a movie or NetPlay wants determinism (`UpdateWantDeterminism()` in `Core.cpp`); "fake-completion" always; "none" never. Only in dual core | The video thread decodes a copy | The CPU thread copies FIFO data and preprocesses it (`ReadDataFromFifoOnCPU()`, `OpcodeDecoder::RunFifo<true>()`); the video thread decodes up to the CPU's write pointer |
 
 - `RunGpuLoop()` is a `Common::BlockingLoop` whose payload also runs at least every 100 ms. Each pass calls `AsyncRequests::PullEvents()`, does nothing while paused, and, once the FIFO is empty, calls `g_vertex_manager->Flush()` and `g_framebuffer_manager->RefreshPeekCache()` so a batch is not left waiting. The deterministic branch skips those two calls.
-- In single core, `RunGpuOnCpu()` saves the CPU thread's SIMD state and loads the default (`Common::FPU::SaveSIMDState()`, `LoadDefaultSIMDState()`) before decoding, because the emulated CPU runs with its own floating-point state.
+- In single core, `RunGpuOnCpu()` saves the CPU thread's SIMD state and loads the default (`Common::FPU::SaveSIMDState()`, `LoadDefaultSIMDState()`) before decoding, and restores the CPU thread's state afterwards [inferred: the code gives no reason].
 - A comment in `RunGpuLoop()` still names `s_swapRequested`, `s_efbAccessRequested` and `Video_AccessEFB`, which no longer exist; `AsyncRequests` replaced them (`63b848ca`, `6c158ed5`, `09a125fe`) [log].
 
 ### 4.2 AsyncRequests: the CPU thread's way in
@@ -107,7 +107,7 @@ Zone: the thread layout and the request queue are host-side. The FIFO, the comma
 | Video thread sleeps | `Presenter::Present()` | Until the intended present time (§14) | Core `RushFramePresentation`, `SmoothEarlyPresentation` |
 | CPU waits for the GPU thread | `FifoManager::WaitForGpuThread()` | Dual core with Core `SyncGPU` on, once the CPU leads by `SyncGpuMaxDistance` | `SyncGPU` (false), `SyncGpuMaxDistance` (200000), `SyncGpuMinDistance` (−200000), `SyncGpuOverclock` (1.0) |
 | CPU waits at every sync point | `FifoManager::SyncGPU()` | Only with the deterministic GPU thread: it waits for the loop at each reason in `SyncGPUReason` | `Core/GPUDeterminismMode` |
-| Both wait | `CheckForConfigChanges()` | A change of host config or MSAA: `WaitForGPUIdle()`, then a shader reload (§6) | — |
+| Video thread waits for the GPU | `CheckForConfigChanges()` | A change of host config or MSAA: `WaitForGPUIdle()`, then a shader reload (§6) | — |
 
 ## 5. The abstract graphics interface
 
@@ -282,7 +282,7 @@ The Android labels are in `strings.xml` (`shader_compilation_specialized` and th
 | A new uber pipeline state | Both uber modes | `GetUberPipelineForUid()` is synchronous. Only the dummy states are precompiled, so a new raster, depth or blend combination still creates a pipeline on the video thread [inferred from `QueueUberShaderPipelines()`] |
 | A new shader for a specialised pipeline | `Synchronous` | The SPIR-V cache of a previous run (§9) skips the GLSL step; the driver still compiles [inferred] |
 | A host-config change | All | Every known pipeline again; a wait with "Compile Shaders Before Starting" |
-| The first run after a Dolphin update | All | The shader-binary caches start empty (§9); the UID cache survives, so all known pipelines are queued at boot for one worker on Android while the game compiles what it needs first, possibly twice [inferred from `GetPipelineForUid()` treating a pending entry as missing] |
+| Every boot on Vulkan, worse after a Dolphin update | All | Vulkan has no pipeline-binary cache (`bSupportsPipelineCacheData` false), so `CompileMissingPipelines()` queues every UID of the `.uidcache` at every boot, at priority 300, for `GetShaderCompilerThreads()` workers (default 1) unless "Compile Shaders Before Starting" is on; the game compiles what it needs first, possibly twice [inferred from `GetPipelineForUid()` treating a pending entry as missing]. After an update the shader-binary caches (§9) are empty too, so each queued pipeline also compiles its shaders |
 
 ## 9. On-disk shader caches
 
@@ -354,7 +354,7 @@ Zone: emulated behaviour; the tile cache and readback plumbing are host-side. Fi
 - **Tiles.** `Hacks/EFBAccessTileSize` (default 64; 0 makes one tile of the whole EFB). Each tile keeps a `frame_access_mask` shifted at every frame end. When the FIFO goes idle, `RefreshPeekCache()` reads again, without waiting, the tiles touched in recent frames, then submits.
 - **Invalidation.** Every flushed draw marks the cache out of date (`FlagPeekCacheAsOutOfDate()`). Unless `Hacks/EFBAccessDeferInvalidation` (false) is on, the cache is invalidated at once, so the next peek after any draw misses [inferred from `InvalidatePeekCache()`].
 - **Pokes** are batched as point vertices and drawn before the next batch (`FlushEFBPokes()`).
-- **EFB textures** (host-side): colour RGBA8 (`GetEFBColorFormat()`); depth D32F, or D24_S8 when `BUG_BROKEN_D32F_CLEAR` matches (Qualcomm's Vulkan driver, [06](06-vulkan-backend.md#42-every-vulkan-entry-that-can-match-on-the-fold-7)). The size is the native size times the scale, which is lowered until the width fits `MaxTextureSize` (`CalculateTargetSize()`). GFX `Settings/InternalResolution` defaults to 1 and `MaxInternalResolution` to 12.
+- **EFB textures** (host-side): colour RGBA8 (`GetEFBColorFormat()`); depth D32F, or D24_S8 when `BUG_BROKEN_D32F_CLEAR` matches (Qualcomm's Vulkan driver, [06](06-vulkan-backend.md#42-every-vulkan-entry-that-can-match-on-the-fold-7)). The size is the native size times the scale, which, if the width would exceed `MaxTextureSize`, is set in one step to `MaxTextureSize / EFB_WIDTH` (`CalculateTargetSize()`). GFX `Settings/InternalResolution` defaults to 1 and `MaxInternalResolution` to 12.
 
 ## 13. Custom textures, assets and graphics mods
 
@@ -389,7 +389,7 @@ Zone: host-side, except finding the frame's texture (`TextureCacheBase::GetXFBTe
 - **Pacing** (`GetUpdatedPresentationTime()`): with Core `SmoothEarlyPresentation` off (default), present at the intended time, or at once when `ImmediateXFBEnable` or Core `RushFramePresentation` (default off) is on. With it on, an offset drifts slowly back and quickly forward, "tuned to handle the terrible pacing in Brawl". Added by `c2a1dce2` and `16260040` (Oct 2025) [log].
 - **Post-processing** (`PostProcessing.cpp`): user shaders are .glsl files from the user folder's Shaders directory, then the system one, with subfolders for anaglyph and passive stereo. An intermediate buffer exists only when a user shader is set; colour correction has its own settings in the GFX section ColorCorrection (colour-space and gamma correction off by default).
 - **On-screen UI** (`OnScreenUI.cpp`): ImGui with its own pipeline (`RecompileImGuiPipeline()`), OSD messages, the statistics windows and the metrics of §15.
-- **Frame dumps** (`FrameDumper.cpp`): render to a dump texture, read back through staging textures, encode on a dump thread. Video needs `HAVE_FFMPEG`, defined when CMake finds FFmpeg [lead: whether the Android build finds it; look for "libav/ffmpeg found" in its CMake output].
+- **Frame dumps** (`FrameDumper.cpp`): render to a dump texture, read back through staging textures, encode on a dump thread. Video needs `HAVE_FFMPEG`, defined when CMake finds FFmpeg (`ENCODE_FRAMEDUMPS` is on by default, then `find_package(FFmpeg)` decides; the Android `build.gradle.kts` passes no FFmpeg option, and `Externals/FFmpeg-bin` holds Windows binaries) [lead: whether the Android build finds it; look for "libav/ffmpeg found" in its CMake output].
 - **Surfaces.** `ChangeSurface()` and `ResizeSurface()` only record the request; the back end acts at `BindBackbuffer()` ([06](06-vulkan-backend.md#12-swap-chain-and-presentation-on-android)).
 
 ## 15. Performance metrics and statistics
@@ -422,12 +422,12 @@ From `git log -- Source/Core/VideoCommon/` [log]:
 
 ## Invariants
 
-- **I1. Graphics code reads `g_ActiveConfig`, never `g_Config`.** It changes only in `CheckForConfigChanges()`, on the video thread, at a frame end (`VideoConfig.h` header comment). Broken: settings that change in the middle of a frame, and races with the UI thread.
+- **I1. Graphics code reads `g_ActiveConfig`, never `g_Config`.** It changes in `CheckForConfigChanges()`, on the video thread, at a frame end (`VideoConfig.h` header comment), and otherwise only through `UpdateActiveConfig()` calls while the back end starts (`VideoBackendBase::InitializeShared()`, the Vulkan `Initialize()` and the `VKGfx` constructor). Broken: settings that change in the middle of a frame, and races with the UI thread.
 - **I2. Caches and pipeline maps change only on the video thread.** Workers only create shaders and pipelines; `Retrieve()` inserts them on the video thread (`RetrieveWorkItems()`). The back-end factories must be thread-safe. Broken: map corruption or a back end entered from two threads.
 - **I3. UID structs are trivially copyable, zero-filled, and compared byte for byte.** A layout change bumps `GX_PIPELINE_UID_VERSION` (`GXPipelineTypes.h`). Broken: duplicate pipelines from uninitialised padding, or an old UID cache read into a new layout.
 - **I4. Flush the batch before any utility draw.** `BeginUtilityDrawing()` and `Present()` call `g_vertex_manager->Flush()`; after `CommitBuffer()` no utility vertices may be uploaded. Broken: garbage vertices, or a lost binding.
 - **I5. `FinishedRendering()` comes after `BeginUtilityDrawing()`.** The flush inside it can render into the texture again (`CopyEFBToCacheEntry()`, `CopyEFB()`; `21ac489d`). Broken: sampling a texture in the wrong layout on Vulkan.
-- **I6. The CPU thread reaches video state only through `AsyncRequests`.** There is one producer, and the passthrough flag is fixed before the video thread starts (`GetInitializedVideoGuard()`). Broken: lost requests or races.
+- **I6. The CPU thread reaches video state only through `AsyncRequests`.** There is one producer, and the passthrough flag is set once, in `init_video` at the start of the video thread (in dual core) before the back end initialises, and not changed afterwards (`SetPassthrough()`, `GetInitializedVideoGuard()`). Broken: lost requests or races.
 - **I7. Pipelines are destroyed only after the GPU is idle.** `CheckForConfigChanges()` and `AbstractGfx::OnConfigChanged()` call `WaitForGPUIdle()` before reloading. Broken: device loss on back ends that destroy pipelines at once (Vulkan, [06](06-vulkan-backend.md#invariants)).
 - **I8. Native vertex formats are made only on the video thread.** `GetOrCreateLoader<true>()` (the preprocessing pass on the CPU thread) skips `GetOrCreateMatchingFormat()`; `s_vertex_loader_map_lock` guards the loader map shared by both. Broken: back-end calls from the CPU thread in deterministic mode.
 - **I9. Video code on the CPU thread runs with the default SIMD state** (`RunGpuOnCpu()`). Broken: different results between single and dual core.

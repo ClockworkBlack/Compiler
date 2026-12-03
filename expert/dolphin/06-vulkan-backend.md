@@ -48,7 +48,7 @@ Paths are under `Source/Core/VideoBackends/Vulkan/` unless a full path is given.
 | `VKPerfQuery.cpp`, `VKBoundingBox.cpp` | Occlusion-query pool; bounding-box storage buffer and its readback | `PerfQuery::PartialFlush()`, `VKBoundingBox::Read()` |
 | `Source/Core/VideoCommon/DriverDetails.cpp` | The driver-bug table and its matcher | `m_known_bugs`, `DriverDetails::Init()` |
 | `Source/Core/VideoCommon/Spirv.cpp` | glslang front end and SPIR-V options, shared with other back ends | `CompileShaderToSPV()` |
-| `Source/Android/jni/GpuDriver.cpp` | JNI: the system driver's name and version, whether custom drivers can load | `supportsCustomDriverLoading` |
+| `Source/Android/jni/GpuDriver.cpp` | JNI: the system driver's ID (a number) and version (split with `VK_API_VERSION_MAJOR`, `VK_API_VERSION_MINOR` and `VK_API_VERSION_PATCH`), whether custom drivers can load | `supportsCustomDriverLoading` |
 
 ## 3. Start-up: library, instance, device, capabilities
 
@@ -139,7 +139,7 @@ Why it matters: many of these flags are also bits of `ShaderHostConfig` (`Source
 2. Otherwise by `vendorID` or device name: 0x10DE NVIDIA; 0x1002, 0x1022 or "AMD" (RADV in the name means Mesa); 0x8086, 0x8087 or "Intel"; 0x5143 or "Adreno" is `VENDOR_QUALCOMM` and `DRIVER_QUALCOMM` ("Currently only the Qualcomm binary driver exists for Adreno."); 0x13B6 or "Mali"; 0x1010 or "PowerVR"; "Apple"; anything else is unknown, with a warning.
 3. `DriverDetails::Init(DriverDetails::API_VULKAN, vendor, driver, driverVersion, ...)`.
 
-`driverID` is read only when the device reports API 1.2 or later (`PhysicalDeviceInfo` constructor; "driver_id may be 0 on vulkan < 1.2"). A Turnip build that reported 1.1 would therefore be classed as Qualcomm's driver and get its workarounds [inferred]. Turnip at the Mesa pin reports 1.4 on these chips ([01-stack §6](../01-stack-on-the-fold7.md#6-the-gpu-as-each-project-sees-it)). `driverVersion` has been copied from the device only since `003c61b7` (16 Aug 2026); before it, a Vulkan entry with a version range could not match as written [inferred from the one-line diff].
+`driverID` is read only when the device reports API 1.2 or later (`PhysicalDeviceInfo` constructor; "driver_id may be 0 on vulkan < 1.2"). A Turnip build that reported 1.1 would therefore be classed as Qualcomm's driver and get its workarounds [inferred]. Turnip at the Mesa pin reports 1.4 on these chips ([01-stack §6](../01-stack-on-the-fold7.md#6-the-gpu-as-each-project-sees-it)). `driverVersion` has been copied from the device only since `003c61b7` (authored 16 Aug 2026, merged with `4ba37f1d` in `eb236466` on 4 Oct 2026); before it, a Vulkan entry with a version range could not match as written [inferred from the one-line diff].
 
 ## 4. Driver workarounds (`DriverDetails`)
 
@@ -327,7 +327,7 @@ Zone: host-side. Files: `Source/Core/VideoBackends/Vulkan/VKSwapChain.cpp`, `VKG
 - **Recovery.** If the acquire returns anything but `VK_SUCCESS` (`VK_SUBOPTIMAL_KHR` included), or the last present failed, `BindBackbuffer()` submits and waits, then: exclusive full-screen lost → `RecreateSwapChain()`; SUBOPTIMAL or OUT_OF_DATE → `ResizeSwapChain()` with the old swap chain passed on; anything else → "Unknown present error ... please report." and `RecreateSwapChain()`. Then it acquires once more.
 - **Elsewhere.** Exclusive full-screen exists only on Win32, application-controlled, with a retry without it. On macOS `PrepareWindow()` creates the CAMetalLayer (`2633b84b`).
 
-Whether the phone's driver returns `VK_SUBOPTIMAL_KHR` from the acquire when the phone is rotated decides whether the swap chain is rebuilt every frame there [lead: look for "Resizing swap chain due to suboptimal/out-of-date" in a Host GPU log on the phone].
+Whether the phone's driver returns `VK_SUBOPTIMAL_KHR` from the acquire when the phone is rotated decides whether the swap chain is rebuilt every frame there (the code rebuilds it on every acquire that returns anything but `VK_SUCCESS`, `VKGfx::BindBackbuffer()`) [lead: look for "Resizing swap chain due to suboptimal/out-of-date" in the Video log at Info level on the phone].
 
 ## 13. On-disk caches
 
@@ -380,7 +380,7 @@ From `git log` of `Source/Core/VideoBackends/Vulkan/` and `DriverDetails.*` [log
 
 - **Android custom drivers:** `a8fc326a` (Mali, 28 Oct 2026), `847ac88a` (any vendor, merged in `6b78bcf3` on 2 Dec 2026).
 - **Driver identification:** `003c61b7` (copy `driverVersion`), `4ba37f1d` (the Adreno TEV entry, the only Vulkan entry with a version range that can match on Android), `750c6ed7` (macOS version as driver version).
-- **Depth:** `0ace5f5d` (unrestricted depth range, 21 Jul 2025), `59e9267e` and `0d87f835` (the AMD gate; struct not chained when unsupported), merged in `69f331e9`.
+- **Depth:** `0ace5f5d` (unrestricted depth range, 21 Jul 2025), `59e9267e` and `0d87f835` (the AMD gate; struct not chained when unsupported), merged in `812c6c2e` (31 Jul 2025; `69f331e9` merged only `0ace5f5d`).
 - **Submission and presentation:** `ec940e6a` (single-producer queue), `1554e4ab` (the `m_last_present_done` race, merged in `1526c061`), `b80e1784` (present semaphores per image).
 - **Barriers:** `e599ae37` (hazards when restarting render passes).
 - **Shaders:** `0e73a012` (custom uniforms for the vertex shader), `96fe6a15` (include files, merged in `1d9c743e`), `cdfb3895` (glslang 16.0.0, system glslang), `d404805b` (bundled glslang build fix).
@@ -418,7 +418,7 @@ Zone: everything in this file is host-side, so an AI may help a human who disclo
 
 ## How to check
 
-- **Logs.** Turn on the Host GPU log type. It also enables debug utils without the validation layer (`ShouldEnableDebugUtils()`), but only when the back end starts. Useful lines: "Using Vulkan 1.x, supported: …", "Loading driver: …", "Successfully loaded driver: …", "Loading driver … failed.", "Loading system driver", "Enabling extension: …", "Pipeline cache failed validation: …", "Resizing swap chain due to suboptimal/out-of-date", and the "waiting for space" warnings of §6.
+- **Logs.** Turn on the Host GPU log type. It also enables debug utils without the validation layer (`ShouldEnableDebugUtils()`), but only when the back end starts. Useful lines on Host GPU: "Using Vulkan 1.x, supported: …", "Loading driver: …", "Successfully loaded driver: …", "Loading driver … failed." and "Loading system driver". On the Video log type instead: "Enabling extension: …" and "Resizing swap chain due to suboptimal/out-of-date" (both Info level), "Pipeline cache failed validation: …", and the "waiting for space" warnings of §6.
 - **Validation.** GFX `Settings/EnableValidationLayer` (default false; on Android, Graphics Settings › Advanced › Debugging › Enable API Validation Layers). Messages reach the Host GPU log through `DebugUtilsCallback()`, errors as errors and warnings as warnings. Nothing under `Source/Android/` packages a layer (only the setting's strings mention one), so on the phone the layer must come from outside Dolphin [lead: how to provide one there]. The setting also changes the SPIR-V and the host-config bits, so it compiles everything again into separate cache files.
 - **RenderDoc.** With validation on, shaders carry source and debug info. No command-buffer labels are emitted: the label entry points are loaded and never called; object names are probably never applied (P6).
 - **Failed shaders.** Look in the Dump folder for files named bad, then the stage, Vulkan and a counter.

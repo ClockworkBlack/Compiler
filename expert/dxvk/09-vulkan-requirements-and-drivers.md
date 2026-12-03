@@ -116,7 +116,7 @@ All from `getFeatureList()` entries with `require` set to true [src]. Grouped by
 
 ### The profile file disagrees with the code
 
-`VP_DXVK_requirements.json` (schema 0.8.1, profiles `VP_DXVK_d3d9_baseline`, `VP_DXVK_d3d11_level_11_0_baseline`, `VP_DXVK_d3d11_level_12_1_optimal` and others, API 1.3.204) is a description for tools; no source file reads it. Its `history` block stops at revision 6 (2025-03-24) although commits up to 2026 (`a26f90e2`, `701579e6`, `2008eaa5`) edited it. At the pin [src]:
+`VP_DXVK_requirements.json` (schema 0.8.1, profiles `VP_DXVK_d3d9_baseline`, `VP_DXVK_d3d11_level_11_0_baseline`, `VP_DXVK_d3d11_level_12_1_optimal` and others, API 1.3.204; `VP_DXVK_d3d9_optimal` says 1.3.224) is a description for tools; no source file reads it. Its `history` block stops at revision 6 (2025-03-24) although commits up to 2026 (`a26f90e2`, `701579e6`, `2008eaa5`) edited it. At the pin [src]:
 
 | # | Profile says | Code does |
 |---|---|---|
@@ -129,7 +129,7 @@ All from `getFeatureList()` entries with `require` set to true [src]. Grouped by
 | 7 | 12_0 lists the sparse features | also needs `filterMinmaxSingleComponentFormats` and typed UAV loads for 18 formats |
 | 8 | `maxPushConstantsSize` 256 always | waived with a descriptor heap |
 | 9 | VK_EXT_swapchain_colorspace as a device extension | an instance extension since `3c40ca1b` |
-| 10 | nothing on GPL, descriptor buffer or heap, memory budget, present timing | all optional and used |
+| 10 | nothing on GPL, descriptor buffer, memory budget, present timing (VK_EXT_descriptor_heap is in `dxvk_common_optional`) | all optional and used |
 
 Check a driver against `getFeatureList()`, not against the profile.
 
@@ -162,7 +162,7 @@ The heart of this file. "Policy" means `disableUnusedFeatures()` may switch it o
 | VK_EXT_sample_locations | D3D9 and D3D11 sample positions (`canUseSampleLocations()`, needs EDS3 too) | driver's default positions |
 | VK_AMD_mixed_attachment_samples, VK_NV_framebuffer_mixed_samples | target-independent rasterization (`canUseMixedSamples()`, `0cbcd0fd`) | that D3D11 feature is unsupported. NV disables AMD when both exist |
 | VK_KHR_dynamic_rendering_local_read | input-attachment reads in a pass; with maintenance10 and unified layouts, `copyImageInline` (`ec9111c0`: "Needs maintenance10 to not regress performance") | copies end the render pass |
-| VK_KHR_unified_image_layouts | `DxvkImage::canUseUnifiedLayout()`: fewer layout transitions. Option `dxvk.enableUnifiedImageLayouts` | per-use layouts. Faked on RADV for some images (`98937809`) |
+| VK_KHR_unified_image_layouts | `DxvkImage::canUseUnifiedLayout()`: fewer layout transitions. Option `dxvk.enableUnifiedImageLayouts` | per-use layouts. Also on RADV RDNA1/2 for some images without the extension (`6bd44439`) |
 | VK_KHR_maintenance7 | separate depth and stencil attachment access | depth and stencil treated as one |
 | VK_KHR_maintenance8 | depth-colour copy compatibility | copies through a meta pass |
 | VK_KHR_maintenance9 | queue ownership transfer properties | conservative ownership transfers |
@@ -206,7 +206,7 @@ Every `matchesDriver()` condition and driver check at the pin, with the commit t
 |---|---|---|
 | Qualcomm proprietary | `multiDraw` off, so VK_EXT_multi_draw is not enabled | `9c395fd6`: the driver "will fail device creation if we enable EXT_multi_draw, despite advertizing it as supported"; comment now says "on some devices" |
 | not RADV, NVK, llvmpipe, ANV, or Nvidia ≥ 595.84 | descriptor heap off | `ba5ae90e`, `950b6113`, `50c26a49`, `b5fadf8e`, `dcc0438c`; AMD proprietary removed by `076922bd` ("Fixes #5837"). Comment: "Keep this disabled on Turnip for now to give the driver as much information about resources used as possible; CPU overhead should not matter there" |
-| not RADV, NVK, llvmpipe; Nvidia with mesh shaders; AMD without fmask; ANV with `minSubgroupSize` < 16 | descriptor buffer off | `9a13726f` (Pascal "massive perf drops"), `859533b6` (AMDVLK on RDNA2 and older), `fc099e49` (Intel Alchemist or older), `00b59900` (Intel Windows) |
+| descriptor heap on; or none of: RADV, NVK, llvmpipe, Nvidia with mesh shaders, AMD (open or proprietary) without fmask, ANV with `minSubgroupSize` < 16 (option `dxvk.enableDescriptorBuffer` overrides the second test) | descriptor buffer off | `9a13726f` (Pascal "massive perf drops"), `859533b6` (AMDVLK on RDNA2 and older), `fc099e49` (Intel Alchemist or older), `00b59900` (Intel Windows) |
 | Nvidia < 595.0.0 | present_id2 off | |
 | 32-bit | Reflex and NVX off | |
 | not Wine, or safe mode, or `dxvk.enableNvCudaInterop` false | NVX off | `49a16191`, `60978eb9` (device creation failures) |
@@ -248,9 +248,9 @@ Every `matchesDriver()` condition and driver check at the pin, with the commit t
 - `DxvkInstance::initAdapters` enumerates physical devices. If any is not a CPU device, software drivers are skipped (`SkipCpuDevices`), unless a name or UUID filter is set.
 - `DxvkDeviceFilter::testAdapter` logs "Found device: <name> (<driver> <version>)", then the first reason that applies: "  Skipping: <compatibility message>", "  Skipping: Device filter", "  Skipping: UUID filter", "  Skipping: Software driver".
 - Filters: `DXVK_FILTER_DEVICE_NAME` (else `dxvk.deviceFilter`), a substring of the device name; `DXVK_FILTER_DEVICE_UUID`, a substring of the UUID in hex.
-- Sort: discrete, integrated, virtual, other, stable within a class. `dxvk.hideIntegratedGraphics` drops integrated GPUs only when a discrete one exists. With one of each, `linkToDGPU` pairs them.
+- Sort: discrete, integrated, virtual, other, stable within a class. `dxvk.hideIntegratedGraphics`, when both a discrete and an integrated GPU exist, keeps only the discrete ones (virtual and other devices are dropped too: `m_adapters.resize(numDGPU)`). With one of each, `linkToDGPU` pairs them.
 - No adapter left: "DXVK: No adapters found. Please check your device filter settings and Vulkan drivers. A Vulkan 1.3 capable setup is required." D3D11 device creation then fails.
-- D3D11 picks the adapter by LUID, then vendor and device ID, then adapter 0 (`d3d11_main.cpp`).
+- D3D11 uses a DXVK adapter's own Vulkan adapter; only for a foreign DXGI adapter does it look up by LUID, then vendor and device ID, then adapter 0 (`d3d11_main.cpp`).
 
 ## 8. Tile-based GPUs: every place the core adapts
 
@@ -296,7 +296,7 @@ The front-end side is in [06](06-d3d11-and-dxgi.md). The Vulkan inputs, from `D3
 - Galaxy Z Fold 7, Adreno 830, Android 16, Qualcomm driver 512.800.39 (`0x80320027`) (`research/STATE.md`).
 - Windows games run under GameNative with its Graphics Driver Wrapper and the Turnip build "Turnip Gen8 V30", a fork build, not upstream Mesa (`kit/wine/ENHANCED.md`, [01](../01-stack-on-the-fold7.md)).
 - The container sets `WRAPPER_VK_VERSION=1.3.284`, `WRAPPER_EMULATE_BCN=3`, `TU_DEBUG=noconform,nolrz` (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`).
-- That probe ran vkd3d-proton, not DXVK. DXGI there showed "Adreno (TM) 830", vendor 0x5143, 11327 MB, a local budget of 4805 MB, feature level 12_0, tiled resources tier 2, conservative rasterization tier 2, no ROVs. A budget below the heap size suggests VK_EXT_memory_budget is visible to Wine [inferred].
+- That probe's Direct3D 12 ran on vkd3d-proton; its DXGI was the container's native dxgi.dll, DXVK's (`kit/wine/probe/`; not the pin). DXGI there showed "Adreno (TM) 830", vendor 0x5143, 11327 MB, a local budget of 4805 MB, feature level 12_0, tiled resources tier 2, conservative rasterization tier 2, no ROVs. Without VK_EXT_memory_budget, `DxgiAdapter::QueryVideoMemoryInfo()` reports the device-local heap sizes as the budget, so a budget below them means the extension reaches DXVK through Wine and the wrapper [inferred: same code at the pin and in 2.4.1].
 - The GTA V Legacy container uses DXVK 2.4.1 (gplasync), not the pin (`research/fps/04-gta-v-in-gamenative.md`). Its requirements are those of section 4's 2.4.1 paragraph.
 
 **Upstream Turnip at the Mesa pin** [other: Mesa source, `tu_device.cc` and `tu_common.h`; not the phone's build]:
