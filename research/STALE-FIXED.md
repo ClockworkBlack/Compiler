@@ -162,6 +162,8 @@ What checking every chain link at its sources found, and where it was corrected.
 | `research/upstream-dxvk/20-dxvk-on-the-fold-7.md` (section 6) | On Qualcomm's driver a game that trusts the budget would plan for 11 GB | 11 GB is Turnip's heap; Qualcomm's driver reports 15,103 MiB with no budget (the phone's 1 Dec log), so about 15 GB. Marked in place (chain L14.9; found by link 14's check) |
 | `research/upstream-dxvk/20-dxvk-on-the-fold-7.md` (sections 2 and 4) | The A830 extension lists are FauxVkDB reports of other Adreno 830 devices **[8E]** | Most are Galaxy S25-family phones [8E], but the One UI 9 list includes another owner's Fold 7 [F7]. Marked in place (chain D11.22, D11.30) |
 | `research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md` (section 2 headings) | Vulkan 1.2 (15), Vulkan 1.3 (9), Extensions (6 entries): 54 in all | 14, 8 and 7 entries, as the lists and `data/vulkan-features.tsv` hold: 22 + 2 + 14 + 8 + 7 = 53 (chain D14.2) |
+| `research/02-cutting-edge-fixes-build-vs-use-roadmap.md` (section 2.3) | GameHub's Qualcomm packages 800.51 dated 25 Aug 2026 and 842.6 dated 27 Sep 2026 | 2025: 800.51 on 13 Sep 2025, 842.6 and 842.8 on 27 Oct 2025 (the Adreno 830 report's emulators check, claim 34). Marked in place (found by link 1's check) |
+| `research/01-windows-pc-games-on-galaxy-z-fold-7.md` (phantom process killer) | Samsung doesn't expose the setting; use adb | Developer options › Disable child process restrictions exists; it is off on the owner's phone (`f7 doctor`, 2 Dec; chain D13.32, D17.31). Marked in place |
 
 ## Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December
 
