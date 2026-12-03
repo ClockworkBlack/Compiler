@@ -81,7 +81,7 @@ What the top-level `meson.build` adds when `platform == 'windows'` and the compi
 | `-Wl,--disable-long-section-names` (release only) | PE section names of 8 characters; tools that inspect DLLs can crash otherwise. Added for an anti-cheat code-signing check `[log]` `649c4bc0` |
 | `-gdwarf-4` (debug only) | Wine's own back traces read only DWARF 4 |
 | 32-bit only: `-Wl,--enable-stdcall-fixup -Wl,--kill-at`, `-mpreferred-stack-boundary=2` | stdcall export names, and MinGW's 32-bit stack alignment |
-| `-DNOMINMAX -D_WIN32_WINNT=0xa00 -DDXVK_WSI_WIN32` | Windows 10 API level; the win32 WSI |
+| `-DNOMINMAX -D_WIN32_WINNT=0xa00 -DDXVK_WSI_WIN32` | Windows 10 API level; the win32 WSI. These three are added for MSVC too: they sit outside the `if not dxvk_is_msvc` block |
 
 `compiler_args` also lists `-msse -msse2 -msse3 -mfpmath=sse` for every target. They go through `cpp.get_supported_arguments()`, so a compiler that rejects them (an ARM one) drops them silently `[inferred]` from the call in `meson.build`.
 
@@ -89,7 +89,7 @@ What the top-level `meson.build` adds when `platform == 'windows'` and the compi
 
 ### MSVC
 
-When `cpp.get_argument_syntax() == 'msvc'` the build adds `/Z7`, `/FILEALIGN:4096` and `/DEBUG:FULL` (PDBs for Windows users) and uses `rc` for resources. CI builds x86 and x64 this way (`.github/workflows/test-build-windows.yml`), and it has to download `d3d8.h`, `d3d8types.h` and `d3d8caps.h` from an old SDK collection first, because the Windows SDK no longer ships them.
+When `cpp.get_argument_syntax() == 'msvc'` the build adds `/Z7`, `/FILEALIGN:4096` and `/DEBUG:FULL` (PDBs for Windows users) and uses `rc` for resources. CI builds x86 and x64 this way (`.github/workflows/test-build-windows.yml`), and it downloads `d3d8.h`, `d3d8types.h` and `d3d8caps.h` from an old SDK collection (DXSDK Aug 2007) first; the workflow gives no reason, presumably because the current Windows SDK lacks the D3D8 headers `[inferred]`.
 
 ### ARM64X (for ARM64EC Wine)
 
@@ -103,7 +103,7 @@ When `cpp.get_argument_syntax() == 'msvc'` the build adds `/Z7`, `/FILEALIGN:409
 
 ### Native (non-Windows) build
 
-Used for game ports that call D3D9 or D3D11 directly on Linux (`README.md`, "DXVK Native"). Differences in `meson.build`: names gain the prefix `dxvk_` (`libdxvk_d3d11.so`), a version suffix `0.<major><minor><patch>` with two-digit fields, `include/native/` is added to the include path and installed under `include/dxvk`, and pkg-config files are generated. `package-native.sh` builds `-m64` into `lib` and `-m32` into `lib32`, and forces the bundled libdisplay-info. CI builds it in the Steam Runtime "sniper" SDK container.
+Used for game ports that call D3D9 or D3D11 directly on Linux (`README.md`, "DXVK Native"). Differences in `meson.build`: names gain the prefix `dxvk_` (`libdxvk_d3d11.so`), a version suffix `0.<major><minor><patch>` with minor and patch padded to two digits (`0.30200` for 3.2.0), `include/native/` is added to the include path and installed under `include/dxvk`, and pkg-config files are generated. `package-native.sh` builds `-m64` into `lib` and `-m32` into `lib32`, and forces the bundled libdisplay-info. CI builds it in the Steam Runtime "sniper" SDK container.
 
 The README says the WSI back end is chosen by `DXVK_WSI_DRIVER` with "`SDL3`, `SDL2`, and `GLFW`"; at the pin `src/wsi/` also has `src/wsi/xcb/` and `src/wsi/wayland/` back ends (`aabbf004`, 18 Nov 2026, which also removed xlib). The README is behind the source.
 
@@ -139,7 +139,7 @@ From 1 Jan to 2 Dec 2026 the history has 901 commits and no merge commits: pull 
 | `[util]` | 42 | Mostly app profiles in `src/util/config/config.cpp`, some helpers |
 | `[dxgi]` | 21 | |
 | `[d3d8]` | 17 | |
-| `[wsi]` 5, `[build]` 3, `[CI]` 3, `[spirv]` 2, `[include]` 2, `[hud]` 2, others 1 each | | Several components are joined with a comma: `[d3d11,d3d9]` |
+| `[wsi]` 5, `[build]` 3, `[CI]` 3, `[spirv]` 2, `[include]` 2, `[hud]` 2, `[d3d11,d3d9]` 2, others 1 each | | Several components are joined with a comma: `[d3d11,d3d9]` |
 | No prefix | 19 | Mostly outside contributions |
 
 One author wrote 688 of the 901; the next two wrote 82 and 40 `[log]`. Releases are commits named `[meta] Release 3.2` (`1011dd97`, 26 Nov 2026).
@@ -214,7 +214,7 @@ The options themselves are [10](10-config-debugging-testing.md).
 
 - Everything is in `namespace dxvk` (sub-namespaces `dxvk::bit`, `dxvk::env`, `dxvk::str`, `dxvk::sync`, `dxvk::vk`). Headers start with `#pragma once`. Indentation is two spaces, also inside namespaces. Doxygen comments use `\brief`, `\param [in]`, `\returns`.
 - Classes in the core are `Dxvk...` (`DxvkContext`); front-end classes are `D3D11...`, `D3D9...`, `Dxgi...`. Members are `m_name`, statics `s_name`, globals `g_name`. Core methods are camelCase (`clearRenderTarget`); front-end methods follow COM in PascalCase (`EmitCs`, `GetBufferSlice`).
-- **Lambda captures in CS commands start with `c`** and are moved in, never captured by reference: `EmitCs([cImage = std::move(image)] (DxvkContext* ctx) { ctx->discardImage(cImage); });` (`src/d3d11/d3d11_context.cpp`). The lambda runs later on another thread; see [02](02-device-context-and-cs-thread.md#4-the-cs-command-stream).
+- **Lambda captures in CS commands start with `c`** and are moved or copied in: `EmitCs([cImage = std::move(image)] (DxvkContext* ctx) { ctx->discardImage(cImage); });` (`src/d3d11/d3d11_context.cpp`). Exceptions exist (`[=]` in `d3d11_context.cpp`, `[this, ...]` and one by-reference capture `[&cIaState = m_iaState]` in `src/d3d9/d3d9_device.cpp`), so follow the pattern of the code around a change. The lambda runs later on another thread; see [02](02-device-context-and-cs-thread.md#4-the-cs-command-stream).
 - Unsigned literals carry `u` (`0u`, `64u`). `unlikely()` marks error and slow paths.
 - No new third-party dependency without a submodule or `subprojects/` entry; system Vulkan or SPIR-V headers are used only if the submodules are missing (`meson.build` checks `include/vulkan/include` first).
 
@@ -247,7 +247,7 @@ The options themselves are [10](10-config-debugging-testing.md).
 - **P3.** Adding a GLSL shader to `src/dxvk/` for a new built-in operation goes against the 2026 direction: internal shaders are now built with the dxbc-spirv IR (`src/dxvk/dxvk_shader_builtin.cpp`) `[log]` `756c3246`.
 - **P4.** Expecting CI to catch a behaviour change: CI only builds.
 - **P5.** Trusting `README.md` for the native WSI list; read `src/wsi/` (section 3).
-- **P6.** Running `ninja install` in a build directory installs the subprojects' files too; the scripts use `meson install --skip-subprojects` `[log]` `2c5c5f1d`.
+- **P6.** Running `ninja install` in a build directory installs the subprojects' files too; `package-release.sh` uses `meson install --skip-subprojects` `[log]` `2c5c5f1d` (`package-native.sh` still runs `ninja install` at the pin).
 
 ## How to change it
 
@@ -269,7 +269,7 @@ DXVK_LOG_LEVEL=info wine game.exe 2>&1 | grep -E 'info:  (DXVK|Vulkan)'
 
 ## In flux at the pin
 
-- ARM64EC support moved fast in the autumn of 2026: the cross file and CI job (`7dd5edc1`, `0f5c295c`, Sep), hot-patch marks (`8c4fd272`, `1f1dfc65`, `c6f453f7`), architecture detection and NEON helpers from an outside contributor with unprefixed subjects (`7abe35f7`, `3d584633`, 20 Nov). Expect more.
+- ARM64EC support moved fast in the autumn of 2026: the cross file and CI job (`7dd5edc1`, `0f5c295c`, Sep), hot-patch marks (`8c4fd272`, 20 Aug; `1f1dfc65`, `c6f453f7`, Nov), architecture detection and NEON helpers from an outside contributor with unprefixed subjects (`7abe35f7`, `3d584633`, 20 Nov). Expect more.
 - The x64 package directory was renamed and renamed back (`9e57fa0b`, 21 Nov): scripts that copy from `x86/` or `x64/` should check.
 - The WSI split into `src/wsi/xcb/` and `src/wsi/wayland/` and the removal of xlib (`aabbf004`, 18 Nov).
 
