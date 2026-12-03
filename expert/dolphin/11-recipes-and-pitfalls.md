@@ -53,10 +53,10 @@ Android was not touched, so for six weeks (25 May to 5 Jul 2026) the setting exi
 
 **The follow-up pull request** (merge `774200dc`, 5 Jul 2026, six commits by JosJuice):
 
-- `c958dbc4` changed what the overlay measures, because the first version showed a figure that did not change with the game (the message explains why; the source is now the last XFB copy, fed through a new event in `Source/Core/VideoCommon/VideoEvents.h` and `Present.cpp`).
+- `c958dbc4` changed what the overlay measures, because the first version showed a figure that did not change with the game (the message explains why; the source is now the last XFB copy, carried by two new fields of `PresentInfo` in `Source/Core/VideoCommon/VideoEvents.h`, filled in `Present.cpp` and handed to `PerformanceMetrics` by `Callback_FramePresented()` in `Core.cpp`).
 - `6f72de35`, `5f372d6b`, `aff4d18d`: placement and tidying.
 - `db77b117` ("Android: Add missing graphics debug settings"): two entries in `BooleanSetting.kt`, `GFX_OVERLAY_PROJ_STATS` and `GFX_SHOW_INTERNAL_RESOLUTION`, each `(Settings.FILE_GFX, Settings.SECTION_GFX_SETTINGS, <key>, false)` with the keys "OverlayProjStats" and "ShowInternalResolution"; two `SwitchSetting` items in `SettingsFragmentPresenter.kt` with `R.string.leave_this_unchecked` as the description; two `<string>` entries in `Source/Android/app/src/main/res/values/strings.xml`.
-- `be1df921` renamed the label to "Show XFB Resolution" in `strings.xml` and `OnScreenDisplayPane.cpp`, and **kept** the key `ShowInternalResolution` and the name `GFX_SHOW_INTERNAL_RESOLUTION`. Renaming a key would orphan every user's saved value.
+- `be1df921` renamed the label to "Show XFB Resolution" in `strings.xml` and `OnScreenDisplayPane.cpp`, and **kept** the key `ShowInternalResolution` and the name `GFX_SHOW_INTERNAL_RESOLUTION`. Renaming a key would orphan every user's saved value unless migration code carries it over, as `MigrateIfNeeded()` in `Source/Core/DolphinQt/Config/ControllerInterface/DualShockUDPSettings.cpp` does for a replaced key [inferred from `Config::Info` lookup by key].
 
 **What to copy.** The order above; defaults written twice (C++ `Info` and Kotlin enum) and equal. `99d82829` (Feb 2026) fixed RetroAchievements settings whose Kotlin defaults differed: "settings that haven't been changed by the user will be shown as having one value in the Android GUI but treated as having a different value in the core". A desktop-only setting is a gap the project fills later (`db77b117`'s message: "These are available in DolphinQt, so let's make them available in the Android GUI too"); do both at once.
 
@@ -71,9 +71,9 @@ Zone: host when the workaround changes how Dolphin uses the API (which extension
 1. `Source/Core/VideoCommon/DriverDetails.h`: a new enum value at the end, with the standard comment block ("BUG:", "Affected devices:", "Started Version:", "Ended Version:"). The previous last value gains a comma.
 2. `Source/Core/VideoCommon/DriverDetails.cpp`: one row in `m_known_bugs` and one `case` in the `to_string()` switch, which names the bug in the analytics report `OverrideBug()` sends; under clang a missing case is a build error (`-Wswitch` is made an error there).
 3. The gate, in `Source/Core/VideoBackends/Vulkan/VulkanContext.cpp`: change the `HasBug()` argument to the new value.
-4. `0d87f835`, the same day: widen the row from `OS_WINDOWS` to `OS_ALL` and correct the comment to "Official AMD (RADV is unaffected)". RADV reports a different driver value, so the row's driver field, not its OS field, is what separates the two.
+4. `0d87f835`, the same day: widen the row from `OS_WINDOWS` to `OS_ALL` and correct the comment to "Official AMD (RADV is unaffected)". RADV reports its own `driverID`, which `VulkanContext::InitDriverDetails()` maps to `VENDOR_MESA`/`DRIVER_R600`, so the row's vendor and driver fields, not its OS field, are what separate the two.
 
-The rows at the pin, the second pair added by `4ba37f1d`:
+The rows at the pin, the first two added by `4ba37f1d`:
 
 ```cpp src=dolphin:Source/Core/VideoCommon/DriverDetails.cpp
     {API_OPENGL, OS_ANDROID, VENDOR_QUALCOMM, DRIVER_QUALCOMM, Family::UNKNOWN,
@@ -97,7 +97,7 @@ The rows at the pin, the second pair added by `4ba37f1d`:
 
 Zone: host. Feature structs, how `CreateDevice()` enables features and what to add: [06](06-vulkan-backend.md#how-to-change-it).
 
-**Exemplar: `0ace5f5d`** ("Vulkan: Add support for unrestricted depth range", 21 Jul 2025, merged `69f331e9` on 23 Jul), corrected by `0d87f835`. Six files; the host part is two:
+**Exemplar: `0ace5f5d`** ("Vulkan: Add support for unrestricted depth range", 21 Jul 2025, merged `69f331e9` on 23 Jul), corrected by `0d87f835`. Six files; the host part is `VulkanContext.cpp` and `VKPipeline.cpp`, plus the flag's declaration:
 
 1. `VulkanContext::PopulateBackendInfo()` sets `bSupportsUnrestrictedDepthRange = false` ("Dependent on features"); the flag itself is declared in `Source/Core/VideoCommon/VideoConfig.h`.
 2. `VulkanContext::SelectDeviceExtensions()` sets it from two `AddExtension(name, false)` calls joined with `&&`, inside the driver-bug gate:
@@ -149,7 +149,7 @@ Zone: host. The Storage Access Framework paths and `ContentHandler`: [07](07-and
 - **What broke.** Before `246b6fe0`, `SkylanderSlotAdapter.kt` launched `Intent.ACTION_OPEN_DOCUMENT` itself. The rewrite to the Activity Result API used `ActivityResultContracts.GetContent()`, a different intent. The native side opens the chosen file with `File::IOFile sky_file(…, "r+b")` (`Source/Android/jni/SkylanderConfig.cpp`), a read-write open, which `ContentHandler.openFd()` turns into a provider call with mode "rw". The message gives the cause: `OpenDocument()` "restores ACTION_OPEN_DOCUMENT behavior, granting write access to file descriptors opened in C++ via ContentHandler.openFd()", so the `GetContent()` URI did not grant it [log]. The open failed, the native function returned null, and `!!` in `EmulationActivity.kt` threw.
 - **The fix, in order:** `EmulationActivity.kt` uses `ActivityResultContracts.OpenDocument()` for both launchers and replaces the `!!` chain with null checks and a toast; `FigureSlotAdapter.kt` and `SkylanderSlotAdapter.kt` launch with `arrayOf("*/*")` (OpenDocument takes MIME types as an array); `strings.xml` gains `skylander_load_failed`.
 
-**Second exemplar: `9883235c`** ("Common: Treat DirectIOFile as unable to create SAF files", JosJuice, 18 Nov 2025, merged `490615c7`). `DirectIOFile` (from `405baed8`) tried to emulate create-if-absent on `content://` paths, calling `File::Exists()` first. The message argues that `OpenAndroidContent()` cannot create files reliably at all, and notes that "In all instances where we use SAF to write to files, the file is created by the system file picker before it returns the URI". The fix makes a create request on a SAF path an `ASSERT_MSG` and `return false`, and drops the `File::Exists()` call: "a notable performance improvement for game list scanning".
+**Second exemplar: `9883235c`** ("Common: Treat DirectIOFile as unable to create SAF files", JosJuice, 18 Nov 2025, merged `490615c7`). `DirectIOFile` (from `405baed8`) tried to emulate create-if-absent on `content://` paths, calling `File::Exists()` first. The message argues that `OpenAndroidContent()` cannot create files reliably at all, and notes that "In all instances where we use SAF to write to files, the file is created by the system file picker before it returns the URI". The fix makes a create request on a SAF path an `ASSERT_MSG` and `return false`, and drops the up-front `File::Exists()` call (one remains, inside an assertion after a failed open): "a notable performance improvement for game list scanning".
 
 **Lessons.**
 - Swapping one file-picker contract for another changes which URIs you get and what you may do with them. Check every native open mode behind a picker before changing the contract.
@@ -169,7 +169,7 @@ Zone: host. The Gradle project and versions: [01](01-tree-build-contributing.md#
 4. Gradle wrapper 9.4.1 → 9.6.1 (`gradle-wrapper.properties`, the jar, `gradlew`, `gradlew.bat`); `gradle.properties` raises `MaxMetaspaceSize` to 1g.
 5. **Native fallout:** `GCS_MAGIC` renamed `GCS_FILE_MAGIC` in `Source/Core/Core/HW/GCMemcard/GCMemcardUtils.cpp` "to avoid a collision with the NDK 30 ARM64 signal context header". The file is **emu** territory: an AI session names such a clash and leaves even a mechanical rename there to the owner (§5, item 1). The same kind of clash hit `ICCardReader` with a `PAGE_SIZE` macro on Alpine (merge `82306472`).
 
-**Second exemplar: `5f395ab7`** ("Android: Set abiFilters for ndk", 27 Sep 2026). A Compose dependency brought a native library for every ABI, so the APK claimed 32-bit ARM and x86 support though Dolphin's own library exists only for arm64-v8a and x86_64; Google Play offered it to devices where it crashed at start. The fix: `ndk { abiFilters += listOf("arm64-v8a", "x86_64") }` in `build.gradle.kts`, with a comment that other ABIs need `-DENABLE_GENERIC=ON`. Released in 2609a [doc: progress report 2609].
+**Second exemplar: `5f395ab7`** ("Android: Set abiFilters for ndk", 27 Sep 2026). A Compose dependency brought a native library that was packaged for armeabi-v7a and x86 as well, so the APK claimed 32-bit ARM and x86 support though Dolphin's own library exists only for arm64-v8a and x86_64; it installed on such devices and crashed at start (the message cites Google Play reviews from armeabi-v7a users). The fix: `ndk { abiFilters += listOf("arm64-v8a", "x86_64") }` in `build.gradle.kts`, with a comment that other ABIs need `-DENABLE_GENERIC=ON`. Released in 2609a [doc: progress report 2609].
 
 **Lessons.**
 - A new NDK can collide with any identifier in any file that includes system headers; build all native code, not just the app module.
@@ -185,11 +185,11 @@ Zone: host. The harness and how to run it: [09](09-testing-debugging-tools.md#3-
 
 1. The utility: `Source/Core/Common/Mutex.h` (header only).
 2. Its build line: one entry in `Source/Core/Common/CMakeLists.txt`.
-3. The test: a new `Source/UnitTests/Common/MutexTest.cpp` with `TEST(Mutex, …)` cases.
+3. The test: a new `Source/UnitTests/Common/MutexTest.cpp` with one case, `TEST(Mutex, AtomicMutex)`, which runs the same test body on both classes.
 4. Its build line: `add_dolphin_test(MutexTest MutexTest.cpp)` in `Source/UnitTests/Common/CMakeLists.txt`. The macro makes an OBJECT library linked into the single `tests` executable.
 5. Two more lines then, `Source/Core/DolphinLib.props` and `Source/UnitTests/UnitTests.vcxproj`. Both files were deleted when CMake replaced the Visual Studio projects (merge `707d3c7a`, Jul 2026). A change written from a pre-2026 example must not recreate them.
 
-`1d9e4751` (Oct 2025) then added `TransferableSharedMutex.h` with 122 lines of tests to the same file, so no new test line; the header still got its line in `Source/Core/Common/CMakeLists.txt`. `17d24c62` (Nov 2026) is the pattern for a fix: change `Source/Core/Common/SPSCQueue.h` and add the cases that would have failed (`MoveOnlyElement`, `LargeElement`, `SmallElement`, the last with two `std::jthread`s pushing and popping 100,000 bytes through a `WaitableSPSCQueue`).
+`1d9e4751` (Oct 2025) then added `TransferableSharedMutex.h` with 122 lines of tests to the same file, so no new test line; the header still got its line in `Source/Core/Common/CMakeLists.txt`. `17d24c62` (Nov 2026) is the pattern for reworking an existing utility (its message: hold an array of values in each node "to make SPSCQueue of u8 practical"): change `Source/Core/Common/SPSCQueue.h` and add cases for the element kinds it affects (`MoveOnlyElement`, `LargeElement`, `SmallElement`, the last with two `std::jthread`s pushing and popping 100,000 bytes through a `WaitableSPSCQueue`).
 
 **Lessons.** A test must pass alone and in any order (`3c72f4d5`) and must not depend on a clock that can go backwards ([09](09-testing-debugging-tools.md#6-adding-a-test)). Concurrency tests run the real threads; keep them short. A test whose expected values describe console behaviour is **emu**, even under `Source/UnitTests/Common/`.
 
@@ -213,7 +213,7 @@ Zone: host. Fix commits read by message (and diff where named in §3), January 2
 | Object lifetime at shut-down or in UI | 7 | `bad78cfe` (callback in one library's global, owner in another's: destructor order at exit), `e37a1951` (`MainWindow` callback not removed, called after destruction), `37dd6c28`, `3ad59610`, `cee23f7a`, `75c66e35` (async compiler work holding resources at shut-down), `03bcd564` (Metal encoders freed before `endEncoding`) | Unregister in the destructor what you registered in the constructor, and never let a global own a callback into another library. |
 | Move and copy semantics in utilities | 3 | `1b63776f` (`ScopeGuard` move constructor), `ba5edce2` (`MoveOnlyFunction` made references from lvalues), `5797b943` (use after move in save-state loading) | Utility types need tests of their move constructor, not only their call operator. |
 | Android lifecycle and API level | 8 | `c3be0495`, `480968f0`, `7fa92160` (native calls during class initialisation, before directories exist), `516c1314` (input detection on its own thread missed short presses), `b5748b81` (settings crash on API 28 and lower), `0bca7edf` (`TypedArray` not `AutoCloseable` before API 31), `64a73e56` (vibrator index passed where an ID was expected), `5f395ab7` | Run on the lowest supported API level and through a recreation before calling an Android change done. |
-| File access and storage | 4 | `b1e360e1`, `9883235c`, `448d61f2` (Windows: `DELETE` access on a read-only open stopped two instances sharing a file), `f64e5744` | Ask for exactly the access you use, and never create files under SAF from native code. |
+| File access and storage | 4 | `b1e360e1`, `9883235c`, `448d61f2` (Windows: `DELETE` access on a read-only open stopped a Dolphin from before 2509-371 and one after it running the same game at once), `f64e5744` | Ask for exactly the access you use, and never create files under SAF from native code. |
 | Graphics API use and driver bugs | 8 | `59e9267e`, `4ba37f1d` (host gate), `e599ae37`, `b80e1784`, `21ace561` (OpenGL: a function pointer from an extension the driver lacked was null), `64514bd8` (D3D12 root parameter index out of range), `fc58424b` (`XSelectInput` replaced the host's event mask on the parent window), `6b683517` (a staging-texture upload path "had probably never been used before") | Check the extension or version that provides an entry point, not a neighbouring feature flag, before calling it. |
 | Build breaks | 13 | `e951de43` (libc++ 23 needs an explicit `<vector>`), `b3bdad41` (Qt 6.10 needs `GuiPrivate`), `1e144a7c` (CMake older than 3.25), `d5e3c2bc`, `2836dd2b`, `faa977f5` (build with an optional component disabled), `7657e698`, `9c28f19e` (a Clang header conflict; a wrong include path), `82306472`, `aeb3fec0` (macro collisions), `b1d81af9`, `336f604b` (release-only), `e8da93d5` (Gradle sync on Windows) | Build with each optional dependency off and with the newest toolchain before merging. |
 | Settings plumbing and regressions | 5 | `99d82829` (Kotlin and C++ defaults differed), `f9fcde94` (regressions from a debug-mode refactor), `9386b577` (`fmt::format` prints bools as true/false where `std::to_string` printed 0/1; NetPlay index broke), `2d48043b` (release builds capped log verbosity), `52071f39` (a profile without a device reset the device) | When a refactor changes how a value is formatted or defaulted, grep for every reader of the old form. |
@@ -248,7 +248,7 @@ Zone: host (project process). Every item must be "yes".
 
 ## Invariants
 
-- **I1.** A setting's (system, section, key) never changes after release; labels may (`be1df921`).
+- **I1.** A setting's (system, section, key) does not change after release unless migration code moves the old value (`MigrateIfNeeded()`, §3.1); labels may (`be1df921`).
 - **I2.** A default appears twice, C++ `Info` and Kotlin enum, and the two are equal (`99d82829`; [07](07-android-app.md#invariants), I1).
 - **I3.** `DriverDetails::Init()` precedes `SelectDeviceExtensions()` in `VulkanContext::Create()`, so device-creation gates may call `HasBug()`.
 - **I4.** `g_backend_info.bSupportsUnrestrictedDepthRange` is reset in `PopulateBackendInfo()` and set in `SelectDeviceExtensions()`; nothing after device creation writes it.
