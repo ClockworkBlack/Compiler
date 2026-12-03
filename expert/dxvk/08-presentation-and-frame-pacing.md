@@ -289,5 +289,5 @@ What would verify each point:
 - The bodies of `translateTimestamp()` and `updateTimingDomains()` were read only for their contract, not line by line.
 - dxvk-nvapi, which calls the Reflex interface from outside this tree.
 
-<!-- anchors-ignore: DXVK_FRAME_RATE latencyTolerance util_fps_limiter.cpp dxvk_latency_builtin.cpp dxvk_latency_reflex.cpp WRAPPER_DISABLE_PRESENT_WAIT SurfaceFlinger | removed from DXVK before the pin (named from git history), a GameNative container variable printed in this repository's probe file, or an Android service -->
+<!-- anchors-ignore: DXVK_FRAME_RATE latencyTolerance util_fps_limiter.cpp dxvk_latency_builtin.cpp dxvk_latency_reflex.cpp WRAPPER_DISABLE_PRESENT_WAIT SurfaceFlinger firstValidFrameId | removed from DXVK before the pin (named from git history), a GameNative container variable printed in this repository's probe file, or an Android service -->
 

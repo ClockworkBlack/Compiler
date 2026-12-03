@@ -155,9 +155,9 @@ The heart of this file. "Policy" means `disableUnusedFeatures()` may switch it o
 | VK_EXT_shader_stencil_export | D3D11 `PSSpecifiedStencilRefSupported`; faster depth-stencil copies | bitwise stencil fallbacks in meta copies (`useBitwiseStencil`) |
 | VK_EXT_depth_bias_control | `cmdSetDepthBias2` with an exact representation (D3D11 UNORM, D3D9 `m_depthBiasRepresentation`) | depth bias scaled by the driver's own rule |
 | VK_EXT_line_rasterization | D3D11 rectangular lines (`MultisampleEnable`) and smooth lines (`AntialiasedLineEnable`) | policy: unless both `rectangularLines` and `wideLines` exist, all line modes go off |
-| VK_EXT_custom_border_color, VK_EXT_border_color_swizzle | arbitrary sampler border colours; swizzle "Fix some border color jank" | fixed border colours where they fit (`determineBorderColorType`) [inferred] |
+| VK_EXT_custom_border_color, VK_EXT_border_color_swizzle | arbitrary sampler border colours; swizzle "Fix some border color jank" | the nearest fixed border colour (`determineBorderColorType`, sum of absolute differences) and the warning "Custom border colors not supported" |
 | VK_EXT_non_seamless_cube_map | D3D9 legacy cube sampling | seamless sampling everywhere |
-| VK_EXT_attachment_feedback_loop_layout | D3D9 hazard layout (`m_hazardLayout`) for render targets sampled in the same pass | another layout for that case [inferred] |
+| VK_EXT_attachment_feedback_loop_layout | D3D9 hazard layout (`m_hazardLayout`) for render targets sampled in the same pass | `VK_IMAGE_LAYOUT_GENERAL` for that case |
 | VK_EXT_vertex_attribute_divisor (spec 3 or later) | instanced vertex attributes with a divisor | policy: spec below 3 turns it off |
 | VK_EXT_sample_locations | D3D9 and D3D11 sample positions (`canUseSampleLocations()`, needs EDS3 too) | driver's default positions |
 | VK_AMD_mixed_attachment_samples, VK_NV_framebuffer_mixed_samples | target-independent rasterization (`canUseMixedSamples()`, `0cbcd0fd`) | that D3D11 feature is unsupported. NV disables AMD when both exist |
@@ -165,7 +165,7 @@ The heart of this file. "Policy" means `disableUnusedFeatures()` may switch it o
 | VK_KHR_unified_image_layouts | `DxvkImage::canUseUnifiedLayout()`: fewer layout transitions. Option `dxvk.enableUnifiedImageLayouts` | per-use layouts. Also on RADV RDNA1/2 for some images without the extension (`6bd44439`) |
 | VK_KHR_maintenance7 | separate depth and stencil attachment access | depth and stencil treated as one |
 | VK_KHR_maintenance8 | depth-colour copy compatibility | copies through a meta pass |
-| VK_KHR_maintenance9 | queue ownership transfer properties | conservative ownership transfers |
+| VK_KHR_maintenance9 | enabled; per-family `VkQueueFamilyOwnershipTransferPropertiesKHR` is queried but nothing at the pin reads it; a `dxvk_context.cpp` barrier comment cites its 3D-image semantics | no reader to change |
 | VK_KHR_maintenance10 | sRGB resolve control (`resolveSrgbFormatSupportsTransferFunctionControl`); `copyImageInline` | no inline copies |
 | VK_KHR_maintenance11 | transfer-queue copies with discard (`prepareOutOfOrderTransfer`) | |
 | VK_EXT_shader_module_identifier with `pipelineCreationCacheControl` | `canUsePipelineCacheControl` | |
@@ -266,7 +266,7 @@ Every `matchesDriver()` condition and driver check at the pin, with the commit t
 | Resolves (`resolveImageInline`) | inside the pass, at store time; desktop resolves late | `fa2d791d`, `1cabbee2`, `3321d331` |
 | Barriers (`DxvkBarrierBatch`, `m_keepImageBarriers`) | image barriers are kept, not merged into one memory barrier | `fd704f42` |
 | Memory (`determineMemoryTypesWithPropertyFlags`) | host-visible device memory requests go to cached memory: "On tilers, we are likely running on an ARM system where uncached stores are expected to be very slow" | `e3d3f69f` |
-| Flushing (`GetMaxFlushType` in D3D11 and D3D9) | implicit flushes become strong hints, so `GpuFlushTracker::considerFlush` flushes far less often (weak hints only above `MaxCostPerSubmission`); D3D11 flushes at render pass boundaries (`NotifyRenderPassBoundary`); explicit flushes wait while an MSAA pass is unresolved (`m_hasPendingUnresolvedPass`) | `80fb7e22` ("Probably needs work, just disable most of the heuristic"), `a1456344`, `813ae020` |
+| Flushing (`GetMaxFlushType` in D3D11 and D3D9) | implicit flushes become strong hints, so `GpuFlushTracker::considerFlush` flushes far less often (weak hints only above `MaxCostPerSubmission`); D3D11 flushes at render pass boundaries (`NotifyRenderPassBoundary`); explicit `Flush()` calls without an event are ignored while an MSAA pass is unresolved (`m_hasPendingUnresolvedPass`, "a very dirty heuristic to work around some Unity Engine performance issues") | `80fb7e22` ("Probably needs work, just disable most of the heuristic"), `a1456344`, `813ae020` |
 | Local read | in-pass reads instead of splitting | `cb28ab12`; flag fix `94c9033e` (30 Nov 2026, after 3.2: the secondary-buffer flag was assigned over the local-read flag) |
 
 **What remains expensive on a tiler** [src, with inference marked]:
@@ -384,4 +384,4 @@ Whether the fork build, the wrapper and winevulkan pass all of this through to a
 - Turnip's internals on Android: [Mesa 15](../mesa/15-turnip-on-android.md).
 - D3D9 caps in full: [07](07-d3d9-and-d3d8.md).
 
-<!-- anchors-ignore: src/freedreno/vulkan/tu_device.cc tu_device.cc tu_common.h Download/F7/ MAX_PUSH_CONSTANTS_SIZE GetDeviceFeatures checkFeatureSupport disableNvLowLatency2 WRAPPER_VK_VERSION WRAPPER_EMULATE_BCN TU_DEBUG | Mesa source at its own pin, names removed from DXVK before the pin (from git history), or GameNative container variables printed in this repository's probe file -->
+<!-- anchors-ignore: src/freedreno/vulkan/tu_device.cc tu_device.cc tu_common.h Download/F7/ MAX_PUSH_CONSTANTS_SIZE GetDeviceFeatures checkFeatureSupport disableNvLowLatency2 WRAPPER_VK_VERSION WRAPPER_EMULATE_BCN TU_DEBUG f7d3d12probe_dxgi WINE_F7_GFXLOG | Mesa source at its own pin, names removed from DXVK before the pin (from git history), GameNative container variables printed in this repository's probe file, or names from this repository's F7 Wine patch 0011 and probe README -->
