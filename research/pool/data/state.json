@@ -1,0 +1,1699 @@
+{
+ "failing": [],
+ "last_run": null,
+ "rendered": "2026-12-03T06:44:36+00:00",
+ "sources": {
+  "feed:9to5google": {
+   "status": "not read yet"
+  },
+  "feed:android-developers-blog": {
+   "status": "not read yet"
+  },
+  "feed:androidauthority": {
+   "status": "not read yet"
+  },
+  "feed:dolphin-blog": {
+   "status": "not read yet"
+  },
+  "feed:fex-blog": {
+   "status": "not read yet"
+  },
+  "feed:gamingonlinux": {
+   "status": "not read yet"
+  },
+  "feed:phoronix": {
+   "status": "not read yet"
+  },
+  "feed:sammobile": {
+   "status": "not read yet"
+  },
+  "feed:sammyfans": {
+   "status": "not read yet"
+  },
+  "feed:samsung-newsroom": {
+   "status": "not read yet"
+  },
+  "feed:xda": {
+   "status": "not read yet"
+  },
+  "fw:sm-f966u1": {
+   "status": "not read yet"
+  },
+  "links:9to5google.com": {
+   "status": "not read yet"
+  },
+  "links:abit.ee": {
+   "status": "not read yet"
+  },
+  "links:allrecomps.com": {
+   "status": "not read yet"
+  },
+  "links:android-developers.googleblog.com": {
+   "status": "not read yet"
+  },
+  "links:android.googlesource.com": {
+   "status": "not read yet"
+  },
+  "links:android.ithome.com": {
+   "status": "not read yet"
+  },
+  "links:androidauthority.com": {
+   "status": "not read yet"
+  },
+  "links:aop3d.com": {
+   "status": "not read yet"
+  },
+  "links:ar5iv.labs.arxiv.org": {
+   "status": "not read yet"
+  },
+  "links:arbinkumarmahara.com.np": {
+   "status": "not read yet"
+  },
+  "links:arda.pw": {
+   "status": "not read yet"
+  },
+  "links:armsx3.com": {
+   "status": "not read yet"
+  },
+  "links:arxiv.org": {
+   "status": "not read yet"
+  },
+  "links:averagetechnerds.com": {
+   "status": "not read yet"
+  },
+  "links:bandicootlab.com": {
+   "status": "not read yet"
+  },
+  "links:basic-tutorials.com": {
+   "status": "not read yet"
+  },
+  "links:batteryuniversity.com": {
+   "status": "not read yet"
+  },
+  "links:bayton.org": {
+   "status": "not read yet"
+  },
+  "links:beebom.com": {
+   "status": "not read yet"
+  },
+  "links:benchmarks.ul.com": {
+   "status": "not read yet"
+  },
+  "links:blog.csdn.net": {
+   "status": "not read yet"
+  },
+  "links:blogs.remobjects.com": {
+   "status": "not read yet"
+  },
+  "links:blogs.sw.siemens.com": {
+   "status": "not read yet"
+  },
+  "links:blurbusters.com": {
+   "status": "not read yet"
+  },
+  "links:blurt.blog": {
+   "status": "not read yet"
+  },
+  "links:boilingsteam.com": {
+   "status": "not read yet"
+  },
+  "links:box86.org": {
+   "status": "not read yet"
+  },
+  "links:browser.geekbench.com": {
+   "status": "not read yet"
+  },
+  "links:buymeacoffee.com": {
+   "status": "not read yet"
+  },
+  "links:chipsandcheese.com": {
+   "status": "not read yet"
+  },
+  "links:cj.sina.com.cn": {
+   "status": "not read yet"
+  },
+  "links:clip.dor.gg": {
+   "status": "not read yet"
+  },
+  "links:cloudloadout.com": {
+   "status": "not read yet"
+  },
+  "links:cloudplay.now": {
+   "status": "not read yet"
+  },
+  "links:community.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:consumerrights.wiki": {
+   "status": "not read yet"
+  },
+  "links:cryptobriefing.com": {
+   "status": "not read yet"
+  },
+  "links:daily.dev": {
+   "status": "not read yet"
+  },
+  "links:deckpointer.com": {
+   "status": "not read yet"
+  },
+  "links:deepwiki.com": {
+   "status": "not read yet"
+  },
+  "links:dev.to": {
+   "status": "not read yet"
+  },
+  "links:developer.android.com": {
+   "status": "not read yet"
+  },
+  "links:developer.arm.com": {
+   "status": "not read yet"
+  },
+  "links:developer.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:developers.google.com": {
+   "status": "not read yet"
+  },
+  "links:doc.samsungmobile.com": {
+   "status": "not read yet"
+  },
+  "links:docs.andronix.app": {
+   "status": "not read yet"
+  },
+  "links:docs.clice.io": {
+   "status": "not read yet"
+  },
+  "links:docs.mesa3d.org": {
+   "status": "not read yet"
+  },
+  "links:docs.qualcomm.com": {
+   "status": "not read yet"
+  },
+  "links:docs.samsungknox.com": {
+   "status": "not read yet"
+  },
+  "links:docs.unity3d.com": {
+   "status": "not read yet"
+  },
+  "links:docs.vulkan.org": {
+   "status": "not read yet"
+  },
+  "links:droid-developers.com": {
+   "status": "not read yet"
+  },
+  "links:droiddeck.cc": {
+   "status": "not read yet"
+  },
+  "links:droidwin.com": {
+   "status": "not read yet"
+  },
+  "links:droix.net": {
+   "status": "not read yet"
+  },
+  "links:en.androidayuda.com": {
+   "status": "not read yet"
+  },
+  "links:en.gamegpu.com": {
+   "status": "not read yet"
+  },
+  "links:en.kalvo.com": {
+   "status": "not read yet"
+  },
+  "links:en.wikipedia.org": {
+   "status": "not read yet"
+  },
+  "links:eprints.soton.ac.uk": {
+   "status": "not read yet"
+  },
+  "links:eu.community.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:f-droid.org": {
+   "status": "not read yet"
+  },
+  "links:fauxvkdb.canonspike.com": {
+   "status": "not read yet"
+  },
+  "links:fex-emu.com": {
+   "status": "not read yet"
+  },
+  "links:finance.sina.com.cn": {
+   "status": "not read yet"
+  },
+  "links:forum.developer.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:g2a.com": {
+   "status": "not read yet"
+  },
+  "links:gadgets.beebom.com": {
+   "status": "not read yet"
+  },
+  "links:galaxystore.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:game8.co": {
+   "status": "not read yet"
+  },
+  "links:gamebanana.com": {
+   "status": "not read yet"
+  },
+  "links:gamehelptech.com": {
+   "status": "not read yet"
+  },
+  "links:gamenative.app": {
+   "status": "not read yet"
+  },
+  "links:gamerant.com": {
+   "status": "not read yet"
+  },
+  "links:gamersnexus.net": {
+   "status": "not read yet"
+  },
+  "links:games.gg": {
+   "status": "not read yet"
+  },
+  "links:gamrconnect.vgchartz.com": {
+   "status": "not read yet"
+  },
+  "links:geekculture.co": {
+   "status": "not read yet"
+  },
+  "links:gist.github.com": {
+   "status": "not read yet"
+  },
+  "links:git.codelinaro.org": {
+   "status": "not read yet"
+  },
+  "links:git.triforceproject.com": {
+   "status": "not read yet"
+  },
+  "links:github.blog": {
+   "status": "not read yet"
+  },
+  "links:github.com": {
+   "status": "not read yet"
+  },
+  "links:global.techradar.com": {
+   "status": "not read yet"
+  },
+  "links:gpuopen.com": {
+   "status": "not read yet"
+  },
+  "links:gta-zone.com": {
+   "status": "not read yet"
+  },
+  "links:gta.com.ua": {
+   "status": "not read yet"
+  },
+  "links:guibai.dev": {
+   "status": "not read yet"
+  },
+  "links:hauntystech.com": {
+   "status": "not read yet"
+  },
+  "links:heldgames.com": {
+   "status": "not read yet"
+  },
+  "links:hone.gg": {
+   "status": "not read yet"
+  },
+  "links:hothardware.com": {
+   "status": "not read yet"
+  },
+  "links:howmanyfps.com": {
+   "status": "not read yet"
+  },
+  "links:infozme.com": {
+   "status": "not read yet"
+  },
+  "links:innoreviews.com": {
+   "status": "not read yet"
+  },
+  "links:isitported.com": {
+   "status": "not read yet"
+  },
+  "links:itch.io": {
+   "status": "not read yet"
+  },
+  "links:jacobg44.sg-host.com": {
+   "status": "not read yet"
+  },
+  "links:junubgames.com": {
+   "status": "not read yet"
+  },
+  "links:k.sina.cn": {
+   "status": "not read yet"
+  },
+  "links:kernel.org": {
+   "status": "not read yet"
+  },
+  "links:launchpad.net": {
+   "status": "not read yet"
+  },
+  "links:learn.microsoft.com": {
+   "status": "not read yet"
+  },
+  "links:lin.in.ua": {
+   "status": "not read yet"
+  },
+  "links:lists.infradead.org": {
+   "status": "not read yet"
+  },
+  "links:lkml.iu.edu": {
+   "status": "not read yet"
+  },
+  "links:lore.kernel.org": {
+   "status": "not read yet"
+  },
+  "links:lovegame.space": {
+   "status": "not read yet"
+  },
+  "links:lutris.net": {
+   "status": "not read yet"
+  },
+  "links:m.gsmarena.com": {
+   "status": "not read yet"
+  },
+  "links:m.mydrivers.com": {
+   "status": "not read yet"
+  },
+  "links:m.youtube.com": {
+   "status": "not read yet"
+  },
+  "links:macmyths.com": {
+   "status": "not read yet"
+  },
+  "links:manpages.debian.org": {
+   "status": "not read yet"
+  },
+  "links:medium.com": {
+   "status": "not read yet"
+  },
+  "links:memeburn.com": {
+   "status": "not read yet"
+  },
+  "links:missoutpc.com": {
+   "status": "not read yet"
+  },
+  "links:mobile.zol.com.cn": {
+   "status": "not read yet"
+  },
+  "links:mpedram.com": {
+   "status": "not read yet"
+  },
+  "links:multicoreperformance.com": {
+   "status": "not read yet"
+  },
+  "links:mysupport.razer.com": {
+   "status": "not read yet"
+  },
+  "links:nanoreview.net": {
+   "status": "not read yet"
+  },
+  "links:nasilemaktech.com": {
+   "status": "not read yet"
+  },
+  "links:nerdschalk.com": {
+   "status": "not read yet"
+  },
+  "links:newreleases.io": {
+   "status": "not read yet"
+  },
+  "links:news.mydrivers.com": {
+   "status": "not read yet"
+  },
+  "links:news.qq.com": {
+   "status": "not read yet"
+  },
+  "links:news.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:news.xbox.com": {
+   "status": "not read yet"
+  },
+  "links:news.ycombinator.com": {
+   "status": "not read yet"
+  },
+  "links:nintendoeverything.com": {
+   "status": "not read yet"
+  },
+  "links:nio03.github.io": {
+   "status": "not read yet"
+  },
+  "links:nmsl.kaist.ac.kr": {
+   "status": "not read yet"
+  },
+  "links:nokiamob.net": {
+   "status": "not read yet"
+  },
+  "links:nokiapoweruser.com": {
+   "status": "not read yet"
+  },
+  "links:none.cs.umass.edu": {
+   "status": "not read yet"
+  },
+  "links:nostr.com": {
+   "status": "not read yet"
+  },
+  "links:nxnative.org": {
+   "status": "not read yet"
+  },
+  "links:ocarinarecomp.wiki": {
+   "status": "not read yet"
+  },
+  "links:officialaptivi.wordpress.com": {
+   "status": "not read yet"
+  },
+  "links:openbenchmarking.org": {
+   "status": "not read yet"
+  },
+  "links:patch-diff.githubusercontent.com": {
+   "status": "not read yet"
+  },
+  "links:patchew.org": {
+   "status": "not read yet"
+  },
+  "links:perfetto.dev": {
+   "status": "not read yet"
+  },
+  "links:phforner0.github.io": {
+   "status": "not read yet"
+  },
+  "links:phonedb.net": {
+   "status": "not read yet"
+  },
+  "links:phoneverdict.com": {
+   "status": "not read yet"
+  },
+  "links:piunikaweb.com": {
+   "status": "not read yet"
+  },
+  "links:play.google.com": {
+   "status": "not read yet"
+  },
+  "links:pocket-gaming.org": {
+   "status": "not read yet"
+  },
+  "links:pokde.net": {
+   "status": "not read yet"
+  },
+  "links:portedgames.com": {
+   "status": "not read yet"
+  },
+  "links:proandroiddev.com": {
+   "status": "not read yet"
+  },
+  "links:project-zero.issues.chromium.org": {
+   "status": "not read yet"
+  },
+  "links:pubs.acs.org": {
+   "status": "not read yet"
+  },
+  "links:qualcomm.com": {
+   "status": "not read yet"
+  },
+  "links:r1.community.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:r2.community.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:raw.githubusercontent.com": {
+   "status": "not read yet"
+  },
+  "links:recompedia.com": {
+   "status": "not read yet"
+  },
+  "links:recompendium.com": {
+   "status": "not read yet"
+  },
+  "links:recomphub.com": {
+   "status": "not read yet"
+  },
+  "links:researchrepository.ul.ie": {
+   "status": "not read yet"
+  },
+  "links:retrobroker.com": {
+   "status": "not read yet"
+  },
+  "links:retrohandhelds.gg": {
+   "status": "not read yet"
+  },
+  "links:rockforgestudios.com": {
+   "status": "not read yet"
+  },
+  "links:rockstarintel.com": {
+   "status": "not read yet"
+  },
+  "links:rog.asus.com": {
+   "status": "not read yet"
+  },
+  "links:rosetta.to": {
+   "status": "not read yet"
+  },
+  "links:s3.amazonaws.com": {
+   "status": "not read yet"
+  },
+  "links:samdb.org": {
+   "status": "not read yet"
+  },
+  "links:samfirm.shop": {
+   "status": "not read yet"
+  },
+  "links:samfrew.com": {
+   "status": "not read yet"
+  },
+  "links:samfw.com": {
+   "status": "not read yet"
+  },
+  "links:sammyguru.com": {
+   "status": "not read yet"
+  },
+  "links:samsung.gadgethacks.com": {
+   "status": "not read yet"
+  },
+  "links:samsungmagazine.eu": {
+   "status": "not read yet"
+  },
+  "links:samupdater.com": {
+   "status": "not read yet"
+  },
+  "links:sbcwiki.com": {
+   "status": "not read yet"
+  },
+  "links:shattered.io": {
+   "status": "not read yet"
+  },
+  "links:shiftdelete.net": {
+   "status": "not read yet"
+  },
+  "links:smartphones.gadgethacks.com": {
+   "status": "not read yet"
+  },
+  "links:source.android.com": {
+   "status": "not read yet"
+  },
+  "links:sourceforge.net": {
+   "status": "not read yet"
+  },
+  "links:sportskeeda.com": {
+   "status": "not read yet"
+  },
+  "links:steamcommunity.com": {
+   "status": "not read yet"
+  },
+  "links:steamdeckhq.com": {
+   "status": "not read yet"
+  },
+  "links:store.steampowered.com": {
+   "status": "not read yet"
+  },
+  "links:support.benchmarks.ul.com": {
+   "status": "not read yet"
+  },
+  "links:support.google.com": {
+   "status": "not read yet"
+  },
+  "links:support.rockstargames.com": {
+   "status": "not read yet"
+  },
+  "links:tech-insider.org": {
+   "status": "not read yet"
+  },
+  "links:tech.yahoo.com": {
+   "status": "not read yet"
+  },
+  "links:techibee.in": {
+   "status": "not read yet"
+  },
+  "links:techloverhd.com": {
+   "status": "not read yet"
+  },
+  "links:technastic.com": {
+   "status": "not read yet"
+  },
+  "links:techpana.com": {
+   "status": "not read yet"
+  },
+  "links:techwiser.com": {
+   "status": "not read yet"
+  },
+  "links:tecnobits.com": {
+   "status": "not read yet"
+  },
+  "links:testerhome.com": {
+   "status": "not read yet"
+  },
+  "links:thinborne.com": {
+   "status": "not read yet"
+  },
+  "links:torrentfreak.com": {
+   "status": "not read yet"
+  },
+  "links:triforcerecomp.wiki": {
+   "status": "not read yet"
+  },
+  "links:tweakers.net": {
+   "status": "not read yet"
+  },
+  "links:twistedvoxel.com": {
+   "status": "not read yet"
+  },
+  "links:ubuntuhandbook.org": {
+   "status": "not read yet"
+  },
+  "links:unboxdiaries.com": {
+   "status": "not read yet"
+  },
+  "links:us.amazon.com": {
+   "status": "not read yet"
+  },
+  "links:us.community.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:videocardz.com": {
+   "status": "not read yet"
+  },
+  "links:vphoneos.com": {
+   "status": "not read yet"
+  },
+  "links:vulkan.gpuinfo.org": {
+   "status": "not read yet"
+  },
+  "links:warwick.ac.uk": {
+   "status": "not read yet"
+  },
+  "links:wccftech.com": {
+   "status": "not read yet"
+  },
+  "links:wesolveall.com": {
+   "status": "not read yet"
+  },
+  "links:wiki.fex-emu.com": {
+   "status": "not read yet"
+  },
+  "links:windowsforum.com": {
+   "status": "not read yet"
+  },
+  "links:winlatorapp.pro": {
+   "status": "not read yet"
+  },
+  "links:www.163.com": {
+   "status": "not read yet"
+  },
+  "links:www.91mobiles.com": {
+   "status": "not read yet"
+  },
+  "links:www.adriancourreges.com": {
+   "status": "not read yet"
+  },
+  "links:www.androidauthority.com": {
+   "status": "not read yet"
+  },
+  "links:www.androidcentral.com": {
+   "status": "not read yet"
+  },
+  "links:www.androidheadlines.com": {
+   "status": "not read yet"
+  },
+  "links:www.androidpolice.com": {
+   "status": "not read yet"
+  },
+  "links:www.apkmirror.com": {
+   "status": "not read yet"
+  },
+  "links:www.batteryuniversity.com": {
+   "status": "not read yet"
+  },
+  "links:www.bbc.com": {
+   "status": "not read yet"
+  },
+  "links:www.bgr.com": {
+   "status": "not read yet"
+  },
+  "links:www.capframex.com": {
+   "status": "not read yet"
+  },
+  "links:www.cpu-monkey.com": {
+   "status": "not read yet"
+  },
+  "links:www.destructoid.com": {
+   "status": "not read yet"
+  },
+  "links:www.devicespecifications.com": {
+   "status": "not read yet"
+  },
+  "links:www.dexerto.com": {
+   "status": "not read yet"
+  },
+  "links:www.digit.in": {
+   "status": "not read yet"
+  },
+  "links:www.digitalfoundry.net": {
+   "status": "not read yet"
+  },
+  "links:www.digitaltrends.com": {
+   "status": "not read yet"
+  },
+  "links:www.digitbin.com": {
+   "status": "not read yet"
+  },
+  "links:www.displaymate.com": {
+   "status": "not read yet"
+  },
+  "links:www.droid-life.com": {
+   "status": "not read yet"
+  },
+  "links:www.ea.com": {
+   "status": "not read yet"
+  },
+  "links:www.electronics-cooling.com": {
+   "status": "not read yet"
+  },
+  "links:www.engadget.com": {
+   "status": "not read yet"
+  },
+  "links:www.everysamsung.com": {
+   "status": "not read yet"
+  },
+  "links:www.forbes.com": {
+   "status": "not read yet"
+  },
+  "links:www.gamepressure.com": {
+   "status": "not read yet"
+  },
+  "links:www.gamespot.com": {
+   "status": "not read yet"
+  },
+  "links:www.gamesradar.com": {
+   "status": "not read yet"
+  },
+  "links:www.gamingonlinux.com": {
+   "status": "not read yet"
+  },
+  "links:www.geekpark.net": {
+   "status": "not read yet"
+  },
+  "links:www.geeky-gadgets.com": {
+   "status": "not read yet"
+  },
+  "links:www.gizchina.com": {
+   "status": "not read yet"
+  },
+  "links:www.gizmochina.com": {
+   "status": "not read yet"
+  },
+  "links:www.griplux.com": {
+   "status": "not read yet"
+  },
+  "links:www.gsmarena.com": {
+   "status": "not read yet"
+  },
+  "links:www.gta5-mods.com": {
+   "status": "not read yet"
+  },
+  "links:www.gtaboom.com": {
+   "status": "not read yet"
+  },
+  "links:www.hawxtech.net": {
+   "status": "not read yet"
+  },
+  "links:www.heise.de": {
+   "status": "not read yet"
+  },
+  "links:www.hk01.com": {
+   "status": "not read yet"
+  },
+  "links:www.ifixit.com": {
+   "status": "not read yet"
+  },
+  "links:www.ign.com": {
+   "status": "not read yet"
+  },
+  "links:www.intel.com": {
+   "status": "not read yet"
+  },
+  "links:www.inverse.com": {
+   "status": "not read yet"
+  },
+  "links:www.ithome.com": {
+   "status": "not read yet"
+  },
+  "links:www.jamesfmackenzie.com": {
+   "status": "not read yet"
+  },
+  "links:www.keengamer.com": {
+   "status": "not read yet"
+  },
+  "links:www.khronos.org": {
+   "status": "not read yet"
+  },
+  "links:www.kryozon.com": {
+   "status": "not read yet"
+  },
+  "links:www.linuxcompatible.org": {
+   "status": "not read yet"
+  },
+  "links:www.linuxtoday.com": {
+   "status": "not read yet"
+  },
+  "links:www.lttlabs.com": {
+   "status": "not read yet"
+  },
+  "links:www.macgameslist.com": {
+   "status": "not read yet"
+  },
+  "links:www.macrumors.com": {
+   "status": "not read yet"
+  },
+  "links:www.macwelt.de": {
+   "status": "not read yet"
+  },
+  "links:www.makeuseof.com": {
+   "status": "not read yet"
+  },
+  "links:www.mi.com": {
+   "status": "not read yet"
+  },
+  "links:www.mjdousti.com": {
+   "status": "not read yet"
+  },
+  "links:www.mobilissimo.ro": {
+   "status": "not read yet"
+  },
+  "links:www.mobygames.com": {
+   "status": "not read yet"
+  },
+  "links:www.mountguys.com": {
+   "status": "not read yet"
+  },
+  "links:www.neogaf.com": {
+   "status": "not read yet"
+  },
+  "links:www.neoteo.com": {
+   "status": "not read yet"
+  },
+  "links:www.newegg.com": {
+   "status": "not read yet"
+  },
+  "links:www.nintendolife.com": {
+   "status": "not read yet"
+  },
+  "links:www.nintendoreporters.com": {
+   "status": "not read yet"
+  },
+  "links:www.notebookcheck.net": {
+   "status": "not read yet"
+  },
+  "links:www.nvidia.com": {
+   "status": "not read yet"
+  },
+  "links:www.oled-a.org": {
+   "status": "not read yet"
+  },
+  "links:www.ootrecompiled.com": {
+   "status": "not read yet"
+  },
+  "links:www.opennet.ru": {
+   "status": "not read yet"
+  },
+  "links:www.pcgamer.com": {
+   "status": "not read yet"
+  },
+  "links:www.pcgameshardware.de": {
+   "status": "not read yet"
+  },
+  "links:www.pcgamingwiki.com": {
+   "status": "not read yet"
+  },
+  "links:www.pcguide.com": {
+   "status": "not read yet"
+  },
+  "links:www.pcmag.com": {
+   "status": "not read yet"
+  },
+  "links:www.phonearena.com": {
+   "status": "not read yet"
+  },
+  "links:www.phonerepairguru.com": {
+   "status": "not read yet"
+  },
+  "links:www.phoronix.com": {
+   "status": "not read yet"
+  },
+  "links:www.polygon.com": {
+   "status": "not read yet"
+  },
+  "links:www.qualcomm.com": {
+   "status": "not read yet"
+  },
+  "links:www.reddit.com": {
+   "status": "not read yet"
+  },
+  "links:www.respec.net": {
+   "status": "not read yet"
+  },
+  "links:www.revu.com.ph": {
+   "status": "not read yet"
+  },
+  "links:www.samflux.com": {
+   "status": "not read yet"
+  },
+  "links:www.sammobile.com": {
+   "status": "not read yet"
+  },
+  "links:www.sammyfans.com": {
+   "status": "not read yet"
+  },
+  "links:www.samsung.com": {
+   "status": "not read yet"
+  },
+  "links:www.sciencedirect.com": {
+   "status": "not read yet"
+  },
+  "links:www.shi.com": {
+   "status": "not read yet"
+  },
+  "links:www.sina.cn": {
+   "status": "not read yet"
+  },
+  "links:www.slashgear.com": {
+   "status": "not read yet"
+  },
+  "links:www.smartprix.com": {
+   "status": "not read yet"
+  },
+  "links:www.softpedia.com": {
+   "status": "not read yet"
+  },
+  "links:www.sogi.com.tw": {
+   "status": "not read yet"
+  },
+  "links:www.switchbladegaming.com": {
+   "status": "not read yet"
+  },
+  "links:www.t3.com": {
+   "status": "not read yet"
+  },
+  "links:www.talkandroid.com": {
+   "status": "not read yet"
+  },
+  "links:www.techadvisor.com": {
+   "status": "not read yet"
+  },
+  "links:www.techarp.com": {
+   "status": "not read yet"
+  },
+  "links:www.techpowerup.com": {
+   "status": "not read yet"
+  },
+  "links:www.techradar.com": {
+   "status": "not read yet"
+  },
+  "links:www.techrepublic.com": {
+   "status": "not read yet"
+  },
+  "links:www.techspot.com": {
+   "status": "not read yet"
+  },
+  "links:www.techtimes.com": {
+   "status": "not read yet"
+  },
+  "links:www.thegamer.com": {
+   "status": "not read yet"
+  },
+  "links:www.thenews.com.pk": {
+   "status": "not read yet"
+  },
+  "links:www.theverge.com": {
+   "status": "not read yet"
+  },
+  "links:www.tomsguide.com": {
+   "status": "not read yet"
+  },
+  "links:www.tomshardware.com": {
+   "status": "not read yet"
+  },
+  "links:www.trustedreviews.com": {
+   "status": "not read yet"
+  },
+  "links:www.tweaktown.com": {
+   "status": "not read yet"
+  },
+  "links:www.usenix.org": {
+   "status": "not read yet"
+  },
+  "links:www.verizon.com": {
+   "status": "not read yet"
+  },
+  "links:www.vphoneos.com": {
+   "status": "not read yet"
+  },
+  "links:www.warp2search.net": {
+   "status": "not read yet"
+  },
+  "links:www.whats-on-netflix.com": {
+   "status": "not read yet"
+  },
+  "links:www.wirelessplace.com": {
+   "status": "not read yet"
+  },
+  "links:www.xbox.com": {
+   "status": "not read yet"
+  },
+  "links:www.xda-developers.com": {
+   "status": "not read yet"
+  },
+  "links:www.youtube.com": {
+   "status": "not read yet"
+  },
+  "links:www.ytechb.com": {
+   "status": "not read yet"
+  },
+  "links:www.zeldaxtreme.com": {
+   "status": "not read yet"
+  },
+  "links:x.com": {
+   "status": "not read yet"
+  },
+  "links:xdaforums.com": {
+   "status": "not read yet"
+  },
+  "links:youtu.be": {
+   "status": "not read yet"
+  },
+  "links:yuzu-mirror.github.io": {
+   "status": "not read yet"
+  },
+  "links:zelda.fandom.com": {
+   "status": "not read yet"
+  },
+  "p:9klips-gta-v": {
+   "status": "not read yet"
+  },
+  "p:aanze-wow-arm64-armada": {
+   "status": "not read yet"
+  },
+  "p:adesyaefull-winlatormaliplus": {
+   "status": "not read yet"
+  },
+  "p:adrenotools-drivers": {
+   "status": "not read yet"
+  },
+  "p:agnostic-apollo-android-docs": {
+   "status": "not read yet"
+  },
+  "p:airidosas252-turnip-patches": {
+   "status": "not read yet"
+  },
+  "p:android-adpf-unreal-plugin": {
+   "status": "not read yet"
+  },
+  "p:android-games-samples": {
+   "status": "not read yet"
+  },
+  "p:anka-native": {
+   "status": "not read yet"
+  },
+  "p:ant0-blase-gekkoaot": {
+   "status": "not read yet"
+  },
+  "p:aosp-mirror-platform_build": {
+   "status": "not read yet"
+  },
+  "p:aosp-mirror-platform_frameworks_base": {
+   "status": "not read yet"
+  },
+  "p:arcanite24-pinyon-shift": {
+   "status": "not read yet"
+  },
+  "p:arihany-winlatorwcphub": {
+   "status": "not read yet"
+  },
+  "p:arm-accuracy-super-resolution-generic-library": {
+   "status": "not read yet"
+  },
+  "p:asadsi-ocarina-of-time-recomp": {
+   "status": "not read yet"
+  },
+  "p:athei-mach9": {
+   "status": "not read yet"
+  },
+  "p:azahar-emu-azahar": {
+   "status": "not read yet"
+  },
+  "p:banana-native": {
+   "status": "not read yet"
+  },
+  "p:banners-turnip": {
+   "status": "not read yet"
+  },
+  "p:bottlesdevs-bottles": {
+   "status": "not read yet"
+  },
+  "p:bryanthaboi-gen1recomp": {
+   "status": "not read yet"
+  },
+  "p:bylaws-libadrenotools": {
+   "status": "not read yet"
+  },
+  "p:bylaws-liblinkernsbypass": {
+   "status": "not read yet"
+  },
+  "p:carsongoodwin32-rosetta2_avx_dive": {
+   "status": "not read yet"
+  },
+  "p:catapult-project-catapult": {
+   "status": "not read yet"
+  },
+  "p:codebuffai-freebuff": {
+   "status": "not read yet"
+  },
+  "p:coop-deluxe-sm64coopdx": {
+   "status": "not read yet"
+  },
+  "p:cranebeaker-coop-anything": {
+   "status": "not read yet"
+  },
+  "p:darkaxt-shipwright-android-dual-screen-bleeding-edge": {
+   "status": "not read yet"
+  },
+  "p:deathkhan-nx2android": {
+   "status": "not read yet"
+  },
+  "p:deaththoughts-oneos-test": {
+   "status": "not read yet"
+  },
+  "p:dji-sdk-mobile-sdk-android-v5": {
+   "status": "not read yet"
+  },
+  "p:doctormckay-node-steam-user": {
+   "status": "not read yet"
+  },
+  "p:dolphin": {
+   "status": "not read yet"
+  },
+  "p:dreamucxe-gamecore": {
+   "status": "not read yet"
+  },
+  "p:droid-deck-drivers": {
+   "status": "not read yet"
+  },
+  "p:droid-deck-droiddeck": {
+   "status": "not read yet"
+  },
+  "p:droid-deck-droiddeck-proton": {
+   "status": "not read yet"
+  },
+  "p:droidplay-core": {
+   "status": "not read yet"
+  },
+  "p:dubrowgn-wattz": {
+   "status": "not read yet"
+  },
+  "p:ducvd89-bloodframe": {
+   "status": "not read yet"
+  },
+  "p:dxvk": {
+   "status": "not read yet"
+  },
+  "p:edde746-plezy": {
+   "status": "not read yet"
+  },
+  "p:eddizege-anka": {
+   "status": "not read yet"
+  },
+  "p:eden-emu-eden": {
+   "status": "not read yet"
+  },
+  "p:eden-emulator-issue-reports": {
+   "status": "not read yet"
+  },
+  "p:evilmfkr-hookshot": {
+   "status": "not read yet"
+  },
+  "p:faux123-turnip-faux123-driver": {
+   "status": "not read yet"
+  },
+  "p:fex": {
+   "status": "not read yet"
+  },
+  "p:fex-k1r0h": {
+   "status": "not read yet"
+  },
+  "p:flightlessmango-mangohud": {
+   "status": "not read yet"
+  },
+  "p:fortifying-nfsmw-recompiled-mobile": {
+   "status": "not read yet"
+  },
+  "p:frankbarretta-lsfg-android": {
+   "status": "not read yet"
+  },
+  "p:gamenative": {
+   "status": "not read yet"
+  },
+  "p:gamenative-gamescope": {
+   "status": "not read yet"
+  },
+  "p:gamenative-lsfg-vk-android": {
+   "status": "not read yet"
+  },
+  "p:google-ai-edge-litert": {
+   "status": "not read yet"
+  },
+  "p:gorhanhee-android_kernel_samsung_sm8750_pa2q": {
+   "status": "not read yet"
+  },
+  "p:hedge-dev-xenonrecomp": {
+   "status": "not read yet"
+  },
+  "p:helloklf-scheduler": {
+   "status": "not read yet"
+  },
+  "p:heylisten": {
+   "status": "not read yet"
+  },
+  "p:hokkaido": {
+   "status": "not read yet"
+  },
+  "p:home-assistant-android": {
+   "status": "not read yet"
+  },
+  "p:hookshot": {
+   "status": "not read yet"
+  },
+  "p:hrydgard-ppsspp": {
+   "status": "not read yet"
+  },
+  "p:iannitram-gamenative": {
+   "status": "not read yet"
+  },
+  "p:igawa6-peanuts-native": {
+   "status": "not read yet"
+  },
+  "p:igorcv88-dfreroot-s25u": {
+   "status": "not read yet"
+  },
+  "p:jfg-recompiled": {
+   "status": "not read yet"
+  },
+  "p:juliuspinsker-gamenative": {
+   "status": "not read yet"
+  },
+  "p:k1r0h-fex-xla": {
+   "status": "not read yet"
+  },
+  "p:khronosgroup-vulkan-docs": {
+   "status": "not read yet"
+  },
+  "p:kingdariusstim-lswtcs-360-to-switch-port": {
+   "status": "not read yet"
+  },
+  "p:lamborghini-recomp": {
+   "status": "not read yet"
+  },
+  "p:leggettc18-oot-recomp": {
+   "status": "not read yet"
+  },
+  "p:leodas-code-gtav-config": {
+   "status": "not read yet"
+  },
+  "p:lfdevs-mesa-for-android-container": {
+   "status": "not read yet"
+  },
+  "p:lfdevs-termux-packages": {
+   "status": "not read yet"
+  },
+  "p:lineageos-android_art": {
+   "status": "not read yet"
+  },
+  "p:lineageos-android_device_google_caimito": {
+   "status": "not read yet"
+  },
+  "p:lineageos-android_kernel_oneplus_sm8750-devicetrees": {
+   "status": "not read yet"
+  },
+  "p:lineageos-android_kernel_oneplus_sm8750-modules": {
+   "status": "not read yet"
+  },
+  "p:lineageos-android_kernel_qcom_sm8750-devicetrees": {
+   "status": "not read yet"
+  },
+  "p:longshot": {
+   "status": "not read yet"
+  },
+  "p:lz4-lz4": {
+   "status": "not read yet"
+  },
+  "p:magicbeandev-longshot": {
+   "status": "not read yet"
+  },
+  "p:mahmutaunal-adaptive-hz": {
+   "status": "not read yet"
+  },
+  "p:mamcjr-swap2-turnip": {
+   "status": "not read yet"
+  },
+  "p:maniscat2-sm64coopdx": {
+   "status": "not read yet"
+  },
+  "p:mastag-linux-cachyos-bc250": {
+   "status": "not read yet"
+  },
+  "p:mesa": {
+   "status": "not read yet"
+  },
+  "p:methanepowered-methanekit": {
+   "status": "not read yet"
+  },
+  "p:misteralex95-xrecomp": {
+   "status": "not read yet"
+  },
+  "p:mobdon-rustcube": {
+   "status": "not read yet"
+  },
+  "p:mohitkyadav-gta-v-fps-fix-patch": {
+   "status": "not read yet"
+  },
+  "p:mythosofs-orchid": {
+   "status": "not read yet"
+  },
+  "p:n64hub-oot-recompiled-web": {
+   "status": "not read yet"
+  },
+  "p:n64recomp": {
+   "status": "not read yet"
+  },
+  "p:niceandeevee-gamenative": {
+   "status": "not read yet"
+  },
+  "p:notrexed-hookshot": {
+   "status": "not read yet"
+  },
+  "p:novaoot-oot-pc": {
+   "status": "not read yet"
+  },
+  "p:ntsync-android": {
+   "status": "not read yet"
+  },
+  "p:official-stockfish-stockfish": {
+   "status": "not read yet"
+  },
+  "p:oot-native": {
+   "status": "not read yet"
+  },
+  "p:oot-recompiled": {
+   "status": "not read yet"
+  },
+  "p:optiscaler-optiscaler": {
+   "status": "not read yet"
+  },
+  "p:otpr26-ocarina-retuned": {
+   "status": "not read yet"
+  },
+  "p:pancaketas-lsfg-vk": {
+   "status": "not read yet"
+  },
+  "p:pareshvpk-bhashabridgev4-arm-ai-optimization": {
+   "status": "not read yet"
+  },
+  "p:pepelespooder-proton-arm64-nightlies": {
+   "status": "not read yet"
+  },
+  "p:peterknecht93-samsungsiopcrypt": {
+   "status": "not read yet"
+  },
+  "p:phforner0-xendroid-plus": {
+   "status": "not read yet"
+  },
+  "p:picklehik3-tlstore": {
+   "status": "not read yet"
+  },
+  "p:pixl27-projectrelink": {
+   "status": "not read yet"
+  },
+  "p:praydog-reframework": {
+   "status": "not read yet"
+  },
+  "p:proton-wine": {
+   "status": "not read yet"
+  },
+  "p:ptitseb-box64": {
+   "status": "not read yet"
+  },
+  "p:qualcomm-linux-kgsl": {
+   "status": "not read yet"
+  },
+  "p:rdevz-ph-fps-meter-android": {
+   "status": "not read yet"
+  },
+  "p:recompia": {
+   "status": "not read yet"
+  },
+  "p:rexglue-sdk": {
+   "status": "not read yet"
+  },
+  "p:rinto02-re5-android-recomp": {
+   "status": "not read yet"
+  },
+  "p:roadrash64": {
+   "status": "not read yet"
+  },
+  "p:robzombie91-gcn-recomp": {
+   "status": "not read yet"
+  },
+  "p:rt64-rt64": {
+   "status": "not read yet"
+  },
+  "p:sabamdarif-termux-desktop": {
+   "status": "not read yet"
+  },
+  "p:sebsth-fex": {
+   "status": "not read yet"
+  },
+  "p:seedds-nxnative": {
+   "status": "not read yet"
+  },
+  "p:shineex1-a8xx-mesa-turnip": {
+   "status": "not read yet"
+  },
+  "p:shipwright-ports": {
+   "status": "not read yet"
+  },
+  "p:shirai91-nx2android": {
+   "status": "not read yet"
+  },
+  "p:shizcalev-quiver-launcher": {
+   "status": "not read yet"
+  },
+  "p:sikarugir-app-sikarugir": {
+   "status": "not read yet"
+  },
+  "p:simdjson-simdjson": {
+   "status": "not read yet"
+  },
+  "p:slopization-wine": {
+   "status": "not read yet"
+  },
+  "p:snapdragongamestudios-snapdragon-gsr": {
+   "status": "not read yet"
+  },
+  "p:sodrooome-debloat-samsung-and-genshin": {
+   "status": "not read yet"
+  },
+  "p:sp00nznet-ikaruga": {
+   "status": "not read yet"
+  },
+  "p:sp00nznet-rt64": {
+   "status": "not read yet"
+  },
+  "p:sp00nznet-ww": {
+   "status": "not read yet"
+  },
+  "p:spacefarergames-redtunic": {
+   "status": "not read yet"
+  },
+  "p:stevenmxz-adreno-tools-drivers": {
+   "status": "not read yet"
+  },
+  "p:stevenmxz-winlator-ludashi": {
+   "status": "not read yet"
+  },
+  "p:swap2-native": {
+   "status": "not read yet"
+  },
+  "p:tangerineturtle1-nx2navi": {
+   "status": "not read yet"
+  },
+  "p:tarikbc-gtav-android": {
+   "status": "not read yet"
+  },
+  "p:termux-termux-packages": {
+   "status": "not read yet"
+  },
+  "p:the412banner-bannerlator": {
+   "status": "not read yet"
+  },
+  "p:the412banner-nightlies": {
+   "status": "not read yet"
+  },
+  "p:the412banner-proton-wine": {
+   "status": "not read yet"
+  },
+  "p:unleashed-recomp": {
+   "status": "not read yet"
+  },
+  "p:unleashed-recomp-android": {
+   "status": "not read yet"
+  },
+  "p:valvesoftware-proton": {
+   "status": "not read yet"
+  },
+  "p:vkd3d-proton": {
+   "status": "not read yet"
+  },
+  "p:waterdish-shipwright-android": {
+   "status": "not read yet"
+  },
+  "p:wcw-nwo-world-tour": {
+   "status": "not read yet"
+  },
+  "p:whitebelyash-adrenotoolsdrivers": {
+   "status": "not read yet"
+  },
+  "p:whitebelyash-mesa-tu8": {
+   "status": "not read yet"
+  },
+  "p:wine": {
+   "status": "not read yet"
+  },
+  "p:winebox64-winlator": {
+   "status": "not read yet"
+  },
+  "p:xdanfr-raymanoriginsrecomp": {
+   "status": "not read yet"
+  },
+  "p:xlulx-droiddeck-proton": {
+   "status": "not read yet"
+  },
+  "p:yoshirodriguez-longshot": {
+   "status": "not read yet"
+  },
+  "p:yurnayt-yurnlator": {
+   "status": "not read yet"
+  },
+  "p:zelda64recomp": {
+   "status": "not read yet"
+  },
+  "p:zelda64recomp-android": {
+   "status": "not read yet"
+  },
+  "p:zeldawwhdrecomp-zeldawwhdrecomp": {
+   "status": "not read yet"
+  },
+  "p:zfitness-gow3_android": {
+   "status": "not read yet"
+  },
+  "p:zfitness-nixport": {
+   "status": "not read yet"
+  },
+  "p:zfitness-nx2androidx": {
+   "status": "not read yet"
+  },
+  "p:zoerakk-qualcomm-adreno-driver": {
+   "status": "not read yet"
+  },
+  "p:zorrobyte-razr-fold-2026-lindroid": {
+   "status": "not read yet"
+  },
+  "p:zortos293-lichii": {
+   "status": "not read yet"
+  },
+  "page:android-adpf-thermal": {
+   "status": "not read yet"
+  },
+  "page:android-build-numbers": {
+   "status": "not read yet"
+  },
+  "page:android-memory-limiter": {
+   "status": "not read yet"
+  },
+  "page:android-thermal-mitigation": {
+   "status": "not read yet"
+  },
+  "page:dolphin-download": {
+   "status": "not read yet"
+  },
+  "page:fex-wiki-gtav-enhanced": {
+   "status": "not read yet"
+  },
+  "page:gn-fold7": {
+   "status": "not read yet"
+  },
+  "page:gn-gtav-enhanced": {
+   "status": "not read yet"
+  },
+  "page:gn-gtav-legacy": {
+   "status": "not read yet"
+  },
+  "page:gn-gtav-legacy-fold7": {
+   "status": "not read yet"
+  },
+  "page:lossless-scaling-lsfg3": {
+   "status": "not read yet"
+  },
+  "page:mesa-freedreno-doc": {
+   "status": "not read yet"
+  },
+  "page:nfl-street-reborn": {
+   "status": "not read yet"
+  },
+  "page:nfl-street-reborn-online": {
+   "status": "not read yet"
+  },
+  "page:nxnative-platforms": {
+   "status": "not read yet"
+  },
+  "page:ocarinarecomp-download": {
+   "status": "not read yet"
+  },
+  "page:ocarinarecomp-wiki": {
+   "status": "not read yet"
+  },
+  "page:pcgw-gtav": {
+   "status": "not read yet"
+  },
+  "page:pcgw-gtav-enhanced": {
+   "status": "not read yet"
+  },
+  "page:recompendium-recomps": {
+   "status": "not read yet"
+  },
+  "page:rockstar-activation-key": {
+   "status": "not read yet"
+  },
+  "page:rockstar-gtav-requirements": {
+   "status": "not read yet"
+  },
+  "page:rockstar-redeem-codes": {
+   "status": "not read yet"
+  },
+  "page:samsung-perf-sdk": {
+   "status": "not read yet"
+  },
+  "page:samsung-perf-sdk-faq": {
+   "status": "not read yet"
+  },
+  "page:samsung-security-bulletin": {
+   "status": "not read yet"
+  },
+  "steam:gtav-enhanced": {
+   "status": "not read yet"
+  },
+  "steam:gtav-legacy": {
+   "status": "not read yet"
+  }
+ }
+}

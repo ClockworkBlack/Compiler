@@ -1,0 +1,64 @@
+# kit/pool: the source pool
+
+Reads every source the research relies on, on a schedule, and writes what changed into [research/pool/](../../research/pool/README.md). Built on [OpenCrawl](https://github.com/ClockworkBlack/OpenCrawl) 1.0: OpenCrawl does the polite fetching (robots.txt, per-host spacing, back-off, a block list, conditional requests, a time budget), the scheduling (tiers, most-overdue first, resume after a time-out) and the storage (SQLite with versions); this package adds the plug-ins and the report.
+
+The owner's guide (what it reads, labels, how to turn it on) is [research/pool/README.md](../../research/pool/README.md).
+
+## How a run works
+
+1. **Registry.** `registry.py` reads `research/pool/registry/*.yaml`, adds every project in `kit/watch/projects.json` the registry doesn't list (weekly), and harvests every URL in the research's text files (`cited.py`): a repository becomes a monthly project, a pull request or issue becomes a tracked item, a code file on a branch becomes a quoted file, and any other page goes to the monthly link check. Downloads, archived copies, API addresses and content pinned to a commit or tag are never re-read. Look-alike copies (`not`) are never pooled; citations at an old address (`moved_from`) count for the project.
+2. **Collect.** `collect.py` turns that into OpenCrawl sources, each pinned to an adapter, and runs the due ones (`opencrawl.scheduler.due` and `run_sources`) inside the time budget:
+
+   | Source id | Adapter | Reads |
+   |---|---|---|
+   | `p:<project>` | `forge.py` (`github`, `forgejo`, `gitlab`) | the repository (moved, archived, gone), releases or tags, merged pull requests and updated issues since the last run, commits (daily projects), every tracked item, the newest commit of every quoted file |
+   | `page:<id>` | `web.py` `pagewatch` | the page's main text |
+   | `feed:<id>` | `web.py` `newsfeed` | the feed; only items with the keywords are kept, shopping posts are skipped |
+   | `fw:<id>` | `vendor.py` `fota` | Samsung's `version.xml` for the model and region |
+   | `steam:<id>` | `vendor.py` `steamnews` | Steam's `GetNewsForApp` for the game |
+   | `links:<host>` | `web.py` `links` | each cited page on that site: opens, moved, gone, refused |
+
+3. **Render.** `build.py` builds the state from the database and compares it with the **committed** `research/pool/data/*.json`, not with the database. A source read for the first time is a baseline; only what differs becomes an event. So a lost work folder (a new runner, an expired cache) never re-announces old news and never hides a change. `render.py` writes the digest, the project pages, pages, news, vendor, links and history. Generated files depend only on what the sources say, never on the time of the run, so a quiet run changes nothing but `data/state.json`.
+
+## Commands
+
+```
+pip install -r kit/pool/requirements.txt
+cd kit/pool
+python -m sourcepool check             # read and check the registry; count the sources (no network)
+python -m sourcepool harvest --cls item  # every cited address, by kind (no network)
+python -m sourcepool run               # read the due sources, then write research/pool/
+python -m sourcepool run --only gamenative,feed:xda --force
+python -m sourcepool render            # rewrite research/pool/ from the work database (no network)
+python -m sourcepool status            # what the last run did with each source
+```
+
+The work folder is `kit/pool/.work` (or `$POOL_WORK`): OpenCrawl's database, `progress.json`, the HTTP cache, the block list and page snapshots. It is never committed. `GITHUB_TOKEN` (or `POOL_GITHUB_TOKEN`) raises GitHub's limit from 60 requests an hour; it is sent only to api.github.com, and OpenCrawl drops it if a redirect leaves that host.
+
+## The workflow
+
+[`.github/workflows/source-pool.yml`](../../.github/workflows/source-pool.yml):
+
+- **Tests** on every push or pull request that touches `kit/pool/` or the registry: the registry check and the tests below.
+- **Live check** after the tests on a push or pull request: reads one source of each kind (`--only`), commits nothing, and keeps what it wrote as the run's artifact.
+- **Pool**, daily at 09:41 UTC when the repository variable `POOL_ENABLED` is `true`, or by hand (Actions › Source pool › Run workflow): restores the work folder from the Actions cache, runs for at most 30 minutes, saves the work folder, and commits `research/pool/` to the branch it ran on when anything besides `data/state.json` changed (that file alone once a week). Its job summary lists the new events and the sources that did not finish.
+
+## Tests
+
+```
+cd kit/pool/tests && python -m unittest -v
+```
+
+Offline. `test_pipeline.py` runs the real pipeline, OpenCrawl included, against a local fake web (`fakeweb.py`) that plays GitHub, Forgejo, GitLab, Samsung's firmware server, Steam, a news feed, a watched page and cited pages, four times: a baseline, every kind of change at once, a run with no change (no event, no file changes), and a run after the work folder is deleted (still no event). `test_units.py` covers matching, citation classes, the registry's checks, the parsers and the change helpers, and loads the real registry. They pass on OpenCrawl 1.0 (the pinned commit) and on 1.1 (branch `ccr-2105ada8-diemwh`).
+
+## Rules the code keeps
+
+- **Labels.** A project's own release, tag, merge, commit or file is [doc]; issues and unmerged pull requests are [report]; Samsung's server, newsroom and the publisher's Steam announcements are [vendor]; press is [lead]. Nothing here is [F7].
+- **No game material, no personal details.** Only metadata and page text are read; no release asset, firmware or game file is fetched (`cited.py` never classes a download as anything to fetch). Issue authors are not stored. The crawler's User-Agent names the tool, not the owner or this repository.
+- **No regular expressions from the registry.** Keywords and rules are plain phrases matched as whole words (`textmatch.py`), so no edit can make matching slow.
+- **Source text is escaped** before it goes into Markdown (no stray links, emphasis or HTML from a title), and only plain http(s) addresses are linked.
+- **Polite.** OpenCrawl's spacing per host (settings.yaml `host_intervals`), robots.txt for everything but the documented APIs in `api_endpoints`, and a block list: a site that answers with bot protection is left alone for a week.
+
+## Adding a kind of source
+
+Write an adapter (an object with `NAME`, `detect`, `probe`, `crawl` and `shard_key`; see OpenCrawl's `docs/extending.md`), register it with `opencrawl.adapters.register`, make `collect.sources` emit sources pinned to it (`channel: api`, `endpoint: <name>:<id>`, the settings in `pool`), and teach `build.py` what a change of its records means. Give each record a `meta.record_id`, so OpenCrawl keeps records that share an address apart.

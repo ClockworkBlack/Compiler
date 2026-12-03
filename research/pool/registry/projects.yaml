@@ -1,0 +1,217 @@
+# Code projects the research depends on: where each really lives, how far to trust what it publishes,
+# what the research is built on, and what a change would mean for us.
+#
+# The pipeline (kit/pool) reads this file. It also adds, on its own:
+#   - every project in kit/watch/projects.json that is not listed here (tier b);
+#   - every other repository the research cites (tier c: is it still there, what is its newest release);
+#   - every pull request, merge request and issue the research cites (its state: open, merged, closed),
+#     and every code file the research quotes from a branch (whether it changed since).
+#
+# Fields
+#   id        short name, lower case (names the file in research/pool/projects/)
+#   forge     github | forgejo | gitlab;  server: the host, for forgejo and gitlab
+#   repo      owner/name, exactly as the project's own home spells it
+#   tier      a: checked daily (releases, merges, issues, commits)  b: weekly  c: monthly
+#   branch    the branch whose commits matter, when it is not the default one
+#   tags      true: the project ships tags rather than releases
+#   known     what the research is built on. Bump it when a report takes in a newer release:
+#             everything newer is flagged as "newer than the research".
+#   learned   what earlier work found out about this source (shown at the top of its page)
+#   moved_from  old addresses of the same repository (they redirect): their cited pull requests and issues
+#             count for this project, and research/pool/links/ lists the citations to update
+#   not       look-alike copies and other projects easily mistaken for this one: never pooled, and a citation
+#             of one is listed under "Cites a copy" in research/pool/links/
+#   track     pull requests or issues to follow, besides the ones the research already cites
+#   keywords  words that make a new issue, pull request or commit worth listing (whole words, any case).
+#             Daily projects list every merge; weekly and monthly ones only merges with these words (or a rule's).
+#   why       what a new release means for us; it goes into the digest's "Needs a look"
+#
+# Labels: what a project publishes about itself counts as [doc] (releases, tags, merged pull requests,
+# commits, its own docs); issues and unmerged pull requests are [report] (claims not yet checked).
+
+projects:
+
+  # ---------------------------------------------------------------- Ocarina of Time (Switch 2), Banana Native
+  - id: banana-native
+    name: Banana Native
+    forge: forgejo
+    server: git.eden-emu.dev
+    repo: Wick3dPhant0m/BananaNative
+    tier: a
+    branch: android
+    known: {release: v0.3.54, date: 2026-11-28, note: "v0.3.55-preview the same day. The F7 build is v0.3.54 plus #629, #776, #661 and #697 (banana/pins.env, banana/picks.tsv)."}
+    learned:
+      - "The project's home since 30 Nov 2026 (new lead maintainer). Old git.eden-emu.dev/moceure links redirect here; the older GitHub page no longer loads."
+      - "The new team's first release installs as a new app under a new signing key (STATE open item 9)."
+      - "Copies on other hosts re-post releases; only this address is a release channel (kit/manifests/oot-switch2.json)."
+      - "The android branch moves fast (696 commits ahead of v0.3.54 on 2 Dec 2026) and has no nightly builds."
+    moved_from:
+      - git.eden-emu.dev/moceure/BananaNative
+    not:
+      - git.eden-emu.dev/inazuma2k8/BananaNative
+      - github.com/Raphix91/BananaNative
+    track: [629, 661, 697, 700, 701, 710, 776]
+    keywords: [Adreno 830, A830, 8 Elite, Fold 7, Fold7, SM-F966, Samsung, memory map, max_map_count, hostmem,
+               thermal, heat, GPU clock, clock floor, flicker, gold, occlusion, cave walls, Kokiri, Hyrule Field,
+               pipeline cache, signing key, RAM saver, frame generation, low memory]
+    why: >-
+      Open item 9: the next official release installs as a new app under the new team's key, so back up saves
+      and export the pack first. Then check which of #629, #661, #697 and #776 it contains (the F7 build carries
+      them) and whether Automatic settings (patch 0015) still applies.
+
+  # ---------------------------------------------------------------- GTA V, GameNative and its Windows stack
+  - id: gamenative
+    name: GameNative
+    forge: github
+    repo: utkarshdalal/GameNative
+    tier: a
+    known: {release: v1.4.1, date: 2026-11-25, note: "The F7 patches apply to master c1dc119. PR #2520 (Android 17 crash fix) merged 27 Nov as 7a79381; PR #2552 (FEX 2611-gn-13 default) is on master, unreleased."}
+    learned:
+      - "The GitHub Standard APK targets SDK 28, so the Samsung SDK declaration (kit patch 0002) matters only for the Play build (FPS 02, 04)."
+      - "On a Fold 7 power control and the adaptive cap start switched off; Samsung phones get no pinning or per-cluster tuning (FPS 04)."
+      - "Signed builds of master are posted to the project's Discord, not to GitHub."
+      - "Forks cited for their findings (niceandeevee PRs #25 and #54, JuliusPinsker's release) are other projects, not release channels for GameNative."
+    track: [2520, 2552]
+    keywords: [Adreno 830, A830, 8 Elite, Fold 7, Fold7, SM-F966, Samsung, Activation Required, Rockstar, GTA,
+               Enhanced, vkd3d, D3D12, DirectX 12, thermal, headroom, adaptive, FPS limiter, frame cap, power control,
+               Android 17, Gamescope, ntsync, CD key, Steam key, arm64ec, TSO]
+    why: >-
+      The kit's four GameNative patches apply to master c1dc119: rebase them and rebuild GameNative F7. Read the
+      notes for the FPS limiter, the adaptive cap, power control, the Samsung SDK and anything about Activation
+      Required (STATE open item 3, open item 4).
+
+  - id: proton-wine
+    name: GameNative proton-wine
+    forge: github
+    repo: GameNative/proton-wine
+    tier: a
+    tags: true
+    known: {release: proton-11.0-2-20261120, date: 2026-11-20, note: "F7 Wine 7013/7014 is built on this tag. proton-11.0-3-20261130 (commit adeddb9) exists and is untried."}
+    learned:
+      - "The Wine SSBS fix is already in (PR #89, re-enabled by #123 on 8 Nov 2026); no backport needed (report 11)."
+    keywords: [arm64ec, services, QueryFullProcessImageName, drive letter, TSO, FEX, SHA-256, Rockstar, launcher,
+               wintrust, d3d, ntsync, SSBS]
+    why: >-
+      F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the
+      lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild
+      (STATE open item 6, the lean build).
+
+  - id: fex
+    name: FEX
+    forge: github
+    repo: FEX-Emu/FEX
+    tier: b
+    known: {release: FEX-2611, note: "GameNative ships its own builds (2611-gn-7 in v1.4.1, 2611-gn-13 on master)."}
+    learned:
+      - "FEX_DISKCACHE is real since FEX 2609 but untested on GameNative's FEX builds (report 11, FPS 04)."
+    keywords: [TSO, arm64ec, Snapdragon, 8 Elite, Oryon, GTA, Rockstar, AVX, memory model]
+    why: "GameNative bundles its own FEX builds: a FEX release reaches the phone through a GameNative release. A/B items for GTA V (kit manifest gtav-legacy)."
+
+  - id: vkd3d-proton
+    name: vkd3d-proton
+    forge: github
+    repo: HansKristian-Work/vkd3d-proton
+    tier: b
+    known: {release: v3.1, note: "3.1 holds the ARM64EC fix GTA V Enhanced needs; GameNative offers it but defaults to 2.14.1 (kit/wine/ENHANCED.md)."}
+    keywords: [arm64ec, ARM64, aarch64, GTA, Rockstar, Adreno, Turnip, Qualcomm, tiled resources, sparse, mesh]
+    why: "GTA V Enhanced is DirectX 12: ENHANCED.md step 4 names VKD3D 3.1. A newer release is a candidate once Enhanced starts."
+
+  - id: dxvk
+    name: DXVK
+    forge: github
+    repo: doitsujin/dxvk
+    tier: b
+    known: {release: v3.2, date: 2026-11-26, note: "GTA V Legacy's recommended wrapper is DXVK 2.4.1-gplasync: DXVK 3.x dropped the variable GameNative's frame-rate field sets (FPS 04)."}
+    keywords: [arm64ec, ARM64, GTA, Rockstar, Adreno, Turnip, Qualcomm, frame rate, DXVK_FRAME_RATE]
+    why: "Legacy runs on DXVK 2.4.1-gplasync. A 3.x release matters only if it brings the frame-rate limit back or fixes Adreno."
+
+  - id: ntsync-android
+    name: ntsync-android
+    forge: github
+    repo: GameNative/ntsync-android
+    tier: b
+    known: {release: v0.2.0, note: "F7 Wine is built with v0.2.0 (.github/workflows/f7-proton-wine.yml)."}
+    why: "Leave ntsync on (STATE decisions). A new release means rebuilding F7 Wine with it."
+
+  - id: wine
+    name: Wine
+    forge: gitlab
+    server: gitlab.winehq.org
+    repo: wine/wine
+    tier: b
+    tags: true
+    known: {release: wine-11.23}
+    keywords: [QueryFullProcessImageName, arm64ec, SSBS, services, wintrust]
+    why: "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing."
+
+  # ---------------------------------------------------------------- GPU drivers for the Adreno 830
+  - id: mesa
+    name: Mesa (Turnip)
+    forge: gitlab
+    server: gitlab.freedesktop.org
+    repo: mesa/mesa
+    tier: b
+    tags: true
+    known: {release: mesa-26.3.0, note: "Adreno 830 support upstream since 26.1.0; MR 46551 merged 20 Nov 2026 (report 03)."}
+    track: [46551]
+    keywords: [A830, Adreno 830, A8XX, A840, gen8, KGSL]
+    why: "A Turnip change for the Adreno 830 is a driver A/B arm. For Ocarina, Qualcomm's own driver stays first (Turnip was about 20% slower, FPS 03)."
+
+  - id: banners-turnip
+    name: Banners-Turnip
+    forge: github
+    repo: The412Banner/Banners-Turnip
+    tier: b
+    learned:
+      - "Community A8xx Turnip builds (Mesa, MIT). Experimental. Vortek may crash on Android 17 and has no source in GameNative (reports 08, 11)."
+    keywords: [A830, a830, Adreno 830, 8 Elite, mesh]
+    why: "A driver A/B arm: ignore unless a fix for the Adreno 830 is listed."
+
+  - id: adrenotools-drivers
+    name: AdrenoToolsDrivers (Qualcomm driver packages)
+    forge: github
+    repo: K11MCH1/AdrenoToolsDrivers
+    tier: b
+    learned:
+      - "The owner's phone runs Qualcomm driver 512.800.39 (0x80320027, April 2025); the AYN Odin 3 figures came from 512.800.72 (FPS 03)."
+    keywords: [830, A830, 8 Elite, "512.800"]
+    why: "A newer Qualcomm driver package for the Adreno 830 is an A/B arm for Banana Native and GameNative. STATE: a firmware update also changes the system driver."
+
+  # ---------------------------------------------------------------- NFL Street Reborn
+  - id: dolphin
+    name: Dolphin
+    forge: github
+    repo: dolphin-emu/dolphin
+    tier: b
+    tags: true
+    known: {release: "2609b", date: 2026-11-08}
+    learned:
+      - "TheMac3/NFLStreet-dolphin is not Reborn's fork: it belongs to NFLStreetRemastered, a separate project (report 08)."
+    not:
+      - github.com/TheMac3/NFLStreet-dolphin
+    keywords: [Adreno, Snapdragon, 8 Elite, Android]
+    why: "STATE: NFL Street Reborn needs Dolphin 2609b or newer. Any newer release is fine to use."
+
+  # ---------------------------------------------------------------- Other Switch 2 runners (also in kit/watch/projects.json)
+  - id: anka-native
+    name: Anka Native
+    forge: github
+    repo: EddizEge/AnkaNative
+    tier: b
+    learned:
+      - "The author's repository. An earlier report linked a look-alike copy; look-alikes re-host the release notes (report 06)."
+      - "Release 0.1.1 publishes a signing-certificate SHA-256 and releases ship SHA256SUMS.txt (report 06)."
+      - "Most code is MIT, but the app as a whole is GPL-3.0-or-later (report 07)."
+    keywords: [Adreno 830, A830, 8 Elite, Fold 7, Samsung, mesh, Ocarina]
+    why: "A second Switch 2 runner for Ocarina: compare against Banana Native only from a cool start (STATE)."
+
+  - id: hookshot
+    name: Hookshot (Ocarina PC recompile)
+    forge: github
+    repo: ItsNotRexed/Hookshot
+    tier: b
+    learned:
+      - "A GitHub mirror: releases are published first on the project's own Git host, git.notrexed.dev (report 06)."
+      - "An x86-64 PC recompile; no project ships an Android build of it, and a Triforce or HOOKSHOT-ARM NDK port is on the do-not-build list (STATE)."
+    keywords: [ARM64, aarch64, Android, Adreno, Snapdragon]
+    why: "Watch only for an ARM64 or Android target: the PC build does not run on the phone."

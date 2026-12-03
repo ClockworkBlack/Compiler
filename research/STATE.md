@@ -2,7 +2,7 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014).
+**Last updated:** 3 December 2026 (the source pool: `kit/pool` and `research/pool`).
 
 ## The phone (from its own logs)
 
@@ -40,6 +40,8 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 **Kit** (`kit/`): 153 tests pass. `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` now gives the late-frame floor verdict of FPS report 07 (strict, practical, fail or void, per minute); the other gaps of open item 5 remain.
 
+**Source pool** (`kit/pool`, digest in `research/pool/DIGEST.md`): reads every project, pull request, issue, quoted code file and page the research cites, plus the phone's firmware listing, Steam news for GTA V and news feeds, through OpenCrawl on a schedule, and commits what changed with a label on every line. Tested offline only (20 tests against a fake web, on OpenCrawl 1.0 and 1.1): it has not read the live sources yet. The daily run is off until the repository variable `POOL_ENABLED` is `true`.
+
 ## Decisions already made (do not reopen without new evidence)
 
 - **Architecture:** a thin shell plus separately updated apps (GameNative, Banana Native, Dolphin, native ports), not one combined app (report 11).
@@ -73,6 +75,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
 8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
 9. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
+10. **Source pool:** set the repository variable `POOL_ENABLED` to `true` (owner, 1 minute: `research/pool/README.md`). Then read the first digest, and bump `known` in `research/pool/registry/projects.yaml` whenever a report takes in a newer release.
 
 ## Stale statements fixed on 2 December 2026
 

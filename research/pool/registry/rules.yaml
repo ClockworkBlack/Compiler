@@ -1,0 +1,91 @@
+# What would change our mind. A new release, merged pull request, tracked item, changed page, firmware or Steam
+# announcement that contains one of these words goes into the digest's "Needs a look", with the reason below.
+# An ordinary issue that matches is listed under its project instead (issues are reports, not facts).
+#
+# Words are matched whole, in any case, in the title and the first part of the text.
+#   with      one of these words must also be present
+#   projects  only changes of these projects (ids from projects.yaml)
+#   kinds     only these kinds of change: release, tag, pull, issue, commit, file, page, firmware, steam, news
+#   news      true: news items count too (press is noisy, so only where a headline alone matters)
+#
+# Keep the reasons pointing at the place in STATE.md or a report that the change could overturn.
+
+rules:
+  - id: the-phone
+    words: [Fold 7, Fold7, Z Fold 7, SM-F966, F966U1]
+    why: "About the owner's phone itself. Check it against STATE's phone facts (from its own logs)."
+
+  - id: firmware
+    news: true
+    words: [One UI 9, Android 17]
+    with: [Fold, SM-F966, F966U1, Galaxy]
+    why: "STATE: the phone runs Android 16; One UI 9 / Android 17 exists and is not installed. Do not update until a cool-start baseline exists."
+
+  - id: adreno-830
+    words: [Adreno 830, A830, 8 Elite, SM8750, Oryon]
+    why: "Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]."
+
+  - id: qualcomm-driver
+    news: true
+    words: [512.800, Qualcomm driver, system driver]
+    with: [Adreno, Qualcomm, 830, 8 Elite]
+    why: "The phone has Qualcomm driver 512.800.39 (0x80320027). A driver change is a separate A/B arm."
+
+  - id: heat
+    words: [thermal headroom, thermal status, throttling, throttle, ADPF, overheating]
+    why: "Heat is the limit (report 12, FPS 02). GameNative patch 0001's heat step sits at headroom 0.80 until the phone's thresholds are read (STATE open item 1)."
+
+  - id: samsung-clamp
+    news: true
+    words: [SSRM, Game Optimizing Service, Game Booster, GOS, Performance SDK, SPerf]
+    why: "Whether Samsung holds an app's clocks regardless of heat is open on this phone (FPS 02, section 3)."
+
+  - id: memory
+    words: [max_map_count, memory map, low memory killer, lmkd, memory limiter]
+    why: "Memory can end a session before heat does (FPS 06). Banana Native PR #776 is the memory-map fix in the F7 build."
+
+  - id: gtav-activation
+    news: true
+    words: [Activation Required, activation code, activation key, CD key, Rockstar Games Launcher, Social Club]
+    why: "GTA V Legacy is blocked at Activation Required: the account, not the code (STATE, open item 3)."
+
+  - id: gtav-enhanced
+    words: [GTA V Enhanced, GTA 5 Enhanced, Grand Theft Auto V Enhanced, "3240220"]
+    why: "Enhanced is next (STATE open item 3): the DirectX 12 probe passed on Wine 7014; download and first start follow kit/wine/ENHANCED.md."
+
+  - id: d3d12-arm
+    news: true
+    words: [vkd3d-proton, D3D12, DirectX 12]
+    with: [ARM64EC, arm64, aarch64, Adreno, Turnip, Android, GameNative]
+    why: "GTA V Enhanced runs through vkd3d-proton on ARM64EC (kit/wine/ENHANCED.md)."
+
+  - id: frame-cap
+    words: [FPS limiter, frame limiter, frame cap, frame pacing, adaptive cap, Automatic FPS reduction, VSync]
+    with: [GameNative, Banana Native, Adreno, Android, Gamescope]
+    why: "STATE decisions: GTA V capped at 30 from the first minute with GameNative's limiter; Ocarina's only real caps are 60, 30 and 20."
+
+  - id: frame-generation
+    words: [frame generation, LSFG, Lossless Scaling, FSR 3]
+    with: [Android, GameNative, Banana Native, Adreno]
+    why: "Frame generation adds displayed frames, not rendered ones: keep it off while proving a floor (FPS 05)."
+
+  - id: signing-key
+    projects: [banana-native]
+    kinds: [release, tag, pull]
+    words: [signing key, new key, signature, keystore, package name, applicationId, reinstall, uninstall]
+    why: "Open item 9: Banana Native's next release installs as a new app under the new key. Back up saves and export the pack first."
+
+  - id: ocarina-picture
+    words: [flicker, pop-in, gold, occlusion, cave walls, shards]
+    with: [Ocarina, Kokiri, Banana Native, Adreno, Qualcomm]
+    why: "Ocarina's picture problems (research/objects): the flicker A/B decides whether Keep cave walls stays on (STATE open item 2)."
+
+  - id: windows-arm
+    news: true
+    words: [ARM64EC, arm64ec]
+    with: [Wine, Proton, GameNative, FEX]
+    why: "F7 Wine is GameNative's Proton 11.0-2 arm64ec plus kit/wine patches; an upstream change may make a patch unnecessary (STATE open item 6)."
+
+  - id: wine-433
+    words: [QueryFullProcessImageName, drive letter, error 433]
+    why: "Kit Wine patch 0001 fixes a real Wine bug (the lowercase drive letter); it has not been sent to Wine (STATE open item 4)."

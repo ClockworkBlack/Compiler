@@ -1,0 +1,51 @@
+# How the pool pipeline behaves. kit/pool/README.md explains each step.
+
+# Who the crawler says it is. Sites see this in their logs. It names the tool, not the owner or this repository;
+# add a contact address of your own choosing only if you want sites to be able to reach you.
+user_agent: "SourcePool/1.0 (OpenCrawl; checks cited sources for changes)"
+
+# How often each tier is read, in days.
+cadence_days: {a: 1, b: 7, c: 30}
+
+# Seconds between two requests to the same host (robots.txt Crawl-delay wins when it asks for more).
+min_interval_seconds: 3
+host_intervals:
+  api.github.com: 0.5
+  git.eden-emu.dev: 1.5
+  gitlab.freedesktop.org: 1.5
+  gitlab.winehq.org: 1.5
+  api.steampowered.com: 2
+  fota-cloud-dn.ospserver.net: 2
+
+# Documented public APIs whose operators invite programmatic use. robots.txt, written for crawlers that index
+# pages, is not applied to exactly these addresses; spacing, back-off and the block list still are.
+api_endpoints:
+  - api.github.com
+  - git.eden-emu.dev/api/v1
+  - git.magicbean.dev/api/v1
+  - codeberg.org/api/v1
+  - gitlab.freedesktop.org/api/v4
+  - gitlab.winehq.org/api/v4
+  - api.steampowered.com/ISteamNews
+  - fota-cloud-dn.ospserver.net/firmware
+
+# What one run may do.
+limits:
+  releases: 10            # newest releases (and tags) kept per project
+  tracked_per_run: 150    # tracked pull requests and issues re-read per project per run
+  files_per_run: 60       # quoted code files re-checked per project per run
+  links_per_host: 120     # cited pages checked per site per run (the rest wait for the next run)
+  excerpt_chars: 600      # release notes and issue text kept in the pool (the full text stays at the link)
+
+# How long things stay in the generated files.
+keep:
+  digest_days: 45         # DIGEST.md keeps this many days; older entries move to history/
+  recent_days: 30         # "merged lately" and "issues lately" on project pages
+  news_months: 6          # news/ keeps this many months
+
+# Monthly check that every page the research cites still opens (research/pool/links/).
+link_check: true
+
+# Days before the same thing is read again: a quoted code file (daily projects; weekly and monthly ones wait
+# twice as long) and a cited page (the monthly link check).
+recheck_days: {files: 3, links: 25}

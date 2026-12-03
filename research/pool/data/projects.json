@@ -1,0 +1,1570 @@
+{
+ "projects": {
+  "9klips-gta-v": {
+   "forge": "github",
+   "label": "doc",
+   "name": "9klips/GTA-V",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/9klips/GTA-V"
+  },
+  "aanze-wow-arm64-armada": {
+   "forge": "github",
+   "label": "doc",
+   "name": "aanze/wow-arm64-armada",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/aanze/wow-arm64-armada"
+  },
+  "adesyaefull-winlatormaliplus": {
+   "forge": "github",
+   "label": "doc",
+   "name": "adesyaefull/WinlatorMaliPlus",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/adesyaefull/WinlatorMaliPlus"
+  },
+  "adrenotools-drivers": {
+   "forge": "github",
+   "label": "doc",
+   "name": "AdrenoToolsDrivers (Qualcomm driver packages)",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/K11MCH1/AdrenoToolsDrivers"
+  },
+  "agnostic-apollo-android-docs": {
+   "forge": "github",
+   "label": "doc",
+   "name": "agnostic-apollo/Android-Docs",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/agnostic-apollo/Android-Docs"
+  },
+  "airidosas252-turnip-patches": {
+   "forge": "github",
+   "label": "doc",
+   "name": "airidosas252/turnip-patches",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/airidosas252/turnip-patches"
+  },
+  "android-adpf-unreal-plugin": {
+   "forge": "github",
+   "label": "doc",
+   "name": "android/adpf-unreal-plugin",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/android/adpf-unreal-plugin"
+  },
+  "android-games-samples": {
+   "forge": "github",
+   "label": "doc",
+   "name": "android/games-samples",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/android/games-samples"
+  },
+  "anka-native": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Anka Native",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/EddizEge/AnkaNative"
+  },
+  "ant0-blase-gekkoaot": {
+   "forge": "github",
+   "label": "doc",
+   "name": "ant0-blase/GekkoAOT",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/ant0-blase/GekkoAOT"
+  },
+  "aosp-mirror-platform_build": {
+   "forge": "github",
+   "label": "doc",
+   "name": "aosp-mirror/platform_build",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/aosp-mirror/platform_build"
+  },
+  "aosp-mirror-platform_frameworks_base": {
+   "forge": "github",
+   "label": "doc",
+   "name": "aosp-mirror/platform_frameworks_base",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/aosp-mirror/platform_frameworks_base"
+  },
+  "arcanite24-pinyon-shift": {
+   "forge": "github",
+   "label": "doc",
+   "name": "arcanite24/pinyon-shift",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/arcanite24/pinyon-shift"
+  },
+  "arihany-winlatorwcphub": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Arihany/WinlatorWCPHub",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Arihany/WinlatorWCPHub"
+  },
+  "arm-accuracy-super-resolution-generic-library": {
+   "forge": "github",
+   "label": "doc",
+   "name": "arm/accuracy-super-resolution-generic-library",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/arm/accuracy-super-resolution-generic-library"
+  },
+  "asadsi-ocarina-of-time-recomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "AsadSi/ocarina-of-time-recomp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/AsadSi/ocarina-of-time-recomp"
+  },
+  "athei-mach9": {
+   "forge": "github",
+   "label": "doc",
+   "name": "athei/mach9",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/athei/mach9"
+  },
+  "azahar-emu-azahar": {
+   "forge": "github",
+   "label": "doc",
+   "name": "azahar-emu/azahar",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/azahar-emu/azahar"
+  },
+  "banana-native": {
+   "forge": "forgejo",
+   "label": "doc",
+   "name": "Banana Native",
+   "origin": "registry",
+   "read": false,
+   "tier": "a",
+   "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative"
+  },
+  "banners-turnip": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Banners-Turnip",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/The412Banner/Banners-Turnip"
+  },
+  "bottlesdevs-bottles": {
+   "forge": "github",
+   "label": "doc",
+   "name": "bottlesdevs/Bottles",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/bottlesdevs/Bottles"
+  },
+  "bryanthaboi-gen1recomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "bryanthaboi/gen1recomp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/bryanthaboi/gen1recomp"
+  },
+  "bylaws-libadrenotools": {
+   "forge": "github",
+   "label": "doc",
+   "name": "bylaws/libadrenotools",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/bylaws/libadrenotools"
+  },
+  "bylaws-liblinkernsbypass": {
+   "forge": "github",
+   "label": "doc",
+   "name": "bylaws/liblinkernsbypass",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/bylaws/liblinkernsbypass"
+  },
+  "carsongoodwin32-rosetta2_avx_dive": {
+   "forge": "github",
+   "label": "doc",
+   "name": "carsongoodwin32/rosetta2_avx_dive",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/carsongoodwin32/rosetta2_avx_dive"
+  },
+  "catapult-project-catapult": {
+   "forge": "github",
+   "label": "doc",
+   "name": "catapult-project/catapult",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/catapult-project/catapult"
+  },
+  "codebuffai-freebuff": {
+   "forge": "github",
+   "label": "doc",
+   "name": "CodebuffAI/freebuff",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/CodebuffAI/freebuff"
+  },
+  "coop-deluxe-sm64coopdx": {
+   "forge": "github",
+   "label": "doc",
+   "name": "coop-deluxe/sm64coopdx",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/coop-deluxe/sm64coopdx"
+  },
+  "cranebeaker-coop-anything": {
+   "forge": "github",
+   "label": "doc",
+   "name": "cranebeaker/coop-anything",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/cranebeaker/coop-anything"
+  },
+  "darkaxt-shipwright-android-dual-screen-bleeding-edge": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge"
+  },
+  "deathkhan-nx2android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "DeathKhan/nx2android",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/DeathKhan/nx2android"
+  },
+  "deaththoughts-oneos-test": {
+   "forge": "github",
+   "label": "doc",
+   "name": "DeathThoughts/OneOS-test",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/DeathThoughts/OneOS-test"
+  },
+  "dji-sdk-mobile-sdk-android-v5": {
+   "forge": "github",
+   "label": "doc",
+   "name": "dji-sdk/Mobile-SDK-Android-V5",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/dji-sdk/Mobile-SDK-Android-V5"
+  },
+  "doctormckay-node-steam-user": {
+   "forge": "github",
+   "label": "doc",
+   "name": "DoctorMcKay/node-steam-user",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/DoctorMcKay/node-steam-user"
+  },
+  "dolphin": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Dolphin",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/dolphin-emu/dolphin"
+  },
+  "dreamucxe-gamecore": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Dreamucxe/GameCore",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Dreamucxe/GameCore"
+  },
+  "droid-deck-drivers": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Droid-Deck/Drivers",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Droid-Deck/Drivers"
+  },
+  "droid-deck-droiddeck": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Droid-Deck/DroidDeck",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Droid-Deck/DroidDeck"
+  },
+  "droid-deck-droiddeck-proton": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Droid-Deck/DroidDeck-Proton",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Droid-Deck/DroidDeck-Proton"
+  },
+  "droidplay-core": {
+   "forge": "github",
+   "label": "doc",
+   "name": "droidplay-core",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/enjoyerofslop/droidplay-core"
+  },
+  "dubrowgn-wattz": {
+   "forge": "github",
+   "label": "doc",
+   "name": "dubrowgn/wattz",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/dubrowgn/wattz"
+  },
+  "ducvd89-bloodframe": {
+   "forge": "github",
+   "label": "doc",
+   "name": "ducvd89/bloodframe",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/ducvd89/bloodframe"
+  },
+  "dxvk": {
+   "forge": "github",
+   "label": "doc",
+   "name": "DXVK",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/doitsujin/dxvk"
+  },
+  "edde746-plezy": {
+   "forge": "github",
+   "label": "doc",
+   "name": "edde746/plezy",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/edde746/plezy"
+  },
+  "eddizege-anka": {
+   "forge": "github",
+   "label": "doc",
+   "name": "EddizEge/Anka",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/EddizEge/Anka"
+  },
+  "eden-emu-eden": {
+   "forge": "forgejo",
+   "label": "doc",
+   "name": "eden-emu/eden",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://git.eden-emu.dev/eden-emu/eden"
+  },
+  "eden-emulator-issue-reports": {
+   "forge": "github",
+   "label": "doc",
+   "name": "eden-emulator/Issue-Reports",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/eden-emulator/Issue-Reports"
+  },
+  "evilmfkr-hookshot": {
+   "forge": "github",
+   "label": "doc",
+   "name": "evilmfkr/Hookshot",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/evilmfkr/Hookshot"
+  },
+  "faux123-turnip-faux123-driver": {
+   "forge": "github",
+   "label": "doc",
+   "name": "faux123/turnip-faux123-driver",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/faux123/turnip-faux123-driver"
+  },
+  "fex": {
+   "forge": "github",
+   "label": "doc",
+   "name": "FEX",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/FEX-Emu/FEX"
+  },
+  "fex-k1r0h": {
+   "forge": "github",
+   "label": "doc",
+   "name": "fex-k1r0h",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/K1r0h/FEX"
+  },
+  "flightlessmango-mangohud": {
+   "forge": "github",
+   "label": "doc",
+   "name": "flightlessmango/MangoHud",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/flightlessmango/MangoHud"
+  },
+  "fortifying-nfsmw-recompiled-mobile": {
+   "forge": "github",
+   "label": "doc",
+   "name": "fortifying/nfsmw-recompiled-mobile",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/fortifying/nfsmw-recompiled-mobile"
+  },
+  "frankbarretta-lsfg-android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "FrankBarretta/LSFG-Android",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/FrankBarretta/LSFG-Android"
+  },
+  "gamenative": {
+   "forge": "github",
+   "label": "doc",
+   "name": "GameNative",
+   "origin": "registry",
+   "read": false,
+   "tier": "a",
+   "url": "https://github.com/utkarshdalal/GameNative"
+  },
+  "gamenative-gamescope": {
+   "forge": "github",
+   "label": "doc",
+   "name": "GameNative/gamescope",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/GameNative/gamescope"
+  },
+  "gamenative-lsfg-vk-android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "GameNative/lsfg-vk-android",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/GameNative/lsfg-vk-android"
+  },
+  "google-ai-edge-litert": {
+   "forge": "github",
+   "label": "doc",
+   "name": "google-ai-edge/LiteRT",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/google-ai-edge/LiteRT"
+  },
+  "gorhanhee-android_kernel_samsung_sm8750_pa2q": {
+   "forge": "github",
+   "label": "doc",
+   "name": "GoRhanHee/android_kernel_samsung_sm8750_pa2q",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q"
+  },
+  "hedge-dev-xenonrecomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "hedge-dev/XenonRecomp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/hedge-dev/XenonRecomp"
+  },
+  "helloklf-scheduler": {
+   "forge": "github",
+   "label": "doc",
+   "name": "helloklf/scheduler",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/helloklf/scheduler"
+  },
+  "heylisten": {
+   "forge": "github",
+   "label": "doc",
+   "name": "heylisten",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/Sacrappy/HeyListen"
+  },
+  "hokkaido": {
+   "forge": "github",
+   "label": "doc",
+   "name": "hokkaido",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/pavelgajdo/Hokkaido"
+  },
+  "home-assistant-android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "home-assistant/android",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/home-assistant/android"
+  },
+  "hookshot": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Hookshot (Ocarina PC recompile)",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/ItsNotRexed/Hookshot"
+  },
+  "hrydgard-ppsspp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "hrydgard/ppsspp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/hrydgard/ppsspp"
+  },
+  "iannitram-gamenative": {
+   "forge": "github",
+   "label": "doc",
+   "name": "iannitram/GameNative",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/iannitram/GameNative"
+  },
+  "igawa6-peanuts-native": {
+   "forge": "github",
+   "label": "doc",
+   "name": "igawa6/peanuts-native",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/igawa6/peanuts-native"
+  },
+  "igorcv88-dfreroot-s25u": {
+   "forge": "github",
+   "label": "doc",
+   "name": "igorcv88/DFReroot-S25U",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/igorcv88/DFReroot-S25U"
+  },
+  "jfg-recompiled": {
+   "forge": "github",
+   "label": "doc",
+   "name": "jfg-recompiled",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/VibinToast/JetForceGemini-Recompiled"
+  },
+  "juliuspinsker-gamenative": {
+   "forge": "github",
+   "label": "doc",
+   "name": "JuliusPinsker/GameNative",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/JuliusPinsker/GameNative"
+  },
+  "k1r0h-fex-xla": {
+   "forge": "github",
+   "label": "doc",
+   "name": "K1r0h/FEX-xla",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/K1r0h/FEX-xla"
+  },
+  "khronosgroup-vulkan-docs": {
+   "forge": "github",
+   "label": "doc",
+   "name": "KhronosGroup/Vulkan-Docs",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/KhronosGroup/Vulkan-Docs"
+  },
+  "kingdariusstim-lswtcs-360-to-switch-port": {
+   "forge": "github",
+   "label": "doc",
+   "name": "KingDariusStim/LSWTCS-360-to-Switch-Port",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/KingDariusStim/LSWTCS-360-to-Switch-Port"
+  },
+  "lamborghini-recomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "lamborghini-recomp",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/alondero/automobililamborghini-recomp"
+  },
+  "leggettc18-oot-recomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "leggettc18/oot-recomp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/leggettc18/oot-recomp"
+  },
+  "leodas-code-gtav-config": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Leodas-code/GTAV-Config",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Leodas-code/GTAV-Config"
+  },
+  "lfdevs-mesa-for-android-container": {
+   "forge": "github",
+   "label": "doc",
+   "name": "lfdevs/mesa-for-android-container",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/lfdevs/mesa-for-android-container"
+  },
+  "lfdevs-termux-packages": {
+   "forge": "github",
+   "label": "doc",
+   "name": "lfdevs/termux-packages",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/lfdevs/termux-packages"
+  },
+  "lineageos-android_art": {
+   "forge": "github",
+   "label": "doc",
+   "name": "LineageOS/android_art",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/LineageOS/android_art"
+  },
+  "lineageos-android_device_google_caimito": {
+   "forge": "github",
+   "label": "doc",
+   "name": "LineageOS/android_device_google_caimito",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/LineageOS/android_device_google_caimito"
+  },
+  "lineageos-android_kernel_oneplus_sm8750-devicetrees": {
+   "forge": "github",
+   "label": "doc",
+   "name": "LineageOS/android_kernel_oneplus_sm8750-devicetrees",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/LineageOS/android_kernel_oneplus_sm8750-devicetrees"
+  },
+  "lineageos-android_kernel_oneplus_sm8750-modules": {
+   "forge": "github",
+   "label": "doc",
+   "name": "LineageOS/android_kernel_oneplus_sm8750-modules",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/LineageOS/android_kernel_oneplus_sm8750-modules"
+  },
+  "lineageos-android_kernel_qcom_sm8750-devicetrees": {
+   "forge": "github",
+   "label": "doc",
+   "name": "LineageOS/android_kernel_qcom_sm8750-devicetrees",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/LineageOS/android_kernel_qcom_sm8750-devicetrees"
+  },
+  "longshot": {
+   "forge": "github",
+   "label": "doc",
+   "name": "longshot",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/longshot-hookshot/Longshot-Ocarina-Recomp"
+  },
+  "lz4-lz4": {
+   "forge": "github",
+   "label": "doc",
+   "name": "lz4/lz4",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/lz4/lz4"
+  },
+  "magicbeandev-longshot": {
+   "forge": "forgejo",
+   "label": "doc",
+   "name": "MagicBeanDev/Longshot",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://git.magicbean.dev/MagicBeanDev/Longshot"
+  },
+  "mahmutaunal-adaptive-hz": {
+   "forge": "github",
+   "label": "doc",
+   "name": "mahmutaunal/Adaptive-Hz",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/mahmutaunal/Adaptive-Hz"
+  },
+  "mamcjr-swap2-turnip": {
+   "forge": "github",
+   "label": "doc",
+   "name": "mamcjr/Swap2-Turnip",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/mamcjr/Swap2-Turnip"
+  },
+  "maniscat2-sm64coopdx": {
+   "forge": "github",
+   "label": "doc",
+   "name": "ManIsCat2/sm64coopdx",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/ManIsCat2/sm64coopdx"
+  },
+  "mastag-linux-cachyos-bc250": {
+   "forge": "github",
+   "label": "doc",
+   "name": "MastaG/linux-cachyos-bc250",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/MastaG/linux-cachyos-bc250"
+  },
+  "mesa": {
+   "forge": "gitlab",
+   "label": "doc",
+   "name": "Mesa (Turnip)",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://gitlab.freedesktop.org/mesa/mesa"
+  },
+  "methanepowered-methanekit": {
+   "forge": "github",
+   "label": "doc",
+   "name": "MethanePowered/MethaneKit",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/MethanePowered/MethaneKit"
+  },
+  "misteralex95-xrecomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "MisterAlex95/Xrecomp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/MisterAlex95/Xrecomp"
+  },
+  "mobdon-rustcube": {
+   "forge": "github",
+   "label": "doc",
+   "name": "mobdon/RustCube",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/mobdon/RustCube"
+  },
+  "mohitkyadav-gta-v-fps-fix-patch": {
+   "forge": "github",
+   "label": "doc",
+   "name": "mohitkyadav/GTA-V-FPS-fix-Patch",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/mohitkyadav/GTA-V-FPS-fix-Patch"
+  },
+  "mythosofs-orchid": {
+   "forge": "github",
+   "label": "doc",
+   "name": "MythosOfs/Orchid",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/MythosOfs/Orchid"
+  },
+  "n64hub-oot-recompiled-web": {
+   "forge": "github",
+   "label": "doc",
+   "name": "n64hub/oot-recompiled-web",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/n64hub/oot-recompiled-web"
+  },
+  "n64recomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "n64recomp",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/N64Recomp/N64Recomp"
+  },
+  "niceandeevee-gamenative": {
+   "forge": "github",
+   "label": "doc",
+   "name": "niceandeevee/GameNative",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/niceandeevee/GameNative"
+  },
+  "notrexed-hookshot": {
+   "forge": "github",
+   "label": "doc",
+   "name": "NotRexed/Hookshot",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/NotRexed/Hookshot"
+  },
+  "novaoot-oot-pc": {
+   "forge": "github",
+   "label": "doc",
+   "name": "NovaOOT/OOT-PC",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/NovaOOT/OOT-PC"
+  },
+  "ntsync-android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "ntsync-android",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/GameNative/ntsync-android"
+  },
+  "official-stockfish-stockfish": {
+   "forge": "github",
+   "label": "doc",
+   "name": "official-stockfish/Stockfish",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/official-stockfish/Stockfish"
+  },
+  "oot-native": {
+   "forge": "github",
+   "label": "doc",
+   "name": "oot-native",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/P1R4N351/oot-android"
+  },
+  "oot-recompiled": {
+   "forge": "github",
+   "label": "doc",
+   "name": "oot-recompiled",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/JonB-Dev/oot-recompiled"
+  },
+  "optiscaler-optiscaler": {
+   "forge": "github",
+   "label": "doc",
+   "name": "optiscaler/OptiScaler",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/optiscaler/OptiScaler"
+  },
+  "otpr26-ocarina-retuned": {
+   "forge": "github",
+   "label": "doc",
+   "name": "OTPR26/Ocarina-ReTuned",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/OTPR26/Ocarina-ReTuned"
+  },
+  "pancaketas-lsfg-vk": {
+   "forge": "github",
+   "label": "doc",
+   "name": "PancakeTAS/lsfg-vk",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/PancakeTAS/lsfg-vk"
+  },
+  "pareshvpk-bhashabridgev4-arm-ai-optimization": {
+   "forge": "github",
+   "label": "doc",
+   "name": "pareshvpk/BhashaBridgeV4-ARM-AI-Optimization",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/pareshvpk/BhashaBridgeV4-ARM-AI-Optimization"
+  },
+  "pepelespooder-proton-arm64-nightlies": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Pepelespooder/proton-arm64-nightlies",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Pepelespooder/proton-arm64-nightlies"
+  },
+  "peterknecht93-samsungsiopcrypt": {
+   "forge": "github",
+   "label": "doc",
+   "name": "PeterKnecht93/SamsungSIOPCrypt",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/PeterKnecht93/SamsungSIOPCrypt"
+  },
+  "phforner0-xendroid-plus": {
+   "forge": "github",
+   "label": "doc",
+   "name": "phforner0/Xendroid-Plus",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/phforner0/Xendroid-Plus"
+  },
+  "picklehik3-tlstore": {
+   "forge": "github",
+   "label": "doc",
+   "name": "PickleHik3/tlstore",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/PickleHik3/tlstore"
+  },
+  "pixl27-projectrelink": {
+   "forge": "github",
+   "label": "doc",
+   "name": "pixl27/ProjectReLink",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/pixl27/ProjectReLink"
+  },
+  "praydog-reframework": {
+   "forge": "github",
+   "label": "doc",
+   "name": "praydog/REFramework",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/praydog/REFramework"
+  },
+  "proton-wine": {
+   "forge": "github",
+   "label": "doc",
+   "name": "GameNative proton-wine",
+   "origin": "registry",
+   "read": false,
+   "tier": "a",
+   "url": "https://github.com/GameNative/proton-wine"
+  },
+  "ptitseb-box64": {
+   "forge": "github",
+   "label": "doc",
+   "name": "ptitSeb/box64",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/ptitSeb/box64"
+  },
+  "qualcomm-linux-kgsl": {
+   "forge": "github",
+   "label": "doc",
+   "name": "qualcomm-linux/kgsl",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/qualcomm-linux/kgsl"
+  },
+  "rdevz-ph-fps-meter-android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "rdevz-ph/FPS-Meter-Android",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/rdevz-ph/FPS-Meter-Android"
+  },
+  "recompia": {
+   "forge": "github",
+   "label": "doc",
+   "name": "recompia",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/Dittobyte/Recompia"
+  },
+  "rexglue-sdk": {
+   "forge": "github",
+   "label": "doc",
+   "name": "rexglue-sdk",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/rexglue/rexglue-sdk"
+  },
+  "rinto02-re5-android-recomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Rinto02/RE5-Android-Recomp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Rinto02/RE5-Android-Recomp"
+  },
+  "roadrash64": {
+   "forge": "github",
+   "label": "doc",
+   "name": "roadrash64",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/linkssy2/RoadRash64Recompiled"
+  },
+  "robzombie91-gcn-recomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "robzombie91/gcn-recomp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/robzombie91/gcn-recomp"
+  },
+  "rt64-rt64": {
+   "forge": "github",
+   "label": "doc",
+   "name": "rt64/rt64",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/rt64/rt64"
+  },
+  "sabamdarif-termux-desktop": {
+   "forge": "github",
+   "label": "doc",
+   "name": "sabamdarif/termux-desktop",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/sabamdarif/termux-desktop"
+  },
+  "sebsth-fex": {
+   "forge": "github",
+   "label": "doc",
+   "name": "sebsth/FEX",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/sebsth/FEX"
+  },
+  "seedds-nxnative": {
+   "forge": "github",
+   "label": "doc",
+   "name": "seedds/nxnative",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/seedds/nxnative"
+  },
+  "shineex1-a8xx-mesa-turnip": {
+   "forge": "github",
+   "label": "doc",
+   "name": "ShineeX1/A8xx-Mesa-Turnip",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/ShineeX1/A8xx-Mesa-Turnip"
+  },
+  "shipwright-ports": {
+   "forge": "github",
+   "label": "doc",
+   "name": "shipwright-ports",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/linkzenic/Shipwright-Ports"
+  },
+  "shirai91-nx2android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "shirai91/nx2android",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/shirai91/nx2android"
+  },
+  "shizcalev-quiver-launcher": {
+   "forge": "github",
+   "label": "doc",
+   "name": "ShizCalev/quiver-launcher",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/ShizCalev/quiver-launcher"
+  },
+  "sikarugir-app-sikarugir": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Sikarugir-App/Sikarugir",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Sikarugir-App/Sikarugir"
+  },
+  "simdjson-simdjson": {
+   "forge": "github",
+   "label": "doc",
+   "name": "simdjson/simdjson",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/simdjson/simdjson"
+  },
+  "slopization-wine": {
+   "forge": "github",
+   "label": "doc",
+   "name": "slopization/wine",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/slopization/wine"
+  },
+  "snapdragongamestudios-snapdragon-gsr": {
+   "forge": "github",
+   "label": "doc",
+   "name": "SnapdragonGameStudios/snapdragon-gsr",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/SnapdragonGameStudios/snapdragon-gsr"
+  },
+  "sodrooome-debloat-samsung-and-genshin": {
+   "forge": "github",
+   "label": "doc",
+   "name": "sodrooome/debloat-samsung-and-genshin",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/sodrooome/debloat-samsung-and-genshin"
+  },
+  "sp00nznet-ikaruga": {
+   "forge": "github",
+   "label": "doc",
+   "name": "sp00nznet/ikaruga",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/sp00nznet/ikaruga"
+  },
+  "sp00nznet-rt64": {
+   "forge": "github",
+   "label": "doc",
+   "name": "sp00nznet/rt64",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/sp00nznet/rt64"
+  },
+  "sp00nznet-ww": {
+   "forge": "github",
+   "label": "doc",
+   "name": "sp00nznet/ww",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/sp00nznet/ww"
+  },
+  "spacefarergames-redtunic": {
+   "forge": "github",
+   "label": "doc",
+   "name": "spacefarergames/RedTunic",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/spacefarergames/RedTunic"
+  },
+  "stevenmxz-adreno-tools-drivers": {
+   "forge": "github",
+   "label": "doc",
+   "name": "StevenMXZ/Adreno-Tools-Drivers",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/StevenMXZ/Adreno-Tools-Drivers"
+  },
+  "stevenmxz-winlator-ludashi": {
+   "forge": "github",
+   "label": "doc",
+   "name": "StevenMXZ/Winlator-Ludashi",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/StevenMXZ/Winlator-Ludashi"
+  },
+  "swap2-native": {
+   "forge": "github",
+   "label": "doc",
+   "name": "swap2-native",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/mamcjr/Swap2-Native"
+  },
+  "tangerineturtle1-nx2navi": {
+   "forge": "github",
+   "label": "doc",
+   "name": "tangerineturtle1/NX2navi",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/tangerineturtle1/NX2navi"
+  },
+  "tarikbc-gtav-android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "tarikbc/gtav-android",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/tarikbc/gtav-android"
+  },
+  "termux-termux-packages": {
+   "forge": "github",
+   "label": "doc",
+   "name": "termux/termux-packages",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/termux/termux-packages"
+  },
+  "the412banner-bannerlator": {
+   "forge": "github",
+   "label": "doc",
+   "name": "The412Banner/Bannerlator",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/The412Banner/Bannerlator"
+  },
+  "the412banner-nightlies": {
+   "forge": "github",
+   "label": "doc",
+   "name": "The412Banner/Nightlies",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/The412Banner/Nightlies"
+  },
+  "the412banner-proton-wine": {
+   "forge": "github",
+   "label": "doc",
+   "name": "The412Banner/proton-wine",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/The412Banner/proton-wine"
+  },
+  "unleashed-recomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "unleashed-recomp",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/hedge-dev/UnleashedRecomp"
+  },
+  "unleashed-recomp-android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "unleashed-recomp-android",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/SansNope/UnleashedRecomp-Android"
+  },
+  "valvesoftware-proton": {
+   "forge": "github",
+   "label": "doc",
+   "name": "ValveSoftware/Proton",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/ValveSoftware/Proton"
+  },
+  "vkd3d-proton": {
+   "forge": "github",
+   "label": "doc",
+   "name": "vkd3d-proton",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/HansKristian-Work/vkd3d-proton"
+  },
+  "waterdish-shipwright-android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "Waterdish/Shipwright-Android",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/Waterdish/Shipwright-Android"
+  },
+  "wcw-nwo-world-tour": {
+   "forge": "github",
+   "label": "doc",
+   "name": "wcw-nwo-world-tour",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/jessetbh/WCWvsNWOWorldTourRecomp"
+  },
+  "whitebelyash-adrenotoolsdrivers": {
+   "forge": "github",
+   "label": "doc",
+   "name": "whitebelyash/AdrenoToolsDrivers",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/whitebelyash/AdrenoToolsDrivers"
+  },
+  "whitebelyash-mesa-tu8": {
+   "forge": "github",
+   "label": "doc",
+   "name": "whitebelyash/mesa-tu8",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/whitebelyash/mesa-tu8"
+  },
+  "wine": {
+   "forge": "gitlab",
+   "label": "doc",
+   "name": "Wine",
+   "origin": "registry",
+   "read": false,
+   "tier": "b",
+   "url": "https://gitlab.winehq.org/wine/wine"
+  },
+  "winebox64-winlator": {
+   "forge": "github",
+   "label": "doc",
+   "name": "winebox64/winlator",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/winebox64/winlator"
+  },
+  "xdanfr-raymanoriginsrecomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "XDanfr/RaymanOriginsRecomp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/XDanfr/RaymanOriginsRecomp"
+  },
+  "xlulx-droiddeck-proton": {
+   "forge": "github",
+   "label": "doc",
+   "name": "xlulx/DroidDeck-Proton",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/xlulx/DroidDeck-Proton"
+  },
+  "yoshirodriguez-longshot": {
+   "forge": "github",
+   "label": "doc",
+   "name": "YoshiRodriguez/Longshot",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/YoshiRodriguez/Longshot"
+  },
+  "yurnayt-yurnlator": {
+   "forge": "github",
+   "label": "doc",
+   "name": "YurNayt/YurNLator",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/YurNayt/YurNLator"
+  },
+  "zelda64recomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "zelda64recomp",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/Zelda64Recomp/Zelda64Recomp"
+  },
+  "zelda64recomp-android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "zelda64recomp-android",
+   "origin": "kit",
+   "read": false,
+   "tier": "b",
+   "url": "https://github.com/linkzenic/Zelda64Recomp-Android"
+  },
+  "zeldawwhdrecomp-zeldawwhdrecomp": {
+   "forge": "github",
+   "label": "doc",
+   "name": "ZeldaWWHDRecomp/ZeldaWWHDRecomp",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/ZeldaWWHDRecomp/ZeldaWWHDRecomp"
+  },
+  "zfitness-gow3_android": {
+   "forge": "github",
+   "label": "doc",
+   "name": "zFitness/gow3_android",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/zFitness/gow3_android"
+  },
+  "zfitness-nixport": {
+   "forge": "github",
+   "label": "doc",
+   "name": "zFitness/nixport",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/zFitness/nixport"
+  },
+  "zfitness-nx2androidx": {
+   "forge": "github",
+   "label": "doc",
+   "name": "zFitness/nx2androidX",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/zFitness/nx2androidX"
+  },
+  "zoerakk-qualcomm-adreno-driver": {
+   "forge": "github",
+   "label": "doc",
+   "name": "zoerakk/qualcomm-adreno-driver",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/zoerakk/qualcomm-adreno-driver"
+  },
+  "zorrobyte-razr-fold-2026-lindroid": {
+   "forge": "github",
+   "label": "doc",
+   "name": "zorrobyte/razr-fold-2026-lindroid",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/zorrobyte/razr-fold-2026-lindroid"
+  },
+  "zortos293-lichii": {
+   "forge": "github",
+   "label": "doc",
+   "name": "zortos293/Lichii",
+   "origin": "cited",
+   "read": false,
+   "tier": "c",
+   "url": "https://github.com/zortos293/Lichii"
+  }
+ }
+}

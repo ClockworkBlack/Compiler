@@ -2,12 +2,13 @@
 
 Every piece of research in this repository, in one place. Start with [STATE.md](STATE.md) (what is true now and what is open). Then come here to find the document that holds the detail.
 
-**Reading order for a question:** STATE.md, then the newest report on the topic (the dates below), then its evidence. Older reports were corrected in place, but newer ones overrule them, and the [corrections log](../README.md#corrections-log) lists every change.
+**Reading order for a question:** STATE.md, then the newest report on the topic (the dates below), then its evidence. For what a project or page says *now*, see [pool/DIGEST.md](pool/DIGEST.md). Older reports were corrected in place, but newer ones overrule them, and the [corrections log](../README.md#corrections-log) lists every change.
 
 ## Newest first
 
 | Folder or file | Date | Read it for |
 |---|---|---|
+| [pool/](pool/README.md) | 3 Dec, then daily | **What changed in our sources.** [DIGEST.md](pool/DIGEST.md): new releases, merges, the state of every pull request and issue the research cites, quoted code that changed, watched pages, firmware, Steam and news, each with a label; checked once the daily run is on. [registry/](pool/registry) says what is read and why |
 | [STATE.md](STATE.md) | kept current | The phone's facts, each game's status, fixes and whether they work, decisions, open items, the stale statements fixed, and where |
 | [fps/](fps/README.md) | 2 Dec | **Holding 30 fps** in Ocarina (Banana Native) and GTA V (GameNative). [01 action plan](fps/01-action-plan.md) is the "what to do" page. [07](fps/07-proving-a-30-fps-floor.md) covers how to prove a floor and the kit's gaps. [08](fps/08-claims-ledger.md) is the claims ledger. [notes/](fps/notes/README.md) holds 16 research angles plus their fact-checks |
 | [12-fold7-heat-fix/](12-fold7-heat-fix/README.md) | 2 Dec | **Heat on the Fold 7.** The 1 December logs; the [start-cool checklist](12-fold7-heat-fix/02-start-cool-checklist.md); the runner cool profile; build changes; Samsung settings; cooling and charging; power budget; the [proof plan](12-fold7-heat-fix/08-proof-plan.md) (runs A–K); [evidence/](12-fold7-heat-fix/evidence/README.md) (17 angles); the heat-governor patch in [banana-f7/](12-fold7-heat-fix/banana-f7/README.md); [HANDOFF](12-fold7-heat-fix/HANDOFF.md) |

@@ -7,3 +7,7 @@ __pycache__/
 
 node_modules/
 package-lock.json
+
+# The source pool's work folder (OpenCrawl database, HTTP cache, page snapshots): kept between runs, never committed
+kit/pool/.work/
+.pool-work/

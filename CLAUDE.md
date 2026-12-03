@@ -6,6 +6,7 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 
 - **The current state, loaded below:** [research/STATE.md](research/STATE.md). Read it before answering anything about the phone, a game or a fix.
 - **The map of every report and evidence file:** [research/README.md](research/README.md).
+- **What changed in our sources:** [research/pool/DIGEST.md](research/pool/DIGEST.md), the same facts as JSON in `research/pool/data/` (`state.json` says when it last ran). Written by `kit/pool`: change `research/pool/registry/`, never the generated files. Check it before stating a project's newest release or a pull request's state.
 - **Tools:**
   - `kit/`: the `f7` command line, manifests, the F7 Wine and GameNative patches;
   - `banana/`: the Banana Native F7 build.
@@ -22,5 +23,5 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 - **No game material in the repository.** No game binaries, assets, dumps, keys, firmware, caches, generated code or GPU driver blobs. The repository is public: take personal details out of logs (account names, serials, signer hashes, dump paths, time zones) *before* the first commit.
 - **Write for the owner.** They read on the phone: plain words, the result first, exact menu paths as the app shows them.
 - **Keep the memory current.** When a session learns something that changes a fact, a status, a decision or an open item, update `research/STATE.md` in the same commit, and when you correct a stale statement in a doc, add it to its "Stale statements fixed" table. Add a row to the corrections log in `README.md` when an earlier report is overturned.
-- **Tests:** `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`.
+- **Tests:** `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`; the source pool: `cd kit/pool/tests && python3 -m unittest` (after `pip install -r kit/pool/requirements.txt`).
 - **Git:** push only to the branch the session is given; open a pull request only when the owner asks.

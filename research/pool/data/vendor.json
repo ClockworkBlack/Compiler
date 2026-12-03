@@ -1,0 +1,23 @@
+{
+ "firmware": {
+  "sm-f966u1": {
+   "history": [],
+   "model": "SM-F966U1",
+   "regions": {}
+  }
+ },
+ "steam": {
+  "gtav-enhanced": {
+   "appid": 3240220,
+   "items": [],
+   "name": "GTA V Enhanced",
+   "read": false
+  },
+  "gtav-legacy": {
+   "appid": 271590,
+   "items": [],
+   "name": "GTA V Legacy",
+   "read": false
+  }
+ }
+}

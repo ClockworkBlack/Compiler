@@ -1,0 +1,49 @@
+# News and blog feeds (RSS or Atom). Only items that match the keywords below (or a feed's own) are pooled,
+# into research/pool/news/<year>-<month>.md, with the words that matched.
+#
+# A news item is a [lead]: the pipeline reads the feed, not the article. Open the article and check it before
+# citing anything from it. Press figures need a method: one press frame rate turned out to be frame-generated
+# from about 15 fps (report 06).
+#
+# Fields
+#   id        short name, lower case
+#   url       the feed itself
+#   site      the site's name
+#   label     lead (press, not opened), vendor (a company's own news), doc (a project's own blog)
+#   tier      a: daily  b: weekly
+#   keywords  extra words for this feed only; `all: true` pools every item (for a project's own blog)
+#   exclude   extra skip words for this feed only (added to the list below)
+
+feeds:
+  - {id: sammobile, url: "https://www.sammobile.com/feed/", site: SamMobile, label: lead, tier: a}
+  - {id: sammyfans, url: "https://www.sammyfans.com/feed/", site: Sammy Fans, label: lead, tier: a}
+  - {id: androidauthority, url: "https://www.androidauthority.com/feed/", site: Android Authority, label: lead, tier: a}
+  - {id: xda, url: "https://www.xda-developers.com/feed/", site: XDA, label: lead, tier: a}
+  - {id: 9to5google, url: "https://9to5google.com/feed/", site: 9to5Google, label: lead, tier: a}
+  - {id: phoronix, url: "https://www.phoronix.com/rss.php", site: Phoronix, label: lead, tier: a}
+  - {id: gamingonlinux, url: "https://www.gamingonlinux.com/article_rss.php", site: GamingOnLinux, label: lead, tier: a}
+  - {id: samsung-newsroom, url: "https://news.samsung.com/global/feed", site: Samsung Newsroom, label: vendor, tier: a}
+  - {id: android-developers-blog, url: "https://android-developers.googleblog.com/atom.xml", site: Android Developers Blog, label: vendor, tier: b}
+  - {id: fex-blog, url: "https://fex-emu.com/feed.xml", site: FEX, label: doc, tier: b, all: true}
+  - {id: dolphin-blog, url: "https://dolphin-emu.org/blog/feeds/", site: Dolphin, label: doc, tier: b, all: true}
+
+# Items whose title or summary has one of these words are skipped, whatever else they match (shopping posts).
+exclude: [deal, deals, discount, discounted, Black Friday, Cyber Monday, giveaway, wallpaper, wallpapers, case,
+  cases, screen protector, trade-in, coupon, sale, price drop]
+
+# Words that make a news item worth pooling (whole words, any case). Each group's name shows in the news list.
+# `with` means the item must also contain one of those words (so "Proton" alone, which is also a mail
+# service, does not count).
+keywords:
+  the phone: [Fold 7, Fold7, Z Fold 7, Z Fold7, SM-F966, F966U1]
+  firmware: {words: [One UI 9, One UI 8.5, Android 17], with: [Fold, Galaxy, Samsung]}
+  the chip: [Adreno 830, Snapdragon 8 Elite, 8 Elite for Galaxy]
+  GameNative and Winlator: [GameNative, Winlator]
+  drivers: [Turnip, Freedreno, Adreno driver, Qualcomm driver]
+  translation: [FEX-Emu, FEX 26, ARM64EC, Box64, vkd3d-proton, DXVK, Proton 11]
+  Switch 2 runners: [Banana Native, BananaNative, Anka Native, NX Native, nxnative, Switch 2 recomp, Switch 2 recompilation]
+  Ocarina: {words: [Ocarina of Time], with: [Switch 2, recomp, Android, PC port]}
+  GTA V: {words: [GTA V, GTA 5, Grand Theft Auto V], with: [Enhanced, Legacy, Android, ARM, Proton, Steam, PC]}
+  NFL Street: [NFL Street]
+  Dolphin: {words: [Dolphin], with: [emulator, GameCube, Wii, Android]}
+  Ship of Harkinian: [Ship of Harkinian, Shipwright, 2 Ship 2 Harkinian]
