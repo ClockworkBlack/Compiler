@@ -5,8 +5,8 @@ GTA V Legacy stops at Rockstar's activation code screen: Rockstar finds no licen
 ## What is known
 
 - **Enhanced asks for DirectX 12 at feature level 12_0.** Its start-up error, `ERR_GFX_D3D_NOD3D12`, asks for "DirectX 12 (feature level 12_0)" and a Windows that "supports DirectX 12 Agility SDK". It also ships Microsoft's DirectStorage (`dstorage.dll`).
-- **In GameNative, DirectX 12 is vkd3d-proton** (Graphics > DX Wrapper > VKD3D), which translates it to Vulkan for the phone's Adreno 830 driver (Turnip, or Qualcomm's through a wrapper).
-- **vkd3d-proton's feature level can be claimed rather than real.** GameNative always sets `VKD3D_FEATURE_LEVEL` (12_1 unless changed). vkd3d-proton then reports that level and raises the matching abilities to it, whatever the GPU has: from 12_0, tiled resources tier 2, binding tier 2, shader model 6.0 and typed UAV loads; from 12_1 also rasterizer-ordered views and conservative rasterization. Turnip has been reported without the sparse memory that tiled resources need (on the Adreno 740), which keeps vkd3d-proton's own answer at 11_x. A game that only checks the level then starts; one that uses what is missing fails later. 12_0 claims no more than Enhanced asks for, so it is the setting to start with.
+- **In GameNative, DirectX 12 is vkd3d-proton** (Graphics > DX Wrapper > VKD3D), which translates it to Vulkan for the phone's Adreno 830 driver (Turnip, or Qualcomm's through a wrapper). The passing probe below ran on Turnip; Qualcomm's own driver would most likely give only 11_1 (no sparse aliasing).
+- **vkd3d-proton's feature level can be claimed rather than real.** GameNative always sets `VKD3D_FEATURE_LEVEL` (12_1 unless changed). vkd3d-proton then reports that level and raises the matching abilities to it, whatever the GPU has: from 12_0, tiled resources tier 2, binding tier 2, shader model 6.0 and typed UAV loads; from 12_1 also rasterizer-ordered views and conservative rasterization. Turnip has been reported without the sparse memory that tiled resources need (on the Adreno 740), which keeps vkd3d-proton's own answer at 11_x. On the Fold 7's Adreno 830 it is the other way round: Turnip has tiled resources (the probe below), and Qualcomm's own driver lacks sparse aliasing. A game that only checks the level then starts; one that uses what is missing fails later. 12_0 claims no more than Enhanced asks for, so it is the setting to start with.
 - **Story mode runs without BattlEye** (Rockstar's `-nobattleye`); GTA Online does not run under Wine at all.
 - **Performance is unknown.** Nobody has shown Enhanced in gameplay in GameNative, on any phone. Legacy itself has no Fold 7 measurement, and nothing supports planning even on 40 fps there. Enhanced needs more CPU: on a Steam Deck at a 40 fps target, Legacy drew about 3 W of CPU power and Enhanced, at lower settings, 8–9 W ([FPS research 04](../../research/fps/04-gta-v-in-gamenative.md), section 8).
 - **Use VKD3D 3.1.** The fix that gets Enhanced in-game on ARM hosts is vkd3d-proton PR #3217, merged 19 August 2026 and released in 3.1. GameNative offers 3.1, but its default 2.14.1 predates the game (FPS research 04).
@@ -34,10 +34,10 @@ From a computer instead: the **F7 proton-wine build** run with `version_code` 70
 2. GameNative > Library > **Add custom game** (+) > pick `Download/F7probe`.
 3. Open it > **Edit container**:
    - General: **Wine Version** proton-11.0-2-arm64ec-7014.
-   - Graphics: **DX Wrapper** VKD3D; **VKD3D Version** 3.1; **VKD3D Feature Level** 12_0; **Graphics Driver** Wrapper; **Graphics Driver Version** Turnip Gen8 V30 (GameNative's default for Adreno 8xx).
+   - Graphics: **DX Wrapper** VKD3D; **VKD3D Version** 3.1; **VKD3D Feature Level** 12_0; **Graphics Driver** Wrapper; **Graphics Driver Version** Turnip Gen8 V30 (GameNative's default for Adreno 830–839; the 840–849 get T26, the 850–859 Rutabaga).
    - Emulation: **FEXCore Preset** Intermediate (the container's default).
 4. **Play**. Three seconds of colour, then a summary. Tap **OK**.
-5. Change one thing and **Play** again, so there is a comparison: **VKD3D Version** 2.14.1, then **Graphics Driver Version** Turnip Gen8 V38. Each run overwrites `Download/F7/d3d12-probe.txt`; rename it in the Files app between runs.
+5. Change one thing and **Play** again, so there is a comparison: **VKD3D Version** 2.14.1, then **Graphics Driver Version** Turnip Gen8 V38. V38 most likely still runs 128-wide waves, like V30; for 64-wide waves keep V30 and add **Edit container** > **Environment** > **+**, name `FD_DEV_FEATURES`, value `supports_double_threadsize=0` (copy it exactly: a misspelt name makes the driver exit and the probe close at start). Each run overwrites `Download/F7/d3d12-probe.txt`; rename it in the Files app between runs.
 6. Send the `d3d12-probe*.txt` files, `vkd3d-f7d3d12probe.log` and `wine-events.log`.
 
 | Summary says | Then |
@@ -48,10 +48,10 @@ From a computer instead: the **F7 proton-wine build** run with `version_code` 70
 
 ### Device result, 2 December 2026, 15:38 (Fold 7, Wine 7014, first probe run)
 
-**Passed.** The full output is [`results/2026-12-02-d3d12-probe-1.txt`](results/2026-12-02-d3d12-probe-1.txt). It is the first run on Wine 7014, so 7014 starts programs on the phone. The VKD3D version and driver version are not written in the file; the run was set as in step 2 above (VKD3D 3.1, Wrapper, Turnip Gen8 V30).
+**Passed.** The full output is [`results/2026-12-02-d3d12-probe-1.txt`](results/2026-12-02-d3d12-probe-1.txt). It is the first run on Wine 7014, so 7014 starts programs on the phone. The VKD3D version and driver version are not written in the file; the run was set as in step 2 above (VKD3D 3.1, Wrapper, Turnip Gen8 V30). The file itself proves only a "gen8" driver name (`TU_DEBUG=noconform,nolrz`, which GameNative sets for such names), not that this package loaded; the adapter name "Adreno (TM) 830 ()" is the one Turnip Gen8 gives.
 
-- **Feature level 12_0 is real, not claimed.** With GameNative's `VKD3D_FEATURE_LEVEL` and `VKD3D_SHADER_MODEL` removed, the Adreno 830 still reaches 12_0, and shader model 6.6 (GameNative's setting holds it at 6.0).
-- **Tiled resources work on this driver.** A tiled (reserved) buffer and a tiled texture are both created. The Adreno 740 report above (no sparse memory) does not apply to the Fold 7.
+- **Feature level 12_0 is real, not claimed, on Turnip Gen8 V30.** With GameNative's `VKD3D_FEATURE_LEVEL` and `VKD3D_SHADER_MODEL` removed, the Adreno 830 still reaches 12_0, and shader model 6.6 (GameNative's setting holds it at 6.0). That second pass's "highest feature level" is the measurement; the "create at … ok" lines are not tests, because vkd3d-proton hands back the same device for every later create on one adapter.
+- **Tiled resources work on Turnip.** A tiled (reserved) buffer and a tiled texture are both created. The Adreno 740 report above (no sparse memory) does not apply to Turnip on the Fold 7. The phone's own Qualcomm driver lacks sparse aliasing, so this does not carry over to it.
 - **Present test:** 180 frames in 3.0 s, so the swap chain presents at 60 per second. VSync caps it at the display rate, which suggests the panel ran at 60 Hz with GameNative in front (not yet read; see STATE.md, the phone).
 - **Missing, and not needed to start:** ray tracing (tier 0), mesh shaders (tier 0), rasterizer-ordered views. Enhanced's ray tracing is an option; keep it off.
 - **Video memory:** 11,327 MB reported, a local budget of 4,805 MB (Enhanced lists 4,096 MB).

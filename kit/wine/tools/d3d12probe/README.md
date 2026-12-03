@@ -5,8 +5,8 @@ A small Windows program (x86-64) that answers, inside a GameNative container, th
 It reports:
 
 - **the adapter** DXGI reports (name, vendor, video memory, memory budget);
-- **the Direct3D 12 device**: which feature levels a device can be created at (GTA V Enhanced asks for 12_0), the highest shader model, the tiers that make up a feature level (tiled resources, resource binding, rasterizer-ordered views, conservative rasterization), wave operations, 64- and 16-bit shader operations, ray tracing, mesh shaders, sampler feedback, enhanced barriers, and whether a 64 MB buffer and a tiled (reserved) texture can really be created;
-- **the same with the container's overrides removed**: GameNative sets `VKD3D_FEATURE_LEVEL` (12_1 unless changed), and vkd3d-proton then *claims* the abilities of that level whether the GPU has them or not. The second pass shows what the GPU and driver support themselves, and the summary names what a claimed 12_0 is missing (on Adreno with Turnip: tiled resources, which need sparse memory in the driver);
+- **the Direct3D 12 device**: which feature levels a device can be created at (GTA V Enhanced asks for 12_0; only the first creation in each pass is a test, because vkd3d-proton hands back the same device for every later one and it says "ok"; releasing the device before each attempt would make those lines real), the highest shader model, the tiers that make up a feature level (tiled resources, resource binding, rasterizer-ordered views, conservative rasterization), wave operations, 64- and 16-bit shader operations, ray tracing, mesh shaders, sampler feedback, enhanced barriers, and whether a 64 MB buffer and a tiled (reserved) texture can really be created;
+- **the same with the container's overrides removed**: GameNative sets `VKD3D_FEATURE_LEVEL` (12_1 unless changed), and vkd3d-proton then *claims* the abilities of that level whether the GPU has them or not. The second pass shows what the GPU and driver support themselves, and the summary names what a claimed 12_0 is missing (tiled resources, which need sparse memory in the driver: on the Adreno 830, Turnip has them and Qualcomm's own driver lacks sparse aliasing);
 - **a present test**: a window, a flip-model swap chain on a Direct3D 12 queue, and 180 cleared frames (three seconds of colour), with the time they took;
 - **the CPU** as the emulator presents it (AVX, AVX2, FMA, F16C, BMI and others), the memory Windows sees, the Wine build, and the graphics and emulator settings in the environment (names that look like tokens or keys are left out).
 
@@ -29,7 +29,7 @@ The report is `Download/F7/d3d12-probe.txt` (and `d3d12-probe.txt` next to the p
 
 | Line | Good | If not |
 |---|---|---|
-| Feature level 12_0 | `yes` | `NO`: the container's DirectX 12 is not vkd3d-proton, or vkd3d-proton could not start on the driver. Check DX Wrapper = VKD3D and look at `vkd3d-f7d3d12probe.log` |
+| Feature level 12_0 | `yes`, but this line rests on a create call that always says ok: read the second pass's "highest feature level" (the next row). The summary's "Shader model" line is the first pass's, with GameNative's override | `NO`: the container's DirectX 12 is not vkd3d-proton, or vkd3d-proton could not start on the driver. Check DX Wrapper = VKD3D and look at `vkd3d-f7d3d12probe.log` |
 | without VKD3D_FEATURE_LEVEL … reaches | 12_0 or higher | 11_x and "12_0 is only claimed": the game will start if it only checks, and can fail when it uses what is missing. Set VKD3D Feature Level to 12_0 rather than 12_1, so vkd3d-proton claims no more than the game asks for |
 | Tiled texture | `works` | `FAILS`: the driver has no sparse memory. A game that streams through tiled resources cannot run on it |
 | Present test | frames in about 3 s | FAILED: the swap chain or the driver's presentation does not work; try another Graphics Driver Version |

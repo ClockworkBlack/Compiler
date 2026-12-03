@@ -48,6 +48,10 @@ HIGHLIGHTS = [
 FAIL_KINDS = ("crash", "anr", "kill", "device_lost")
 _LOGCAT_PID = re.compile(r"^\d\d-\d\d\s+\d\d:\d\d:\d\d\.\d+\s+(\d+)\s+(\d+)\s+([VDIWEF])\s")
 
+# gpu_busy_percentage holds only the last completed 1-s window of GPU time, one window shared by every reader
+# (a GameNative HUD, Samsung services, this kit), and a read while the GPU sleeps zeroes it for all of them.
+# At the default 5-s sample it shows one second in five: fine for a trend, not for short spikes
+# (research/adreno-830, sections 6 and 10.4).
 SAMPLE_SCRIPT = (
     "echo @@THERMAL; dumpsys thermalservice 2>&1; "
     "echo @@BATTERY; dumpsys battery 2>&1; "
@@ -164,6 +168,8 @@ class Bench:
                  target_fps: Optional[float] = None, refresh_hz: float = 120.0, layer: Optional[str] = None,
                  sample_s: float = 5.0, progress_s: float = 30.0, poll_s: float = 1.0, logcat: bool = True,
                  meta: Optional[Dict] = None):
+        # sample_s 5.0 sees one second in five of GPU busy time (see SAMPLE_SCRIPT); use --sample-s 1
+        # when GPU busy matters.
         self.adb, self.package, self.out = adb, package, out_dir
         self.minutes, self.label, self.target, self.refresh = minutes, label, target_fps, refresh_hz
         self.layer, self.sample_s, self.progress_s, self.poll_s = layer, sample_s, progress_s, poll_s

@@ -185,6 +185,8 @@ Rows 1-5 are ranked by reasoning from the thread profile and the draw-call split
 DXVK_CONFIG=dxgi.maxDeviceMemory=2048;dxgi.maxSharedMemory=2048
 ```
 
+That is DXVK's own format, values in MB [doc]. A value typed in the container's **Environment** tab replaces GameNative's own, which is in a form DXVK cannot read anyway. GameNative's Optimize changes also store DXVK options in this variable: if a value is already there, add to it with ";" instead of replacing it [doc] (added 3 December 2026 from [the Adreno 830 report](../adreno-830/README.md), section 4).
+
 The case behind it is narrow. On the Xiaomi 17T Pro GPU memory grew to 5.4 GB and the game died after about 8 minutes; with 1024, plus the author's wrapper patches, it held about 2.5 GB through two 45-minute benchmark soaks, and 512 and 2048 both failed [other]. The author ties the growth to textures that a Mali phone must decode, so it is not shown for Adreno, and DXVK calls the setting "not a hard cap" [doc]. Set it only if RAM use keeps climbing. Start with 2048, then try 1024 [inferred]: the Thor write-up used 2048, but in its graphics driver's own memory field, not in this variable. The right value for an Adreno 830 is unmeasured, and a low budget costs texture detail.
 
 **Launcher memory burst.** In another app (DroidDeck 0.7.0) GTA V Legacy never got past the Rockstar launcher sign-in on a 12 GB AYN Thor: up to 8 helper processes held about 5.8 GB, and Android killed the session in 7 of 7 attempts. Closing other apps did not help [other]. In GameNative 1.3.0 on a 16 GB Thor, with an Epic copy started by the Rockstar launcher, nine helper processes held about 5 GB during play [other]. GameNative now uses a stand-in launcher; whether v1.4.1 avoids the helpers was not found.

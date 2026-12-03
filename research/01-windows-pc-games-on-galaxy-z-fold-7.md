@@ -1,6 +1,6 @@
 # Running Windows PC Games on a Galaxy Z Fold 7: Recompile, Translate, Emulate or Stream? (GTA V, GTA VI, "NFL Street 2026")
 
-> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> **Status on 3 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
 > - Expect clocks to fall within about 10 to 15 minutes (10 to 20 in report 01) (corrected by report 12)
 > - In-game "VSync Half" locks 30 fps (corrected by FPS research 04, 05)
 > - Clocks fall after about 10–15 (or 10–20) minutes (corrected by FPS research 02)
@@ -10,6 +10,7 @@
 > - Samsung's GOS may throttle sideloaded apps (unverified) (corrected by FPS research 02)
 > - Population Variety and Texture Quality are frame-rate levers in GTA V (corrected by FPS research 04)
 > - GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) (corrected by FPS research 04)
+> - On black screens or corruption, switch from Turnip to the system (Qualcomm) driver: for DirectX 11 games only, not for DirectX 12 games that need 12_0 (corrected by the Adreno 830 report)
 
 > Research report compiled on November 30, 2026. Lightly edited for this repository: a few long quotations were shortened or paraphrased, and the source list was appended at the end. General information, not legal advice.
 

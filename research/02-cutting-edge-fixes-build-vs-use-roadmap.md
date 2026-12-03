@@ -1,6 +1,6 @@
 # Fold 7 PC & Console Gaming — Round 2: Cutting-Edge Fixes, Build-vs-Use Verdict and Roadmap
 
-> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> **Status on 3 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
 > - In-game "VSync Half" locks 30 fps (corrected by FPS research 04, 05)
 > - Fold 7 stress stability is "roughly 45–64%" (corrected by FPS research 02)
 > - GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) (corrected by FPS research 04)
@@ -8,6 +8,7 @@
 > - On the AYN Thor, pinning and parking the launchers gained about 15% (corrected 3 December 2026: those runs kept TSO off by mistake; like for like a pin gained 3%)
 > - No Play/Galaxy Store-updatable GPU driver was found for the S25 or Fold 7 (corrected by report 13)
 > - GameNative v1.4.0 shipped Turnip Gen8 V38 as the default A8xx driver (corrected by [research/gamenative](gamenative/02-what-gamenative-sets-on-a-fold-7.md): the Adreno 830 default is Turnip Gen8 V30)
+> - Upstream Turnip's ray queries work on the A830 (only where the kernel's fuse reports ray tracing enabled; unknown on the Fold 7) (corrected by the Adreno 830 report)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md). Lightly edited for this repository: a few long quotations were shortened or paraphrased, links to repackaged driver downloads of unclear provenance were left out of the source list, and the source list was appended at the end. General information, not legal advice.
 
