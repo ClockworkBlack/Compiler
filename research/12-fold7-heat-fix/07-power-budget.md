@@ -1,5 +1,7 @@
 # The power budget: what the Fold 7 can shed and what the game needs
 
+> *Corrected 3 Dec 2026:* 1 statement below was overturned by later work; it is marked where it stands.
+
 Heat is power that does not leave the phone fast enough. This file puts numbers on both sides so the plan aims at something the phone can hold for 30 minutes.
 
 Most totals here are **estimates**, right to within about a factor of 1.5. Section 6 lists the readings that replace them with measurements.
@@ -19,7 +21,7 @@ What moves it:
 - **Room temperature.** Each degree above 22 °C removes about 0.2 W. A 28 °C room leaves 2 to 2.7 W. One reviewer measured 52 % stress-test stability in a normal room and 22 % in a warmer one.
 - **Unfolding.** It probably does not double the budget. A thermal camera shows the heat staying mostly in the camera-side half over ten minutes, so the model gives 3 to 4 W unfolded against 3.3 W folded, with an error of a third or more; nobody has measured either. Unfolding helps in two other ways: the hot half's inner face is open to air instead of pressed against the other half, and the phone should cool down between runs about twice as fast.
 - **Moving air.** A fan across the surfaces gives roughly three times the still-air figure in theory. Not measured on this phone.
-- **A Peltier cooler on the hot spot.** Not measured on any Fold. On phones built for them it lifted stress-test stability from 63–79 % to 91–98 %.
+- **A Peltier cooler on the hot spot.** Not measured on any Fold. On phones built for them it lifted stress-test stability from 63–79 % to 91–98 %. *Corrected 3 Dec 2026 ([FPS 02](../fps/02-fold-7-heat-power-and-samsung-limits.md), section 5; [06-cooling-and-charging.md](06-cooling-and-charging.md), section 5; chain D5.51, L5.27):* those are the ROG phones' figures, and they include X Mode+, a performance mode the cooler turns on (a bare ROG Phone 9 Pro in X Mode scored 99.2 % [8E]), so they are not a cooler's gain. The clean gains on the lowest Wild Life Extreme loop are ×1.43 with a clip-on Peltier cooler on a Galaxy S24 FE and ×1.13 and ×1.03 on two iPhones [other]; a RedMagic 10S Pro's built-in fan changed about nothing (×1.0) [8E]. One run each, none on a foldable, so a cooler's gain on this phone is unknown.
 
 ## 2. What the chip can produce
 

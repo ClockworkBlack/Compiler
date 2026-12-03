@@ -1,6 +1,6 @@
 # Evidence W5: Chip power and the thermal budget
 
-> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
 
 One research pass gathered these findings and a second, skeptical pass tried to refute each one against its sources. Where the second pass corrected a finding, the corrected wording is shown and the first wording is dropped.
 
@@ -93,7 +93,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
   - https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi
   - https://raw.githubusercontent.com/LineageOS/android_kernel_qcom_sm8750-devicetrees/lineage-22.2/qcom/graphics/gpu/sun-v2-gpu-pwrlevels.dtsi
   - https://www.gsmarena.com/samsung_galaxy_z_fold7-review-2856p4.php
-- Added 3 Dec 2026 (desk read O10.9, re-read for chain D5.20): sun-v2-gpu-pwrlevels.dtsi is one git blob (3f05ecd8) at the S25+ mirror's import commit aa4ef59 and in two Galaxy S25 releases (the GitHub mirrors android_kernel_samsung_pa1q, branch ORSC, f43746fc, and -android_kernel_sm_s931b, f51ca7b1), as are sun-v2-gpu.dts and sun-v2-gpu.dtsi. It is the revision-2 set-up: sun-v2-gpu.dts lines 19-25 (msm-id 0x26a and 0x27f with 0x20000) include sun-v2-gpu.dtsi, whose lines 9-13 read "qcom,adreno-gpu-gen8-0-1", gpu-model "Adreno830v2", chipid 0x44050001. Of its nodes only node 5 (line 901) reaches 1,200 MHz; every node ends at 160. Revision 1 (sun-gpu-pwrlevels.dtsi) tops at 900 and 1,150 MHz and ends at 125. This Fold 7 logged 1,200 and 160 MHz, and its DirectX 12 probe read device 0x0001 (kit/wine/results/2026-12-02-d3d12-probe-1.txt line 37), most likely the low half of 0x44050001.
+- Added 3 Dec 2026 (desk read O10.9, re-read for chain D5.20): sun-v2-gpu-pwrlevels.dtsi is one git blob (3f05ecd8) at the S25+ mirror's import commit aa4ef59 and in two Galaxy S25 releases (the GitHub mirrors android_kernel_samsung_pa1q, branch ORSC, f43746fc, and -android_kernel_sm_s931b, f51ca7b1), as are sun-v2-gpu.dts and sun-v2-gpu.dtsi. It is the revision-2 set-up: sun-v2-gpu.dts lines 19-25 (msm-id 0x26a and 0x27f with 0x20000) include sun-v2-gpu.dtsi, whose lines 9-13 read "qcom,adreno-gpu-gen8-0-1", gpu-model "Adreno830v2", chipid 0x44050001. Of its nodes only node 5 (line 901) reaches 1,200 MHz; every node ends at 160. Revision 1 (sun-gpu-pwrlevels.dtsi) tops at 900 and 1,150 MHz and ends at 125. This Fold 7 logged 1,200 and 160 MHz, and its DirectX 12 probe read device 0x0001 (kit/wine/results/2026-12-02-d3d12-probe-1.txt line 37), most likely the low half of 0x44050001. *Corrected 3 Dec 2026 ([the silicon check](../../adreno-830/notes/verification/silicon-architecture.verify.md), its row on section 1's inference; [the Adreno 830 report](../../adreno-830/README.md), section 4.1; chain D11.47):* that reading is not confirmed, and device 0x0001 stays unexplained. The probe prints every digit, DXVK passes Vulkan's 32-bit device ID on unchanged and Turnip reports the full chip ID, so nothing on the way cut 0x44050001 to its low half; that its low bits are 1 may be coincidence [lead].
 
 **W5-7**
 
