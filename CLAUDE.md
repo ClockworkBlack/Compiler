@@ -6,6 +6,7 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 
 - **The current state, loaded below:** [research/STATE.md](research/STATE.md). Read it before answering anything about the phone, a game or a fix.
 - **The map of every report and evidence file:** [research/README.md](research/README.md).
+- **The research as one line of reasoning, step by step:** [research/READING-ORDER.md](research/READING-ORDER.md). Add new work to the step it belongs to.
 - **Tools:**
   - `kit/`: the `f7` command line, manifests, the F7 Wine and GameNative patches;
   - `banana/`: the Banana Native F7 build.
