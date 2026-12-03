@@ -29,6 +29,13 @@ Angle: the Galaxy Z Fold 7's stock Qualcomm GPU driver (Vulkan, OpenGL ES, OpenC
 ## Summary
 
 1. **For GTA V Enhanced, stay on GameNative's Turnip driver. Do not switch to the phone's own Qualcomm driver.** The DirectX 12 probe of 2 Dec found a real feature level 12_0, but it ran on **Turnip Gen8 V30** through GameNative's Wrapper. The probe file's environment shows `WRAPPER_*` and `TU_DEBUG` variables, and `kit/wine/ENHANCED.md` line 51 names that driver.
+   - **Two of the probe's own numbers rule out the phone's own driver** [inferred]:
+     - it reported wave lanes "64-128". VKD3D-Proton takes these from the driver's smallest and largest subgroup size, and the phone's own driver reports "subgroups 64 (64-64)" (L164);
+     - it reported tiled resources tier 2 with the override removed, which needs the sparse aliasing that the phone's own driver lacks (L141).
+   - **FVK shows the same split across every driver it lists for this chip** (claim 77):
+     - every one of the 20 Turnip builds offers all three features, including Turnip Gen8 V22 to V39 (V30 itself is not listed);
+     - all ten stock builds and Qualcomm 849 offer none of them;
+     - Qualcomm 891.7, 891.11 and 891.14 offer two, but not `shaderResourceMinLod`.
    - **What the stock driver lacks.** It does not offer `sparseResidencyAliased` (the owner's log: "aliased 0"). No stock Adreno 830 build offers `shaderResourceResidency` or `shaderResourceMinLod` (FVK).
    - **Why that matters.** VKD3D-Proton 3.1 (28 Oct 2026) needs all three for tiled resources tier 2, and needs tier 2 for feature level 12_0.
    - **The result.** On the system driver, VKD3D-Proton reaches only 11_1 by itself. It reaches 12_0 only through GameNative's "VKD3D Feature Level 12_0" override, which claims tiled resources the driver cannot do. This is the "only claimed" row of `ENHANCED.md`.
@@ -95,7 +102,7 @@ Angle: the Galaxy Z Fold 7's stock Qualcomm GPU driver (Vulkan, OpenGL ES, OpenC
 
 7. **There is no separate driver update for this phone.**
    - **The Android mechanism.** Android uses an updatable GPU driver only when the firmware names a driver package (`ro.gfx.driver.0` or `ro.gfx.driver.1`), and never for privileged system apps (AOSP source).
-   - **Samsung.** Its Play Store GPU driver apps were for the S20 and Note 20, last updated 7 Dec 2020.
+   - **Samsung.** Its Play Store GPU driver app, "GameDriver - Adreno (S20/N20)", was for the S20 and Note 20 and was last updated on 7 Dec 2020.
    - **Qualcomm.** The 2026 Adreno driver releases found are for Windows laptops (Snapdragon X). Reports of Android drivers for translated PC games go back to "one underlying claim".
    - **What reaches the Fold 7.** GPU driver changes arrive only with firmware, or inside apps that load their own driver (Turnip, Qualcomm 891.x through libadrenotools). Those apps do not change the system.
    - **Check it once** with `adb shell getprop ro.gfx.driver.0` ("What the Fold 7 can use").
@@ -109,6 +116,8 @@ Angle: the Galaxy Z Fold 7's stock Qualcomm GPU driver (Vulkan, OpenGL ES, OpenC
    - **Vendor:** four new VK_QCOM extensions (tile shading, tile memory heap, elapsed timer queries, image processing 3).
    - **Still missing:** mesh shaders, the memory budget and `VK_QCOM_queue_perf_hint`.
    - **Different limits:** a 4 GiB sparse address space instead of 512 TiB, a 16-byte storage-buffer alignment instead of 64, and 4 queue priorities instead of 3.
+   - **Not shown to be faster.** FVK's speed scenes give 891.14 "6% slower overall", but they were measured on different phones, so they compare nothing. In Banana Native on this chip, the repository records two GPU-loss logs and 3.5–4.4 s stalls the first time a compute shader is seen on 891.14 (MESH-41).
+   - **Newer:** a community-extracted 891.17 (24 Nov 2026) exists (repository, MESH-09). No profile of it was read.
 
 9. **The twelve VK_QCOM extensions on the phone's driver:**
    - **None speeds up an emulator or changes clocks.** They cover tiler render-pass options, pre-rotation, rotated copies, special filtering and image processing, and multiview for VR.
@@ -126,9 +135,9 @@ Source short names are expanded in "Sources". Verbatim words for each claim foll
 |---|---|---|---|---|---|---|
 | stock-driver-01 | The phone's GPU driver is Qualcomm's own (system) Adreno Vulkan driver, build 4316f069ec, shader compiler E031.47.18.30, driver ID 8 | build of 25 Apr 2025 | measured-fold7 | LOG L47, L149–153 | 2026-12-01 | owner's SM-F966U1, Android 16 (SDK 36), BN F7 build, "the system's driver" |
 | stock-driver-02 | Vulkan version and conformance level of that build | Vulkan 1.3.284; conformance 1.3.8.0 | measured-fold7 | LOG L47, L149–153 | 2026-12-01 | as 01 |
-| stock-driver-03 | `0x80320027` decodes as 512.800.39 | 512 (10 bits) . 800 (10 bits) . 39 (12 bits) | inferred | working: 512 << 22 = `0x80000000`; 800 << 12 = `0x320000`; 39 = `0x27`. Eden computes major and minor the same way (Eden vulkan_device.cpp L542–543) | – | – |
+| stock-driver-03 | `0x80320027` decodes as 512.800.39 | 512 (10 bits) . 800 (10 bits) . 39 (12 bits) | inferred | working: 512 << 22 = `0x80000000`; 800 << 12 = `0x320000`; 39 = `0x27`. Eden computes major and minor the same way (Eden vulkan_device.cpp L543–544) | – | – |
 | stock-driver-04 | The build timestamp 1745604389 | 2025-04-25 18:06 UTC | inferred | Unix-time conversion of LOG L47's value | – | – |
-| stock-driver-05 | Another Fold 7 shows the same build in OpenGL ES | "OpenGL ES 3.2 V@0800.39 (GIT@4316f069ec ...)" | measured-fold7 | azahar #1559 | 2025-12-31 | another unit: SM-F966B, Android API 36, "default driver" |
+| stock-driver-05 | Another Fold 7 shows the same build in OpenGL ES | "OpenGL ES 3.2 V@0800.39 (GIT@4316f069ec ...)" | measured-fold7 | azahar #1559 | 2025-12-31 | another unit: SM-F966B. Its log says "Android API level 36" and "Total System Memory - 16.0 GB"; the reporter's own form says "OS: Android 15 OneUI8", "RAM: 12", "GPU/Driver: default driver". The log wins on version and memory; "OneUI8" fits the One UI 8.0 reading of .39 |
 | stock-driver-06 | A third Fold 7 log shows the same string | V@0800.39, GIT@4316f069ec | measured-fold7 | plezy #226, quoted in W12 (repo; not re-opened this session) | 2026-01-10 | "Samsung Galaxy Fold7" |
 | stock-driver-07 | No public driver profile of build 4316f069ec exists in FVK | absent from the 10 stock builds listed | read-in-source-or-docs | FVK-GPU | read 2026-12-03 | – |
 | stock-driver-08 | Every stock Adreno 830 build in FVK (May 2025 to June 2026) reports the same Vulkan version | 1.3.284 | read-in-source-or-docs | FVK-GPU; MESH table A | read 2026-12-03 | 10 builds, many phone makers |
@@ -136,7 +145,7 @@ Source short names are expanded in "Sources". Verbatim words for each claim foll
 | stock-driver-10 | The .64.7 build's shader compiler | E031.47.18.50 | community-report | skia #4148 | 2026-10-07 | an Adreno 830 phone, model not named |
 | stock-driver-11 | Samsung's One UI 9 driver | V@0800.64.8, build 0603ba43d2, 22 Jun 2026, compiler E031.47.18.56, 171 extensions, `0x80320040` | measured-fold7 (other units) | gen1recomp #3165 via W12; FVK-JUNE; MESH-01 (FVK report 2484); orbis #23 | 2026-11-28; 2026-11-15; 2026-11-04 | SM-F966U1; SM-F966U on Android 17 |
 | stock-driver-12 | The same June build on an S25 Ultra described as Android 16 | 0603ba43d2 with "OS: Android 16" | measured-same-soc | bevy #26691 | 2026-11-27 | SM-S938B. Conflicts with the repository's reading of 0603ba43d2 as the Android 17 build; unresolved |
-| stock-driver-13 | A newer non-Samsung stock build exists | `0x80320048` = 512.800.72 | measured-same-soc; decode inferred | MESH table B (from the BN README) | 2026-11-26 | AYN Odin 3, Qualcomm system driver |
+| stock-driver-13 | A newer non-Samsung stock build exists | `0x80320048` = 512.800.72 | measured-same-soc | MESH-08 (from BN's rendering notes and a BN game note) | 2026-11-11; 2026-11-23 | AYN Odin 3, Android 15, Qualcomm system driver, Vulkan 1.3.284 |
 | stock-driver-14 | June 2026 build against March 2026 build: only six presentation extensions differ | extensions "+0 −6"; core features 0, limits 0, formats 0 differences | read-in-source-or-docs | FVK-CMP-M | read 2026-12-03 | .64.8 against .64.7 |
 | stock-driver-15 | June 2026 build against July 2025 build | the six plus `VK_EXT_rasterization_order_attachment_access`; 0 core-feature, limit or format differences | read-in-source-or-docs | FVK-CMP-J25 | read 2026-12-03 | e4a2ccdb56, Galaxy S25 Ultra, 164 extensions |
 | stock-driver-16 | June 2026 build against May 2025 build | the seven plus `VK_KHR_swapchain_mutable_format`; 0 core-feature, limit or format differences | read-in-source-or-docs | FVK-CMP-M25 | read 2026-12-03 | 0fd63a2c96, nubia NX789J, 163 extensions |
@@ -159,46 +168,48 @@ Source short names are expanded in "Sources". Verbatim words for each claim foll
 | stock-driver-33 | Core feature counts of .64.8 | Vulkan 1.1: 7 of 12; 1.2: 43 of 47; 1.3: 15 of 15 | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | aggregate of 11 reports |
 | stock-driver-34 | The missing 1.1 and 1.2 bits of .64.8 | uniformAndStorageBuffer16BitAccess, storagePushConstant16, storageInputOutput16, multiviewGeometryShader, multiviewTessellationShader; uniformAndStorageBuffer8BitAccess, storagePushConstant8, shaderSharedInt64Atomics, bufferDeviceAddressMultiDevice | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | – |
 | stock-driver-35 | Not offered by any stock build | all extended-dynamic-state-3 bits, shaderSharedInt64Atomics, shaderFloat64, shaderResourceMinLod, shaderResourceResidency, shaderStorageImageMultisample, sparseResidencyAliased, sparseResidencyImage3D; depth bias control (June build) | read-in-source-or-docs | FVK-GPU matrix; FVK-JUNE | read 2026-12-03 | – |
-| stock-driver-36 | FVK checks on .64.8 | 68 pass, 1 fail of 69. The fail is `core.copy_wide_row_length` ("fail 9"), and it fails on every stock build | read-in-source-or-docs | FVK-JUNE; FVK-GPU | read 2026-12-03 | FVK gives no description of that check |
+| stock-driver-36 | FVK checks on .64.8 | 68 pass, 1 fail of 69. The fail is `core.copy_wide_row_length` ("fail 9"). It fails on all ten stock builds, and on 21 of the 24 custom drivers FVK lists (Qualcomm's 891.x included; only three faux123 Turnip builds pass), so it is not a Samsung-only fault | read-in-source-or-docs | FVK-JUNE; FVK-GPU | read 2026-12-03 | FVK gives no description of that check |
 | stock-driver-37 | Notable extensions **present** on .64.8 (and, except the six presentation ones, on all 2025–2026 builds) | descriptor_buffer, conditional_rendering, custom_border_color, depth_clip_enable, depth_clamp_zero_one, robustness2, transform_feedback, vertex_input_dynamic_state, multi_draw, KHR_draw_indirect_count, fragment_shading_rate, ray_query, acceleration_structure, dynamic_rendering_local_read, maintenance5, maintenance6, mutable_descriptor_type, multisampled_render_to_single_sampled, shader_atomic_float, shader_image_atomic_int64, workgroup_memory_explicit_layout, shader_integer_dot_product, maximal_reconvergence, quad_control, subgroup_rotate, device_fault, NV_optical_flow, GOOGLE_display_timing | read-in-source-or-docs | FVK-JUNE (171-entry list) | read 2026-12-03 | – |
 | stock-driver-38 | Notable extensions **absent** on .64.8 | memory_budget, memory_priority, pageable_device_local_memory, external_memory_host, shader_object, extended_dynamic_state3, mesh_shader, fragment_shader_barycentric, fragment_shader_interlock, attachment_feedback_loop_layout, KHR_present_wait (v1), shader_atomic_float2, cooperative_matrix, depth_bias_control, dynamic_rendering_unused_attachments, maintenance7, maintenance8, map_memory_placed, host_image_copy, graphics_pipeline_library, ray_tracing_pipeline, non_seamless_cube_map, nested_command_buffer, pipeline_robustness, legacy_vertex_attributes, texture_compression_astc_3d, compute_shader_derivatives, pipeline_binary, shader_tile_image, KHR video decode | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | – |
 | stock-driver-39 | Memory heaps and types of .64.8 | Heap 0 10.85 GiB device local; heap 1 4.00 GiB device local (used only by the protected type 7). 9 types: 0–2 device local; 3 + host visible + host cached; 4 and 5 + host visible + coherent; 6 + host visible + coherent + cached; 7 protected; 8 lazily allocated | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | 12 GB phones (heap 0 follows the phone's RAM) |
 | stock-driver-40 | Queue families of .64.8 | family 0: 3 queues (graphics, compute, transfer, sparse binding, protected, optical flow); family 1: 1 compute queue; family 2: 1 sparse-binding queue; 48 timestamp bits | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | – |
 | stock-driver-41 | Formats of .64.8 | 186 supported, 54 usable as storage images. Image atomics on R32 UINT/SINT/SFLOAT, R64 UINT/SINT, R16G16 UINT/SINT, R32G32_SFLOAT and R32G32B32A32_SFLOAT. Details in the formats table | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | – |
-| stock-driver-42 | FVK's DirectX verdict for .64.8 | DX9 to DX11.1 "likely" (against DXVK 1.10.3); DX12 11_0 and 11_1 capable; 12_0 "maybe"; 12_1 not capable; 12_2 not capable | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | an estimate by FVK, not a game test |
+| stock-driver-42 | FVK's DirectX verdict for .64.8 | DX9 to DX11.1 "capable", judged against DXVK 1.10.3 (the page's plain verdict: "DX9 games: likely"). Judged against vkd3d-proton: DX12 11_0 and 11_1 "capable", 12_0 "maybe", 12_1 and 12_2 "not capable". Also "Switch games: likely" | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | an estimate by FVK, not a game test |
 | stock-driver-43 | Qualcomm 891.x and 849 drivers seen on Adreno 830 phones | v891.14, build bb2281a779 of 12 Oct 2026: Vulkan 1.3.351, 189 extensions. 891.11 and 891.7: 1.3.351. Qualcomm 849: Vulkan 1.4.295, 177 extensions | read-in-source-or-docs | FVK-GPU; MESH table A | read 2026-12-03 | loaded by apps (custom drivers) |
-| stock-driver-44 | June stock build against 891.14 | Extensions "+24 −6" (lists in the feature matrix). Feature checks differ in 7 (3 residency features become offered). Limits differ in 3. Formats +2. Benchmarks on different devices | read-in-source-or-docs | FVK-CMP-891 | read 2026-12-03 | – |
+| stock-driver-44 | June stock build against 891.14 | Extensions "+24 −6" (lists in the feature matrix). Feature checks differ in 7 (3 residency features become offered). Limits differ in 3. Formats +2. Speed scenes: "6% slower overall", but "The two drivers were not measured on the same set of device models" | read-in-source-or-docs | FVK-CMP-891 | read 2026-12-03 | – |
 | stock-driver-45 | VKD3D-Proton's rule for tiled resources and feature level 12_0 | Tiled resources at all need sparseBinding, sparseResidencyAliased, Buffer, Image2D, standard 2D block shape and a sparse queue. Tier 2 adds shaderResourceResidency, shaderResourceMinLod, non-resident strict and min-max filtering. 12_0 needs tier 2 and binding tier 2. The 12_0 override raises the tier without the features | read-in-source-or-docs | VKD3D-Proton v3.1 `libs/vkd3d/device.c` L8985–9010, L9693–9714, L10035–10041; the same rule at HEAD 55efc53 | 2026-10-28; 2026-12-02 | – |
 | stock-driver-46 | On the stock driver (any build), VKD3D-Proton reaches 11_1 by itself and 12_0 only by the override. On 891.14, tiled resources tier 1 at best, so also 11_1 | – | inferred | Working: 27 and 35 (aliased missing, so no tiled resources), with 45. 11_1 needs logicOp, vertexPipelineStoresAndAtomics and descriptor limits, all offered (FVK-JUNE). 891.14 offers aliasing and residency but not shaderResourceMinLod (44), so tier 1 only. FVK-JUNE agrees for .64.8 ("12_0 ... maybe") | – | – |
 | stock-driver-47 | The 2 Dec DirectX 12 probe ran on Turnip, not the stock driver | "Wrapper, Turnip Gen8 V30"; env `WRAPPER_VK_VERSION=1.3.284`, `TU_DEBUG=noconform,nolrz` | measured-fold7 (on Turnip) | PROBE; ENHANCED L51 | 2026-12-02 | owner's phone, GameNative, Wine 7014, VKD3D 3.1 |
 | stock-driver-48 | DXVK's hard requirements are all in the .64.8 profile (and, by 17, .39) | Core: depthClamp, dualSrcBlend, geometryShader, multiDrawIndirect, shaderInt16/Int64 … Vulkan 1.2: BDA, descriptor indexing, timeline, Int8, scalar layout, memory model. Vulkan 1.3: dynamic rendering, sync2, maintenance4. Extensions: depth_clip_enable, robustness2 with nullDescriptor, load_store_op_none, maintenance5, maintenance6, swapchain | read-in-source-or-docs; match inferred | DXVK 736e80b `dxvk_device_info.cpp` L860–1100; FVK-JUNE | 2026-12-02 | – |
 | stock-driver-49 | DXVK turns off `VK_EXT_multi_draw` on Qualcomm's driver and runs in "tiler mode" on it | – | read-in-source-or-docs | DXVK `dxvk_device_info.cpp` L566–568; `dxvk_device.cpp` L696–699 | 2026-12-02 | applies to the stock driver only (driver ID check) |
-| stock-driver-50 | Dolphin's Qualcomm driver-bug flags | OpenGL: broken buffer streaming, broken negated boolean, primitive restart. Vulkan: broken D32F clear, broken reversed depth range, slow cached readback memory, primitive restart. Android Vulkan: slow optimal-image-to-buffer copy. Android GL from 700 and Vulkan from `0x802bc000`: TEV colour-zero miscompile. All Android Vulkan drivers: multithreaded shader precompilation | read-in-source-or-docs | Dolphin 44f6a703 `DriverDetails.cpp` L58–61, L120–133, L150–167; `DriverDetails.h` L340–353 | 2026-12-03 | – |
+| stock-driver-50 | Dolphin's Qualcomm driver-bug flags | OpenGL: broken buffer streaming, broken negated boolean, primitive restart. Vulkan: broken D32F clear, broken reversed depth range, slow cached readback memory, primitive restart. Android Vulkan: slow optimal-image-to-buffer copy. Android GL from 700 and Vulkan from `0x802bc000`: TEV colour-zero miscompile. All Android Vulkan drivers: multithreaded shader precompilation | read-in-source-or-docs | Dolphin 44f6a703 `DriverDetails.cpp` L58–61, L120–133, L148–167; `DriverDetails.h` L274–276, L340–353 | 2026-12-02 | – |
 | stock-driver-51 | Dolphin's TEV workaround applies to .39 | `0x80320027` > `0x802bc000` (512.700.0) | inferred | 50 plus 03 | – | – |
-| stock-driver-52 | Dolphin treats any Adreno as Qualcomm's driver, so its Qualcomm workarounds also apply when Turnip is loaded | "Currently only the Qualcomm binary driver exists for Adreno." | read-in-source-or-docs | Dolphin `VulkanContext.cpp` L1020–1025 | 2026-12-03 | – |
-| stock-driver-53 | PPSSPP marks every Qualcomm GPU as having broken subpass feedback, and splits frames for Adreno's kernel driver | `SUBPASS_FEEDBACK_BROKEN`; `MAX_STEPS_PER_SUBMIT = 1000` | read-in-source-or-docs | PPSSPP a21c3f3 `thin3d_vulkan.cpp` L1068–1104; `VulkanRenderManager.cpp` L32, L1379–1383 | 2026-12-02 | – |
+| stock-driver-52 | Dolphin treats any Adreno as Qualcomm's driver, so its Qualcomm workarounds also apply when Turnip is loaded | "Currently only the Qualcomm binary driver exists for Adreno." | read-in-source-or-docs | Dolphin `VulkanContext.cpp` L1020–1025 | 2026-12-02 | – |
+| stock-driver-53 | PPSSPP marks every Qualcomm GPU as having broken subpass feedback, and splits frames for Adreno's kernel driver | `SUBPASS_FEEDBACK_BROKEN`; `MAX_STEPS_PER_SUBMIT = 1000` | read-in-source-or-docs | PPSSPP a21c3f3 `thin3d_vulkan.cpp` L1069–1104; `VulkanRenderManager.cpp` L32, L1379–1383 | 2026-12-02 | – |
 | stock-driver-54 | PPSSPP's other Adreno flags do not apply to the Adreno 830 | device ID `0x44050001` ≥ `0x07000000`; driver ≥ `0x801EA000` | inferred | thresholds in 53; device ID from FVK-GPU's URL | – | – |
 | stock-driver-55 | Eden's Qualcomm workarounds | Scaled vertex formats emulated; descriptor aliasing marked broken. Off: color_write_enable, shader_atomic_int64 (with `shaderInt64`), workgroup_memory_explicit_layout. Vertex bindings forced to 32. Shader-side: position input, FP32 denormal flush, subgroup shuffle | read-in-source-or-docs | Eden mirror 33bd5c7 `vulkan_device.cpp` L522–583, L659–662; `vk_pipeline_cache.cpp` L454–463 | 2026-12-02 | `is_qualcomm` = Qualcomm proprietary driver ID |
 | stock-driver-56 | On .39, Eden needs no BCn patch and skips its subgroup-mask workaround | libadrenotools: minor 800 ≥ 514 means "BLOB" (native BCn). `0x80320027` ≥ VK_MAKE_VERSION(512, 672, 0) = `0x802A0000` | inferred | libadrenotools `bcenabler.cpp` L12–20; Eden code in 55 | – | – |
-| stock-driver-57 | FVK's own checks pass on .64.8 for two things Eden turns off | colorWriteEnable: pass; shaderBufferInt64Atomics: pass (9 installs each) | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | sources disagree; Eden's reason may be a case FVK does not test |
-| stock-driver-58 | DuckStation on Qualcomm's driver | dynamic rendering (with local read, fragment shader interlock, maintenance 5) off; push descriptors off | read-in-source-or-docs | DuckStation db436e1 `vulkan_device.cpp` L336–352 | 2026-12-03 | – |
-| stock-driver-59 | Vita3K's stock-Adreno workaround | draws the GUI in its own render pass; "stock" means major version ≥ 100 | read-in-source-or-docs | Vita3K f9e401b `screen_renderer.cpp` L515–524; `renderer.cpp` L635 | 2026-12-03 | – |
+| stock-driver-57 | FVK's own checks pass on .64.8 for two things Eden turns off | colorWriteEnable: pass; shaderBufferInt64Atomics: pass (9 installs each). FVK also lists the USCALED and SSCALED formats (for example R8_USCALED) as vertex-buffer formats, which Eden emulates anyway | read-in-source-or-docs | FVK-JUNE | read 2026-12-03 | sources disagree; Eden's reason may be a case FVK does not test |
+| stock-driver-58 | DuckStation on Qualcomm's driver | dynamic rendering (with local read, fragment shader interlock, maintenance 5) off; push descriptors off | read-in-source-or-docs | DuckStation db436e1 `vulkan_device.cpp` L336–352 | 2026-12-02 | – |
+| stock-driver-59 | Vita3K's stock-Adreno workaround | draws the GUI in its own render pass; "stock" means major version ≥ 100 | read-in-source-or-docs | Vita3K f9e401b `screen_renderer.cpp` L515–524; `renderer.cpp` L635 | 2026-12-02 | – |
 | stock-driver-60 | VKD3D-Proton's Qualcomm handling | No 32-bit SSBO wrap. Layouts ignored. Tiler render-pass barriers and suspend/resume. Push descriptors kept for constant buffers (worth "~15% in some cases") | read-in-source-or-docs | VKD3D-Proton 55efc53 `device_workarounds.c` L705–708, L765–779; `resource.c` L439–443; `state.c` L7803–7804 | 2026-12-02 | – |
 | stock-driver-61 | `VKD3D_CONFIG=adreno_7xx_extra_compat` is a debugging switch for Adreno 7xx | enables strict byte-address wrap, min16 denormals, legacy FP16 conversion, "broken wave128 requests" | read-in-source-or-docs | VKD3D-Proton `device_workarounds.c` L404–415; `config_flag_decl.h` L75 | 2026-12-02 | not tested on an Adreno 830 |
 | stock-driver-62 | BN switches three settings on by itself for Qualcomm's driver | `DM_VK_GS_FILL=1`, `DM_VK_HOSTMEM_ARENA=1`, `DM_VK_PUSH_AFTER_SET=1` "because driver_id=8" | measured-fold7 | LOG L158–160 | 2026-12-01 | – |
 | stock-driver-63 | .64.7 crashes in `vkCreateFramebuffer`; turning off multisampled-render-to-single-sampled avoids it | SIGSEGV, null pointer in `vulkan.adreno.so` | community-report | skia #4148 | 2026-10-07 | Adreno 830 phone (model not named), Skia Graphite on Dawn |
 | stock-driver-64 | .64.8 hangs the GPU with GPU-written indirect draws | 9 of 42 launches failed against 0 of 42 with CPU preprocessing (p ≈ 0.0024); workaround: GPU preprocessing off on Adreno 800-series | measured-same-soc | bevy #26691 | 2026-11-27 | S25 Ultra SM-S938B, Bevy 0.20, wgpu 30.0.1 |
-| stock-driver-65 | .64.8 miscompiles a compute shader that indexes function-scope arrays in loops | all-zero indirect arguments, or the device is lost; fixed by rewriting the shader without function-scope arrays | measured-fold7 (another unit) | orbis #23 | 2026-11-04 | the developer's Fold 7, WebGPU in Chrome 156 and Samsung Internet 30 |
+| stock-driver-65 | .64.8 miscompiles a compute shader that indexes function-scope arrays in loops | all-zero indirect arguments, or the device is lost; fixed by rewriting the shader without function-scope arrays | measured-fold7 (another unit) | orbis #23 | 2026-11-04 | the developer's Fold 7, WebGPU in Brave (Chrome 156) and Samsung Internet 30. "the same page is correct in desktop Chrome 156 and on the Adreno 619" |
 | stock-driver-66 | One UI 8.5 broke a working emulator set-up on another Samsung phone; a newer Turnip fixed it | "switching to turnip_v26.2.0_b3 fixed that" | measured-other-device | XDA | 2026-05-28 | Galaxy Z Fold 5 (Snapdragon 8 Gen 2), GameHub Lite |
-| stock-driver-67 | OpenCL on the Adreno 830 | Version "OpenCL 3.0 Adreno(TM) 830", build 0800.56.1, compiler E031.47.18.42. 12 compute units, max work group 1,024, FP16 yes, max allocation 1,024 MB, fine-grain SVM buffers yes, conformance test v2024-05-29-01. Extensions include cl_qcom_perf_hint, cl_qcom_priority_hint, cl_qcom_ml_ops, cl_khr_external_memory_dma_buf | measured-same-soc | whisper.cpp #3708 | 2026-03-15 | an Adreno 830 phone, model not named; clinfo in Termux; a newer build than .39 |
+| stock-driver-67 | OpenCL on the Adreno 830 | Version "OpenCL 3.0 Adreno(TM) 830", build 0800.56.1, compiler E031.47.18.42. 12 compute units, max work group 1,024, FP16 yes, max allocation 1,024 MB, fine-grain SVM buffers yes, conformance test v2024-05-29-01. Extensions include cl_qcom_perf_hint, cl_qcom_priority_hint, cl_qcom_ml_ops, cl_khr_external_memory_dma_buf | measured-same-soc | whisper.cpp #3708 | 2026-03-15 | an Adreno 830 phone, model not named; `clinfo` output in the issue. OpenCL build 0800.56.1 is not the phone's 0800.39 (newer, judging by the number) |
 | stock-driver-68 | Android uses an updatable GPU driver only if the firmware names one, and never for privileged or non-updated system apps | Reads `ro.gfx.driver.0` (production) and `ro.gfx.driver.1` (prerelease); returns no driver when both are empty. `updatable_driver_all_apps`: 0 default, 1 production, 2 prerelease, 3 system driver. The package must be a system package that targets Android O or newer | read-in-source-or-docs | AOSP `GraphicsEnvironment.java` L77–78, L752–800, L851–875; `Settings.java` L16707 | 2025-03-26 (mirror commit) | the code is from March 2025; Android 16 or 17 may differ |
 | stock-driver-69 | An OEM must ship an empty updatable-driver APK in `/vendor/app`; most ship drivers in firmware instead | – | read-in-source-or-docs | Esper | 2024-12-18 | – |
-| stock-driver-70 | Qualcomm promised Play Store driver updates in 2019–2020 | "Consumers will be able to update their Adreno GPU driver just like an app" | vendor-statement | Android Authority (quoting Qualcomm) | 2020-03-24 | Snapdragon 865, then 855 phones |
+| stock-driver-70 | Qualcomm promised Play Store driver updates in 2019–2020 | "Consumers will be able to update their Adreno GPU driver just like an app" | vendor-statement | Android Authority (quoting Qualcomm) | 2020-03-24, updated 2020-07-28 | first announced for the Snapdragon 865 and 765 series. In March 2020 Qualcomm named "several Snapdragon 855 phones" as the first to get them |
 | stock-driver-71 | Samsung's Play Store GPU driver app was for the S20 and Note 20 | "GameDriver - Adreno (S20/N20)", "Updated on Dec 7, 2020" | vendor-statement | Play listing `com.samsung.gamedriver.S11Adreno650` | listing read in this session | – |
 | stock-driver-72 | No updatable driver package or driver announcement for the Snapdragon 8 Elite or the Fold 7 was found. Qualcomm's 2026 releases found are Windows drivers. The Android PC-game driver story is one claim | VideoCardz: driver 2026.08.2 for Snapdragon X and X2. windowsforum: "one underlying claim"; "XDA Developers says Qualcomm did not announce DirectX 12 support during Snapdragon Summit 2026" | community-report | VideoCardz; windowsforum; MESH dead ends | 2026-09-05; 2026-09-24 | – |
 | stock-driver-73 | Firmware updates are one-way, and a new driver empties BN's pipeline cache | – | read-in-source-or-docs | W12-5, W12-7 (repo); STATE | 2026-12-02 | – |
 | stock-driver-74 | Custom drivers on Android 17 are unsettled. The libadrenotools fix is a draft, and one S25 log shows a chosen Qualcomm 842.8 silently replaced by the system driver | – | community-report | MESH summary item 8 (repo) | 2026-12-02 | Galaxy S25, Android 17 |
 | stock-driver-75 | Android lets ANGLE (OpenGL ES on top of Vulkan) replace the GL driver per app through global settings | `angle_gl_driver_selection_pkgs`, `angle_gl_driver_selection_values` ("angle" or "native"); "System ANGLE always exists" | read-in-source-or-docs | AOSP `GraphicsEnvironment.java` L400–499, L560–600, L675–681 | 2025-03-26 | whether One UI ships system ANGLE was not checked |
+| stock-driver-76 | The 2 Dec DirectX 12 probe's numbers do not fit the phone's own driver, so the probe did not run on it | The probe gives wave lanes 64–128, where the phone's driver has subgroups of 64 to 64. It gives tiled resources tier 2 with the override removed, where the phone's driver has no sparse aliasing | inferred | Working: VKD3D-Proton v3.1 takes WaveLaneCountMin and Max from the driver's minSubgroupSize and maxSubgroupSize (`device.c` L9335–9336). PROBE L67 and L69 (override removed) against LOG L164 and L141. Tier 2 needs sparseResidencyAliased (claim 45). "64-64" in L164 is read as smallest and largest subgroup size | 2026-12-02; 2026-12-01 | owner's phone; the probe on GameNative's Wrapper |
+| stock-driver-77 | Which drivers for the Adreno 830 offer the three features VKD3D-Proton needs for tiled resources tier 2 (sparseResidencyAliased, shaderResourceResidency, shaderResourceMinLod) | All 20 Turnip builds listed: all three. All 10 stock builds and Qualcomm 849: none. Qualcomm 891.7, 891.11 and 891.14: the first two, not MinLod | read-in-source-or-docs | FVK-GPU (driver matrix) | read 2026-12-03 | aggregate FVK reports, many phones. Turnip Gen8 V22–V29 and V32–V39 are listed; V30 (the probe's driver) is not |
 
 ### Verbatim words that pin the numbers
 
@@ -253,6 +264,7 @@ Source short names are expanded in "Sources". Verbatim words for each claim foll
   - "// On tilers we need to respect render passes some more."
 - **50 (Dolphin):**
   - `{API_VULKAN, OS_ANDROID, VENDOR_QUALCOMM, DRIVER_QUALCOMM, Family::UNKNOWN, BUG_BROKEN_TEV_COLOR_ZERO, 0x802bc000, -1.0, true}`.
+  - "32-bit depth clears are broken in the Adreno Vulkan driver, and have no effect. To work around this, we use a D24_S8 buffer instead, which results in a loss of accuracy."
   - "Some Qualcomm Android drivers miscompile specialized TEV pixel shaders when color input A or B is Zero ... Started Version: 700 (0x802bc000 for Vulkan)".
   - "vkCmdCopyImageToBuffer allocates a staging image when used to copy from an image with optimal tiling. Affected devices: Adreno".
 - **53 (PPSSPP):**
@@ -286,6 +298,15 @@ Source short names are expanded in "Sources". Verbatim words for each claim foll
 - **71 (Play listing):** "GPU drivers for enhanced gaming experience", "Updated on Dec 7, 2020".
 - **72 (windowsforum):** "Those reports provide multiple accounts of **one underlying claim**, not independent confirmation of a Qualcomm development program."
 - **75 (AOSP):** "// System ANGLE always exists".
+- **76:**
+  - PROBE, with `VKD3D_FEATURE_LEVEL` and `VKD3D_SHADER_MODEL` removed: "tiled resources tier 2, resource binding tier 3, resource heap tier 2, typed UAV loads yes" (L67); "wave ops yes (lanes 64-128)" (L69).
+  - VKD3D-Proton v3.1: "options1->WaveLaneCountMin = device->device_info.vulkan_1_3_properties.minSubgroupSize;" and "options1->WaveLaneCountMax = device->device_info.vulkan_1_3_properties.maxSubgroupSize;".
+  - LOG L164: "subgroups 64 (64-64)".
+- **77 (FVK-GPU, driver matrix):**
+  - The rows `sparseResidencyAliased`, `shaderResourceMinLod` and `shaderResourceResidency` read "unsupported" for all ten "Stock driver, build of …" columns and for "Qualcomm_849_adpkg".
+  - They read "untested" for all 20 Turnip columns ("WN-Turnip-1.19-p_Axxx" … "Turnip_Gen8_V39" … "AnkaTurnip-1.0.0").
+  - For "v891.14", "Qualcomm-891.7" and "891.11" they read "untested", "unsupported", "untested", in that order.
+  - Key on the June page: "untested": the driver offers the feature and the app has no check for it yet.
 
 ## Feature matrix
 
@@ -306,7 +327,7 @@ How to read a cell:
 
 | | 512.800.39 (owner) | 512.800.64.7 | 512.800.64.8 | 891.x (891.14) |
 |---|---|---|---|---|
-| Driver version | `0x80320027` (L47) | V@0800.64.7 (gen1recomp #1612 via W12) | `0x80320040`, V@0800.64.8 (MESH; gen1recomp #3165 via W12) | `0x8037b00e` = 512.891.14 (MESH) |
+| Driver version | `0x80320027` (L47) | V@0800.64.7 (gen1recomp #1612 via W12); `0x80320040`, the same number as .64.8 (repository: `research/objects/03-settings-profile.md` line 131, BN #248) | `0x80320040`, V@0800.64.8 (MESH; gen1recomp #3165 via W12) | `0x8037b00e` = 512.891.14 (MESH) |
 | Build and date | 4316f069ec, 25 Apr 2025 (L47) | f61dec9117, 26 Mar 2026 | 0603ba43d2, 22 Jun 2026 | bb2281a779, 12 Oct 2026 (FG) |
 | Shader compiler | E031.47.18.30 (L47) | E031.47.18.50 (skia #4148) | E031.47.18.56 (FJ; orbis #23) | ? |
 | Vulkan API | 1.3.284 (L47) | 1.3.284 (FG) | 1.3.284 (FJ) | 1.3.351 (FG) |
@@ -395,9 +416,9 @@ How to read a cell:
 |---|---|---|---|---|
 | Sparse binding, residency buffer, residency 2D image | yes (L141) | yes (FM) | yes, offered (FJ) | same |
 | sparseResidencyImage3D | **no** (L141) | no (FM) | no (FJ) | **yes**, offered (F891) |
-| sparseResidencyAliased | **no** (L141) | no (FM) | no (FJ) | **yes**, offered (F891) |
-| shaderResourceResidency | no\* | no (FM) | no (FJ) | **yes**, offered (F891) |
-| shaderResourceMinLod | no\* | no (FM) | no (FJ) | same (no) |
+| sparseResidencyAliased | **no** (L141) | no (FM; FG) | no (FJ) | **yes**, offered (F891; FG: also 891.7, 891.11) |
+| shaderResourceResidency | no\* | no (FM; FG) | no (FJ) | **yes**, offered (F891; FG: also 891.7, 891.11) |
+| shaderResourceMinLod | no\* | no (FM; FG) | no (FJ) | **no** (FG: "unsupported" on 891.7, 891.11 and 891.14) |
 | Sparse address space | 536,870,911 MiB (L141) | as .64.8 (FM) | 562,949,953,421,311 B (FJ) | 4,294,967,295 B (F891) |
 | map_memory_placed | **no**; placing fails (L144) | no (FM) | no (FJ) | **yes** (F891) |
 | host_image_copy | no\* | no (FM) | no (FJ) | **yes** (F891) |
@@ -484,7 +505,7 @@ Every number here also holds for .64.7 (FVK-CMP-M: limits differ 0).
 | maxComputeWorkGroupInvocations / size per axis / count per axis | ? | 1,024 / 1,024 / 65,535 | same |
 | maxDrawIndirectCount | ? | 4,294,967,295 | same |
 | maxSamplerAnisotropy, maxViewports | ? | 16, 16 | same |
-| Clip / cull distances | ? | 8 / 8 | same |
+| Clip / cull distances | ? | 8 / 8 (8 combined) | same |
 | Point size range, line width range | ? | 1–4,095, 1–127.5 | same |
 | Framebuffer colour sample counts | ? | 7 (1, 2, 4 samples) | same |
 | Storage image sample counts | ? | 1 | same |
@@ -546,7 +567,7 @@ The descriptions are from the Khronos appendices (Vulkan-Docs d4e43a0, 25 Nov 20
 
 | Project (commit, date) | Workaround | Applies to .39? |
 |---|---|---|
-| Dolphin (44f6a703, 3 Dec 2026) | D24S8 instead of D32F ("32-bit depth clears are broken"); no reversed depth range; no primitive restart; slow cached readback flagged | yes: all versions (−1 to −1) |
+| Dolphin (44f6a703, 2 Dec 2026) | D24S8 instead of D32F ("32-bit depth clears are broken"); no reversed depth range; no primitive restart; slow cached readback flagged | yes: all versions (−1 to −1) |
 | Dolphin | TEV colour-zero miscompile: zero from a constant table | yes: from `0x802bc000` (512.700) on, and the phone is `0x80320027` [inferred] |
 | Dolphin | its own staging for image-to-buffer copies; no multithreaded shader precompilation on Android | yes |
 | Dolphin | treats any Adreno as Qualcomm's driver | so the same workarounds run on Turnip too |
@@ -559,9 +580,9 @@ The descriptions are from the Khronos appendices (Vulkan-Docs d4e43a0, 25 Nov 20
 | Eden | shader fixes: position input, FP32 denormal flush, subgroup shuffle | yes |
 | Eden | subgroup mask vector extract | no: only below 512.672 [inferred] |
 | Eden | BCn patch | not needed: native BCn ("BLOB") [inferred] |
-| DuckStation (db436e1, 3 Dec 2026) | dynamic rendering (and local read, interlock, maintenance5) off; push descriptors off | yes |
-| DuckStation | OpenGL: framebuffer fetch off below V@502; PBOs off on mobile; explicit flushes for persistent texel buffers | GL path only (fetch: no, since 800 > 502) |
-| Vita3K (f9e401b, 3 Dec 2026) | GUI in its own render pass; BCn via libadrenotools | yes ("stock" = major ≥ 100) |
+| DuckStation (db436e1, 2 Dec 2026) | dynamic rendering (and local read, interlock, maintenance5) off; push descriptors off | yes |
+| DuckStation (`opengl_context.cpp` L60–74; `opengl_device.cpp` L371–383; `opengl_texture.cpp` L956–958) | OpenGL only. Framebuffer fetch off only below V@502. PBOs off on Qualcomm ("PBOs are also completely broken on mobile drivers"). Explicit flushes for texel buffers, because "Adreno reads stale texel buffer data from coherent persistent mappings" | GL path only. Framebuffer fetch stays on for V@0800; the other two apply |
+| Vita3K (f9e401b, 2 Dec 2026) | GUI in its own render pass; BCn via libadrenotools | yes ("stock" = major ≥ 100) |
 | Banana Native F7 (owner's log) | `DM_VK_GS_FILL`, `DM_VK_HOSTMEM_ARENA`, `DM_VK_PUSH_AFTER_SET` on; mesh through compute | yes, measured (L155, L158–160) |
 
 **FVK's own checks disagree with Eden on two of these.** On .64.8, FVK's checks pass both colorWriteEnable and shaderBufferInt64Atomics (claim 57). Eden's switches may guard a case FVK does not test; no Eden commit message explaining them was read.
@@ -594,7 +615,7 @@ None of these was tested on .39. Whether .39 has them is unknown.
    - `adb shell settings get global updatable_driver_all_apps`. "null" or 0 is the default; 3 forces the system driver for every app (claim 68).
    - `adb shell pm list packages | grep -i -E "gamedriver|driver"`. This would show a Samsung driver package if one existed (the S20's was named `com.samsung.gamedriver.S11Adreno650`).
    - The firmware lines from `research/fps/06-memory-and-platform-stability.md`, section 6: `adb shell getprop ro.build.display.id`, `ro.build.version.release`, `ro.build.version.security_patch`, `ro.boot.bootloader`.
-   - In Banana Native: the game page › Storage › Share log (as `research/STATE.md` describes). Its readiness line gives the driver build, version and compiler (L47).
+   - In Banana Native: the game page › Storage › Share log (as `research/STATE.md` describes), or Settings › Help › Readiness check (`research/objects/03-settings-profile.md` line 131). The log's readiness line gives the driver build, version and compiler (L47).
 
 2. **GameNative:**
    - **GTA V Enhanced: keep Graphics Driver: Wrapper with Graphics Driver Version: Turnip Gen8 V30**, as in the passed probe. Do not switch to the phone's own driver for Enhanced. VKD3D-Proton would then reach only 11_1 by itself. With VKD3D Feature Level 12_0 it would claim tiled resources the driver lacks (claims 45–46), which is the "only claimed" row of `kit/wine/ENHANCED.md`.
@@ -606,8 +627,9 @@ None of these was tested on .39. Whether .39 has them is unknown.
    - It also turns off multithreaded shader precompilation on every Android Vulkan driver, so the first shader compile is single-threaded.
    - It applies the same Qualcomm workarounds when Turnip is loaded (claim 52).
 
-4. **Banana Native:** nothing to change.
+4. **Banana Native:** nothing to change; keep the system driver.
    - On this driver it already turns on `DM_VK_GS_FILL`, `DM_VK_HOSTMEM_ARENA` and `DM_VK_PUSH_AFTER_SET`, and it draws mesh work through compute (L155, L158–160).
+   - On the AYN Odin 3 (same chip, system driver 512.800.72), Qualcomm's driver ran Kokiri Forest at about 38 ms of GPU time against 46 ms on Turnip R3: "R3 is still about 20% behind Qualcomm's system driver" (MESH-15, measured-same-soc, 26 Nov 2026).
    - A GPU clock floor through `VK_QCOM_queue_perf_hint` is impossible on any Adreno 830 driver seen, including 891.14 (claims 19–20). The kernel route reports "highest clock only" (L147).
 
 5. **Firmware:** do not update for the GPU's sake. One UI 8.5 or 9 adds presentation extensions and a newer shader compiler, not features (claims 14–17). It costs the pipeline cache and cannot be undone (claim 73). If the update happens anyway, re-run the readiness check and compare the driver line with L47 and L149–153.
@@ -631,7 +653,8 @@ None of these was tested on .39. Whether .39 has them is unknown.
      - does not offer sparse aliasing (L141: "aliased 0");
      - like every stock build, lacks shader resource residency and min-LOD (claim 35).
    - **So:** VKD3D-Proton 3.1 would give it no tiled resources and only 11_1 by itself (claims 45–46).
-   - **Suggested wording:** "On Turnip Gen8 V30 (GameNative's Wrapper), tiled resources work and 12_0 is real; the phone's own Qualcomm driver lacks sparse aliasing, so with it VKD3D-Proton stops at 11_1." `ENHANCED.md` line 52's "Tiled resources work on this driver" is right, but only with "this driver" read as Turnip.
+   - **The probe's own numbers agree** (claim 76): its "lanes 64-128" and its unforced tier 2 do not fit the phone's own driver (subgroups "64 (64-64)", "aliased 0").
+   - **Suggested wording:** "On Turnip Gen8 V30 (GameNative's Wrapper), tiled resources work and 12_0 is real; the phone's own Qualcomm driver lacks sparse aliasing, so with it VKD3D-Proton stops at 11_1." `ENHANCED.md` line 54's "Tiled resources work on this driver" is right, but only with "this driver" read as Turnip.
 
 2. **`research/01-windows-pc-games-on-galaxy-z-fold-7.md` line 330.**
    - **It says:** "If you get black screens or corruption, switch to the system (Qualcomm) driver."
@@ -645,9 +668,9 @@ None of these was tested on .39. Whether .39 has them is unknown.
    - **Also:** the same note's "Galaxy S25 and S25 Ultra phones on Android 17 carry the same build" holds. But one S25 Ultra report (bevy #26691, 27 Nov 2026) gives build 0603ba43d2 with "OS: Android 16" (claim 12). Either the June build also reached some Android 16 firmware, or that report is mislabelled. Not settled.
 
 4. **The phone's driver features.** No contradiction found. The repository's statements agree with the evidence here:
-   - "no placed maps, no mesh, no GPL, no queue_perf_hint" (`research/fps/06`, W12-2, the MESH note);
-   - Vulkan 1.3.284 on every stock build.
-   - This note adds the phone's own log as the measured-fold7 source for each.
+   - the June build has no `VK_EXT_mesh_shader`, no working placed memory maps, no `VK_QCOM_queue_perf_hint` and no graphics pipeline libraries (MESH summary item 2; W12-2; `research/objects/03-settings-profile.md` line 131);
+   - Vulkan 1.3.284 on every stock build (MESH-06).
+   - This note adds the phone's own log as the measured-fold7 source for each on .39 (L144, L146, L154–156).
 
 ## Dead ends
 
@@ -660,7 +683,7 @@ None of these was tested on .39. Whether .39 has them is unknown.
 - **The AOSP Vulkan loader (frameworks/native) was not readable.** Raw GitHub mirror paths returned HTTP 404 for both `main` and `master`. So whether Android's loader, rather than Qualcomm's driver, supplies the six presentation extensions could not be checked.
 - **Other unreadable pages:**
   - `source.android.com/docs/core/graphics/updatable-drivers` returned 404.
-  - Khronos' conformant-products pages for Vulkan and OpenCL show only vendor, date, API and submission number in their text. No submission could be tied to the SM8750 or to 512.800.39.
+  - Khronos' conformant-products pages for Vulkan and OpenCL (dated 2 Dec 2026) show only vendor, date, API and submission number in their text. No submission could be tied to the SM8750 or to 512.800.39. The Vulkan list does show Qualcomm Vulkan 1.4 submissions (for example 2026-11-04, number 1006), but not for which chip or driver.
   - The GitHub REST API for issues is refused for this session. The issue pages were read through the research tool instead (azahar #1559, bevy #26691, skia #4148, orbis #23, whisper.cpp #3708).
 - **Searches that found nothing:**
   - No OpenGL ES extension list for any 512.800.x build, and no OpenCL string for .39.
@@ -672,14 +695,14 @@ None of these was tested on .39. Whether .39 has them is unknown.
 2. **Who supplies the six presentation extensions: Qualcomm's driver, or Android 17's Vulkan loader?** Two things point different ways:
    - a97e8c1cc4 (May 2026, HONOR and OnePlus) also reports 171 extensions;
    - bevy #26691 gives the June build on Android 16.
-   If the loader supplies them, apps that load their own driver may not get them.
+   If Android's loader supplies them, they are not a driver change at all.
 3. **ASTC HDR on the stock driver:** the Vulkan 1.3 feature is "yes", but FVK's format table lists no ASTC SFLOAT format. Is that a table gap or a driver gap?
 4. **Does One UI 8.0 set `ro.gfx.driver.0` or ship system ANGLE?** The adb checks under "What the Fold 7 can use" (items 1 and 7) answer it.
 5. **Does GTA V Enhanced use tiled resources at all?** That decides how much the stock driver's missing sparse aliasing matters (`kit/wine/ENHANCED.md` stop rules).
 6. **The OpenCL and OpenGL ES details of .39:** the OpenCL version string and the GLES extension list.
 7. **Do Eden's two "broken" flags still hold on .39?** These are colour-write-enable and 64-bit buffer atomics. FVK's checks pass on .64.8 (claim 57).
 8. **Does .39 have the 2026 defects?** The indirect-draw GPU hang (bevy #26691) and the compute miscompile (orbis #23) were seen on .64.8, the framebuffer crash (skia #4148) on .64.7.
-9. **What is FVK's failing check `core.copy_wide_row_length`, and does it matter to any of the owner's apps?** It fails on every stock build.
+9. **What is FVK's failing check `core.copy_wide_row_length`, and does it matter to any of the owner's apps?** It fails on every stock build and on most custom drivers (claim 36). FVK's pages give no description of it.
 
 ## Sources
 
@@ -703,16 +726,16 @@ None of these was tested on .39. Whether .39 has them is unknown.
   - **FVK-CMP-891**, v891.14 bb2281a779: https://fauxvkdb.canonspike.com/compare/5143-44050001/d2a62324160c6858/331feb137e558fbf
 - FauxVkTest app: https://play.google.com/store/apps/details?id=com.faux.vktest, as linked from FVK-GPU.
 
-**Source code**, read from git checkouts in this session:
-- Dolphin, https://github.com/dolphin-emu/dolphin, commit 44f6a703 (3 Dec 2026):
+**Source code**, read from git checkouts in this session (commit dates in UTC):
+- Dolphin, https://github.com/dolphin-emu/dolphin, commit 44f6a703 (2 Dec 2026, 23:31):
   - `Source/Core/VideoCommon/DriverDetails.cpp` and `.h`;
   - `Source/Core/VideoBackends/Vulkan/VulkanContext.cpp`.
 - PPSSPP, https://github.com/hrydgard/ppsspp, a21c3f3 (2 Dec 2026): `Common/GPU/Vulkan/thin3d_vulkan.cpp`, `VulkanRenderManager.cpp`.
 - Eden (GitHub mirror), https://github.com/eden-emulator/mirror, 33bd5c7 (2 Dec 2026):
   - `src/video_core/vulkan_common/vulkan_device.cpp`;
   - `src/video_core/renderer_vulkan/vk_pipeline_cache.cpp`.
-- DuckStation, https://github.com/stenzek/duckstation, db436e1 (3 Dec 2026): `src/util/vulkan_device.cpp`.
-- Vita3K, https://github.com/Vita3K/Vita3K, f9e401b (3 Dec 2026): `vita3k/renderer/src/vulkan/screen_renderer.cpp`, `renderer.cpp`.
+- DuckStation, https://github.com/stenzek/duckstation, db436e1 (2 Dec 2026, 14:35): `src/util/vulkan_device.cpp`, `opengl_context.cpp`, `opengl_device.cpp`, `opengl_texture.cpp`.
+- Vita3K, https://github.com/Vita3K/Vita3K, f9e401b (2 Dec 2026, 23:28): `vita3k/renderer/src/vulkan/screen_renderer.cpp`, `renderer.cpp`.
 - DXVK, https://github.com/doitsujin/dxvk, 736e80b (2 Dec 2026): `src/dxvk/dxvk_device_info.cpp`, `src/dxvk/dxvk_device.cpp`.
 - VKD3D-Proton, https://github.com/HansKristian-Work/vkd3d-proton:
   - HEAD 55efc53 (2 Dec 2026): `libs/vkd3d/device_workarounds.c`, `resource.c`, `state.c`, `include/private/config_flag_decl.h`;
@@ -724,7 +747,7 @@ None of these was tested on .39. Whether .39 has them is unknown.
 **Issue reports** (the date given is the issue's own date):
 - azahar #1559, https://github.com/azahar-emu/azahar/issues/1559. 31 Dec 2025.
 - bevy #26691, https://github.com/bevyengine/bevy/issues/26691. 27 Nov 2026.
-- skia #4148 (react-native-skia), https://github.com/Shopify/react-native-skia/issues/4148. 7 Oct 2026; it opened as wcandillon/react-native-skia.
+- skia #4148 (react-native-skia), https://github.com/wcandillon/react-native-skia/issues/4148. 7 Oct 2026.
 - orbis #23, https://github.com/sargunv/orbis/issues/23. 4 Nov 2026.
 - whisper.cpp #3708, https://github.com/ggml-org/whisper.cpp/issues/3708. 15 Mar 2026.
 - plezy #226, https://github.com/edde746/plezy/issues/226. 10 Jan 2026; via W12.
@@ -734,7 +757,7 @@ None of these was tested on .39. Whether .39 has them is unknown.
 **Articles and listings:**
 - XDA, "I tried playing PC games on my phone ...", https://www.xda-developers.com/tried-playing-pc-games-only-thing-worked-was-community-rebuild-controversial-app/. 28 May 2026.
 - Esper, "Why You Can't Update Android's GPU Drivers Like on Your PC", https://www.esper.io/blog/android-dessert-bites-14-gpu-driver-updates-3819534. 18 Dec 2024.
-- Android Authority, "The first phones to get GPU driver updates via app store", https://www.androidauthority.com/gpu-driver-updates-phones-1096423/. 24 Mar 2020; it quotes Qualcomm's OnQ post of 23 Mar 2020: https://www.qualcomm.com/news/onq/2020/03/23/gaming-snapdragon-now-faster-google-and-updateable-gpu-drivers
+- Android Authority, "The first phones to get GPU driver updates via app store (Update: OPPO as well)", https://www.androidauthority.com/gpu-driver-updates-phones-1096423/. Written 24 Mar 2020, updated 28 Jul 2020; read as an archive copy of 8 Aug 2026. It quotes Qualcomm's OnQ post of 23 Mar 2020: https://www.qualcomm.com/news/onq/2020/03/23/gaming-snapdragon-now-faster-google-and-updateable-gpu-drivers
 - Android Police, Qualcomm Play Store drivers, https://www.androidpolice.com/2019/12/04/qualcomm-will-start-updating-graphics-drivers-on-the-play-store-snapdragon-865-first-to-benefit/. 4 Dec 2019.
 - Samsung GameDriver - Adreno (S20/N20), https://play.google.com/store/apps/details?id=com.samsung.gamedriver.S11Adreno650. The listing says "Updated on Dec 7, 2020"; read in this session.
 - VideoCardz, Adreno driver 2026.08.2 for Snapdragon X and X2, https://videocardz.com/newz/qualcomm-adreno-gpu-driver-2026-08-2-improves-27-games-on-snapdragon-x-and-x2. 5 Sep 2026.
