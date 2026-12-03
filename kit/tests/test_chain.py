@@ -301,6 +301,16 @@ class ChainNavigationTest(unittest.TestCase):
         self.assertIn("names no file that opens", chain.render_read(c, "D1.4"))
         self.assertIn("more lines", chain.render_read(c, "M1.1", limit=1))
 
+    def test_a_cited_section_number_finds_its_own_heading_first(self):
+        path = Path(tempfile.mkdtemp(prefix="f7-sections-")) / "report.md"
+        path.write_text("# R\n\n## 2. Two\n\n### 2.7 Sub\n\nsub\n\n## 7. Seven\n\nseven\n\n### 7.1 Part\n\npart\n\n"
+                        "## 9.3 Only a sub\n\nnine\n", encoding="utf-8")
+        self.assertEqual(chain.section_lines(path, "7")[0], "## 7. Seven")            # not 2.7, which comes first
+        self.assertIn("### 7.1 Part", chain.section_lines(path, "7"))                 # a section keeps its parts
+        self.assertEqual(chain.section_lines(path, "2.7")[0], "### 2.7 Sub")
+        self.assertEqual(chain.section_lines(path, "7.1")[0], "### 7.1 Part")
+        self.assertEqual(chain.section_lines(path, "3")[0], "## 9.3 Only a sub")      # no heading 3: the loose match
+
     def test_link_and_sources(self):
         c = fixture()
         text = chain.render_link(c, 2)

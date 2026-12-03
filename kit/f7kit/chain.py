@@ -776,22 +776,26 @@ def section_lines(path: Path, number: str = "", heading: str = "") -> List[str]:
         return lines[:end]
     num = re.escape(number.rstrip(".")) if number else ""
 
-    def hit(text: str) -> bool:
-        return bool((num and re.match(rf"(\d+\.)?{num}(\D|$)", text)) or (heading and heading.lower() in text.lower()))
+    def hit(text: str, exact: bool) -> bool:
+        # Exact first: "section 7" is the heading numbered 7 ("7. Title", "7 Title"), not "2.7" nor "7.1". Only when no
+        # heading is numbered so does a looser match take a subsection or a prefixed number ("6.7" for a cited "7").
+        pattern = rf"{num}(?!\d)(?!\.\d)" if exact else rf"(\d+\.)?{num}(\D|$)"
+        return bool((num and re.match(pattern, text)) or (heading and heading.lower() in text.lower()))
 
-    for n, l in enumerate(lines):
-        if l.startswith("#"):
-            if hit(re.sub(r"[*`]", "", l.lstrip("#").strip())):
-                level = len(l) - len(l.lstrip("#"))
-                end = next((m for m in range(n + 1, len(lines)) if lines[m].startswith("#")
-                            and len(lines[m]) - len(lines[m].lstrip("#")) <= level), len(lines))
+    for exact in (True, False):
+        for n, l in enumerate(lines):
+            if l.startswith("#"):
+                if hit(re.sub(r"[*`]", "", l.lstrip("#").strip()), exact):
+                    level = len(l) - len(l.lstrip("#"))
+                    end = next((m for m in range(n + 1, len(lines)) if lines[m].startswith("#")
+                                and len(lines[m]) - len(lines[m].lstrip("#")) <= level), len(lines))
+                    return lines[n:end]
+        for n, l in enumerate(lines):
+            m = re.match(r"(?:[-*] |\d+\. )?\*\*([^*]+)\*\*", l)
+            if m and hit(m.group(1), exact):
+                end = next((k for k in range(n + 1, len(lines)) if not lines[k].strip() or lines[k].startswith("#")),
+                           len(lines))
                 return lines[n:end]
-    for n, l in enumerate(lines):
-        m = re.match(r"(?:[-*] |\d+\. )?\*\*([^*]+)\*\*", l)
-        if m and hit(m.group(1)):
-            end = next((k for k in range(n + 1, len(lines)) if not lines[k].strip() or lines[k].startswith("#")),
-                       len(lines))
-            return lines[n:end]
     return []
 
 
