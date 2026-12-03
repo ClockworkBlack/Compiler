@@ -9,9 +9,9 @@
 
 A DXVK change, as the log shows it:
 
-- **Small commits in a series.** A feature lands as two to five commits pushed together: plumbing first, then the user, then the profile that needs it (`eae53c4a`, `f12a4348`, `569f40e2`, all with the same commit time on 15 Oct 2026).
+- **Small commits in a series.** A feature lands as two to five commits pushed together, plumbing first (`eae53c4a` the option, `f12a4348` the profile that needs it, `569f40e2` the submodule bump that makes it work, in that order in the history and all with the same commit time on 15 Oct 2026).
 - **Subject `[module] What it does`.** In 2026: `[dxvk]` 416, `[d3d9]` 217, `[meta]` 96, `[d3d11]` 46, `[util]` 42, `[dxgi]` 21, `[d3d8]` 17; 19 subjects had no prefix: six reverts and commits from outside contributors [log]. `[util]` is the prefix for profile changes in `config.cpp`.
-- **A short body that says why**, or none. "Otherwise we'll end up using the feature anyway." (`13bd234c`) is a whole message. An issue is referenced as `Fixes #NNNN` (39 times in 2026) or `Closes #NNNN` (4) [log].
+- **A short body that says why**, or none. "Otherwise we'll end up using the feature anyway." (`13bd234c`) is a whole message. An issue is referenced as `Fixes #NNNN` (21 commits in 2026; six more say "Should fix #NNNN") or `Closes #NNNN` (3) [log: `git log --since=2026-01-01 --grep`].
 - **No AI trailer.** `AGENTS.md` forbids `Assisted-by:`, `Co-authored-by:`, `Co-developed-by:` and similar ([00](../00-ai-rules.md#dxvk)).
 - **No test suite.** A change is proven by running the game, a trace or the reproducer that showed the bug, on the drivers it touches ([10, section 11](10-config-debugging-testing.md#11-testing-what-exists-and-how-changes-are-checked)).
 - **Where bugs were in 2025–2026** (section 12): shader translation and built-in shaders 27, barriers and layouts 20, crashes and integer errors 18, render-pass ordering 17, lifetime and tracking 14, front-end API semantics 14, core logic 13, driver workarounds 11, presentation 9, state comparison 8, threading 5, profiles 3.
@@ -34,14 +34,14 @@ A DXVK change, as the log shows it:
 
 ## 3. Adding a configuration option
 
-**Exemplar: a core option that changes shader output** (`eae53c4a`, `569f40e2`, Philip Rebohle, 15 Oct 2026) [log]. Files in the order the series touched them:
+**Exemplar: a core option that changes shader output** (`eae53c4a`, `f12a4348`, `569f40e2`, Philip Rebohle, 15 Oct 2026, in that order in the history) [log]. What the series touched:
 
 1. `src/dxvk/dxvk_options.h`: a member with its default and a one-line reason, `bool zeroShaderScratchMemory = false;` ("to work around game bugs").
 2. `src/dxvk/dxvk_options.cpp` (`DxvkOptions::DxvkOptions()`): `config.getOption<bool>("dxvk.zeroShaderScratchMemory", false)`. The default is written twice, in the header and in the call; the call's value is the one that applies.
 3. `src/dxvk/dxvk_shader.h`: a new bit, `DxvkShaderSpirvFlag::ZeroScratchMemory`.
 4. `src/dxvk/dxvk_device.cpp`: the device copies the option into `m_shaderOptions` under the comment "Enable game workarounds".
-5. A separate commit, `569f40e2` ("[meta] Update dxbc-spirv", body "Scratch memes."), bumps the submodule and adds the line in `DxvkIrShader::getCode()` (`src/dxvk/dxvk_shader_ir.cpp`) that passes the flag to the compiler as `zeroInitializeScratch`. Between the first commit and this one the option did nothing: the compiler did not have the switch yet.
-6. The profile that needed it (`f12a4348`, section 4).
+5. The profile that needed it, the second commit (`f12a4348`, section 4).
+6. The third commit, `569f40e2` ("[meta] Update dxbc-spirv", body "Scratch memes."), bumps the submodule and adds the line in `DxvkIrShader::getCode()` (`src/dxvk/dxvk_shader_ir.cpp`) that passes the flag to the compiler as `zeroInitializeScratch`. Between the first commit and this one the option, and the profile, did nothing: the compiler did not have the switch yet.
 
 **Exemplar: a front-end option that changes behaviour** (`6fd968e9`, 5 Oct 2026, "[d3d11] Add config to ignore all calls to Flush()", body "Unless 11on12 or events are used.") [log]: `src/d3d11/d3d11_context_imm.cpp`, then `d3d11_options.cpp`, then `d3d11_options.h`. The check sits in `D3D11ImmediateContext::RequestFlush()`, which both `Flush()` and `Flush1()` call:
 
@@ -60,7 +60,7 @@ The pattern: an option is read once into an options struct, then tested where th
 
 **Checks for a new option**:
 - The key is spelt the same in the `getOption()` call, in any profile and in `dxvk.conf`: a misspelt key is ignored with no message ([10, section 3](10-config-debugging-testing.md#3-where-options-come-from-and-who-wins)).
-- If the option changes generated shaders, the shader cache will hold old results until the version string changes (`dxvk_shader_cache.cpp` discards a cache whose `DXVK_VERSION` differs). Test with `DXVK_SHADER_CACHE=0`, as the 3.0 release notes advise developers [doc: github.com/doitsujin/dxvk/releases, read 3 Dec 2026].
+- If the option changes generated shaders, carry it in `DxvkShaderOptions`: the IR cache keys every entry on the shader name and the whole `DxvkIrShaderCreateInfo`, whose `options` member is that struct, hashed byte by byte (`DxvkShaderCache::LutKey`, `DxvkIrShaderCreateInfo::hash()`). What the key does not see is a code change: the cache is discarded only when `DXVK_VERSION` differs (`dxvk_shader_cache.cpp`), so two builds with the same version string share the cached IR [inferred from the key]. Test with `DXVK_SHADER_CACHE=0`, as the 3.0 release notes advise developers [doc: github.com/doitsujin/dxvk/releases, read 3 Dec 2026].
 - The "Effective configuration:" block of the log shows the key, which proves it was read from the file or environment, not that the code honours it.
 
 ## 4. Adding a per-game profile entry
@@ -81,9 +81,9 @@ The pattern:
 - The values are strings; `"True"`/`"False"` for booleans.
 - Subject prefix `[util]`.
 
-**How it goes wrong** (`7b2c3c2d`, 1 Jun 2026; `02d97846`, 2 Jun 2026; a new contributor, no prefix) [log]: the first commit introduced `\\FalloutNV(Launcher)?|Launcher)\.exe$`, an unbalanced parenthesis. `std::regex` throws `std::regex_error` for it. `findProfile()` catches only `std::bad_alloc`, a guard added for a locale crash (`3a34dae7`), so the error is not caught by that guard [src: `src/util/config/config.cpp`; what happens next depends on the caller, see [10, section 5](10-config-debugging-testing.md#5-built-in-application-profiles)]. The fix came a day later; neither commit reached a release.
+**How it goes wrong** (`7b2c3c2d`, 1 Jun 2026; `02d97846`, 2 Jun 2026; a new contributor, no prefix) [log]: the first commit introduced `\\FalloutNV(Launcher)?|Launcher)\.exe$`, an unbalanced parenthesis. `std::regex` throws `std::regex_error` for it. `findProfile()` catches only `std::bad_alloc`, a guard added for a locale crash (`3a34dae7`), so the error is not caught by that guard [src: `src/util/config/config.cpp`]. It leaves `DxvkInstance::DxvkInstance()` and the DLL's entry point, which for DXGI catches only `DxvkError` (`createDxgiFactory()` in `dxgi_main.cpp`), so the game ends on an uncaught exception [inferred] ([10, section 5](10-config-debugging-testing.md#5-built-in-application-profiles)). The fix came a day later; neither commit reached a release.
 
-**Recipe: compile every profile pattern before handing over a profile change.** Adjacent raw literals must be joined: one entry (Battle for Middle-earth 2) is split over two lines.
+**Recipe: compile every profile pattern before handing over a profile change.** Adjacent raw literals must be joined: two entries (The Sims 2 and Battle for Middle-earth II) are split over two lines.
 
 ```python
 # Illustrative: extract every profile pattern from config.cpp (read from stdin)
@@ -138,7 +138,7 @@ For a workaround that must be per game, the front end reads an option set by a p
 
 The fix moves `m_trackingId += 1u` to where a command list starts and where `next()` begins a new one, and moves `m_cmd->track(..., DxvkAccess::Move)` from after each relocation copy to the loop that collects the resources, before any barrier (`DxvkContext::relocateResources()`). Result per the message: image layout issues and "crashes caused by using destroyed images".
 
-**Exemplar 2** (`3c6a6ff1`, 29 Jun 2026, cyy, v3.0) [log]: `DxvkMemoryAllocator::importBufferResource()` and `importImageResource()` assigned `m_resourceCookie` to itself. Every imported resource got cookie 0, which "breaks the cookie-keyed lookup in m_resourceMap that defragmentation and eviction rely on". Two-line fix in `src/dxvk/dxvk_memory.cpp`.
+**Exemplar 2** (`3c6a6ff1`, 29 Jun 2026, cyy, v3.0.1) [log]: `DxvkMemoryAllocator::importBufferResource()` and `importImageResource()` assigned `m_resourceCookie` to itself. Every imported resource got cookie 0, which "breaks the cookie-keyed lookup in m_resourceMap that defragmentation and eviction rely on". Two-line fix in `src/dxvk/dxvk_memory.cpp`.
 
 The pattern [inferred from these two and the class in section 12]:
 - Lifetime in DXVK is not reference counting alone. A resource stays alive because a command list tracks it ([03, section 7](03-memory-and-resources.md#7-lifetime-who-keeps-what-alive)). A bug is a resource tracked in the wrong list, too late, or under the wrong ID.
@@ -223,7 +223,7 @@ The pattern:
 
 ## 12. What broke in 2025–2026: a taxonomy
 
-**Method.** `git log --since=2025-01-01 --no-merges -- src` gives 1,975 commits. 228 have a subject with fix, workaround, work around, regression, crash, race, leak, hang, derp or broken. Of those, 46 are not fixes (fixed-function feature work matched by "fixed", hang-debugging tools, profile additions, reverts, removals) and 23 are build, warning, typo or debug-label fixes. The other 159 were classified by hand from the subject, and from the diff for every example below [inferred: subject-based; a commit can belong to two classes, each was counted once]. Several examples outside the 228 (because their subjects do not say "fix") are added where they teach more; they are not counted.
+**Method.** `git log --since=2025-01-01 --no-merges -- src` gives 1,975 commits. 228 have a subject with fix, workaround, work around, regression, crash, race, leak, hang, derp or broken. Of those, 46 are not fixes (fixed-function feature work matched by "fixed", hang-debugging tools, profile additions, reverts, removals) and 23 are build, warning, typo or debug-label fixes. The other 159 were classified by hand from the subject, and from the diff for every example below [inferred: subject-based; a commit can belong to two classes, each was counted once]. Several examples outside the 228 (because their subjects do not say "fix") are added where they teach more; they are not counted. A second reader re-classified a random 32 of the 159 independently from subject and files and agreed on 28; all four disagreements were "lifetime" against crashes, barriers or core logic (`3ebea0c7`, `bf583bc4`, `5462d19d`, `8907e060`), so read the class boundaries, that one most, as soft.
 
 | Class | Count | Share of 159 |
 |---|---|---|
@@ -244,13 +244,13 @@ The pattern:
 
 - **Shader translation.** `d213771c`: operand index 2 for 3 in SPIR-V access-chain rewriting; operand positions are unchecked. `d4486d59`: scalar times vector is invalid IR; replicate explicitly.
 - **Barriers and layouts.** `a8cb4c4c`: depth-stencil resolves use the colour-attachment stage and access in Vulkan; the obvious depth stages were wrong. `b42d23cf`: a missing `!` reverted unsynchronised render passes exactly when it should not; a heuristic's condition needs a test in both directions.
-- **Crashes and integers.** `3334d185`: `align()` built its mask in the argument's type, not the result's; mixed-width templates need explicit casts. `3200bb10`: the in-flight limit was compared with the unaligned size, so a large staging allocation looped forever. `c42bd323`: a queue family that does not exist (no sparse queue) was used as an index; absent queues are normal on mobile drivers. `b381f708`: `"unused" + n` is pointer arithmetic, not concatenation.
+- **Crashes and integers.** `3334d185`: `align()` built its mask in the argument's type, not the result's; mixed-width templates need explicit casts. `3200bb10`: the in-flight limit was compared with the unaligned size, so a large staging allocation looped forever. `c42bd323`: a queue family that does not exist (no sparse queue) was used as an index; absent queues are common on mobile drivers [inferred: the message names only "device that doesn't have sparse queue exposed"]. `b381f708`: `"unused" + n` is pointer arithmetic, not concatenation.
 - **Render-pass ordering.** `a08579e5`: a clear after a late resolve must interrupt the pass while the framebuffer is dirty. `563129c8`: a resolve destination that a shader might read needs new backing storage, judged by the stages that used it, not by its usage flag. `509b0105`: the descriptor heap cannot be re-bound inside a secondary command buffer; tiler mode adds that case. `94c9033e` (not counted): assigning `VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT` with `=` overwrote the local-read flag; with tiler secondaries, assign with `|=`.
 - **Lifetime.** `ca8538f2` and `3c6a6ff1` (section 6). `3ebea0c7`: inserting into a SPIR-V buffer while iterating it invalidated the iterator (message: "Rewrite in Rust moment number i-kinda-stopped-counting"). `8c8937dd`: an inverted use-count check when freeing the shader cache instance. `ddda14fc`: a move constructor exchanged its own member instead of `other`'s.
 - **Front-end semantics.** `5c3437c3`: `MapFlags & (READ | WRITE)` is "either", not "both"; DXGI's map flags were tested with the wrong operator. `9afa095c`: D3D9's available texture memory must be clamped to 32 bits.
 - **Core logic.** `866228a3`: memory type selection excluded device-local types too eagerly, which "Fixes potential memory allocation issues on unified memory setups"; the phone is one.
 - **Driver workarounds.** `13bd234c` (section 8): disabling the extension did not disable the feature. `b128f9f4`: gamescope did not signal the present fence after a failed present; the workaround keys on `ENABLE_GAMESCOPE_WSI` and carries a TODO to remove it. `3a34dae7`: `std::regex` crashed under some locales; caught as `std::bad_alloc`.
-- **Presentation.** `efeb15ed` and `86a2a2ed` (section 10). `99f11793`: the frame-rate limiter on the path without present timing had lost its deadline check ("Derp.").
+- **Presentation.** `efeb15ed` and `86a2a2ed` (section 10; `efeb15ed` is counted under threading, `86a2a2ed` is outside the 228). `99f11793`: the frame-rate limiter on the path without present timing had lost its deadline check ("Derp.").
 - **State comparison.** `0cfe0898`: a loop overwrote `eq` after an earlier field had already compared unequal, so different vertex input states compared equal; found "when running d3d8 traces on Android with DXVK natively compiled via clang". `2097f566`: an empty key compared equal to every key. `d3d57f45`: a dirty mask relative to a sub-range was not shifted by the range's start.
 - **Threading.** `8dc04230`: the last reference drop used `memory_order_acquire` where release is needed ("Closes #5751"). `011706c6`: recursively destroying state objects deadlocked; the fix changed how the state-object cache stores its entries (message: "I hate ID3DDestructionNotifier."). `cc418519`: one lock held across a whole pipeline compile serialised hundreds of fixed-function variants. `7e03c549` and `736e80be` (section 11, not counted).
 - **Profiles.** `4bbe4879`: a crash on resolution change in one game fixed by `d3d9.countLosableResources = False`.
@@ -258,7 +258,7 @@ The pattern:
 **What the counts say** [inferred]:
 - Shader and synchronisation bugs dominate because 3.0 replaced the compiler and the built-in shaders, and tiler mode multiplied render-pass paths. Expect the same after any large rewrite.
 - Many fixes are one or two lines found by reading: an operator, an index, a type, a `!`. A reviewer who reads each condition twice catches the same class.
-- Two of the most instructive came from Android and mobile work (`0cfe0898`, `c42bd323`): mobile drivers lack queues and features desktop drivers always have.
+- Two of the most instructive came from outside desktop testing: `0cfe0898` names Android, and `c42bd323` a device without a sparse queue [inferred: a mobile driver]. Mobile drivers lack queues and features desktop drivers usually have.
 
 ## 13. Commit conventions, as the log shows them
 
@@ -266,7 +266,7 @@ The pattern:
 |---|---|
 | Subject | `[module] Imperative description`. Modules: `dxvk`, `d3d9`, `d3d11`, `dxgi`, `d3d8`, `util`, `meta` (submodules, repository files), `build`, `CI`, `wsi`, `hud`, `spirv`, `include`, or two joined with a comma (`[d3d11,d3d9]`) |
 | Body | Often empty. When present: why, the symptom, the game or issue. Not a description of the diff |
-| Issue | `Fixes #NNNN` in the body (39 in 2026), sometimes `Closes #NNNN` (4) |
+| Issue | `Fixes #NNNN` in the body (21 commits in 2026, plus six "Should fix #NNNN"), sometimes `Closes #NNNN` (3) |
 | Other trailers | Rare. `Signed-off-by:` (4) and `Fixes: <hash> ("subject")` (2) appear in commits from contributors used to Mesa's rules (`0cfe0898`, `c42bd323`); they were accepted, not required |
 | AI trailers | Forbidden since `AGENTS.md` (`626ca91f`, 1 Dec 2026). Before it, seven commits in 2026 carried a co-author trailer of some kind; [10, In flux](10-config-debugging-testing.md#in-flux-at-the-pin) lists the AI ones |
 | Series | Plumbing, user, profile, as separate commits that each build (section 3) |
@@ -317,7 +317,7 @@ For each, the section or class it comes from.
 
 - **P1. A series pushed half-way.** `eae53c4a` alone added an option that did nothing until `569f40e2`. Hand over the whole series, or say which commit makes it work.
 - **P2. Fixing the symptom in a profile.** A profile hides a core bug for one game. If the cause is in DXVK, fix it there; profiles are for game bugs.
-- **P3. Testing a shader fix through a warm cache.** The IR cache keeps old results for the same `DXVK_VERSION`. Use `DXVK_SHADER_CACHE=0`.
+- **P3. Testing a shader fix through a warm cache.** The IR cache is keyed on the shader and its options, not on the code that produced it, and is kept while `DXVK_VERSION` is unchanged, so a rebuilt fix with the same version string can run the old IR [inferred from `DxvkShaderCache::LutKey`; the 3.0 release notes tell compiler developers to set `DXVK_SHADER_CACHE=0` "to avoid loading stale shaders", doc read 3 Dec 2026]. Use `DXVK_SHADER_CACHE=0`.
 - **P4. Testing only on desktop.** Tiler mode, missing queues and unified memory are where 2025–2026 bugs hid (`c42bd323`, `866228a3`, `509b0105`). On the phone, also run with `dxvk.tilerMode = False` to see whether a bug is tiler-only.
 - **P5. Writing the pull-request text.** Forbidden for an AI; the owner writes it. Explaining the patch to the owner in the session is allowed and needed.
 - **P6. Copying a reporter's workaround.** #6022's subtract-a-constant rounding workaround came from another translation layer ([11, section 6](11-bleeding-edge-2026.md#6-open-pull-requests-and-issues-web)). A workaround in an issue is a lead, not a fix.

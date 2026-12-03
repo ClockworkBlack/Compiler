@@ -42,6 +42,6 @@ On the owner's phone Dolphin runs as an Android app: a Kotlin front end over a J
 
 ## How these files were checked
 
-Each file was written from the pinned tree and checked claim by claim by an independent second reader. Statements not read in the source carry a label: [inferred], [lead], [web], [doc] or [F7] (from this repository's phone logs). See [CONVENTIONS](../CONVENTIONS.md).
+Each file was written from the pinned tree and checked claim by claim by an independent second reader; [11](11-recipes-and-pitfalls.md) had a second full pass. Statements not read in the source carry a label: [inferred], [lead], [web], [doc] or [F7] (from this repository's phone logs). See [CONVENTIONS](../CONVENTIONS.md).
 
 <!-- anchors-ignore: render_time.txt render_times.txt | output file names written at run time, not files in the tree -->

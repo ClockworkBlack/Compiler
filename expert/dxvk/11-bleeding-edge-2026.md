@@ -49,7 +49,7 @@ Commit counts per release, no merges, from `git log --oneline A..B | wc -l` [log
 | v2.5.3..v2.6 | 306 | v3.1..v3.2 | 274 |
 | v2.6..v2.7 | 446 | v3.2..HEAD | 16 |
 
-v3.0 took almost a year: its range spans commits from July 2025 to June 2026, and the busiest month of 2026 was June (226 commits by author date), the month of the release.
+v3.0 took almost a year: most of its range was written between July 2025 and June 2026 (21 of its 898 commits are older by author date: one from July 2024, 18 from May 2025, two from June 2025), and the busiest month of 2026 was June (224 commits by author date), the month of the release.
 
 ## 3. The releases, one table each
 
@@ -144,7 +144,7 @@ v3.1.1 (15 Sep 2026): `DXGI_SCALING_NONE` [doc]; `d3d8.forceLegacyBuffers` repla
 | Latency | latency trackers and the legacy frame limiter removed; Reflex re-implemented in D3D11 | `a248e216`, `e7162359`, `bf621af8`; [08, section 10](08-presentation-and-frame-pacing.md#10-latency-reflex-only) |
 | Memory | eviction keeps one chunk free and considers dead chunks; VRAM eviction (PR #6006 [doc]) | `9c51dd8b`, `bd395bf0` |
 | DXGI | integrated GPUs report a fake non-local heap, because Unreal Engine treats its absence as an old Intel IGP | `02e2028c` |
-| Display | libdisplay-info (fork) for display metadata | `adcd4e95`, `7d49212e` |
+| Display | libdisplay-info's high-level display metadata getters (they also find HDR metadata in DisplayID 2 extensions); the fork submodule updated. The submodule itself is older (since v2.1, doitsujin's fork since 2.6.1, `79d7b372`) | `adcd4e95`, `7d49212e` |
 | Features | mixed sample count extensions | `0cbcd0fd` |
 | Descriptors | heap disabled on the AMD Windows driver (#5837) | [doc] |
 | ARM64 | ARM64X cross file, packaging and CI; hot-patch round 2; ARM64EC architecture detection and NEON helpers from an outside contributor | `7dd5edc1`, `1015c599`, `0f5c295c`, `1f1dfc65`, `c6f453f7`, `7abe35f7`, `3d584633` |
@@ -167,11 +167,11 @@ Each row: what older knowledge says, what is true at the pin, where the new mech
 | D3D8 | batching of selected draws | dropped after 3.2 (`2fd91e36`) | after v3.2 | [07, section 12](07-d3d9-and-d3d8.md#12-direct3d-8-on-top-of-d3d9) |
 | Tilers | nothing | tiler mode: secondaries, deferred load and store ops, trimmed render area, kept barriers, fewer flushes, cached memory | v2.6 to v3.1 | [09, section 8](09-vulkan-requirements-and-drivers.md#8-tile-based-gpus-every-place-the-core-adapts) |
 | Frame limits | `DXVK_FRAME_RATE`, `dxgi.maxFrameRate` and `d3d9.maxFrameRate` through `util_fps_limiter` | `dxvk.maxFrameRate`, falling back to `dxgi.maxFrameRate` or `d3d9.maxFrameRate` (`src/dxgi/dxgi_options.cpp`, `src/d3d9/d3d9_options.cpp`), paced in the presenter; `DXVK_FRAME_RATE` read nowhere | v3.0, v3.2 | [08, section 8](08-presentation-and-frame-pacing.md#8-frame-rate-limits-at-the-pin) |
-| Latency | none | Reflex (2.6), built-in tracker (3.0), only Reflex again (3.2) | v2.6, v3.0, v3.2 | [08, section 10](08-presentation-and-frame-pacing.md#10-latency-reflex-only) |
+| Latency | none | Reflex and a built-in latency tracker with `dxvk.latencySleep` (2.6, `552470de`, `0e9efa51`), the built-in tracker removed and re-added within the 3.0 range (`3902edbe`, `43178ea8`), only Reflex again (3.2) | v2.6, v3.0, v3.2 | [08, section 10](08-presentation-and-frame-pacing.md#10-latency-reflex-only) |
 | Requirements | Vulkan 1.3 (`apiVersion` 1.3.0 in `dxvk_instance.cpp`), robustness2, swapchain; depth clip and maintenance5 optional | Vulkan 1.3 (`DxvkVulkanApiVersion`) plus maintenance5 and 6 and a long feature list | v2.7, v3.0 | [09, section 4](09-vulkan-requirements-and-drivers.md#4-hard-requirements-at-the-pin) |
 | Debugging | `DXVK_DEBUG=validation` and markers | plus hang checkpoints (3.0.2) and frame capture (3.1) | v3.0.2, v3.1 | [10, section 9](10-config-debugging-testing.md#9-debug-modes-and-tools) |
 
-Why so much at once [log, inferred from the commit messages]: the state-cache removal says it was dropped because "we haven't touched pipeline states in a very long time, but that is about to change" (`57d5a1e4`). The descriptor rework, the compiler replacement and the IR cache followed in that order. A commit-message reading: the old structures were removed first so that the new ones did not have to keep them working.
+Why so much at once [log, inferred from the commit messages]: the state-cache removal says it was no longer needed because nearly every driver supports GPL, and that it had not been a maintenance burden only because "we haven't touched pipeline states in a very long time, but that is about to change" (`57d5a1e4`). The descriptor rework, the compiler replacement and the IR cache followed in that order. A commit-message reading: the old structures were removed first so that the new ones did not have to keep them working.
 
 ## 5. After 3.2, up to the pin
 
@@ -189,7 +189,7 @@ All 16 commits from v3.2 to `736e80bedeb4`, read with `git show` [log]:
 | `08e97350`, `a541938e` | 30 Nov | Philip Rebohle | D3D9 light enables become a plain array; `bitvector` deleted | cleanup |
 | `c5a1e635` | 30 Nov | Robin Kertels | D3D9 `StretchRect` rejects more invalid calls | D3D9 |
 | `2fd91e36` | 30 Nov | WinterSnowfall | D3D8 selective draw batching dropped | D3D8 |
-| `626ca91f` | 1 Dec | Philip Rebohle | `AGENTS.md` added (subject: "Add agents.md to hopefully stop LLM bullshit") | policy |
+| `626ca91f` | 1 Dec | Philip Rebohle | `AGENTS.md` added; the subject says it is meant to stop unwanted language-model contributions | policy |
 | `6c737a0c` | 1 Dec | WinterSnowfall | warn once about invalid gamma ramps | log |
 | `736e80be` | 2 Dec | Philip Rebohle | queue threads start after the members they use are initialised; fixes #6092 | race fix |
 
@@ -236,7 +236,7 @@ A search for "turnip" in the issue tracker gave 44 results that day [web]. Andro
 
 ## 7. Who works on what
 
-Counts are commits by author date in 2026, no merges, from `git log --since=2026-01-01 --format='%an'` [log]. Use them to know whose commits to study in an area, nothing more.
+Counts are commits since 1 Jan 2026, no merges, from `git log --since=2026-01-01 --format='%an'` [log]. `--since` filters on the committer date, so 20 of the 901 were authored in 2025. Use them to know whose commits to study in an area, nothing more.
 
 | Area | Main authors (commits in 2026) |
 |---|---|
@@ -251,7 +251,7 @@ Counts are commits by author date in 2026, no merges, from `git log --since=2026
 | ARM64EC and ARM64X | Jacek Caban (hot-patch attribute), Arkadiusz Hiler (ARM64X), Ryan Houdek (swap-chain hot-patch), Paul Gofman, an outside contributor (`7abe35f7`, `3d584633`) |
 | dxbc-spirv (its own repository) | Philip Rebohle 210, Robin Kertels 124, Danylo Piliaiev 2 |
 
-Danylo Piliaiev's DXVK commits are bug fixes in pipeline-state comparison and queue lookup (`0cfe0898`, `2097f566`, `c42bd323`). In dxbc-spirv he fixed a boolean-operand rewrite and the `OutputVertices` execution mode [log]. That the author works on Turnip is [lead]: the commits do not say so.
+Danylo Piliaiev's 2026 DXVK commits are bug fixes in pipeline-state comparison and queue lookup (`0cfe0898`, `2097f566`, `c42bd323`). In dxbc-spirv he fixed a boolean-operand rewrite and the `OutputVertices` execution mode [log]. That the author works on Turnip is [lead]: the commits do not say so.
 
 ## 8. The shader compiler's own history
 
@@ -293,14 +293,14 @@ GameNative's default DXVK for the owner's GTA V Legacy container is "2.4.1-gplas
 | `src/dxgi/` | 18 | +878 / −392 | 56 |
 | `src/wsi/` | 25 | +1,639 / −92 | 16 |
 | `src/vulkan/` | 5 | +262 / −21 | 25 |
-| `src/dxbc/`, `src/dxso/`, `src/spirv/` | 69 | −25,948 (deleted or emptied) | 104 |
+| `src/dxbc/`, `src/dxso/`, `src/spirv/` | 69 | +15 / −25,948 (`src/dxbc/` and `src/dxso/` deleted; five `src/spirv/` files, the code buffer, remain) | 92 (104 summed per directory) |
 | `src/d3d10/` | 0 | 0 | 0 |
 
 ### Per area
 
 | Area (file here) | In v2.4.1 | What in that file does not apply |
 |---|---|---|
-| Tree and build ([01](01-tree-build-contributing.md)) | ARM64EC buildable (`0776d764`, v2.3.1); no ARM64X package, no hot-patch marks | the ARM64X package (3.2), `util_hotpatch.h` (3.1), the dxbc-spirv and libdisplay-info submodules (3.0, 3.2) |
+| Tree and build ([01](01-tree-build-contributing.md)) | ARM64EC buildable (`0776d764`, v2.3.1); no ARM64X package, no hot-patch marks | the ARM64X package (3.2), `util_hotpatch.h` (3.1), the dxbc-spirv submodule (3.0). The libdisplay-info submodule was already there (since v2.1; doitsujin's fork since 2.6.1, `79d7b372`) |
 | Device, context, CS thread ([02](02-device-context-and-cs-thread.md)) | the CS thread existed (`dxvk_cs.cpp` is in both trees); old lifetime tracker (`dxvk_lifetime.cpp`) | `DxvkTrackingRef` (2.5), the capability class (2.7), the descriptor worker thread (2.7), the GPU cost heuristic (3.0), secondary command buffers (2.6), deferred queue-thread start (after 3.2) |
 | Memory ([03](03-memory-and-resources.md)) | `dxvk_memory.cpp` chunk allocator; no `dxvk_allocator.cpp` | page allocator and defragmentation (2.5), budgets and `dxvk.maxMemoryBudget` (2.7), cached memory on tilers (3.0), eviction rework (3.2) |
 | Pipelines and shaders ([04](04-pipelines-and-shaders.md)) | GPL plus the state cache (`dxvk_state_cache.cpp`, `DXVK_STATE_CACHE`, `DXVK_STATE_CACHE_PATH`) | no state cache (2.7); the IR shader cache and `DXVK_SHADER_CACHE`, `DXVK_SHADER_CACHE_PATH` (3.0); the three binding models (2.7, 3.0) |
@@ -309,7 +309,7 @@ GameNative's default DXVK for the owner's GTA V Legacy container is "2.4.1-gplas
 | D3D9 and D3D8 ([07](07-d3d9-and-d3d8.md)) | DXSO, generated fixed-function shaders, `d3d9_mem`, D3D8 batching | ubershaders (3.0), dxbc-spirv (3.0), `MemoryFilePool` (3.0.1); D3D8 batching still present in 2.4.1 |
 | Presentation ([08](08-presentation-and-frame-pacing.md)) | interval 2 presented each frame twice; `util_fps_limiter` with `DXVK_FRAME_RATE` and `dxgi.maxFrameRate`/`d3d9.maxFrameRate` | one present per frame (2.5), swap-chain rework (2.6), present timing (3.2), the 3.2 limiter. File 08's section 13 already covers VSync Half on 2.4.1 |
 | Requirements and drivers ([09](09-vulkan-requirements-and-drivers.md)) | requirements chosen per feature level; maintenance5 optional; **no tiler code at all** (no match for tiler in `dxvk_device.cpp` at v2.4.1) | every row of 09's section 8; the Qualcomm multi_draw workaround (2.6); the capability class (2.7). 09's section 4 has a paragraph on 2.4.1 |
-| Config, logs, debugging ([10](10-config-debugging-testing.md)) | the same parser and precedence; 92 option keys read by the code | the option tables below; `DXVK_FILTER_DEVICE_UUID` (2.7), `DXVK_CAPTURE_FRAMES` (3.1), `DXVK_DEBUG=hang` (3.0.2), `MESA_VK_TRACE` (3.0) |
+| Config, logs, debugging ([10](10-config-debugging-testing.md)) | the same parser and precedence; 90 option keys read by the code (92 names with the HUD's `scale` and `opacity`) | the option tables below; `DXVK_FILTER_DEVICE_UUID` (2.7), `DXVK_CAPTURE_FRAMES` (3.1), `DXVK_DEBUG=hang` (3.0.2), `MESA_VK_TRACE` (3.0) |
 
 **Environment variables** [src: `getEnvVar` calls at v2.4.1 and at the pin]. Read by 2.4.1 and not at the pin: `DXVK_FRAME_RATE`, `DXVK_STATE_CACHE`, `DXVK_STATE_CACHE_PATH`. Read at the pin and not by 2.4.1: `DXVK_CAPTURE_FRAMES`, `DXVK_FILTER_DEVICE_UUID`, `DXVK_SHADER_CACHE`, `DXVK_SHADER_CACHE_PATH`, `ENABLE_GAMESCOPE_WSI`, `ENABLE_VULKAN_RENDERDOC_CAPTURE`, `MESA_VK_TRACE`, and `HOME`, `LOCALAPPDATA`, `XDG_CACHE_HOME` (for the cache path).
 
@@ -328,6 +328,8 @@ GameNative's default DXVK for the owner's GTA V Legacy container is "2.4.1-gplas
 | 3.1 | `dxvk.enableNvCudaInterop` | `9cd6755b` |
 | 3.1.1 | `d3d8.forceLegacyBuffers` | `c833ea7e` |
 | 3.2 | `d3d11.ignoreExplicitFlush`, `adapterGroups`, `dxvk.enableNvLowLatency2`, `dxvk.enablePresentTiming`, `dxvk.zeroShaderScratchMemory` | `6fd968e9`, `13f2afc3`, `a7e278a6`, `1e299d06`, `eae53c4a` |
+
+Both tables compare v2.4.1 with the pin. Options that came and went in between are in neither: `dxvk.latencySleep` and `dxvk.latencyTolerance` (2.6 to 3.2, `552470de`, `a248e216`), `dxvk.disableNvLowLatency2` (2.6, renamed in 3.2 by `a7e278a6`), `d3d11.sincosEmulation` and `d3d9.sincosEmulation` (in 2.7 and 2.7.1 only), and four switches that lived only between releases inside the 3.0 cycle: `d3d11.useDxbcSpirv`, `d3d9.useDxbcSpirv`, `d3d9.ffUbershaderVS`, `d3d9.ffUbershaderFS` [log: `git log -S` per key; `git grep` at each tag].
 
 **Options removed since v2.4.1** (a 2.4.1 `dxvk.conf` that sets them is silently ignored by a newer DXVK, and the reverse) [log]:
 
@@ -361,7 +363,7 @@ Not known [lead]:
 - whether it sets `DXVK_ASYNC=1`;
 - whether it carries other patches, such as its own tiler or Android changes.
 
-GameNative's build scripts or the package's DLL version strings would answer it. Until then, read 2.4.1-gplasync as v2.4.1 plus async pipeline compiling and the state cache, and nothing else.
+GameNative's build scripts or the package's DLL version strings would answer it. Until then, read 2.4.1-gplasync as v2.4.1 (which still has upstream's state cache) plus async pipeline compiling and, per the current README, the `dxvk.gplAsyncCache` option and the global `dxvk.conf` lookup; whether the 2.4.1-era fork already had the global lookup is not known [lead].
 
 ## Invariants
 
@@ -373,7 +375,7 @@ GameNative's build scripts or the package's DLL version strings would answer it.
 ## Pitfalls
 
 - **P1. Trusting a pre-3.0 guide.** State-cache files, `DXVK_FRAME_RATE`, anything about the DXBC or DXSO compiler's code: all gone at the pin. `DXVK_ASYNC` is a fork's variable, not upstream's. Check the tables in section 10 first.
-- **P2. Reading the 3.0 tag date as the date of its features.** v3.0 holds commits written from July 2025 onward. `git log v2.7..v3.0` is 898 commits.
+- **P2. Reading the 3.0 tag date as the date of its features.** v3.0 holds commits written mostly from July 2025 onward, and some earlier (`287fbbfa`, June 2025). `git log v2.7..v3.0` is 898 commits.
 - **P3. v2.6.2 is off the main line.** `git log v2.6.2..v2.7` is not "what 2.7 added after 2.6.2": the backports in 2.6.2 appear again in 2.7 under other hashes [log: v2.6.2 is not an ancestor of v2.7].
 - **P4. Treating `dxgi.maxDeviceMemory` as a memory cap.** It is a reported number (section 10).
 - **P5. Assuming the gplasync fork equals upstream 2.4.1.** It adds async compiling and a global config file. Any statement about its build for GameNative is [lead].
@@ -418,3 +420,4 @@ GameNative's build scripts or the package's DLL version strings would answer it.
 
 <!-- anchors-ignore: dxvk_state_cache.cpp dxvk_lifetime.cpp d3d9_mem util_fps_limiter DXVK_STATE_CACHE DXVK_STATE_CACHE_PATH DXVK_FRAME_RATE src/dxbc/ src/dxso/ src/spirv/ dxvk.enableStateCache maxDynamicImageBufferSize maxImplicitDiscardSize d3d9.enableDialogMode dcSingleUseMode ignoreGraphicsBarriers d3d9.numBackBuffers dxgi.numBackBuffers d3d11.zeroInitWorkgroupMemory forceSwapchainMSAA supportD16Lockable supportVCache floatControls d3d11.invariantPosition forceVolatileTgsmAccess cachedDynamicBuffers d3d9.invariantPosition strictConstantCopies strictPow d3d8.forceLegacyDiscard d3d8.batching DXVK_ASYNC dxvk.enableAsync enableAsync APPDATA zeroInitWorkgroupMemory enableStateCache numBackBuffers dxvk.gplAsyncCache DXVK_GPLASYNCCACHE dxvk.latencySleep | removed before the pin (from git history), or names from the gplasync fork's README and an issue title -->
 <!-- anchors-ignore: d3d9.hide*Gpu .dxvk-cache | a family of options written with a wildcard, and the state cache's old file extension -->
+<!-- anchors-ignore: dxvk.latencyTolerance latencyTolerance dxvk.disableNvLowLatency2 disableNvLowLatency2 d3d11.sincosEmulation d3d9.sincosEmulation sincosEmulation d3d11.useDxbcSpirv d3d9.useDxbcSpirv useDxbcSpirv d3d9.ffUbershaderVS d3d9.ffUbershaderFS ffUbershaderVS ffUbershaderFS | options that came and went between v2.4.1 and the pin (git history) -->
