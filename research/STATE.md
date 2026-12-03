@@ -2,7 +2,7 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 3 December 2026 (plan to start GTA V Legacy once through Valve's full Steam client).
+**Last updated:** 3 December 2026 (the full Steam client's logging run: it waits on a refused download; GameNative patch 0005).
 
 ## The phone (from its own logs)
 
@@ -15,7 +15,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 | Game | Where it stands | Next step |
 |---|---|---|
-| GTA V Legacy (GameNative) | **Blocked by the account, not by code.** Rockstar's own launcher works with F7 Wine 7013 and asks for an activation code. Steam has issued no CD key for this copy (`steam-cdkey`: `Fail` for 271590 and 3240220, 1 Dec) | Owner: ask Steam Support for the Legacy CD key. In parallel, the phone stands in for the PC: start it once through Valve's full Steam client (*Steam Type* Normal, `kit/gamenative/FULL-STEAM.md`); step 1 is one logging run |
+| GTA V Legacy (GameNative) | **Blocked by the account, not by code.** Rockstar's own launcher works with F7 Wine 7013 and asks for an activation code. Steam has issued no CD key for this copy (`steam-cdkey`: `Fail` for 271590 and 3240220, 1 Dec) | Owner: ask Steam Support for the Legacy CD key. In parallel, the phone stands in for the PC: start it once through Valve's full Steam client (*Steam Type* Normal, `kit/gamenative/FULL-STEAM.md`). Next: route A, the same run left alone for 15 minutes |
 | GTA V Enhanced (GameNative) | Never launched. **The DirectX 12 probe passed on Wine 7014** (2 Dec, 15:38): feature level 12_0 is real, not claimed; tiled resources work; the present test runs at 60 per second; no ray tracing or mesh shaders (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`) | Download Enhanced (about 105 GB) and set its container as in `kit/wine/ENHANCED.md` step 4 |
 | Ocarina, Switch 2 (Banana Native) | Four sessions on 1 Dec, **all started hot** (thermal status 2, 2, 3 and 4), so none shows what a cool phone does. Banana Native F7 build 3 is built; no log from it yet | Report 12's run A: one logged session from a cool start on build 3 |
 | NFL Street Reborn (Dolphin) | Nothing run on the phone | `f7 nfl prepare`, then Dolphin 2609b or newer |
@@ -32,7 +32,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 - **Unproven:** 0005. Diagnostic-only: 0002, 0004, 0007, 0011, 0012. A lean build for playing, without the diagnostics, has not been made.
 - **Container variable `STEAMHOST_LAUNCH_PARAMS`:** works. It replaces GameNative's stand-in with Rockstar's real launcher.
 
-**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
+**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0005): none has a recorded run on the phone. 0005 (full Steam client: Steam's current redistributables manifest) was written on 3 Dec and is not in any APK yet. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
 
 **Banana Native F7 build 3** (`banana/`): v0.3.54 plus upstream #629, #776, #661, #697 and our patches 0001–0014. Built in CI; no log yet.
 
@@ -70,7 +70,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
 5. **Kit floor test:** done: the late-frame verdict (`f7kit/stats.py` `floor_test`, 2 Dec). Still open: the remaining gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed.
 6. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run the launcher or a game on the phone.
-7. **Full Steam client on the phone** (`kit/gamenative/FULL-STEAM.md`): Steam Type *Normal* exits about 2 s into updating Steamworks Common Redistributables. Lead from GameNative's source: its stand-in `appmanifest_228980.acf` (build 1, no depots) makes the full client update and run the VC++ 2012 / DirectX installers. Next: one logging run on F7 Wine (`content_log.txt`, `wine-events.log`), then GameNative patch 0005.
+7. **Full Steam client on the phone** (`kit/gamenative/FULL-STEAM.md`). Logging run on 2 Dec (7013): Steam stays up and nothing crashes. It will not start GTA V until it has downloaded the redistributables (app 228980), because GameNative's stand-in manifest says build 1, and that download is refused (`Failed to get CDN auth token`). It also logged `AppID 7 ... ownership ticket (Access Denied)`. Next: route A (wait 15 min, no build); else GameNative patch 0005 (Steam's current 228980 manifest; not built), which needs GTA V downloaded again inside GameNative F7.
 8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
 9. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
 

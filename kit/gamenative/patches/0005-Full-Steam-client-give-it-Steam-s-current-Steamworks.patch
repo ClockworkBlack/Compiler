@@ -1,0 +1,175 @@
+From de68690448bcc8afdba6983c119476c8c690eaaf Mon Sep 17 00:00:00 2001
+From: f7-kit <f7-kit@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 02:11:39 +0000
+Subject: [PATCH] Full Steam client: give it Steam's current Steamworks Common
+ Redistributables manifest
+
+With Steam Type Normal, Valve's client compares appmanifest_228980.acf with
+Steam's current build. GameNative's stand-in (build 1, no depots) makes it
+download the redistributables before it starts the game, and that download
+fails its CDN auth inside the container, so the game never starts.
+
+For the full client only, fetch app 228980 live from PICS and write its
+current build id and the manifests of the shared depots the game uses, and
+list those depots under SharedDepots in the game's manifest, as Steam does.
+Without live data the stand-in is written as before. The headless host and
+other modes are unchanged.
+---
+ .../app/gamenative/service/SteamService.kt    | 23 ++++++
+ .../java/app/gamenative/utils/SteamUtils.kt   | 71 +++++++++++++++++--
+ 2 files changed, 89 insertions(+), 5 deletions(-)
+
+diff --git a/app/src/main/java/app/gamenative/service/SteamService.kt b/app/src/main/java/app/gamenative/service/SteamService.kt
+index de9fe1f..1aa16ef 100644
+--- a/app/src/main/java/app/gamenative/service/SteamService.kt
++++ b/app/src/main/java/app/gamenative/service/SteamService.kt
+@@ -1403,6 +1403,29 @@ class SteamService : Service(), IChallengeUrlChanged {
+             return runBlocking(Dispatchers.IO) { instance?.appDao?.findApp(appId) }
+         }
+ 
++        /**
++         * Steam's current PICS data for [appId], fetched live (null when offline, on error or after
++         * [timeoutMs]). For apps the local DB holds stale or not at all, such as Steamworks Common
++         * Redistributables (228980), whose build id Valve's full client compares on every launch.
++         */
++        fun fetchAppInfoLive(appId: Int, timeoutMs: Long = 10_000L): SteamApp? {
++            val steamApps = instance?._steamApps ?: return null
++            return runBlocking(Dispatchers.IO) {
++                try {
++                    withTimeout(timeoutMs) {
++                        steamApps.picsGetProductInfo(
++                            apps = listOf(PICSRequest(id = appId)),
++                            packages = emptyList(),
++                        ).await().results.firstOrNull()?.apps?.values?.firstOrNull()
++                            ?.resolveAppKeyValues()?.generateSteamApp()?.copy(id = appId)
++                    }
++                } catch (e: Exception) {
++                    Timber.w(e, "Live PICS fetch failed for app $appId")
++                    null
++                }
++            }
++        }
++
+         fun getDownloadingAppInfoOf(appId: Int): DownloadingAppInfo? {
+             return runBlocking(Dispatchers.IO) { instance?.downloadingAppInfoDao?.getDownloadingApp(appId) }
+         }
+diff --git a/app/src/main/java/app/gamenative/utils/SteamUtils.kt b/app/src/main/java/app/gamenative/utils/SteamUtils.kt
+index 2519559..694df28 100644
+--- a/app/src/main/java/app/gamenative/utils/SteamUtils.kt
++++ b/app/src/main/java/app/gamenative/utils/SteamUtils.kt
+@@ -356,7 +356,7 @@ object SteamUtils {
+         val container = ContainerUtils.getOrCreateContainer(context, appId)
+ 
+         // Create Steam ACF manifest for real Steam compatibility
+-        createAppManifest(context, steamAppId, container.language)
++        createAppManifest(context, steamAppId, container.language, fullClient = container.isLaunchRealSteam && !container.isLaunchHeadlessSteam)
+ 
+         // Game-specific Handling
+         ensureSaveLocationsForGames(context, steamAppId, container)
+@@ -777,7 +777,11 @@ object SteamUtils {
+         ).isNotEmpty()
+     }
+ 
+-    private fun createAppManifest(context: Context, steamAppId: Int, language: String) {
++    /**
++     * [fullClient]: Valve's own client (Steam Type Normal) reads these manifests and brings any
++     * dependency up to date before it starts the game; the headless host does not read them.
++     */
++    private fun createAppManifest(context: Context, steamAppId: Int, language: String, fullClient: Boolean = false) {
+         try {
+             Timber.i("Attempting to createAppManifest for appId: $steamAppId")
+             val appInfo = SteamService.getAppInfoOf(steamAppId)
+@@ -881,6 +885,16 @@ object SteamUtils {
+                     appendLine("\t}")
+                 }
+ 
++                // As Steam writes it: which app provides each shared depot the game depends on.
++                if (fullClient && sharedDepots.values.any { it.depotFromApp > 0 }) {
++                    appendLine("\t\"SharedDepots\"")
++                    appendLine("\t{")
++                    sharedDepots.filterValues { it.depotFromApp > 0 }.forEach { (depotId, depotInfo) ->
++                        appendLine("\t\t\"$depotId\"\t\t\"${depotInfo.depotFromApp}\"")
++                    }
++                    appendLine("\t}")
++                }
++
+                 appendLine("\t\"UserConfig\" { \"language\" \"${escapeString(language)}\" }")
+                 appendLine("\t\"MountedConfig\" { \"language\" \"${escapeString(language)}\" }")
+ 
+@@ -908,7 +922,54 @@ object SteamUtils {
+ 
+             // Create separate ACF for Steamworks Common Redistributables if we have shared depots
+             if (sharedDepots.isNotEmpty()) {
+-                val steamworksAcfContent = buildString {
++                // The full client compares this manifest with Steam's current build of 228980 and, when
++                // they differ, downloads the redistributables before it starts the game. Its CDN auth
++                // fails in the container, so the game never starts. Give it Steam's current build and the
++                // depot manifests instead; GameNative installs the same runtimes as wincomponents and
++                // marks Steam's redistributable install steps as already run (SteamInstallScriptRegistry).
++                val redistAppId = SteamRedistDepots.STEAMWORKS_SHARED_APP_ID
++                val redistApp = if (fullClient) SteamService.fetchAppInfoLive(redistAppId) else null
++                val redistBuildId = redistApp?.branches?.get("public")?.buildId ?: 0L
++                val redistDepotIds = sharedDepots.filterValues { it.depotFromApp == redistAppId }.keys
++                val redistManifests = redistDepotIds.associateWith { depotId ->
++                    redistApp?.depots?.get(depotId)?.manifests?.get("public")?.takeIf { it.gid != 0L }
++                }
++                val realRedistManifest = fullClient && redistBuildId != 0L && redistManifests.isNotEmpty() && redistManifests.values.all { it != null }
++                if (fullClient) {
++                    Timber.i(
++                        "Steamworks Common Redistributables for the full client: " +
++                            if (realRedistManifest) "build $redistBuildId, depots ${redistManifests.keys}" else "no live PICS data, stand-in manifest",
++                    )
++                }
++                val steamworksAcfContent = if (realRedistManifest) buildString {
++                    appendLine("\"AppState\"")
++                    appendLine("{")
++                    appendLine("\t\"appid\"\t\t\"$redistAppId\"")
++                    appendLine("\t\"Universe\"\t\t\"1\"")
++                    appendLine("\t\"name\"\t\t\"Steamworks Common Redistributables\"")
++                    appendLine("\t\"StateFlags\"\t\t\"4\"")
++                    appendLine("\t\"installdir\"\t\t\"Steamworks Shared\"")
++                    appendLine("\t\"LastUpdated\"\t\t\"${System.currentTimeMillis() / 1000}\"")
++                    appendLine("\t\"SizeOnDisk\"\t\t\"0\"")
++                    appendLine("\t\"buildid\"\t\t\"$redistBuildId\"")
++                    appendLine("\t\"LastOwner\"\t\t\"0\"")
++                    appendLine("\t\"BytesToDownload\"\t\t\"0\"")
++                    appendLine("\t\"BytesDownloaded\"\t\t\"0\"")
++                    appendLine("\t\"BytesToStage\"\t\t\"0\"")
++                    appendLine("\t\"BytesStaged\"\t\t\"0\"")
++                    appendLine("\t\"AutoUpdateBehavior\"\t\t\"0\"")
++                    appendLine("\t\"InstalledDepots\"")
++                    appendLine("\t{")
++                    redistManifests.forEach { (depotId, manifest) ->
++                        appendLine("\t\t\"$depotId\"")
++                        appendLine("\t\t{")
++                        appendLine("\t\t\t\"manifest\"\t\t\"${manifest!!.gid}\"")
++                        appendLine("\t\t\t\"size\"\t\t\"${manifest.size}\"")
++                        appendLine("\t\t}")
++                    }
++                    appendLine("\t}")
++                    appendLine("}")
++                } else buildString {
+                     appendLine("\"AppState\"")
+                     appendLine("{")
+                     appendLine("\t\"appid\"\t\t\"228980\"")
+@@ -971,7 +1032,7 @@ object SteamUtils {
+         skipFirstTimeSteamSetup(imageFs.rootDir)
+         val appDirPath = SteamService.getAppDirPath(steamAppId)
+         if (MarkerUtils.hasMarker(appDirPath, Marker.STEAM_DLL_RESTORED)) {
+-            createAppManifest(context, steamAppId, container.language)
++            createAppManifest(context, steamAppId, container.language, fullClient = container.isLaunchRealSteam && !container.isLaunchHeadlessSteam)
+             return
+         }
+         MarkerUtils.removeMarker(appDirPath, Marker.STEAM_DLL_REPLACED)
+@@ -992,7 +1053,7 @@ object SteamUtils {
+         restoreSteamclientFiles(context, steamAppId)
+ 
+         // Create Steam ACF manifest for real Steam compatibility
+-        createAppManifest(context, steamAppId, container.language)
++        createAppManifest(context, steamAppId, container.language, fullClient = container.isLaunchRealSteam && !container.isLaunchHeadlessSteam)
+ 
+         // Game-specific Handling
+         ensureSaveLocationsForGames(context, steamAppId, container)
+-- 
+2.43.0
+
