@@ -8,8 +8,9 @@ The pool never edits STATE.md or a report. It shows a change and why it may matt
 
 The daily run is off until you switch it on:
 
-1. On GitHub, open the repository, then **Settings › Secrets and variables › Actions › Variables › New repository variable**.
-2. Name: `POOL_ENABLED`. Value: `true`.
+1. Merge the branch that built the pool (`ccr-5b0a1fd6-qe3sts`) into the default branch, `claude/fold7-research`. GitHub runs a scheduled workflow, and offers **Run workflow**, only once the workflow is on the default branch.
+2. On GitHub, open the repository, then **Settings › Secrets and variables › Actions › Variables › New repository variable**.
+3. Name: `POOL_ENABLED`. Value: `true`.
 
 From then on it runs every day at 09:41 UTC and commits to the default branch when something changed (and once a week on Mondays, so you can see it is alive). To run it now: **Actions › Source pool › Run workflow**.
 

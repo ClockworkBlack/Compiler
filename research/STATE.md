@@ -75,7 +75,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
 8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
 9. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
-10. **Source pool:** set the repository variable `POOL_ENABLED` to `true` (owner, 1 minute: `research/pool/README.md`). Then read the first digest, and bump `known` in `research/pool/registry/projects.yaml` whenever a report takes in a newer release.
+10. **Source pool:** merge branch `ccr-5b0a1fd6-qe3sts` into the default branch (GitHub runs scheduled workflows only from there), then set the repository variable `POOL_ENABLED` to `true` (owner, 1 minute: `research/pool/README.md`). Then read the first digest, and bump `known` in `research/pool/registry/projects.yaml` whenever a report takes in a newer release.
 
 ## Stale statements fixed on 2 December 2026
 
