@@ -693,14 +693,37 @@ def cmd_chain(args) -> int:
                 raise ManifestError(f"{i} is not a line of the chain (find one with: chain find <words>)")
         return found
 
+    def link_numbers() -> List[int]:
+        numbers = [int(x) for x in terms if x.isdigit()]
+        for n in numbers:
+            if n not in c.links:
+                raise ManifestError(f"there is no link {n} (chain list shows them)")
+        return numbers
+
     if args.action == "list":
         print(chain.render_list(c))
+    elif args.action == "link":
+        numbers = link_numbers()
+        if not numbers:
+            raise ManifestError("chain link needs a link number, e.g. chain link 5")
+        print("\n\n".join(chain.render_link(c, n, width) for n in numbers))
     elif args.action == "show":
         print(chain.render_show(c, ids()))
+    elif args.action == "read":
+        print("\n\n".join(chain.render_read(c, i, limit=args.lines) for i in ids()))
     elif args.action == "trace":
-        print("\n\n".join(chain.render_trace(c, i, depth=args.depth, width=width) for i in ids()))
+        print("\n\n".join(chain.render_trace(c, i, depth=args.depth, width=width, assumed=args.assumed)
+                          for i in ids()))
     elif args.action == "uses":
         print("\n\n".join(chain.render_uses(c, i, direct=args.direct, width=width) for i in ids()))
+    elif args.action == "sources":
+        if not terms:
+            raise ManifestError("chain sources needs a file, e.g. chain sources research/adreno-830/README.md [4.1]")
+        print(chain.render_sources(c, terms[0], terms[1] if len(terms) > 1 else "", width))
+    elif args.action == "gaps":
+        print(chain.render_gaps(c, width))
+    elif args.action == "depth":
+        print(chain.render_depth(c))
     elif args.action in ("find", "settings", "builds"):
         kinds = {"settings": "S", "builds": "B"}.get(args.action, args.kind)
         rows = c.find(terms, kinds=kinds, link=args.link, label=args.label, standing=args.standing)
@@ -712,17 +735,14 @@ def cmd_chain(args) -> int:
             print(chain.render_rows(rows, width))
             print(f"\n{len(rows)} line(s). Read one in full with: chain show <ID>; its evidence with: chain trace <ID>")
     elif args.action == "open":
-        print(chain.render_open(c, width))
+        print(chain.render_open(c, width, needs=args.needs, by_impact=args.impact))
     elif args.action == "weak":
         found = chain.weak(c)
         for r, why in found:
             print(f"{chain.one_line(r, width)}\n    {why}")
         print(f"\n{len(found)} standing conclusion(s), setting(s) or build(s) with a weak footing.")
     elif args.action == "next":
-        links = [int(x) for x in terms if x.isdigit()] or sorted(c.links)
-        for n in links:
-            if n not in c.links:
-                raise ManifestError(f"there is no link {n}")
+        for n in link_numbers() or sorted(c.links):
             print(f"link {n}: " + " ".join(c.next_free(n).values()))
     elif args.action == "export":
         print(chain.export(c))
@@ -1000,16 +1020,20 @@ def build_parser() -> argparse.ArgumentParser:
     ch = sub.add_parser("chain", help="the chain of thought (chain/): look a line up, trace a conclusion to its "
                                       "evidence, see what rests on a line, search, check")
     ch.add_argument("action", nargs="?", default="list",
-                    choices=["list", "show", "trace", "uses", "find", "open", "settings", "builds", "weak", "check",
-                             "next", "export"],
-                    help="list: every link and its question. show ID...: a line in full. trace ID: the line and "
-                         "everything it rests on, down to the data. uses ID: everything that rests on a line (what to "
-                         "redo when it changes). find WORDS...: lines that hold every word. open: the open items. "
-                         "settings, builds: what can be changed, what could be built. weak: conclusions with nothing "
-                         "measured on a Fold 7 under them. check: is the structure sound. next [LINK]: the next free "
-                         "IDs. export: all of it as JSON")
-    ch.add_argument("terms", nargs="*", help="line IDs (show, trace, uses) or words to search for (find, settings, "
-                                             "builds)")
+                    choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
+                             "builds", "weak", "gaps", "depth", "check", "next", "export"],
+                    help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
+                         "read ID: only the report sections its Source cites. trace ID: the line and everything it "
+                         "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
+                         "rests on a line, and the pages outside the chain that restate it (what to redo when it "
+                         "changes). sources FILE [SECTION]: the lines that cite a file. find WORDS...: lines that "
+                         "hold every word. open: the open items (--needs, --impact). settings, builds: what can be "
+                         "changed, what could be built. weak: conclusions with nothing measured on a Fold 7 under "
+                         "them. gaps: what nothing tests, proves or uses yet. depth: where each link's data comes "
+                         "from. check: is the structure sound. next [LINK]: the next free IDs. export: all of it "
+                         "as JSON")
+    ch.add_argument("terms", nargs="*", help="line IDs (show, read, trace, uses), link numbers (link, next), a file "
+                                             "and section (sources) or words to search for (find, settings, builds)")
     ch.add_argument("--kind", default="", help="find: only these kinds of line, e.g. D or CL (D data, L logic, "
                                                "C conclusion, S setting, B build, O open item)")
     ch.add_argument("--link", type=int, help="find: only this link")
@@ -1018,7 +1042,15 @@ def build_parser() -> argparse.ArgumentParser:
                                                 "with this, e.g. untested, idea, open, holds")
     ch.add_argument("--standing", action="store_true", help="find: leave out replaced and withdrawn lines")
     ch.add_argument("--depth", type=int, default=0, help="trace: stop after this many levels (default: to the data)")
+    ch.add_argument("--assumed", action="store_true", help="trace: list only the data under the line that was "
+                                                           "neither measured on this phone nor read in source code")
     ch.add_argument("--direct", action="store_true", help="uses: only the lines that name it themselves")
+    ch.add_argument("--needs", default="", help="open: only items whose Needs holds this word, e.g. owner, adb, "
+                                                "cool, game")
+    ch.add_argument("--impact", action="store_true", help="open: the items that could move the most standing lines "
+                                                          "first")
+    ch.add_argument("--lines", type=int, default=80, help="read: show at most this many lines of each section "
+                                                          "(0: all; default %(default)s)")
     ch.add_argument("--full", action="store_true", help="do not shorten the text of a line")
     ch.add_argument("--width", type=int, default=170, help="shorten a line's text to this many characters "
                                                            "(default %(default)s)")

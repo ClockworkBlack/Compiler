@@ -12,13 +12,15 @@ a table without this module changing.
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Set, Tuple
 
-CHAIN_DIR = Path(__file__).resolve().parents[2] / "chain"
+REPO_DIR = Path(__file__).resolve().parents[2]
+CHAIN_DIR = REPO_DIR / "chain"
 
 # The kinds of line, in the order a link holds them.
 KINDS = {
@@ -50,6 +52,22 @@ CITATION = re.compile(r"\]\(([^)#]+\.md)\)(?:,? (?:sections? ([0-9][0-9.]*)|\"([
 GONE = re.compile(r"^\W*(partly replaced|replaced|withdrawn|answered|rejected)\b", re.I)
 SETTING_STATES = ("in use", "untested", "ruled out", "unknown", "not available")
 BUILD_STATES = ("idea", "specified", "built", "run", "proven", "rejected")
+# A "no" keeps its way back: these rows must say "reopen if ..." somewhere.
+NO_STATES = {"S": ("ruled out", "not available"), "B": ("rejected",)}
+# Labels that mean the line was measured on this phone or read in source code; anything else is an assumption
+# when a conclusion about this phone rests on it.
+FIRM_LABELS = ("[F7]", "[doc]")
+
+# Pages outside chain/ that restate its lines. An ID they name must be a line of the chain, and a line that no
+# longer stands must be named with its successor, or with what became of it, on the same line of text.
+OUTSIDE_STRICT = ("CLAUDE.md", "README.md", "research/STATE.md", "research/README.md")
+# Where `uses` also looks for a line's ID: every page or file that may restate a line (not the tests' fixtures).
+OUTSIDE_GLOBS = ("*.md", "research/**/*.md", "kit/**/*.md", "kit/**/*.json", "kit/**/*.py", "banana/**/*.md",
+                 "templates/**/*.json")
+# Bytes. The spine is loaded into every session; a link longer than this continues in a new link.
+BUDGETS = {"README.md": 10 * 1024}
+LINK_BUDGET = 48 * 1024
+OUTSIDE_BUDGETS: Dict[str, int] = {}
 
 
 def split_cells(line: str) -> List[str]:
@@ -168,13 +186,17 @@ class Link:
 
 
 class Chain:
-    def __init__(self, folder: Optional[Path] = None):
+    def __init__(self, folder: Optional[Path] = None, root: Optional[Path] = None):
+        """folder: the chain's Markdown (default: the repository's chain/). root: the tree whose other pages may
+        restate its lines (default: the repository, when folder is the repository's chain/; otherwise none)."""
         self.folder = Path(folder) if folder else CHAIN_DIR
+        self.root = Path(root) if root else (REPO_DIR if folder is None else None)
         self.rows: Dict[str, Row] = {}
         self.links: Dict[int, Link] = {}
         self.texts: Dict[str, str] = {}
         self.parse_problems: List[str] = []
         self._users: Optional[Dict[str, List[str]]] = None
+        self._outside: Optional[Dict[str, List[Tuple[str, int]]]] = None
         self._read()
 
     # ── reading ──────────────────────────────────────────────────────────────
@@ -329,6 +351,117 @@ class Chain:
                     out.append(f'{path} has no heading "{heading}"')
         return out
 
+    def citations(self, r: Row) -> List[Tuple[str, str, str]]:
+        """Every file a row's Source or Read cell links to, as (path from chain/, section number, heading)."""
+        out: List[Tuple[str, str, str]] = []
+        for cell in (r.cells.get("source", ""), r.cells.get("read", "")):
+            cited = CITATION.findall(cell)
+            out += cited
+            out += [(t, "", "") for t in FILE_LINK.findall(cell)
+                     if "://" not in t and t not in {c[0] for c in cited}]
+        return out
+
+    def shown_path(self, path: str) -> str:
+        """A path from chain/, as the repository names it."""
+        full = os.path.normpath(str(self.folder / path))
+        base = str(self.root) if self.root else str(self.folder)
+        return os.path.relpath(full, base) if full.startswith(base.rstrip(os.sep) + os.sep) else full
+
+    def citing(self, path: str, section: str = "") -> List[Row]:
+        """The lines whose Source or Read cell links to a file whose path ends with (or holds) `path`; with a
+        section, only those that cite that section."""
+        want = path.strip("/").replace("\\", "/")
+        out = []
+        for r in self.rows.values():
+            for target, number, heading in self.citations(r):
+                shown = self.shown_path(target).replace("\\", "/")
+                if not (shown.endswith(want) or want in shown):
+                    continue
+                if section and not (number.rstrip(".") == section.rstrip(".")
+                                    or number.startswith(section.rstrip(".") + ".")
+                                    or (heading and section.lower() in heading.lower())):
+                    continue
+                out.append(r)
+                break
+        return sorted(out, key=lambda r: id_key(r.id))
+
+    # ── pages outside the chain that restate its lines ───────────────────────
+
+    def outside_files(self) -> List[Path]:
+        if not self.root:
+            return []
+        found: Set[Path] = set()
+        for pattern in OUTSIDE_GLOBS:
+            for p in self.root.glob(pattern):
+                parts = p.relative_to(self.root).parts
+                if (p.is_file() and not (len(parts) > 1 and parts[0] == "kit" and parts[1] == "tests")
+                        and p.resolve() != Path(__file__).resolve() and self.folder.resolve() not in p.resolve().parents
+                        and ".git" not in parts):
+                    found.add(p)
+        return sorted(found)
+
+    def outside_mentions(self) -> Dict[str, List[Tuple[str, int]]]:
+        """For each line ID named outside chain/: the files and line numbers that name it."""
+        if self._outside is None:
+            self._outside = {}
+            for p in self.outside_files():
+                try:
+                    text = p.read_text(encoding="utf-8")
+                except (OSError, UnicodeDecodeError):
+                    continue
+                if not ID.search(text):
+                    continue
+                name = str(p.relative_to(self.root))
+                for n, line in enumerate(text.splitlines(), 1):
+                    for i in ids_in(line):
+                        if i in self.rows:
+                            self._outside.setdefault(i, []).append((name, n))
+        return self._outside
+
+    def outside_problems(self) -> List[str]:
+        """The pages that restate lines (OUTSIDE_STRICT): every ID they name is a line of the chain, and a line that
+        no longer stands is named with its successor, or with what became of it, on the same line of text."""
+        p: List[str] = []
+        if not self.root:
+            return p
+        for name in OUTSIDE_STRICT:
+            path = self.root / name
+            if not path.is_file():
+                continue
+            for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                named = ids_in(line)
+                for i in named:
+                    r = self.rows.get(i)
+                    if r is None:
+                        p.append(f"{name}:{n}: names {i}, which is not a line of the chain")
+                    elif (not r.stands and not set(r.replaced_by) & set(named)
+                          and not re.search(r"\b(replaced|withdrawn|answered|rejected|overturned)\b", line, re.I)):
+                        p.append(f"{name}:{n}: names {i}, which is {r.state}"
+                                 + (f" (by {', '.join(r.replaced_by)})" if r.replaced_by else "")
+                                 + "; name the line that stands now, or say what became of it")
+        for name, limit in OUTSIDE_BUDGETS.items():
+            path = self.root / name
+            if path.is_file() and path.stat().st_size > limit:
+                p.append(f"{name} is {path.stat().st_size:,} bytes; its budget is {limit:,} (it is loaded into every "
+                         f"session: move detail to a report or a link)")
+        return p
+
+    def unmapped_folders(self) -> List[str]:
+        """Folders of research/ that no line of the chain links into."""
+        if not self.root or not (self.root / "research").is_dir():
+            return []
+        linked: Set[str] = set()
+        for text in self.texts.values():
+            for target in FILE_LINK.findall(text):
+                if "://" not in target:
+                    linked.add(self.shown_path(target).replace("\\", "/"))
+        out = []
+        for d in sorted(p for p in (self.root / "research").iterdir() if p.is_dir()):
+            rel = str(d.relative_to(self.root)).replace("\\", "/")
+            if not any(t == rel or t.startswith(rel + "/") for t in linked):
+                out.append(rel)
+        return out
+
     # ── checks (the kit's tests run these too) ───────────────────────────────
 
     def check(self) -> List[str]:
@@ -359,10 +492,21 @@ class Chain:
             for target in FILE_LINK.findall(text):
                 if "://" not in target and not (self.folder / target).exists():
                     p.append(f"{name}: the link to {target} does not open")
+        for name, text in sorted(self.texts.items()):
+            size = len(text.encode("utf-8"))
+            limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
+            if limit and size > limit:
+                p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (move detail to a report, or continue the "
+                         f"link in a new one)")
         for r in sorted(self.rows.values(), key=lambda r: id_key(r.id)):
             where = f"{r.file}:{r.line}: {r.id}"
             if any(not v for v in r.cells.values()):
                 p.append(f"{where} has an empty cell")
+            no = NO_STATES.get(r.kind, ())
+            if any(r.state_cell.lower().lstrip("* ").startswith(s) for s in no) \
+                    and "reopen if" not in " ".join(r.cells.values()).lower():
+                p.append(f"{where}: a 'no' keeps its way back: say in the row 'reopen if ...' (what new evidence "
+                         f"would make it worth trying)")
             if r.kind == "D":
                 if not (r.label == "—" or r.tags):
                     p.append(f"{where} carries no label ({', '.join(LABELS)} or — for missing data)")
@@ -398,7 +542,68 @@ class Chain:
                                  f"the old line")
             if r.id in self.below(r.id):
                 p.append(f"{where} rests on itself")
-        return p
+        return p + self.outside_problems()
+
+    # ── where to look next ───────────────────────────────────────────────────
+
+    def assumptions(self, i: str) -> List[Row]:
+        """The standing data lines under a line that were neither measured on this phone nor read in source code:
+        what a conclusion about this phone assumes."""
+        return [d for d in self.evidence(i) if d.stands and (not d.tags or any(t not in FIRM_LABELS for t in d.tags))]
+
+    def impact(self, o: Row) -> int:
+        """How many standing lines an open item's answer could move: what it decides, and everything resting on
+        that."""
+        moved: Set[str] = set()
+        for i in ids_in(o.cells.get("it decides", "")):
+            if i in self.rows:
+                moved.add(i)
+                moved.update(self.all_users(i))
+        return sum(1 for m in moved if self.rows[m].stands)
+
+    def gaps(self) -> List[Tuple[str, List[Tuple[str, str]]]]:
+        """Where new work pays: what nothing tests, proves or uses yet. Not faults; a list to pick from."""
+        standing = [r for r in sorted(self.rows.values(), key=lambda r: id_key(r.id)) if r.stands]
+        decided: Set[str] = {i for o in standing if o.kind == "O" for i in ids_in(o.cells.get("it decides", ""))}
+
+        def moved_by_open(i: str) -> bool:
+            return i in decided or any(g in decided for g in self.below(i))
+
+        named_anywhere: Set[str] = {i for r in self.rows.values() for i in r.grounds + r.mentions}
+        spine = self.texts.get("README.md", "")
+        out = [
+            ("Settings nobody has tried, that no open item would settle",
+             [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "S"
+              and r.state_cell.lower().startswith(("untested", "unknown")) and not moved_by_open(r.id)]),
+            ("Conclusions with nothing measured on a Fold 7 under them, that no open item would move",
+             [(r.id, why) for r, why in weak(self) if r.kind == "C" and not moved_by_open(r.id)]),
+            ("Builds whose proof names no open item",
+             [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "B"
+              and r.state_cell.lower().lstrip("* ").startswith(("idea", "specified", "built"))
+              and not any(i.startswith("O") for i in ids_in(r.cells.get("proof", "")))]),
+            ("Data nothing rests on or names",
+             [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "D" and r.id not in named_anywhere
+              and r.id not in spine]),
+            ("Open items that decide no standing line",
+             [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "O" and self.impact(r) == 0]),
+            ("Research folders no line of the chain links into",
+             [(f, "add a map (M) line, or a Source that cites it") for f in self.unmapped_folders()]),
+        ]
+        return out
+
+    def depth(self) -> List[Dict]:
+        """For each link: its standing data by where it came from, its open items, and how many of its standing
+        conclusions have a Fold 7 measurement under them."""
+        out = []
+        for n, link in sorted(self.links.items()):
+            rows = [r for r in self.rows.values() if r.link == n and r.stands]
+            by = Counter(t for r in rows if r.kind == "D" for t in (r.tags or ["—"]))
+            concl = [r for r in rows if r.kind == "C"]
+            on_f7 = sum(1 for r in concl if "[F7]" in self.firmness(r.id)["by_label"])
+            out.append({"link": n, "title": link.title, "data": sum(1 for r in rows if r.kind == "D"),
+                        "by_label": dict(by), "open": sum(1 for r in rows if r.kind == "O"),
+                        "conclusions": len(concl), "conclusions_on_f7": on_f7})
+        return out
 
 
 # ── text for the command line ────────────────────────────────────────────────
@@ -443,8 +648,9 @@ def render_show(chain: Chain, ids: List[str]) -> str:
     return "\n".join(out).rstrip()
 
 
-def render_trace(chain: Chain, i: str, depth: int = 0, width: int = 170) -> str:
-    """A line and, indented under it, everything it rests on, down to the data."""
+def render_trace(chain: Chain, i: str, depth: int = 0, width: int = 170, assumed: bool = False) -> str:
+    """A line and, indented under it, everything it rests on, down to the data. With assumed, only the data under it
+    that was neither measured on this phone nor read in source code."""
     out: List[str] = []
     seen: Set[str] = set()
 
@@ -465,6 +671,18 @@ def render_trace(chain: Chain, i: str, depth: int = 0, width: int = 170) -> str:
             walk(g, level + 1)
 
     chain.get(i)
+    if assumed:
+        rows = chain.assumptions(i)
+        out.append(one_line(chain.rows[i], width))
+        out.append("")
+        if not chain.evidence(i):
+            out.append("No data line under it: it names no grounds, or they reach no data.")
+        elif not rows:
+            out.append("Every standing data line under it was measured on a Fold 7 or read in source code.")
+        else:
+            out.append(f"It assumes {len(rows)} data line(s) not measured on this phone nor read in source code:")
+            out += ["  " + one_line(r, width) for r in rows]
+        return "\n".join(out)
     walk(i, 0)
     f = chain.firmness(i)
     order = [t for t in LABELS if t in f["by_label"]] + (["—"] if "—" in f["by_label"] else [])
@@ -499,6 +717,13 @@ def render_uses(chain: Chain, i: str, direct: bool = False, width: int = 150) ->
     moved = chain.ordered(d for u in [i] + every for d in chain.deciders(u))
     if moved:
         out.append("Open items that would move it or what rests on it: " + ", ".join(moved))
+    outside = chain.outside_mentions()
+    pages = [(u, where) for u in [i] + every for where in outside.get(u, [])]
+    if pages:
+        out.append("")
+        out.append("Outside the chain, these restate it or what rests on it (check them too):")
+        for u, (name, n) in pages:
+            out.append(f"  {name}:{n}  ({u})")
     return "\n".join(out)
 
 
@@ -520,15 +745,140 @@ def render_rows(rows: List[Row], width: int = 170) -> str:
     return "\n".join(one_line(r, width) for r in rows) or "Nothing matches."
 
 
-def render_open(chain: Chain, width: int = 170) -> str:
+def render_open(chain: Chain, width: int = 170, needs: str = "", by_impact: bool = False) -> str:
+    """The standing open items: how to get each, what it needs, what we expect, what it decides. With needs, only
+    those whose Needs (or, without that column, How) holds the word; with by_impact, the ones that could move the
+    most standing lines first."""
+    rows = [r for r in chain.rows.values() if r.kind == "O" and r.stands]
+    if needs:
+        rows = [r for r in rows if needs.lower() in r.cells.get("needs", r.cells.get("how to get it", "")).lower()]
+    rows.sort(key=lambda r: (-chain.impact(r), id_key(r.id)) if by_impact else id_key(r.id))
     out = []
-    for r in sorted((r for r in chain.rows.values() if r.kind == "O"), key=lambda r: id_key(r.id)):
-        if not r.stands:
-            continue
-        out.append(f"{r.id} {shorten(r.text, width)}")
-        out.append(f"    how: {shorten(r.cells.get('how to get it', ''), width)}")
-        out.append(f"    decides: {shorten(r.cells.get('it decides', ''), width)}")
+    for r in rows:
+        out.append(f"{r.id} {shorten(r.text, width)}  (could move {chain.impact(r)} standing lines)")
+        for col, name in (("how to get it", "how"), ("needs", "needs"), ("we expect", "we expect"),
+                          ("it decides", "decides")):
+            if r.cells.get(col):
+                out.append(f"    {name}: {shorten(r.cells[col], width)}")
     return "\n".join(out) or "No open item."
+
+
+def section_lines(path: Path, number: str = "", heading: str = "") -> List[str]:
+    """The lines of one section of a Markdown file: from its heading to the next heading of the same or a higher
+    level; a bold paragraph opener ("**How it was checked.**") runs to the next blank line. With neither number nor
+    heading, the file's opening, up to its first second-level heading."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if not number and not heading:
+        end = next((n for n, l in enumerate(lines) if n and l.startswith("## ")), len(lines))
+        return lines[:end]
+    num = re.escape(number.rstrip(".")) if number else ""
+
+    def hit(text: str) -> bool:
+        return bool((num and re.match(rf"(\d+\.)?{num}(\D|$)", text)) or (heading and heading.lower() in text.lower()))
+
+    for n, l in enumerate(lines):
+        if l.startswith("#"):
+            if hit(re.sub(r"[*`]", "", l.lstrip("#").strip())):
+                level = len(l) - len(l.lstrip("#"))
+                end = next((m for m in range(n + 1, len(lines)) if lines[m].startswith("#")
+                            and len(lines[m]) - len(lines[m].lstrip("#")) <= level), len(lines))
+                return lines[n:end]
+    for n, l in enumerate(lines):
+        m = re.match(r"(?:[-*] |\d+\. )?\*\*([^*]+)\*\*", l)
+        if m and hit(m.group(1)):
+            end = next((k for k in range(n + 1, len(lines)) if not lines[k].strip() or lines[k].startswith("#")),
+                       len(lines))
+            return lines[n:end]
+    return []
+
+
+def render_read(chain: Chain, i: str, limit: int = 80) -> str:
+    """A line, then only the sections its Source or Read cell cites: the evidence without opening whole reports."""
+    r = chain.get(i)
+    out = [one_line(r, 0)]
+    cites = chain.citations(r)
+    if not cites:
+        out.append("")
+        out.append("Its Source names no file that opens from here: "
+                   + (r.cells.get("source") or r.cells.get("read") or "(it has no Source cell)"))
+        return "\n".join(out)
+    for path, number, heading in cites:
+        target = chain.folder / path
+        shown = chain.shown_path(path)
+        where = f", section {number}" if number else (f', "{heading}"' if heading else "")
+        out.append("")
+        if not target.is_file():
+            out.append(f"── {shown}{where}: the file does not open")
+            continue
+        try:
+            body = (section_lines(target, number, heading) if target.suffix == ".md"
+                    else target.read_text(encoding="utf-8").splitlines())
+        except (OSError, UnicodeDecodeError):
+            out.append(f"── {shown}: cannot be read as text")
+            continue
+        if not body:
+            out.append(f"── {shown}{where}: no such section (f7 chain check names it)")
+            continue
+        part = "" if number or heading or target.suffix != ".md" else " (its opening)"
+        out.append(f"── {shown}{where}{part}: {len(body)} lines")
+        out += body[:limit] if limit > 0 else body
+        if 0 < limit < len(body):
+            out.append(f"… {len(body) - limit} more lines (--lines {len(body)} shows them)")
+    return "\n".join(out)
+
+
+def render_link(chain: Chain, n: int, width: int = 170) -> str:
+    """One link: its question, what it rests on, and every line in file order, one line each."""
+    if n not in chain.links:
+        raise KeyError(f"there is no link {n}")
+    link = chain.links[n]
+    out = [f"{link.title}  (chain/{link.file})", f"Question: {link.question}"]
+    if link.rests_on:
+        out.append(link.rests_on.replace("**", ""))
+    section = None
+    for r in sorted((r for r in chain.rows.values() if r.link == n), key=lambda r: r.line):
+        if r.section != section:
+            section = r.section
+            out += ["", f"## {section}"]
+        out.append(one_line(r, width))
+    return "\n".join(out)
+
+
+def render_sources(chain: Chain, path: str, section: str = "", width: int = 170) -> str:
+    rows = chain.citing(path, section)
+    if not rows:
+        return f"No line of the chain cites {path}" + (f", section {section}" if section else "") + "."
+    out = [render_rows(rows, width), ""]
+    out.append(f"{len(rows)} line(s) cite it. If it changed, see what rests on them: f7 chain uses "
+               + " ".join(r.id for r in rows[:12]) + (" …" if len(rows) > 12 else ""))
+    return "\n".join(out)
+
+
+def render_gaps(chain: Chain, width: int = 170) -> str:
+    out = []
+    for title, items in chain.gaps():
+        out.append(f"{title}: {len(items)}")
+        out += [f"  {i}  {shorten(why, width)}" for i, why in items]
+        out.append("")
+    return "\n".join(out).rstrip()
+
+
+def render_depth(chain: Chain) -> str:
+    """How deep each link goes: where its standing data comes from, and how many of its conclusions rest on a
+    measurement from this phone."""
+    out = ["Standing data by where it came from: F7 this phone, 8E same chip, other hardware, doc source or "
+           "documentation, vendor, report, inferred, lead, — missing.", ""]
+    total: Counter = Counter()
+    for d in chain.depth():
+        by = d["by_label"]
+        total.update(by)
+        cells = ", ".join(f"{by[t]} {t.strip('[]')}" for t in list(LABELS) + ["—"] if by.get(t))
+        out.append(f"{d['title']}")
+        out.append(f"    data {d['data']}: {cells or 'none'}; open items {d['open']}; conclusions on a Fold 7 "
+                   f"measurement {d['conclusions_on_f7']} of {d['conclusions']}")
+    out.append("")
+    out.append("All links: " + ", ".join(f"{total[t]} {t.strip('[]')}" for t in list(LABELS) + ["—"] if total[t]))
+    return "\n".join(out)
 
 
 def weak(chain: Chain) -> List[Tuple[Row, str]]:

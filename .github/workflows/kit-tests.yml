@@ -2,9 +2,9 @@ name: Kit tests
 
 on:
   push:
-    paths: ["kit/**", ".github/workflows/kit-tests.yml"]
+    paths: ["kit/**", "chain/**", "research/**", "CLAUDE.md", ".github/workflows/kit-tests.yml"]
   pull_request:
-    paths: ["kit/**"]
+    paths: ["kit/**", "chain/**", "research/**", "CLAUDE.md"]
   workflow_dispatch:
 
 permissions:

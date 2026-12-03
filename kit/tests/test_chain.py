@@ -188,15 +188,21 @@ FIXTURE = {
 }
 
 
-def fixture(changes=None):
-    folder = Path(tempfile.mkdtemp(prefix="f7-chain-"))
+def fixture(changes=None, outside=None):
+    """The chain above in a folder of its own; with outside, also pages beside it that restate its lines."""
+    base = Path(tempfile.mkdtemp(prefix="f7-chain-"))
+    folder = base / "chain"
+    folder.mkdir()
     files = dict(FIXTURE)
     for name, (old, new) in (changes or {}).items():
         assert old in files[name], old
         files[name] = files[name].replace(old, new)
     for name, text in files.items():
         (folder / name).write_text(text, encoding="utf-8")
-    return chain.Chain(folder)
+    for name, text in (outside or {}).items():
+        (base / name).parent.mkdir(parents=True, exist_ok=True)
+        (base / name).write_text(text, encoding="utf-8")
+    return chain.Chain(folder, root=base if outside is not None else None)
 
 
 class ChainReaderTest(unittest.TestCase):
@@ -267,6 +273,74 @@ class ChainReaderTest(unittest.TestCase):
         self.assertIn("O2.1: 'It decides' names no line", faults("02-two.md", "| C1.2, S2.1 |", "| the cap |"))
         self.assertIn("no row that opens 02-two.md", faults("README.md", "| [2. Two](02-two.md) | b |\n", ""))
         self.assertIn("rests on itself", faults("01-one.md", "| L1.1 | D1.1, D1.5 |", "| L1.1 | D1.1, C1.1 |"))
+        self.assertIn("B2.1: a 'no' keeps its way back", faults("02-two.md", "| idea |", "| rejected: too slow |"))
+        self.assertNotIn("way back", faults("02-two.md", "| idea |", "| rejected: too slow; reopen if it gets faster |"))
+        self.assertIn("S2.1: a 'no' keeps its way back", faults("02-two.md", "untested: never run", "ruled out: hot"))
+
+    def test_budgets(self):
+        old = chain.LINK_BUDGET
+        try:
+            chain.LINK_BUDGET = 200
+            self.assertIn("02-two.md is ", "\n".join(fixture().check()))
+        finally:
+            chain.LINK_BUDGET = old
+        self.assertEqual(fixture().check(), [])
+
+
+class ChainNavigationTest(unittest.TestCase):
+    """The commands that save reading: one link, one cited section, the lines citing a file, what nothing tests."""
+
+    def test_read_prints_only_the_cited_section(self):
+        c = fixture()
+        text = chain.render_read(c, "D1.1")
+        self.assertIn("### 2.1 The reading", text)
+        self.assertIn("text", text)
+        self.assertNotIn("## 2. Heat", text)                             # not the section around it
+        self.assertIn("By hand.", chain.render_read(c, "D1.5"))          # a bold paragraph opener is a section too
+        self.assertIn("## 2. Heat", chain.render_read(c, "M1.1"))
+        self.assertIn("names no file that opens", chain.render_read(c, "D1.4"))
+        self.assertIn("more lines", chain.render_read(c, "M1.1", limit=1))
+
+    def test_link_and_sources(self):
+        c = fixture()
+        text = chain.render_link(c, 2)
+        self.assertIn("## Settings", text)
+        self.assertIn("S2.1", text)
+        self.assertEqual([r.id for r in c.citing("notes.md", "2.1")], ["D1.1"])
+        self.assertEqual([r.id for r in c.citing("notes.md", "2")], ["D1.1", "M1.1"])
+        self.assertEqual([r.id for r in c.citing("notes.md", "Heat")], ["D1.2", "D1.3"])
+        self.assertEqual(len(c.citing("notes.md")), 5)
+
+    def test_gaps_depth_assumptions_and_open(self):
+        c = fixture()
+        gaps = dict(c.gaps())
+        self.assertEqual(gaps["Builds whose proof names no open item"][0][0], "B2.1")
+        self.assertEqual(gaps["Settings nobody has tried, that no open item would settle"], [])   # O2.1 decides S2.1
+        self.assertEqual(gaps["Data nothing rests on or names"], [])
+        self.assertEqual(gaps["Open items that decide no standing line"], [])
+        link1 = c.depth()[0]
+        self.assertEqual(link1["by_label"], {"[F7]": 1, "[other]": 1, "[doc]": 1})
+        self.assertEqual((link1["conclusions_on_f7"], link1["conclusions"]), (1, 3))
+        self.assertEqual([r.id for r in c.assumptions("C1.2")], ["D1.3"])
+        self.assertIn("It assumes 1 data line(s)", chain.render_trace(c, "C1.2", assumed=True))
+        self.assertIn("No data line under it", chain.render_trace(c, "C1.3", assumed=True))
+        self.assertEqual(c.impact(c.rows["O2.1"]), 2)
+        self.assertIn("O2.1", chain.render_open(c, needs="read"))
+        self.assertEqual(chain.render_open(c, needs="owner"), "No open item.")
+
+    def test_pages_outside_the_chain(self):
+        c = fixture(outside={"research/STATE.md": "Start cool (C1.1); the old reading D1.2.\n"
+                                                  "The rumour (D1.4, withdrawn).\nSee D1.9.\n",
+                             "research/heat/notes.md": "nothing cites this folder\n",
+                             "kit/tests/test_x.py": "C1.1 in a test fixture is not a restatement\n"})
+        faults = "\n".join(c.check())
+        self.assertIn("research/STATE.md:1: names D1.2, which is replaced (by D1.3)", faults)
+        self.assertIn("research/STATE.md:3: names D1.9, which is not a line of the chain", faults)
+        self.assertNotIn("D1.4", faults)                                 # the page says what became of it
+        self.assertIn("research/STATE.md:1  (C1.1)", chain.render_uses(c, "D1.1"))
+        self.assertNotIn("test_x", chain.render_uses(c, "D1.1"))
+        self.assertEqual(c.unmapped_folders(), ["research/heat"])
+        self.assertEqual(fixture().unmapped_folders(), [])              # no tree around it: nothing to map
 
 
 if __name__ == "__main__":
