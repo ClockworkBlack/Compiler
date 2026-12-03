@@ -1,5 +1,7 @@
 # 01 Upstream Mesa: the Adreno 830 in Turnip
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 Read from Mesa's GitLab on 2 and 3 December 2026: the `main` branch at `a41b0ca0` (3 Dec 2026, 00:54 UTC), the 26.3 stable branch, the release tags, 341 merge requests labelled `turnip`, `freedreno` or `ir3` and updated since 1 September 2026, and the commit history of the device table. Everything here is **[doc]** unless labelled otherwise.
 
 ## In short

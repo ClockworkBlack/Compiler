@@ -1,8 +1,8 @@
 # 03 · The two checks that were still open: the error-433 bug upstream, and GameNative's default Proton build
 
-> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
 
-> Checked on 2 December 2026 (3 December, 02:00–03:00 UTC). Report 02 left these two questions unconfirmed: WineHQ's website blocks automated readers, and GameNative's component list had not been read. Both are now settled from primary sources:
+> Checked on 3 December 2026 (UTC). *Corrected 3 Dec 2026:* dated in UTC, like every time on this page. Report 02 left these two questions unconfirmed: WineHQ's website blocks automated readers, and GameNative's component list had not been read. Both are now settled from primary sources:
 > - WineHQ's Bugzilla REST API and GitLab API, which answer plain clients;
 > - Wine's, wine-staging's and Valve's source code;
 > - GameNative's own source and manifest;

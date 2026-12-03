@@ -1,5 +1,7 @@
 # 03 Community builds of Turnip for the Adreno 830
 
+> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+
 Every A8xx Turnip build that an app on the Fold 7 is likely to offer or accept, as of 2 December 2026. Read from each project's release notes, README and patch list on 2–3 December 2026, and from GameNative's source (`master`, `645da3f`). Base dates come from Mesa's GitLab. Release notes are **[doc]**. Speed and correctness results name the device they came from.
 
 ## In short
@@ -99,14 +101,14 @@ These are synthetic scenes, not games.
 
 Upstream fixes for the A830 or for KGSL merged after V30 was built (1 May 2026), from [01](01-upstream-mesa.md). V30 is a fork, so it may carry some of these as its own patches. This list is what it cannot have from upstream **[inferred]**:
 
-1. The forced `flushall` removed for A8xx (merged 20 Apr, but in no release until 26.2.0; whether the fork had it on 1 May is unknown).
+1. The forced `flushall` removed for A8xx (merged 20 Apr, but in no release until 26.2.0; whether the fork had it on 1 May is unknown). *Corrected 3 Dec 2026 ([01](01-upstream-mesa.md), section 1; [the Adreno 830 report](../adreno-830/README.md), section 3.2):* the removal is in Mesa **26.1.0** (6 May 2026), whose release notes list it. V30's source (`mesa-tu8` at `d185f62a24`) forces no flushing either: Mesa 26.0.0 forced it for gen 8 in `tu_device.cc`, and V30's `tu_device.cc` has no such line, so only `TU_DEBUG=flushall` turns it on **[doc]**. This is no gap.
 2. A830v1 chip ID (19 Aug).
-3. **KGSL sync fixes (8 Oct).** Banners-Turnip measured a DirectX 12 demo on an Adreno 750 going "from 378 to 1422 fps on X11 and from 588 to 3449 fps on Wayland" once the zero-timeout wait was fixed **[other]**.
+3. **KGSL sync fixes (8 Oct).** Banners-Turnip measured a DirectX 12 demo on an Adreno 750 going "from 378 to 1422 fps on X11 and from 588 to 3449 fps on Wayland" once the zero-timeout wait was fixed **[other]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.2):* this one was read in V30's source, not only inferred from its date: its KGSL wait still hands the kernel a 0 ms timeout, the fault that !44838 fixed, so V30 lacks the fix **[doc]**.
 4. A8xx indirect-draw split (22 Oct).
 5. 1 GiB buffer descriptors and the partial LRZ fast-clear fix (4 Nov).
 6. Register read-back wait and stale shader-stage addresses (9 Nov).
 7. KGSL 32-bit address rollover and the address-space fallback (12–20 Nov).
-8. VPC cache rework, all descriptor sets for vkd3d-proton (19–20 Nov).
+8. VPC cache rework, all descriptor sets for vkd3d-proton (19–20 Nov). *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.2):* V30's A830 vertex-cache (VPC) sizes already equal Mesa main's after the rework, and the typo that lived from 19 to 20 Nov never reached it, so the cache change is no gap **[doc]**. The descriptor-set change remains a gap by date.
 9. **The A830 private-memory fix for UE5 games (24 Nov).**
 
 ## 6. Which build to try, for what
