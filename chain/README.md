@@ -31,7 +31,7 @@ This folder is the project's reasoning in a form that can be followed step by st
 | Why is Ocarina slow? | D5.2, D5.3 → L5.1 → C5.1; then D7.1, D7.2 → L7.1 → C7.1 |
 | Why does Ocarina flicker? | D6.1, D6.4–D6.6, D6.13, D6.14 → L6.3; D6.15, D6.19 → L6.9 → C6.3 → O9.3 |
 | Why do objects flash gold? | D6.1, D6.2, D6.11, D6.16, D6.17 → L6.7 |
-| Why won't GTA V start? | D8.1 → L8.1 → L8.8 → D8.9 → L8.3 → D8.10, D8.20 → L8.4 → C8.3 |
+| Why won't GTA V start? | D8.1 → L8.1 → L8.8 → D8.9 → L8.3 → D8.10, D8.20 → L8.4 → D8.26 → L8.13 → C8.3 |
 | Which F7 Wine patches does the launcher need? | D8.15–D8.18 → L8.9; L8.8 → C8.5; then a lean build needs its own run, L8.11 |
 | Why try Enhanced? | D8.12 → L8.5 → D8.13, D8.23 → L8.6 → C8.4 → O9.4 |
 | Why not build our own translator or one big app? | D1.6 → L1.4 → C1.4; D4.2 → L4.2 → C4.1; D4.4, D4.5 → L4.4 → C4.2 |

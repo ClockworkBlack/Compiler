@@ -20,7 +20,7 @@ When Steam returns a key for GTA V Legacy, it ends by saying where the key goes:
 
 **What it keeps.** Nothing: no token, no key, no file. The sign-in appears in Steam under *Settings > Security > Manage devices* as "F7 kit (CD key)" and can be removed there.
 
-**What it sends.** One request, `ClientGetLegacyGameKey`, through [steam-user](https://github.com/DoctorMcKay/node-steam-user)'s `getLegacyGameKey`, sent again up to three more times, 2 s apart, when Steam runs out of time or asks to try again. Steam answers with your own key or with an error when the account has no key for that app.
+**What it sends.** One request, `ClientGetLegacyGameKey`, through [steam-user](https://github.com/DoctorMcKay/node-steam-user)'s `getLegacyGameKey`, sent again up to three more times, 2 s apart, when Steam runs out of time or asks to try again. Steam answers with your own key or with an error when the account has no key for that app. It only reads a key Steam already holds. Rockstar Support's own steps (article of 3 Oct 2024) have the key *generated* in Valve's Steam client once the game is installed there, and when it does not appear: verify the game's files, restart Steam, look under **Manage > CD Key** again. For the owner's copy, installed only by GameNative, that is untried and comes before asking Steam Support.
 
 A CD key is worth the game: whoever redeems it first owns the activation. Do not post it or paste it into a public log.
 
