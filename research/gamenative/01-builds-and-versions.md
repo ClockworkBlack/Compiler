@@ -1,13 +1,13 @@
 # 01. Which GameNative to run on the Fold 7
 
-> *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 13 statements below were overturned by later work; each is marked where it stands.
 
 Written 2 December 2026 from GameNative's own repository (tags, commits and build files read at `645da3f`) and the coverage listed in [sources.md](sources.md). Labels as in the [README](README.md#how-sure-is-this).
 
 ## The answer first
 
 - **Keep the official v1.4.1 for the GTA V work that is in progress.** It is the newest release (25 Nov 2026), and every recorded run on the owner's phone was made on it **[F7]**. Changing the app in the middle of the GTA V tests would change two things at once.
-- **Try v1.4.2 first as our side-by-side F7 build, not over the official app.** The 1.4.2 prerelease was tagged on 2 December (`645da3f`) **[doc]**. Our four GameNative patches apply to it without a single conflict (checked with `git am` on 2 December; not compiled) **[doc]**. *Corrected 3 Dec 2026 (section 4):* there are five patches now, and the fifth, 0005, applies to it too. The *GameNative F7 build* workflow takes the commit as its `upstream_ref` input, so it is one workflow run (section 5).
+- **Try v1.4.2 first as our side-by-side F7 build, not over the official app.** The 1.4.2 prerelease was tagged on 2 December (`645da3f`) **[doc]**. Our four GameNative patches apply to it without a single conflict (checked with `git am` on 2 December; not compiled) **[doc]**. *Corrected 3 Dec 2026 (section 4):* there are five patches now, and the fifth, 0005, applies to it too. *Corrected again 3 Dec 2026 (chain D16.49, D16.35):* the tag moved on 3 Dec to `f674209`, five commits later (47 changes on top of 1.4.1), and all five patches apply there too (plain `git am`, in order; not compiled). The *GameNative F7 build* workflow takes the commit as its `upstream_ref` input, so it is one workflow run (section 5).
 - **Do not uninstall the official app to switch builds.** Uninstalling deletes its containers and downloads, which includes GTA V **[doc]** ([kit/gamenative/README.md](../../kit/gamenative/README.md)).
 
 ## 1. The release line
@@ -19,7 +19,7 @@ Written 2 December 2026 from GameNative's own repository (tags, commits and buil
 | v1.4.0 | 5 Nov | Gamescope is the default on Adreno; Turnip Gen8 V38, Turnip v27.0.0-R1, DXVK 3.1.1 and vkd3d-proton 3.1 join the download list (#2343); "Limiting factor" in the HUD **[doc]** |
 | v1.4.1-prerelease | 19 Nov | Optimize; shared shader and FEX caches; themes; local cloud-save backups **[doc]** **[report]** |
 | v1.4.1 | 25 Nov | Gamescope fixes (FPS limit, LSFG, cursor, OpenGL games); Proton 11.0-2 rebuild 13 as default; "Rockstar: launch without internet" **[doc]** |
-| **v1.4.2-prerelease** | **2 Dec** | 42 changes on top of 1.4.1; the Fold 7 items are listed in section 3 **[doc]** |
+| **v1.4.2-prerelease** | **2 Dec** | 42 changes on top of 1.4.1; the Fold 7 items are listed in section 3 **[doc]**. *Corrected 3 Dec 2026 (chain D16.49):* tagged on 2 Dec at `645da3f`, then moved on 3 Dec to `f674209`: 47 changes on top of 1.4.1. The five of 3 Dec are #2554 (in-game upscaling), #2555 and #2558 (the anti-cheat mode's sync), #2560 (a code-map recorder for Mono and .NET games) and #2561 (a label) |
 
 A prerelease has come about a week before each release this autumn (19 → 25 Nov; 22 Oct → 5 Nov) **[inferred]** from the tag dates. On that pattern 1.4.2 would follow in about a week; nothing published says when **[inferred]**. *Corrected 3 Dec 2026 (the dates in the table above):* the gaps were 6 days for 1.4.1 and 14 days for 1.4.0, so on that pattern 1.4.2 would follow in one to two weeks.
 
@@ -41,7 +41,7 @@ GameNative is built in four flavours from the same code **[doc]** (`app/build.gr
 
 ## 3. What 1.4.2-prerelease adds for a Fold 7
 
-All 42 commits between `v1.4.1` and `v1.4.2-prerelease` were read **[doc]**. The ones a Fold 7 owner would notice:
+All 42 commits between `v1.4.1` and `v1.4.2-prerelease` were read **[doc]**. *Corrected 3 Dec 2026 (chain D16.48, D16.49; `GamescopePayload.kt`, `NeuralscaleSettings.kt` and `PluviaDatabase.kt` at `14c5905`, `645da3f` and `f674209`, read 3 Dec 2026):* since the tag moved to `f674209` on 3 Dec it holds 47; the two rows added at the end of the table cover #2554 and #2560, and [05](05-anti-cheat-mode.md) covers #2555, #2558 and #2561. The ones a Fold 7 owner would notice:
 
 | Change | Pull request | Why it matters here |
 |---|---|---|
@@ -59,11 +59,15 @@ All 42 commits between `v1.4.1` and `v1.4.2-prerelease` were read **[doc]**. The
 | Soft keyboard types Cyrillic, CJK and accented letters | #2547 (2 Dec) | — |
 | Several HTML5 (RPG Maker, Electron, Construct) fixes | #2512, #2514, #2523, #2543–#2545 | These games run without Wine at all (see [04](04-features-and-settings.md)) |
 | Optimize judging rules | #2528–#2531, #2539 | Paid feature; see [04](04-features-and-settings.md) |
+| **In-game upscaling** of a game's own DLSS, FSR or XeSS calls ("FSR 4.1 Lite, SGSR 2, XeSS 3.0, FSR 3.1", through NeuralScale) | #2554 (3 Dec) | Off by default, bionic containers only. It also regroups the **Graphics** tab of **Edit container** into six sections: Driver, Display, Translation, Upscaling, Frame Generation and Advanced. *Added 3 Dec 2026 (chain D16.49)* |
+| A code-map recorder for Mono and .NET games | #2560 (3 Dec) | Downloaded at a game start only while **Upload FEX code data** is on and GameNative's server asks for its records (see [06](06-privacy-and-uploads.md)). *Added 3 Dec 2026 (chain D16.49)* |
 
 What happens to an existing install when 1.4.2 goes over 1.4.1 **[doc]**:
 - Containers keep their Wine, FEX, DXVK and driver versions; only new containers get the new defaults (#2518, #2454: "Existing containers keep the FEX version they have").
 - The five wrapper archives replaced by #2520 are downloaded once, at the next launch (the FPS notes, [gtav-gamenative-state.md](../fps/notes/gtav-gamenative-state.md), claim 02).
 - An imported Wine such as our F7 Wine 7014 stays installed; nothing in the 42 commits removes imported components.
+- *Added 3 Dec 2026 (chain D16.49):* in the build of 3 Dec (`f674209`), the first Gamescope launch fetches a new Gamescope payload, 20261202.1 in place of 20261121.1 (the APK carries none), and every Gamescope container then uses it.
+- *Added 3 Dec 2026 (chain D16.48):* the move cannot be undone. 1.4.2 moves the app's database from version 30 to 31, and 1.4.1 has no way down, so 1.4.1 put back over it would most likely fail to start; clearing its data deletes the containers (section 5).
 
 ## 4. Builds this repository already makes
 
@@ -78,7 +82,7 @@ The *GameNative F7 build* workflow ([kit/gamenative/README.md](../../kit/gamenat
 
 (Checked on 2 December 2026 by applying each patch with plain `git am` to a branch at `645da3f`. The Kotlin was not compiled and no APK was built.)
 
-*Corrected 3 Dec 2026:* the table lacks 0005, Full Steam client: Steam's current Steamworks Common Redistributables manifest. It applies to `645da3f` too: on 3 December all five patches applied with plain `git am`, in order, to the files they touch, fetched at `645da3f`. 0005 changes only `SteamService.kt` and `SteamUtils.kt`, which are the same at `c1dc119` and `645da3f`, so upstream there still writes the old stand-in manifest. Not compiled.
+*Corrected 3 Dec 2026:* the table lacks 0005, Full Steam client: Steam's current Steamworks Common Redistributables manifest. It applies to `645da3f` too: on 3 December all five patches applied with plain `git am`, in order, to the files they touch, fetched at `645da3f`. 0005 changes only `SteamService.kt` and `SteamUtils.kt`, which are the same at `c1dc119` and `645da3f`, so upstream there still writes the old stand-in manifest. Not compiled. *Corrected again 3 Dec 2026 (chain D16.35):* all five also apply at `f674209`, where the tag points since 3 Dec (plain `git am`, in order, 3 Dec; not compiled). Of the 13 files they change, upstream's 16 commits since `c1dc119` touch only `PrefManager.kt` and `strings.xml`. A build on `c1dc119` therefore lacks 16 commits now, the five of 3 Dec included (section 3).
 
 ## 5. How to get each build
 

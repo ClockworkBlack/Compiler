@@ -1,6 +1,6 @@
 # 08. What to do on the Fold 7, in order
 
-> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 Each step names the menu as GameNative shows it. Nothing here changes a decision in [STATE.md](../STATE.md); where a step touches GTA V, STATE.md and [kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md) come first. Labels as in the [README](README.md#how-sure-is-this).
 
@@ -38,16 +38,16 @@ This gives GameNative runs the same cool-start check that report 12 built for Ba
 2. `upstream_ref`: `645da3f105a03fd8d48e17361d81b15650fd46c1` (the 1.4.2 prerelease). Leave `side_by_side` on. *Corrected 3 Dec 2026:* the prerelease tag moved on 3 Dec; use `f674209e7dc2130f4f1495d51a1d7cb7da7550b1`, the commit the official prerelease APK was built from. If the tag moves again, take the commit it shows then (GitHub › GameNative › Releases › v1.4.2-prerelease), written out in full: the workflow's `git fetch --depth 1` cannot fetch a short hash.
 3. Install the APK as before ([kit/gamenative/README.md](../../kit/gamenative/README.md), "Build" and "Before installing"). It appears as **GameNative F7** next to the official app.
 
-The four patches apply to that commit without conflicts (2 Dec, `git am`) **[doc]**; the build itself has not been run, so a compile failure is possible **[inferred]**. *Corrected 3 Dec 2026 ([01](01-builds-and-versions.md), section 4):* there are five patches now; the fifth, 0005 (the full Steam client gets Steam's current redistributables manifest), applies to that commit too (3 Dec, plain `git am`; not built). The F7 app has its own storage: a game played there is downloaded or imported there.
+The four patches apply to that commit without conflicts (2 Dec, `git am`) **[doc]**; the build itself has not been run, so a compile failure is possible **[inferred]**. *Corrected 3 Dec 2026 ([01](01-builds-and-versions.md), section 4):* there are five patches now; the fifth, 0005 (the full Steam client gets Steam's current redistributables manifest), applies to that commit too (3 Dec, plain `git am`; not built). *Added 3 Dec 2026 (chain D16.35):* all five also apply at `f674209`, the commit step 2 now names (plain `git am`, in order; not built). The F7 app has its own storage: a game played there is downloaded or imported there.
 
 What to look at first in it: that Steam signs in; **Settings › Interface › Downloads & Storage › Write to external storage** is offered when a USB-C drive is plugged in; a small game starts with **Audio Driver** GNAudio; `adb logcat -s SamsungPerformanceDriver PowerManager` shows "Samsung Performance SDK initialized successfully" when the app starts (GameNative picks its power driver at start-up).
 
 ## Step 4. Moving the official app to 1.4.2
 
 When the current GTA V step is done (the Enhanced first start in [kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)), or when 1.4.2 is released:
-- Download the APK from GameNative's GitHub releases and install it **over** 1.4.1. Do not uninstall first: that deletes containers and games **[doc]**.
+- Download the APK from GameNative's GitHub releases and install it **over** 1.4.1. Do not uninstall first: that deletes containers and games **[doc]**. *Corrected 3 Dec 2026 (chain D16.46, D16.48):* the release has two APKs. Take **gamenative-v1.4.2-prerelease.apk**, not the `-legacy-xr` one (that is for Quest headsets), and check its SHA-256 before installing: on 3 Dec it was `3ad48ad9831e4e49c1de856ed9d9e463856d030825f3f26b442e93c7fd7ed12b`; another hash means the tag moved again. The move cannot be undone: 1.4.1 cannot open 1.4.2's version-31 database, so put back over it, it would most likely fail to start, and clearing its data deletes the containers **[inferred from the code]**.
 - Existing containers keep their Wine (including F7 Wine 7014), FEX, DXVK and driver; new containers get FEX 2611-gn-13 **[doc]**.
-- The next game launch downloads, once, the five wrapper archives that #2520 replaced (the FPS notes, claim 02) **[doc]**.
+- The next game launch downloads, once, the five wrapper archives that #2520 replaced (the FPS notes, claim 02) **[doc]**. *Added 3 Dec 2026 (chain D16.49):* in the build of 3 Dec the first Gamescope launch also fetches, once, a new Gamescope payload (20261202.1), which every Gamescope container then uses **[doc]**.
 - Do not switch to the Play Store build: same package name, likely a different signature, so it means an uninstall **[inferred]**.
 
 ## Step 5. Experiments, one per cool start
@@ -58,8 +58,8 @@ Each one: the same game, the same place in it, 10 minutes or more, FPS limiter a
 |---|---|---|---|---|
 | 1 | **Screen Size** 1280x960 or Custom 1092x984 on the inner screen, against 1280x720 | Edit container › General | Fills the near-square screen; 1092x984 costs about 1.17 times the pixels of 1280x720 **[inferred]** | The game ignores the size or the frame rate drops more than the extra pixels explain |
 | 2 | **Audio Driver** GNAudio against PulseAudio (1.4.2) | Edit container › General | Lower CPU use for sound (#2476) **[doc]** | Crackle, missing sound, or no CPU or frame-rate change |
-| 3 | **Graphics Driver Version** Turnip Gen8 V38 against V30 | Edit container › Graphics | Newer A8xx Turnip (Mesa 27.0.0) **[doc]** | Glitches, crashes, or a lower `fps_by_5min` |
-| 4 | **Graphics Driver Version** System (512.800.39), then qcom-800.64 | Edit container › Graphics | Qualcomm's own driver, the phone's build and a newer one **[doc]** | Same |
+| 3 | **Graphics Driver Version** Turnip Gen8 V38 against V30 | Edit container › Graphics | Newer A8xx Turnip (Mesa 27.0.0) **[doc]**. *Corrected 3 Dec 2026 (chain C12.3, C12.4, O12.1, O12.2, O17.6, L15.14):* for GTA V, probe each driver before its first game run ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md), step 2, item 5); one that fails a must line is out, and a pass makes a driver eligible, not better. The first game A/B is V30 against a Banners-AIO Turnip of 24 Nov 2026 or later, with `nolrz` set the same on both; V38's own A/B comes after it | Glitches, crashes, or a lower `fps_by_5min` |
+| 4 | **Graphics Driver Version** System (512.800.39), then qcom-800.64 | Edit container › Graphics | Qualcomm's own driver, the phone's build and a newer one **[doc]**. *Corrected 3 Dec 2026 (chain C12.3, O17.6, D17.35, S17.3, C15.2):* for GTA V, System is only Legacy's DirectX 11 fallback after a Turnip fault, not an experiment, and no option for Enhanced, where VKD3D-Proton would most likely stop at 11_1 (untested); qcom-800.64 comes only after V38's A/B | Same |
 | 5 | **Wine Version** proton-11.0-3-arm64ec-1 against 11.0-2 (13) | Edit container › General (a new container is safer) | Valve's newer base (24 Nov) **[doc]** | The game no longer starts |
 | 6 | **In-Game Power Control** on, GPU and CPU max level 3 of 4 | Quick Menu › Power Control | Less heat for the same capped frame rate, if Samsung's SDK obeys **[inferred]** | The SDK does not start, or `time_to_throttle_s` does not improve |
 

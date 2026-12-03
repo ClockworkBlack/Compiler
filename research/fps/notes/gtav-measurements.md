@@ -1,5 +1,7 @@
 # GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
 
+> *Corrected 3 Dec 2026:* 1 statement below was overturned by later work; it is marked where it stands.
+
 Track: GTA V. Angle: measured frame rates. Researcher notes, 2 December 2026. Every figure below comes from a page opened in this session (URL and date given) or is marked as inferred. "Prior" refers to the repository's reports 01-11 and the ledger built from them.
 
 ## Summary
@@ -198,7 +200,7 @@ Frame-generated figures (300 FPS, 130 FPS) are not rendered frames and say nothi
 4. Social Club's 59%. Report 11 (D14c) called the "59% of a fast core" figure unsupported (prior-gtav-14). It is in the tarikbc README and PERFORMANCE.md, measured on the Thor (claim 23).
 5. "Draw submission and GPU load were never measured" (prior-gtav-19). They were, on the 8 Gen 2: GPU 40-60% busy, render thread 13.7% in D3D11, dxvk-cs 39% of a core (claims 17-18). Not on an Adreno 830.
 6. Y700 Gen 4 point (prior-gtav-30). The article says 12 GB; "16GB" in its headline is the AYN Odin 3. The launcher is partly named: the video used GameHub and GameNative.
-7. A/B list (prior-gtav-94). "esync against ntsync" and "FEX code cache" now have measured answers on one device: ntsync off 18.7 vs 49.9 FPS; code cache about 8 FPS slower; core pinning no gain (claims 26-27). The expected "low single-digit %" does not hold for ntsync.
+7. A/B list (prior-gtav-94). "esync against ntsync" and "FEX code cache" now have measured answers on one device: ntsync off 18.7 vs 49.9 FPS; code cache about 8 FPS slower; core pinning no gain (claims 26-27). The expected "low single-digit %" does not hold for ntsync. *Corrected 3 Dec 2026 (chain D7.7, D13.56; the source, discussion #2173, "Container"):* the ntsync-off run did not measure esync against ntsync. Its Wine, proton-11.0-2-arm64ec-1, has no esync code and no WINEFSYNC was set, so with ntsync off sync fell back to the wineserver; esync against ntsync is unmeasured. The run shows the cost of losing the one fast sync path.
 8. VSync Half. The earlier reports treat the lock as a trap to remove. For a 30 fps floor it is also a ready-made pacer with a flat p99 of 33.4 ms (claim 34); the lock comes back after every crash (claim 30).
 9. Activation. The kit attributes the owner's "Activation Required" screen to a missing Steam CD key (prior-gtav-109). One Steam Legacy user reports the same screen as a matter of which Rockstar account is linked (claim 31). This does not overturn the owner's finding; it is a second cause to rule out.
 10. Report 10's "40-55 fps, 27-minute test, GameHub 6.2.1 + Turnip v26.2.0" (prior-gtav-114): a video with that device, app and driver in its title exists; its numbers could not be read.

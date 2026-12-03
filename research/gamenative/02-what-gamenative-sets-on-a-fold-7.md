@@ -1,6 +1,6 @@
 # 02. What GameNative sets on a Fold 7 by itself
 
-> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 7 statements below were overturned by later work; each is marked where it stands.
 
 Read in GameNative's source at `645da3f` (1.4.2-prerelease, 2 Dec 2026) and checked against the `v1.4.0` and `v1.4.1` tags. Labels as in the [README](README.md#how-sure-is-this).
 
@@ -89,6 +89,6 @@ From the 2 December probe ([kit/wine/results/2026-12-02-d3d12-probe-1.txt](../..
 - Driver: Wrapper with Turnip Gen8 V30; the wrapper told the game **Vulkan 1.3.284** (`WRAPPER_VK_VERSION`). *Corrected 3 Dec 2026 ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)):* the file names no driver. Wrapper with Turnip Gen8 V30 is the set-up as recorded; the `nolrz` below shows only that the container held a "gen8" driver name.
 - BCn textures emulated on the GPU with the cache (`WRAPPER_EMULATE_BCN=3`, `WRAPPER_USE_BCN_CACHE=1`).
 - `TU_DEBUG=noconform,nolrz`, `VKD3D_SHADER_MODEL=6_0`.
-- The present test ran at 60 per second, which suggests the panel ran at 60 Hz with GameNative in front (not yet read).
+- The present test ran at 60 per second, which suggests the panel ran at 60 Hz with GameNative in front (not yet read). *Corrected 3 Dec 2026 (chain D7.32, D17.26, D16.27):* GameNative's FPS limiter is on at 60 in a new container, and the probe's set-up left it on, so 60 a second fits any panel; the panel's rate with GameNative in front is unread.
 
 The Vulkan 1.3 figure matters for DXVK 3.x ([03](03-components-for-the-adreno-830.md), section 4). *Corrected 3 Dec 2026 ([DXVK track, 03](../upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1):* it does not block DXVK 3.x. DXVK's code asks for Vulkan 1.3 plus a list of required features, so 1.3.284 passes the version check.

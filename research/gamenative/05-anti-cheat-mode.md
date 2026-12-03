@@ -1,6 +1,6 @@
 # 05. The new anti-cheat mode ("Enable Anti-Cheat")
 
-> *Corrected 3 Dec 2026:* 7 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 8 statements below were overturned by later work; each is marked where it stands.
 
 Merged into GameNative on 1 December 2026 (#2548) and part of the 1.4.2 prerelease; not in 1.4.1 and not in our F7 build on `c1dc119` **[doc]**. Read in source at `645da3f`. Labels as in the [README](README.md#how-sure-is-this).
 
@@ -36,7 +36,7 @@ Where: the game's menu › **Edit container** › General › **Enable anti-chea
 
 ## 3. What is about to change
 
-An unmerged branch of 2 December, `hybrid-in-process-sync`, keeps in-process sync on "when the x86-64 Wine can join the server's region" and adds a test that a container's own `PROTON_NO_NTSYNC` stays set **[doc]**. That would remove part of the cost in section 1, step 6. Until it is in a build, assume the slower path **[inferred]**. *Corrected 3 Dec 2026 (chain O16.2):* it was merged on 3 Dec as #2555 (with #2558), the prerelease tag moved to `f674209`, which holds it, and the prerelease's only APK was built from that commit. So in the APK the x86-64 mode keeps in-process sync on and uses userspace ntsync **[doc]**; what that saves is unmeasured. Only builds from before #2555, such as `645da3f`, where the tag pointed on 2 Dec, have the slower path.
+An unmerged branch of 2 December, `hybrid-in-process-sync`, keeps in-process sync on "when the x86-64 Wine can join the server's region" and adds a test that a container's own `PROTON_NO_NTSYNC` stays set **[doc]**. That would remove part of the cost in section 1, step 6. Until it is in a build, assume the slower path **[inferred]**. *Corrected 3 Dec 2026 (chain O16.2):* it was merged on 3 Dec as #2555 (with #2558), the prerelease tag moved to `f674209`, which holds it, and the prerelease's APKs, the standard one and a Quest build, were built from that commit (*corrected again 3 Dec 2026*, chain D16.46: this said "the prerelease's only APK"). So in the APK the x86-64 mode keeps in-process sync on and uses userspace ntsync **[doc]**; what that saves is unmeasured. Only builds from before #2555, such as `645da3f`, where the tag pointed on 2 Dec, have the slower path.
 
 ## 4. What it does not do
 

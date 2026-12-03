@@ -1,7 +1,11 @@
 # Report 05: A Long-Term, Day-One System for Running New Recompilations on the Galaxy Z Fold 7
 
-> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned this claim made here:
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here (each is marked where it stands):
 > - Jet Force Gemini's Android pull request leaves "about 560 lines" of game-specific change (corrected 3 December 2026: about 560 of its 6,900 lines are the game's own; about 640 are not broken down)
+> - Valve's ARM64 Proton 11 ships DXVK and vkd3d-proton as ARM64EC (corrected 3 December 2026, section 4a: since July and August 2026 it builds both as ARM64X; only dxvk-nvapi stays ARM64EC)
+> - GameNative's drivers are "Turnip Gen8 V38, Banners A8xx builds, or the Qualcomm wrapper" (corrected 3 December 2026, section 5: its default is Turnip Gen8 V30; an imported Turnip is a Banners-AIO of 24 Nov 2026 or later, not Banners' A8xx)
+> - OoT: Recompiled's Windows ARM64 self-build is "blocked" (corrected 3 December 2026, section 6.2: possible but manual, as section 6.5 says)
+> - "Try Turnip Gen8 V38 first, then the Qualcomm wrapper" (corrected 3 December 2026, section 6.5 step 5: start on Turnip Gen8 V30; other drivers only after their own probe; not the phone's own driver for Direct3D 12)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md) and [report 04](04-native-arm64-builds-vs-avx-translation.md). It corrects report 04's verdict that Windows ARM64 builds in Wine were "not viable" (a fix landed on November 9, 2026), and it clarifies what the "Ocarina of Time recompile" actually is. Lightly edited for this repository: long quotations were shortened or paraphrased, first-person phrasing was removed, and the source list was appended at the end. Mirrors, third-party download and launcher pages, unvetted forks and low-quality secondary sites were left out of that list. Measured facts are kept apart from inference and estimates. General information, not legal advice.
 
@@ -180,7 +184,7 @@ The 12 GB Fold 7 should expect memory-pressure closures. Anka Native warns that 
    - PR #122 notes that a pure ARM64 client can't load x86-64 or ARM64EC DLLs. GameNative's x86-64 `dxgi.dll` fails with `ERROR_BAD_EXE_FORMAT`.
    - GameNative PR #2132 added "DXVK 2.4.1 wowfix (ARM64 only)", a native aarch64 `d3d11`/`dxgi` build. PR #2157 auto-selects it for one game.
    - The PR #122 author tested ARM64X builds that load in both x64 and ARM64 processes: DXVK 2.7.1 ARM64X (`-marm64x`) and vkd3d-proton from its official CI.
-   - Valve's ARM64 Proton 11.0 has the same gap upstream: it ships these DLLs as ARM64EC, which a pure ARM64 process can't load (per wow-arm64-armada, Steam Frame/Armada).
+   - Valve's ARM64 Proton 11.0 has the same gap upstream: it ships these DLLs as ARM64EC, which a pure ARM64 process can't load (per wow-arm64-armada, Steam Frame/Armada). *Corrected 3 Dec 2026 (Valve's Proton at `e78e123`, tag `proton-11.0-3`: `Makefile.in` lines 736–737, 764–769 and 861–862, commits `784ab1c` and `d5b5b76`; chain D15.43, L2.12, L13.24, D15.37, D15.38, D15.41, D17.38):* since July and August 2026 (DXVK from `784ab1c`, 23 Jul; vkd3d-proton from `d5b5b76`, 6 Aug) Valve's ARM64 Proton 11, 11.0-3 included, builds DXVK and vkd3d-proton as ARM64X: ARM64 and ARM64EC code in one file (`-marm64x`), which by format a pure ARM64 process can load; no run has checked this. Only dxvk-nvapi stays ARM64EC. Valve's Proton reaches the phone only through DroidDeck (L13.24). GameNative's own VKD3D 3.1 and the DXVK builds of its list that were read are x64; its "DXVK 2.4.1 wowfix (ARM64 only)" package was not read.
 
 **What #632 means for recompiles:** the WoW crash came from anti-tamper code copying ntdll, which recompiles don't do. Its own small native ARM64 D3D11 (`d3dclear.exe`) and Vulkan (`vkclear.exe`) programs already presented frames before the fix. A recompile's ARM64 PE was therefore never blocked by #632. It was blocked by the launcher provisioning x64/ARM64EC graphics DLLs (the 0x8664 machine-type DXVK, error 193). The fix in PR #122 removes the remaining general risk for any ARM64 code that uses copied syscall stubs.
 
@@ -367,7 +371,7 @@ local-build/ (user's PC or phone)
 **Which path gives the most reliable driver access:**
 
 1. **In-app adrenotools Turnip in an APK** is best. The app picks the exact driver per game, as Banana Native, Anka Native and OoT Native all bundle or download Turnip.
-2. **GameNative containers through winevulkan** come second. They use the same adrenotools mechanism, with Turnip Gen8 V38, Banners A8xx builds, or the Qualcomm wrapper.
+2. **GameNative containers through winevulkan** come second. They use the same adrenotools mechanism, with Turnip Gen8 V38, Banners A8xx builds, or the Qualcomm wrapper. *Corrected 3 Dec 2026 (chain C12.2, C12.3, C12.6, S12.10, C15.2; GameNative's `manifest.json` at `f674209`, `items.driver`):* GameNative's default for this GPU is Graphics Driver **Wrapper** with **Turnip Gen8 V30**, the set-up the DirectX 12 probe passed on; V38 and an imported Turnip come only after their own probe, and a pass makes a driver eligible, not better. An imported Turnip should be a Banners-AIO of Mesa main from 24 Nov 2026 or later, not Banners' A8xx builds, which are ruled out on this phone. "The Qualcomm wrapper" is no label in the app: it is Graphics Driver Version › System, the phone's own driver, or one of the Qualcomm drivers in GameNative's list (qcom-800.64, the 842 and 8E-800 series, qcom-849 among them); for Direct3D 12 the phone's own driver would most likely stop at feature level 11_1 (untested). The same holds for the driver-selector box in section 6.1's diagram.
 3. **Termux's system-wide Mesa** is last, because it shares one Mesa across everything and carries the KGSL/X11 presentation bugs above.
 
 ---
@@ -420,6 +424,8 @@ paths:
 results: []   # filled by harness
 ```
 
+*Corrected 3 Dec 2026 (chain D2.29, D2.32, D2.33, D2.34, L2.12; VKD3D-Proton v3.1 `4522cc1` and DXVK v3.2 `1011dd9`, their release archives and `package-release.sh`, read 3 Dec 2026):* the `blocked` status above disagrees with section 6.5, which marks the same self-build "possible, manual", and 6.5 is right. The obstacle is the build host (Windows 11, Visual Studio 2022's clang and WSL2 for the decompilation step), not the loader. Its Direct3D 12 renderer then needs ARM64X vkd3d-proton and DXGI DLLs from VKD3D-Proton's and DXVK's CI or their build recipes, since neither project's release carries them; no run has checked this route. Read the row as `status: possible-manual`.
+
 ### 6.3 Components and licences
 
 | Component | Builds on | Licence (verify before release) |
@@ -453,7 +459,7 @@ results: []   # filled by harness
 2. **Classify.** Assets are PE `0x8664` (setup and portable), with no APK or ARM64 build. The source repo exists, but its README is stale (0.3.4) and it holds one commit.
 3. **Select path.** APK: none. Self-build to Windows ARM64: the build needs the WSL decomp step plus RT64 D3D12 → vkd3d-proton ARM64X. Mark it "possible, manual" because source-to-release parity is uncertain. Fallback: rank 3.
 4. **Install.** Unpack the portable archive on the PC, adb-push it to the GameNative imports folder, register a custom game with the VKD3D-Proton DLL set and FEX 2611 INTERMEDIATE.
-5. **Driver.** Try Turnip Gen8 V38 first, then the Qualcomm wrapper.
+5. **Driver.** Try Turnip Gen8 V38 first, then the Qualcomm wrapper. *Corrected 3 Dec 2026 (chain C12.2, C12.3, C12.4, C15.9, O12.1, O12.2, L15.1, C15.2, O11.6; D2.32, which records this step, is partly replaced by C12.2, C15.9 and L15.1):* in GameNative a Direct3D 12 game starts on Wrapper with Turnip Gen8 V30, the set-up the DirectX 12 probe passed on (C12.2). Other drivers follow the order the chain set for GTA V (C12.3): V38 and a Banners-AIO of 24 Nov 2026 or later only after their own probe (C12.4, O12.1), where one that fails a must line (12_0, tiled buffer and texture ok) is out, since a pass makes a driver eligible, not better; then one A/B against V30 in the same container (O12.2, C15.9). Not the phone's own Qualcomm driver (Graphics Driver Version › System): VKD3D-Proton would most likely stop there at feature level 11_1 and shader model 6.0 (L15.1, C15.2; untested, O11.6).
 6. **Validate.** The harness runs the workload in §7. The user selects their own NTSC-U 1.0 ROM in the launcher, which checks the SHA-1.
 7. **Record.** The manifest gets the results. If it fails, the selector offers SoH Android (v9.3.1-ports.2) as the "same game, different port" alternative, and the WebGPU browser page as an experiment.
 

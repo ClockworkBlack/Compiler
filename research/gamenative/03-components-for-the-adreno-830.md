@@ -1,6 +1,6 @@
 # 03. Components: which drivers, Wine, FEX, DXVK and VKD3D the Fold 7 can use
 
-> *Corrected 3 Dec 2026:* 10 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 13 statements below were overturned by later work; each is marked where it stands.
 
 Everything GameNative offers for download comes from one list, `manifest.json` in its repository. This page sorts that list (read at `645da3f`, 2 Dec 2026) for an Adreno 830, then adds what is newer outside the app. Labels as in the [README](README.md#how-sure-is-this).
 
@@ -8,7 +8,7 @@ Everything GameNative offers for download comes from one list, `manifest.json` i
 
 | Part | Use first | Then try | Leave alone on a Fold 7 |
 |---|---|---|---|
-| GPU driver | **Turnip Gen8 V30** (the default) | Turnip Gen8 V38; "System" (the phone's own 512.800.39); Qualcomm **qcom-800.64** | Drivers for Adreno 6xx/7xx, 840 and 85x (section 1) |
+| GPU driver | **Turnip Gen8 V30** (the default) | Turnip Gen8 V38; "System" (the phone's own 512.800.39); Qualcomm **qcom-800.64**. *Corrected 3 Dec 2026 (chain C12.3, O17.6):* for GTA V the order is fixed: probe V30, V38 and an imported Banners-AIO build of 24 Nov 2026 or later before Enhanced's first start; V30 starts the game; then one A/B, V30 against that AIO; then V38's own game A/B, then qcom-800.64 or an imported zip; System only as Legacy's Direct3D 11 fallback (section 1) | Drivers for Adreno 6xx/7xx, 840 and 85x (section 1) |
 | Wine | **proton-11.0-2-arm64ec-13** (default), or our F7 Wine 7014 for GTA V | proton-11.0-3-arm64ec-1 | The x86-64 builds, except as a last resort |
 | FEX | The container's version; **2611-gn-13** for new containers | — | Older than 2611 |
 | DXVK (DirectX 8–11) | **2.4.1-gplasync** (default) | DXVK-GPLASYNC 2.7.1-1 | **DXVK 3.x until tested**: it needs Vulkan 1.4, and GameNative tells games 1.3 (section 4). *Corrected 3 Dec 2026 (section 4):* DXVK's code asks for Vulkan 1.3, so 1.3 does not block 3.x; it waits for a GTA V baseline on 2.4.1-gplasync |
@@ -32,7 +32,7 @@ The Fold 7 runs Qualcomm's driver **512.800.39** (`0x80320027`) **[F7]** ([STATE
 | 8E-805.0, v805 | Qualcomm 805 branch | Named for the 8 Elite; untested here **[lead]** |
 | Rutabaga-26.10.10 | Turnip for Adreno 85x (8 Elite Gen 6) | GameNative's default for those chips only (#2503) |
 
-**Made for other GPUs** (by their names and GameNative's own defaults) **[inferred]**: Turnip v27.0.0-R1 and every v24.x–v26.x build (Adreno 6xx/7xx; GameNative's default for those is "Turnip v26.2.0 R4"), "Turnip v26.1.0 A12 Fix" (Adreno A12), qcom-842.x and "8eGen5-842.x" (Adreno 840), qcom-849, qcom-840, qcom-837, Adreno_819, Adreno_814, v762 and adreno_762.10.
+**Made for other GPUs** (by their names and GameNative's own defaults) **[inferred]**: Turnip v27.0.0-R1 and every v24.x–v26.x build (Adreno 6xx/7xx; GameNative's default for those is "Turnip v26.2.0 R4"), "Turnip v26.1.0 A12 Fix" (Adreno A12), qcom-842.x and "8eGen5-842.x" (Adreno 840), qcom-849, qcom-840, qcom-837, Adreno_819, Adreno_814, v762 and adreno_762.10. *Corrected 3 Dec 2026 (GameNative v1.4.1 (`14c5905`) `manifest.json` lines 205–237; [Adreno 830, custom drivers](../adreno-830/notes/custom-drivers.md), the v842.6 release note and the GameHub drivers' release feed; chain D12.48, L12.9, C12.6):* no source states an Adreno 840 target for the 842 drivers. The list holds qcom-842.19, qcom-842.16 and qcom-842.13 (undated), 8eGen5-842.8 (id and name), 8Elite2-842.6 (its id; the app shows it as "8eGen5-842.6") and 842.1 (shown as "qcom-842.1"). A v842.6 build is labelled "extracted from 8 gen 5 device for Elite devices" **[doc]**. 842.6 and 842.8 are out for this phone by age, not by GPU: the GameHub builds of both date from 27 Oct 2025 **[doc]**. The chain rules out no other 842 build; 842.13 to 842.19 are untested here.
 
 **Newer than the app's list** (import through Settings › Emulation › **Driver Manager**) **[doc]**:
 
@@ -44,7 +44,7 @@ The Fold 7 runs Qualcomm's driver **512.800.39** (`0x80320027`) **[F7]** ([STATE
 | Banners-Turnip `v27.0.0-20261202` | 2 Dec 2026 | Automated builds from Mesa main, several a day. Its June–September releases carried an A8xx file, and their notes say to add `TU_DEBUG=sysmem` if an A830 looks glitchy **[report]**; the newest release was not opened |
 | Qualcomm 800.72 | — | Listed in another app's (WinNative's) release notes **[report]**; not in GameNative |
 
-Order to try on a game that misbehaves (one change per test, cool start each time, as in [FPS report 07](../fps/07-proving-a-30-fps-floor.md)) **[inferred]**: Turnip Gen8 V30 → Turnip Gen8 V38 → System → qcom-800.64 → an imported V39/V40. Known configs in GameNative's database were made on whatever their senders used; GameNative's crowd data has no per-driver breakdown for the Fold 7 ([04](04-features-and-settings.md), section 9).
+Order to try on a game that misbehaves (one change per test, cool start each time, as in [FPS report 07](../fps/07-proving-a-30-fps-floor.md)) **[inferred]**: Turnip Gen8 V30 → Turnip Gen8 V38 → System → qcom-800.64 → an imported V39/V40. *Corrected 3 Dec 2026 (chain C12.3, O12.1, O12.2, O17.6, C12.6, D17.35, C15.2):* GTA V follows one order. Before Enhanced's first start, run the DirectX 12 probe on V30, V38 and a Banners-AIO build of 24 Nov 2026 or later (R3 optional); a driver that fails a must line (12_0, tiled buffer and texture lines ok) is out. V30 starts the game, since a pass makes a driver eligible, not better. After it, one A/B of V30 against that AIO with `nolrz` the same on both; V38's own game A/B after that, then qcom-800.64 or an imported zip. System is only Legacy's Direct3D 11 fallback: for DirectX 12 it would most likely stop at 11_1 (untested). An imported Turnip should be built from Mesa main of 24 Nov 2026 or later, a Banners-AIO and not Banners' A8xx. Known configs in GameNative's database were made on whatever their senders used; GameNative's crowd data has no per-driver breakdown for the Fold 7 ([04](04-features-and-settings.md), section 9).
 
 ## 2. Wine and Proton
 

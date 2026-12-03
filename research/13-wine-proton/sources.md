@@ -25,8 +25,8 @@ Read on 2 December 2026. *Corrected 3 Dec 2026 ([02](02-open-questions-answered.
 | same | "Wire up support for using TPIDRRO as CPU core index on Linux" | `2d4f40b` | 2 Nov 2026 |
 | same | PR #6169, K1r0h's SHUFPS lowering, merged | `2498816` | 26 Nov 2026 |
 | same | main head (349 commits after FEX-2611.1) | `efe2bb7` | 2 Dec 2026 |
-| [K1r0h/FEX](https://github.com/K1r0h/FEX) | tag `FEX-2611.1-xla`, `README-XLA.md` (lazy AFP) | `56435ea` | 27 Nov 2026 |
-| [utkarshdalal/GameNative](https://github.com/utkarshdalal/GameNative) | tag `v1.4.2-prerelease`; the 42 changes after `v1.4.1`; #2489 (gn-8 to the manifest), #2518, #2549, #2550, #2552 | `645da3f` | 2 Dec 2026 |
+| [K1r0h/FEX](https://github.com/K1r0h/FEX) | tag `FEX-2611.1-xla`, `README-XLA.md` (lazy AFP). *Corrected 3 Dec 2026 (chain D13.19, D4.14):* the fork's repository is now named FEX-xla | `56435ea` | 27 Nov 2026 (*corrected 3 Dec 2026:* 28 Nov 2026, 03:36 UTC) |
+| [utkarshdalal/GameNative](https://github.com/utkarshdalal/GameNative) | tag `v1.4.2-prerelease`; the 42 changes after `v1.4.1`; #2489 (gn-8 to the manifest), #2518, #2549, #2550, #2552. *Corrected 3 Dec 2026 (chain D16.46, D16.49):* the tag first pointed at `0c0650e`, then at `645da3f` on 2 Dec, and since 3 Dec at `f674209` (47 changes after `v1.4.1`); the release and its APKs date from 3 Dec | `645da3f` | 2 Dec 2026 |
 | [bylaws/liblinkernsbypass](https://github.com/bylaws/liblinkernsbypass) | PR #6 head (open); master head | `6b34518`; `aa39758` | 9 Nov 2026; 10 Sep 2024 |
 | [wine-mirror/wine](https://github.com/wine-mirror/wine) | tags `wine-11.22`, `wine-11.23`; master head; `dlls/kernelbase/debug.c`; 2026 history of `dlls/wineandroid.drv` (51 commits) | master `7736055` | 13 and 27 Nov; 2 Dec 2026 |
 | [mesa/mesa](https://gitlab.freedesktop.org/mesa/mesa) | tags `26.3-branchpoint`, `mesa-26.3.0`, `mesa-26.3.1`, `mesa-26.2.8`; main head; the A8xx and `tu/kgsl` commits named in 02, question 10 | main `a41b0ca` | 15 Oct; 9, 18 and 25 Nov; 3 Dec 2026 |
@@ -89,4 +89,4 @@ Read on 2 December 2026. *Corrected 3 Dec 2026 ([02](02-open-questions-answered.
 
 - WineHQ's Bugzilla and GitLab *web pages* sit behind an anti-bot check ("Making sure you're not a bot"). Their APIs answer, and 03 uses them. The review notes of merge request !11829 need a WineHQ login.
 - Reddit and YouTube pages (blocked or rate-limited), including a Box64 vs FEXCore comparison on a Snapdragon 8 Gen 2.
-- The full asset list of GameNative's `v1.4.2-prerelease` page (the expanded-assets fetch failed; the page shows two assets).
+- The full asset list of GameNative's `v1.4.2-prerelease` page (the expanded-assets fetch failed; the page shows two assets). *Corrected 3 Dec 2026 (chain D16.4, D16.46):* on 2 Dec no release existed, so the two were the tag's source archives; since 3 Dec the release lists two APKs beside them.

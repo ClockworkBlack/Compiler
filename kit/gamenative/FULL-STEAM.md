@@ -1,6 +1,6 @@
 # GTA V Legacy: start it once through Valve's full Steam client, on the phone
 
-> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 7 statements below were overturned by later work; each is marked where it stands.
 
 **Goal.** Do on the Fold 7 what people with *Activation Required* say fixes it on a Windows PC: start GTA V Legacy once through Valve's full Steam client (not GameNative's headless host), with Rockstar's own launcher, then go back to the normal fast setup. *Corrected 3 Dec 2026 ([README](README.md), "What is established"):* no source says a start through Steam on a PC clears this message; the one report (a Windows 11 PC) was cleared only by redeeming Steam's CD key in Rockstar's launcher. The reasons that stand: Rockstar Support's own steps need Legacy installed in Valve's client ([README](README.md), "Before asking Steam Support"), and, unproven, Valve's own `steam.exe` running next to Rockstar's launcher.
 
@@ -57,7 +57,7 @@ The full client GameNative ships for *Normal* is from December 2022. GameNative'
   - it writes Steam's current build id and the manifests of the depots GTA V uses;
   - it lists those depots under `SharedDepots` in GTA V's own manifest, as Steam does;
   - the client then sees the redistributables as up to date, and nothing is left to download.
-- **Why skipping the download is safe:** GameNative already installs the same runtimes as wincomponents (`SteamRedistDepots.kt`). It also marks Steam's VC++ and DirectX install steps as already run (`SteamInstallScriptRegistry.kt`), so the missing installers are never needed.
+- **Why skipping the download is safe:** GameNative already installs the same runtimes as wincomponents (`SteamRedistDepots.kt`). It also marks Steam's VC++ and DirectX install steps as already run (`SteamInstallScriptRegistry.kt`), so the missing installers are never needed. *Corrected 3 Dec 2026 (GameNative `c1dc119`: `SteamRedistDepots.kt` lines 15–28, `SteamInstallScriptRegistry.kt` lines 21–22, 86–103 and 126–139; the same at v1.4.1; chain D8.45):* at every start of a Steam game GameNative turns on the matching wincomponents (228984 → `vcrun2012`, 228990 → `direct3d` and `xaudio`). It writes Steam's "already run" marks for DirectX June 2010, .NET 4.8 and VC++ 2008, 2010 and 2013–2022, and for the redistributable steps in the game's own install scripts. It writes none for VC++ 2012, depot 228984's runtime, so whether Valve's client tries VC++ 2012's install step at the first **Play** is untested.
 - **Fallback:** without live Steam data (offline, error, 10 s timeout) it writes the old stand-in.
 - **Not affected:** Headless, and containers that do not run real Steam. *Corrected 3 Dec 2026 (chain D8.36):* this said "Headless and the other modes", but Light and Ultra Light start the same full client as Normal, so 0005 acts there too.
 
