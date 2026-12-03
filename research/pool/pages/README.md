@@ -61,7 +61,7 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
 
 - **nfl-street-reborn-blog** [doc] · checked weekly · not read yet
   - NFL Street Reborn's updates and install guides (Windows, macOS, Steam Deck so far)
-  - *Why:* A new post can be a new build or a new platform guide. The old how-to-play-online page answers 404 since late 2026 (report 02 cites it).
+  - *Why:* A new post can be a new build or a new platform guide. The old how-to-play-online page answered 404 on 3 Dec 2026 (report 02 cites it).
   - https://www.nflstreetreborn.com/blog
 
 - **samsung-security-bulletin** [vendor] · checked weekly · not read yet
