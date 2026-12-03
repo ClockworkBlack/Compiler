@@ -13,7 +13,7 @@
 | Current lead | **Wick3dPhant0m**, from November 30, 2026 (per `MAINTAINERS.md` and the v0.3.54 notes) |
 | Upstream | **nxnative** by seedds (github.com/seedds/nxnative): Switch/Switch 2 games run natively on Apple silicon with NVN→Metal, MIT-licensed |
 | Official home | `https://git.eden-emu.dev/moceure/BananaNative`, which redirects to Wick3dPhant0m/BananaNative after the transfer; the README also names a GitHub repo (github.com/moceure/BananaNative) that has been unreachable since November 8, 2026 |
-| License | **MIT**: "Copyright (c) 2026 seedds", "Swap2-Native contributors", "EddizEge (file-backed memory pools, from Anka Native)". Exception: the bundled Ryujinx shader translator is GPL-3.0-or-later ([09](09-compiler-project-relevance.md), section 9.1). |
+| License | **MIT**: "Copyright (c) 2026 seedds", "Swap2-Native contributors", "EddizEge (file-backed memory pools, from Anka Native)". Exception: the bundled Ryujinx shader translator is GPL-3.0-or-later ([09](09-compiler-project-relevance.md), section 9.1). *Corrected:* upstream Ryujinx's translator is MIT; the GPL-3.0-or-later parts are one Eglantine-derived translator file and the Eden-derived frame generation, and the Android app is GPL-3.0-or-later as a whole ([design-patterns study, 06](design-patterns-and-engines/06-licensing-and-legal.md)). |
 | Source availability | Full source, plus ZIP/TAR.GZ on every release; Forgejo CI (`.forgejo/workflows`) |
 | Languages (repo stats, Dec 2, 2026) | C 46.6%, Python 27.8%, Java 14.2%, Objective-C 6.1%, Assembly 1.7% |
 | Android package IDs | `dev.nxnative.android` ("Banana Native test" build) / `dev.nxnative.android.play` ("Banana Native", built with `-PnxPlay=true`) |

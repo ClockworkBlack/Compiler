@@ -2,7 +2,7 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026, evening (report 13 on Banana Native; a cooler is now on hand).
+**Last updated:** 2 December 2026, late evening (report 13 on Banana Native and its design-patterns study: Banana Native's app is GPL-3.0-or-later as a whole; a cooler is now on hand).
 
 ## The phone (from its own logs)
 
@@ -35,6 +35,8 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 **GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
 
 **Banana Native F7 build 3** (`banana/`): v0.3.54 plus upstream #629, #776, #661, #697 and our patches 0001–0014. Built in CI; no log yet.
+
+**Licence of the Banana Native F7 builds:** Banana Native's Android app is GPL-3.0-or-later as a whole (its README and `android/NOTICE.md`, 2 Dec), not MIT with one GPL translator. Every F7 APK that is published needs its Corresponding Source beside it (the upstream tag, the picks, our patches, the build scripts) and the upstream notices kept ([design-patterns study, 06](13-banana-native/design-patterns-and-engines/06-licensing-and-legal.md)). Open item 10.
 
 **Banana Native F7 build 4** adds patch 0015, **Settings › Automatic settings** (off by default): in open areas or while the phone is warm the game holds 20 fps and, in Ocarina, sets Draw distance Medium (Short when warm) with Fog Light, then gives the player's settings back after 30 s calm. Keep it off for run A and the flicker A/B.
 
@@ -73,6 +75,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
 8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8). The cooler can now be measured: proof-plan run E, in low mode, powered from the wall.
 9. **Banana Native's key change:** the next official release installs as a new app under the new team's key, no earlier than about 12 December (at least two weeks after 28 November, per the v0.3.54 notes; report 13). Back up saves and export the pack first.
+10. **Banana Native F7 licence compliance:** add `LICENSES/` and a `NOTICE.md` to `banana/`, and have the build workflow publish a source archive of the exact tree beside each APK ([design-patterns study](13-banana-native/design-patterns-and-engines/README.md), 06 and 08). Its roadmap's other items (the `f7.launch@1` contract, `gfxinfo` and Shizuku telemetry, `cmd game` probes for every engine, a certificate-pinned updater) come after the items above.
 
 ## Stale statements fixed on 2 December 2026
 
@@ -80,6 +83,7 @@ What newer work overturned, and where it was corrected. If you find another, fix
 
 | File | Said | Now |
 |---|---|---|
+| `research/13-banana-native/` (README, 01, 09) | Banana Native is MIT code with one bundled GPL-3.0-or-later Ryujinx shader translator | The Android app is GPL-3.0-or-later as a whole; upstream Ryujinx's translator is MIT; the GPL parts are an Eglantine-derived mesh file and Eden-derived frame generation (design-patterns study, 06) |
 | `research/STATE.md` | No cooler | A Black Shark Magnetic Cooler 6 Pro is on hand since 2 Dec; not yet used in a logged session (open item 8) |
 | `kit/manifests/gtav-legacy.json` | Cap 40, adaptive on, "VSync Half locks 30 fps", a `cap` test with 40 as the base | Cap 30, adaptive off, 40 only as the `cap` experiment's arm B; VSync Half is half the presentation rate; low-priority notes on the `sync`, `fast-yield`, `fex-cache`, `cores`, `dxvk` and `power-control` tests |
 | `kit/manifests/oot-switch2.json`, `templates/switch2-runner.json`, `kit/watch/projects.json`, `kit/colab/banana-pack.ipynb` | Banana Native at `moceure` (GitHub or Forgejo); caps 60/30/20/15; `gpu-clock` credited to Swap2-Native; Settings > Share log | `git.eden-emu.dev/Wick3dPhant0m/BananaNative` (the address the F7 build already downloads from); real caps 60/30/20; `gpu-clock` is an Odin 3 measurement of a switch that adds heat; game page > Storage > Share log |
