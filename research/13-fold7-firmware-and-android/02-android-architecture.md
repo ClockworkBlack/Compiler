@@ -1,6 +1,6 @@
 # 02 Android architecture on the Fold 7
 
-> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
 
 The layers between the chip and our apps, with what each means for GameNative, Banana Native, Dolphin and the kit. Checked text; each claim's check is in [07-verification-ledger.md](07-verification-ledger.md). "Property dump" means the `getprop` output of an SM-F966U (the carrier Fold 7) on One UI 8.0 ([01-firmware.md](01-firmware.md), 1.1).
 
@@ -37,7 +37,7 @@ The layers between the chip and our apps, with what each means for GameNative, B
 - **Pages and addresses:** 4 KB pages (the "-4k" suffix; `ro.boot.hardware.cpu.pagesize=4096`) [F7: property dump]. With 4 KB pages the kernel's default virtual address size is 39 bits, and the S25+ config does not change it [8E: source], so user space has 512 GiB of addresses [inferred for the Fold 7]. x86-64 code expects 47 bits, which FEX and Box64 already handle. The system image is built ready for 16 KB pages (`ro.product.cpu.pagesize.max=16384`), but the kernel runs 4 KB [F7: property dump].
 - **Kernel hardening (S25+ source, generic config):** ShadowCallStack, Clang CFI, PAC folded into the shadow stack; kernel BTI off; `COMPAT=y` (the kernel could run 32-bit code, but the phone ships no 32-bit user space) [8E].
 - **RAM Plus:** Samsung's page says it uses storage; SamMobile found it to be compressed RAM (zram) only [report, Apr 2025]. The S25+ kernel can write zram pages back to storage (`CONFIG_ZRAM_WRITEBACK=y`) [8E], which would square the two. `adb shell cat /proc/swaps` (and, if readable, `/sys/block/zram0/backing_dev`) settles it on the phone.
-- **Security:** SELinux enforcing, seccomp for apps, cgroups v2. Samsung's own kernel protections are mostly compiled out in this generation (chapter 01, 1.4).
+- **Security:** SELinux enforcing, seccomp for apps, cgroups v2. Samsung's own kernel protections are mostly compiled out in this generation (chapter 01, 1.4). *Corrected 3 Dec 2026 (Samsung's `gki_sec_defconfig` at the S25+ mirror's import commit `aa4ef59` and in the S25 SM-S931B release, the same file; chain D10.49, O10.9; chapter 01, 1.4):* they are built. Samsung's config sets UH, RKP, KDP, FIVE, PROCA, GAF, DEFEX and `CRYPTO_SKC_FIPS` to `y`, beside DSMS, Kumiho and Knox network monitoring [8E: S25+ and S25 source]; this report had read the mirror after its uploader switched them off. For the Fold 7 this is [inferred] from the shared vendor tree; its own package is unread.
 - **No Rust:** the S25+ source has no Rust drivers [8E].
 
 ## 2.3 Treble: the vendor interface

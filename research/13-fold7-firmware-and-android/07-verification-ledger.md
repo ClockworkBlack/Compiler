@@ -1,6 +1,6 @@
 # 07 Verification ledger
 
-> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
 
 Every claim of the first draft, each unconfirmed point, deduction and lead in it, and what the check of 2 December 2026 found. The chapters (01–05) already carry the corrected text; this file shows the working. Sources are listed in [sources.md](sources.md).
 
@@ -45,7 +45,7 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | fw-21 | GPU firmware: GMU, SQE, zap shader, signed, loaded by KGSL | **confirmed** | Named: `gen80000_sqe.fw`, `gen80000_gmu.bin`, `gen80000_zap.mbn`, `gen80000_aqe.fw` | [8E: S25+ KGSL source; OnePlus 13 file list] |
 | fw-22 | Secure boot from fuses; AVB 2.0 with rollback indexes | **confirmed** | The Fold 7 reports `green` and `locked` | [doc]; [F7: property dump] |
 | fw-23 | The Knox warranty bit blows for good with unofficial images | **confirmed** | `ro.boot.warranty_bit=0` on an untouched phone | [vendor]; [F7: property dump] |
-| fw-24 | DEFEX, RKP and Samsung's kernel hardening stop privilege abuse, even by root | **corrected** | In the same-chip config UH, RKP, KDP, DEFEX, FIVE and PROCA are off; DSMS, KNOX_NCM and Kumiho are on | [8E: S25+ source, third-party mirror]; [inferred for the Fold 7] |
+| fw-24 | DEFEX, RKP and Samsung's kernel hardening stop privilege abuse, even by root | **corrected** | In the same-chip config UH, RKP, KDP, DEFEX, FIVE and PROCA are off; DSMS, KNOX_NCM and Kumiho are on. *Corrected 3 Dec 2026 (Samsung's `gki_sec_defconfig` at the S25+ mirror's import commit `aa4ef59` and in the S25 SM-S931B release at `f51ca7b`; chain D10.49, O10.9; [01](01-firmware.md), 1.4):* that was the mirror's head, after its uploader switched them off. Samsung's own config sets all six to `y`, with GAF and `CRYPTO_SKC_FIPS`, so the source does not contradict the draft; what the protections stop was not checked, and the Fold 7's own package is unread | [8E: S25+ source, third-party mirror]; [inferred for the Fold 7] |
 | fw-25 | `ro.boot.other.locked=1` hides OEM unlocking, on every region since One UI 8 | **confirmed** | Set on the Fold 7 | [report: SammyGuru, Android Authority]; [F7: property dump] |
 | fw-26 | SELinux enforcing | **confirmed** | The build enforces; `ro.boot.selinux=permissive` in the dump is only the boot loader's request | [F7: property dump]; [inferred] |
 | fw-27 | Odin and Smart Switch cannot go below the binary ("SW REV CHECK FAIL") | **confirmed** | | [doc: samdb] |

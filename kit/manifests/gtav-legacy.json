@@ -37,7 +37,7 @@
         "Container: bionic; Wine proton-11.0-2-arm64ec-13 or newer (GameNative's defaults); FEX: keep the container's version. New containers get 2611-gn-7 in the installed v1.4.1, 2611-gn-9 in an F7 build on c1dc119 and 2611-gn-13 on master since 2 Dec 2026 (PR #2552, the v1.4.2-prerelease); gn-9 to gn-13 add only code-map recording, nothing for play (report 13, Wine and Proton)",
         "DX wrapper: keep the container's DXVK settings (GameNative's default is 2.4.1-gplasync with async shader compiling); the launch override does not touch them",
         "FPS limiter (Target FPS, in the in-session quick menu) 30 from the first minute; it starts at 60. Automatic FPS reduction (the adaptive cap) off: official GameNative's next step under 30 is 23. A cap of 40 with the adaptive cap on (official 40, 30, 20; the kit's build 40, 30, 24, 20) is only the `cap` experiment (FPS research 04)",
-        "Settings: 'Upload FEX code data' off",
+        "Settings › Emulation › 'Upload FEX code maps' off (named 'Upload FEX code data' in builds after v1.4.1, the F7 build included)",
         "In game: Graphics > VSync off, 1280x720, the Normal preset first. VSync Half is not a 30 fps lock: it is half the rate of the game's presentation path (31.3 fps on one measured device, possibly 60 under Gamescope at 120 Hz). After a crash the game can reset settings.xml to 800x600 and VSync Half: check before each session",
         "GTA Online needs BattlEye and does not run under Wine: story mode only. If the launcher stops at BattlEye, Rockstar's -nobattleye option starts story mode without it",
         "Never pick Vortek on Android 17 (the owner's phone runs Android 16; this applies after a firmware update)"
@@ -61,8 +61,10 @@
       },
       "driver_order": [
         "Turnip Gen8 V30 (GameNative's default)",
-        "the newest Turnip Gen8 GameNative offers",
-        "Qualcomm wrapper"
+        "Then the one driver A/B, once a version of GTA V runs: a Banners-AIO zip of Mesa main dated 24 Nov 2026 or later (The412Banner/Banners-Turnip releases), imported through Settings › Emulation › Driver Manager › Import ZIP from device, with TU_DEBUG=noconform,nolrz (the game's menu › Edit container › Environment) so that nolrz matches V30, since GameNative adds nolrz only to driver names with 'gen8'; A, B, A, B, each from a cool start (research/turnip-adreno830/06)",
+        "StevenMXZ's Turnip v27.0.0-R3 (tag v40), optional, also with TU_DEBUG=noconform,nolrz",
+        "Outside the A/B: System (the game's menu › Edit container › Graphics › Graphics Driver Version › System), the phone's own Qualcomm driver, as Legacy's DirectX 11 fallback after a Turnip fault only",
+        "Corrected 3 Dec 2026 (chain C12.3, O12.2, L12.6, L12.10, D17.35; GameNative's manifest.json at v1.4.1 and on master): the second entry was 'the newest Turnip Gen8 GameNative offers', which is Turnip Gen8 V38, older than Mesa's 24 Nov private-memory fix, and the third a 'Qualcomm wrapper'. V38 is probed first and has its own later game A/B (chain O12.1, O17.6), not this one"
       ],
       "observability": {
         "logcat_patterns": [
@@ -104,7 +106,7 @@
           "PROTON_NO_NTSYNC": "1"
         }
       },
-      "note": "Low priority: on a Xiaomi 17T Pro ntsync off was 62% slower with a crash after about 90 s (FPS research 04). Kept as a check, not an expected gain."
+      "note": "Low priority: on a Xiaomi 17T Pro ntsync off was 62% slower with a crash after about 90 s (FPS research 04). Kept as a check, not an expected gain. Corrected 3 Dec 2026 (chain L7.5, O17.5; research/STATE.md, 'Decisions already made'): skip this arm. ntsync stays on, a standing decision, and no A/B runs are spent on it; the arm stays in the list because the kit's own launch test uses it (kit/tests/test_tools.py)."
     },
     {
       "id": "fast-yield",
@@ -132,7 +134,7 @@
           "FEX_DISKCACHE": "1"
         }
       },
-      "note": "Launch each arm once to warm it, then measure the second launches. GameNative's own FEX code caches were about 8 fps slower on a Xiaomi 17T Pro (FPS research 04): leave those off in both arms."
+      "note": "Launch each arm once to warm it, then measure the second launches. GameNative's own FEX code caches were about 8 fps slower on a Xiaomi 17T Pro (FPS research 04): leave those off in both arms. Corrected 3 Dec 2026 (chain O17.5, D17.32; FPS research 04, the settings table): no measurement bears on this arm. The 8 fps figure was read with GameNative's own setting (Use FEX code caches, GameNative 1.3.0), not with FEX_DISKCACHE, so it says nothing about arm B: there is no basis for a gain or a loss."
     },
     {
       "id": "cores",

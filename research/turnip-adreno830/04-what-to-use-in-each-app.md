@@ -25,7 +25,7 @@ For the owner's apps on the SM-F966U1, with the menu paths as the apps name them
 1. Download the driver zip on the phone. Do not unzip it.
 2. GameNative: **Settings › Emulation › Driver Manager** ("Install or remove custom graphics driver packages") › **Import ZIP from device**, and pick the zip.
 3. Open the game's **Edit container** › **Graphics** tab. Leave **Graphics Driver** on **Wrapper**, and set **Graphics Driver Version** to the imported driver.
-4. **Edit container** › **Environment** tab › **Environment Variables**: if the new driver's name has no "gen8" in it, add `nolrz` to `TU_DEBUG`, for example `TU_DEBUG=noconform,nolrz`. The first comparison then changes only the driver, not LRZ.
+4. **Edit container** › **Environment** tab › **Environment Variables**: if the new driver's name has no "gen8" in it, add `nolrz` to `TU_DEBUG`, for example `TU_DEBUG=noconform,nolrz`. The first comparison then changes only the driver, not LRZ. *Corrected 3 Dec 2026 (GameNative's `EnvironmentTab.kt` and `SettingsEnvVars.kt` at v1.4.1, `14c5905`):* the tab has no "Environment Variables" heading: in the game's menu › **Edit container** › **Environment**, tap the `TU_DEBUG` row and tick `nolrz`.
 5. Play, write down the driver name the game or the probe reports, and switch back the same way.
 
 Which driver to import, in order: a **Banners-Turnip "Banners-AIO"** zip dated 24 November or later, then **StevenMXZ "Turnip v27.0.0-R3"** ([03](03-community-builds.md#6-which-build-to-try-for-what)). The full A/B, with its stop rules, is in [06](06-test-plan.md).
@@ -37,7 +37,7 @@ Which driver to import, in order: a **Banners-Turnip "Banners-AIO"** zip dated 2
 | `sysmem` | Renders without GMEM tiling, straight to memory | First thing to try when an A830 game glitches (Banners' tip). It moves more data, so expect more power and heat **[inferred]** |
 | `gmem` | Forces tiled rendering | Testing only |
 | `nolrz` / `nolrzfc` | Turns off the early depth buffer, or only its fast clear | Already on with "gen8" drivers. Try removing it on a current driver, since the A8xx LRZ fixes landed in November |
-| `nocb` | Concurrent binning off | Already forced in whitebelyash-based A8xx builds |
+| `nocb` | Concurrent binning off | Already forced in whitebelyash-based A8xx builds. *Corrected 3 Dec 2026 (chain D12.19, D12.26, D12.59, D17.39, D17.40; [STATE](../STATE.md), "The GPU and its drivers"; the [Adreno 830 report](../adreno-830/README.md), section 10.2; GameNative's `XServerScreen.kt`, `EnvVarInfo.kt`, `SettingsEnvVars.kt` and `BestConfigService.kt` at v1.4.1, `14c5905`):* not in V30, GameNative's default, though V30 comes from whitebelyash's `mesa-tu8` fork: the forced `nocb` is in his gen8 patch stack, which Banners' A8xx zip carries, and most likely GameNative's Turnip Gen8 V38. A new container's `TU_DEBUG` is `noconform`, and at launch GameNative appends `nolrz` for any driver whose name has "gen8". V30 turns concurrent binning off for `TU_DEBUG=nocb`, a running query, its per-pass timing check, or "LRZ fast clear disabled" while an LRZ view exists, and under `nolrz` none exists (read at `d185f62a24` on 3 Dec). So binning stays on; but with DXVK and vkd3d V30 prefers direct (sysmem) passes, which have it patched out, so in GTA V few passes most likely bin **[inferred]**. GameNative's Environment tab cannot add `nocb`: its `TU_DEBUG` row is a list of 26 ticks without it, and ticking one drops any value not on the list (the same at `f674209`). The game's menu › **Export config**, `nocb` added to `TU_DEBUG` in that file, then **Import config** should carry it, since the import keeps the variables as written **[inferred]**, untested |
 | `noubwc` | No framebuffer compression | Debugging corruption only; costs bandwidth |
 | `flushall`, `syncdraw` | Flush or wait after every command or draw | Debugging hangs only; very slow |
 | `deck_emu` | Pretends to be a Steam Deck GPU | Community builds only, for a game that refuses to start on Qualcomm |
@@ -66,7 +66,7 @@ Which driver to import, in order: a **Banners-Turnip "Banners-AIO"** zip dated 2
 
 ## 3. Dolphin (NFL Street Reborn)
 
-- **Video backend Vulkan, GPU driver System**, as in this kit's `gamecube-dolphin` template and `nfl-street-reborn.json` (its `driver` A/B: system against "Turnip A8xx").
+- **Video backend Vulkan, GPU driver System**, as in this kit's `gamecube-dolphin` template and `nfl-street-reborn.json` (its `driver` A/B: system against "Turnip A8xx"). *Corrected 3 Dec 2026 ([nfl-street-reborn.json](../../kit/manifests/nfl-street-reborn.json) and the template as changed that day; chain S19.3, C12.6):* the kit's Turnip arm is now "current Turnip": a Banners-AIO of Mesa main dated 24 Nov 2026 or later, or StevenMXZ's R3, run as the last A/B, and not Banners' zip named "A8xx".
 - **Dolphin's driver slot** is under Graphics settings › **GPU Driver**, and it only acts on the Vulkan backend (heldgames.com, junubgames.com) **[doc]**.
 - **What a tester found:** on a Retroid Pocket 6, Turnip with Dolphin's Vulkan backend "sometimes caused more glitches than it fixed" **[other]**.
 - **If a GameCube effect is wrong only on the system driver:** try Banners-AIO or R3, one game at a time **[inferred]**.

@@ -14,7 +14,7 @@
       "launch": {"file": "<the game's path or content:// URI as Dolphin lists it>"},
       "settings_in_app": [
         "Dolphin 2609b or newer (it works around Qualcomm's shader miscompile that gives wrong colours, drivers from 512.700 on)",
-        "Video backend: Vulkan; GPU driver: system first, a Turnip A8xx build from Settings › Graphics Settings › GPU Driver only if you see glitches",
+        "Video backend: Vulkan; GPU driver: system first; a current Turnip (a Banners-AIO of Mesa main dated 24 Nov 2026 or later, or StevenMXZ's R3; not Banners' zip named 'A8xx') from Settings › Graphics Settings › GPU Driver (with no game running) only if you see glitches (corrected 3 Dec 2026, chain S12.10, C12.6, S19.3: this said 'a Turnip A8xx build')",
         "Internal resolution 2x (3x as a stretch), shader compilation: Hybrid Ubershaders",
         "The game's own frame rate (60 or 30 for most NTSC games) divides 120 Hz evenly"
       ],

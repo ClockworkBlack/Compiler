@@ -1,6 +1,6 @@
 # Report 13: Wine and Proton for the Galaxy Z Fold 7, December 2026
 
-> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 > Compiled on 2 December 2026 for the owner's Galaxy Z Fold 7 (SM-F966U1, Snapdragon 8 Elite for Galaxy, Adreno 830, 16 GB, Android 16 / One UI 8.0, no root).
 >
@@ -65,7 +65,7 @@
 | GTA V Enhanced workarounds, cheapest first: x86-64 `dxgi`/`d3d12` | Already GameNative's normal container: its DXVK `dxgi.dll` and VKD3D 3.1 are x64 builds, run by FEX (*corrected 3 Dec 2026*, chain D15.37–D15.41, L15.11). Follow ENHANCED.md; the fallbacks are Enable Anti-Cheat (x86-64 processes), then a fully x86-64 container | 02, question 1 |
 | Proton 11.0-3 uses "the Proton 11 branches" of DXVK and VKD3D-Proton | True, and that vkd3d-proton branch (`proton-11`) is built on v3.0a without the fix | 02, question 1 |
 | Move new containers to FEX 2611-gn-13 | gn-9 to gn-13 only add code-map recording; nothing to gain for play | 02, question 2 |
-| v1.4.1 "shipped 2611-gn-8" | v1.4.1 added gn-8 to the manifest (#2489); the default for new containers stayed gn-7 (#2454; FPS research 04) | 02, question 2 |
+| v1.4.1 "shipped 2611-gn-8" | #2489 added gn-8 to the manifest on 22 Nov, before the v1.4.1 tag, and #2518 took it out on 26 Nov. The released app reads the manifest from GameNative's master branch, so v1.4.1, once it has fetched the list since 26 Nov, offers gn-9, gn-10, gn-11 and gn-13 and no gn-8, unless gn-8 was downloaded before (list read 3 Dec; gn-12 was never listed). The default for new containers stayed gn-7 (#2454; FPS research 04) (*corrected 3 Dec 2026*, GameNative commits `52f0f22` and `0fe3d65`, `ManifestRepository.kt` at `14c5905`; chain D1.28) | 02, question 2 |
 | Build an F7 Wine on 11.0-3 now | The smaller step is to rebuild on `63a44331fa` (11.0-2 plus #142). The 11.0-3 builds are still marked "for testing purposes only" and are needed only for #2548 | 02, question 9 |
 | Open questions (driver builds, Mesa A8xx, PRs #142 and #122, ntsync, AVF, TSO, app versions, FEX vs Box64) | All answered | 02, questions 2–11 |
 

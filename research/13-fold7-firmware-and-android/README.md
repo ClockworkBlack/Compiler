@@ -1,6 +1,6 @@
 # Report 13 (Claude): the Fold 7's firmware, Android architecture, how it is programmed, and coding for it
 
-> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 7 statements below were overturned by later work; each is marked where it stands.
 
 Author: Claude (Anthropic), 2 December 2026. Two requests from the owner: compile research on the Galaxy Z Fold 7's (SM-F966U1) firmware, its Android architecture, how that software is built, and how to write code for it; then answer every open question, unconfirmed point, deduction and lead in that research as accurately as possible.
 
@@ -26,7 +26,7 @@ Author: Claude (Anthropic), 2 December 2026. Two requests from the owner: compil
 - **Play's target API is 36** (since 31 Aug 2026), not 35. On the phone itself, apps targeting below 28 get a warning and below 24 will not install; GameNative (target 28) gets neither.
 - **`adb install -d` (downgrade) works only for debuggable apps or builds.**
 - **The app seccomp filter has no clone-flag rule**; the draft's "some clone flags are blocked" was wrong. Key-management calls and `io_uring` are unavailable to apps.
-- **Samsung's RKP, DEFEX, UH, KDP, FIVE and PROCA are compiled out** of the same-chip kernel config; DSMS, Knox network monitoring and Kumiho stay. The draft said they guard the kernel.
+- **Samsung's RKP, DEFEX, UH, KDP, FIVE and PROCA are compiled out** of the same-chip kernel config; DSMS, Knox network monitoring and Kumiho stay. The draft said they guard the kernel. *Corrected 3 Dec 2026 (Samsung's `gki_sec_defconfig` at the S25+ mirror's import commit `aa4ef59` and in the S25 SM-S931B release at `f51ca7b`, the same file; chain D10.49, O10.9; [01](01-firmware.md), 1.4):* the other way round. Samsung's own config builds all six, with GAF and `CRYPTO_SKC_FIPS`; this report read the mirror's head, after its uploader had switched them off. So the source no longer contradicts the draft. For the Fold 7 it is [inferred]: its own kernel package is unread.
 - **The system image is built from Qualcomm's QSSI target** (`ro.build.product=qssi_64`); the draft said the opposite.
 - **System GLES is Qualcomm's, not ANGLE** (`ro.hardware.egl=adreno`). `ro.gfx.angle.supported`, which the draft told you to read, does not exist.
 - **The hypervisor is Gunyah**, built in the same-chip source, and the Fold 7 declares protected virtual machines.

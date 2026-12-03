@@ -18,7 +18,7 @@
       "settings_in_app": [
         "f7 nfl prepare --image <patched.iso> --textures <GN7E69 folder> --out nfl-dolphin  (checks the game ID, writes GameSettings/GN7E69.ini)",
         "Copy GameSettings and Load/Textures/GN7E69 into Dolphin's user folder (f7 nfl push, or the Files app)",
-        "Vulkan, system driver first, internal resolution 2x (3x as an A/B), Hybrid Ubershaders, custom textures and prefetch on, Skip EFB Access from CPU off (Dolphin's GN7.ini turns EFB access on for this game; leave the switch as it shows. GN7.ini is in Dolphin 2606 and newer only: the installed 2603a lacks it, one more reason for 2609b)"
+        "Vulkan, system driver first, internal resolution 2x (3x as an A/B), Hybrid Ubershaders, custom textures and prefetch on, Skip EFB Access from CPU off (Dolphin's GN7.ini turns EFB access on for this game; leave the switch as it shows. GN7.ini's EFB access line is in Dolphin 2606 and newer only: the installed 2603a's GN7.ini keeps only Immediately Present XFB off, one more reason for 2609b; corrected 3 Dec 2026, Dolphin's Data/Sys/GameSettings/GN7.ini at tags 2603a, 2606 and 2609b, chain D19.55)"
       ],
       "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
     },
@@ -35,8 +35,10 @@
   "ab_tests": [
     {"id": "resolution", "question": "Does 3x hold 60 fps for a full match, or should it stay at 2x?",
      "a": {"label": "2x"}, "b": {"label": "3x", "in_app": "long-press the game › Edit Game Settings › Graphics Settings › Enhancements › Internal Resolution: 3x"}},
-    {"id": "driver", "question": "System driver or a Turnip A8xx build?",
-     "a": {"label": "system driver"}, "b": {"label": "Turnip A8xx", "in_app": "Settings › Graphics Settings › GPU Driver › Install driver (a Turnip zip with A8xx support that contains meta.json), with no game running; it applies to every game, and only on Vulkan"}}
+    {"id": "driver", "question": "System driver or a current Turnip (a Banners-AIO of 24 Nov 2026 or later, or StevenMXZ's R3)?",
+     "a": {"label": "system driver", "in_app": "Settings › Graphics Settings › GPU Driver (the last item, shown only with no game running) › Default"},
+     "b": {"label": "current Turnip", "in_app": "Settings › Graphics Settings › GPU Driver (the last item, shown only with no game running) › Install driver: a Banners-AIO zip of Mesa main dated 24 Nov 2026 or later (The412Banner/Banners-Turnip releases), or StevenMXZ's Turnip v27.0.0-R3 (tag v40); both say minApi 28 in their meta.json, below the phone's SDK 36. Not Banners' zip named 'A8xx'. It applies to every game, and only on Vulkan"},
+     "note": "Corrected 3 Dec 2026 (chain S12.10, C12.6, S19.3, D19.54, C19.3, O19.2): arm B was 'a Turnip A8xx build'. Banners' A8xx zip raises compute shared memory to 64 KiB, which fails conformance on an Adreno 830, so the arm is a Banners-AIO or R3. Run this A/B last, in chain O19.2's order (2x against 3x, then Vulkan against OpenGL, then the driver): on Turnip Dolphin drops its Qualcomm colour fix and depth substitute, so keep Turnip only if it clears a glitch or clearly wins."}
   ],
   "targets": {"fps": 60, "minutes": 30, "grade": "unknown: no GN7E69 measurement on an 8 Elite found"},
   "known_issues": ["Reborn 3.0 on Android is unlikely, not just unconfirmed: it ships with its own launcher and Dolphin fork, whose features even Xbox Dev Mode 'simply cannot support', and its FAQ lists Windows, Mac, Steam Deck and Linux, not Android (pre-3.0 texture and roster packs worked in stock Dolphin)",

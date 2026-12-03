@@ -1,5 +1,7 @@
 # 04 Coding for it
 
+> *Corrected 3 Dec 2026:* 1 statement below was overturned by later work; it is marked where it stands.
+
 How to write, build, install and profile code for the Fold 7 without root: the Chromebook setup, the CPU and GPU, the Android rules that apply to game runners, and Samsung's tools. Checked text; each claim's check is in [07-verification-ledger.md](07-verification-ledger.md).
 
 **The short version:** build with NDK r29 or newer if you use `-mcpu=oryon-1`; design Vulkan for Vulkan 1.3.284 and the Adreno's tile memory; handle fold and unfold by recreating the surface and swapchain; Play now wants target API 36; and `adb install -d` only downgrades debuggable apps.
@@ -49,7 +51,7 @@ How to write, build, install and profile code for the Fold 7 without root: the C
   - pre-rotate for the display;
   - in shipping builds, pass `VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT`.
 - **Stutter:** ship and warm a pipeline cache, and use `VK_EXT_graphics_pipeline_library` where present. DXVK's state cache does this for GameNative. A driver change empties caches (chapter 03).
-- **Turnip, per app:** libadrenotools loads a Turnip `.so` from app storage into the app's own linker namespace, no root needed. In December 2026 the community calls its A8xx builds experimental and suggests `TU_DEBUG=sysmem` only if an A830 looks glitchy [report: Banners-Turnip release v27.0.0-20261202, Mesa main 3d0986d, Vulkan 1.4.368]. Its A8xx patch set adds a GMEM-disable property, forces `nocb`, carries a UBWC gralloc workaround and keeps compute shared memory at 32 KiB, because conformance tests fail above that on the A830 [report: same release notes]. Mesa merge request 46551 (merged 20 Nov 2026) fixes A8xx VPC cache register typos; it is not a GMEM fix [doc]. Use Qualcomm's system driver where it works.
+- **Turnip, per app:** libadrenotools loads a Turnip `.so` from app storage into the app's own linker namespace, no root needed. In December 2026 the community calls its A8xx builds experimental and suggests `TU_DEBUG=sysmem` only if an A830 looks glitchy [report: Banners-Turnip release v27.0.0-20261202, Mesa main 3d0986d, Vulkan 1.4.368]. Its A8xx patch set adds a GMEM-disable property, forces `nocb`, carries a UBWC gralloc workaround and keeps compute shared memory at 32 KiB, because conformance tests fail above that on the A830 [report: same release notes]. *Corrected 3 Dec 2026 (chain D12.26; [Turnip 03](../turnip-adreno830/03-community-builds.md), sections 1 and 4):* the other way round. Banners' notes say the A8xx zip raises compute shared memory from 32 to 64 KiB, though "Vulkan conformance tests above 32 KiB fail on an Adreno 830"; it is the Banners-AIO zip that keeps 32 KiB [doc]. So for a Turnip on this phone take the Banners-AIO, not the A8xx zip. Mesa merge request 46551 (merged 20 Nov 2026) fixes A8xx VPC cache register typos; it is not a GMEM fix [doc]. Use Qualcomm's system driver where it works.
 
 ## 4.4 Android and NDK rules for game runners
 

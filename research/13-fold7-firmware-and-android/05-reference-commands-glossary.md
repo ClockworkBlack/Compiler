@@ -1,6 +1,6 @@
 # 05 Reference: commands and glossary
 
-> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
 
 ## 5.1 No-root adb commands
 
@@ -55,7 +55,7 @@
 - **Binary (RP SWREV):** Samsung's anti-rollback level, the fifth character from the end of a build number; `getprop ro.boot.rp`.
 - **BSP:** Board Support Package, Qualcomm's vendor code.
 - **CSC:** Samsung's region and carrier settings package.
-- **DEFEX, RKP, KDP, UH, FIVE, PROCA:** Samsung kernel protections. Compiled out in the same-chip S25+ kernel config.
+- **DEFEX, RKP, KDP, UH, FIVE, PROCA:** Samsung kernel protections. Compiled out in the same-chip S25+ kernel config. *Corrected 3 Dec 2026 (Samsung's `gki_sec_defconfig` at the S25+ mirror's import commit `aa4ef59` and in the S25 SM-S931B release; chain D10.49, O10.9; [01](01-firmware.md), 1.4):* built in: Samsung's own config sets all six to `y`, with GAF and `CRYPTO_SKC_FIPS`; the mirror's uploader switched them off later. On the Fold 7 [inferred].
 - **DSMS, KNOX_NCM, Kumiho:** Samsung kernel features that the S25+ config keeps on (event reporting, network monitoring, and a further Samsung security module).
 - **DSP (aDSP, cDSP):** audio and compute co-processors.
 - **eFuse:** one-time bits (the warranty bit, the anti-rollback level).

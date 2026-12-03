@@ -1,9 +1,12 @@
 # Report 03: Running Recompiled PC Ports on the Galaxy Z Fold 7, and Closing the Open Questions
 
-> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
+> **Status on 3 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
 > - Fold 7 stress stability is "roughly 45–64%" (corrected by FPS research 02)
 > - The kit's pass rule shows a sustained target was met (corrected by FPS research 07)
 > - No Play/Galaxy Store-updatable GPU driver was found for the S25 or Fold 7 (B1; corrected by report 13)
+> - GTA V on FEX 2611-gn-8 with the drivers Turnip Gen8 V38, Banners-Turnip A8xx and Qualcomm 0800.64.8 (B3, §4.1; corrected 3 December 2026, chain D1.28, C12.3 and C12.6: new containers on v1.4.1 get 2611-gn-7; V30 first, then one A/B against a Banners-AIO of 24 November or later; the phone's own driver, 512.800.39, is Legacy's DirectX 11 fallback only)
+> - A Turnip A8xx build is Dolphin's and the Zelda 64 port's Turnip arm (B11, Zelda 64 step 3, §4.1; corrected 3 December 2026, chain C12.6 and S19.3: a Banners-AIO of 24 November or later, for Dolphin also StevenMXZ's R3, run last; never Banners' A8xx zip)
+> - Three 10-minute runs per driver verify Dolphin (B11; corrected 3 December 2026 by the kit's floor test, chain D7.14 and O19.2: each arm at least 21 minutes from a cool start, three alternated runs per arm)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md) and [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md). Lightly edited for this repository: long quotations were shortened or paraphrased, and the source list was appended at the end. Third-party download mirrors, forks not named in the text, low-quality secondary sites and repackaged driver downloads were left out of that list. General information, not legal advice.
 
@@ -41,7 +44,7 @@ For recompiled and decompiled ports, use the port's own native Android ARM64 bui
 | B8 | Samsung GOS throttling | Not settled publicly. The DroidDeck ~300 MHz claim is unverified. Measurement protocol in §3. | Low |
 | B9 | Steam GTA V in GameNative | Both earlier reports can be true. Steam download and launch work, but Rockstar account linking and activation is a separate step that can fail. Flow and test in §3. | Medium-low |
 | B10 | Core numbering and pinning | Inferred: cpu0–5 = performance cluster (3.53 GHz), cpu6–7 = prime cluster (4.47 GHz on the "for Galaxy" bin). Verify with sysfs. Pin inside the container (`start /affinity`, `taskset`, `WINE_CPU_TOPOLOGY`), not from adb. | Medium |
-| B11 | Dolphin textures and settings | Put textures under Dolphin's user directory `Load/Textures/<GameID>`, using Dolphin's in-app user-data import or a file manager with SAF access. Vulkan backend; system driver first, Turnip A8xx second. | Medium |
+| B11 | Dolphin textures and settings | Put textures under Dolphin's user directory `Load/Textures/<GameID>`, using Dolphin's in-app user-data import or a file manager with SAF access. Vulkan backend; system driver first, Turnip A8xx second. *Corrected 3 Dec 2026 (chain S19.3, C12.6, O19.2):* the Turnip arm is a Banners-AIO of Mesa main dated 24 Nov 2026 or later, or StevenMXZ's R3, run last; not Banners' A8xx zip. | Medium |
 | B12 | Licences | GameNative GPL-3.0, Zelda64Recomp GPL-3.0, 2S2H CC0-1.0, Dolphin GPL-2.0+. Winlator's licence must be read from the repo LICENSE file; it was not verifiable this round. | Medium |
 | B13 | GTA VI PC / cloud / Game Pass | GTA VI launched 19 Nov 2026 on PS5/Xbox Series only, with **no PC announcement**. Xbox Cloud Gaming streams GTA VI to Xbox One and Series consoles; phones are not a confirmed target. GTA V left Game Pass on 15 Apr 2026. GTA V console versions do have Xbox Cloud Gaming pages. | Medium-high |
 | B14 | Shared FEX caching | FEX's on-disk cache exists (2609+). 2611.1 reworked its hashing (SVE/AVX moved into a per-process hash) so Linux, WoW64 and ARM64EC caches bucket correctly. Whether GameNative's "shared FEX caching" sets `FEX_DISKCACHE=1` is unverified. No stutter measurements found. | Medium-low |
@@ -146,7 +149,7 @@ Common Fold 7 settings:
 
 1. (V) Dump your own MM cartridge (US).
 2. (V) Install `linkzenic/Zelda64Recomp-Android` from its Releases page (Android 7+).
-3. (U) Grant storage, select the ROM, and choose Vulkan (RT64). Start with the system driver; if you see artefacts, try a Banners-Turnip A8xx ≥ v27.0.0-20261129 build through the app's driver option, if the app exposes one.
+3. (U) Grant storage, select the ROM, and choose Vulkan (RT64). Start with the system driver; if you see artefacts, try a Banners-Turnip A8xx ≥ v27.0.0-20261129 build through the app's driver option, if the app exposes one. *Corrected 3 Dec 2026 (chain C12.6, S12.10):* not Banners' A8xx zip, which raises compute shared memory to 64 KiB, and Banners writes that conformance tests above 32 KiB fail on an Adreno 830; try a Banners-AIO of Mesa main dated 24 Nov 2026 or later, which keeps Mesa's 32 KiB.
 4. (U) Set a 60 FPS cap and native inner-screen resolution.
 5. Fallback (U): `Zelda64Recompiled-v1.2.2-Windows.zip` → GameNative Add Custom Game, renderer Vulkan, FEX INTERMEDIATE, AVX left enabled, 1280×720.
 
@@ -221,7 +224,7 @@ git fetch origin && git branch -r --contains 901c006e && git tag --contains 901c
 
 - **Fixed:** GameNative 1.4.1, Proton 11 ARM64EC, FEX 2611 INTERMEDIATE, DXVK 3.1.1, Turnip Gen8 V38, 1280×720 borderless, in-game VSync **off**, Normal preset, battery 60–80%, not charging (also run a bypass-charging arm), 25 °C room, phone flat on a wooden surface, inner screen, airplane mode.
 - **Launch:** `GTA5.exe -benchmark -benchmarkFrameTimes` (the game writes results to `Documents\Rockstar Games\GTA V\Benchmarks\`). Copy them out via GameNative export.
-- **Matrix:** 3 drivers (Turnip V38 / Banners ≥ 20261129 / system 0800.64.8 Wrapper) × 2 translators (FEX / Box64 0.4.4) × 2 GPU-floor settings (default / level 8). That is 12 cells × **5 repetitions**, with a 10-minute cool-down to a battery temperature ≤ 32 °C between runs. Randomize cell order.
+- **Matrix:** 3 drivers (Turnip V38 / Banners ≥ 20261129 / system 0800.64.8 Wrapper) × 2 translators (FEX / Box64 0.4.4) × 2 GPU-floor settings (default / level 8). That is 12 cells × **5 repetitions**, with a 10-minute cool-down to a battery temperature ≤ 32 °C between runs. Randomize cell order. *Corrected 3 Dec 2026 (chain C12.3, O12.2, C12.6, D11.14, D17.35):* the baseline driver is Turnip Gen8 V30, GameNative's default on this phone, not V38; the one driver A/B is V30 against a Banners-AIO of Mesa main dated 24 Nov 2026 or later (not the A8xx zip), with `nolrz` the same on both and StevenMXZ's R3 optional, A, B, A, B from cool starts ([turnip-adreno830/06](turnip-adreno830/06-test-plan.md)). The phone's own driver is 512.800.39; 0800.64.8 is One UI 9's. It is Legacy's DirectX 11 fallback only.
 - **Logging (1 Hz):**
 
 ```sh
@@ -354,8 +357,8 @@ adb shell ps -A -o PID,PSR,NAME | grep -i gta5    # PSR column shows the current
 - Custom textures go in the Dolphin user directory's `Load/Textures/GN7E69/`. On Android 16, use Dolphin's own **"Import User Data"** or a SAF-capable file manager rather than `adb push` into `Android/data`.
 - **Settings:**
   - Vulkan backend, 2× internal resolution, shader compilation "Asynchronous (Ubershaders)", widescreen hack per Reborn's notes, **Texture Replacement on**, prefetch custom textures on.
-  - Driver: the system driver first. If you see glitches, a Turnip A8xx build through Dolphin's driver manager, with `TU_DEBUG=sysmem` behaviour if it is exposed.
-- **Verify:** run 3 × 10-minute matches per driver, logging frame times via `dumpsys gfxinfo org.dolphinemu.dolphinemu framestats`.
+  - Driver: the system driver first. If you see glitches, a Turnip A8xx build through Dolphin's driver manager, with `TU_DEBUG=sysmem` behaviour if it is exposed. *Corrected 3 Dec 2026 (chain S19.3, C12.6, S12.10, D19.54, C19.3):* the Turnip is a Banners-AIO of Mesa main dated 24 Nov 2026 or later, or StevenMXZ's Turnip v27.0.0-R3; both say minApi 28, which this phone's Android 16 passes. Install it through Settings › Graphics Settings › GPU Driver › Install driver, with no game running. Not Banners' zip named 'A8xx', whose 64 KiB compute shared memory fails conformance on an Adreno 830. Run it as the last A/B: on Turnip Dolphin drops its Qualcomm colour fix and depth substitute.
+- **Verify:** run 3 × 10-minute matches per driver, logging frame times via `dumpsys gfxinfo org.dolphinemu.dolphinemu framestats`. *Corrected 3 Dec 2026 (chain O19.2, D7.14, C7.8):* a 10-minute run is void in the kit's floor test, which judges minutes 2 to the end and needs 20 judged minutes. Run each arm at least 21 minutes from a cool start, unplugged, phone open (`f7 bench --package org.dolphinemu.dolphinemu --target 60 --minutes 21`); one run per arm is a hint, and three alternated runs per arm decide.
 
 ### B12. Licences
 
@@ -476,6 +479,8 @@ expected: [{metric: string, value: string, source: string, verified: bool}]
   user_supplied: [{kind: disc, note: "own US NFL Street 2 (GN7E69), patched on PC with the official Reborn launcher"}]
   known_issues: ["online is PC-only", "3.0 on Android unconfirmed"]
 ```
+
+*Corrected 3 Dec 2026 (GameNative's `DefaultVersion.java` at v1.4.1, `14c5905`; chain D1.28, C12.3, C12.6, D17.35, D11.14, S19.3):* in the `gtav-legacy` example the FEX version is `"2611-gn-7"`, v1.4.1's default for new containers; gn-8 is no longer offered. Its `driver_order` is `["Turnip Gen8 V30", "Banners-AIO of Mesa main, 24 Nov 2026 or later", "System (DirectX 11 fallback only)"]`: never Banners' A8xx zip, and 0800.64.8 is One UI 9's driver, not this phone's 512.800.39. In the `zelda64recomp` example the Turnip entry is a Banners-AIO of 24 Nov 2026 or later, and in the `nfl-street-reborn` example a Banners-AIO of that date or StevenMXZ's R3, run last; not Banners' zip named 'A8xx'. The kit's real manifests are in [`kit/manifests/`](../kit/manifests/).
 
 ### 4.2 Extended harness
 

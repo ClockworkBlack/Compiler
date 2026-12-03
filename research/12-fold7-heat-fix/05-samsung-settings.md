@@ -1,5 +1,7 @@
 # Samsung's side: what throttles the phone, and which settings help
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 The log says the phone runs Android 16, so One UI 8.0 or 8.5. Its GPU driver build points to 8.0 (the 8.5 firmware carries a newer one), so plan with One UI 8.0 menus and confirm in Settings › About phone › Software information. Items marked "One UI 8.5" below will most likely be missing on this phone. One UI 9 (Android 17) reached US Fold 7 units from early October 2026 and is not installed. Menu names differ a little between versions; check them against the phone.
 
 ## 1. What is doing the throttling
@@ -32,7 +34,7 @@ The same behaviour was measured on a Galaxy Tab S8 Ultra with One UI 8 (an older
 Thermal Guardian is a module of Good Guardians in the Galaxy Store. A US Fold 7 owner reports installing it on One UI 8.
 
 - **What its slider does.** Samsung describes it as moving the threshold at which performance is throttled by up to two degrees either way. That raising it delays screen dimming and lets the phone run warmer comes from users' reports. Its effect on CPU and GPU clocks in a game has not been measured by anyone, and its threshold is not Android's skin threshold: a Galaxy S24 Ultra shows 48 °C as its default. What the slider does to thermal status and headroom has to be read on the Fold 7.
-- **Why it cannot rescue a hot start.** The most it can raise is 2 °C. On 1 December the phone was about 4 °C past Android's severe line in its first five-second summary (headroom 1.13; this assumes Samsung keeps Android's scale of 3 °C per 0.1 of headroom).
+- **Why it cannot rescue a hot start.** The most it can raise is 2 °C. On 1 December the phone was about 4 °C past Android's severe line in its first five-second summary (headroom 1.13; this assumes Samsung keeps Android's scale of 3 °C per 0.1 of headroom). *Corrected 3 Dec 2026 (chain L5.19, which replaces L5.7; D5.15, D5.46, C5.11):* the two numbers sit on different lines, so the one cannot be set against the other. The slider moves Samsung's own throttling threshold, not Android's skin line; the 4 °C is how far the 23:30 session was past Android's severe line, worked out from its headroom [inferred]. Nobody has measured what the slider does to the clocks. The advice stands on other grounds: no setting is known to lift Samsung's limits without root, so make less heat, shed more and start cool.
 - **Use it as a gauge of what warmed the phone before a session.** Its 24-hour graph shows the phone's temperature against the threshold and which apps were running. It does not replace the start check in [02-start-cool-checklist.md](02-start-cool-checklist.md): its line is not Android's thermal status, and a phone below it can still be throttled.
 - **Leave the slider at 0** until cool-start runs exist. Raising it on a phone that reaches thermal status 4 is the one unsafe thing in this file. Lowering it by 1 or 2 is a possible later test: the phone throttles earlier and stays cooler.
 - Its "Additional settings" are extra limits you can opt into while the phone is heating: limit CPU boosting, lower maximum brightness, lower motion smoothness (reported on S25-family phones; a 5G toggle is reported once, on a Galaxy A34; the labels on the Fold 7 are not verified). They are off by default on the US Fold 7 by the same owner's report. The same savings can be set by hand from the start (section 5).
@@ -88,7 +90,7 @@ Keep a setting only if both test scenes still meet 30 and 20 fps with a lower he
 
 Treat the update as its own experiment, not as a heat fix.
 
-- **It cannot be undone.** Current One UI 9 builds carry bootloader revision 14 (the last One UI 8.0 build has 9), and a phone on a higher revision rejects any build with a lower one.
+- **It cannot be undone.** Current One UI 9 builds carry bootloader revision 14 (the last One UI 8.0 build has 9), and a phone on a higher revision rejects any build with a lower one. *Corrected 3 Dec 2026 (chain D10.1, D10.4, D10.5, L10.2; [firmware 01](../13-fold7-firmware-and-android/01-firmware.md), section 1.7):* this phone is on revision 5 (firmware F966U1UES5AYJ3, read by `f7 doctor` on 2 Dec) [F7], and Samsung's build list for the SM-F966U1 has the revision rising almost every month, one step at a time, from 2 (August 2025) to 14 (17 November 2026). So any update is for good: the newest build would take the phone from 5 to 14, even the last Android 16 build to 12, and Odin and Smart Switch refuse any build below the phone's revision.
 - **No source shows it helping heat.** No entry in Samsung's firmware notes for the US Fold 7 mentions heat.
 - **It gives the runner no new GPU clock control.** The update replaces the April 2025 GPU driver, but the One UI 9 driver also lacks `VK_QCOM_queue_perf_hint`, so the runner keeps the same floor path as today.
 - **It empties the runner's pipeline cache.** A new GPU driver means every pipeline is compiled again: redo the warm-up in [03-runner-cool-profile.md](03-runner-cool-profile.md), section 5, before measuring.

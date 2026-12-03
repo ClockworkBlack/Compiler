@@ -27,7 +27,7 @@
         "FEX: GameNative's default (2611-gn-7 in v1.4.1, 2611-gn-13 on master since 2 Dec 2026, PR #2552; gn-9 to gn-13 add only code-map recording) with its default preset first",
         "Graphics driver: Wrapper with GameNative's Turnip Gen8 first, the Qualcomm wrapper second",
         "Power control: Adaptive FPS cap on; frame limiter at a divisor of 120 (60, 40 or 30)",
-        "Settings: 'Upload FEX code data' off (it uploads code maps and pages of the game's own code)",
+        "Settings › Emulation › 'Upload FEX code maps' off (named 'Upload FEX code data' in builds after v1.4.1, the F7 build included; from then on it also uploads pages of the game's own code)",
         "Do not pick Vortek on Android 17: its renderer has no source in GameNative and still crashes there (PR #2520)"
       ],
       "renderer_preference": ["vulkan", "d3d12", "d3d11"],

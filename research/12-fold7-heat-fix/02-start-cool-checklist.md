@@ -1,5 +1,7 @@
 # Start cool: the checklist
 
+> *Corrected 3 Dec 2026:* 1 statement below was overturned by later work; it is marked where it stands.
+
 The 1 December session failed before it began: the phone was at thermal status 4 when the game started. No setting inside the game changes that. This page is the routine that does. It needs no computer.
 
 Three terms used below:
@@ -86,5 +88,5 @@ Two other gauges on the phone:
 
 - Stop if the phone shows a heat warning, dims the screen by itself or closes apps. Samsung's order of events is a warning, then a dimmer screen, slower clocks and paused charging, then closed apps, then power off. Samsung states no temperatures for these steps.
 - Samsung's stated room range for use is 0 to 35 °C.
-- Do not raise Thermal Guardian's threshold to get through a hot start. The most it can raise is 2 °C; the phone on 1 December was about 4 °C past the severe line in its first five-second summary (headroom 1.13; this assumes Samsung keeps Android's scale of 3 °C per 0.1 of headroom).
+- Do not raise Thermal Guardian's threshold to get through a hot start. The most it can raise is 2 °C; the phone on 1 December was about 4 °C past the severe line in its first five-second summary (headroom 1.13; this assumes Samsung keeps Android's scale of 3 °C per 0.1 of headroom). *Corrected 3 Dec 2026 (chain L5.19, which replaces L5.7; S5.5, C5.11; [05](05-samsung-settings.md), section 3):* the rule stands, the reason does not: the 2 °C moves Samsung's own throttling threshold and the 4 °C is measured against Android's severe line, so the two cannot be compared. Leave the slider at 0 because nobody has shown it helps, and raising it on a phone that reaches thermal status 4 is unsafe.
 - Never charge a phone that has been chilled below room temperature.
