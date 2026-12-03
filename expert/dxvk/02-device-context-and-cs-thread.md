@@ -325,3 +325,4 @@ HUD items that show this file's mechanisms ([10](10-config-debugging-testing.md)
 
 <!-- anchors-ignore: dxvk_meta_ GpDirty CpDirty GpDynamic | name prefixes of a family of identifiers -->
 <!-- anchors-ignore: dxvk-cs dxvk-submit dxvk-queue dxvk-shader-h dxvk-descriptor dxvk-frame dxvk-cache -n -l | thread names built with str::format or string literals -->
+<!-- anchors-ignore: d6cc2dc2e495 src/freedreno/vulkan/tu_device.cc tu_gfx_queue_family_properties tu_gfx_sparse_queue_family_properties get_device_extensions | Mesa names and the Mesa pin, read in the Mesa tree at d6cc2dc2e495 -->
