@@ -1,6 +1,6 @@
 # FPS research 05: Frame pacing, where to cap, and what frame generation and upscaling can and cannot do
 
-> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
 
 > Compiled on 2 December 2026 for a Samsung Galaxy Z Fold 7, SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, no root, bare phone). The owner's phone runs Android 16 (SDK 36) by its own logs; One UI 9 / Android 17 exists for the model and is not installed. It covers how a capped frame rate behaves on this phone, where to set the cap for GTA V in GameNative and for Ocarina of Time in Banana Native, adaptive caps, frame generation, upscaling, and what each frame counter counts. On a Fold 7 only two things were measured: one uncontrolled telemetry row, and the owner's own Banana Native logs of 1 December 2026, all started hot. Labels: **[F7]** measured on a Fold 7 · **[8E]** measured on another Snapdragon 8 Elite / Adreno 830 device · **[other]** other hardware · **[doc]** source, release notes, wiki or platform documentation · **[vendor]** vendor statement · **[report]** user report · **[inferred]** reasoning from sourced facts · **[lead]** unverified lead.
 
@@ -163,7 +163,7 @@ The project's reading of its preset figures: "most of the GPU time went to per-d
 
 | Option (as the app shows it) | Where | What it does | Evidence |
 |---|---|---|---|
-| Container screen size, 1280x720 by default | Container settings | The game renders at this size and Gamescope scales the frame to the panel | [doc] |
+| Container screen size, 1280x720 by default. *Corrected 3 Dec 2026 ([GameNative 02](../gamenative/02-what-gamenative-sets-on-a-fold-7.md), section 3):* a new container gets 1280x720 only when GameNative was started on a screen of ratio 1.7 or wider (the cover screen); started on the inner screen it should get 1280x960 [inferred; not yet seen on the phone]. Check **Screen Size** (the game's menu › **Edit container** › General) and set 1280x720 | Container settings | The game renders at this size and Gamescope scales the frame to the panel | [doc] |
 | **Scaling Mode**, **Scaling Filter** (Linear, Nearest, FSR, NIS, Integer, SGSR), **Sharpness**, **Upscaling Resolution** | Container, Gamescope tab; applied at the next launch | Chooses the scaler | [doc]; no cost figures |
 | **Screen Effects**: **Scaling mode**, **FSR 1.0** with **FSR quality** and **FSR sharpness** | Quick menu | A lower internal resolution with FSR 1 | [doc] |
 | **Frame Scaling Mode** (Legacy); **Frame Scaling** with FSR 1, FSR 3 or DLSS (Enhanced) | In-game graphics menu | A render scale | [doc]; unmeasured under translation |
