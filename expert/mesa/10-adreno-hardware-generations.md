@@ -3,7 +3,7 @@
 > **Project:** Mesa · **Pin:** `d6cc2dc2e495` (3 Dec 2026) · **AI rules:** [short form](../00-ai-rules.md#mesa)
 > **Read this when:** a GPU is not recognised or gets the wrong properties; you add a device id, a property or a hardware quirk; you add or correct a register or a packet in the XML; you need to know what the Adreno 830's entry says and which code reads it; you meet a GMEM, CCU, BV/BR, UBWC, magic-register or guard-band term in Turnip; you want to know which freedreno tools work on a KGSL phone.
 > **Read first:** [05, Turnip architecture](05-turnip-architecture.md) (section 11, how one source serves three generations). The compiler's side of the same table is in [09](09-ir3-compiler.md#12-what-changes-with-the-generation); register packing in Turnip is in [06](06-turnip-command-stream-and-state.md#4-register-packing); GMEM use, binning and concurrent binning in [07](07-turnip-tiled-rendering.md); capture and decode in [11](11-debugging-and-testing.md#9-command-stream-capture-rd-files-and-the-decode-tools).
-> **Covers:** `src/freedreno/common/` (`freedreno_devices.py`, `freedreno_dev_info.py`, `freedreno_dev_info.h`, `freedreno_dev_info.c`, `fd6_gmem_cache.h`, `freedreno_guardband.h`, `freedreno_stompable_regs.h`, `freedreno_ubwc.h`, `freedreno_pm4.h`), `src/freedreno/registers/` (`gen_header.py`, `rules-fd.xsd`, `text-format.txt`, the `adreno/` XML and both `meson.build` files), `src/freedreno/decode/checkregs.c`, `src/freedreno/computerator/`, `src/freedreno/perfcntrs/`, `src/freedreno/ds/`, `src/freedreno/drm-shim/`, `docs/drivers/freedreno.rst`, the consumers in `src/freedreno/vulkan/` named below, and the git history of these paths.
+> **Covers:** `src/freedreno/common/` (`freedreno_devices.py`, `freedreno_dev_info.py`, `freedreno_dev_info.h`, `freedreno_dev_info.c`, `fd6_gmem_cache.h`, `freedreno_guardband.h`, `freedreno_stompable_regs.h`, `freedreno_ubwc.h`, `freedreno_pm4.h`), `src/freedreno/registers/` (`gen_header.py`, `rules-fd.xsd`, `text-format.txt`, the XML in `src/freedreno/registers/adreno/` and both `meson.build` files), `src/freedreno/decode/checkregs.c`, `src/freedreno/computerator/`, `src/freedreno/perfcntrs/`, `src/freedreno/ds/`, `src/freedreno/drm-shim/`, `docs/drivers/freedreno.rst`, the consumers in `src/freedreno/vulkan/` named below, and the git history of these paths.
 
 ## 1. The model in one screen
 
@@ -77,7 +77,7 @@ a8xx_base = GPUProps(
 
 **What is generated.** `freedreno_devices.h` (`src/freedreno/common/meson.build`) holds one `static const struct fd_dev_info __infoN` per distinct info and `fd_dev_recs[]` of `{ {gpu_id, chip_id}, name, &__infoN }`. Entries whose infos compare equal share one struct (`State.info_index()`). The generator's other modes: `-q`/`--quirks` prints a YAML report of each A6xx-and-later entry's quirks and magic registers (needs PyYAML); `--nvtop` prints an id-to-name table; `--drm-shim-targets` prints the targets `bin/drm-shim.py` offers, one per entry that has a `gmem_size`.
 
-**Magic registers** (`magic_raw[64]`, from `raw_magic_regs`): register and value pairs that Turnip writes once per command buffer in `tu6_init_static_regs()` (`src/freedreno/vulkan/tu_cmd_buffer.cc`), stopping at the first zero register. Four of them are patched from properties on the way: `TPL1_DBG_ECO_CNTL` (`supports_linear_mipmap_threshold_in_blocks`), `TPL1_DBG_ECO_CNTL1` (`enable_tp_ubwc_flag_hint`), `SP_CHICKEN_BITS` (`has_eolm_eogm`) and `SP_CHICKEN_BITS_2` on A7xx (`has_independent_icache_miss` with the drirc option). The values copy what Qualcomm's driver writes and are mostly undocumented. On A8xx "the chicken bit and most other non-ctx reg programming moves into the kernel" (comment above `a8xx_base_raw_magic_regs`), and all A8xx entries share that one list of 22 pairs (`81512122939`, Feb 2026). `computerator/a6xx.cc` writes the same list.
+**Magic registers** (`magic_raw[64]`, from `raw_magic_regs`): register and value pairs that Turnip writes in `tu6_init_static_regs()` (`src/freedreno/vulkan/tu_cmd_buffer.cc`), called from `tu_init_hw()` at command-buffer start and from `tu_emit_bin_preamble()`, stopping at the first zero register. Four of them are patched from properties on the way: `TPL1_DBG_ECO_CNTL` (`supports_linear_mipmap_threshold_in_blocks`), `TPL1_DBG_ECO_CNTL1` (`enable_tp_ubwc_flag_hint`), `SP_CHICKEN_BITS` (`has_eolm_eogm`) and `SP_CHICKEN_BITS_2` on A7xx (`has_independent_icache_miss` with the drirc option). The values copy what Qualcomm's driver writes and are mostly undocumented. On A8xx "the chicken bit and most other non-ctx reg programming moves into the kernel" (comment above `a8xx_base_raw_magic_regs`), and all A8xx entries share that one list of 22 pairs (`81512122939`, Feb 2026). `src/freedreno/computerator/a6xx.cc` writes the same list.
 
 **Sizes the drivers trust but the kernel knows better.** `highest_bank_bit`, `ubwc_swizzle` and `macrotile_mode` are "fallback values that should match what drm/msm programs, for kernels that don't support returning them" (`freedreno_dev_info.h`). `gmem_size` exists "For the drm-shim, which has no kernel to ask" (`3c1e29e0609`, Nov 2026).
 
@@ -127,7 +127,7 @@ Sizes (`add_gpus()` for "Adreno (TM) 830"): `gmem_size` 12 MiB, `num_ccu` 6, `nu
 | Property or quirk | Consumer | Effect on the A830 |
 |---|---|---|
 | `supports_double_threadsize` False | `tu_shader.cc`, `ir3_compiler_create()` | Every wave is 64 fibers; subgroup size 64 ([09](09-ir3-compiler.md#10-wave-size-the-register-file-and-occupancy)) |
-| `QCTDD10982019_double_pvtmem_size` | `tu_shader.cc`, `computerator/a6xx.cc`, the gallium driver | Per-wave private memory doubled, "Hw calculates pvtmem address using wave128" (`791d6d0fafe`, Nov 2026) |
+| `QCTDD10982019_double_pvtmem_size` | `tu_shader.cc`, `src/freedreno/computerator/a6xx.cc`, the gallium driver | Per-wave private memory doubled, "Hw calculates pvtmem address using wave128" (`791d6d0fafe`, Nov 2026) |
 | `QCTDD12766770_r8g8_fc_alignment` | `tu_clear_blit.cc` | R8G8 UBWC fast-clear workaround |
 | `QCTDD13523866_dummy_alu`, `QCTDD11183148_alias_pred` | ir3 | [09](09-ir3-compiler.md#12-what-changes-with-the-generation) |
 | `has_sw_fuse` | `tu_device.cc` | Ray-tracing extensions only if `KGSL_PROP_IS_RAYTRACING_ENABLED` says so (`tu_kgsl_get_raytracing()`) |
@@ -140,7 +140,7 @@ A quirk is a named Qualcomm defect number with a bit in `quirks` and a code path
 
 | Quirk | Set on | Consumer |
 |---|---|---|
-| `QCTDD04536579` | One A6xx entry | `tu_clear_blit.cc`: `RB_DBG_ECO_CNTL` bit 24 for 2D blits |
+| `QCTDD04536579` | The A630 entry | `tu_clear_blit.cc`: `RB_DBG_ECO_CNTL` bit 24 for 2D blits |
 | `QCTDD05884411_stencil_toggle` | A6xx templates | `tu_cmd_buffer.cc`, A6xx only (`15d4459ec6d`, 2 Dec 2026) |
 | `QCTDD06363318_movs_half` | `a6xx_base` | ir3 |
 | `QCTDD08049535_numnonposvar_alignment` | A7xx gen1, gen2 | VPC varying-count padding |
@@ -199,7 +199,7 @@ Packets a driver author meets in Turnip (values from `adreno_pm4.xml`):
 ## 10. Concepts the driver code assumes
 
 - **GMEM** is on-chip memory for tile attachments; the CCU and, on newer parts, VPC buffers are carved out of it. `fd6_calc_gmem_cache_offsets()` (`src/freedreno/common/fd6_gmem_cache.h`) places, from the top of GMEM down, the BV position buffer, the VPC attribute buffer, the VPC position buffer, the colour CCU and the depth CCU, each `num_ccu` times its per-CCU size, and returns the space left for tiles. For the A830 in GMEM mode that is 6 × (32 + 48 + 24 + 16 + 256) KiB = 2256 KiB, leaving 10032 KiB of the 12 MiB `[inferred]` from the `a8xx_gen1` and `a8xx_vpc_cache_lg` values; asserts fire if the table's sizes exceed GMEM. On A7xx with `has_gmem_vpc_attr_buf` only the attribute buffer and the two CCUs are carved out; older parts keep only the CCUs.
-- **CCU** (colour cache unit): one per SP (`num_ccu` is a union with `num_sp_cores`). It caches sysmem rendering and 2D blits; its tag mixes in the attachment, so it must be flushed between uses of memory as different attachments (`docs/drivers/freedreno.rst`, "Cache hierarchy"). Sizes per mode are the `sysmem_per_ccu_*` and `gmem_per_ccu_*` properties; `A6XX_CCU_DEPTH_SIZE` and `A6XX_CCU_GMEM_COLOR_SIZE` are the A6xx constants (`freedreno_dev_info.h`).
+- **CCU** (colour cache unit): one per SP (`num_ccu` is a union with `num_sp_cores`). It caches sysmem rendering and 2D blits; its tag mixes in the attachment, so it must be flushed between uses of memory as different attachments (`docs/drivers/freedreno.rst`, "Cache hierarchy"). Sizes per mode are properties such as `sysmem_per_ccu_color_cache_size` and `gmem_per_ccu_depth_cache_size`; `A6XX_CCU_DEPTH_SIZE` and `A6XX_CCU_GMEM_COLOR_SIZE` are the A6xx constants (`freedreno_dev_info.h`).
 - **Clusters and contexts** (A6xx and later): registers live in per-stage clusters with two contexts each, so state for the next draw can be written while the previous one runs; a register that is not banked needs `CP_WAIT_FOR_IDLE` before it is changed (`docs/drivers/freedreno.rst`, "Pipelining").
 - **BV and BR** (A7xx and later): the CP has a visibility (binning) thread and a render thread. `CP_THREAD_CONTROL` routes packets, `CP_BV_BR_COUNT_OPS` synchronises them, and concurrent binning (`tu7_emit_concurrent_binning()`, `tu_cmd_buffer.cc`) lets binning of the next pass run beside rendering ([07](07-turnip-tiled-rendering.md#7-binning-the-visibility-stream-and-concurrent-binning)). VSC registers are shared between the two threads, which is why the stale-register debugger skips them on A7xx (`fd_reg_stomp_allowed()`).
 - **Slices** (A8xx): `num_slices` groups of CCUs; Turnip programs slice selectors for queries (`ca616c2b643`) and uses `FD_SUBPASS_SLICE_FENCE` where A7xx uses a subpass fence (`10b1ef466fa`).
@@ -233,7 +233,7 @@ All `[log]`, from `git log` of the paths above (Rob Clark wrote most of it):
 ## Invariants
 
 - **I1.** A device matches the first entry that `dev_id_compare()` accepts; exact entries must sort before wildcards (`main()` in `freedreno_dev_info.py`). Symptom of a broken order: a part gets a neighbour's properties.
-- **I2.** Templates apply in list order and a later one overrides (`A6xxGPUInfo.__init__()`). Symptom: a property set in `a7xx_gen3` silently survives on A8xx unless `a8xx_base` or `a8xx_gen*` resets it (as with `QCTDD10497382`).
+- **I2.** Templates apply in list order and a later one overrides (`A6xxGPUInfo.__init__()`). Symptom: a property set in `a7xx_gen3` silently survives on A8xx unless `a8xx_base`, `a8xx_gen1` or `a8xx_gen2` resets it (as with `QCTDD10497382`).
 - **I3.** Quirk keys in `freedreno_devices.py` are the bare `QCTDD` number; the suffix comes from `quirk_names` and must match the field in `struct fd_dev_info` (`GPUProps.apply_props()` raises on `_`). Symptom of a missing name: the generated C refers to a field that does not exist, a build error.
 - **I4.** The GMEM carve-outs must fit in GMEM (`assert` in `fd6_calc_gmem_cache_offsets()` on gen 8). Symptom in release builds: tiles overlap the CCU and render garbage.
 - **I5.** All variants of one register have the same bit size (`assert` in `add_all_variants()`), and no two registers of one generation overlap (`checkregs`).
@@ -250,28 +250,29 @@ All `[log]`, from `git log` of the paths above (Rob Clark wrote most of it):
 
 ## How to change it
 
-- **Add a device id.** Add a `GPUId(chip_id=…, name=…)` to the right `add_gpus()` list in `freedreno_devices.py` (a new part also needs its `A6xxGPUInfo` and, for drm-shim, `gmem_size`). Exemplars: `2061a5ee618` (one line, A830v1) and `f560760b273` (A810: 26 lines plus drm-shim). Check with `python3 -B src/freedreno/common/freedreno_devices.py -p src/freedreno/common` output, and `bin/drm-shim.py` listing the target.
+- **Add a device id.** Add a `GPUId(chip_id=…, name=…)` to the right `add_gpus()` list in `freedreno_devices.py` (a new part also needs its `A6xxGPUInfo` and, for drm-shim, `gmem_size`). Exemplars: `2061a5ee618` (one line, A830v1) and `f560760b273` (A810: 26 lines plus drm-shim). Check that the generator still runs (section "How to check") and that `bin/drm-shim.py` lists the target.
 - **Add a property or quirk.** Field in `struct fd_dev_info` (`freedreno_dev_info.h`, in `props` or `quirks`), for a quirk a `quirk_names` entry in `freedreno_dev_info.py`, the value on a template or entry in `freedreno_devices.py`, then the consumer. Exemplars: `e582d67bc48` (QCTDD10204462, four files) and `c503b0a1302` (QCTDD13523866, with the ir3 code).
 - **Fix or name a register.** Edit `a6xx.xml` (or the enum or descriptor file) with the right `variants` and `usage`, build, run the `checkregs-*` tests. Exemplars: `843ec5dbe75` (name `RB_LRZ_CNTL2`, and update its magic-register uses) and `d3e479b5c57` (gen8 swizzle enum across the XML and `fd6_view.cc`).
 
 ## How to check
 
 ```bash
-# Generate the device table and quirk report without building (from the Mesa tree; -B keeps the tree clean):
-PYTHONDONTWRITEBYTECODE=1 python3 -B src/freedreno/common/freedreno_devices.py -p src/freedreno/common -q
+# Quirk report from the Mesa tree; -p is the build directory that holds the generated a6xx.py,
+# and -B keeps __pycache__ out of the source tree:
+python3 -B src/freedreno/common/freedreno_devices.py -p build/src/freedreno/registers/adreno/ -q
 # Register tests (needs -Dbuild-tests=true, -Dtools=freedreno):
 meson test -C build --suite freedreno checkregs-a8xx
 # Override one property for a run:
 FD_DEV_FEATURES=has_fs_tex_prefetch=0 <command>
 ```
 
-The generator imports `a6xx.py`, which only exists in a build directory, and needs `mako` (and `yaml` for `-q`); pass the build directory's `src/freedreno/registers/adreno` on `PYTHONPATH` `[inferred]` from the `import` lines. A pass is YAML listing each entry's `quirks` and `magic`.
+`freedreno_dev_info.py` puts the `-p` directory on `sys.path` and imports `a6xx` from it, so the registers must have been generated first (`src/freedreno/common/meson.build` passes the build directory the same way); it also imports `mako` and `yaml` unconditionally. The output is YAML listing each A6xx-and-later entry's `name`, `chip_id`, `quirks` and `magic`. Without `-q` it prints the C table, which is the quickest check that a new entry or property generates.
 
 ## In flux at the pin
 
 - **The A8xx entries** changed throughout Nov 2026 (`f6e1717e242`, `791d6d0fafe`, `901c006e67b`, `d6007622331`, `342b904e1bf`, new parts `955dffdd67d`, `ce19b2e1875`, `a4239c5bd99`, `02d8e720ee7`); `shading_rate_matches_vk = True,  # TODO confirm this` on the A829 and the A810 comment about `has_fs_tex_prefetch` on the A830 are open questions in the table.
 - **The device-table generator** was reworked in Sep–Nov 2026 (`85dea57e567`, `3c1e29e0609`, `f1cf7ad1cc4`, `ffb5da1b935` drm-shim targets from the table).
-- **A5xx register documentation** (Emma Anholt, Nov 2026) and `25d87cf84c3` (renamed `CP_DRAW_PRED_SET` to `CP_SET_DRAW_PREDICATE`, 30 Nov) touch `adreno_pm4.xml`.
+- **A5xx register documentation** (Emma Anholt, Nov 2026) and `25d87cf84c3` (renamed the predicate packet to `CP_SET_DRAW_PREDICATE`, 30 Nov) touch `adreno_pm4.xml`.
 - **Quirks** keep moving from `*_quirk` properties into `quirks` (`15d4459ec6d`, 2 Dec 2026).
 
 ## Terms

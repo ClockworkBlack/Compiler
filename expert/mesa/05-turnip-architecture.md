@@ -204,7 +204,7 @@ Usage is a process-wide counter in the runtime (`vk_memory_budget_acquire()` key
 ## 6. Queue submission, end to end
 
 1. `vkQueueSubmit2` lands in the runtime (`src/vulkan/runtime/vk_queue.c`), which resolves waits and calls `queue->driver_submit`: `queue_submit()` for graphics queues, `queue_submit_sparse()` for the sparse family (`tu_queue_init()`, `src/freedreno/vulkan/tu_queue.cc`).
-2. The runtime picks a submit mode from the sync types (`get_timeline_mode()` in `src/vulkan/runtime/vk_device.c`). An emulated timeline (`vk_sync_timeline`, as on KGSL) gives `VK_QUEUE_SUBMIT_MODE_DEFERRED`: a submit whose waits are not yet satisfied stays on the queue until a later `vk_queue_flush()`. Native timelines with wait-before-signal give immediate mode. Turnip never calls `vk_device_enable_threaded_submit()`.
+2. The runtime picks a submit mode from the sync types (`get_timeline_mode()` in `src/vulkan/runtime/vk_device.c`). An emulated timeline (`vk_sync_timeline`, as on KGSL) gives `VK_QUEUE_SUBMIT_MODE_DEFERRED`: a submit whose waits are not yet satisfied stays on the queue until a later `vk_queue_flush()`. Native timelines with wait-before-signal give immediate mode. A DRM syncobj timeline (msm from kernel 6.15) lacks `VK_SYNC_FEATURE_WAIT_BEFORE_SIGNAL`, so it gets the assisted mode: `VK_QUEUE_SUBMIT_MODE_THREADED_ON_DEMAND`, or what `MESA_VK_ENABLE_SUBMIT_THREAD` asks for. Turnip never calls `vk_device_enable_threaded_submit()`.
 3. `queue_submit()`: reads the performance-query pass; locks `submit_mutex`; `tu_insert_dynamic_cmdbufs()` adds internal command buffers that stitch suspended and resumed dynamic render passes together; creates the back-end submit; `resolve_vis_stream_patchpoints()` and `resolve_cb_control_patchpoints()`; adds, per command buffer, the perf-pass stream, its `cs` entries and its timestamp-copy stream; tells the autotuner; writes RD dump sections; calls the back end; prints BO statistics; flushes u_trace; unlocks and broadcasts `timeline_cond`.
 4. The back end turns the entries into one kernel submit (section 4).
 
@@ -354,7 +354,7 @@ The toggles are read once from `TU_GPU_TRACEPOINT` (generated `tu_gpu_tracepoint
 - `TU_GENX(f)` (`src/freedreno/vulkan/tu_common.h`) is `FD_GENX(f)` (`src/freedreno/common/freedreno_common.h`): a used `constexpr` tuple of `&f<A6XX>`, `&f<A7XX>` and `&f<A8XX>` that forces the three instantiations. Put it after every templated function that is called from outside its file or listed as an entrypoint.
 - `TU_CALLX(device, f)` is `FD_CALLX(info, f)`: a switch on `info->chip` that yields `&f<A6XX>`, `&f<A7XX>` or `&f<A8XX>`, and hits `UNREACHABLE("Unknown hardware generation")` otherwise. Use it where non-templated code calls templated code.
 - `chip_range(...)` (`std::enable_if`) selects a definition by generation; its only user is `TU_TESS` in `src/freedreno/vulkan/tu_device.h` (8K factor and 128K parameter buffers up to A7xx; 0x4040 and 0x40000 from A8xx, "sized for two draws").
-- Inside templates, plain `if (CHIP >= A7XX)` is the norm (about 200 uses); the dead branch still has to compile. `if constexpr` appears three times, where the other branch would not compile, such as a static assertion in the A6XX variant (`tu_clear_blit.cc`).
+- Inside templates, plain `if (CHIP >= A7XX)` is the norm (about 200 uses); the dead branch still has to compile. `if constexpr` appears five times in `src/freedreno/vulkan/` (three in `tu_clear_blit.cc`, one each in `tu_cmd_buffer.cc` and `tu_shader.cc`), some where the other branch would not compile, such as a static assertion in the A6XX variant (`tu_clear_blit.cc`).
 
 Entrypoints. `meson.build` runs `vk_entrypoints_gen.py` with `--tmpl-prefix tu --tmpl-param 'chip CHIP' --tmpl-variants '<A6XX>' '<A7XX>' '<A8XX>'`. That generates the per-generation tables `tu_device_entrypoints_a6xx`, `tu_device_entrypoints_a7xx` and `tu_device_entrypoints_a8xx`, with weak symbols. `tu_CreateDevice()` fills the dispatch table in this order, and an earlier table wins because later calls pass `false` and only fill empty slots (`vk_device_dispatch_table_from_entrypoints()` in `src/vulkan/util/vk_dispatch_table_gen.py`):
 
@@ -370,7 +370,7 @@ Entrypoints. `meson.build` runs `vk_entrypoints_gen.py` with `--tmpl-prefix tu -
       break;
 ```
 
-The full order is RMV (if tracing), `tu_device_entrypoints`, the generation's table, `wsi_device_entrypoints`, then `tu_install_sw_multiview_draw_entrypoints()` on GPUs without hardware multiview (`f5bf54ac837`, April 2026 [log]). The template `tu_CmdDraw<CHIP>` (`tu_cmd_buffer.cc`) is followed by `TU_GENX(tu_CmdDraw);`. [inferred] A templated entrypoint without its `TU_GENX` line leaves a weak NULL in the table, so the call crashes at run time, not at link time.
+The full order is RMV (if tracing), `tu_device_entrypoints`, the generation's table, `wsi_device_entrypoints`, then `tu_install_sw_multiview_draw_entrypoints()` on GPUs without hardware multiview (`f5bf54ac837`, April 2026 [log]), then the back end's `device_entrypoints` (set by no back end at the pin). The template `tu_CmdDraw<CHIP>` (`tu_cmd_buffer.cc`) is followed by `TU_GENX(tu_CmdDraw);`. [inferred] A templated entrypoint without its `TU_GENX` line leaves a weak NULL in the table, so the call crashes at run time, not at link time.
 
 ## Invariants
 
