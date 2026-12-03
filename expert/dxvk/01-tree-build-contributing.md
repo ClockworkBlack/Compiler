@@ -235,7 +235,7 @@ The options themselves are [10](10-config-debugging-testing.md).
 
 - **I1.** Every `Rc<T>` assignment counts. Code that uses `unsafeInsert()`/`unsafeExtract()` must balance the count by hand (`src/util/rc/util_rc_ptr.h`). Broken: a leak (resource memory never freed) or a use-after-free on another thread.
 - **I2.** A COM object is deleted only when its private count reaches zero (`ComObject::ReleasePrivate()`). Internal holders use private references (`Com<T, false>`), so the application's `Release()` to zero does not destroy an object DXVK still uses. Broken: a public reference held internally makes `Release()` return a count games do not expect; a raw pointer held internally crashes when the game releases.
-- **I3.** Code shared between the Windows and native builds uses `dxvk::thread`, `dxvk::mutex` and `dxvk::condition_variable` (`src/util/thread.h`), not `std::` threads and locks.
+- **I3.** Code shared between the Windows and native builds uses `dxvk::thread`, `dxvk::mutex` and `dxvk::condition_variable` (`src/util/thread.h`), not `std::` threads and locks. The one exception at the pin is `DxvkDescriptorCopyWorker`, which holds a `std::thread` (`src/dxvk/dxvk_descriptor_worker.h`).
 - **I4.** Destructors that wait on worker threads check `this_thread::isInModuleDetachment()` first. Broken: a hang at process exit.
 - **I5.** On Windows, DXVK writes nothing to stdout or stderr except through Wine's `__wine_dbg_output` (`src/util/log/log.cpp`). Broken: crashes in GUI games on Windows.
 - **I6.** Architecture tests check ARM64EC before x86-64 (`src/util/util_bit.h`). Broken: an ARM64EC build includes `x86intrin.h` and fails, or picks x86 code paths.

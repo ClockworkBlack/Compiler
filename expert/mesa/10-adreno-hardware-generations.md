@@ -92,7 +92,7 @@ The `chip` field is all that `CHIP`-templated code tests. In `src/freedreno/vulk
 | `a6xx_gen2` | A640-class | multiview mask, `broken_msaa_z24s8_ubwc_quirk`, no 8bpp UBWC |
 | `a6xx_gen3` | A650-class | `reg_size_vec4` 64, `tess_use_shared`, 16-bit storage, LRZ direction tracking, scalar ALU, early preamble |
 | `a6xx_gen4` | A660-class | getfiberid, `movs`, `dp4acc`, `isam.v`, `has_lpac`, no `CP_REG_WRITE` (`has_cp_reg_write` False) |
-| `a7xx_base` | every A7xx and A8xx | `reg_size_vec4` 96, `instr_cache_size` 127 ("Blob limits it to 128 but we hang with 128"), `max_sets` 8, preamble, `eolm`/`eogm`, the descriptor-prefetch limits 16/16/32 |
+| `a7xx_base` | every A7xx and A8xx | `reg_size_vec4` 96, `instr_cache_size` 127 ("Blob limits it to 128 but we hang with 128"), `max_sets` 8, early preamble, `eolm`/`eogm`, QCTDD10204462, 11147232, 11183148, the descriptor-prefetch limits 16/16/32 |
 | `a7xx_gen1` | A710, A720, A722, A725, A730 | prefetch limits 4/8/16, QCTDD08049535, 08407086, 08517960 |
 | `a7xx_gen2` | A735, X1-45, A740, X1-85, A32, A740v3 | 64-bit atomics, ray intersection, primitive shading rate, `has_resbase` |
 | `a7xx_gen3` | A750, A753, and every A8xx | `load_shader_consts_via_preamble`, `has_generic_clear`, `has_sw_fuse`, `has_alias_rt`, `new_control_regs`, `max_draw_states` 64, QCTDD10497382, 12766770, 13523866 |
