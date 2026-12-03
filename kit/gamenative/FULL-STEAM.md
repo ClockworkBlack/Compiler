@@ -38,13 +38,13 @@ The session ran about 29 minutes. Every 20 s the redistributables download (depo
 
 The full client GameNative ships for *Normal* is from December 2022. GameNative's own `bootstrap_log.txt` shows it was put in place on purpose, over a newer one (`-overridepackageurl .../dec2022steam`). Steam is kept from updating it by `C:\Program Files (x86)\Steam\steam.cfg` (`BootStrapperInhibitAll=Enable`). GameNative writes that file only when it is missing (`SteamUtils.restoreSteamApi`), and does not re-extract the client while `steam.exe` exists, so a replaced `steam.cfg` stays. A current client may get the download permission the old one is refused. Whether it runs under F7 Wine is unknown, though GameNative's headless mode already runs a September 2026 Valve client.
 
-1. On the Chromebook, with wireless debugging connected:
+1. Get the file into the phone's Download folder. Either open https://raw.githubusercontent.com/ClockworkBlack/Compiler/ccr-7e75265a-4r6wa4/kit/gamenative/steam-cfg/disable/steam.cfg in Chrome on the phone and use ⋮ › Download (in My Files, rename it to exactly `steam.cfg` if it arrived as `steam.cfg.txt` or `steam (1).cfg`), or on the Chromebook, with wireless debugging connected:
    `adb shell 'echo BootStrapperInhibitAll=Disable > /sdcard/Download/steam.cfg'`
 2. GTA V's menu > **Import Files**: pick `Download/steam.cfg`. As the folder, choose `C:\Program Files (x86)\Steam`. Tick **Replace existing files**, then import.
 3. *Steam Type* **Normal**, no `STEAMHOST_LAUNCH_PARAMS`, FEXCore preset Performance, F7 Wine 7013 with `WINEDLLOVERRIDES` as before. **Play**, then leave it 15 minutes.
    - Steam first downloads and installs its update (a few hundred MB), then restarts itself. GameNative may end the session at that restart. If it does, press **Play** again: the update stays installed.
 4. Share `bootstrap_log.txt` (shows the update and the new client's version) and `content_log.txt`.
-5. **To undo:** set *Steam Type* to **Headless** and start once. GameNative then removes the client files and puts its own back, and returning to Normal re-extracts the December 2022 client. Then import a `steam.cfg` with `BootStrapperInhibitAll=Enable` the same way.
+5. **To undo:** set *Steam Type* to **Headless** and start once. GameNative then removes the client files and puts its own back, and returning to Normal re-extracts the December 2022 client. Then import `kit/gamenative/steam-cfg/enable/steam.cfg` (`BootStrapperInhibitAll=Enable`) the same way.
 
 ### B. The build: GameNative patch 0005
 
