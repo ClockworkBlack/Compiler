@@ -2,7 +2,7 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014).
+**Last updated:** 3 December 2026 (Show CD key ran on the phone: Steam did not answer).
 
 ## The phone (from its own logs)
 
@@ -32,7 +32,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 - **Unproven:** 0005. Diagnostic-only: 0002, 0004, 0007, 0011, 0012. A lean build for playing, without the diagnostics, has not been made.
 - **Container variable `STEAMHOST_LAUNCH_PARAMS`:** works. It replaces GameNative's stand-in with Rockstar's real launcher.
 
-**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
+**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): only 0004 has run on the phone (below). An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) ran on the phone on 3 Dec and said *Could not get the CD key: CancellationException*: JavaSteam cancels a request that has had no reply from Steam for 10 s (`AsyncJobSingle.setFailed`, timeout `AsyncJob.DEFAULT_TIMEOUT_MS`), so Steam did not answer the app, which is neither a key nor `Fail`. Not yet known why (the app not logged on at that moment, or Steam ignoring this client); the next try is with logcat. Its command-line twin `kit/tools/steam-cdkey` ran on 1 Dec and got `Fail`.
 
 **Banana Native F7 build 3** (`banana/`): v0.3.54 plus upstream #629, #776, #661, #697 and our patches 0001–0014. Built in CI; no log yet.
 
