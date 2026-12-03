@@ -8,6 +8,7 @@ Multi-agent analysis of three Fold 7 logs (1 Dec 2026), our fork and upstream: 6
 > - "Build 4" here means the build the A/B decides (steps 14-19). The build 4 made on 2 Dec carries only patch 0015, Automatic settings; steps 14-19 go into a later build.
 > - Log3's first gameplay pace line (L1131) has a GPU busy p50 of 27.4 ms; the 118.6-346.3 ms range starts at L1185.
 > - Log3's "0.5-6.8 fps" over L1131-L1590 joins three parts: a scene load at 3.8-6.8 fps (L1131-L1208), a window with a trip out of the app at 0.5 (L1246, the lifecycle lines after L1226) and the 3D scene after it at 2.8-4.6 (L1297-L1590). The title and menus held 27.7-30.2 (L484-L853); 21.6 at L961 as the load began.
+> - Keep cave walls' cost against no split on the Odin 3 is about 10 % at every 4th report (village 20.0 → 17.8, field 20.1 → 18.2), not "11-15 %". The field's 16.2 at every 3rd is from a separate warm sweep, and the village was not measured at every 3rd (the checks of S5 and SL6 in `dossiers.json`). Step 12 is marked below; `final.json` (step 12) and `dossiers.json` (the settings summary, S5 and lever SL6) carry a dated note in brackets.
 
 ## Summary
 
@@ -610,7 +611,7 @@ There is deliberately no DM_VK_PUSH_AFTER_SET slider: a stored Off would silentl
 (1) Patch 0013 edits dm/games/0400486024DEC000/game.tsv line 221, the option DM_VK_OQ_SPLIT_PASS. Its description 'Costs about 2 fps in the field and the village.' becomes 'Costs 2-4 fps in the field and the village on a fan-cooled Adreno 830, and up to 40 ms of CPU a frame on a hot phone.' It is an option row, which neither pack key reads.
 
 (2) /home/user/Compiler/banana/README.md:
-- In the #629 row, 'for about 1 ms of GPU time at the 30 cap' becomes: about 1 ms against every 4th report at low-report spots. Against no split it is 11-15 % fewer fps in the village and field on an Odin 3 (20.0 → 17.8 at every 4th, 20.1 → 16.2 at every 3rd), and about 36-42 ms of encoder CPU in dense frames on the Fold 7.
+- In the #629 row, 'for about 1 ms of GPU time at the 30 cap' becomes: about 1 ms against every 4th report at low-report spots. Against no split it is 11-15 % fewer fps in the village and field on an Odin 3 (20.0 → 17.8 at every 4th, 20.1 → 16.2 at every 3rd), and about 36-42 ms of encoder CPU in dense frames on the Fold 7. (*Corrected* 3 Dec: measured, about 10 % at every 4th report (village 20.0 → 17.8, field 20.1 → 18.2); the field's 16.2 at every 3rd is from a separate warm sweep, so 20.1 → 16.2 is not a like-for-like pair, and the village was not measured at every 3rd: the checks of S5 and SL6 in `dossiers.json`.)
 - The 'on by default' row adds: under test on this phone's older driver; build 4 decides.
 - Install step 4, 'Leave it on.', becomes 'It is on by default and live (in-game panel, General tab).'
 - Add rows for build 3's changes.
