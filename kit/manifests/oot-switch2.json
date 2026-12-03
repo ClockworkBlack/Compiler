@@ -320,7 +320,7 @@
         "In play at status 2: light views (540-990 draws) 15-24 fps at 35-47 ms of GPU; dense views (2,900-3,160 draws) 8-11 fps at 86-118 ms of GPU at 443-607 MHz. Scaled by clock to 1200 MHz that is about 13-17 ms (light) and 38-45 ms (dense): 30 fps in light views and 20 in dense ones on a cool phone, as the research expects",
         "MemAvailable down to 1,268 MiB, 5,161 MiB of the game in swap; no automatic-settings lines (off)"
       ],
-      "decision": "Not a measurement (started warm, plugged in, with a full swap and a cold prewarm list). Before run A: restart, unplug, open the phone, do the one-off warm-up at the title screen until 'prewarm: N of N pipeline keys', cool again until heat check passes, then play"
+      "decision": "Not a measurement (started warm, plugged in, with a full swap and a cold prewarm list). Before run A: restart, unplug, open the phone, do the one-off warm-up at the title screen until 'prewarm: N of N pipeline keys' (corrected 3 Dec 2026: the end line reads 'prewarm: N of M pipeline keys in X s ...; K left out', and N can stay below M, so the line itself marks the end; chain D18.44), cool again until heat check passes, then play"
     }
   ]
 }

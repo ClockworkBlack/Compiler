@@ -1,6 +1,6 @@
 # 02. Objects that turn gold, then back to normal
 
-> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
 
 > Status date: 2 December 2026. What could make an object in the Switch 2 *Ocarina of Time* look gold (or white, yellow or another glowing colour) for a moment on Banana Native and then return to normal, ranked for a Galaxy Z Fold 7 on Qualcomm's system driver, with a way to tell the causes apart on the phone. Built from the verified catalogue in [01](01-symptoms-causes-fixes.md), a separate adjudication pass that re-read the key sources, and a check of what other runners of the same game found. Labels: **[M]** measured, **[E]** estimate, **[U]** unverified.
 
@@ -118,7 +118,7 @@ The changes that would settle this are in [05](05-upstream-work.md): ship PR #66
 - Is the phone on Stable, Preview or an `android` build, and is its pack code-only?
 - Does the owner's `0x80320027` driver have the push-descriptor fault, and do the clothes colour changes go away with PR #661?
 - Do Banana's pipelines read texture array layers as 0 on a `0x8032004x` driver, and is that the game note's open "over-bright picture" item?
-- Does folding or unfolding the Fold 7 cause a burst of new pipelines and skipped draws? (Banana handles the screen change without restarting the game; untested with Ocarina.)
+- Does folding or unfolding the Fold 7 cause a burst of new pipelines and skipped draws? (Banana handles the screen change without restarting the game; untested with Ocarina.) *Corrected 3 Dec 2026 ([report 12, 01](../12-fold7-heat-fix/01-log-analysis.md), section 4; chain D18.27):* the F7 build's 23:30 session of 1 Dec went on through one unfold: the picture moved to the main screen and the same scene ran on at 3.5–4.1 fps, at thermal status 4 **[F7]**. Whether the unfold brought a burst of pipelines or skipped draws was not read.
 - Console footage of the same spots has not been compared side by side.
 
 ## Sources
