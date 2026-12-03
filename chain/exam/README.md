@@ -38,7 +38,7 @@ This folder is a test of the chain, not part of it: `f7 chain` and the chain's o
 - **Lines not found (7).** The line existed but the answerer did not reach it from the question's words. The fixes add the missing word to the line, a link from a neighbouring line, or a row in [chain/README.md](../README.md)'s tracing table.
 - **The examiners' references.** The graders checked every reference at its sources and left 29 notes: 27 found a point wrong or out of date, one found a point weaker than newer evidence, and one confirmed a doubtful point. Most of the 27 trace back to a report that is itself stale; those statements went to the stale-statement passes and to [research/STALE-FIXED.md](../../research/STALE-FIXED.md).
 
-The graders' fixes named all nineteen links (130 items: link 5 took 17, link 7 14, link 18 13, link 11 12). Each is read at its source before it goes in.
+The graders wrote 42 fixes, one for each question that had something to add, and between them they touch all nineteen links, 130 times in all (link 5 17 times, link 7 14, link 18 13, link 11 12). Each is read at its source before it goes in.
 
 ## How the exam works
 
