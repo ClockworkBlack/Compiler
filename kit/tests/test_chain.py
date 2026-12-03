@@ -286,6 +286,20 @@ class ChainReaderTest(unittest.TestCase):
             chain.LINK_BUDGET = old
         self.assertEqual(fixture().check(), [])
 
+    def test_a_page_budget_counts_the_text_not_its_line_ends(self):
+        """A Windows checkout ends lines with CR LF; a budget counts the text as a session reads it."""
+        old = chain.OUTSIDE_BUDGETS
+        try:
+            chain.OUTSIDE_BUDGETS = {"research/STATE.md": 39}
+            c = fixture(outside={"research/STATE.md": ""})
+            state = c.root / "research" / "STATE.md"
+            state.write_bytes(b"Start cool (C1.1).\r\n" * 2)              # 40 bytes on disk, 38 as text
+            self.assertNotIn("bytes; its budget", "\n".join(c.check()))
+            state.write_bytes(b"Start cool (C1.1).\n" * 3)                # 57 bytes as text
+            self.assertIn("research/STATE.md is 57 bytes; its budget is 39", "\n".join(c.check()))
+        finally:
+            chain.OUTSIDE_BUDGETS = old
+
 
 class ChainNavigationTest(unittest.TestCase):
     """The commands that save reading: one link, one cited section, the lines citing a file, what nothing tests."""

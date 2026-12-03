@@ -2,6 +2,14 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 3 December 2026: the kit's tests on Windows
+
+GitHub's Kit tests workflow had failed on all 25 pushes of `claude/handoff-continuation-jub178`, each time in its two Windows jobs only and in the same two chain tests, while the suite passed on Linux and macOS. Both faults came in with `7a42393` (3 Dec), which added the restating-pages and STATE.md budget checks.
+
+| File | Said | Now |
+|---|---|---|
+| `research/STATE.md` (Fixes, the Kit paragraph) | "175 tests pass (22 check the chain)": true on Linux, not in the Windows jobs, where the chain reader counted a Windows checkout's CR LF line ends against STATE.md's budget (32,883 bytes there, 32,766 as text) and named pages with backslashes | 176 tests pass (23 check the chain). `kit/f7kit/chain.py` counts a page's text as a session reads it, as it already did for the links, and prints forward slashes on every system; a new test writes CR LF line ends |
+
 ## Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5
 
 Round 4 checked every chain link once more against its sources, the exam's grading and the other links; stale pass 5 then carried what it found, and what the earlier passes had queued, into the reports, the Banana Native F7 notes and the kit (3 Dec, evening). Each statement was corrected in place after its source was read, marked "Corrected 3 Dec 2026" where the page has that convention. The chain's own changed lines come first, by link, then the reports and kit files. Build inputs (patches, pins, picks and scripts) stay as built: where one still says an old claim, its row says so. Overturned claims also have a row in the corrections log of `README.md`.
