@@ -43,7 +43,7 @@ Paths are under `Source/Core/VideoCommon/`.
 | `PixelShaderGen.cpp`, `VertexShaderGen.cpp`, `GeometryShaderGen.cpp`, `UberShaderPixel.cpp`, `UberShaderVertex.cpp`, `PipelineUtils.cpp`, `FramebufferShaderGen.cpp`, `TextureConversionShader.cpp` | Shader generators and UID edits | Emulated behaviour | — |
 | `TextureCacheBase.cpp`, `TMEM.cpp`, `TextureDecoder_ARM64.cpp`, `TextureDecoder_Generic.cpp` | Texture cache, framebuffer copies, decoding | Storage host-side; matching, copies and decoding emulated | `TextureCacheBase::Load()`, `CopyRenderTargetToTexture()` |
 | `FramebufferManager.cpp`, `EFBInterface.cpp` | EFB textures, CPU peek and poke, the tile cache | Emulated behaviour; readback plumbing host-side | `PeekEFBColor()`, `PopulateEFBCache()` |
-| `HiresTextures.cpp`, `Assets/`, `Resources/`, `GraphicsModSystem/` | Custom textures, the asset loader and resource manager, graphics mods | Host-side | `HiresTexture::Search()`, `CustomResourceManager::Initialize()` |
+| `HiresTextures.cpp`, `Source/Core/VideoCommon/Assets/`, `Source/Core/VideoCommon/Resources/`, `Source/Core/VideoCommon/GraphicsModSystem/` | Custom textures, the asset loader and resource manager, graphics mods | Host-side | `HiresTexture::Search()`, `CustomResourceManager::Initialize()` |
 | `Present.cpp`, `PostProcessing.cpp`, `OnScreenUI.cpp`, `FrameDumper.cpp` | Presentation, pacing, post-processing, ImGui, frame dumps | Host-side (the XFB lookup is emulated) | `Presenter::Present()` |
 | `PerformanceMetrics.cpp`, `PerformanceTracker.cpp`, `Statistics.cpp` | FPS, VPS, speed, frame times, the statistics overlay | Host-side | `PerformanceMetrics::DrawImGuiStats()` |
 
@@ -145,7 +145,7 @@ A back end derives from `VertexManagerBase` (`VertexManagerBase.h`) and override
 
 ### 5.4 Capability flags and how features are gated
 
-`BackendInfo` in `Source/Core/VideoCommon/VideoConfig.h` holds about 45 `bSupports…` flags, `MaxTextureSize` (default 16384), `AAModes`, `Adapters` and `api_type`. `c18c0390` moved it out of `VideoConfig` into `g_backend_info` [log]. Examples of gating:
+`BackendInfo` in `Source/Core/VideoCommon/VideoConfig.h` holds 42 flags named bSupports…, `MaxTextureSize` (default 16384), `AAModes`, `Adapters` and `api_type`. `c18c0390` moved it out of `VideoConfig` into `g_backend_info` [log]. Examples of gating:
 
 | Gate | Where | Effect |
 |---|---|---|
@@ -267,7 +267,7 @@ The Android labels are in `strings.xml` (`shader_compilation_specialized` and th
 
 1. Size the workers for precompiling.
 2. With GFX `Settings/ShaderCache` on (default true), `LoadCaches()` and `LoadPipelineUIDCache()` (§9).
-3. In the uber modes, `QueueUberShaderPipelines()` enumerates every uber vertex, pixel and geometry UID with dummy states. With a dynamic vertex loader it adds blend variants, because drivers "tend to key compiled shaders based on some subset of the pipeline state" (the comment lists the GPUs tried).
+3. In the uber modes, `QueueUberShaderPipelines()` enumerates every uber vertex, pixel and geometry UID with dummy states. With a dynamic vertex loader it adds blend variants, because GPUs "tend to key compiled shaders based on some subset of the pipeline state" (the comment lists the GPUs tried).
 4. `CompileMissingPipelines()` queues every known UID without a pipeline.
 5. With GFX `Settings/WaitForShadersBeforeStarting` (default false; Android: "Compile Shaders Before Starting"), `WaitForAsyncCompiler()` blocks. After a second it draws an ImGui "Compiling shaders: n/m" bar and presents.
 6. Resize to the run-time worker count.
@@ -361,11 +361,11 @@ Zone: emulated behaviour; the tile cache and readback plumbing are host-side. Fi
 Zone: host-side (they replace content by design).
 
 - **Custom textures** (`HiresTextures.cpp`). With GFX `Settings/HiresTextures` (false), `HiresTexture::Update()` scans the user folder's Load/Textures directory for the game's IDs and watches it for changes through `Common::FilesystemWatcher` (`Source/Core/Common/FilesystemWatcher.cpp`, the wtr watcher). `Settings/CacheHiresTextures` (false) preloads every texture. `HiresTexture::Search()` runs when a new entry is created (§10); `VideoCommon::ValidateTextureData()` rejects a file whose size does not fit.
-- **Resources and assets.** `CustomResourceManager` (`Resources/`) loads through `CustomAssetCache`, which `70abcb20` (Mar 2025) built on a least-recently-used policy with purging under memory pressure [log].
+- **Resources and assets.** `CustomResourceManager` (`Source/Core/VideoCommon/Resources/`) loads through `CustomAssetCache`, which `70abcb20` (Mar 2025) built on a least-recently-used policy with purging under memory pressure [log].
   - Its memory budget is physical memory minus max(half of it, min(it, 2 GiB)) (`CustomAssetCache::Initialize()`): about half of the Fold 7's memory [inferred: STATE.md gives MemTotal 15,103 MiB].
   - `CustomAssetLoader` uses two worker threads; the manager adds a "resource-worker" thread and its own shader compiler.
   - `2d21a992` separated resources (several chained assets, such as a material) from assets [log].
-- **Graphics mods** (`GraphicsModSystem/`), GFX `Settings/EnableMods` (false).
+- **Graphics mods** (`Source/Core/VideoCommon/GraphicsModSystem/`), GFX `Settings/EnableMods` (false).
   - `GraphicsModGroupConfig` reads JSON mods from the user folder's GraphicMods directory and from the system folder; subfolders since `6b7a9e6a` [log].
   - `GraphicsModManager` maps texture names and frame-buffer sizes to actions (move, print, scale, skip, custom pipeline), called from `Flush()`, texture creation and load, and copies.
   - A changed mod configuration (`GetChangeCount()`) reloads the mods and empties the texture cache.
@@ -387,7 +387,7 @@ Zone: host-side, except finding the frame's texture (`TextureCacheBase::GetXFBTe
   5. Under `m_swap_mutex`, sleep until the presentation time (`CoreTiming::SleepUntil()`), then `PresentBackbuffer()`.
   6. Begin the next ImGui frame and `EndUtilityDrawing()`.
 - **Pacing** (`GetUpdatedPresentationTime()`): with Core `SmoothEarlyPresentation` off (default), present at the intended time, or at once when `ImmediateXFBEnable` or Core `RushFramePresentation` (default off) is on. With it on, an offset drifts slowly back and quickly forward, "tuned to handle the terrible pacing in Brawl". Added by `c2a1dce2` and `16260040` (Oct 2025) [log].
-- **Post-processing** (`PostProcessing.cpp`): user shaders are `.glsl` files from the user folder's Shaders directory, then the system one, with subfolders for anaglyph and passive stereo. An intermediate buffer exists only when a user shader is set; colour correction has its own settings (`ColorCorrection/…`, all off by default).
+- **Post-processing** (`PostProcessing.cpp`): user shaders are .glsl files from the user folder's Shaders directory, then the system one, with subfolders for anaglyph and passive stereo. An intermediate buffer exists only when a user shader is set; colour correction has its own settings in the GFX section ColorCorrection (colour-space and gamma correction off by default).
 - **On-screen UI** (`OnScreenUI.cpp`): ImGui with its own pipeline (`RecompileImGuiPipeline()`), OSD messages, the statistics windows and the metrics of §15.
 - **Frame dumps** (`FrameDumper.cpp`): render to a dump texture, read back through staging textures, encode on a dump thread. Video needs `HAVE_FFMPEG`, defined when CMake finds FFmpeg [lead: whether the Android build finds it; look for "libav/ffmpeg found" in its CMake output].
 - **Surfaces.** `ChangeSurface()` and `ResizeSurface()` only record the request; the back end acts at `BindBackbuffer()` ([06](06-vulkan-backend.md#12-swap-chain-and-presentation-on-android)).
