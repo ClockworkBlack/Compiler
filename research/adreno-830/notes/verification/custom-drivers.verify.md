@@ -59,7 +59,7 @@ Settled cross-note questions: "Turnip v27.0.0-R1" is labelled "for a6xx/a7xx" by
 
 ### 1. "Turnip v27.0.0-R1" (translation-layers.md lines 58 and 328) against "the A6xx/A7xx build of V38's release"; T30 and Rutabaga
 
-**Settled: R1 is the release's A6xx/A7xx package by its own label, and T30 and Rutabaga are the right drivers for an LRZ test.**
+**Settled: R1 is the release's A6xx/A7xx package by its own label, and T30 and Rutabaga are the right drivers for an LRZ test.** *Corrected 3 Dec 2026 ("Added 3 Dec 2026: link 12's desk reads" below, items 1, 6 and 14; chain L12.10, D12.72, O12.2, D17.44):* the LRZ arm is the driver A/B's Banners-AIO of 24 Nov 2026 or later (arm B2 of chain O12.2) or R3, not T30 or Rutabaga. GameNative adds `nolrz` only to driver names with "gen8", and the AIO's and R3's names lack it, so they run with LRZ on; they also have Mesa's 4 Nov A8XX LRZ fix, which T30 and Rutabaga, by date, most likely lack, as V30 and V38 do [inferred]. A fair A/B sets `nolrz` the same on both arms: `nolrz` is one of the names in GameNative's `TU_DEBUG` list (**Edit container** › **Environment**, tick it in the `TU_DEBUG` line).
 - R1's `meta.json` says `"27.0.0-1 for a6xx/a7xx"`; V38's says `"27.0.0-1 for a8xx"` [doc].
 - Both come from the same upstream commit, "Mesa 27.0.0-devel (git-f28352d117)" [doc]. R1 still lists "Adreno (TM) 830", so it may start on the Fold 7 [inferred, untested]. It lacks the gen8-branch extras that V38 has (`deck_emu`), so V38 against R1 compares two different builds, not LRZ on against LRZ off.
 - The sibling verification (`translation-layers.verify.md`) reached the same result from the same packages.
@@ -140,8 +140,8 @@ Settled cross-note questions: "Turnip v27.0.0-R1" is labelled "for a6xx/a7xx" by
 1. **V30 runs concurrent binning that upstream switched off.**
    - V30's binning start (`tu_cmd_buffer.cc` 3052–3076 at `d185f62a24`) has no `allow_concurrent_binning` check; Mesa main's has one (line 3281) [doc].
    - Upstream's reason, in the option's own text: "the CB is disabled by default because it regresses performance on desktop games" [doc].
-   - So a V30-against-V38 run on GTA V changes at least: KGSL waits, the concurrent-binning default, and V38's WinNative patches [inferred].
-   - A cheaper first test, same driver: V30 with `nocb` added to `TU_DEBUG` [inferred, untested].
+   - So a V30-against-V38 run on GTA V changes at least: KGSL waits, the concurrent-binning default, and V38's WinNative patches [inferred]. *Corrected 3 Dec 2026 ("Added 3 Dec 2026: link 12's desk reads" below, items 3–5; chain D12.62, D12.63, D12.64, L12.4):* GameNative's V38 is most likely the plain Patchs2 zip [inferred], which shares only the three A8XX fixes with the Patched (WinNative) recipe. The run changes at least five things: the KGSL wait, forced `nocb`, 64 KiB compute shared memory, per-sample interpolation off and a base six months newer. Both drivers run 128-wide waves [doc].
+   - A cheaper first test, same driver: V30 with `nocb` added to `TU_DEBUG` [inferred, untested]. *Corrected 3 Dec 2026 (GameNative v1.4.1 `14c5905`: `app/src/main/java/com/winlator/core/envvars/EnvVarInfo.kt` lines 197–205, `SettingsEnvVars.kt` lines 47–72, `EnvironmentTab.kt` lines 83–181; the same at `645da3f` and `f674209`; read 3 Dec 2026; chain D17.44):* GameNative cannot add `nocb` in the game's **Edit container** › **Environment**: `TU_DEBUG` there is a pick-list of 26 names without `nocb`, ticking a name rewrites the line from listed names only, and **+** offers the same list once the Name reads `TU_DEBUG` [doc]. Two untested routes: in **+**, type the Value before the Name, which most likely keeps it [inferred]; or the game's menu › **Export config**, edit `TU_DEBUG` in the file, then **Import config**, which applies the file's variables as text (`ContainerConfigTransfer.kt` lines 78–121, `BestConfigService.kt` lines 1060–1074) [doc]. Otherwise binning goes off only with a driver that forces `nocb` itself, such as GameNative's V38, which changes more than binning.
 2. **What the KGSL difference is, in code.**
    - V30 sends a 0 ms timeout to `IOCTL_KGSL_DEVICE_WAITTIMESTAMP_CTXTID`, and on any error other than EINTR/EAGAIN it asserts `errno == ETIMEDOUT` and returns `VK_TIMEOUT` (lines 758–787) [doc].
    - V38's base reads the retired timestamp (`IOCTL_KGSL_CMDSTREAM_READTIMESTAMP_CTXTID`) for a 0 ms timeout and reports other errors (`kgsl_timestamp_error`) [doc].
@@ -151,7 +151,7 @@ Settled cross-note questions: "Turnip v27.0.0-R1" is labelled "for a6xx/a7xx" by
      - Adreno 710/720/732 get `gmem`;
      - driver versions 25.2.0 and 25.3.0 get `TU_DEBUG=sysmem`;
      - other Adreno GPUs that are not 6xx get `sysmem` appended into the container's own variables (`container.envVars = userEnvVars.toString()`, lines 6903–6907), not just into that launch's environment, so it can stay after a switch back [inferred].
-   - Check `TU_DEBUG` in the container's Environment Variables after any such switch.
+   - Check `TU_DEBUG` in the container's Environment Variables after any such switch. *Corrected 3 Dec 2026 (GameNative v1.4.1 `14c5905`, `ContainerConfigDialog.kt` line 1423 and `EnvironmentTab.kt` lines 50–96, read 3 Dec 2026):* the place is the game's menu › **Edit container** › **Environment**; the tab has no Environment Variables heading.
 4. **The Vulkan version can come out as 1.3.0.**
    - `GPUHelper.vkGetApiVersionSafe()` returns `apiVersionFuture.getNow(VK_API_VERSION_1_3)`: if the background query has not finished, the patch is 0 and `WRAPPER_VK_VERSION` becomes "1.3.0" [doc].
    - The Fold 7's probe shows 1.3.284, so it had finished there [F7].
