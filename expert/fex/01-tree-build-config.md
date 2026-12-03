@@ -146,7 +146,7 @@ All C++ under `Source/` is compiled with `-fno-strict-aliasing` (`Source/CMakeLi
 | `X86_DEV_ROOTFS` | `/` | Sysroot for the x86 cross compilers |
 | `TEST_JOB_COUNT` | "" | ctest parallelism |
 
-`TUNE_CPU` matters for anyone packaging FEX: a build tuned with `native` on one machine bakes that CPU into FEXCore's object code (`FEX_TUNE_COMPILE_FLAGS` is applied to `FEXCore_object` only). Commit `ef51c7b0d` (16 Nov 2026) skips the tuning when `-march`, `-mcpu` or `-mtune` is already in the flags [log].
+`TUNE_CPU` matters for anyone packaging FEX: a build tuned with `native` on one machine bakes that CPU into FEXCore's object code (`FEX_TUNE_COMPILE_FLAGS` is applied to `FEXCore_object`, the `FEX` interpreter binary and the API tests, not to `FEXCore_Base`). Commit `ef51c7b0d` (16 Nov 2026) skips the tuning when `-march`, `-mcpu` or `-mtune` is already in the flags [log].
 
 ### 3.3 Windows modules (ARM64EC and WOW64)
 
@@ -165,7 +165,7 @@ Both link `$<TARGET_OBJECTS:FEXCore_object>` directly, with `-static -nostdlib .
 |---|---|---|---|
 | `generated/Config/Config.json` | `Config.json.in` | `configure_file()` | `@CMAKE_INSTALL_FULL_LIBDIR@` and `@CMAKE_INSTALL_PREFIX@` filled into the thunk path defaults |
 | `include/FEXCore/Config/ConfigValues.inl` | that `Config.json` | `FEXCore/Scripts/config_generator.py` | one `OPT_BOOL(GROUP, ENUM, json, default)` (and the other `OPT_` types) line per option |
-| `include/FEXCore/Config/ConfigOptions.inl` | same | same | the environment and JSON loaders, enum tables (`ENUMDEFINES`), `Config_AffectsCodeGen`, and the `FEXConfig` option table |
+| `include/FEXCore/Config/ConfigOptions.inl` | same | same | the environment and JSON loaders, enum tables (`ENUMDEFINES`) and `Config_AffectsCodeGen`; FEXConfig builds its option table from `ConfigValues.inl` (`Source/Tools/FEXConfig/Main.cpp`) |
 | `generated/FEX.1`, `FEX.1.gz` | same | same, then `gzip -kf9n` | the man page, installed under `MAN_DIR` |
 | `include/FEXCore/IR/IRDefines.inc`, `IRDefines_Dispatch.inc` | `FEXCore/Source/Interface/IR/IR.json` | `FEXCore/Scripts/json_ir_generator.py` | IR op structs, emitter functions, back-end dispatch ([03](03-ir-and-passes.md)) |
 | `IR.md` | `IR.json` | `FEXCore/Scripts/json_ir_doc_generator.py` | IR documentation |
@@ -202,8 +202,8 @@ Each option is an entry under a group (`CPU`, `Emulation`, `Debug`, `Logging`, `
 |---|---|
 | `Type` | `bool`, `uint8`, `int32`, `uint32`, `uint64`, `str`, `strarray` (repeatable, appended), `strenum` (comma-separated names OR'd into a bit mask) |
 | `Default` | A C++ expression as text (`"true"`, `"5000"`, `"FEXCore::Config::CONFIG_SMC_MTRACK"`) |
-| `AffectsCodeGen` | `"true"` puts the option into `SerializeForCache()`, the configuration part of the disk-cache key ([07](07-code-cache-and-performance.md)); changing such an option means a different cache bucket |
-| `Desc` | Lines for the man page and FEXConfig |
+| `AffectsCodeGen` | `"true"` puts the option into `SerializeForCache()`, the configuration part of the disk-cache key ([07](07-code-cache-and-performance.md)); changing such an option means a different cache bucket. **Except** `strenum` and `strarray` options: `SerializeForCache()` defines `OPT_STRENUM` and `OPT_STRARRAY` as "Unsupported" and skips them whatever the flag says (`34ffd2d6e`: "A couple host feature options aren't serialized as they get explained elsewhere") [log]. The field must be present: the generator asserts on a missing one |
+| `Desc` | Lines for the man page (`print_man_environment()`); FEXConfig does not read it |
 | `Enums` | For `strenum`: name to text, for example `"ENABLESVE": "enablesve"` |
 | `TextDefault` | The default as the man page shows it |
 | `ArgumentHandler` | A conversion function in `FEXCore::Config::Handler` applied to the environment variable (only `SMCCheckHandler` at the pin) |
@@ -221,8 +221,8 @@ From one entry the generator produces: the enum `CONFIG_<UPPERCASE>` (`FEXCore::
 |---|---|---|
 | 1 | `LAYER_GLOBAL_MAIN` | `<global dir>/Config.json`; skipped for a portable install |
 | 2 | `LAYER_MAIN` | `<user config dir>/Config.json`, plus its first matching `AppOverrides` block |
-| 3 | `LAYER_GLOBAL_STEAM_APP` | `<global dir>/AppConfig/Steam_<SteamAppId>_<program>.json`, when `SteamAppId` is set |
-| 4 | `LAYER_GLOBAL_APP` | `<global dir>/AppConfig/<program>.json` |
+| 3 | `LAYER_GLOBAL_STEAM_APP` | `<global dir>/AppConfig/Steam_<SteamAppId>_<program>.json`, when `SteamAppId` is set; skipped for a portable install unless built with Steam support |
+| 4 | `LAYER_GLOBAL_APP` | `<global dir>/AppConfig/<program>.json`; skipped for a portable install unless built with Steam support |
 | 5 | `LAYER_LOCAL_STEAM_APP` | `<user config dir>/AppConfig/Steam_<SteamAppId>_<program>.json` |
 | 6 | `LAYER_LOCAL_APP` | `<user config dir>/AppConfig/<program>.json` |
 | 7 | `LAYER_ARGUMENTS` | `FEX::ArgLoader::ArgLoader` (`Source/Common/ArgumentLoader.h`); at the pin it parses no options, it only splits the program's arguments |
@@ -232,25 +232,25 @@ From one entry the generator produces: the enum `CONFIG_<UPPERCASE>` (`FEXCore::
 
 Two exceptions to "later wins": `Env` and `HostEnv` are merged key by key (`MetaLayer::MergeEnvironmentVariables()`), so a later layer replaces one variable, not the list. And inside one file, the `Config` block is applied first and then the first `AppOverrides` entry whose wildcard matches the program name (`JSON::LoadJSonConfig()`, `FEXCore::Utils::Wildcard::Matches`); later matching entries are ignored.
 
-**The program name** used for application files comes from `GetApplicationNames()` in `Source/Common/Config.cpp`: it skips `wine`, `wine64`, `wine-preloader` and `wine64-preloader` and takes the base name of the next argument, cutting at the last `\`. On Windows the ARM64EC and WOW64 modules pass the executable's base name instead (`ProcessInit()` in `Source/Windows/ARM64EC/Module.cpp`). After loading, `FEXCore::Config::ReloadMetaLayer()` expands paths (`RootFS`, `ThunkHostLibs`, `ThunkGuestLibs`, `ThunkConfig`, `OutputLog`, `DumpIR`), including named rootfs and thunk configs under the data directory.
+**The program name** used for application files comes from `GetApplicationNames()` in `Source/Common/Config.cpp`: it skips `wine`, `wine64`, `wine-preloader` and `wine64-preloader` and takes the base name of the next argument, cutting at the last `\`. On Windows the ARM64EC and WOW64 modules pass the executable's base name instead (`ProcessInit()` in `Source/Windows/ARM64EC/Module.cpp`). After loading, `FEXCore::Config::ReloadMetaLayer()` expands paths (`RootFS`, `ThunkHostLibs`, `ThunkGuestLibs`, `ThunkConfig`, `OutputLog`), including named rootfs and thunk configs under the data directory. It also sets `PassManagerDumpIR` to `afteropt` when `DumpIR` is set to anything but `no` and `PassManagerDumpIR` is not set, and forces `MaxInst` to 1 when `SingleStep` is on.
 
 ### 5.3 Where the files live
 
 | Directory | Chosen by (`Source/Common/Config.cpp`) |
 |---|---|
 | User config dir | `FEX_APP_CONFIG_LOCATION`; else `$HOME/.fex-emu/` if it exists (legacy); else `$XDG_CONFIG_HOME/fex-emu/`, defaulting to `~/.config/fex-emu/` (`GetConfigDirectory()`). With Steam support, `$STEAM_COMPAT_DATA_PATH/fex-emu/` |
-| User data dir (rootfs, thunk configs, telemetry) | `FEX_APP_DATA_LOCATION`; else legacy `~/.fex-emu/`; else `$XDG_DATA_HOME/fex-emu/`, defaulting to `~/.local/share/fex-emu/` (`GetDataDirectory()`) |
+| User data dir (rootfs, thunk configs, telemetry) | With Steam support, `$STEAM_COMPAT_DATA_PATH/fex-emu/`; else the legacy `~/.fex-emu/` if it exists, **which wins even over** `FEX_APP_DATA_LOCATION` (the override is read only after the legacy check); else `FEX_APP_DATA_LOCATION`; else `$XDG_DATA_HOME/fex-emu/`, defaulting to `~/.local/share/fex-emu/` (`GetDataDirectory()`) |
 | Cache dir | `FEX_APP_CACHE_LOCATION`; else `$XDG_CACHE_HOME/fex-emu/` or `~/.cache/fex-emu/`; on Windows `%LOCALAPPDATA%\fex-emu\` (`GetCacheDirectory()`) |
 | Global dir | `GLOBAL_DATA_DIRECTORY`, from `DATA_DIRECTORY` at build time; for a portable install, relative to the interpreter |
 | Home on Windows | `WINEHOMEDIR` (its `\??\` prefix skipped), else `LOCALAPPDATA`, else `.` (`GetHomeDirectory()`) |
 
-Installed application profiles live in `Data/AppConfig/` and are copied to `<global dir>/AppConfig/` (`Data/AppConfig/CMakeLists.txt`). At the pin there are two: `client.json` sets `HideHypervisorBit` to `1`; `steamwebhelper.json` sets only `ThunksDB` (`"GL": 0`). Steam builds carry their own profiles in `Source/Steam/AppConfig/` (two Assassin's Creed executables), added by `353f54f44` (26 Nov 2026) [log].
+Installed application profiles live in `Data/AppConfig/` and are copied to `<global dir>/AppConfig/` (`Data/AppConfig/CMakeLists.txt`). At the pin there are two: `client.json` sets `HideHypervisorBit` to `1`; `steamwebhelper.json` sets only `ThunksDB` (`"GL": 0`). Steam builds carry their own profiles in `Source/Steam/AppConfig/`: the support came in `353f54f44` and the two profiles (Assassin's Creed Dx9 and Dx10 executables, both setting `X87ReducedPrecision` to `0`) in `37530900c`, both 26 Nov 2026 [log].
 
 ### 5.4 How values are parsed
 
 - JSON values are strings: `{"Config": {"TSOEnabled": "1"}}`. Unknown keys are logged and skipped (`OptionMapper::MapNameToOption()`).
 - **Booleans and integers go through `strtoull`/`strtoll` with base 0** (`FEXCore::StrConv::Conv()` in `FEXCore/Source/Common/StringConv.h`). So `"1"`, `"0"` and `"0x10"` work; **`"true"` reads as 0, which is false**. FEXConfig writes `"1"`/`"0"` (`ConfigModel::setBool()`).
-- `strenum` values are comma-separated names, OR'd together; an unknown name is logged and skipped; a plain number is taken as the mask (`EnumParser()`). `off` is not in any enum table: it is skipped, leaving mask 0, which is the off value.
+- `strenum` values are comma-separated names, OR'd together; an unknown name is logged and skipped (`EnumParser()`). Every enum table starts with `off` = 0, which the generator always adds (`print_parse_enum_options()` in `config_generator.py`). A plain decimal number is passed through as the mask **only in an environment variable**: `EnumParser()` returns no value for a number, the environment loader then keeps the raw text, but the JSON loader calls the `Set()` overload that ignores an empty value, so a number in a JSON file leaves the option unset. Write names in JSON.
 - `SMCChecks` is a `uint8`. Its environment variable accepts `none`, `mtrack` or `full` through `SMCCheckHandler()`, **which returns 0 (none) for anything else**. The JSON loader does not call the handler, so a JSON file needs the number (`0`, `1`, `2`), as FEXConfig writes it.
 
 ### 5.5 Every option at the pin
@@ -264,8 +264,8 @@ Defaults are from `Config.json.in`. "CG" marks `AffectsCodeGen`. **Bold** marks 
 | **`Multiblock`** | bool, true | yes | Compile several blocks of a function together; the description warns of long compiles and stutter |
 | `MaxInst` | int32, 5000 | yes | Maximum instructions in one block |
 | `EnableCodeCachingWIP`, `EnableLazyCodeCachingWIP`, `EnableCodeCacheValidation` | bool, false | yes, no, no | The AOT code cache ([07](07-code-cache-and-performance.md)) |
-| `JITFeatures` | strenum, off | yes | `enablex87fip`: emulate the x87 FIP register (added `983aa475c`, 24 Oct 2026 [log]) |
-| **`HostFeatures`** | strenum, off | no (hashed elsewhere) | `enable…`/`disable…` overrides, section 6 |
+| `JITFeatures` | strenum, off | marked yes, but not serialised (strenum, see 5.1) | `enablex87fip`: emulate the x87 FIP register (added `983aa475c`, 24 Oct 2026 [log]) |
+| **`HostFeatures`** | strenum, off | marked yes, but not serialised (strenum); the resulting feature bits are hashed by `HashForCaching()` | `enable…`/`disable…` overrides, section 6 |
 | `SmallTSCScale` | bool, true | yes | Scale the cycle counter up when its frequency is below 1 GHz (`TSC_SCALE_MAXIMUM`); shifts left until it reaches it (`ContextImpl` constructor in `Core.cpp`) |
 | `HideHybrid` | bool, true | no | Report all cores as one type in CPUID (`CPUIDEmu::SetupHostHybridFlag()`); the commit's message asks "Required for Denuvo?" (`8bfa6b817`) [log] |
 | `SoftwareRNG` | bool, false | yes | Emulate RDRAND/RDSEED in software without FEAT_RNG; default false since `9243efc24` |
@@ -347,7 +347,7 @@ For the phone, the options a game profile is most likely to touch are the TSO gr
 1. `FetchCPUFeatures()`: read the ID registers (`ID_AA64ISAR0_EL1` to ISAR3, `ID_AA64MMFR0_EL1` to MMFR3, `ID_AA64PFR0_EL1` to PFR2, ZFR0, SMFR0, `DCZID_EL0`, `MIDR_EL1`) with `mrs`, or parse `CPUFeatureRegisters` if it is set, then `FillFeatureFlags()`. On Windows, `FEX::Windows::FetchCPUFeatures()` reads them from the registry keys `CP 40xx` under `Hardware\Description\System\CentralProcessor\<n>` instead (`Source/Windows/Common/CPUFeatures.cpp`).
 2. `FetchHostFeatures(Features, HostFeatures, …, CTR, MIDR)`: map ID fields to `FEXCore::HostFeatures` bits (`SupportsAtomics` from LSE, `SupportsRCPC` from LRCPC, `SupportsTSOImm9` from LRCPC2, `SupportsAFP`, `SupportsFlagM`, `SupportsMOPS`, …). Some are set unconditionally: `Supports3DNow` and `SupportsAVXInst` are true (AVX is emulated with 128-bit halves when SVE256 is absent, [05](05-flags-x87-and-vectors.md)). `SupportsCLZERO` needs `DC ZVA` with a 64-byte block. `DCacheLineLog2` comes from `CTR_EL0`. Float exception trapping is probed by writing FPCR and reading it back.
 3. `HandleErrata(&HostFeatures, MIDR)`: CPU-specific workarounds (below).
-4. `OverrideFeatures(&HostFeatures, ForceSVEWidth())`: apply the `HostFeatures` option. Enabling and disabling the same feature is an assertion. `enablecrypto`/`disablecrypto` set AES, CRC, SHA, PMULL-128 and AES-256 together. **SVE256 is set only when `ForceSVEWidth` is 256 or more**, here, after detection.
+4. `OverrideFeatures(&HostFeatures, ForceSVEWidth())`: apply the `HostFeatures` option. Enabling and disabling the same feature is an assertion. `enablecrypto`/`disablecrypto` set AES, CRC, SHA, PMULL-128 and AES-256 together. It returns at once when the option is 0. When any override is set, it then **resets SVE256 to `ForceSVEWidth >= 256`**, so any `HostFeatures` override turns SVE256 off unless `ForceSVEWidth` is 256 or more. With no override, SVE256 stays as detected (SVE2 with a vector length of at least 256 bits).
 
 **SVE needs SVE2.** `ProcessFeatures.SupportsSVE128` is set from the SVE2 feature, not SVE (`FetchHostFeatures()`). On Windows (ARM64EC and WOW64) both SVE flags are forced off, "until wine/windows gain support for SVE context save/restore" (`CPUFeatures::FetchHostFeatures()` in `Source/Windows/Common/CPUFeatures.cpp`, `f44a7c95f`) [log]. So on the phone FEX never emits SVE, whatever the CPU has [inferred: the phone runs the ARM64EC module].
 
@@ -355,7 +355,7 @@ For the phone, the options a game profile is most likely to touch are the TSO gr
 
 | CPU | MIDR test | Workaround | Why | Commit |
 |---|---|---|---|---|
-| Qualcomm Oryon | implementer `0x51`, part `0x001` (`PartNum_Oryon1`) or `0x002` (`PartNum_Oryon3`) of the main core's MIDR | `SupportsRAND = false` | RNDRRS never returns a random number; x86 RDSEED must eventually succeed, and a guest looped forever | `b34c23fe3` (2024), extended to part 2 in `856fb1e63` (19 Apr 2026, "Snapdragon X2 Elite fixes") [log] |
+| Qualcomm Oryon | implementer `0x51`, part `0x001` (`PartNum_Oryon1`) or `0x002` (`PartNum_Oryon3`) of the one MIDR passed in (Linux: `mrs midr_el1` on the calling core; Windows: processor 0's `CP 4000` registry value) | `SupportsRAND = false` | RNDRRS never returns a random number; x86 RDSEED must eventually succeed, and a guest looped forever | `b34c23fe3` (2024), extended to part 2 in `856fb1e63` (19 Apr 2026, "Snapdragon X2 Elite fixes") [log] |
 | Arm Neoverse V2, V3, V3AE, Cortex-X3, X4, X925, C1-Ultra, C1-Premium | implementer `0x41`, any core in `CPUMIDRs` | `SupportsTSOImm9 = false` (no LDAPUR) | Arm erratum 3877900: LDAPUR runs with full acquire ordering, a large slowdown | `8cc967fa2` [log] |
 | Ampere | implementer `0xc0` | `PreferZVAForVZero = SupportsCLZERO` | `DC ZVA` is faster there; the comment says that on Oryon `DC ZVA` "has dramatic stalls around barriers", so only Ampere uses it | `a6c9df1a6` [log] |
 
@@ -363,7 +363,7 @@ For the phone, the options a game profile is most likely to touch are the TSO gr
 
 **Per-core data:** `HostFeatures.CPUMIDRs` holds one MIDR per core, from `/sys/devices/system/cpu/cpu<n>/regs/identification/midr_el1` on Linux (`FillMIDRInformationViaLinux()`) or the registry on Windows. CPUID uses it to report a hybrid CPU unless `HideHybrid` is set.
 
-**Hashing:** the first 64 bits of `FEXCore::HostFeatures` are a packed bit field (bits 0–37 used) that the disk cache hashes; SVE, AVX and 64-bit mode live in the separate `ProcessFeaturesHash` (`HashForCaching()` in `FEXCore/include/FEXCore/Core/HostFeatures.h`; moved there by `36aec0d54` [log]). A new feature bit therefore changes the cache key.
+**Hashing:** the first 64 bits of `FEXCore::HostFeatures` are a packed bit field (bits 0–37 used) that the disk cache hashes; SVE (128 and 256), the host type and the 64-bit mode live in the separate `ProcessFeaturesHash` (`HashForCaching()` in `FEXCore/include/FEXCore/Core/HostFeatures.h`). `36aec0d54` moved SVE and AVX there; `834c97656` (23 Nov 2026) moved AVX back into the bit field (`SupportsAVXInst`, bit 35) [log]. A new feature bit therefore changes the cache key.
 
 ## 7. The core's public interface
 
@@ -391,7 +391,7 @@ Other entry points a front end uses: `CompileRIP()`, `InvalidateCodeBuffersCodeR
 ## Invariants
 
 - **I1.** FEXCore and FEXInterpreter never allocate through glibc (`docs/ProgrammingConcerns.md`). Enforced by the `ENABLE_GLIBC_ALLOCATOR_HOOK_FAULT` CI job. Broken: 32-bit games run out of address space, or a thunk frees memory on the wrong heap.
-- **I2.** An option that changes generated code has `AffectsCodeGen: "true"` (`SerializeForCache()` in `Config.cpp`). Broken: the disk cache serves code compiled under different settings.
+- **I2.** An option that changes generated code has `AffectsCodeGen: "true"` (`SerializeForCache()` in `Config.cpp`), or, for a `strenum`, has its effect hashed elsewhere (`HostFeatures` through `HashForCaching()`). Broken: the disk cache serves code compiled under different settings. `JITFeatures` is marked but not serialised and has no other hash [inferred: no other reference to it in `DiskCache.cpp`].
 - **I3.** `MetaLayer::Load()` merges in `LoadOrder`, not in `LayerType` order. Code that assumes the enum order gets the argument layer's precedence wrong.
 - **I4.** `HandleErrata()` runs before `OverrideFeatures()` (`FetchHostFeatures()`), so a user `enable…` override can turn back on a feature an erratum disabled, for example `enablerng` on Oryon.
 - **I5.** The `FEXCore::HostFeatures` bit field stays within 64 bits; `HashForCaching()` copies exactly `sizeof(uint64_t)` from its start.
@@ -404,7 +404,7 @@ Other entry points a front end uses: `CompileRIP()`, `InvalidateCodeBuffersCodeR
 - **P3.** An option in a per-application file does nothing if the program name does not match the file name. Under Wine the name is the `.exe`'s base name, not `wine`; check what `GetApplicationNames()` or the Windows `ProcessInit()` computes.
 - **P4.** Setting `enablesve` or `ForceSVEWidth` has no effect in the Windows modules: SVE is forced off afterwards in `Source/Windows/Common/CPUFeatures.cpp`.
 - **P5.** Logging is off by default (`SilentLog` true). A "FEX printed nothing" report usually means this, not a silent success.
-- **P6.** Adding an option that affects code without `AffectsCodeGen` is caught by nothing at build time. `34ffd2d6e` (27 Aug 2026) introduced the per-option annotation for this reason [log].
+- **P6.** Marking an option that affects code `AffectsCodeGen: "false"` is caught by nothing at build time (leaving the field out stops the generator with an assertion). And a `strenum` or `strarray` option is never in the cache key even when marked `"true"`, so a new code-changing `strenum` needs its effect hashed some other way. `34ffd2d6e` (27 Aug 2026) introduced the per-option annotation in place of serialising every option [log].
 - **P7.** An unknown `HostFeatures` name is logged and skipped (`EnumParser()`), so a typo leaves detection unchanged with only a log line, which `SilentLog` hides.
 
 ## How to change it

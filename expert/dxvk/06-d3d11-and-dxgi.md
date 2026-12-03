@@ -99,7 +99,7 @@ Graphics UAVs are always lazy (`DirtyGraphicsUnorderedAccessView()`), tracked on
 
 **Hazards are resolved in the front end, as D3D11 does.** Binding an RTV, DSV or UAV unbinds SRVs that alias it (`ResolveOmSrvHazards()`), and binding an SRV that aliases a bound output binds null instead (`TestSrvHazards()`, cached per slot in `hazardous`). A bind set that makes an RTV and a UAV alias is dropped (`TestRtvUavHazards()`).
 
-**Draw batching.** `BatchDraw()` and `BatchDrawIndexed()` append the draw's `VkDrawIndirectCommand` to the previous CS command's data block when the last command was a draw of the same kind (`m_csDataType`), so a run of draws with no state change between them becomes one `ctx->draw(count, draws)`. Any other `EmitCs()` ends the run. `Draw*` with a zero count returns before batching.
+**Draw batching.** `BatchDraw()` and `BatchDrawIndexed()` append the draw's `VkDrawIndirectCommand` to the previous CS command's data block when the last command was a draw of the same kind (`m_csDataType`), so a run of draws with no state change between them becomes one `ctx->draw(count, draws)`. Any other `EmitCs()` ends the run. `Draw()` and `DrawIndexed()` with a zero count return before batching.
 
 **Render targets.** `SetRenderTargetsAndUnorderedAccessViews()` builds a `DxvkRenderTargets` in `BindFramebuffer()`, adds `GpuCostEstimate::RenderPass` to the cost estimate, and on the immediate context calls `NotifyRenderPassBoundary()`, the tiler hook described in [02](02-device-context-and-cs-thread.md#5-when-work-is-submitted). It also selects the depth-bias representation from the DSV format when `VK_EXT_depth_bias_control` offers it.
 
@@ -189,7 +189,7 @@ The rules of `GpuFlushTracker` and the tiler behaviour are in [02](02-device-con
 | `Flush()`, `Flush1()` | `RequestFlush()`: ignored while a multisampled pass is unresolved on a tiler (`m_hasPendingUnresolvedPass`, `c276b56b`) or with `d3d11.ignoreExplicitFlush` (`6fd968e9`), unless an event is passed or the device is 11-on-12 |
 | `Signal()`, `Wait()` on a fence | explicit flush; synchronous on 11-on-12 |
 | `GetData()` returning `S_FALSE` | `ImplicitSynchronization`, even with `D3D11_ASYNC_GETDATA_DONOTFLUSH` "as some games will spin on queries without ever flushing" |
-| `End()` of an event or timestamp query | immediate flush once the query is "stalling" (16 of the last 32 ends were spun on, `NotifyStall()`), else a strong hint for events |
+| `End()` of an event, timestamp or disjoint query | immediate flush once the query is "stalling" (`NotifyStall()`: 16 of the last 32 ends were spun on; the flag then stays set), else a strong hint for events |
 | A resource gets a sequence number (staging writes, readbacks) | `ImplicitStrongHint` |
 | Map that must wait | explicit `ExecuteFlush(ImplicitSynchronization)` before waiting |
 | Render-target change | weak hint; on tilers, a pending rejected request is executed here |
