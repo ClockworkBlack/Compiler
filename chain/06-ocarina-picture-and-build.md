@@ -2,7 +2,7 @@
 
 **Question.** Objects pop in, flicker and flash gold. What causes it on this phone, and what should our build of Banana Native carry?
 
-**Rests on:** C3.1, C5.1, L5.1, L5.5, and also the lines of link 5 (L5.3, L5.11, L5.12, C5.3, C5.7, C5.8, D5.28, D5.29), link 7 (D7.23) and link 18 (L18.7, D18.35) that its From cells name. **Leads to:** [link 7](07-thirty-fps-floor.md), [link 9](09-next-data.md); single lines of links 4, 5 and 18 also rest on its lines.
+**Rests on:** C3.1, C5.1, L5.1, L5.5, and also the lines of link 5 (L5.3, L5.11, L5.12, C5.3, C5.7, C5.8, D5.28, D5.29), link 7 (D7.23) and link 18 (L18.7, D18.35, D18.44) that its From cells name. **Leads to:** [link 7](07-thirty-fps-floor.md), [link 9](09-next-data.md); single lines of links 4, 5 and 18 also rest on its lines.
 
 **Read in full:** [objects/](../research/objects/README.md) (then 01 to 05), [the build 3 analysis](../banana/research/2026-12-02-build3/README.md), [banana/README.md](../banana/README.md), the [patches](../banana/patches/), and the `results` of [the Ocarina manifest](../kit/manifests/oot-switch2.json).
 
@@ -73,7 +73,7 @@ Checked line by line on 3 December against those files, the build 3 analysis's J
 | C6.3 | L6.9, L6.13, L6.3, D6.19 | Keep cave walls stays on by default until the two-spot A/B shows that, with it off, a cheap cure keeps a split-sensitive spot intact and the fences clean (L6.9) | Open: O9.3 |
 | C6.4 | L6.6, D6.23, C5.3 | F7 build 4: build 3 plus patch 0015, Settings › Automatic settings, off by default; keep it off for run A and the A/B | Built in CI on 2 Dec (D6.26) and ran on the phone once, with Automatic settings off (D6.25): a warm start whose record has nothing on the picture, and of patch 0015 only that, left off, it wrote no line (L6.11). Run A (O9.2) is still its first real test. Every push that changes `banana/` rebuilds its APK on `refs/builds/banana-f7` under a new name; the patches have stayed 0001–0015 (D6.26). Its warm mark, headroom 0.85 (D6.23), sits above the 0.80 at which C5.3 puts the heat step; the phone's own light and moderate lines (O9.1) decide which is right |
 | C6.5 | L6.8, L6.13, D6.20 | The build after the A/B adopts only what an arm proved, adds `fs_nan_zero` rows for NaN shaders a scan names, and retires the four test sliders (L6.8, L6.13). The build 3 analysis calls it "build 4"; it is not the build 4 of C6.4 | Open: O9.3; planned, not built |
-| C6.6 | L6.12, C5.8, C5.1, C5.7 | Before the flicker A/B, as before run A: finish the one-off warm-up once (at the title screen, until 'prewarm: N of N pipeline keys'), let the phone cool, then start each A/B session after a fresh restart, unplugged, once `f7 heat check` passes | Holds; not done yet: no log shows a finished pipeline list (D5.29), and the one session on build 4 did not finish it (D6.25) |
+| C6.6 | L6.12, C5.8, C5.1, C5.7, D18.44 | Before the flicker A/B, as before run A: finish the one-off warm-up once (at the title screen, until the end line 'prewarm: N of M pipeline keys', where N can stay below M), let the phone cool, then start each A/B session after a fresh restart, unplugged, once `f7 heat check` passes | Holds; not done yet: no log shows a finished pipeline list (D5.29), and the one session on build 4 did not finish it (D6.25) |
 
 ## Settings: what can be changed without building anything
 
@@ -102,3 +102,4 @@ Checked line by line on 3 December against those files, the build 3 analysis's J
 - With D6.24 replaced, L6.10 was replaced by L6.13, which rests on the builds as made (D6.26) and names the tools and fixes it speaks of (D6.14, D6.18, L6.2); C6.1, C6.3 and C6.5 now rest on L6.13.
 - L6.8's From gained the plan's next steps for when no arm is clean (D6.28), where its last clause comes from.
 - Link 5's check found L5.13's "every gameplay window at status 3 was already under 20 fps" true of 23:20 only (08:05 read 20.7, D5.4). C6.1 and C6.4 used only its other parts, so C6.1 now rests on L5.11 and L18.7 (the warm-start notice, the floor that follows the frame) and C6.4 on L6.6 alone for keeping Automatic settings off in tests; C6.4 also names C5.3, whose 0.80 differs from patch 0015's 0.85.
+- D5.29's end line `prewarm: N of N pipeline keys` was wrong: v0.3.54 logs `prewarm: N of M pipeline keys in X s …; K left out`, and N can end below M (D18.44), so C6.6 now waits for that line, whatever N is.
