@@ -138,7 +138,7 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 - each hold runs out by itself after 10 minutes unless a check renews it;
 - a download that hasn't moved (bytes, progress and status unchanged) for 20 minutes lets the CPU sleep, and it holds again as soon as the download moves.
 
-Its tests (`DownloadKeepAwakeTest`, Robolectric) run in the build workflow. It has **not** been run on the phone yet. The patch applies after 0001–0004, with or without 0005.
+Its five tests (`DownloadKeepAwakeTest`, Robolectric) run in the build workflow and passed, with the app compiled with patches 0001–0004 and 0006 on `c1dc119` (workflow run 47123082171, 3 Dec 2026, no APK built). It has **not** been run on the phone yet. The patch applies after 0001–0004, with or without 0005.
 
 **Also set on the phone, for full speed on mobile data.** The patch can't change these:
 - GameNative F7 › **Settings › Interface › Downloads & Storage › Download only over Wi-Fi/LAN**: off. It starts **on**, and while it is on a download pauses as soon as Wi-Fi drops.
