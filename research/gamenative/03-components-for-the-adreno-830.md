@@ -1,0 +1,115 @@
+# 03. Components: which drivers, Wine, FEX, DXVK and VKD3D the Fold 7 can use
+
+Everything GameNative offers for download comes from one list, `manifest.json` in its repository. This page sorts that list (read at `645da3f`, 2 Dec 2026) for an Adreno 830, then adds what is newer outside the app. Labels as in the [README](README.md#how-sure-is-this).
+
+## The answer first
+
+| Part | Use first | Then try | Leave alone on a Fold 7 |
+|---|---|---|---|
+| GPU driver | **Turnip Gen8 V30** (the default) | Turnip Gen8 V38; "System" (the phone's own 512.800.39); Qualcomm **qcom-800.64** | Drivers for Adreno 6xx/7xx, 840 and 85x (section 1) |
+| Wine | **proton-11.0-2-arm64ec-13** (default), or our F7 Wine 7014 for GTA V | proton-11.0-3-arm64ec-1 | The x86-64 builds, except as a last resort |
+| FEX | The container's version; **2611-gn-13** for new containers | — | Older than 2611 |
+| DXVK (DirectX 8–11) | **2.4.1-gplasync** (default) | DXVK-GPLASYNC 2.7.1-1 | **DXVK 3.x until tested**: it needs Vulkan 1.4, and GameNative tells games 1.3 (section 4) |
+| VKD3D (DirectX 12) | **VKD3D 3.1** | 2.14.1 (default) for a one-launch comparison | Older than 2.13 |
+
+Nothing on this page was measured on the owner's phone except where it says **[F7]**.
+
+## 1. GPU drivers
+
+The Fold 7 runs Qualcomm's driver **512.800.39** (`0x80320027`) **[F7]** ([STATE.md](../STATE.md)). In a container, the **Graphics Driver** "Wrapper" loads either that driver ("System") or a driver from the list through adrenotools, without root **[doc]**.
+
+**Made for the Adreno 830 (8xx Turnip and Qualcomm 8 Elite builds)** **[doc]**, names as the app shows them:
+
+| Driver | What it is | Note for the Fold 7 |
+|---|---|---|
+| **Turnip Gen8 V30** | Community A8xx Turnip | GameNative's default for Adreno 830–839 since at least 1.4.0 (840s get T26, 850s Rutabaga); the owner's DirectX 12 probe passed on it **[F7]** |
+| **Turnip Gen8 V38** | StevenMXZ's A8xx build, Mesa 27.0.0, Vulkan 1.4.363 (#2343, 4 Nov) | The newest A8xx Turnip in the app. Not the default anywhere (an earlier report here said it was; see the README) |
+| Turnip Gen8 V37, V34, V28, V25, V23; "A8XX MR v25.1"; "a8xx-gen8-V22" | Older A8xx builds | Fallbacks for a game that broke on a newer one |
+| Turnip Adreno Driver T30 and T26 (@Mr_Purple_666) | Community 8xx Turnip | T26 is GameNative's default for Adreno 840 (8 Elite Gen 5). A guide says these "are now supported" on 8xx GPUs **[report]**; no Adreno 830 result found **[lead]** |
+| **qcom-800.64**, 8Elite-800.51, 8E-800.46, 8E-800.40, 8E-800.36 … 8E-800.21 | Qualcomm's own 8 Elite driver, other builds | Same family as the phone's 512.800.39, and newer. No Fold 7 result found **[lead]** |
+| 8E-805.0, v805 | Qualcomm 805 branch | Named for the 8 Elite; untested here **[lead]** |
+| Rutabaga-26.10.10 | Turnip for Adreno 85x (8 Elite Gen 6) | GameNative's default for those chips only (#2503) |
+
+**Made for other GPUs** (by their names and GameNative's own defaults) **[inferred]**: Turnip v27.0.0-R1 and every v24.x–v26.x build (Adreno 6xx/7xx; GameNative's default for those is "Turnip v26.2.0 R4"), "Turnip v26.1.0 A12 Fix" (Adreno A12), qcom-842.x and "8eGen5-842.x" (Adreno 840), qcom-849, qcom-840, qcom-837, Adreno_819, Adreno_814, v762 and adreno_762.10.
+
+**Newer than the app's list** (import through Settings › Emulation › **Driver Manager**) **[doc]**:
+
+| Build | Date | What it is |
+|---|---|---|
+| StevenMXZ Adreno-Tools-Drivers `v40` | commit of 23 Nov 2026 | "One AdrenoTools package for A6xx, A7xx and A8xx", built from Mesa main with the A8xx patch set (including mesh shaders emulated with compute shaders) |
+| StevenMXZ `v39` (Turnip Gen8 V39) | 30 Sep 2026 | A guide updated 23 Nov 2026 recommends it for the 8 Elite (AYN Odin 3) **[report]** |
+| StevenMXZ `v886.6`, `v891.17` | 24 Nov 2026 | "restore Gen8 profiles and disable A8xx concurrent binning" |
+| Banners-Turnip `v27.0.0-20261202` | 2 Dec 2026 | Automated builds from Mesa main, several a day. Its June–September releases carried an A8xx file, and their notes say to add `TU_DEBUG=sysmem` if an A830 looks glitchy **[report]**; the newest release was not opened |
+| Qualcomm 800.72 | — | Listed in another app's (WinNative's) release notes **[report]**; not in GameNative |
+
+Order to try on a game that misbehaves (one change per test, cool start each time, as in [FPS report 07](../fps/07-proving-a-30-fps-floor.md)) **[inferred]**: Turnip Gen8 V30 → Turnip Gen8 V38 → System → qcom-800.64 → an imported V39/V40. Known configs in GameNative's database were made on whatever their senders used; GameNative's crowd data has no per-driver breakdown for the Fold 7 ([04](04-features-and-settings.md), section 9).
+
+## 2. Wine and Proton
+
+| In the list | Kind | Note |
+|---|---|---|
+| **proton-11.0-2-arm64ec-13** | ARM64EC | The default (since #2488, 22 Nov). Our F7 Wine 7013/7014 is this build plus our patches ([kit/wine/README.md](../../kit/wine/README.md)) |
+| proton-11.0-2-arm64ec-12, -9, -1 | ARM64EC | Earlier rebuilds; a container keeps the one it was made with |
+| **proton-11.0-3-arm64ec-1** | ARM64EC | New in 1.4.2 (#2548). Valve released Proton 11.0-3 on 24 Nov 2026 **[doc]**; GameNative's builds of it are tagged 26 Nov to 1 Dec. Needed for the anti-cheat mode ([05](05-anti-cheat-mode.md)) |
+| proton-11.0-1-arm64ec-1, proton-10.0-4-arm64ec-1, proton-10.0-arm64ec-2 | ARM64EC | Older bases, for a game that regressed on 11 |
+| proton-…-x86_64-… (every version) | x86-64 | All of Wine runs under the x86 emulator, not only the game. Highest CPU cost; a last resort ([FPS notes, gap-gtav-enhanced.md](../fps/notes/gap-gtav-enhanced.md), option E) **[inferred]** |
+
+What GameNative's Proton builds add over Valve's, from their release notes **[doc]**: one SDK 28 build with 16 KB page support; userspace ntsync (ntsync-android) that prefers the kernel's `/dev/ntsync` when it exists; fsync; `WINE_FAST_YIELD`; FEX integration (shared statistics, a thread-attach guard) and a FEX unixlib loader; a `WINEVMEMMAXSIZE` address-space cap; Steam's `lsteamclient` built in; Android fixes (clipboard bridge, URL launching, DNS, network, audio period, MIDI, gamepads).
+
+GamingOnLinux expects Proton 12 after Wine 12, some time next year (24 Nov 2026) **[report]**.
+
+## 3. FEX (the x86-64 to ARM translator)
+
+| In the list | What it is |
+|---|---|
+| **FEX 2611-gn (13)** | Upstream FEX-2611.1 (11 Nov 2026) plus GameNative's patch series. Default for new containers from 1.4.2 |
+| 2611-gn (11), (10), (9), (7), (6); 2610-gn (5) | Earlier steps of the same series |
+| FEX 2609, 2608, 2607, 2601-217d039 | Plain upstream releases |
+
+GameNative's gn-9 to gn-13 steps (26 Nov to 2 Dec) add **code-map recording**: indirect jump targets (gn-9), extension records (gn-10), the blocks that ran (gn-11), run counts and instruction families (gn-12), and writing maps without code caching (gn-13) (GameNative/FEX commit log) **[doc]**. They feed the code caches and uploads of [06](06-privacy-and-uploads.md); nothing in them is described as a speed change for a game.
+
+**FEXCore Preset** (Emulation tab) sets these variables (`FEXCorePresetManager.java`) **[doc]**:
+
+| Preset | TSO | Vector TSO | memcpy TSO | Half-barrier TSO | x87 reduced precision | Multiblock | Extra |
+|---|---|---|---|---|---|---|---|
+| Stability | on | on | on | on | off | off | — |
+| Compatibility | on | on | on | on | off | on | — |
+| **Intermediate** (default) | on | off | off | on | on | on | — |
+| Performance | off | off | off | off | on | on | — |
+| Extreme | off | off | off | off | on | on | small TSC scale, volatile metadata |
+| Denuvo | off | off | off | off | on | on | as Extreme, plus full self-modifying-code checks and the hypervisor bit hidden |
+
+The repository's decision for GTA V stands: leave TSO and Multiblock on ([STATE.md](../STATE.md)).
+
+## 4. DXVK (DirectX 8–11 to Vulkan)
+
+| In the list | Note |
+|---|---|
+| **2.4.1-gplasync** | Default for the Fold 7 (and for every Adreno 7xx/8xx) |
+| DXVK-GPLASYNC 2.7.1-1, 2.6.2-1, 2.5.3-1, 2.4.1-1 (and "pre-reg"), 2.3.1-1 | Async pipeline builds: less stutter at the cost of brief missing effects |
+| DXVK 2.7.1, 2.6.2, 2.5.3, 2.4.1, 2.3.1, 1.10.x, 1.9.2 | Plain builds, for games that misdraw with async |
+| "DXVK 2.4.1 wowfix (ARM64 only)" | For World of Warcraft (game fix #2157) |
+| DXVK 1.10.9-sarek, 1.12.0-sarek | The "sarek" line is for older GPUs (GameNative's Adreno 6xx default is 1.11.1-sarek); not needed here |
+| **DXVK 3.1.1** | A community build (Arihany/WinlatorWCPHub `.wcp`, #2343). See below |
+
+**Why not DXVK 3.x yet.** DXVK 3.0 (25 Jun 2026) "now requires Vulkan 1.4 driver level support" (Phoronix) **[doc]**. GameNative's **Vulkan Version** setting offers 1.1, 1.2 and 1.3 (`arrays.xml`) **[doc]**, and on the owner's phone the wrapper reported Vulkan 1.3.284 to the game **[F7]**. So DXVK 3.1.1 may refuse to start or fall back on this stack unless the community build was changed to accept 1.3; that was not checked **[inferred]**. DXVK 3.2 (26 Nov 2026, present timing; [report 08](../08-claude-build-plan-fold7-runtime-layer.md)) is not in GameNative's list. Test a 3.x build only as one A/B run on a game that already works on 2.4.1.
+
+## 5. VKD3D (DirectX 12 to Vulkan)
+
+| In the list | Note |
+|---|---|
+| **VKD3D 3.1** (`vkd3d-proton-3.1-gn1`) | vkd3d-proton 3.1 plus upstream fix `563eb6ca` (Unreal Engine 5 games no longer fail on Turnip without host memory import) (#2343). The owner's probe passed with it: feature level 12_0 real, tiled resources working **[F7]** |
+| 3.0.1-0, 3.0.1-4559a01d (nightly), 3.0b, 2.13, 2.12, 2.6 | Older |
+| 2.14.1 | The default; bundled, not in the download list |
+
+vkd3d-proton 3.1 is also upstream's newest release (tag commit 27 Oct 2026) **[doc]**. For GTA V Enhanced the repository already chose VKD3D 3.1 ([kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md)).
+
+## 6. Box64 and WOWBox64
+
+The list has Box64 0.4.4 and WOWBox64 0.4.4 and 0.3.6 **[doc]**. On a Fold 7 they matter only for the x86-64 Wine builds or as the **32-bit Emulator** for old 32-bit games; FEX code maps and caches now run in every ARM64EC container whichever 32-bit emulator it uses (#2538) **[doc]**. Upstream's tags go up to `v0.4.5-1` (a commit of 7 Aug 2026); GameNative ships 0.4.4 **[doc]**.
+
+## 7. Adding something the list does not have
+
+- Drivers: Settings › Emulation › **Driver Manager**, then the driver's `.zip`.
+- Wine/Proton, DXVK, VKD3D, FEX: Settings › Emulation › **Wine/Proton Manager** or **Contents Manager**, **Import .wcp Package**. Our F7 Wine 7014 is installed this way ([kit/wine/README.md](../../kit/wine/README.md)).
+- GameNative's FAQ says every Turnip driver option (for example `heap_memory_percent`) can be set as an environment variable of the same name in the container's **Environment** tab **[doc]**.

@@ -38,6 +38,21 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | FPS 07 | [Proving a 30 fps floor](research/fps/07-proving-a-30-fps-floor.md) | A definition of "holds 30", no-root tools, where the kit falls short, the run protocol, the order of experiments |
 | FPS 08 | [Claims ledger](research/fps/08-claims-ledger.md) | Every decisive claim with its fact-check verdict and source; the researchers' notes and fact-check files are in `notes/` |
 
+### GameNative on the Fold 7 (2 December 2026)
+
+[`research/gamenative/`](research/gamenative/README.md) collects what the Fold 7 can use in GameNative, read in GameNative's own source at the `v1.4.2-prerelease` tag (2 Dec 2026) and checked against this repository's results.
+
+| # | Report | Covers |
+|---|---|---|
+| GN 01 | [Which GameNative to run](research/gamenative/01-builds-and-versions.md) | 1.4.1, the 1.4.2 prerelease and what it adds, the GitHub and Play builds, our F7 build on 1.4.2 (the patches apply) |
+| GN 02 | [What GameNative sets on a Fold 7](research/gamenative/02-what-gamenative-sets-on-a-fold-7.md) | Every default for an Adreno 830, the screen-size rule on a foldable, power defaults, Samsung-only rules |
+| GN 03 | [Components for the Adreno 830](research/gamenative/03-components-for-the-adreno-830.md) | Drivers, Wine, FEX, DXVK, VKD3D and Box64 builds sorted for this GPU; DXVK 3.x needs Vulkan 1.4 |
+| GN 04 | [Features and settings](research/gamenative/04-features-and-settings.md) | Every feature with its menu path and a Fold 7 verdict; other Fold 7 owners' results |
+| GN 05 | [The anti-cheat mode](research/gamenative/05-anti-cheat-mode.md) | "Enable anti-cheat" (1 Dec 2026): how it works, its cost and its risk |
+| GN 06 | [Uploads and privacy](research/gamenative/06-privacy-and-uploads.md) | What the app sends, the switches, and the exportable run file |
+| GN 07 | [What is about to land](research/gamenative/07-bleeding-edge-and-upstream.md) | Branches in flight, the roadmap, upstream versions, drivers, Qualcomm |
+| GN 08 | [Action plan](research/gamenative/08-action-plan.md) | What to do on the phone, in order |
+
 ## Objects: Ocarina of Time on Banana Native
 
 [`research/objects/`](research/objects/README.md) (2026-12-02) covers how to make every object and item in the Switch 2 *Ocarina of Time* show properly on Banana Native on the Fold 7: no pop-in, no flicker, no objects turning gold and then back to normal.
@@ -129,6 +144,7 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | Population Variety and Texture Quality are frame-rate levers in GTA V | 01 | FPS 04 | They are memory settings. The CPU-side levers are Extended Distance Scaling, Population Density and Distance Scaling |
 | Keep GameNative's FEX code caches local-only; ntsync off and FEX_DISKCACHE are A/B items | 11, kit manifest | FPS 04 | The app has no local-only cache mode. On one phone GameNative's code cache was about 8 fps slower (on GameNative 1.3.0) and turning ntsync off cost 62%: leave both at their defaults. FEX_DISKCACHE is a different FEX cache, untested on GameNative's FEX builds |
 | GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) | 01, 02, 08, kit | FPS 04 | The blocker the FEX wiki describes was fixed in vkd3d-proton 3.1 (GameNative offers it but defaults to 2.14.1). Nobody has shown Enhanced in gameplay in GameNative, and no launch of it is recorded on the owner's phone |
+| GameNative v1.4.0 shipped Turnip Gen8 V38 as the default A8xx driver | 02 | research/gamenative | New containers on an Adreno 830 get Turnip Gen8 V30 in 1.4.0, 1.4.1 and the 1.4.2 prerelease (GameNative source); V38 has been offered for download since 4 Nov 2026 but is not the default on any GPU |
 | Android 17 broke custom drivers, so the Fold 7 needs GameNative PR #2520 now | 08, 11, kit | FPS 06 | The owner's phone runs Android 16, so the crash cannot reach it before an update, and on Android 17 it was reproduced only on a later base than the newest SM-F966U1 firmware's (CP2A.260605.016). The fix stays the safe choice before a firmware update changes the base |
 | The kit's pass rule shows a sustained target was met | 03, kit | FPS 07 | It would pass a 30-cap run whose slowest 1% of frames take 66.7 ms. A floor needs a per-minute late-frame test, and the kit's power reading is valid only with the cable out |
 | Leave frame generation off below a 25 fps base | 06 | FPS 05 | Today's documentation has no 25 fps figure: Banana Native's documented floor is 30 fps in target-rate mode, and Lossless Scaling states a 30 fps minimum. Frame generation never raises rendered frames, it can turn Ocarina's 30 into 20, and SurfaceFlinger, the kit and GameNative's counter include the generated frames: keep it off while proving a floor |
