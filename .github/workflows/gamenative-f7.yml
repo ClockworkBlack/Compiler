@@ -94,7 +94,7 @@ jobs:
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           [ -x "$SDKMANAGER" ] || SDKMANAGER="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --install "build-tools;34.0.0" > /dev/null
-      - name: Unit tests for the patched power control
+      - name: Unit tests for the patched power control and download keep-awake
         working-directory: gn
         run: |
           # pipefail: without it the '| tee' hid a failed build (a Maven Central 429 on 2 Dec 2026 showed as green).
@@ -102,7 +102,8 @@ jobs:
           set -o pipefail
           for try in 1 2 3; do
             if ./gradlew -Pkotlin.daemon.jvmargs=-Xmx4g :app:testModernDebugUnitTest \
-                --tests 'app.gamenative.powercontrol.autotuning.AdaptiveFpsCapLadderTest' 2>&1 | tee ../unit-tests.log; then
+                --tests 'app.gamenative.powercontrol.autotuning.AdaptiveFpsCapLadderTest' \
+                --tests 'app.gamenative.service.download.DownloadKeepAwakeTest' 2>&1 | tee ../unit-tests.log; then
               break
             fi
             [ "$try" = 3 ] && exit 1

@@ -128,3 +128,25 @@ Sources: the owner's own logs (GameNative logcat, the container's Steam `logs` f
 ## Upstreaming
 
 `0001` and `0002` are general fixes and good pull-request candidates for GameNative. `0003` changes a product default, so it stays in this fork. `0004` is also a pull-request candidate once its dialog has been seen on a device.
+
+## Downloads in the background: patch 0006
+
+**The problem.** A download in GameNative slows to a crawl once the screen turns off or another app is in front, on Wi-Fi and on mobile data. GameNative downloads in a foreground service but never holds a wake lock: it does not even declare the `WAKE_LOCK` permission, although a comment in its `GameDownloadService.kt` says the queue holds one. With the screen off the CPU sleeps between network packets, and the download's work (fetching, unpacking, decrypting, checking and writing the files) stops with it. Upstream GameNative still has no wake lock (checked on 3 Dec 2026).
+
+**The fix (`0006` Keep the CPU awake while a download transfers).** A new `DownloadKeepAwake` holds a *partial* wake lock: the CPU keeps running, the screen still turns off. It starts the moment any store (Steam, Epic, GOG, Amazon and the rest) reports a download starting, and ends when no download is transferring. Paused and queued downloads do not count. It can't keep the phone awake for nothing:
+- it checks every 30 s, so if a store forgets to report a stop it costs 30 s at most;
+- each hold runs out by itself after 10 minutes unless a check renews it;
+- a download that hasn't moved (bytes, progress and status unchanged) for 20 minutes lets the CPU sleep, and it holds again as soon as the download moves.
+
+Its tests (`DownloadKeepAwakeTest`, Robolectric) run in the build workflow. It has **not** been run on the phone yet. The patch applies after 0001–0004, with or without 0005.
+
+**Also set on the phone, for full speed on mobile data.** The patch can't change these:
+- GameNative F7 › **Settings › Interface › Downloads & Storage › Download only over Wi-Fi/LAN**: off. It starts **on**, and while it is on a download pauses as soon as Wi-Fi drops.
+- Android **Settings › Apps › GameNative F7 › Mobile data › Allow background data usage**: on.
+- Android **Settings › Apps › GameNative F7 › Battery**: **Unrestricted**, so Samsung's battery manager doesn't put the app to sleep.
+
+**What it does not change.** With the screen on and another app in front, Android usually gives a background app's threads less CPU than the app in front, and an app can't change that without root. If a download still runs slower in the background with the screen on, that is the reason, and the first thing to measure is whether the download is limited by the network or by the CPU.
+
+**Worth knowing for a long download.** On Android 15 and later, an app targeting Android 15 or newer (this build targets 16) gets about 6 hours a day for "data sync" foreground services. GameNative's Steam service is one, runs whenever you are signed in, and has no handler for the timeout. A download over mobile data long enough to reach the limit (GTA V Enhanced is about 105 GB) may stop there. It has not been seen on the phone, and the patch does not change it.
+
+**Upstreaming.** `0006` is a general fix and a pull-request candidate once it has run on a device.
