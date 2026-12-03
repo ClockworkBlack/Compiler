@@ -252,18 +252,18 @@ Order: `tu_spirv_to_nir` → `tu_lower_nir` → `tu_link_shaders` (`nir_opt_vary
 ## Pitfalls
 
 - **P1.** [log] `5de9701e081` (2 Dec 2026): the empty FS had `dynamic_offset_loc` 0 instead of UINT32_MAX, so `tu6_emit_dynamic_offset()` emitted a CP_LOAD_STATE6_FRAG of zeros into c0 for every pipeline without an FS; it broke a DX game on A660. Related: `245fb9d0b81` (empty shaders' dynamic sizes), `497c9e9ef42` (use the empty FS when linking without an FS library).
-- **P2.** [log] `789e7651610`/`6de00252ff7`: a new dirty bit given the value of DIRTY_DRAW_STATE. [inferred] Setting the VS bit also meant "re-send every group", and clearing one cleared the other.
+- **P2.** [log] `789e7651610` (20 Mar 2026) added `TU_CMD_DIRTY_VS` as BIT(18) while DIRTY_DRAW_STATE was BIT(18); `6de00252ff7` (28 May 2026) moved DRAW_STATE up. [inferred] Every VS change then also forced a full re-send at the next draw and stopped the pipeline bind's immediate CP_SET_DRAW_STATE, and every DRAW_STATE set re-dirtied vertex input: extra work rather than wrong state, since both bits are only cleared together in `tu6_draw_common`.
 - **P3.** [log] `0e3654a1675`: several `tu_cs` paths did not sanitise IB sizes, so an IB could exceed what the CP accepts; they now go through `tu_sanitize_ib_size`.
-- **P4.** [log] `7638039f12d`: A8xx indirect multi-draw needs chunking; without it the CP reads past its limit and faults.
+- **P4.** [log] `14656cee8c3` (indirect draws) and `7638039f12d` (indirect count draws), both 2 Sep 2026: A8xx indirect multi-draw needs chunking; the commits say large draws "may trigger GPU faults". [inferred from `tu_indirect_draw_max_count`'s fetch limit of ((1<<20)−1)×4 bytes] Without it the CP fetches past what one packet may read.
 - **P5.** [log] `cd38201df6d`: descriptor pools with FREE_DESCRIPTOR_SET returned misaligned sets after `vkResetDescriptorPool`.
 - **P6.** [log] `09a0d20517e`: use-after-free in descriptor set creation; `91a36b060e9`: a scissor count of 0; `8628523f0ff`: the FDM re-emit condition of the viewport groups.
-- **P7.** [log] `78fd465cef8`: a register Turnip never wrote (an unused stage's base) kept another process's value. On KGSL the GPU is shared with other apps, so "never written" is not "zero".
+- **P7.** [log] `78fd465cef8`: a register Turnip never wrote (an unused stage's base) kept another process's value. [inferred] On KGSL the GPU is shared with other apps, so "never written" is not "zero".
 - **P8.** [src] `DRAW_STATE(blend_constants, VK_DYNAMIC_STATE_BLEND_CONSTANTS, ...)` in `tu_pipeline.cc` passes the Vulkan enum where `TU_DYNAMIC_STATE_BLEND_CONSTANTS` is meant; both are 4, so it works by coincidence. Reordering `enum tu_dynamic_state` would break it silently.
 - **P9.** [src] Variant register packers drop fields the generation lacks without warning (section 4). Setting a field on A8XX that only A6XX/A7XX have compiles and does nothing.
 
 ## How to change it
 
-- **Add a dynamic state to an existing group**: add the Vulkan bit to the group's DRAW_STATE line in `tu_pipeline.cc` (both lists: `tu_pipeline_builder_emit_state` and `tu_emit_draw_state`), read it in `tu6_emit_<name>`, update `tu6_<name>_size`, and expose the feature bit. Exemplar: `3cb4776ede4` (21 Jan 2026) moved depth bounds into RB_DEPTH_CNTL and changed both groups' sizes.
+- **Add a dynamic state to an existing group**: add the `MESA_VK_DYNAMIC_*` bit to the group's `tu_<name>_state[]` array in `tu_pipeline.cc` (the DRAW_STATE lines in `tu_pipeline_builder_emit_state` and `tu_emit_draw_state` take the array, so both see it), read it in `tu6_emit_<name>`, update `tu6_<name>_size`, and expose the feature bit. Exemplar: `3cb4776ede4` (21 Jan 2026) moved `MESA_VK_DYNAMIC_DS_DEPTH_BOUNDS_TEST_BOUNDS` from `tu_ds_state[]` to `tu_rb_depth_cntl_state[]` and changed both groups' sizes.
 - **Add a draw-state group**: there is no free slot (32 of 32). A new group needs a shared slot as `TU_DYNAMIC_STATE_A7XX_FRAGMENT_SHADING_RATE` does, or merging two groups. The pattern, from `2ab8eff511d` (1 Nov 2024): the `tu_<name>_state[]` list, `tu6_<name>_size`, `tu6_emit_<name>`, the entry in both DRAW_STATE sites, and its enable mask in `tu_cs_emit_draw_state` if it is not for all passes.
 - **Add a dirty bit**: insert it before `TU_CMD_DIRTY_DRAW_STATE` and bump that one, set it where the input changes, consume it in `tu6_draw_common` or as an extra condition. Exemplar: `0edbafcb37d` (12 Jan 2026, TCS); then check that `tu_CmdExecuteCommands`'s `~0u` still covers it.
 - **Expose a feature**: `tu_get_features` and properties in `tu_device.cc` plus the state plumbing. Exemplars: `f66e3d74cb3` (primitive restart index, with state plumbing), `6f033320547` (subgroup ballot) and `64adb6a1bf7` (maximal reconvergence), which only advertise.
@@ -272,7 +272,7 @@ Order: `tu_spirv_to_nir` → `tu_lower_nir` → `tu_link_shaders` (`nir_opt_vary
 ## How to check
 
 - dEQP groups that cover this file (plain names): dEQP-VK.pipeline.fast_linked_library.*, pipeline.pipeline_library.*, pipeline.monolithic.*, binding_model.shader_access.*, transform_feedback.*, conditional_rendering.*, draw.dynamic_rendering.*.
-- `TU_DEBUG=flushall` or `syncdraw` ([11](11-debugging-and-testing.md)): if a bug disappears, suspect a missing flush or wait, not state. Note that any `TU_DEBUG` flag at all makes the per-draw flush path run every time, which can hide timing bugs.
+- `TU_DEBUG=flushall` or `syncdraw` ([11](11-debugging-and-testing.md)): if a bug disappears, suspect a missing flush or wait, not state. Any `TU_DEBUG` flag at all skips the early return in `tu_emit_cache_flush_renderpass` (`likely(!tu_env.debug)`), but without `flushall` or `syncdraw` `tu6_emit_flushes` then emits nothing extra, so other flags cost CPU time only [inferred].
 - `TU_DEBUG=push_consts_per_stage` switches the push-constant path (section 9); `rast_order` forces rasterisation-order access; `dynamic` routes legacy render passes through the dynamic-rendering code; `nir` prints the NIR Turnip hands to ir3.
 - `TU_DEBUG_STALE_REGS_RANGE`/`_FLAGS` on A6xx or A7xx for state leaks (not A8xx, section 13).
 - Debug builds: the `tu_cs_emit_regs` consecutive-register check, the variant packers' field-range asserts, and the draw-state size asserts only fire there.
