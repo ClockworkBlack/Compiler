@@ -30,15 +30,21 @@ From the container's `bootstrap_log.txt`, `content_log.txt`, `gameprocess_log.tx
 
 ## Two ways past it
 
-### A. No build: wait longer (try first, about 15 minutes)
+### A. No build: wait longer (tried 3 December: stuck)
 
-The controller-layout download got through after about 2 minutes, through a Steam cache server. The redistributables may do the same if Steam is given the time.
-1. Start cool. GTA V's menu > **Edit container** > **General**: *Steam Type* **Normal**. Make sure the **Environment** tab has no `STEAMHOST_LAUNCH_PARAMS`. Save.
-2. **Play**, then leave the phone alone for 15 minutes. A black screen is expected: `-silent` shows no Steam window.
-3. Success looks like Rockstar's launcher appearing, then either the game or the **Rockstar Activation Code** screen.
-4. Afterwards, share `content_log.txt` and `gameprocess_log.txt` again, and set *Steam Type* back to **Headless**.
+The session ran about 29 minutes. Every 20 s the redistributables download (depot 228984) got `Failed to get CDN auth token from Steam`. Unlike the controller-layout download, it never fell back to a Steam cache server. After about 19 minutes Steam gave up (`AppID 228980 update canceled : ... (Connection timeout)`) and took GTA V off its schedule (`AppID 271590 ... removed from schedule (result Suspended)`), so the game was never started. It then retried the download with the same refusal until the session ended. Waiting does not help.
 
-If the session ends on its own before 15 minutes, note roughly when.
+### C. No build: let Valve's client update itself (next, about 15 minutes)
+
+The full client GameNative ships for *Normal* is from December 2022. GameNative's own `bootstrap_log.txt` shows it was put in place on purpose, over a newer one (`-overridepackageurl .../dec2022steam`). Steam is kept from updating it by `C:\Program Files (x86)\Steam\steam.cfg` (`BootStrapperInhibitAll=Enable`). GameNative writes that file only when it is missing (`SteamUtils.restoreSteamApi`), and does not re-extract the client while `steam.exe` exists, so a replaced `steam.cfg` stays. A current client may get the download permission the old one is refused. Whether it runs under F7 Wine is unknown, though GameNative's headless mode already runs a September 2026 Valve client.
+
+1. On the Chromebook, with wireless debugging connected:
+   `adb shell 'echo BootStrapperInhibitAll=Disable > /sdcard/Download/steam.cfg'`
+2. GTA V's menu > **Import Files**: pick `Download/steam.cfg`. As the folder, choose `C:\Program Files (x86)\Steam`. Tick **Replace existing files**, then import.
+3. *Steam Type* **Normal**, no `STEAMHOST_LAUNCH_PARAMS`, FEXCore preset Performance, F7 Wine 7013 with `WINEDLLOVERRIDES` as before. **Play**, then leave it 15 minutes.
+   - Steam first downloads and installs its update (a few hundred MB), then restarts itself. GameNative may end the session at that restart. If it does, press **Play** again: the update stays installed.
+4. Share `bootstrap_log.txt` (shows the update and the new client's version) and `content_log.txt`.
+5. **To undo:** set *Steam Type* to **Headless** and start once. GameNative then removes the client files and puts its own back, and returning to Normal re-extracts the December 2022 client. Then import a `steam.cfg` with `BootStrapperInhibitAll=Enable` the same way.
 
 ### B. The build: GameNative patch 0005
 
@@ -53,9 +59,9 @@ If the session ends on its own before 15 minutes, note roughly when.
 - **Fallback:** without live Steam data (offline, error, 10 s timeout) it writes the old stand-in.
 - **Not affected:** Headless and the other modes.
 
-**The catch: storage.** The F7 build is a separate app (`app.gamenative.f7`) with its own storage. GTA V lives in the official app's private storage, which the F7 build cannot reach (README, "Why this is a setting and not an F7 build"). Using 0005 means downloading GTA V Legacy again inside GameNative F7, so try A first.
+**The catch: storage.** The F7 build is a separate app (`app.gamenative.f7`) with its own storage. GTA V lives in the official app's private storage, which the F7 build cannot reach (README, "Why this is a setting and not an F7 build"). Using 0005 means downloading GTA V Legacy again inside GameNative F7, so try C first.
 
-## The one-time start (A or B)
+## The one-time start (C or B)
 
 1. *Steam Type* **Normal**, no `STEAMHOST_LAUNCH_PARAMS`, FEXCore preset Performance.
    - F7 Wine 7013 needs `WINEDLLOVERRIDES=dxgi,d3d9,d3d10,d3d10_1,d3d10core,d3d11=b` for the launcher's window. The 2 December runs still had it set.
