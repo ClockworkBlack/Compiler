@@ -18,7 +18,7 @@ app thread:  SetRenderState/SetTexture/... ─► m_state + D3D9DeviceDirtyFlag 
 CS thread:   DxvkContext; one D3D9ConstantBuffer ring per kind of constants; FF = two GLSL ubershaders
 ```
 
-- **D3D9 state is kept on the app thread and flushed lazily.** Setters write `m_state` and set bits in `m_dirty` (`D3D9DeviceDirtyFlag`, `src/d3d9/d3d9_device.h`); `D3D9DeviceEx::PrepareDraw()` turns the dirty bits into CS commands at the next draw. D3D9 games change state between almost every draw, so sending each change at once would cost more.
+- **D3D9 state is kept on the app thread and flushed lazily.** Setters write `m_state` and set bits in `m_dirty` (`D3D9DeviceDirtyFlag`, `src/d3d9/d3d9_device.h`); `D3D9DeviceEx::PrepareDraw()` turns the dirty bits into CS commands at the next draw. D3D9 games change state between almost every draw, so sending each change at once would cost more [inferred].
 - **One device lock, not a context.** Every API entry takes `LockDevice()`, a `sync::ScopedDeviceGuard` that is a no-op unless the game created the device with `D3DCREATE_MULTITHREADED` (`m_multithread`, `D3D9Multithread` in `src/d3d9/d3d9_interop.h`).
 - **Fixed function is two ubershaders, specialised by spec constants.** `D3D9FFShaderModuleSet` (`src/d3d9/d3d9_fixed_function.cpp`) builds one vertex and one fragment shader from `src/d3d9/shaders/`; the FF state goes into `D3D9SpecData` and push data, not into a shader key (section 5).
 - **Programmable SM1–3 shaders go through dxbc-spirv.** `dxbc_spv::sm3::Converter` in `src/d3d9/d3d9_shader.cpp`; the old DXSO compiler is gone (`aeb0f217`).
