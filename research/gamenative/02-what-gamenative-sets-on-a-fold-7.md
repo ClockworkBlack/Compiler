@@ -1,6 +1,6 @@
 # 02. What GameNative sets on a Fold 7 by itself
 
-> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 Read in GameNative's source at `645da3f` (1.4.2-prerelease, 2 Dec 2026) and checked against the `v1.4.0` and `v1.4.1` tags. Labels as in the [README](README.md#how-sure-is-this).
 
@@ -35,7 +35,7 @@ The first rule that matches picks the defaults (`ContainerUtils.setContainerDefa
 | Screen Size (General) | **1280x960** if GameNative started with the phone open; **1280x720** if it started closed | Section 3 |
 | Graphics Driver (Graphics) | **Wrapper** | Adreno |
 | Graphics Driver Version (Graphics) | **Turnip Gen8 V30** | `WRAPPER_ADRENO_8ELITE` |
-| Vulkan Version (Graphics) | **1.3** (the list offers 1.1, 1.2, 1.3) | `DEFAULT_GRAPHICSDRIVERCONFIG`; `arrays.xml` |
+| Vulkan Version (Graphics) | **1.3** (the list offers 1.1, 1.2, 1.3) | `DEFAULT_GRAPHICSDRIVERCONFIG`; `arrays.xml`. *Corrected 3 Dec 2026 (chain D17.16; `GraphicsTab.kt` at v1.4.1 `14c5905`, `645da3f` and `f674209`):* a Bionic container shows no Vulkan Version control. Only Glibc containers with Vortek-type drivers (vortek, adreno, sd-8-elite) get one, which offers 1.0 to 1.3 and writes `vkMaxVersion`; the `arrays.xml` list is not used by any screen. The stored `vulkanVersion=1.3` stays, and GameNative adds the system driver's patch number, so the Wrapper reports Vulkan 1.3.284. There is no Sync Every Frame switch in these versions either, although the container stores `syncFrame` |
 | Present mode (Graphics) | mailbox | same |
 | BCn texture emulation | auto, on the GPU ("compute"), with a cache | same; the cache is on by default since #2262 (6 Nov) |
 | DXVK Version (Graphics) | **2.4.1-gplasync**, async on, async cache on | 8 Elite branch |

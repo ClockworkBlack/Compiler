@@ -1,5 +1,7 @@
 # FPS research 06: Memory and platform stability: what ends a 30-minute session before heat does
 
+> *Corrected 3 Dec 2026:* 1 statement below was overturned by later work; it is marked where it stands.
+
 > Research compiled on 2 December 2026 for the Samsung Galaxy Z Fold 7, US unlocked model SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, 12 GB or 16 GB of RAM, no root, bare phone; the owner's phone is the 16 GB model and runs Android 16 by its own logs, not One UI 9 / Android 17). It covers what ends or wrecks a 20-30 minute session of the Switch 2 *Ocarina of Time* in Banana Native or of GTA V in GameNative for reasons other than heat: memory kills, page faults, the memory-map limit, Android 17's memory limiter, process limits, firmware and sideloading rules. Ocarina's memory has been logged on the owner's phone, in sessions that all started hot ([report 12](../12-fold7-heat-fix/README.md)); GTA V's has not. Labels: [F7] measured on a Galaxy Z Fold 7 · [8E] measured on another Snapdragon 8 Elite / Adreno 830 device · [other] measured on other hardware · [doc] source, release notes, wiki or official documentation · [vendor] vendor statement · [report] user report · [inferred] reasoning from sourced facts · [lead] unverified.
 
 ## Bottom line
@@ -150,7 +152,7 @@ All memory evidence is for the Legacy edition. Nobody has measured the Enhanced 
 
 ### 4.1 The DXVK memory budget
 
-- **The container setting does not reach DXVK.** GameNative writes its budget value into `DXVK_CONFIG` with a leading quote and line breaks, and DXVK splits that variable on `;` only [doc]; the DXVK side was read in upstream source, not in GameNative's own DXVK builds. The editor's **Max Device Memory** field is taken to be this value [inferred]. The fix, PR #2170, has been open since 17 Oct 2026.
+- **The container setting does not reach DXVK.** GameNative writes its budget value into `DXVK_CONFIG` with a leading quote and line breaks, and DXVK splits that variable on `;` only [doc]; the DXVK side was read in upstream source, not in GameNative's own DXVK builds. The editor's **Max Device Memory** field is taken to be this value [inferred]. *Corrected 3 Dec 2026 (chain D17.16; GameNative's `GraphicsTab.kt`, `DXVKHelper.java` and `XServerScreen.kt` lines 7044–7046 at v1.4.1, `14c5905`, and `GraphicsTab.kt` at `f674209`):* it is not. **Max Device Memory** (the game's menu › **Edit container** › Graphics) is stored in the graphics driver's settings, and above 0 it sets `WRAPPER_VMEM_MAX_SIZE`, which in the public wrapper source sets the reported size of the first memory heap. No screen sets the DXVK value that GameNative writes into `DXVK_CONFIG`, so only the typed line below reaches DXVK's budget [doc]. The fix, PR #2170, has been open since 17 Oct 2026.
 - **The working path** is a line under the container's **Environment Variables**:
 
 ```

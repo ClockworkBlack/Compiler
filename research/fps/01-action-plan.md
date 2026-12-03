@@ -1,6 +1,6 @@
 # FPS research 01: action plan for holding 30 fps
 
-> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 > Compiled on 2 December 2026 for the Samsung Galaxy Z Fold 7, model SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, 12 GB or 16 GB, no root, bare phone). The owner's phone is the 16 GB model and runs Android 16 (SDK 36) with Qualcomm's driver 512.800.39, not One UI 9 / Android 17 **[F7]**. This is the "what to do, in what order" page for the Switch 2 remake of *Ocarina of Time* in Banana Native (the owner runs this repository's Banana Native F7 build) and for *Grand Theft Auto V* in GameNative. The evidence is in reports 02–07 and in [report 12](../12-fold7-heat-fix/README.md), the study of heat on this phone. Labels: **[F7]** measured on a Fold 7 · **[8E]** measured on another Snapdragon 8 Elite / Adreno 830 device · **[other]** measured on other hardware · **[doc]** read in source, release notes or official documentation · **[vendor]** vendor statement · **[report]** user report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 
@@ -161,7 +161,7 @@ Before measuring, undo the diagnosis settings in the container: delete `STEAMHOS
 | **FPS limiter** (**Target FPS**, in the in-session quick menu; the path is not verified) | **30** from the first minute; it is on at 60 by default | **[doc]**; on a Xiaomi 17T Pro (cooling not stated) a 30 cap set in DXVK held 29.5 fps over a 15-minute route with the fewest long frames **[other]** |
 | **Automatic FPS reduction** | Off at a 30 cap: its next step is 23 fps. It starts off on a Fold 7; whether its switch shows there is not verified | **[doc]** |
 | Exec arguments | `-nobattleye`, Rockstar's switch for Story Mode without BattlEye | **[doc]**; without it story mode ended as it loaded on an AYN Thor **[other]** |
-| DXVK memory budget | Only if GPU memory keeps growing: the container variable `DXVK_CONFIG=dxgi.maxDeviceMemory=2048;dxgi.maxSharedMemory=2048`, then 1024; the container's own setting does not reach DXVK | **[doc]**; the failure it cures was on a Mali phone |
+| DXVK memory budget | Only if GPU memory keeps growing: the container variable `DXVK_CONFIG=dxgi.maxDeviceMemory=2048;dxgi.maxSharedMemory=2048`, then 1024; the container's own setting does not reach DXVK. *Corrected 3 Dec 2026 (chain D17.16; GameNative's `GraphicsTab.kt` and `DXVKHelper.java` at v1.4.1, `14c5905`, and `GraphicsTab.kt` at `f674209`):* there is no container setting for DXVK's budget: **Max Device Memory** is the graphics driver's setting (`WRAPPER_VMEM_MAX_SIZE`), so the typed variable is the only way | **[doc]**; the failure it cures was on a Mali phone |
 | **Enable LSFG-VK frame generation**, **Use FEX code caches (experimental)** | Off | FEX caches on: about 8 fps slower on the Xiaomi **[other]** |
 | Developer options › **Disable child process restrictions** | On, with Developer options left on | Android trims child processes beyond 32, Wine's included; switching Developer options off restores the limit **[doc]** |
 

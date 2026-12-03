@@ -1,6 +1,6 @@
 # 08. What to do on the Fold 7, in order
 
-> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
 
 Each step names the menu as GameNative shows it. Nothing here changes a decision in [STATE.md](../STATE.md); where a step touches GTA V, STATE.md and [kit/wine/ENHANCED.md](../../kit/wine/ENHANCED.md) come first. Labels as in the [README](README.md#how-sure-is-this).
 
@@ -65,7 +65,7 @@ Each one: the same game, the same place in it, 10 minutes or more, FPS limiter a
 
 Not on this list, on purpose:
 - **DXVK 3.x as a default**: it needs Vulkan 1.4 and GameNative passes 1.3 ([03](03-components-for-the-adreno-830.md), section 4). One A/B run on a game that already works is fine. *Corrected 3 Dec 2026 ([03](03-components-for-the-adreno-830.md), section 4):* the reason is wrong: DXVK's code asks for Vulkan 1.3, so GameNative's 1.3 does not block it. It stays off this list because 2.4.1-gplasync is the baseline until a first GTA V run exists; after that, newer versions go one at a time in the order given there.
-- **Enable anti-cheat** on a Steam account you care about ([05](05-anti-cheat-mode.md)).
+- **Enable anti-cheat** on a Steam account you care about ([05](05-anti-cheat-mode.md)). *Corrected 3 Dec 2026 ([05](05-anti-cheat-mode.md), section 2; GameNative #2561):* the APK built from `f674209` shows the switch as **Enable Anti-Cheat** (Edit container › General).
 - **Frame generation** (LSFG-VK) and **Automatic FPS reduction** while proving a frame-rate floor (STATE.md decisions).
 - **Optimize**: it changes things in an order you do not control and judges sessions without checking for a cool start ([04](04-features-and-settings.md), section 2) **[inferred]**. If you try it, use it on a game that is not under test here.
 - **A One UI 9 / Android 17 update** (STATE.md).
