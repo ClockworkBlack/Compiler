@@ -25,7 +25,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - kit/f7kit/heatlog.py:351 "See research/12-fold7-heat-fix/README.md."
 - kit/f7kit/cli.py:899 "heat: judge a Banana Native log, check the phone is cool enough to start"
 - git show --stat 2d9a9c0 (2 Dec 2026): "kit/f7kit/heatlog.py / 352", "kit/tests/test_heat.py / 169"
-- Scratch-copy run 2 Dec 2026: "Ran 86 tests in 9.142s OK"; output kept at banana branch file: L6/heatlog-real.txt: "Heat verdict for session-20261201-233021.txt: HOT" (exit 4)
+- Scratch-copy run 2 Dec 2026: "Ran 86 tests in 9.142s OK"; output kept at banana branch file: L6/heatlog-real.txt: "Heat verdict for [the session log]: HOT" (exit 4)
 - Re-check (corrected): True at commit 2d9a9c0: my scratch run gave "Ran 86 tests ... OK", 11 heat tests, verdict HOT, exit 4; cli.py lines match. Out of date now: HEAD is 5bc1c47 (2 Dec 2026 11:58 UTC) with 15 heat tests and 90 kit tests, and research/12-fold7-heat-fix/ exists untracked with three files but no README.md.
   - git log -2 in /home/user/Compiler: "5bc1c47 [Claude] Kit heat: judge the GPU cap, let a USB cable pass, options for the limits, frame rate by scene"
   - ls research/12-fold7-heat-fix at 11:59 UTC: 01-log-analysis.md, 03-runner-cool-profile.md, 07-power-budget.md
@@ -93,7 +93,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - Re-check (corrected): Report 06:296 says Keep GPU clock up helps thermals; the runner's table (env_switches.tsv:478) says it costs heat; DM_VK_GPU_FLOOR default 100 (:555); 26 of 26 pace lines read "KGSL 100 % (0)". Stretches: the manifest A/B note already says "at the cost of heat" and never mentions the floor; LOG:58 does not list the setting, so "unset" is inferred from absence.
   - kit/manifests/oot-switch2.json:99 "...a GPU clock of 1036 MHz instead of 864, at the cost of heat."
   - Banana Native F7 source: docs/env_switches.tsv:478 "at the cost of a higher GPU clock in menus for every game (heat)"; :555 "(Android, live, default 100)"
-  - session-20261201-233021.txt:58 settings line (no Keep GPU clock up item); :60 "[adv] none"
+  - session log:58 settings line (no Keep GPU clock up item); :60 "[adv] none"
 
 **L6-7**
 
@@ -119,7 +119,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - Re-check (corrected): The five different cool-down numbers and `_cool_down` starting anyway after 15 minutes are confirmed and unchanged at HEAD. Slope -0.042 a minute recomputed (-0.0423). Two parts fail: `heat wait` logged a timestamped point per poll even at 2d9a9c0 and returns minutes and a curve at HEAD; "flat" rests on the last 6 windows (about 30 s), during which the phone was unfolded.
   - git diff 2d9a9c0 5bc1c47 -- kit/f7kit/heat.py: "return {..., \"minutes\": point[\"min\"], \"curve\": curve}"
   - kit/f7kit/log.py:97 "rec = {\"t\": _now(), \"seq\": self._seq, \"type\": rtype}"
-  - session-20261201-233021.txt:1469 "swapchain 1968x2184" between the pace lines at 1464 and 1518
+  - session log:1469 "swapchain 1968x2184" between the pace lines at 1464 and 1518
 
 **L6-9**
 

@@ -77,11 +77,11 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - Banana Native F7 source: android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:396-398 `Readiness.Status.INFO ... "%.1f GiB free now%s."`
 - Banana Native F7 source: android/app/src/main/java/dev/nxnative/android/GameActivity.java:504-506, 616 (readinessHold)
 - Banana Native F7 source: android/app/src/main/java/dev/nxnative/android/Readiness.java:180 `"Status on Android"), Status.WARNING, ... "This game is still being brought up on Android"` (what the log's WARN was)
-- /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt:47 "[readiness] 0400486024DEC000: WARN; ... RAM 14.7 GiB, Android SDK 36; missing (degraded): Status on Android"; :123 "thermal status 4, headroom 1.16"
+- research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:47 "[readiness] 0400486024DEC000: WARN; ... RAM 14.7 GiB, Android SDK 36; missing (degraded): Status on Android"; :123 "thermal status 4, headroom 1.16"
 - Re-check (corrected): The pre-start check is not the Settings screen's. GameActivity.java:660-693 evaluates only Vulkan facts, total RAM (`m.totalMem`) and SDK; it never reads free memory. Lines 690-692: "warnings only ... no notice at the start", then `start()`. Try anyway appears only for a failed requirement (line 689). The "free now" INFO row is in Settings only (ReadinessActivity.java:396). Log lines 47, 123 and 368 confirmed.
   - Banana Native F7 source: android/app/src/main/java/dev/nxnative/android/GameActivity.java:660
   - Banana Native F7 source: android/app/src/main/java/dev/nxnative/android/ReadinessActivity.java:396
-  - /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt:47
+  - research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:47
 
 **W11-6**
 
@@ -93,7 +93,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
   - https://arxiv.org/html/2502.12826v1
   - https://raw.githubusercontent.com/lz4/lz4/dev/README.md
   - https://developer.android.com/topic/performance/memory/guide/kswapd-lmkd-interaction
-  - /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt:1487
+  - research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log:1487
 
 **W11-7**
 

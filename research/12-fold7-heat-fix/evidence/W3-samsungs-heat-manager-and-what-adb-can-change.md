@@ -24,16 +24,16 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - https://github.com/Droid-Deck/DroidDeck/issues/64#issuecomment-6545762881 (comment dated 2026-10-31, Galaxy S25 SM-S931B, Adreno830v2): "thermal status MODERATE, SKIN ~42 C, and every `/sys/class/thermal/cooling_device*/cur_state` at 0 for kgsl and the cpu policies — the kernel thermal framework was not applying it"
 - same comment: "`scaling_max_freq`: policy0 0.96-1.36 GHz (hardware 3.53), policy6 1.40 GHz (hardware 4.47)" and "Differential with the session stopped ... GPU ceiling 342 -> 660 -> 734 ... 832 MHz, CPU ceilings 3.07/3.51 GHz ... the clamp is applied in-session, not by temperature."
 - https://github.com/Droid-Deck/DroidDeck/issues/64 (issue dated 2026-09-28, Tab S8 Ultra, One UI 8): "`dumpsys vendor.perfservice` → **Active Clients** shows `com.sec.android.sdhms` (SSRM) holding Qualcomm perf-HAL locks"
-- /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt line 484: "thermal 4, headroom 1.13; CPU MHz 960/960 1017/1017; GPU MHz 160/160"
+- research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 484: "thermal 4, headroom 1.13; CPU MHz 960/960 1017/1017; GPU MHz 160/160"
 - Re-check (corrected): The S25 comment (cadusouza, Oct 31 2026, Android 17) is real and quoted correctly. But it is one self-reported comment; with the session stopped the ceilings rose only to GPU 832 of 1200 MHz and CPU 3.07/3.51 GHz, and load fell at the same moment. In the Fold 7 log the caps follow headroom and dropped back to 960/1017 when the heavy scene began. Grade: user-reports plus inferred.
   - https://github.com/Droid-Deck/DroidDeck/issues/64#issuecomment-6545762881
-  - /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt lines 803, 1131, 1185, 1444
+  - research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log lines 803, 1131, 1185, 1444
 
 **W3-2**
 
 - https://github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/blob/main/kernel_platform/msm-kernel/drivers/cpufreq/cpufreq_limit.c lines 545-547 (read 2026-12-02): "freq_qos_update_request(&max_req[param.perf_first][type], param.max_table[idx].perf);" ... "} else if (new_max == LIMIT_RELEASE) {"
 - https://github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/blob/main/kernel_platform/msm-kernel/arch/arm64/boot/dts/samsung/pa/pa2q/pa2q_kor_singlex_w00_r10.dts lines 756-762: "compatible = \"cpufreq_limit\";" and "limit,max_table = <0x444300 0x444300 0x35e800 ..." (decoded rows include vfreq 1958400: prime 1958400, perf 1996800; vfreq 998400: prime 1017600, perf 960000 kHz)
-- /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt line 123: "CPU caps (MHz) 960/3532 1017/4473"; line 1444: "CPU MHz 1996/1996 1958/1958; GPU MHz 222/222"
+- research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 123: "CPU caps (MHz) 960/3532 1017/4473"; line 1444: "CPU MHz 1996/1996 1958/1958; GPU MHz 222/222"
 - https://raw.githubusercontent.com/DeathThoughts/OneOS-test/debug/switcher/assets/oneos_switch.sh (read 2026-12-02): "Samsung's own CPU ceiling (cpufreq_limit/cpufreq_max_limit, SSRM's vote) outlives One UI's framework"
 - Re-check (confirmed): I downloaded cpufreq_limit.c and the pa2q device tree and decoded limit,max_table (23 rows). All six log pairs are rows, including odd pairings (perf 1785 with prime 1689). Lines 545-547 and LIMIT_RELEASE -1 are as quoted. Caveats: S25+ table, not the Fold 7's; the kernel file does not say who writes the node; nothing shows the 748 MHz rows are ever used. Grade: read-in-source, same chip.
   - https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/main/kernel_platform/msm-kernel/drivers/cpufreq/cpufreq_limit.c
@@ -44,7 +44,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - https://github.com/igorcv88/DFReroot-S25U/pull/69 (PR body, boot dated 2026-10-14): "the same dump shows SKIN `mHotThrottlingThresholds = [38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0]` and the device reading **39.5 °C (HAL) / 40.0 °C (cached), both `mStatus=1`**"
 - https://github.com/DeathThoughts/OneOS-test/pull/49 (merged 2026-11-18): "Samsung's thermal HAL lists SKIN [38, 40, 42, 45, 47, 60, 90], 47 C is CRITICAL"; its script adds "gave the guest status 3 (SEVERE) from 43.2 C skin"
 - https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/power/ThermalManagerService.java (read 2026-12-02): "private static final float DEGREES_BETWEEN_ZERO_AND_ONE = 30.0f;" and "float severeThreshold = threshold.hotThrottlingThresholds[ThrottlingSeverity.SEVERE];"
-- /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt line 123: "thermal status 4, headroom 1.16"; line 1574: "thermal 4, headroom 1.04"
+- research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 123: "thermal status 4, headroom 1.16"; line 1574: "thermal 4, headroom 1.04"
 - Re-check (corrected): Both S25 Ultra sources contain the array [38, 40, 42, 45, 47, 60, 90] (PR 69 body; oneos_switch.sh lines 4977-4980). Android 16 source confirms 30 degrees per unit at the severe threshold. Arithmetic is right. Weak: both are third-party notes, not published dumps; the 2 C hysteresis is a guess from single readings; 1.16 is a 10-second forecast, so the start is nearer 48.9 C (1.13); the log ends at 1.05.
   - https://github.com/igorcv88/DFReroot-S25U/pull/69
   - https://raw.githubusercontent.com/DeathThoughts/OneOS-test/debug/switcher/assets/oneos_switch.sh
@@ -55,7 +55,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - https://github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/blob/main/vendor/qcom/opensource/graphics-kernel/kgsl_pwrctrl.c lines 90-106 (read 2026-12-02): "Apply thermal and max/min limits first. Then force the level with a constraint if one exists." ... "case KGSL_CONSTRAINT_PWR_MAX: return max_pwrlevel;"
 - same file lines 980-984 and 1258: "You would think this would set max_pwrlevel but the legacy behavior is that it set thermal_pwrlevel instead" ... "static GPU_SYSFS_ATTR(gpu_max_clock, 0644, _max_clock_mhz_show,"
 - https://github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/blob/main/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi lines 157 and 168: "qcom,gpu-freq = <222000000>;" then "qcom,gpu-freq = <160000000>;" (last level of each bin)
-- /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt line 484: "GPU clock floor KGSL 100 % (0) ... GPU MHz 160/160"
+- research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 484: "GPU clock floor KGSL 100 % (0) ... GPU MHz 160/160"
 - Re-check (confirmed): Read in source: every Adreno 830 table ends 342, 222, 160 MHz (tops 900 to 1200); _adjust_pwrlevel returns max_pwrlevel for KGSL_CONSTRAINT_PWR_MAX after applying thermal and PM QoS limits (lines 93-106). One correction: /sys/kernel/gpu/gpu_max_clock is Qualcomm KGSL's node, not Samsung-only, and devfreq max_freq, max_gpuclk or a cooling device set the same ceiling; which one Samsung used is not shown. The conclusion holds either way.
   - https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/main/vendor/qcom/opensource/graphics-kernel/kgsl_pwrctrl.c lines 84-106, 339-352, 980-984, 1258, 1935-1951
   - https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/main/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi lines 157, 168
@@ -71,12 +71,12 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 
 **W3-6**
 
-- /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt line 123: "[nxlaunch] [overlay] throttle red: thermal status 4, headroom 1.16, CPU caps (MHz) 960/3532 1017/4473"
+- research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 123: "[nxlaunch] [overlay] throttle red: thermal status 4, headroom 1.16, CPU caps (MHz) 960/3532 1017/4473"
 - https://github.com/Droid-Deck/DroidDeck/issues/64 (2026-09-28, One UI 8): "Read over ADB from sysfs about once a second" (`scaling_max_freq` / `max_gpuclk`) and "the clamp is identical at `sys.siop.level` 0, 1 and 2"
 - https://github.com/Droid-Deck/DroidDeck/issues/64#issuecomment-6545762881 (2026-10-31, Galaxy S25): "`kgsl-3d0/max_freq` = `cur_freq` = 222 MHz out of a 1200 MHz table" and "`gpu_busy_percentage` 96-98%"
 - https://github.com/rdevz-ph/FPS-Meter-Android/issues/15 (2026-10-12, Samsung SM-X910, Android 13, "Shell Identity: uid=2000(shell)"): thermal zones readable, e.g. "cpu-1-2: 56200"; "Temperature{mValue=40.0, mType=3, mName=SKIN, mStatus=2}"
 - Re-check (confirmed): Log line 123 shows the runner reading status, headroom and CPU caps on the Fold 7; five-second lines carry GPU MHz. The Tab S8 Ultra issue says 'Read over ADB from sysfs about once a second'; the FPS-Meter issue shows uid 2000 reading thermal zones and dumpsys thermalservice (SM-X910, Android 13). The S25 comment does not say its reads were over adb. Fold 7 shell access itself remains untested.
-  - /root/.claude/uploads/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/c4108ea0-0400486024DEC000-20261201-233021.txt line 123
+  - research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log line 123
   - https://github.com/Droid-Deck/DroidDeck/issues/64
   - https://github.com/rdevz-ph/FPS-Meter-Android/issues/15
 
