@@ -296,7 +296,7 @@ The front-end side is in [06](06-d3d11-and-dxgi.md). The Vulkan inputs, from `D3
 - Galaxy Z Fold 7, Adreno 830, Android 16, Qualcomm driver 512.800.39 (`0x80320027`) (`research/STATE.md`).
 - Windows games run under GameNative with its Graphics Driver Wrapper and the Turnip build "Turnip Gen8 V30", a fork build, not upstream Mesa (`kit/wine/ENHANCED.md`, [01](../01-stack-on-the-fold7.md)).
 - The container sets `WRAPPER_VK_VERSION=1.3.284`, `WRAPPER_EMULATE_BCN=3`, `TU_DEBUG=noconform,nolrz` (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`).
-- That probe's Direct3D 12 ran on vkd3d-proton; its DXGI was the container's native dxgi.dll, DXVK's (`kit/wine/probe/`; not the pin). DXGI there showed "Adreno (TM) 830", vendor 0x5143, 11327 MB, a local budget of 4805 MB, feature level 12_0, tiled resources tier 2, conservative rasterization tier 2, no ROVs. Without VK_EXT_memory_budget, `DxgiAdapter::QueryVideoMemoryInfo()` reports the device-local heap sizes as the budget, so a budget below them means the extension reaches DXVK through Wine and the wrapper [inferred: same code at the pin and in 2.4.1].
+- That probe's Direct3D 12 ran on vkd3d-proton; its DXGI was DXVK's, which writes `f7d3d12probe_dxgi.log` (`kit/wine/tools/d3d12probe/README.md`; the container's DXVK, not the pin). DXGI there showed "Adreno (TM) 830", vendor 0x5143, 11327 MB, a local budget of 4805 MB, feature level 12_0, tiled resources tier 2, conservative rasterization tier 2, no ROVs. Without VK_EXT_memory_budget, `DxgiAdapter::QueryVideoMemoryInfo()` reports the device-local heap sizes as the budget, so a budget below them means the extension reaches DXVK through Wine and the wrapper [inferred: same code at the pin and in 2.4.1].
 - The GTA V Legacy container uses DXVK 2.4.1 (gplasync), not the pin (`research/fps/04-gta-v-in-gamenative.md`). Its requirements are those of section 4's 2.4.1 paragraph.
 
 **Upstream Turnip at the Mesa pin** [other: Mesa source, `tu_device.cc` and `tu_common.h`; not the phone's build]:
@@ -321,9 +321,9 @@ Whether the fork build, the wrapper and winevulkan pass all of this through to a
 
 **How to check the phone against this file:**
 
-1. Run a DXVK title with `DXVK_LOG_LEVEL=info` as a container variable. The F7 Wine patch 0011 sets `warn` only when the variable is unset or none, so `info` should survive [inferred]. The log lands with the others in `Download/F7/`.
+1. Run a DXVK title with `DXVK_LOG_LEVEL=info` as a container variable. The F7 Wine patch 0011 sets `warn` only when the variable is unset or none, so `info` survives the patch. The patch sets `DXVK_LOG_PATH` to `Download/F7/` only for executables in `WINE_F7_GFXLOG` (default: GTA V Legacy, Enhanced and the probe; setting it replaces the list), so add the title's executable there. Whether GameNative overrides a container's `DXVK_LOG_LEVEL` is not known [lead].
 2. Read, in order: "Found device:" and any "Skipping:" line (the reason is the compatibility message); "Creating device:"; "  Driver   :"; the queue lines (is there a sparse queue?); "  Budget:" lines (memory budget visible?); "Enabled extensions:"; "Enabled features:" (every feature as 0 or 1); "Binding model:"; then the D3D11 "Maximum supported feature level".
-3. From a vulkaninfo-style dump made *inside the container* (the system's `cmd gpu vkjson` shows Qualcomm's driver, not Turnip [lead]), check: `apiVersion` ≥ 1.3; a queue family with graphics and compute; every feature in section 4's table; the five required extensions; `maxPushConstantsSize`; `driverID`; `graphicsPipelineLibraryIndependentInterpolationDecoration`; the EDS3 features; VK_EXT_memory_budget; a family with sparse binding; the present extensions; `maxMultiDrawCount`.
+3. From a vulkaninfo-style dump made *inside the container* (the system's `cmd gpu vkjson` shows Qualcomm's driver, not Turnip [lead]), check: `apiVersion` ≥ 1.3; a queue family with graphics and compute; every feature in section 4's table; the six required extensions; `maxPushConstantsSize`; `driverID`; `graphicsPipelineLibraryIndependentInterpolationDecoration`; the EDS3 features; VK_EXT_memory_budget; a family with sparse binding; the present extensions; `maxMultiDrawCount`.
 4. Compare `WRAPPER_VK_VERSION` with what DXVK logs; if the wrapper hides extensions above its version, maintenance5/6 decide the outcome ([01, section 7](../01-stack-on-the-fold7.md#7-what-dxvk-at-the-pin-needs-from-the-driver)) [lead].
 
 ## Invariants
@@ -342,8 +342,8 @@ Whether the fork build, the wrapper and winevulkan pass all of this through to a
 - **P3.** Assuming the policy is the only gate: features also need properties (GPL needs independent interpolation; multi-draw needs `maxMultiDrawCount` ≥ 256; sparse needs a sparse queue).
 - **P4.** Queue mapping when a queue type is absent: index by a family that may be `VK_QUEUE_FAMILY_IGNORED`. Fixed twice: `ca1aa206` ("Sigh, this again.") and `c42bd323`, which fixed an out-of-bounds read from `9157dcc0` on a device without a sparse queue.
 - **P5.** Imported devices: the extension list must be the imported one (`0d0217c9`, a crash, #5031).
-- **P6.** Present ID pairs: enabling both old and new IDs broke external layers and some Wayland setups; the old pair is preferred unless present timing needs id2 (`2e9ef72b`).
-- **P7.** Option names: `dxvk.disableNvLowLatency2` was renamed to `dxvk.enableNvLowLatency2` (`a7e278a6`), and the old option never took effect; the header comment still says "Disable". `dxvk.useRawSsbo` is read but has done nothing since `fcc91dc8`; `dxvk.conf` still documents it.
+- **P6.** Present ID pairs: DXVK enables one pair. Preferring the new pair (id2/wait2) caused issues with external layers and some Wayland setups on Mesa, so `2e9ef72b` made the old pair preferred; present timing needs id2 and is the exception.
+- **P7.** Option names: `dxvk.disableNvLowLatency2` worked from `c700d764` (v2.6) until `3e924608` (v2.7) stopped using it; it was then read but ignored until `a7e278a6` renamed it `dxvk.enableNvLowLatency2`. The header comment still says "Disable". `dxvk.useRawSsbo` is read but has done nothing since `fcc91dc8`; `dxvk.conf` still documents it.
 - **P8.** `dxvk.maxMemoryBudget` without VK_EXT_memory_budget caps a heap size, not a live budget.
 
 ## How to change it
@@ -364,7 +364,7 @@ Whether the fork build, the wrapper and winevulkan pass all of this through to a
 
 - The descriptor heap allow-list, revised seven times in 2026 (section 6).
 - Present timing (`54ebf7f2`, `1e299d06`) and mixed samples (`0cbcd0fd`) are new.
-- `654a2410` (Nvidia compute mip generation removed, 24 Nov) and `94c9033e` (tiler local-read flag, 30 Nov) are after DXVK 3.2 and in no release.
+- `654a2410` (Nvidia compute mip generation removed, 24 Nov) is in DXVK 3.2 (tagged 26 Nov); `94c9033e` (tiler local-read flag, 30 Nov) is after 3.2 and in no release.
 - The profile file trails the code.
 
 ## Terms
