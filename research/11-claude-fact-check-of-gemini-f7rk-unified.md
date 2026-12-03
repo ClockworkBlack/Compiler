@@ -16,7 +16,7 @@
 > - Android 17 broke custom drivers, so the Fold 7 needs GameNative PR #2520 now (corrected by FPS research 06)
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
 > - "Shipwright-Ports v9.3.1" and Jet Force Gemini PR #35 are not verified (checked 3 December 2026: both exist)
-> - "-marm64x" builds of DXVK are unsupported, with no build recipe (corrected by the upstream DXVK research, chapter 15)
+> - "-marm64x" builds of DXVK are unsupported, with no build recipe (corrected by the upstream DXVK research, chapter 15); for VKD3D-Proton too (corrected 3 December 2026: its recipe is in tag v3.1; no release archive of either holds ARM64X DLLs)
 
 Author: Claude (Anthropic), 30 November 2026. This report checks a Gemini-written document called "F7RK-Unified" (Fold 7 Unified Runtime Kit), which presents itself as an audit of reports 01–09. The document itself is not reproduced here. Its claims are restated in short form as D1–D28 in section 3.
 
@@ -87,7 +87,7 @@ As a high-FPS, unified Fold 7 build blueprint: 30/100 - its core is a package-na
 | D12c | "FormatVersion 43" | Unsupported | Not found; FEX 2609.1 bumped the disk-cache format 19 → 20 | Ignore |
 | D12d | K1r0h lazy AFP: 7.3% → 0.75% on a Snapdragon 8 Elite | Confirmed figure, misapplied | K1r0h/FEX FEX-2611.1-xla, 28 Nov 2026 (now K1r0h/FEX-xla, a pre-release): FPCR writes as a share of process CPU, measured in FFXIV for XIVLauncher-Android on an 8 Elite device it does not name; not upstream | "~6% free CPU" is an inference, not an fps gain; A/B it in GTA V |
 | D13a | DXVK 3.2 and VKD3D-Proton 3.1 exist | Confirmed | DXVK 3.2 released 26 Nov 2026; VKD3D-Proton 3.1 tagged 28 Oct 2026 | GameNative still defaults to DXVK 2.4.1-gplasync and VKD3D 2.14.1 (E6) |
-| D13b | -marm64x builds of DXVK/VKD3D-Proton | Unsupported. *Corrected (2 Dec 2026, [upstream DXVK research](upstream-dxvk/15-build-packaging-native-arm64x.md)):* real for DXVK | No arm64x build recipe found for either project. *Corrected:* upstream DXVK has had one since 17 Sep 2026 (`build-arm64x.txt`, `package-release.sh --build-arm64x`, CI builds on every commit, in the 3.2 tree); VKD3D-Proton was not checked | Use arm64ec or pure aarch64 builds; confirm before relying on it. An ARM64EC DXVK was about 4% slower in GTA V on an 8 Gen 2, so this is no speed promise |
+| D13b | -marm64x builds of DXVK/VKD3D-Proton | Unsupported. *Corrected (2 Dec 2026, [upstream DXVK research](upstream-dxvk/15-build-packaging-native-arm64x.md)):* real for DXVK | No arm64x build recipe found for either project. *Corrected:* upstream DXVK has had one since 17 Sep 2026 (`build-arm64x.txt`, `package-release.sh --build-arm64x`, CI builds on every commit, in the 3.2 tree). *Corrected 3 Dec 2026 (chain O14.9):* VKD3D-Proton has one too, since 22 Sep 2026 (an `arm64x` cross file, `package-release.sh --build-arm64x`, a CI job; in tag v3.1). Neither project's release archive holds `arm64x/` (DXVK 3.2: `x32/`, `x64/`; VKD3D-Proton 3.1: `x86/`, `x64/`), so an ARM64X build comes only from a CI artifact or a self-build | Use arm64ec or pure aarch64 builds; confirm before relying on it. An ARM64EC DXVK was about 4% slower in GTA V on an 8 Gen 2, so this is no speed promise |
 | D14a | WINE_CPU_TOPOLOGY=6:0,1,2,3,4,5 and pinning GTA5.exe to cpu2–7 | Unsupported and probably wrong | Core numbering on SM8750-AC not verified; GameNative already has a container "Processor affinity" setting plus a default of all cores but the 2 slowest (E7) | Read the cpufreq policy files on the device first |
 | D14b | "Phoenix M" cores | Unsupported | Qualcomm does not use that name in public material we found | Remove |
 | D14c | Social Club CEF helper uses 59% of a fast core | Unsupported | No source found | Measure with top on the device |
@@ -126,7 +126,7 @@ As a high-FPS, unified Fold 7 build blueprint: 30/100 - its core is a package-na
 6. It cites "~98% fewer context switches" as if it were a game gain.
 7. It invents "FormatVersion 43".
 8. It turns K1r0h's FPCR measurement into a "~6% free CPU speedup" without evidence.
-9. It claims "-marm64x" builds of DXVK/VKD3D-Proton exist, which is unverified. *Corrected (2 Dec 2026):* for DXVK they exist upstream since 17 Sep 2026; VKD3D-Proton was not checked ([upstream DXVK research](upstream-dxvk/15-build-packaging-native-arm64x.md)).
+9. It claims "-marm64x" builds of DXVK/VKD3D-Proton exist, which is unverified. *Corrected (2 Dec 2026):* for DXVK they exist upstream since 17 Sep 2026 ([upstream DXVK research](upstream-dxvk/15-build-packaging-native-arm64x.md)). *Corrected 3 Dec 2026:* VKD3D-Proton has had the same recipe since 22 Sep 2026 (in tag v3.1); neither project's release archive carries ARM64X DLLs, only CI artifacts or a self-build do (chain O14.9).
 10. It wants an ADPF session in the launcher covering Wine threads, which the NDK forbids.
 11. It puts 45 fps in a 120 Hz divisor ladder, and 40 and 24 fps rungs on a runner that refuses them.
 12. It recommends a com.tencent.ig flavor based on untraceable numbers.

@@ -915,14 +915,14 @@ The 1 December build read the panel only at each swapchain and for 300 presents 
 | fewer late frames with `nocb` | V30's concurrent binning costs this game, as upstream found on desktop games; keep `nocb` while on V30 |
 | no difference | the likely outcome: Turnip draws DXVK and VKD3D-Proton games directly, where binning rarely runs **[inferred]** |
 
-**Test 13. V38 against V30.** **Graphics Driver Version: Turnip Gen8 V38**, nothing else changed. V38 adds the KGSL zero-timeout fix and turns concurrent binning off, and carries WinNative's patches; most likely it still runs 128-wide waves ([Custom check] finding 1; [Silicon check] statement 7).
+**Test 13. V38 against V30.** **Graphics Driver Version: Turnip Gen8 V38**, nothing else changed. V38 adds the KGSL zero-timeout fix and turns concurrent binning off ([Custom check] finding 1; [Silicon check] statement 7). *Corrected 3 Dec 2026 (chain O12.4, from the maker's build recipe of 30 Sep and GameNative's manifest):* GameNative installs the release's plain `Turnip_Gen8_V38.zip` (same size, 2,765,405 bytes), not the Patched zip, so it carries no WinNative patches and no mesh-shader emulation. Its recipe ("Patchs2") polls KGSL instead of sending a 0 ms wait, forces `nocb`, raises compute shared memory from 32 to 64 KiB, turns per-sample interpolation off on every GPU and runs 128-wide waves **[doc]**. So a V30-to-V38 switch changes at least five things at once, not two.
 
 | Result | Means |
 |---|---|
 | better on V38 | one of those changes helps; test 12's result says whether it was binning |
 | no difference | V30 stays. The KGSL fix mattered for DirectX 12 in the demo, so for Legacy a null result is expected **[inferred]** |
 
-**Test 14. LRZ on.** **Turnip T30** or **Rutabaga-26.10.10**, whose names lack "gen8", so GameNative adds no `nolrz`: one session as they come, one with `nolrz` typed into `TU_DEBUG`. Same driver both times, so only LRZ changes ([Translation check], corrected statement on Summary 7 and Experiment 2, which replaces the refuted R1 test).
+**Test 14. LRZ on.** **Turnip T30** or **Rutabaga-26.10.10**, whose names lack "gen8", so GameNative adds no `nolrz`: one session as they come, one with `nolrz` typed into `TU_DEBUG`. Same driver both times, so only LRZ changes ([Translation check], corrected statement on Summary 7 and Experiment 2, which replaces the refuted R1 test). *Added 3 Dec 2026 (chain O12.4):* that T30 and Rutabaga run with LRZ on is inferred from their Mesa bases (LRZ on for gen8 in Mesa main since January 2026); their makers' patches are not published. Both predate Mesa's 4 Nov fix for partial LRZ fast clears on A8xx (`2ce86eedc5`, "Fixes e.g. Conan Exiles"), as do V30 and V38, so a corrupted picture with LRZ on may be that bug rather than LRZ itself **[inferred]**.
 
 | Result | Means |
 |---|---|
