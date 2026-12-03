@@ -15,6 +15,7 @@ from . import (__version__, bench, classify, doctor, heat, heatlog, importer, la
                routes, sources, stats, thermal, watch, winediag)
 from .adb import Adb, AdbError, quote
 from .manifest import ManifestError
+from . import facts
 
 EXIT_OK, EXIT_ERROR, EXIT_USAGE, EXIT_DEVICE, EXIT_FAIL, EXIT_INTERRUPTED = 0, 1, 2, 3, 4, 130
 
@@ -640,6 +641,55 @@ def cmd_bundle(args) -> int:
     return EXIT_OK
 
 
+def cmd_facts(args) -> int:
+    chain = facts.load(args.chain)
+    ids = [facts.normalise_id(w) for w in args.words]
+    if args.words and all(ids):
+        unknown = [i for i in ids if i not in chain["facts"]]
+        if unknown:
+            raise ManifestError(f"not in the chain: {', '.join(unknown)} ('f7 facts' alone lists the links)")
+        rows = [chain["facts"][i] for i in ids]
+        if args.json:
+            out = facts.as_json(chain, rows)
+            if args.trace:
+                out["trace"] = {i: [{"level": lv, "id": t} for lv, t in facts.trace(chain, i)] for i in ids}
+            _print_json(out)
+            return EXIT_OK
+        for n, row in enumerate(rows):
+            if n:
+                print()
+            print(facts.full(row))
+            if args.trace:
+                steps = facts.trace(chain, row["id"])
+                print("  Rests on, back to the data:" if steps else
+                      "  Rests on nothing written as an ID (a data line, or its grounds are given in words)")
+                for level, fid in steps:
+                    print("    " + "  " * (level - 1) + facts.brief(chain["facts"][fid], width=106 - 2 * level))
+        return EXIT_OK
+    if args.trace:
+        raise ManifestError("--trace needs IDs, such as: f7 facts C8.3 --trace")
+    filtered = args.kind or args.link or args.label or args.state or args.current
+    if not args.words and not filtered:
+        if args.json:
+            _print_json(facts.as_json(chain))
+        else:
+            print(facts.summary(chain))
+        return EXIT_OK
+    rows = facts.select(chain, args.words, args.kind or (), args.link or (), args.label or (), args.state or (),
+                        args.current)
+    if args.json:
+        _print_json(facts.as_json(chain, rows))
+    elif not rows:
+        print("No row of the chain matches. Try fewer or shorter words; 'f7 facts' alone lists the links.")
+    elif len(rows) <= 8 or args.full:
+        print("\n\n".join(facts.full(r) for r in rows))
+    else:
+        for row in rows:
+            print(facts.brief(row))
+        print(f"\n{len(rows)} rows. 'f7 facts ID' shows one in full; --full shows them all")
+    return EXIT_OK
+
+
 def cmd_winediag(args) -> int:
     if args.action == "analyze":
         if not args.paths:
@@ -959,6 +1009,24 @@ def build_parser() -> argparse.ArgumentParser:
     bu.add_argument("--out")
     bu.add_argument("--no-redact", action="store_true")
     bu.set_defaults(func=cmd_bundle)
+
+    fa = sub.add_parser("facts", help="look up the chain of thought (chain/): its data, logic, conclusions and "
+                                      "open items, each with its label and source")
+    fa.add_argument("words", nargs="*", help="IDs such as C8.3, or words every row shown must contain "
+                                            "(nothing: a summary of the chain)")
+    fa.add_argument("--trace", action="store_true", help="with IDs: also what each rests on, back to the data")
+    fa.add_argument("--kind", action="append", choices=["data", "logic", "conclusion", "open", "D", "L", "C", "O"])
+    fa.add_argument("--link", action="append", type=int, help="only this link (1-9; repeatable)")
+    fa.add_argument("--label", action="append", help="only data with this label: F7, 8E, other, doc, vendor, "
+                                                     "report, inferred, lead (repeatable)")
+    fa.add_argument("--state", action="append", choices=facts.STATE_NAMES,
+                    help="only rows in this state (conclusions: holds, replaced, open...; data and logic: "
+                         "replaced, withdrawn)")
+    fa.add_argument("--current", action="store_true", help="leave out rows marked replaced or withdrawn")
+    fa.add_argument("--full", action="store_true", help="show every row in full, not one line each")
+    fa.add_argument("--json", action="store_true", help="print the rows as JSON")
+    fa.add_argument("--chain", help="read another chain folder (default: the repository's chain/)")
+    fa.set_defaults(func=cmd_facts)
     return p
 
 
@@ -980,7 +1048,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.cmd == "library" and args.action in ("show", "set", "remove") and not args.game:
         parser.error(f"library {args.action} needs a game id")
     s = log.Session(args.cmd, argv if argv is not None else sys.argv[1:], root=args.log_dir, verbose=args.verbose,
-                    quiet=args.quiet, enabled=not args.no_log and args.cmd not in ("logs",))
+                    quiet=args.quiet, enabled=not args.no_log and args.cmd not in ("logs", "facts"))
     try:
         rc = args.func(args)
         s.close("ok" if rc == EXIT_OK else f"exit-{rc}", rc)
