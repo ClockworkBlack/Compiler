@@ -2,14 +2,15 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014).
+**Last updated:** 2 December 2026 (report 13: the phone's firmware, Android architecture and coding, checked claim by claim).
 
 ## The phone (from its own logs)
 
 - Galaxy Z Fold 7, SM-F966U1, **16 GB** (MemTotal 15,103 MiB). Snapdragon 8 Elite for Galaxy, Adreno 830, top GPU step 1,200 MHz. No root, no cooler.
-- **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
+- **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`), **Vulkan 1.3.284**, shader compiler E031.47.18.30 (the 1 Dec log). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way (the bootloader binary has risen almost monthly, to 14), and a new driver empties Banana Native's pipeline cache. Every stock Adreno 830 driver so far, One UI 9's included, is also Vulkan 1.3.284.
+- **From the firmware, not yet read on this phone** (report 13): One UI 8.0, so bootloader binary 2–9; kernel 6.6.57-android15-8 with 4 KB pages; vendor side frozen at Android 15 (vendor API 202404); boot chain locked for good, no unlock on any Fold 7; system GLES is Qualcomm's, not ANGLE; the firmware names two updatable GPU driver packages, and no driver has shipped through them; the CPU has LRCPC and LRCPC2 but no LRCPC3, SVE, SME or MTE, and `-mcpu=oryon-1` needs NDK r29+.
 - The owner plays and reads on the phone and uses a Chromebook (ChromeOS Linux) with wireless adb.
-- **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
+- **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering (expected `policy0` for cores 0–5 and `policy6` for 6–7), the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`; the kernel can write zram back to storage), whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone, and report 13's firmware checks (the exact build and `ro.boot.rp`, `ro.virtual_ab.enabled`, the updatable driver packages, the CPU `Features` line: one adb session in its file 06).
 
 ## Each game
 
@@ -64,7 +65,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 ## Open items, in order
 
-1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right.
+1. **Read the phone once, cool** (15 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right. Then the adb session in `research/13-fold7-firmware-and-android/06-open-questions-answered.md` (about 10 min) settles report 13's phone-only points; record only the lines it lists (a full `getprop` holds serial numbers).
 2. **Ocarina run A** on build 4 with Automatic settings off, then the flicker A/B (`banana/README.md`, "Testing the flicker"), which decides whether Keep cave walls stays on by default.
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe passed, so next is the Enhanced download and its first start (`kit/wine/ENHANCED.md` steps 3–5).
 4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
@@ -73,6 +74,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
 8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
 9. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
+10. **A lead, not a plan: Qualcomm's pre-release GPU driver package.** The firmware's pre-release slot names `com.qualcomm.qti.gpudrivers.sun.api35`. If item 1 shows it holds a real driver, an F7 build with the manifest flag can try it without root, as a cool-start A/B against the system driver (report 13, `04-coding-for-it.md` section 4.8). Never commit the APK.
 
 ## Stale statements fixed on 2 December 2026
 
@@ -89,11 +91,14 @@ What newer work overturned, and where it was corrected. If you find another, fix
 | `kit/wine/README.md` | Install step: FEXCore preset Denuvo | Performance, as in the working 7013 run |
 | `kit/gamenative/upstream-report-gta5-activation.md` | Error 433 is why the service rejects every message | Two issues: what the launcher needed (FEX settings for the service, TSO and Wine's Direct3D for `Launcher.exe`, the 433 fix), and activation, which the genuine launcher cannot do either |
 | `kit/wine/ENHANCED.md` | Turnip may lack the sparse memory that tiled resources need, so 12_0 may be only claimed | On the Fold 7's driver, tiled resources work and 12_0 is real (probe, 2 Dec); the Adreno 740 report stays as context |
+| `research/fps/notes/cross-android17-platform.md` (android17-platform-06) | One UI 9 reached the Fold 7 in Korea on 29 Sep 2026; the unlocked US model's date was not found | 28 Sep 2026, the date on Samsung's Korean update page (29 Sep is the press date); the SM-F966U1 got F966U1UEUCCZIH on 6 Oct 2026 (report 13) |
+| Reports 02 and 03 (their status notes) | No updatable GPU driver was found for the S25 or the Fold 7 | Added to their notes: the firmware names two driver packages, both preinstalled; no driver has shipped through them (report 13) |
 | Reports 01–11 | Android 17, 40 fps caps, Keep GPU clock up helps, and so on | Each now opens with a dated note listing its claims that later work overturned, taken from the corrections log in `README.md`; the text below it is unchanged |
 
 ## Housekeeping
 
 - **One branch.** Every branch up to 2 December 16:00 is merged, and session `ccr-61bde192-5ivz6k` (build 4, the floor verdict, the GameNative and Wine hand-overs) was merged on 2 December evening; and the default branch `claude/fold7-research` holds it all, so new sessions start with this file. The old session branches were left in place, unchanged.
+- **Report 13 is on branch `claude/fold7-firmware-android`** (2 December, late), not yet merged into `claude/fold7-research`. Whoever merges it should drop this line.
 - **Open PR #1** (`claude/oot-fold7-first-session`): its result is already in `oot-switch2.json`, so the PR can be closed.
 - **Privacy.** The repository is public. On 2 December evening the history of every branch was rewritten (git filter-repo, force-pushed with leases) so that no commit holds the 23:30 Ocarina log's dump file name, the signer fingerprint or the time zone; commit hashes before that date changed. Still to do by the owner on GitHub: the prerelease tag `f7-proton-11.0-2-arm64ec-7014-run46` points at an old commit (tag writes are blocked for Claude sessions): delete that release and its tag, and a session can publish 7014 again; GitHub Support can purge cached old commits and PR #1's old head.
 - **Ground rules:**

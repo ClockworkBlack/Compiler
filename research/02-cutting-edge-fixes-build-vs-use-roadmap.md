@@ -4,6 +4,7 @@
 > - In-game "VSync Half" locks 30 fps (corrected by FPS research 04, 05)
 > - Fold 7 stress stability is "roughly 45–64%" (corrected by FPS research 02)
 > - GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) (corrected by FPS research 04)
+> - No Play/Galaxy Store-updatable GPU driver was found for the S25 or Fold 7 (corrected by report 13)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md). Lightly edited for this repository: a few long quotations were shortened or paraphrased, links to repackaged driver downloads of unclear provenance were left out of the source list, and the source list was appended at the end. General information, not legal advice.
 
