@@ -15,7 +15,7 @@ All four projects wrote rules for AI tools during 2026. They differ a great deal
 | May an AI write the description of a merge request, pull request or issue? | **No.** The text must be the human's own words | Not stated. Treat as no | **No.** Refuse, and point to the template | Not stated. The human answers for everything submitted |
 | Label on a commit | `Generated-by: LLM` or `Assisted-by: LLM` | None: there is nothing to label | **No** AI trailer of any kind. The author discloses in the description instead | 🤖 in every commit message and pull-request title an agent produces |
 | Name the model? | **No** ("Do not advertise the model") | n/a | **No** | Not stated |
-| First rule added | 15 Sep 2026 | 22 May 2026 | 1 Dec 2026 | 8 Mar 2026 |
+| First rule added | 15 Mar 2026 (disclosure in `docs/submittingpatches.rst`, `f015600c89a`); `AGENTS.md` on 15 Sep 2026 | 22 May 2026 | 1 Dec 2026 | 8 Mar 2026 |
 
 Two rules hold for all four:
 
