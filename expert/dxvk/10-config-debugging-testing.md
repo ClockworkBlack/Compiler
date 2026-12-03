@@ -345,3 +345,5 @@ A pass: the log names the expected config source, the key appears under "Effecti
 - MSVC's and libc++'s `std::regex` behaviour on the profile patterns: only libstdc++ was tested.
 
 <!-- anchors-ignore: kk_cmd_buffer.c tu_device.cc | Mesa files, named for the Mesa pin -->
+<!-- anchors-ignore: DXVK_FRAME_RATE DXVK_STATE_CACHE DXVK_STATE_CACHE_PATH cachedDynamicBuffers disableNvLowLatency2 enableStateCache floatControls forceSwapchainMSAA strictPow useDxbcSpirv zeroWorkgroupMemory | removed before the pin; named as removed -->
+<!-- anchors-ignore: GTA5_Enhanced GTA5_Enhanced_dxgi WINE_F7_GFXLOG Download/F7/ xGTA5 | names from this repository's kit and from a test path, not DXVK -->
