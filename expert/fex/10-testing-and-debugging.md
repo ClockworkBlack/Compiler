@@ -20,8 +20,10 @@ FEX tests at three levels, all driven by CTest through small Python runners:
 asm file --nasm--> .bin ─┐
   JSON header --python--> .config.bin ─┤--> testharness_runner.py --> TestHarnessRunner --> pass/fail
                                        └── Known_Failures (inverted), Disabled_Tests (skip, 125)
-x86 instruction --nasm--> CodeSizeValidation (MaxInst 1, TSO off) --> count + listing --> diff vs JSON
+x86 instruction --nasm--> CodeSizeValidation (MaxInst 1, TSO off*) --> count + listing --> diff vs JSON
 ```
+
+\* Unless the file's `EnabledHostFeatures` lists `TSO` (section 5).
 
 Debugging has no interpreter to fall back on. You isolate a fault by changing what the JIT does:
 - shrink blocks (`FEX_MAXINST=1`, `FEX_MULTIBLOCK=0`);
@@ -63,7 +65,7 @@ Under Wine, only logging, the start-up sleep, the statistics file and the enviro
 | Key | Meaning | Default |
 |---|---|---|
 | `RegData` | Expected value per register: RAX…R15, RIP, XMM0…XMM15 (a list of 64-bit words; four for YMM), MM0…MM7, FS, GS | none |
-| `Match`, `Ignore` | Register masks that narrow the comparison | match none extra, ignore none |
+| `Match`, `Ignore` | Register masks for a comparison of two CPU states. `TestHarnessRunner` passes one state (`CompareStates()` with a null second state), so at the pin they have no effect and only `RegData` is compared | match none extra, ignore none |
 | `Mode` | `32BIT` or `64BIT` | 64-bit |
 | `HostFeatures` | Features the test needs, for example `AVX`, `SSE4.1`, `BMI2`, `RAND`, `LINUX` | any |
 | `MemoryRegions` | Address → size to map | none |
@@ -79,8 +81,8 @@ Each `RegData` entry must name exactly one register (an `assert` in `HarnessHelp
 - the code at 0x10000 (`Code_start_page`);
 - ten scratch pages at 0xe000_0000;
 - two pages around 0xe800_0000 for 8-bit displacement tests;
-- for 32-bit tests, a stack at 0xc000_0000 (`STACK_OFFSET`);
-- then the test's own `MemoryRegions`.
+- the test's own `MemoryRegions`;
+- then, for 32-bit tests, a stack at 0xc000_0000 (`STACK_OFFSET`).
 
 On Windows builds the whole range 1–0x110000 is mapped, which is why the CTest entry sets `WINEPRELOADRESERVE=10000-110000`.
 
@@ -104,10 +106,10 @@ On Windows builds the whole range 1–0x110000 is mapped, which is why the CTest
 All runs set `FEX_SILENTLOG=0 FEX_DUMPGPRS=1`. Files under `SelfModifyingCode` also get `FEX_SMCCHECKS=full`.
 
 **Limits.**
-- All JIT runs disable TSO, so memory-ordering faults never appear in this suite [src: the `TEST_ARGS` list]. The Linux guest tests run with defaults (TSO on), so they are where ordering is exercised.
+- All JIT runs disable TSO, so memory-ordering faults never appear in this suite [src: the `TEST_ARGS` list]. A header's `Env` cannot turn it back on: `TestHarnessRunner.cpp` loads it as `LAYER_LOCAL_APP`, below the environment layer that holds CTest's `FEX_TSOENABLED=0`, `FEX_MAXINST` and `FEX_MULTIBLOCK` (`LoadOrder` in `FEXCore/Source/Interface/Config/Config.cpp`). `unittests/ASM/FEX_bugs/UnalignedLoadStoreSIGBUS.asm` asks for `"FEX_TSOENABLED": "1"` and still runs with TSO off. The Linux guest tests run with defaults (TSO on), so they are where ordering is exercised.
 - A test whose `HostFeatures` the machine lacks returns 0 from `TestHarnessRunner` (`TestUnsupported`). It counts as a pass, not a skip.
 - A test listed in a `Disabled_Tests*` file exits 125, which CTest reports as skipped.
-- `unittests/ASM/Disabled_Tests_Simulator` holds 101 tests that the VIXL simulator cannot run. A simulator pass says nothing about them.
+- `unittests/ASM/Disabled_Tests_Simulator` holds 91 tests (101 lines, 10 of them comments) that the VIXL simulator cannot run. A simulator pass says nothing about them.
 
 ## 5. Instruction-count CI
 
@@ -117,6 +119,7 @@ All runs set `FEX_SILENTLOG=0 FEX_DUMPGPRS=1`. Files under `SelfModifyingCode` a
 
 **The run** (`Source/Tools/CodeSizeValidation/Main.cpp`):
 1. The tool sets `MaxInst` to 1, block disassembly with statistics on, the bitness, telemetry off, VIXL indirect runtime calls off and `TSOEnabled` 0.
+   A file whose `EnabledHostFeatures` lists `TSO` turns `TSOEnabled`, `VectorTSOEnabled` and `MemcpySetTSOEnabled` back on (three files at the pin, such as `unittests/InstructionCountCI/FEXOpt/MultiInst_TSO.json`). LSE atomics and the preserve-all ABI are always enabled.
 2. It applies the file's host-feature overrides.
 3. It compiles a `nop` first, to measure the block header and tail it must subtract.
 4. It compiles each entry and counts the host instructions between "Disassemble Begin" and "Disassemble End" (`JIT.cpp`).
@@ -132,9 +135,9 @@ All runs set `FEX_SILENTLOG=0 FEX_DUMPGPRS=1`. Files under `SelfModifyingCode` a
 - it then regenerates the numbers and fails on `git --no-pager diff --exit-code HEAD`;
 - so a change in the listing alone, with the same count, also fails CI.
 
-The ARM64 run uses the file's forced features, not the machine's: CodeSizeValidation installs the overrides (`HostFeatureControl`) [src].
+The ARM64 run forces only the features a file lists, through `HostFeatureControl`; every other feature comes from the machine (`FEX::FetchHostFeatures()` in `Source/Tools/CodeSizeValidation/Main.cpp`), which is why P5 exists [src].
 
-**What it does not judge.** Speed, multi-block code, TSO barriers (off), and any feature combination not listed in a file. A lower count is a signal, not proof: the count includes no dispatcher or runtime work.
+**What it does not judge.** Speed, multi-block code, TSO barriers (off except in the files that enable `TSO`), and any feature combination not listed in a file. A lower count is a signal, not proof: the count includes no dispatcher or runtime work.
 
 ## 6. Whole-program and external suites
 
@@ -143,7 +146,7 @@ The ARM64 run uses the file's forced features, not the machine's: CodeSizeValida
 | FEX Linux tests | `fex_linux_tests_all` | Needs `BUILD_FEX_LINUX_TESTS` and an x86 toolchain. Each program is built 32- and 64-bit (the suffixes .32.cpp and .64.cpp restrict it) and run as `<name>.<bits>.jit.flt` with `FEX_OUTPUTLOG=stderr`, `FEX_SILENTLOG=0` and `FEX_MAXINST=500`. On x86-64 hosts it also runs natively (`.host.flt`). `rdrand` also runs with `FEX_HOSTFEATURES=disablerng` and `FEX_SOFTWARERNG=1` |
 | MinGW tests | none in CI | `BUILD_FEX_MINGW_TESTS` builds 32- and 64-bit x86 Windows programs with llvm-mingw. Each is registered as `<name>.<bits>.mingw.tst`, run by `wine` in `host` mode. `68af18a41` (Nov 2026): "We currently have no way to ensure these are working correctly in CI" [log]. `25d91355f` made them runnable by hand [log] |
 | POSIX | `posix_tests` | the `*.test` files under `External/fex-posixtest-bins/`, `MAXINST=500` |
-| gVisor | `gvisor_tests` | the `*_test` files under `External/fex-gvisor-tests-bins/`; each test first runs `rm $FEX_ROOTFS/tmp` (`RM_DIR_COMMAND`) |
+| gVisor | `gvisor_tests` | the `*_test` files under `External/fex-gvisor-tests-bins/`; the `gvisor_tests` target runs `rm $FEX_ROOTFS/tmp` once before CTest (`RM_DIR_COMMAND`, with `FEX_ROOTFS` read when CMake configures) |
 | GCC target tests | `gcc_target_tests_64`, `gcc_target_tests_32` | Each binary at `MAXINST=500` and at `MAXINST=1` (`.n500`, `.n1`) |
 | API tests | `api_tests`, `fexcore_apitests` | Catch2 tests of helpers, including `unittests/APITests/ExtendedVolatileMetadata.cpp` for the Windows metadata parser |
 | Emitter | `emitter_tests` | Encodings checked through the VIXL disassembler |
@@ -197,7 +200,7 @@ All are `FEX_<NAME>` environment variables or JSON options (`FEXCore/Source/Inte
 | `Multiblock` (true) | Blocks that follow branches inside the same compile | — | yes |
 | `SingleStep` (false) | Forces `MaxInst` to 1 in `ReloadMetaLayer()` (`FEXCore/Source/Interface/Config/Config.cpp`); nothing else reads it | — | yes |
 | `O0` (false) | Leaves out the x87 stack optimisation and dead flag elimination passes; register allocation, and IR validation in assertion builds, still run (`PassManager::AddDefaultPasses()`) | — | yes |
-| `DumpIR` ("no") | Where IR goes: `stdout`, `stderr`, `server` (the log), or a folder that receives `<rip>-pre.ir` and `<rip>-post.ir` per block (`IRDumperPass.cpp`) | — | yes [inferred: not frontend-specific] |
+| `DumpIR` ("no") | Where IR goes: `stdout`, `stderr`, `server` (the log), or a folder that receives `<rip>-pre.ir` (dumps before register allocation) or `<rip>-post.ir` (after) per block; each dump truncates the file, so a later dump of the same block replaces the earlier one (`IRDumperPass.cpp`) | — | yes [inferred: not frontend-specific] |
 | `PassManagerDumpIR` (off) | When to dump: `beforeopt`, `afteropt`, `beforepass`, `afterpass`, comma-separated; `afteropt` is chosen when only `DumpIR` is set (`ReloadMetaLayer()`) | — | yes |
 | `Disassemble` (off) | `dispatcher`, `blocks`, `stats` (guest and host instruction counts, "Blow-up Amt") through the log (`JIT.cpp`, `Dispatcher.cpp`) | `ENABLE_VIXL_DISASSEMBLER` (default off) | yes, if built |
 | `X86Disassemble` (false) | Guest disassembly of compiled blocks (`Core.cpp`) | `ENABLE_ZYDIS` (default off) | yes, if built |
@@ -206,7 +209,7 @@ All are `FEX_<NAME>` environment variables or JSON options (`FEXCore/Source/Inte
 | `UndefinedFlagAcidTest` (false) | Zeroes flags that x86 leaves undefined (`AcidTestFlags()` in `OpcodeDispatcher.h`) | — | yes |
 | `DumpGPRs` (false) | The harness prints registers at the end | test harness | — |
 | `SilentLog` (true), `OutputLog` ("server") | Logging off by default. On Linux, `server` sends lines to FEXServer, `stderr` to stderr, a path to a file | — | `SilentLog` yes; output goes to Wine's debug output ([09](09-wine-arm64ec-and-wow64.md)) |
-| `GlobalJITNaming`, `LibraryJITNaming`, `BlockJITNaming` (false) | Write `/tmp/perf-<pid>.map` with one `FEXJIT` region, per-library regions, or `JIT_0x<guest>_<host>` per block (`FEXCore/Source/Common/JitSymbols.cpp`) | — | written, but through FEX's Windows CRT (`_wsopen`), so the path resolves on a Windows drive [inferred]; the pid is the Unix one (`UnixLib::GetPID()`) |
+| `GlobalJITNaming`, `LibraryJITNaming`, `BlockJITNaming` (false) | Write `/tmp/perf-<pid>.map` with one `FEXJIT` region, per-library regions, or `JIT_0x<guest>_<host>` per block (`FEXCore/Source/Common/JitSymbols.cpp`) | — | written, but through FEX's Windows CRT (`_wsopen`), so the path resolves on a Windows drive [inferred]; the pid is the Unix one when the unix library is loaded, otherwise the Windows process id (`GetPID()` in `Source/Windows/Common/FEXUnixLib.cpp`) |
 | `GDBSymbols` (false) | Registers blocks with GDB's JIT interface (`GDBJITRegister()`); load `libFEXGDBReader.so` with `jit-reader-load`; "Can be very slow" | `ENABLE_GDB_SYMBOLS` (on when the header gdb/jit-reader.h is found); otherwise the process dies with "GDBSymbols support not compiled in" | no [inferred: a GDB on the host cannot attach this way to Wine] |
 | `GdbServer` (false) | Linux only: a gdb remote server on a Unix socket under the FEX temp folder, `FEX_gdbserver/<pid>-gdb`, which logs the `gdb-multiarch` line to use (`Source/Tools/LinuxEmulation/LinuxSyscalls/GdbServer.cpp`) | — | no |
 | `StartupSleep` (0), `StartupSleepProcName` ("") | Sleep N seconds at start, optionally only in one program | — | yes, both modules |
@@ -232,7 +235,7 @@ Change one switch at a time, on a cool, repeatable run. Each row says what to ch
 | Undefined flags | `FEX_UNDEFINEDFLAGACIDTEST=1` | The program reads flags x86 leaves undefined. FEX's choice differs from the hardware's; a test on real x86 decides | — |
 | Multiblock | `FEX_MULTIBLOCK=0` | Branch handling inside a block | Next row |
 | Block-level optimisation | `FEX_MAXINST=1` | Something that spans instructions: passes, register allocation, flag elision | One instruction's translation, or the runtime |
-| IR passes | `FEX_O0=1`; then `FEX_DUMPIR=<folder>` with `FEX_PASSMANAGERDUMPIR=beforepass,afterpass` | One of the two optional passes; the dumps show which changed the block | Front end or back end |
+| IR passes | `FEX_O0=1`; then `FEX_DUMPIR=stderr` (or `server`) with `FEX_PASSMANAGERDUMPIR=beforepass,afterpass`. A folder keeps only the last pre-allocation and the post-allocation dump of each block | One of the two optional passes; the dumps show which changed the block | Front end or back end |
 | Back end and host features | `FEX_HOSTFEATURES=disable<feature>` (atomics, lrcpc, lrcpc2, afp, flagm, sve, …) | The code path for that host feature | — |
 | Decode and dispatch | A minimal assembly test of the suspect instruction (section 13) at `jit_1`. Compare with real x86 (`host` mode) and with the decoded block (`FEX_X86DISASSEMBLE=1`, Zydis build) | — | If the test fails at `jit_1`, it is in that instruction's decode, IR or code |
 | Windows glue | Compare the 32-bit (WOW64) and 64-bit (ARM64EC) build of the same program; read `FEX_SILENTLOG=0` output | Differences point to the module, not the core ([09](09-wine-arm64ec-and-wow64.md)) | — |
@@ -242,8 +245,8 @@ On a Linux ARM64 machine, running x86-64 Wine entirely under FEX takes the Windo
 ## 11. Debugging under Wine on the phone
 
 What the phone's setup allows, from this repository's files:
-- GameNative's FEX builds are selected per container with "FEXCore Version" (for example "2611-gn-9") and a preset ([F7] `kit/manifests/gtav-legacy.json`, `kit/manifests/templates/gamenative-x64.json`). The DLLs are GameNative's, not FEX's artifacts.
-- GameNative runs Wine with `WINEDEBUG=-all` ([F7] `kit/wine/README.md`, the patch 0002 row). FEX's messages go through `__wine_dbg_output`, not through a debug channel, so they may still appear; whether GameNative's capture of Wine output (`adb logcat -s ProcessOutput` in that README) includes them is a [lead].
+- GameNative's FEX builds are selected per container with "FEXCore Version" (for example "2611-gn-9") and a preset (this repository's `kit/manifests/gtav-legacy.json`, `kit/manifests/templates/gamenative-x64.json` and `research/fps/notes/gtav-translation-stack.md`; setup notes, not measurements). The DLLs are GameNative's, not FEX's artifacts [inferred from the "gn" version name].
+- GameNative runs Wine with `WINEDEBUG=-all` (this repository's `kit/wine/README.md`, the patch 0002 row). FEX's messages go through `__wine_dbg_output`, not through a debug channel, so they may still appear; whether GameNative's capture of Wine output (`adb logcat -s ProcessOutput` in that README) includes them is a [lead].
 - Container variables reach the processes GameNative starts. A service started by `services.exe` needs the kit's Wine patches ([09](09-wine-arm64ec-and-wow64.md)).
 
 So, in practice:
@@ -268,7 +271,7 @@ So, in practice:
 4. Keep disk and code caches off at every step: the cache format moved from 30 (FEX-2610) to 42 (FEX-2611) to 52 (pin), and an old cache can mask or cause the fault [log; inferred].
 5. Re-read option names at each end. `FEX_VOLATILEMETADATA=0` did nothing in FEX-2611 [log: `feee41a76`], so a bisect that relies on a switch must check that the switch existed and worked.
 
-**On the phone**, a bisect is coarse: only the FEX builds GameNative offers can be swapped in ([F7] `kit/manifests/gtav-legacy.json`). Whether the app accepts other DLLs is a [lead].
+**On the phone**, a bisect is coarse: only the FEX builds GameNative offers can be swapped in (this repository's `kit/manifests/gtav-legacy.json`, a setup note). Whether the app accepts other DLLs is a [lead].
 
 ## 13. A bug report FEX can act on, and a reproducer in FEX's format
 
@@ -327,7 +330,7 @@ hlt
 - **I1.** An assembly test ends at `hlt`. Any other synchronous fault, or any signal other than SIGSEGV, marks it failed (`SynchronousExceptionHandler()` in `TestHarnessRunner.cpp`). If broken: a test that falls off its end passes or fails by accident.
 - **I2.** Every instruction-count JSON carries `BinaryCacheVersion` equal to `FormatVersion` (`FEXCore/Source/Interface/Core/DiskCache.h`, checked in `Source/Tools/CodeSizeValidation/Main.cpp`). If broken: CI fails before any count is compared.
 - **I3.** A known failure must fail (`Scripts/testharness_runner.py`). If broken: the fixed test turns CI red until its list entry goes.
-- **I4.** Instruction counts are only comparable at `MaxInst` 1 (or the entry's `x86Insts` count), TSO off, telemetry off and the file's feature set (`CodeSizeValidation`). If broken: counts from a normal run are not comparable with the JSON.
+- **I4.** Instruction counts are only comparable at `MaxInst` 1 (or the entry's `x86Insts` count), TSO off unless the file enables it, telemetry off and the file's feature set (`CodeSizeValidation`). If broken: counts from a normal run are not comparable with the JSON.
 - **I5.** The listing must be identical on the simulator and on ARM64 hardware, because both CI runs end with the same diff check (`instcountci.yml`). If broken: a code path that reads a live host feature, rather than the forced set, fails on one host only.
 - **I6.** One register per `RegData` key (`assert` in `HarnessHelpers.h`). If broken: the header is rejected by the assert rather than tested.
 
@@ -338,10 +341,10 @@ hlt
 - **P3.** A Windows-only regression can pass FEX's CI: the MinGW tests are built but not run (`68af18a41`) [log].
 - **P4.** A change in code generation that keeps every count passes `CodeSizeValidation` and prints no cache-version warning. Only the CI diff step catches it, and nothing forces `FormatVersion` up, so users' caches keep the old code [inferred from the `TestsPassed` condition in `Main.cpp`].
 - **P5.** Host features leak into code generation. `b7b039c24` had to disable `TPIDRRO` in the rdpid/rdtsc files [log], and every feature that changes output must be pinned in `DisabledHostFeatures` or `EnabledHostFeatures`.
-- **P6.** `FEX_GDBSYMBOLS=1` in a build without GDB support kills the process at the first compiled block (`GDBJITRegister()` stub in `FEXCore/Source/Interface/GDBJIT/GDBJIT.cpp`).
-- **P7.** `FEX_DUMPIR=<folder>` writes two files per block with `afteropt` timing, which is a large amount of output on a real program; on Windows the folder is a Windows path [inferred: `FEXCore::File::File` goes through FEX's CRT].
+- **P6.** `FEX_GDBSYMBOLS=1` in a build without GDB support kills the process at the first compiled block that lies in an image the frontend tracks (`LookupExecutableFileSection()`; `GDBJITRegister()` stub in `FEXCore/Source/Interface/GDBJIT/GDBJIT.cpp`).
+- **P7.** `FEX_DUMPIR=<folder>` writes one file per block (`<rip>-post.ir`) with `afteropt` timing, which is a large amount of output on a real program; on Windows the folder is a Windows path [inferred: `FEXCore::File::File` goes through FEX's CRT].
 - **P8.** `unittests/Readme.md` sends a reader to IR tests and `IRLoader` that no longer exist (`1977747fc`) [log].
-- **P9.** The gVisor tests run `rm $FEX_ROOTFS/tmp` first (`RM_DIR_COMMAND` in `unittests/gvisor-tests/CMakeLists.txt`). Without `-r` it only removes a file or link of that name, so a stale `tmp` directory in the root filesystem is left as it is [inferred]. Point `FEX_ROOTFS` at a disposable root filesystem.
+- **P9.** The `gvisor_tests` target runs `rm $FEX_ROOTFS/tmp` once before CTest (`RM_DIR_COMMAND` in `unittests/gvisor-tests/CMakeLists.txt`), with the `FEX_ROOTFS` CMake saw at configure time. Without `-r` it only removes a file or link of that name, so a stale `tmp` directory in the root filesystem is left as it is [inferred]. Point `FEX_ROOTFS` at a disposable root filesystem.
 - **P10.** A test name under `SelfModifyingCode` silently gets `FEX_SMCCHECKS=full` (`unittests/ASM/CMakeLists.txt`). An SMC test outside that folder runs with page tracking only.
 
 ## How to change it
@@ -375,7 +378,7 @@ For the owner's private builds only (FEX's rule above).
 
 - **Assembly test:** a NASM file with a JSON header, run by `TestHarnessRunner`.
 - **Config header:** the JSON between `%ifdef CONFIG` and `%endif`.
-- **CPU class:** the label `ClassifyCPU.py` prints (ARMv8.0, ARMv8.2, ARMv8.4, x64, or Simulator under the VIXL simulator).
+- **CPU class:** the label `ClassifyCPU.py` prints (ARMv8.0 to ARMv8.4, or x64), replaced by Simulator in `unittests/ASM/CMakeLists.txt` under the VIXL simulator. Lists exist for ARMv8.0, ARMv8.2, ARMv8.4, x64 and Simulator.
 - **Known failure:** a test expected to fail; the runner inverts its result.
 - **Disabled test:** a test skipped with exit code 125.
 - **Flake:** a whole-program test allowed five tries.
