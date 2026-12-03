@@ -6,6 +6,7 @@
 > - GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) (corrected by FPS research 04)
 > - Turnip Gen8 V38 is GameNative's shipped default for the Adreno 830, and its crowd data rests on it (corrected by FPS research 04)
 > - On the AYN Thor, pinning and parking the launchers gained about 15% (corrected 3 December 2026: those runs kept TSO off by mistake; like for like a pin gained 3%)
+> - No Play/Galaxy Store-updatable GPU driver was found for the S25 or Fold 7 (corrected by report 13)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md). Lightly edited for this repository: a few long quotations were shortened or paraphrased, links to repackaged driver downloads of unclear provenance were left out of the source list, and the source list was appended at the end. General information, not legal advice.
 
