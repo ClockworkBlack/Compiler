@@ -32,19 +32,19 @@
 | Open work | GitHub pull requests and issues | [web] pages in section 7 |
 | Disk-cache format version | `FEXCore/Source/Interface/Core/DiskCache.h` (`FormatVersion`) | 52 at the pin [src] |
 
-Commit counts per release range (ordinary commits, then merged pull requests) [log]:
+Commit counts per release range (ordinary commits, then merged pull requests; `git rev-list --count --no-merges A..B` and `git rev-list --count --merges A..B`) [log]:
 
 | Range | Commits | PR merges | Tag date |
 |---|---|---|---|
-| FEX-2512..FEX-2601 | 150 | 75 | 7 Jan 2026 |
-| FEX-2601..FEX-2603 | 144 | 99 | 4 Mar |
-| FEX-2603..FEX-2604 | 81 | 47 | 9 Apr |
-| FEX-2604..FEX-2605 | 59 | 37 | 8 May |
-| FEX-2605..FEX-2607 | 198 | 122 | 2 Jul |
-| FEX-2607..FEX-2608 | 190 | 140 | 4 Aug |
-| FEX-2608..FEX-2609 | 160 | 96 | 7 Sep |
-| FEX-2609..FEX-2610 | 113 | 54 | 7 Oct |
-| FEX-2610..FEX-2611 | 122 | 53 | 5 Nov |
+| FEX-2512..FEX-2601 | 150 | 76 | 7 Jan 2026 |
+| FEX-2601..FEX-2603 | 144 | 100 | 4 Mar |
+| FEX-2603..FEX-2604 | 81 | 48 | 9 Apr |
+| FEX-2604..FEX-2605 | 59 | 38 | 8 May |
+| FEX-2605..FEX-2607 | 198 | 123 | 2 Jul |
+| FEX-2607..FEX-2608 | 190 | 141 | 4 Aug |
+| FEX-2608..FEX-2609 | 160 | 97 | 7 Sep |
+| FEX-2609..FEX-2610 | 113 | 55 | 7 Oct |
+| FEX-2610..FEX-2611 | 122 | 54 | 5 Nov |
 | FEX-2611..pin | 96 | 53 | (2 Dec) |
 
 ## 3. What landed in 2026, by theme
@@ -104,7 +104,7 @@ What it means today: the two Wine DLLs now talk to Wine's Unix side through a FE
 
 What it means today: per-image TSO relaxation comes from the PE's volatile metadata and from the `ExtendedVolatileMetadata` option ([06](06-memory-model-tso-smc-signals.md), [09](09-wine-arm64ec-and-wow64.md) section 7).
 - `ed724a61a` (#5498): image IDs as an extended-volatile-metadata key [log].
-- `852e93aa7` (1 Jun, in FEX-2608): an invalid-iterator dereference in `GenerateIR`'s TSO check fixed [log]. The check at the pin relaxes a block only if the block lies in `ForceTSOValidRanges` **and** an entry of `ForceTSOInstructions` falls inside the block (`FEXCore/Source/Interface/Core/Core.cpp`) [src]. Open PR #6150 argues that this makes option entries with ranges but no listed instructions do nothing; it is section 9's first watch item [web].
+- `852e93aa7` (1 Jun, in FEX-2608): an invalid-iterator dereference in `GenerateIR`'s TSO check fixed [log]. The check at the pin relaxes a block only if the block lies in `ForceTSOValidRanges` **and** an entry of `ForceTSOInstructions` falls inside the block (`FEXCore/Source/Interface/Core/Core.cpp`) [src]. So the ranges of an option entry, which are merged into the same lists as the image's own PE metadata (`ImageTracker::HandleImageMap()`), relax only blocks that also contain a listed instruction: in an image without PE volatile metadata a range-only or module-only entry changes nothing [src]. Open PR #6150 makes the same point; it is section 9's first watch item [web].
 - `feee41a76` (5 Nov): the `VolatileMetadata` switch was wired up. Before it "you couldn't turn off an application's volatile metadata for testing" (`Source/Windows/Common/ImageTracker.cpp`). It is in FEX-2611.1 as `0ec72ac1a`, not in FEX-2611 [log].
 - `788959a98` (27 Apr): FIST operations avoid TSO on general registers [log].
 - `38cbd2aeb` (15 Jul) and `8a4982383` (12 May): `FEXGetConfig` gained options that print the host's TSO-relevant facts [log].
@@ -121,7 +121,7 @@ What it means today: two engines. The default 80-bit soft-float engine became mo
   - flags and tag word: `2a76d3b15` (#5809, FCOMI clears OF, SF, AF), `a454845ff` (#5909), `7052f9149` (#5919), `cfef3d2cb` (#5892), `511c45c4c` (#5886);
   - `7325cb09b` (#6002, full FXAM) [log].
 - **FIP**, the x87 last-instruction pointer: `710195aed` (#6061) and `1c4f04b71` (#6062), off by default ([05](05-flags-x87-and-vectors.md)) [log].
-- **Still open:** six x87 pull requests and several x87 issues (section 7).
+- **Still open:** five x87 pull requests and several x87 issues (section 7).
 
 ### 3.6 Vectors, SVE and new x86 extensions
 
@@ -163,7 +163,7 @@ What it means today: two engines. The default 80-bit soft-float engine became mo
   - fault-granularity checks done with loads;
   - Oryon product names added to CPUID. Its message says "Oryon-3 being CPU PartID 2 isn't a mistake" and "No distinction between Oryon-1 and Oryon-2, both are partid 1".
 
-  So FEX names any part 0x001 core "Oryon-1" (`FEXCore/Source/Interface/Core/CPUID.cpp`) [src]. The errata and the `dc zva` choice that follow from this are in [07](07-code-cache-and-performance.md) section 11.
+  So FEX names any Qualcomm (implementer 0x51) part 0x001 core "Oryon-1" (`FEXCore/Source/Interface/Core/CPUID.cpp`) [src]. The errata and the `dc zva` choice that follow from this are in [07](07-code-cache-and-performance.md) section 11.
 - **Random numbers.** `1405755a3` (#5968, Sep): a software fallback for RDRAND and RDSEED. `184c9522e` (#5935): 3DNow! re-enabled after its fixes [log]. Open PR #6195 would use the software fallback on Oryon for RDSEED only (section 7) [web].
 - **Other CPUs:**
   - `c98cef0da` (#5506): `dc zva` used only on Ampere;
@@ -360,7 +360,7 @@ Tests that stop at `hlt` depend on the new path ([10](10-testing-and-debugging.m
 
 **Disk cache:**
 - the format went to 52 [src: `DiskCache.h`] through `a5de9ccab` and `065ea01e1`, among others;
-- a cache written by a 2611-based build is not reused by a pin build, and the reverse [inferred from the version check described in [07](07-code-cache-and-performance.md)].
+- a cache written by a 2611-based build is not reused by a pin build, and the reverse: `FormatVersion` is hashed into the machine-bucket name of the cache folder (`DiskCache::Init()` in `FEXCore/Source/Interface/Core/DiskCache.cpp`), and it is 42 at FEX-2611, 43 at FEX-2611.1 and 52 at the pin (`git show FEX-2611:FEXCore/Source/Interface/Core/DiskCache.h`) [src; log]. So FEX-2611 and FEX-2611.1 caches are not shared either.
 
 **CPUID and host features:**
 - `05293166c`: CPUID faulting;
@@ -437,7 +437,7 @@ What public pages say (all read 3 Dec 2026):
   - "that build also carries a downstream patch that fences plain loads before metadata-forced TSO loads; upstream doesn't have that";
   - `ImageTracker.cpp` "is only covered by our downstream CI on FEX-2611/2611.1".
 
-  So the launcher's build is FEX-2611 or FEX-2611.1 plus at least these two patches. Which of the two bases, and what else it carries, is a [lead].
+  The PR speaks of "our" build used for device testing; that this is the build the launcher ships (FEX-2611 or FEX-2611.1 plus at least these two patches) is [inferred] from the author being the launcher's creator. Which base, and what else it carries, is a [lead].
 - **The same author's upstream work:**
   - #6074, merged (`46acbde3c`): keeps guest loads whose only use was a dead flag calculation, because the load can fault and HotSpot relies on that fault for null checks (`4e1ad46b1`);
   - #6072 (code cache WOW64 fixes) and #6150, both open [log; web].
@@ -500,7 +500,7 @@ Read on 3 Dec 2026. GitHub showed 16 open pull requests and 272 open issues [web
 
 The direction these show:
 - the SMC and exception paths under ARM64EC (#6197, #6185, #6107, #6023, #6022, #6041);
-- x87 exactness (eight items);
+- x87 exactness (the five x87 pull requests and four of the issues above);
 - signal-state fidelity (#6160, #6161).
 
 Several new reports are written very precisely, as root-cause analyses with a function name in the title, rather than as game reports.
@@ -550,23 +550,23 @@ Merges are mostly by two maintainers (429 and 272 of 727) [log]. Authors with on
 Wine ARM64EC (64-bit games) and WOW64 (32-bit) on a Snapdragon 8 Elite.
 
 1. **Per-module TSO exemptions may do nothing.** This repository's GTA V notes list `ExtendedVolatileMetadata` with module ranges as a narrower alternative to TSO off.
-   - At the pin, `GenerateIR` relaxes a block only if a listed instruction falls inside it [src: `FEXCore/Source/Interface/Core/Core.cpp`].
+   - At the pin, `GenerateIR` relaxes a block only if a listed instruction falls inside it [src: `FEXCore/Source/Interface/Core/Core.cpp`]. An entry's ranges are merged with the image's own PE metadata, so in a module without PE volatile metadata a range-only or module-only entry changes nothing; in one with it, the entry can relax unlisted instructions only in blocks that hold a listed one [src: `ImageTracker::HandleImageMap()`, `ApplyFEXExtendedVolatileMetadata()`].
    - PR #6150 says that range-only entries are therefore "parsed and then silently ignored" since FEX-2608 [web, read 3 Dec 2026].
-   - The launcher's build carries a fix for this (section 6). Upstream FEX-2611 does not.
+   - The PR's author says their FEX-2611-based build carries a fix for this; that the launcher ships it is [inferred] (section 6). Upstream FEX-2611 does not.
 
    So a result with this option depends on which build ran it.
 2. **The volatile-metadata switch.** `VolatileMetadata` cannot be turned off on FEX-2611; it can on FEX-2611.1 (`0ec72ac1a`) [log]. An A/B of "metadata off" on a 2611 build measures nothing.
 3. **Synchronous faults and the cache version.** The November rework (`5b5ac681f`, `065ea01e1`) is on main only and changes the disk-cache format. A launcher build based on a later FEX starts with an empty disk cache, because pruning deletes the old format's folder at the first start ([07](07-code-cache-and-performance.md) P3) [inferred].
 4. **SMC under Wine.** The open issues #6197, #6185, #6107, #6023 and #6022 are about how the Windows side traps writes to code. Games that patch their own code (DRM, anti-cheat, .NET JITs: #6014, #6118) are where FEX under Wine fails most visibly at the pin [inferred from the issue list].
 5. **Lock hangs.** #6073 (`WritePriorityMutex`) and the `NtTerminateProcess` race (`71444c94b`, not in 2611) both show up as hangs at exit or under thread churn.
-6. **Random numbers on Oryon.** At the pin, Oryon hosts report no RDRAND or RDSEED unless `SoftwareRNG` is on ([07](07-code-cache-and-performance.md) section 11). #6195 would change that for RDSEED. A game that requires RDRAND behaves differently with this option.
+6. **Random numbers on Oryon.** At the pin, Qualcomm part 0x001 and 0x002 hosts report no RDRAND or RDSEED unless `SoftwareRNG` is on (`Source/Common/HostFeatures.cpp`; [07](07-code-cache-and-performance.md) section 11). That the phone's cores report part 0x001 was not read from the phone (`856fb1e63` says Oryon-2 also reports part 1) [lead: the `CPU part` line of the phone's `/proc/cpuinfo`]. #6195 would change that for RDSEED. A game that requires RDRAND behaves differently with this option.
 7. **Memory.** The rpmalloc on-demand commit (`5285020de`, in 2611) and the open #6040 both concern RLIMIT_DATA. The L1 and L2 cache defaults trade memory for stutter (`957c1fc42`). Both matter on a 16 GB phone that also runs the GPU driver and Wine [inferred].
 8. **New FEX releases.** No FEX-2612 tag existed at the pin, and none was in the release feed on 2 Dec (per `research/fps/notes/gtav-translation-stack.md`). When it appears, sections 5 and 6 decide what the launcher gains by moving to it.
 
 ## Invariants
 
 - **I1.** A monthly tag is a main commit; a point release is not. `git describe` on main never shows `.1` releases, and a fix in a `.1` has a different hash on main (section 5's table) [log].
-- **I2.** A change to generated code bumps `FormatVersion` in `FEXCore/Source/Interface/Core/DiskCache.h`, and every InstCountCI JSON records it as `BinaryCacheVersion` (since merge `e17fdf9e9`, #5882). `CodeSizeValidation` fails when the listings change and the number does not (`Source/Tools/CodeSizeValidation/Main.cpp`). Examples: `065ea01e1`, `a5de9ccab`, `7cc50a399` [log; src]. So cache compatibility between two builds can be read from that one number, as far as the listed instructions catch the change ([07](07-code-cache-and-performance.md) I2).
+- **I2.** A change to generated code bumps `FormatVersion` in `FEXCore/Source/Interface/Core/DiskCache.h`, and every InstCountCI JSON records it as `BinaryCacheVersion` (since merge `e17fdf9e9`, #5882). `CodeSizeValidation` fails when the listings change, and in update mode refuses to write new listings while the number is unchanged (`Source/Tools/CodeSizeValidation/Main.cpp`). Examples: `065ea01e1`, `a5de9ccab`, `7cc50a399` [log; src]. So cache compatibility between two builds can be read from that one number, as far as the listed instructions catch the change ([07](07-code-cache-and-performance.md) I2).
 - **I3.** The release notes list merges by title prefix. A change appears under the area its title names, not the area it touches (FEX-2611's notes, section 2) [log].
 - **I4.** FEX accepts no AI-written code (`AGENTS.md`, `CONTRIBUTING.md`, since `8c85096f9`). Nothing in this folder changes that [src].
 
@@ -575,7 +575,7 @@ Wine ARM64EC (64-bit games) and WOW64 (32-bit) on a Snapdragon 8 Elite.
 - **P1.** Assuming a fix in a FEX-2611.1 changelog is in FEX-2611. The `.1` notes are just "FEX Release FEX-2611.1"; the content is only visible with `git log FEX-2611..FEX-2611.1` [log].
 - **P2.** Reading FEX-2605's notes with `git cat-file`. The tag is lightweight, so the command prints a commit. Use the merge log [log].
 - **P3.** Citing a commit by its non-merge hash when the release notes give the merge hash, or the reverse. Both are valid. Search for both (`git log --ancestry-path --merges --reverse --format='%h %s' <commit>..HEAD | head -1` printed the right merge for `4e1ad46b1` and `856fb1e63`) [log].
-- **P4.** Trusting an option's existence as proof that it works. `VolatileMetadata` was not wired on Windows until `feee41a76`. Range-only `ExtendedVolatileMetadata` entries pass through parsing and change nothing at the pin [log; src; web].
+- **P4.** Trusting an option's existence as proof that it works. `VolatileMetadata` was not wired on Windows until `feee41a76`. Range-only `ExtendedVolatileMetadata` entries pass through parsing and, in an image without PE volatile metadata, change nothing at the pin (section 3.4) [log; src; web].
 - **P5.** Comparing timings across builds with caches on. The disk-cache format changed at least twice after FEX-2611 [log].
 - **P6.** Treating the SVE256 work as relevant to a host without 256-bit SVE. Those paths are chosen only when the host's SVE vectors are 256 bits wide [inferred from the name and section 3.6].
 
@@ -600,7 +600,7 @@ To refresh this file for a new pin:
 - The synchronous-fault rework, WOW64 AVX, and CPUID changes from November (section 5).
 - The disk cache's keying and format (version 52) [src].
 - The open TSO-range PR #6150 and code-cache WOW64 PR #6072, both from the launcher's author [web].
-- x87: six open PRs and many open issues.
+- x87: five open PRs and many open issues.
 - MinGW tests for the Windows side, new since November ([10](10-testing-and-debugging.md)).
 
 ## Terms
@@ -608,7 +608,7 @@ To refresh this file for a new pin:
 - **Monthly tag:** `FEX-YYMM` on main. **Point release:** `FEX-YYMM.N` on a side branch.
 - **Merge hash:** the hash the release notes cite. **Non-merge hash:** the commit inside a pull request.
 - **AOT code cache:** code compiled ahead of time by `FEXOfflineCompiler` per image. **Disk cache:** blocks saved at run time and keyed by content ([07](07-code-cache-and-performance.md)).
-- **Volatile metadata:** a PE image's list of memory accesses that need ordering. Image ranges without it can run without TSO.
+- **Volatile metadata:** a PE image's list of memory accesses that need ordering, and of the code ranges the list covers. Inside those ranges unlisted accesses can run without TSO (at the pin, only in blocks that contain a listed access).
 - **SVE256:** the code paths for hosts whose SVE vectors are 256 bits wide.
 - **Synchronous fault:** a fault raised by the guest instruction itself (for example `int3` or `ud2`), delivered without the host fault since November 2026.
 

@@ -28,7 +28,7 @@ FEX's IR is a list of fixed-layout op structs, generated from one JSON file. Its
 
   With assertions on, `IRValidation` runs after all three. The IR dumper is spliced in only on request.
 
-The IR is small by design. Since 2024, ConstProp, the context load-store elimination, dead-store elimination, IR compaction, RA validation and the separate DCE pass were all removed (section 7). The work they did moved into the dispatcher, the emitter, the flag pass and the post-RA peepholes. The commit messages give the reason as compile time.
+The IR is small by design. Since 2024, ConstProp, the context load-store elimination, dead-store elimination, IR compaction, RA validation and the separate DCE pass were all removed (section 7). The work they did moved into the dispatcher, the emitter, the flag pass and the post-RA peepholes. Some commit messages give compile time as the reason (`24cb02f4f`, `384882744`); others give redundancy or RA complexity (`cb00d9171`, `10a02449b`).
 
 ## 2. Map
 
@@ -73,7 +73,7 @@ The fields an op can carry, read from `parse_ops()`. The counts are the number o
 | `EmitValidation` | none | Extra `LOGMAN_THROW_A_FMT` checks in the emitter, assertions builds only (`print_validation()`) | 107 |
 | `TiedSource` | -1 | The index of the source the destination prefers to share a register with (`IR::TiedSource()`) | 63 |
 | `X87` | false | The op is lowered by the x87 pass. It implies `JITDispatch` false, and the emitter calls `RecordX87Use()` and leaves MMX state | 43 |
-| `JITDispatch` | true | The op gets `REGISTER_OP` in the dispatch file | 42 set to false |
+| `JITDispatch` | true | The op gets `REGISTER_OP` in the dispatch file | 42 (32 of them false; the 43 `X87` ops are false implicitly) |
 | `Inline` | none | Per-source inlining rule: `Any`, `Zero`, `AddSub`, `LargeAddSub`, `Logical`, `SubtractZero`, `Mem`, `Memtso` | 33 |
 | `ImplicitFlagClobber` | false | The emitter calls `SaveNZCV(OP_...)` before the op | 10 |
 | `RAOverride` | -1 | The number of leading SSA sources the RA sees (`GetRAArgs()`); the rest are block references | 8 |
@@ -106,7 +106,7 @@ The script takes three arguments: IR.json, the `IRDefines.inc` output and the `I
 | `IROP_GETHASDEST_IMPL`, `IROP_ARGPRINTER_HELPER` | `GetHasDest()`, the dump printer |
 | `IROP_ALLOCATE_HELPERS` | `AllocateOp()`, `GetOpSize()`, `GetOpRegClass()` and the emitters, included inside `IREmitter` |
 
-The dispatch file holds `IROP_DISPATCH_DEFS` (a `DEF_OP(Name)` for each op with `SwitchGen`, with `JITDispatch` and without an override) and `IROP_DISPATCH_DISPATCH` (a `REGISTER_OP(NAME, Handler)` for each op with `JITDispatch`). `FEXCore/Source/Interface/Core/JIT/JIT.cpp` includes the second file inside a `switch`. An op that is not listed falls to `Op_Unhandled()`. That function looks for a soft-float or library fallback (`InterpreterOps::GetFallbackHandler()`) and otherwise reports "Unhandled IR Op".
+The dispatch file holds `IROP_DISPATCH_DEFS` (a `DEF_OP(Name)` for each op with `SwitchGen`, with `JITDispatch` and without an override) and `IROP_DISPATCH_DISPATCH` (a `REGISTER_OP(NAME, Handler)` for each op with `JITDispatch`). `FEXCore/Source/Interface/Core/JIT/JIT.cpp` includes the second file inside a `switch`. An op that is not listed falls to `Op_Unhandled()`. That function looks for a soft-float or library fallback (`InterpreterOps::GetFallbackHandler()`) and otherwise reports "Unhandled IR Op", in assertions builds only; a release build emits no code for the op.
 
 Each op gets two emitters, `_Name()`:
 1. **The `OrderedNodeWrapper` form** allocates the op and stores the fields. It sets `Header.Size` from `DestSize` and `ElementSize` (or copies the size). It calls `SaveNZCV()` first for `ImplicitFlagClobber` ops. For ops without SSA sources, it also runs the validations.
@@ -167,7 +167,7 @@ The layout of one function:
 2. It is followed by a linked list of `CodeBlock` ops. Each `CodeBlock` holds `Begin`, `Last`, `ID`, `EntryPoint` and `GuestEntryOffset`.
 3. The code of a block runs from its `BeginBlock` to its `EndBlock`. The op before `EndBlock` must be a block exit, and IRValidation checks this.
 
-`IRListView` (`FEXCore/Source/Interface/IR/IntrusiveIRList.h`) gives `GetBlocks()`, `GetCode(Block)`, `GetHeader()`, `GetSSACount()`, `GetID()` and `PostRA()`. Reverse iteration is done by hand with `at(BlockIROp->Last)`, which is why each pass has the "Reverse iteration is not yet working with the iterators" comment.
+`IRListView` (`FEXCore/Source/Interface/IR/IntrusiveIRList.h`) gives `GetBlocks()`, `GetCode(Block)`, `GetHeader()`, `GetSSACount()`, `GetID()` and `PostRA()`. Reverse iteration is done by hand with `at(BlockIROp->Last)`, which is why the RA and the flag pass have the "Reverse iteration is not yet working with the iterators" comment.
 
 The register classes come from `RegClass` in IR.json:
 
@@ -300,9 +300,9 @@ These are the peepholes that need register knowledge:
 - a `Jump` or `CondJump` whose target is not the start of a block;
 - more than two successors;
 - a block that does not end with `EndBlock` after a block exit;
-- use counts that do not match.
+- use counts that do not match. This check runs only when `PostRA` is false, so at the pin, where validation runs after the RA, it never runs.
 
-Warnings cover destinations without uses and class mismatches. On any error it prints both lists and asserts.
+Warnings are collected for destinations without uses and class mismatches, but `HadWarning` is reset before the report, so only errors are printed (with an IR dump) and assert.
 
 Because it runs after the RA, which rewrites most sources into register immediates, the "defined earlier in this block" check skips those sources (`if (Arg.IsImmediate()) continue;`). After RA it effectively checks only the sources the RA left alone [inferred].
 
@@ -310,7 +310,7 @@ Dumping takes two options together:
 - **`PassManagerDumpIR`** (`off`, `beforeopt`, `afteropt`, `beforepass`, `afterpass`, combinable) decides where `PassManager::Finalize()` inserts `IRDumper` passes.
 - **`DumpIR`** (default `no`; `stdout`, `stderr`, `server` for the log, or a folder) decides where they write. With a folder, each function goes to `<folder>/<RIP>-pre.ir` or `-post.ir`.
 
-With `PassManagerDumpIR` left `off`, nothing is dumped, whatever `DumpIR` says. The second dump path in `ContextImpl::GenerateIR()` (the static `IRDumper()` printing "IR-ShouldDump") depends on `OpDispatchBuilder::ShouldDumpIR()`. Nothing at the pin calls `SetDumpIR()`, so that path is dead [src, checked with grep].
+`DumpIR` alone is enough: when it is not `no` and `PassManagerDumpIR` is unset, `ReloadMetaLayer()` in `FEXCore/Source/Interface/Config/Config.cpp` sets `PassManagerDumpIR` to `afteropt`. Only an explicit `PassManagerDumpIR=off` disables dumping. The second dump path in `ContextImpl::GenerateIR()` (the static `IRDumper()` printing "IR-ShouldDump") depends on `OpDispatchBuilder::ShouldDumpIR()`. Nothing at the pin calls `SetDumpIR()`, so that path is dead [src, checked with grep].
 
 The printer (`FEXCore/Source/Interface/IR/IRDumper.cpp`) writes SSA values as `%ID` and, after RA, registers as `r` (GPR), `R` (GPRFixed), `v` (FPR), `V` (FPRFixed) or `c` (Complex) followed by the number.
 
@@ -342,13 +342,13 @@ The pattern: each removal moved the work to a cheaper place. Immediates moved to
 - **I4.** SSA sources come first in an op struct, and `RAOverride` counts only the leading sources. A block reference placed before an allocated source would be handed to the RA as a value.
 - **I5.** An op with `"X87": true` must be lowered by the x87 pass. The back end has no handler for it (`JITDispatch` false), and `Op_Unhandled()` has no fallback for the stack forms.
 - **I6.** Any op with an observable effect (memory access that can fault, context store, exit) has `HasSideEffects`, or the flag pass's DCE may delete it when its result is unused (`EliminateDeadCode()`).
-- **I7.** Every source edit goes through the emitter helpers, so `NumUses` stays exact. DCE trusts `GetUses() == 0`, and IRValidation compares the counts.
+- **I7.** Every source edit goes through the emitter helpers, so `NumUses` stays exact. DCE trusts `GetUses() == 0`. IRValidation's count comparison runs only before RA, so at the pin nothing checks the counts.
 
 ## Pitfalls
 
-- **P1. `O0` breaks x87 code.** `O0` disables the x87 pass along with the flag pass (`AddDefaultPasses()`). Any block with x87 stack ops then reaches the JIT with ops that only the pass lowers. They fall to `Op_Unhandled()`, which reports "Unhandled IR Op" [inferred from `PassManager.cpp`, the generator's `X87` rule and `InterpreterOps::GetFallbackHandler()`]. Use `O0` only on code without x87.
+- **P1. `O0` breaks x87 code.** `O0` disables the x87 pass along with the flag pass (`AddDefaultPasses()`). Any block with x87 stack ops then reaches the JIT with ops that only the pass lowers. They fall to `Op_Unhandled()`, which has no fallback for them: an assertions build reports "Unhandled IR Op", a release build silently emits nothing for them [inferred from `PassManager.cpp`, the generator's `X87` rule and `InterpreterOps::GetFallbackHandler()`]. Use `O0` only on code without x87.
 - **P2. A new load or store without `HasSideEffects`.** The flag pass deletes it when its value or flags die. Seen in `4e1ad46b1`.
-- **P3. Expecting `DumpIR` alone to dump.** It also needs `PassManagerDumpIR` (section 6.5).
+- **P3. Setting `PassManagerDumpIR=off` in a config and expecting `DumpIR` to dump.** `DumpIR` alone dumps after the passes, because `ReloadMetaLayer()` sets `PassManagerDumpIR` to `afteropt` only when it is unset; an explicit `off` disables dumping (section 6.5).
 - **P4. Expecting validation in a release build.** Neither `IRValidation` nor the `EmitValidation` checks exist without assertions (`print_validation()`). A private build that changes IR should be tested with assertions on.
 - **P5. Expecting a tie to be honoured.** `TiedSource` is a preference. If the tied register is fixed or busy, the RA picks another, and the back end must cope with a destination that differs from the source ([04](04-arm64-jit-backend.md)).
 - **P6. Constant pooling across blocks.** `Constant()` returns a pooled node only within the current block. A pass that creates constants after `SetCurrentCodeBlock()` gets fresh nodes, which is correct but costs registers.
@@ -366,7 +366,7 @@ To add an IR op (private builds only):
 Exemplars:
 - `89a13cd5f` (AVX-VNNI) for a new vector op end to end;
 - `4e1ad46b1` for a change of op properties with InstructionCountCI updates;
-- `92b66dbf1` for a generator change.
+- `f0a434c16` ("IR: inline as we go") for a generator change, with `92b66dbf1` for the IR.json side.
 
 To add a pass: create it under `FEXCore/Source/Interface/IR/Passes/`, add it to `FEXCore/Source/CMakeLists.txt`, and insert it in `AddDefaultPasses()`. Before RA it may assume SSA with use counts; after RA it must preserve the register immediates.
 

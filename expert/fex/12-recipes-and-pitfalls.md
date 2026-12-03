@@ -28,7 +28,7 @@ What the commits read for this file have in common [log]:
   - `4e1ad46b1` explains how HotSpot turns a faulting load into a NullPointerException.
 
   The diff alone rarely explains why.
-- **A bug fix comes with a test that fails without it.** It usually goes in `unittests/ASM/FEX_bugs/` (with a 32-bit twin in `unittests/32Bit_ASM/FEX_bugs/` when both modes apply), with a comment saying "FEX-Emu had a bug where …". Signal and fault behaviour goes in `unittests/FEXLinuxTests/tests/signal/` instead.
+- **A bug fix usually comes with a test that fails without it** (`07a51e7f6`, 3.9, has none). It usually goes in `unittests/ASM/FEX_bugs/` (with a 32-bit twin in `unittests/32Bit_ASM/FEX_bugs/` when both modes apply), with a comment saying "FEX-Emu had a bug where …". Signal and fault behaviour goes in `unittests/FEXLinuxTests/tests/signal/` instead.
 - **Generated code is pinned twice.** The InstructionCountCI JSON pins the exact ARM64 output. `FormatVersion` in `FEXCore/Source/Interface/Core/DiskCache.h` must move whenever that output moves. `CodeSizeValidation` refuses a listing change without a version bump (`Source/Tools/CodeSizeValidation/Main.cpp`) [src].
 - **Host features decide the code path.** A new fast path is guarded by `CTX->HostFeatures.Supports…` in the dispatcher and asserted in the JIT, and it is tested by an InstructionCountCI file whose `EnabledHostFeatures` names that feature (`9d3c38866`).
 - **Upstream contribution is closed to AI.** The same patterns make a private patch readable and rebasable. They do not make it submittable.
@@ -63,7 +63,7 @@ Files of `f256d97dd`, in the order a reader should take them:
 6. `unittests/ASM/Secondary/07_XX_05.asm`: "Just ensures the instruction executes". The file name follows the table position.
 
 **The follow-up shows the trap.** Group 7 `/5` is a row of encodings told apart by the rest of the ModRM byte. `f256d97dd` bound the whole row. `bfad5d692` ("Ensure serialize isn't covering too much of the instruction space … Supercedes #6113") fixes this in three places:
-- it turns the row back into `TYPE_SECOND_GROUP_MODRM`;
+- it turns the row into `TYPE_SECOND_GROUP_MODRM` (before `f256d97dd` it was `TYPE_INVALID`);
 - it adds a slot in the second-level ModRM tables, so the binding now sits in `FEXCore/Source/Interface/Core/OpcodeDispatcher/SecondaryModRMTables.h` and `FEXCore/Source/Interface/Core/X86Tables/SecondaryModRMTables.cpp`;
 - it makes the frontend return `UNIMPLEMENTED_INST` for the reserved encodings.
 
@@ -151,7 +151,7 @@ The message explains the bug class completely [log]:
 - "A load with an unused result is still observable because it can fault";
 - HotSpot's C1 null checks rely on that fault.
 
-The fix adds `"HasSideEffects": true` to the guest load ops in `IR.json` (`VLoadVectorMasked`, `VLoadVectorGatherMasked`, `VLoadVectorElement`, `VLoadNonTemporal` and others), "as LoadMemPair already is". It adds a test that takes the fault through such a compare (`unittests/FEXLinuxTests/tests/signal/dead_flags_load_fault.cpp`). It also adds InstructionCountCI entries in `unittests/InstructionCountCI/FEXOpt/MultiInst.json` and its 32-bit and TSO variants, which "pin the surviving load". The companion `7cc50a399` regenerates the listings and the cache version.
+The fix adds `"HasSideEffects": true` to the guest load ops in `IR.json` (`LoadMem`, `LoadMemTSO`, `VLoadVectorMasked`, `VLoadVectorGatherMasked`, `VLoadVectorElement`, `VLoadNonTemporal` and others), "as LoadMemPair already is". It adds a test that takes the fault through such a compare (`unittests/FEXLinuxTests/tests/signal/dead_flags_load_fault.cpp`). It also adds InstructionCountCI entries in `unittests/InstructionCountCI/FEXOpt/MultiInst.json` and its 32-bit and TSO variants, which "pin the surviving load". The companion `7cc50a399` regenerates the listings and the cache version.
 
 Lesson: in a translator, "unused" is not "dead". Any op that can fault, or that is ordered with respect to other threads, must be marked so that passes keep it.
 
@@ -221,7 +221,7 @@ Counts are therefore a floor: fixes titled without "fix" are not counted, for ex
 | Windows modules (context, syscalls, allocation, unix library) | 21 | `07a51e7f6` WOW64 results not truncated; `154ff43d7` ARM64EC allocations without TOP_DOWN put FEX's memory in the low 4 GB, and a game's LuaJIT ran out of memory; `a69539e58` wrong `RtlWaitOnAddress` signature caused "loops of segfaults that wine handled behind the scenes"; `71444c94b` threads killed holding FEX mutexes at `NtTerminateProcess` | Wine hides FEX's mistakes inside its own handlers, so a Windows bug often looks like slowness, not a crash |
 | Operand size, prefixes, zero extension | 20 | `d0ec069dc` 32-bit cmpxchg zero-extension on success; `ca310cf81` LODS with address-size override ("careful with address size wraparound as usual"); `9fa322168` 16-bit LEAVE; `96d955e7b` decoder state not rolled back on error | Every operand-size and address-size combination is its own instruction; test the 16-bit and 32-bit forms, not only 64-bit |
 | Linux syscalls and structures | 20 | `c7b6231cd` ftruncate sign extension; `37b143251` off-by-one in `get_thread_area` ("12, 13, and 14 are the only valid TLS areas"); `06b9e1390` alloca use-after-free in `RecvMMsg`; `86c492da1` thread stack never freed after `exit` | A passthrough is only right when both ABIs agree on width, sign and lifetime |
-| Vector and SIMD semantics | 18 | `4564325bc` upper 128 bits not zeroed by VCVTPS2PH; `9f584c801` wrong source registers in the SVE256 scalar round; `6ebcf6545` f64→i32 precision loss on the non-SVE path; `b27506856` and five follow-ups for VEX compare predicates | Each host-feature path is a separate implementation with separate bugs; test with the features on and off |
+| Vector and SIMD semantics | 18 | `4564325bc` upper 128 bits not zeroed by VCVTPS2PH; `9f584c801` wrong source registers in the SVE256 scalar round; `6ebcf6545` f64→i32 precision loss on the non-SVE path; `b27506856` VEX float-compare predicates | Each host-feature path is a separate implementation with separate bugs; test with the features on and off |
 | x87 | 15 | `58b5620f9` 80-bit loads read 128 bits in reduced precision; `93def4206` MMX registers not rotated by TOP; `3d92c1fb3` unordered comparisons; `e7a47a647` NaN propagation (reverted by `bc6295a78`) | x87 state is stack-relative; any code that saves, restores or aliases it must apply TOP |
 | Caches and code buffers | 14 | `5cedbf9d3` invalidated iterators in LookupCache; `547135dc2` delinker branch distance "in insts not bytes"; `b49837f0c` disk-cache data race | Units and iterator lifetime in cache code fail only under load |
 | JIT internals and register allocation | 13 | `734ab4429` SRA spilling corner case; `655102fc7` PDEP with overlapping operands; `7c42c7798` x18 not spilled under preserve_all, and ARM64EC definitions wrong; `9d18ecc5c` ProcessorID op met during multiblock discovery | Check every register-aliasing case and every ABI variant (ARM64EC differs) |
@@ -286,7 +286,7 @@ The owner writes the report. A session collects the facts and may confirm them w
 
   For each, state what changed.
 - [ ] **The class** from section 4 that fits, with the evidence (a log line, a fault address, the instruction bytes at it).
-- [ ] **The hardware.** SoC and CPU part as FEX names it ("Oryon-1" for part 0x001, `FEXCore/Source/Interface/Core/CPUID.cpp`), the Android version, and whether the phone was cool. A run that started at thermal status 2 or more is void under this repository's rules, so the report's run must start cool.
+- [ ] **The hardware.** SoC and CPU part as FEX names it ("Oryon-1" for Qualcomm part 0x001, `FEXCore/Source/Interface/Core/CPUID.cpp`), the Android version, and whether the phone was cool. A run that started at thermal status 2 or more is void under this repository's rules, so the report's run must start cool.
 - [ ] **Logs with personal details removed,** as this repository's rules require: no account names, paths with user names, serials or time zones.
 - [ ] **Nothing from the game in the report:** no binaries, dumps or code bytes beyond the few instruction bytes needed.
 

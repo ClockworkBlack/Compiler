@@ -165,7 +165,7 @@ Both link `$<TARGET_OBJECTS:FEXCore_object>` directly, with `-static -nostdlib .
 |---|---|---|---|
 | `generated/Config/Config.json` | `Config.json.in` | `configure_file()` | `@CMAKE_INSTALL_FULL_LIBDIR@` and `@CMAKE_INSTALL_PREFIX@` filled into the thunk path defaults |
 | `include/FEXCore/Config/ConfigValues.inl` | that `Config.json` | `FEXCore/Scripts/config_generator.py` | one `OPT_BOOL(GROUP, ENUM, json, default)` (and the other `OPT_` types) line per option |
-| `include/FEXCore/Config/ConfigOptions.inl` | same | same | the environment and JSON loaders, enum tables (`ENUMDEFINES`) and `Config_AffectsCodeGen`; FEXConfig builds its option table from `ConfigValues.inl` (`Source/Tools/FEXConfig/Main.cpp`) |
+| `include/FEXCore/Config/ConfigOptions.inl` | same | same | the environment and JSON loaders, enum tables (`ENUMDEFINES`) and `Config_AffectsCodeGen`; FEXConfig builds its option table from `include/FEXCore/Config/ConfigValues.inl` (`Source/Tools/FEXConfig/Main.cpp`) |
 | `generated/FEX.1`, `FEX.1.gz` | same | same, then `gzip -kf9n` | the man page, installed under `MAN_DIR` |
 | `include/FEXCore/IR/IRDefines.inc`, `IRDefines_Dispatch.inc` | `FEXCore/Source/Interface/IR/IR.json` | `FEXCore/Scripts/json_ir_generator.py` | IR op structs, emitter functions, back-end dispatch ([03](03-ir-and-passes.md)) |
 | `IR.md` | `IR.json` | `FEXCore/Scripts/json_ir_doc_generator.py` | IR documentation |
