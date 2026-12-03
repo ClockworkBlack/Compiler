@@ -465,6 +465,33 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["verdict"], "warm")
         self.assertIn("25 s of it (25 %) in the compile thread ('vk-prewarm')", text)
 
+    def test_prewarm_end_line(self):
+        """The warm-up's end line (v0.3.54 vka_pso.c) is read on its own and leaves the start line's counts alone."""
+        start = ("[dm] [vk] prewarm: 3469 pipeline keys of earlier runs made ahead on 4 background threads "
+                 "(DM_VK_PREWARM=0 off)\n")
+        dropped = ("[dm] [vk] prewarm: record of vertex 0000000000000001 and pixel 0000000000000002 dropped: the mesh "
+                   "shader's vertex shader does not write the pixel shader's inputs (a record of an older host)\n")
+        end = ("[dm] [vk] prewarm: 3466 of 3469 pipeline keys in 412.5 s on 4 threads: 1930 made, 1530 already there, "
+               "6 dropped (shaders no longer in the library, another device's keys); the frame path waited 120 ms for "
+               "them; threads waited 3.2 s for memory (DM_VK_PREWARM_MEM_MB), 0.0 s for a long compile "
+               "(DM_VK_PREWARM_HEAVY_MS); 3 left out (a compile that did not finish before)\n")
+        rep, text = judge(runner(start + dropped + steady(12) + end + steady(12)))
+        f = rep["facts"]
+        self.assertEqual((f["prewarm_keys"], f["prewarm_threads"]), (3469, 4))   # not reset by the later lines
+        self.assertEqual(rep["prewarm"], {"line": f["prewarm_end"]["line"], "done": 3466, "of": 3469, "s": 412.5,
+                                          "threads": 4, "made": 1930, "had": 1530, "dropped": 6, "left_out": 3})
+        self.assertIn("The warm-up finished (line ", text)
+        self.assertIn("3466 of 3469 pipeline keys in 412 s on 4 threads, 1930 made, 1530 already there, 6 dropped, "
+                      "3 left out", text)
+        rep, text = judge(runner(start + dropped + steady(24)))                  # shared before it finished
+        self.assertEqual(rep["facts"]["prewarm_threads"], 4)
+        self.assertNotIn("prewarm", rep)
+        self.assertIn("The warm-up did not finish in this log: it began with 3469 pipeline keys on 4 threads", text)
+        off = "[dm] [vk] prewarm: off (DM_VK_PREWARM=0): 3469 keys not made ahead\n"
+        rep, text = judge(runner(off + steady(24)))
+        self.assertEqual(rep["facts"]["prewarm_off"], {"why": "DM_VK_PREWARM=0", "keys": 3469})
+        self.assertIn("The warm-up was off (DM_VK_PREWARM=0): 3469 pipeline keys were not made ahead", text)
+
     def test_memory_marks(self):
         mem = "[dm] [mem] rss: total 5000 MiB (pss 4800, in swap {}); MemAvailable {} of 15103 MiB, swap in use 700 of 20480 MiB\n"
         self.assertEqual((heatlog.MEM_LOW_MIB, heatlog.OWN_SWAP_HIGH_MIB), (2048, 1024))

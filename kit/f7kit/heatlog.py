@@ -84,7 +84,11 @@ _LONGFRAME = re.compile(r"\[longframe\] frame (\d+) \((\d+(?:\.\d+)?) s\) whole 
 # "long compile: ... took 1.2 s" lines are a summary of the same work and are not counted.
 _PIPE = re.compile(r"\[vk\] (graphics|compute|mesh) pipeline (?:\(.*?\)|[0-9a-f]+) took (\d+) ms( in the background)?"
                    r"(?: \((?!pipeline cache)([\w ]+)\))?(?: \(pipeline cache (hit|miss))?")
-_NUM = r"(-?\d+(?:\.\d+)?|nan|NaN)"
+# The prewarm's end line, after "[vk] prewarm:": "N of M pipeline keys in X s on T threads: A made, B already there,
+# C dropped (...); ...; K left out (...)". N omits the K keys left out, so a finished warm-up can end below M.
+_PREWARM_END = re.compile(r"(\d+) of (\d+) pipeline keys in (\d+(?:\.\d+)?) s on (\d+) threads: (\d+) made, "
+                          r"(\d+) already there, (\d+) dropped")
+_NUM =r"(-?\d+(?:\.\d+)?|nan|NaN)"
 _PAIR = re.compile(r"(?<![\d/])(\d+)/(\d+)(?![\d/])")      # a whole "a/b" pair, not a piece of one
 
 
@@ -219,8 +223,21 @@ def parse(text: str) -> Dict:
         elif re.search(r"GPU clock floor(?: \(KGSL\))?: \d+ %", line) and "floor_first" not in facts:
             facts["floor_first"] = line.split("[vk] ", 1)[-1].strip()
         elif "[vk] prewarm:" in line:
-            facts["prewarm_keys"] = int(_find(r"prewarm: (\d+) pipeline keys", line) or 0)
-            facts["prewarm_threads"] = int(_find(r"on (\d+) background threads", line) or 0)
+            # v0.3.54 vka_pso.c writes four kinds: the start line, the end line when the last thread finishes, an
+            # "off" line, and "record of ... dropped" lines; only the start line sets the keys and the threads
+            rest = line.split("[vk] prewarm:", 1)[1].strip()
+            m = _PREWARM_END.match(rest)
+            if m:
+                facts["prewarm_end"] = {"line": n, "done": int(m.group(1)), "of": int(m.group(2)),
+                                        "s": float(m.group(3)), "threads": int(m.group(4)), "made": int(m.group(5)),
+                                        "had": int(m.group(6)), "dropped": int(m.group(7)),
+                                        "left_out": int(_find(r"; (\d+) left out", rest) or 0)}
+            elif re.match(r"\d+ pipeline keys of earlier runs", rest):
+                facts["prewarm_keys"] = int(_find(r"^(\d+) pipeline keys", rest) or 0)
+                facts["prewarm_threads"] = int(_find(r"on (\d+) background threads", rest) or 0)
+            elif rest.startswith("off ("):
+                facts["prewarm_off"] = {"why": _find(r"^off \((.*)\): \d+ keys not made ahead", rest) or "",
+                                        "keys": int(_find(r"(\d+) keys not made ahead", rest) or 0)}
         elif "background pipeline compiles:" in line:
             n_once = _find(r"background pipeline compiles: (\d+) at once", line)
             if n_once:
@@ -704,6 +721,20 @@ def analyze(parsed: Dict) -> Dict:
                            "misses": sum(1 for p in pipes if p["cache"] == "miss"),
                            "by": dict(Counter(p["by"] for p in pipes)),
                            "threads": facts.get("prewarm_threads"), "longest_ms": ms[-1] if ms else None}
+    end, off = facts.get("prewarm_end"), facts.get("prewarm_off")
+    if end:
+        rep["prewarm"] = end
+        add(("note", f"The warm-up finished (line {end['line']}): {end['done']} of {end['of']} pipeline keys in "
+                     f"{end['s']:.0f} s on {end['threads']} threads, {end['made']} made, {end['had']} already there, "
+                     f"{end['dropped']} dropped, {end['left_out']} left out. Before run A, stop the game here and let "
+                     "the phone cool (chain C5.12)."))
+    elif facts.get("prewarm_keys"):
+        add(("note", f"The warm-up did not finish in this log: it began with {facts['prewarm_keys']} pipeline keys on "
+                     f"{facts.get('prewarm_threads', 0)} threads, and its end line ('prewarm: N of M pipeline keys "
+                     "in ...') never came. Before run A it must finish at the title screen (chain C5.12)."))
+    elif off and off["keys"]:
+        add(("note", f"The warm-up was off ({off['why']}): {off['keys']} pipeline keys were not made ahead, so this "
+                     "run cannot finish it (chain O18.2)."))
     prewarm = None                              # the compile thread, when it was the busiest at the first pause
     if facts.get("cpu_s") and facts.get("busiest"):
         name, secs = facts["busiest"][0]
