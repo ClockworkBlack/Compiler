@@ -25,10 +25,10 @@
 
 Every open item says what we expect before its data comes in; when it is answered, the prediction stays word for word in its link, followed by Held, Failed or Partly held. This is how good the predictions have been, by 3 December 2026 (desk reads of code, releases and logs; no prediction has yet met a new measurement on the phone):
 
-- **Held (6):** O10.10 (NDK r28's Clang rejects `-mcpu=oryon-1`), O12.11 (V30 stays GameNative's default for now), O15.2 (GameNative's DXVK and VKD3D 3.1 are x64 builds), O10.9 and O11.10 (the S25+'s GPU clock steps, limiter table and GPU files read the same in three S25 and S25+ releases; the Fold 7's own package is unread), and FPS 07's description of kit gaps 2, 4, 5 and 7 (D7.36, D7.37).
-- **Partly held (2):** Recommended's driver gate (O18.8's first part: it exists and this phone passes it, but it gates only the driver, D18.12) and B8.2's proof (Show CD key gets no key, as expected, but gives Steam's `Fail` in its own words, D8.46).
+- **Held (7):** O10.10 (NDK r28's Clang rejects `-mcpu=oryon-1`), O12.11 (V30 stays GameNative's default for now), O15.2 (GameNative's DXVK and VKD3D 3.1 are x64 builds), O13.10 (Wine 12.0-rc1 on Friday 4 Dec, D13.46), O10.9 and O11.10 (the S25+'s GPU clock steps, limiter table and GPU files read the same in three S25 and S25+ releases; the Fold 7's own package is unread), and FPS 07's description of kit gaps 2, 4, 5 and 7 (D7.36, D7.37).
+- **Partly held (3):** Recommended's driver gate (O18.8's first part: it exists and this phone passes it, but it gates only the driver, D18.12), B8.2's proof (Show CD key gets no key, as expected, but gives Steam's `Fail` in its own words, D8.46) and O18.6 (Banana Native ran on through one unfold, D18.27; the shape it kept is unread).
 - **Failed (7):** O16.2 (no APK: two came on 3 Dec), O17.3 in part (GameNative's VKD3D 3.1 needs no hook fix: it is the x64 build), O18.7 (Banana Native documents two launch extras, D18.50), and four readings of Banana Native's frame step at a 30 cap (D7.1, D7.17, and FPS 07's step line and its row 9): at a 30 cap the step never reaches 20 fps (D7.33, D7.34).
-- **No prediction made (4):** O14.9, O18.8's licence part, O11.4 and O18.2 (still open; only the line it waits for changed, D18.44).
+- **No prediction made (5):** O14.9, O18.8's licence part, O11.4, O10.6 (Banana Native went on through one unfold, D18.27) and O18.2 (still open; only the line it waits for changed, D18.44).
 
 ## Where the detail is
 
