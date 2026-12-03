@@ -184,7 +184,7 @@ Not read by DXVK, though documented next to these: `VK_INSTANCE_LAYERS` (the Vul
 
 **Front-end options.** `dxgi.*` and `d3d11.*`: [06, section 14](06-d3d11-and-dxgi.md#14-front-end-options). `d3d9.*` and `d3d8.*`: [07, section 13](07-d3d9-and-d3d8.md#13-options). For the phone the ones to know are `d3d11.cachedDynamicResources` (GTA V, section 5), `d3d11.ignoreExplicitFlush` (drops `Flush()` without an event and outside 11-on-12, `6fd968e9`; on tilers `Flush()` is already dropped while a multisampled pass is unresolved), `dxgi.maxFrameLatency`, `dxgi.syncInterval`, `dxgi.maxDeviceMemory` (what a game sees as VRAM on a UMA phone) and `d3d9.floatEmulation` (Auto gives `Enabled`, not `Strict`, on Turnip, [05](05-dxbc-spirv-compiler.md)). Two D3D9 defaults that surprise: `d3d9.hideIntelGpu` is True, and `d3d9.useFP16` is False since `94c313b5` [log].
 
-**Removed options are ignored silently.** Among those a reader of older notes may still set: `d3d11.floatControls`, `d3d9.strictPow`, the `useDxbcSpirv` switches, `d3d9.forceSwapchainMSAA` (`e668e335`), `dxvk.enableStateCache` (`1b2923ce`), `d3d11.zeroWorkgroupMemory` (`7570fd1a`), `dxvk.latencySleep` (`a248e216`), `dxvk.disableNvLowLatency2` (renamed in `a7e278a6`), `d3d9.cachedDynamicBuffers` (renamed in `ae26b84d`) [log]. A stale key still shows in "Effective configuration:".
+**Removed options are ignored silently.** Among those a reader of older notes may still set: `d3d11.floatControls` (`34a37f3c`), `d3d9.strictPow` (`0b600963`), `d3d11.useDxbcSpirv` and `d3d9.useDxbcSpirv` (`4ea92589`, `0d72ff05`), `d3d9.forceSwapchainMSAA` (`e668e335`), `dxvk.enableStateCache` (`1b2923ce`), `d3d11.zeroWorkgroupMemory` (`7570fd1a`), `dxvk.latencySleep` (`a248e216`), `dxvk.disableNvLowLatency2` (renamed in `a7e278a6`), `d3d9.cachedDynamicBuffers` (renamed in `ae26b84d`) [log]. A stale key still shows in "Effective configuration:".
 
 ## 8. Logs
 
@@ -345,5 +345,5 @@ A pass: the log names the expected config source, the key appears under "Effecti
 - MSVC's and libc++'s `std::regex` behaviour on the profile patterns: only libstdc++ was tested.
 
 <!-- anchors-ignore: kk_cmd_buffer.c tu_device.cc | Mesa files, named for the Mesa pin -->
-<!-- anchors-ignore: DXVK_FRAME_RATE DXVK_STATE_CACHE DXVK_STATE_CACHE_PATH cachedDynamicBuffers disableNvLowLatency2 enableStateCache floatControls forceSwapchainMSAA strictPow useDxbcSpirv zeroWorkgroupMemory | removed before the pin; named as removed -->
+<!-- anchors-ignore: DXVK_FRAME_RATE DXVK_STATE_CACHE DXVK_STATE_CACHE_PATH cachedDynamicBuffers disableNvLowLatency2 enableStateCache floatControls forceSwapchainMSAA strictPow useDxbcSpirv d3d11.useDxbcSpirv d3d9.useDxbcSpirv zeroWorkgroupMemory | removed before the pin; named as removed -->
 <!-- anchors-ignore: GTA5_Enhanced GTA5_Enhanced_dxgi WINE_F7_GFXLOG Download/F7/ xGTA5 | names from this repository's kit and from a test path, not DXVK -->

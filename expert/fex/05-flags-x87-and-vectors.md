@@ -132,7 +132,7 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 | `fc680388e` | FXTRACT of Inf and NaN (tests `FXTRACT_nan.asm`, `FXTRACT_nan_f64.asm`) |
 | `7c826e35b` | FSCALE(0, +Inf) raises IE |
 | `e2fc91fc1` | 16-bit FIST raises IE for denormal inputs |
-| `788959a98` | FIST without a TSO access or a GPR round trip |
+| `788959a98` | not an accuracy fix but a speed-up: FIST follows the vector TSO option instead of a GPR round trip and an atomic TSO store ("3.8x - 6.05x" in the author's microbenchmark) |
 
 **Open x87 pull requests [web]** (https://github.com/FEX-Emu/FEX/pulls?q=is%3Apr+is%3Aopen+x87, read 3 Dec 2026; none is in the pin):
 - #6083 "Fix X87 FIST overflow/nan check in reduced precision mode" (2 Nov 2026): [inferred from the title] in 64-bit mode FIST of an out-of-range value or a NaN does not yet give the x86 integer-indefinite result.
@@ -180,7 +180,7 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 
 **`DEF_OP(SetRoundingMode)` [src].** It reverses the bits of x86's rounding field (x86 order is nearest, down, up, zero; ARM's is nearest, up, down, zero) with `rbit`, inserts them into FPCR.RMode (23:22), inserts MXCSR.FZ into FPCR.FZ (bit 24), and, when the op's `SetDAZ` is set and the host has AFP, copies MXCSR.DAZ (bit 6) into FPCR.FIZ (bit 0). x87's FLDCW uses the same op with `SetDAZ` false.
 
-**Temporary rounding [src].** Instructions with an explicit rounding mode (ROUNDPS and friends, VCVTPS2PH with an immediate) use `_PushRoundingMode` and `_PopRoundingMode` (`DEF_OP(PushRoundingMode)` saves FPCR, writes the new RMode, and the pop restores it), called from `Vector.cpp` and `AVX_128.cpp`.
+**Temporary rounding [src].** Only VCVTPS2PH with an immediate rounding mode (`VCVTPS2PHOp` in `Vector.cpp` and its twin in `AVX_128.cpp`) uses `_PushRoundingMode` and `_PopRoundingMode` (`DEF_OP(PushRoundingMode)` saves FPCR, writes the new RMode, and the pop restores it), because "No ARM float conversion instructions allow passing in a rounding mode as an immediate". ROUNDPS and friends do not touch FPCR: `VectorRoundImpl` passes the mode to `_Vector_FToI` (`TranslateRoundType`).
 
 **AFP [src].** `FillSpecialRegs()` in `Arm64Emitter.cpp`, run whenever generated code is entered, sets two FPCR bits if the host has AFP (FEAT_AFP):
 - NEP (bit 2): ARM scalar SIMD instructions keep the destination's upper bits, which is what x86 scalar SSE does;
@@ -240,7 +240,7 @@ Whether the Fold 7 takes the PDEP and PEXT loop is a [lead]: the fast path needs
 ## Invariants
 
 - **I1.** At every block boundary, NZCV's C is the inverse of x86 CF (`CFInvertedABI`, enforced by `FlushRegisterCache` through `RectifyCarryInvert`). Anything that reads or writes NZCV across a block edge (dispatcher, signal frames, `ReconstructCompactedEFLAGS`) assumes it.
-- **I2.** PF raw holds the last result and AF raw holds `src1 ^ src2`; AF is only meaningful when read together with PF raw (`LoadAF`). Writing one without the other needs `FixupAF`.
+- **I2.** PF raw holds the last result and AF raw holds `src1 ^ src2`; AF is only meaningful when read together with PF raw (`LoadAF`). Setting AF to a known value goes through `SetAFAndFixup`, and a PF raw write that must keep AF defined has to re-store AF.
 - **I3.** The x87 engine is fixed when the decoder is built (`Decoder::Decoder`); the 80-bit and 64-bit stacks have different layouts and must not mix inside one process.
 - **I4.** Generated code runs with FPCR.NEP and AH set on AFP hosts, and host code never does (`FillSpecialRegs` and `SpillStaticRegs`). Any new path from generated code into C++ must spill first.
 - **I5.** On non-SVE256 hosts the upper 128 bits of YMM registers live in `State.avx_high`. Code that saves or restores guest vector state (signals, XSAVE, thread creation) must handle both halves.

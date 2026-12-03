@@ -12,7 +12,8 @@
 ```
  Unit tests    one gtest executable "tests" (EXCLUDE_FROM_ALL), built from OBJECT libraries
                declared with add_dolphin_test(); target "unittests" builds it and runs ctest.
-               Android: the Gradle build compiles it; Tools/run-unit-tests-android.sh runs it over adb.
+               Android: the Gradle build is meant to compile it (section 5, a lead);
+               Tools/run-unit-tests-android.sh runs it over adb.
  Checks        Tools/lint.sh (clang-format 19.1 on Source/**/*.cpp|h|mm, end-of-file newline,
                Java via Android Studio's format.sh). No CI configuration is in the tree.
  Logs          LogManager -> listeners: file (User/Logs/dolphin.log), console (logcat tag
@@ -93,15 +94,15 @@ There are no Kotlin unit or instrumented tests: `Source/Android/app/src/` holds 
 
 ## 5. Running the tests
 
-**Desktop.** From a configured CMake build directory, build the target `unittests`: it builds `tests` and runs ctest with `--output-on-failure`. To run one test, build `tests` and run the binary from `<build>/Binaries/Tests/` (on Linux the runtime directory is `Binaries` [inferred from `CMAKE_RUNTIME_OUTPUT_DIRECTORY` plus `/Tests`; check your generator]) with a gtest filter, for example `--gtest_filter=CoreTiming.*`.
+**Desktop.** From a configured CMake build directory, build the target `unittests`: it builds `tests` and runs ctest with `--output-on-failure`. To run one test, build `tests` and run the binary from `<build>/Binaries/Tests/` (the root `CMakeLists.txt` sets `CMAKE_RUNTIME_OUTPUT_DIRECTORY` to `$<1:${CMAKE_BINARY_DIR}/Binaries>` for every platform, the generator expression keeping multi-config generators from adding a configuration folder, and `Source/UnitTests/CMakeLists.txt` appends `/Tests`) with a gtest filter, for example `--gtest_filter=CoreTiming.*`.
 
 **Android.** The Gradle native build in `Source/Android/app/build.gradle.kts` has no `targets(...)` line; a commented one carries the note "Uncomment the line below if you don't want to build the C++ unit tests", so an ordinary Gradle build also builds `tests` [doc: that comment; that the Android Gradle plugin builds an `EXCLUDE_FROM_ALL` executable when no targets are listed is a [lead], verify by looking for the binary]. Then:
 
-1. `cd` into the test output directory, normally Source/Android/app/.cxx/cmake/debug/arm64-v8a/Binaries/Tests, created by the build (the script's own comment).
-2. Run `Tools/run-unit-tests-android.sh` from there. For each file it runs `adb push` to `/data/local/tmp/dolphin-emu-tests/`, `chmod 775`, runs it with `adb shell`, adds the exit status to `RESULT`, and deletes it.
-3. It prints "Total failed tests: N" and exits with N. N counts failing executables, not failing gtest cases, because it sums exit statuses.
+1. `cd` into the test output directory, Source/Android/app/.cxx/cmake/debug/arm64-v8a/Binaries/Tests according to the script's own comment [lead: that layout may predate the current Android Gradle plugin's .cxx/ folder names; find the directory that holds `tests`].
+2. Run `Tools/run-unit-tests-android.sh` from there. For each entry (`for path in *`) it runs `adb push` to `/data/local/tmp/dolphin-emu-tests/`, `chmod 775`, runs it with `adb shell`, adds the exit status of that chain to `RESULT`, and deletes it with `rm`.
+3. It prints "Total failed tests: N" and exits with N. N is the sum of the exit statuses, not a count of failing gtest cases: gtest exits 1 when any case fails, so the single `tests` binary adds at most 1.
 
-Every file in the directory is pushed, including Sys/: the script does not filter. On the phone this runs the Arm64 emitter and JitArm64 tests under Android's own libc, which no desktop run covers.
+Every entry in the directory is pushed, including Sys/ (the `tests` post-build step copies it there): the script does not filter. It also tries to run Sys/ as a program and `rm` without `-r` cannot delete it, so N is probably non-zero even when every test passes [inferred from the script, not run]. On the phone this runs the Arm64 emitter and JitArm64 tests under Android's own libc, which no desktop run covers.
 
 ## 6. Adding a test
 
@@ -144,24 +145,24 @@ Use in regression testing: comparing renderer output from .dff files across buil
 
 **Android.** Settings › Config › Log (`SettingsFragmentPresenter.addLogConfigurationSettings`): Write Logs to File, Verbosity (the list offers Debug only when `NativeLibrary.GetMaxLogLevel()` returns 5), Enable all Log Types, Disable all Log Types, Clear Log file, then one switch per type from `NativeLibrary.GetLogTypeNames()`. The console listener on Android is `ConsoleListenerDroid.cpp`: it writes to logcat with tag "Dolphinemu", mapping debug → `ANDROID_LOG_DEBUG`, info and notice → `ANDROID_LOG_INFO`, warning → `ANDROID_LOG_WARN`, error → `ANDROID_LOG_ERROR`. Read it with `adb logcat -s Dolphinemu DolphinEmuNative Dolphin` (the other two tags: [07](07-android-app.md#15-build-install-side-by-side-capture-logs)). Logcat needs no file permission and survives a crash; the file needs Write Logs to File on.
 
-**Which type for which host-side problem** (short name in brackets, as the switch shows it; where the type is used, from `grep` at the pin):
+**Which type for which host-side problem** (the switch shows the full name; the short name, the key in Logger.ini `[Logs]`, is in brackets; where the type is used, from `grep` at the pin):
 
 | Problem | Types | Used in |
 |---|---|---|
 | Vulkan loader, instance, device, driver | Host GPU ("Host GPU") | `VulkanLoader.cpp`, `VulkanContext.cpp`, `OGLGfx.cpp` |
-| Shader and pipeline caches, back-end errors | Video ("Video") | `ShaderCache.cpp` ("Loaded {} cached shaders"), `Source/Core/VideoBackends/Vulkan/` |
+| Shader and pipeline caches, back-end errors | Video Backend ("Video") | `ShaderCache.cpp` ("Loaded {} cached shaders"), `Source/Core/VideoBackends/Vulkan/` |
 | Controllers, Android input devices | Controller Interface ("CI") | `Source/Core/InputCommon/ControllerInterface/Android/` |
 | Boot path, what file was opened | Boot ("BOOT"), Core ("CORE") | `Source/Core/Core/Boot/` |
 | Disc image reading | Disc IO ("DIO") | `Source/Core/DiscIO/` |
 | JIT faults and fallbacks | JIT Dynamic Recompiler ("JIT") | `Source/Core/Core/PowerPC/JitArm64/`, `Source/Core/Core/PowerPC/JitCommon/` |
-| Audio back end | Audio ("Audio") | `Source/Core/AudioCommon/` |
+| Audio back end | Audio Emulator ("Audio") | `Source/Core/AudioCommon/` |
 | Files, threads, memory mapping | Common ("COMMON") | `Source/Core/Common/` |
-| Frame dumps | FrameDump ("FRAMEDUMP") | `FrameDumper.cpp` |
+| Frame dumps | FrameDump ("FRAMEDUMP") | `FrameDumpFFMpeg.cpp`, `Image.cpp` |
 | GDB stub | GDB Stub ("GDB_STUB") | `GDBStub.cpp` |
 
 The other types (the hardware interfaces, IOS, OSREPORT and so on) log emulated behaviour; they help diagnosis but describe the console.
 
-Cost: since `d02fc5f4`, a message is not formatted when its type is enabled but every listener is off (`LogManager::IsListenerEnabled`) [log]. With listeners on, enabled types format every message on the emitting thread; the Android string says Write Logs to File "will decrease performance" (`log_to_file_description`).
+Cost: since `d02fc5f4`, a message is not formatted when its type is enabled but every listener is off (`LogManager::IsAnyListenerEnabled`, called from `GenericLogFmtImpl`) [log]. With listeners on, enabled types format every message on the emitting thread; the Android string says Write Logs to File "will decrease performance" (`log_to_file_description`).
 
 ## 10. The debugger and the GDB stub (interfaces)
 
@@ -181,9 +182,9 @@ The GDB stub (`Source/Core/Core/PowerPC/GDBStub.cpp`, built on every platform by
 
 **perf maps.** With `MAIN_PERF_MAP_DIR` (`[Core]` `PerfMapDir`, empty) set, or `PERF_BUILDID_DIR` in the environment, `Common::JitRegister::Init` (called from `JitCache.cpp`) opens `<dir>/perf-<pid>.map` unbuffered (`_IONBF`); with only the environment variable the directory is /tmp. Blocks are named JIT_PPC_<symbol>_<address> or JIT_PPC_<address>. `USE_VTUNE` builds register with VTune instead. `Tools/perf-disassemble.sh` stands in for objdump so `perf` can annotate JIT code; its example is `dolphin-emu -C Dolphin.Core.PerfMapDir=/tmp -b -e $game`, then `perf top -p $(pidof dolphin-emu) --objdump ./Tools/perf-disassemble.sh -M intel`. `Tools/symbolicate-ppc.py` rewrites JIT_PPC_<address> to symbol names from a .map file. On an unrooted phone, the Android UI has no PerfMapDir switch, and whether simpleperf can read the map from the app's directory is a [lead].
 
-**Graphics debugging.** `GFX_ENABLE_VALIDATION_LAYER` (`[Settings]` `EnableValidationLayer`) is Graphics Settings › Advanced › Debugging › Enable API Validation Layers on Android; what the Vulkan back end does with it is in [06](06-vulkan-backend.md#3-start-up-library-instance-device-capabilities). Whether a validation layer is present in a release APK is a [lead]. With it on, `Spirv.cpp` also attaches the GLSL source to SPIR-V, which is what makes shaders readable in RenderDoc [src: the only RenderDoc-related code at the pin]. Dolphin has no built-in RenderDoc capture trigger [src: no match].
+**Graphics debugging.** `GFX_ENABLE_VALIDATION_LAYER` (`[Settings]` `EnableValidationLayer`) is Graphics Settings › Advanced › Debugging › Enable API Validation Layers on Android; what the Vulkan back end does with it is in [06](06-vulkan-backend.md#3-start-up-library-instance-device-capabilities). The tree packages no validation layer into the APK (no jniLibs/ folder, no layer dependency in `Source/Android/app/build.gradle.kts`, nothing in `Source/Android/jni/CMakeLists.txt`); when `VulkanContext::CheckValidationLayerAvailablility()` finds none, `VKMain.cpp` logs "Validation layer requested but not available, disabling." (type Video, warning) and carries on. How to supply a layer to the app on the phone is a [lead]. With it on, `Spirv.cpp` also attaches the GLSL source to SPIR-V, which is what makes shaders readable in RenderDoc [src: the only RenderDoc-related code at the pin]. Dolphin has no built-in RenderDoc capture trigger [src: no match].
 
-**Frame dumps.** `FrameDumper.cpp` dumps through FFmpeg (`FrameDumpFFMpeg.cpp`) when `ENCODE_FRAMEDUMPS` (ON) finds FFmpeg and defines `HAVE_FFMPEG`, or as images with `GFX_DUMP_FRAMES_AS_IMAGES`. `GFX_DUMP_FORMAT` defaults to "avi", `GFX_DUMP_CODEC` to empty. The trigger is `MAIN_MOVIE_DUMP_FRAMES`. The Android app has no frame-dump switch [src: no match in the Kotlin settings].
+**Frame dumps.** `FrameDumper.cpp` dumps through FFmpeg (`FrameDumpFFMpeg.cpp`) when `ENCODE_FRAMEDUMPS` (ON) finds FFmpeg and defines `HAVE_FFMPEG`, or as images with `GFX_DUMP_FRAMES_AS_IMAGES`. `GFX_DUMP_FORMAT` defaults to "avi", `GFX_DUMP_CODEC` to empty. The trigger is `MAIN_MOVIE_DUMP_FRAMES`. The Android app shows Graphics Settings › Advanced › Frame Dumping (`GFX_INTERNAL_RESOLUTION_FRAME_DUMPS`, `GFX_PNG_COMPRESSION_LEVEL`) but has no switch that starts a dump: `MAIN_MOVIE_DUMP_FRAMES` is not in the Kotlin settings [src].
 
 ## 12. DolphinTool, DSPTool and the scripts
 
@@ -212,13 +213,13 @@ Work top-down; change one thing per run; on this phone start cool each run (the 
 | Storage | Game list empty, boot fails, slow loads | Type `BOOT` and `DIO`; compare a game on internal storage against a content URI ([07](07-android-app.md#10-storage)); convert with `dolphin-tool convert` to RVZ to test the image |
 | Input | Missed presses, wrong mapping | Type `CI`; the overlay against a physical controller |
 | Video back end and driver | Wrong graphics, device loss, start-up failure | Type `Host GPU` and `Video`; switch Vulkan ↔ OpenGL; system driver ↔ custom driver ([07](07-android-app.md#12-custom-gpu-drivers)); the driver workarounds in [06](06-vulkan-backend.md#4-driver-workarounds-driverdetails); play the same scene from a .dff (section 8) |
-| Shader compilation stutter | Hitches the first time an effect appears, not the second | Type `Video` lines "Loaded {} cached shaders"; spikes in render_times.txt that vanish on a second pass; shader compilation mode and the caches: [05](05-videocommon.md#9-on-disk-shader-caches) |
+| Shader compilation stutter | Hitches the first time an effect appears, not the second | Type `Video` lines "Loaded {} cached shaders" (info level: set Verbosity to Info); spikes in render_times.txt that vanish on a second pass; shader compilation mode and the caches: [05](05-videocommon.md#9-on-disk-shader-caches) |
 | CPU-bound against GPU-bound | Low speed | Statistics overlay speed and frame times; lower the internal resolution: if speed does not move, the CPU side limits [inferred]; JIT block dump for where emulated CPU time goes |
 | Thermal throttling (outside Dolphin) | Speed falls after minutes, recovers after rest | Dolphin has no thermal code ([07](07-android-app.md#13-performance-related-platform-integration-what-is-there-and-what-is-not)); compare render_times.txt from a cool start with a warm one; read `adb shell dumpsys thermalservice` alongside |
 
 ## 14. Bisecting between development builds
 
-**How builds are named.** `CMake/ScmRevGen.cmake` runs `git describe --always --long --dirty` and strips the hash, so a build after tag 2609 is "2609-336" at this pin; `DOLPHIN_VERSION_MAJOR` is "2609". Recent tags, newest first: 2609, 2606, 2603, 2512, 2509, 2506a, 2506, 2503a. On Android, `getGitVersion()` in `build.gradle.kts` does the same for `versionName`, and `getBuildVersionCode()` sets `versionCode` to twice the `git rev-list --first-parent --count HEAD`, plus 1 when HEAD is not exactly a tag. So a development build always has a higher code than the release it follows, and Android refuses to install an older build over a newer one without uninstalling [inferred from the formula and Android's downgrade rule]. To bisect on the phone without losing data, keep the user directory backed up, or build a debug APK, which installs beside the release as `org.dolphinemu.dolphinemu.debug` ([07](07-android-app.md#15-build-install-side-by-side-capture-logs)).
+**How builds are named.** `CMake/ScmRevGen.cmake` runs `git describe --always --long --dirty` and strips the hash, so a build after tag 2609 is "2609-336" at this pin; `DOLPHIN_VERSION_MAJOR` is "2609". Recent tags, newest first: 2609, 2606, 2603, 2512, 2509, 2506a, 2506, 2503a. On Android, `getGitVersion()` in `build.gradle.kts` does the same for `versionName`, and `getBuildVersionCode()` sets `versionCode` to twice the `git rev-list --first-parent --count HEAD`, plus 1 when HEAD is not exactly a tag. A shallow clone counts only the commits it holds: the pinned clone gives 1,491 first-parent commits, so an APK built from it would get versionCode 2,983, which is very likely far below an official build of the same commit [inferred: the count comes from `git rev-list` on the clone]; deepen the clone before building an APK to install over an official one. So a development build always has a higher code than the release it follows, and Android refuses to install an older build over a newer one without uninstalling [inferred from the formula and Android's downgrade rule]. To bisect on the phone without losing data, keep the user directory backed up, or build a debug APK, which installs beside the release as `org.dolphinemu.dolphinemu.debug` ([07](07-android-app.md#15-build-install-side-by-side-capture-logs)).
 
 **Where builds are found.** Desktop `AboutDialog.cpp` links dolphin-emu.org/download; the desktop updater asks `/update/check/v1/<track>/<hash>/<platform>` on `https://dolphin-emu.org` (`AutoUpdateChecker::CheckForUpdate`). That the download page lists every development build by its describe string is a [lead].
 
@@ -236,14 +237,14 @@ The tracker is https://bugs.dolphin-emu.org/projects/emulator (DolphinQt `MenuBa
 - **I4.** `MAX_EFFECTIVE_LOGLEVEL` is a compile-time constant (`Log.h`); the verbosity setting is clamped to it (`LogManager.cpp`). Broken expectation: asking a release APK for debug lines yields nothing.
 - **I5.** Every log type defaults to off (`[Logs]`, false). An empty log means "no type enabled" before it means "nothing happened".
 - **I6.** `DTMHeader` stays 256 bytes (`static_assert` in `Movie.h`) and the format stays stable for outside readers.
-- **I7.** A .dff carries `FILE_ID` and a version; the loader rejects files below `MIN_LOADER_VERSION` (`FifoDataFile.cpp`).
+- **I7.** A .dff carries `FILE_ID`, a file version and a minimum loader version; the loader rejects a file whose `FILE_ID` differs or whose minimum loader version is above its own `VERSION_NUMBER` (6), with a critical alert (`FifoDataFile.cpp`). The writer stores `MIN_LOADER_VERSION` (1), or 5 when the RAM sizes are overridden.
 - **I8.** The GDB stub never starts in RetroAchievements hardcore mode (`Core.cpp`).
 - **I9.** Android `versionCode` grows with first-parent history and is odd for non-tag builds (`getBuildVersionCode()`).
 
 ## Pitfalls
 
 - **P1.** Building `all` and seeing no test failures: `tests` is `EXCLUDE_FROM_ALL`. Build `unittests`.
-- **P2.** Reading `Total failed tests: 1` from the Android script as one failing case: it is one failing executable, and the single `tests` binary holds every case. Read the gtest output above it.
+- **P2.** Reading `Total failed tests: N` from the Android script as a count of failing cases: it is a sum of exit statuses, the single `tests` binary adds at most 1 for any number of failing cases, and the pushed Sys/ directory probably adds its own failure (section 5). Read the gtest output above it.
 - **P3.** Order-dependent tests: `3c72f4d5` [log]. Run a new test alone with `--gtest_filter` before sending it.
 - **P4.** Timing assertions on `high_resolution_clock`: not guaranteed monotonic; `52d5313e` [log].
 - **P5.** Looking for render_time.txt because the UI says so: the file is render_times.txt (`PerformanceMetrics.h`).
@@ -277,14 +278,14 @@ cd Source/Android/app/.cxx/cmake/debug/arm64-v8a/Binaries/Tests && ../../../../.
 adb logcat -s Dolphinemu DolphinEmuNative Dolphin
 ```
 
-A pass: gtest prints `[  PASSED  ]` for every test and the script ends with "Total failed tests: 0" [the gtest banner is gtest's, not Dolphin's]. For style: `Tools/lint.sh` exits 0 with clang-format 19.1 installed.
+A pass: gtest prints `[  PASSED  ]` with no `[  FAILED  ]` line [the gtest banner is gtest's, not Dolphin's]; on Android judge by that output, not by the script's "Total failed tests" line (P2). For style: `Tools/lint.sh` exits 0 with clang-format 19.1 installed.
 
 ## In flux at the pin
 
 - Logging was optimised in November 2026: `d02fc5f4`, `05576739`, `43c95acd`, `5c3b7f75` [log].
 - `SPSCQueue` changed shape in `17d24c62` (2026-11-12) with its test [log].
 - `a95137ad` (2026-11-01) changed FIFO playback bounds [log].
-- `TextureDecoderTest.cpp` arrived in September 2026 (`d57e2686`) and runs against per-ISA decoders, including the NEON one merged in `97b33a25` [log].
+- `TextureDecoderTest.cpp` (`d57e2686`, written September 2026) was merged on 31 Oct 2026 with the NEON decoder and runs against per-ISA decoders, including the NEON one merged in `97b33a25` [log].
 
 ## Terms
 
