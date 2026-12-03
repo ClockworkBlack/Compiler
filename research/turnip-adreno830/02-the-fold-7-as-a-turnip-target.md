@@ -11,7 +11,7 @@ What Turnip finds when an app loads it on the owner's Fold 7: Samsung's kernel G
   - a KGSL alpha bug on every A8xx phone;
   - a "One UI" switch that only applies to the Adreno 740;
   - two default GameNative switches that behave differently from what their names suggest.
-- Your own DirectX 12 probe shows what GameNative's default Turnip (V30) gives this phone today **[F7]**.
+- Your own DirectX 12 probe shows what GameNative's default Turnip (V30) gives this phone today **[F7]**. *Corrected 3 Dec 2026 (chain D8.27):* the run is [F7]; that it ran on V30 comes from the set-up as recorded, since the probe's file names no driver, only a "gen8" mark.
 
 ## 1. What Turnip finds in Samsung's kernel
 
@@ -97,7 +97,7 @@ From `adreno-gpulist.h`, `adreno.c` and `adreno_gen8.c` of Samsung's SM8750 KGSL
 
 ## 6. What your own probe says about Turnip on this phone
 
-The DirectX 12 probe of 2 December ran in GameNative with the **Wrapper** driver and **Turnip Gen8 V30** **[F7]** (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`):
+The DirectX 12 probe of 2 December ran in GameNative with the **Wrapper** driver and **Turnip Gen8 V30** **[F7]** (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`). *Corrected 3 Dec 2026 (chain D8.27):* the driver is the set-up as recorded; the file itself names no driver, only a "gen8" mark (its 11,327 MB heap is Turnip's):
 
 | Probe line | Reading | What it tells about the driver |
 |---|---|---|

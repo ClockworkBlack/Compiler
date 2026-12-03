@@ -1,6 +1,6 @@
 # GTA V Enhanced on the Fold 7 (DirectX 12)
 
-> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
 
 GTA V Legacy stops at Rockstar's activation code screen: Rockstar finds no licence on the account, and Steam has issued it no CD key to redeem (see *Device results* in [`README.md`](README.md)). GTA V Enhanced (Steam app 3240220) is part of the same purchase and Steam lists no CD key for it at all, so Rockstar should activate it from the Steam link alone. Enhanced is a separate download of about 105 GB and runs only on DirectX 12. This page is how to try it, in the order that wastes the least time.
 
@@ -73,7 +73,7 @@ GameNative > Library > **Grand Theft Auto V Enhanced** > **Install**. About 105 
 GameNative gives each game its own container, so Legacy's settings stay as they are.
 
 - General: **Launch Steam Client** on, Steam type **Headless**; **Wine Version** proton-11.0-2-arm64ec-7014.
-- Graphics: the DX Wrapper, VKD3D Version, Feature Level and driver that passed the probe; screen size 1280x720 to start.
+- Graphics: the DX Wrapper, VKD3D Version, Feature Level and driver that passed the probe; screen size 1280x720 to start. *Corrected 3 Dec 2026 (GameNative's code at f674209, `GeneralTab.kt` and `GraphicsTab.kt`):* the screen size is not on Graphics. It is **General** › **Screen Size** › **1280x720 (16:9)**, in 1.4.1 too. Graphics has a look-alike, **Upscaling Resolution** (under Display in 1.4.2; shown with Gamescope): it lists the same sizes but sets the size Gamescope sends to the screen, not the size the game draws at. Leave it **Disabled**, its default, which follows Screen Size.
 - Emulation: FEXCore Preset **Intermediate** (the default).
 - Exec arguments: `-nobattleye` (Rockstar's switch for story mode without BattlEye; untested for Enhanced).
 - Environment: nothing. No `STEAMHOST_LAUNCH_PARAMS`, so GameNative's own Rockstar stand-in signs in and starts the game (the quicker route), and no `WINEDLLOVERRIDES`.
@@ -84,6 +84,7 @@ GameNative gives each game its own container, so Legacy's settings stay as they 
 - First start compiles shaders and can sit on a black or loading screen for several minutes.
 - In the game: the lowest quality steps; **Enable Ray Tracing**, **Frame Scaling**, frame generation, **VSync** and **Frame Limit** off; GameNative's FPS limiter off for the first, cold reading (FPS research 04).
 - **Stop rules:** at most three launches. Stop at a launcher or activation failure with no setting to fix it, at two crashes or kills in one session, or when five minutes of uncapped city driving from a cool start stay under about 43 fps (a 30 fps floor needs about 30 / 0.7). Keep the uncapped reading short: it heats the phone more than any capped run.
+- **If the game stops with a shader or DirectX 12 error:** GameNative's default `VKD3D_SHADER_MODEL=6_0` line (the game's menu › **Edit container** › **Environment**) holds the shader model at 6.0; the probe reached 6.6 without it. Delete that line and start once more. That start counts as one of the three launches. *Added 3 Dec 2026 (chain L15.19, S15.15).*
 - If it passes: FPS limiter 30, then the 25–30 minute floor test of [FPS research 07](../../research/fps/07-proving-a-30-fps-floor.md).
 
 If GameNative's stand-in does not get the game started, use Rockstar's own launcher, which worked on 7013 (7014 carries the same fixes; on the phone it has run only the probe so far): one **Play** with `STEAMHOST_LAUNCH_PARAMS=-nobattleye` so `PlayGTAV.exe` installs it, then `STEAMHOST_LAUNCH_PARAMS=-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`. Patch `0010` should make `WINEDLLOVERRIDES` unnecessary; that is untested. If the launcher's window closes at once, stop and send the logs: the old container-wide `WINEDLLOVERRIDES` would also take DXVK and vkd3d-proton from the game.

@@ -18,7 +18,7 @@
       "settings_in_app": [
         "f7 nfl prepare --image <patched.iso> --textures <GN7E69 folder> --out nfl-dolphin  (checks the game ID, writes GameSettings/GN7E69.ini)",
         "Copy GameSettings and Load/Textures/GN7E69 into Dolphin's user folder (f7 nfl push, or the Files app)",
-        "Vulkan, system driver first, internal resolution 2x (3x as an A/B), Hybrid Ubershaders, custom textures and prefetch on, Skip EFB Access from CPU off (Dolphin's GN7.ini turns EFB access on for this game; leave the switch as it shows)"
+        "Vulkan, system driver first, internal resolution 2x (3x as an A/B), Hybrid Ubershaders, custom textures and prefetch on, Skip EFB Access from CPU off (Dolphin's GN7.ini turns EFB access on for this game; leave the switch as it shows. GN7.ini is in Dolphin 2606 and newer only: the installed 2603a lacks it, one more reason for 2609b)"
       ],
       "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
     },

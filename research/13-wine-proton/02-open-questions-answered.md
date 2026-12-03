@@ -234,7 +234,7 @@ StevenMXZ's repository is now called `Adreno-Tools-Drivers`. whitebelyash's own 
 **What it means for the Fold 7** [inferred]:
 - GameNative's "Turnip Gen8 V38" is StevenMXZ's V38. Built after 8 Oct from Mesa main, it carries the KGSL wait fixes.
 - "Turnip Gen8 V30", GameNative's default for Adreno 8xx, is a build of about 1 May 2026 (FPS research 04). It predates those fixes and Mesa 26.1's A830 enablement. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.2):* V30 is the default for the Adreno 830–839 only, and its source already has the Adreno 830 entry (UBWC 5 and 6, LRZ on). It does lack the 8 October KGSL wait fix, which V38 has.
-- The DirectX 12 probe passed on V30 [F7].
+- The DirectX 12 probe passed on V30 [F7]. *Corrected 3 Dec 2026 (chain D8.27):* the pass is [F7]; V30 is the set-up as recorded, since the probe's file names no driver, only a "gen8" mark.
 - Before Enhanced's first start, run the probe once on V38 (ENHANCED.md step 5); if it passes, use V38 for Enhanced. *Corrected 3 Dec 2026 ([ENHANCED.md](../../kit/wine/ENHANCED.md), step 2):* that run is item 5 of its step 2, "run the probe"; its step 5 is "play". Keep the A/B for Legacy (DX11) as FPS research 04 describes.
 
 ## 11. FEX against Box64 on a Snapdragon 8 Elite

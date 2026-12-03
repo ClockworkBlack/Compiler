@@ -718,7 +718,7 @@ What each means for the owner ([Horizon] forward look):
 
 ### 8.4 Translation layers and apps
 
-- **VKD3D-Proton 3.1** (28 October): "various fixes catering to QCOM hardware" and Wave32 workarounds, made for the Steam Frame, which runs Turnip. Untested on the Fold 7; keep 3.1 because it is the newest stable release ([Horizon check] 38).
+- **VKD3D-Proton 3.1** (28 October): "various fixes catering to QCOM hardware" and Wave32 workarounds, made for the Steam Frame, which runs Turnip. Untested on the Fold 7; keep 3.1 because it is the newest stable release ([Horizon check] 38). *Corrected 3 Dec 2026 (section 10.1, row 51; chain D8.27):* the DirectX 12 probe of 2 Dec ran on 3.1 (the set-up as recorded); no game has run on it yet.
 - **vkd3d-proton after 3.1**, commit titles only **[lead]** ([Translation check] finding 8):
   - "vkd3d: Flip the default for descriptor heap" (4 November), which 3.1 left off;
   - "vkd3d-shader: Validate RayQuery capability against exposed RT tier." (23 November);

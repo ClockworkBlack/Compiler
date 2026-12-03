@@ -573,7 +573,7 @@ Assumptions:
 - Qualcomm's own driver may size tiles differently from Turnip. Its heuristics "are not exposed to the developer" (best practices).
 - How the 12 MiB is split and addressed across the three slices is not documented.
 - The default of Turnip's `allow_concurrent_binning` (a driconf value) was not read.
-- Whether GameNative's Turnip Gen8 V30 has the 20 Nov 2026 VPC cache-size fix is unknown ([prior-gtav](../../fps/notes/prior-gtav.md) row 58). The fix changes the carve-out above.
+- Whether GameNative's Turnip Gen8 V30 has the 20 Nov 2026 VPC cache-size fix is unknown ([prior-gtav](../../fps/notes/prior-gtav.md) row 58). The fix changes the carve-out above. *Answered 3 Dec 2026 ([custom-drivers check](verification/custom-drivers.verify.md), claim 28; [Adreno 830 report](../README.md), section 3.2):* no gap. V30's A830 vertex-cache sizes already equal Mesa's fixed values; only builds of Mesa main from the 28-hour window of 19–20 Nov carry the typo.
 
 ## 5. Memory system: UBWC, system cache, DRAM, addresses
 

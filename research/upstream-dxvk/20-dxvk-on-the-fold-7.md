@@ -20,7 +20,7 @@
 |---|---|---|
 | DX wrapper for Legacy (D3D11) | DXVK **2.4.1-gplasync**, with `DXVK_ASYNC=1` and `DXVK_GPLASYNCCACHE=1` | GameNative source, [FPS notes](../fps/notes/gtav-translation-stack.md) claim translation-stack-18 **[doc]** |
 | DX wrapper for Enhanced (D3D12) | VKD3D 2.14.1 by default; the repository's plan uses **VKD3D 3.1** with DXVK's DXGI | [ENHANCED.md](../../kit/wine/ENHANCED.md) **[doc]** |
-| Graphics driver | **Wrapper**, version **Turnip Gen8 V30** (a 1 May 2026 build) | GameNative source, FPS 04 **[doc]**; the probe ran on it **[F7]** |
+| Graphics driver | **Wrapper**, version **Turnip Gen8 V30** (a 1 May 2026 build) | GameNative source, FPS 04 **[doc]**; the probe ran on it **[F7]**. *Corrected 3 Dec 2026 (chain D8.27):* V30 is the set-up as recorded; the probe's file names no driver, only a "gen8" mark |
 | Vulkan version the Wrapper reports | `WRAPPER_VK_VERSION=1.3.284` | probe **[F7]**; DXVK only needs 1.3 (chapter 03) **[doc]** |
 | Wine | Proton 11.0-2 ARM64EC (rebuild 13), or F7 Wine 7014 | FPS 04, [kit/wine](../../kit/wine/README.md) **[doc]** |
 | Display server | Gamescope for new containers | FPS 04 **[doc]** |
