@@ -73,7 +73,7 @@
 | ID | From | Therefore |
 |---|---|---|
 | L5.1 | D5.2, D5.3, D5.4, D5.5 | The frame rate followed the GPU clock the system allowed, and the system set that clock from heat: every session started hot, and each step up in thermal status cut the clock and the frame rate with it, while menus, which need little of the GPU, held 30 throughout. The logs measured a hot phone, not the game and not the build |
-| L5.2 | D5.5, D5.3, D7.1 | The 3D scene was GPU-bound: at both clock steps its work comes to 38–41 ms a frame at 1,200 MHz, so on a cool phone the same scene would run at about 20 fps, since this game holds whole 60 Hz ticks (60, 30 or 20). 30 fps (33 ms) would need more than the top clock, unless throttled frames cost more than cool ones (L5.14) |
+| L5.2 | D5.5, D5.3, D7.33 | The 3D scene was GPU-bound: at both clock steps its work comes to 38–41 ms a frame at 1,200 MHz, so on a cool phone the same scene would run under 30: at a 30 cap such frames show late, an uneven 20–29 fps at 60 or 120 Hz (D7.33); at a 20 cap, an even 20. 30 fps (33 ms) would need more than the top clock, unless throttled frames cost more than cool ones (L5.14) |
 | L5.3 | D5.6, D5.7, D5.18 | Heat builds within minutes of play, and throttled play sheds it only slowly: from status 2 the phone reached 3 after 4.7 minutes of play, and at status 4 it cooled about 1.3 °C a minute by its headroom while the status did not move. Only the start state can be controlled, so a session must start cool, and a run that starts at status 2 or more measures the heat, not the change under test |
 | L5.4 | D5.8, D5.9, D5.10, D5.33 | Menus fit the body's budget; light 3D rooms probably do but have no estimate; 20 fps outdoors (3.6–5.6 W) sits at the edge of 3–4 W and, for 30 minutes, needs moving air or a cooler, or about 40% less GPU work a frame; 30 fps outdoors (about 10 W) does not fit. A bare Fold 7 keeps about half its speed after 20 minutes of full load, and phones of its class warm within minutes in this game |
 | L5.5 | D5.11, D5.13, D5.50 | The runner added heat it can avoid: compiles beside the game and, up to v0.3.54, the top GPU clock in every scene (menus at their cap on under 3 ms of GPU a frame, D5.50). A one-off warm-up and a clock floor that follows the frame should remove most of both; neither saving has been measured on a cool phone |
@@ -149,6 +149,7 @@
 ## Changed by later links
 
 - C5.4 is refined by C7.1: the game's only real caps are 60, 30 and 20 (D7.1).
+- L5.2 rests on D7.33 (3 Dec): at a 30 cap late frames show late, unevenly under 30; they do not step to 20.
 - L7.8 adds a second kind of void run: one that memory ends is void for frame rate, not a failed floor.
 - C6.1 and C6.4 carry the build side of C5.9.
 - Every conclusion here still waits on the first cool-start log (O9.2).
