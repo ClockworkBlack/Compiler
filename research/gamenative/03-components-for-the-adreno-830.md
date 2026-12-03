@@ -113,5 +113,5 @@ The list has Box64 0.4.4 and WOWBox64 0.4.4 and 0.3.6 **[doc]**. On a Fold 7 the
 ## 7. Adding something the list does not have
 
 - Drivers: Settings › Emulation › **Driver Manager**, then the driver's `.zip`.
-- Wine/Proton, DXVK, VKD3D, FEX: Settings › Emulation › **Wine/Proton Manager** or **Contents Manager**, **Import .wcp Package**. Our F7 Wine 7014 is installed this way ([kit/wine/README.md](../../kit/wine/README.md)).
+- Wine/Proton, DXVK, VKD3D, FEX: Settings › Emulation › **Wine/Proton Manager** or **Contents Manager**, **Import .wcp Package**. Our F7 Wine 7014 is installed this way ([kit/wine/README.md](../../kit/wine/README.md)). *Corrected 3 Dec 2026 (GameNative's code at `f674209`: `WineProtonManagerDialog.kt` 774, `ContentsManagerDialog.kt` 195):* the two managers name their buttons differently. Wine or Proton: Settings › Emulation › **Wine/Proton Manager** › **Import .wcp Package**. DXVK, VKD3D, FEX and the other components: Settings › Emulation › **Contents Manager** › **Import .wcp from device**.
 - GameNative's FAQ says every Turnip driver option (for example `heap_memory_percent`) can be set as an environment variable of the same name in the container's **Environment** tab **[doc]**.

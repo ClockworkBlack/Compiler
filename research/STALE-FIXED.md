@@ -164,6 +164,7 @@ What checking every chain link at its sources found, and where it was corrected.
 | `research/upstream-dxvk/03-vulkan-requirements-and-device-selection.md` (section 2 headings) | Vulkan 1.2 (15), Vulkan 1.3 (9), Extensions (6 entries): 54 in all | 14, 8 and 7 entries, as the lists and `data/vulkan-features.tsv` hold: 22 + 2 + 14 + 8 + 7 = 53 (chain D14.2) |
 | `research/02-cutting-edge-fixes-build-vs-use-roadmap.md` (section 2.3) | GameHub's Qualcomm packages 800.51 dated 25 Aug 2026 and 842.6 dated 27 Sep 2026 | 2025: 800.51 on 13 Sep 2025, 842.6 and 842.8 on 27 Oct 2025 (the Adreno 830 report's emulators check, claim 34). Marked in place (found by link 1's check) |
 | `research/01-windows-pc-games-on-galaxy-z-fold-7.md` (phantom process killer) | Samsung doesn't expose the setting; use adb | Developer options › Disable child process restrictions exists; it is off on the owner's phone (`f7 doctor`, 2 Dec; chain D13.32, D17.31). Marked in place |
+| `research/gamenative/03-components-for-the-adreno-830.md` (section 5, installing) | Wine/Proton Manager or Contents Manager, **Import .wcp Package** | Wine/Proton Manager › Import .wcp Package; Contents Manager › Import .wcp from device (GameNative's code at `f674209`; chain S17.8; found by link 14's check) |
 
 ## Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December
 
