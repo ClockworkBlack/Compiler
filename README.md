@@ -67,6 +67,29 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | [05 Upstream work](research/objects/05-upstream-work.md) | Fixes merged but unreleased, changes still needed, and what other runners of the same game found |
 | [Sources](research/objects/sources.md) | All sources, grouped |
 
+## Turnip on the Adreno 830
+
+[`research/turnip-adreno830/`](research/turnip-adreno830/README.md) (2026-12-02) covers Mesa's open-source Turnip Vulkan driver on the Fold 7's Adreno 830, from source. Its subjects are:
+- the upstream state and what ships when;
+- Samsung's kernel GPU driver;
+- GameNative's default driver and switches;
+- every active A8xx community build;
+- what to use in each app;
+- the known bugs;
+- a no-root driver A/B.
+
+| File | Covers |
+|---|---|
+| [README](research/turnip-adreno830/README.md) | The short answer: what to use in each app, the Samsung and Android traps, what changes in earlier reports |
+| [01 Upstream Mesa](research/turnip-adreno830/01-upstream-mesa.md) | The A830 in Mesa from Dec 2025 to Dec 2026, its device entry, what upstream Turnip offers on it, release contents, open merge requests, who does the work, the 27.0 calendar |
+| [02 The Fold 7 as a Turnip target](research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md) | Samsung's SM8750 KGSL, no-root loading, SnapAlloc and UBWC, the A8xx alpha bug, the One UI flag hint, ray tracing and the AQE, Android 17, the DirectX 12 probe read as a driver report |
+| [03 Community builds](research/turnip-adreno830/03-community-builds.md) | Banners-Turnip, StevenMXZ (V30 to R3), DroidDeck, faux123, Swap2-Turnip, WinNative, airidosas252, lfdevs; extension comparison; which build to try |
+| [04 What to use in each app](research/turnip-adreno830/04-what-to-use-in-each-app.md) | GameNative, Banana Native, Dolphin, Ship of Harkinian, Termux; menu paths and `TU_DEBUG` switches |
+| [05 Known issues and measurements](research/turnip-adreno830/05-known-issues-and-measurements.md) | A830 bugs in Mesa's tracker and their status; same-chip measurements; what is unmeasured |
+| [06 Test plan](research/turnip-adreno830/06-test-plan.md) | Probe each driver, then V30 against a current Turnip in GTA V, with stop rules |
+| [07 Watch list](research/turnip-adreno830/07-watch-list.md) | Mesa 26.3.x and 27.0 dates, merge requests and builders to follow |
+| [Sources](research/turnip-adreno830/sources.md) | All sources, grouped |
+
 ## Fold7 Runtime Kit
 
 [`kit/`](kit/README.md) turns the research into a working system: one ladder that decides how any release runs on the phone, one manifest per game (`compiler/manifest@2`), a no-root benchmark, repeatability check and A/B harness (report 11's *f7bench*) with the research's pass/fail rules, a daily release watcher, and patches for a GameNative fork. Every command writes a session log (each step, every adb call, errors with tracebacks, raw outputs) and `f7 bundle` zips logs with personal details removed for troubleshooting.

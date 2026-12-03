@@ -1,6 +1,6 @@
 {
   "schema": "compiler/watch@1",
-  "note": "Projects the release watcher checks. Every GitHub entry was confirmed to exist with 'git ls-remote' on 30 Nov 2026; each is cited in the reports listed. role: port (a game you play), runner (runs original console games), backend (Windows layer or translator), driver (GPU driver builds), tool (SDK or recompiler). Only metadata is read: tags, dates and asset names.",
+  "note": "Projects the release watcher checks. Every GitHub entry was confirmed to exist with 'git ls-remote' on 30 Nov 2026; each is cited in the reports listed. role: port (a game you play), runner (runs original console games), backend (Windows layer or translator), driver (GPU driver builds), tool (SDK or recompiler). Only metadata is read: tags, dates and asset names. StevenMXZ/Adreno-Tools-Drivers and Droid-Deck/Drivers were added on 2 Dec 2026 after the same check.",
   "projects": [
     {
       "id": "gamenative",
@@ -15,9 +15,10 @@
         "06",
         "08",
         "09",
-        "11"
+        "11",
+        "turnip-adreno830"
       ],
-      "on_release": "check the notes for PR #2520 (Android 17), then re-run the GTA V bench and re-apply kit/gamenative patches"
+      "on_release": "v1.4.2-prerelease (2 Dec 2026) already carries PR #2520 (Android 17); check whether the default driver for Adreno 83x (Turnip Gen8 V30 in ContainerUtils.kt) changed, then re-run the GTA V bench and re-apply kit/gamenative patches"
     },
     {
       "id": "proton-wine",
@@ -75,9 +76,30 @@
         "07",
         "08",
         "09",
-        "10"
+        "10",
+        "turnip-adreno830"
       ],
-      "on_release": "Turnip A8xx builds (Mesa, MIT): a driver A/B arm; ignore unless a fix for Adreno 830 is listed"
+      "on_release": "Turnip A8xx builds (Mesa, MIT): the Banners-AIO zip dated 24 Nov 2026 or later is the GTA V driver A/B arm (research/turnip-adreno830/06); read the A8xx notes for Adreno 830 fixes"
+    },
+    {
+      "id": "stevenmxz-drivers",
+      "host": "github",
+      "repo": "StevenMXZ/Adreno-Tools-Drivers",
+      "role": "driver",
+      "cited_in": [
+        "turnip-adreno830"
+      ],
+      "on_release": "Turnip Gen8 V-series and v27 R-builds (GameNative's default for Adreno 83x, Turnip Gen8 V30, comes from here) and extracted Qualcomm drivers: a new R-build based on Mesa main after 24 Nov 2026 is a GTA V driver A/B arm"
+    },
+    {
+      "id": "droiddeck-drivers",
+      "host": "github",
+      "repo": "Droid-Deck/Drivers",
+      "role": "driver",
+      "cited_in": [
+        "turnip-adreno830"
+      ],
+      "on_release": "weekly DD-Turnip from Mesa main (GPL-3.0) with Android gralloc and A8xx patches; the DD-Turnip-Emu zip is the adrenotools package"
     },
     {
       "id": "banana-native",
