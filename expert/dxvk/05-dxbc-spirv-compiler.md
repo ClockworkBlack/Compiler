@@ -3,7 +3,7 @@
 > **Project:** DXVK · **Pin:** `736e80bedeb4` (2 Dec 2026), submodule `subprojects/dxbc-spirv` at ffb2ce3d07ac (29 Nov 2026) · **AI rules:** [short form](../00-ai-rules.md#dxvk)
 > **Read this when:** a D3D9, D3D10 or D3D11 game renders wrongly in one effect and the cause may be shader translation; you need to know what a compile flag or option does to the generated code; you are fixing a translation bug, adding a pass or an opcode in dxbc-spirv; you want to reproduce a shader bug outside the game; you are judging whether a DXVK bump changed shader output.
 > **Read first:** [04](04-pipelines-and-shaders.md) (what a `DxvkIrShader` is, when it is converted, the shader cache, linkage). Driver features that change the paths here are in [09](09-vulkan-requirements-and-drivers.md).
-> **Covers:** `subprojects/dxbc-spirv/` in the DXVK tree (`dxbc/`, `sm3/`, `ir/`, `ir/passes/`, `spirv/`, `tools/`, `tests/`, `README.md`, `ir/ir.md`); its callers `src/dxvk/dxvk_shader_ir.cpp`, `src/dxvk/dxvk_device.cpp` (`determineShaderOptions()`), `src/d3d11/d3d11_shader.cpp`, `src/d3d9/d3d9_shader.cpp`; the dxbc-spirv history (1104 commits, 29 June 2025 to the pin) in its own clone. Hashes of dxbc-spirv commits are printed with `git log --abbrev=8` in that clone; DXVK hashes are from the DXVK tree. Turnip facts are from Mesa at d6cc2dc2e495 and are marked [other].
+> **Covers:** `subprojects/dxbc-spirv/` in the DXVK tree (`subprojects/dxbc-spirv/dxbc/`, `subprojects/dxbc-spirv/sm3/`, `subprojects/dxbc-spirv/ir/`, `subprojects/dxbc-spirv/ir/passes/`, `subprojects/dxbc-spirv/spirv/`, `subprojects/dxbc-spirv/tools/`, `subprojects/dxbc-spirv/tests/`, `README.md`, `subprojects/dxbc-spirv/ir/ir.md`); its callers `src/dxvk/dxvk_shader_ir.cpp`, `src/dxvk/dxvk_device.cpp` (`determineShaderOptions()`), `src/d3d11/d3d11_shader.cpp`, `src/d3d9/d3d9_shader.cpp`; the dxbc-spirv history (1104 commits, 29 June 2025 to the pin) in its own clone. Hashes of dxbc-spirv commits are printed with `git log --abbrev=8` in that clone; DXVK hashes are from the DXVK tree. Turnip facts are from Mesa at d6cc2dc2e495 and are marked [other].
 
 ## 1. The model in one screen
 
@@ -23,37 +23,37 @@ DxvkIrShader::getCode(layout, linkage) (once per pipeline library or pipeline)
 ```
 
 - dxbc-spirv is a separate project by the DXVK maintainer, used as a meson subproject (`dxbc_spirv = subproject('dxbc-spirv')` in DXVK's `meson.build`). It replaced DXVK's in-tree `src/dxbc` (D3D10/11) and `src/dxso` (D3D9) compilers. D3D11 switched in September 2025 and D3D9 in May 2026; both are in 3.0 (23 June 2026) [src].
-- It has its own IR, documented in `ir/ir.md`, and does all the hard work as IR passes before SPIR-V generation, which is a mostly one-to-one lowering in `spirv/spirv_builder.cpp` [src].
+- It has its own IR, documented in `subprojects/dxbc-spirv/ir/ir.md`, and does all the hard work as IR passes before SPIR-V generation, which is a mostly one-to-one lowering in `subprojects/dxbc-spirv/spirv/spirv_builder.cpp` [src].
 - The expensive part (parse, convert, legalise) runs **once per shader**, and its result is cached on disk; only the cheap part (link-time I/O fix-ups and SPIR-V emission) runs per pipeline [src: `DxvkIrShader::convertShader`, `DxvkIrShader::getCode`].
 - Correctness choices that used to be scattered through the old compilers (division by zero, D3D9 multiply-by-zero, float-to-int clamping, out-of-bounds scratch, NaN in saturate) are now explicit IR operations or lowering passes, each with an option. Section 6 lists them.
 
 ## 2. Map
 
-| Path (under `subprojects/dxbc-spirv/` unless marked) | What lives there | Start at |
+| Path (DXVK tree) | What lives there | Start at |
 |---|---|---|
-| `dxbc/dxbc_container.cpp` | DXBC container and chunk headers (`Container`, `ChunkHeader`), FourCC check | `Container::checkFourCC` |
-| `dxbc/dxbc_parser.cpp` | SM4/5 token decoding; `Parser::getShaderInfo()` | `Parser` |
-| `dxbc/dxbc_converter.cpp` | SM4/5 to IR, one handler per instruction (`handleIntDivide`, `handleDiscard`, …), float modes, HS/DS/GS state | `Converter::convertShader` |
-| `dxbc/dxbc_io_map.cpp` | Signatures to IR inputs and outputs, tessellation factor clamping, I/O bound checks | `IoMap` |
-| `dxbc/dxbc_resources.cpp`, `dxbc/dxbc_registers.cpp` | Resource declarations, temporaries, indexable temps, immediate constant buffer | `ResourceMap` |
-| `dxbc/dxbc_interface.cpp` | SM5 class linkage chunk (`InterfaceChunk`) | `InterfaceChunk` |
-| `dxbc/dxbc_signature.cpp` | ISGN/OSGN parsing; DXVK uses it for D3D11 input layouts (`44d34486`) | `Signature` |
-| `sm3/sm3_converter.cpp` | Shader Model 1–3 to IR; `Options` with `isSWVP`, `fastFloatEmulation`, `forceDynamicTextureType` | `Converter::convertShader` |
-| `sm3/sm3_parser.cpp`, `sm3/sm3_io_map.cpp`, `sm3/sm3_resources.cpp` | SM1–3 tokens, I/O registers, constants and samplers | `Parser` |
-| `ir/ir.h`, `ir/ir.cpp`, `ir/ir.md` | Types, `OpCode`, `OpFlag`, `Op`, the rules | `ir.md` |
-| `ir/ir_builder.cpp` | `Builder`: the op list, uses, `add`, `addBefore`, `rewriteOp` | `class Builder` |
-| `ir/ir_serialize.cpp` | `Serializer` and `Deserializer` (variable-length token format) | `Serializer` |
-| `ir/ir_legalize.cpp` | `CompileOptions` and `legalizeIr()`: the pass order | `legalizeIr` |
-| `ir/ir_dominance.cpp`, `ir/ir_divergence.cpp` | `DominanceGraph`, `DivergenceAnalysis` | section 7 |
-| `ir/ir_disasm.cpp` | IR disassembler (`--ir-asm`) | `Disassembler` |
-| `ir/passes/ir_pass_*.cpp` | The passes (section 5) | `ir_legalize.cpp` |
-| `spirv/spirv_builder.cpp` | `SpirvBuilder`: IR to SPIR-V, float controls, `ResourceMapping` callbacks | `SpirvBuilder::buildSpirvBinary` |
-| `tools/dxbc_compiler.cpp`, `tools/dxbc_disasm.cpp` | Stand-alone compiler and disassembler | section 8 |
-| `tests/` | Unit tests, SPIR-V reference comparison, IR test shaders in `tests/api/` | section 8 |
+| `subprojects/dxbc-spirv/dxbc/dxbc_container.cpp` | DXBC container and chunk headers (`Container`, `ChunkHeader`), FourCC check | `Container::checkFourCC` |
+| `subprojects/dxbc-spirv/dxbc/dxbc_parser.cpp` | SM4/5 token decoding; `Parser::getShaderInfo()` | `Parser` |
+| `subprojects/dxbc-spirv/dxbc/dxbc_converter.cpp` | SM4/5 to IR, one handler per instruction (`handleIntDivide`, `handleDiscard`, …), float modes, HS/DS/GS state | `Converter::convertShader` |
+| `subprojects/dxbc-spirv/dxbc/dxbc_io_map.cpp` | Signatures to IR inputs and outputs, tessellation factor clamping, I/O bound checks | `IoMap` |
+| `subprojects/dxbc-spirv/dxbc/dxbc_resources.cpp`, `subprojects/dxbc-spirv/dxbc/dxbc_registers.cpp` | Resource declarations, temporaries, indexable temps, immediate constant buffer | `ResourceMap` |
+| `subprojects/dxbc-spirv/dxbc/dxbc_interface.cpp` | SM5 class linkage chunk (`InterfaceChunk`) | `InterfaceChunk` |
+| `subprojects/dxbc-spirv/dxbc/dxbc_signature.cpp` | ISGN/OSGN parsing; DXVK uses it for D3D11 input layouts (`44d34486`) | `Signature` |
+| `subprojects/dxbc-spirv/sm3/sm3_converter.cpp` | Shader Model 1–3 to IR; `Options` with `isSWVP`, `fastFloatEmulation`, `forceDynamicTextureType` | `Converter::convertShader` |
+| `subprojects/dxbc-spirv/sm3/sm3_parser.cpp`, `subprojects/dxbc-spirv/sm3/sm3_io_map.cpp`, `subprojects/dxbc-spirv/sm3/sm3_resources.cpp` | SM1–3 tokens, I/O registers, constants and samplers | `Parser` |
+| `subprojects/dxbc-spirv/ir/ir.h`, `subprojects/dxbc-spirv/ir/ir.cpp`, `subprojects/dxbc-spirv/ir/ir.md` | Types, `OpCode`, `OpFlag`, `Op`, the rules | `ir.md` |
+| `subprojects/dxbc-spirv/ir/ir_builder.cpp` | `Builder`: the op list, uses, `add`, `addBefore`, `rewriteOp` | `class Builder` |
+| `subprojects/dxbc-spirv/ir/ir_serialize.cpp` | `Serializer` and `Deserializer` (variable-length token format) | `Serializer` |
+| `subprojects/dxbc-spirv/ir/ir_legalize.cpp` | `CompileOptions` and `legalizeIr()`: the pass order | `legalizeIr` |
+| `subprojects/dxbc-spirv/ir/ir_dominance.cpp`, `subprojects/dxbc-spirv/ir/ir_divergence.cpp` | `DominanceGraph`, `DivergenceAnalysis` | section 7 |
+| `subprojects/dxbc-spirv/ir/ir_disasm.cpp` | IR disassembler (`--ir-asm`) | `Disassembler` |
+| `subprojects/dxbc-spirv/ir/passes/` | The passes (section 5) | `ir_legalize.cpp` |
+| `subprojects/dxbc-spirv/spirv/spirv_builder.cpp` | `SpirvBuilder`: IR to SPIR-V, float controls, `ResourceMapping` callbacks | `SpirvBuilder::buildSpirvBinary` |
+| `subprojects/dxbc-spirv/tools/dxbc_compiler.cpp`, `subprojects/dxbc-spirv/tools/dxbc_disasm.cpp` | Stand-alone compiler and disassembler | section 8 |
+| `subprojects/dxbc-spirv/tests/` | Unit tests, SPIR-V reference comparison, IR test shaders in `subprojects/dxbc-spirv/tests/api/` | section 8 |
 | DXVK `src/dxvk/dxvk_shader_ir.cpp` | `DxvkIrShader`, the options DXVK passes, `DxvkIrLowerBindingModelPass`, `DxvkShaderResourceMapping`, `DxvkDxbcSpirvLogger` | `DxvkIrShader::convertShader` |
 | DXVK `src/d3d11/d3d11_shader.cpp`, `src/d3d9/d3d9_shader.cpp` | The two `DxvkIrShaderConverter` implementations | `convertShader` |
 
-There is no `dxbc_api.*` file: the outline's "interface" is `DxvkIrShaderConverter` in DXVK's `src/dxvk/dxvk_shader_ir.h` plus each front end's `Converter::Options`, and `dxbc/dxbc_interface.*` is SM5 class linkage, not an API [src].
+There is no `dxbc_api.*` file: the outline's "interface" is `DxvkIrShaderConverter` in DXVK's `src/dxvk/dxvk_shader_ir.h` plus each front end's `Converter::Options`, and `subprojects/dxbc-spirv/dxbc/dxbc_interface.*` is SM5 class linkage, not an API [src].
 
 ## 3. What it replaced, and what changed for users
 
@@ -80,7 +80,7 @@ What a user sees [src]:
 - `d3d9.useFP16` now defaults to False (`94c313b5`: "Games are dumb and require mediump to actually be highp in too many places").
 - The shader cache (in [04](04-pipelines-and-shaders.md#4-the-shader-cache-dxvk_shader_cachecpp)) exists because conversion is now expensive enough to be worth caching, and it stores dxbc-spirv IR.
 
-## 4. The IR (`ir/ir.h`, `ir/ir.md`)
+## 4. The IR (`subprojects/dxbc-spirv/ir/ir.h`, `subprojects/dxbc-spirv/ir/ir.md`)
 
 - **Values.** Every instruction defines an `SsaDef`. Declarations come first (`EntryPoint`, `Constant*`, `Set*`, `Dcl*`, `Debug*`); code follows in functions. Forward references are allowed only from `Debug*`, branches and switches to blocks, and `Phi` [src: `ir.md`].
 - **Literals go last.** An `Op`'s operands are SSA references followed by literal operands; `getFirstLiteralOperandIndex()` finds the split. That is why enum parameters such as `ir::Construct` on `Label` sit at the end [src: `ir.md`].
@@ -90,13 +90,13 @@ What a user sees [src]:
 - **Hull shaders.** `EntryPoint` takes two functions, a control-point function and a patch-constant function; "the patch constant function does not include any barriers, these will have to be inserted when lowering" [src: `ir.md`].
 - **Opcodes that must be lowered**: `FDot*` and every `*Legacy` op (`FMulLegacy`, `FMadLegacy`, `FDotLegacy`, `FPowLegacy`, `FLog2Legacy`) "follow D3D9 rules w.r.t. multiplication by zero and **must** be lowered". `SpirvBuilder` treats them, `ConsumeAs`, `UMSad` and `EvalIsSame` as invalid input [src: `ir.md`; `spirv_builder.cpp`, the "Invalid opcodes" case].
 - **Semantics worth knowing**: `ConvertFtoI` rounds to zero; the packed f32-to-f16 conversion rounds to zero; `BufferQuerySize` returns the element or structure count even for raw buffers ("This differs from D3D semantics"); `FLog2Legacy` clamps −inf to −FLT_MAX; `FindMsb` follows SPIR-V [src: `ir.md`].
-- **Serialisation.** `ir/ir_serialize.cpp` writes variable-length tokens with operands encoded relative to the current definition, so the stored IR is compact; it is the format of the DXVK shader cache and of `dxbc_compiler --ir` [src].
+- **Serialisation.** `subprojects/dxbc-spirv/ir/ir_serialize.cpp` writes variable-length tokens with operands encoded relative to the current definition, so the stored IR is compact; it is the format of the DXVK shader cache and of `dxbc_compiler --ir` [src].
 
 ## 5. The passes, in the order `legalizeIr()` runs them
 
-`ir/ir_legalize.cpp` is the only place that fixes the order; `CompileOptions` (`scratchOptions`, `arithmeticOptions`, `min16Options`, `resourceOptions`, `bufferOptions`, `scalarizeOptions`, `syncOptions`, `derivativeOptions`, `cseOptions`, `descriptorIndexing`, `bufferIndexing`) carries one options struct per pass [src].
+`subprojects/dxbc-spirv/ir/ir_legalize.cpp` is the only place that fixes the order; `CompileOptions` (`scratchOptions`, `arithmeticOptions`, `min16Options`, `resourceOptions`, `bufferOptions`, `scalarizeOptions`, `syncOptions`, `derivativeOptions`, `cseOptions`, `descriptorIndexing`, `bufferIndexing`) carries one options struct per pass [src].
 
-| Step | Pass (file under `ir/passes/`) | What and why | Needed for correctness? |
+| Step | Pass (file under `subprojects/dxbc-spirv/ir/passes/`) | What and why | Needed for correctness? |
 |---|---|---|---|
 | 1 | `ConvertControlFlowPass` (`ir_pass_cfg_convert.cpp`), `CleanupControlFlowPass` | Scoped to structured flow; drop unreachable blocks and constant branches | Yes: SSA and SPIR-V need structured flow |
 | 2 | `FunctionCleanupPass::runResolveSharedTempPass` (`ir_pass_function.cpp`), `SsaConstructionPass` (`ir_pass_ssa.cpp`) | Temporaries shared between functions become parameters; registers become SSA values (the header cites Braun et al.) | Yes |
@@ -167,7 +167,7 @@ D3D11 front-end options (`D3D11ShaderConverter::convertShader`) [src]: `boundChe
 
 ### Derivatives and control flow
 
-- `DerivativePass` ("fix up derivatives in non-uniform control flow") hoists derivative-consuming instructions into a predecessor block that is quad-uniform, or computes explicit derivatives for implicit-LOD sampling, using `DivergenceAnalysis`. `hoistDescriptorLoads` lets it move descriptor loads too, which "may be unsafe in a D3D12 environment" but is needed to move `QueryLod`, which "cannot be emulated with explicit derivative calculations" [src: `ir_pass_derivative.h`].
+- `DerivativePass` ("fix up derivatives in non-uniform control flow") hoists derivative-consuming instructions into a predecessor block that is quad-uniform, or computes explicit derivatives for implicit-LOD sampling, using `DivergenceAnalysis`. `hoistDescriptorLoads` lets it move descriptor loads too, which "may be unsafe in a D3D12 environment" but is needed to move `QueryLOD` (the comment's name for the LOD query), which "cannot be emulated with explicit derivative calculations" [src: `ir_pass_derivative.h`].
 - Discard is `Demote`, not terminate, so derivatives stay valid after a discard (`handleDiscard`) [src: `dxbc_converter.cpp`].
 
 ### Uninitialised values and out-of-bounds scratch
@@ -197,8 +197,8 @@ D3D11 front-end options (`D3D11ShaderConverter::convertShader`) [src]: `boundChe
 
 ## 8. Analyses: dominance and divergence
 
-- `DominanceGraph` (`ir/ir_dominance.h`) gives dominators and post-dominators of blocks and definitions (`dominates`, `postDominates`, `getImmediateDominator`, `getClosestCommonDominator`, `defDominates`).
-- `DivergenceAnalysis(builder, dominance)` (`ir/ir_divergence.h`) gives `getUniformScopeForDef()`, the widest `Scope` (thread, quad, subgroup, workgroup, global) at which a value is uniform, from inputs, built-ins, block conditions and loop exits; `functionIsPure()` reports functions without side effects.
+- `DominanceGraph` (`subprojects/dxbc-spirv/ir/ir_dominance.h`) gives dominators and post-dominators of blocks and definitions (`dominates`, `postDominates`, `getImmediateDominator`, `getClosestCommonDominator`, `defDominates`).
+- `DivergenceAnalysis(builder, dominance)` (`subprojects/dxbc-spirv/ir/ir_divergence.h`) gives `getUniformScopeForDef()`, the widest `Scope` (thread, quad, subgroup, workgroup, global) at which a value is uniform, from inputs, built-ins, block conditions and loop exits; `functionIsPure()` reports functions without side effects.
 - Users: `DerivativePass`, `SyncPass` and `DescriptorIndexingPass` (both analyses); `CsePass` and `CleanupScratchPass` (dominance); the disassembler, which can show divergence [src: grep of the two class names].
 - Each pass constructs the analyses it needs; nothing keeps them up to date across passes [inferred from the constructors], so a pass that changes the CFG and then queries an old analysis is a bug.
 
@@ -213,9 +213,9 @@ ninja -C build
 
 The README's sequence runs `meson configure -Denable_tools=true` before entering the build directory; pass the options to `meson setup` as above [inferred].
 
-- `dxbc_compiler shader.dxbc --spv out.spv` (and `--ir out.ir`, `--ir-asm`, `--convert-only`, `--gs-passthrough`, `--no-debug`, `--benchmark`). The parser also accepts `--ir-input`, `--lds-barriers`, `--uav-barriers`, `--compact-ids` and `--debug`, which the help text does not list. Input without a DXBC FourCC is treated as SM1–3 [src: `tools/dxbc_compiler.cpp`].
+- `dxbc_compiler shader.dxbc --spv out.spv` (and `--ir out.ir`, `--ir-asm`, `--convert-only`, `--gs-passthrough`, `--no-debug`, `--benchmark`). The parser also accepts `--ir-input`, `--lds-barriers`, `--uav-barriers`, `--compact-ids` and `--debug`, which the help text does not list. Input without a DXBC FourCC is treated as SM1–3 [src: `subprojects/dxbc-spirv/tools/dxbc_compiler.cpp`].
 - `dxbc_disasm shader.dxbc`: DXBC or SM1–3 disassembly, not identical to d3dcompiler's [src: `README.md`, `dxbc_disasm.cpp`].
-- `test_dxbc_spv`: unit tests of the IR, serialisation, type propagation, signatures and utilities. `test_spirv_lowering <dir>`: builds SPIR-V for every IR test shader in `tests/api/` and compares it **byte for byte** with `<dir>/<category>/<name>.ref.spv`; it prints "has changed" and writes `.new.spv`, `--regen` overwrites references, `--gen-new` creates missing ones. The reference files are **not in the repository**, a missing reference is not a failure, and the program always exits 0 [src: `tests/test_spirv.cpp`]. `test_api_dump` prints the IR of the test shaders. CI only compiles (`.github/workflows/test-build-linux.yml`).
+- `test_dxbc_spv`: unit tests of the IR, serialisation, type propagation, signatures and utilities. `test_spirv_lowering <dir>`: builds SPIR-V for every IR test shader in `subprojects/dxbc-spirv/tests/api/` and compares it **byte for byte** with `<dir>/<category>/<name>.ref.spv`; it prints "has changed" and writes `<name>.new.spv`, `--regen` overwrites references, `--gen-new` creates missing ones. The reference files are **not in the repository**, a missing reference is not a failure, and the program always exits 0 [src: `subprojects/dxbc-spirv/tests/test_spirv.cpp`]. `test_api_dump` prints the IR of the test shaders. CI only compiles (`subprojects/dxbc-spirv/.github/workflows/test-build-linux.yml`).
 
 Reproducing:
 
@@ -250,8 +250,8 @@ Reproducing:
 
 The AI rules apply: a reproducer first (a dumped shader and the bad output), bisect regressions, no speculative fixes, short commit messages that say why, and the author discloses AI help ([00](../00-ai-rules.md#dxvk)). Changes to dxbc-spirv go to that project and reach DXVK as a "[meta] Update dxbc-spirv" commit (for example `3ae9055e`).
 
-- **Fix a translation bug** (exemplar 0981a3ed, two lines in `dxbc/dxbc_types.h`; 4dbcde4c in `dxbc/`): find the handler in `dxbc_converter.cpp` or `sm3_converter.cpp`, compare `--convert-only --ir-asm` with the intended semantics, fix the front end rather than adding a pass that patches its output.
-- **Add a pass** (exemplar 4a1aba0e, `EvalCompileTimePass`): new `ir/passes/ir_pass_<name>.{h,cpp}` with an `Options` struct and a static `runPass` returning whether it changed anything; add it to `meson.build`, to `CompileOptions` if it has options, and to `legalizeIr()` at a position whose preconditions (structured flow, SSA, types resolved, `ConsumeAs` gone) are met. Passes that may enable others belong inside the fixed-point loop and must return true only on real change, or the loop never ends.
+- **Fix a translation bug** (exemplar 0981a3ed, two lines in `subprojects/dxbc-spirv/dxbc/dxbc_types.h`; 4dbcde4c in `subprojects/dxbc-spirv/dxbc/`): find the handler in `dxbc_converter.cpp` or `sm3_converter.cpp`, compare `--convert-only --ir-asm` with the intended semantics, fix the front end rather than adding a pass that patches its output.
+- **Add a pass** (exemplar 4a1aba0e, `EvalCompileTimePass`): a new pass file pair (header and source) under `subprojects/dxbc-spirv/ir/passes/` with an `Options` struct and a static `runPass` returning whether it changed anything; add it to `meson.build`, to `CompileOptions` if it has options, and to `legalizeIr()` at a position whose preconditions (structured flow, SSA, types resolved, `ConsumeAs` gone) are met. Passes that may enable others belong inside the fixed-point loop and must return true only on real change, or the loop never ends.
 - **Add an opcode** (exemplars d86fdbda `FLog2Legacy`, b01507df `EvalIsSame`, 281ff36d `FDotAdd`): `ir.h`, `ir.cpp`, `ir.md`, then every switch listed in I5; either emit it in `spirv_builder.cpp` or add it to the invalid list and lower it in a pass.
 - **Change what DXVK passes**: `DxvkIrShader::convertShader` and `getCode` in `src/dxvk/dxvk_shader_ir.cpp`, device flags in `DxvkDevice::determineShaderOptions()`. A change in options changes the cache key's `DxvkIrShaderCreateInfo` only if the option is part of it [lead: read `DxvkIrShaderCreateInfo` before relying on it].
 
@@ -265,11 +265,11 @@ The AI rules apply: a reproducer first (a dumped shader and the bad output), bis
 
 - dxbc-spirv changes weekly: November 2026 brought `EvalIsSame` and the compile-time evaluation pass (30 Oct), integer range comparisons (1697321c), buffer load re-rolling, the `findmsb` pattern fix (fec65b92), and the last two commits before the pin (ffb2ce3d, 05f37887). DXVK bumped it three times in the last week of November (`5621b786`, `39c40ec7`, `3ae9055e`).
 - `ir_pass_arithmetic.cpp` and the pattern passes see the most fixes and reverts; treat a new peephole as the first suspect in a regression.
-- The `sm3/` front end is six months old in DXVK (default since 27 May 2026) and was still receiving encoding fixes in October.
+- The `subprojects/dxbc-spirv/sm3/` front end is six months old in DXVK (default since 27 May 2026) and was still receiving encoding fixes in October.
 
 ## Terms
 
-- **IR**: dxbc-spirv's intermediate representation (`ir/ir.md`), not SPIR-V.
+- **IR**: dxbc-spirv's intermediate representation (`subprojects/dxbc-spirv/ir/ir.md`), not SPIR-V.
 - **Legalisation**: `legalizeIr()`, the pass pipeline that turns front-end output into IR the SPIR-V builder accepts.
 - **Scoped / structured control flow**: the front-end form (`Scoped*`) and the SPIR-V-like form after `ConvertControlFlowPass`.
 - **Scratch**: indexable temporaries (`x#` registers in DXBC), private arrays in SPIR-V.
@@ -285,4 +285,5 @@ The AI rules apply: a reproducer first (a dumped shader and the bad output), bis
 - How Turnip's compiler treats the select patterns for division and legacy multiply, and whether Qualcomm's driver advertises the same float controls [lead: ir3 and `vulkaninfo` on the phone].
 
 <!-- anchors-ignore: ffb2ce3d07ac ffb2ce3d 05f37887 0981a3ed 6196cc6c 85eee762 4a1aba0e 7986534d e68adee3 1a6c74d7 e855e8cb bf14419e bb1e81d7 26f0221b 2db5c793 1005c5f0 8654bc60 4dbcde4c c7f06970 1dfc1d02 ed453716 b01507df d86fdbda 281ff36d 304a7080 fec65b92 aa18e0b0 acf860cf 3aa9120e 1697321c | commits of the dxbc-spirv repository, verified in its separate clone -->
+<!-- anchors-ignore: useDxbcSpirv floatControls invariantPosition strictConstantCopies strictPow forceVolatileTgsmAccess | options removed with the old compilers; they exist only in history (34a37f3c, 0b600963, 54746cea, 0d72ff05, 4ea92589) -->
 <!-- anchors-ignore: tu_device.cc | Mesa (Turnip) file, read in the Mesa pin, not in the DXVK tree -->
