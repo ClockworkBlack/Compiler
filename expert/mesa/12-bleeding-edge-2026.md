@@ -11,7 +11,7 @@ Dates in this file are the dates a commit **landed** (git's committer date, `%cd
 
 - **Four feature releases in 2026**, each branched from `main` on a tag `NN.N-branchpoint`: 26.0 (branched 21 Jan, released 11 Feb), 26.1 (15 Apr, 6 May), 26.2 (15 Jul, 5 Aug), 26.3 (15 Oct, 9 Nov). `main` is `27.0.0-devel`; 27.0-rc1 is due 13 Jan 2027 (`docs/release-calendar.csv`). A commit is in release N if it is an ancestor of `N-branchpoint`, or if it was cherry-picked to the branch later.
 - **Adreno 8xx (gen8, the Fold 7's Adreno 830)** reached Turnip in 26.0 (`a9f05399ae4`, 20 Jan 2026, one day before the branch point) and has been corrected in every release since. Several A8xx fixes of November 2026 carry no stable trailer and are only on `main` (section 4).
-- **Turnip's Vulkan surface** grew by about two dozen extensions in 2026, mostly Qualcomm and Valve extensions for tiled and foveated rendering, subgroup extensions, and maintenance extensions up to `VK_KHR_maintenance9`. It still lacks mesh shaders, ray-tracing pipelines, shader objects, descriptor heaps and maintenance 10 to 12 (section 5).
+- **Turnip's Vulkan surface** grew by about two dozen extensions in 2026, among them Qualcomm and Valve extensions for tiled and foveated rendering, subgroup extensions, and maintenance extensions up to `VK_KHR_maintenance9`. It still lacks mesh shaders, ray-tracing pipelines, shader objects, descriptor heaps and maintenance 10 to 12 (section 5).
 - **Tiling** gained concurrent binning (on, then off by default), bin merging and skipping for fragment density maps, subsampled images and a C++ autotuner with a new mode; most 2026 Turnip fixes are in these areas ([14](14-pitfalls-and-review-checklist.md#3-the-taxonomy-counted)).
 - **NIR's core API changed under every out-of-tree pass**: `nir_def` lost `parent_instr`, `nir_src_parent_instr` became `nir_src_use_instr`, `exact` became `fp_math_ctrl`, `ffma` became strictly fused. **The Vulkan runtime** changed `vk_foreach_struct` and its extension generators (sections 9 and 10).
 - **AI disclosure** went from nothing to about 29 % of all commits in November 2026, under a rule that was added in April and tightened in October (section 11).
@@ -21,7 +21,7 @@ Dates in this file are the dates a commit **landed** (git's committer date, `%cd
 | Where | What it tells you | Command |
 |---|---|---|
 | Tags `26.N-branchpoint`, `mesa-26.N.M` | Which release has a commit | `git merge-base --is-ancestor <hash> 26.3-branchpoint` |
-| `git log mesa-26.3.0..mesa-26.3.1` | What was backported; each pick ends `(cherry picked from commit <full hash>)` | `git log --grep="cherry picked from commit $(git rev-parse <hash>)" mesa-26.3.0..mesa-26.3.1` |
+| `git log 26.3-branchpoint..mesa-26.3.1` | What was backported, including picks made before 26.3.0; each pick ends `(cherry picked from commit <full hash>)` | `git log --grep="cherry picked from commit $(git rev-parse <hash>)" 26.3-branchpoint..mesa-26.3.1` |
 | `docs/relnotes/<version>.rst` | Release notes: a short "New features" list, then every bug and every commit | `awk '/^New features/,/^Bug fixes/' docs/relnotes/26.1.0.rst` |
 | `docs/relnotes/new_features.txt` | Features for the next release; emptied at each branch point | at the pin it has no Turnip line (section 3) |
 | `docs/features.txt` | Per-extension driver lists; `tu`, `tu/a7xx+`, `tu/a750+` and so on | `grep -n 'tu' docs/features.txt` |
@@ -64,13 +64,13 @@ The release notes' "New features" lists name only five Turnip items for the whol
 - `2061a5ee618` A830v1 chip id.
 - `825523d2eac` quad control, `6f033320547` and `b00b5dd41a1` subgroup ballot and vote, `40f9c3bdb04` image compression control, `5d9cde042b0` rotated copies.
 - `f5bf54ac837` and `82b868960e0` software multiview, which made every A6xx part Vulkan 1.3 and removed `TU_DEBUG=noconform`.
-- `118ec7f45b1` the firmware 32-bit rollover workaround, which broke A8xx on KGSL (section 4).
+- `118ec7f45b1` the firmware 32-bit rollover workaround; on KGSL its flag never reached the kernel until `df911094d36` (27.0, section 4).
 
 **Queued for 27.0** (on `main` only, unless picked):
 - `64adb6a1bf7` maximal reconvergence (picked into 26.3.1 as `01fdb126c01`, because its `Fixes:` names a 26.3 commit).
 - `e4415d24616` calibrated timestamps on KGSL; `55cfd6e78cb` and `650e49e4f5f` 8- and 16-bit push constants and uniform buffers.
-- The A8xx and KGSL fixes of section 4, the new parts (A812, A825, A831, X2-45), the occlusion-query ordering fixes (`62c89fff00a`, `98d1136247d`) and the empty-shader const fixes (`245fb9d0b81`, `5de9701e081`).
-- `docs/relnotes/new_features.txt` lists no Turnip item at the pin; its `freedreno` lines are OpenCL extensions (`2a33d0e0628`).
+- The A8xx and KGSL fixes of section 4, the new parts (A812, A825, A831, X2-45), the occlusion-query ordering fixes (`62c89fff00a`, `98d1136247d`) and the empty-shader dynamic-descriptor fixes (`245fb9d0b81`, `5de9701e081`).
+- `docs/relnotes/new_features.txt` lists no Turnip item at the pin; its `freedreno` lines are OpenCL extensions (`2a33d0e0628`, `111f037ed50`).
 
 ## 4. Adreno 8xx at the pin
 
@@ -78,7 +78,7 @@ The dated bring-up list is in [10, section 12](10-adreno-hardware-generations.md
 
 1. **Volume.** 110 commits in 2026 under `src/freedreno/` name gen8, A8xx or an 8xx part (subject or body, A5xx excluded): 34 in January (the bring-up), then 2 to 14 a month, then 20 in November `[log]`.
 2. **The first usable release.** 26.0 has Turnip gen8, but its A830 entry has no properties of its own until `9da2ebf09c0` (26.1), and every draw ran with forced flushes until `9931034dca0` (26.2) `[log]`. A 26.0 or 26.1 package on the Fold 7 is not representative of the pin `[inferred]`.
-3. **Broken on 26.3.x, fixed only on `main`.** `118ec7f45b1` (landed 25 Aug 2026, so in 26.3.0 and 26.3.1) put every command-stream BO below 4 GiB to dodge a firmware bug. On KGSL that also put shader-read data there, which "breaks rendering and compute" on A8xx (`cc656a6ce1e`, landed 12 Nov). `cc656a6ce1e` carries no `Fixes:`, `Cc:` or `Backport-to:`, so `resolve_nomination()` in `bin/pick/core.py` never nominates it, and it is not in 26.3.1 `[log]`. The same holds for three other A8xx or KGSL fixes: `5b2db4b8e3e` (buffer descriptors wrapped at 2^30 elements, so a 2 GiB SSBO "as vkd3d-proton creates" read zeros past 1 GiB), `2ce86eedc5d` (partial LRZ fast clear on A8xx, "Fixes e.g. Conan Exiles") and `df911094d36` (a KGSL allocation flag that never reached the kernel) `[log]`. [inferred] For GTA V Enhanced on the Fold 7, a Turnip build from `main` after 12 Nov 2026 is the one to test, not a 26.3.x release.
+3. **The rollover workaround, and fixes only on `main`.** `118ec7f45b1` (landed 25 Aug 2026, so in 26.3.0 and 26.3.1) asked for every command-stream BO below 4 GiB to dodge a firmware bug. On KGSL it set `KGSL_MEMFLAGS_FORCE_32BIT` (bit 32) in the 32-bit `flags` of `struct kgsl_gpumem_alloc_id`, so the flag was dropped and the workaround never applied on KGSL (`df911094d36`, landed 12 Nov). `df911094d36` makes the flag reach the kernel; `cc656a6ce1e`, landed minutes before it in the same merge request, first limits the flag to IB1 BOs, because low-4 GiB placement of shader-read data "breaks rendering and compute" on A8xx. So 26.3.0 and 26.3.1 on a phone have no rollover workaround rather than a broken one `[log]`. `cc656a6ce1e`, `2ce86eedc5d` (partial LRZ fast clear on A8xx, "Fixes e.g. Conan Exiles", which is not a `Fixes:` trailer) and `df911094d36` carry no `Fixes:`, `Cc:` or `Backport-to:`, so `resolve_nomination()` in `bin/pick/core.py` never nominates them, and none is in 26.3.1 `[log]`. By contrast `5b2db4b8e3e` (buffer descriptors wrapped at 2^30 elements, so a 2 GiB SSBO "as vkd3d-proton creates" read zeros past 1 GiB) has a `Fixes:` and was picked into 26.3.0 (`25248e6de63`) and 26.2.7 (`2d2b3a986e8`) `[log]`. [inferred] For GTA V Enhanced on the Fold 7, prefer a Turnip build from `main` after 12 Nov 2026 over 26.3.0 or 26.3.1; a later 26.3.x may have picked some of these fixes, so check it with the commands under "How to check".
 4. **Still open in the device table** at the pin: `shading_rate_matches_vk = True,  # TODO confirm this` on the A829, the A810 comment about `has_fs_tex_prefetch`, delay slots kept at A6xx defaults by decision (`02a4cc622d8`). Details are in [10](10-adreno-hardware-generations.md#in-flux-at-the-pin) and [09](09-ir3-compiler.md#in-flux-at-the-pin).
 5. **Not tested by CI.** No A8xx board and no KGSL job runs in Mesa's CI ([01](01-tree-build-ci.md#pitfalls), P9). Every A8xx claim in a commit message was tested by its author on their own device.
 
@@ -90,7 +90,7 @@ The dated bring-up list is in [10, section 12](10-adreno-hardware-generations.md
 
 | Extension | Condition at the pin | On the A830 |
 |---|---|---|
-| Ray query, acceleration structures | `has_raytracing`: `has_ray_intersection` and, if the part has a software fuse, the fuse read from the kernel | Depends on the fuse value KGSL reports `[inferred]` |
+| Ray query, acceleration structures | `has_raytracing`: `has_ray_intersection` and, if the part has a software fuse, the fuse read from the kernel | The A830 entry has `has_sw_fuse` (from `a7xx_gen3`), so it depends on `KGSL_PROP_IS_RAYTRACING_ENABLED` (`tu_kgsl_get_raytracing()`, false if the query fails); the phone's value is unread `[inferred]` |
 | `VK_EXT_shader_subgroup_ballot` | `has_getfiberid` and `tu_subgroup_size()` ≤ 64 | Yes: gen8 sets `supports_double_threadsize = False` (`eb43e95d619`), so the subgroup is 64 `[inferred]`; `features.txt` says "tu/a830+" |
 | Calibrated timestamps, `VK_EXT_present_timing` | `has_persistent_counter` and `has_gpu_timestamp`; on KGSL only since `e4415d24616` (27.0) | 27.0 builds only |
 | `VK_KHR_performance_query` | Only with `TU_DEBUG=perfc` or `perfcraw` | Off by default |
@@ -124,7 +124,7 @@ The mechanisms are in [07](07-turnip-tiled-rendering.md). What changed:
 KGSL is the kernel interface on Android phones, the Fold 7 included ([15](15-turnip-on-android.md#5-the-kgsl-back-end-from-the-android-side)). In 2026 it received:
 
 - **A synchronisation rework**, late September to November: `9dea49d1334`, `1da50a1b940`, `e984ef294ea`, `baa85bd0782` ([05](05-turnip-architecture.md#pitfalls), P2 to P4).
-- **Probing that trusts the kernel's echo**, not its return code: `7395ae7494d` (cached-coherent memory on parts without it), `f23e88108d4` (sparse binding, where `KGSL_MEMFLAGS_VBO` existed without the bind ioctls).
+- **Probing that checks what the kernel did**, not only its return code: `7395ae7494d` (compares the flags the kernel echoes back, so cached-coherent memory is no longer assumed on parts without it), `f23e88108d4` (sparse binding probed with a real bind, since `KGSL_MEMFLAGS_VBO` existed without the bind ioctls).
 - **Fixes for allocation and lifetime**: `9f955af118d` (dma-buf fds of internal allocations leaked), `a1e9f888421` (KGSL frees addresses late, so capture/replay addresses collided), `df911094d36` and `cc656a6ce1e` (low-4 GiB placement, section 4), `b10b47de3d9` (a 256 GiB address-space fallback when the kernel does not report its size).
 - **Features**: `75fad9e2c4e` UBWC 5 and 6, `e4415d24616` calibrated timestamps, `458b5869369` the Perfetto clock-sync rework.
 
@@ -135,10 +135,10 @@ KGSL is the kernel interface on Android phones, the Fold 7 included ([15](15-tur
 Mechanisms are in [09](09-ir3-compiler.md). The year's lines of work, with the commits to read:
 
 - **Gen8 encodings and timings** (2025, [09, section 5](09-ir3-compiler.md#5-the-instruction-set-and-isaspec)), then gen8 quirks: `6f1faceb6ab` (scalar ALU narrowing), `791d6d0fafe` (QCTDD10982019, 24 Nov).
-- **Hardware workarounds named by Qualcomm bug numbers** (`QCTDD…` quirks): `e582d67bc48`, `656669d2b0e`, `c503b0a1302` (July 2026), `2fae1d0db80` (Oct), `15d4459ec6d` (2 Dec). Quirks moved from `*_quirk` properties into a `quirks` struct read with `FD_QUIRK()` and `IR3_QUIRK()` (`freedreno_dev_info.h`, `ir3_compiler.h`).
+- **Hardware workarounds named by Qualcomm bug numbers** (`QCTDD…` quirks): `e582d67bc48`, `656669d2b0e`, `c503b0a1302` (written July, landed 23 Sep 2026), `2fae1d0db80` (Oct), `15d4459ec6d` (2 Dec). Quirks moved from `*_quirk` properties into a `quirks` struct read with `FD_QUIRK()` and `IR3_QUIRK()` (`freedreno_dev_info.h`, `ir3_compiler.h`).
 - **Alias instructions** (`alias.tex`, `alias.rt`, Jan 2025) are still being fenced in: `1446d7f9e75`, `2bbd85f5484`, `8511f446715` (Nov 2026).
-- **Sync flags and the scheduler**, reworked in November 2026 (`9e285a37f99`, `046f0aea54f`, `a4a7807c0c5`).
-- **Shared-register RA and spilling** (`fa22b0901af`, 2024) drew five fixes, the most of any ir3 commit.
+- **Sync flags and the scheduler**, reworked in late November 2026 (`9e285a37f99`, `046f0aea54f`, both 25 Nov; `a4a7807c0c5`, 2 Dec).
+- **Shared-register RA and spilling** (`fa22b0901af`, landed Feb 2024) drew 11 `Fixes:` in the log since June 2024 (5 of them in 2025–2026), tied with the register spiller `613eaac7b53` for the most of any ir3 commit.
 - **Validation added as a safety net**: `48e987b0bc4` (`ir3_lower_copies_validate.c`, Oct 2026) and the SSA-dominance check that caught `7e40a350598`.
 - **A5xx and older** get attention again from Dmitry Baryshkov and Emma Anholt (Sep to Dec 2026). These commits touch shared files (`ir3_legalize.c`, `ir3_ra.c`), so rebase conflicts with A7xx/A8xx work come from there.
 
@@ -170,7 +170,7 @@ The semantic trap is `ffma`: old code that emitted `ffma` for "multiply-add, fus
 The rules are in [00](../00-ai-rules.md#mesa). The history adds three facts `[log]`:
 
 1. **The disclosure rule is older than `AGENTS.md`.** `f015600c89a` ("docs: add AI disclosure requirements", landed 6 Apr 2026) added the trailers to `docs/submittingpatches.rst` in the form `Assisted-by: TOOL (OPTIONAL: MODEL)`. `015ae9847e4` added `AGENTS.md` on 16 Sep, and `cd876c445d8` ("docs: prohibit advertising the model", written 20 Oct, landed 22 Oct) changed the scheme from "suggest" to "require", fixed the trailer text to `Assisted-by: LLM` and `Generated-by: LLM`, and added "Do not advertise the model." Trailers that name a tool or model are therefore legitimate before 22 Oct 2026 and wrong after it.
-2. **Adoption.** Commits with an `Assisted-by:` or `Generated-by:` trailer, tree-wide, by landing month: 0 in January to March, 18 of 1,308 in April, 212 of 1,769 in September, 548 of 2,204 in October, 663 of 2,275 in November. Under `src/freedreno/`, 292 of 1,434 commits in 2026 carry one.
+2. **Adoption.** Commits with an `Assisted-by:` or `Generated-by:` trailer, tree-wide, by landing month (committer date in UTC, each commit's `%ct` counted; `git log --since/--until` gives slightly different totals): 0 in January to March, 18 of 1,303 in April, 212 of 1,801 in September, 550 of 2,232 in October, 644 of 2,233 in November. Under `src/freedreno/`, 292 of 1,434 commits in 2026 carry one.
 3. **The rule is not enforced by tooling.** 62 commits that landed after `cd876c445d8` (22 Oct 2026) still carry a trailer that names a tool or a model. Do not copy a trailer from a recent commit; write `Assisted-by: LLM` or `Generated-by: LLM` exactly. `afe1e0d5026` shows the correct form.
 
 ## 12. Who works on what (2026, from the log)
@@ -185,13 +185,13 @@ Only to tell a reader whose commits to study and who reviews an area. Counts are
 | `src/compiler/nir/` | Georg Lehmann 279, Rhys Perry 93, Marek Olšák 86 | Georg Lehmann 194, Alyssa Rosenzweig 194, Rhys Perry 117 |
 | `src/vulkan/runtime/` | Samuel Pitoiset 47, Konstantin Seurer 35, Lionel Landwerlin 20 | Samuel Pitoiset 37, Natalie Vock 32, Yiwei Zhang 21 |
 
-Turnip commits rarely carry `Reviewed-by:` (87 trailers on 607 commits): review happens as GitLab approvals that the log does not record `[inferred]`. NIR, by contrast, records review in trailers. By topic in the Turnip log: Danylo Piliaiev (KGSL, LRZ, blits, queries, most bug fixes), Connor Abbott (FDM, tiling, concurrent binning, the CP), Rob Clark (gen8, registers, decode tools), Valentine Burley (subgroups, A702, Android, CI), Dhruv Mark Collins (autotune, visibility streams), Karmjit Mahil (MSRTSS, Perfetto), Emma Anholt (sparse, formats, A5xx), Job Noorman (ir3 RA, scheduler, aliases). [02, section 8](02-contributing-and-style.md#8-who-reviews-these-areas) has `CODEOWNERS`, which has no entry for `src/freedreno/`.
+Turnip commits rarely carry `Reviewed-by:` (87 trailers on 607 commits), although `docs/submittingpatches.rst` asks for the tags; review presumably happens in GitLab (approvals or comments) without being copied into trailers `[inferred]`, not checked because GitLab was unreachable. NIR, by contrast, records review in trailers. By topic in the Turnip log: Danylo Piliaiev (KGSL, LRZ, blits, queries, most bug fixes), Connor Abbott (FDM, tiling, concurrent binning, the CP), Rob Clark (gen8, registers, decode tools), Valentine Burley (subgroups, A702, Android, CI), Dhruv Mark Collins (autotune, visibility streams), Karmjit Mahil (error paths, BO naming, shader cache, Perfetto), Emma Anholt (error paths and leaks, what is advertised, A5xx), Job Noorman (ir3 RA, scheduler, aliases). [02, section 8](02-contributing-and-style.md#8-who-reviews-these-areas) has `CODEOWNERS`, which has no entry for `src/freedreno/`.
 
 ## 13. Outside the tree
 
 GitLab could not be reached, so merge requests in flight, issue threads and review discussions were not read. General web search failed (3 Dec 2026). One index page could be read: Phoronix's search page for "Turnip" (`https://www.phoronix.com/search/Turnip`, read 3 Dec 2026) `[web]`. Only the headlines and dates there were read, not the articles:
 
-- "Qualcomm Posts Initial Open-Source GPU Driver Patches For Adreno 800 Series" (30 Sep 2025);
+- [lead] "Qualcomm Posts Initial Open-Source GPU Driver Patches For Adreno 800 Series" (30 Sep 2025): not on that page when it was re-read on 3 Dec 2026; find the article itself before citing it;
 - "Mesa 26.0 Lands Initial Support For Adreno Gen 8 - Including For The Snapdragon X2" (8 Dec 2025) and "Adreno Gen 8 Vulkan Graphics Merged For Mesa 26.0 To Support The Snapdragon X2" (20 Jan 2026), consistent with `a9f05399ae4` landing on 20 Jan;
 - "Steam Frame Using Mesa's Turnip Vulkan Open-Source Driver" (21 Nov 2025) and "Valve's Work On Foveated Rendering For The Open-Source Turnip Driver On The Steam Frame" (30 Sep 2026), consistent with the FDM work in section 6 `[inferred]`.
 
@@ -200,7 +200,7 @@ GitLab could not be reached, so merge requests in flight, issue threads and revi
 ## Pitfalls
 
 - **P1. Dating a feature by its author date.** `f5bf54ac837` was written in April 2026 and landed on 23 Sep (26.3). Use `git merge-base --is-ancestor` against the branch-point tags.
-- **P2. Assuming a fix on `main` reached the newest release.** Only commits with a usable `Fixes:`, `Backport-to:` or `Cc: mesa-stable` are nominated (`resolve_nomination()`); `cc656a6ce1e` and `5b2db4b8e3e` have none (section 4). Check `git log mesa-26.3.0..mesa-26.3.1 --grep="cherry picked from commit <full hash>"`.
+- **P2. Assuming a fix on `main` reached the newest release.** Only commits with a usable `Fixes:`, `Backport-to:` or `Cc: mesa-stable` are nominated (`resolve_nomination()`); `cc656a6ce1e` and `2ce86eedc5d` have none, while `5b2db4b8e3e` has a `Fixes:` and was picked (section 4). Check `git log 26.3-branchpoint..mesa-26.3.1 --grep="cherry picked from commit <full hash>"`; a range starting at `mesa-26.3.0` misses picks made during the release candidates, as `5b2db4b8e3e`'s was.
 - **P3. Trusting the release notes' feature list.** It named five Turnip items in 2026; section 3 lists over thirty.
 - **P4. Trusting `features.txt` for a per-GPU answer.** It has no column for KGSL or for the fuse-dependent ray tracing; `get_device_extensions()` has.
 - **P5. Porting an out-of-tree patch by fixing compile errors one at a time.** The `ffma` change compiles and changes meaning; read section 9's table first.
@@ -213,7 +213,7 @@ cd <mesa>
 # Which release first contains a commit (prints the first branch point that has it):
 for b in 26.0 26.1 26.2 26.3; do git merge-base --is-ancestor <hash> $b-branchpoint && { echo $b; break; }; done
 # Was it backported to 26.3.x?
-git log --oneline mesa-26.3.0..mesa-26.3.1 --grep="cherry picked from commit $(git rev-parse <hash>)"
+git log --oneline 26.3-branchpoint..mesa-26.3.1 --grep="cherry picked from commit $(git rev-parse <hash>)"
 # What moved in Turnip since the pin:
 git log --no-merges --format='%h %cd %an | %s' --date=short d6cc2dc2e495..origin/main -- src/freedreno/vulkan src/freedreno/common
 # A8xx work since the pin:
@@ -227,7 +227,7 @@ awk '/^get_device_extensions\(/,/^}/' src/freedreno/vulkan/tu_device.cc
 - 26.3.2 was due 2 Dec 2026 and is not tagged in the pinned tree; check `git tag` for `mesa-26.3.2` and whether it picked `cc656a6ce1e`.
 - The A8xx device entries, quirks and VPC cache (November 2026, [10](10-adreno-hardware-generations.md#in-flux-at-the-pin)).
 - The autotuner's history handling (10 to 20 Nov 2026) and the visibility-stream IB2 change (`0bcc50d880b`, 1 Dec).
-- `tu_cs.cc` and `tu_queue.cc` threading primitives were converted to Mesa's `mtx_t` and `u_cnd_monotonic` on the pin day (`03cb1ebc72d`, `1eda96238b6`).
+- The threading primitives in `tu_device.cc`, `tu_queue.cc` and `tu_knl_kgsl.cc` were converted to Mesa's `mtx_t` and `u_cnd_monotonic` on the pin day (`03cb1ebc72d`, `1eda96238b6`).
 - The extension generators (`20781acc45e`, `edc15313ddb`).
 
 ## Terms
@@ -245,7 +245,7 @@ awk '/^get_device_extensions\(/,/^}/' src/freedreno/vulkan/tu_device.cc
 
 - Merge requests open at the pin, issue threads and review comments (GitLab unreachable).
 - Gallium freedreno (the GL driver) beyond the shared files, and every non-freedreno driver.
-- A per-commit check of each 26.x point release; only 26.3.0..26.3.1 was examined for picks.
+- A per-commit check of each 26.x point release; only `26.3-branchpoint..mesa-26.3.1` was examined for picks.
 - The content of the Phoronix articles in section 13 (headlines only).
 - Whether the Fold 7's KGSL reports the ray-tracing fuse as set: needs `vulkaninfo` on the phone.
 

@@ -292,7 +292,7 @@ Part-of: <https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46396>
 **Traps:**
 - **Conflicts in expectation files** are the commonest (as above); resolve them to what the stable branch's CI expects.
 - **A fix for a commit that is not in the branch** is never nominated, and its `Backport-to:` is ignored.
-- **Check before asking.** `git log --oneline mesa-26.3.0..mesa-26.3.1 --grep="cherry picked from commit <full hash>"` shows whether it is already there.
+- **Check before asking.** `git log --oneline 26.3-branchpoint..mesa-26.3.1 --grep="cherry picked from commit <full hash>"` shows whether it is already there (start at the branch point: picks made before 26.3.0 are not after `mesa-26.3.0`).
 
 ## Invariants
 
