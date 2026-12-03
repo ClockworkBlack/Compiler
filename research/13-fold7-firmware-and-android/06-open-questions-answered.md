@@ -1,6 +1,6 @@
 # 06 Open questions, answered
 
-> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
 
 The first draft ended with 15 questions for the phone. Sources and the phone's own log of 1 December now answer seven of them fully and six in part; two still need only the phone or a Samsung account. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* eight fully and five in part, since `f7 doctor` (2 Dec) answered question 1. Four new questions came out of the checks (16–19). Each entry gives the answer now, its label, and the command that settles what is left. The draft's other unconfirmed points, deductions and leads are answered claim by claim in [07-verification-ledger.md](07-verification-ledger.md).
 

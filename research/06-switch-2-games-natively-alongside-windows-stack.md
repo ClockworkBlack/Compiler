@@ -10,6 +10,7 @@
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
 > - Turnip is 1.5–2× slower than the system driver in Ocarina (corrected 3 December 2026: 22–25.6 against 18 fps in the one same test, on an Adreno 840)
 > - Anka issue #16 does not apply to the Fold 7 (corrected 3 December 2026: the maintainer reads it as the game's own code, like #12 on an Adreno 830)
+> - Samsung RAM Plus is compressed RAM, not storage swap (corrected 3 December 2026 by [report 13, firmware and Android](13-fold7-firmware-and-android/06-open-questions-answered.md), answer 18: it is zram, and the same-chip kernel can also write compressed pages back to storage; which the owner's phone does is unread)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md), [report 04](04-native-arm64-builds-vs-avx-translation.md) and [report 05](05-day-one-system-for-new-recompilations.md). It corrects several items in report 05 (table in §1). Lightly edited for this repository: quotations were shortened or paraphrased, first-person phrasing and private usernames were removed, and the source list was appended at the end. Mirrors, look-alike repositories, third-party download and launcher pages, unvetted forks and low-quality secondary sites were left out of that list. Measured facts are kept apart from inference and estimates. No dumping procedure is given or endorsed. General information, not legal advice.
 
@@ -196,7 +197,7 @@ The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today 
   - Ocarina-specific 12 GB caps are in the preview line.
 - **No-root mitigations.**
   - Close background apps, and don't keep GameNative running in the background.
-  - RAM Plus. *Corrected:* it is compressed RAM (zRAM), not storage swap, and it adds no physical memory. Leave it at default and measure ([report 07](07-closing-open-challenges-banana-anka.md), §3.3).
+  - RAM Plus. *Corrected:* it is compressed RAM (zRAM), not storage swap, and it adds no physical memory. Leave it at default and measure ([report 07](07-closing-open-challenges-banana-anka.md), §3.3). *Corrected 3 Dec 2026 ([report 13, firmware and Android](13-fold7-firmware-and-android/06-open-questions-answered.md), answer 18):* it is zram, but the same-chip kernel can also write compressed pages back to storage (`CONFIG_ZRAM_WRITEBACK=y`). Which the owner's phone does is unread: `adb shell cat /proc/swaps`, then `adb shell cat /sys/block/zram0/backing_dev` (a path there means write-back to storage).
   - Battery: Unrestricted for the runner.
   - The phantom-process ADB setting (report 05) does not protect a foreground game from the low-memory killer.
 - **12 GB realism:** playable in sessions, with a real risk of kills in heavy areas. 16 GB removes most of it.

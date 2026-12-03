@@ -11,6 +11,7 @@
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
 > - Banana Native was measured at about 26–30 fps in Kokiri Forest on an Adreno 840 (corrected 3 December 2026: that is its wiki's figure; the one test in its game note gave 22–25.6 fps against 18 on Turnip)
 > - The A830 may share a native mesh path with the 8 Elite Gen 5 (still unverified, and less likely: the AQE firmware files differ; refined by the Adreno 830 report)
+> - The kernel's page size and version are open (answered from the firmware by [report 13, firmware and Android](13-fold7-firmware-and-android/06-open-questions-answered.md), answer 3: 6.6.57-android15-8 with 4 KB pages on One UI 8.0; not yet read on the owner's phone)
 
 > Research report compiled by Claude on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md) through [report 07](07-closing-open-challenges-banana-anka.md). Device: Samsung Galaxy Z Fold 7, model **SM-F966U1** (US unlocked). It turns reports 01–07 into a buildable plan for a "Wine/Proton-like" layer covering GTA V, the Switch 2 *Ocarina of Time* recompiles and NFL Street Reborn. Labels: **measured** = a named source measured it; **estimate** = a projection; **unverified** = claimed, not reproduced. General information, not legal advice.
 
@@ -242,7 +243,7 @@ Own every game. Never redistribute or commit game images, ROMs, recompiled or li
 ## 10. Open questions
 
 - Does GameNative 1.4.1 start cleanly on F966U1UESECZK2, and has PR #2520 shipped in a release?
-- Does the Fold 7 kernel use 4 KB or 16 KB pages, and which kernel version does it run?
+- Does the Fold 7 kernel use 4 KB or 16 KB pages, and which kernel version does it run? *Corrected 3 Dec 2026 ([report 13, firmware and Android](13-fold7-firmware-and-android/06-open-questions-answered.md), answer 3):* answered from the firmware: 6.6.57-android15-8 with 4 KB pages on One UI 8.0 (another Fold 7 reports a 4,096-byte page size); One UI 8.5 and 9 keep the branch and the page size. Still to read on the owner's phone: `adb shell uname -r` and `adb shell getconf PAGE_SIZE`.
 - Can a VSync-on gamescope-WSI path on Turnip A8xx or the stock driver meet DXVK 3.2's present-timing conditions?
 - Is GameNative's FEX build "2611-gn-7" or "-gn-8"?
 - Does Reborn 3.0's patched image run in Dolphin 2609b on Android?

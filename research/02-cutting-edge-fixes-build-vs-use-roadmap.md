@@ -9,6 +9,9 @@
 > - No Play/Galaxy Store-updatable GPU driver was found for the S25 or Fold 7 (corrected by report 13)
 > - GameNative v1.4.0 shipped Turnip Gen8 V38 as the default A8xx driver (corrected by [research/gamenative](gamenative/02-what-gamenative-sets-on-a-fold-7.md): the Adreno 830 default is Turnip Gen8 V30)
 > - Upstream Turnip's ray queries work on the A830 (only where the kernel's fuse reports ray tracing enabled; unknown on the Fold 7) (corrected by the Adreno 830 report)
+> - The system Qualcomm driver (0800.64.8) is the stable fallback for any game (corrected by the [Adreno 830 report](adreno-830/README.md): the phone runs 512.800.39, and it is a fallback for DirectX 11 games only; a DirectX 12 game would most likely stop at feature level 11_1 on it)
+> - Banners-Turnip A8xx, Turnip v27.0.0-R1, the v26 builds and Qualcomm 842.6 are rungs of the Fold 7's driver order (corrected by the Adreno 830 report, [turnip-adreno830/03](turnip-adreno830/03-community-builds.md) and [research/gamenative/03](gamenative/03-components-for-the-adreno-830.md): Banners' A8xx variant raises shared memory to 64 KiB, which fails conformance on an Adreno 830, so try a Banners-AIO build dated 24 November or later; R1 and the v24–v26 builds are for the Adreno 6xx/7xx, 842.x for the Adreno 840)
+> - GMEM rendering can hang the A830, so retry a hanging build with `TU_DEBUG=sysmem` (corrected by the Adreno 830 report: the builders describe a glitchy picture; `sysmem` is for that, `flushall` for a hang)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md). Lightly edited for this repository: a few long quotations were shortened or paraphrased, links to repackaged driver downloads of unclear provenance were left out of the source list, and the source list was appended at the end. General information, not legal advice.
 
@@ -58,7 +61,7 @@ The best path today is to stay on a Wine/Proton-style stack, not to build a reco
   - Compute shared memory above 32 KiB fails conformance tests on an Adreno 830.
   - A Mesa commit on 2026-11-19 (d6007622) regrouped A8xx VPC cache sizes with two typos (65×1024 for the A830/A840 group); the fix is MR 46551 (Artem Peshkov). *Corrected:* it is merged, as Mesa main commit 901c006e on 2026-11-20. The Banners-Turnip README line that still lists it as a carried patch is stale ([report 03](03-running-recompiled-ports-and-open-questions.md), B2). Use a build dated after November 20.
   - Two KGSL-backend bugs found by Banners-Turnip were fixed upstream in MR 44838 on 2026-10-08.
-  - whitebelyash's gen8 builds note GMEM rendering can page-fault or hang on the A830; the workaround is `TU_DEBUG=sysmem`.
+  - whitebelyash's gen8 builds note GMEM rendering can page-fault or hang on the A830; the workaround is `TU_DEBUG=sysmem`. *Corrected 3 Dec 2026 ([the Adreno 830 report](adreno-830/README.md), section 3.5):* the builders describe a glitchy picture ("write page faults"), not a hang. Use `sysmem` only when tiled rendering glitches, and `flushall` only to get past a hang; Turnip already draws DXVK and VKD3D-Proton games without tiles by default (same report, section 2).
   - Features upstream Turnip does not yet expose on the A830 (per faux123's driver notes): mesh shaders, ray-tracing pipelines (ray queries work), `VK_EXT_shader_object`, pipeline binaries, fragment-shader barycentrics.
 - **Kernel side:** Qualcomm's Akhil P Oommen posted the drm/msm A8xx series (v3, November 2025) adding the A8xx GMU and Adreno 840 / X2-85. That affects Linux laptops and Steam Frame-style devices, not the Fold 7's KGSL.
 
@@ -104,13 +107,13 @@ The best path today is to stay on a Wine/Proton-style stack, not to build a reco
 | Order | Driver | Where to get it | Evidence |
 |---|---|---|---|
 | 1 | **Turnip Gen8 V38** (GameNative bundled) via Wrapper | In-app (GameNative → container → Graphics) | *Corrected (FPS research 04):* added to GameNative's download list in v1.4.0; the default for an Adreno 830 is Turnip Gen8 V30, and the crowd data names no driver |
-| 2 | **Banners-Turnip A8xx**, newest build dated after Nov 20, 2026 (e.g. `v27.0.0-20261129-r2`) | github.com/The412Banner/Banners-Turnip/releases (import ZIP via Contents Manager) | A830-tested patches documented with conformance-test counts |
-| 3 | **Turnip v27.0.0-R1** or `turnip_v26.0.0_R6` / `v26.2.0_b3` | GameNative manifest / community | R6 used in the measured GTA V config; b3 fixed a One UI 8.5 issue (on 8 Gen 2) |
-| 4 | **System Qualcomm driver (0800.64.8)** via Wrapper | Built in | Most stable kernel interaction; older feature set |
-| 5 | **Qualcomm 842.6** (adrenotools) | Community repackaging only; provenance unclear | ArmSX3 ranks it first for A830; unofficial |
+| 2 | **Banners-Turnip A8xx**, newest build dated after Nov 20, 2026 (e.g. `v27.0.0-20261129-r2`) | github.com/The412Banner/Banners-Turnip/releases (import ZIP via Contents Manager) | A830-tested patches documented with conformance-test counts. *Corrected 3 Dec 2026 ([turnip-adreno830/03](turnip-adreno830/03-community-builds.md), sections 1 and 6):* the A8xx variant raises compute shared memory to 64 KiB, which its maker says fails conformance tests on an Adreno 830. Try the **Banners-AIO** zip dated 24 November or later: it keeps Mesa's 32 KiB and 64-lane waves, and its recipe was tested on an Adreno 830 |
+| 3 | **Turnip v27.0.0-R1** or `turnip_v26.0.0_R6` / `v26.2.0_b3` | GameNative manifest / community | R6 used in the measured GTA V config; b3 fixed a One UI 8.5 issue (on 8 Gen 2). *Corrected 3 Dec 2026 ([the Adreno 830 report](adreno-830/README.md), section 3.2; [research/gamenative/03](gamenative/03-components-for-the-adreno-830.md), section 1):* none is an Adreno 8xx driver. R1 is the A6xx/A7xx package of the V38 release, by its own label ("27.0.0-1 for a6xx/a7xx"), and the v24–v26 builds are for the Adreno 6xx/7xx by their names and GameNative's defaults (not tested); leave them alone on a Fold 7 |
+| 4 | **System Qualcomm driver (0800.64.8)** via Wrapper | Built in | Most stable kernel interaction; older feature set. *Corrected 3 Dec 2026 ([the Adreno 830 report](adreno-830/README.md), sections 3.1 and 7):* the owner's phone runs 512.800.39 (One UI 8.0); 0800.64.8 is One UI 9's build, not installed. It is a fallback for DirectX 11 games only: it has no sparse aliasing, so a DirectX 12 game would most likely stop at feature level 11_1 on it and should stay on Turnip |
+| 5 | **Qualcomm 842.6** (adrenotools) | Community repackaging only; provenance unclear | ArmSX3 ranks it first for A830; unofficial. *Corrected 3 Dec 2026 ([the Adreno 830 report](adreno-830/README.md), section 3.3; [research/gamenative/03](gamenative/03-components-for-the-adreno-830.md), section 1):* not for this phone: 842.x is an Adreno 840 package by its name and GameNative's defaults, and the GameHub-extracted 842.6 dates from 27 October 2025; leave it alone on a Fold 7 |
 | 6 | **Vortek** (Winlator 11.x) | github.com/brunodev85/winlator | Renders on 8 Elite; weak performance |
 
-If a Turnip build hangs or page-faults, retry it with `TU_DEBUG=sysmem` before discarding it.
+If a Turnip build hangs or page-faults, retry it with `TU_DEBUG=sysmem` before discarding it. *Corrected 3 Dec 2026 ([the Adreno 830 report](adreno-830/README.md), section 3.5):* `sysmem` is for a glitchy picture from tiled rendering; to get past a hang or `DEVICE_LOST`, use `flushall`, then `sysmem,flushall`, at a large frame-rate cost.
 
 ### 2.7 What you could build or contribute (drivers)
 
@@ -136,7 +139,7 @@ If a Turnip build hangs or page-faults, retry it with `TU_DEBUG=sysmem` before d
 | <15 FPS, "half speed" | Scheduler parks GTA5's heavy threads on small cores (seen on an 8 Gen 2); GameNative's pin doesn't reach launcher-started games | Pin `GTA5.exe` from inside the container. *Corrected:* mask `f8` fits the 8 Gen 2's layout. The 8 Elite has 2 prime + 6 performance cores and no small cores, so use the masks in report 03, B10, and don't pin to the two prime cores only | Measured on 8 Gen 2: halves FPS when it happens. Unverified on the 8 Elite |
 | 5–6 FPS | `WINEESYNC` disabled | Keep `WINEESYNC=1` | Measured: 5.7 FPS without |
 | Gradual slowdown after minutes | Thermal + GPU governor + possible GOS | Frame cap, GPU floor, cooler (3.4) | Partly measured |
-| Black screen / GPU hang | Turnip A8xx bug (GMEM, VPC cache typo, subgroup) | Switch build; `TU_DEBUG=sysmem`; build after Nov 20 | Maintainer reports |
+| Black screen / GPU hang | Turnip A8xx bug (GMEM, VPC cache typo, subgroup) | Switch build; `TU_DEBUG=sysmem`; build after Nov 20. *Corrected 3 Dec 2026 ([the Adreno 830 report](adreno-830/README.md), sections 3.2 and 3.5):* the GMEM fault is a glitchy picture, which `sysmem` cures; for a hang, `flushall`. The one hang report for the VPC typo was on an Adreno 840 | Maintainer reports |
 | Random crash late in session | Unsafe translator preset (e.g. `FEX_TSOENABLED=0`) | Keep TSO on for long sessions | Measured: 1 crash in ~10 runs with TSO off |
 
 ### 3.2 Best-known GTA V configuration (adapt to Fold 7)
@@ -195,7 +198,7 @@ The S25 Edge being both Samsung *and* the most reliable argues against "One UI i
 
 | Axis | Values |
 |---|---|
-| Driver | Gen8 V38 · Banners A8xx (post-Nov 20) · v27.0.0-R1 · system 0800.64.8 · (+`TU_DEBUG=sysmem` on failures) |
+| Driver | Gen8 V38 · Banners A8xx (post-Nov 20) · v27.0.0-R1 · system 0800.64.8 · (+`TU_DEBUG=sysmem` on failures). *Corrected 3 Dec 2026 ([the Adreno 830 report](adreno-830/README.md), sections 3.1, 3.2 and 3.5; [turnip-adreno830/03](turnip-adreno830/03-community-builds.md), section 6):* for Banners, the Banners-AIO zip dated 24 November or later; R1 is an A6xx/A7xx package, not an A8xx arm; the phone's system driver is 512.800.39, a fallback for DirectX 11 games only; `sysmem` only for tile-shaped glitches, `flushall` for a hang |
 | Translator | FEX 2611-gn-8 INTERMEDIATE · FEX + `FEX_TSOENABLED=0` · Box64 0.4.4 (x86-64 Proton) |
 | Wine | Proton 11.0-2 (latest GameNative build) ARM64EC · Proton 10 fallback |
 | DX | DXVK 3.1.1 · DXVK 2.4.1 gplasync |

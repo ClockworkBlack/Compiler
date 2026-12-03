@@ -1,6 +1,8 @@
 # 02 · Every open question, answered
 
-> Checked on 2 December 2026 against primary sources: the projects' own git history (tags, commits, pull-request heads and submodule pointers, read with `git`), release pages, and vendor or press pages where no code exists. Nothing here was measured on the owner's Fold 7. Where this file and the raw report ([01](01-deep-research-report.md)) disagree, this file wins; where it and [STATE.md](../STATE.md) disagree, STATE.md wins.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
+
+> Checked on 2 December 2026 against primary sources: the projects' own git history (tags, commits, pull-request heads and submodule pointers, read with `git`), release pages, and vendor or press pages where no code exists. *Corrected 3 Dec 2026 (questions 8 and 10 below):* the readings span 2–3 December 2026 (UTC); the YurNLator tag and Mesa main at `a41b0ca` are dated 3 Dec. Nothing here was measured on the owner's Fold 7. Where this file and the raw report ([01](01-deep-research-report.md)) disagree, this file wins; where it and [STATE.md](../STATE.md) disagree, STATE.md wins.
 >
 > Labels: **[F7]** measured on the owner's Fold 7 · **[8E]** another Snapdragon 8 Elite / Adreno 830 device · **[other]** other hardware · **[doc]** source code, commit, tag, release notes or documentation · **[vendor]** vendor statement · **[report]** user or press report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 >
@@ -10,14 +12,14 @@
 
 | # | Question | Short answer |
 |---|---|---|
-| 1 | Is there a vkd3d-proton `hybrid_patchable` fix for GTA V Enhanced? | **Yes, since 19 Aug 2026, in VKD3D-Proton 3.1**, which GameNative offers. Valve's Proton 11.0-3 does not carry it; Proton Experimental and bleeding-edge do |
+| 1 | Is there a vkd3d-proton `hybrid_patchable` fix for GTA V Enhanced? | **Yes, since 19 Aug 2026, in VKD3D-Proton 3.1**, which GameNative offers. *Corrected 3 Dec 2026 (question 1 below):* merged on 19 Aug 2026; the v3.1 tag that contains it is dated 28 Oct 2026. Valve's Proton 11.0-3 does not carry it; Proton Experimental and bleeding-edge do |
 | 2 | What changed in FEX 2611-gn-13? | Only "code map" recording on top of gn-8's patch series. No change to speed or compatibility while code maps are off |
 | 3 | Does the Fold 7's kernel have `/dev/ntsync`? | **No** (expected). The Fold 7 runs Android's 6.6 kernel; the driver was only finished in Linux 6.14. GameNative uses its userspace ntsync instead |
 | 4 | Do Wine apps work on Android 17 with custom Adreno drivers? | GameNative's fix (#2520) is only in the 1.4.2 prerelease tag, with no APK yet. The shared library's own fix is unmerged. DroidDeck runs on Android 17 Adreno phones. No GameNative report found |
 | 5 | Can the Fold 7 run Proton in Android's Linux Terminal with GPU acceleration? | **No.** The Terminal is not available on the 8 Elite; Snapdragon support starts with the 8 Elite Gen 6. GPU acceleration exists only on the Pixel 10 |
 | 6 | Does the Oryon CPU have a hardware TSO mode? | **No evidence of one.** Only Apple's chips have it. FEX uses ARM's LRCPC instructions instead |
 | 7 | Official Qualcomm drivers newer than 512.800.39? | Only inside Samsung firmware: One UI 8.5 (V@0800.64.7) and One UI 9 (V@0800.64.8). There is no official standalone driver channel for phones |
-| 8 | Current GameHub, MiceWine, YurNLator and WinNative versions? | GameHub 6.3.2; GameHub Lite 5.1.8; MiceWine's app repository is no longer public; YurNLator 1.2.0 (2 Dec); WinNative 0.8.0-beta (11 Oct) |
+| 8 | Current GameHub, MiceWine, YurNLator and WinNative versions? | GameHub 6.3.2; GameHub Lite 5.1.8; MiceWine's app repository is no longer public; YurNLator 1.2.0 (2 Dec) *Corrected 3 Dec 2026 (question 8 below):* its tag is dated 3 Dec 2026 (UTC); WinNative 0.8.0-beta (11 Oct) |
 | 9 | Status of proton-wine PRs #142 and #122? | Both merged. #122 is in F7 Wine. **#142 is not**: F7 Wine is built from `a23e5548d1`, GameNative's own release from `63a44331fa`. GameNative's default `proton-11.0-2-arm64ec-13` is that release and contains #142 (confirmed inside the package, [03](03-error-433-upstream-and-default-build.md)) |
 | 10 | Mesa A8xx state, and the newest Turnip builds? | Mesa 26.3.0 (9 Nov) has the 8 October KGSL wait fixes; most A8xx fixes since mid-October are only on Mesa main. Newest builds: StevenMXZ v40 (23 Nov), Banners-Turnip 20261202 (2 Dec) |
 | 11 | Any FEX-vs-Box64 benchmark on a Snapdragon 8 Elite? | **Still none** |
@@ -100,7 +102,7 @@
 
 **Answer: still unproven for GameNative. Keep the "do not update" decision.**
 
-- **GameNative #2520** fixes a start-up crash in adrenotools' linker-namespace bypass under Android 17 [doc]. Its author tested on a Pixel 10 Pro XL beta and says custom drivers on an Adreno phone with Android 17 are unverified (raw report, topic 8).
+- **GameNative #2520** fixes a start-up crash in adrenotools' linker-namespace bypass under Android 17 [doc]. Its author tested on a Pixel 10 Pro XL beta and says custom drivers on an Adreno phone with Android 17 are unverified (raw report, topic 8). *Corrected 3 Dec 2026 ([the Adreno 830 horizon fact-check](../adreno-830/notes/verification/horizon.verify.md), horizon-21 and finding 10):* read in the PR itself, the crash was seen on a Pixel 10 Pro XL with an Android 17 beta; the fix was tested on an AYN Odin 3 (Android 15, Adreno 830) and, as a small test program, on a Retroid Pocket 6 (Android 13). The PR says "Custom drivers on an Adreno device with Android 17 are unverified."
   - It was merged on 27 Nov 2026 (`7a79381`). It is in the `v1.4.2-prerelease` tag of 2 Dec, not in v1.4.1 [doc].
   - No APK is attached to that prerelease [doc, see question 18].
 - **The shared library is still unfixed upstream** [doc]:
@@ -231,9 +233,9 @@ StevenMXZ's repository is now called `Adreno-Tools-Drivers`. whitebelyash's own 
 
 **What it means for the Fold 7** [inferred]:
 - GameNative's "Turnip Gen8 V38" is StevenMXZ's V38. Built after 8 Oct from Mesa main, it carries the KGSL wait fixes.
-- "Turnip Gen8 V30", GameNative's default for Adreno 8xx, is a build of about 1 May 2026 (FPS research 04). It predates those fixes and Mesa 26.1's A830 enablement.
+- "Turnip Gen8 V30", GameNative's default for Adreno 8xx, is a build of about 1 May 2026 (FPS research 04). It predates those fixes and Mesa 26.1's A830 enablement. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.2):* V30 is the default for the Adreno 830–839 only, and its source already has the Adreno 830 entry (UBWC 5 and 6, LRZ on). It does lack the 8 October KGSL wait fix, which V38 has.
 - The DirectX 12 probe passed on V30 [F7].
-- Before Enhanced's first start, run the probe once on V38 (ENHANCED.md step 5); if it passes, use V38 for Enhanced. Keep the A/B for Legacy (DX11) as FPS research 04 describes.
+- Before Enhanced's first start, run the probe once on V38 (ENHANCED.md step 5); if it passes, use V38 for Enhanced. *Corrected 3 Dec 2026 ([ENHANCED.md](../../kit/wine/ENHANCED.md), step 2):* that run is item 5 of its step 2, "run the probe"; its step 5 is "play". Keep the A/B for Legacy (DX11) as FPS research 04 describes.
 
 ## 11. FEX against Box64 on a Snapdragon 8 Elite
 

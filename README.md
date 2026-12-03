@@ -47,7 +47,7 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 |---|---|---|
 | GN 01 | [Which GameNative to run](research/gamenative/01-builds-and-versions.md) | 1.4.1, the 1.4.2 prerelease and what it adds, the GitHub and Play builds, our F7 build on 1.4.2 (the patches apply) |
 | GN 02 | [What GameNative sets on a Fold 7](research/gamenative/02-what-gamenative-sets-on-a-fold-7.md) | Every default for an Adreno 830, the screen-size rule on a foldable, power defaults, Samsung-only rules |
-| GN 03 | [Components for the Adreno 830](research/gamenative/03-components-for-the-adreno-830.md) | Drivers, Wine, FEX, DXVK, VKD3D and Box64 builds sorted for this GPU; DXVK 3.x needs Vulkan 1.4 |
+| GN 03 | [Components for the Adreno 830](research/gamenative/03-components-for-the-adreno-830.md) | Drivers, Wine, FEX, DXVK, VKD3D and Box64 builds sorted for this GPU; DXVK 3.x needs Vulkan 1.4. *Corrected 3 Dec 2026 ([upstream-dxvk/20](research/upstream-dxvk/20-dxvk-on-the-fold-7.md), section 2):* DXVK's code asks for Vulkan 1.3 plus its required features, so GameNative's 1.3 does not block DXVK 3.x |
 | GN 04 | [Features and settings](research/gamenative/04-features-and-settings.md) | Every feature with its menu path and a Fold 7 verdict; other Fold 7 owners' results |
 | GN 05 | [The anti-cheat mode](research/gamenative/05-anti-cheat-mode.md) | "Enable anti-cheat" (1 Dec 2026): how it works, its cost and its risk |
 | GN 06 | [Uploads and privacy](research/gamenative/06-privacy-and-uploads.md) | What the app sends, the switches, and the exportable run file |

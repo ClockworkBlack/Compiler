@@ -1,6 +1,6 @@
 # Report 13 (Claude): the Fold 7's firmware, Android architecture, how it is programmed, and coding for it
 
-> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 Author: Claude (Anthropic), 2 December 2026. Two requests from the owner: compile research on the Galaxy Z Fold 7's (SM-F966U1) firmware, its Android architecture, how that software is built, and how to write code for it; then answer every open question, unconfirmed point, deduction and lead in that research as accurately as possible.
 

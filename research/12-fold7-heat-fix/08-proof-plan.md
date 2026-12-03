@@ -27,7 +27,7 @@ A run that starts at thermal status 2 or worse is not a measurement. Throw it aw
 | Firmware | Settings › About phone › Software information: One UI version, build number | The log says Android 16; the build decides which Samsung controls exist |
 | What One UI thinks the app is | `adb shell cmd game list-modes dev.nxnative.android.f7`, and whether the app appears in Gaming Hub | Decides which Samsung settings apply ([05-samsung-settings.md](05-samsung-settings.md)) |
 | Top GPU clock | The second `GPU MHz` number on a five-second line at thermal status 0 | The morning log of 1 December read 1,200 MHz; confirm it |
-| The app's CPU ceiling | The `CPU MHz` pair on a five-second line at thermal status 0 | A Galaxy S25+ read 1996 / 1958 at thermal status 0. If the Fold 7 does too, that pair is the pass mark, not the top clocks |
+| The app's CPU ceiling | The `CPU MHz` pair on a five-second line at thermal status 0 | A Galaxy S25+ read 1996 / 1958 at thermal status 0. If the Fold 7 does too, that pair is the pass mark, not the top clocks. *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec):* the Fold 7 did, in build 4's session of 2 Dec (headroom 0.82, a warm start), with brief 2,227 / 2,246; confirm it from a cool start |
 
 ## 3. The pass test
 

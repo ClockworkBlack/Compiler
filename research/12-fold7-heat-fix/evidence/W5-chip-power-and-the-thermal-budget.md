@@ -1,5 +1,7 @@
 # Evidence W5: Chip power and the thermal budget
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 One research pass gathered these findings and a second, skeptical pass tried to refute each one against its sources. Where the second pass corrected a finding, the corrected wording is shown and the first wording is dropped.
 
 | ID | Finding | Kind | Applies to | Re-check | What it means for the fix |
@@ -175,5 +177,5 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - Real GPU watts per clock step on this phone: none is published. Log battery power next to the GPU MHz line to replace the estimate.
 - The reviews do not say whether the Fold 7 was folded or open during stress tests. Measure steady watts folded and unfolded directly (30-minute fixed load, read watts once headroom is flat).
 - Is a prime core at about 2.5 GHz cheaper than a performance core at about 3 GHz for the replay thread? No published per-core figure; needs an A/B run with thread affinity.
-- Can the app or adb shell read gpu_busy_percentage, gpu_clock_stats and thermal_pwrlevel under One UI 8? The runner already reads clock and cap on this phone. *Partly answered (3 Dec 2026, research/adreno-830):* apps read clock and cap on this phone; the shell is untested (that report's test 2). `gpu_clock_stats` is busy time per step, not residency.
+- Can the app or adb shell read gpu_busy_percentage, gpu_clock_stats and thermal_pwrlevel under One UI 8? The runner already reads clock and cap on this phone. *Partly answered (3 Dec 2026, research/adreno-830):* apps read clock and cap on this phone; the shell is untested (that report's test 2). `gpu_clock_stats` is busy time per step, not residency. *Corrected 3 Dec 2026 ([STATE.md](../../STATE.md), "The phone"):* the shell has been tried in part: `f7 doctor` on 2 Dec found the GPU clock not readable over adb on this firmware (its check reads `gpuclk`, `max_pwrlevel` and `thermal_pwrlevel` together, so which of them failed is not recorded); `gpu_busy_percentage` and `gpu_clock_stats` were not tried.
 - Does Samsung's system move max_pwrlevel from userspace in answer to ADPF reports, as the runner's notes show the Odin 3's system does?

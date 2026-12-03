@@ -1,5 +1,7 @@
 # FPS research 04: GTA V in GameNative: holding 30 fps under translation
 
+> *Corrected 3 Dec 2026:* 8 statements below were overturned by later work; each is marked where it stands.
+
 > Compiled on 2 December 2026 for a Samsung Galaxy Z Fold 7, SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, 12 or 16 GB, no root, bare phone). The owner's phone runs Android 16 (SDK 36) by its own logs; One UI 9 / Android 17 exists for the model and is not installed. It covers GTA V story mode in GameNative: app state, the limiting factor, the measurements that name a device, the cap, stack and in-game settings, session survival and the Enhanced edition. Nobody has made a controlled measurement of this game on a Fold 7. Labels: **[F7]** measured on a Fold 7 · **[8E]** measured on another Snapdragon 8 Elite / Adreno 830 device · **[other]** other hardware · **[doc]** source, release notes or documentation · **[vendor]** vendor statement · **[report]** user report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 
 ## Bottom line
@@ -16,7 +18,7 @@
 
 ## 1. Where things stand
 
-**Releases.** The newest release is v1.4.1 (25 November 2026). Master has since gained, unreleased [doc]:
+**Releases.** The newest release is v1.4.1 (25 November 2026). Master has since gained, unreleased [doc]: *Corrected 3 Dec 2026 ([GameNative 01](../gamenative/01-builds-and-versions.md), sections 1 and 3):* all four below are in v1.4.2-prerelease, tagged later on 2 Dec (`645da3f`), where the x86-64 switch is **Enable anti-cheat**; v1.4.1 is still the newest stable release.
 
 - FEX 2611-gn-13 as the default for new containers (PR #2552; v1.4.1 defaults to 2611-gn-7);
 - an experimental switch that runs a game's 64-bit programs as x86-64 Wine processes; it needs Proton 11.0-3 and turns NTSYNC off (PR #2548);
@@ -29,7 +31,7 @@ Signed builds of master are posted to the project's Discord [doc]. Measure on v1
 
 | Setting | Default |
 |---|---|
-| Container | Bionic, 1280x720, Wine proton-11.0-2-arm64ec-13 |
+| Container | Bionic, 1280x720, Wine proton-11.0-2-arm64ec-13. *Corrected 3 Dec 2026 ([GameNative 02](../gamenative/02-what-gamenative-sets-on-a-fold-7.md), section 3):* 1280x720 only when GameNative was started on a screen of ratio 1.7 or wider; by the code's rule the inner screen (ratio 1.11) gives 1280x960 and the cover screen (2.33) 1280x720 [inferred; not yet seen on the phone]. Check **Screen Size** and set 1280x720 by hand (section 5) |
 | Emulator | FEXCore, **FEXCore Preset** Intermediate |
 | Graphics driver | **Wrapper**, **Turnip Gen8 V30** |
 | DX wrapper | DXVK 2.4.1-gplasync (Legacy, DX11); VKD3D 2.14.1 (Enhanced, DX12) |
@@ -116,7 +118,7 @@ Nobody has read it on a Fold 7: do not rely on it.
 
 **The adaptive ladder** [doc]. **Automatic FPS reduction** uses the user's cap, three quarters of it and half of it, with nothing under 20: 60 / 45 / 30, 40 / 30 / 20, 30 / 23. It steps down after 30 seconds in a row more than 3 fps under the current cap. It probes one rung up after 60 seconds of headroom, and a failed probe backs off for 300, 600 and then 1,200 seconds. It reads the frame rate, not the temperature. The rungs are where the game lands when it cannot hold the cap. From 30 the next rung is 23: under the floor and not a divisor of 120. From 40 the first rung is exactly 30; the second, 20, is a failure to count.
 
-**Recommended start.** **FPS limiter** on with **Target FPS** 30 (in-session quick menu; exact path not verified) from the first minute; game **VSync** Off; **Automatic FPS reduction** off; the container's DXVK frame rate at 0; no `-frameLimit`, which counts vsync intervals [doc]. A GameNative-side limiter works whatever the game's settings file says [inferred], and DXVK's notes call external limiters smoother than its own [doc]. Android also has a no-root cap for game-category apps [doc]. It puts the package in a custom game mode, which the second command below undoes, and it works only for rates that divide the display's refresh rate [doc]. It is untested on Samsung's firmware, which may ignore or override it, and two limiters give the lower rate:
+**Recommended start.** **FPS limiter** on with **Target FPS** 30 (in-session quick menu; exact path not verified) from the first minute; game **VSync** Off; **Automatic FPS reduction** off; the container's DXVK frame rate at 0; no `-frameLimit`, which counts vsync intervals [doc]. A GameNative-side limiter works whatever the game's settings file says [inferred], and DXVK's notes call external limiters smoother than its own [doc]. Android also has a no-root cap for game-category apps [doc]. It puts the package in a custom game mode, which the second command below undoes, and it works only for rates that divide the display's refresh rate [doc]. *Corrected 3 Dec 2026 ([Adreno 830 report](../adreno-830/README.md), section 5.2):* what AOSP's code shows is a top-priority 30 fps vote for the app's visible layers, which also stops Android's global touch boost; whether that caps a Vulkan app's frame rate or only sets the panel's rate is not shown. Check it with `adb shell dumpsys SurfaceFlinger | grep -A1 GameFrameRateOverrides`. It is untested on Samsung's firmware, which may ignore or override it, and two limiters give the lower rate:
 
 ```sh
 adb shell cmd game set --fps 30 app.gamenative
@@ -132,17 +134,17 @@ adb shell cmd game reset app.gamenative    # undo
 | Setting | Where | Value | Measured effect and device | Evidence |
 |---|---|---|---|---|
 | ntsync (`PROTON_NO_NTSYNC`) | **Environment Variables** | unset | Set to 1: 18.7 against 49.9 fps, 62% lower (Xiaomi). It also disables a Wine patch that took a Unity game from 30-31 to 40-44 fps (Odin 3) | [other]; [8E] |
-| Wine version | container | proton-11.0-2-arm64ec-13 | Whether this default build contains that Wine patch, merged on 20 November 2026, was not confirmed | [doc] |
+| Wine version | container | proton-11.0-2-arm64ec-13 | Whether this default build contains that Wine patch, merged on 20 November 2026, was not confirmed. *Corrected 3 Dec 2026 ([report 13, Wine and Proton, 03](../13-wine-proton/03-error-433-upstream-and-default-build.md), part B):* confirmed inside the package: the default is GameNative's 20261120 release, built from `63a4433`, and its `ntdll.so` contains the patch's switch `WINE_SEMAPHORE_RECYCLE`; F7 Wine 7014's does not | [doc] |
 | **FEXCore Preset** | container | **Intermediate** | TSO on, Multiblock on; Performance and Extreme turn TSO off | [doc] |
 | **TSO Mode** | container | on | Off: 57.1 against 52.5 fps, one run each, inside the 10% run spread, with one game exit in about ten runs (Thor); a crash after about 90 s (Xiaomi) | [other] |
 | **Multiblock** | container | on | Off: 33.4 against 48.5 fps (Xiaomi) | [other] |
 | **Use FEX code caches (experimental)** | app settings | off | On: about 8 fps slower (Xiaomi, GameNative 1.3.0) | [other] |
 | **Processor Affinity** | container | all cores | A worker thread moved to the prime cores: 52.1 against 51.5 fps and +9 C in DOOM 2016; the main thread was not pinned (Odin 3). Game pinned by hand: 43.5 against 42.1 fps (Thor) | [8E]; [other] |
-| **Graphics Driver Version** | container | **Turnip Gen8 V30**; A/B **V38** | No measured comparison. V30 matches a build of 1 May 2026, older than upstream Adreno 830 enablement; V38 dates from 19 October 2026 | [inferred] |
-| **DX Wrapper** version | container | DXVK **2.4.1-gplasync** | DXVK 3.x dropped the variable that the container's DXVK frame-rate field sets. An ARM64EC DXVK was about 4% slower (Thor) | [doc]; [other] |
+| **Graphics Driver Version** | container | **Turnip Gen8 V30**; A/B **V38** | No measured comparison. V30 matches a build of 1 May 2026, older than upstream Adreno 830 enablement; V38 dates from 19 October 2026. *Corrected 3 Dec 2026 ([Adreno 830 report](../adreno-830/README.md), section 3.2):* V30 is StevenMXZ's build of 1 May (Mesa 26.2.0-devel) and its source already has the Adreno 830 entry, UBWC 5 and 6 and LRZ on. Against V38 it lacks the KGSL zero-timeout wait fix (Mesa MR 44838, 8 October) and bins concurrently by default; it also turns 128-wide waves on | [inferred] |
+| **DX Wrapper** version | container | DXVK **2.4.1-gplasync** | DXVK 3.x dropped the variable that the container's DXVK frame-rate field sets. *Corrected 3 Dec 2026 ([Adreno 830 report](../adreno-830/README.md), section 4.2):* the field reaches no DXVK version: GameNative removes `DXVK_FRAME_RATE` and `VKD3D_FRAME_RATE` before launch, the container's own included. An ARM64EC DXVK was about 4% slower (Thor) | [doc]; [other] |
 | Screen size | container | 1280x720 | 1920x1080: 10% slower, 3.3 against 4 GB free, one of two sessions killed (Thor, 16 GB) | [other] |
 | **In-Game Power Control** | power control panel | off | GPU held at top clock: +15% to +22% where the tool sets clocks (Thor; measured with TSO off by mistake, so possibly less like for like). On a Samsung phone it sends SDK levels with a timeout of 0 | [other]; [doc] |
-| `WINE_SLEEP0_THROTTLE=100,50` | **Environment Variables** | A/B | Render thread 64.0% to 42.8% of a core at a locked 60 fps in another game, one launch each on a test build; no temperature gain shown (Odin 3). That the default Wine build honours the variable is inferred, and whether GTA V's sleeping worker is a loop the throttle catches is not known | [8E]; [inferred] |
+| `WINE_SLEEP0_THROTTLE=100,50` | **Environment Variables** | A/B | Render thread 64.0% to 42.8% of a core at a locked 60 fps in another game, one launch each on a test build; no temperature gain shown (Odin 3). That the default Wine build honours the variable is inferred, and whether GTA V's sleeping worker is a loop the throttle catches is not known. *Corrected 3 Dec 2026 ([report 13, Wine and Proton, 03](../13-wine-proton/03-error-433-upstream-and-default-build.md), part B):* the name `WINE_SLEEP0_THROTTLE` (PR #119) is inside GameNative's default package, its GitHub twin and F7 Wine 7014 (searched as text, not run); whether the `100,50` form is honoured is still not shown | [8E]; [inferred] |
 | x86-64-process switch | container, master only | off for Legacy | Turns NTSYNC off; unmeasured | [doc] |
 
 Levers that cut CPU work at the same frame rate matter more for a floor than levers that raise the peak [inferred].

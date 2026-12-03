@@ -1,5 +1,7 @@
 # Report 12 (Claude): fixing heat on the Galaxy Z Fold 7 for Banana Native and other game runners
 
+> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+
 Author: Claude (Anthropic), 2 December 2026. The request was a fix for the Fold 7 (SM-F966U1) heating up when gaming, above all with Banana Native running Ocarina of Time (Switch 2), with a session log attached.
 
 Method: the log was read line by line; the runner's source was read (our F7 build's patched tree and upstream's current documentation); seventeen research angles were worked through, eleven of them on the web; a second, skeptical pass re-checked every angle's findings against their sources; and four reviewers then read the finished folder and tested the kit tool. Section 10 has the counts. The evidence, with quotes and dates, is in [evidence/](evidence/README.md).
@@ -38,7 +40,7 @@ The full reading, with every five-second summary, is in [01-log-analysis.md](01-
 |---|---|---|---|
 | 1 | **The start state.** The phone was hot before the game ran. What heated it is not in the log; the day's pattern is back-to-back test runs, each with a compile burst, on a phone with its memory full. Android's own work after an app install lasts seconds and stock Android holds its background jobs back on a hot phone, so it is an unlikely cause (Samsung's changes to those rules are unknown) | Status 2, 2, 3, 4 at four starts | measured on this phone; the cause is inferred |
 | 2 | **The body.** No vapor chamber; heat stays in the top of the camera-side half; reviewers measured 45 to 67 % of first-loop speed after 20 minutes from a cool start, 22 % once in a warmer room | Two teardowns, Samsung's own statement, six reviews | measured by others, re-checked |
-| 3 | **Samsung's policy.** Its heat manager caps CPU and GPU from skin temperature, early: about 40 °C on same-chip phones. It also appears to hold this app's CPU near 2.0 GHz even on a cool phone | The log's cap pairs are rows of a table in Samsung's kernel source; a Galaxy S25+ logged 1,996 / 1,958 MHz at thermal status 0 | read in source; thresholds and the cool-phone ceiling come from S25 models, not this phone |
+| 3 | **Samsung's policy.** Its heat manager caps CPU and GPU from skin temperature, early: about 40 °C on same-chip phones. It also appears to hold this app's CPU near 2.0 GHz even on a cool phone | The log's cap pairs are rows of a table in Samsung's kernel source; a Galaxy S25+ logged 1,996 / 1,958 MHz at thermal status 0 | read in source; thresholds and the cool-phone ceiling come from S25 models, not this phone. *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec; [STATE.md](../STATE.md), "The phone"):* this phone has since shown 1,996 / 1,958 MHz at thermal status 0 (build 4, 2 Dec, headroom 0.82, a warm start, with brief 2,227 / 2,246), and `f7 doctor` read its skin sensor's SEVERE threshold, 45.0 °C; the light and moderate lines and a rested phone's ceiling are still unread |
 | 4 | **Background compiles.** One compile thread used 29 % of the app's CPU time by the first pause and ran for the whole session; 1,930 of 3,469 pipelines were made | The log | measured on this phone |
 | 5 | **Short memory.** 4.4 GiB available at the start; 7.6 GiB (7,818 MiB) pushed into compressed swap in about two minutes (from the first frame to 131 s). With under 4,608 MiB available our build compiles one pipeline at a time, which stretched the compiles across the session | The log; our patch 0003 | measured on this phone |
 | 6 | **The GPU clock floor.** Our build asks for the highest clock in every scene. It changed nothing on 1 December, when the cap was already at the bottom, and it only matters on a cool phone. Upstream measured 832 against 342 to 443 MHz at the same 30 fps on another phone with this GPU | Our source; upstream's pull request 710 | read in source; not measured on the Fold 7 |
@@ -58,7 +60,7 @@ Do the steps in this order. Each later step assumes the earlier ones.
 | D | **Warm up once per install.** On a cool phone, with the `DM_VK_PREWARM=0` line taken out, let the pipeline compiles finish at the title screen (expect several starts), then cool again before playing. Put the line back only if compile lines still appear afterwards | half an hour, once | [03](03-runner-cool-profile.md), section 5 |
 | E | **Posture and room**: open on a stand with a separate controller, hands off the camera-side half, coolest room, brightness near the middle | a stand | [06](06-cooling-and-charging.md) |
 | F | **Air**: a desk fan across the open phone, or a magnetic Peltier cooler by the camera bar in its low mode, powered from the wall | a fan or a cooler | [06](06-cooling-and-charging.md), section 5 |
-| G | **Build**: use F7 build 3 or later. It has the floor that follows the frame (patch 0005), the notice at a hot start (0014), and battery temperature and charging in the overlay's line (0011). Upstream's floor default (pull request 710), the Prepare pause (pull request 655), the compile hold and the governor's host part are not taken, each for a reason given there | F7 build 3 or 4 (built; no log from the phone yet) | [04](04-build-changes.md), "State on 2 December" |
+| G | **Build**: use F7 build 3 or later. It has the floor that follows the frame (patch 0005), the notice at a hot start (0014), and battery temperature and charging in the overlay's line (0011). Upstream's floor default (pull request 710), the Prepare pause (pull request 655), the compile hold and the governor's host part are not taken, each for a reason given there | F7 build 3 or 4 (built; no log from the phone yet). *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec):* build 4 (`3924821d`) ran once, on 2 Dec with Automatic settings off: a warm start, read for heat only, its log not stored; build 3 by itself still has no log | [04](04-build-changes.md), "State on 2 December" |
 | H | **Measure** each step with one logged session and keep what passes | the log; a computer or a Claude session for the verdict | [08](08-proof-plan.md) |
 
 Steps A to C cost nothing and can be tried tonight; D costs half an hour once. A alone would have changed the 23:30 session more than everything else together.
@@ -67,7 +69,7 @@ How to read the start check. Start the game and stop at the title screen. Open t
 
 - **Thermal status** is Android's heat level, from 0 (none) to 4 (critical).
 - **Headroom** is Android's skin-temperature gauge: 1.0 is where severe throttling starts, and 0.1 is about 3 °C.
-- The overlay's CPU lines are expected to read `2.0/3.5` and `2.0/4.5 GHz` on a cool phone, because Samsung appears to hold this app near 2.0 GHz (seen on a Galaxy S25+, not yet on this phone; higher first numbers are also fine). A lower first number means heat. The 2.0 pair itself proves nothing: it was also on screen at status 4. For the same reason the overlay's dot is expected to be red even on a cool phone.
+- The overlay's CPU lines are expected to read `2.0/3.5` and `2.0/4.5 GHz` on a cool phone, because Samsung appears to hold this app near 2.0 GHz (seen on a Galaxy S25+, not yet on this phone; higher first numbers are also fine). *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec):* seen on this phone too: build 4's session of 2 Dec showed 1,996 / 1,958 MHz at thermal status 0, with brief 2,227 / 2,246. A lower first number means heat. The 2.0 pair itself proves nothing: it was also on screen at status 4. For the same reason the overlay's dot is expected to be red even on a cool phone.
 - **Extra environment** is on the game's page under Performance › Advanced. On the cover screen Advanced is folded: tap Show. On the open screen pick Advanced in the list at the left.
 
 After steps A to C expect 30 fps in light scenes with `thermal 0` or `1` on the five-second lines. Outdoors the phone may still warm.
@@ -107,7 +109,7 @@ The body and Samsung's policy are the same for every app, so steps A, E, F and H
 
 ## 8. Open questions
 
-1. The Fold 7's own skin thresholds and the headroom at which each thermal status begins. One `adb shell dumpsys thermalservice` answers it.
+1. The Fold 7's own skin thresholds and the headroom at which each thermal status begins. One `adb shell dumpsys thermalservice` answers it. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* partly read: `f7 doctor` (2 Dec) read the skin sensor's SEVERE threshold, 45.0 °C; the light and moderate lines, cool and right after a session, are still unread.
 2. What heated the phone before each start on 1 December: test runs alone, or also charging, a case, a background job.
 3. How long this phone takes to cool from status 4, 3 and 2, folded and open.
 4. Whether folded or open sustains more. Nobody has published scores in both postures.
@@ -116,7 +118,7 @@ The body and Samsung's policy are the same for every app, so steps A, E, F and H
 7. With the floor off, whether Ocarina of Time ever sticks at 20 fps after a menu.
 8. GPU work a frame outdoors on a cool Fold 7: near 29 million clock cycles as on the handheld, or near 46 million as in the throttled log.
 9. Whether One UI treats the runner as a game, and what changes if it is made one.
-10. Whether the Fold 7 holds this app's CPU at 1,996 / 1,958 MHz when cool, as a Galaxy S25+ does, and whether classing the app as a game changes that.
+10. Whether the Fold 7 holds this app's CPU at 1,996 / 1,958 MHz when cool, as a Galaxy S25+ does, and whether classing the app as a game changes that. *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec):* partly answered: at thermal status 0 it did, in build 4's session of 2 Dec (headroom 0.82, a warm, plugged-in start), with brief 2,227 / 2,246; a rested phone, and the effect of classing the app as a game, are still unread.
 
 ## 9. Corrections to earlier reports
 

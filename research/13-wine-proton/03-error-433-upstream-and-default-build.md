@@ -1,5 +1,7 @@
 # 03 · The two checks that were still open: the error-433 bug upstream, and GameNative's default Proton build
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 > Checked on 2 December 2026 (3 December, 02:00–03:00 UTC). Report 02 left these two questions unconfirmed: WineHQ's website blocks automated readers, and GameNative's component list had not been read. Both are now settled from primary sources:
 > - WineHQ's Bugzilla REST API and GitLab API, which answer plain clients;
 > - Wine's, wine-staging's and Valve's source code;
@@ -10,8 +12,8 @@
 
 ## Answers
 
-1. **The error-433 bug has never been reported to WineHQ, and nothing fixes it anywhere upstream** [doc]. No bug report, no merge request in any state, no wine-staging patch and no Valve Proton branch changes it. F7 patch 0001 is the only fix found. (02, question 13, said this could not be checked.)
-2. **GameNative's default `proton-11.0-2-arm64ec-13` contains PR #142; F7 Wine 7014 does not** [doc]. The default is the same build as GameNative's GitHub release `proton-11.0-2-20261120`, which says it was "Built from commit: 63a4433". The two packages are identical file for file except for the version number in `profile.json`. Its `ntdll.so` contains #142's switch `WINE_SEMAPHORE_RECYCLE`; F7 7014's does not. (02, question 9, called this "likely but not read".)
+1. **The error-433 bug has never been reported to WineHQ, and nothing fixes it anywhere upstream** [doc]. No bug report, no merge request in any state, no wine-staging patch and no Valve Proton branch changes it. F7 patch 0001 is the only fix found. (02, question 13, said this could not be checked.) *Corrected 3 Dec 2026 ([02](02-open-questions-answered.md), question 13):* that was 02's first version; 02 now carries this result ("Settled later the same night").
+2. **GameNative's default `proton-11.0-2-arm64ec-13` contains PR #142; F7 Wine 7014 does not** [doc]. The default is the same build as GameNative's GitHub release `proton-11.0-2-20261120`, which says it was "Built from commit: 63a4433". The two packages are identical file for file except for the version number in `profile.json`. Its `ntdll.so` contains #142's switch `WINE_SEMAPHORE_RECYCLE`; F7 7014's does not. (02, question 9, called this "likely but not read".) *Corrected 3 Dec 2026 ([02](02-open-questions-answered.md), question 9):* that was 02's first version; 02 now carries this result ("Confirmed later the same night").
 
 **What it means for you** [inferred]:
 - When GTA V's container moved from the stock `proton-11.0-2-arm64ec-13` (which it ran on 1 December [F7]) to F7 7013/7014, it **lost semaphore recycling**.

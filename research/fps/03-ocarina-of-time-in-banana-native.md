@@ -1,5 +1,7 @@
 # FPS research 03: Ocarina of Time (Switch 2) in Banana Native: what holds 30 fps and what does not
 
+> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+
 > Compiled on 2 December 2026 for the Galaxy Z Fold 7, US unlocked model SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, 12 GB or 16 GB RAM, no root, bare phone). The owner's unit has 16 GB and runs Android 16 (SDK 36), not One UI 9 / Android 17, with Qualcomm's driver 512.800.39 [F7]. It covers the 2026 Switch 2 remake of *The Legend of Zelda: Ocarina of Time*, run from the owner's own dump in Banana Native and in the Banana Native F7 build from this repository: project state, frame-rate rules, measurements, settings and expectations. Nobody has published a measurement of this game on a Fold 7; the owner's own logs of 1 December 2026 are the only Fold 7 data, and every one of those sessions started hot. Labels: **[F7]** measured on a Fold 7 · **[8E]** measured on another Snapdragon 8 Elite / Adreno 830 device · **[other]** measured on other hardware · **[doc]** read in source, release notes or documentation · **[vendor]** vendor statement · **[report]** user report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 
 ## Bottom line
@@ -271,7 +273,7 @@ The kit's `home` (GitHub) and its path for **Keep GPU clock up** ("Settings >") 
 |---|---|
 | Does a bare Fold 7 hold 30 fps at the Kokiri spot and in Hyrule Field from a cool start, and for how long? | The floor test of [report 07](07-proving-a-30-fps-floor.md) from a start that passes report 12's start check, 30 minutes a scene, at stock settings and then with the five distance settings |
 | How soon does the owner's phone reach thermal status 2 and 3 from a cool start, and what GPU cap does each leave in play? | The `[vk] pace` lines of the shared log. Known so far, from hot starts only: 607–967 MHz at status 2, 389–607 at status 3, 160–222 at status 4 [F7] |
-| Does Samsung hold this app's CPU near 1,996 / 1,958 MHz on a cool Fold 7, as on a Galaxy S25+? | The `CPU MHz` caps on a pace line at thermal status 0 |
+| Does Samsung hold this app's CPU near 1,996 / 1,958 MHz on a cool Fold 7, as on a Galaxy S25+? *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec):* at thermal status 0 it did, in build 4's session of 2 Dec (headroom 0.82, a warm, plugged-in start), with brief 2,227 / 2,246 [F7]; a rested phone is still unread | The `CPU MHz` caps on a pace line at thermal status 0 |
 | Do the distance settings lift Hyrule Field, Kokiri village or Castle Town to 30 on this chip? | A/B runs at Auto, Medium and Short, with GPU time read from the overlay |
 | In the F7 build, should **Keep cave walls** stay on outdoors, and what makes fences still flash on this phone's driver? | The A/B with the build's sliders ([banana/README.md](../../banana/README.md), "Testing the flicker"), then the decision in the build after it (build 4 is build 3 plus Automatic settings) |
 | Does a cooler on the camera half keep the GPU cap above about 650 MHz? | The same floor test, cooled |

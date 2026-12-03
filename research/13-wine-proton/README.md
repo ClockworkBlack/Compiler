@@ -1,5 +1,7 @@
 # Report 13: Wine and Proton for the Galaxy Z Fold 7, December 2026
 
+> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+
 > Compiled on 2 December 2026 for the owner's Galaxy Z Fold 7 (SM-F966U1, Snapdragon 8 Elite for Galaxy, Adreno 830, 16 GB, Android 16 / One UI 8.0, no root).
 >
 > The folder has two parts:
@@ -14,14 +16,14 @@
 
 - **Keep the current stack for playing.** Nothing released since 25 November beats it on paper:
   - GameNative v1.4.1;
-  - F7 Wine 7014;
+  - F7 Wine 7014; *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "Fixes, and whether they work"):* Rockstar's launcher has worked on 7013; 7014 has run only the DirectX 12 probe, and its launcher run is still open (open item 6);
   - FEX 2611-gn;
   - DXVK 2.4.1-gplasync for Legacy, VKD3D-Proton 3.1 for Enhanced;
   - Turnip Gen8 through **Wrapper**.
 - **F7 Wine is missing one of GameNative's speed patches.**
   - The F7 builds start at `a23e5548d1`, the commit the tag `proton-11.0-2-20261120` points at. GameNative built its own 20261120 release one commit later, from `63a44331fa`.
   - That commit adds PR #142, which recycles semaphores without a trip to wineserver. Its author measured +35 % in a Unity game on an 8 Elite handheld [8E].
-  - Changing one field in the build workflow brings it back. A dry run shows every patch still applies [doc].
+  - Changing one field in the build workflow brings it back. A dry run shows every patch still applies [doc]. *Corrected 3 Dec 2026 ([02](02-open-questions-answered.md), question 9):* all 12 F7 patches and the seven semaphore patches apply; of the build script's 93 patches 92 apply, and the one failure is in GameNative's own list and fails the same way without the F7 patches.
   - Confirmed inside the packages ([03](03-error-433-upstream-and-default-build.md)). GameNative's default `proton-11.0-2-arm64ec-13`, which GTA V's container ran until 1 December, has #142's switch in its `ntdll.so`; F7 7014 does not. Moving the container to F7 Wine therefore also removed semaphore recycling [doc].
 - **Nobody upstream knows about the error-433 bug.** It has never been reported to WineHQ, and no merge request, wine-staging patch or Valve Proton branch fixes it. F7 patch 0001 is the only fix [doc; 03].
 - **GTA V Enhanced's ARM64EC hook problem has a fix, and GameNative already ships it.**
@@ -38,7 +40,7 @@
 ## 2. What to do, in order
 
 1. **Nothing new before the next session.** STATE.md's open items 1 to 3 stand: read the phone cool, Ocarina run A, then the GTA V steps.
-2. **Before Enhanced's first start**, run the DirectX 12 probe once more on **Turnip Gen8 V38** ([`kit/wine/ENHANCED.md`](../../kit/wine/ENHANCED.md), step 5). If it passes, use V38 for Enhanced.
+2. **Before Enhanced's first start**, run the DirectX 12 probe once more on **Turnip Gen8 V38** ([`kit/wine/ENHANCED.md`](../../kit/wine/ENHANCED.md), step 5). *Corrected 3 Dec 2026 ([ENHANCED.md](../../kit/wine/ENHANCED.md), step 2):* that run is item 5 of its step 2, "run the probe"; its step 5 is "play". If it passes, use V38 for Enhanced.
 3. **Rebuild F7 Wine with GameNative's semaphore patch.**
    - GitHub › **Actions** › **F7 proton-wine build** › **Run workflow**.
    - Set `base_ref` = `63a44331fa731813d55cea5f5e914c5995e4033b` and leave the rest as before.
@@ -67,6 +69,8 @@
 | Open questions (driver builds, Mesa A8xx, PRs #142 and #122, ntsync, AVF, TSO, app versions, FEX vs Box64) | All answered | 02, questions 2–11 |
 
 ## 4. Newest versions on 2 December 2026
+
+*Corrected 3 Dec 2026 ([02](02-open-questions-answered.md), questions 8 and 10):* the readings span 2–3 December 2026 (UTC); Mesa main at `a41b0ca` and the YurNLator tag are dated 3 Dec.
 
 | Component | Newest | Date | For the Fold 7 |
 |---|---|---|---|
@@ -101,7 +105,7 @@
   - GameNative's proton-wine and app, Box64;
   - Mesa (gitlab.freedesktop.org);
   - the Turnip build repositories, the Android front-ends, and bylaws/liblinkernsbypass.
-- **One dry run:** the 12 F7 patches plus the build's 93 patches applied at `63a44331fa`. The patches were applied but not compiled.
+- **One dry run:** the 12 F7 patches plus the build's 93 patches applied at `63a44331fa`. *Corrected 3 Dec 2026 ([02](02-open-questions-answered.md), question 9):* 92 of the 93 applied; the one failure, `arm64ec/dlls_wow64_syscall_c.patch`, fails the same way without the F7 patches. The patches were applied but not compiled.
 - **WineHQ:** the Bugzilla and GitLab web pages sit behind an anti-bot check, but their APIs answer plain clients. Bug summaries and comments, and merge requests in every state, were searched through them. The heads of all 773 open merge requests were also fetched with git and checked by content ([03](03-error-433-upstream-and-default-build.md)).
 - **Packages:** GameNative's default `proton-11.0-2-arm64ec-13`, its GitHub twin and F7 7014 were downloaded, opened as archives and searched for text. Nothing in them was run, and they are not stored here.
 - **Web:** release pages, vendor pages and news. Reddit and YouTube could not be read.

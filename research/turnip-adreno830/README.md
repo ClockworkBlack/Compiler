@@ -1,6 +1,6 @@
 # Turnip on the Adreno 830: what the Galaxy Z Fold 7 can use
 
-> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
 
 Research compiled on 2 December 2026 (sources read up to 3 December 01:40 UTC) for the owner's **Galaxy Z Fold 7, SM-F966U1** (Snapdragon 8 Elite for Galaxy, **Adreno 830**, 16 GB, Android 16, Qualcomm driver 512.800.39, no root). Turnip is Mesa's open-source Vulkan driver for Adreno GPUs. On this phone it runs inside apps, loaded through adrenotools, in place of Samsung's Qualcomm driver.
 
@@ -27,7 +27,7 @@ What is new here, compared with the earlier reports: this folder reads **Mesa's 
    Details in [02](02-the-fold-7-as-a-turnip-target.md).
 6. **Mesh shaders and ray tracing.**
    - **Mesh shaders:** upstream Turnip has none. Some community A8xx builds emulate them with compute.
-   - **Native mesh path:** Samsung's kernel lists the GPU's queue engine (AQE) for the A830, which a native path would use. Upstream work towards it began on 24 November **[doc]**. It will not arrive soon, and it would not lift Ocarina outdoors **[inferred]**.
+   - **Native mesh path:** Samsung's kernel lists the GPU's queue engine (AQE) for the A830, which a native path would use. Upstream work towards it began on 24 November **[doc]**. It will not arrive soon, and it would not lift Ocarina outdoors **[inferred]**. *Corrected 3 Dec 2026 ([02](02-the-fold-7-as-a-turnip-target.md), section 4):* that rested on mesh work being at most a tenth of Hyrule Field's GPU time; with the grass drawn it is about 22 % (8.0 of 35.6 ms on Qualcomm 891.14) **[8E: POCO F7 Ultra]**, so whether a native path would help outdoors is open.
    - **Ray queries:** Turnip offers them where the kernel's fuse allows. A Galaxy Z TriFold (A830, Samsung Android 16) ran them, and the hang it hit was fixed in Mesa `main` by 19 November **[report]**.
    - **DirectX 12 ray tracing:** it needs ray-tracing pipelines, which upstream Turnip lacks. Your probe shows tier 0 **[F7]**.
 7. **Android 17 risk is smaller now.** GameNative **v1.4.2-prerelease** (2 December) is the first build with the libadrenotools Android 17 fix (#2520) **[doc]**. Keep the "do not update" decision anyway ([STATE](../STATE.md)).
