@@ -96,7 +96,6 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
 | `nfl check / prepare / push` | NFL Street Reborn helper for Dolphin |
 | `logs`, `bundle` | Lists session logs; zips them, redacted, for troubleshooting |
 | `winediag collect / analyze / watch` | Wine in GameNative: pulls the [F7 Wine build](wine/README.md)'s events and GameNative's logcat lines (redacted) and says what happened; reads Rockstar's and Wine's logs too; `watch` shows events live |
-| `facts [WORDS \| ID...]` | Looks things up in the chain of thought (`chain/`), read as it is each time, so it never disagrees with it. Alone: a summary (counts, the conclusions that no longer hold, the open items). `f7 facts android 16`: every row holding all the words. `f7 facts C8.3 --trace`: one row in full with what it rests on, back to the data. Filters `--label F7`, `--kind`, `--link`, `--state`, `--current` (leaves out replaced rows); `--json` for scripts. No phone needed |
 
 Global options: `-v` (show every step, keep every raw output), `-q`, `--serial`, `--adb`, `--log-dir`, `--no-log`.
 
