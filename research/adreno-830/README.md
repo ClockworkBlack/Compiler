@@ -1,6 +1,6 @@
 # The Adreno 830 in the Fold 7: what it can use
 
-> *Corrected 3 Dec 2026:* 11 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 17 statements below were overturned by later work; each is marked where it stands.
 
 > 3 December 2026. What the Adreno 830 GPU in the owner's Galaxy Z Fold 7 (SM-F966U1, 16 GB, Snapdragon 8 Elite for Galaxy, Android 16, no root) can use: in GameNative for GTA V Legacy (DirectX 11) and Enhanced (DirectX 12), in Banana Native for Ocarina of Time, in Dolphin for NFL Street Reborn, and in Ship of Harkinian. It covers the chip, the drivers, the translation layers, Android's own graphics features, how to measure the GPU without root, and what is coming.
 >
@@ -284,7 +284,7 @@ The 83x default also sets Proton 11.0-2 arm64ec-13, VKD3D 2.14.1 and DXVK 2.4.1-
 **Versions** ([Horizon check] 42 and findings 8–10; [Translation check] 51–52):
 - v1.4.1 (25 November) uses the 20261120 wrapper archives; v1.4.2-prerelease came on 2 December.
 - The F7 build's base `c1dc119` has #2520, GameNative's fix for custom drivers on Android 17, which this phone on Android 16 does not need (tested on an Odin 3 under Android 15; "unverified" on Android 17), and the 20261127 archives that came with it. It is the parent of #2548, so it lacks the experimental x86-64 mode, Proton 11.0-3, #2542 (Steam downloads to USB drives) and #2555.
-- In v1.4.2-prerelease the experimental x86-64 switch turns ntsync off for the whole container **[inferred]** ([Horizon check], sweep row 3 Dec 02:51). Do not use it for GTA V: STATE keeps ntsync on.
+- In v1.4.2-prerelease the experimental x86-64 switch turns ntsync off for the whole container **[inferred]** ([Horizon check], sweep row 3 Dec 02:51). Do not use it for GTA V: STATE keeps ntsync on. *Corrected 3 Dec 2026 (section 8.4; chain D17.24, D16.4, D13.50):* that holds for builds from before #2555, such as `645da3f`, where the tag pointed on 2 Dec, and GameNative's test APKs of 1–2 Dec; no release APK was built from them. The tag moved to `f674209` on 3 Dec, and the prerelease's only APK was built there: in it the switch keeps userspace ntsync on and turns esync and fsync off **[doc]**. Keep it off for GTA V all the same: it runs the game's programs as x86-64 Wine under FEX, at a cost nobody has measured (chain C17.4).
 - New containers get FEX 2611-gn-13 since 2 December; existing containers keep their FEX version.
 - If the Enhanced download (about 105 GB) goes to a USB drive, use internal storage with the F7 build, or a build with #2542.
 
@@ -507,7 +507,7 @@ STATE's decisions are marked "(STATE)"; the rest come from sections 3 and 4.
 - **`MESA_VK_VERSION_OVERRIDE`**: Turnip never reads it.
 - **WinNative "-p" Turnip**: forces the top clock.
 - **The AQE mesh patches** (airidosas252 0009 and 0014): never tested on an 830.
-- **GameNative's experimental x86-64 mode** for GTA V: it turns ntsync off in v1.4.2-prerelease.
+- **GameNative's experimental x86-64 mode** for GTA V: it turns ntsync off in v1.4.2-prerelease. *Corrected 3 Dec 2026 (section 3.4):* only in builds from before #2555, such as `645da3f`; the prerelease's APK, built from `f674209`, keeps userspace ntsync on in this mode. It stays on this list because it runs the game's programs as x86-64 Wine under FEX, at a cost nobody has measured.
 - **Max Device Memory** above 0; **BCn Emulation** off auto.
 - **Developer options**: Force 4x MSAA (adds GPU work in OpenGL ES 2.0 apps), Disable HW overlays (GPU composition of the whole screen), Force peak refresh rate (holds 120 Hz and costs power), Experimental: Enable ANGLE ([Platform] Q4 inferences; [Platform check] finding 3).
 - **The phone's own driver for Enhanced**: it would most likely stop at 11_1.
@@ -729,7 +729,7 @@ What each means for the owner ([Horizon] forward look):
 - **FEX-2611** (5 November): "around a 1.9x perf improvement for heavy SHA code", meaning x86 SHA instructions that FEX translates, and arm64ec "Makes Arxan protected games run slightly faster" **[doc]**. F7 Wine patch 0003 moves Wine's own SHA-256 to the ARMv8 instructions, so the two overlap only in part. Keep 0003 until an A/B says otherwise **[inferred]** ([Horizon check] 39, 57).
 - **GameNative after the F7 base:**
   - **v1.4.2-prerelease** (2 December, `645da3f`): #2520, the 20261127 archives, FEX 2611-gn-13 for new containers, the experimental x86-64 Wine mode (#2548) and Steam downloads to USB drives (#2542). On Android 16 only #2542 is of use ([Horizon check] sweep).
-  - **#2555** (3 December) came after it, so in the prerelease the x86-64 switch sets `PROTON_NO_NTSYNC=1` for the whole container **[inferred]**. Keep that switch off for GTA V (section 3.4). *Corrected 3 Dec 2026 (chain O16.2):* the tag then moved to `f674209`, which holds #2555, and the prerelease's only APK (3 Dec) was built from it, so in that APK the x86-64 mode keeps in-process sync on (unmeasured); only a build of `645da3f` turns ntsync off for the whole container.
+  - **#2555** (3 December) came after it, so in the prerelease the x86-64 switch sets `PROTON_NO_NTSYNC=1` for the whole container **[inferred]**. Keep that switch off for GTA V (section 3.4). *Corrected 3 Dec 2026 (chain O16.2):* the tag then moved to `f674209`, which holds #2555, and the prerelease's only APK (3 Dec) was built from it, so in that APK the x86-64 mode keeps in-process sync on (unmeasured); only builds from before #2555, such as `645da3f`, turn ntsync off for the whole container.
   - **Proton Wine 11.0-3** test builds are "provided for testing purposes only" and were rebuilt on 1 and 3 December. F7 Wine is on 11.0-2, so the patch port (STATE item 6) can wait ([Horizon check] 42).
 - **Banana Native** v0.3.54 and v0.3.55-preview (28 November) are the last builds under the current key: "It installs once as a new app" ([Horizon check] 43).
 - **Dolphin:** 2609b (8 November) is still the newest release ([Horizon check] 44).

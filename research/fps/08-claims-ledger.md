@@ -1,5 +1,7 @@
 # FPS research 08: claims ledger
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 > Compiled on 2 December 2026 for the Galaxy Z Fold 7 (SM-F966U1). This is the audit trail behind reports 01–07: every claim a researcher marked as decisive, as it stands after an independent fact-check that re-opened its source and tried to refute it. Labels: **[F7]** measured on a Fold 7 · **[8E]** measured on another Snapdragon 8 Elite / Adreno 830 device · **[other]** measured on other hardware · **[doc]** read in source, release notes or official documentation · **[vendor]** vendor statement · **[report]** user report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 
 ## How to read it
@@ -135,7 +137,7 @@ Notes: [notes/ocarina-adreno830-driver-mesh.md](notes/ocarina-adreno830-driver-m
 
 Notes: [notes/gtav-gamenative-state.md](notes/gtav-gamenative-state.md) · fact-check, with the full corrected statements and 14 further findings: [notes/verification/gtav-gamenative-state.verify.md](notes/verification/gtav-gamenative-state.verify.md). 37 claims in the notes, 12 marked decisive.
 
-- **`gamenative-state-01`** · confirmed · [doc] — As of 2 Dec 2026 the newest GameNative release is v1.4.1 (release feed timestamp 2026-11-25T14:36:25Z; 10 feed entries, none later; gamenative.app also shows v1.4.1). PR #2520 (the Android 17 SIGILL fix) was merged to master on 27 Nov 2026 (commit 7a79381) and is in no tagged release […]  
+- **`gamenative-state-01`** · confirmed · [doc] — As of 2 Dec 2026 the newest GameNative release is v1.4.1 (release feed timestamp 2026-11-25T14:36:25Z; 10 feed entries, none later; gamenative.app also shows v1.4.1). PR #2520 (the Android 17 SIGILL fix) was merged to master on 27 Nov 2026 (commit 7a79381) and is in no tagged release […] *Corrected 3 Dec 2026 ([GameNative 01](../gamenative/01-builds-and-versions.md), sections 1 and 3):* later on 2 Dec v1.4.2-prerelease was tagged, and #2520 is in it; v1.4.1 is still the newest stable release.  
   *Source:* <https://github.com/utkarshdalal/GameNative/releases.atom> (2026-11-25)
 - **`gamenative-state-06`** · confirmed · [doc] — GameNative source, identical at tag v1.4.1 and on master (read 2 Dec 2026), gives a device whose GL renderer matches Adreno 83x these defaults for a new container: Bionic container, Wine proton-11.0-2-arm64ec-13, graphics driver "Wrapper" with driver version "Turnip Gen8 V30", DXVK 2.4.1-gplasync, VKD3D 2.14.1, headless Steam, emulator […]  
   *Source:* <https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/java/app/gamenative/utils/ContainerUtils.kt> (2026-12-02)
@@ -274,7 +276,7 @@ Notes: [notes/gap-gtav-enhanced.md](notes/gap-gtav-enhanced.md) · fact-check, w
   *Source:* <https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt> (2026-12-02)
 - **`gtav-enhanced-18`** · corrected · [inferred] — GameNative's telemetry for GTA V Enhanced (180 days to 1 Dec 2026, uncontrolled) cannot be read as gameplay frame rates. The same table gives the Samsung Galaxy A07 (Mali-G57) 80 sessions, 63% playable, median 42 FPS; Redmi 15 5G (Adreno 619) 14 sessions, 93%, 43 FPS, rated Great; Blackview XPLORE 1 (Mali-G68) 27, 70%, 49 […]  
   *Source:* <https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/> (2026-12-01)
-- **`gtav-enhanced-25`** · confirmed · [doc] — GameNative PR #2548 "Experimental build: x86-64 Wine processes in an ARM64EC container" (merged 1 Dec 2026, commit 34f3bdd; in no release, the newest being v1.4.1 of 25 Nov 2026) adds a per-game switch for Steam games […]  
+- **`gtav-enhanced-25`** · confirmed · [doc] — GameNative PR #2548 "Experimental build: x86-64 Wine processes in an ARM64EC container" (merged 1 Dec 2026, commit 34f3bdd; in no release, the newest being v1.4.1 of 25 Nov 2026) adds a per-game switch for Steam games […] *Corrected 3 Dec 2026 ([GameNative 01](../gamenative/01-builds-and-versions.md), section 3; [GameNative 05](../gamenative/05-anti-cheat-mode.md)):* the switch is in v1.4.2-prerelease, tagged later on 2 Dec, as the game's menu › **Edit container** › General › **Enable Anti-Cheat** (the label in the prerelease's APK, built from `f674209`); v1.4.1 is still the newest stable release and does not have it.  
   *Source:* <https://github.com/utkarshdalal/GameNative/pull/2548> (2026-12-01)
 - **`gtav-enhanced-35`** · corrected · [inferred] — No source measures GTA V Enhanced in gameplay on any Adreno 830 device, so a 30 fps floor on a bare Fold 7 is unsupported either way. As a rough stop rule only: Enhanced drew about 8-9 W of CPU power against about 3 W for Legacy at a 40 fps target on a Steam Deck (4 Mar 2025), and Legacy under translation is CPU-bound in two user […]  
   *Source:* notes/gtav-measurements.md (2026-12-02)

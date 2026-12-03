@@ -1,23 +1,23 @@
 # 07. What is about to land
 
-> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 GameNative's unmerged branches, its roadmap, the upstream projects it builds on, the driver scene and Qualcomm, as of 2 December 2026. Labels as in the [README](README.md#how-sure-is-this).
 
 ## The answer first
 
-- **Next in GameNative** (branches, not in any build): a faster anti-cheat mode (2 Dec), an **Xbox store** with Game Pass catalogue and Xbox sign-in (26 Nov), a Power Control GPU floor (19 Nov) **[doc]**.
+- **Next in GameNative** (branches, not in any build): a faster anti-cheat mode (2 Dec), an **Xbox store** with Game Pass catalogue and Xbox sign-in (26 Nov), a Power Control GPU floor (19 Nov) **[doc]**. *Corrected 3 Dec 2026 ([05](05-anti-cheat-mode.md), section 3; chain D13.49):* the faster anti-cheat mode was merged on 3 Dec as #2555 and is in the moved prerelease tag `f674209` and its APK.
 - **Newer upstream than the app:** **DXVK 3.2** (26 Nov) is not in GameNative's list, and it needs Vulkan 1.4 ([03](03-components-for-the-adreno-830.md), section 4). *Corrected 3 Dec 2026 ([DXVK track, 03](../upstream-dxvk/03-vulkan-requirements-and-device-selection.md), section 1):* its code asks for Vulkan 1.3 plus a list of required features, not 1.4. FEX-2611.1, vkd3d-proton 3.1 and Proton 11.0-3 are already in **[doc]**.
 - **Drivers:** community A8xx Turnip builds come out weekly or daily; the newest seen are StevenMXZ `v40` (23 Nov) and Banners-Turnip `v27.0.0-20261202` (2 Dec) **[doc]**.
 - **Qualcomm** is reported to be making its own drivers for PC games on Android, shown on a next-generation chip; nothing says the Fold 7's Adreno 830 will get them **[report]**.
 
 ## 1. GameNative branches in flight
 
-Read from GameNative's repository on 2 December 2026 **[doc]**. None is merged.
+Read from GameNative's repository on 2 December 2026 **[doc]**. None is merged. *Corrected 3 Dec 2026 (chain D13.49):* `hybrid-in-process-sync` was merged on 3 Dec, as #2555 (its row).
 
 | Branch | Last commit | What it does | For a Fold 7 |
 |---|---|---|---|
-| `hybrid-in-process-sync` | 2 Dec | Keeps Wine's in-process sync on in the anti-cheat mode when the x86-64 Wine can join the server's shared region | Would remove part of that mode's slowdown ([05](05-anti-cheat-mode.md)) |
+| `hybrid-in-process-sync` | 2 Dec | Keeps Wine's in-process sync on in the anti-cheat mode when the x86-64 Wine can join the server's shared region | Would remove part of that mode's slowdown ([05](05-anti-cheat-mode.md)). *Corrected 3 Dec 2026 ([05](05-anti-cheat-mode.md), section 3; chain D17.24, D16.4):* merged on 3 Dec as #2555 and in the prerelease's only APK, built from `f674209`: there the mode keeps userspace ntsync on, with esync and fsync off. What that saves is unmeasured |
 | `dotnet-framework-install-step` | 2 Dec | After the new .NET Framework step (#2551), sets WPF games to software rendering | Fewer launchers and tools that fail to draw |
 | `xbox-store` | 26 Nov | Xbox store on the shared store adapter: Xbox Live and Microsoft sign-in, owned games, a Game Pass catalogue, package installs, a launch runtime | PC Game Pass and Microsoft Store PC games; when and how it ships is not stated |
 | `power-control-gpu-floor` | 19 Nov | Keeps Power Control's GPU floor at or above the device's own floor | Power Control on Samsung goes through Samsung's SDK levels, so this may not apply **[inferred]** |

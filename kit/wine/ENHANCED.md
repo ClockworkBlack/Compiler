@@ -1,6 +1,6 @@
 # GTA V Enhanced on the Fold 7 (DirectX 12)
 
-> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 GTA V Legacy stops at Rockstar's activation code screen: Rockstar finds no licence on the account, and Steam has issued it no CD key to redeem (see *Device results* in [`README.md`](README.md)). GTA V Enhanced (Steam app 3240220) is part of the same purchase and Steam lists no CD key for it at all, so Rockstar should activate it from the Steam link alone. Enhanced is a separate download of about 105 GB and runs only on DirectX 12. This page is how to try it, in the order that wastes the least time.
 

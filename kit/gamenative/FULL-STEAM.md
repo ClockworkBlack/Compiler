@@ -1,6 +1,6 @@
 # GTA V Legacy: start it once through Valve's full Steam client, on the phone
 
-> *Corrected 3 Dec 2026:* 4 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 **Goal.** Do on the Fold 7 what people with *Activation Required* say fixes it on a Windows PC: start GTA V Legacy once through Valve's full Steam client (not GameNative's headless host), with Rockstar's own launcher, then go back to the normal fast setup. *Corrected 3 Dec 2026 ([README](README.md), "What is established"):* no source says a start through Steam on a PC clears this message; the one report (a Windows 11 PC) was cleared only by redeeming Steam's CD key in Rockstar's launcher. The reasons that stand: Rockstar Support's own steps need Legacy installed in Valve's client ([README](README.md), "Before asking Steam Support"), and, unproven, Valve's own `steam.exe` running next to Rockstar's launcher.
 
@@ -40,7 +40,7 @@ The session ran about 29 minutes. Every 20 s the redistributables download (depo
 
 The full client GameNative ships for *Normal* is from December 2022. GameNative's own `bootstrap_log.txt` shows it was put in place on purpose, over a newer one (`-overridepackageurl .../dec2022steam`). Steam is kept from updating it by `C:\Program Files (x86)\Steam\steam.cfg` (`BootStrapperInhibitAll=Enable`). GameNative writes that file only when it is missing (`SteamUtils.restoreSteamApi`), and does not re-extract the client while `steam.exe` exists, so a replaced `steam.cfg` stays. A current client may get the download permission the old one is refused. Whether it runs under F7 Wine is unknown, though GameNative's headless mode already runs a September 2026 Valve client.
 
-1. Get the file into the phone's Download folder. Either open https://raw.githubusercontent.com/ClockworkBlack/Compiler/ccr-7e75265a-4r6wa4/kit/gamenative/steam-cfg/disable/steam.cfg in Chrome on the phone and use ⋮ › Download (in My Files, rename it to exactly `steam.cfg` if it arrived as `steam.cfg.txt` or `steam (1).cfg`), or on the Chromebook, with wireless debugging connected:
+1. Get the file into the phone's Download folder. Either open https://raw.githubusercontent.com/ClockworkBlack/Compiler/0b2fe6da85b1f37bb235cc1cbbd4c7587b6aae65/kit/gamenative/steam-cfg/disable/steam.cfg (*changed 3 Dec 2026:* the link names the commit that added the file, not a session branch that may be deleted; if it ever stops opening, use the adb line) in Chrome on the phone and use ⋮ › Download (in My Files, rename it to exactly `steam.cfg` if it arrived as `steam.cfg.txt` or `steam (1).cfg`), or on the Chromebook, with wireless debugging connected:
    `adb shell 'echo BootStrapperInhibitAll=Disable > /sdcard/Download/steam.cfg'`
 2. GTA V's menu > **Import Files**: pick `Download/steam.cfg`. As the folder, choose `C:\Program Files (x86)\Steam`. Tick **Replace existing files**, then import.
 3. *Steam Type* **Normal**, no `STEAMHOST_LAUNCH_PARAMS`, FEXCore preset Performance, F7 Wine 7013 with `WINEDLLOVERRIDES` as before. **Play**, then leave it 15 minutes.
@@ -50,7 +50,7 @@ The full client GameNative ships for *Normal* is from December 2022. GameNative'
 
 ### B. The build: GameNative patch 0005
 
-`patches/0005-Full-Steam-client-give-it-Steam-s-current-Steamworks.patch`, for *Steam Type* Normal only:
+`patches/0005-Full-Steam-client-give-it-Steam-s-current-Steamworks.patch`, for *Steam Type* Normal, Light and Ultra Light (*corrected 3 Dec 2026:* all three start the same full client, `steam.exe -silent -vgui -tcp ... -applaunch`, and 0005 acts whenever real Steam runs without the headless host; `XServerScreen.kt` and `Container.java` at v1.4.1; chain D8.36):
 - **The stand-in manifest is the problem.** GameNative writes `appmanifest_228980.acf` with build 1 and no depots before every launch. That is what makes Valve's client download the redistributables.
 - **What 0005 changes:**
   - it fetches app 228980 from Steam (PICS) at launch;
@@ -59,7 +59,7 @@ The full client GameNative ships for *Normal* is from December 2022. GameNative'
   - the client then sees the redistributables as up to date, and nothing is left to download.
 - **Why skipping the download is safe:** GameNative already installs the same runtimes as wincomponents (`SteamRedistDepots.kt`). It also marks Steam's VC++ and DirectX install steps as already run (`SteamInstallScriptRegistry.kt`), so the missing installers are never needed.
 - **Fallback:** without live Steam data (offline, error, 10 s timeout) it writes the old stand-in.
-- **Not affected:** Headless and the other modes.
+- **Not affected:** Headless, and containers that do not run real Steam. *Corrected 3 Dec 2026 (chain D8.36):* this said "Headless and the other modes", but Light and Ultra Light start the same full client as Normal, so 0005 acts there too.
 
 **The catch: storage.** The F7 build is a separate app (`app.gamenative.f7`) with its own storage. GTA V lives in the official app's private storage, which the F7 build cannot reach (README, "Why this is a setting and not an F7 build"). Using 0005 means downloading GTA V Legacy again inside GameNative F7, so try C first.
 
