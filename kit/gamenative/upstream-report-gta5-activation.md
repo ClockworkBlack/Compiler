@@ -1,6 +1,6 @@
 # Reports for GameNative: Rockstar's own launcher under the arm64ec Proton, and "Activation Required" for GTA V Legacy
 
-> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
 
 Two issues ready to file at <https://github.com/utkarshdalal/GameNative/issues>. **Neither has been filed.** Before filing, check that the version and device line is still true, and attach your own log with the sign-in codes removed (the `authCode` and `loginGuid` values in the `Rockstar sign-in:` lines).
 
@@ -12,7 +12,7 @@ What changed since earlier drafts:
 
 The full device runs are in [`../wine/README.md`](../wine/README.md) ("Device results") and in [`README.md`](README.md) ("GTA V Legacy: Activation Required").
 
-**Version and device (both issues):** GameNative 1.4.1 (Rockstar helper 20261123.2), Headless Steam, Galaxy Z Fold7 (SM-F966U1), Android 16 (SDK 36; the phone's own logs of 1 Dec 2026). Proton: proton-11.0-2-arm64ec-13, and builds of it with the patches below.
+**Version and device (both issues):** GameNative 1.4.1 (Rockstar helper 20261123.2), Headless Steam, Galaxy Z Fold7 (SM-F966U1), Android 16 (SDK 36; the phone's own logs of 1 Dec 2026). Proton: proton-11.0-2-arm64ec-13, and builds of it with the patches below. *Corrected 3 Dec 2026 ([`../wine/README.md`](../wine/README.md); [report 13, Wine and Proton, 02](../../research/13-wine-proton/02-open-questions-answered.md#9-proton-wine-prs-142-and-122-and-what-f7-wine-is-built-from), question 9):* the patched builds (F7 Wine 7001–7014) are not builds of `-13`. They start at GameNative/proton-wine `a23e5548d1`, where the tag `proton-11.0-2-20261120` points. GameNative built its 20261120 release, the default `proton-11.0-2-arm64ec-13`, one commit later from `63a44331fa`, which adds PR #142 (semaphore recycling), so the patched builds lack #142.
 
 ---
 

@@ -1,6 +1,6 @@
 # GameNative on the Galaxy Z Fold 7: what the phone can use
 
-> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 > Compiled on 2 December 2026 for the owner's Samsung Galaxy Z Fold 7 (SM-F966U1, Snapdragon 8 Elite for Galaxy, Adreno 830, 16 GB, Android 16 / SDK 36, Qualcomm driver 512.800.39, no root). The question: what in **GameNative** (its builds, its components, its features and the work about to land) this phone can use now, and what is coming. Read with [STATE.md](../STATE.md); where they disagree, STATE.md and the phone's own logs win. General information, not legal advice. Nothing in this folder was run on the phone; the owner's own results are quoted from the repository and marked **[F7]**.
 
@@ -58,7 +58,7 @@ How it was done:
 | Earlier position | Now |
 |---|---|
 | GameNative v1.4.0 shipped **Turnip Gen8 V38** as the default A8xx driver (report 02) | New containers on an Adreno 830 get **Turnip Gen8 V30** in 1.4.0, 1.4.1 and the 1.4.2 prerelease. V38 has been in the download list since 4 Nov 2026 but is not a default on any GPU (source, [02](02-what-gamenative-sets-on-a-fold-7.md)). Fixed in report 02's status note and in the corrections log |
-| No GameNative release after v1.4.1; FEX 2611-gn-11 is the default for new containers (FPS notes, written earlier on 2 Dec) | Later that day `v1.4.2-prerelease` was tagged, and FEX 2611-gn-13 became the default. The notes are a dated snapshot and were left as they are |
+| No GameNative release after v1.4.1; FEX 2611-gn-11 is the default for new containers (FPS notes, written earlier on 2 Dec) | Later that day `v1.4.2-prerelease` was tagged, and FEX 2611-gn-13 became the default. The notes are a dated snapshot and were left as they are. *Corrected 3 Dec 2026 ([gtav-gamenative-state.md](../fps/notes/gtav-gamenative-state.md), points 1–2, claims 01 and 04):* they now carry dated corrections where they stand, pointing to [01](01-builds-and-versions.md) for both facts |
 | A new container's screen size is 1280x720 (FPS notes, claim 07) | 1280x720 only when GameNative started on a 16:9-or-wider screen; on the Fold 7's inner screen the rule gives 1280x960 ([02](02-what-gamenative-sets-on-a-fold-7.md), section 3; not yet seen on the phone) |
 
 ## Next steps

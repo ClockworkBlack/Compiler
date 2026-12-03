@@ -13,7 +13,7 @@
       "app": {
         "package": "app.gamenative",
         "min_version": "1.4.1",
-        "android17_note": "Android 17 needs GameNative PR #2520 (merged 27 Nov 2026, after v1.4.1). Use the first release that contains it, or build master with kit/gamenative."
+        "android17_note": "On Android 17, prefer a GameNative build with PR #2520 (merged 27 Nov 2026, after v1.4.1; the first tagged build with it is v1.4.2-prerelease) as the safe choice: the crash it fixes was reproduced only on a later Android 17 base than One UI 9's (FPS research 06), and the PR itself calls custom drivers on an Adreno phone with Android 17 unverified; kit/gamenative builds it with the kit's patches; never pick Vortek (corrected 3 Dec 2026: this note said Android 17 needs the PR)"
       },
       "launch": {"custom_game_exe": "<the game's .exe as GameNative shows it for the custom game>"},
       "container": {

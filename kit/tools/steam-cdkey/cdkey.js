@@ -308,8 +308,10 @@ async function main() {
 		if (ex.eresult !== undefined || /No key returned/.test(ex.message || '')) {
 			fail(`Steam returned no CD key for app ${options.appid} on this account: ${describe(ex)}.\n` +
 				'Either the account does not own the app, or this copy has no CD key.\n' +
-				'For a game whose publisher activation uses this key (GTA V Legacy does), no key means Steam has not issued one to this account;\n' +
-				'Steam Support can be asked for it. Nothing here can make one.\n' +
+				'For a game whose publisher activation uses this key (GTA V Legacy does), no key means Steam has not issued one to this account yet.\n' +
+				'Nothing here can make one. First, in Valve\'s Steam client with the game installed there (Rockstar Support\'s own steps):\n' +
+				'Library, right-click the game, Manage > CD Key; if it is empty, Properties... > Installed Files > Verify integrity of game files,\n' +
+				'restart Steam and look again. If there is still no key, ask Steam Support.\n' +
 				'For GTA V\'s "Activation Required" see kit/gamenative/README.md.');
 		}
 		fail('Could not get the key: ' + describe(ex));
