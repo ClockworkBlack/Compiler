@@ -108,4 +108,4 @@ Steam's public app information fits that:
 
 ## Related, same device (not part of either issue)
 
-With *Steam Type* **Normal** on the same container, the Steam client logs on, starts updating Steamworks Common Redistributables (app 228980, depots 228984 and 228990), and is gone about two seconds later with no shutdown line in `bootstrap_log.txt`. GameNative logs `gamescopereaper: No guest process left. Ending session.` Four runs, the same point each time. Not investigated further.
+With *Steam Type* **Normal** on the same container, Valve's client signs in, marks Steamworks Common Redistributables (app 228980) *Update Required* because of GameNative's stand-in `appmanifest_228980.acf` (build 1, no depots), and queues GTA V behind it. The download of depots 228984 and 228990 is refused (`AuthenticateDepotID (228984) - ERROR: Failed to get CDN auth token from Steam`), so `PlayGTAV.exe` never starts. On 1 December the client seemed to quit about 2 s in; with F7 Wine 7013 on 2 December it stayed up over 2 minutes and nothing crashed. Details and a fix (writing Steam's current 228980 manifest for the full client) are in [`FULL-STEAM.md`](FULL-STEAM.md).
