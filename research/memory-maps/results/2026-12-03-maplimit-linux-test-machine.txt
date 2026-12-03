@@ -1,0 +1,52 @@
+f7-maplimit on this repository's Linux test machine (a cloud VM, x86-64), 3 December 2026.
+Not the phone: this checks the method. Built with gcc -O2 -Wall -Wextra -Werror -std=c11 (clang builds it without warnings too).
+
+## Run 1: vm.max_map_count as the machine had it
+$ cat /proc/sys/vm/max_map_count
+65530
+$ ./f7-maplimit
+f7-maplimit 1
+kernel=6.18.44-fc-v1157
+page_size=4096
+sysctl=65530
+baseline_lines=24 pad_lines=0 gate_lines=1 baseline_maps=23
+splits=32753 stopped=ENOMEM
+maps_at_stop=65530 lines_at_stop=65531 pad_lines=0 gate_lines=1
+mmap_after_refusal=1 peak_maps=65531
+limit=65530
+In words: one process on this device may hold 65530 memory maps (vm.max_map_count says the same). This program's own /proc/self/maps has 1 line(s) that are not maps, so a count of lines reads that much high.
+
+## Run 2: vm.max_map_count set to 70001 for the test, then put back to 65530
+$ cat /proc/sys/vm/max_map_count
+70001
+$ ./f7-maplimit
+f7-maplimit 1
+kernel=6.18.44-fc-v1157
+page_size=4096
+sysctl=70001
+baseline_lines=24 pad_lines=0 gate_lines=1 baseline_maps=23
+splits=34988 stopped=ENOMEM
+maps_at_stop=70001 lines_at_stop=70002 pad_lines=0 gate_lines=1
+mmap_after_refusal=1 peak_maps=70002
+limit=70001
+In words: one process on this device may hold 70001 memory maps (vm.max_map_count says the same). This program's own /proc/self/maps has 1 line(s) that are not maps, so a count of lines reads that much high.
+
+## Run 3: the --max cap
+$ ./f7-maplimit --max 5000
+f7-maplimit 1
+kernel=6.18.44-fc-v1157
+page_size=4096
+sysctl=65530
+baseline_lines=24 pad_lines=0 gate_lines=1 baseline_maps=23
+splits=2488 stopped=cap
+maps_at_stop=5000 lines_at_stop=5001 pad_lines=0 gate_lines=1
+limit=at_least_5000
+In words: the probe stopped at 5000 maps without a refusal; the limit is higher.
+
+## Repeatability: 40 runs at 65530
+     40 limit=65530
+     40 mmap_after_refusal=1 peak_maps=65531
+
+## The arm64 build (static, for adb shell)
+$ aarch64-linux-gnu-gcc -O2 -Wall -Wextra -Werror -std=c11 -static -o f7-maplimit maplimit.c
+Built without warnings. Not run here: there is no arm64 machine.

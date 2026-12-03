@@ -9,6 +9,7 @@ Every piece of research in this repository, in one place. Start with [STATE.md](
 | Folder or file | Date | Read it for |
 |---|---|---|
 | [STATE.md](STATE.md) | kept current | The phone's facts, each game's status, fixes and whether they work, decisions, open items, the stale statements fixed, and where |
+| [memory-maps/](memory-maps/README.md) | 3 Dec | **The memory-map crash.** Why Qualcomm's driver fills the maps (about 2.6 blocks a pipeline, two maps a block). The Fold 7's limit: 65,530 by inference, not yet read; the f7-maplimit probe reads it. Banana Native's count reads at least 631 lines high. The phone's map budget, and [facts.json](memory-maps/facts.json), every fact as a record tied to its source |
 | [fps/](fps/README.md) | 2 Dec | **Holding 30 fps** in Ocarina (Banana Native) and GTA V (GameNative). [01 action plan](fps/01-action-plan.md) is the "what to do" page. [07](fps/07-proving-a-30-fps-floor.md) covers how to prove a floor and the kit's gaps. [08](fps/08-claims-ledger.md) is the claims ledger. [notes/](fps/notes/README.md) holds 16 research angles plus their fact-checks |
 | [12-fold7-heat-fix/](12-fold7-heat-fix/README.md) | 2 Dec | **Heat on the Fold 7.** The 1 December logs; the [start-cool checklist](12-fold7-heat-fix/02-start-cool-checklist.md); the runner cool profile; build changes; Samsung settings; cooling and charging; power budget; the [proof plan](12-fold7-heat-fix/08-proof-plan.md) (runs A–K); [evidence/](12-fold7-heat-fix/evidence/README.md) (17 angles); the heat-governor patch in [banana-f7/](12-fold7-heat-fix/banana-f7/README.md); [HANDOFF](12-fold7-heat-fix/HANDOFF.md) |
 | [objects/](objects/README.md) | 2 Dec | **Ocarina's picture**: pop-in, flicker and gold flashes in Banana Native. A symptom catalogue, a gold-flash ranking, a settings profile, a test plan and upstream work |
@@ -36,6 +37,8 @@ These hold the device results and how-tos; they are not opinion.
 | [../kit/gamenative/README.md](../kit/gamenative/README.md) | GameNative F7 patches; the "Activation Required" investigation |
 | [../kit/gamenative/upstream-report-gta5-activation.md](../kit/gamenative/upstream-report-gta5-activation.md) | Two reports ready to file with GameNative (not filed): the Rockstar launcher fixes, and Activation Required |
 | [../kit/tools/steam-cdkey/README.md](../kit/tools/steam-cdkey/README.md) | Asking Steam for a game's CD key |
+| [../kit/tools/maplimit/README.md](../kit/tools/maplimit/README.md) | Measuring the phone's memory-map limit without root (f7-maplimit) |
+| [memory-maps/results/](memory-maps/results) | Raw output of f7-maplimit (3 Dec: the Linux test machine; not yet the phone) |
 | [../banana/README.md](../banana/README.md) | Banana Native F7: what each pick and patch does, install, signing, the flicker A/B |
 | [../kit/README.md](../kit/README.md) | The `f7` command line |
 | [../kit/manifests/](../kit/manifests) | Per-game settings and the `results` measured so far |

@@ -2,14 +2,15 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014).
+**Last updated:** 3 December 2026 (memory maps: what fills them and the limit, in [memory-maps/](memory-maps/README.md)).
 
 ## The phone (from its own logs)
 
 - Galaxy Z Fold 7, SM-F966U1, **16 GB** (MemTotal 15,103 MiB). Snapdragon 8 Elite for Galaxy, Adreno 830, top GPU step 1,200 MHz. No root, no cooler.
 - **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
 - The owner plays and reads on the phone and uses a Chromebook (ChromeOS Linux) with wireless adb.
-- **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
+- **Memory maps:** the limit per process is 65,530, by inference, and has not been read. Apps are refused the read (errno 13 in the log), and `adb shell` almost certainly too. The kernel uses 4 KiB pages with Android's 16 KB compatibility on, so Banana Native's map count includes at least 631 `[page size compat]` lines that are not maps: its percent reads about 1 point high, and the crash would come near 66,160 of its lines. Details and the facts file: [memory-maps/](memory-maps/README.md).
+- **Not read yet:** the memory-map limit (`python3 kit/f7.py maps limit --probe f7-maplimit`; `cat` over adb is most likely refused), the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
 
 ## Each game
 
@@ -34,11 +35,11 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 **GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
 
-**Banana Native F7 build 3** (`banana/`): v0.3.54 plus upstream #629, #776, #661, #697 and our patches 0001–0014. Built in CI; no log yet.
+**Banana Native F7 build 3** (`banana/`): v0.3.54 plus upstream #629, #776, #661, #697 and our patches 0001–0014. Built in CI; no log yet. The memory-map arena (#776) already works on the phone. In the 23:30 test build (`775548b`) it held 2,236 blocks at 95 s and refused none, about 4,500 maps saved. The count stood at 31,063 real maps (47 %), more than half of them Banana Native's own guest memory ([memory-maps/03](memory-maps/03-the-fold-7-map-budget.md)).
 
 **Banana Native F7 build 4** adds patch 0015, **Settings › Automatic settings** (off by default): in open areas or while the phone is warm the game holds 20 fps and, in Ocarina, sets Draw distance Medium (Short when warm) with Fog Light, then gives the player's settings back after 30 s calm. Keep it off for run A and the flicker A/B.
 
-**Kit** (`kit/`): 153 tests pass. `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` now gives the late-frame floor verdict of FPS report 07 (strict, practical, fail or void, per minute); the other gaps of open item 5 remain.
+**Kit** (`kit/`): 168 tests pass. `f7 maps log` reads a Banana Native log's memory maps without the lines that are not maps. `f7 maps limit` measures the phone's limit with the f7-maplimit probe (`kit/tools/maplimit`, built for the phone by the Kit tests workflow). `f7 doctor` now reports a refused read of the limit as expected. `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` now gives the late-frame floor verdict of FPS report 07 (strict, practical, fail or void, per minute); the other gaps of open item 5 remain.
 
 ## Decisions already made (do not reopen without new evidence)
 
@@ -64,15 +65,25 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 ## Open items, in order
 
-1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right.
-2. **Ocarina run A** on build 4 with Automatic settings off, then the flicker A/B (`banana/README.md`, "Testing the flicker"), which decides whether Keep cave walls stays on by default.
+1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor`, `adb shell dumpsys thermalservice` and `python3 kit/f7.py maps limit --probe f7-maplimit` (the memory-map limit). This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right.
+2. **Ocarina run A** on build 4 with Automatic settings off (run `f7 maps log` on its log: no 30-minute map count with the arena exists on this driver), then the flicker A/B (`banana/README.md`, "Testing the flicker"), which decides whether Keep cave walls stays on by default.
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe passed, so next is the Enhanced download and its first start (`kit/wine/ENHANCED.md` steps 3–5).
 4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
 5. **Kit floor test:** done: the late-frame verdict (`f7kit/stats.py` `floor_test`, 2 Dec). Still open: the remaining gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed.
 6. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run the launcher or a game on the phone.
 7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
-8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
+8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8). Also which driver objects own the `/kgsl-3d0` memory maps ([memory-maps/04](memory-maps/04-what-to-watch-and-measure.md) §3).
 9. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
+
+## Stale statements fixed on 3 December 2026
+
+| File | Said | Now |
+|---|---|---|
+| `research/fps/06-memory-and-platform-stability.md` §3.4 | The driver's host blocks fill the maps, "about 2.6 blocks of 64 KiB or more per pipeline", given as the Adreno 830's cause | 2.6 is the Odin 3's figure (driver 512.800.72), about 5 maps a pipeline without the arena. On the owner's phone with the arena: 0.63–1.19 arena blocks a pipeline, and Banana Native's own guest memory is the largest part (58 % at 95 s) |
+| Same, §3.4 | "The kit's `doctor` tries `cat /proc/sys/vm/max_map_count` over adb"; open question: "the kit's `doctor`, if adb may read the file" | SELinux almost certainly refuses `adb shell` too. `f7 maps limit` measures the limit with the f7-maplimit probe, and `doctor` reports a refused read as expected |
+| Same, §3.4 | The failures at "65,560-66,276 maps"; "9,000-11,000 small `/kgsl-3d0` maps whose owner is not measured" | Lines, not maps: 30–746 above 65,530, the size of a phone's `[page size compat]` lines. `/kgsl-3d0`: 3,613 at 95 s on the owner's phone, each one of the driver's GPU allocations with its own file; they followed image views at an area load; the owning object is still open |
+| Same, §3.5, and every log's `memory maps: N of 65530` | Read as a count of maps | A count of lines: at least 631 of them on the Fold 7 are `[page size compat]` lines, not maps. `f7 maps log` takes them out |
+| `kit/f7kit/doctor.py` | Printed whatever `cat` returned as the number of memory maps | Says when the read is refused (expected), and reports f7-maplimit's measurement once the probe is on the phone |
 
 ## Stale statements fixed on 2 December 2026
 

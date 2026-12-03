@@ -11,8 +11,8 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, classify, doctor, heat, heatlog, importer, ladder, library, log, manifest, nfl,
-               routes, sources, stats, thermal, watch, winediag)
+from . import (__version__, bench, classify, doctor, heat, heatlog, importer, ladder, library, log, manifest, maps,
+               nfl, routes, sources, stats, thermal, watch, winediag)
 from .adb import Adb, AdbError, quote
 from .manifest import ManifestError
 
@@ -749,6 +749,70 @@ def cmd_heat(args) -> int:
     return EXIT_OK if verdict["ready"] else EXIT_FAIL
 
 
+def _read_text(path: str) -> str:
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    # a log saved as UTF-16 or UTF-32 (some editors and share targets): decoded by its byte-order mark
+    enc = next((e for bom, e in ((b"\xff\xfe\x00\x00", "utf-32"), (b"\x00\x00\xfe\xff", "utf-32"),
+                                  (b"\xff\xfe", "utf-16"), (b"\xfe\xff", "utf-16")) if raw.startswith(bom)), "utf-8")
+    return raw.decode(enc, errors="replace")
+
+
+def cmd_maps(args) -> int:
+    """Memory maps: how close a Banana Native log came to the limit, or what the phone's limit is."""
+    s = log.get()
+    if args.action == "log":
+        if not args.paths:
+            raise ManifestError("maps log needs one or more Banana Native log files (the game's Share log)")
+        reports, texts, bad, worst = [], [], [], "no-data"
+        for path in args.paths:
+            try:
+                text = _read_text(path)
+            except OSError as e:
+                bad.append(f"{path}: cannot be read as a log ({e.strerror or e})")
+                continue
+            rep = maps.analyze(maps.parse(text), limit=args.limit)
+            s.record("maps.log", file=os.path.basename(path), verdict=rep["verdict"],
+                     peak=(rep.get("peak") or {}).get("real"))
+            texts.append(maps.format_report(rep, os.path.basename(path)))
+            reports.append({"file": path, "report": rep})
+            worst = max(worst, rep["verdict"], key=("no-data", "ok", "watch", "danger").index)
+        if args.json:
+            _print_json(reports)
+        else:
+            print("\n".join(texts), end="")
+        if bad:
+            raise ManifestError("; ".join(bad))
+        return EXIT_FAIL if worst == "danger" else EXIT_OK
+    adb = _adb(args)
+    adb.ensure_device()
+    sysctl = maps.judge_sysctl(adb.shell("cat /proc/sys/vm/max_map_count 2>&1", label="maps.sysctl"))
+    probe = None
+    if args.probe:
+        if not os.path.isfile(args.probe):
+            raise ManifestError(f"{args.probe}: no such file (build it as kit/tools/maplimit/README.md says)")
+        adb.push(args.probe, maps.PROBE_REMOTE)
+        adb.shell(f"chmod 755 {quote(maps.PROBE_REMOTE)}", label="maps.chmod")
+    have = adb.shell(f"[ -x {quote(maps.PROBE_REMOTE)} ] && echo yes || echo no", label="maps.have").strip()
+    if have.endswith("yes"):
+        out = adb.shell(f"{quote(maps.PROBE_REMOTE)} 2>&1", timeout=120, label="maps.probe")
+        s.raw("maps-probe", out)
+        probe = maps.parse_probe(out)
+    s.record("maps.limit", sysctl=sysctl, probe=probe)
+    if args.json:
+        _print_json({"sysctl": sysctl, "probe": probe})
+    else:
+        print(maps.describe_limit(sysctl, probe))
+        if probe and probe.get("kernel"):
+            print(f"kernel {probe['kernel']}, pages of {probe.get('page_size')} bytes"
+                  + (f"; a new map still fits {probe['mmap_after_refusal']} time(s) after a split is refused"
+                     if probe.get("mmap_after_refusal") is not None else ""))
+        if not probe:
+            print("To measure it: build f7-maplimit (kit/tools/maplimit/README.md), then run "
+                  "'python3 kit/f7.py maps limit --probe f7-maplimit'.")
+    return EXIT_OK if (sysctl["read"] or (probe and probe["ok"])) else EXIT_FAIL
+
+
 # ── parser ───────────────────────────────────────────────────────────────────
 
 def build_parser() -> argparse.ArgumentParser:
@@ -937,6 +1001,17 @@ def build_parser() -> argparse.ArgumentParser:
     ht.add_argument("--battery-c", type=float, default=heat.BATTERY_OK_C,
                     help="check, wait: the battery temperature that counts as cool (default %(default)s)")
     ht.set_defaults(func=cmd_heat)
+
+    mp = sub.add_parser("maps", help="memory maps: how close a Banana Native log came to the limit, or read the "
+                                     "phone's limit (research/memory-maps)")
+    mp.add_argument("action", choices=["log", "limit"])
+    mp.add_argument("paths", nargs="*", help="log: Banana Native log files (the game's Share log)")
+    mp.add_argument("--limit", type=int, help="log: count against this limit instead of the one the log states or "
+                                              f"{maps.FOLD7_LIMIT} (for example the number f7 maps limit measured)")
+    mp.add_argument("--probe", help="limit: the f7-maplimit file to push to the phone and run "
+                                    "(kit/tools/maplimit/README.md); once pushed it stays there for later runs")
+    mp.add_argument("--json", action="store_true", help="print the result as JSON")
+    mp.set_defaults(func=cmd_maps)
 
     wd = sub.add_parser("winediag", help="Wine in GameNative: collect, read or watch the F7 Wine build's events "
                                          "and the logs around them")

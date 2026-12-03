@@ -10,7 +10,7 @@ import json
 import re
 from typing import Dict, List, Optional, Tuple
 
-from . import log, thermal
+from . import log, maps, thermal
 from .adb import Adb, AdbError, quote
 
 BACKENDS = {
@@ -29,7 +29,9 @@ PROBES: List[Tuple[str, str]] = [
               "ro.hardware|ro.build.version.oneui|ro.product.first_api_level)\\]'"),
     ("kernel", "uname -r"),
     ("page_size", "getconf PAGE_SIZE"),
-    ("max_map_count", "cat /proc/sys/vm/max_map_count"),
+    ("max_map_count", "cat /proc/sys/vm/max_map_count 2>&1"),
+    # f7-maplimit (kit/tools/maplimit), once 'f7 maps limit --probe' has put it on the phone
+    ("map_probe", f"[ -x {maps.PROBE_REMOTE} ] && {maps.PROBE_REMOTE} 2>&1 || echo 'f7-maplimit: not on the phone'"),
     ("meminfo", "head -n 3 /proc/meminfo"),
     ("gles", "dumpsys SurfaceFlinger | grep -i -m 3 GLES"),
     ("cpufreq", "for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p|$(cat $p/related_cpus)|$(cat $p/cpuinfo_max_freq)\"; done"),
@@ -118,10 +120,15 @@ def run(adb: Adb) -> Dict:
         _check(checks, "warn", "page_size", "16 KB pages: apps whose native libraries are not 16 KB aligned will not load")
     else:
         _check(checks, "ok", "page_size", f"{ps} byte pages")
-    mm = raw["max_map_count"].strip()
-    rep["max_map_count"] = int(mm) if mm.isdigit() else None
-    _check(checks, "info", "max_map_count", f"{mm} memory maps per process (Banana Native's area-change crash hits "
-           "about 65,530; watch the runner's 'memory maps:' log lines)")
+    sysctl = maps.judge_sysctl(raw["max_map_count"])
+    probe = maps.parse_probe(raw.get("map_probe", ""))
+    probe = probe if probe["ok"] else None
+    rep["max_map_count"] = (probe or {}).get("limit") or sysctl["value"]
+    rep["max_map_count_from"] = ("f7-maplimit" if probe and probe.get("limit") else "sysctl" if sysctl["read"]
+                                 else "unread")
+    rep["map_pad_lines"] = (probe or {}).get("pads")
+    _check(checks, "info", "max_map_count", maps.describe_limit(sysctl, probe)
+           + ". Banana Native crashes when a game reaches it; watch its 'memory maps:' log lines (f7 maps log)")
     m = re.search(r"MemTotal:\s+(\d+)", raw["meminfo"])
     rep["ram_gb"] = round(int(m.group(1)) / 1024 / 1024, 1) if m else None
     _check(checks, "ok" if (rep["ram_gb"] or 0) >= 14 else "warn", "ram",
