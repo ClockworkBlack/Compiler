@@ -67,6 +67,10 @@ class FloorTest(unittest.TestCase):
         r = stats.floor_test(t, i, 30)
         self.assertEqual(r["result"], "strict", r["reasons"])
         self.assertEqual(r["gaps_over_1s"], 1)
+        # the verdict says so: the frame data cannot tell a load from a freeze in play
+        self.assertIn("1 interval over 1 s after the first minute left out as loads or pauses: check that none was "
+                      "a freeze in play", r["reasons"])
+        self.assertFalse(any("over 1 s" in x for x in stats.floor_test(*run(25), 30)["reasons"]))
 
     def test_a_long_frame_breaks_strict_only(self):
         r = stats.floor_test(*run(25, spike_every=5000), 30)

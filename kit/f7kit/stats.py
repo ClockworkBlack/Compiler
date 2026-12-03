@@ -181,6 +181,10 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
         out["result"], out["reasons"] = "practical", ["holds 30 but not locked: " + "; ".join(strict_fail)]
     else:
         out["result"], out["reasons"] = "strict", [f"locked: at most 1% late frames (over {line:.1f} ms) in every minute"]
+    if gaps:
+        # FPS 07 counts them apart, as loads and pauses; the frame data cannot tell a load from a freeze in play
+        out["reasons"].append(f"{gaps} interval{'s' if gaps != 1 else ''} over 1 s after the first minute left out as "
+                              "loads or pauses: check that none was a freeze in play")
     out["reasons"].append("check the app's log for frame step-down events (not in the frame data)")
     return out
 
