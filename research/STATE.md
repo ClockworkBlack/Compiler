@@ -2,12 +2,17 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014).
+**Last updated:** 2 December 2026, late (Turnip on the Adreno 830 researched from source, [turnip-adreno830/](turnip-adreno830/README.md); earlier that day the DirectX 12 probe passed on Wine 7014).
 
 ## The phone (from its own logs)
 
 - Galaxy Z Fold 7, SM-F966U1, **16 GB** (MemTotal 15,103 MiB). Snapdragon 8 Elite for Galaxy, Adreno 830, top GPU step 1,200 MHz. No root, no cooler.
 - **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
+- **GPU drivers in use:**
+  - **GameNative** runs **Turnip Gen8 V30**, its default for any Adreno 83x. V30 is a StevenMXZ build of 1 May 2026 from an out-of-tree fork, and it ran the DirectX 12 probe.
+  - **Banana Native** runs Qualcomm's system driver.
+  - **Turnip only ever runs per app** (adrenotools). No root is possible, because the Fold 7 has no OEM unlock.
+  - **What is new upstream:** Mesa `main` has six months of A830 and KGSL fixes that V30 lacks; they reach a release with Mesa 27.0 (about 3 Feb 2027) ([turnip-adreno830/](turnip-adreno830/README.md)).
 - The owner plays and reads on the phone and uses a Chromebook (ChromeOS Linux) with wireless adb.
 - **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
 
@@ -38,7 +43,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 **Banana Native F7 build 4** adds patch 0015, **Settings › Automatic settings** (off by default): in open areas or while the phone is warm the game holds 20 fps and, in Ocarina, sets Draw distance Medium (Short when warm) with Fog Light, then gives the player's settings back after 30 s calm. Keep it off for run A and the flicker A/B.
 
-**Kit** (`kit/`): 153 tests pass. `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` now gives the late-frame floor verdict of FPS report 07 (strict, practical, fail or void, per minute); the other gaps of open item 5 remain.
+**Kit** (`kit/`): 153 tests pass. The release watch now also follows StevenMXZ's and DroidDeck's Turnip releases (`kit/watch/projects.json`). `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` now gives the late-frame floor verdict of FPS report 07 (strict, practical, fail or void, per minute); the other gaps of open item 5 remain.
 
 ## Decisions already made (do not reopen without new evidence)
 
@@ -67,6 +72,10 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right.
 2. **Ocarina run A** on build 4 with Automatic settings off, then the flicker A/B (`banana/README.md`, "Testing the flicker"), which decides whether Keep cave walls stays on by default.
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe passed, so next is the Enhanced download and its first start (`kit/wine/ENHANCED.md` steps 3–5).
+   - **After the first start**, run the driver A/B in [turnip-adreno830/06](turnip-adreno830/06-test-plan.md):
+     1. probe each driver;
+     2. then V30 against a Banners-Turnip "Banners-AIO" build dated 24 Nov or later, with `nolrz` set the same on both.
+   - **GameNative v1.4.2-prerelease** (2 Dec) is the first build with the Android 17 adrenotools fix (#2520).
 4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
 5. **Kit floor test:** done: the late-frame verdict (`f7kit/stats.py` `floor_test`, 2 Dec). Still open: the remaining gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed.
 6. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run the launcher or a game on the phone.
@@ -90,6 +99,8 @@ What newer work overturned, and where it was corrected. If you find another, fix
 | `kit/gamenative/upstream-report-gta5-activation.md` | Error 433 is why the service rejects every message | Two issues: what the launcher needed (FEX settings for the service, TSO and Wine's Direct3D for `Launcher.exe`, the 433 fix), and activation, which the genuine launcher cannot do either |
 | `kit/wine/ENHANCED.md` | Turnip may lack the sparse memory that tiled resources need, so 12_0 may be only claimed | On the Fold 7's driver, tiled resources work and 12_0 is real (probe, 2 Dec); the Adreno 740 report stays as context |
 | Reports 01–11 | Android 17, 40 fps caps, Keep GPU clock up helps, and so on | Each now opens with a dated note listing its claims that later work overturned, taken from the corrections log in `README.md`; the text below it is unchanged |
+| `research/fps/notes/cross-android17-platform.md` | GameNative PR #2520 "is still not in a release"; open question 9 (does the One UI UBWC flag hint matter on the Adreno 830?) | #2520 is in v1.4.2-prerelease (2 Dec, `645da3f`), not yet in a stable release. Question 9 is answered: no, that hint is an Adreno 740 switch and changes nothing with Mesa's A830 profile ([turnip-adreno830/02](turnip-adreno830/02-the-fold-7-as-a-turnip-target.md)) |
+| `kit/watch/projects.json` | GameNative entry: "check the notes for PR #2520" | #2520 shipped in v1.4.2-prerelease. The entry now asks whether the Adreno 83x default driver changed. StevenMXZ's and DroidDeck's driver releases were added |
 
 ## Housekeeping
 
