@@ -293,7 +293,7 @@ Absent at the pin [src: no match in `Source/Android/` or `Source/Core/` for `Per
 1. Confirm the C++ `Config::Info` exists, its file, section, key and default ([08](08-config-and-game-inis.md#how-to-change-it)), and whether it can change at run time.
 2. Add the entry to `BooleanSetting.kt` (or the Int, Float or String enum) with the same file constant, section constant, key and default; if it must not change while running, add it to `NOT_RUNTIME_EDITABLE_ARRAY`.
 3. Add an item in the right `add…Settings()` function of `SettingsFragmentPresenter.kt` (`SwitchSetting(context, BooleanSetting.X, R.string.title, R.string.description)`).
-4. Add the strings to `Source/Android/app/src/main/res/values/strings.xml` (translations come through Transifex, not by hand).
+4. Add the strings to `Source/Android/app/src/main/res/values/strings.xml` (English only: the tree has no translated `values-xx` folders, and `.tx/config` lists only the desktop `Languages/po` resource, so how Android strings are translated is not visible here [lead]).
 5. Check: the item appears, toggling it changes the INI under User/Config/, and the effect shows; check the search finds it.
 
 **Fix a surface or lifecycle problem** (exemplar `dcf8ab01`, "Android: Wait for surface in Run", 26 lines in `MainAndroid.cpp` [log]): reproduce with app switch, rotation, fold and unfold, and a forced process death (`adb shell am kill org.dolphinemu.dolphinemu` with the app in the background), and log `EmulationFragment`'s "Surface changed" and "Surface destroyed" lines (debug APK) against the core's state.
