@@ -24,7 +24,7 @@ nir_def   ── the value an instruction produces; uses = list of nir_src (in i
 - **A pass** is a C function `bool pass(nir_shader *, ...)` that returns progress and, per impl, says which metadata it kept through `nir_progress()`. It is run through `NIR_PASS`, which in a debug build validates the shader after every pass that made progress.
 - **Algebraic rules** are Python tuples in `nir_opt_algebraic.py` compiled to a matching automaton in C at build time.
 - **Turnip's order:** `vk_pipeline_shader_stage_to_nir()` (SPIR-V → NIR plus the runtime's clean-up) → `tu_spirv_to_nir()` → `tu_lower_nir()` → `tu_link_shaders()` (`nir_opt_varyings_bulk()`) → `tu_shader_create()` → ir3's `ir3_finalize_nir()`, `ir3_nir_post_finalize()`, `ir3_nir_lower_variant()` and `ir3_context_init()`, all in `src/freedreno/`.
-- **Release builds** (`NDEBUG`) compile out validation, `NIR_DEBUG` and `NIR_SKIP`. A phone driver package is usually a release build, so its NIR is never validated.
+- **Release builds** (`NDEBUG`) compile out validation, `NIR_DEBUG` and `NIR_SKIP`. A phone driver package is usually a release build [inferred], and a release build never validates its NIR.
 
 ## 2. Map
 
@@ -104,7 +104,7 @@ Without progress it keeps everything; with progress it keeps only `preserved` (a
 
 **The helpers** (`nir_builder.h`), all `(shader, callback, preserved, data)`: `nir_shader_instructions_pass()`, `nir_shader_intrinsics_pass()`, `nir_shader_alu_pass()`, `nir_shader_tex_pass()`, `nir_shader_phi_pass()`, and since `2f1a66d3ae5` (Jul 2026) `nir_shader_deref_pass()` [log]. Per-impl forms exist for instructions and intrinsics (`nir_function_instructions_pass()`, `nir_function_intrinsics_pass()`). Each walks every block and instruction with the `_safe` iterators, creates one builder per impl with **no cursor set**, ORs the callback's returns, and calls `nir_progress()` with your `preserved`. The callback must set `b->cursor` before it builds anything.
 
-**The lowering helper.** `nir_shader_lower_instructions(shader, filter, lower, data)` (`nir.c`) is for "replace this instruction's value". It places the cursor after the instruction, detaches the old uses before calling `lower`, then points them at the returned def, so the replacement may use the old value itself. Return `NULL` for "no change", `NIR_LOWER_INSTR_PROGRESS` for "changed in place", `NIR_LOWER_INSTR_PROGRESS_REPLACE` for "delete this value-less instruction" (a store). The old instruction is removed with `nir_instr_free_and_dce()`, which also deletes its sources that became dead. It preserves `nir_metadata_control_flow` unless the returned def is in a different block (the callback added control flow), and then preserves nothing.
+**The lowering helper.** `nir_shader_lower_instructions(shader, filter, lower, data)` (`nir.c`) is for "replace this instruction's value". It places the cursor after the instruction, detaches the old uses before calling `lower`, then points them at the returned def, so the replacement may use the old value itself. Return `NULL` for "no change", `NIR_LOWER_INSTR_PROGRESS` for "changed in place", `NIR_LOWER_INSTR_PROGRESS_REPLACE` for "delete this value-less instruction" (a store). When no use of the old value is left, the old instruction is removed with `nir_instr_free_and_dce()`, which also deletes its sources that became dead; if the replacement reads the old value, the old instruction stays. It preserves `nir_metadata_control_flow` unless the returned def is in a different block (the callback added control flow), and then preserves nothing.
 
 **Builder.** `nir_builder_create(impl)` or `nir_builder_at(cursor)`. Cursors: `nir_before_instr()`, `nir_after_instr()`, `nir_before_block()`, `nir_after_block()`, `nir_before_cf_node()`, `nir_after_cf_node()`, `nir_before_impl()`, and `nir_after_block_before_jump()` for code that must precede a block's final jump. `nir_builder_instr_insert()` moves the cursor after what it inserted, so successive builder calls come out in order. Control flow: `nir_push_if()`, `nir_push_else()`, `nir_pop_if()`, then `nir_if_phi()` to merge (example: `lower_shader_clock()` in `ir3_nir.c`, which therefore passes `nir_metadata_none`).
 
@@ -170,7 +170,7 @@ Printing takes `nir_print_lock` and prints nested pass names with "(finished)", 
 
 ## 7. Algebraic rules
 
-**Where.** Rules are tuples in `src/compiler/nir/nir_opt_algebraic.py`, grouped into the passes `nir_opt_algebraic`, `nir_opt_algebraic_before_ffma`, `nir_opt_algebraic_before_lower_int64`, `nir_opt_algebraic_late`, `nir_opt_algebraic_distribute_src_mods` and `nir_opt_algebraic_integer_promotion`. `nir_algebraic.py` turns each list into a C table and a bottom-up automaton; `nir_search.c` matches and replaces.
+**Where.** Rules are tuples in `src/compiler/nir/nir_opt_algebraic.py`, grouped into the passes `nir_opt_algebraic`, `nir_opt_algebraic_before_ffma`, `nir_opt_algebraic_before_lower_int64`, `nir_opt_algebraic_late`, `nir_opt_algebraic_distribute_src_mods`, `nir_opt_algebraic_integer_promotion`, `nir_opt_reassociate_matrix_mul` and `nir_opt_reassociate_for_fma`. `nir_algebraic.py` turns each list into a C table and a bottom-up automaton; `nir_search.c` matches and replaces.
 
 **The language** (header comment of `nir_opt_algebraic.py`, parser `_opcode_re` and `class Expression` in `nir_algebraic.py`):
 
@@ -198,7 +198,7 @@ triops_lowering = [
 ]
 ```
 
-**ir3 and multiply-add.** ir3 sets each of `float_mul_add16`, `float_mul_add32` and `float_mul_add64` to `nir_float_muladd_support_has_fmad` plus `nir_float_muladd_support_fuse`, and never `has_ffma` (`ir3_base_options`, `ir3_compiler.c`). `emit_alu()` in `ir3_compiler_nir.c` has a case for `nir_op_fmad` and none for `nir_op_ffma`; its comment says "at least on a6xx+ mad is unfused". So `ffma_weak` (what SPIR-V's GLSL.std.450 `Fma` becomes, `vtn_glsl450.c`) is split into `fadd(fmul)` by `nir_opt_algebraic` and fused back into `fmad` by `nir_opt_algebraic_late`. Because the plain pass splits `fmad` again, ir3 re-runs `nir_opt_algebraic_late` to a fixed point after its last `nir_opt_algebraic` (`ir3_context_init()`, comment "would have unfused our fmads, re-fuse them"). [inferred] A pass that emits a strict `ffma` for ir3 produces an opcode ir3 cannot compile; emit `ffma_weak` or `fmad`.
+**ir3 and multiply-add.** ir3 sets each of `float_mul_add16`, `float_mul_add32` and `float_mul_add64` to `nir_float_muladd_support_has_fmad` plus `nir_float_muladd_support_fuse`, and never `has_ffma` (`ir3_base_options`, `ir3_compiler.c`). `emit_alu()` in `ir3_compiler_nir.c` has a case for `nir_op_fmad` and none for `nir_op_ffma`; its comment says "at least on a6xx+ mad is unfused". So `ffma_weak` (what SPIR-V's GLSL.std.450 `Fma` becomes, `vtn_glsl450.c`) is split into `fadd(fmul)` by `nir_opt_algebraic` and fused back into `fmad` by `nir_opt_algebraic_late`. Because the plain pass splits `fmad` again, `ir3_context_init()` re-runs `nir_opt_algebraic_late` to a fixed point after the `nir_opt_algebraic` loop that follows `ir3_nir_lower_imul` (comment "would have unfused our fmads, re-fuse them"); that loop, and so the re-fuse, runs only when `ir3_nir_lower_imul` made progress (`needs_late_alg`). The "a6xx+" comment covers a8xx too: `ir3_compiler_create()` changes none of the three `float_mul_add*` fields per generation. [inferred] A pass that emits a strict `ffma` for ir3 produces an opcode ir3 cannot compile; emit `ffma_weak` or `fmad`.
 
 **Fast-math clean-up for DXVK.** `nir_opt_fp_math_ctrl` (`7c217e540cb`, Feb 2026) removes signed-zero, Inf and NaN preserve bits that range analysis proves useless, and back-propagates "sign of zero not needed" from users such as comparisons and texture coordinates. Its comment names DXVK as the reason ("spam float control restriction flags on all ALU instructions"). ir3 runs it right before `nir_opt_algebraic` in every `ir3_optimize_loop()` iteration.
 
@@ -212,7 +212,7 @@ triops_lowering = [
 | What the hardware has | `has_find_msb_rev`, `has_imul24`, `has_umul24`, `has_umul_16x16`, `has_icsel_eqz32`, `has_icsel_eqz16`, `has_fsub`, `has_isub`, `has_global_offset`; per GPU `has_iadd3` (= `has_sad`), `has_bfm` (gen 4+), `has_bit_test` (gen 6+), the dot-product `has_*dot_4x8*` (gen 6+ with `has_dp2acc`/`has_dp4acc`) | Rules may produce these opcodes |
 | Multiply-add | `float_mul_add16`, `float_mul_add32`, `float_mul_add64`: `has_fmad` and `fuse`; `has_fmulz` with `lower_fmulz_with_abs_min` | Section 7. `fmulz` is "not actually supported" (source comment) but is produced and lowered to `min(abs(a), abs(b)) == 0 ? 0 : a * b` because ir3 has free `abs` on `min` |
 | Scalar machine | `lower_to_scalar`, `scalarize_ddx` | Vector ALU is split; ir3 re-vectorises later into repeat groups ([09](09-ir3-compiler.md#7-scheduling-delay-slots-and-legalisation)) |
-| Loops and indirects | `max_unroll_iterations = 32`, `force_indirect_unrolling_sampler`, and from gen 6 `force_indirect_unrolling = nir_var_all` | Unroll loops that index samplers, or anything, indirectly |
+| Loops and indirects | `max_unroll_iterations = 32`, `force_indirect_unrolling_sampler`, and from gen 6 (also gen 2 and older) `force_indirect_unrolling = nir_var_all` | Unroll loops that index samplers, or anything, indirectly |
 | IO and uniforms | `compact_arrays`, `lower_uniforms_to_ubo`, `per_view_unique_driver_locations`, `compact_view_index`, `io_options = nir_io_has_intrinsics` (GL and Gallium only), `support_indirect_inputs` (TCS and TES only), `support_indirect_outputs` (all stages), `max_offset_shift = ir3_nir_max_offset_shift` | How `nir_lower_io` and explicit-IO lowering shape loads and stores |
 | 64-bit | `lower_int64_options` and `lower_doubles_options` set to all bits | Every 64-bit integer and double op is lowered |
 | System values | `vertex_id_zero_based` (gen 3–5 only), gen 6+: `lower_device_index_to_zero`, `instance_id_includes_base_index`; `lower_base_vertex` when the driver asks; `lower_cs_local_index_to_id`, `lower_wpos_pntc`, `lower_helper_invocation` | |
@@ -223,7 +223,7 @@ Changing any of these changes generated code for every shader. Turnip folds its 
 
 ## 9. The optimisation loop
 
-ir3's loop, `ir3_optimize_loop()` in `src/freedreno/ir3/ir3_nir.c`, runs until no pass in it makes progress. Turnip calls it from `tu_spirv_to_nir()`, from `link_opts()` inside `nir_opt_varyings_bulk()`, and after soft-float lowering; ir3 calls it from `ir3_finalize_nir()` and per variant. One iteration, in order:
+ir3's loop, `ir3_optimize_loop()` in `src/freedreno/ir3/ir3_nir.c`, runs until no pass in it makes progress. Turnip calls it from `tu_spirv_to_nir()`, from `link_opts()` inside `nir_opt_varyings_bulk()`, and after soft-float lowering; ir3 calls it from `ir3_finalize_nir()`, `ir3_nir_post_finalize()` and per variant. One iteration, in order:
 
 1. `nir_lower_vars_to_ssa` (progress ignored), `nir_lower_alu_to_scalar`, `nir_lower_phis_to_scalar`.
 2. Clean-up: `nir_opt_copy_prop`, `nir_opt_deref`, `nir_opt_dce`, `nir_opt_cse`.
@@ -234,7 +234,7 @@ ir3's loop, `ir3_optimize_loop()` in `src/freedreno/ir3/ir3_nir.c`, runs until n
 7. `nir_lower_flrp`, once per call.
 8. Control flow: `nir_opt_dead_cf`, `nir_opt_loop` (followed by copy-prop and DCE when it progresses, so `nir_opt_if` and unrolling can act), `nir_opt_if`, `nir_opt_loop_unroll`, `nir_opt_phi_to_bool`, `nir_opt_remove_phis`, `nir_opt_undef`.
 
-After the loop, `nir_lower_var_copies`. ir3 asserts that one more loop at the end of `ir3_nir_lower_variant()` makes no progress, so a new pass in the loop that can oscillate with another trips that assert in debug builds.
+After the loop, `nir_lower_var_copies`. ir3 asserts that one more loop makes no progress partway through `ir3_nir_lower_variant()` (after `ir3_nir_lower_io_offsets`, before the load-const fix-up and the late algebraic passes), so a new pass in the loop that can oscillate with another trips that assert in debug builds.
 
 ## 10. IO: from variables to intrinsics, and linking
 
@@ -255,7 +255,7 @@ For a single shader it only scalarises, re-vectorises and regathers; it does not
 
 ## 11. SPIR-V to NIR, and what runs right after
 
-**Entry.** `spirv_to_nir(words, count, spec, stage, entry, spirv_options, nir_options)` (`src/compiler/spirv/nir_spirv.h`). Vulkan drivers reach it through the runtime: `vk_pipeline_shader_stage_to_nir()` → `vk_spirv_to_nir()` (`src/vulkan/runtime/vk_nir.c`), which fills `spirv_options.capabilities` from the physical device's features, the descriptor sizes and alignments from its properties, converts the specialisation info, and validates the result.
+**Entry.** `spirv_to_nir(words, count, spec, stage, entry, spirv_options, nir_options)` (`src/compiler/spirv/nir_spirv.h`). Vulkan drivers reach it through the runtime: `vk_pipeline_shader_stage_to_nir()` → `vk_spirv_to_nir()` (`src/vulkan/runtime/vk_nir.c`), which fills `spirv_options.capabilities` from the physical device's supported features and extensions (`vk_physical_device_get_spirv_capabilities()`; `spirv_to_nir()` only warns about a capability outside that set), the descriptor sizes and alignments from its properties, converts the specialisation info, and validates the result.
 
 **Turnip's options** (`tu_spirv_options`, `tu_shader.cc`): `mediump_16bit_alu = true`; UBO and SSBO address format `vec2_index_32bit_offset`; physical SSBO and global `64bit_global`; push constants `logical`; shared `32bit_offset`; `min_ubo_alignment = 64`; `min_ssbo_alignment = 4`.
 
@@ -276,17 +276,17 @@ Tests are gtest, built into one `nir_tests` executable (suite `compiler`, `nir`;
 ## Invariants
 
 - **I1.** Every `nir_def` is embedded in its instruction at the common offset; `nir_def_instr()` depends on it (`nir_def_instr_nonconst()`, `nir.h`). Broken: memory corruption with no assert in release builds.
-- **I2.** Every use is on its def's `uses` list exactly once. Only `nir_src_rewrite()`, `nir_instr_init_src()` on a fresh source, `nir_instr_clear_src()` and `nir_instr_move_src()` keep this. Broken: the validator reports use-list errors; release builds rewrite the wrong users.
+- **I2.** Every use is on its def's `uses` list exactly once. Change a source only through the helpers that maintain the lists (`nir_src_rewrite()`, `nir_instr_init_src()` on a fresh source, `nir_instr_clear_src()`, `nir_instr_move_src()`, and the `nir_def_rewrite_uses()` family); never assign `src->ssa` directly. Broken: the validator reports use-list errors; release builds rewrite the wrong users.
 - **I3.** Defs dominate their uses and phis are first in their block (`validate_dominance()`, `nir_validate.c`). Broken: "SSA def does not dominate" style validation failures, or ir3 reading a register before it is written.
 - **I4.** A pass's return value tells the truth, and its `preserved` mask covers only what it really kept (`nir_progress()`). Broken: later passes use stale dominance, divergence or loop info; caught only in debug builds (section 4).
 - **I5.** Divergence read outside LCSSA goes through `nir_src_is_divergent()` (`nir_divergence_analysis.c`). Broken: a value used after a divergent loop exit is treated as uniform, and ir3 may place it in a shared register.
 - **I6.** `nir_shader::options` is the driver's static struct for the whole shader lifetime and is not serialised (`nir_deserialize()` takes it as an argument).
-- **I7.** In ir3, `ir3_nir_lower_variant()` ends at a fixed point of `ir3_optimize_loop()` (the `assert(!ir3_optimize_loop(...))`). Broken: an assert in debug builds; in release, a variant that differs from what a re-run would give.
+- **I7.** In ir3, `ir3_nir_lower_variant()` reaches a fixed point of `ir3_optimize_loop()` before its late passes (the `assert(!ir3_optimize_loop(...))` after `ir3_nir_lower_io_offsets`). Broken: an assert in debug builds; in release, a variant that differs from what a re-run would give.
 
 ## Pitfalls
 
 - **P1.** A lowering that builds float math with the builder's default flags drops the instruction's NaN/Inf/signed-zero guarantees. Copy `alu->fp_math_ctrl` into `b->fp_math_ctrl` first (`15eadc12533`, `nir_lower_frexp.c`; `3a815a59693` for `atan2`) [log].
-- **P2.** A pass that adds instructions but preserves `nir_metadata_divergence` makes the next `nir_divergence_analysis()` a no-op. `36c632c5303` (Sep 2026) fixed this in `nir_opt_load_skip_helpers.c`; `0be2d71ad16` made `nir_opt_uniform_subgroup` compute the divergence of what it creates instead [log].
+- **P2.** A pass that adds instructions but preserves `nir_metadata_divergence` makes the next `nir_divergence_analysis()` a no-op. `36c632c5303` (Sep 2026) fixed this in `nir_opt_load_skip_helpers.c`; `0be2d71ad16` made `nir_opt_uniform_subgroup` copy the replaced value's divergence onto its replacement instead [log].
 - **P3.** Progress forgotten for a change that is not "the main one": `97afff90a1d` (`nir_to_lcssa.c`, Jul 2026) did not report progress for derefs it rewrote without a phi. `NIR_DEBUG=progress_validation` finds these [log].
 - **P4.** Reassociation ignored exactness inside the chain: `0c49738211f` (`nir_opt_reassociate.c`, Apr 2026) [log]. Any pass that rebuilds a chain of float ops must OR the flags of every instruction it consumes.
 - **P5.** Instruction equality for CSE compared only part of a multi-slot intrinsic index (`0281eb2e983`, `nir_instr_set.c`, May 2026), so two different loads could be merged [log]. When you add an index, check `nir_instr_set.c` and `nir_clone.c` and `nir_serialize.c`.

@@ -53,7 +53,7 @@ DxvkIrShader::getCode(layout, linkage) (once per pipeline library or pipeline)
 | DXVK `src/dxvk/dxvk_shader_ir.cpp` | `DxvkIrShader`, the options DXVK passes, `DxvkIrLowerBindingModelPass`, `DxvkShaderResourceMapping`, `DxvkDxbcSpirvLogger` | `DxvkIrShader::convertShader` |
 | DXVK `src/d3d11/d3d11_shader.cpp`, `src/d3d9/d3d9_shader.cpp` | The two `DxvkIrShaderConverter` implementations | `convertShader` |
 
-There is no `dxbc_api.*` file: the outline's "interface" is `DxvkIrShaderConverter` in DXVK's `src/dxvk/dxvk_shader_ir.h` plus each front end's `Converter::Options`, and `subprojects/dxbc-spirv/dxbc/dxbc_interface.*` is SM5 class linkage, not an API [src].
+`subprojects/dxbc-spirv/dxbc/dxbc_api.h` declares two convenience functions, `compileShaderToIr()` and `compileShaderToLegalizedIr()`; DXVK includes the header (`src/dxvk/dxvk_shader_ir.h`) but calls neither, and neither does `dxbc_compiler`. DXVK's real interface is `DxvkIrShaderConverter` in `dxvk_shader_ir.h` plus each front end's `Converter::Options`, and `subprojects/dxbc-spirv/dxbc/dxbc_interface.*` is SM5 class linkage, not an API [src].
 
 ## 3. What it replaced, and what changed for users
 
@@ -75,7 +75,7 @@ The switch-over, all in DXVK and all first released in 3.0 (23 June 2026) [src: 
 
 What a user sees [src]:
 
-- Options removed with the old compilers: `d3d11.useDxbcSpirv`, `d3d9.useDxbcSpirv`, `d3d11.invariantPosition`, `d3d11.floatControls` (`34a37f3c`), `d3d9.strictConstantCopies`, `d3d9.strictPow`, `d3d9.invariantPosition` (`0b600963`). A `dxvk.conf` that still sets them is ignored for those keys.
+- Options removed with the old compilers: `d3d11.useDxbcSpirv`, `d3d9.useDxbcSpirv`, `d3d11.invariantPosition`, `d3d11.floatControls` (`34a37f3c`), `d3d9.strictConstantCopies`, `d3d9.strictPow`, `d3d9.invariantPosition` (`0b600963`). A `dxvk.conf` that still sets them is ignored for those keys, with no warning; the stale keys still appear under "Effective configuration" in the log (`Config::logOptions()`).
 - `d3d11.forceVolatileTgsmAccess` became `d3d11.forceComputeLdsBarriers` (`54746cea`: "Misleading because that's not what's happening with the new compiler").
 - `d3d9.useFP16` now defaults to False (`94c313b5`: "Games are dumb and require mediump to actually be highp in too many places").
 - The shader cache (in [04](04-pipelines-and-shaders.md#4-the-shader-cache-dxvk_shader_cachecpp)) exists because conversion is now expensive enough to be worth caching, and it stores dxbc-spirv IR.
@@ -105,7 +105,7 @@ What a user sees [src]:
 | 5 | `CleanupScratchPass` (`ir_pass_scratch.cpp`), then the same loop | Indexable temporaries: copy-from-cbuffer and copy-from-LDS removal, unpacking small or constant-indexed arrays, bound checking. Runs here because "drivers tend to have issues in this area" and it must precede `ConsumeAs` lowering | Bound checking yes; the rest optimise |
 | 6 | `PropagateTypesPass`, `PropagateResourceTypesPass`, `ConvertBufferKindPass` | Resolve `Unknown` types; choose the final layout of raw, structured and constant buffers; demote to typed or raw buffers per options | Yes |
 | 7 | `RemoveUnusedPass`, `LowerConsumePass::runLowerConsumePass` | First dead-code pass (keeps I/O variables); `ConsumeAs` become casts or conversions | Yes |
-| 8 | `ArithmeticPass::runPropagateInvariancePass`, `runEarlyLoweringPasses` | Spread `Precise`; lower ops the back end does not take (`FDot`, legacy ops, udiv, f32-to-f16, float-to-int, …) | Yes |
+| 8 | `ArithmeticPass::runPropagateInvariancePass`, `runEarlyLoweringPasses` | Spread the `Invariant` flag back from invariant outputs; early lowering (`lowerInstructionsPreTransform()`): split and fuse multiply-add, `UDiv`/`UMod`, clamps to min/max, sin/cos if `lowerSinCos`, input built-ins | Yes |
 | 9 | Fixed-point loop: `EvalCompileTimePass(true)`, `ArithmeticPass`, `ConditionPass`, `CsePass`, `CleanupControlFlowPass`, `SsaConstructionPass::runResolveTrivialPhiPass`; `RemoveUnusedPass` after each round that changed something | Constant folding and peepholes, boolean select patterns, CSE, CFG cleanup | Optimise (but the derivative step below needs CSE first) |
 | 9a | Once, when the loop first stalls: `runInsertExitPhiPass`, `EvalCompileTimePass(false)`, `DescriptorIndexingPass`, `BufferIndexingPass`, then `DerivativePass` looped with `CsePass`, then trivial phis | Descriptor de-duplication and "conditional discrete access into an array"; re-rolling conditional buffer loads into dynamic indexing; derivative hoisting. The loop then continues | Derivatives: yes, for D3D semantics in divergent flow |
 | 10 | `ArithmeticPass::runLateLoweringPasses`, `RemoveUnusedPass` | Lowerings that must not be undone by the peepholes | Yes |

@@ -23,7 +23,7 @@ CS thread    draw ─► updateGraphicsPipelineState ─► DxvkGraphicsPipeline
 ```
 
 - A **shader** (`DxvkShader`) is the API object: metadata, a binding layout, and code that can be turned into SPIR-V for a given *linkage* (`DxvkShaderLinkage`). Its usual kind, `DxvkIrShader`, keeps dxbc-spirv IR in serialised form and generates SPIR-V each time a pipeline needs it.
-- A **pipeline library** (`DxvkShaderPipelineLibrary`) is one VS (with any TCS/TES/GS), one FS, or one CS compiled to a Vulkan library with as much state dynamic as the driver allows. It exists only when `DxvkDevice::canUseGraphicsPipelineLibrary()` is true.
+- A **pipeline library** (`DxvkShaderPipelineLibrary`) is one VS (with any TCS/TES/GS), one FS, or one CS compiled to a Vulkan library with as much state dynamic as the driver allows. The object is created for every registered shader (`DxvkPipelineManager::registerShader()`), but its Vulkan library is built only when `DxvkDevice::canUseGraphicsPipelineLibrary()` is true (`DxvkShaderPipelineLibrary::canCreatePipelineLibrary()`); without GPL its worker job only converts the shader.
 - A **graphics pipeline** (`DxvkGraphicsPipeline`) is one set of shaders. Its *instances* are keyed by the full state vector `DxvkGraphicsPipelineStateInfo`. Each instance has a base handle (fast-linked) and a fast handle (optimised), and the draw uses the optimised one as soon as it exists.
 - The **shader cache** stores converted IR, metadata and layout, never SPIR-V and never Vulkan pipelines. Vulkan pipeline caching is left to the driver: DXVK passes `VK_NULL_HANDLE` as the pipeline cache everywhere.
 - Without GPL there is no background pipeline work at all. The state cache that used to provide it was removed in 2.7 (`57d5a1e4`).
@@ -45,7 +45,7 @@ CS thread    draw ─► updateGraphicsPipelineState ─► DxvkGraphicsPipeline
 | `src/dxvk/dxvk_compute.cpp` | Compute pipelines | `DxvkComputePipeline::getPipelineHandle` |
 | `src/dxvk/dxvk_pipemanager.cpp` | Object maps, worker threads and their priorities | `DxvkPipelineWorkers::startWorkers` |
 | `src/dxvk/dxvk_pipelayout.cpp` | Set and push-data layout for Independent, Merged and BuiltIn layouts | `DxvkPipelineBindings::DxvkPipelineBindings` |
-| `src/dxvk/shaders/` | The GLSL shaders still built at compile time (present, cursor, mip generation, the dummy fragment shader) | `src/dxvk/meson.build` |
+| `src/dxvk/shaders/` | The GLSL shaders still built at compile time (present, cursor, mip generation, the dummy fragment shader; the HUD's are in `src/dxvk/hud/shaders/`) | `src/dxvk/meson.build` |
 | `src/spirv/` | `SpirvCodeBuffer`, the word buffer used for SPIR-V patching | `src/spirv/spirv_code_buffer.h` |
 
 ## 3. What a shader is at the pin
@@ -85,7 +85,7 @@ There are two implementations:
 
 `minStorageBufferAlignment` comes from `minStorageBufferOffsetAlignment`; with Turnip's 4 bytes [other] raw and structured buffers stay storage buffers, and typed UAV atomics use raw buffers (section 5 of [05](05-dxbc-spirv-compiler.md)).
 
-**Built-in shaders.** Since February 2026 DXVK's copy, clear, blit, resolve and mip-generation meta shaders are built at run time in dxbc-spirv IR through `DxvkBuiltInShader` (`dxvk_shader_builtin.cpp`, helpers added in `756c3246`, clears ported in `0053d70d`, blits `ce6520f6`, resolves `a2e49fb7`, copies `aa451e69`, `b385bfec`, `e1c0abbd`, `487f16a7`). `buildShader()` runs only scalarisation, CSE and dead-code removal, and gives the SPIR-V builder no float-control options ("these should generally not be necessary"). What is still GLSL: the present, cursor and mip-generation compute shaders and `dxvk_dummy_frag` (`src/dxvk/meson.build`). Built-in pipelines use `DxvkPipelineLayoutType::BuiltIn`, a hard-coded push-data layout.
+**Built-in shaders.** Since February 2026 DXVK's copy, clear, blit and resolve meta shaders are built at run time in dxbc-spirv IR through `DxvkBuiltInShader` (`dxvk_shader_builtin.cpp`, helpers added in `756c3246`, clears ported in `0053d70d`, blits `ce6520f6`, resolves `a2e49fb7`, copies `aa451e69`, `b385bfec`, `e1c0abbd`, `487f16a7`). `buildShader()` runs only scalarisation, CSE and dead-code removal, and gives the SPIR-V builder no float-control options ("these should generally not be necessary"). What is still GLSL: the present and cursor shaders, the mip-generation compute shader (`dxvk_meta_mipgen.cpp` loads `dxvk_mipgen`), the HUD's shaders and `dxvk_dummy_frag` (`src/dxvk/meson.build`). Built-in pipelines use `DxvkPipelineLayoutType::BuiltIn`, a hard-coded push-data layout.
 
 ## 4. The shader cache (`dxvk_shader_cache.cpp`)
 
@@ -99,7 +99,7 @@ The comment above the hash says "including the containing directory", but `exePa
 
 **Key.** `LutKey` is the shader name plus `DxvkIrShaderCreateInfo`: `DxvkShaderOptions` compared with `memcmp`, `flatShadingInputs`, `rasterizedStream` and the transform feedback entries. The name is `DxvkShaderHash::toString()`: stage prefix (`vs`, `tcs`, `tes`, `gs`, `fs`, `cs`) and 32 hexadecimal digits folded from the bytecode hash. Because the options include the device-derived flags of section 3, a driver update that changes a feature bit makes every old entry a miss; the old entries are never removed, since the files only grow by appending [inferred: there is no pruning code].
 
-**Corruption.** Each entry carries an FNV-1a checksum of the IR. On a failed read or checksum mismatch, `lookupShader()` logs "Failed to load cached shader", clears the table and truncates both files (`a5250d4a` made the clear happen before the truncation).
+**Corruption.** Each entry carries an FNV-1a checksum of the IR. On a failed read or checksum mismatch, `lookupShader()` logs "Failed to load cached shader", clears the table and truncates both files (`a5250d4a` added the clear of the table; before it, only the files were reset).
 
 **Writing.** `addShader()` queues the shader to a writer thread named `dxvk-cache`, started on first use. `runWriter()` collects shaders in a local queue of 32 and only writes and flushes when that queue is full or at shutdown. A timeout that would have flushed earlier (`9fbbc689`) was reverted in `788b37e1` because "We unfortunately have to expect DLLs to get unloaded while our internal threads are still running". So a process that is killed loses up to 31 converted shaders plus whatever was still queued [inferred]. On Android, where the system kills background apps, that is the normal way a session ends [inferred].
 
@@ -154,7 +154,7 @@ A missing fragment shader still needs a fragment library, so `getShaderCode()` s
 
 **Optimised pipelines** (`createOptimizedPipeline()`): one monolithic `vkCreateGraphicsPipelines` call with the Merged layout, real spec constants, and SPIR-V generated for this exact linkage. Dynamic state is narrower and depends on the state (`DxvkGraphicsPipelineDynamicState`): viewport, scissor, depth bias, cull mode and front face always; depth test and depth bounds only with a depth format, stencil only with a stencil aspect, blend constants only if a blend factor uses them, vertex strides only when all are 0, sample locations when used. `DxvkContext::updateGraphicsPipelineState()` must mirror this list exactly ("Must match DxvkGraphicsPipelineDynamicState behaviour exactly") and sets a much larger dynamic set for base pipelines. Optimised pipelines are keyed by `DxvkGraphicsPipelineFastInstanceKey` (shader linkage, dynamic, vertex input, pre-raster, depth-stencil, output and spec-constant state) in `m_fastPipelines`. Two threads asking for the same key compile once: the second spins on the entry's `status` until it leaves `VK_NOT_READY` (`cc418519`, "problematic on some drivers"). Before `cc418519` only one optimised variant per `DxvkGraphicsPipeline` could compile at a time, which hurt D3D9 fixed function with "hundreds of variants at once".
 
-**Option `dxvk.enableGraphicsPipelineLibrary`** (`dxvk_options.cpp`, Tristate, default Auto). False: GPL off. True: GPL on but `compilePipeline()` returns at once, so no optimised pipelines are ever built and every draw runs on fast-linked pipelines. `dxvk.conf` warns either change "will likely result in increased stutter or degraded performance".
+**Option `dxvk.enableGraphicsPipelineLibrary`** (`dxvk_options.cpp`, Tristate, default Auto). False: GPL off. True: GPL on but `compilePipeline()` returns at once, so no optimised pipelines are built in the background and draws run on fast-linked pipelines; a state that `canCreateBasePipeline()` refuses still gets an optimised pipeline, compiled on the CS thread by `createInstance()`. `dxvk.conf` warns either change "will likely result in increased stutter or degraded performance".
 
 **Lifetime tracking** (`DxvkDevice::mustTrackPipelineLifetime()`, `dxvk.trackPipelineLifetime`, default Auto = 32-bit processes only, not on RADV): libraries are destroyed after their background compile and rebuilt from the driver's disk cache when needed, and base pipelines are destroyed once nothing uses them. It saves address space; it does not apply to 64-bit games such as GTA V [inferred].
 
@@ -187,7 +187,7 @@ A library cannot know the values, so libraries read them from memory instead:
 
 ## 9. Stage interface matching and the fix-ups
 
-`DxvkShaderIo` records each stage's inputs and outputs (built-in, location, component, count, patch flag, semantic name and index), sorted by built-in then location. `DxvkShaderIo::checkStageCompatibility()` accepts only one mismatch for user variables: the producer writes more components than the consumer reads. Built-ins must match exactly, except those the hardware generates (`isBuiltInInputGenerated()`: `PrimitiveId` after VS or TCS, `Position` into the FS, and any built-in not in its deny list). With `SemanticIo` on both sides (every D3D9 shader since `1a70f104`), semantic names must also match, compared without case.
+`DxvkShaderIo` records each stage's inputs and outputs (built-in, location, component, count, patch flag, semantic name and index), sorted by built-in then location. `DxvkShaderIo::checkStageCompatibility()` accepts only one mismatch for user variables: the producer writes more components than the consumer reads. Built-ins must match exactly, except those the hardware generates (`isBuiltInInputGenerated()`: `PrimitiveId` after VS or TCS, `Position` into the FS, and any built-in not in its deny list). With `SemanticIo` on both sides (every D3D9 shader: `D3D9DeviceEx::InitShaderOptions()` sets it since `061202cf`; the matching itself came in `1a70f104`), semantic names must also match, compared without case.
 
 When stages do not match, or the state needs it, `DxvkIrShader::getCode()` rewrites the IR with `dxbc_spv::ir::LowerIoPass` before SPIR-V generation:
 
@@ -196,13 +196,13 @@ When stages do not match, or the state needs it, `DxvkIrShader::getCode()` rewri
 | unwritten FS outputs | `resolveUnwrittenPsOutputs()` (always, FS) | defined results for declared but unwritten targets |
 | flat shading | `enableFlatInterpolation()` | D3D9 flat shade mode is state, not shader |
 | GS input topology | `changeGsInputPrimitiveType()` | D3D allows a GS to be used with a compatible topology |
-| dual-source blending | `resolveUnusedOutputs()` for outputs 0 and 1 | Vulkan needs both outputs declared at index 0 |
+| dual-source blending | `resolveUnusedOutputs()` for outputs 0 and 1 | only outputs 0 and 1 may remain; the SPIR-V builder's `dualSourceBlending` option then places them at location 0, index 0 and 1 |
 | render-target swizzle | `swizzleOutputs()` | emulated formats |
 | mismatched stage IO | `resolveSemanticIo()` then `resolveMismatchedIo()` | undefined inputs read 0 instead of garbage |
-| patch constants | `resolvePatchConstantLocations()` (TCS and TES) | D3D hull and domain shaders number patch data independently |
+| patch constants | `resolvePatchConstantLocations()` (TCS and TES) | moves patch constants to locations the hull shader's outputs leave unused (`ir_pass_lower_io.h`); why D3D needs it was not read [inferred] |
 | sample-rate shading | `enableSampleInterpolation()` unless sample locations | the `forceSampleRateShading` options |
 
-Each of these is driven by a field of `DxvkShaderLinkage`, which is part of the optimised pipeline key, so a state difference that changes the linkage gets its own SPIR-V. `DxvkSpirvShader` does a reduced set by patching words: undefined inputs replaced by zero (`eliminateInput()`, not for TES), GS topology, output swizzles, flat decorations. Two fixes in that patching code at 3.2: `d213771c` (derived types in input elimination) and `0a6363e5` (skipping the name in entry-point patching).
+Each of these except the first (always run for a fragment shader) and the last (driven by the `EnableSampleRateShading` compile flag, skipped when the linkage uses sample locations) is driven by a field of `DxvkShaderLinkage`, which is part of the optimised pipeline key, so a state difference that changes the linkage gets its own SPIR-V. `DxvkSpirvShader` does a reduced set by patching words: undefined inputs replaced by zero (`eliminateInput()`, not for TES), GS topology, output swizzles, flat decorations. Two fixes in that patching code at 3.2: `d213771c` (derived types in input elimination) and `0a6363e5` (skipping the name in entry-point patching).
 
 ## 10. Compute pipelines (`dxvk_compute.cpp`)
 
@@ -217,7 +217,7 @@ Each of these is driven by a field of `DxvkShaderLinkage`, which is part of the 
 - `npWorkerCount = clamp((cores − 1) × 5 / 7, 1, workers)` workers take Normal jobs, `lpWorkerCount = clamp((cores − 1) × 2 / 7, 1, workers)` of those also take Low jobs; the rest take High jobs only. Each worker takes from the highest-priority non-empty queue it is allowed to serve;
 - thread names `dxvk-shader-h`, `dxvk-shader-n`, `dxvk-shader-l`; OS priority `ThreadPriority::Lowest`; the log says "DXVK: Using N compiler threads".
 
-On an 8-core CPU, such as the Fold 7's, that gives 8 workers: 2 that serve all three queues, 3 more for Normal and High, and 3 for High only [inferred: arithmetic, assuming Wine reports 8 cores]. So optimised pipelines are built by at most 2 threads while the game streams new shaders, and a bound shader can always jump the queue.
+On an 8-core CPU that gives 8 workers: 2 that serve all three queues, 3 more for Normal and High, and 3 for High only [inferred: arithmetic]. On the Fold 7, GameNative's Wine reported "Processors: 8" to a Windows program [F7: `kit/wine/results/2026-12-02-d3d12-probe-1.txt`, read there with the Windows call GetActiveProcessorCount]; DXVK reads `GetSystemInfo()` (`dxvk::thread::hardware_concurrency()`), assumed to give the same count [inferred]. No DXVK log with "Using N compiler threads" exists from the phone. So optimised pipelines are built by at most 2 threads while the game streams new shaders, and a bound shader can always jump the queue.
 
 `stopWorkers()` runs from the `DxvkDevice` destructor ("to prevent access to structures that are being destroyed"); pending jobs are dropped, "exiting early is more important".
 
@@ -251,7 +251,7 @@ DXVK's pipeline code has no tiler branch: the paths are chosen by features alone
 - **P4.** `DXVK_SHADER_DUMP_PATH` silently turns the shader cache off (`DxvkDevice` constructor). A timing measurement with dumping on measures a cold start.
 - **P5.** Testing a compiler change against a warm cache. The cache is keyed on `DXVK_VERSION`, from `git describe --dirty=+` (`meson.build`); two builds with different uncommitted edits share the same "+" version string, so the second build loads IR produced by the first [inferred]. Use `DXVK_SHADER_CACHE=0` while iterating.
 - **P6.** Error text that names the wrong object: `DxvkGraphicsPipelineFragmentOutputLibrary`'s constructor throws "Failed to create vertex input pipeline library" (copied from the vertex-input constructor). Read the stack, not only the message.
-- **P7.** Lost cache entries on a killed process (section 4): up to 31 shaders per session. A user who "already played that area" can still see first-time stutter on the next run [inferred].
+- **P7.** Lost cache entries on a killed process (section 4): up to 31 shaders held in the writer's batch, plus any still queued. A user who "already played that area" can still see first-time stutter on the next run [inferred].
 - **P8.** A new state field that only the optimised path reads. Adding it to `DxvkGraphicsPipelineStateInfo` without adding the matching condition to `canCreateBasePipeline()` or the matching dynamic state to `compileVertexShaderPipeline()`/`compileFragmentShaderPipeline()` gives fast-linked pipelines the wrong value. `ba86e182` (sample locations with sample-rate shading) shows the full set of places [log].
 - **P9.** Doing slow work while holding `DxvkGraphicsPipeline::m_mutex`: `getPipelineHandle()` holds it while creating an instance, including a full optimised compile when fast-linking is impossible ("at worst we're going to stall a state cache worker", a comment older than the state cache's removal).
 - **P10.** Expecting `dxvk.numCompilerThreads` to speed up a game without GPL. It only sizes the worker pool; without GPL the pipelines that matter are compiled on the CS thread (section 7).
@@ -291,7 +291,7 @@ On the phone, a DXVK log needs `DXVK_LOG_LEVEL` and the log path set as in [09, 
 
 - dxbc-spirv is bumped every few days (`3ae9055e`, `39c40ec7`, `5621b786` in the last week of November 2026); every bump is a new DXVK version string, so a build from a newer commit starts with an empty shader cache.
 - `1b2d99b1` (25 Nov 2026) changed rasteriser-discard handling for monolithic pipelines one day before 3.2; it is in 3.2.
-- The descriptor-heap binding model and its pipeline flags are recent (`8484a5cc`, `196e1f90`, June 2026); expect changes in `dxvk_pipelayout.cpp`.
+- The descriptor-heap binding model and its pipeline flag landed in February 2026 (`623e3c87`, `5e65aee6`, `287fbbfa`, authored May 2025); its shader flags and constant-buffer lowering (`8484a5cc`, `196e1f90`) and the spec-data paths (`351b40fe`, `b5c3c22f`) came in June 2026. `dxvk_pipelayout.cpp` has had no commit since 30 June 2026, so "in flux" here means recent, not active [log].
 - Built-in shaders moved to IR during 2026 (section 3) and mip generation is still being fixed (`6e25a5e7`, `69c64089`, `654a2410`, November 2026).
 
 ## Terms
