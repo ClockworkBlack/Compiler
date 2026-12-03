@@ -16,7 +16,8 @@ PF            ->  pinned GPR holding the raw result byte; parity is       comput
 AF            ->  pinned GPR holding src1^src2; bit 4 of (AF ^ PF raw)    computed only when read
 DF            ->  context byte holding 1 or -1                            always
 TF, others    ->  context bytes                                           always
-full EFLAGS   ->  ReconstructCompactedEFLAGS() rebuilds it for the guest  on PUSHF, signals, gdb
+full EFLAGS   ->  GetPackedRFLAG() in the JIT (PUSHF); outside it          on PUSHF, signals, gdb
+                  ReconstructCompactedEFLAGS()
 ```
 
 - **Flags.** x86's four arithmetic flags map one to one onto ARM's NZCV, so most arithmetic sets flags with one host instruction. The mismatch is carry after subtraction: ARM's carry means "no borrow", x86's means "borrow". FEX tracks whether NZCV's C is currently inverted (`CFInverted`) and normalises it to inverted at every block boundary (`CFInvertedABI`). PF and AF are lazy: FEX stores the inputs and computes the flag only when something reads it.
@@ -49,15 +50,15 @@ full EFLAGS   ->  ReconstructCompactedEFLAGS() rebuilds it for the guest  on PUS
 **Where each flag lives [src].** `IndexNZCV()` in `OpcodeDispatcher.h` gives the bit of each x86 flag inside NZCV: OF at 28 (V), CF at 29 (C), ZF at 30 (Z), SF at 31 (N). NZCV is the host's own NZCV register while generated code runs. When the state is spilled it goes to `State.flags[24]` (`RFLAG_NZCV_LOC`) as a 32-bit word. PF's raw byte and AF's raw value live in two pinned host GPRs (x26 and x27 on Linux; [04](04-arm64-jit-backend.md) gives the full table and the ARM64EC differences).
 
 **Why the inversion exists.** ARM's `subs` sets C to 1 when there was no borrow; x86's `sub` sets CF to 1 when there was. Converting after every compare would cost an instruction per compare. FEX keeps a compile-time bit, `CFInverted`, saying whether NZCV's C holds CF or its inverse at this point in the block [src]:
-- subtraction and compare set it to inverted: `CalculateFlags_SBB` calls `RectifyCarryInvert(true)`, and `SetCFDirect_InvalidateNZV` builds a carry with `0 - x`;
-- addition sets it to not inverted: `CalculateFlags_ADC` calls `RectifyCarryInvert(false)` and then `_AdcWithFlags`;
+- subtraction and compare set it to inverted: for 32- and 64-bit operands `CalculateFlags_SBB` calls `RectifyCarryInvert(true)` (8- and 16-bit SBB computes CF with `Select01` and `SetCFInverted`), and `SetCFDirect_InvalidateNZV` builds a carry with `0 - x`;
+- addition sets it to not inverted: for 32- and 64-bit operands `CalculateFlags_ADC` calls `RectifyCarryInvert(false)` and then `_AdcWithFlags` (8- and 16-bit ADC also computes CF with `Select01`);
 - conditional branches and selects read the bit and choose the condition code to match.
 
-**The block-boundary rule [src].** `FlushRegisterCache()` calls `RectifyCarryInvert(CFInvertedABI)`, and `CFInvertedABI` is `true`: **at every block exit, NZCV's C holds the inverse of x86 CF**. `RectifyCarryInvert()` flips the bit with `_CarryInvert` (the FlagM instruction `cfinv`) when NZCV is not dirty, otherwise with `mrs`, an XOR of bit 29 and `msr`. `OpcodeDispatcher.h` has two comments about this convention that contradict each other (one says "current convention: NOT INVERTED", the other "FEX convention for CF at the end of blocks: INVERTED"): the code, `CFInvertedABI {true}`, is what holds.
+**The block-boundary rule [src].** `FlushRegisterCache()` calls `RectifyCarryInvert(CFInvertedABI)`, and `CFInvertedABI` is `true`: **at every block exit, NZCV's C holds the inverse of x86 CF**. `RectifyCarryInvert()` flips the bit with `_CarryInvert` (the FlagM instruction `cfinv`) when the host has FlagM and NZCV is not dirty, otherwise with `mrs`, an XOR of bit 29 and `msr`. `OpcodeDispatcher.h` has two comments about this convention that contradict each other (one says "current convention: NOT INVERTED", the other "FEX convention for CF at the end of blocks: INVERTED"): the code, `CFInvertedABI {true}`, is what holds.
 
 **Initial state [src].** `CPUState()` sets `flags[RFLAG_NZCV_3_LOC] = 1 << (29-24)`: host C set, so guest CF is 0 at thread start.
 
-**Reading the flags out [src].** `ReconstructCompactedEFLAGS()` in `Core.cpp` is the one place that turns this into an x86 EFLAGS word: it XORs CF with 1, computes PF as the inverted popcount parity of `(pf_raw & 0xff)`, takes AF as bit 4 of `af_raw ^ pf_raw`, reads DF from the sign of its byte (it is stored as 1 or -1) and TF from bit 0 of its byte. Anything that shows EFLAGS to the guest must go through it: PUSHF, signal frames and the gdb server.
+**Reading the flags out [src].** `ReconstructCompactedEFLAGS()` in `Core.cpp` turns this into an x86 EFLAGS word for code outside the JIT: it XORs CF with 1, computes PF as the inverted popcount parity of `(pf_raw & 0xff)`, takes AF as bit 4 of `af_raw ^ pf_raw`, reads DF from the sign of its byte (it is stored as 1 or -1) and TF from bit 0 of its byte. Its callers are the signal delegator (`Source/Tools/LinuxEmulation/LinuxSyscalls/SignalDelegator.cpp`), the gdb server (`Source/Tools/LinuxEmulation/LinuxSyscalls/GdbServer.cpp`) and the Windows ARM64EC and WOW64 context code (`Module.cpp`). PUSHF does not use it: `PUSHFOp` in `OpcodeDispatcher.cpp` packs the flags inside the JIT with `GetPackedRFLAG()`.
 
 **Example from the instruction-count tests [src].** `unittests/InstructionCountCI/Primary.json`, `add bl, cl`, run with FlagM and FlagM2 among its `DisabledHostFeatures` (8 instructions):
 
@@ -87,9 +88,9 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 |---|---|---|
 | FlagM | `cfinv` for carry flips; `rmif` to insert flags (`InsertNZCV`, `PreferRmif`); `setf8`/`setf16` for 8- and 16-bit N, Z, V (`DEF_OP(SetSmallNZV)`) | `unittests/InstructionCountCI/FlagM/` |
 | FlagM2 | `axflag` for FCOMI, COMISS and UCOMISS (`DEF_OP(AXFlag)`; without FlagM2 the op is emulated); `ConvertNZCVToX87` passes `SupportsFlagM2 ? Invalid() : V_inv` | same, `x87.json` |
-| CSSC | scalar `cnt` for POPCNT (`DEF_OP(Popcount)`) | `Secondary_REP_CSSC.json` |
+| CSSC | scalar `cnt` for POPCNT (`DEF_OP(Popcount)`) | `unittests/InstructionCountCI/FlagM/Secondary_REP_CSSC.json` |
 
-**Undefined flags [src].** Option `UndefinedFlagAcidTest` (default false, added in `651b94f43`, 20 Oct 2026) sets every flag an instruction leaves undefined to zero. Turn it on when a game behaves differently under FEX and might be reading flags that x86 leaves undefined. FEX's normal undefined values come from whatever the cheapest ARM sequence leaves; they are consistent within one FEX version but are not what any real x86 CPU does.
+**Undefined flags [src].** Option `UndefinedFlagAcidTest` (default false, added in `651b94f43`, 19 Oct 2026) sets every flag an instruction leaves undefined to zero. Turn it on when a game behaves differently under FEX and might be reading flags that x86 leaves undefined. FEX's normal undefined values come from whatever the cheapest ARM sequence leaves, so they need not match a real x86 CPU, and the option's description ("Ensures that all undefined flags generate consistent results") implies they are not guaranteed to be consistent either [inferred].
 
 **Fix commits worth knowing [log].**
 - `6646a5cc7` (25 Aug 2026): SHLD by 16 on 16-bit operands is defined, not undefined (the manual's `ge` is `gt`). Test: `unittests/ASM/FEX_bugs/SHLD_CF.asm`.
@@ -102,18 +103,18 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 
 **80-bit mode (default) [src].**
 - Each x87 register is a 128-bit vector holding an 80-bit value.
-- Arithmetic, compare and conversion IR ops (`F80ADD`, `F80MUL`, `F80CMP` and the rest) have no inline code: the JIT calls the handlers registered in `FEXCore/Source/Interface/Core/Interpreter/Fallbacks/InterpreterFallbacks.cpp` (`OpHandlers<IR::OP_F80ADD>` and so on, in `F80Fallbacks.h`). The handlers carry `FEXCORE_PRESERVE_ALL_ATTR`, so the call saves little.
+- Arithmetic, compare and most conversion IR ops (`F80ADD`, `F80MUL`, `F80CMP` and the rest) have no inline code: the JIT calls the handlers registered in `FEXCore/Source/Interface/Core/Interpreter/Fallbacks/InterpreterFallbacks.cpp` (`OpHandlers<IR::OP_F80ADD>` and so on, in `F80Fallbacks.h`). The handlers carry `FEXCORE_PRESERVE_ALL_ATTR`, so where the build supports the preserve_all convention the JIT spills little around the call. The exception is conversion into 80-bit from i16, i32, f32 and f64: since `11a5229f3` (11 Feb 2026) these are hand-written dispatcher routines (`EmitI16ToExtF80`, `EmitI32ToExtF80`, `EmitF32ToExtF80`, `EmitF64ToExtF80`) with no soft-float [log].
 - The maths is SoftFloat-3e, kept in the tree at `External/SoftFloat-3e` (not a submodule), wrapped by `FEXCore/Source/Common/SoftFloat.h`. Transcendentals (FSIN, FCOS, FPTAN, FPATAN, F2XM1, FYL2X) convert to 128-bit quad and call `cephes_128bit::sinl` and friends from `External/cephes`.
 - `SoftFloatStateFromFCW()` maps FCW precision control 0 to 32 bits, 2 to 64, 3 to 80 (1 is reserved and asserts), and rounding control 0 to nearest-even, 1 to down, 2 to up, 3 to towards zero. `HandleX87Exception()` turns soft-float exception flags into FSW bits.
 - Each handler call bumps `AccumulatedFloatFallbackCount` in the thread's statistics (`FEXCore/include/FEXCore/Utils/SHMStats.h`): with `ProfileStats` on, this counter is how to see that a game spends its time in x87.
 
 **64-bit mode (`X87ReducedPrecision`) [src].**
 - Values are host doubles. Add, multiply, compare and the rest are inline NEON scalar instructions.
-- Transcendentals are calls into hand-written dispatcher routines: `DEF_OP(F64SIN)` in `FEXCore/Source/Interface/Core/JIT/VectorOps.cpp` loads `Pointers.F64SinHandler`, generated by `Dispatcher::EmitF64Sin()`, which has a fallback label for inputs it does not handle. The handlers exist for sin, cos, tan, F2XM1, FSCALE, FPATAN, FYL2X, FYL2XP1, FPREM and FPREM1 (`F64SinHandlerAddress` and its siblings in `FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.h`). They became inline dispatcher code in `30e853305` (3 Mar 2026); FYL2X was optimised again in `37b010795` [log].
-- `X87FLDCWF64` and `X87LDENVF64` pass only the rounding field to `_SetRoundingMode`. **Precision control is ignored**: a game that sets 24-bit precision for speed still gets double results.
+- Transcendentals are calls into hand-written dispatcher routines: `DEF_OP(F64SIN)` in `FEXCore/Source/Interface/Core/JIT/VectorOps.cpp` loads `Pointers.F64SinHandler`, generated by `Dispatcher::EmitF64Sin()`, which has a fallback label for inputs it does not handle. The handlers exist for sin, cos, tan, F2XM1, FSCALE, FPATAN, FYL2X, FYL2XP1, FPREM and FPREM1 (`F64SinHandlerAddress` and its siblings in `FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.h`). They moved to dispatcher code in steps [log]: sin, cos and tan in `30e853305` (3 Mar 2026), FPREM and FPREM1 in `84d968c7d` (14 Apr), FSCALE and F2XM1 in `6bf19ffe3` (16 Apr), FPATAN and FYL2X in `db50b0466` (17 Apr); `37b010795` (11 May) optimised FYL2X again and is where FYL2XP1 first appears.
+- `X87FLDCWF64` and `X87LDENVF64` pass FCW bits 12:10 (`_Bfe(3, 10, FCW)`: the rounding field and bit 12, the old infinity-control bit) to `_SetRoundingMode`, so FCW bit 12 lands in FPCR.FZ (section 7). **Precision control is ignored** ("ignore the rounding precision, we're always 64-bit in F64"): a game that sets 24-bit precision for speed still gets double results.
 - Observable differences: no 64-bit mantissa (long-double results differ in the last bits; 64-bit integers above 2^53 loaded with FILD lose bits [inferred]), no FSW precision or underflow flags, and the invalid-operation bit is incomplete (open PR #4729 below).
 
-**Stack model [src].** `x87StackOptimizationPass.cpp` keeps a virtual stack of 8 (`FixedSizeStack`) while it walks a block, so pushes and pops inside a block become plain register moves. When it cannot follow the stack (an instruction that needs the real TOP), it emits the slow path, `_StackForceSlow`, which stays in force until the block ends. The valid and invalid masks it tracks become `AbridgedTagWord`. `ReducedPrecisionMode` in the pass picks 64-bit or 128-bit element sizes.
+**Stack model [src].** `x87StackOptimizationPass.cpp` keeps a virtual stack of 8 (`FixedSizeStack`) while it walks a block, so pushes and pops inside a block become plain register moves. The frontend emits `_StackForceSlow` before instructions that need the real stack in memory (for example in `X87.cpp` and `X87F64.cpp`), and the pass also moves to the slow path (`MigrateToSlowPathIf`) when it cannot follow the stack, for example a value pushed in an earlier block; it stays on the slow path until the block ends. The valid and invalid masks it tracks become `AbridgedTagWord`. `ReducedPrecisionMode` in the pass picks 64-bit or 128-bit element sizes.
 
 **Control and status words [src].** FCW starts at 0x37F. The state has `AbridgedFTW` (FXSAVE's 8-bit tag form) and `FIP`. FIP (the last x87 instruction pointer) is only kept when `JITFeatures` includes `enablex87fip` (`983aa475c`, `648f88326`, October 2026) [log]; otherwise FSTENV and FXSAVE report no usable FIP. With an SVE host, 80-bit loads and stores use predicate `PRED_X87_SVEOPT` (`ptrue` with pattern VL5, set in `FillSpecialRegs`) to move exactly 10 bytes; the test is `unittests/InstructionCountCI/X87ldst-SVE.json`.
 
@@ -130,13 +131,13 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 | `6788bcf26` | FXAM |
 | `fc680388e` | FXTRACT of Inf and NaN (tests `FXTRACT_nan.asm`, `FXTRACT_nan_f64.asm`) |
 | `7c826e35b` | FSCALE(0, +Inf) raises IE |
-| `e2fc91fc1` | 16-bit FIST raises IE |
+| `e2fc91fc1` | 16-bit FIST raises IE for denormal inputs |
 | `788959a98` | FIST without a TSO access or a GPR round trip |
 
 **Open x87 pull requests [web]** (https://github.com/FEX-Emu/FEX/pulls?q=is%3Apr+is%3Aopen+x87, read 3 Dec 2026; none is in the pin):
-- #6083 "Fix X87 FIST overflow/nan check in reduced precision mode" (2 Nov 2026): in 64-bit mode FIST of an out-of-range value or a NaN does not yet give the x86 integer-indefinite result.
+- #6083 "Fix X87 FIST overflow/nan check in reduced precision mode" (2 Nov 2026): [inferred from the title] in 64-bit mode FIST of an out-of-range value or a NaN does not yet give the x86 integer-indefinite result.
 - #5867 "Clear C1 for fcomi" (28 Aug 2026).
-- #5025 "Reimplementation of quiet and signalling nan propagation on x87" (5 Nov 2025): NaN propagation in the 80-bit path does not match hardware in all cases.
+- #5025 "Reimplementation of quiet and signalling nan propagation on x87" (5 Nov 2025): [inferred from the title] NaN propagation in the 80-bit path does not match hardware in all cases.
 - #4905 "x87: optimize fild/fist memcpy" (25 Sep 2025).
 - #4729 "Implement x87 invalid operation bit on F64 mode" (28 Jul 2025).
 
@@ -149,7 +150,7 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 - `VEXTableOps_AVX128` when it has AVX support but not SVE256;
 - none (VEX opcodes are undefined) when AVX support is off.
 
-"AVX support" is `HostFeatures.SupportsAVX`, which `FetchHostFeatures()` sets to true on every host; only `HostFeatures=disableavx` clears it. `SupportsSVE256` needs SVE2 *and* a vector length of at least 256 bits. Snapdragon 8 Elite's Oryon cores take the AVX_128 path [inferred: they are not known to implement SVE; read the host features once with `FEXGetConfig`'s host information or `/proc/cpuinfo` to confirm, [lead]].
+"AVX support" is `HostFeatures.SupportsAVX()`, which returns `SupportsAVXInst`; `FetchHostFeatures()` sets that to true on every ARM host, and only `HostFeatures=disableavx` clears it. `SupportsSVE256` needs SVE2 *and* a vector length of at least 256 bits. On the Fold 7 AVX takes the AVX_128 path whatever the cores implement: GameNative runs FEX as Wine's ARM64EC module (Proton arm64ec, `research/STATE.md`), and `CPUFeatures::FetchHostFeatures()` in `Source/Windows/Common/CPUFeatures.cpp` force-disables SVE128 and SVE256 under Windows and Wine ("until wine/windows gain support for SVE context save/restore"). Whether the Oryon cores implement SVE at all is not shown by any log in this repository [lead: `/proc/cpuinfo` read on the phone]. The phone's DirectX 12 probe sees the CPU as GenuineIntel "Oryon-1" with AVX, AVX2, FMA, F16C, BMI1, BMI2, SSE4.2 and AES reported and AVX-512F not [F7: [the probe](../../kit/wine/results/2026-12-02-d3d12-probe-1.txt)].
 
 **SSE to SSE4.2 [src].** NEON throughout. Shuffles with an immediate (PSHUFLW, PSHUFHW, PSHUFD, SHUFPS) use `tbl` with tables generated in `CPUBackend.cpp` ([04](04-arm64-jit-backend.md)). Lane preservation for scalar ops (the upper lanes of the destination stay) is covered by `unittests/ASM/SSELanePreservation/`. With AFP, FPCR.NEP makes ARM scalar ops keep the upper lanes the x86 way, which saves an `ins` per scalar op [inferred from the `ins` in the non-AFP paths of `FEXCore/Source/Interface/Core/JIT/VectorOps.cpp`] (section 7).
 
@@ -158,7 +159,7 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 **The upper-half rules [src].**
 - A VEX.128 instruction zeroes bits 255:128 of its destination (`AVX128_Zext`); a legacy SSE instruction leaves them alone, because SSE code writes only the low register.
 - VZEROUPPER and VZEROALL clear only the first 16 registers (8 in 32-bit mode), on purpose: "Despite the name being VZEROALL, this will still only ever zero out up to the first 16 registers" (`AVX128_VZERO`). Both call `InvalidateHighAVXRegisters()` and then `_ContextClear` the `avx_high` array. VZEROALL also writes `movi #0` into each low register, using `LoadUncachedZeroVector` so each gets its own move.
-- With SVE256, `StoreRegister` writes the low 128 bits of a z register with a merging move under `PRED_TMP_32B`, so legacy SSE writes keep the upper half.
+- With SVE256, `DEF_OP(StoreRegister)` moves all 256 bits under `PRED_TMP_32B`; legacy SSE writes keep the upper half because the frontend first inserts the 128-bit result into the low lane of the full register (`StoreXMMRegister_WithAVXInsert` in `OpcodeDispatcher.h`).
 - `4564325bc` (28 Jun 2026) fixed the upper-half zeroing of `vcvtps2ph` [log].
 
 **Cost on the Fold 7 [inferred].** Each 256-bit AVX operation is two NEON operations, plus a context load and store for the high half at block edges. AVX2 code is therefore not faster than SSE4 code under FEX on a 128-bit host, and can be slower; a game with both paths (for example one that checks CPUID for AVX2) may run better if AVX is hidden with `HostFeatures=disableavx` [lead: measure; it also hides FMA3, BMI1 and BMI2, see section 9].
@@ -166,7 +167,7 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 **Recent additions [log].** AVX-IFMA (`2ba64baef`), AVX-VNNI (`89a13cd5f`), AVX-VNNI-INT8 and INT16 (`fcd1998ef`), SVE dot products (`61433d12d`, `6b7063bbf`), AVX-NE-CONVERT (`a98c5a3e3`, fixed in `13c30c2b6`), and VEX float compares with all 32 predicates (`b27506856`, 23 Feb 2026, fixes issue #5326).
 
 **Vector maths accuracy [src, log].**
-- RCPPS, RCPSS, RSQRTPS and RSQRTSS: with `SupportsRPRES` the JIT uses `frecpe` and `frsqrte` (12-bit estimates, as x86 has); without it it computes an exact `1.0 / x` with `fdiv` (`DEF_OP(VFRecp)`, `DEF_OP(VFRecpScalarInsert)`, `DEF_OP(VFRSqrtScalarInsert)` in `FEXCore/Source/Interface/Core/JIT/VectorOps.cpp`). The results differ from x86 in the low bits either way; without RPRES they are more accurate and slower. Tests: `unittests/InstructionCountCI/RPRES/`.
+- RCPPS, RCPSS, RSQRTPS and RSQRTSS: with `SupportsRPRES` and 32-bit elements the JIT uses `frecpe` and `frsqrte` (12-bit estimates, as x86 has; the higher-precision variant applies only while FPCR.AH is 1 [web: QEMU's target/arm/tcg/vfp_helper.c, https://raw.githubusercontent.com/qemu/qemu/master/target/arm/tcg/vfp_helper.c, read 3 Dec 2026], and FEX sets AH only on AFP hosts, section 7); without it it computes an exact `1.0 / x` with `fdiv` (`DEF_OP(VFRecp)`, `DEF_OP(VFRecpScalarInsert)`, `DEF_OP(VFRSqrtScalarInsert)` in `FEXCore/Source/Interface/Core/JIT/VectorOps.cpp`). The results differ from x86 in the low bits either way; without RPRES they are more accurate and slower. Tests: `unittests/InstructionCountCI/RPRES/`.
 - `8d7071e54`: MAXPS and MAXPD return the second operand for NaN and for signed zeros, as x86 does (test `unittests/ASM/FEX_bugs/MAXPS_NaN.asm`, `MinMaxNaN.asm`).
 - `6ebcf6545`: f64 to i32 conversion precision without SVE. `ede09a03d`: 256-bit FADDV. `613e9ef70`: `PushRoundingMode` cleared the wrong bits for round-up and round-down.
 
@@ -185,9 +186,9 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 - NEP (bit 2): ARM scalar SIMD instructions keep the destination's upper bits, which is what x86 scalar SSE does;
 - AH (bit 1): x86-like NaN and zero handling in some instructions, "specifically fmin, fmax".
 
-`SpillStaticRegs()` clears NEP, AH and FIZ again before calling host code, so host C code never runs in the x86 FP mode. The dispatcher calls `FillSpecialRegs` with `SetFIZ = false`; `FillStaticRegs()`, which refills registers after a call into host code, uses `SetFIZ = true`. Tests: `unittests/InstructionCountCI/AFP/`, `unittests/ASM/DAZTest.asm` (which needs host features AFP and AVX).
+`SpillStaticRegs()` clears NEP, AH and FIZ again before calling host code, so host C code never runs in the x86 FP mode. The ARM64EC entry in `FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp` (`AbsoluteLoopTopAddressEnterEC`) calls `FillSpecialRegs` with `SetFIZ = false`; `FillStaticRegs()`, used on the other dispatcher entries and to refill registers after a call into host code, uses `SetFIZ = true`. Tests: `unittests/InstructionCountCI/AFP/`, `unittests/ASM/DAZTest.asm` (which needs host features AFP and AVX).
 
-**Denormals, by host [inferred from the code above and the Arm architecture].**
+**Denormals, by host [inferred from the code above and the Arm rule as QEMU implements it: "A64: Flush denormalized inputs to zero if FPCR.FIZ = 1, or both FPCR.AH = 0 and FPCR.FZ = 1"; web: https://raw.githubusercontent.com/qemu/qemu/master/target/arm/tcg/vfp_helper.c, read 3 Dec 2026].**
 
 | Guest setting | Host with AFP | Host without AFP |
 |---|---|---|
@@ -195,7 +196,7 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 | DAZ only | FPCR.FIZ: inputs flushed | ignored: denormal inputs are used as they are |
 | both | FZ and FIZ | FZ |
 
-**NaNs [src, inferred].** MAXPS and MAXPD are compare-and-select sequences (`fcmgt` and `bit`/`bif`, or an SVE predicated merge) so that x86's "second source wins" rule holds for NaN and equal zeros; `8d7071e54` (29 Apr 2026) fixed their polarity. The NaN that an invalid operation produces is ARM's default NaN unless FPCR.DN is changed; FEX does not set DN [lead: confirm against x86's negative QNaN "real indefinite"].
+**NaNs [src, inferred].** On AFP hosts the 128-bit MAXPS and MAXPD are one `fmax` ("AFP.AH lets fmax behave like x86 max", `DEF_OP(VFMax)`); without AFP, and on SVE256, they are compare-and-select sequences (`fcmgt` and `bif`, or an SVE predicated merge) so that x86's "second source wins" rule holds for NaN and equal zeros; `8d7071e54` (29 Apr 2026) fixed their polarity. The NaN that an invalid operation produces is ARM's default NaN unless FPCR.DN is changed; FEX does not set DN [lead: confirm against x86's negative QNaN "real indefinite"].
 
 ## 8. Crypto, bit manipulation and other extensions
 
@@ -212,11 +213,11 @@ Line by line: AF raw is `src1 ^ src2`; the 8-bit add is done in the top byte so 
 | CLZERO | `dc zva` when its block is 64 bytes | not reported | `FetchHostFeatures` |
 | 3DNow!, SSE4a | emulated | 3DNow! is reported by default (`Supports3DNow = true` in `FetchHostFeatures`; `HostFeatures=disable3dnow` hides it); SSE4a is off unless `HostFeatures=enablesse4a` | `Function_8000_0001h`, `unittests/ASM/3DNow/`, `unittests/ASM/SSE4a/` |
 
-On the Fold 7 PDEP and PEXT take the loop path [inferred, as section 6]: games that use BMI2 heavily (some newer engines' compression code) pay for it.
+Whether the Fold 7 takes the PDEP and PEXT loop is a [lead]: the fast path needs SVE2's BitPerm (`SupportsSVEBitPerm`), which the Wine SVE switch-off of section 6 does not clear, and the phone's features have not been read. On a host without it, games that use BMI2 heavily (some newer engines' compression code) pay for the loop [inferred].
 
-**Host errata [src].** `HandleErrata()` in `Source/Common/HostFeatures.cpp` turns off RAND on Qualcomm (implementer 0x51) parts 0x001 and 0x002 ("RNDRRS will never read a random number"), which covers Oryon. So on the Fold 7 RDRAND and RDSEED are reported only if `SoftwareRNG` is set [inferred from the part numbers; `856fb1e63` says Oryon-1 and Oryon-2 both report part 1]. LRCPC2 is turned off on several Arm cores for erratum 3877900 (see [06](06-memory-model-tso-smc-signals.md)).
+**Host errata [src].** `HandleErrata()` in `Source/Common/HostFeatures.cpp` turns off RAND on Qualcomm (implementer 0x51) parts 0x001 and 0x002 ("RNDRRS will never read a random number"), which covers Oryon. The Fold 7's first core is Qualcomm part 0x001: the probe's brand string "Oryon-1" is the `ProductNames` entry for that part [F7: [the probe](../../kit/wine/results/2026-12-02-d3d12-probe-1.txt)], and `HandleErrata()` also runs on the Wine path (`CPUFeatures::FetchHostFeatures()` calls `FEX::FetchHostFeatures`). So on the phone RDRAND and RDSEED are reported only if `SoftwareRNG` (default false) is set [inferred; `856fb1e63` says Oryon-1 and Oryon-2 both report part 1]. LRCPC2 is turned off on several Arm cores for erratum 3877900 (see [06](06-memory-model-tso-smc-signals.md)).
 
-**`HostFeatures` overrides [src].** `OverrideFeatures()` accepts enable and disable entries for sve, sve2p1, avx, afp, lrcpc, lrcpc2, cssc, pmull128, rng, clzero, atomics, fcma, flagm, flagm2, frintts, crypto, rpres, svebitperm, preserveallabi, wfxt, 3dnow, sse4a, mops, i8mm, dotprod, bf16 and tpidrro. **Surprise:** when any override is given, it also sets SVE256 from `ForceSVEWidth >= 256`, so an override list on a real SVE256 machine without `ForceSVEWidth` turns SVE256 off. This does not matter on the Fold 7 (no SVE), but it does in CI-style runs on SVE hardware.
+**`HostFeatures` overrides [src].** `OverrideFeatures()` accepts enable and disable entries for sve, sve2p1, avx, afp, lrcpc, lrcpc2, cssc, pmull128, rng, clzero, atomics, fcma, flagm, flagm2, frintts, crypto, rpres, svebitperm, preserveallabi, wfxt, 3dnow, sse4a, mops, i8mm, dotprod, bf16 and tpidrro. **Surprise:** when any override is given, it also sets SVE256 from `ForceSVEWidth >= 256`, so an override list on a real SVE256 machine without `ForceSVEWidth` turns SVE256 off. This does not matter on the Fold 7 (SVE is off under Wine, section 6), but it does in CI-style runs on SVE hardware.
 
 ## 9. What CPUID tells the guest
 
@@ -226,7 +227,7 @@ On the Fold 7 PDEP and PEXT take the loop path [inferred, as section 6]: games t
 
 **Brand string [src].** Leaves 0x8000_0002 to 0x8000_0004 return the host core's name from `ProductNames` for the core the thread runs on (`PerCPUData`, found by MIDR in `SetupHostHybridFlag`). Qualcomm part 0x001 is "Oryon-1" and part 0x002 "Oryon-3". The current core comes from `GetCPUID_TPIDRRO` when the kernel exposes the CPU index in TPIDRRO, otherwise from a syscall.
 
-**Hybrid cores [src].** `HideHybrid` (default true, added in `8bfa6b817`, 1 Feb 2026) makes every core report the first core's MIDR and clears the hybrid flag, so a game sees identical cores. Whether the Fold 7's cores would differ at all without it depends on their MIDRs, which have not been read from the phone [lead].
+**Hybrid cores [src].** `HideHybrid` (default true, added in `8bfa6b817`, 1 Feb 2026) makes every core report the product name found from the first core's MIDR and clears the hybrid flag, so a game sees identical cores. Whether the Fold 7's cores would differ at all without it depends on their MIDRs, which have not been read from the phone [lead].
 
 **Feature bits, and what they depend on [src].** In `Function_01h` and `Function_07h`, `SupportsAVX()` is `XCR0 & XCR0_AVX`, and XCR0 gets AVX only if the host features have AVX (`SetupFeatures`). One switch then sets FMA3, XSAVE, OSXSAVE, AVX and F16C (leaf 1), and BMI1, AVX2 and BMI2 (leaf 7). AVX-VNNI needs AVX plus I8MM or DotProd; AVX-IFMA needs AVX plus SVE; AVX-NE-CONVERT needs AVX plus BF16; VPCLMULQDQ needs 128-bit PMULL plus AVX. Every AVX-512 bit is 0.
 
@@ -249,11 +250,11 @@ On the Fold 7 PDEP and PEXT take the loop path [inferred, as section 6]: games t
 ## Pitfalls
 
 - **P1.** Reading `OpcodeDispatcher.h`'s comment "current convention: NOT INVERTED" and trusting it: the code says inverted (section 3).
-- **P2.** Expecting `X87ReducedPrecision` to honour FCW precision control: `X87FLDCWF64` only sets rounding. A game that depends on 24-bit precision for exact results gets double results.
-- **P3.** Treating a wrong number in 64-bit x87 mode as a bug: first rerun in 80-bit mode. Several of the open PRs (#6083, #4729) are known gaps of 64-bit mode.
+- **P2.** Expecting `X87ReducedPrecision` to honour FCW precision control: `X87FLDCWF64` sets rounding (and moves FCW bit 12 into FPCR.FZ), never precision. A game that depends on 24-bit precision for exact results gets double results.
+- **P3.** Treating a wrong number in 64-bit x87 mode as a bug: first rerun in 80-bit mode. Two of the open PRs (#6083, #4729) are gaps of 64-bit mode [inferred from their titles].
 - **P4.** Assuming that DAZ works on every host: without AFP it is silently ignored (`SetDAZ && HostSupportsAFP` in `DEF_OP(SetRoundingMode)`).
 - **P5.** Assuming a guest can detect SSE floating-point exceptions through MXCSR: the flags read zero (I6).
-- **P6.** Debugging an AVX bug on a desktop with SVE256 and expecting the same code on the phone: the phone runs `AVX_128.cpp`, a different implementation of every VEX instruction. Reproduce with `HostFeatures=disablesve` or on a NEON-only host.
+- **P6.** Debugging an AVX bug on a desktop with SVE256 and expecting the same code on the phone: the phone runs `AVX_128.cpp`, a different implementation of every VEX instruction. Reproduce with `HostFeatures=disablesve`, on a NEON-only host, or under Wine on ARM64, where SVE is always off (section 6).
 - **P7.** Using `HostFeatures` overrides on an SVE256 test machine without `ForceSVEWidth`: SVE256 silently turns off (section 8).
 - **P8.** `disableavx` hides more than AVX: FMA3, F16C, BMI1 and BMI2 disappear too, and some games refuse to start without BMI or FMA [inferred from I7].
 
