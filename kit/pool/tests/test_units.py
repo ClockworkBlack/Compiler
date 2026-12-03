@@ -195,6 +195,37 @@ class Registry(unittest.TestCase):
             self.assertIn("is not a host name", msg)
             self.assertIn("needs a why", msg)
 
+    def test_pages_to_check_by_hand(self):
+        with tempfile.TemporaryDirectory() as d:
+            url = "https://support.example/articles/abc/activation"
+            paths = write_registry(Path(d), "projects: []\n", pages=f"""\
+                pages:
+                  - {{id: fine, url: "https://fine.example/page", label: doc, tier: b}}
+                by_hand:
+                  - {{id: key, url: "{url}", label: vendor, about: Finding the key, why: The game waits for it.}}
+                """)
+            reg = registry.load(paths, cited={url: cited.classify(url)})
+            self.assertEqual([p.id for p in reg.by_hand], ["key"])
+            ids = {s["id"] for s in collect.sources(reg)}
+            self.assertIn("page:fine", ids)
+            self.assertFalse(any(i.endswith(":key") or i == "links:support.example" for i in ids), ids)
+            md = render.pages_md(reg, {})
+            self.assertIn("## Check by hand", md)
+            self.assertIn(url, md)
+            self.assertIn("The game waits for it.", md)
+            # the same id twice is an error, and a by-hand page needs an address
+            paths = write_registry(Path(d), "projects: []\n", pages="""\
+                pages:
+                  - {id: key, url: "https://fine.example/page"}
+                by_hand:
+                  - {id: key, url: "https://support.example/a"}
+                  - {id: nourl}
+                """)
+            with self.assertRaises(registry.RegistryError) as cm:
+                registry.load(paths, cited={})
+            self.assertIn("page:key", str(cm.exception))
+            self.assertIn("nourl", str(cm.exception))
+
     def test_choosing_sources(self):
         self.assertTrue(collect.chosen("p:gamenative", ["gamenative"]))
         self.assertTrue(collect.chosen("p:gamenative", ["p:gamenative"]))
@@ -208,9 +239,33 @@ class Registry(unittest.TestCase):
         self.assertFalse(r.applies("release", "other"))
         self.assertFalse(registry.Rule("y", WordSet.of(["a"]), "w").applies("news"))
         self.assertTrue(registry.Rule("z", WordSet.of(["a"]), "w", news=True).applies("news"))
+        # Steam is noisy like news: only a rule that names it looks at it
+        self.assertFalse(registry.Rule("y", WordSet.of(["a"]), "w").applies("steam"))
+        self.assertTrue(registry.Rule("s", WordSet.of(["a"]), "w", kinds=["steam"]).applies("steam"))
+        self.assertFalse(registry.Rule("s", WordSet.of(["a"]), "w", kinds=["steam"]).applies("release"))
 
 
 class Parsers(unittest.TestCase):
+    def test_release_notes_read_as_plain_text(self):
+        notes = ("<!-- template -->## Downloads\n- **`gamenative-v1.3.0.apk`** — Standard build. See [the guide]"
+                 "(https://example.org/g \"t\").\n- XR build\n> quoted &amp; <b>bold</b>&nbsp;*em*, 2*3*4, max_map_count")
+        out = forge.excerpt(notes, 500)
+        self.assertEqual(out, "Downloads\n· gamenative-v1.3.0.apk — Standard build. See the guide.\n· XR build\n"
+                              "quoted & bold em, 2*3*4, max_map_count")
+        self.assertEqual(forge.excerpt("- first\n- second", 100), "first\n· second")
+
+    def test_tags_are_read_like_the_known_release(self):
+        self.assertEqual(forge.tag_shape("wine-11.23"), ("wine-", 2))
+        self.assertEqual(forge.tag_shape("wine-20050930"), ("wine-", 1))     # Wine's old date tags
+        self.assertEqual(forge.tag_shape("v0.3.54"), ("v", 3))
+        tags = ["wine-1.0", "wine-20050930", "wine-11.0-rc1", "wine-10.20", "wine-11.0", "wine-11.2"]
+        same = [t for t in tags if forge.tag_shape(t) == forge.tag_shape("wine-10.0")]
+        self.assertEqual(sorted(same, key=forge.tag_order, reverse=True),
+                         ["wine-11.2", "wine-11.0", "wine-11.0-rc1", "wine-10.20", "wine-1.0"])
+        self.assertEqual(sorted(["2609", "2612", "2609b"], key=forge.tag_order), ["2609", "2609b", "2612"])
+        self.assertLess(forge.tag_order("v0.3.54"), forge.tag_order("v0.3.55-preview"))
+        self.assertLess(forge.tag_order("v0.3.55-preview"), forge.tag_order("v0.3.55"))
+
     def test_a_feed_without_items_is_an_error(self):
         class Answer:
             status, content = 200, b"<html><body><p>Checking your browser</p></body></html>"

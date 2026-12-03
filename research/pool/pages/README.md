@@ -29,19 +29,6 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - *Why:* The blocker it describes was fixed in vkd3d-proton 3.1 (FPS 04). A new rating or note goes into kit/wine/ENHANCED.md.
   - https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced
 
-- **rockstar-activation-key** [vendor] · checked weekly · not read yet
-  - Rockstar Support, finding the activation key of a Steam copy
-  - *Why:* GTA V Legacy is stuck at Activation Required (STATE): Rockstar's own steps for the key.
-  - https://support.rockstargames.com/articles/69BKqBggeGWdkn2MJji34V/how-to-find-the-activation-key-of-a-rockstar-games-title-on-steam-to-verify-ownership
-
-- **rockstar-redeem-codes** [vendor] · checked monthly · not read yet
-  - Rockstar Support, redeeming activation codes in the Rockstar Games Launcher
-  - https://support.rockstargames.com/articles/3WgLWoaEHwgWV70L3UJLhS/redeeming-rockstar-activation-codes-in-the-rockstar-games-launcher
-
-- **rockstar-gtav-requirements** [vendor] · checked monthly · not read yet
-  - Rockstar Support, GTA V PC system requirements (Legacy and Enhanced)
-  - https://support.rockstargames.com/articles/lMQXeP2Z1mN3g9oZiBZFR/grand-theft-auto-v-pc-system-requirements
-
 - **pcgw-gtav** [report] · checked monthly · not read yet
   - PCGamingWiki, GTA V Legacy (community wiki)
   - https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V
@@ -72,9 +59,10 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - *Why:* STATE: nothing run on the phone yet; `f7 nfl prepare` follows this project's instructions.
   - https://www.nflstreetreborn.com/
 
-- **nfl-street-reborn-online** [doc] · checked monthly · not read yet
-  - NFL Street Reborn, how to play online (PC only so far)
-  - https://nflstreetreborn.com/how-to-play-online
+- **nfl-street-reborn-blog** [doc] · checked weekly · not read yet
+  - NFL Street Reborn's updates and install guides (Windows, macOS, Steam Deck so far)
+  - *Why:* A new post can be a new build or a new platform guide. The old how-to-play-online page answers 404 since late 2026 (report 02 cites it).
+  - https://www.nflstreetreborn.com/blog
 
 - **samsung-security-bulletin** [vendor] · checked weekly · not read yet
   - Samsung's monthly security bulletins
@@ -116,3 +104,17 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
 - **lossless-scaling-lsfg3** [vendor] · checked monthly · not read yet
   - Lossless Scaling's frame generation (its stated 30 fps minimum, FPS 05)
   - https://losslessscaling.com/lsfg-3/
+
+## Check by hand
+
+The research relies on these too, but their sites ask crawlers not to read them (robots.txt) or refuse them, so the pool never does. Open them now and then (registry/pages.yaml `by_hand`).
+
+- **rockstar-activation-key** [vendor] · Rockstar Support, finding the activation key of a Steam copy
+  - *Why:* GTA V Legacy is stuck at Activation Required (STATE): Rockstar's own steps for the key.
+  - https://support.rockstargames.com/articles/69BKqBggeGWdkn2MJji34V/how-to-find-the-activation-key-of-a-rockstar-games-title-on-steam-to-verify-ownership
+
+- **rockstar-redeem-codes** [vendor] · Rockstar Support, redeeming activation codes in the Rockstar Games Launcher
+  - https://support.rockstargames.com/articles/3WgLWoaEHwgWV70L3UJLhS/redeeming-rockstar-activation-codes-in-the-rockstar-games-launcher
+
+- **rockstar-gtav-requirements** [vendor] · Rockstar Support, GTA V PC system requirements (Legacy and Enhanced)
+  - https://support.rockstargames.com/articles/lMQXeP2Z1mN3g9oZiBZFR/grand-theft-auto-v-pc-system-requirements

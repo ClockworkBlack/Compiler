@@ -81,13 +81,14 @@ def project_source(reg: Registry, p: Project) -> dict:
             "limits": dict(s.get("limits") or {}), "recent_days": float((s.get("keep") or {}).get("recent_days", 30)),
             "file_days": float((s.get("recheck_days") or {}).get("files", 3)) * (1 if p.tier == "a" else 2),
             "tag_dates": p.tier in ("a", "b"),
+            "known_tag": str(p.known.get("release") or ""),     # tags shaped like it are the project's releases
         },
     }
 
 
 def link_sources(reg: Registry) -> list[dict]:
     """One source per site for the cited pages that nothing else watches."""
-    watched = {pg.url.rstrip("/") for pg in reg.pages} | {f.url.rstrip("/") for f in reg.feeds}
+    watched = {pg.url.rstrip("/") for pg in reg.pages + reg.by_hand} | {f.url.rstrip("/") for f in reg.feeds}
     by_host: dict[str, list[str]] = defaultdict(list)
     for url, c in reg.cited.items():
         if c.cls == "page" and c.host and url.rstrip("/") not in watched and not reg.refused(c.host):

@@ -34,6 +34,7 @@ refused_hosts:
   gitlab.freedesktop.org: "Its robots.txt disallows the whole site for every crawler, and its API answered 403 (3 Dec 2026)."
   gitlab.winehq.org: "Its robots.txt disallows /api/ for every crawler, and its API answers with a bot check (Anubis) (3 Dec 2026). Wine is read through its official mirror, github.com/wine-mirror/wine."
   dolphin-emu.org: "It answers 403 to automated clients, robots.txt included, which means read nothing (3 Dec 2026). Dolphin's releases are tags on github.com/dolphin-emu/dolphin."
+  www.sammobile.com: "It answers automated readers with a bot check (HTTP 403, 3 Dec 2026)."
 
 # What one run may do.
 limits:

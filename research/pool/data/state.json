@@ -1,7 +1,7 @@
 {
  "failing": [],
  "last_run": null,
- "rendered": "2026-12-03T07:05:14+00:00",
+ "rendered": "2026-12-03T07:21:41+00:00",
  "sources": {
   "feed:9to5google": {
    "status": "not read yet"
@@ -21,13 +21,7 @@
   "feed:phoronix": {
    "status": "not read yet"
   },
-  "feed:sammobile": {
-   "status": "not read yet"
-  },
   "feed:sammyfans": {
-   "status": "not read yet"
-  },
-  "feed:samsung-newsroom": {
    "status": "not read yet"
   },
   "feed:xda": {
@@ -430,6 +424,9 @@
    "status": "not read yet"
   },
   "links:news.ycombinator.com": {
+   "status": "not read yet"
+  },
+  "links:nflstreetreborn.com": {
    "status": "not read yet"
   },
   "links:nintendoeverything.com": {
@@ -955,9 +952,6 @@
    "status": "not read yet"
   },
   "links:www.samflux.com": {
-   "status": "not read yet"
-  },
-  "links:www.sammobile.com": {
    "status": "not read yet"
   },
   "links:www.sammyfans.com": {
@@ -1644,7 +1638,7 @@
   "page:nfl-street-reborn": {
    "status": "not read yet"
   },
-  "page:nfl-street-reborn-online": {
+  "page:nfl-street-reborn-blog": {
    "status": "not read yet"
   },
   "page:nxnative-platforms": {
@@ -1663,15 +1657,6 @@
    "status": "not read yet"
   },
   "page:recompendium-recomps": {
-   "status": "not read yet"
-  },
-  "page:rockstar-activation-key": {
-   "status": "not read yet"
-  },
-  "page:rockstar-gtav-requirements": {
-   "status": "not read yet"
-  },
-  "page:rockstar-redeem-codes": {
    "status": "not read yet"
   },
   "page:samsung-perf-sdk": {

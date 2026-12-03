@@ -154,7 +154,7 @@ class Rule:
     words: WordSet
     why: str
     projects: list = field(default_factory=list)   # only changes of these projects ([] = any)
-    kinds: list = field(default_factory=list)      # only these kinds of change ([] = any but news)
+    kinds: list = field(default_factory=list)      # only these kinds of change ([] = any but news and steam)
     news: bool = False                             # also news items (press is noisy: only where it matters)
 
     def applies(self, kind: str, project: str = "") -> bool:
@@ -162,6 +162,8 @@ class Rule:
             return False
         if kind == "news":
             return self.news
+        if kind == "steam":     # Steam lists press columns and weekly events too: only a rule that names it
+            return "steam" in self.kinds
         return not self.kinds or kind in self.kinds
 
 
@@ -177,6 +179,7 @@ class Registry:
     news_keywords: dict            # group name -> WordSet
     cited: dict                    # url -> cited.Cited
     warnings: list[str] = field(default_factory=list)
+    by_hand: list[Page] = field(default_factory=list)   # pages whose sites ask crawlers not to read them
 
     def project(self, pid: str) -> Project | None:
         return next((p for p in self.projects if p.id == pid), None)
@@ -379,8 +382,19 @@ def load(paths: Paths, cited: dict | None = None, strict: bool = True) -> Regist
         _check(pg.label in LABELS, errors, f"{where}: label must be one of {', '.join(LABELS)}")
         _check(pg.tier in TIERS, errors, f"{where}: tier must be a, b or c")
         _check(not refused_note(settings, pg.url), errors,
-               f"{where}: {urlsplit(pg.url).hostname} refuses automated reading (settings.yaml refused_hosts); remove it")
+               f"{where}: {urlsplit(pg.url).hostname} refuses automated reading (settings.yaml refused_hosts); "
+               f"move it to by_hand")
         pages.append(pg)
+    by_hand = []
+    for i, raw in enumerate(_yaml(reg_dir / "pages.yaml").get("by_hand") or []):
+        where = f"pages.yaml by_hand entry {i + 1} ({raw.get('id', '?')})"
+        pg = Page(id=str(raw.get("id", "")), url=str(raw.get("url", "")), label=str(raw.get("label", "doc")),
+                  tier="c", about=" ".join(str(raw.get("about", "")).split()),
+                  why=" ".join(str(raw.get("why", "")).split()))
+        _check(bool(SAFE_ID.match(pg.id)), errors, f"{where}: bad id")
+        _check(_https(pg.url), errors, f"{where}: url must be a web address")
+        _check(pg.label in LABELS, errors, f"{where}: label must be one of {', '.join(LABELS)}")
+        by_hand.append(pg)
     feeds_raw = _yaml(reg_dir / "feeds.yaml")
     feeds = []
     for i, raw in enumerate(feeds_raw.get("feeds") or []):
@@ -424,7 +438,7 @@ def load(paths: Paths, cited: dict | None = None, strict: bool = True) -> Regist
         _check(not bad, errors, f"rules.yaml {r.id}: unknown kinds {', '.join(bad)} (use {', '.join(CHANGE_KINDS)})")
         rules.append(r)
 
-    ids = [f"page:{p.id}" for p in pages] + [f"feed:{f.id}" for f in feeds] + [f"fw:{f.id}" for f in firmware] + \
+    ids = [f"page:{p.id}" for p in pages + by_hand] + [f"feed:{f.id}" for f in feeds] + [f"fw:{f.id}" for f in firmware] + \
           [f"steam:{s.id}" for s in steam]
     dup = sorted({x for x in ids if ids.count(x) > 1})
     _check(not dup, errors, f"ids used twice: {', '.join(dup)}")
@@ -433,6 +447,6 @@ def load(paths: Paths, cited: dict | None = None, strict: bool = True) -> Regist
             _check(pid in by_id, errors, f"rules.yaml {r.id}: no project {pid!r}")
     if errors and strict:
         raise RegistryError("the registry has problems:\n- " + "\n- ".join(errors))
-    reg = Registry(settings, projects, pages, feeds, firmware, steam, rules, news_keywords, cited, warnings)
+    reg = Registry(settings, projects, pages, feeds, firmware, steam, rules, news_keywords, cited, warnings, by_hand)
     reg.errors = errors  # type: ignore[attr-defined]
     return reg

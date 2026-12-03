@@ -5,7 +5,9 @@
 # Words are matched whole, in any case, in the title and the first part of the text.
 #   with      one of these words must also be present
 #   projects  only changes of these projects (ids from projects.yaml)
-#   kinds     only these kinds of change: release, tag, pull, issue, commit, file, page, firmware, steam, news
+#   kinds     only these kinds of change: release, tag, pull, issue, commit, file, page, firmware, steam
+#             (none: every kind but steam; Steam lists press columns and weekly events too, so only a rule
+#             that names steam looks at it)
 #   news      true: news items count too (press is noisy, so only where a headline alone matters)
 #
 # Keep the reasons pointing at the place in STATE.md or a report that the change could overturn.
@@ -18,7 +20,7 @@ rules:
   - id: firmware
     news: true
     words: [One UI 9, Android 17]
-    with: [Fold, SM-F966, F966U1, Galaxy]
+    with: [Fold, SM-F966, F966U1]
     why: "STATE: the phone runs Android 16; One UI 9 / Android 17 exists and is not installed. Do not update until a cool-start baseline exists."
 
   - id: adreno-830
@@ -89,3 +91,8 @@ rules:
   - id: wine-433
     words: [QueryFullProcessImageName, drive letter, error 433]
     why: "Kit Wine patch 0001 fixes a real Wine bug (the lowercase drive letter); it has not been sent to Wine (STATE open item 4)."
+
+  - id: gtav-update
+    kinds: [steam]
+    words: [title update, patch notes, update notes, BattlEye, anti-cheat, system requirements, Rockstar Games Launcher, activation]
+    why: "A GTA V update can change what the launcher, activation or first start needs (STATE open item 3, kit/wine/ENHANCED.md)."

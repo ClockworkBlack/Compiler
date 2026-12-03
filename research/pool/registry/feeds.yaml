@@ -15,14 +15,15 @@
 #   exclude   extra skip words for this feed only (added to the list below)
 
 feeds:
-  - {id: sammobile, url: "https://www.sammobile.com/feed/", site: SamMobile, label: lead, tier: a}
+  # SamMobile answers automated readers with a bot check (settings.yaml refused_hosts, 3 Dec 2026).
   - {id: sammyfans, url: "https://www.sammyfans.com/feed/", site: Sammy Fans, label: lead, tier: a}
   - {id: androidauthority, url: "https://www.androidauthority.com/feed/", site: Android Authority, label: lead, tier: a}
   - {id: xda, url: "https://www.xda-developers.com/feed/", site: XDA, label: lead, tier: a}
   - {id: 9to5google, url: "https://9to5google.com/feed/", site: 9to5Google, label: lead, tier: a}
   - {id: phoronix, url: "https://www.phoronix.com/rss.php", site: Phoronix, label: lead, tier: a}
   - {id: gamingonlinux, url: "https://www.gamingonlinux.com/article_rss.php", site: GamingOnLinux, label: lead, tier: a}
-  - {id: samsung-newsroom, url: "https://news.samsung.com/global/feed", site: Samsung Newsroom, label: vendor, tier: a}
+  # Samsung Newsroom's feed: its robots.txt asks crawlers not to read it (3 Dec 2026). Samsung's
+  # firmware listing (vendor.yaml) and the Samsung sites above cover the phone's updates.
   - {id: android-developers-blog, url: "https://android-developers.googleblog.com/atom.xml", site: Android Developers Blog, label: vendor, tier: b}
   - {id: fex-blog, url: "https://fex-emu.com/feed.xml", site: FEX, label: doc, tier: b, all: true}
   # Dolphin's blog is on dolphin-emu.org, which refuses automated reading (settings.yaml refused_hosts).
@@ -36,8 +37,8 @@ exclude: [deal, deals, discount, discounted, Black Friday, Cyber Monday, giveawa
 # service, does not count).
 keywords:
   the phone: [Fold 7, Fold7, Z Fold 7, Z Fold7, SM-F966, F966U1]
-  firmware: {words: [One UI 9, One UI 8.5, Android 17], with: [Fold, Galaxy, Samsung]}
-  the chip: [Adreno 830, Snapdragon 8 Elite, 8 Elite for Galaxy]
+  firmware: {words: [One UI 9, One UI 8.5, Android 17], with: [Fold, SM-F966, F966U1]}
+  the chip: [Adreno 830, SM8750, 8 Elite for Galaxy]
   GameNative and Winlator: [GameNative, Winlator]
   drivers: [Turnip, Freedreno, Adreno driver, Qualcomm driver]
   translation: [FEX-Emu, FEX 26, ARM64EC, Box64, vkd3d-proton, DXVK, Proton 11]

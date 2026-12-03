@@ -12,6 +12,7 @@ import json
 import re
 from pathlib import Path
 
+from .forge import tag_order
 from .paths import Paths
 from .registry import Project, Registry
 from .textmatch import haystack
@@ -178,8 +179,7 @@ def build_project(reg: Registry, p: Project, recs: list[dict], prev: dict | None
             "url": r["url"], "notes": cut(r["text"], 300), "files": len(m.get("assets") or [])}.items()
             if v not in (None, "", 0)})
     tags = []
-    for r in sorted(kinds.get("tag", []), key=lambda r: (r["published"] or "", version_key(r["meta"].get("tag"))),
-                    reverse=True)[:limit]:
+    for r in sorted(kinds.get("tag", []), key=lambda r: tag_order(r["meta"].get("tag") or ""), reverse=True)[:limit]:
         tags.append({k: v for k, v in {"tag": r["meta"].get("tag"), "date": day(r["published"]), "url": r["url"]}.items()
                      if v})
 
@@ -459,10 +459,12 @@ def build_vendor(reg, recs_by_source, prev_all: dict, ev: Events) -> dict:
                 continue
             items[gid] = {"gid": gid, "title": cut(r["title"], 200), "date": day(r["published"]), "url": r["url"],
                           "label": m.get("label"), "feed": m.get("feed"), "notes": cut(r["text"], 300)}
-            if not first:
-                hits = rules_for(reg, "steam", "", r["title"], r["text"])
+            # Steam lists press columns and weekly GTA Online events too: only an item a rule picks up (an
+            # update, the launcher, activation, Enhanced) reaches the digest; vendor/steam.md lists them all
+            hits = [] if first else rules_for(reg, "steam", "", r["title"], r["text"])
+            if hits:
                 lab = f"[{m.get('label')}]"
-                ev.add(f"steam:{st.id}:{gid}", "look" if hits else "vendor",
+                ev.add(f"steam:{st.id}:{gid}", "look",
                        f"**{st.name}** on Steam: “{q(r['title'], 120)}” ({nice(r['published'])}, "
                        f"{q(m.get('feed') or 'news', 60)}) {lab} {u(r['url'])}", why=why_of(hits))
         ordered = sorted(items.values(), key=lambda i: (i.get("date") or "", i["gid"]), reverse=True)[:20]

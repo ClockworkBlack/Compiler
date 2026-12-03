@@ -12,6 +12,8 @@
 #
 # Every other page the research cites is checked monthly for whether it still opens (research/pool/links/),
 # without keeping its text. Pages behind bot protection are left alone: the crawler never tries to get past it.
+# A page whose site asks crawlers not to read it goes into `by_hand` at the end: never requested, and listed in
+# research/pool/pages/ to check by hand.
 
 pages:
 
@@ -49,24 +51,7 @@ pages:
     about: The FEX wiki's page on GTA V Enhanced (rated Unplayable, last edited 18 May 2026)
     why: "The blocker it describes was fixed in vkd3d-proton 3.1 (FPS 04). A new rating or note goes into kit/wine/ENHANCED.md."
 
-  - id: rockstar-activation-key
-    url: https://support.rockstargames.com/articles/69BKqBggeGWdkn2MJji34V/how-to-find-the-activation-key-of-a-rockstar-games-title-on-steam-to-verify-ownership
-    label: vendor
-    tier: b
-    about: Rockstar Support, finding the activation key of a Steam copy
-    why: "GTA V Legacy is stuck at Activation Required (STATE): Rockstar's own steps for the key."
-
-  - id: rockstar-redeem-codes
-    url: https://support.rockstargames.com/articles/3WgLWoaEHwgWV70L3UJLhS/redeeming-rockstar-activation-codes-in-the-rockstar-games-launcher
-    label: vendor
-    tier: c
-    about: Rockstar Support, redeeming activation codes in the Rockstar Games Launcher
-
-  - id: rockstar-gtav-requirements
-    url: https://support.rockstargames.com/articles/lMQXeP2Z1mN3g9oZiBZFR/grand-theft-auto-v-pc-system-requirements
-    label: vendor
-    tier: c
-    about: Rockstar Support, GTA V PC system requirements (Legacy and Enhanced)
+  # Rockstar's support articles are in by_hand at the end: its robots.txt asks crawlers not to read them.
 
   - id: pcgw-gtav
     url: https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V
@@ -114,11 +99,12 @@ pages:
     about: NFL Street Reborn's own site
     why: "STATE: nothing run on the phone yet; `f7 nfl prepare` follows this project's instructions."
 
-  - id: nfl-street-reborn-online
-    url: https://nflstreetreborn.com/how-to-play-online
+  - id: nfl-street-reborn-blog
+    url: https://www.nflstreetreborn.com/blog
     label: doc
-    tier: c
-    about: NFL Street Reborn, how to play online (PC only so far)
+    tier: b
+    about: NFL Street Reborn's updates and install guides (Windows, macOS, Steam Deck so far)
+    why: "A new post can be a new build or a new platform guide. The old how-to-play-online page answers 404 since late 2026 (report 02 cites it)."
 
   # Dolphin's own site (dolphin-emu.org) refuses automated reading (settings.yaml refused_hosts): its releases
   # are followed as tags of github.com/dolphin-emu/dolphin (projects.yaml `dolphin`).
@@ -185,3 +171,22 @@ pages:
     label: vendor
     tier: c
     about: Lossless Scaling's frame generation (its stated 30 fps minimum, FPS 05)
+
+# Pages the research relies on whose sites ask crawlers not to read them (robots.txt) or refuse them: the pool
+# never requests them, and research/pool/pages/ lists them under "Check by hand". Same fields, no tier.
+by_hand:
+  - id: rockstar-activation-key
+    url: https://support.rockstargames.com/articles/69BKqBggeGWdkn2MJji34V/how-to-find-the-activation-key-of-a-rockstar-games-title-on-steam-to-verify-ownership
+    label: vendor
+    about: Rockstar Support, finding the activation key of a Steam copy
+    why: "GTA V Legacy is stuck at Activation Required (STATE): Rockstar's own steps for the key."
+
+  - id: rockstar-redeem-codes
+    url: https://support.rockstargames.com/articles/3WgLWoaEHwgWV70L3UJLhS/redeeming-rockstar-activation-codes-in-the-rockstar-games-launcher
+    label: vendor
+    about: Rockstar Support, redeeming activation codes in the Rockstar Games Launcher
+
+  - id: rockstar-gtav-requirements
+    url: https://support.rockstargames.com/articles/lMQXeP2Z1mN3g9oZiBZFR/grand-theft-auto-v-pc-system-requirements
+    label: vendor
+    about: Rockstar Support, GTA V PC system requirements (Legacy and Enhanced)

@@ -138,6 +138,7 @@ class Pipeline(unittest.TestCase):
             rules:
               - {id: heat, words: [throttling], why: Heat is the limit.}
               - {id: firmware, words: [Android 17], with: [Fold, Galaxy, F966U1], news: true, why: Do not update.}
+              - {id: gtav-update, kinds: [steam], words: [title update], why: The launcher may change.}
             """))
         (reg / "settings.yaml").write_text(textwrap.dedent(f"""\
             allow_private_networks: true
@@ -241,6 +242,12 @@ class Pipeline(unittest.TestCase):
                              "https://store.steampowered.com/news/app/271590/1002", "contents": "Launcher changes",
                              "feedlabel": "Community Announcements", "date": 1764700000,
                              "feedname": "steam_community_announcements", "feed_type": 1})
+        # a weekly event: listed in vendor/steam.md, never in the digest (only a rule naming steam looks at Steam,
+        # so the kind-less heat rule does not pick up its "throttling")
+        cls.steam.insert(0, {"gid": "1003", "title": "Weekly bonuses", "url":
+                             "https://store.steampowered.com/news/app/271590/1003", "contents": "No throttling of rewards",
+                             "feedlabel": "Community Announcements", "date": 1764710000,
+                             "feedname": "steam_community_announcements", "feed_type": 1})
         cls.fota = ("17", "F966U1UES4AZA1/F966U1OYM4AZA1/F966U1UES4AZA1/F966U1UES4AZA1")
         w.text("/docs/old.html", "gone", status=404)
 
@@ -309,7 +316,10 @@ class Pipeline(unittest.TestCase):
         self.assertIn("added: Line B2", page["detail"])
         self.assertIn("removed: Line B", page["detail"])
         self.assertEqual(sec("news:phonenews|a4"), "look")
-        self.assertEqual(sec("steam:gtav-legacy:1002"), "vendor")
+        self.assertEqual(sec("steam:gtav-legacy:1002"), "look")
+        self.assertIn("gtav-update", by["steam:gtav-legacy:1002"]["why"])
+        self.assertNotIn("steam:gtav-legacy:1003", by)
+        self.assertIn("Weekly bonuses", (self.repo / "research" / "pool" / "vendor" / "steam.md").read_text())
         self.assertTrue(any(k.startswith("fw:sm-f966u1:XAA:F966U1UES4AZA1") and e["section"] == "look"
                             for k, e in by.items()))
         self.assertTrue(any(k.startswith(f"link:{b}/docs/old.html:gone") for k in by))

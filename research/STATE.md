@@ -7,7 +7,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 ## The phone (from its own logs)
 
 - Galaxy Z Fold 7, SM-F966U1, **16 GB** (MemTotal 15,103 MiB). Snapdragon 8 Elite for Galaxy, Adreno 830, top GPU step 1,200 MHz. No root, no cooler.
-- **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
+- **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed: Samsung's server lists build `F966U1UESECZK2` (Android 17) for XAA and USC (3 Dec, [vendor]; compare Settings › About phone › Software information). **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
 - The owner plays and reads on the phone and uses a Chromebook (ChromeOS Linux) with wireless adb.
 - **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
 
@@ -40,7 +40,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 **Kit** (`kit/`): 153 tests pass. `f7 heat log | check | wait` reads Banana Native logs and checks for a cool start. `f7 bench` now gives the late-frame floor verdict of FPS report 07 (strict, practical, fail or void, per minute); the other gaps of open item 5 remain.
 
-**Source pool** (`kit/pool`, digest in `research/pool/DIGEST.md`): reads every project, pull request, issue, quoted code file and page the research cites, plus the phone's firmware listing, Steam news for GTA V and news feeds, through OpenCrawl on a schedule, and commits what changed with a label on every line. Tested offline only (20 tests against a fake web, on OpenCrawl 1.0 and 1.1): it has not read the live sources yet. The daily run is off until the repository variable `POOL_ENABLED` is `true`.
+**Source pool** (`kit/pool`, digest in `research/pool/DIGEST.md`): reads every project, pull request, issue, quoted code file and page the research cites, plus the phone's firmware listing, Steam news for GTA V and news feeds, through OpenCrawl on a schedule, and commits what changed with a label on every line. 27 offline tests pass (OpenCrawl 1.0 and 1.1), and live checks on 3 Dec read a sample of every kind: GitHub and both Forgejo servers, the pages, the feeds, Samsung's firmware server and Steam. Sites that refuse automated reading are never read; the pool lists them to check by hand: Mesa's GitLab (Mesa's releases come from its release notes page), Wine's GitLab (read through the official GitHub mirror), dolphin-emu.org (Dolphin's GitHub tags), SamMobile, Samsung Newsroom's feed, and Rockstar's support articles (`research/pool/pages/`, "Check by hand"). The daily run is off until the repository variable `POOL_ENABLED` is `true`.
 
 ## Decisions already made (do not reopen without new evidence)
 

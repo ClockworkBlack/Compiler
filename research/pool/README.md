@@ -24,21 +24,29 @@ Optional: GitHub answers 1,000 requests an hour for the workflow's own token, so
 | Every other repository the research cites (about 140) | monthly | projects/ |
 | Every pull request, merge request and issue the research cites (about 230): open, merged or closed | open ones every run, the rest weekly | each project's page |
 | Every code file the research quotes from a branch (about 200): the newest commit that touched it | every 3 to 6 days | each project's page |
-| The pages in [registry/pages.yaml](registry/pages.yaml) (GameNative's "Will it run", Rockstar support, PCGamingWiki, Android docs and others) | daily to monthly | [pages/](pages/README.md) |
+| The pages in [registry/pages.yaml](registry/pages.yaml) (GameNative's "Will it run", PCGamingWiki, the FEX wiki, Mesa's release notes, Samsung's security bulletins, NFL Street Reborn's blog and others) | daily to monthly | [pages/](pages/README.md) |
 | The news feeds in [registry/feeds.yaml](registry/feeds.yaml), only items with our words | daily or weekly | [news/](news/README.md) |
 | Samsung's firmware listing for SM-F966U1, and Steam's news for GTA V Legacy and Enhanced | daily | [vendor/](vendor/README.md) |
 | Every other page the research cites (about 930): does it still open | monthly | [links/](links/README.md) |
 
 It reads what the sources publish about themselves: release lists, pull request states, page text, feed headlines. It never downloads a release, an APK, firmware or a game file.
 
-**Not read, because the site refuses automated reading** (registry/settings.yaml `refused_hosts`): Mesa's GitLab (its project page lists the merge requests to check by hand; new Mesa releases come from its release notes page instead), Wine's GitLab (Wine is read through its official GitHub mirror), and dolphin-emu.org (Dolphin's releases are its GitHub tags). The pool never tries to get past a refusal.
+**Not read, because the site refuses automated reading** (checked live on 3 December 2026):
+
+- Mesa's GitLab: its project page lists what to check by hand; new Mesa releases come from its release notes page instead.
+- Wine's GitLab: Wine is read through its official GitHub mirror.
+- dolphin-emu.org: Dolphin's releases are its GitHub tags.
+- SamMobile (a bot check) and Samsung Newsroom's feed (its robots.txt): Samsung's firmware listing and security bulletins cover the phone.
+- Rockstar's support articles (its robots.txt): [pages/](pages/README.md) lists the three the research relies on under "Check by hand".
+
+The pool never tries to get past a refusal: the whole sites are in registry/settings.yaml `refused_hosts`, single pages in `by_hand` in registry/pages.yaml.
 
 ## How far to trust each line
 
 Every line carries a label, as in the rest of the research:
 
 - **[doc]**: a project's own release, tag, merge or file. What the project did, not what it means for the Fold 7.
-- **[vendor]**: a company's own channel (Samsung's firmware server and newsroom, Rockstar's announcements on Steam, the Android blog).
+- **[vendor]**: a company's own channel (Samsung's firmware server and security bulletins, Rockstar's announcements on Steam, the Android blog).
 - **[report]**: an issue, an open pull request, a user's page. A claim, not checked.
 - **[lead]**: press. The pool read the headline, not the article: open it and check it before citing anything.
 
@@ -52,7 +60,7 @@ A change lands there when it can move a decision:
 - a pull request or issue the research cites changed state (opened, merged, closed, gone);
 - a repository moved, was archived or is gone;
 - new firmware for the phone's model;
-- anything that matches a rule in [registry/rules.yaml](registry/rules.yaml): the phone, its chip and driver, heat, Samsung's clamps, memory, activation, GTA V Enhanced, frame caps, frame generation, Banana Native's new signing key, Ocarina's picture problems. Each rule names the STATE item or report it could overturn.
+- anything that matches a rule in [registry/rules.yaml](registry/rules.yaml): the phone, its chip and driver, heat, Samsung's clamps, memory, activation, GTA V Enhanced, frame caps, frame generation, Banana Native's new signing key, Ocarina's picture problems, a GTA V update on Steam. Each rule names the STATE item or report it could overturn. Steam's news also carries press columns and weekly GTA Online events, so only the rule that names Steam looks at it; [vendor/](vendor/README.md) lists every item.
 
 The other sections list the rest: merges, quoted code that changed, pages that changed, vendor news, issues that match our words, news, broken links.
 
@@ -79,6 +87,6 @@ Edit a file in [registry/](registry) (on the phone: open the file on GitHub, the
 - **A pull request or issue to follow:** cite it in a report, or add its number to the project's `track`.
 - **A page, a feed, a word:** `pages.yaml`, `feeds.yaml`, `rules.yaml`. Each file explains its fields at the top.
 - **A copy that is not the project:** add it to the project's `not`, so it is never pooled and its citations are listed in links/.
-- **A site that refuses automated reading** (the digest lists it under "Sources that could not be read" as blocked or robots): add it to `refused_hosts` in `settings.yaml` with what it answered and when, and remove its pages and feeds. If the project has an official mirror, point the entry at the mirror and set `mirror_of`.
+- **A site that refuses automated reading** (the digest lists it under "Sources that could not be read" as blocked or robots): if it refuses everything, add it to `refused_hosts` in `settings.yaml` with what it answered and when, and remove its feeds. Move its pages to `by_hand` at the end of `pages.yaml`, which is also where a single page goes when the site's robots.txt asks crawlers to skip it. If the project has an official mirror, point the entry at the mirror and set `mirror_of`.
 
 How it works, and how to run it on a computer: [kit/pool/README.md](../../kit/pool/README.md).

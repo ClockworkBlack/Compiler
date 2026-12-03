@@ -19,6 +19,7 @@ Nothing is downloaded but metadata: no release assets, no source archives.
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -59,17 +60,64 @@ _COMMENT = re.compile(r"<!--.{0,4000}?-->", re.S)
 _IMAGE = re.compile(r"!\[[^\]]{0,300}\]\([^)]{0,600}\)")
 _SPACES = re.compile(r"[ \t]+")
 _BLANKS = re.compile(r"\n{3,}")
+_LINK = re.compile(r"\[([^\]\n]{0,300})\]\([^)\s]{0,600}(?:\s+\"[^\"\n]{0,200}\")?\)")
+_HTML_TAG = re.compile(r"</?[A-Za-z][^>\n]{0,300}>")
+_HEADING = re.compile(r"(?m)^[ \t]{0,3}#{1,6}[ \t]+")
+_QUOTE = re.compile(r"(?m)^[ \t]{0,3}>[ \t]?")
+_LIST = re.compile(r"(?m)^[ \t]{0,6}(?:[-*+]|\d{1,3}[.)])[ \t]+")
+_STRONG = re.compile(r"\*\*|__|`+")
+_EM = re.compile(r"(?<![\w*])\*(?=\S)([^*\n]{1,300}?)(?<=\S)\*(?![\w*])")
+
+
+def flatten_md(s: str) -> str:
+    """Markdown and HTML as plain text: a link's words without its address, no heading, emphasis or quote marks,
+    list items marked with a middle dot (they end up on one line), entities such as &nbsp; decoded. The excerpt
+    then reads as a sentence on the phone."""
+    s = _LINK.sub(r"\1", s)
+    s = _HTML_TAG.sub(" ", s)
+    s = _HEADING.sub("", s)
+    s = _QUOTE.sub("", s)
+    s = _LIST.sub("· ", s)
+    s = _EM.sub(r"\1", _STRONG.sub("", s))
+    return html.unescape(s).replace("\xa0", " ")
 
 
 def excerpt(text: str | None, limit: int) -> str:
     """The start of a release note or issue: HTML comments and images dropped, spaces collapsed, cut at a word."""
     s = (text or "")[:20000].replace("\r\n", "\n")
-    s = _IMAGE.sub("", _COMMENT.sub("", s))
-    s = _BLANKS.sub("\n\n", _SPACES.sub(" ", s)).strip()
+    s = flatten_md(_IMAGE.sub("", _COMMENT.sub("", s)))
+    s = _BLANKS.sub("\n\n", _SPACES.sub(" ", s)).strip().removeprefix("· ")
     if len(s) <= limit:
         return s
     cut = s[:limit].rsplit(" ", 1)[0].rstrip(",.;:")
     return cut + " …"
+
+
+TAG_PAGE_SIZE = 100          # GitHub's and GitLab's largest page
+FORGEJO_PAGE_SIZE = 50       # Forgejo's default largest page
+TAG_PAGES = 10               # at most this many pages of tags per run (Wine has about 800 tags)
+_NUMRUN = re.compile(r"\d+(?:\.\d+)*")
+_PRE = re.compile(r"(?i)(rc|alpha|beta|pre|preview|dev|test|nightly)")
+
+
+def _vkey(s: str) -> list:
+    return [(0, int(x), "") if x.isdigit() else (1, 0, x) for x in re.split(r"(\d+)", s or "") if x]
+
+
+def tag_shape(tag: str) -> tuple:
+    """What a project's tag names look like: the text before the version and how many numbers the version has.
+    wine-11.23 is ('wine-', 2); wine-20050930 is ('wine-', 1), an old scheme of the same project."""
+    m = _NUMRUN.search(tag or "")
+    return ((tag or "").lower(), 0) if not m else (tag[:m.start()].lower(), m.group().count(".") + 1)
+
+
+def tag_order(tag: str) -> tuple:
+    """Sort key, newest version last: 2612 > 2609b > 2609, wine-11.0 > wine-11.0-rc1, v0.3.55-preview > v0.3.54."""
+    m = _NUMRUN.search(tag or "")
+    if not m:
+        return ((), 0, _vkey(tag))
+    rest = tag[m.end():]
+    return (tuple(int(x) for x in m.group().split(".")), 0 if _PRE.search(rest) else 1, _vkey(rest))
 
 
 def state_of(j: dict) -> str:
@@ -105,10 +153,13 @@ class Api:
             return f"{self.repo_url()}/releases", {"per_page": n}
         return f"{self.repo_url()}/releases", ({"per_page": n} if self.forge == "github" else {"limit": n})
 
-    def tags(self, n):
+    def tags(self, page: int = 1):
+        """One page of tags (TAG_PAGE_SIZE). Forges sort tags by name, not by age, so the pool reads every page."""
         if self.forge == "gitlab":
-            return f"{self.repo_url()}/repository/tags", {"per_page": n}
-        return f"{self.repo_url()}/tags", ({"per_page": n} if self.forge == "github" else {"limit": n})
+            return f"{self.repo_url()}/repository/tags", {"per_page": TAG_PAGE_SIZE, "page": page}
+        if self.forge == "github":
+            return f"{self.repo_url()}/tags", {"per_page": TAG_PAGE_SIZE, "page": page}
+        return f"{self.repo_url()}/tags", {"limit": FORGEJO_PAGE_SIZE, "page": page}
 
     def merged(self, since: str):
         if self.forge == "gitlab":
@@ -402,13 +453,22 @@ def crawl_repo(fetcher, src, client, since, modified_since, ctx, limits):
         elif st not in (404,):
             c.problems.append(f"releases: HTTP {st}")
     if collect.get("tags") or (collect.get("tags_if_no_releases", True) and not have_releases):
-        url, params = api.tags(n)
-        st, rows = c.get(url, params)
-        if st == 200 and isinstance(rows, list):
-            for i, row in enumerate(rows[:n]):
-                t = api.norm_tag(row)
-                if not t["tag"]:
-                    continue
+        rows, st = [], 0
+        for page in range(1, TAG_PAGES + 1):
+            url, params = api.tags(page)
+            st, got = c.get(url, params)
+            if st != 200 or not isinstance(got, list):
+                break
+            rows += got
+            if len(got) < (FORGEJO_PAGE_SIZE if c.forge == "forgejo" else TAG_PAGE_SIZE):
+                break
+        if rows:
+            st = 200
+            shape = tag_shape(str(cfg.get("known_tag") or "")) if cfg.get("known_tag") else None
+            every = [t for t in (api.norm_tag(row) for row in rows) if t["tag"]]
+            found = [t for t in every if shape is None or tag_shape(t["tag"]) == shape] or every
+            found.sort(key=lambda t: tag_order(t["tag"]), reverse=True)
+            for i, t in enumerate(found[:n]):
                 if not t["date"] and t["sha"] and i < 3 and cfg.get("tag_dates", True):
                     curl, cparams = api.commit(t["sha"])
                     cst, cj = c.get(curl, cparams)
@@ -416,7 +476,7 @@ def crawl_repo(fetcher, src, client, since, modified_since, ctx, limits):
                         t["date"] = api.norm_commit(cj).get("date") or iso(cj.get("created"))
                 yield _rec(sid, "tag", web_tag(c.forge, src["url"], t["tag"]), f"tag:{t['tag']}", "doc", title=t["tag"],
                            published=t["date"], tag=t["tag"], sha=t["sha"][:12])
-        elif st not in (404,):
+        elif st not in (200, 404):
             c.problems.append(f"tags: HTTP {st}")
 
     tracked = {item_key(c.forge, k, int(num)): (k, int(num), files) for k, num, files in cfg.get("items", [])}

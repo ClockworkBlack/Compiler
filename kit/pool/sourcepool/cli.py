@@ -45,6 +45,11 @@ def cmd_check(args) -> int:
     print(f"  {len(reg.pages)} pages, {len(reg.feeds)} feeds, {len(reg.firmware)} firmware, {len(reg.steam)} Steam, "
           f"{len(reg.rules)} rules")
     print(f"  {len(srcs)} OpenCrawl sources: " + ", ".join(f"{k} {n}" for k, n in sorted(kinds.items())))
+    refused = [p.id for p in reg.projects if p.refused]
+    if refused or reg.by_hand:
+        n, m = len(refused), len(reg.by_hand)
+        print(f"  to check by hand (their sites refuse automated reading): {n} project{'s' * (n != 1)} "
+              f"({', '.join(refused) or 'none'}), {m} page{'s' * (m != 1)}")
     for w in reg.warnings:
         print("warning:", w)
     return 0

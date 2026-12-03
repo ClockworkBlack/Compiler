@@ -6,7 +6,7 @@ The owner's guide (what it reads, labels, how to turn it on) is [research/pool/R
 
 ## How a run works
 
-1. **Registry.** `registry.py` reads `research/pool/registry/*.yaml`, adds every project in `kit/watch/projects.json` the registry doesn't list (weekly), and harvests every URL in the research's text files (`cited.py`): a repository becomes a monthly project, a pull request or issue becomes a tracked item, a code file on a branch becomes a quoted file, and any other page goes to the monthly link check. Downloads, archived copies, API addresses and content pinned to a commit or tag are never re-read. Look-alike copies (`not`) are never pooled; citations at an old address (`moved_from`) or at the home of a project read through its official mirror (`mirror_of`) count for the project. Nothing on a site in settings.yaml `refused_hosts` is ever requested: its projects are listed to check by hand.
+1. **Registry.** `registry.py` reads `research/pool/registry/*.yaml`, adds every project in `kit/watch/projects.json` the registry doesn't list (weekly), and harvests every URL in the research's text files (`cited.py`): a repository becomes a monthly project, a pull request or issue becomes a tracked item, a code file on a branch becomes a quoted file, and any other page goes to the monthly link check. Downloads, archived copies, API addresses and content pinned to a commit or tag are never re-read. Look-alike copies (`not`) are never pooled; citations at an old address (`moved_from`) or at the home of a project read through its official mirror (`mirror_of`) count for the project. Nothing on a site in settings.yaml `refused_hosts` is ever requested: its projects are listed to check by hand, as are the pages in pages.yaml `by_hand` (single pages a site's robots.txt asks crawlers to skip).
 2. **Collect.** `collect.py` turns that into OpenCrawl sources, each pinned to an adapter, and runs the due ones (`opencrawl.scheduler.due` and `run_sources`) inside the time budget:
 
    | Source id | Adapter | Reads |
@@ -40,7 +40,7 @@ The work folder is `kit/pool/.work` (or `$POOL_WORK`): OpenCrawl's database, `pr
 [`.github/workflows/source-pool.yml`](../../.github/workflows/source-pool.yml):
 
 - **Tests** on every push or pull request that touches `kit/pool/` or the registry: the registry check and the tests below.
-- **Live check** after the tests on a push or pull request: reads a sample (one project per forge, every watched page and feed, the vendor channels, three sites' cited pages), commits nothing, prints every page it wrote into the job log and keeps them as the run's artifact.
+- **Live check** after the tests on a push or pull request: reads a sample (projects on GitHub and both Forgejo servers, every watched page and feed, the vendor channels, five sites' cited pages), commits nothing, prints every page it wrote into the job log and keeps them as the run's artifact. The GitLab adapter is tested offline only: the one GitLab project the research follows, Mesa, is on a site that refuses automated reading.
 - **Pool**, daily at 09:41 UTC when the repository variable `POOL_ENABLED` is `true`, or by hand (Actions › Source pool › Run workflow): restores the work folder from the Actions cache, runs for at most 30 minutes, saves the work folder, and commits `research/pool/` to the branch it ran on when anything besides `data/state.json` changed (that file alone once a week). Its job summary lists the new events and the sources that did not finish.
 
 ## Tests
@@ -53,11 +53,12 @@ Offline. `test_pipeline.py` runs the real pipeline, OpenCrawl included, against 
 
 ## Rules the code keeps
 
-- **Labels.** A project's own release, tag, merge, commit or file is [doc]; issues and unmerged pull requests are [report]; Samsung's server, newsroom and the publisher's Steam announcements are [vendor]; press is [lead]. Nothing here is [F7].
+- **Labels.** A project's own release, tag, merge, commit or file is [doc]; issues and unmerged pull requests are [report]; Samsung's server and bulletins and the publisher's Steam announcements are [vendor]; press is [lead]. Nothing here is [F7].
 - **No game material, no personal details.** Only metadata and page text are read; no release asset, firmware or game file is fetched (`cited.py` never classes a download as anything to fetch). Issue authors are not stored. The crawler's User-Agent names the tool, not the owner or this repository.
 - **No regular expressions from the registry.** Keywords and rules are plain phrases matched as whole words (`textmatch.py`), so no edit can make matching slow.
 - **Source text is escaped** before it goes into Markdown (no stray links, emphasis or HTML from a title), and only plain http(s) addresses are linked.
-- **Polite.** OpenCrawl's spacing per host (settings.yaml `host_intervals`), robots.txt for everything but the documented APIs in `api_endpoints` (each with the reason it may be read), and a block list: a site that answers with bot protection is left alone for a week. A site that refuses automated reading goes into `refused_hosts` with what it answered and when, and is never asked again; the first live check found three (Mesa's and Wine's GitLab, and dolphin-emu.org).
+- **Polite.** OpenCrawl's spacing per host (settings.yaml `host_intervals`), robots.txt for everything but the documented APIs in `api_endpoints` (each with the reason it may be read), and a block list: a site that answers with bot protection is left alone for a week. A site that refuses automated reading goes into `refused_hosts` with what it answered and when, and is never asked again; the live checks of 3 December found four (Mesa's and Wine's GitLab, dolphin-emu.org, SamMobile), plus a feed and pages whose robots.txt asks crawlers to skip them (Samsung Newsroom's feed, Rockstar's support articles: removed, and the pages moved to `by_hand`).
+- **Quiet by default.** A rule without `kinds` never looks at news or Steam (both carry press and events); a rule says `news: true` or names `steam` to. Tags are read in full and only those shaped like the project's `known` release count (Wine's 2005 date tags never pass for new releases). Release notes are flattened to plain text before they are kept.
 
 ## Adding a kind of source
 

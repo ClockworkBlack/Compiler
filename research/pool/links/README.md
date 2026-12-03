@@ -2,7 +2,7 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-The research cites 1747 web addresses. Code-forge pages, pull requests, issues and quoted files are followed through the projects, and watched pages through pages/; the other 927 pages are opened once a month to see whether they still work (0 checked so far). Downloads, archived copies and addresses pinned to a commit are never re-read. 1 cited page on dolphin-emu.org is never checked: the site refuses automated reading (registry/settings.yaml `refused_hosts`).
+The research cites 1747 web addresses. Code-forge pages, pull requests, issues and quoted files are followed through the projects, and watched pages through pages/; the other 901 pages are opened once a month to see whether they still work (0 checked so far). Downloads, archived copies and addresses pinned to a commit are never re-read. 28 cited pages on dolphin-emu.org, www.sammobile.com are never checked: those sites refuse automated reading (registry/settings.yaml `refused_hosts`).
 
 ## Cites a copy, not the project (2)
 

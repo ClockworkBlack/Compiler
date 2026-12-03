@@ -82,6 +82,12 @@ def events_md(events: list[dict], heading: str = "##") -> list[str]:
 
 
 # ---------------------------------------------------------------------------------------------- the digest
+def by_hand_what(projects: int, pages: int) -> str:
+    """'1 project and 3 pages', '2 projects', '1 page'."""
+    bits = [f"{n} {word}{'s' if n != 1 else ''}" for n, word in ((projects, "project"), (pages, "page")) if n]
+    return " and ".join(bits)
+
+
 def digest_md(reg: Registry, events: list[dict], state: dict, projects: dict, has_history: bool) -> str:
     from .collect import link_sources
 
@@ -100,8 +106,9 @@ def digest_md(reg: Registry, events: list[dict], state: dict, projects: dict, ha
         f"({tiers['a']} daily, {tiers['b']} weekly, {tiers['c']} monthly), {len(reg.pages)} pages, "
         f"{len(reg.feeds)} news feeds, {len(reg.firmware)} firmware listing, {len(reg.steam)} Steam news, and "
         f"{n_links} other cited pages once a month" +
-        (f"; {by_hand} project{'s' if by_hand != 1 else ''} on sites that refuse automated reading "
-         f"{'are' if by_hand != 1 else 'is'} listed to check by hand" if by_hand else "") +
+        (f"; {by_hand_what(by_hand, len(reg.by_hand))} on sites that refuse automated reading "
+         f"{'are' if by_hand + len(reg.by_hand) != 1 else 'is'} listed to check by hand"
+         if by_hand or reg.by_hand else "") +
         ". Folders: [projects/](projects/README.md) · "
         "[pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · "
         "[links/](links/README.md)" + (" · [history/](history/)" if has_history else "") + " · [data/](data/).",
@@ -333,6 +340,15 @@ def pages_md(reg: Registry, pages: dict) -> str:
         if pg.why:
             lines.append(f"  - *Why:* {pg.why}")
         lines.append(f"  - {pg.url}")
+    if reg.by_hand:
+        lines += ["", "## Check by hand", "",
+                  "The research relies on these too, but their sites ask crawlers not to read them (robots.txt) or "
+                  "refuse them, so the pool never does. Open them now and then (registry/pages.yaml `by_hand`)."]
+        for pg in reg.by_hand:
+            lines += ["", f"- **{pg.id}** [{pg.label}] · {pg.about or pg.url}"]
+            if pg.why:
+                lines.append(f"  - *Why:* {pg.why}")
+            lines.append(f"  - {pg.url}")
     return "\n".join(lines) + "\n"
 
 
