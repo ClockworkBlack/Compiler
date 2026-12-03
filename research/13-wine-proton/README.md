@@ -30,7 +30,7 @@
   - The fix is VKD3D-Proton 3.1 (PR #3217, merged 19 Aug 2026) [doc]. The deep-research report missed it.
   - Valve's own Proton 11.0-3 lacks it; Proton Experimental and bleeding-edge have it [doc]. That matters only for a DroidDeck test.
 - **For DirectX 12, prefer Turnip Gen8 V38 or newer over V30.** V30 is from about May 2026 and predates Mesa's 8 October fixes to how Turnip waits on the GPU. With those fixes, a DirectX 12 demo went from 378 to 1,422 fps on an Adreno 750 [other; inferred for the dates].
-- **Still do not install One UI 9.** GameNative's Android 17 fix (#2520) is only in a 1.4.2 prerelease tag with no APK, and the shared library's own fix is still unmerged [doc].
+- **Still do not install One UI 9.** GameNative's Android 17 fix (#2520) is only in the 1.4.2 prerelease (its APK came on 3 Dec; corrected 3 Dec 2026, chain O16.2), nobody has reported custom drivers on an Adreno phone with Android 17, and the shared library's own fix is still unmerged [doc].
 - **No hidden wins on this phone:**
   - no kernel ntsync, so userspace ntsync stays;
   - no hardware TSO mode;

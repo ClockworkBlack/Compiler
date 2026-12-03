@@ -85,7 +85,7 @@ The *GameNative F7 build* workflow ([kit/gamenative/README.md](../../kit/gamenat
 | Build | How | Keeps the official app's games? |
 |---|---|---|
 | Official 1.4.1 (now) | Already installed | — |
-| Official 1.4.2-prerelease | GitHub → GameNative → Releases → the prerelease's APK (the tag exists; whether the release page and APK were up on 2 Dec was not checked). Install over 1.4.1 | Yes, if installed over the old app |
+| Official 1.4.2-prerelease | GitHub → GameNative → Releases → v1.4.2-prerelease → **gamenative-v1.4.2-prerelease.apk** ("Standard build"; not the `-legacy-xr` file, which is for Quest headsets). Install over 1.4.1. *Corrected 3 Dec 2026 (chain O16.2):* there was no APK on 2 Dec, because the maintainer cancelled that build; both APKs were published on 3 Dec at 13:29 UTC, built from `f674209`. The tag has moved twice and every push rebuilds the APK under the same name, so note its SHA-256 | Yes, if installed over the old app: same package `app.gamenative`, same signing, same versionCode 28 [inferred, not installed]. Going back is the problem: 1.4.2 moves the app's database from version 30 to 31, and 1.4.1 has no way down, so 1.4.1 would most likely fail to start [inferred from the code] |
 | F7 build on 1.4.2 | GitHub → ClockworkBlack/Compiler → Actions → **GameNative F7 build** → Run workflow → `upstream_ref` = `645da3f105a03fd8d48e17361d81b15650fd46c1`, side by side on | It is a separate app with its own storage; games have to be downloaded or imported there |
 | Play Store build | Google Play | No: same package name as the GitHub APK; switching means uninstalling |
 

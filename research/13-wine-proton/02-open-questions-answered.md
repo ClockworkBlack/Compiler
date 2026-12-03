@@ -15,7 +15,7 @@
 | 1 | Is there a vkd3d-proton `hybrid_patchable` fix for GTA V Enhanced? | **Yes, since 19 Aug 2026, in VKD3D-Proton 3.1**, which GameNative offers. *Corrected 3 Dec 2026 (question 1 below):* merged on 19 Aug 2026; the v3.1 tag that contains it is dated 28 Oct 2026. Valve's Proton 11.0-3 does not carry it; Proton Experimental and bleeding-edge do |
 | 2 | What changed in FEX 2611-gn-13? | Only "code map" recording on top of gn-8's patch series. No change to speed or compatibility while code maps are off |
 | 3 | Does the Fold 7's kernel have `/dev/ntsync`? | **No** (expected). The Fold 7 runs Android's 6.6 kernel; the driver was only finished in Linux 6.14. GameNative uses its userspace ntsync instead |
-| 4 | Do Wine apps work on Android 17 with custom Adreno drivers? | GameNative's fix (#2520) is only in the 1.4.2 prerelease tag, with no APK yet. The shared library's own fix is unmerged. DroidDeck runs on Android 17 Adreno phones. No GameNative report found |
+| 4 | Do Wine apps work on Android 17 with custom Adreno drivers? | GameNative's fix (#2520) is only in the 1.4.2 prerelease tag, with no APK yet (*corrected 3 Dec 2026:* its APK came on 3 Dec). The shared library's own fix is unmerged. DroidDeck runs on Android 17 Adreno phones. No GameNative report found |
 | 5 | Can the Fold 7 run Proton in Android's Linux Terminal with GPU acceleration? | **No.** The Terminal is not available on the 8 Elite; Snapdragon support starts with the 8 Elite Gen 6. GPU acceleration exists only on the Pixel 10 |
 | 6 | Does the Oryon CPU have a hardware TSO mode? | **No evidence of one.** Only Apple's chips have it. FEX uses ARM's LRCPC instructions instead |
 | 7 | Official Qualcomm drivers newer than 512.800.39? | Only inside Samsung firmware: One UI 8.5 (V@0800.64.7) and One UI 9 (V@0800.64.8). There is no official standalone driver channel for phones |
@@ -29,7 +29,7 @@
 | 15 | Is lazy AFP upstream? Can FEX use TPIDRRO_EL0 for RDTSCP? | Lazy AFP is still only in K1r0h's `xla` branch. FEX uses TPIDRRO_EL0 only when the kernel fills it, which Android kernels do not |
 | 16 | Which of Valve's ARM64 Proton DLLs are ARM64EC, which ARM64X? | Wine's own DLLs are ARM64X; DXVK, dxvk-nvapi and vkd3d-proton are ARM64EC |
 | 17 | Is FEX-2612 out? | **No.** 349 commits are waiting on FEX main |
-| 18 | What is in GameNative 1.4.2? | A prerelease tag of 2 Dec with 42 merged changes. No APK found |
+| 18 | What is in GameNative 1.4.2? | A prerelease tag of 2 Dec with 42 merged changes. No APK found. *Corrected 3 Dec 2026:* the APK was published on 3 Dec (13:29 UTC), built from `f674209`, five commits after the tag's first target (chain O16.2) |
 | 19 | Kernel version and page size? | A European Fold 7 on One UI 8.5 reports kernel 6.6.98 and 4 KB pages. The owner's phone has not been read |
 | 20 | Samsung DeX with Wine apps? | Works with GameNative on a Galaxy S25 Ultra. One UI 8.0's DeX loses controller sticks when the phone's screen turns off (fixed in 8.5) |
 
@@ -104,7 +104,7 @@
 
 - **GameNative #2520** fixes a start-up crash in adrenotools' linker-namespace bypass under Android 17 [doc]. Its author tested on a Pixel 10 Pro XL beta and says custom drivers on an Adreno phone with Android 17 are unverified (raw report, topic 8). *Corrected 3 Dec 2026 ([the Adreno 830 horizon fact-check](../adreno-830/notes/verification/horizon.verify.md), horizon-21 and finding 10):* read in the PR itself, the crash was seen on a Pixel 10 Pro XL with an Android 17 beta; the fix was tested on an AYN Odin 3 (Android 15, Adreno 830) and, as a small test program, on a Retroid Pocket 6 (Android 13). The PR says "Custom drivers on an Adreno device with Android 17 are unverified."
   - It was merged on 27 Nov 2026 (`7a79381`). It is in the `v1.4.2-prerelease` tag of 2 Dec, not in v1.4.1 [doc].
-  - No APK is attached to that prerelease [doc, see question 18].
+  - No APK is attached to that prerelease [doc, see question 18]. *Corrected 3 Dec 2026 (chain O16.2):* true on 2 Dec, when the maintainer cancelled the APK build; since 3 Dec, 13:29 UTC, the release has `gamenative-v1.4.2-prerelease.apk` (and a Quest build), built from `f674209`, where the tag now points.
 - **The shared library is still unfixed upstream** [doc]:
   - bylaws/liblinkernsbypass PR #6, "Resolve linker symbols on first use, not from a constructor", is by Henrik Rydgård (the PPSSPP developer); its commit is dated 9 Nov 2026.
   - It is not merged; the library's master is unchanged since 10 Sep 2024.
