@@ -11,8 +11,8 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, classify, doctor, heat, heatlog, importer, ladder, library, log, manifest, nfl,
-               routes, sources, stats, thermal, watch, winediag)
+from . import (__version__, bench, chain, classify, doctor, heat, heatlog, importer, ladder, library, log, manifest,
+               nfl, routes, sources, stats, thermal, watch, winediag)
 from .adb import Adb, AdbError, quote
 from .manifest import ManifestError
 
@@ -678,6 +678,65 @@ def cmd_winediag(args) -> int:
     return EXIT_OK
 
 
+def cmd_chain(args) -> int:
+    """The chain of thought (chain/): look lines up, trace a conclusion to its evidence, see what rests on a line."""
+    c = chain.Chain(args.dir) if args.dir else chain.Chain()
+    width = 0 if args.full else args.width
+    terms = list(args.terms)
+
+    def ids() -> List[str]:
+        found = [i for t in terms for i in chain.ids_in(t.upper())]
+        if not found:
+            raise ManifestError(f"chain {args.action} needs a line ID such as C8.4 (find one with: chain find <words>)")
+        for i in found:
+            if i not in c.rows:
+                raise ManifestError(f"{i} is not a line of the chain (find one with: chain find <words>)")
+        return found
+
+    if args.action == "list":
+        print(chain.render_list(c))
+    elif args.action == "show":
+        print(chain.render_show(c, ids()))
+    elif args.action == "trace":
+        print("\n\n".join(chain.render_trace(c, i, depth=args.depth, width=width) for i in ids()))
+    elif args.action == "uses":
+        print("\n\n".join(chain.render_uses(c, i, direct=args.direct, width=width) for i in ids()))
+    elif args.action in ("find", "settings", "builds"):
+        kinds = {"settings": "S", "builds": "B"}.get(args.action, args.kind)
+        rows = c.find(terms, kinds=kinds, link=args.link, label=args.label, standing=args.standing)
+        if args.state:
+            rows = [r for r in rows if r.state_cell.lower().lstrip("* ").startswith(args.state.lower())]
+        if args.json:
+            _print_json([r.as_dict() for r in rows])
+        else:
+            print(chain.render_rows(rows, width))
+            print(f"\n{len(rows)} line(s). Read one in full with: chain show <ID>; its evidence with: chain trace <ID>")
+    elif args.action == "open":
+        print(chain.render_open(c, width))
+    elif args.action == "weak":
+        found = chain.weak(c)
+        for r, why in found:
+            print(f"{chain.one_line(r, width)}\n    {why}")
+        print(f"\n{len(found)} standing conclusion(s), setting(s) or build(s) with a weak footing.")
+    elif args.action == "next":
+        links = [int(x) for x in terms if x.isdigit()] or sorted(c.links)
+        for n in links:
+            if n not in c.links:
+                raise ManifestError(f"there is no link {n}")
+            print(f"link {n}: " + " ".join(c.next_free(n).values()))
+    elif args.action == "export":
+        print(chain.export(c))
+    elif args.action == "check":
+        problems = c.check()
+        for line in problems:
+            print(line)
+        total = ", ".join(f"{n} {chain.KINDS[k]}" for k, n in
+                          ((k, sum(r.kind == k for r in c.rows.values())) for k in chain.LETTERS) if n)
+        print(f"{len(c.links)} links; {total}. " + (f"{len(problems)} problem(s)." if problems else "The chain holds."))
+        return EXIT_FAIL if problems else EXIT_OK
+    return EXIT_OK
+
+
 def cmd_heat(args) -> int:
     """Heat: judge a runner's log, check that the phone is cool enough to start, or wait until it is."""
     s = log.get()
@@ -938,6 +997,35 @@ def build_parser() -> argparse.ArgumentParser:
                     help="check, wait: the battery temperature that counts as cool (default %(default)s)")
     ht.set_defaults(func=cmd_heat)
 
+    ch = sub.add_parser("chain", help="the chain of thought (chain/): look a line up, trace a conclusion to its "
+                                      "evidence, see what rests on a line, search, check")
+    ch.add_argument("action", nargs="?", default="list",
+                    choices=["list", "show", "trace", "uses", "find", "open", "settings", "builds", "weak", "check",
+                             "next", "export"],
+                    help="list: every link and its question. show ID...: a line in full. trace ID: the line and "
+                         "everything it rests on, down to the data. uses ID: everything that rests on a line (what to "
+                         "redo when it changes). find WORDS...: lines that hold every word. open: the open items. "
+                         "settings, builds: what can be changed, what could be built. weak: conclusions with nothing "
+                         "measured on a Fold 7 under them. check: is the structure sound. next [LINK]: the next free "
+                         "IDs. export: all of it as JSON")
+    ch.add_argument("terms", nargs="*", help="line IDs (show, trace, uses) or words to search for (find, settings, "
+                                             "builds)")
+    ch.add_argument("--kind", default="", help="find: only these kinds of line, e.g. D or CL (D data, L logic, "
+                                               "C conclusion, S setting, B build, O open item)")
+    ch.add_argument("--link", type=int, help="find: only this link")
+    ch.add_argument("--label", default="", help="find: only data with this label, e.g. F7")
+    ch.add_argument("--state", default="", help="find, settings, builds: only lines whose state or status starts "
+                                                "with this, e.g. untested, idea, open, holds")
+    ch.add_argument("--standing", action="store_true", help="find: leave out replaced and withdrawn lines")
+    ch.add_argument("--depth", type=int, default=0, help="trace: stop after this many levels (default: to the data)")
+    ch.add_argument("--direct", action="store_true", help="uses: only the lines that name it themselves")
+    ch.add_argument("--full", action="store_true", help="do not shorten the text of a line")
+    ch.add_argument("--width", type=int, default=170, help="shorten a line's text to this many characters "
+                                                           "(default %(default)s)")
+    ch.add_argument("--dir", help="read another chain folder (default: the repository's chain/)")
+    ch.add_argument("--json", action="store_true", help="find, settings, builds: print the lines as JSON")
+    ch.set_defaults(func=cmd_chain)
+
     wd = sub.add_parser("winediag", help="Wine in GameNative: collect, read or watch the F7 Wine build's events "
                                          "and the logs around them")
     wd.add_argument("action", choices=["collect", "analyze", "watch"])
@@ -980,7 +1068,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if args.cmd == "library" and args.action in ("show", "set", "remove") and not args.game:
         parser.error(f"library {args.action} needs a game id")
     s = log.Session(args.cmd, argv if argv is not None else sys.argv[1:], root=args.log_dir, verbose=args.verbose,
-                    quiet=args.quiet, enabled=not args.no_log and args.cmd not in ("logs",))
+                    quiet=args.quiet, enabled=not args.no_log and args.cmd not in ("logs", "chain"))
     try:
         rc = args.func(args)
         s.close("ok" if rc == EXIT_OK else f"exit-{rc}", rc)

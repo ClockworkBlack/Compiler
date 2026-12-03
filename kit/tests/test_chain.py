@@ -1,14 +1,29 @@
-"""The chain of thought in chain/ stays traceable: IDs resolve, links open."""
+"""The chain of thought in chain/ stays traceable: IDs resolve, links open, grounds stand.
+
+The first class reads the Markdown with its own few regular expressions; the second asks the kit's chain reader
+(f7kit.chain, the 'f7 chain' command). Two readers that must agree: a mistake in one shows up against the other.
+"""
+import os
 import re
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from f7kit import chain  # noqa: E402
+
 CHAIN = Path(__file__).resolve().parents[2] / "chain"
-ID = re.compile(r"\b([DLCO])(\d+)\.(\d+)\b")
-DEFINITION = re.compile(r"^\| ([DLCO]\d+\.\d+) \|", re.M)
-RANGE = re.compile(r"\b([DLCO])(\d+)\.(\d+)–[DLCO]\2\.(\d+)\b")
+KINDS = "DLCSBOM"
+ID = re.compile(rf"\b([{KINDS}])(\d+)\.(\d+)\b")
+DEFINITION = re.compile(rf"^\| ([{KINDS}]\d+\.\d+) \|", re.M)
+RANGE = re.compile(rf"\b([{KINDS}])(\d+)\.(\d+)–[{KINDS}]\2\.(\d+)\b")
 LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
 LABELS = ("[F7]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
+
+
+def cells_of(line):
+    return [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
 
 
 class ChainTest(unittest.TestCase):
@@ -22,10 +37,25 @@ class ChainTest(unittest.TestCase):
             found += DEFINITION.findall(text)
         return found
 
-    def test_nine_links_and_a_spine(self):
+    def rows(self, kind):
+        for f, text in self.text.items():
+            header = []
+            for line in text.splitlines():
+                if line.startswith("| ID |"):
+                    header = [c.lower() for c in cells_of(line)]
+                elif re.match(rf"^\| {kind}\d+\.\d+ \|", line):
+                    yield f, line, dict(zip(header, cells_of(line)))
+
+    def test_links_are_numbered_and_in_the_spine(self):
         names = [f.name for f in self.files]
         self.assertIn("README.md", names)
-        self.assertEqual(sum(n[:2].isdigit() for n in names), 9)
+        numbers = sorted(int(n[:2]) for n in names if n[:2].isdigit())
+        self.assertGreaterEqual(len(numbers), 9)
+        self.assertEqual(numbers, list(range(1, len(numbers) + 1)), "a link number is missing or used twice")
+        spine = self.text[CHAIN / "README.md"]
+        for n in names:
+            if n[:2].isdigit():
+                self.assertIn(f"]({n})", spine, f"the spine in README.md has no row for {n}")
 
     def test_each_id_is_defined_once(self):
         defs = self.definitions()
@@ -52,20 +82,30 @@ class ChainTest(unittest.TestCase):
         self.assertEqual(sorted(missing), [])
 
     def test_every_logic_step_names_its_grounds(self):
-        for f, text in self.text.items():
-            for line in text.splitlines():
-                if re.match(r"^\| L\d+\.\d+ \|", line):
-                    grounds = line.split("|")[2]
-                    self.assertTrue(ID.search(grounds), f"{f.name}: {line[:40]}")
+        for f, line, cells in self.rows("L"):
+            self.assertTrue(ID.search(cells.get("from", "")), f"{f.name}: {line[:40]}")
+
+    def test_every_conclusion_setting_and_build_names_its_grounds(self):
+        """A conclusion says which lines it follows from, so it can be traced to its evidence. A dash is allowed
+        only where the chain holds no supporting line, and the row then says so."""
+        for kind in "CSB":
+            for f, line, cells in self.rows(kind):
+                if kind == "C" and "from" not in cells:
+                    continue                    # a Conclusions table that has no From column yet
+                grounds = cells.get("from", cells.get("rests on", ""))
+                self.assertTrue(ID.search(grounds) or grounds == "—", f"{f.name}: {line[:40]}")
 
     def test_every_data_line_carries_a_label(self):
         """The label cell says where a figure comes from; a dash marks a line that records missing data."""
-        for f, text in self.text.items():
-            for line in text.splitlines():
-                if re.match(r"^\| D\d+\.\d+ \|", line):
-                    cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
-                    label = cells[-2]
-                    self.assertTrue(label == "—" or any(tag in label for tag in LABELS), f"{f.name}: {line[:40]}")
+        for f, line, cells in self.rows("D"):
+            label = cells.get("label", "")
+            self.assertTrue(label == "—" or any(tag in label for tag in LABELS), f"{f.name}: {line[:40]}")
+
+    def test_every_open_item_says_what_it_decides(self):
+        for f, line, cells in self.rows("O"):
+            if re.match(r"\W*answered", cells.get("the missing data", ""), re.I):
+                continue
+            self.assertTrue(ID.search(cells.get("it decides", "")), f"{f.name}: {line[:40]}")
 
     def test_file_links_open(self):
         for f, text in self.text.items():
@@ -73,6 +113,160 @@ class ChainTest(unittest.TestCase):
                 if "://" in target:
                     continue
                 self.assertTrue((f.parent / target).exists(), f"{f.name}: {target}")
+
+    def test_the_kit_reader_finds_the_same_lines_and_no_fault(self):
+        c = chain.Chain()
+        self.assertEqual(sorted(c.rows), sorted(self.definitions()))
+        self.assertEqual(c.check(), [])
+
+
+FIXTURE = {
+    "README.md": "# Spine\n\n| Link | Thought |\n|---|---|\n| [1. One](01-one.md) | a |\n| [2. Two](02-two.md) | b |\n",
+    "01-one.md": """# Link 1: one
+
+**Question.** Why?
+
+**Rests on:** nothing.
+
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D1.1 | The phone read 45.0 °C | [F7] | [notes](notes.md), section 2.1 |
+| D1.2 | **Replaced by D1.3.** Was: "a pipe \\| in a cell" | [report] | [notes](notes.md), "Heat" |
+| D1.3 | A review measured 44 °C on another phone | [other] | [notes](notes.md), "Heat" |
+| D1.4 | **Withdrawn: not in the source.** Was: a rumour | [lead] | notes |
+| D1.5 | A document says the limit is 45 °C | [doc] | [notes](notes.md), "How it was read" |
+
+## Logic
+
+| ID | From | Therefore |
+|---|---|---|
+| L1.1 | D1.1, D1.5 | The phone sits at its limit |
+| L1.2 | D1.3, D1.5 | Other phones agree |
+| L1.3 | D1.4 (withdrawn), D1.5 | The rumour is not a fix |
+
+## Conclusions
+
+| ID | From | Conclusion | Status |
+|---|---|---|---|
+| C1.1 | L1.1 | Start cool | Holds |
+| C1.2 | L1.2, L1.3 | Others see it too, and the rumour is no fix | Holds (O2.1) |
+| C1.3 | — | A standing decision of the owner; no line supports it | Holds |
+
+## Where the detail is
+
+| ID | Topic | Read | What is there |
+|---|---|---|---|
+| M1.1 | Heat | [notes](notes.md), section 2 | every reading |
+""",
+    "02-two.md": """# Link 2: two
+
+**Question.** What next?
+
+**Rests on:** C1.1.
+
+## Settings
+
+| ID | Setting | Where | Effect | State | From |
+|---|---|---|---|---|---|
+| S2.1 | The cap | Settings › Cap | holds 30 | untested: never run | C1.1, D1.3 |
+
+## Builds
+
+| ID | Build | Rests on | Proof | Status |
+|---|---|---|---|---|
+| B2.1 | A cool-start check | C1.1 | a logged run | idea |
+
+## Open items
+
+| ID | The missing data | How to get it | It decides |
+|---|---|---|---|
+| O2.1 | A cool reading | read the phone | C1.2, S2.1 |
+""",
+    "notes.md": "# Notes\n\n## 2. Heat\n\n### 2.1 The reading\n\ntext\n\n**How it was read.** By hand.\n",
+}
+
+
+def fixture(changes=None):
+    folder = Path(tempfile.mkdtemp(prefix="f7-chain-"))
+    files = dict(FIXTURE)
+    for name, (old, new) in (changes or {}).items():
+        assert old in files[name], old
+        files[name] = files[name].replace(old, new)
+    for name, text in files.items():
+        (folder / name).write_text(text, encoding="utf-8")
+    return chain.Chain(folder)
+
+
+class ChainReaderTest(unittest.TestCase):
+    def test_a_sound_chain_has_no_fault(self):
+        self.assertEqual(fixture().check(), [])
+
+    def test_rows_columns_and_states(self):
+        c = fixture()
+        self.assertEqual(c.rows["D1.1"].label, "[F7]")
+        self.assertEqual(c.rows["D1.2"].state, "replaced")
+        self.assertEqual(c.rows["D1.2"].replaced_by, ["D1.3"])
+        self.assertIn("a pipe \\| in a cell", c.rows["D1.2"].text)
+        self.assertEqual(c.rows["D1.4"].state, "withdrawn")
+        self.assertEqual(c.rows["C1.1"].state, "live")
+        self.assertEqual(chain.ids_in("D8.3–D8.6 and L8.1, then D8.4"), ["D8.3", "D8.4", "D8.5", "D8.6", "L8.1"])
+        self.assertEqual(c.rows["L1.3"].grounds, ["D1.4", "D1.5"])
+        self.assertEqual(c.rows["L1.3"].knowing, ["D1.4"])        # the step is about the withdrawn line, and says so
+        self.assertEqual(c.rows["C1.2"].mentions, ["O2.1"])
+        self.assertEqual(c.links[2].question, "What next?")
+        self.assertEqual(c.links[1].counts, {"D": 5, "L": 3, "C": 3, "M": 1})
+
+    def test_trace_goes_down_to_the_data(self):
+        c = fixture()
+        self.assertEqual(c.below("S2.1"), ["D1.1", "D1.3", "D1.5", "L1.1", "C1.1"])
+        self.assertEqual(c.firmness("C1.1")["by_label"], {"[F7]": 1, "[doc]": 1})
+        text = chain.render_trace(c, "S2.1")
+        self.assertIn("Rests on 3 data lines: 1 [F7], 1 [other], 1 [doc].", text)
+        self.assertIn("    L1.1 from D1.1, D1.5:", text)
+
+    def test_uses_is_what_to_redo(self):
+        c = fixture()
+        self.assertEqual(c.users("D1.5"), ["L1.1", "L1.2", "L1.3"])
+        self.assertEqual(c.firmness("C1.2")["gone"], [])           # the withdrawn line is named knowingly
+        self.assertEqual(c.all_users("D1.1"), ["L1.1", "C1.1", "S2.1", "B2.1"])
+        self.assertEqual(c.deciders("C1.2"), ["O2.1"])
+        self.assertIn("Open items that would move it or what rests on it: O2.1", chain.render_uses(c, "D1.3"))
+
+    def test_find_weak_next_and_export(self):
+        c = fixture()
+        self.assertEqual([r.id for r in c.find(["phone"], kinds="D")], ["D1.1", "D1.3"])
+        self.assertEqual([r.id for r in c.find(["phone"], label="F7")], ["D1.1"])
+        self.assertEqual([r.id for r in c.find([], kinds="D", standing=True)], ["D1.1", "D1.3", "D1.5"])
+        weak = {r.id: why for r, why in chain.weak(c)}
+        self.assertIn("nothing under it was measured on a Fold 7 (1 [other], 1 [doc])", weak["C1.2"])
+        self.assertEqual(weak["C1.3"], "no data line under it")
+        self.assertNotIn("C1.1", weak)
+        stale = fixture({"01-one.md": ("| L1.1 | D1.1, D1.5 |", "| L1.1 | D1.2, D1.5 |")})
+        self.assertIn("lines that no longer stand: D1.2", {r.id: why for r, why in chain.weak(stale)}["C1.1"])
+        self.assertEqual(c.next_free(1)["D"], "D1.6")
+        self.assertEqual(c.next_free(2)["O"], "O2.2")
+        self.assertIn('"id": "B2.1"', chain.export(c))
+
+    def test_faults_are_named(self):
+        def faults(name, old, new):
+            return "\n".join(fixture({name: (old, new)}).check())
+
+        self.assertIn("L1.1 still rests on D1.2, which is replaced", faults("01-one.md", "| L1.1 | D1.1, D1.5 |",
+                                                                             "| L1.1 | D1.2, D1.5 |"))
+        self.assertIn("C1.1 names no line it follows from", faults("01-one.md", "| C1.1 | L1.1 |", "| C1.1 | see above |"))
+        self.assertIn("D1.9 is named and not defined", faults("01-one.md", "| L1.1 | D1.1, D1.5 |", "| L1.1 | D1.9 |"))
+        self.assertIn("D1.1 carries no label", faults("01-one.md", "| [F7] | [notes](notes.md), section 2.1", "| mine | x"))
+        self.assertIn("notes.md has no section 7.3", faults("01-one.md", "section 2.1", "section 7.3"))
+        self.assertIn('notes.md has no heading "Cold"', faults("01-one.md", '"Heat" |\n| D1.3', '"Cold" |\n| D1.3'))
+        self.assertIn("is defined twice", faults("01-one.md", "| D1.5 | A document", "| D1.1 | A document"))
+        self.assertIn("is not in link 2's own file", faults("01-one.md", "| M1.1 |", "| M2.1 |"))
+        self.assertIn("S2.1: its State does not start with", faults("02-two.md", "untested: never run", "maybe"))
+        self.assertIn("B2.1: its Status does not start with", faults("02-two.md", "| idea |", "| soon |"))
+        self.assertIn("O2.1: 'It decides' names no line", faults("02-two.md", "| C1.2, S2.1 |", "| the cap |"))
+        self.assertIn("no row that opens 02-two.md", faults("README.md", "| [2. Two](02-two.md) | b |\n", ""))
+        self.assertIn("rests on itself", faults("01-one.md", "| L1.1 | D1.1, D1.5 |", "| L1.1 | D1.1, C1.1 |"))
 
 
 if __name__ == "__main__":

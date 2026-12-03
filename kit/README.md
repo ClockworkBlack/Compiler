@@ -95,6 +95,7 @@ Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section
 | `watch` | Checks tracked projects for new releases and triages them |
 | `nfl check / prepare / push` | NFL Street Reborn helper for Dolphin |
 | `logs`, `bundle` | Lists session logs; zips them, redacted, for troubleshooting |
+| `chain` | The research's [chain of thought](../chain/README.md) as a graph; needs no phone. `chain` lists the links; `chain find WORDS` searches the lines; `chain show ID` prints one in full; `chain trace ID` prints a line and everything it rests on, down to the data, with how much of that was measured on a Fold 7; `chain uses ID` prints everything that rests on a line, which is what to redo when it changes; `chain open`, `chain settings`, `chain builds` list the open items, what can be changed and what could be built; `chain weak` lists conclusions with nothing measured on a Fold 7 under them; `chain next LINK` gives the next free IDs; `chain check` says whether the structure holds (the tests run it too); `chain export` prints it all as JSON |
 | `winediag collect / analyze / watch` | Wine in GameNative: pulls the [F7 Wine build](wine/README.md)'s events and GameNative's logcat lines (redacted) and says what happened; reads Rockstar's and Wine's logs too; `watch` shows events live |
 
 Global options: `-v` (show every step, keep every raw output), `-q`, `--serial`, `--adb`, `--log-dir`, `--no-log`.
