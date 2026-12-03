@@ -15,7 +15,7 @@ Ten reviewers each took one to three chain links (files 01–10). They checked e
   - 31 could not be checked offline: they cite only upstream code, kernel mirrors or web pages, or their only record in the repository is a copy of the line itself.
   - None is unsupported.
   - Six upstream dates and facts were also checked live on the web, and all six match.
-- **The conclusions are mostly sound, but several claim more than their data.** 75 of the 549 logic and conclusion lines, about 1 in 7, have a problem. One standing conclusion had to be downgraded: C5.13, that Samsung's 2.0 GHz CPU cap is "policy, not heat" (finding 1 below). None overturns a decision. Typical cases:
+- **The conclusions are mostly sound, but several claim more than their data.** 75 of the 549 logic and conclusion lines, about 1 in 7, have a problem. One standing conclusion had to be downgraded: C5.13, that Samsung's 2.0 GHz CPU cap is "policy, not heat" (finding 2 below). None overturns a decision. Typical cases:
   - a point estimate with no error bar;
   - a "Held" grade given before the event;
   - a rule that its own test cannot check.
@@ -23,7 +23,7 @@ Ten reviewers each took one to three chain links (files 01–10). They checked e
   - 13 of the 19 links are within 80 bytes of their size limit, link 18 exactly at it. That includes links 5, 7 and 18, where Ocarina run A's data must go.
   - About a quarter of the data lines cannot be opened from the chain.
   - Two kit faults would have hidden the very things the next runs depend on; both are fixed (below).
-  - Several first-run steps that the chain itself concludes were missing from STATE.md.
+  - Several first-run steps that the chain itself concludes were missing from STATE.md; they are in it now.
 - **Against the top 1% of experts:** close in reading code and logs, short in three places:
   - error bars on derived numbers;
   - the CPU side of the heat budget;
