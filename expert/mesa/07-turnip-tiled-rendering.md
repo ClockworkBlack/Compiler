@@ -56,7 +56,7 @@ vkCmdEndRendering / EndRenderPass       tu_cmd_render() -> use_sysmem_rendering(
 
 - **Loads and clears are recorded for both modes.** `tu_emit_subpass_begin()` calls `tu_emit_subpass_begin_gmem()` and `tu_emit_subpass_begin_sysmem()`. Each wraps its packets in `CP_COND_EXEC` on the render mode, so only the half that matches the final decision runs. On chips with `has_generic_clear` (A750 and A8XX) `tu7_emit_subpass_clear()` emits one clear for both.
 - **Why at subpass begin, not render-pass begin:** the comment above `tu_emit_subpass_begin()` points to `VK_ATTACHMENT_DESCRIPTION_MAY_ALIAS_BIT`: a load may depend on what an aliased attachment stored at the end of an earlier subpass.
-- **Stores of the last subpass are built only at the end** (`tu_cmd_render_tiles()`), because whether a store may be conditional depends on state known only then. Stores of earlier subpasses go into `draw_cs` (`tu6_emit_gmem_stores()`); resolves come before stores there.
+- **Stores of the last subpass go into their own stream**, built at the end (`tu_cmd_render_tiles()`). The comment above `tu6_emit_gmem_stores()` gives the reason: IB2 skipping may leave `draw_cs` early, and stores inside it would be skipped too, so a separate `tile_store_cs` keeps skipping on for the common single-subpass pass. Stores of earlier subpasses do go into `draw_cs`, which is why step 4 below turns skipping off for them; resolves come before stores.
 
 **Building a render pass object** (`src/freedreno/vulkan/tu_pass.cc`, `tu_CreateRenderPass2()`), in this order:
 
@@ -71,7 +71,7 @@ vkCmdEndRendering / EndRenderPass       tu_cmd_render() -> use_sysmem_rendering(
 
 **Dynamic rendering** builds the same structures per `vkCmdBeginRendering` in `tu_setup_dynamic_render_pass()`, with at most a main subpass and a custom-resolve subpass. It runs steps 4 and 5 only. Colour attachments get `gmem = true` and resolve targets `gmem = false`. Every input-attachment slot gets `patch_input_gmem = true`: the comment says the driver cannot know whether an attachment is written before it is read, so the optimisation of step 1 is lost. Feedback loops are not found from layouts here: they come from pipeline flags and dynamic state (section 4).
 
-**Lazily allocated memory** is backed by `tu_allocate_transient_attachments()` at end of pass: always for sysmem, and for GMEM only if the attachment is loaded, stored or is the LRZ image. A transient attachment saves memory only while every pass that uses it runs tiled.
+**Lazily allocated memory** is backed by `tu_allocate_transient_attachments()` at end of pass: always for sysmem, and for GMEM only if the attachment is loaded, stored or is the LRZ image. So a transient attachment saves memory only while every pass that uses it runs tiled [inferred].
 
 ## 4. Choosing GMEM or sysmem
 
@@ -175,7 +175,7 @@ The `enabled` member is initialised true and nothing at the pin clears it, so "A
 **Tile size** (`tu_tiling_config_update_tile_layout()` in `src/freedreno/vulkan/tu_util.cc`), per framebuffer and layout:
 
 - Walk every width that is a multiple of `pass->tile_align_w` up to the smallest of the aligned framebuffer width, `tile_max_w` and the framebuffer's `max_tile_w_constraint`; height = `gmem_pixels / (width × layers)`, capped and rounded down to `tile_align_h`. Then even the height out over the rows.
-- Choose the fewest tiles, then the squarest. With FDM, a tile more than twice as wide as tall, or the reverse, costs 1000.
+- Choose the fewest tiles, then the squarest. With FDM, a tile more than twice as wide as tall, or the reverse, adds 1000 to the count it is judged by, because long tiles would distort the density map.
 - With more than one layer or view, `tile_align_h` grows until a layer's stride (`tile_align_h × tile_align_w × min_cpp`) is a multiple of 4096 bytes, because the register that takes the layer offset ignores the low 12 bits.
 - `TU_DEBUG=forcebin` asks for at least two tiles each way.
 
@@ -246,14 +246,14 @@ The kernel's GMEM size is what counts on the phone, so these figures hold only i
 
 - **Unaligned** (`tu_attachment_store_unaligned()`): a render-area edge not on `gmem_align_w` (16) or `gmem_align_h` (4), the values for every A6XX to A8XX part (`freedreno_dev_info.py`). A right or bottom edge equal to the view size is allowed, since the store writes into padding (not the bottom edge of a linear level without padding). Subsampled images never count as unaligned.
 - **The slow path** asserts `TU_GMEM_LAYOUT_AVOID_CCU` and uses `store_3d_blit()` for multisampled destinations, else `store_cp_blit()` (the 2D engine). `tu_choose_gmem_layout()` must therefore predict every slow-path case at begin.
-- **`blit_can_resolve()`** refuses SNORM, colour formats whose first channel is wider than 10 bits (so every float format), R8G8, and since `51b547df505` (30 Nov 2026) the 4444 and 1555 formats, which the blit event does not average.
+- **`blit_can_resolve()`** refuses SNORM, colour formats whose first channel is wider than 10 bits (so every float format), R8G8, and since `51b547df505` (landed 3 Dec 2026) the 4444 and 1555 formats, for which the blit-event store "doesn't seem to average samples" [log].
 - **A resolve whose destination is itself in GMEM** goes out to memory and back ("TODO: missing GMEM->GMEM resolve path", `tu6_emit_gmem_resolves()`).
 - **Sysmem resolves** happen at the end of each subpass in `tu6_emit_sysmem_resolves()` (for the last one from `tu6_sysmem_render_end()`): CCU clean, cache invalidate, then `tu_resolve_sysmem()`.
 
 **`vkCmdClearAttachments` inside a pass** (`tu_CmdClearAttachments()`):
 - Any depth aspect disables LRZ for the rest of the pass ("CmdClearAttachments").
 - With `has_generic_clear`, and neither predication nor an unknown GMEM layout, it uses the generic clear for both modes.
-- Otherwise `tu_clear_attachments()` draws a quad (`tu_clear_sysmem_attachments()`) when predication is active, when the GMEM layout is unknown (in a secondary), in a custom resolve, or when the attachment allows conditional load or store. Only then does it emit a GMEM blit-event clear.
+- Otherwise `tu_clear_attachments()` clears with a quad draw (`tu_clear_sysmem_attachments()`) in both modes when predication is active (a draw respects it), when the GMEM layout is unknown (in a secondary), in a custom resolve, or when an attachment allows conditional load or store (binning sees a draw). In every other case it emits blit-event clears for GMEM and the draw for sysmem, each under its render-mode condition.
 
 **What a translation layer can do that defeats these optimisations** [inferred, from the anchors named]:
 
@@ -273,7 +273,7 @@ LRZ is a per-depth-image buffer of coarse depth bounds. A draw's fragments are t
 | LRZ, rest of pass and the next pass | `tu_lrz_invalidate()` sets `lrz.valid = false` and `lrz_disable_for_next_rp` | "Depth write + ALWAYS/NOT_EQUAL"; "Depth write + compare-op direction change"; the shader case above while no direction is known yet, with GPU tracking; "CmdClearAttachments" on depth; "Depth attachment isn't loaded or cleared"; "Several subpasses with different depth attachments"; "Depth/stencil attachment changed between subpasses"; "Custom resolve writes depth"; "multisampled_render_to_single_sample with LOAD_OP_LOAD" |
 
 - **Direction.** `prev_direction` is recorded only by draws that write depth, so `GREATER → EQUAL → GREATER` keeps LRZ, and `GREATER → EQUAL → LESS` loses it if the LESS draw writes depth (without depth write, only that draw skips LRZ). A shader that writes depth keeps LRZ, with late Z, when its declared depth layout cannot pass fragments LRZ would wrongly reject (for example `FRAG_DEPTH_LAYOUT_LESS` under a GREATER test); drirc `tu_ignore_frag_depth_direction` ignores the declared layout, so every depth-writing shader skips LRZ.
-- **GPU direction tracking** (`has_lrz_dir_tracking`, A650 and later): `dir_write` and `disable_on_wrong_dir` let the GPU itself disable LRZ when a pass draws in the wrong direction. That is what makes LRZ usable in secondaries, across suspend/resume and from one pass to the next. Without it (`tu_lrz_init_state()`), LRZ needs a depth clear in this pass. Since `74865282cf8` (landed August 2026) the direction is written only by draws that write depth, so a draw without depth write that changes direction no longer invalidates LRZ. The commit says the direction could also stay unwritten when LRZ write is off for blending, but the hardware hangs when `GRAS_LRZ_CNTL` has `Z_WRITE_ENABLE` without `DIR_WRITE` [log].
+- **GPU direction tracking** (`has_lrz_dir_tracking`, from `a6xx_gen3` on; the header calls it "A650+"): `dir_write` and `disable_on_wrong_dir` let the GPU itself disable LRZ when a pass draws in the wrong direction. That is what makes LRZ usable in secondaries, across suspend/resume and from one pass to the next. Without it (`tu_lrz_init_state()`), LRZ needs a depth clear in this pass. Since `74865282cf8` (landed August 2026) the direction is written only by draws that write depth, so a draw without depth write that changes direction no longer invalidates LRZ. The commit says the direction could also stay unwritten when LRZ write is off for blending, but the hardware hangs when `GRAS_LRZ_CNTL` has `Z_WRITE_ENABLE` without `DIR_WRITE` [log].
 - **Reuse across passes.** With GPU tracking, a pass that loads depth without clearing reuses the LRZ contents (`reuse_previous_state`). `tu_lrz_tiling_end()` disables LRZ for the next pass (it writes an all-ones `GRAS_LRZ_VIEW_INFO` and emits `FD_LRZ_CLEAR`) when it was invalidated, when a depth clear covered only part of the image (`0cd184e94fc`: the LRZ clear ignores the render area), or when depth was written with a direction that never reached the GPU. Blits and copies into a depth image call `tu_disable_lrz()`.
 - **Fast clear.** A flag RAM marks cleared blocks: 512 bytes on A6XX, 1024 on A7XX, 2048 on A8XX (`freedreno_lrz_layout.h`). When the image needs more, only the covered prefix is fast-cleared and the rest is cleared by a blit (`e999786ac06`); concurrent binning is then off for the pass. A7XX and later can fast-clear to any depth value (`tu_lrzfc_depth_supported()`); the header comment still says fast clear is off for values other than 0.0 and 1.0, which is now true on A6XX only. At 1080p, 1440p and 2160p single-sampled, the A8XX formula needs at most 320 bytes [inferred from `fdl6_lrz_layout_init()` re-run in a script].
 - **No LRZ at all** for an image when the device was created with `TU_DEBUG=nolrz` (`device->use_lrz`, read at start; set later through `TU_DEBUG_FILE` it only turns LRZ off per pass), when it has external plane layouts (AHB, explicit DMA-BUF imports: the external allocator reserved no space for it), or when its LRZ height times its layer count exceeds 16384 rows, so one clear could not cover it.
@@ -296,7 +296,7 @@ The container on the phone sets `TU_DEBUG=nolrz` [F7, via [the stack file](../01
       renderingInfo.flags |= VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT;
 ```
 
-At the end DXVK fixes the load and store ops and the render area, begins rendering in the primary and executes the secondary (`renderPassUnbindFramebuffer()`).
+At the end (`renderPassUnbindFramebuffer()`) DXVK ends the secondary, folds pending resolves and discards into the ops, fixes the load and store ops and the render area, then begins rendering in the primary and executes the secondary. Its ops start as `LOAD_OP_LOAD` for every attachment (`resetRenderPassOps()`) until a hoisted clear or a discard changes them.
 
 **A render-pass-continue secondary in Turnip** (`tu_BeginCommandBuffer()` path in `src/freedreno/vulkan/tu_cmd_buffer.cc`):
 
@@ -315,7 +315,7 @@ At the end DXVK fixes the load and store ops and the render area, begins renderi
 ## 11. Queries across tiles
 
 - **Occlusion queries** begun inside a pass go into `draw_cs`, so they run once per tile (`emit_begin_occlusion_query()` in `src/freedreno/vulkan/tu_query_pool.cc`). Each tile adds `end − begin` to the slot's result. With `has_event_write_sample_count` (A7XX gen2 and later) the `ZPASS_DONE` event accumulates the difference itself.
-- **Availability** is written once, from `draw_epilogue_cs`, through `RB_DONE_TS`, because the accumulating write is asynchronous and WFI does not wait for it (`emit_end_occlusion_query()`; `62c89fff00a`, 23 Nov 2026).
+- **Availability** is written once, from `draw_epilogue_cs`, through `RB_DONE_TS`, because the accumulating write is asynchronous and WFI does not wait for it (`emit_end_occlusion_query()`; `62c89fff00a`, landed 26 Nov 2026).
 - **The autotuner's own `ZPASS_DONE` pairs** share the counter. Outside a pass, a query begin first emits a dummy end event, which closes any pair the autotuner left open; inside a pass the query notes its use so the autotuner can skip its own events.
 - **Primitives-generated queries** must not be multiplied by the tile count (the comment in `use_hw_binning()` cites GL's primitives-generated query). They force hardware binning, or sysmem when binning is impossible. `tu6_render_tile()` stops the primitive counters around each tile's `draw_cs` when such a query started before the pass. Vertex-statistics queries only turn concurrent binning off.
 - **Timestamps** written inside a pass would also repeat per tile [lead: read `tu_CmdWriteTimestamp2()` for how it is placed].
@@ -334,7 +334,7 @@ At the end DXVK fixes the load and store ops and the render area, begins renderi
 - **I3. "No GMEM" is expressed as `gmem_pixels[] = 0` or `rp.disable_gmem`.** `tiling->possible` and `use_sysmem_rendering()` read only those; the GMEM offsets of an impossible layout are not valid (`d8169d64a40`). Broken: GMEM rendering with stale offsets.
 - **I4. Every per-pass flag that steers the decision is merged in `tu_render_pass_state_merge()`.** A flag set only in the primary's state is lost when the draws come from a secondary, which is every DXVK pass. Broken: GMEM chosen where sysmem is required, only under DXVK or with secondaries.
 - **I5. A secondary never uses GMEM offsets** (`gmem_layout == TU_GMEM_LAYOUT_COUNT`). Clears there take the draw path; anything else GMEM-offset-dependent must be patched in the primary. Broken: writes to the wrong GMEM address.
-- **I6. LRZ validity flows forward.** `lrz.valid` only goes from true to false within a pass, and a pass that ends with LRZ invalid, or with a direction the GPU never recorded, clears it for the next pass (`tu_lrz_tiling_end()`). Broken: depth-tested fragments wrongly rejected in a later pass.
+- **I6. LRZ validity flows forward.** `lrz.valid` only goes from true to false within a pass, and a pass that ends with LRZ invalid, or with a direction the GPU never recorded, disables it for the next pass (`tu_lrz_tiling_end()`). Broken: depth-tested fragments wrongly rejected in a later pass.
 - **I7. Tile configs are indexed `TU_GMEM_LAYOUT_COUNT × (divisor − 1) + layout` and filled level by level** (`tu_framebuffer_get_tiling_config()`). FDM implies divisor 1.
 - **I8. VSC pitches only grow, per device** (`tu6_lazy_init_vsc()`), and the stream buffer is shared by the device and patched at submit (`resolve_vis_stream_patchpoints()`).
 
@@ -348,7 +348,7 @@ At the end DXVK fixes the load and store ops and the render area, begins renderi
 - **P6. A divisor that grew factorially** [log] `5000d6644db`: each level divided the previous level's tile, and skipped levels stayed uninitialised.
 - **P7. Formats the blit event cannot resolve** [log] `51b547df505`: 4444 and 1555 MSAA resolves were not averaged. A new exclusion in `blit_can_resolve()` also makes `tu_choose_gmem_layout()` pick AVOID_CCU, which is what keeps I2.
 - **P8. Uninitialised VSC registers without binning** [log] `ebdcf841005` hung an Adreno 630. VSC state is now always initialised for tiled rendering.
-- **P9. The direction written by draws that do not write depth** [log] `74865282cf8`: a draw without depth write that changed the compare direction invalidated LRZ for the rest of the pass, where skipping LRZ for that draw was enough. Clearing `DIR_WRITE` while `Z_WRITE_ENABLE` stays set hangs the GPU, so the two bits must change together.
+- **P9. The direction written by draws that do not write depth** [log] `74865282cf8`: a draw without depth write that changed the compare direction invalidated LRZ for the rest of the pass, where skipping LRZ for that draw was enough. The commit adds that the GPU hangs when `Z_WRITE_ENABLE` is set without `DIR_WRITE`, which is why, with direction tracking, `dir_write` follows the depth-write enable and not the LRZ-write decision.
 - **P10. Debug options touching internal attachments** [log] `7eb79f07408`: `tu_dont_care_as_load` changed the MSRTSS and custom-resolve attachments as well.
 - **P11. A performance feature that is a regression** [log] `5529f15f31b`: concurrent binning slowed desktop games. Measure on a game, not on CTS, before turning a default on.
 - **P12. Testing GMEM paths with CTS alone** [src]: the autotuner sends most CTS tests to sysmem (comment in `src/freedreno/ci/deqp-freedreno-a750-vk.toml`), so a GMEM-only bug passes a plain CTS run.
@@ -373,26 +373,29 @@ At the end DXVK fixes the load and store ops and the render area, begins renderi
 
 - **Force a mode:** `TU_DEBUG=sysmem`, `TU_DEBUG=gmem` (rows 2 to 7 still win), `gmem,forcebin`, `gmem,nobin`, `gmem,forcebin,forcecb`, `gmem,unaligned_store`. CI runs `gmem,forcebin,forcecb`, `gmem,unaligned_store`, `gmem` with `tu_allow_concurrent_binning`, `sysmem` and `dynamic` on the A750 (`src/freedreno/ci/deqp-freedreno-a750-vk.toml`), and `gmem,forcebin`, `gmem,nobin` and `sysmem` on the A618, A660 and A702 jobs; there is no A8XX job at the pin.
 - **Change flags while running:** the flags in `tu_runtime_debug_flags` (`tu_util.cc`), among them `sysmem`, `gmem`, `nobin`, `forcebin`, `nolrz`, `nolrzfc`, `3d_load`, `log_skip_gmem_ops`, can be changed through the file named by `TU_DEBUG_FILE`, unless also set in `TU_DEBUG`.
-- **See why:** `TU_DEBUG=perf` prints the `perf_debug()` messages quoted in this file. `MESA_GPU_TRACES=print` (or `perfetto`) prints the `render_pass` tracepoint (`tu_tracepoints.py`): `tiledRender`, `forceRenderModeReason`, `numberOfBins`, `binWidth`, `binHeight`, `drawCount`, `lrzDisableReason`, `lrzDisabledAtDraw`, `lrzWriteDisableReason`, `cbDisableReason`. A pass that ran sysmem with an empty `forceRenderModeReason` was the autotuner's free choice.
+- **See why:** `TU_DEBUG=perf` prints the `perf_debug()` messages quoted in this file. `MESA_GPU_TRACES=print` (or `perfetto`) prints the `render_pass` tracepoint (`tu_tracepoints.py`): `tiledRender`, `forceRenderModeReason`, `numberOfBins`, `binWidth`, `binHeight`, `drawCount`, `lrzDisableReason`, `lrzDisabledAtDraw`, `lrzWriteDisableReason`, `cbDisableReason`. A pass with an empty `forceRenderModeReason` was the autotuner's free choice. Under DXVK expect "TU_AUTOTUNE_ALGO=prefer_sysmem" (the text names the environment variable even when drirc set the algorithm: `forced()` in `get_optimal_mode()`) and `cbDisableReason` "globally disabled".
 - **Steer the autotuner:** `TU_AUTOTUNE_ALGO=bandwidth` (the default for non-DX applications) or `prefer_gmem` against the drirc `prefer_sysmem`, one change per run. The autotuner's own log (`at_log_base()` and its siblings) is compiled out: set `TU_AUTOTUNE_DEBUG_LOG_BASE`, `TU_AUTOTUNE_DEBUG_LOG_BANDWIDTH`, `TU_AUTOTUNE_DEBUG_LOG_PROFILED` or `TU_AUTOTUNE_DEBUG_LOG_PREEMPT` to 1 at the top of `tu_autotune.cc` and rebuild.
 - **Count skipped loads and stores:** `TU_DEBUG=log_skip_gmem_ops` logs "[GMEM] loads total: %u skipped: %.1f%%" at most once a second (`tu_dbg_log_gmem_load_store_skips()`).
 - **On the phone**, environment variables reach Turnip through the container's settings; see [the stack file](../01-stack-on-the-fold7.md#8-turnips-debug-flags-in-the-container). Measure one change at a time from a cool start, as `research/STATE.md` requires.
 
 ## In flux at the pin
 
-- Autotuner lifetime fixes, November 2026: `7c9b2268a84`, `82faea4f58c`, `bda4a67701d`, `ddccd844257`. Re-read `rp_history_handle` and `reap_old_rp_histories()` before changing them.
-- `0bcc50d880b` (10 Nov): GPU-patched visibility-stream packets now go into IB2s.
-- Occlusion queries: `62c89fff00a` (availability after the accumulated result) and `98d1136247d` (wait for pending writes before a reset), 23 and 24 Nov.
-- `51b547df505` (30 Nov): the 4444 and 1555 resolve exclusion.
-- `b1972b07490` (26 Nov): layered FDM and viewport index off with software multiview.
-- GMEM sizes: `3c1e29e0609` records each part's size in the device info, and `a959556e649` warns when the kernel disagrees.
+Dates are when each commit landed.
+
+- Autotuner history references and reaping: `7c9b2268a84`, `82faea4f58c`, `bda4a67701d` (10 Nov 2026) and `ddccd844257` (20 Nov, a GCC 11 build fix to the same code). Re-read `rp_history_handle` and `reap_old_rp_histories()` before changing them.
+- `0bcc50d880b` (1 Dec): GPU-patched visibility-stream packets now go into IB2s.
+- Occlusion queries: `62c89fff00a` (availability after the accumulated result) and `98d1136247d` (wait for pending writes before a reset), both 26 Nov.
+- `51b547df505` (3 Dec, the day of the pin): the 4444 and 1555 resolve exclusion.
+- `b1972b07490` (27 Nov): layered FDM and viewport index off with software multiview.
+- Dynamic-rendering input attachments: `a54c80d04d3` (`TU_DYN_INPUT_ATT_OFFSET` used consistently) and `793bc53b92c` (input-attachment index when an MSRTSS attachment is used), 23 Nov.
+- GMEM sizes: `3c1e29e0609` records each part's size in the device info, and `a959556e649` warns when the kernel disagrees, both 25 Nov.
 
 ## Terms
 
 - **GMEM**: the on-chip tile memory; also the tiled rendering mode.
 - **sysmem**: direct rendering to images in memory ("bypass" in CI names).
 - **Tile, bin**: one screen rectangle rendered in GMEM at a time; the code uses both words.
-- **VSC, pipe, slot**: the visibility-stream unit; a pipe covers up to 32 tiles and has one stream; a slot is a tile's bit in it.
+- **VSC, pipe, slot**: the visibility-stream unit; a pipe covers up to 32 tiles and writes a draw stream and a primitive stream; a slot is a tile's index within its pipe.
 - **Binning pass**: a replay of `draw_cs` in visibility mode that fills the streams.
 - **BV, BR**: the binning and rendering hardware threads on A7XX and later.
 - **Blit event**: a fixed-function GMEM load, store, clear or resolve (`BLIT_EVENT_LOAD`, `BLIT_EVENT_STORE`, `BLIT_EVENT_CLEAR`, `BLIT_EVENT_STORE_AND_CLEAR`).
@@ -417,4 +420,4 @@ At the end DXVK fixes the load and store ops and the render area, begins renderi
 - `tu_CmdWriteTimestamp2()` inside a pass, the 3D load path `load_3d_blit()`, and `tu6_emit_tile_select()` beyond its role.
 - Nothing here was measured on the phone; the Adreno 830 figures are computed from the device table.
 
-<!-- anchors-ignore: 736e80bedeb4 dxvk_context.cpp dxvk_device.cpp dxvk_graphics.cpp dxvk_instance.cpp hoistInlineClear renderPassUnbindFramebuffer | DXVK names and the DXVK pin, checked against the DXVK tree -->
+<!-- anchors-ignore: 736e80bedeb4 dxvk_context.cpp dxvk_device.cpp dxvk_graphics.cpp dxvk_instance.cpp hoistInlineClear renderPassUnbindFramebuffer resetRenderPassOps | DXVK names and the DXVK pin, checked against the DXVK tree -->
