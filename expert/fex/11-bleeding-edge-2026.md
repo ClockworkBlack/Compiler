@@ -17,7 +17,7 @@
   3. x87 accuracy work, alongside faster reduced-precision paths.
   4. SVE256 and AVX work, plus the newest x86 extensions (AVX-VNNI, AVX-NE-CONVERT, AVX-IFMA).
   5. Synchronous faults reworked in November, so that the core no longer takes a host fault for them.
-- **The pace.** Commits dated 2026: 1191 ordinary commits and 727 merges, by 48 authors [log: `git log --since=2026-01-01 --no-merges`]. Two people wrote 714 of the 1191 (section 8).
+- **The pace.** Commits dated 2026: 1191 ordinary commits and 727 merges, by 48 authors [log: `git log --since=2026-01-01 --no-merges`]. Two people wrote 743 of the 1191, counting LC's two names as one (section 8).
 - **The AI rule is from May 2026.** `8c85096f9` (22 May) added `AGENTS.md`, `CLAUDE.md` and `CONTRIBUTING.md` with one line each; merge `83f325de0` (#5519). The wording is in [00-ai-rules](../00-ai-rules.md#fex) [log].
 
 ## 2. Map
@@ -63,7 +63,7 @@ What it means today: a Windows image's code can be compiled ahead of time by `FE
 
 ### 3.2 The disk cache (August to November 2026)
 
-What it means today: compiled blocks, including anonymous (JIT-generated) code, are stored on disk by a low-priority writer thread and found again by a content key ([07](07-code-cache-and-performance.md) section 4). The disk cache is off by default in `Config.json.in` (`DiskCache` false) but **on in the Steam template** (`Source/Steam/ConfigTemplate.json`, from `0df84d384`, #5995, 28 Sep) [src].
+What it means today: compiled blocks, including code in anonymous memory (not backed by a file), are stored on disk by a low-priority writer thread and found again by a content key ([07](07-code-cache-and-performance.md) section 4). The disk cache is off by default in `Config.json.in` (`DiskCache` false) but **on in the Steam template** (`Source/Steam/ConfigTemplate.json`, from `0df84d384`, #5995, 28 Sep) [src].
 - Start: `f50279a2e` (#5832, 20 Aug), `b2b6b263b` (#5835, store on a work-queue thread), `fd180a16d` (#5861, memory-mapped reads) [log].
 - Anonymous code: `e010e8adf` (#5897), `566a5e266` (#5934, several entries per key) [log].
 - Upkeep: `d3dcc740b` (#5989, pruning), `72b2ff88a` (#5987, key strategy), `06b7f3b23` (#5970, memory buffer), `d2b6e371e` (#6008, file identity from GNU build-id) [log].
@@ -125,7 +125,7 @@ What it means today: two engines. The default 80-bit soft-float engine became mo
 
 ### 3.6 Vectors, SVE and new x86 extensions
 
-- **SVE256 correctness for SSE.** A series in June 2026 makes SSE instructions keep the upper half of 256-bit registers when SVE256 is in use (titles "[SVE256] Handle SSE insertions for …", #5555 to #5587; for example `9d5494d9f`, #5555). It is followed by `5f2455c50` (#5665, 256-bit blends) and `17e563766` (#5650, 256-bit AES) [log]. This path needs 256-bit SVE, which the phone does not have [inferred: [07](07-code-cache-and-performance.md) section 11 on the phone's CPU].
+- **SVE256 correctness for SSE.** A series in June 2026 makes SSE instructions keep the upper half of 256-bit registers when SVE256 is in use (titles "[SVE256] Handle SSE insertions for …", #5555 to #5587; for example `9d5494d9f`, #5555). It is followed by `5f2455c50` (#5665, 256-bit blends) and `17e563766` (#5650, 256-bit AES) [log]. This path runs only on hosts with 256-bit SVE vectors. Whether the phone's cores report SVE at all was not read: the `Features` line of `/proc/cpuinfo` or `FEXGetConfig`'s output would show it [lead].
 - **AVX on 128-bit pairs.** VPERMQ special cases such as `ec1b24d05` (#5603), and many move reductions [log].
 - **New extensions:**
   - `4b652eb91` (#5947, AVX-VNNI), `3b7daa5e8` (#6048, AVX-NE-CONVERT);
@@ -143,11 +143,11 @@ What it means today: two engines. The default 80-bit soft-float engine became mo
   - `5285020de` (#6037, October): rpmalloc memory committed on demand because of RLIMIT_DATA [log].
 - **The block caches.** `957c1fc42` (#5357, March) made `DynamicL1Cache` and `DisableL2Cache` default to true. Both option texts say "Saving memory" and "Can potentially introduce more stutters" [log; src].
 - **Huge pages and dumps.** `afc724891` (#5347): transparent huge pages on JIT buffers. `53702f989` (#5362): THP disabled on other key allocations. `670fd19d3` (#5486): large unmapped regions marked DONTDUMP [log].
-- **Code buffers shared across threads:**
+- **The shared code-buffer manager:**
   - `f3ab82a73` (#5823), `bc69693b6` (#5834);
   - lock-free bitset and segmented bitmap allocators: `adea3e410` (#5793), `f386c62db` (#5815);
   - `fa9bbf081` (#5843, "ever shrinking JIT code buffer") [log].
-- **Address space.** `aabddede8` (#5279, February): the 48-bit VA optimisation disabled. `2418bc1d0` (#6194, 1 Dec): 32-bit Linux guests no longer lose 8 MB of their low 4 GB to FEX's allocator (`503968891`, [08](08-linux-usermode.md)) [log].
+- **Address space.** `aabddede8` (#5279, February): the 48-bit VA optimisation disabled. `2418bc1d0` (#6194, 1 Dec): 32-bit Linux guests no longer lose 8 MB of their low 4 GB to a jemalloc arena forced there (`503968891`; the 32-bit allocator is in [08](08-linux-usermode.md)) [log].
 
 ### 3.8 Threads and locks
 
@@ -169,7 +169,7 @@ What it means today: two engines. The default 80-bit soft-float engine became mo
   - `c98cef0da` (#5506): `dc zva` used only on Ampere;
   - `217d039bb` (#5277): an option hides big.LITTLE from the guest (`HideHybrid`);
   - `6438a838c` (#5224, AmpereOneC), `805f44b8d` (#6050, Apple names);
-  - `2f663db52`: the build script classifies Oryon-1 and Oryon-3 for `-mcpu` [log].
+  - `2f663db52`: `Scripts/aarch64_fit_native.py` classifies Oryon-1 and, since the compiler lacks Oryon-3, treats Oryon-3 as Oryon-1 [log].
 - **Thread state on the host.** `eae8d219a` (#6087): TPIDRRO used as the CPU core index on Linux [log].
 
 ### 3.10 Debugging features in the core
@@ -539,7 +539,7 @@ By area, the top authors of 2026 commits (`git log --since=2026-01-01 --no-merge
 | `unittests/ASM` | 140 | LC 63, Houdek 25, Scherer 20 |
 | `ThunkLibs` | 17 | Wasserka 6 |
 
-Merges are mostly by two maintainers (429 and 272 of 727) [log]. Contributors from outside the core team now land real fixes; examples:
+Merges are mostly by two maintainers (429 and 272 of 727) [log]. Authors with only a few commits land real fixes too; examples:
 - the TF single-step fix `26d8ec55f`;
 - the seccomp fixes `80caa9ec9` and `e62883e80`;
 - the SHUFPS lowering `604f0188f`;
@@ -556,7 +556,7 @@ Wine ARM64EC (64-bit games) and WOW64 (32-bit) on a Snapdragon 8 Elite.
 
    So a result with this option depends on which build ran it.
 2. **The volatile-metadata switch.** `VolatileMetadata` cannot be turned off on FEX-2611; it can on FEX-2611.1 (`0ec72ac1a`) [log]. An A/B of "metadata off" on a 2611 build measures nothing.
-3. **Synchronous faults and the cache version.** The November rework (`5b5ac681f`, `065ea01e1`) is on main only and changes the disk-cache format. A newer launcher build based on a later FEX will start with an empty disk cache [inferred].
+3. **Synchronous faults and the cache version.** The November rework (`5b5ac681f`, `065ea01e1`) is on main only and changes the disk-cache format. A launcher build based on a later FEX starts with an empty disk cache, because pruning deletes the old format's folder at the first start ([07](07-code-cache-and-performance.md) P3) [inferred].
 4. **SMC under Wine.** The open issues #6197, #6185, #6107, #6023 and #6022 are about how the Windows side traps writes to code. Games that patch their own code (DRM, anti-cheat, .NET JITs: #6014, #6118) are where FEX under Wine fails most visibly at the pin [inferred from the issue list].
 5. **Lock hangs.** #6073 (`WritePriorityMutex`) and the `NtTerminateProcess` race (`71444c94b`, not in 2611) both show up as hangs at exit or under thread churn.
 6. **Random numbers on Oryon.** At the pin, Oryon hosts report no RDRAND or RDSEED unless `SoftwareRNG` is on ([07](07-code-cache-and-performance.md) section 11). #6195 would change that for RDSEED. A game that requires RDRAND behaves differently with this option.
@@ -566,7 +566,7 @@ Wine ARM64EC (64-bit games) and WOW64 (32-bit) on a Snapdragon 8 Elite.
 ## Invariants
 
 - **I1.** A monthly tag is a main commit; a point release is not. `git describe` on main never shows `.1` releases, and a fix in a `.1` has a different hash on main (section 5's table) [log].
-- **I2.** Every behaviour change that affects generated code bumps `FormatVersion` in `FEXCore/Source/Interface/Core/DiskCache.h` (for example `065ea01e1`, `a5de9ccab`, `4e1ad46b1`'s companion `7cc50a399`) [log]. So cache compatibility between two builds can be read from that one number.
+- **I2.** A change to generated code bumps `FormatVersion` in `FEXCore/Source/Interface/Core/DiskCache.h`, and every InstCountCI JSON records it as `BinaryCacheVersion` (since merge `e17fdf9e9`, #5882). `CodeSizeValidation` fails when the listings change and the number does not (`Source/Tools/CodeSizeValidation/Main.cpp`). Examples: `065ea01e1`, `a5de9ccab`, `7cc50a399` [log; src]. So cache compatibility between two builds can be read from that one number, as far as the listed instructions catch the change ([07](07-code-cache-and-performance.md) I2).
 - **I3.** The release notes list merges by title prefix. A change appears under the area its title names, not the area it touches (FEX-2611's notes, section 2) [log].
 - **I4.** FEX accepts no AI-written code (`AGENTS.md`, `CONTRIBUTING.md`, since `8c85096f9`). Nothing in this folder changes that [src].
 
@@ -574,10 +574,10 @@ Wine ARM64EC (64-bit games) and WOW64 (32-bit) on a Snapdragon 8 Elite.
 
 - **P1.** Assuming a fix in a FEX-2611.1 changelog is in FEX-2611. The `.1` notes are just "FEX Release FEX-2611.1"; the content is only visible with `git log FEX-2611..FEX-2611.1` [log].
 - **P2.** Reading FEX-2605's notes with `git cat-file`. The tag is lightweight, so the command prints a commit. Use the merge log [log].
-- **P3.** Citing a commit by its non-merge hash when the release notes give the merge hash, or the reverse. Both are valid. Search for both (`git log --ancestry-path <commit>..HEAD --merges --first-parent | tail -1` finds the merge) [inferred].
+- **P3.** Citing a commit by its non-merge hash when the release notes give the merge hash, or the reverse. Both are valid. Search for both (`git log --ancestry-path --merges --reverse --format='%h %s' <commit>..HEAD | head -1` printed the right merge for `4e1ad46b1` and `856fb1e63`) [log].
 - **P4.** Trusting an option's existence as proof that it works. `VolatileMetadata` was not wired on Windows until `feee41a76`. Range-only `ExtendedVolatileMetadata` entries pass through parsing and change nothing at the pin [log; src; web].
 - **P5.** Comparing timings across builds with caches on. The disk-cache format changed at least twice after FEX-2611 [log].
-- **P6.** Treating the SVE256 work as relevant to the phone. Those paths need 256-bit SVE [inferred].
+- **P6.** Treating the SVE256 work as relevant to a host without 256-bit SVE. Those paths are chosen only when the host's SVE vectors are 256 bits wide [inferred from the name and section 3.6].
 
 ## How to change it
 
