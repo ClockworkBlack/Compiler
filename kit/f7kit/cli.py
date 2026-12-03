@@ -885,8 +885,9 @@ def build_parser() -> argparse.ArgumentParser:
         x.add_argument("--refresh", type=float, help="display refresh rate (default 120)")
         x.add_argument("--layer", help="SurfaceFlinger layer name, if auto-detection picks the wrong one")
         x.add_argument("--sample-s", type=float, default=5.0,
-                       help="seconds between device samples (default 5). GPU busy holds only the last completed "
-                            "1-s window, so 5 shows one second in five of it; use 1 for the whole busy share")
+                       help="seconds to wait between device samples (default 5), on top of each sample's own adb "
+                            "time. GPU busy holds only the last completed 1-s window, so 5 shows at most one second "
+                            "in five of it; 1 shows far more")
         x.add_argument("--progress-s", type=float, default=30.0)
         x.add_argument("--no-logcat", action="store_true")
         x.add_argument("--settle-s", type=float, help="wait this long after launch instead of asking")
