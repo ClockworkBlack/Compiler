@@ -8,14 +8,14 @@ This folder is the project's reasoning in a form that can be followed step by st
 - Every line has an ID: **D** is data, **L** is a logic step, **C** is a conclusion, **O** is an open item. `D5.3` is the third data line of link 5. A logic step names the IDs it follows from, so any conclusion can be traced back to its evidence.
 - Data carries the research labels: [F7] measured on a Fold 7, [8E] another Snapdragon 8 Elite device, [other] different hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - **Later links overrule earlier ones, and the phone's own logs overrule everything.** Links 1–4 were written before any log from the phone; each ends with what later links changed.
-- To check a claim in full, follow the link's "Read in full" line to the report.
+- Every data line's Source cell gives the report and section it was read from, so a claim can be checked at its source. Links 1–4 were checked line by line against the full text of reports 01–08 and 11 on 3 December; reports 09 and 10 (raw Gemini output) enter only as proposals that report 11 checked.
 
 ## The spine
 
 | Link | The thought | Because | Therefore |
 |---|---|---|---|
 | [1. Routes](01-routes.md) | Which route for each game? | A closed Windows game cannot be recompiled (D1.2); GTA VI has no PC version (D1.3); working translators exist (D1.6) | GTA V in GameNative, NFL Street in Dolphin, GTA VI not at all; use existing translators, build none (C1.1–C1.4) |
-| [2. Recompiled ports](02-recompiled-ports.md) | What about ports with public source? | They are SSE-level code, so translation cost is small (D2.1); native builds exist (D2.2) | A ladder: native app, then Windows ARM64, then Windows x64; classify each release, then route it (C2.1, C2.3) |
+| [2. Recompiled ports](02-recompiled-ports.md) | What about ports with public source? | They are SSE-level code, so translation cost is small (D2.1); native builds exist (D2.2) | A ladder: native app, then self-built Windows ARM64, then Windows x64 (a plan; no recompiled port has run on the phone); classify each release, then route it (C2.1, C2.3) |
 | [3. Ocarina's runner](03-ocarina-runner.md) | Which runner for the Switch 2 Ocarina? | Banana Native on Qualcomm's own driver beat Turnip at the same spot, on an Adreno 840 phone (D3.1); same-chip Galaxy S25 logs agree (D3.2); press figures were frame-generated (D3.3) | Banana Native, system driver, frame generation off (C3.1) |
 | [4. What to build](04-what-to-build.md) | A new layer, one big app, or less? | The apps already hold most features (D4.1) and change weekly (D4.2); Gemini's extra proposals fail their checks (D4.4, D4.5) | A thin shell plus separate apps; a kit and small patches; a fixed do-not-build list (C4.1–C4.4) |
 | [5. Heat](05-heat.md) | Why 3–5 fps on 1 December? | Every session started hot (D5.2); the system cut the GPU to as little as 160 of 1,200 MHz (D5.3); the frame rate followed that clock (D5.4, D5.5) | The logs measured a hot phone, not the game. Start cool or the run is void; no setting lifts the limit (C5.1–C5.6) |

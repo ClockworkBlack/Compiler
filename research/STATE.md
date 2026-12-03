@@ -93,7 +93,7 @@ What newer work overturned, and where it was corrected. If you find another, fix
 
 ## Housekeeping
 
-- **The chain of thought** (`chain/`, 3 Dec): the research as nine links of data, logic and conclusions, loaded into every session next to this file. This file stays the authority on what is true now; the chain shows why.
+- **The chain of thought** (`chain/`, 3 Dec): the research as nine links of data, logic and conclusions, loaded into every session next to this file. Links 1–4 were checked line by line against reports 01–08 and 11 (each row cites report and section); links 5–8 were written from the device results. This file stays the authority on what is true now; the chain shows why.
 - **One branch.** Every branch up to 2 December 16:00 is merged, and session `ccr-61bde192-5ivz6k` (build 4, the floor verdict, the GameNative and Wine hand-overs) was merged on 2 December evening; and the default branch `claude/fold7-research` holds it all, so new sessions start with this file. The old session branches were left in place, unchanged.
 - **Open PR #1** (`claude/oot-fold7-first-session`): its result is already in `oot-switch2.json`, so the PR can be closed.
 - **Privacy.** The repository is public. On 2 December evening the history of every branch was rewritten (git filter-repo, force-pushed with leases) so that no commit holds the 23:30 Ocarina log's dump file name, the signer fingerprint or the time zone; commit hashes before that date changed. Still to do by the owner on GitHub: the prerelease tag `f7-proton-11.0-2-arm64ec-7014-run46` points at an old commit (tag writes are blocked for Claude sessions): delete that release and its tag, and a session can publish 7014 again; GitHub Support can purge cached old commits and PR #1's old head.
