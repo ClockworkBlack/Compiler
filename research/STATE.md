@@ -2,21 +2,21 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014).
+**Last updated:** 2 December 2026, evening (report 13: Wine/Proton research; F7 Wine lacks GameNative's semaphore patch #142).
 
 ## The phone (from its own logs)
 
 - Galaxy Z Fold 7, SM-F966U1, **16 GB** (MemTotal 15,103 MiB). Snapdragon 8 Elite for Galaxy, Adreno 830, top GPU step 1,200 MHz. No root, no cooler.
-- **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
+- **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache. Also wait for a GameNative release (not prerelease) with PR #2520 that someone has run with custom drivers on an Adreno phone on Android 17. The shared library's own fix (liblinkernsbypass PR #6) is still unmerged (report 13).
 - The owner plays and reads on the phone and uses a Chromebook (ChromeOS Linux) with wireless adb.
-- **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
+- **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone. Also not read: the kernel (`adb shell uname -r`; a European Fold 7 on One UI 8.5 reports 6.6.98 with 4 KB pages) and whether `/dev/ntsync` exists (expected: no, so GameNative uses userspace ntsync; report 13).
 
 ## Each game
 
 | Game | Where it stands | Next step |
 |---|---|---|
 | GTA V Legacy (GameNative) | **Blocked by the account, not by code.** Rockstar's own launcher works with F7 Wine 7013 and asks for an activation code. Steam has issued no CD key for this copy (`steam-cdkey`: `Fail` for 271590 and 3240220, 1 Dec) | Owner: ask Steam Support for the Legacy CD key. Untested: starting the game once through Steam on a Windows PC |
-| GTA V Enhanced (GameNative) | Never launched. **The DirectX 12 probe passed on Wine 7014** (2 Dec, 15:38): feature level 12_0 is real, not claimed; tiled resources work; the present test runs at 60 per second; no ray tracing or mesh shaders (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`) | Download Enhanced (about 105 GB) and set its container as in `kit/wine/ENHANCED.md` step 4 |
+| GTA V Enhanced (GameNative) | Never launched. **The DirectX 12 probe passed on Wine 7014** (2 Dec, 15:38): feature level 12_0 is real, not claimed; tiled resources work; the present test runs at 60 per second; no ray tracing or mesh shaders (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`) | Download Enhanced (about 105 GB) and set its container as in `kit/wine/ENHANCED.md` step 4. First run the probe once on **Turnip Gen8 V38** (step 5) and use V38 if it passes: V30 predates Mesa's 8 October fixes to how Turnip waits on the GPU, which matter for DirectX 12 (report 13). The ARM64EC hook fix Enhanced needs is in VKD3D 3.1 |
 | Ocarina, Switch 2 (Banana Native) | Four sessions on 1 Dec, **all started hot** (thermal status 2, 2, 3 and 4), so none shows what a cool phone does. Banana Native F7 build 3 is built; no log from it yet | Report 12's run A: one logged session from a cool start on build 3 |
 | NFL Street Reborn (Dolphin) | Nothing run on the phone | `f7 nfl prepare`, then Dolphin 2609b or newer |
 | Ship of Harkinian (native) | Nothing run on the phone | Its target is 60 fps |
@@ -30,6 +30,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
   - patches 0006, 0008 and 0009, the actual cure: `services.exe` now passes the FEX settings on, and the launcher and its service get FEX's exact (TSO) memory ordering.
 - **7014 has run on the phone** (the DirectX 12 probe, 2 Dec; downloadable on the phone from the prerelease `f7-proton-11.0-2-arm64ec-7014-run46`). The launcher has not been run on it, so 0010 (Wine's own Direct3D for the launcher's window) is still unproven; 0011 and 0012 are graphics and message-box logging.
 - **Unproven:** 0005. Diagnostic-only: 0002, 0004, 0007, 0011, 0012. A lean build for playing, without the diagnostics, has not been made.
+- **Base (report 13):** F7 builds 7001–7014 start from `a23e5548d1`, the commit the tag `proton-11.0-2-20261120` points at. GameNative built its own 20261120 release one commit later, from `63a44331fa`, which adds PR #142 (semaphore recycling, +35 % in a Unity game on an Odin 3). **So F7 Wine lacks #142.** A dry run applies all 12 patches and the build's own patches on `63a44331fa`, with no failure beyond one GameNative already has (not compiled).
 - **Container variable `STEAMHOST_LAUNCH_PARAMS`:** works. It replaces GameNative's stand-in with Rockstar's real launcher.
 
 **GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
@@ -69,7 +70,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe passed, so next is the Enhanced download and its first start (`kit/wine/ENHANCED.md` steps 3–5).
 4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
 5. **Kit floor test:** done: the late-frame verdict (`f7kit/stats.py` `floor_test`, 2 Dec). Still open: the remaining gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed.
-6. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run the launcher or a game on the phone.
+6. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run the launcher or a game on the phone. Build it with `base_ref` `63a44331fa731813d55cea5f5e914c5995e4033b` so it keeps GameNative's semaphore patch #142 (report 13, 02 question 9), and run the launcher once on it.
 7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
 8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
 9. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
@@ -90,6 +91,8 @@ What newer work overturned, and where it was corrected. If you find another, fix
 | `kit/gamenative/upstream-report-gta5-activation.md` | Error 433 is why the service rejects every message | Two issues: what the launcher needed (FEX settings for the service, TSO and Wine's Direct3D for `Launcher.exe`, the 433 fix), and activation, which the genuine launcher cannot do either |
 | `kit/wine/ENHANCED.md` | Turnip may lack the sparse memory that tiled resources need, so 12_0 may be only claimed | On the Fold 7's driver, tiled resources work and 12_0 is real (probe, 2 Dec); the Adreno 740 report stays as context |
 | Reports 01–11 | Android 17, 40 fps caps, Keep GPU clock up helps, and so on | Each now opens with a dated note listing its claims that later work overturned, taken from the corrections log in `README.md`; the text below it is unchanged |
+| `kit/wine/README.md` | A build of "the Wine that GameNative ships" (tag `proton-11.0-2-20261120`, commit `a23e5548d1`) | The tag points at `a23e5548d1`, but GameNative built its release from `63a44331fa` (adds PR #142); F7 builds lack #142. A dated correction note was added under the first paragraph (report 13) |
+| `research/13-wine-proton/01-deep-research-report.md` | No `hybrid_patchable` fix for GTA V Enhanced in any vkd3d-proton release; the Enhanced workarounds start with x86-64 `dxgi`/`d3d12`; move containers to FEX gn-13 | Fixed in VKD3D 3.1; follow ENHANCED.md first; gn-9 to gn-13 only add code-map recording. The raw report opens with a note listing these; 02 has the checked answers |
 
 ## Housekeeping
 
