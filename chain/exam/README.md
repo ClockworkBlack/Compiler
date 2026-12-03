@@ -1,6 +1,6 @@
 # The exam: does the chain answer like an expert?
 
-**Result of the first sitting, 3 December 2026:** 52 questions in 13 disciplines, answered from the chain alone and graded at the research's sources: **16 correct, 35 partly, none wrong**, and one where the examiner's reference no longer stood. The chain held the core of every answer; what it missed was mostly detail that sat in the reports and had never been written into a link (23 of the 39 questions with a miss). The graders' fixes are being checked at their sources and folded into their links (3 Dec); each link's check note lists what it took.
+**Result of the first sitting, 3 December 2026:** 52 questions in 13 disciplines, answered from the chain alone and graded at the research's sources: **16 correct, 35 partly, none wrong**, and one where the examiner's reference no longer stood. The chain held the core of every answer; what it missed was mostly detail that sat in the reports and had never been written into a link (23 of the 39 questions with a miss). The graders' fixes were checked at their sources and folded into their links on 3 Dec, in every link; each link's check note lists what it took.
 
 This folder is a test of the chain, not part of it: `f7 chain` and the chain's own tests read only `chain/NN-*.md`.
 
@@ -38,7 +38,7 @@ This folder is a test of the chain, not part of it: `f7 chain` and the chain's o
 - **Lines not found (7).** The line existed but the answerer did not reach it from the question's words. The fixes add the missing word to the line, a link from a neighbouring line, or a row in [chain/README.md](../README.md)'s tracing table.
 - **The examiners' references.** The graders checked every reference at its sources and left 29 notes: 27 found a point wrong or out of date, one found a point weaker than newer evidence, and one confirmed a doubtful point. Most of the 27 trace back to a report that is itself stale; those statements went to the stale-statement passes and to [research/STALE-FIXED.md](../../research/STALE-FIXED.md).
 
-The graders wrote 42 fixes, one for each question that had something to add, and between them they touch all nineteen links, 130 times in all (link 5 17 times, link 7 14, link 18 13, link 11 12). Each is read at its source before it goes in.
+The graders wrote 42 fixes, one for each question that had something to add, and between them they touch all nineteen links, 130 times in all (link 5 17 times, link 7 14, link 18 13, link 11 12). Each was read at its source before it went in, and by the evening of 3 Dec all nineteen links had taken theirs.
 
 ## How the exam works
 
@@ -53,7 +53,7 @@ In a Claude Code session on this repository, run the workflow in `exam-workflow.
 
 | Sitting | Questions | Correct | Partly | Wrong | Reference wrong | Note |
 |---|---|---|---|---|---|---|
-| 3 Dec 2026 | these 52 | 16 | 35 | 0 | 1 | First sitting, before the fixes |
+| 3 Dec 2026 | these 52 | 16 | 35 | 0 | 1 | First sitting, before the fixes (folded in the same day) |
 
 **What we expect next [inferred]:**
 
