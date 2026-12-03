@@ -1,6 +1,6 @@
 # 01 Upstream Mesa: the Adreno 830 in Turnip
 
-> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
 
 Read from Mesa's GitLab on 2 and 3 December 2026: the `main` branch at `a41b0ca0` (3 Dec 2026, 00:54 UTC), the 26.3 stable branch, the release tags, 341 merge requests labelled `turnip`, `freedreno` or `ir3` and updated since 1 September 2026, and the commit history of the device table. Everything here is **[doc]** unless labelled otherwise.
 
@@ -27,9 +27,9 @@ Read from Mesa's GitLab on 2 and 3 December 2026: the `main` branch at `a41b0ca0
 | 4 Nov 2026 | A8xx buffer descriptors of 1 GiB and more keep their size (Unreal Engine 5.5 games through vkd3d-proton) | !45930 (airidosas252) | 26.3.0 (backported) |
 | 4 Nov 2026 | A8xx partial LRZ fast-clear fixed (LRZ is the low-resolution depth buffer that skips hidden pixels early) | !45918 (Danylo Piliaiev) | `main` only |
 | 9 Nov 2026 | Wait before reading back just-written registers; stale shader-stage addresses cleared | !45937, !46105 | `main` only |
-| 11–21 Nov 2026 | KGSL: calibrated timestamps, 32-bit command buffer address rollover, a 256 GiB address-space fallback, single-queue waits | !46108, !46114, !45673, !46332 | `main` only |
+| 11–21 Nov 2026 | KGSL: calibrated timestamps, 32-bit command buffer address rollover, a 256 GiB address-space fallback, single-queue waits | !46108, !46114, !45673, !46332 | `main` only. *Corrected 3 Dec 2026 (chain D12.66):* !46332, the single-queue wait repair (`baa85bd` in `main`), is staged for 26.3.2 as `9a9055f5`; the other three stay in `main` only. 26.3.2 was still untagged at 18:04 UTC on 3 Dec |
 | 19–20 Nov 2026 | A8xx vertex (VPC) cache groups reworked, then two typos fixed; one typo hung "every app on an Adreno 840" (Banners-Turnip's notes) | !46240, !46551 | `main` only |
-| 24 Nov 2026 | **A830 private-memory fix**: the A830 lays out per-wave private memory with padding that the A840 does not, so Mesa under-allocated it and some Unreal Engine 5 games wrote out of bounds. Now doubled on gen 1 (quirk QCTDD10982019) | `f6e1717e`, !46640 (Rob Clark); issue #16956 (Lucas Fryzek) | `main` only |
+| 24 Nov 2026 | **A830 private-memory fix**: the A830 lays out per-wave private memory with padding that the A840 does not, so Mesa under-allocated it and some Unreal Engine 5 games wrote out of bounds. Now doubled on gen 1 (quirk QCTDD10982019) | `f6e1717e`, !46640 (Rob Clark); issue #16956 (Lucas Fryzek). *Corrected 3 Dec 2026 (chain D12.67):* the fix itself is `791d6d0` ("Implement QCTDD10982019 for gen8"); `f6e1717e`, merged beside it, says "no functional change" | `main` only |
 | 25 Nov 2026 | Descriptor prefetch limits per GPU, "measured on a740, a750 and a830"; a shader-compiler fix for Xbox 360 recompiled shaders (issue #16161, "black screen on Adreno 830") | !46648, !46588 | `main` only |
 | 30 Nov 2026 | Device names always start with "Turnip" | !46694 | `main` only |
 | 1 Dec 2026 | Faster compute dispatches that write compressed (UBWC) images; GPU-patched visibility stream into IB2s | !46796, !46146 | `main` only |
@@ -62,7 +62,7 @@ One open TODO in the same file: the A810/A812 entry turns off texture prefetch i
 From `src/freedreno/vulkan/tu_device.cc` and `tu_knl_kgsl.cc` in `main`:
 
 - **Vulkan 1.4**, version 1.4.368 (the headers' version), conformance version 1.4.6.1, for every GPU from the A7xx on.
-- **Device name** "Turnip Adreno (TM) 830". It gets the suffix " (raytracing disabled)" when the kernel's software fuse says ray tracing is off. Builds before 30 November may leave out the "Turnip" prefix.
+- **Device name** "Turnip Adreno (TM) 830". It gets the suffix " (raytracing disabled)" when the kernel's software fuse says ray tracing is off. Builds before 30 November may leave out the "Turnip" prefix. *Corrected 3 Dec 2026 (chain D12.72):* only builds that carry !46694 (30 Nov) have the prefix: Banners-Turnip from v27.0.0-20261130-r4 on. Banners' -r3 (also of 30 Nov), R3 (tag `v40`) and V38 print "Adreno (TM) 830", and V30 "Adreno (TM) 830 ()".
 - **Ray queries** (`VK_KHR_ray_query`, `VK_KHR_acceleration_structure`) only when the kernel answers yes to `KGSL_PROP_IS_RAYTRACING_ENABLED`. Samsung's kernel reads that from a fuse bit **[doc]**. A Galaxy Z TriFold (same chip, Samsung Android 16) ran Turnip with ray queries on **[report]**. Samsung's own driver on the Fold 7's One UI 9 build also offers ray queries **[8E]**.
 - **No ray-tracing pipelines** (`VK_KHR_ray_tracing_pipeline`) and **no mesh shaders** (`VK_EXT_mesh_shader`) upstream. Both exist only in out-of-tree patches ([03](03-community-builds.md)).
 - **Sparse memory**: sparse binding and residency are on whenever the kernel supports "virtual buffer objects". Samsung's SM8750 kernel enables them on every Adreno except the A650 **[doc]**. Your DirectX 12 probe confirms tiled resources tier 2 on the Fold 7 **[F7]**.

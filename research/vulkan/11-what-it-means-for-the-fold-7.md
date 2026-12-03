@@ -1,6 +1,6 @@
 # Vulkan 11: what all this means for the Fold 7 project
 
-> *Corrected 3 Dec 2026:* 7 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 10 statements below were overturned by later work; each is marked where it stands.
 
 > Compiled on 2 December 2026. This page turns files 01–10 into actions for the owner's Galaxy Z Fold 7 (SM-F966U1, Android 16, Qualcomm driver 512.800.39). It follows the decisions in [STATE.md](../STATE.md) and changes none of them. Labels as in [README](README.md#labels).
 
@@ -40,14 +40,14 @@ This reads the raw driver. What DXVK sees through GameNative's wrapper can diffe
 
 - DXVK's tiler mode is on for both Adreno drivers **[doc]**.
 - Qualcomm's stock driver has no graphics pipeline libraries, shader objects or extended dynamic state 3 **[doc]**, so first-time shader stalls should be worse there than on Turnip.
-- GameNative's default Turnip (Gen8 V30, May 2026) predates the KGSL wait fix and Mesa 26.1's gen8 work (repository notes) **[doc]**; the newer Turnip builds already listed in the repository's A/B plan are the right next step. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.2):* V30 is Mesa 26.2.0-devel and already has the Adreno 830 entry, UBWC 5 and 6 and LRZ on. Against V38 it lacks the KGSL zero-timeout wait fix, which matters for DirectX 12 (DXVK "was not throttled"), and the concurrent-binning default; it also turns 128-wide waves on.
+- GameNative's default Turnip (Gen8 V30, May 2026) predates the KGSL wait fix and Mesa 26.1's gen8 work (repository notes) **[doc]**; the newer Turnip builds already listed in the repository's A/B plan are the right next step. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.2):* V30 is Mesa 26.2.0-devel and already has the Adreno 830 entry, UBWC 5 and 6 and LRZ on. Against V38 it lacks the KGSL zero-timeout wait fix, which matters for DirectX 12 (DXVK "was not throttled"), and the concurrent-binning default; it also turns 128-wide waves on. *Corrected again 3 Dec 2026 (chain L12.4, D12.21, D12.62, L14.14; [the GTA V translation-stack check](../fps/notes/verification/gtav-translation-stack.verify.md), row translation-stack-28 and note 4):* V38 keeps the 128-wide waves, so they are no difference between the two. GameNative installs what is most likely the release's plain `Turnip_Gen8_V38.zip` (by size), and a switch from V30 to V38 changes at least five things at once: the KGSL zero-timeout fix, concurrent binning forced off (`nocb`), compute shared memory raised from 32 to 64 KiB, per-sample interpolation off, and a Mesa base six months newer. A win belongs to the driver, not to one fix. And "not throttled" was measured with DXVK 2.4.1-gplasync, which does not signal a timeline semaphore per submit the same way; from DXVK 2.5 on every submission signals and waits on one, so whether the KGSL fix helps DXVK 2.5 and later is untested **[lead]**.
 - Keep the 30 cap and VSync off (decision).
 
 **GTA V Enhanced (DirectX 12 through vkd3d-proton 3.1)** **[inferred]** unless marked:
 
 - 12_0, tiled resources and shader model 6.6 work on the phone **[F7]**. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.1 and 4.1):* on Turnip Gen8 V30 behind GameNative's Wrapper (the recorded set-up). The phone's own Qualcomm driver lacks sparse aliasing, so with it vkd3d-proton would most likely give 11_1 and shader model 6.0 **[inferred]**.
 - vkd3d-proton 3.1 carries Qualcomm fixes and Wave32 workarounds from Valve's Steam Frame work **[doc]**.
-- Use a Turnip build with the KGSL wait fix (after October 2026); the D3D12 demo figure behind that fix is from an Adreno 750 **[other]**.
+- Use a Turnip build with the KGSL wait fix (after October 2026); the D3D12 demo figure behind that fix is from an Adreno 750 **[other]**. *Corrected 3 Dec 2026 (chain C12.3, O12.1, O12.2, O17.6):* GTA V's driver order is settled. Before Enhanced's first start, probe V30, V38 and a Banners-AIO of 24 Nov 2026 or later (R3 optional; the probe list also has System and V30 with `FD_DEV_FEATURES=supports_double_threadsize=0`); a driver that fails a must line (12_0, tiled buffer and texture ok) is out. V30 starts the game, since a pass makes a driver eligible, not better. Then one A/B, V30 against that Banners-AIO with `nolrz` the same on both; V38's own game A/B follows. System is only Legacy's DirectX 11 fallback.
 - Expect no ray tracing and no mesh-shader paths; the game must run its non-ray-traced renderer.
 
 **Ocarina (Switch 2 recompile in Banana Native)** **[inferred]** unless marked:
@@ -55,7 +55,7 @@ This reads the raw driver. What DXVK sees through GameNative's wrapper can diffe
 - Mesh shaders are emulated on this chip, so open areas stay heavy (repository's [driver notes](../fps/notes/ocarina-adreno830-driver-mesh.md)) **[8E]**.
 - Qualcomm's driver stays the recommended one there **[doc]**.
 - Pacing: Android 16 offers `VK_GOOGLE_display_timing`; present timing waits for Android 17.
-- Any driver change empties the pipeline cache **[doc]**.
+- Any driver change empties the pipeline cache **[doc]**. *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `dm/gfx/vk_android/vka_pso.c` lines 141–238, read 3 Dec 2026; chain D3.21, D18.44):* Banana Native keeps one pipeline cache and one prewarm list per driver. Only a driver's first start, or a new build of it (as after a firmware update), starts empty; switching back to a driver already warmed keeps its cache. The prewarm list names shaders, not driver code, so it outlives a new build of the driver.
 
 **NFL Street Reborn (Dolphin, Vulkan back end) and Ship of Harkinian:** nothing in 2026's Vulkan changes alters their plans **[inferred]**.
 
