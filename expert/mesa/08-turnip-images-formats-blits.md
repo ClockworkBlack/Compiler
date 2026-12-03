@@ -74,7 +74,7 @@ UBWC needs the tiled mode and a power-of-two `cpp`; `fdl6_layout_image()` drops 
 
 `device->use_z24uint_s8uint` is `has_z24uint_s8uint` unless the application enabled `customBorderColorWithoutFormat` **and** drirc sets `tu_enable_d24s8_border_color_workaround` (default false) [src]. Since `9a247643ebd` (landed 13 May 2026) enabling the feature alone no longer costs D24S8 its UBWC; the driver instead reports `depthStencilSwizzleOneSupport` false unless that drirc option is set [log].
 
-**Mutable formats** (`VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT`, colour only). `tu6_mutable_format_list_ubwc_compatible()` passes when the format list has one entry, or when every entry has the same `fd6_ubwc_compat_mode()` class (for example R8G8B8A8 UNORM, SRGB, UINT and SINT; SNORM joins the integer class from `a7xx_gen2`) [src]. A missing or empty list fails. When the check fails [src]:
+**Mutable formats** (`VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT`, colour only). `tu6_mutable_format_list_ubwc_compatible()` passes when the format list has one entry, or when every entry has the same `fd6_ubwc_compat_mode()` class (for example R8G8B8A8 UNORM and SRGB, or UINT and SINT; from `a7xx_gen2` on, `ubwc_unorm_snorm_int_compatible` puts UNORM, SRGB, SNORM, UINT and SINT in one class) [src]. A missing or empty list fails. When the check fails [src]:
 
 - NV12 (`VK_FORMAT_G8_B8R8_2PLANE_420_UNORM`) becomes linear without UBWC on every part, because its Y plane has its own compression.
 - Without `ubwc_all_formats_compatible` (everything before A750), UBWC goes off, and the image becomes linear as well if the list reinterprets R8G8 as R16 or contains a format with a swap; no list at all counts as both.
@@ -94,7 +94,7 @@ format_list_ubwc_possible(struct tu_device *dev,
       return false;
 ```
 
-`is_mutable` changes the hardware format and swap: `fd6_pipe2swap()` returns WZYX for a tiled non-mutable image ("CCU ignores swap and always uses WZYX when tiled"), and the real swap when the image is mutable, with `MUTABLEEN` set in the descriptor [src]. DXVK passes a format list whenever it sets the mutable flag and has view formats (`dxvk_image.cpp`, "so that drivers can better enable compression") [src], so on A830 most typeless D3D11 textures keep UBWC [inferred].
+`is_mutable` changes the hardware format and swap: `fd6_pipe2swap()` returns WZYX for a tiled non-mutable image ("CCU ignores swap and always uses WZYX when tiled"), and the real swap when the image is mutable, with `MUTABLEEN` set in the descriptor [src]. DXVK passes a format list whenever it sets the mutable flag and has view formats (`dxvk_image.cpp`, "so that drivers can better enable compression") [src], so on A830 most typeless D3D11 textures keep UBWC [inferred]; 8-bit and block-compressed formats have no UBWC on A830 in any case (the `ubwc_possible()` table above).
 
 **Compressed images viewed as uncompressed** (`VK_IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT` with an uncompressed format in the list): on parts without the threshold in blocks, the linear fallback would start at a different level for the two views, so `force_disable_linear_fallback` keeps every level tiled (`580ce1c911c`, fixed by `ddd0c551689` to test the create flag, not a usage flag) [log].
 
@@ -120,7 +120,7 @@ Then, per plane: the D32S8 stencil plane gets no UBWC; subsampled images with FD
 
 `tu_physical_device_get_format_properties()` starts from three questions on the table: is there a vertex format, a texture format (at linear tiling), a render-target format [src]. Then:
 
-- **Buffer features**: vertex buffer if a vertex format exists; uniform texel buffer if a texture format exists; storage texel buffer if a colour format exists [src]. All buffer features are removed for YCbCr, depth/stencil and compressed formats (`42d6332b720`, 3 Sep 2026), and `1f8011224d4` dropped the transfer bits from buffer features of every format [log].
+- **Buffer features**: vertex buffer if a vertex format exists; uniform texel buffer if a texture format exists; storage texel buffer if a colour format exists [src]. All buffer features are removed for YCbCr, depth/stencil and compressed formats (compressed since `42d6332b720`, 3 Sep 2026), and `1f8011224d4` dropped the transfer bits from buffer features of every format [log].
 - **Non-power-of-two formats** (RGB8, RGB16, RGB32): texel buffers only; no sampling, transfer or rendering, because "they're not renderable" and copies would need workarounds [src]. The layout code learned them in `67a980ee95f` (landed 8 Jul 2025) [log].
 - **Sampling and transfer**: power-of-two texture formats get transfer, sampled and min/max filtering; non-YCbCr ones also get `BLIT_SRC`; linear filtering unless the format is integer, or one of A702's unfilterable list [src].
 - **Rendering**: a colour format adds colour attachment, `VK_FORMAT_FEATURE_2_BLIT_DST_BIT`, storage image (not for depth/stencil, `1538621f465`), blend unless integer; atomics only for R32_UINT, R32_SINT, R32_SFLOAT (and the R64 formats below) [src]. Packed 16-bit formats with three or more channels lose storage [src].
@@ -240,7 +240,7 @@ The staging copy lays out a linear image in the device scratch buffer, copies in
 
 ## How to check
 
-- `TU_DEBUG=perf` prints why UBWC or tiling was dropped ("Disabling UBWC on %dx%d %s resource due to mutable formats") and when copies take the staging route.
+- `TU_DEBUG=perf` prints why UBWC or tiling was dropped ("Disabling UBWC on %dx%d %s resource due to mutable formats") and when a copy between two UBWC images takes the staging route; the R8G8 and swap staging copies print nothing.
 - `TU_DEBUG=layout` dumps every layout; `TU_DEBUG=noubwc` (start-up only) tells a UBWC bug from others.
 - `FD_DEV_FEATURES=name=value:...` overrides device properties, for example `ubwc_all_formats_compatible=0`, to reproduce another generation's rules (`freedreno_dev_info.py`).
 - CTS groups named in the fix commits: `dEQP-VK.pipeline.*.multisample.*` (`34d4699a5cd`), `dEQP-VK.image.store.*` (`1538621f465`), `dEQP-VK.api.image_compression_control.*` (`d2e2681ef6c`), `dEQP-VK.api.external.memory.android_hardware_buffer.*` (`6d453f2636f`). [11](11-debugging-and-testing.md) covers running them.
