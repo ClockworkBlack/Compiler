@@ -67,7 +67,8 @@ OUTSIDE_GLOBS = ("*.md", "research/**/*.md", "kit/**/*.md", "kit/**/*.json", "ki
 # Bytes. The spine is loaded into every session; a link longer than this continues in a new link.
 BUDGETS = {"README.md": 10 * 1024}
 LINK_BUDGET = 48 * 1024
-OUTSIDE_BUDGETS: Dict[str, int] = {}
+# STATE.md is loaded into every session as well; its history tables live in research/STALE-FIXED.md.
+OUTSIDE_BUDGETS: Dict[str, int] = {"research/STATE.md": 32 * 1024}
 
 
 def split_cells(line: str) -> List[str]:
