@@ -2,7 +2,7 @@
 
 Research notes on running Windows PC games, recompiled console ports and emulated games on Android, specifically on a Samsung Galaxy Z Fold 7 (Snapdragon 8 Elite for Galaxy, Adreno 830), and on what could be built to make that work better.
 
-**Start here:** [research/STATE.md](research/STATE.md) has what is true now, what each fix does and what is still open; [research/README.md](research/README.md) maps every report. [research/READING-ORDER.md](research/READING-ORDER.md) walks the research in the order the reasoning went. All research lives under [`research/`](research/README.md).
+**Start here:** [research/STATE.md](research/STATE.md) has what is true now, what each fix does and what is still open; [research/README.md](research/README.md) maps every report. [chain/](chain/README.md) is the same research as a chain of thought: nine links, each with its data, its logic and its conclusions. All research lives under [`research/`](research/README.md).
 
 ## Research
 

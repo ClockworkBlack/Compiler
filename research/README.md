@@ -2,7 +2,7 @@
 
 Every piece of research in this repository, in one place. Start with [STATE.md](STATE.md) (what is true now and what is open). Then come here to find the document that holds the detail.
 
-**To follow the reasoning from the first question to today,** read [READING-ORDER.md](READING-ORDER.md): the same material as one chain, step by step.
+**To follow the reasoning from the first question to today,** read [../chain/](../chain/README.md): the same material as a chain of thought, with each step's data, logic and conclusions.
 
 **Reading order for a question:** STATE.md, then the newest report on the topic (the dates below), then its evidence. Older reports were corrected in place, but newer ones overrule them, and the [corrections log](../README.md#corrections-log) lists every change.
 
