@@ -44,7 +44,7 @@ Each hardware fact is tied to the three ways the phone uses it:
    - The only native mesh-shader path that uses it is a third-party Turnip patch, tested on the 840 and X2-90, never on an 830.
 6. **Memory:**
    - Four DRAM channels. The GPU's highest DRAM request is 4,761 MHz, about **76 GB/s** (inferred).
-   - When the GPU is throttled, it asks for less: at 734 MHz its default request is about 51 GB/s, and at 660 MHz its ceiling is about 51 GB/s.
+   - Below 1,050 MHz the GPU asks for less: about 68 GB/s by default from 967 MHz, 51 GB/s at 734 MHz, and at most 51 GB/s from 660 MHz down (Table 3).
    - Compression is UBWC 5.0, not 6.
    - A 5.5 MiB slice of the chip's system cache is reserved for the GPU.
 7. **No primary source pins raw compute.**
@@ -74,10 +74,10 @@ Short source names; full links and dates are in "Sources".
 
 | id | statement | value | grade | source | source date | device | conditions |
 |---|---|---|---|---|---|---|---|
-| C01 | Chip ID and model of KGSL entry `gen8_0_1` | `0x44050001`, "Adreno830" | read-in-source-or-docs | [KGSL adreno-gpulist.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno-gpulist.h) | read 3 Dec 2026 | SM8750 | Qualcomm master; `gen8_0_0` has the same values without a chip ID |
+| C01 | Chip ID and model of KGSL entry `gen8_0_1` | `0x44050001`, "Adreno830" | read-in-source-or-docs | [KGSL adreno-gpulist.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno-gpulist.h) | read 3 Dec 2026 | SM8750 | Qualcomm master; `gen8_0_0` has the same features, GMEM and firmware, with no chip ID or model string |
 | C02 | Mainline Linux family of chip `0x44050001` | `ADRENO_8XX_GEN1`, "a830 family" | read-in-source-or-docs | [Linux a8xx_catalog.c](https://raw.githubusercontent.com/torvalds/linux/master/drivers/gpu/drm/msm/adreno/a8xx_catalog.c), [adreno_gpu.h](https://raw.githubusercontent.com/torvalds/linux/master/drivers/gpu/drm/msm/adreno/adreno_gpu.h) | read 3 Dec 2026 | SM8750 | desktop Linux driver; not the Fold 7's |
 | C03 | Mesa entry for the 830 | "Adreno (TM) 830" for `0x44050001`; also "Adreno (TM) 831" for `0x44050100` | read-in-source-or-docs | [Mesa freedreno_devices.py](https://raw.githubusercontent.com/chaotic-cx/mesa-mirror/main/src/freedreno/common/freedreno_devices.py) | read 3 Dec 2026 | — | Turnip and freedreno |
-| C04 | Samsung's SM8750 device tree | `qcom,gpu-model = "Adreno830"`, `qcom,chipid = <0x44050000>` | read-in-source-or-docs | [Samsung sun-gpu.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-gpu.dtsi) | 20 Sep 2026 | SM8750, Galaxy S25+ tree | base value in the device tree |
+| C04 | Samsung's SM8750 device tree | `compatible = "qcom,adreno-gpu-gen8-0-0"`, `qcom,gpu-model = "Adreno830"`, `qcom,chipid = <0x44050000>` | read-in-source-or-docs | [Samsung sun-gpu.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-gpu.dtsi) | 20 Sep 2026 | SM8750, Galaxy S25+ tree | KGSL matches the compatible string first, then takes this chip ID |
 | C05 | The Fold 7's DirectX adapter | "Adreno (TM) 830", vendor `0x5143`, device `0x0001` | measured-fold7 | [probe](../../../kit/wine/results/2026-12-02-d3d12-probe-1.txt) | 2 Dec 2026 | Fold 7 | GameNative: Graphics Driver Wrapper with Turnip Gen8 V30, VKD3D 3.1 ([ENHANCED.md](../../../kit/wine/ENHANCED.md) step 4) |
 | C06 | Qualcomm's brief gives the GPU no number | "Qualcomm® Adreno™ GPU" | vendor-statement | [8 Elite brief](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Platform-Product-Brief.pdf) | ©2024 | SM8750-AB | — |
 | C07 | GPU part numbers dropped | "Qualcomm no longer officially assigns part numbers for its GPUs" | community-report | [Android Authority](https://www.androidauthority.com/snapdragon-8-gen-5-vs-8-elite-gen-5-3618967/) | 26 Nov 2025 | — | press |
@@ -106,7 +106,7 @@ Short source names; full links and dates are in "Sources".
 | C30 | Published FP32 figures disagree | 3.38 TFLOPS (HMC-Tech); 1.79 TFLOPS at 1.10 GHz (CPU-Monkey) | unverified-lead | [HMC-Tech](https://hmc-tech.com/gpus/qualcomm-adreno-830-vs-qualcomm-adreno-530), [CPU-Monkey](https://www.cpu-monkey.com/en/igpu-qualcomm_adreno_830) | unknown | standard part | conflict |
 | C31 | Peak FP32 at 1.2 GHz | 3.69 TFLOPS | inferred | 1,536 × 2 FLOP × 1.2 GHz | — | Fold 7 | only if C29 holds; a peak, not a sustained rate |
 | C32 | The X1-85 sibling | "up to 4.6 TFLOPs" (Qualcomm); 1,536 ALUs up to 1.5 GHz (Notebookcheck) | vendor-statement / community-report | [Qualcomm X Elite brief copy](https://connection.com/media/ad1fdbdo/snapdragon-x-elite-product-brief.pdf), [Notebookcheck X1-85](https://www.notebookcheck.net/Qualcomm-Adreno-X1-85-4-6-TFLOPS-GPU-Benchmarks-and-Specs.850228.0.html) | unknown | X1E-84-100 | search snippets only |
-| C33 | KGSL features of `gen8_0_1` | APRIV, IOCOHERENT, CONTENT_PROTECTION, LPAC, AQE, GMU_WARMBOOT, L3_VOTE, BCL, IFPC, HW_FENCE, PREEMPTION, ACD, CLX, GMU_THERMAL_MITIGATION, GMU_AB | read-in-source-or-docs | [KGSL adreno-gpulist.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno-gpulist.h); [Samsung adreno-gpulist.h](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-kernel/adreno-gpulist.h) | read 3 Dec 2026; 20 Sep 2026 | SM8750 | Samsung's list is the same without GMU_AB |
+| C33 | KGSL features of `gen8_0_0` and `gen8_0_1` | APRIV, IOCOHERENT, CONTENT_PROTECTION, LPAC, AQE, GMU_WARMBOOT, L3_VOTE, BCL, IFPC, HW_FENCE, PREEMPTION, ACD, CLX, GMU_THERMAL_MITIGATION, GMU_AB | read-in-source-or-docs | [KGSL adreno-gpulist.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno-gpulist.h); [Samsung adreno-gpulist.h](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-kernel/adreno-gpulist.h) | read 3 Dec 2026; 20 Sep 2026 | SM8750 | the same in both entries; Samsung's lists are the same without GMU_AB |
 | C34 | Clock control in the GMU (the GPU's power controller) | absent on the 830; present on the 840 (`gen8_2_0`) | read-in-source-or-docs | KGSL adreno-gpulist.h | read 3 Dec 2026 | A830, A840 | — |
 | C35 | Command-processor pipes | BR, BV, LPAC, AQE0, AQE1, DDE_BR, DDE_BV | read-in-source-or-docs | [KGSL adreno.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno.h) | read 3 Dec 2026 | gen8 | — |
 | C36 | What the two AQEs serve | AQE0 "(BV coprocessor)", AQE1 "(LPAC coprocessor)" | read-in-source-or-docs | [KGSL adreno_gen8_hwsched.c](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno_gen8_hwsched.c) | read 3 Dec 2026 | gen8 | AQE1 is programmed only when LPAC is enabled |
@@ -145,7 +145,7 @@ Short source names; full links and dates are in "Sources".
 | C69 | Adreno 840 clock | "1.20GHz, up 100MHz from the Adreno 830" | community-report | [TweakTown](https://www.tweaktown.com/news/107876/qualcomm-intros-snapdragon-8-elite-gen-5-up-to-4-6hz-boost-dubbed-fastest-mobile-cpu/index.html) | about 25 Sep 2025 | SM8850 | compared with the standard 830 |
 | C70 | Adreno 840 in the drivers | registers 128 (against 96); GMU clock control; UBWC mode 6; 18 MiB GMEM; a 2-slice version with 12 MiB and 4 CCUs | read-in-source-or-docs | Mesa freedreno_devices.py, KGSL adreno-gpulist.h | read 3 Dec 2026 | A840 | — |
 | C71 | Tile-memory extensions on the 830 | `VK_QCOM_tile_memory_heap` and `VK_QCOM_tile_shading` appear only with Qualcomm driver 891.14 | community-report | [W12](../../12-fold7-heat-fix/evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md) (fauxvkdb comparison) | read 2 Dec 2026 | A830, other phones | not in the Fold 7's 512.800.39 |
-| C72 | Gain from Tile Memory Heap | "over 29% bandwidth reduction" | vendor-statement | Qualcomm best practices | 22 Sep 2026 | A8x | a deferred renderer |
+| C72 | Gain from Tile Memory Heap | "over 29% bandwidth reduction" | vendor-statement | Qualcomm spec sheets | 22 Sep 2026 | A8x | a deferred renderer |
 | C73 | Adreno 750 in KGSL (`gen7_9_0`) | GMEM 3 MiB; has AQE, LPAC and DMS; no CLX or GMU thermal mitigation | read-in-source-or-docs | KGSL adreno-gpulist.h | read 3 Dec 2026 | SM8650 | — |
 | C74 | Colour cache per CCU in direct mode | 64 KiB (A7xx) → 128 KiB (A830) | read-in-source-or-docs | Mesa `a7xx_base`, `a8xx_gen1` | read 3 Dec 2026 | — | Mesa's values |
 | C75 | Qualcomm's generational claim | "40% Adreno GPU performance improvement and 40% greater power efficiency" | vendor-statement | [8 Elite brief](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Platform-Product-Brief.pdf) | ©2024 | SM8750 | against the previous generation |
@@ -306,9 +306,11 @@ Assumptions:
   - `GPUId(chip_id=0x44050001, name="Adreno (TM) 830"), # KGSL`;
   - `GPUId(chip_id=0x44050100, name="Adreno (TM) 831"), # KGSL`;
   - `CHIP.A8XX` with `[a7xx_base, a7xx_gen3, a8xx_base, a8xx_gen1, a8xx_vpc_cache_lg]`.
-- **Samsung's device tree** ([sun-gpu.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-gpu.dtsi), commit 72b1dfe, 20 Sep 2026): `qcom,gpu-model = "Adreno830"`, `qcom,chipid = <0x44050000>`.
-  - The tree is a GitHub mirror of Samsung's Galaxy S25+ (pa2q) kernel.
-  - [W5](../../12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md) describes it as a "common SM8750 tree with q7q folders" (q7q is the Fold 7).
+- **Samsung's device tree** ([sun-gpu.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-gpu.dtsi), commit 72b1dfe, 20 Sep 2026): `compatible = "qcom,adreno-gpu-gen8-0-0", "qcom,kgsl-3d0"`, `qcom,gpu-model = "Adreno830"`, `qcom,chipid = <0x44050000>`.
+  - Samsung's KGSL first checks whether "any of the entries match on a compatible string", then ("We matched compat string, set chipid based on dtsi") takes the chip ID from the device tree ([Samsung adreno.c](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-kernel/adreno.c)). On this tree that selects entry `gen8_0_0`.
+  - `sun-v2-gpu-pwrlevels.dtsi` overrides only the clock tables, not the compatible string or chip ID.
+  - Samsung's tree has both `gen8_0_0` and `gen8_0_1`, each with the same features ([Samsung adreno-gpulist.h](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-kernel/adreno-gpulist.h)).
+  - The tree is a GitHub mirror of Samsung's Galaxy S25+ (pa2q) kernel. [W5](../../12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md) describes it as a "common SM8750 tree with q7q folders"; the repository calls the Fold 7's device tree "q7q" ([W6](../../12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md)).
 - **The Fold 7 itself** ([probe](../../../kit/wine/results/2026-12-02-d3d12-probe-1.txt), 2 Dec 2026): "adapter 0: Adreno (TM) 830 (), vendor 0x5143, device 0x0001".
   - Run under GameNative's "Graphics Driver Wrapper" with "Turnip Gen8 V30" ([ENHANCED.md](../../../kit/wine/ENHANCED.md) step 4 and the "Passed" note).
 - **Qualcomm's driver on other phones:** the fauxvkdb comparison in [W12](../../12-fold7-heat-fix/evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md) indexes this GPU as `5143-44050001` (read 2 Dec 2026).
@@ -333,7 +335,10 @@ Assumptions:
 ### Inferences
 - `0x5143` is ASCII "QC": `0x51` is "Q", `0x43` is "C".
 - The probe's "device 0x0001" equals the low 16 bits of `0x44050001`. The translation layer probably cut it to 16 bits (not checked).
-- **Treat `0x44050001` as the Fold 7's chip ID.** The device tree's `0x44050000` differs only in the last byte (the patch level). Every driver table and Qualcomm's driver on other phones (fauxvkdb) use `…0001`.
+- **The Fold 7's chip ID is `0x44050000` or `0x44050001`; which one is not settled.**
+  - For `0x44050001`: the probe's "device 0x0001" matches its low 16 bits; Qualcomm's KGSL `gen8_0_1`, Linux and Mesa's KGSL entry list it; fauxvkdb indexes Qualcomm's driver on 830 phones as `5143-44050001`; W5 quoted that entry's model string as "Adreno830v2"; and the Fold 7's 15-step table sits in the file named `sun-v2-…`.
+  - For `0x44050000`: the S25+ base device tree names it, with entry `gen8_0_0`.
+  - Both entries carry the same features, GMEM and firmware, so nothing in these notes depends on which one it is.
 - **The Fold 7 is a `FC_AC` part:** its 15-step table with a 1,200 MHz top matches node 5 exactly, and only that node has 15 steps. That `FC_AC` means "SM8750-AC" is inferred from the matching suffix and the matching 1,200 MHz; no document says so.
 - **Qualcomm still uses the number in its own code** (KGSL `gpu_model = "Adreno830"`). Only the marketing dropped it.
 - **The 831 is not the Fold 7.** "Adreno (TM) 831" (`0x44050100`) is a sibling chip ID in the same Mesa entry, likely another SKU or revision.
@@ -341,7 +346,7 @@ Assumptions:
 ### Gaps
 - No Qualcomm or Samsung document links SKU code `FC_AC` to the part number SM8750-AC. `PCODE_UNKNOWN` is not explained anywhere I read.
 - N3E rests on a page title. The body of the TechInsights page could not be read.
-- [W5](../../12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md) quoted the model string "Adreno830v2" from an earlier read. Today's Qualcomm master and Samsung's tree say "Adreno830". Which string the Fold 7's own kernel carries is not read.
+- [W5](../../12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md) (line 65) quoted KGSL's `gen8_0_1` as "chipid 0x44050001, "Adreno830v2"". Qualcomm's master read on 3 Dec 2026 has `.gpu_model = "Adreno830"` in that entry, and Samsung's device tree says "Adreno830". Which entry, chip ID and model string the Fold 7's own kernel uses is not read.
 
 ## 2. Organization: slices, shader processors, waves, registers, ALUs
 
@@ -409,7 +414,8 @@ Assumptions:
 - **Translated PC games:** DirectX wave operations under current Turnip see exactly 64 lanes, the same width as AMD's wave64.
   - A shader that requires 32 or 128 lanes has no native path on current Turnip.
   - A third-party patch "Emulate[s] 32-wide subgroups" on A8XX ([airidosas252 README](https://raw.githubusercontent.com/airidosas252/turnip-patches/main/README.md), patch 0003), so 32-wide code exists in the wild.
-- **Why older Turnip builds had subgroup bugs:** Mesa's own comment says a wave pair can diverge even when each wave does not. That fits the "subgroup" bugs older builds had on the A830 ([prior-gtav](../../fps/notes/prior-gtav.md) rows 58 and 101).
+- **Why older Turnip builds had subgroup bugs:** Mesa's own comment says a wave pair can diverge even when each wave does not. That fits the "subgroup" bugs older builds had on the A830 ([prior-gtav](../../fps/notes/prior-gtav.md), row prior-gtav-101).
+  - A lead in the same direction, from the raw Gemini report 10 (unchecked): a Banners-Turnip patch that "Forces supports_double_threadsize = False; fixes corrupted compute subgroup math on Adreno 830 (0/660 → 660/660 CTS pass)" ([research/10](../../10-gemini-fact-check-of-research-archive.md), line 110). If true, 128-wide subgroups gave wrong results on this chip.
 - **What "lanes 64-128" means:** Turnip Gen8 V30 still believes this chip has a 128-wide mode.
 
 ### Gaps
@@ -440,10 +446,10 @@ Assumptions:
   - "/* Dynamic Mode Switching supported on this target */" (`ADRENO_DMS`);
   - "/* Warm Boot supported on this target */";
   - "/* L3 voting is supported with L3 constraints */".
-- **`gen8_0_1` features** ([KGSL adreno-gpulist.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno-gpulist.h)):
+- **`gen8_0_0` and `gen8_0_1` features**, the same in both ([KGSL adreno-gpulist.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno-gpulist.h)):
   - `ADRENO_APRIV | ADRENO_IOCOHERENT | ADRENO_CONTENT_PROTECTION | ADRENO_LPAC | ADRENO_AQE | ADRENO_GMU_WARMBOOT | ADRENO_L3_VOTE | ADRENO_BCL | ADRENO_IFPC | ADRENO_HW_FENCE | ADRENO_PREEMPTION | ADRENO_ACD | ADRENO_CLX | ADRENO_GMU_THERMAL_MITIGATION | ADRENO_GMU_AB`;
-  - `features_standard` also includes `ADRENO_AQE`;
-  - Samsung's tree has the same list without `ADRENO_GMU_AB` and without `features_standard` ([Samsung adreno-gpulist.h](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-kernel/adreno-gpulist.h), 20 Sep 2026).
+  - `gen8_0_1`'s `features_standard` also includes `ADRENO_AQE`;
+  - Samsung's tree has the same list in both entries, without `ADRENO_GMU_AB` and without `features_standard` ([Samsung adreno-gpulist.h](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-kernel/adreno-gpulist.h), 20 Sep 2026).
 - **Neighbours** (KGSL adreno-gpulist.h):
   - the 840's `gen8_2_0` adds `ADRENO_GMU_BASED_DCVS`, `DEFER_GMEM_ALLOC`, `GMU_MINBW` and `DCVS_PROFILE`, and loads `gen80200_aqe.fw`;
   - the 750's `gen7_9_0` has `ADRENO_AQE`, `ADRENO_LPAC` and `ADRENO_DMS`, no CLX and no GMU thermal mitigation, with `aqefw_name = "gen70900_aqe.fw"`.
@@ -471,7 +477,7 @@ Assumptions:
   - slumber after 80 ms ([W5](../../12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md), items 4 and 12).
 
 ### Inferences
-- **The AQE is very probably on in the Fold 7's kernel.** Both Qualcomm's and Samsung's SM8750 sources set `ADRENO_AQE` for `gen8_0_1`, and with the flag set, boot needs the AQE firmware. W5 says Samsung's tree also covers the Fold 7. Reading `KGSL_PROP_IS_AQE_ENABLED` once on the phone would turn this into a measurement.
+- **The AQE is very probably on in the Fold 7's kernel.** Both Qualcomm's and Samsung's SM8750 sources set `ADRENO_AQE` in both 830 entries (`gen8_0_0` and `gen8_0_1`), and with the flag set, boot needs the AQE firmware. Per W5, Samsung's tree has the Fold 7's (q7q) folders. Reading `KGSL_PROP_IS_AQE_ENABLED` once on the phone would turn this into a measurement.
 - **It is not a mesh-shader engine for the 830.** The AQE helps the binning and low-priority compute pipes. Nothing read shows that the 830's AQE firmware (`gen80000_aqe.fw`, different from the 840's `gen80200_aqe.fw`) accepts the mesh packet `0x7a`.
 - **The danger:** a third-party Turnip build with patches 0009 and 0014 would turn the native mesh path on by default on the Fold 7 (KGSL means `has_aqe = true`). Nobody has tested that on an 830. The patch's own reasoning says a missing AQE path hangs the GPU.
 - **Clock control is cruder on the 830 than on the 840.** The kernel picks clocks (no GMU clock control), so the frequency changes Banana Native and GameNative see come from KGSL's governor and Samsung's thermal limits (report 12), not from the GPU's own controller.
@@ -539,7 +545,7 @@ Assumptions:
 - **Concurrent binning:**
   - Qualcomm: "Concurrent binning was introduced by the Snapdragon A7x series… allows the binning pass to run asynchronously before vertex shader execution" (overview); "No additional steps are required to activate concurrent binning" (best practices);
   - Turnip has it (`tu7_emit_concurrent_binning_start`). It is turned off when "LRZ fast clear disabled" or "partial LRZ fast clear" applies, or when `allow_concurrent_binning` is false, which `TU_DEBUG` `NO_CONCURRENT_BINNING` and `FORCE_CONCURRENT_BINNING` override ([tu_cmd_buffer.cc](https://raw.githubusercontent.com/chaotic-cx/mesa-mirror/main/src/freedreno/vulkan/tu_cmd_buffer.cc), [tu_device.cc](https://raw.githubusercontent.com/chaotic-cx/mesa-mirror/main/src/freedreno/vulkan/tu_device.cc));
-  - mainline Linux disables it at start-up (C51; desktop Linux only).
+  - mainline Linux's A8xx start-up code has "/* Disable concurrent binning before sending CP init */" ([a8xx_gpu.c](https://raw.githubusercontent.com/torvalds/linux/master/drivers/gpu/drm/msm/adreno/a8xx_gpu.c); desktop Linux only).
 - **LRZ** (low-resolution depth, early rejection of hidden pixels):
   - Qualcomm: "LRZ is fully active during direct rendering … but typically produces much less performance benefit than with binned rendering" (best practices);
   - Mesa `a7xx_base` has `has_lrz_dir_tracking`, `has_lrz_feedback` and `enable_lrz_fast_clear`;
@@ -614,7 +620,7 @@ Assumptions:
   - Qualcomm's 5,300 MHz gives 84.8 GB/s.
   - Linux's `ACV perfmode_bw = 10687500` equals `MHZ_TO_KBPS(2736, 4)` (2,736 × 4,000,000 ÷ 1,024 = 10,687,500), which supports this reading.
 - **Two channel counts:** "dual-channel" (Qualcomm) and `num_ddr_channels = 4` (KGSL) count different things. The driver's figure is the one the GPU's requests use (inferred).
-- **Throttling costs bandwidth too.** At 734 MHz the GPU's default request falls to 3,187 MHz (51 GB/s); at 660 MHz its ceiling is 3,187 MHz (Table 3). A thermally capped GPU loses clock and DRAM request together, so memory-heavy settings (direct rendering, MSAA, big textures) hurt more on a warm phone.
+- **Throttling costs bandwidth too.** From 967 MHz down the GPU's default request falls to 4,224 MHz (68 GB/s), at 734 MHz to 3,187 MHz (51 GB/s), and from 660 MHz down its ceiling is 3,187 MHz or less (Table 3). A thermally capped GPU loses clock and DRAM request together, so memory-heavy settings (direct rendering, MSAA, big textures) hurt more on a warm phone.
 - **Frame-buffer traffic is small; textures, geometry and heat dominate.** For tiled frames at the inner screen, frame-buffer traffic is 1–5 % of the 76 GB/s even at 60 fps, and direct rendering with overdraw 2 is about 11 % (Table 6). MSAA 4x in direct mode would use half the bandwidth by itself.
   - DRAM traffic also costs energy. Qualcomm says UBWC "reduces battery power". Fewer bytes means less heat on a phone that is heat-limited (report 12).
 - **The probe's 40 bits is a constant.** KGSL's window ends at `0x8000000000` = 2^39 (512 GiB of address space), so 39 bits is the real figure.
@@ -635,9 +641,9 @@ Assumptions:
 - **Mesh shading:** no shipping driver has it natively on the 830.
 
 ### Cited Findings
-- **Hardware format table** ([fd6_format_table.c](https://raw.githubusercontent.com/chaotic-cx/mesa-mirror/main/src/freedreno/fdl/fd6_format_table.c)): ETC2, DXT1, DXT3, DXT5, BPTC (including FLOAT and UFLOAT) and RGTC1/2, as "_FAST" hardware texture formats.
+- **Hardware format table** ([fd6_format_table.c](https://raw.githubusercontent.com/chaotic-cx/mesa-mirror/main/src/freedreno/fdl/fd6_format_table.c)): ETC2, DXT1, DXT3, DXT5, BPTC (including `BPTC_FLOAT` and `BPTC_UFLOAT`) and RGTC1/2 (as `RGTC1_UNORM_FAST` and so on) are `_T_` entries: hardware formats for sampling, not for vertex input or render targets.
 - **What Turnip exposes** ([tu_device.cc](https://raw.githubusercontent.com/chaotic-cx/mesa-mirror/main/src/freedreno/vulkan/tu_device.cc)):
-  - `features->textureCompressionETC2 = true; features->textureCompressionASTC_LDR = true; features->textureCompressionBC = !pdevice->info->props.is_a702;`;
+  - `features->textureCompressionETC2 = true; features->textureCompressionASTC_LDR = true; features->textureCompressionBC = !pdevice->info->props.is_a702;`, with the comment "no BC6H & BC7 support on A702";
   - `textureCompressionASTC_HDR = pdevice->info->props.has_astc_hdr`, which `a7xx_base` sets true for the 830.
 - **Qualcomm:**
   - "Adreno GPUs support both HDR and LDR profiles for ASTC";
@@ -662,7 +668,10 @@ Assumptions:
 - **Mesh shading:**
   - the 840 brief: "Support for Mesh Shading allows developers to group geometry more efficiently" ([Gen 5 brief](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Gen-5-product-brief.pdf));
   - Qualcomm's mesh guidance: `requiredSubgroupSize` "On A7x and A8x, this number is 64"; a slowdown "every time a mesh shader payload exceeds a multiple of 32kB" (spec sheets);
-  - the repository's driver notes: no `VK_EXT_mesh_shader` on the Fold 7's stock driver; Turnip's mesh support is compute emulation ([driver-mesh notes](../../fps/notes/ocarina-adreno830-driver-mesh.md) Summary).
+  - the repository's driver notes ([driver-mesh notes](../../fps/notes/ocarina-adreno830-driver-mesh.md)):
+    - the June 2026 stock Qualcomm build seen on another Fold 7 and on Galaxy S25 phones (512.800.64) has no `VK_EXT_mesh_shader` (Summary items 1–2);
+    - Qualcomm's 891.14 has none on an 830 either (row adreno830-driver-mesh-10);
+    - the Turnip builds that advertise it do it "by compute emulation inside the driver" (item 4, row 14).
 - **Vertex cache:** "On A7x, the vertex cache size is 32 4D vertices" (spec sheets; the A8x figure is not given).
 
 ### Inferences
@@ -672,7 +681,7 @@ Assumptions:
 - **GTA V Enhanced (DirectX 12):** tiled resources work. On Qualcomm's own driver, sparse images lose UBWC; Turnip is unchecked.
   - With ray tracing tier 0.0 on the tested driver, no DirectX ray tracing is available. Ray-traced options must stay off.
 - **Ocarina (Banana Native):** ASTC LDR and HDR are native, so ASTC textures need no transcoding on the 830.
-  - Banana Native's own mesh lowering remains the right path on the 830 (repository decision); there is no native mesh to switch to.
+  - No driver gives the 830 a hardware mesh path, so on this phone there is nothing to switch to.
 - **Variable rate shading:** it switches off UBWC on Qualcomm's driver (`VK_KHR_fragment_shading_rate` is in the list). Its gain has to beat the lost compression.
 
 ### Gaps
@@ -750,7 +759,7 @@ It keeps the 750's ray-intersection instruction, the AQE and LPAC.
   - "The Adreno 840 has a maximum GPU clock of 1.20GHz, up 100MHz from the Adreno 830" ([TweakTown](https://www.tweaktown.com/news/107876/qualcomm-intros-snapdragon-8-elite-gen-5-up-to-4-6hz-boost-dubbed-fastest-mobile-cpu/index.html), about 25 Sep 2025);
   - TechTimes says the Gen 5 is on "N3E (3nm)" ([TechTimes](https://www.techtimes.com/articles/327921/20260923/snapdragon-8-elite-gen-6-hits-5ghz-how-qualcomm-split-its-flagship-two.htm), 23 Sep 2026).
 - **Tile Memory Heap on the 830:**
-  - Qualcomm: "A8x: On a deferred rendering implementation, we were able to achieve an over 29% bandwidth reduction using VK_QCOM_tile_memory_heap." ([best practices](https://docs.qualcomm.com/bundle/publicresource/80-78185-2/topics/mobile_best_practices.md), 22 Sep 2026);
+  - Qualcomm: "A8x: On a deferred rendering implementation, we were able to achieve an over 29% bandwidth reduction using VK_QCOM_tile_memory_heap." ([spec sheets](https://docs.qualcomm.com/bundle/publicresource/80-78185-2/topics/spec_sheets.md), 22 Sep 2026);
   - on 830 phones, `VK_QCOM_tile_memory_heap` and `VK_QCOM_tile_shading` are listed among "Extensions only in v891.14", not in 512.800.39 ([W12](../../12-fold7-heat-fix/evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md), fauxvkdb, read 2 Dec 2026).
 - **The X1-85:**
   - Mesa puts it in the same entry as the A740 (`[a7xx_base, a7xx_gen2]`, 3 MiB, 6 CCUs), with no `ray_intersection` (that comes with `a7xx_gen3`);
@@ -783,7 +792,7 @@ It keeps the 750's ray-intersection instruction, the AQE and LPAC.
 
 ### Inferences
 - **A light pass, tiled or direct?** Take a full-screen post-process at 1920×1080 that loads and stores one RGBA8 target, drawing each pixel once (4 B write).
-  - Tiled estimate: 1.1 × (4 + 4) B × 2.07 Mpx ≈ 18.2 MB.
+  - Tiled estimate: 1.1 × (4 + 4) B × 2.07 Mpx + 0.1 × 8.3 MB ≈ 19.1 MB.
   - Direct estimate: the draw's own traffic, about 4 B × 2.07 Mpx ≈ 8.3 MB.
   - Turnip renders it directly.
 - **A heavy pass?** A scene pass with depth, overdraw 3 and a colour store.
@@ -803,7 +812,7 @@ It keeps the 750's ray-intersection instruction, the AQE and LPAC.
   - It is also why MSAA 4x in tiled mode, at 15 tiles, trades memory traffic for geometry work.
 - **DirectX wave size.** Under current Turnip, VKD3D-Proton would report `WaveLaneCountMin = WaveLaneCountMax = 64`, and code tuned for AMD's wave64 fits.
   - Under Turnip Gen8 V30 the game is told 64–128. If V30 then compiles some shaders as 128-wide on a chip with no 128-wide mode, wave-dependent shaders could compute wrong results (a risk, not shown).
-  - Rerunning the probe with a newer Turnip (V38, or a build from after 20 Nov 2026) should print "lanes 64-64" if it carries Mesa main's A8xx table.
+  - Rerunning the probe with another Turnip (the planned V38 comparison run, or any build from current Mesa main) should print "lanes 64-64" if that build carries Mesa main's A8xx table.
 
 ### Gaps
 - Qualcomm's own driver's tile sizes for the same frames (Banana Native on the system driver) cannot be computed. Its heuristics are not public.
@@ -815,13 +824,13 @@ The first four items are settings to try; the rest are measurements and rules.
 
 1. **Try Turnip's LRZ again (GTA V and the DirectX 12 probe).**
    - The probe container ran `TU_DEBUG=noconform,nolrz`. Mesa 26.1 re-enabled LRZ for gen8, and Qualcomm says LRZ helps most in tiled rendering.
-   - A/B: remove `nolrz` from `TU_DEBUG` in the container's environment variables, from a cool start, one change at a time (`kit/wine/ENHANCED.md` step 5).
+   - A/B: remove `nolrz` from `TU_DEBUG` in the container's environment variables, from a cool start, changing one thing per run as in `kit/wine/ENHANCED.md` Step 2, item 5.
 2. **Test the wrapper's BCn emulation off while the driver is Turnip.**
    - Turnip samples BCn natively; the probe container had `WRAPPER_EMULATE_BCN=3`.
    - First find out what `3` means in GameNative's wrapper, then A/B for memory use and load times.
 3. **Pick a newer Turnip than Gen8 V30 once it passes the probe.**
    - Target: "lanes 64-64" in the probe, and a build dated after 20 Nov 2026 (VPC cache fix).
-   - The probe itself checks this: run it with V38 (`ENHANCED.md` step 5) and compare the "wave ops" line.
+   - The probe itself checks this: its planned comparison run with **Graphics Driver Version** Turnip Gen8 V38 (`ENHANCED.md` Step 2, item 5) prints the "wave ops" line for that build.
 4. **Choose render sizes by tile count.**
    - 1280×720 is 1 tile for a plain frame and 2 for a deferred G-buffer; 1600×900 is 2 and 4; 1920×1080 is 2 and 5.
    - The inner screen's native 2184×1968 is 4 and 9.
@@ -832,7 +841,7 @@ The first four items are settings to try; the rest are measurements and rules.
    - Keep render passes at few targets and 8–12 B per pixel. At 1920×1080 that is 2–3 tiles.
    - Prefer 16-bit maths, and keep heavy shaders at or below about 24 vec4 registers to hold 8 waves per SP.
    - On Qualcomm's driver, avoid mutable-format, aliased and sparse images where possible, because they lose UBWC.
-8. **Warm phone, smaller frames.** At 734 MHz and below, the GPU also asks for less DRAM bandwidth (51 GB/s by default at 734 MHz; at most 51 GB/s at 660 MHz). When the phone is warm, favour lower resolution and no MSAA. Banana Native F7 build 4's Automatic settings (`research/STATE.md`) already lowers draw distance when warm, which goes the same way.
+8. **Warm phone, smaller frames.** Below 1,050 MHz the GPU also asks for less DRAM bandwidth (about 68 GB/s by default from 967 MHz, 51 GB/s at 734 MHz, at most 51 GB/s from 660 MHz down). When the phone is warm, favour lower resolution and no MSAA. Banana Native F7 build 4's Automatic settings (`research/STATE.md`) already lowers draw distance when warm, which goes the same way.
 9. **Read two properties once, on a cool phone.**
    - `KGSL_PROP_IS_AQE_ENABLED` (`0x30`) tells whether the AQE is on.
    - A vkpeak or clpeak run settles FP32 and FP16 (open items).
@@ -851,8 +860,8 @@ The first four items are settings to try; the rest are measurements and rules.
 | same file | "LPDDR5X-10667 (~85.3 GB/s)" for the Fold 7 | Unverified. The GPU's own highest request is 4,761 MHz (about 76 GB/s); Qualcomm's ceiling is 5,300 MHz (about 85 GB/s); the Fold 7's memory grade is unknown | [Samsung sun-gpu.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-gpu.dtsi), [8 Elite brief](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Platform-Product-Brief.pdf) |
 | same file | "Vulkan 1.4" | Qualcomm's brief says Vulkan 1.3; the Fold 7's system driver reports Vulkan 1.3.284 (`kit/manifests/oot-switch2.json`); Turnip's version was not checked | [8 Elite brief](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Platform-Product-Brief.pdf), [oot-switch2.json](../../../kit/manifests/oot-switch2.json) |
 | same file | "1,536 FP32 ALUs … 3.69 TFLOPS" | The arithmetic is right, but the input has only aggregator support; no primary source | C29–C31 |
-| `research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md` | Model string "Adreno830v2" | Qualcomm's KGSL master and Samsung's device tree (20 Sep 2026) say "Adreno830"; both may be right for different trees or dates | [KGSL adreno-gpulist.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno-gpulist.h), [Samsung sun-gpu.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-gpu.dtsi) |
-| `research/fps/notes/ocarina-adreno830-driver-mesh.md`, claim 31 | The AQE-gated native mesh path: "nothing shows it on an Adreno 830 or an Android kernel" | The AQE itself is on Android kernels for the 830: Qualcomm's and Samsung's KGSL set `ADRENO_AQE` for `gen8_0_1`, name `gen80000_aqe.fw`, and need it at first boot. Still unshown: a native mesh path on the 830 | [KGSL adreno_gen8_hwsched.c](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno_gen8_hwsched.c), [Samsung adreno-gpulist.h](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-kernel/adreno-gpulist.h) |
+| `research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md` (line 65) | KGSL `gen8_0_1` is "chipid 0x44050001, "Adreno830v2"" | Qualcomm's KGSL master read on 3 Dec 2026 has `.gpu_model = "Adreno830"` in `gen8_0_1`, and Samsung's device tree (20 Sep 2026) says "Adreno830"; the string may have changed between the two reads | [KGSL adreno-gpulist.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno-gpulist.h), [Samsung sun-gpu.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-gpu.dtsi) |
+| `research/fps/notes/ocarina-adreno830-driver-mesh.md`, claim 31 | The AQE-gated native mesh path: "nothing shows it on an Adreno 830 or an Android kernel" | The AQE itself is enabled in the Android kernel sources for the 830: Qualcomm's and Samsung's KGSL set `ADRENO_AQE` in both 830 entries, name `gen80000_aqe.fw`, and need it at first boot. Still unshown: a native mesh path on the 830 | [KGSL adreno_gen8_hwsched.c](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno_gen8_hwsched.c), [Samsung adreno-gpulist.h](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-kernel/adreno-gpulist.h) |
 | same file, claim 46 | Mesh shading on the 8 Elite Gen 5 was an unverified lead | Qualcomm's Gen 5 brief: "Support for Mesh Shading allows developers to group geometry more efficiently" (vendor-statement) | [Gen 5 brief](https://www.qualcomm.com/content/dam/qcomm-martech/dm-assets/documents/Snapdragon-8-Elite-Gen-5-product-brief.pdf) |
 | `research/08-claude-build-plan-fold7-runtime-layer.md`, line 133 | A 25 Nov 2026 issue claims the A830 shares a native mesh path with the 8 Elite Gen 5 (unverified) | Still unverified. What the two share is the AQE hardware family; their AQE firmware files differ (`gen80000_aqe.fw` against `gen80200_aqe.fw`) | [KGSL adreno-gpulist.h](https://raw.githubusercontent.com/qualcomm-linux/kgsl/master/adreno-gpulist.h) |
 
@@ -889,6 +898,7 @@ The first four items are settings to try; the rest are measurements and rules.
 8. **How GMEM is split across the three slices,** and whether a tile is rendered by one slice or by all.
 9. **Is the ray-tracing fuse set on the Fold 7?** Which ray-tracing extensions does each Turnip build expose here?
 10. **Pixel and texel rates, texture units per SP, and the UCHE and L1 sizes.**
+11. **Which KGSL entry and chip ID the Fold 7's kernel uses:** `gen8_0_0` with `0x44050000` (the S25+ base device tree), or `0x44050001` (what the probe's device ID suggests). Both entries have the same features.
 
 ## Sources
 
@@ -966,7 +976,7 @@ Code was read on 3 Dec 2026 at the branch tip of that day, unless a commit is gi
 - [kit/wine/ENHANCED.md](../../../kit/wine/ENHANCED.md): the probe's settings
 - [kit/manifests/oot-switch2.json](../../../kit/manifests/oot-switch2.json): the system driver 0x80320027, Vulkan 1.3.284
 - [research/STATE.md](../../STATE.md): 2 Dec 2026
-- [W5](../../12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md) and [W12](../../12-fold7-heat-fix/evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md): report 12 evidence
+- [W5](../../12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md), [W6](../../12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md) and [W12](../../12-fold7-heat-fix/evidence/W12-firmware-and-driver-state-of-the-sm-f966u1.md): report 12 evidence
 - [research/fps/notes/ocarina-adreno830-driver-mesh.md](../../fps/notes/ocarina-adreno830-driver-mesh.md)
 - [research/fps/notes/prior-gtav.md](../../fps/notes/prior-gtav.md)
 - [research/02](../../02-cutting-edge-fixes-build-vs-use-roadmap.md), [research/08](../../08-claude-build-plan-fold7-runtime-layer.md), [research/10](../../10-gemini-fact-check-of-research-archive.md) (raw Gemini) and [research/01](../../01-windows-pc-games-on-galaxy-z-fold-7.md)
