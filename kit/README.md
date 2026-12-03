@@ -68,7 +68,7 @@ The kit does not make dumps or handle keys or firmware: bring files you made fro
 | Game | Manifest | Start with |
 |---|---|---|
 | GTA V Legacy (story) | `gtav-legacy` | `f7 launch gtav-legacy` (GameNative's launch intent with the manifest's container settings; nothing saved is changed), then `f7 bench --manifest gtav-legacy` and the A/B tests `sync`, `fast-yield`, `fex-cache`, `cores`, `dxvk`, `power-control`, `cap` |
-| Ocarina of Time (Switch 2) | `oot-switch2` | Banana Native with the settings in the manifest; `f7 bench --package <Banana's package> --target 30`; A/B `gpu-clock`, `cap`, `driver` |
+| Ocarina of Time (Switch 2) | `oot-switch2` | Banana Native with the settings in the manifest; `f7 bench --package <Banana's package> --target 30`; A/B `gpu-clock`, `cap`, `driver`, `cave-walls` |
 | NFL Street Reborn (offline) | `nfl-street-reborn` | `f7 nfl prepare --image <patched.iso> --textures <GN7E69 folder>`, then `f7 nfl push` or the Files app; bench Dolphin at 60 |
 
 Honest targets for a bare 16 GB Fold 7 after 20–30 minutes (report 11, section 8, as corrected by report 12 and the FPS research): GTA V 30 fps (40 is only an experiment), Ocarina 30 in light scenes and 20 outdoors, NFL Street 60. Only Ocarina has Fold 7 data so far: four Banana Native sessions on 1 December 2026 (the app's own logs, not bench runs), all started hot (thermal status 2, 2, 3 and 4), so none says what a cool phone does. The first, on the official 0.3.54, held a 29.7 fps median in light scenes and 17.7 in heavy ones once the phone reached status 3, and Android killed it in the background after about 6 minutes of play; all four are in the `results` of `oot-switch2`. A cool-start run is next (report 12's run A); the bench is how the rest get measured.
@@ -132,7 +132,7 @@ Logs on the phone side: GameNative's cap controller logs under the `PowerTuner` 
 | 1 | Unexpected error: traceback in the session's `errors.log` |
 | 2 | Bad input (unknown manifest, placeholder still in a manifest, missing file; `heat log`: a folder, an unreadable file or a file that is not a Banana Native log) |
 | 3 | Phone or adb problem (not found, unauthorized, timed out, launch refused; `heat check`: nothing came back from the phone) |
-| 4 | `bench --strict`, `repeat --strict` or `nfl check`: the verdict was FAIL; `heat log`: the heat verdict was HOT (WARM, COOL, NO-DATA and a `[SLOW]` frame rate give 0); `heat check` / `heat wait`: the phone is not ready |
+| 4 | `bench --strict`: the floor verdict was fail or void; `repeat --strict` or `nfl check`: the verdict was FAIL; `heat log`: the heat verdict was HOT (WARM, COOL, NO-DATA and a `[SLOW]` frame rate give 0); `heat check` / `heat wait`: the phone is not ready |
 | 130 | Stopped with Ctrl-C (a bench still writes its summary) |
 
 | Symptom | What to do |

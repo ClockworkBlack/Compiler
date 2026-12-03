@@ -4,8 +4,9 @@ Two issues ready to file at <https://github.com/utkarshdalal/GameNative/issues>.
 
 What changed since earlier drafts:
 - The first draft blamed an unredeemed Steam CD key. That is wrong for this account: Steam has no key for it.
-- The second draft blamed Wine's error 433. That was a real Wine bug and its fix was needed, but it was not enough: the launcher only connected once the FEX memory-ordering settings reached its service (issue A).
-- Rockstar's own launcher has since run under GameNative's Proton. It asks for an activation code too, so activation is not something the stand-in is failing to do (issue B).
+- The second draft blamed Wine's error 433. That was a real Wine bug and its fix was needed, but it was not enough: the launcher only connected once it ran with FEX's exact memory-ordering settings itself (issue A).
+- Rockstar's own launcher has since run under GameNative's Proton with the patches below. It asks for an activation code too, so activation is not something the stand-in is failing to do (issue B).
+- The third draft said the service ran on FEX's defaults because `services.exe` drops the FEX variables. Wine keeps the three that point FEX at its configuration files, so the service most likely ran on GameNative's own per-program file for it, which already holds Stability's values (corrected 3 December 2026; issue A, item 1).
 
 The full device runs are in [`../wine/README.md`](../wine/README.md) ("Device results") and in [`README.md`](README.md) ("GTA V Legacy: Activation Required").
 
@@ -15,9 +16,9 @@ The full device runs are in [`../wine/README.md`](../wine/README.md) ("Device re
 
 ## Issue A
 
-**Title:** Rockstar Games Launcher under arm64ec Proton: the service needs the FEX settings that `services.exe` drops, and `Launcher.exe` needs TSO and Wine's own Direct3D
+**Title:** Rockstar Games Launcher under arm64ec Proton: `Launcher.exe` needs FEX's TSO settings and Wine's own Direct3D
 
-**Summary.** Rockstar's own launcher (1.0.110.3150), started next to headless Steam, gets from install to sign-in and its entitlement check on an Adreno 830 phone. It takes three changes that a container setting cannot make, plus a Wine fix.
+**Summary.** Rockstar's own launcher (1.0.110.3150), started next to headless Steam, gets from install to sign-in and its entitlement check on an Adreno 830 phone. It takes FEX's TSO settings for `Launcher.exe` alone (a container setting gives them to every program, which is too slow), Wine's own Direct3D for its window (a container setting can do that, at the game's cost) and a Wine fix. What the service needs beyond GameNative's own settings for it was not separated.
 
 **How to reach the genuine launcher today.** A container environment variable `STEAMHOST_LAUNCH_PARAMS` replaces the stand-in's launch parameters. It works because `envVars.putAll(container.envVars)` runs after `getWineStartCommand(...)` in `XServerScreen.kt` (the same order at v1.4.1 and at `c1dc119`).
 1. `-nobattleye` makes `PlayGTAV.exe` install the launcher from the game's `Redistributables` folder.
@@ -25,28 +26,28 @@ The full device runs are in [`../wine/README.md`](../wine/README.md) ("Device re
 
 **What it needed**
 
-1. **The service must actually get FEX's exact memory ordering.**
-   - `RockstarService.exe` is started by Wine's `services.exe`, which gives services a fresh environment. On this phone the service's process-start events showed none of the container's variables and only three `FEX_*` ones.
-   - So the service ran on FEX defaults, whatever the preset. Each launcher message took about 450 ms, most of it in self-modifying-code write faults, against the launcher's handshake limit of about 500 ms.
-   - `FEXCoreManager.java` already lists `RockstarService.exe` for safe settings, but the service started this way did not get them.
-   - **What worked:** `services.exe` passing every `FEX_*` variable on, and services getting FEX's Stability values. The four that matter are `FEX_TSOENABLED`, `FEX_VECTORTSOENABLED`, `FEX_MEMCPYSETTSOENABLED` and `FEX_HALFBARRIERTSOENABLED`, all set to 1.
-   - **What did not:** `FEX_X87REDUCEDPRECISION=0` or `FEX_MULTIBLOCK=0` on their own.
+1. **The service: what it ran with.**
+   - `RockstarService.exe` is started by Wine's `services.exe`, which gives services a fresh environment. On this phone the service's process-start events showed none of the container's variables and only three `FEX_*` ones. `services.exe` keeps exactly three (`FEX_APP_DATA_LOCATION`, `FEX_APP_CONFIG_LOCATION`, `FEX_APP_CONFIG`; `programs/services/services.c`), so that a service still finds FEX's configuration files.
+   - GameNative writes a per-program FEX file for `RockstarService.exe` with Stability's values (`FEXCoreManager.java`), and with an arm64ec Wine it puts the preset's TSO, x87 and Multiblock options in the container's FEX `Config.json`, not in variables (`BionicProgramLauncherComponent.java`, v1.4.1). So the service most likely ran on those values from the start (read in the code, not measured). What it did not get are the preset's other variables, such as Denuvo's `FEX_SMCCHECKS=full`.
+   - In a run with its system calls traced, each launcher message took the service about 450 ms, most of it in self-modifying-code write faults, against the launcher's handshake limit of about 500 ms. Passing every `FEX_*` variable on to services (our patch `0006`) gave it `FEX_SMCCHECKS=full`, and the launcher still failed, so those faults were not the blocker.
+   - Variables passed on that way rank above the per-program file, so the build that worked also gives services Stability's values as variables (patch `0008`). Whether the service needs either change was not tested: no run gave the launcher TSO while the service was left as GameNative starts it.
 
-2. **`Launcher.exe` needs the same four TSO settings.** It is not in the `FEXCoreManager` list.
-   - With TSO only in the service, the handshake still timed out.
-   - With TSO for *everything* (the Stability preset), the launcher's CEF browser helpers started too slowly: *Timed out waiting for browser window* after 30 s.
+2. **`Launcher.exe` needs the four TSO settings.** It is not in the `FEXCoreManager` list.
+   - With TSO only in the service (Stability's values for services, the Performance preset for everything else), the handshake still timed out. `FEX_X87REDUCEDPRECISION=0` or `FEX_MULTIBLOCK=0` for every program did not help, nor did the Denuvo preset; `FEX_TSOENABLED`, `FEX_VECTORTSOENABLED`, `FEX_MEMCPYSETTSOENABLED` and `FEX_HALFBARRIERTSOENABLED` = 1 did.
+   - With TSO for *everything* (the Stability preset, or those four variables for the whole container), the launcher's CEF browser helpers started too slowly: *Timed out waiting for browser window* after 30 s.
    - **What worked:** TSO for `Launcher.exe` and `RockstarService.exe` only, with the programs they start going back to the container's preset. On the Performance preset the Social Club window then loads in about 40 s, inside its limit.
 
 3. **`Launcher.exe` needs Wine's own Direct3D 10.1.**
    - With DXVK's `d3d10_1.dll` loaded, it aborts with `Call ... to unimplemented function d3d10_1.dll.D3D10CreateDevice1`, called from Wine's builtin `d2d1.dll`.
-   - GameNative already sets builtin `dxgi`, `d3d9`, `d3d10`, `d3d10_1`, `d3d10core` and `d3d11` for `SocialClubHelper.exe` (`WineUtils.java`, `AppDefaults\SocialClubHelper.exe\DllOverrides`). The same `AppDefaults` entry for `Launcher.exe` fixes it.
-   - A container-wide `WINEDLLOVERRIDES` also works, but it takes DXVK and vkd3d-proton away from the game.
+   - GameNative already sets builtin `dxgi`, `d3d9`, `d3d10`, `d3d10_1`, `d3d10core` and `d3d11` for `SocialClubHelper.exe` (`WineUtils.java`, `AppDefaults\SocialClubHelper.exe\DllOverrides`). The same `AppDefaults` entry for `Launcher.exe` should fix it (not tested; our patch `0010` does the same in Wine's loader and has not run with the launcher yet).
+   - A container-wide `WINEDLLOVERRIDES` also works (the run that worked used it), but it takes DXVK and vkd3d-proton away from the game.
 
 4. **Wine bug, also in upstream Wine:** `QueryFullProcessImageNameW(PROCESS_NAME_NATIVE)` (and `GetProcessImageFileNameW`) fails with `ERROR_NO_SUCH_DEVICE` (433) for a process whose image name starts with a lowercase drive letter. Windows accepts either case.
    - `PlayGTAV.exe` starts the launcher as `c:\program files\rockstar games\launcher\launcher.exe`. The service asks this about its pipe client, so `service_log.txt` showed `Last error: 433` for every message.
    - A fix with a conformance test is patch `0001` in the Compiler repository's `kit/wine/patches`.
+   - Fixing it removed the 433, but the service still dropped every message until item 2. The build that worked also reports image names with an upper-case drive letter, as Windows does (patch `0005`), so there the 433 path is no longer reached; whether the 433 matters once item 2 is in place was not tested.
 
-With all four, on the Performance preset and no `FEX_*` container variables, `launcher.log` shows:
+With items 2 and 4 from the patches of build 7013, item 3 from the container-wide `WINEDLLOVERRIDES`, the service as in item 1, the Performance preset and no `FEX_*` container variables, `launcher.log` shows:
 - *Handshake received from service*;
 - shared memory mapped, folder permissions verified;
 - sign-in, *Attempting Steam launch*;
@@ -57,17 +58,18 @@ Then it shows Rockstar's activation code screen (issue B).
 
 **Ruled out on the way:**
 - The signature check. The service only uses `WinVerifyTrust`'s result, which was already 0.
+- The self-modifying-code checks (`FEX_SMCCHECKS=full` for the service, item 1).
 - Display Server X11 against Gamescope.
 - Wine debug output.
 
 **For the record, the order of the device runs**:
-1. The first installer run's `RockstarService.exe uninstall` crashed with 0xC0000005.
+1. The second installer run's `RockstarService.exe uninstall` crashed with 0xC0000005 (the first had installed the launcher and its service, then waited on a service that could not start).
 2. After a container reset and the Denuvo preset, `install` and `start` exit 0. Which of the two cured the crash was not separated.
-3. The `D3D10CreateDevice1` abort.
+3. The `D3D10CreateDevice1` abort; from the next run on, the container-wide `WINEDLLOVERRIDES` of item 3.
 4. *Connecting to Rockstar Games Services* with `Handshake with service timed out` after 0.5 s, `Service reports allocation failure: 2097152 bytes`, and error 159.
-5. Fixes 4, 1, 2 and 3, in that order.
+5. Fix 4, then the service changes of item 1, then item 2: first with TSO for everything, then for the launcher and its service alone.
 
-The patches that did this, as a reference: `0001`, `0006`, `0008`, `0009` and `0010` in `kit/wine/patches`, against GameNative/proton-wine `proton-11.0-2-20261120`.
+The patches, as a reference, in `kit/wine/patches` against GameNative/proton-wine `proton-11.0-2-20261120`: `0009` (item 2), `0001` (item 4), `0006` and `0008` (item 1). The build that worked (7013) also had `0003` (faster SHA-256) and `0005` (item 4), whose need was not tested, and diagnostic patches. `0010` (item 3, in Wine's loader) came later and has not run with the launcher yet.
 
 ---
 

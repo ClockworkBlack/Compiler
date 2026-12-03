@@ -172,6 +172,6 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - No published measurement of frame rate or temperature for unplugged against charging against charge-limit or bypass on the Fold 7 or any Snapdragon 8 Elite Samsung phone.
 - Battery temperature of the Fold 7 right after a 25 W charge in degrees, and how long it takes to fall to 35 C: not found.
 - Does `adb shell dumpsys battery` on One UI 8 print the driver's misc event (bypass bit 0x02000000, charge-limit bit 0x01000000)? Not confirmed; the search budget ran out before this could be looked up.
-- Was the phone on a charger during or between the three runs of 1 Dec 2026? The log does not record it.
+- Was the phone on a charger during or between the four sessions of 1 Dec 2026? The logs do not record it.
 - Does bypass still engage with the Fast charging switch off, and with a fixed 9 V / 3 A PD charger without PPS? Not traced in the source.
 - Tool limits: the workflow's WebSearch budget (200 calls shared by all agents) ran out part-way through this angle, after which I ran no more searches and only read pages already identified plus local source. The session's own page reader cannot reach www.samsung.com or us.community.samsung.com (not in the allowed network list); they would have to be allowed in the session's network settings to re-read those pages directly.

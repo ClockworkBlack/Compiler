@@ -96,7 +96,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - session log:1487 'rss: total 1145 MiB (pss 1075, in swap 4421) … guest 424/424/3765 MiB … swap in use 8443 of 20480 MiB (zram)'
 - session log:380 'background pipeline compiles: 1 at once (was 1): MemAvailable 4374 MiB'; :1275 'frame 1701 (91.97 s) whole frame 6954.4 ms … page faults 30887 major'
 - Banana Native F7 source: dm/gfx/vk_android/vka_pso.c:1231 'Banana Native F7: 4096 (upstream 2048), so on a phone whose other apps hold several GB the extra threads wait'
-- Re-check (corrected): All readings confirmed (lines 368, 380, 384, 1124, 1275, 1487; vka_pso.c:922, 1232; vka_psogate.h:18-31). Not shown: that the pause caused the 4.4 GiB in swap (no reading between 72 s and 131 s; 99,343 major faults before the pause). The clock caps stretched the compile too (1.0-1.2 s a pipeline at 960 MHz, 0.6-0.7 s near 2 GHz). The game added about 6 GiB after its first frame, so 8 GiB at the start leaves about 2.
+- Re-check (corrected): All readings confirmed (lines 368, 380, 384, 1124, 1275, 1487; vka_pso.c:922, 1232; vka_psogate.h:18-31). Not shown: that the pause caused the 4.3 GiB (4,421 MiB) in swap (no reading between 72 s and 131 s; 99,343 major faults before the pause). The clock caps stretched the compile too (1.0-1.2 s a pipeline at 960 MHz, 0.6-0.7 s near 2 GHz). The game added about 6 GiB after its first frame, so 8 GiB at the start leaves about 2.
   - session log:368,380,384,714-723,1124,1275,1483,1487,1577-1583
   - Banana Native F7 source: dm/gfx/vk_android/vka_pso.c:922,1232
   - Banana Native F7 source: dm/gfx/vk_android/vka_psogate.h:18-19,31
@@ -155,7 +155,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 - session log:529 '[movie] AV1: c2.qti.av1.decoder (hardware) decoding 1920x1080, profile 0 level 9'; :718 'audren: render time mean 0.15 ms / max 4.28 ms (5 ms budget per frame'
 - Banana Native F7 source: dm/gfx/vk_android/vka_dev.c:1350 'kg_set(g_kg[k].fd, g_kg[k].id, 1, s >= 100 // g_kg_host ? 1u : (unsigned)(s < 2 ? 2 : s))'; :1359 'the % last given (-1: none yet) and that call's result (0 = taken)'
 - Banana Native F7 source: docs/env_switches.tsv:555 'DM_VK_GPU_FLOOR … `=<pct>` (Android, live, default 100) … (`0` the driver's governor)'; :557 '`2`: the floor only while a submission with draws is on the GPU, the governor otherwise'
-- Re-check (confirmed): 26 of 26 pace lines read 'KGSL 100 % (0)'; lines 147 and 240 as quoted. GPU busy p50 0.4-7.9 ms on lines 484-961 at 27.7-30.2 fps; 7.9 ms at 160 MHz is 3.4 % of a 33.3 ms frame at 1,100 MHz. Line 529 names the hardware AV1 decoder; audio render mean 0.08-0.33 ms of 5 ms. vka_dev.c:1350 and env_switches.tsv:555, 557 as quoted.
+- Re-check (confirmed): 26 of 26 pace lines read 'KGSL 100 % (0)'; lines 147 and 240 as quoted. GPU busy p50 0.4-7.9 ms on lines 484-961 at 27.7-30.2 fps (21.6 at line 961, as the scene load began; corrected 3 Dec 2026); 7.9 ms at 160 MHz is 3.4 % of a 33.3 ms frame at 1,100 MHz. Line 529 names the hardware AV1 decoder; audio render mean 0.08-0.33 ms of 5 ms. vka_dev.c:1350 and env_switches.tsv:555, 557 as quoted.
   - session log:147,240,484-961,529,527-1576
   - Banana Native F7 source: dm/gfx/vk_android/vka_dev.c:1350,1359
   - Banana Native F7 source: docs/env_switches.tsv:555,557

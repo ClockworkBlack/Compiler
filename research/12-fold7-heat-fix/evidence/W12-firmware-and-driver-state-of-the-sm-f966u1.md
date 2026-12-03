@@ -176,7 +176,7 @@ One research pass gathered these findings and a second, skeptical pass tried to 
 
 ## Found by the re-check
 
-- If One UI 9 enforces the Android 17 limiter, swap is capped at 5,120 MiB per process. The game's own swap on 1 December was 4.4 GB, so the margin is about 0.6 GiB. AOSP says production builds must not ship switches that disable the limits. Source: https://source.android.com/docs/core/perf/memory-limiter
+- If One UI 9 enforces the Android 17 limiter, swap is capped at 5,120 MiB per process. The game's own swap on 1 December reached 4,421 MiB (4.3 GiB), so the margin is about 0.7 GiB (699 MiB). AOSP says production builds must not ship switches that disable the limits. Source: https://source.android.com/docs/core/perf/memory-limiter
 - The prewarm list is larger than the 1,700 pipelines cited: the log shows "3469 pipeline keys" plus "128 shaders" of long compiles, and one cold compile "took 6395 ms". A driver change would start all of them cold. Source: scratchpad/session log:363-365 and :654
 - The CPU pair in pace lines is scaling_cur_freq/scaling_max_freq (vka_perf.c:188-189). An S25+ on Android 17 shows a cap of 1996/1958 MHz at thermal status 0, so that ceiling is not a heat step and One UI 9 keeps it. Source: https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/145
 - Samsung's own log is not a complete build list: samdb shows a fourth Android 17 build, F966U1UESDCZJ1 (security, binary 13, 8 Oct 2026), that Samsung's page omits. Record the build number from the phone, not from the log page. Source: https://samdb.org/model/SM-F966U1

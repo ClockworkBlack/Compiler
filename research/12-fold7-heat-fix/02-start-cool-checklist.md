@@ -13,9 +13,9 @@ Three terms used below:
 | Thermal status | GPU clock the phone allowed on 1 December | What the game got |
 |---|---|---|
 | 0 | not yet seen on this phone | — |
-| 1 to 2, as play began in the morning session | 1,200 MHz, read once | light scenes held about 30 fps at every status |
-| 2 (moderate) | 607 to 967 MHz (525 in one menus-only run; cap not confirmed) | 26.6 fps median in 3D |
-| 3 (severe) | 389 to 607 MHz | 20.7 fps median in 3D |
+| 1 to 2, as play began in the morning session | 1,200 MHz, read once | light scenes 29.7 fps median in the morning session, mostly at status 1 to 2; menus and the title held about 30 fps at every status |
+| 2 (moderate) | 607 to 967 MHz in play in the morning session; 443 to 660 MHz through the 22:23 session's menus and save load | 26.6 fps median in 3D in the morning session |
+| 3 (severe) | 389 to 607 MHz in play; 660 in the 23:20 session's menus | 20.7 fps median in 3D in the morning session; at 23:20, 15.0 in light scenes and 8.6 in open ones |
 | 4 (critical) | 160 to 222 MHz | 3 to 5 fps in 3D |
 
 On 1 December headroom fell from 1.13 to 1.05 in two minutes while the game ran throttled, and the phone was still at status 4 when the session ended. Playing on did not bring it out of critical. Stop the game to cool; how fast the phone then cools has not been measured.
@@ -26,7 +26,7 @@ Do these in order. The first four remove heat; the rest stop new heat from arriv
 
 1. **Charge earlier, then unplug.** A 30-minute session uses under a quarter of the battery. Never play on a wireless charger. Let the phone cool off the charger too: a phone resting on a charger with the screen off is where Google Play installs app updates. If the phone must stay on a cable, set Settings › Battery › Battery protection to Maximum 80 % and start above that level, so the battery is not being charged; this is an unmeasured fallback, not an equal of unplugged.
 2. **Take the phone out of its case.**
-3. **Restart the phone, wait two minutes, and open nothing else.** On 1 December only 4.4 GiB was available at the start and 7.6 GiB went into compressed memory in two and a half minutes. Compressing memory is CPU work. Aim for 8 GB or more available, better 10 (Settings › Device care › Memory shows it): the game added about 6 GB after its first frame, so 8 leaves about 2.
+3. **Restart the phone, wait two minutes, and open nothing else.** On 1 December only 4.4 GiB was available at the start and 7.6 GiB went into compressed memory in about two minutes. Compressing memory is CPU work. Aim for 8 GB or more available, better 10 (Settings › Device care › Memory shows it): the game added about 6 GB after its first frame, so 8 leaves about 2.
 4. **Let it rest until it is cool**: screen off, unfolded, standing on a hard surface or a stand, in the coolest room you have, out of sun. A desk fan shortens the wait. No fridge, freezer or ice: moisture condenses inside the phone.
 5. **Check that nothing is working in the background.**
    - In Banana Native, the game's card must read plain **Ready**: not "Ready · updating shaders", "Ready · checking shaders", "Checking shaders", "Waiting to check shaders" or a Prepare job in progress. After installing a new build of the app, open the launcher once and give it time to finish: the app may rewrite the game's code (a few minutes) and update shaders on up to four cores, and in our build heat never pauses that job. Then let the phone cool again. Our build has no switch that turns these updates off (upstream added "Update shaders automatically" later).
@@ -78,7 +78,7 @@ Two other gauges on the phone:
 ## After a session, and between test runs
 
 - Stop the game, unfold the phone, stand it up, screen off.
-- Never run tests back to back. No recorded start on 1 December was cool: status 2 in the morning, 2 in the evening, 4 at 23:30 (a fourth run that evening has no reading).
+- Never run tests back to back. No recorded start on 1 December was cool: status 2 in the morning, then 2 at 22:23, 3 at 23:20 and 4 at 23:30, which began about 8 minutes after the 23:20 run ended.
 - How long to wait is not measured for this phone or its chip. What exists: five older phones at rest took 30 to 55 minutes for the battery reading to settle fully at room temperature. A simple model of the Fold 7 says the folded phone at rest loses half its excess heat in about 8 minutes and nine tenths in about 26; unfolded, about 4 and 15. As a rough guide after a stop at status 4: 10 to 15 minutes bare and open in a cool room, 20 to 30 in a case or a warm room. Test labs rest phones 5 to 15 minutes between short runs. Go by the start check, not by the clock.
 - After installing a new build, the first start compiles pipelines for minutes. Treat it as a warm-up, not a session: [03-runner-cool-profile.md](03-runner-cool-profile.md), section 5.
 

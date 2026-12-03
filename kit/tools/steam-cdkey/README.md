@@ -1,6 +1,6 @@
 # steam-cdkey
 
-Prints the CD key Steam holds for one of your own games: what the desktop client shows under **Manage > CD keys**. Where a Steam copy of a Rockstar title has one, it is the copy's Rockstar Activation Code. Not every account gets one: for the owner's copy, bought in November 2026 as *Grand Theft Auto V Enhanced* (which includes Legacy), Steam answered `Fail` for 271590 and 3240220 (checked twice on 1 December 2026). Enhanced is activated through the Steam link and has no CD key; Legacy is activated with the key, so for Legacy `Fail` means Steam has not issued this account one, and Steam Support is where to ask for it. See *GTA V Legacy: "Activation Required"* in [`kit/gamenative/README.md`](../../gamenative/README.md) for what to do then.
+Prints the CD key Steam holds for one of your own games: what the desktop client shows under **Manage > CD keys**. Where a Steam copy of a Rockstar title has one, it is the copy's Rockstar Activation Code. Not every account gets one: for the owner's copy, bought in November 2026 as *Grand Theft Auto V Enhanced* (which includes Legacy), Steam answered `Fail` for 271590 and 3240220 (checked twice on 1 December 2026). Enhanced has no CD key entry on Steam, so it should be activated through the Steam link alone (not yet tried on the phone); Legacy is activated with the key, so for Legacy `Fail` means Steam has not issued this account one, and Steam Support is where to ask for it. See *GTA V Legacy: "Activation Required"* in [`kit/gamenative/README.md`](../../gamenative/README.md) for what to do then.
 
 It is the terminal twin of the **Show CD key** option in the F7 build of GameNative, for when installing an app is not possible. It needs Node.js 14 or newer.
 
@@ -14,13 +14,13 @@ node cdkey.js --password           # account name and password instead of a QR c
 node cdkey.js --check              # no sign-in: are the libraries there, does Steam answer
 ```
 
-When Steam returns a key for GTA V Legacy, it ends by saying where the key goes: **Redeem Code** in the Rockstar Games Launcher, not Rockstar's activation web page. When Steam has no key, it says so and that this is not a fault.
+When Steam returns a key for GTA V Legacy, it ends by saying where the key goes: **Redeem Code** in the Rockstar Games Launcher, not Rockstar's activation web page. When Steam has no key, it says so: for a game activated with this key, as GTA V Legacy is, that means Steam has not issued the account one, and Steam Support can be asked for it. When Steam only runs out of time, it says so and asks you to run it again in a minute.
 
 **Signing in.** By default it draws a QR code. In the Steam app on your phone, tap the shield (Steam Guard), then *Scan a QR Code*, and approve. With `--password` you type your account name and password in the terminal (the password is not shown) and confirm with Steam Guard. Either way the sign-in is Steam's own and goes to Steam only.
 
 **What it keeps.** Nothing: no token, no key, no file. The sign-in appears in Steam under *Settings > Security > Manage devices* as "F7 kit (CD key)" and can be removed there.
 
-**What it sends.** One request, `ClientGetLegacyGameKey`, through [steam-user](https://github.com/DoctorMcKay/node-steam-user)'s `getLegacyGameKey`. Steam answers with your own key or with an error when the account has no key for that app.
+**What it sends.** One request, `ClientGetLegacyGameKey`, through [steam-user](https://github.com/DoctorMcKay/node-steam-user)'s `getLegacyGameKey`, sent again up to three more times, 2 s apart, when Steam runs out of time or asks to try again. Steam answers with your own key or with an error when the account has no key for that app.
 
 A CD key is worth the game: whoever redeems it first owns the activation. Do not post it or paste it into a public log.
 

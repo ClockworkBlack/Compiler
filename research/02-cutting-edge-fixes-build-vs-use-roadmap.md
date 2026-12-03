@@ -4,6 +4,8 @@
 > - In-game "VSync Half" locks 30 fps (corrected by FPS research 04, 05)
 > - Fold 7 stress stability is "roughly 45–64%" (corrected by FPS research 02)
 > - GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) (corrected by FPS research 04)
+> - Turnip Gen8 V38 is GameNative's shipped default for the Adreno 830, and its crowd data rests on it (corrected by FPS research 04)
+> - On the AYN Thor, pinning and parking the launchers gained about 15% (corrected 3 December 2026: those runs kept TSO off by mistake; like for like a pin gained 3%)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md). Lightly edited for this repository: a few long quotations were shortened or paraphrased, links to repackaged driver downloads of unclear provenance were left out of the source list, and the source list was appended at the end. General information, not legal advice.
 
@@ -20,7 +22,7 @@ The best path today is to stay on a Wine/Proton-style stack, not to build a reco
 
 ## TL;DR
 
-- **GTA V:** Use GameNative v1.4.1 → bionic container → `proton-11.0-x-arm64ec` → FEXCore 2611 (INTERMEDIATE preset) → DXVK → A8xx Turnip (Gen8 V38 bundled, Banners-Turnip A8xx as fallback). Turn GTA V's own VSync off (its default "VSync Half" locks 30 FPS), pin `GTA5.exe` from inside the container (*corrected:* the 8 Elite has no small cores, so use the masks in [report 03](03-running-recompiled-ports-and-open-questions.md), B10), and raise the GPU clock floor. On an 8 Gen 2 handheld these changes took GTA V from 31.3 FPS to 59.5 FPS in the prologue and from 42.1 to 56.4 FPS in the built-in benchmark's long pass; nobody has published the same controlled test on a Fold 7, so expect less because of its weaker thermals.
+- **GTA V:** Use GameNative v1.4.1 → bionic container → `proton-11.0-x-arm64ec` → FEXCore 2611 (INTERMEDIATE preset) → DXVK → A8xx Turnip (Gen8 V38 bundled, Banners-Turnip A8xx as fallback; *corrected:* GameNative's default for an Adreno 830 is Turnip Gen8 V30, and v1.4.0 only added V38 to its download list, FPS research 04). Turn GTA V's own VSync off (its default "VSync Half" locks 30 FPS), pin `GTA5.exe` from inside the container (*corrected:* the 8 Elite has no small cores, so use the masks in [report 03](03-running-recompiled-ports-and-open-questions.md), B10), and raise the GPU clock floor. On an 8 Gen 2 handheld these changes took GTA V from 31.3 FPS to 59.5 FPS in the prologue and from 42.1 to 56.4 FPS in the built-in benchmark's long pass; nobody has published the same controlled test on a Fold 7, so expect less because of its weaker thermals.
 - **NFL Street Reborn:** It is not officially supported on Android, but its pre-3.0 release demonstrably runs (*corrected:* no confirmed report of 3.0 on Android exists; report 03, B6): build the patched image on a PC with the official Reborn launcher from your own US GameCube disc (game ID GN7E69), then copy the image and the `GN7E69` texture folder into official Dolphin for Android (2609b, November 7, 2026). Reborn's online play (Ranked/Quick via its launcher and Dolphin fork) is PC/Mac/Steam Deck only; on the phone you get offline play, or stream from your PC to keep online.
 - **Build vs. use:** A game-agnostic static recompiler/decompiler for modern x86-64 Windows games is not a good investment. It would not beat FEX + ARM64EC Wine on performance, is years of work, and the existing translators' disk caches already capture most of the "ahead-of-time" benefit. Build *on top of* GameNative (GPL-3.0), FEX (MIT), Box64 (MIT) and Mesa (MIT) instead: a configuration-sweep/benchmark harness, Samsung/thermal-aware launcher patches, and A830 Turnip testing are the highest-value projects.
 
@@ -64,7 +66,7 @@ The best path today is to stay on a Wine/Proton-style stack, not to build a reco
 | Source | Status (Nov 2026) | What it carries | Best use |
 |---|---|---|---|
 | **Banners-Turnip** (The412Banner/Banners-Turnip) | Very active; builds on every Mesa commit; latest A8xx `Turnip-v27.0.0-20261129-r2-A8xx.zip` and later | Mesa main + whitebelyash gen8 stack + WinNative patches; A830-tested fixes (no double threadsize, 32 KiB shared mem, LRZ reset, ≥1 GiB buffer descriptors); SHA-256 per file | Primary fallback; most transparent changelog |
-| **GameNative bundled** | Shipped in v1.4.0 manifest: **Turnip Gen8 V38**, **Turnip v27.0.0-R1** | whitebelyash gen8 stack | First choice (it is what GameNative's crowd data is built on) |
+| **GameNative bundled** | Shipped in v1.4.0 manifest: **Turnip Gen8 V38**, **Turnip v27.0.0-R1** | whitebelyash gen8 stack | First choice. *Corrected (FPS research 04):* v1.4.0 only added V38 to the download list; the default for an Adreno 830 is Turnip Gen8 V30, and the crowd data names no driver |
 | **whitebelyash** (mesa-tu8 / freedreno_turnip-CI / AdrenoToolsDrivers) | Canonical A8xx patch set; asks that issues not be reported to Mesa | KGSL/gen8 boot patches, A830/A829/A825/A810 enablement | Source of truth for the gen8 stack |
 | **StevenMXZ** (Winlator Ludashi; Turnip v33, "v26.2.0 R6") | Active; XDA's community recommendation for 8 Elite | gen8 stack | Ludashi users |
 | **ShineeX1/A8xx-Mesa-Turnip** | "A830 tuned" test builds (Sept–Oct 2026), self-described as not guaranteed stable | Mesa 26.3 + A830 tuning | Experiments only |
@@ -98,7 +100,7 @@ The best path today is to stay on a Wine/Proton-style stack, not to build a reco
 
 | Order | Driver | Where to get it | Evidence |
 |---|---|---|---|
-| 1 | **Turnip Gen8 V38** (GameNative bundled) via Wrapper | In-app (GameNative → container → Graphics) | Shipped default for A8xx in GameNative v1.4.0; matches the crowd database |
+| 1 | **Turnip Gen8 V38** (GameNative bundled) via Wrapper | In-app (GameNative → container → Graphics) | *Corrected (FPS research 04):* added to GameNative's download list in v1.4.0; the default for an Adreno 830 is Turnip Gen8 V30, and the crowd data names no driver |
 | 2 | **Banners-Turnip A8xx**, newest build dated after Nov 20, 2026 (e.g. `v27.0.0-20261129-r2`) | github.com/The412Banner/Banners-Turnip/releases (import ZIP via Contents Manager) | A830-tested patches documented with conformance-test counts |
 | 3 | **Turnip v27.0.0-R1** or `turnip_v26.0.0_R6` / `v26.2.0_b3` | GameNative manifest / community | R6 used in the measured GTA V config; b3 fixed a One UI 8.5 issue (on 8 Gen 2) |
 | 4 | **System Qualcomm driver (0800.64.8)** via Wrapper | Built in | Most stable kernel interaction; older feature set |
@@ -160,6 +162,8 @@ Measured results (60 s window in the prologue and the built-in benchmark's pass 
 | Same at 1920×1080 | 50.1 | 46.6 |
 | Prologue, defaults (800×600, VSync Half) | — | **31.3** |
 | Prologue, 720p borderless, VSync Off | — | **59.5** |
+
+*Corrected (3 Dec 2026):* the source later found that every run from the GPU-clock run on kept `FEX_TSOENABLED=0` by mistake (tarikbc/gtav-android, PERFORMANCE.md, "What did not matter"). Like for like, TSO off was worth about 9% in pass 4 (57.1 against 52.5 with TSO on), and a pin alone gained 3%, inside the noise: a pin stops the runs that land on the little cores, it does not speed up a good run. The GPU clock's +15% and +22% may include part of TSO's effect, since the base run is not among the TSO-off runs.
 
 **Interpretation:** GTA V's default VSync Half locks 30 FPS, which almost certainly explains part of the "median 32 FPS" in GameNative's crowd data. The single largest measured gain (+22% overall) came from forcing the GPU clock up, because the governor saw a "half-busy" GPU. That is a CPU-latency problem that GPU settings *can* indirectly fix. Going from 720p to 1080p cost only ~10%, which confirms the CPU-bound diagnosis.
 
@@ -239,7 +243,7 @@ In Microsoft's ARM64EC model, native ARM64EC code and emulated x64 code share on
 
 ### 4.5 Android-side tuning without root
 
-- **Core affinity:** the most important measured lever on the 8 Gen 2 test device, where the game was pinned to the big cores and the launchers and Social Club were parked on the small cores (Social Club's web renderer alone used **59% of a fast core** during a benchmark). *Corrected:* the 8 Elite has 2 prime + 6 performance cores and no small cores, so there are no slow cores to park the launchers on, and `f8` is the wrong mask. Use the masks and in-container pinning methods in [report 03](03-running-recompiled-ports-and-open-questions.md), B10, and treat the size of the gain on the Fold 7 as unverified.
+- **Core affinity:** the most important measured lever on the 8 Gen 2 test device (Corrected (3 Dec 2026): those runs kept TSO off by mistake; like for like a pin gained 3%, inside the noise, and its use is to stop runs that land on the little cores), where the game was pinned to the big cores and the launchers and Social Club were parked on the small cores (Social Club's web renderer alone used **59% of a fast core** during a benchmark). *Corrected:* the 8 Elite has 2 prime + 6 performance cores and no small cores, so there are no slow cores to park the launchers on, and `f8` is the wrong mask. Use the masks and in-container pinning methods in [report 03](03-running-recompiled-ports-and-open-questions.md), B10, and treat the size of the gain on the Fold 7 as unverified.
 - **GPU floor:** GameNative's Power Control (GPU power level 8/8) gave **+22% overall** on the Thor.
 - **ADPF / Game Mode / thermal headroom API:** none of the sources show any launcher using Android's performance-hint sessions or `getThermalHeadroom()`. This is a clear build opportunity (Section 7).
 
@@ -253,7 +257,7 @@ GTA V's measured CPU-relevant points under translation: VSync Off (removes the 3
 |---|---|---|
 | VSync Half → Off | Up to ~2× (30 → 50–60) where the CPU allows | Measured on 8 Gen 2 |
 | GPU clock floor | ~+20% | Measured (+22%) |
-| Core pinning + keeping launchers off the game's cores | ~+15% on 8 Gen 2, plus removes "half-speed" sessions. Unverified on the 8 Elite, which has no small cores (*corrected per report 03, B10*) | Measured on 8 Gen 2 |
+| Core pinning + keeping launchers off the game's cores | ~+15% on 8 Gen 2 (Corrected (3 Dec 2026): measured with TSO off by mistake; like for like a pin gained 3%, inside the noise), plus removes "half-speed" sessions. Unverified on the 8 Elite, which has no small cores (*corrected per report 03, B10*) | Measured on 8 Gen 2 |
 | TSO off | ~+2–9%, with crash risk | Measured |
 | Lazy AFP (ARM64EC) | ~6% CPU | Measured on 8 Elite (FFXIV), out-of-tree |
 | Disk caches | Less stutter, not more average FPS | Not measured |
@@ -353,7 +357,7 @@ How close translators get to native speed on CPU-bound game code has **not been 
 | Rank | Project | Builds on (licence) | Gap filled | Expected gain on Fold 7 | Effort | Legal risk |
 |---|---|---|---|---|---|---|
 | 1 | **Fold 7 known-good config pack + automated sweep/benchmark harness** | GameNative (GPL-3.0): exportable last-run metrics (#2440), known configs, `.power-profile`; tarikbc/gtav-android's TESTING method (SurfaceFlinger frame times); adb | No tool sweeps driver × translator × DXVK × resolution and records crashes/frame times | Converts the 67% success rate into a known-good config for *your* phone; likely the biggest reliability win | 1–3 weeks | Low |
-| 2 | **GameNative patch set: launcher-aware core pinning, thermal-aware frame pacing, Samsung fixes** | GameNative (GPL-3.0); Android `PerformanceHintManager`, `PowerManager.getThermalHeadroom()` | GameNative's pin misses launcher-started games; no launcher found using ADPF/thermal headroom | +15% where pinning was missing; fewer thermal collapses | 2–6 weeks | Low |
+| 2 | **GameNative patch set: launcher-aware core pinning, thermal-aware frame pacing, Samsung fixes** | GameNative (GPL-3.0); Android `PerformanceHintManager`, `PowerManager.getThermalHeadroom()` | GameNative's pin misses launcher-started games; no launcher found using ADPF/thermal headroom | +15% where pinning was missing (Corrected (3 Dec 2026): a pin gained 3% like for like; it prevents slow runs rather than speeding up good ones); fewer thermal collapses | 2–6 weeks | Low |
 | 3 | **A830 Turnip testing + upstream contributions** | Mesa (MIT), Banners-Turnip scripts, deqp-vk | A8xx is unconformant; A830 bugs found by a handful of people | Fewer black screens/hangs for everyone | Ongoing | Low |
 | 4 | **Local translation-cache tooling** | FEX (MIT) disk cache, Box64 (MIT) DynaCache | Caches exist but are off by default (FEX) and unmeasured | Less stutter; faster boot | 1–4 weeks | Low if caches stay on-device and are never distributed |
 | 5 | **FEX ARM64EC micro-optimisations** (e.g. upstreaming lazy AFP) | FEX (MIT); K1r0h fork | Measured ~6% CPU win sitting out-of-tree | ~5% CPU-bound | Weeks (needs FEX review) | Low |

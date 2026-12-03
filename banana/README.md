@@ -15,7 +15,7 @@ A build of [Banana Native](https://git.eden-emu.dev/Wick3dPhant0m/BananaNative) 
 | Fewer compiles at once when memory is short: `DM_VK_PSO_MEM_KEEP_MB` (2048) keeps memory back before a second compile starts, and `DM_VK_PREWARM_MEM_MB` defaults to 4096 | our patch `0003` | Same crash: two compiles and extra prewarm threads at 2.4-2.8 GB available while other apps held 7.4 GB in zram; 2.3 GB of the game went to swap and Android closed it. Phones with 6 GB or more free compile as fast as upstream |
 | Graphics pipelines prewarmed before compute ones, one known-long compute compile at a time (`DM_VK_PREWARM_ORDER`, `DM_VK_PREWARM_HEAVY_LANES`) | upstream PR #697 (merged 30 Nov 2026), both commits; patch `0004` adds its test's Makefile rule | On an Odin 3 (Adreno 830, fresh cache): worst frame after a scene opens 11.2 -> 4.6 s, pipelines made on the frame path 157 -> 59, warm frames unchanged. Matters on first visits to new areas |
 | The GPU clock floor follows the frame on this kernel: menus, the title and loading go to the governor, gameplay keeps the highest clock (`DM_VK_GPU_FLOOR_AUTO` unset = 1 where the floor is KGSL on a host-DCVS kernel and Keep GPU clock up is off) | our patch `0005` (upstream android's host-DCVS controller, not PR #710's floor 0) | The Fold 7's floor held the GPU at the system's cap (443-660 MHz) in menus and loading with the GPU busy 2.7 ms a frame at most, 25-38 s a session: heat for nothing. Gameplay frames (80-640 ms) take the highest clock at once, as before |
-| Mesh arenas start at 32 MiB, and once a submission runs out, every arena is made the size it needed (`DM_VK_MESH_EMU_START_MB` 32, `DM_VK_MESH_EMU_SHARE_MB` 64) | our patch `0006` | A submission that runs out of arena draws none of its later mesh draws for a frame: 1, 5 and 4 such frames in the three Fold 7 sessions (asks of 21-46.7 MiB). Simulated on those asks: 5 -> 0, 7 -> 1. Costs 96 MiB more at the start, up to 288 MiB more after the first big ask |
+| Mesh arenas start at 32 MiB, and once a submission runs out, every arena is made the size it needed (`DM_VK_MESH_EMU_START_MB` 32, `DM_VK_MESH_EMU_SHARE_MB` 64) | our patch `0006` | A submission that runs out of arena draws none of its later mesh draws for a frame: 1, 5 and 4 such submissions in the three Fold 7 sessions (asks of 21-46.7 MiB). On those asks the new sizes leave 0, 1 and 1 (2 in the second session if its two largest were in flight together). Costs 96 MiB more at the start, up to 288 MiB more after the first big ask |
 | An "occlusion flips" line every 5 s and an opt-in zero hold (`DM_VK_OQ_HOLD`, off) | our patch `0007` | Tells false zeros (an object that was counted visible reads 0 at a still camera) from real occlusion on this driver, which no published fix was measured on; the hold is one of the A/B sliders |
 | Uniform words read as the GPU will see them (`DM_VK_RD_GW`, on) | upstream android HEAD (PR #772's series), our patch `0008` | Draws after the extra pass breaks of Keep cave walls resolved buffer addresses and texture handles from stale words; upstream fixed walls missing for a frame with it |
 | The ground mist's NaN colour written as 0 (`fs_nan_zero`, `DM_VK_FS_NAN_ZERO`) | upstream PR #662 (open), hand port, our patch `0009` | The white cloud that flashes over the ground at the Kokiri Forest exit (0.6-0.8 % of the picture saturated before, 0 after, on an Odin 3); also the configuration PR #629 counted clean |
@@ -70,7 +70,7 @@ Settings › **Automatic settings**, on the main settings page. It applies at th
 ## Heat and frame rate on the Fold 7
 
 The three logs of 1 Dec 2026 all started hot (thermal status 2, 3, then 4) and the phone set the clocks, not the app: at status 3 the GPU got 443-607 MHz in
-gameplay and Kokiri ran 6-18 fps; at status 4 it got 160-222 MHz and 0.5-6.8 fps. Dense village views need 45-63 million GPU cycles a frame, 2.5-4 times what
+gameplay and Kokiri ran 6-18 fps; at status 4 it got 160-222 MHz: 3.8-6.8 fps while a scene loaded, then 2.8-4.6 in the 3D scene. Dense village views need 45-63 million GPU cycles a frame, 2.5-4 times what
 30 fps allows at the clocks this phone holds without a fan, so a steady 30 is reachable in menus, interiors and light views on a cool phone, not in dense outdoor
 views. What helps most, in order: start cool (case off, not charging, nothing else open, a rest between sessions), Foliage distance Lowest (25%) in Kokiri,
 Draw distance Medium or Short with Fog Light in Hyrule Field and Castle Town, and a clip-on cooler for long play. Build 3 stops holding the GPU at its top clock
@@ -90,6 +90,15 @@ camera fixed and the screen recorder on, and give each step about 45 s (the log'
 
 Note which steps the flashing stopped or got worse in (and a screenshot of a golden flash, if one comes), set everything back to Auto, and share the log
 (game page ⋯ › **Share log**). The slider moves are in the log with their frame numbers, so each step's counts can be read from it.
+
+**A second session** (another start, cool again), at a spot where Keep cave walls matters: the thin roots at the Kokiri Forest entrance, or the canopy seen
+from the path. About 45 s each: Keep cave walls on; off; then, with it still off, one at a time: Hold occlusion zeros › 2 reports, Dynamic state resend (the
+value that helped above), Drop stale LRZ depth › On. Then, in a busy village view, Keep cave walls on, off, on (30 s each) for its cost. Set everything back to
+Auto and share that log too.
+
+**What decides it:** Keep cave walls goes off by default in a later build only if, at that second spot, one test slider kept the roots and canopy whole with
+Keep cave walls off (the log's lost count within 10 % of Keep cave walls on), and the same slider stopped the fences flashing. Fences alone never turn it off.
+The full plan, with three restart arms, is in [research/2026-12-02-build3/README.md](research/2026-12-02-build3/README.md), user action 9 and steps 14-15.
 
 ## Signing
 

@@ -169,12 +169,12 @@
   },
   "evidence": [
     {
-      "claim": "Kokiri about 26-30 fps, indoors about 50 on the system driver (an Adreno 840, upstream's measurements)",
+      "claim": "Kokiri about 26-30 fps, indoors about 50 on the system driver (an Adreno 840; upstream's wiki figures with no test beside them; the game note's one test gave 22-25.6 fps against 18 on Turnip; checked 3 Dec 2026)",
       "source": "report 07 (Adreno 840)",
       "grade": "measured elsewhere"
     },
     {
-      "claim": "Galaxy Z Fold 7 (passive cooling) in Kokiri gameplay: 6.0-17.9 fps at thermal status 3 (GPU 443-607 MHz), 0.5-6.8 fps at status 4 (GPU 160-222 MHz); menus 27.7-30.2 fps at any status; dense village frames 45-63 M GPU cycles against 15-20 M for 30 fps at those clocks",
+      "claim": "Galaxy Z Fold 7 (passive cooling) in Kokiri gameplay: 6.0-17.9 fps at thermal status 3 (GPU 443-607 MHz), 2.8-4.6 fps in the 3D scene at status 4 after a scene load at 3.8-6.8 (GPU 160-222 MHz); menus about 30 fps at any status (27.7-30.2 at status 4); dense village frames 45-63 M GPU cycles against 15-20 M for 30 fps at those clocks",
       "source": "F7 logs b808f6f8 (fa69b84) and 6aaa2771 (775548bf), 1 Dec 2026",
       "grade": "measured on the target phone"
     },
@@ -195,6 +195,65 @@
     }
   ],
   "results": [
+    {
+      "date": "2026-12-01",
+      "id": "fold7-first-session-2026-12-01",
+      "source": "Banana Native's own session log of the 08:05 session, 1 Dec 2026 (the app's own pace, memory and lifecycle lines; not an f7 bench run). Recorded by PR #1 (commit b0de0dd); the merge of 2 Dec 2026 (e162b17) kept the default branch's copy of this file and dropped it; restored unchanged on 3 Dec 2026, without the log's file name",
+      "grade": "measured on a Fold 7, one session, first play with a partly filled pipeline cache, phone already warm at the start",
+      "status_3_dec": "Void as a test of the targets: it started at thermal status 2, and a run that starts at 2 or more is void (report 12; chain C5.1). Kept as the first record of the game on this phone (chain D5.2-D5.6)",
+      "device": {
+        "model": "SM-F966U1, 16 GB (MemTotal 15,103 MiB), bare, no cooler",
+        "firmware": "Android 16 (SDK 36), as the log reports; not the One UI 9 / Android 17 build that report 08 lists for this model",
+        "ram_plus": "about 20 GB of zram swap configured; 8.5 GB of it already in use when the game started"
+      },
+      "path": {
+        "backend": "banana-native",
+        "app_version": "0.3.54 (a6c6983, official, old signing key)",
+        "driver": "Qualcomm system driver 0x80320027 (build date 04/25/25, compiler E031.47.18.30), picked by the Recommended card",
+        "game": "update 131072 (2.0) from a .nup",
+        "settings": "Recommended (Performance preset: window 1280x720, 3D 960x540; Full vegetation off), frame rate cap 30, Draw distance 150 (Medium), Fog at the cut Light, Keep GPU clock up off, frame generation off, DualSense controller"
+      },
+      "session": {
+        "length_s": 1138,
+        "opening_movie": "about 770 s from launch to the start of play, including about 7 minutes in the background over six trips out of the app; at the 30 cap the 60 fps movie played at half speed and ran silent near its end (the known movie-budget issue)",
+        "gameplay_s": 364,
+        "background_trips": "7: the six during the opening movie paused and resumed correctly; the seventh, during play at 1138 s, ended the process",
+        "saves": "4 save commits; the last at about 1070 s, 68 s before the end"
+      },
+      "fps": {
+        "method": "the app's 5-second pace windows during gameplay (over 100 draws a frame); 3 stall windows under 10 fps (one as play began, two around 930 s) left out of the medians",
+        "windows": 68,
+        "median": 25.0,
+        "light_scenes_median": 29.7,
+        "light_scenes_note": "29 windows with under 1,000 draws a frame; lowest 20.7",
+        "mid_scenes_median": 23.5,
+        "heavy_scenes_median": 17.7,
+        "heavy_scenes_note": "18 windows with 1,500 draws a frame or more (up to 3,271); lowest 12.1",
+        "share_at_cap": 0.28,
+        "gpu_ms_p50_median": 31.5,
+        "thermal2_median": 26.6,
+        "thermal3_median": 20.7
+      },
+      "thermal": {
+        "start": "thermal status 2 (red dot) 5 s after launch: the phone was already warm",
+        "gameplay": "status 1-2 for the first 4.7 minutes of play, status 3 (severe, headroom 0.97-1.03) for the last 80 s",
+        "gpu_clock_mhz": "1200 as play began, 607-967 at status 2, 389-607 at status 3",
+        "cpu_caps_mhz": "as low as 960/1017 against 3532/4473"
+      },
+      "memory": {
+        "mem_available_min_mib": 1095,
+        "process_at_end": "975 MiB resident plus 4,961 MiB in swap",
+        "memory_maps": "33,488 (51 %) when play began, 40,705 (62 %) at the most, 40,330 at the end, of the 65,530 limit"
+      },
+      "audio": "70 short output underruns in the whole session; sound otherwise normal",
+      "end": "killed while in the background after the seventh trip out of the app: the log stops after its background line with no exit line, so Android ended the process (most likely for memory; the log cannot say which, or when). Progress after the last save (68 s before the trip) was lost",
+      "verdict": {
+        "light_scenes_target_30": "met at the start (29.7 median), but only 28 % of all play windows held the cap",
+        "outdoor_target_20": "not met in heavy scenes once the phone reached status 3 (17.7 median, 12.1 lowest)",
+        "limiter": "heat on top of scene load: the GPU was the limit (31.5 ms median, 45-83 ms in the heaviest windows) while running at about half its top clock",
+        "next": "repeat cold (phone rested, out of its case, not charging) with other apps closed, then A/B the 20 cap outdoors and a phone cooler; use f7 bench for a 30-minute run"
+      }
+    },
     {
       "date": "2026-12-01",
       "device": "Galaxy Z Fold 7 SM-F966U1, Android 16 (SDK 36), 16 GB (14.7 GiB reported)",
@@ -228,8 +287,8 @@
       "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm 0x80320027",
       "build": "Banana Native F7 fa69b84 (b808f6f8) and 775548bf (6aaa2771)",
       "observed": [
-        "b808f6f8: thermal status 3 from launch; gameplay 6.0-17.9 fps, GPU 443-607 MHz, busy 85-100 %; 52-62 draws a 300-frame window skipped while their pipelines compiled (cold cache); 5 mesh-arena overflows",
-        "6aaa2771 (about 8.5 min after b808f6f8 ended): thermal status 4 from launch; GPU 160-222 MHz, gameplay 0.5-6.8 fps, menus 30; 4 mesh-arena overflows; 1.1-4.4 GB of the game in swap; no draw skipped waiting",
+        "b808f6f8: thermal status 3 from launch; gameplay 6.0-17.9 fps, GPU 443-607 MHz, busy 85-100 %; draws skipped while their pipelines compiled (cold cache), a running total of 52 by frame 900 and 62 by frame 1200 (corrected 3 Dec 2026: not 52-62 a 300-frame window); 5 submissions ran out of mesh arena (which objects is not logged)",
+        "6aaa2771 (about 8.5 min after b808f6f8 ended): thermal status 4 from launch; GPU 160-222 MHz, scene load 3.8-6.8 fps, then the 3D scene 2.8-4.6 fps (0.5 in the window that included the trip to the background), menus 30; 4 submissions ran out of mesh arena; 1.1-4.3 GiB (1,130-4,421 MiB) of the game in swap; no draw skipped waiting",
         "Both: the KGSL clock floor held the GPU at its cap in menus and loading with the GPU busy 2.7 ms a frame at most; fences and wooden things still flashing, sometimes golden, with Keep cave walls on"
       ],
       "fix": "F7 build 3: the GPU clock floor follows the frame (menus to the governor), mesh arenas sized so a submission no longer runs out, the mist NaN fix, uniform words read as the GPU sees them, occlusion flip counters and A/B sliders for the flicker; start sessions cool",

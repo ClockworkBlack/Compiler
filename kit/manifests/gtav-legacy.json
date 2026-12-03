@@ -3,7 +3,7 @@
   "id": "gtav-legacy",
   "title": "Grand Theft Auto V Legacy (story mode)",
   "category": "store_pc",
-  "status": "untested-on-fold7",
+  "status": "blocked-on-fold7",
   "user_supplied": [
     {
       "kind": "install",
@@ -83,7 +83,7 @@
         "package": "com.limelight"
       },
       "settings_in_app": [
-        "Stream from your PC at 60 fps when you want GTA Online or the Enhanced edition"
+        "Stream from your PC at 60 fps when you want GTA Online, or Enhanced until its GameNative route (kit/wine/ENHANCED.md) has worked on the phone"
       ],
       "frame_pacing": {
         "refresh_hz": 120,

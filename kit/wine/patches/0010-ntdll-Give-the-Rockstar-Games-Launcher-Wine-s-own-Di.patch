@@ -1,6 +1,6 @@
 From e9e658166c53efd6dc6a825464b7470fe884a224 Mon Sep 17 00:00:00 2001
 From: f7 <f7@local>
-Date: Tue, 1 Dec 2026 23:00:31 -0600
+Date: Wed, 02 Dec 2026 05:00:31 +0000
 Subject: [PATCH] ntdll: Give the Rockstar Games Launcher Wine's own Direct3D
  (F7 builds)
 

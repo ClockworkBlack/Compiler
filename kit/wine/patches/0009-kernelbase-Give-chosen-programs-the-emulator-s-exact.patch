@@ -1,6 +1,6 @@
 From df451f5a52581b8cfc0a7afd746837c8f2db9aa9 Mon Sep 17 00:00:00 2001
 From: f7 <f7@local>
-Date: Tue, 1 Dec 2026 21:10:17 -0600
+Date: Wed, 02 Dec 2026 03:10:17 +0000
 Subject: [PATCH] kernelbase: Give chosen programs the emulator's exact memory
  ordering (F7 builds)
 

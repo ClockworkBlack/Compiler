@@ -1,6 +1,6 @@
 From c5d1f8a9cc9cd37287a681fa90416bbe4c910fb5 Mon Sep 17 00:00:00 2001
 From: f7 <f7@local>
-Date: Tue, 1 Dec 2026 23:03:46 -0600
+Date: Wed, 02 Dec 2026 05:03:46 +0000
 Subject: [PATCH] user32: Write message boxes to the event log (F7 builds)
 
 A game's fatal error, GTA V's ERR_GFX_* ones among them, usually arrives as

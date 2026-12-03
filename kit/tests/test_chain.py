@@ -8,6 +8,7 @@ ID = re.compile(r"\b([DLCO])(\d+)\.(\d+)\b")
 DEFINITION = re.compile(r"^\| ([DLCO]\d+\.\d+) \|", re.M)
 RANGE = re.compile(r"\b([DLCO])(\d+)\.(\d+)–[DLCO]\2\.(\d+)\b")
 LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
+LABELS = ("[F7]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
 
 
 class ChainTest(unittest.TestCase):
@@ -56,6 +57,15 @@ class ChainTest(unittest.TestCase):
                 if re.match(r"^\| L\d+\.\d+ \|", line):
                     grounds = line.split("|")[2]
                     self.assertTrue(ID.search(grounds), f"{f.name}: {line[:40]}")
+
+    def test_every_data_line_carries_a_label(self):
+        """The label cell says where a figure comes from; a dash marks a line that records missing data."""
+        for f, text in self.text.items():
+            for line in text.splitlines():
+                if re.match(r"^\| D\d+\.\d+ \|", line):
+                    cells = [c.strip() for c in re.split(r"(?<!\\)\|", line)[1:-1]]
+                    label = cells[-2]
+                    self.assertTrue(label == "—" or any(tag in label for tag in LABELS), f"{f.name}: {line[:40]}")
 
     def test_file_links_open(self):
         for f, text in self.text.items():

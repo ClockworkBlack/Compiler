@@ -1,6 +1,6 @@
 From eb8cb4d4497ed0a7fc2ce005c51591a3d1821f2c Mon Sep 17 00:00:00 2001
 From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
-Date: Mon, 30 Nov 2026 20:08:14 -0600
+Date: Tue, 01 Dec 2026 02:08:14 +0000
 Subject: [PATCH] Show the Steam CD key for an owned game
 
 Some Steam games, GTA V Legacy among them, use the CD key Steam holds as

@@ -60,7 +60,7 @@ One device has thread and GPU readings [other]: an AYN Thor (Snapdragon 8 Gen 2 
 | GPU | 40-60% busy, at 220-475 MHz of 680 MHz |
 | 1920x1080 against 1280x720 | 50.1 against 55.4 fps in the driving pass, one run each: 10% for 2.25 times the pixels |
 
-The author's reading: the main thread's critical path sets the frame rate. Three limits apply. First, on the stock governor the half-busy GPU was underclocked; holding it at its top clock gave +15% in the driving pass and +22% overall. "CPU-bound" held only with the GPU clock up. Second, "half idle" is the benchmark's reading: standing in the prologue at 58-60 fps, the same GPU was about 70-75% busy. Third, the sampled profiles were taken with TSO off, and nothing comparable exists for a Snapdragon 8 Elite. Two weaker reports point the same way: a Motorola Edge 50 Pro user saw "CPU 87-100 %, GPU only 50-66 %" and no gain from a lower resolution [report], and on the Xiaomi 17T Pro "the frame rate follows the CPU clock" [other].
+The author's reading: the main thread's critical path sets the frame rate. Three limits apply. First, on the stock governor the half-busy GPU was underclocked; holding it at its top clock gave +15% in the driving pass and +22% overall (*3 Dec 2026:* the source later found that every run from that one on kept TSO off by mistake, while the base run is not among them, so these gains may include part of TSO's ~9% [inferred]). "CPU-bound" held only with the GPU clock up. Second, "half idle" is the benchmark's reading: standing in the prologue at 58-60 fps, the same GPU was about 70-75% busy. Third, the sampled profiles were taken with TSO off, and nothing comparable exists for a Snapdragon 8 Elite. Two weaker reports point the same way: a Motorola Edge 50 Pro user saw "CPU 87-100 %, GPU only 50-66 %" and no gain from a lower resolution [report], and on the Xiaomi 17T Pro "the frame rate follows the CPU clock" [other].
 
 What it means for settings [inferred]:
 
@@ -141,7 +141,7 @@ adb shell cmd game reset app.gamenative    # undo
 | **Graphics Driver Version** | container | **Turnip Gen8 V30**; A/B **V38** | No measured comparison. V30 matches a build of 1 May 2026, older than upstream Adreno 830 enablement; V38 dates from 19 October 2026 | [inferred] |
 | **DX Wrapper** version | container | DXVK **2.4.1-gplasync** | DXVK 3.x dropped the variable that the container's DXVK frame-rate field sets. An ARM64EC DXVK was about 4% slower (Thor) | [doc]; [other] |
 | Screen size | container | 1280x720 | 1920x1080: 10% slower, 3.3 against 4 GB free, one of two sessions killed (Thor, 16 GB) | [other] |
-| **In-Game Power Control** | power control panel | off | GPU held at top clock: +15% to +22% where the tool sets clocks (Thor). On a Samsung phone it sends SDK levels with a timeout of 0 | [other]; [doc] |
+| **In-Game Power Control** | power control panel | off | GPU held at top clock: +15% to +22% where the tool sets clocks (Thor; measured with TSO off by mistake, so possibly less like for like). On a Samsung phone it sends SDK levels with a timeout of 0 | [other]; [doc] |
 | `WINE_SLEEP0_THROTTLE=100,50` | **Environment Variables** | A/B | Render thread 64.0% to 42.8% of a core at a locked 60 fps in another game, one launch each on a test build; no temperature gain shown (Odin 3). That the default Wine build honours the variable is inferred, and whether GTA V's sleeping worker is a loop the throttle catches is not known | [8E]; [inferred] |
 | x86-64-process switch | container, master only | off for Legacy | Turns NTSYNC off; unmeasured | [doc] |
 
@@ -242,13 +242,13 @@ Under Gamescope the game renders at the container resolution and the compositor 
 | The owner's phone runs Android 17 / One UI 9 | earlier reports [08](../08-claude-build-plan-fold7-runtime-layer.md), 11; [the kit's activation report](../../kit/gamenative/upstream-report-gta5-activation.md) | Its own logs say Android 16 (SDK 36), Qualcomm driver 512.800.39 (0x80320027) of April 2025, and 16 GB; One UI 9 exists for the model and is not installed, and updates are one-way ([research 12](../12-fold7-heat-fix/README.md)) | [F7] |
 | esync against ntsync, and core pinning, as A/B items | earlier reports 02, 11; kit manifest ("sync" test) | ntsync off cost 62% on one phone. Moving one worker thread to the prime cores gave no gain and +9 C on an 8 Elite handheld, in a run that did not pin a main thread | [other]; [8E] |
 | Turnip Gen8 V38 and DXVK 3.1.1 as the shipped defaults | earlier reports 02, [03](../03-running-recompiled-ports-and-open-questions.md), 08 | Turnip Gen8 V30 and DXVK 2.4.1-gplasync | [doc] |
-| Pass rule (1% low at least half the median) and a default target of 40 | kit | Too loose for a floor: use report 07's test | [inferred] |
+| Pass rule (1% low at least half the median) and a default target of 40 | kit | Too loose for a floor: use report 07's test. Since 2 December 2026 the kit's `bench` applies it and the GTA V manifest's cap is 30 | [inferred]; kit code [doc] |
 
 The claim-by-claim record is in [report 08](08-claims-ledger.md); the ledger of the earlier reports is [notes/prior-gtav.md](notes/prior-gtav.md).
 
 ## Open questions and what would settle them
 
-1. **Does the Legacy copy activate?** Steam's answer to a repeated key request or a support ticket. One start through Steam on a PC is an untested route.
+1. **Does the Legacy copy activate?** Steam's answer to a repeated key request or a support ticket. A start through Steam on a PC is no known fix (corrected 3 Dec 2026): the one report, on a Windows 11 PC, was cleared only by redeeming the key ([chain link 8](../../chain/08-gta-v-on-the-phone.md), L8.10).
 2. **What is the Fold 7's cold uncapped city rate, and is it CPU-bound?** One five-minute run with the limiter off, the HUD showing CPU usage, GPU usage and **Limiting factor**, and clocks logged over adb.
 3. **Does 30 hold for 30 minutes, and does 40 with the ladder pace better?** The A/B of section 4.
 4. **What does VSync Half give under Gamescope here, and is the panel at 120 Hz with GameNative in front?** One minute on Half with the limiter off; `adb shell getprop ro.surface_flinger.game_default_frame_rate_override`; a frame-time histogram at a 40 cap (report 07).

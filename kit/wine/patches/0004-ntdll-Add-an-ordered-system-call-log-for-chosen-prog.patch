@@ -1,6 +1,6 @@
 From 66301f14c2f0ecfa13f4f73e7322e871615675a6 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Tue, 1 Dec 2026 15:32:33 -0600
+Date: Tue, 01 Dec 2026 21:32:33 +0000
 Subject: [PATCH 4/6] ntdll: Add an ordered system call log for chosen programs
  (F7 builds).
 

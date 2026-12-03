@@ -1,9 +1,9 @@
 # Report 07: Closing the Open Challenges for Banana Native and Anka Native on the Galaxy Z Fold 7
 
 > **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned these claims made here; the [corrections log](../README.md#corrections-log) gives the current position for each:
-> - The Fold 7 runs Android 17 / One UI 9 (corrected by report 12)
+> - The Fold 7 may run Android 17 / One UI 9 (raised here as a possibility; report 12 read Android 16 on the owner's phone)
 > - A frame cap that steps down at thermal headroom 0.85 (corrected by report 12)
-> - The Switch 2 runner accepts caps of 60/30/20/15, and a 24 fps step would help (corrected by FPS research 03, 05)
+> - A 24 fps step would help (corrected by FPS research 03, 05)
 > - Draw distance Medium cuts the Castle Town market from 3,018 to 1,885 draws (corrected by FPS research 03)
 > - No Adreno 830 driver exposes mesh shaders (corrected by FPS research 03)
 > - Test a clip-on cooler on the cover side; a cooler helps a lot (corrected by FPS research 02)
@@ -11,6 +11,9 @@
 > - Use RAM saver Strong on the 12 GB Fold 7 (corrected by objects study)
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
 > - Build Prepare on a PC, an Anka exported-alias port, a mesh dispatch merge and an `onTrimMemory` profile (rejected by report 11: Prepare on a PC is in Banana since v0.2.0, Banana/Swap2 already have the alias, close mesh experiments gained about a tenth of the mesh compute at most, and foreground apps get no trim levels since Android 14; added 3 December 2026)
+> - The Fold 7's stock driver is most likely `0x80320040` (corrected by report 12: the owner's phone reads `0x80320027`, 512.800.39)
+> - Turnip is 1.5–2× slower than the system driver in Ocarina (corrected 3 December 2026: 22–25.6 against 18 fps in the one same test, on an Adreno 840)
+> - Anka issue #16 is a chip-ID problem that does not apply to the Fold 7 (corrected 3 December 2026: its readiness check passed; the maintainer reads it as the game's own code, like #12 on an Adreno 830)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md), [report 04](04-native-arm64-builds-vs-avx-translation.md), [report 05](05-day-one-system-for-new-recompilations.md) and [report 06](06-switch-2-games-natively-alongside-windows-stack.md). Lightly edited for this repository: quotations were shortened or paraphrased, first-person phrasing and the names of look-alike forks were removed, and the source list was appended at the end. Game files are out of scope. Nothing derived from a game may ever be published: no packs, shaders, caches or built game packages. General information, not legal advice.
 
@@ -39,13 +42,13 @@ Every number is labelled **[M]** (measured, with its source named), **[E]** (an 
 - The stock Adreno 830 driver exposes neither `VK_EXT_map_memory_placed` (sources above, plus Banana issue #34 on a Galaxy S25 Edge) nor `VK_EXT_mesh_shader`. Qualcomm's own product brief presents mesh shading as a new feature of the Snapdragon 8 Elite Gen 5, the generation after the Fold 7's chip.
 - Banana gets around the first with an "exported alias" fallback and handles the second with its compute lowering.
 - Banana's recommendation gate is `0x80320000` = 512.800.0.
-- The Fold 7's stock driver is most likely `0x80320040` (512.800.64), which passes the gate **[U]**. FauxVkDB, a community database, lists one Galaxy Z Fold7 report on the stock driver, dated 2026-11-15, but the version number in it was not confirmed in the source pass. Firmware trackers also list newer Android 17 builds for this phone, so read the version off the device.
+- The Fold 7's stock driver is most likely `0x80320040` (512.800.64), which passes the gate **[U]**. *Corrected (report 12):* the owner's phone reads `0x80320027` (512.800.39), an older build, which also passes the gate. FauxVkDB, a community database, lists one Galaxy Z Fold7 report on the stock driver, dated 2026-11-15, but the version number in it was not confirmed in the source pass. Firmware trackers also list newer Android 17 builds for this phone, so read the version off the device.
 
 **Priority order and plausible results**
 
 | # | Fix | Project | Fold 7 16 GB | Fold 7 12 GB |
 |---|---|---|---|---|
-| 1 | Use Banana v0.3.54 on the system driver with its **Recommended** settings: Performance preset, Full vegetation off, Draw distance Medium, 30 fps cap. | Banana (exists) | Kokiri Forest about 26–30 fps; indoors about 50. Measured on an Adreno 840; S25 phones (A830) log 30–48 fps medians **[M]**. Fold 7 sustained: 22–28 fps **[E]** | Same fps **[E]**; stability depends on the memory fixes below |
+| 1 | Use Banana v0.3.54 on the system driver with its **Recommended** settings: Performance preset, Full vegetation off, Draw distance Medium, 30 fps cap. | Banana (exists) | Kokiri Forest about 26–30 fps; indoors about 50 (the wiki's figures; Corrected (3 Dec 2026): the measured test gave 22–25.6 fps). Measured on an Adreno 840; S25 phones (A830) log 30–48 fps medians **[M]**. Fold 7 sustained: 22–28 fps **[E]** | Same fps **[E]**; stability depends on the memory fixes below |
 | 2 | Verify on the phone the mesh look-ahead and barrier-narrowing work that is already merged (`oot-perf`: about 446 → about 200 full barriers a frame, fewer split passes) | Banana / DroidPlay | −2 to −6 ms of GPU time **[E]**; the project itself claims no gain yet | same |
 | 3 | **Draw distance Medium/50** (draws 3,018 → 1,885; GPU 33.4 → 24.7 ms in Castle Town market) **[M, Adreno 840]** | Banana (exists); port to Anka | +4–8 fps in towns and fields **[E]** | also cuts memory |
 | 4 | **Anka on the stock driver**: remove the placed-map dependency (port Banana's exported-alias fallback; design in §3.2) | Anka (new work) | from about 14 fps on Turnip **[M, POCO F8 Pro]** to about 22–28 fps **[E]** | same |
@@ -56,7 +59,7 @@ Every number is labelled **[M]** (measured, with its source named), **[E]** (an 
 
 **Expected outcome:**
 
-- **16 GB Fold 7:** about 26–30 fps cold in Kokiri Forest on Banana with the system driver, about 22–26 fps after 15 minutes. That is an estimate scaled from Adreno 840 and S25 data; nobody has published a Fold 7 measurement.
+- **16 GB Fold 7:** about 26–30 fps cold in Kokiri Forest on Banana with the system driver, about 22–26 fps after 15 minutes. That is an estimate scaled from Adreno 840 and S25 data (Corrected (3 Dec 2026): the Adreno 840 test itself measured 22–25.6 fps cold, not 26–30); nobody has published a Fold 7 measurement.
 - **12 GB Fold 7:** the same fps, but stability over long sessions is the risk. Low-memory kills and the memory-map limit (`vm.max_map_count`, whose kernel default is 65,530) are documented on 12 GB S25 and Odin 3 units in Banana issues #236, #265, #338 and #357. Banana's own release notes still list "Ocarina of Time can still run out of memory on some phones" (#438) as a known issue.
 
 **Frame generation:** it's not worth it on this scene (§3.6). The base rate is too low and the GPU is already the bottleneck.
@@ -78,12 +81,12 @@ Abbreviations:
 | B: hand-over / new key | **Confirmed** by the project's wiki ("Updates") and releases page: on 30 Nov 2026 the founder handed the project to a team led by Wick3dPhant0m; v0.3.54 (28 Nov) is the last release signed with the old key; the new team's app is a one-time reinstall | Signing-key change | Wiki "Project hand-over": back up saves, Export pack, install the new app, Import pack, Restore saves | Self-build signed with your own key (§3.7) | Stops key rotations from mattering | S–M | H | Check the APK certificate SHA-256 before installing | Self-built |
 | B: GitHub repo gone | The Forgejo page describes itself as a temporary home while the GitHub repository is unavailable. Several look-alike copies exist on the same forge and on GitHub | Hosting | Pin the moceure/BananaNative tag | Record the tag and its hash in this repo (no binaries) | — | S | H | Verify the tag commit | Pinned |
 | B: 1,372 commits / 122 PRs; AI-written | The README says most of the code was written with an AI coding assistant and tested by hand | Review capacity | clang-tidy ratchet already in CI (PR #425); unit tests `t_android_*` | Sanitiser + fuzz CI (§4.5) | Fewer crashes | M | M | CI green | Hardened |
-| A: needs Turnip on the A830 (placed maps) | **Confirmed** by Anka's README and issue #12: the stock A830 driver doesn't report the extension, so the readiness check fails | Guest pools mapped at fixed guest addresses through `vkMapMemory2` + `VK_MEMORY_MAP_PLACED_BIT_EXT` | Banana's exported-alias path (`vka_fd_alias.h`): exported memory, mapped by the host at the guest address | Port to Anka (§3.2) | Unlocks the stock driver: about 1.5–2× **[E]** | M | M | Readiness check passes on stock; fps | Runs on the stock driver |
+| A: needs Turnip on the A830 (placed maps) | **Confirmed** by Anka's README and issue #12: the stock A830 driver doesn't report the extension, so the readiness check fails | Guest pools mapped at fixed guest addresses through `vkMapMemory2` + `VK_MEMORY_MAP_PLACED_BIT_EXT` | Banana's exported-alias path (`vka_fd_alias.h`): exported memory, mapped by the host at the guest address | Port to Anka (§3.2) | Unlocks the stock driver: about 1.5–2× **[E]** (*Corrected (3 Dec 2026):* the ratio is the wiki's; the one same test gave about 1.2–1.4×, and report 11 rejected the port) | M | M | Readiness check passes on stock; fps | Runs on the stock driver |
 | A: about 14 fps Kokiri | **[M]** POCO F8 Pro, Adreno 830, Turnip, 59.1 ms; the README says 20 fps is not reached | Turnip path + NDSR networks + per-draw cost | NDSR bilinear stand-in (`DM_VK_NDSR_STANDIN`): 127.4 → 92.9 ms **[M]**; "Ground plants" Lowest: 78.8 → 55–56 ms **[M]** | Stock driver + Banana's mesh batching | 22–28 fps **[E]** | M | M | `DM_VK_GPUPROF` | ≥ 24 fps |
-| A: issue #16 crash at launch, V38, POCO F7 | Open. POCO F7 = Snapdragon 8s Gen 4 = **Adreno 825** (not an 830) | Probably V38 builds that lack or mishandle the A825 chip ID. Other Turnip builders add the A825 as a separate entry (Droid-Deck's driver notes), and a related "V38-patched" build reported the chip as unsupported (Xendroid-Plus PR #108) | Use a build with an A825 entry (Banners-Turnip A8xx lists 825) | Readiness check: create the device and report "GPU unsupported by this driver" instead of crashing | Clear error, no crash | S | M | Not applicable to the Fold 7 (A830) | Closed: wrong-driver error |
+| A: issue #16 crash at launch, V38, POCO F7 | Open. POCO F7 = Snapdragon 8s Gen 4 = **Adreno 825** (not an 830). *Corrected (3 Dec 2026):* its readiness check passed, and the maintainer (27 Nov) reads the log as a crash in the game's own code while loading cutscene textures, like issue #12 on an Adreno 830 (HONOR Magic7 Pro, mainline Turnip v32); both on a Turnip build other than Anka Turnip | Probably V38 builds that lack or mishandle the A825 chip ID (not supported: see the column before). Other Turnip builders add the A825 as a separate entry (Droid-Deck's driver notes), and a related "V38-patched" build reported the chip as unsupported (Xendroid-Plus PR #108) | Use a build with an A825 entry (Banners-Turnip A8xx lists 825) | Readiness check: create the device and report "GPU unsupported by this driver" instead of crashing | Clear error, no crash | S | M | May apply to a Fold 7 running Anka on a Turnip build other than Anka Turnip (corrected 3 Dec 2026) | Open upstream |
 | A: white glow 10 s, plants after 45 s | Known issue in 0.3.0 | Pipelines compiled on first use; mesh compute forms not ready yet | Banana: hold an object in all passes or none; cheapest-first queue (`DM_VK_PSO_CHEAP`) | Per-driver prewarm list (§4.3) | Gone on second start **[E]** | S | M | Video the first 60 s | Fixed |
 | A: low resolution / shimmering | Shimmer and pop-in listed; SMAA weights all zero | NDSR network replaced by bilinear; SMAA blend weights zero | — | Fix SMAA (a translator bug is the likely cause); optional SGSR 2 (§3.6) | Image quality | M | L | Screenshots | Improved |
-| Turnip 1.5–2× slower | **[M]** B: 18 fps / 53 ms on V39 Patched vs about 26–30 on the system driver. Banana's release notes list "Ocarina of Time is slow on Turnip drivers" as a known issue | (1) emulated timelines: `vkQueueSubmit` blocks about one GPU frame on Turnip v32; (2) raw global loads, one block each, in vertex shaders (2 µs vs 0.03 µs per vertex); (3) ir3 spilling (48 registers); (4) sysmem in mesh passes when emulated by the driver | Translator fix branch `oot30-xlate`: probe 158 → 53 ms on Turnip **[M]** | Upstream ir3 work; avoid driver-side mesh emulation | Narrows the gap **[E]** | L | M | A/B per driver | System driver default |
+| Turnip 1.5–2× slower | **[M]** B: 18 fps / 53 ms on V39 Patched vs about 26–30 on the system driver (Corrected (3 Dec 2026): the same test gave 22–25.6 fps on the system driver, about 1.2–1.4×, Adreno 840). Banana's release notes list "Ocarina of Time is slow on Turnip drivers" as a known issue | (1) emulated timelines: `vkQueueSubmit` blocks about one GPU frame on Turnip v32; (2) raw global loads, one block each, in vertex shaders (2 µs vs 0.03 µs per vertex); (3) ir3 spilling (48 registers); (4) sysmem in mesh passes when emulated by the driver | Translator fix branch `oot30-xlate`: probe 158 → 53 ms on Turnip **[M]** | Upstream ir3 work; avoid driver-side mesh emulation | Narrows the gap **[E]** | L | M | A/B per driver | System driver default |
 | Mesh shaders not native on A830 | Confirmed: the stock driver and 891.14 don't advertise `VK_EXT_mesh_shader`. Qualcomm introduces mesh shading with the 8 Elite Gen 5 | Driver and platform generation | Runner-side compute lowering (B and A) | Batched lowering + static-output cache (§3.1) | 3–7 ms **[E]** | M–L | M | `DM_VK_MESH=0` A/B | Optimised lowering |
 | "891.x has a mesh pipeline gated on A830" | **No public evidence.** 891.14 simply doesn't advertise it, and Qualcomm markets mesh shading as new in the following generation | — | — | Don't pursue; it's proprietary | — | — | H | — | Closed: unverified |
 | Shaders 42.3–42.85k; first-start stalls | **[M]** B: 42,766 of 42,852 shaders build; Turnip compiles of 6–22 s per shader | Driver pipeline creation on the phone | Background compile (v0.3.40), capped 90 s screen | Per-driver cache + recorded-pipeline prewarm on the charger | §3.4 | M | M | Count `-13` errors and pipeline seconds | Under 90 s |
@@ -91,7 +94,7 @@ Abbreviations:
 | A Prepare on the phone | Anka's v0.2.0 release notes say about 3 hours for Ocarina on a POCO F8 Pro **[M]**. A later README figure of about an hour was not re-checked **[U]** | Single-threaded translation | DroidPlay multi-core packer: 51 → about 7 min **[M, per report 06]** | Parallel `pack_android.py` on PC | — | S | M | — | PC-first |
 | Memory 9–10 GB on 12 GB | **[M]** A: about 10 of the phone's 10.9 GiB in use; 9.6 GB with the RAM saver (README). B: images 1.8–2.4 GiB, guest heap about 2 GiB | §3.3 | RAM saver Strong, soft textures, partial placement; file-backed texture pools (DroidPlay PR #296) | 12 GB profile (§3.3) | −1 to −1.5 GB **[E]** | M | M | `[mem] rss:` lines over 30 min | No kill in 30 min |
 | Memory-map exhaustion | **[M]** #357: 66,085 maps against a limit of 65,530; scudo about 32k, kgsl 9k | Heap blocks with guard pages; driver CPU maps | `DM_VK_COALESCE_PCT`; prewarm pause at half the limit | scudo tuning + kgsl map reuse (§3.3) | Removes the crash class **[E]** | M | M | `DM_VK_MAPS_HIST` | Closed |
-| Thermals / speed tied to fps | **[M]** B: 51 → 62–64 °C capped at 30. A's README: at a low frame rate the game now runs at about 0.8–1.0 of normal speed. B has an "Unlocked frame rate" option | Game step tied to the present interval | B's Unlocked frame rate patch | Thermal-driven cap (§3.5) | Sustained steadiness | S | M | 30-min log | Done |
+| Thermals / speed tied to fps | **[M]** B: 51 → 62–64 °C capped at 30 (game note, 10 Nov 2026; phone and sensor not named). A's README: at a low frame rate the game now runs at about 0.8–1.0 of normal speed. B has an "Unlocked frame rate" option | Game step tied to the present interval | B's Unlocked frame rate patch | Thermal-driven cap (§3.5) | Sustained steadiness | S | M | 30-min log | Done |
 | Frame generation needs `Lossless.dll` | Confirmed (both READMEs) | Proprietary | Qualcomm's ANF frame generation (8 Elite Gen 6 and higher only, per Qualcomm); FSR 3.1 frame interpolation | Not recommended (§3.6) | — | — | H | — | Won't fix |
 | No Fold 7 measurements | Still none from either runner. FauxVkDB lists one Fold7 stock-driver report (2026-11-15) | — | — | §6 checklist | — | S | H | — | Published |
 
@@ -174,7 +177,7 @@ How much dedicated GPU memory the Adreno 830 has is described differently by dif
   - Vulkan 1.3.284.
   - Does **not** expose `VK_EXT_mesh_shader`, `VK_EXT_map_memory_placed`, `VK_EXT_graphics_pipeline_library`, `VK_KHR_pipeline_binary` or `VK_EXT_external_memory_host`.
   - **Does** expose `VK_ANDROID_external_memory_android_hardware_buffer` and `VK_KHR_map_memory2`.
-- Report 06's "0800.64.8" is consistent with 512.800.64.
+- The "0800.64.8" of reports 02 (§2.3) and 03 (B1) is consistent with 512.800.64 (Corrected (3 Dec 2026): this line credited it to report 06).
 - **Firmware caveat (new).** SamFW lists an Android 17 / One UI 9 build for the US model (SM-F966U) dated September 2026, and SamMobile lists Android 17 builds for it in October and November 2026. A phone on those builds may carry a different driver.
 - **Check on the device:** Banana's Settings › Readiness check prints `driver.version=0x…`. Confirm it is ≥ `0x80320000`, and note whether "placed maps" reads "no (exported alias)".
 
@@ -291,7 +294,7 @@ How much dedicated GPU memory the Adreno 830 has is described differently by dif
 **Speed tied to frame rate:**
 
 - Anka's dynamic-resolution analysis shows the frame budget is indexed by the present interval.
-- At 13 fps on the network path, game speed was 0.61–0.62×. With NDSR stand-ins every level ran at 1.00–1.02× **[M]**. Anka's README summarises it: at a low frame rate the game now runs at about 0.8–1.0 of normal speed, where it used to run at about a quarter at 15 fps.
+- At 13 fps on the network path, game speed was 0.61–0.62× (Anka's game note, 14 Nov 2026, a POCO F8 Pro with Adreno 830). With NDSR stand-ins every level ran at 1.00–1.02× **[M]**. Anka's README summarises it: at a low frame rate the game now runs at about 0.8–1.0 of normal speed, where it used to run at about a quarter at 15 fps.
 - Banana's **Unlocked frame rate** patch makes game logic follow real time.
 - **Use both:** keep frames above about 20 fps, and turn on Unlocked frame rate for sub-30 scenes.
 
@@ -326,7 +329,7 @@ How much dedicated GPU memory the Adreno 830 has is described differently by dif
 | Qualcomm Adreno Neural Fusion (super resolution + frame generation) | public SDK on GitHub | colour, depth, motion vectors | **No.** Qualcomm says it is supported on Snapdragon 8 Elite Gen 6 and higher |
 | Snapdragon GSR 2 | BSD-3-Clause | low-resolution colour, depth and motion vectors | yes; Qualcomm measured its two-pass fragment variant at about 0.9–1.1 ms on an 8 Gen 3 |
 | Arm ASR (derived from FSR 2 v2.2.2) | MIT, open source since March 2025 | as FSR 2 | yes |
-| Lossless (current) | proprietary DLL | colour only | yes; cost real frames: 21–26 → 14.7 base fps **[M]** |
+| Lossless (current) | proprietary DLL | colour only | yes; cost real frames: 21–26 → 14.7 base fps **[M]** (a player's Xiaomi M154FF, Banana issues #97 and #98; corrected 3 Dec 2026) |
 
 **Verdict:** don't build frame generation for this title on the Fold 7.
 
@@ -532,7 +535,7 @@ How much dedicated GPU memory the Adreno 830 has is described differently by dif
 - Whether native mesh shading can work on an A830 under KGSL **[U]**.
 - Whether Banana's 12 GB caps reach the stable line under the new maintainer **[U]**.
 - Real Fold 7 fps and memory data: none published yet.
-- The licence header of `vka_fd_alias.h`, and Anka issue #16's root cause **[U]**.
+- The licence header of `vka_fd_alias.h`, and Anka issue #16's root cause **[U]** (*3 Dec 2026:* the maintainer reads it as the game's own code, linked to #12 on an Adreno 830; both open).
 - Whether Game Optimizing Service throttles these apps, and whether RAM Plus changes anything on this phone **[U]**.
 
 ---

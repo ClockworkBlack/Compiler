@@ -9,6 +9,7 @@
 > - GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) (corrected by FPS research 04)
 > - Android 17 broke custom drivers, so the Fold 7 needs GameNative PR #2520 now (corrected by FPS research 06)
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
+> - Banana Native was measured at about 26–30 fps in Kokiri Forest on an Adreno 840 (corrected 3 December 2026: that is its wiki's figure; the one test in its game note gave 22–25.6 fps against 18 on Turnip)
 
 > Research report compiled by Claude on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md) through [report 07](07-closing-open-challenges-banana-anka.md). Device: Samsung Galaxy Z Fold 7, model **SM-F966U1** (US unlocked). It turns reports 01–07 into a buildable plan for a "Wine/Proton-like" layer covering GTA V, the Switch 2 *Ocarina of Time* recompiles and NFL Street Reborn. Labels: **measured** = a named source measured it; **estimate** = a projection; **unverified** = claimed, not reproduced. General information, not legal advice.
 
@@ -67,7 +68,7 @@ Every piece a "Proton for Android" needs already exists and is moving fast. Game
 | 3 | Valve ARM64 Proton / Steam Frame runtime | DroidDeck already runs ARM64 Steam, Proton Experimental ARM64 and DroidDeck-Proton (steamrt4 arm64) | Nothing | — | No Fold 7 data | Third-party app | **Test, don't build** (A/B for the Rockstar launcher) |
 | 4 | Pure-ARM64 container for self-built Windows-ARM64 ports | Possible since proton-wine PR #122 (9 Nov) | Preset that skips FEX + DLL routing (B1) | llvm-mingw aarch64 | None | Small | **Adopt as a preset** |
 | 5 | glibc Linux-ARM64 runner without Wine | DroidDeck glibc env; Termux:X11 + Turnip (A830 artefacts, report 03) | Per-port packaging | CMake | None | Medium | **Defer** |
-| 6 | Android-native hosts per toolchain | Banana/Anka (Switch 2), SoH (N64 OoT), Dolphin, Recompia pattern | Shared N64Recomp/RT64 host (report 05); later Triforce android-arm64 | NDK, CMake, Gradle | **Measured** Banana ~26–30 fps Kokiri (Adreno 840, report 06) | Mostly GPL-3.0 | **Adopt** for console-derived games |
+| 6 | Android-native hosts per toolchain | Banana/Anka (Switch 2), SoH (N64 OoT), Dolphin, Recompia pattern | Shared N64Recomp/RT64 host (report 05); later Triforce android-arm64 | NDK, CMake, Gradle | **Measured** Banana ~26–30 fps Kokiri (Adreno 840, report 06). *Corrected (3 Dec 2026):* the wiki's figure; the game note's one test gave 22–25.6 fps | Mostly GPL-3.0 | **Adopt** for console-derived games |
 | 7 | Newer ideas | Gamescope on Android, X++ (Ludashi 5.0), DXVK 3.2 present timing; desktop Wine Wayland driver | A direct-ANativeWindow Wine driver | — | None on Android | Very high | **Reject for now**; two projects are already solving presentation |
 
 **Recommended combination:** 1 + 4 + 6, with 2 reduced to content-pack CI and 3 used as an A/B test bed.
@@ -171,7 +172,7 @@ F7RK
 
 ### 4.2 Ocarina of Time — Switch 2 remake
 
-1. **Best today:** Banana Native on the Qualcomm system driver (~26–30 fps Kokiri, **measured** on Adreno 840; Galaxy S25 logs 30–48 fps medians). Back up saves before moving past v0.3.54 (last old-key build). 12 GB: 30 fps cap, close everything else. Anka Native on Turnip (12.7–16.2 fps on A830) is the backup.
+1. **Best today:** Banana Native on the Qualcomm system driver (~26–30 fps Kokiri, **measured** on Adreno 840; Galaxy S25 logs 30–48 fps medians; *corrected (3 Dec 2026):* the 26–30 is the wiki's figure, and the game note's one test gave 22–25.6 fps). Back up saves before moving past v0.3.54 (last old-key build). 12 GB: 30 fps cap, close everything else. Anka Native on Turnip (12.7–16.2 fps on A830) is the backup.
 2. **With builds:** B10 plus report 07's exported-alias memory port for Anka. Long term, B11 could beat the runners (**estimate**, unproven).
 3. **Windows x64 recompile under FEX (measure-first, don't ship):** build Hookshot/Triforce for Windows x64 on the PC from your own copy; import as a GameNative custom game (native Vulkan 1.3); needs Turnip A8xx with mesh emulation. Measure time-to-title, Kokiri fps, RSS and crashes over 3 × 10 min. Kill criteria: < 15 fps or > 11 GB resident. Expect it to lose to Banana (**estimate**).
 4. **N64 "OoT: Recompiled" v0.6.2:** Windows x64, RT64 on D3D12; GameNative custom-game test possible but **unverified**. Ship of Harkinian on Android is the proven native route.

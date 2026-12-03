@@ -8,6 +8,8 @@
 > - Fold 7 stress stability is "roughly 45–64%" (corrected by FPS research 02)
 > - Leave frame generation off below a 25 fps base (corrected by FPS research 05)
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
+> - Turnip is 1.5–2× slower than the system driver in Ocarina (corrected 3 December 2026: 22–25.6 against 18 fps in the one same test, on an Adreno 840)
+> - Anka issue #16 does not apply to the Fold 7 (corrected 3 December 2026: the maintainer reads it as the game's own code, like #12 on an Adreno 830)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md), [report 04](04-native-arm64-builds-vs-avx-translation.md) and [report 05](05-day-one-system-for-new-recompilations.md). It corrects several items in report 05 (table in §1). Lightly edited for this repository: quotations were shortened or paraphrased, first-person phrasing and private usernames were removed, and the source list was appended at the end. Mirrors, look-alike repositories, third-party download and launcher pages, unvetted forks and low-quality secondary sites were left out of that list. Measured facts are kept apart from inference and estimates. No dumping procedure is given or endorsed. General information, not legal advice.
 
@@ -18,12 +20,12 @@
 > - The claim that Qualcomm's 891.14 driver hides a working mesh-shader pipeline on the Adreno 830 has no public evidence behind it.
 > - The Fold 7 may now be on Android 17 / One UI 9, so check the Android version and GPU driver on the phone first.
 
-The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today is **Banana Native on Qualcomm's own (system) driver with the "Performance" preset**. The project measures about 26–30 fps in Kokiri Forest and about 50 fps indoors on that driver. Anka Native is the fallback for 12 GB phones. The faster long-term route is a PC-prepared pack plus contributions to Banana Native's mesh and memory paths. Everything installs as ordinary per-app APKs with app-private GPU drivers, so the GameNative/Proton stack for GTA V is untouched.
+The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today is **Banana Native on Qualcomm's own (system) driver with the "Performance" preset**. The project's wiki gives about 26–30 fps in Kokiri Forest and about 50 fps indoors on that driver (Corrected (3 Dec 2026): the measured test in its game note gave 22–25.6 fps in Kokiri Forest, on the maintainers' Adreno 840 phone). Anka Native is the fallback for 12 GB phones. The faster long-term route is a PC-prepared pack plus contributions to Banana Native's mesh and memory paths. Everything installs as ordinary per-app APKs with app-private GPU drivers, so the GameNative/Proton stack for GTA V is untouched.
 
 ## TL;DR
 
 - **Play now:** Banana Native v0.3.54 (28 Nov 2026), on the system driver, with the Performance preset and frame generation off. Prepare the pack on a PC.
-  - The project's Ocarina wiki page gives about 26–30 fps in Kokiri Forest on Qualcomm's driver and about 50 indoors. On Turnip V39 Patched the same spot ran 18 fps.
+  - The project's Ocarina wiki page gives about 26–30 fps in Kokiri Forest on Qualcomm's driver and about 50 indoors. On Turnip V39 Patched the same spot ran 18 fps. *Corrected (3 Dec 2026):* the 18 fps comes from the game note's test of 12 Nov 2026 on the maintainers' Adreno 840 phone, where the system driver ran 22 fps at Quality, 24.4 at Performance and 25.6 at Max performance: about 1.2–1.4× Turnip, not 26–30 against 18.
   - Samsung S25 phones (the same SM8750-AC chip as the Fold 7) log 30–48 fps medians on the system driver.
   - Expect roughly 20–28 fps sustained on a Fold 7 once it heats up. That is an estimate, not a measurement.
   - On 12 GB models, turn on RAM saver (Strong) and use the preview line, which adds lower Ocarina memory caps for 12 GB phones.
@@ -52,7 +54,7 @@ The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today 
 | Longshot | v3.2.0 | v3.2.0 confirmed (Linux AppImage uploaded 24 Nov 2026, GPL-3.0). Its changes are being merged into Hookshot |
 | NX2navi → Triforce | v0.12.0 | v0.12.0 was NX2navi's last version (15 Nov). NX2navi merged into **Triforce** (git.triforceproject.com, GPL-3.0) |
 | Banana Native | 0.3.12 era, Ocarina "experimental" | **v0.3.54 stable (28 Nov 2026)**, 11 games in the README. Ocarina is still Experimental, but the README says it plays on the system driver and on Turnip with full foliage. **The lead maintainer changes to Wick3dPhant0m on 30 Nov 2026**, with a new signing key (§2) |
-| Stock driver | neither the stock driver nor Turnip exposes mesh shaders | Still true for `VK_EXT_mesh_shader` on the A830. But Banana Native now *recommends* the system driver for Ocarina (from driver version 0x80320000) and calls Turnip 1.5–2× slower here |
+| Stock driver | neither the stock driver nor Turnip exposes mesh shaders | Still true for `VK_EXT_mesh_shader` on the A830. But Banana Native now *recommends* the system driver for Ocarina (from driver version 0x80320000) and calls Turnip 1.5–2× slower here (its game note's one test: 22–25.6 against 18 fps, about 1.2–1.4×; corrected 3 Dec 2026) |
 | GameNative Proton | 11.0-2 rebuild 10 | **Rebuild 12 + FEX 2611-gn-7** became the default for new containers (PR #2454, merged 17 Nov 2026). Proton-wine **11.0-3** builds appeared on 26 Nov 2026 |
 | Anka Native's repository | linked a look-alike copy | The author's repository is **EddizEge/AnkaNative** |
 | "25–30 fps" press figure | reported as a frame rate | It was frame-generated: about 15 fps base, per 9to5Google (§3.3) |
@@ -94,7 +96,7 @@ The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today 
 - **What you supply.** Your own copy of the game as a folder or a `.nup` file. Encrypted retail formats don't work. No keys or firmware are used.
 - **Ocarina status.**
   - README (v0.3.54): about 30 fps in Kokiri Forest and 50 indoors, on the system driver and on Turnip, with full foliage.
-  - Wiki: about 26–30 fps in Kokiri Forest on Qualcomm's driver. The same spot ran 18 fps (GPU 53 ms) on Turnip V39 Patched.
+  - Wiki: about 26–30 fps in Kokiri Forest on Qualcomm's driver. The same spot ran 18 fps (GPU 53 ms) on Turnip V39 Patched. *Corrected (3 Dec 2026):* in that test the system driver ran 22–25.6 fps (game note, 12 Nov 2026, Adreno 840).
   - The author's test phone is a Snapdragon 8 Elite Gen 5 (Adreno 840) with 16 GB, *not* an A830.
   - First starts can sit on the loading screen for minutes, then run at 1–20 fps with black frames until the pipeline cache fills. Changing the driver resets that cache.
 - **Features.** On-screen controls, gamepad, frame-rate cap, resolution presets, performance overlay, Turnip downloads, save backups, pack export/import, and inner/outer-screen support for foldables (v0.3.40). Frame generation is ported from Eden/lsfg-vk and needs the user's own copy of a proprietary DLL, which is not included.
@@ -115,7 +117,7 @@ The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today 
 - **Known issues in 0.3.0.** A white glow for about 10 s on first start; mesh-drawn plants appear after about 45 s. Earlier builds had a low internal resolution and shimmering.
 - **Preparing on the phone** (0.2.0 notes): code rewrite about 3 min, shader scan about 35 min, then translation at about 5 shaders a second, so 2–2.5 hours for all 42,346.
 - **Trust.** Release 0.1.1 publishes a signing-certificate SHA-256, and releases ship `SHA256SUMS.txt`. Look-alike repositories re-host the release notes; use only EddizEge/AnkaNative.
-- **A crash report to note.** Issue #16: a POCO F7 (Snapdragon 8s Gen 4, 12 GB) with Turnip Gen8 V38 crashed at launch on 0.3.0. *Corrected:* that phone has an Adreno 825, not an 830, so this does not apply to the Fold 7 ([report 07](07-closing-open-challenges-banana-anka.md), §2).
+- **A crash report to note.** Issue #16: a POCO F7 (Snapdragon 8s Gen 4, 12 GB) with Turnip Gen8 V38 crashed at launch on 0.3.0. *Corrected:* that phone has an Adreno 825, not an 830 ([report 07](07-closing-open-challenges-banana-anka.md), §2). *Corrected again (3 Dec 2026):* its readiness check passed, and Anka's maintainer (27 Nov) reads the log as a crash in the game's own code while it loads cutscene textures, like issue #12 on an Adreno 830 phone (HONOR Magic7 Pro, mainline Turnip v32). Both used a Turnip build other than Anka Turnip, and both are open, so it may also hit a Fold 7 running Anka on such a build.
 - **One hands-on comparison.** A viewer comment on a video (POCO F8 Ultra 16 GB, the same Turnip build on both apps) found Anka smoother and close to 30 fps in places, and Banana slow. This is anecdotal, and it predates Banana's system-driver recommendation.
 
 **OoT Native**
@@ -155,10 +157,10 @@ The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today 
   - Anka's author measured 59.1 ms of GPU time per frame on an A830 (report 05).
   - **Inference:** the cost is in geometry, mesh work and draw count, not pixels. Upscalers buy little.
 - **Mesh shaders.** The game has 20 task shaders and 500 mesh shaders (OoT Native issue #2). On the A830 every one is lowered to compute, either in the runner or in a patched Turnip.
-- **Driver quality.** Turnip is 1.5–2× slower than the system driver for Ocarina. In one test the custom-loaded Qualcomm 891.11/891.14 builds skipped 16–49% of draws (foliage compute).
+- **Driver quality.** Turnip is 1.5–2× slower than the system driver for Ocarina, by the wiki (Corrected (3 Dec 2026): the one same-test figure is 22–25.6 against 18 fps, about 1.2–1.4×, on an Adreno 840; on an Adreno 830 the game note puts Turnip v27.0.0-R3 about 20% behind). In one test the custom-loaded Qualcomm 891.11/891.14 builds skipped 16–49% of draws (foliage compute).
 - **Shader and pipeline compilation.** Ocarina has about 42,300–42,850 shaders. First starts stutter until the pipeline cache (about 114–146 MB) fills, and any driver change resets it. Since v0.3.40 Banana builds shaders in the background; v0.3.52-preview adds a "Compiling shaders" screen capped at 90 s.
 - **Memory.** About 9–10 GB resident on a 12 GB device that leaves about 10.9 GiB to Android. Android's low-memory killer closed Ocarina on a 12 GB Galaxy S25 (issues #236, #338).
-- **Thermals.** Capped at 30 fps in Link's house, the test phone rose from 51 to 62–64 °C over a run. Reviews measured the Fold 7's 3DMark stress stability at 45.4% (HotHardware) and 64.3% (SlashGear); TechAdvisor reported 52%, and far lower in a warm room. Expect clocks to fall within about 10–15 minutes.
+- **Thermals.** Capped at 30 fps in Link's house, the test phone rose from 51 to 62–64 °C over a run (Banana's game note, 10 Nov 2026; it names neither the phone nor the sensor). Reviews measured the Fold 7's 3DMark stress stability at 45.4% (HotHardware) and 64.3% (SlashGear); TechAdvisor reported 52%, and far lower in a warm room. Expect clocks to fall within about 10–15 minutes.
 
 ### 3.2 Mesh shaders on Adreno 8xx
 
@@ -167,10 +169,10 @@ The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today 
 | Upstream Mesa Turnip (A830) | **No `VK_EXT_mesh_shader`.** faux123's A8xx Turnip notes list it as not exposed on the Adreno 830 |
 | Banners-Turnip A8xx | Carries a patch that emulates mesh shaders with compute: task and mesh shaders run as compute into a ring that a generated vertex shader draws. **Cost:** render passes with mesh draws use sysmem (no GMEM tiling), which means extra memory bandwidth and barriers |
 | Native A8xx mesh path (airidosas252/turnip-patches) | Adds `VK_EXT_mesh_shader` with a native path that is enabled only when the kernel has enabled the AQE. Developed on an X2 Elite laptop and an Adreno 840; **not shown on an A830 or on Android's KGSL kernel driver.** [Report 07](07-closing-open-challenges-banana-anka.md), §3.1, explains what the AQE is |
-| Qualcomm proprietary | An A830 stock driver (512.800.48) lacks the extension. A community issue (Adreno-Tools-Drivers #8, written with AI help) claims driver 891.14 contains a full mesh pipeline that is switched off on the A830. *Corrected:* no public evidence supports this, and Qualcomm presents mesh shading as new in the following chip generation. Don't pursue it |
+| Qualcomm proprietary | An A830 stock driver (512.800.48) lacks the extension (*3 Dec 2026, unchecked:* if this was `0x80320048`, that is 512.800.72). A community issue (Adreno-Tools-Drivers #8, written with AI help) claims driver 891.14 contains a full mesh pipeline that is switched off on the A830. *Corrected:* no public evidence supports this, and Qualcomm presents mesh shading as new in the following chip generation. Don't pursue it |
 | Runners | Banana, Anka, OoT Native and DroidPlay all lower task and mesh shaders to compute themselves |
 
-**Fastest today:** the runner's own compute lowering on Qualcomm's system driver. Banana's measurements put it 1.5–2× ahead of Turnip.
+**Fastest today:** the runner's own compute lowering on Qualcomm's system driver. Banana's wiki puts it 1.5–2× ahead of Turnip (Corrected (3 Dec 2026): about 1.2–1.4× in the one same-test measurement, on an Adreno 840).
 
 **What next:** a native A8xx mesh path in Turnip for the A830 is plausible but has no date. It is speculative.
 
@@ -179,7 +181,7 @@ The best way to play the Switch 2 remake of *Ocarina of Time* on a Fold 7 today 
 - **Banana Native.**
   - Resolution presets: Quality (1920×1080 window, dynamic), Balanced (1080p window, 720p scene), Performance (720p window, about 960×540 scene).
   - Frame generation: 2×/3×/4×, or a 60/90/120 target, with some added latency. It needs the user's own proprietary DLL and pauses under 10 fps.
-  - One Ocarina data point: 21–26 fps with frame generation off fell to a 14.7 fps base with it on. It costs real frames on a GPU-bound title.
+  - One Ocarina data point: 21–26 fps with frame generation off fell to a 14.7 fps base with it on (Corrected (3 Dec 2026): a player's report on a Xiaomi M154FF, Banana issues #97 and #98 of 10 Nov 2026, not the project's measurement). It costs real frames on a GPU-bound title.
 - **Anka Native.** A "3D resolution › Lowest" option.
 - **The press figure of 25–30 fps.** Android Authority reported it from a community tester on a POCO F7 Ultra using frame generation and custom drivers. 9to5Google (10 Nov 2026) says the game was really running at around 15 fps and being interpolated to look like 30. Treat it as a claim, not a measurement.
 - **Recommendation:** frame generation off on the Fold 7 until the base rate is ≥ 25 fps. At a 15 fps base, interpolation adds about one to two base frames of latency (about 65–130 ms; an inference from the frame time) and makes artefacts visible.

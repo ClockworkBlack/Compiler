@@ -6,6 +6,7 @@
 > - Clocks fall after about 10–15 (or 10–20) minutes (corrected by FPS research 02)
 > - Test a clip-on cooler on the cover side; a cooler helps a lot (corrected by FPS research 02)
 > - Bypass charging needs the app in Gaming Hub and belongs in the best setup (corrected by FPS research 02)
+> - GameNative's crowd data is self-reported (corrected 3 December 2026: play sessions the app records)
 > - Samsung's GOS may throttle sideloaded apps (unverified) (corrected by FPS research 02)
 > - Population Variety and Texture Quality are frame-rate levers in GTA V (corrected by FPS research 04)
 > - GTA V Enhanced is experimental (and, in the kit notes, the edition that may start) (corrected by FPS research 04)
@@ -193,7 +194,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 
 ### 4. Real-world GTA V performance on Snapdragon 8 Elite phones
 
-**GameNative's crowd-sourced "Will it run" database** (sessions from the 180 days to November 29, 2026) is the most useful source. A session counts as "playable" at ≥15 FPS for >60 seconds, and GameNative itself says that does not mean smooth.
+**GameNative's "Will it run" database** (sessions from the 180 days to November 29, 2026) is the most useful source. *Corrected (3 Dec 2026):* its figures are play sessions the app records, each with its frame rate, not players' own reports; players' ratings are used separately (gamenative.app). On 3 Dec 2026 it listed GTA V Legacy on the Galaxy Z Fold7 as Unreliable, 147 of 219 sessions playable (67%). A session counts as "playable" at ≥15 FPS for >60 seconds, and GameNative itself says that does not mean smooth.
 
 | GTA V edition | Device | Sessions | Playable | Median FPS | Verdict |
 |---|---|---|---|---|---|
@@ -360,7 +361,7 @@ You can't legally recompile a closed-source Windows game like GTA V into a nativ
 ## Caveats
 
 - **Fast-moving software:** GameNative, the Winlator forks and the A8xx Turnip builds changed weekly through November 2026. Version-specific advice may age within weeks.
-- **Self-reported data:** GameNative's database is crowd-sourced. It doesn't publish per-session resolution, driver or Box64 settings, and its "playable" threshold is deliberately low. YouTube, Reddit and Facebook claims couldn't be independently checked.
+- **Crowd data:** GameNative's database is built from play sessions the app records on players' phones (Corrected (3 Dec 2026): this said "self-reported"). It doesn't publish per-session resolution, driver or Box64 settings, and its "playable" threshold is deliberately low. YouTube, Reddit and Facebook claims couldn't be independently checked.
 - **Low-quality benchmark sites:** several sites claiming "1080p 60 FPS GTA V" on 8 Elite give no methodology. They are treated as unreliable here.
 - **Reports, not announcements:** the GTA VI PC date (Q1 2027) is a GamesBeat report, not a Rockstar announcement. GTA VI on PS Plus Premium cloud and GTA V's Game Pass exit come from secondary sources.
 - **Samsung GOS:** the ~300 MHz GPU downclock claim comes from a third-party project, not from Samsung.

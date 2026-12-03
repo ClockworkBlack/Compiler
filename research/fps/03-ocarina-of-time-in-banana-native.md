@@ -5,7 +5,7 @@
 ## Bottom line
 
 - **No evidence supports a 30 fps floor everywhere for 20 to 30 minutes on a bare Fold 7.** Expect 30 fps in menus, indoors, in dungeons and on light Kokiri paths only while the phone is cool, and 20 fps or less in Kokiri village, Hyrule Field and Castle Town: a fan-cooled AYN Odin 3 with this chip ran those three at 20.0, 20.1 and 22 fps [8E].
-- **The owner's Fold 7 has been measured, but only hot.** All four sessions of 1 December started at thermal status 2 to 4 [F7]. Menus, the title and movies held 27.7–30.2 fps at every status. In the F7 build at status 3 the GPU was capped at 443–607 MHz in play and Kokiri ran 6.0–17.9 fps (light views 14.7–17.9, dense village views 7.4–8.6); at status 4 the cap was 160–222 MHz and 3D scenes ran 0.5–6.8 fps [F7]. The official app's morning session, started at status 2, ran a median 29.7 fps in light scenes and 17.7 in open ones [F7]. A cool start has not been measured.
+- **The owner's Fold 7 has been measured, but only hot.** All four sessions of 1 December started at thermal status 2 to 4 [F7]. Menus, the title and movies held about 30 fps at every status (medians 29.9 and 30.0 at status 2 and 3; 27.7–30.2 at status 4). In the F7 build at status 3 the GPU was capped at 443–607 MHz in play and Kokiri ran 6.0–17.9 fps (light views 14.7–17.9, dense village views 7.4–8.6); at status 4 the cap was 160–222 MHz: a scene load ran 3.8–6.8 fps and the 3D scene after it 2.8–4.6 [F7] (*Corrected (3 Dec 2026):* not 0.5–6.8; the 0.5 window held a trip out of the app). The official app's morning session, started at status 2, ran a median 29.7 fps in light scenes and 17.7 in open ones [F7]. A cool start has not been measured.
 - **Start cool before anything else.** Once the phone was hot the system, not the app, set the clocks, and no setting raised them [F7]. Use report 12's start check ([02-start-cool-checklist.md](../12-fold7-heat-fix/02-start-cool-checklist.md)).
 - **The game shows only 60, 30 or 20 fps.** A frame that steadily costs more than about 34–35 ms is shown for 50 ms [inferred]. The Odin 3 had 1.4–3.3 ms to spare at a light Kokiri spot [8E].
 - **The owner runs the Banana Native F7 build from this repository** ([banana/README.md](../../banana/README.md)): v0.3.54 plus upstream #629, #776, #661 and #697 and its own patches. It installs next to the official app and takes its exported pack. The official v0.3.54 (28 Nov 2026) is still the newest release; the next one installs as a new app: back up saves first [doc].
@@ -65,7 +65,7 @@ Rendered frames, frame generation off. More rows are in [notes/ocarina-measureme
 | 08:05, 19 minutes, 364 s of play | official v0.3.54; **Recommended**, 30 cap, **Draw distance** 150, **Fog at the cut** Light | thermal status 2 five seconds after launch; status 1–2 for the first 4.7 minutes of play, then 3 | 1,200 MHz as play began; 607–967 at status 2; 389–607 at status 3 | light scenes median 29.7; open scenes 17.7; 26.6 at status 2 and 20.7 at status 3 | closed by Android during a trip out of the app |
 | 22:23, 83 s | F7 `fa69b84`, first save load on an empty pipeline cache | status 2, headroom 0.89 | 443–660 (menus and the load) | menus 29.9 | closed by Android for memory after a 35.7 s frame |
 | 23:20, 81 s | F7 `fa69b84`, **Keep cave walls** on | status 3, headroom 1.00, throughout | 443–607 | menus 30.0; Kokiri light views (800–1,200 draws) 14.7–17.9; dense village views (2,400–3,430 draws) 7.4–8.6 | not recorded here |
-| 23:30, 150 s | F7 `775548bf`, **Keep cave walls** on | status 4, headroom 1.16, throughout; started about 8.5 minutes after 23:20 ended | 160–222 | menus 27.7–30.2; 3D scenes 0.5–6.8 | stopped by the user |
+| 23:30, 150 s | F7 `775548bf`, **Keep cave walls** on | status 4, headroom 1.16, throughout; started about 8.5 minutes after 23:20 ended | 160–222 | menus 27.7–30.2; a scene load 3.8–6.8, then the 3D scene 2.8–4.6 (0.5 in the window with a trip out of the app; corrected 3 Dec 2026) | stopped by the user |
 
 No session started cool, so a cool-start frame rate and the time course of throttling on this phone are still unmeasured. The sessions ran back to back, and the system, not the app, set the clocks: at status 3 the GPU kept 32–51 % of its 1,200 MHz top in play, at status 4 13–19 %, and in the 23:20 and 23:30 logs the CPU was held at 0.96–2.0 GHz [F7]. Gameplay was GPU-bound (busy 85–100 %): dense village frames needed 45–63 million GPU cycles, against the 15–20 million that 30 fps allows at 443–607 MHz [F7]. The two F7 builds also differed from the morning's official app in ways that cost frames: **Keep cave walls** on, **Draw distance** at Auto (in the 23:30 log), and a cold pipeline cache that kept a compile thread busy beside the game [F7]. The readings are in [research/12-fold7-heat-fix/01-log-analysis.md](../12-fold7-heat-fix/01-log-analysis.md) (the 23:30 log line by line, and all four sessions), [banana/research/2026-12-02-build3/README.md](../../banana/research/2026-12-02-build3/README.md) and the `results` of `kit/manifests/oot-switch2.json`; the morning session's settings come from its record on the branch `claude/oot-fold7-first-session`.
 
@@ -233,17 +233,17 @@ The "owner's Fold 7" column is measured [F7], and only from hot starts (thermal 
 
 | Scene | Same-chip evidence | The owner's Fold 7, hot starts [F7] | Bare, cool start | Bare, hot (status 2–3) | If a cooler holds the clock (untested) |
 |---|---|---|---|---|---|
-| Menus, title, movies | n/a | 27.7–30.2 fps at every thermal status | 30 | 30 | 30 |
+| Menus, title, movies | n/a | about 30 fps at every thermal status (medians 29.9 and 30.0 at status 2 and 3; 27.7–30.2 at status 4) | 30 | 30 | 30 |
 | Interiors | Link's house on a POCO F7 Ultra in Swap2-Native: 29–31 fps cool, 15–22 fps in later, hot runs | no log | 30 | 30 or 20; the clock it needs is not known | 30 |
 | Light scenes, area not recorded | n/a | official app, morning: median 29.7 fps, with status 1–2 for most of the play. All play windows: median 26.6 at status 2, 20.7 at status 3 | 30 | 30 at status 2 at best; about 20 at status 3 | 30 |
 | Deku Tree B1, Kokiri path, forest exit | 30 fps at 24–26 ms | no log by scene | 30 | 20 once the GPU cap falls below about 760–830 MHz, as it did at status 3 | 30 |
 | Kokiri standing spot | 30.2 fps at 30.0 ms; 1.4–3.3 ms to spare | no log by scene | 30, with a thin margin | 20 or lower. The five distance settings hold 30 only down to about 650 MHz, more than status 3 allowed in play | 30 if the clock holds near 1050 MHz |
-| Kokiri village | 20.0 fps | F7 build, **Keep cave walls** on: status 3 14.7–17.9 in light views and 7.4–8.6 in dense views; status 4 0.5–6.8 in any 3D view | 20. With **Draw distance** Medium or Short, 30 is possible but unmeasured on this chip | under 20, as measured | 20; unmeasured with the distance settings |
+| Kokiri village | 20.0 fps | F7 build, **Keep cave walls** on: status 3 14.7–17.9 in light views and 7.4–8.6 in dense views; status 4 2.8–4.6 in the 3D scene after a scene load at 3.8–6.8 (corrected 3 Dec 2026: not 0.5–6.8) | 20. With **Draw distance** Medium or Short, 30 is possible but unmeasured on this chip | under 20, as measured | 20; unmeasured with the distance settings |
 | Open scenes, area not recorded | n/a | official app, morning: median 17.7 fps | 20 | under 20, as measured | 20 |
 | Hyrule Field | 20.1 fps | no log | 20 | under 20 | 20; unmeasured with the distance settings |
 | Castle Town | 22 standing, 19 walking; about 14.5 in Swap2-Native | no log | 20 or lower | under 20 | 20 |
 
-The measured column is a hot phone: no session on it started cool. What could change the outdoor rows: a cool start, distance settings combined with cooling, build 4's decision on **Keep cave walls**, a render scale in another runner, or the next release. None has been measured on this phone.
+The measured column is a hot phone: no session on it started cool. What could change the outdoor rows: a cool start, distance settings combined with cooling, the decision on **Keep cave walls** in the build after the flicker A/B (not build 4, which only added Automatic settings; corrected 3 Dec 2026), a render scale in another runner, or the next release. None has been measured on this phone.
 
 ## What changes against the earlier reports
 
@@ -255,7 +255,7 @@ The earlier reports are those of 30 November 2026: [06](../06-switch-2-games-nat
 | The runner accepts caps of 60 / 30 / 20 / 15 | 11; kit | The list is 60 / 45 / 40 / 30 / 20 and the real rates are 60, 30 and 20 | [doc] |
 | **Recommended** includes Draw distance Medium and a 30 cap | 07 §1; kit | It sets the System driver, Performance and Full vegetation off. The default cap is 60 | [doc] |
 | No Adreno 830 driver exposes mesh shaders | 06 §3.2; 07 §3.1 | Turnip v27.0.0-R3 does, by emulation, and is still about 20% slower. No Qualcomm driver does | [8E] |
-| "Kokiri Forest about 26–30 fps" for this chip; 20 fps outdoors as an extrapolation | 06; 07; 11 §8; kit | 26–30 is an Adreno 840 figure. On a fan-cooled Adreno 830 device: 30.2 fps at one Kokiri spot with 1.4–3.3 ms to spare, and 20.0 / 20.1 / 22 fps outdoors, now measured | [8E] |
+| "Kokiri Forest about 26–30 fps" for this chip; 20 fps outdoors as an extrapolation | 06; 07; 11 §8; kit | 26–30 is an Adreno 840 figure, from the wiki; the game note's one test gave 22–25.6 (checked 3 Dec 2026). On a fan-cooled Adreno 830 device: 30.2 fps at one Kokiri spot with 1.4–3.3 ms to spare, and 20.0 / 20.1 / 22 fps outdoors, now measured | [8E] |
 | "Keep GPU clock up" helps thermals, or is tied to thermal headroom; "Swap2-Native measured 30 fps in 6 of 6 runs" | 06 §6.2; 11 §6; kit | A per-game switch against a menu-induced clock cap, measured on an AYN Odin 3 in Banana Native. It adds heat | [8E] |
 | The owner of the memory maps is unproven; "no fix at the cause yet" | 11; kit | The cause is measured (the driver's host blocks) and a fix is merged, unreleased upstream and in the F7 build | [8E] |
 | Stock driver "512.800.48"; the Fold 7's "most likely `0x80320040`" | 06 §3.2; 07 §1 | `0x80320048` is 512.800.72, the Odin 3's driver. The owner's Fold 7 logs `0x80320027` (512.800.39, April 2025); a carrier SM-F966U on Android 17 reported 512.800.64 | [F7] |
@@ -263,7 +263,7 @@ The earlier reports are those of 30 November 2026: [06](../06-switch-2-games-nat
 | "None has been measured on a Fold 7 yet" | kit README | Ocarina has: four sessions on the owner's phone on 1 Dec 2026, all from hot starts | [F7] |
 | Ocarina "30 in light scenes and 20 outdoors" after 20–30 minutes on a bare 16 GB Fold 7 | 11 §8; kit README | Not shown. No Fold 7 session started cool or had 20 minutes of play; in the hot sessions open scenes ran a median 17.7 fps (official app) and Kokiri 6.0–17.9 fps at status 3 (F7 build) | [F7] |
 
-The kit's `home` (GitHub) and its path for **Keep GPU clock up** ("Settings >") are also out of date: the home is the address in section 1, and the switch is on the game page.
+The kit's `home` (GitHub) and its path for **Keep GPU clock up** ("Settings >") were also out of date; both were fixed on 2 December 2026: the home is the address in section 1, and the switch is on the game page.
 
 ## Open questions and what would settle them
 
@@ -273,11 +273,11 @@ The kit's `home` (GitHub) and its path for **Keep GPU clock up** ("Settings >") 
 | How soon does the owner's phone reach thermal status 2 and 3 from a cool start, and what GPU cap does each leave in play? | The `[vk] pace` lines of the shared log. Known so far, from hot starts only: 607–967 MHz at status 2, 389–607 at status 3, 160–222 at status 4 [F7] |
 | Does Samsung hold this app's CPU near 1,996 / 1,958 MHz on a cool Fold 7, as on a Galaxy S25+? | The `CPU MHz` caps on a pace line at thermal status 0 |
 | Do the distance settings lift Hyrule Field, Kokiri village or Castle Town to 30 on this chip? | A/B runs at Auto, Medium and Short, with GPU time read from the overlay |
-| In the F7 build, should **Keep cave walls** stay on outdoors, and what makes fences still flash on this phone's driver? | The A/B with the build's sliders ([banana/README.md](../../banana/README.md), "Testing the flicker"), then build 4's decision |
+| In the F7 build, should **Keep cave walls** stay on outdoors, and what makes fences still flash on this phone's driver? | The A/B with the build's sliders ([banana/README.md](../../banana/README.md), "Testing the flicker"), then the decision in the build after it (build 4 is build 3 plus Automatic settings) |
 | Does a cooler on the camera half keep the GPU cap above about 650 MHz? | The same floor test, cooled |
 | Is a 12 GB unit killed at 15–20 minutes, and do the Preview's caps prevent it? | A 30-minute route that reaches Lon Lon Ranch, with the exit reason read afterwards |
 
-The kit commands for the first two rows are below. `heat check` says whether the phone is cool enough to start; `heat log` reads the runner's shared log after a run and needs no phone; `bench` adds frame times, temperatures and battery power from a PC, and `doctor` lists the runner's package name. The kit's present pass rule is too loose for a floor, so use the rule in report 07.
+The kit commands for the first two rows are below. `heat check` says whether the phone is cool enough to start; `heat log` reads the runner's shared log after a run and needs no phone; `bench` adds frame times, temperatures and battery power from a PC, and `doctor` lists the runner's package name. Since 2 December 2026 `bench` judges the floor by report 07's late-frame test (strict, practical, fail or void) and prints its old median rule only for comparison; it does not read the runner's `frame step:` lines, so check those in the shared log ([report 07](07-proving-a-30-fps-floor.md), section 3).
 
 ```
 python3 kit/f7.py heat check
@@ -323,6 +323,6 @@ This repository (the owner's Fold 7 logs and the F7 build):
 
 - Report 12, [research/12-fold7-heat-fix/](../12-fold7-heat-fix/README.md) (2 Dec 2026): [01-log-analysis.md](../12-fold7-heat-fix/01-log-analysis.md) (the 23:30 log of 1 Dec 2026 line by line, and all four sessions of that day), [02-start-cool-checklist.md](../12-fold7-heat-fix/02-start-cool-checklist.md) and [08-proof-plan.md](../12-fold7-heat-fix/08-proof-plan.md)
 - The F7 build: [banana/README.md](../../banana/README.md) and the analysis of the three F7 logs, [banana/research/2026-12-02-build3/README.md](../../banana/research/2026-12-02-build3/README.md) (2 Dec 2026)
-- `kit/manifests/oot-switch2.json` (its `results` of 1 Dec 2026, read 2 Dec 2026), the 08:05 session's record in the same file on the branch `claude/oot-fold7-first-session` (commit 020f15e, 1 Dec 2026), and `kit/README.md`
+- `kit/manifests/oot-switch2.json` (its `results` of 1 Dec 2026, read 2 Dec 2026), the 08:05 session's record in the same file on the branch `claude/oot-fold7-first-session` (commit b0de0dd, 1 Dec 2026; 020f15e before the history rewrite of 2 Dec; restored to the default branch's copy on 3 Dec), and `kit/README.md`
 - [notes/ocarina-banana-state.md](notes/ocarina-banana-state.md), [notes/ocarina-measurements.md](notes/ocarina-measurements.md), [notes/ocarina-adreno830-driver-mesh.md](notes/ocarina-adreno830-driver-mesh.md), [notes/cross-framegen-upscaling.md](notes/cross-framegen-upscaling.md), [notes/cross-memory-stability.md](notes/cross-memory-stability.md), [notes/cross-pacing-measurement.md](notes/cross-pacing-measurement.md) and [notes/prior-ocarina.md](notes/prior-ocarina.md), with their fact-check files in [notes/verification/](notes/verification/README.md)
 - The verdict on every decisive claim: [report 08](08-claims-ledger.md)

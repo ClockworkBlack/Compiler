@@ -1,6 +1,6 @@
 From 5c83bfb4d901495ed1b3bab8b3790994a9f69f0a Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Tue, 1 Dec 2026 18:45:15 -0600
+Date: Wed, 02 Dec 2026 00:45:15 +0000
 Subject: [PATCH 6/6] services: Pass the FEX_* emulator settings on to the
  services it starts
 

@@ -1,12 +1,13 @@
 # Report 05: A Long-Term, Day-One System for Running New Recompilations on the Galaxy Z Fold 7
 
-> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins.
+> **Status on 2 December 2026.** [STATE.md](STATE.md) has what is true now; where it and this report disagree, STATE.md wins. Later work overturned this claim made here:
+> - Jet Force Gemini's Android pull request leaves "about 560 lines" of game-specific change (corrected 3 December 2026: about 560 of its 6,900 lines are the game's own; about 640 are not broken down)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md) and [report 04](04-native-arm64-builds-vs-avx-translation.md). It corrects report 04's verdict that Windows ARM64 builds in Wine were "not viable" (a fix landed on November 9, 2026), and it clarifies what the "Ocarina of Time recompile" actually is. Lightly edited for this repository: long quotations were shortened or paraphrased, first-person phrasing was removed, and the source list was appended at the end. Mirrors, third-party download and launcher pages, unvetted forks and low-quality secondary sites were left out of that list. Measured facts are kept apart from inference and estimates. General information, not legal advice.
 
 > **Corrections applied on November 30, 2026.** [report 06](06-switch-2-games-natively-alongside-windows-stack.md) and [report 07](07-closing-open-challenges-banana-anka.md) found several items here wrong or out of date. They are fixed in place below, and each fix is marked "Corrected". The main changes:
 > - Hookshot's latest version is v3.0.1 (21 Nov 2026), not v2.3.2, and it has a GitHub mirror again.
-> - Banana Native is at v0.3.54 (28 Nov 2026) and changed lead maintainer and signing key on 30 Nov 2026. For Ocarina it now recommends Qualcomm's system driver, on which it measures about 26–30 fps in Kokiri Forest; Turnip is 1.5–2× slower there.
+> - Banana Native is at v0.3.54 (28 Nov 2026) and changed lead maintainer and signing key on 30 Nov 2026. For Ocarina it now recommends Qualcomm's system driver. Its wiki gives about 26–30 fps in Kokiri Forest and calls Turnip 1.5–2× slower there; the one test in its game note gave 22–25.6 against 18 fps on an Adreno 840 (checked 3 December 2026).
 > - The "25–30 fps" press figure was frame-generated from a base of about 15 fps.
 > - Anka Native's repository is EddizEge/AnkaNative. The link previously listed here was a look-alike copy and has been removed.
 > - GameNative's default for new containers is now Proton 11.0-2 rebuild 12 with FEX 2611-gn-7.
@@ -18,7 +19,7 @@
 
 - **Standardize on a "classify, then route" tool, not on one runtime.** Run native APKs first. Use the Windows x64 build under GameNative/FEX as the guaranteed day-one fallback. Put engineering into two lanes: a shared Android host for N64Recomp/RT64 ports, and a CI lane that cross-compiles Windows ARM64 PE builds for GameNative. In Jet Force Gemini's Android PR (#35), "the game's own code and asset changes are about 560 lines" out of 6,900, and 5,700 of those 6,900 are SDL 2.32.10's unmodified Java glue.
 - **Report 04's "Windows ARM64 PE in Wine is not viable" verdict is out of date.** The crash in Winlator-Ludashi #632 was traced to Wine's position-dependent ARM64 syscall thunks. GameNative/proton-wine PR #122, merged 9 Nov 2026, fixes it, and native ARM64 WoW then reached 60 fps on a Galaxy Z Fold 8. Native ARM64 PE now works when it gets pure-ARM64 or ARM64X DXVK/vkd3d-proton DLLs. Almost no recompiles *ship* Windows ARM64 builds, though, so this lane only pays off if we build them ourselves.
-- **OoT on the Fold 7 today:** OoT: Recompiled (N64, v0.6.2) can only be tried as a Windows x64 custom game in GameNative with VKD3D-Proton (unverified). Ship of Harkinian on Android (linkzenic/Shipwright-Ports v9.3.1-ports.2) remains the proven native way to play N64 OoT. The Switch 2 remake runs natively only through experimental Android runners, at 12.7–16.2 fps measured on an Adreno 830 by Anka Native. Its x86-64 PC recompiles need Vulkan 1.3 mesh shaders, AVX2 (for the Linux AppImage), 16 GB of RAM and about 60 GB of build space, so they are not a sensible FEX target.
+- **OoT on the Fold 7 today:** OoT: Recompiled (N64, v0.6.2) can only be tried as a Windows x64 custom game in GameNative with VKD3D-Proton (unverified). Ship of Harkinian on Android (linkzenic/Shipwright-Ports v9.3.1-ports.2) remains the proven native way to play N64 OoT (*3 Dec 2026:* the release exists, dated 30 Oct 2026; no device or frame rate is published for it). The Switch 2 remake runs natively only through experimental Android runners, at 12.7–16.2 fps measured on an Adreno 830 by Anka Native. Its x86-64 PC recompiles need Vulkan 1.3 mesh shaders, AVX2 (for the Linux AppImage), 16 GB of RAM and about 60 GB of build space, so they are not a sensible FEX target.
 
 ---
 
@@ -229,7 +230,7 @@ The 12 GB Fold 7 should expect memory-pressure closures. Anka Native warns that 
 **What the forks show is reusable per toolchain (N64Recomp, from JFG PR #35 and linkzenic):**
 
 - **Build:** `libmain.so` for SDL's Android activity. The CMake changes sit in `if (ANDROID)` blocks, and the DXC binary is chosen by host CPU.
-- **Size of the change:** about 6,900 lines, of which roughly 5,700 are SDL 2.32.10's unmodified Java glue, leaving **about 560 lines** of game-specific change.
+- **Size of the change:** about 6,900 lines, of which roughly 5,700 are SDL 2.32.10's unmodified Java glue, of which the pull request counts **about 560 lines** as the game's own code and asset changes (Corrected (3 Dec 2026): this said "leaving about 560", but 6,900 − 5,700 is about 1,200; the PR does not break down the other ~640, carries the build fixes of PR #34, is still open and was tested only on a Retroid Pocket 6).
 - **Renderer (shared):**
   - RT64 takes the activity's `ANativeWindow` and presents RGBA8.
   - Adreno-safe descriptor pools.

@@ -1,6 +1,13 @@
 # Banana Native F7 builds 3 and 4: cool the phone, measure the flicker on this driver, fix the measured draw losses, then settle Keep cave walls
 
-Multi-agent analysis of three Fold 7 logs (1 Dec 2026), our fork and upstream: 6 specialists, 2 verifiers per finding, 3 plan designers, 3 judges, 1 synthesis. Then build 3's patches were implemented, reviewed and fixed (`patch-reviews.json`). Logs: log1 659ef007 (fa69b84, crash), log2 b808f6f8 (fa69b84, thermal 3), log3 6aaa2771 (775548bf, thermal 4); the raw logs are not in this repository.
+Multi-agent analysis of three Fold 7 logs (1 Dec 2026), our fork and upstream: 6 specialists, 2 verifiers per finding, 3 plan designers, 3 judges, 1 synthesis. Then build 3's patches were implemented, reviewed and fixed (`patch-reviews.json`). Logs: log1 659ef007 (fa69b84, crash), log2 b808f6f8 (fa69b84, thermal 3), log3 6aaa2771 (775548bf, thermal 4). Log1 and log2 are not in this repository; log3 is, as [research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log](../../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), and its line numbers below match that file.
+
+> **Corrections, 3 December 2026.** Checked against the stored log3, the verifiers' notes in `dossiers.json` and the patches. Fixed in place below, each marked *Corrected*; the JSON files keep their original wording:
+> - The draws skipped while pipelines compiled are running totals: log2 had 52 by frame 900 and 62 by frame 1200, not 52-62 per 300 frames (the checks of flicker F5 and FL10 in `dossiers.json`); log1 had 7,379.
+> - The mesh arena ran out 1, 5 and 4 times (log1, log2, log3), not 4-5 times a session. Each event is one submission's later mesh draws; which objects they were is not logged ("houses and plants" is one possible look; they may be shadow-pass draws).
+> - "Build 4" here means the build the A/B decides (steps 14-19). The build 4 made on 2 Dec carries only patch 0015, Automatic settings; steps 14-19 go into a later build.
+> - Log3's first gameplay pace line (L1131) has a GPU busy p50 of 27.4 ms; the 118.6-346.3 ms range starts at L1185.
+> - Log3's "0.5-6.8 fps" over L1131-L1590 joins three parts: a scene load at 3.8-6.8 fps (L1131-L1208), a window with a trip out of the app at 0.5 (L1246, the lifecycle lines after L1226) and the 3D scene after it at 2.8-4.6 (L1297-L1590). The title and menus held 27.7-30.2 (L484-L853); 21.6 at L961 as the load began.
 
 ## Summary
 
@@ -8,7 +15,7 @@ Measured: the frame-rate collapse on 775548bf comes from heat, not from the new 
 
 The flashing fences and wood, the golden flashes and the popping have no proven cause on this phone's older driver (0x80320027, V@0800.39):
 - The leading candidate is Qualcomm's occlusion counts reading 0 for visible thin objects, which the game then culls for frames. Every published fix and split cadence was measured on 0x80320048.
-- One draw loss is measured: the mesh-compute arena ran out 4-5 times a session. Each time it dropped every later mesh draw of that submission for one frame.
+- One draw loss is measured in both builds: the mesh-compute arena ran out 1, 5 and 4 times in the three sessions (*Corrected* 3 Dec: not "4-5 times a session"). Each time it dropped every later mesh draw of that submission for one frame.
 
 Build 3 (fork). One picks-only CI run first, then one build. It keeps the official pack fitting and adds:
 - a GPU clock floor that follows the frame on this host-DCVS kernel: menus go to the governor and gameplay keeps today's clocks (not PR #710's floor 0);
@@ -23,7 +30,7 @@ Build 3 (fork). One picks-only CI run first, then one build. It keeps the offici
 
 Phone A/B (user). Two short fixed-spot sessions: one where fences flash, one at a spot where the split matters (thin roots, canopy).
 
-Build 4 (fork), decided by the A/B:
+Build 4 (fork), decided by the A/B (*Corrected* 3 Dec: a later build; the build 4 made on 2 Dec is patch 0015, Automatic settings):
 - Keep cave walls goes off by default only if a cheap cure keeps the roots and canopy intact with the split off.
 - The cure that worked becomes the default: zero-hold, depth/stencil resend with PR #653, LRZ, or a closer split.
 - NaN shaders found by a scan get fs_nan_zero rows.
@@ -56,7 +63,7 @@ The bounded pipeline waits and patch 0003 are not implicated: no draw was skippe
 *Confidence: high*
 
 - log3 L123: 'throttle red: thermal status 4, headroom 1.16, CPU caps (MHz) 960/3532 1017/4473'.
-- log3 pace L1131-L1590: GPU MHz 160/160 or 222/222, 0.5-6.8 fps, GPU busy p50 118.6-346.3 ms.
+- log3 pace L1131-L1590: GPU MHz 160/160 or 222/222, 0.5-6.8 fps, GPU busy p50 27.4 ms at L1131, then 118.6-346.3 ms (*Corrected* 3 Dec).
 - log2 L212 (status 3) and pace L993-L1366: 443-607 MHz, 6.0-17.9 fps.
 - First frame: log3 L390 11.73 s, against log1 L393 4.78 s and log2 L395 5.51 s.
 - log3 L1229: vk-prewarm 51.98 of 178.09 s of process CPU.
@@ -97,8 +104,8 @@ Build 3's A/B separates these.
 Inference with precedent; no screenshot. For one frame an object's lit colour draw is missing, or fails its EQUAL depth test, while its depth silhouette is in place. The full-screen sky colour (yellow-white in Kokiri) then shows through.
 
 Measured candidate sources:
-- In 775548bf the mesh-compute arena ran out 4 times. Each time, every later mesh draw of that submission (houses, plants) drew nothing for that frame.
-- In the fa69b84 sessions, 52-62 draws per 300 frames were skipped while their pipelines compiled (cold cache). There were 0 in 775548bf.
+- In 775548bf the mesh-compute arena ran out 4 times (5 and 1 times in the fa69b84 sessions). Each time, every later mesh draw of that submission drew nothing for that frame. Which objects is not logged (*Corrected* 3 Dec: "houses, plants" was one possible look; they may be shadow-pass draws).
+- In the fa69b84 sessions, which lacked the bounded waits, draws were skipped while their pipelines compiled (cold cache): log1 7,379; log2 a running total of 52 by frame 900 and 62 by frame 1200 (*Corrected* 3 Dec: not "52-62 per 300 frames"). There were 0 in 775548bf by frame 1800.
 
 A glow on the ground at the Kokiri Forest exit would be the mist shader's NaN cloud (PR #662). Each flicker cause above can give the same look.
 
@@ -108,7 +115,7 @@ A glow on the ground at the Kokiri Forest exit would be the mist shader's NaN cl
 - PR #661: white, yellow and blue sky shards.
 - memu_common.glsl alloc() and place(): with no room, the total is 0 and nothing is drawn.
 - log3 L1053, L1106, L1197, L1255: asks of 21.0, 22.5, 33.0 and 46.7 MiB.
-- log2 L1139, L1292: 52 and 62 draws skipped waiting.
+- log2 L1139, L1292: 52 and 62 draws skipped waiting, running totals at frames 900 and 1200.
 - log3 L1413: 0 skipped.
 - PR #662 body.
 
@@ -127,7 +134,7 @@ This is not distance pop-in: no distance setting was active (Draw distance Auto,
 - README cave geometry: 'All 13,775 uniquely matched guest reads ... agreed with the count published two frames earlier'.
 - vka_exec.c:250-268 (static s_oq_since_split runs across passes) and 278-298.
 - log3 L398 'draw distance 0'; L895-L896: shadow range 0, LOD 1.00; L60 '[adv] none'.
-- log3 pace: 0.5-6.8 fps.
+- log3 pace: 0.5-6.8 fps (*Corrected* 3 Dec: a scene load at 3.8-6.8, then the 3D scene at 2.8-4.6; the 0.5 window held a trip out of the app).
 
 ### The phone runs hot
 
@@ -173,7 +180,7 @@ The hardware, at the current cost per frame.
 A steady 30 fps minimum is not reachable in sustained gameplay on this passively cooled Fold 7 in the Kokiri village, Hyrule Field or Castle Town. No combination of known levers changes that.
 
 Measured:
-- At thermal status 4 the GPU is held at 160-222 MHz and gameplay runs 0.5-6.8 fps (log3).
+- At thermal status 4 the GPU is held at 160-222 MHz and the 3D scene runs 2.8-4.6 fps after a scene load at 3.8-6.8 (log3; *Corrected* 3 Dec: not 0.5-6.8).
 - At the sustained status 3, gameplay gets 443-607 MHz (660 only in the first menu windows) and the CPU 0.96-2.0 GHz.
 - Dense village frames then cost 45-63 million GPU cycles, against the 15-20 million that 30 fps allows.
 - Light views spend 55-68 ms a frame recording on the CPU.
@@ -196,7 +203,7 @@ Build 3 itself changes frame rate little: it measures, and it fixes draw losses.
 | Kokiri village, dense views (2,400-3,430 draws) | Status 3: 7.4-8.6 measured; about 9-11 with Keep cave walls off and foliage at 25 % (estimate). Status 4: 2.8-4.6 measured. Cool: about 17-26 (unmeasured). Never 30. | GPU-bound at 45-63 Mcyc a frame (log2 L1167-L1366, log3 L1341-L1590). Even 1.1-1.2 GHz gives 38-57 ms. The Odin 3 with a fan ran 17.8-20.0 fps. | medium (measured parts high) |
 | Hyrule Field | Status 2-3: about 8-14 at Auto; 10-17 with Draw distance 150, Fog at the cut Light and Keep cave walls off. Cool: about 15-25. | No Fold 7 field log. The Odin 3 (fan) ran 16.2 fps at every 3rd split and 20.1 with no split. Draw distance 150 gave +23 % fps on an Adreno 840. | low (estimate) |
 | Castle Town market | Status 2-3: about 8-13; 11-16 at Draw distance 40-80. Cool: about 15-22. | No Fold 7 log. The Odin 3 ran 18.8 fps at every 4th split and about 22 with no split. Draw distance 50 cut GPU time from 33.4 to 24.7 ms on an Adreno 840. At 0.9-1.5 GB available, swap stalls and low-memory kills are a risk. | low (estimate) |
-| Any 3D area at thermal status 4 | 3-7 (measured 0.5-6.8) | The system caps the GPU at 160-222 MHz and no software lever raises that. Only starting cool and staying cool avoids it. | high (measured) |
+| Any 3D area at thermal status 4 | 3-7 (measured 2.8-6.8; *Corrected* 3 Dec: the 0.5 window held a trip out of the app) | The system caps the GPU at 160-222 MHz and no software lever raises that. Only starting cool and staying cool avoids it. | high (measured) |
 
 ## Implementation steps
 
@@ -370,10 +377,10 @@ The defaults are plain, with no driver key: test_auto_defaults needs no rule, an
 
 Upstream behaviour, for the A/B: DM_VK_MESH_EMU_START_MB=16 with DM_VK_MESH_EMU_SHARE_MB=0.
 
-**Expected:** The mechanism (from the code): when a submission's arena runs out, alloc() finds no room and place() gives every later mesh record of that submission 0 indices, so its houses and plants are not drawn that frame (memu_common.glsl:11-32). Today each of the 6 slots grows only after it ran out itself.
+**Expected:** The mechanism (from the code): when a submission's arena runs out, alloc() finds no room and place() gives every later mesh record of that submission 0 indices, so its later mesh draws are not drawn that frame (memu_common.glsl:11-32; *Corrected* 3 Dec: which objects is not logged, "houses and plants" is one possible look). Today each of the 6 slots grows only after it ran out itself.
 
 On the asks in the logs:
-- log3 (21.0, 22.5, 33.0, 46.7 MiB): 4 such frames → 1;
+- log3 (21.0, 22.5, 33.0, 46.7 MiB): 4 such submissions → 1;
 - log2 (21.0, 21.0, 22.5, 32.5, 33.9): 5 → 1;
 - log1 (21.0): 1 → 0.
 
@@ -389,7 +396,7 @@ Inference, not verified: these frames may account for some of the golden flashes
 
 Decision rule: if the next log's '[vk] image cache limit' lines sit more than about 300 MiB below log3's at comparable points, or '[vk] image cache pruned: evicted ... unused for 9+ frames' lines become more frequent, then set DM_VK_MESH_EMU_SHARE_MB=0 and take PR #620 in build 4 (step 18), not larger arenas.
 
-**Check on the phone:** - At most one 'mesh draws through compute: a submission asked for ... MiB of arena' line per Kokiri session (today 4-5), followed by up to five 'arena N made 64.0 MiB ...' lines.
+**Check on the phone:** - At most one 'mesh draws through compute: a submission asked for ... MiB of arena' line per Kokiri session (1, 5 and 4 in the logs of 1 Dec), followed by up to five 'arena N made 64.0 MiB ...' lines.
 - In later windows the 300-frame 'mesh draws through compute: ...' line ends like ', arenas 384 MiB in all, largest ask 46.7 MiB, 0 submissions out of arena room'.
 - Compare the image cache lines as the decision rule says.
 
@@ -839,7 +846,7 @@ During play:
 - For more than about 5 minutes in the village, the field or Castle Town, use a clip-on (Peltier) cooler.
 
    *Why:* This is the largest lever for both frame rate and heat. At the same GPU work per draw:
-- status 4 gave 160-222 MHz and 0.5-6.8 fps (log3);
+- status 4 gave 160-222 MHz and 2.8-6.8 fps (log3; *Corrected* 3 Dec: not 0.5-6.8);
 - status 3 gave 443-607 MHz and 6.0-17.9 fps (log2).
 
 Log2 ended at status 3, and log3 started at status 4 only about 8 minutes later. No log has started below status 2, so how fast a cool phone heats up is unmeasured.

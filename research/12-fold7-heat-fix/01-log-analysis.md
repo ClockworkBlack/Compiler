@@ -102,7 +102,7 @@ Both clock steps give the same full-clock figure, which is the log's own check t
 |---|---|---|
 | Background pipeline compiles (prewarm) | 1,930 of 3,469 pipelines made; 199 cache misses took 120.8 s (median 453 ms, longest 6.4 s); never finished. By 85 s the compile thread had used 52 of the app's 178 CPU-seconds, more than any game thread | lines 365, 581, 654–1597, 1229, 1585 |
 | Scene load | 66 to 92 s: 2.6 busy cores on average, 3 to 5 at first; the CPU caps fell back from 1,785 to 960 MHz right after | lines 1000–1275 |
-| Memory compression | Memory available fell from 4,502 to 909 MiB; compressed swap in use grew from 625 to 8,443 MiB in two and a half minutes | lines 368, 384, 1124, 1487 |
+| Memory compression | Memory available fell from 4,502 to 909 MiB; compressed swap in use grew from 625 to 8,443 MiB between the first frame and 131 s, about two minutes | lines 368, 384, 1124, 1487 |
 | GPU clock floor | The runner asked for the highest allowed GPU clock on every pace line, and the kernel accepted. With the cap already at the bottom step this changed nothing here. On a cool phone the request is for the top clock in every scene; whether Samsung's driver build lets it hold has not been measured on this phone | lines 147, 148, 240 and every pace line |
 | Movie, audio, sensors | Small: hardware video decoding, audio 2 to 7 % of one core, gyroscope at 233 samples a second | lines 529, 439 |
 
@@ -125,7 +125,7 @@ The Fold 7's own thresholds are not public. `adb shell dumpsys thermalservice` p
 
 ## 8. The day's sessions side by side
 
-The same phone ran the game at least four times on 1 December, and every start has a thermal reading: 2, 2, 3 and 4. The 08:05 session is known from its record in the game's manifest. The 22:23 and 23:20 sessions were first known only from records too, which split the 22:23 log into two runs and missed 23:20; on 2 December both logs were read with `python3 kit/f7.py heat log` and in the F7 build's analysis ([banana/research/2026-12-02-build3/](../../banana/research/2026-12-02-build3/README.md)), and the rows below are from them. Those two logs are the owner's and are not stored in this folder.
+The same phone ran the game at least four times on 1 December, and every start has a thermal reading: 2, 2, 3 and 4. The 08:05 session is known from its record in the game's manifest, read from that session's log; that record came with pull request #1 (`claude/oot-fold7-first-session`); the merge of 2 December dropped it from the default branch's copy of the manifest, and it was restored there on 3 December (the first `results` entry). The 22:23 and 23:20 sessions were first known only from records too, which split the 22:23 log into two runs and missed 23:20; on 2 December both logs were read with `python3 kit/f7.py heat log` and in the F7 build's analysis ([banana/research/2026-12-02-build3/](../../banana/research/2026-12-02-build3/README.md)), and the rows below are from them. Those two logs are the owner's and are not stored in this folder.
 
 | Session | Start | During play | GPU clock | Frame rate |
 |---|---|---|---|---|
@@ -163,6 +163,6 @@ The readings do not fit one simple threshold table: status 3 was seen at headroo
 
 ## 10. What a passing log looks like
 
-A 30-minute run that meets the targets shows, on the same lines as this log: a first `[overlay] throttle` line with thermal status 0 and headroom 0.70 or less; `thermal` 0 or 1 on every five-second line; a headroom that levels off below about 0.90; the second `GPU MHz` number at 1,200 and the CPU caps at 1,996 / 1,958 or higher throughout; 29 fps or more in light scenes and 19.5 or more outdoors; `GPU clock floor KGSL 0 % (0)`; either `prewarm: off` or a `prewarm:` completion line early, and no `took … ms (prewarm)` lines during play.
+A 30-minute run that meets the targets shows, on the same lines as this log: a first `[overlay] throttle` line with thermal status 0 and headroom 0.70 or less; `thermal` 0 or 1 on every five-second line; a headroom that levels off below about 0.90; the second `GPU MHz` number at 1,200 and the CPU caps at 1,996 / 1,958 or higher throughout; 29 fps or more in light scenes and 19.5 or more outdoors; on F7 build 3 or later `GPU clock floor KGSL 0 % (0)` in menus and loading and `KGSL 100 % (0)` in play (an older build with `DM_VK_GPU_FLOOR=0`: `KGSL 0 % (0)` everywhere); either `prewarm: off` or a `prewarm:` completion line early, and no `took … ms (prewarm)` lines during play.
 
 The full pass table, with the reason for each mark, is in [08-proof-plan.md](08-proof-plan.md), section 3. `python3 kit/f7.py heat log <file>` judges the start line and, on every five-second line, the thermal status, the CPU and GPU caps and the headroom, and prints a heat verdict. A frame rate under its mark is printed as `[SLOW]` and does not change that verdict.

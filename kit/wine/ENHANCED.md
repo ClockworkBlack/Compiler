@@ -15,7 +15,7 @@ GTA V Legacy stops at Rockstar's activation code screen: Rockstar finds no licen
 
 Wine package **7014** ([`README.md`](README.md), patches `0010` to `0012`):
 
-- Rockstar's own launcher gets Wine's Direct3D for its window by itself, so a container no longer needs `WINEDLLOVERRIDES`, and the game keeps DXVK and vkd3d-proton.
+- Rockstar's own launcher gets Wine's Direct3D for its window by itself (patch `0010`), so a container should no longer need `WINEDLLOVERRIDES` and the game keeps DXVK and vkd3d-proton. Not yet tried with the launcher on the phone.
 - vkd3d-proton's and DXVK's warnings for `GTA5_Enhanced.exe` (and Legacy's `GTA5.exe`) are written to `Download/F7/` (`vkd3d-GTA5_Enhanced.log`, `GTA5_Enhanced_dxgi.log`), where GameNative otherwise turns DXVK's log off.
 - `wine-events.log` records every graphics library each program loads (`dll.load`: Wine's own or native, path), and every message box with its text (`msgbox.show`), which is how GTA V reports its fatal errors.
 - `WINE_F7_FEX_EXACT=...,GTA5_Enhanced.exe:tso` gives the game alone FEX's TSO memory ordering, if it crashes at random on a fast FEX preset.
@@ -56,6 +56,7 @@ From a computer instead: the **F7 proton-wine build** run with `version_code` 70
 - **Missing, and not needed to start:** ray tracing (tier 0), mesh shaders (tier 0), rasterizer-ordered views. Enhanced's ray tracing is an option; keep it off.
 - **Video memory:** 11,327 MB reported, a local budget of 4,805 MB (Enhanced lists 4,096 MB).
 - **CPU as FEX presents it:** AVX and AVX2 yes, AVX-512 no; 8 processors; 5,334 MB of 15,102 MB free while the probe ran.
+- **Not tested by the probe:** whether `D3D12Core.dll` is loaded before the first device. The probe lists it only after it has made one. On one Mac Wine stack Enhanced stopped with `ERR_GFX_D3D_NOD3D12` because the game looks for it first and vkd3d-proton loads it with the first device (mach9 issue 260, 30 November 2026; FPS research notes, `gap-gtav-enhanced.md`). Whether GameNative's layout trips the same check is unknown.
 
 The comparison runs of step 5 (VKD3D 2.14.1, Turnip V38) are optional now: they only matter if Enhanced fails on these settings.
 
@@ -81,7 +82,7 @@ GameNative gives each game its own container, so Legacy's settings stay as they 
 - **Stop rules:** at most three launches. Stop at a launcher or activation failure with no setting to fix it, at two crashes or kills in one session, or when five minutes of uncapped city driving from a cool start stay under about 43 fps (a 30 fps floor needs about 30 / 0.7). Keep the uncapped reading short: it heats the phone more than any capped run.
 - If it passes: FPS limiter 30, then the 25–30 minute floor test of [FPS research 07](../../research/fps/07-proving-a-30-fps-floor.md).
 
-If GameNative's stand-in does not get the game started, use Rockstar's own launcher, which worked on 7013 (7014 carries the same fixes and has not been run on the phone yet): one **Play** with `STEAMHOST_LAUNCH_PARAMS=-nobattleye` so `PlayGTAV.exe` installs it, then `STEAMHOST_LAUNCH_PARAMS=-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`. No `WINEDLLOVERRIDES` is needed any more.
+If GameNative's stand-in does not get the game started, use Rockstar's own launcher, which worked on 7013 (7014 carries the same fixes; on the phone it has run only the probe so far): one **Play** with `STEAMHOST_LAUNCH_PARAMS=-nobattleye` so `PlayGTAV.exe` installs it, then `STEAMHOST_LAUNCH_PARAMS=-forceLauncherPath "C:\Program Files\Rockstar Games\Launcher\Launcher.exe" -skipInstallers -nobattleye`. Patch `0010` should make `WINEDLLOVERRIDES` unnecessary; that is untested. If the launcher's window closes at once, stop and send the logs: the old container-wide `WINEDLLOVERRIDES` would also take DXVK and vkd3d-proton from the game.
 
 ## What to send after a run
 
@@ -89,7 +90,7 @@ From `Download/F7/`: `wine-events.log`, `vkd3d-GTA5_Enhanced.log`, `GTA5_Enhance
 
 | In the logs | Means |
 |---|---|
-| `msgbox.show` with `ERR_GFX_D3D_NOD3D12` | Enhanced did not get its DirectX 12 device: the `dll.load` events show whether `d3d12.dll` was native (vkd3d-proton) or Wine's own; check DX Wrapper and the feature level |
+| `msgbox.show` with `ERR_GFX_D3D_NOD3D12` | Enhanced did not get its DirectX 12 device: the `dll.load` events show whether `d3d12.dll` was native (vkd3d-proton) or Wine's own, and whether and when `d3d12core.dll` loaded (see *Not tested by the probe*); check DX Wrapper and the feature level |
 | `dll.load` of `d3d12.dll` with `"kind":"builtin"` | The container is not on VKD3D: Graphics > DX Wrapper |
 | `exception.unhandled` in `libvkd3d`, `d3d12` or the driver | A crash in the DirectX 12 path; the vkd3d log says what it was doing |
 | Code screen or *Activation Required* | Rockstar did not activate Enhanced from the Steam link: a different problem from the graphics, and the logs show which request answered what |

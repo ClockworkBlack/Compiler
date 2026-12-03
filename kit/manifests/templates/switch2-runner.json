@@ -33,9 +33,16 @@
         "valid_caps": [
           60,
           30,
-          20,
-          15
-        ]
+          20
+        ],
+        "menu_caps": [
+          60,
+          45,
+          40,
+          30,
+          20
+        ],
+        "note": "Banana Native's menu offers 60/45/40/30/20; in Ocarina of Time only 60, 30 and 20 are real (45 and 40 run at 30) and there is no 15 or 24 step (FPS research 03, 05). Check each new game the same way"
       }
     },
     {

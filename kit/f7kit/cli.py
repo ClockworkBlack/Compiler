@@ -819,7 +819,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--arm", choices=("a", "b"), default="a")
     b.add_argument("--launch", action="store_true", help="launch the manifest's game first")
     b.add_argument("--label")
-    b.add_argument("--strict", action="store_true", help="exit 4 when the verdict is FAIL")
+    b.add_argument("--strict", action="store_true", help="exit 4 unless the floor verdict is strict or practical (a void run exits 4 too)")
     b.add_argument("--cool-to", type=float, default=0.0,
                    help="wait until skin/battery is at or below this (C) before measuring; 0 = no wait")
     b.add_argument("--cool-max-min", type=float, default=15.0)
