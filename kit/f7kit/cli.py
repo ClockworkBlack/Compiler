@@ -111,7 +111,7 @@ def cmd_plan(args) -> int:
         if dev.get("page_size") == 16384:
             notes.append("16 KB pages: APKs must have 16 KB-aligned libraries")
         if (dev.get("sdk") or 0) >= 37:
-            notes.append("Android 17: GameNative needs PR #2520; never pick Vortek")
+            notes.append("Android 17: prefer a GameNative build with PR #2520 (the safe choice; FPS 06); never pick Vortek")
     draft = {
         "schema": manifest.SCHEMA,
         "id": args.id or re.sub(r"[^a-z0-9]+", "-", (proj.get("id") or release.get("project") or "new-release").lower()),

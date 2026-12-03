@@ -20,7 +20,7 @@ Everything runs without root. The CLI uses only Python's standard library.
 python3 kit/f7.py doctor
 ```
 
-It checks the model, Android version (17 needs GameNative PR #2520), page size, memory-map limit, GPU driver, CPU core layout, refresh rates, thermal thresholds, the phantom-process limit, the Samsung Performance SDK library, ADPF hint-session support (`dumpsys performance_hint`) and which game apps are installed, and prints what to fix.
+It checks the model, Android version (on 17, prefer a GameNative build with PR #2520 and never pick Vortek), page size, memory-map limit, GPU driver, CPU core layout, refresh rates, thermal thresholds, the phantom-process limit, the Samsung Performance SDK library, ADPF hint-session support (`dumpsys performance_hint`) and which game apps are installed, and prints what to fix.
 
 ## Day one of a new recompile release
 

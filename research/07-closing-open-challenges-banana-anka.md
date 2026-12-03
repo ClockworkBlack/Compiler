@@ -10,6 +10,7 @@
 > - Banana Native's Recommended settings (Full vegetation off, Draw distance Medium) are the setup to use for Ocarina (corrected by objects study, FPS research 01)
 > - Use RAM saver Strong on the 12 GB Fold 7 (corrected by objects study)
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
+> - Build Prepare on a PC, an Anka exported-alias port, a mesh dispatch merge and an `onTrimMemory` profile (rejected by report 11: Prepare on a PC is in Banana since v0.2.0, Banana/Swap2 already have the alias, close mesh experiments gained about a tenth of the mesh compute at most, and foreground apps get no trim levels since Android 14; added 3 December 2026)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md), [report 04](04-native-arm64-builds-vs-avx-translation.md), [report 05](05-day-one-system-for-new-recompilations.md) and [report 06](06-switch-2-games-natively-alongside-windows-stack.md). Lightly edited for this repository: quotations were shortened or paraphrased, first-person phrasing and the names of look-alike forks were removed, and the source list was appended at the end. Game files are out of scope. Nothing derived from a game may ever be published: no packs, shaders, caches or built game packages. General information, not legal advice.
 

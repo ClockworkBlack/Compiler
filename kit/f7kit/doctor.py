@@ -109,7 +109,8 @@ def run(adb: Adb) -> Dict:
         _check(checks, "ok", "model", f"{rep['model']} ({rep['firmware']}, bootloader {rep['bootloader']})")
     if rep["sdk"] and rep["sdk"] >= 37:
         _check(checks, "warn", "android", f"Android {rep['android']} (API {rep['sdk']}): use a GameNative build with "
-               "PR #2520 (merged 27 Nov 2026, after v1.4.1), and do not use Vortek")
+               "PR #2520 (merged 27 Nov 2026, after v1.4.1) as the safe choice (the crash it fixes was reproduced only "
+               "on a later Android 17 base than One UI 9's; FPS research 06), and do not use Vortek")
     else:
         _check(checks, "ok", "android", f"Android {rep['android']} (API {rep['sdk']})")
     ps = raw["page_size"].strip()
