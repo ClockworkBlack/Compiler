@@ -21,25 +21,29 @@ The Enable ANGLE controller was also read on android.googlesource.com's own `and
 1. **Rotation is the cheapest win, and Dolphin leaves it on the table.**
    - The cover panel is portrait (1,080 × 2,520 pixels) [measured-fold7]. A landscape game there always needs a 90° turn.
    - The inner panel's own orientation is 2,184 × 1,968 pixels [measured-fold7]. A landscape game needs no turn one way round and a 180° turn the other way.
-   - Banana Native renders "pre-rotated" on every swapchain in the log [measured-fold7].
-   - Dolphin's Vulkan backend asks for the identity transform whenever it is offered, and Android always offers it [read-in-source]. So Dolphin never pre-rotates, and on the cover screen its frames are turned by the display processor or by an extra GPU composition pass.
-   - Google says an app cannot know whether that turn is free. On a Pixel 4 XL the compositor pass caused "1-3ms hits to frametimes" [vendor-statement].
-   - What to do now: play Dolphin on the inner screen. Check with `adb shell dumpsys gpu --gpustats` (field `falsePrerotation`).
+   - Banana Native matches the surface's rotation on every swapchain in the log, pre-rotating whenever a turn is needed [measured-fold7].
+   - Dolphin's Vulkan backend asks for the identity transform whenever it is offered, and Android always offers it [read-in-source-or-docs]. So Dolphin never pre-rotates, and on the cover screen its frames are turned by the display processor or by an extra GPU composition pass.
+   - Google says an app cannot know whether that turn is free. On a Pixel 4 XL the compositor pass caused "1-3ms hits to frametimes" [measured-other-device: Pixel 4 XL, Google's figure].
+   - What to do now: play Dolphin on the inner screen, held the way that needs no turn. Check with `adb shell dumpsys gpu --gpustats` (field `falsePrerotation`).
 
-2. **The app's own frame-rate vote works on this phone** [measured-fold7].
-   - Banana Native's `ANativeWindow_setFrameRate` at 30 fps took the cover panel from 120.63 Hz to 30.17 Hz in the 1 December log. The inner panel read 30.00 Hz after the unfold.
-   - Android's NDK text says games should vote with the compatibility value DEFAULT; FIXED_SOURCE is for video. SurfaceFlinger spares only DEFAULT votes from touch boost [read-in-source]. This confirms the repository's W4-8.
+2. **The app's own frame-rate vote can take the panel to 30 Hz, but it does not hold** [measured-fold7].
+   - Banana Native's 30 fps `ANativeWindow_setFrameRate` vote took the cover panel from 120.63 Hz to 30.17 Hz in the 1 December log.
+   - The panel went back to about 120 Hz after window, rotation and unfold events, and the inner screen read about 120 Hz in all four of its pace lines. The repository already records this (build-3 dossier H10–H12, evidence W10); touch is not established as the cause.
+   - What Android 16 adds [read-in-source-or-docs]:
+     - the three-argument call Banana Native uses means "ONLY_IF_SEAMLESS": "Change the frame rate only if the transition is going to be seamless". The other strategy, "ALWAYS", has existed since API 31;
+     - games should vote with the compatibility value DEFAULT (FIXED_SOURCE is for video), and SurfaceFlinger spares only DEFAULT votes from touch boost. This confirms W4-8.
 
-3. **Android's own game-mode limiter is open to GameNative and Banana Native, probably not to Dolphin** [read-in-source; untested on One UI 8.0].
+3. **Android's own game-mode limiter is open to GameNative and Banana Native, probably not to Dolphin** [read-in-source-or-docs; untested on One UI 8.0].
    - `adb shell cmd game set --fps 30 <package>` sets a per-app frame-rate override in SurfaceFlinger.
    - `--downscale 0.3` to `0.9` shrinks the app's window through WindowManager and needs an app restart.
    - Every `cmd game` subcommand refuses an app that does not declare `android:appCategory="game"`:
      - GameNative declares it (its manifest);
      - Banana Native F7 declares it (the repository's APK parse);
      - Dolphin declares only the old `android:isGame="true"`, which in Android 16 does not set the category.
+   - The same category decides whether Android tells the power system that a game is in front (its GAME power mode) and applies the 60 fps game default [read-in-source-or-docs]. What Samsung does with that signal is unknown.
    - Nothing shows these commands working on One UI 8.0. Check with `adb shell dumpsys SurfaceFlinger | grep -A8 FrameRateOverrides`.
 
-4. **ANGLE: leave the Developer options switch alone; per-app ANGLE is an adb experiment** [read-in-source + community-report].
+4. **ANGLE: leave the Developer options switch alone; per-app ANGLE is an adb experiment** [read-in-source-or-docs + community-report].
    - Android 16 disables the "Experimental: Enable ANGLE" switch in code ("Temporarily disabling for broader rollout").
    - One Samsung owner had to factory-reset a phone after forcing the system-wide switch on.
    - The per-app route (`settings put global angle_gl_driver_selection_pkgs` and `..._values`) still exists in Android 16. Whether Samsung ships ANGLE's libraries is unknown.
@@ -48,7 +52,7 @@ The Enable ANGLE controller was also read on android.googlesource.com's own `and
 5. **ADPF: hint sessions yes, Android 16's new session modes no** [measured-fold7].
    - The phone reports "sessions 1,power efficiency 1,surface binding 0,graphics pipeline 0,auto CPU 0,auto GPU 0; report with GPU time yes".
    - So an app can report CPU and GPU time per frame (an Android 15 API). It cannot use Android 16's graphics-pipeline sessions, surface binding or automatic timing.
-   - The Android 16 CPU and GPU headroom queries have not been tried on this phone. Where they are missing they return ENOTSUP [read-in-source].
+   - The Android 16 CPU and GPU headroom queries have not been tried on this phone. Where they are missing they return ENOTSUP [read-in-source-or-docs].
 
 6. **SGSR is free, cheap and already in use; the rest of Qualcomm's game list is not usable by apps.**
    - Snapdragon Game Super Resolution is open source under the BSD 3-clause licence [read-in-source-or-docs].
@@ -65,11 +69,11 @@ The Enable ANGLE controller was also read on android.googlesource.com's own `and
 
 7. **Samsung's GPU switches.**
    - Good Lock's Game Booster+ has per-game GPU settings: PreTransform, Texture Filter and MSAA [community-report]. PreTransform is "meant for Vulkan games" and offloads "GPU work involved in screen rotation". It might fix Dolphin's rotation cost on the cover screen; nobody has tested it with an emulator.
-   - The AP clock limitation sliders came with One UI 8.5, so they are most likely missing on this phone (repository W2-5).
+   - The AP clock limitation sliders came with One UI 8.5 (repository W2-5). One UI 8.5 is also Android 16, but research 12 reads the driver build as 8.0's, so they are most likely missing. The property `ro.build.version.oneui`, which `python3 kit/f7.py doctor` reads, settles it.
    - In Developer options, keep "Force 4x MSAA" and "Disable HW overlays" off: both add GPU work.
-   - On Samsung, "Graphics Driver Preferences" offers only Default and the system driver [community-report]. Android offers a "Game Driver" only when the phone defines one [read-in-source].
+   - On Samsung, "Graphics Driver Preferences" offers only Default and the system driver [community-report]. Android offers a "Game Driver" only when the phone defines one [read-in-source-or-docs].
 
-8. **The presentation path** [read-in-source].
+8. **The presentation path** [read-in-source-or-docs].
    - Android 16 gives Vulkan apps FIFO and MAILBOX, plus the two shared modes when the driver supports them.
    - IMMEDIATE and FIFO_RELAXED are refused.
    - VK_GOOGLE_display_timing is on [measured-fold7].
@@ -90,6 +94,7 @@ By December 2026 SGSR 1 is in Banana Native (the default), Eden and, per a news 
   - The project calls itself "a group of upscalers tailored to the Adreno™ GPU", licence "BSD 3-clause".
   - Its changelog lists 1.0.0 (29 June 2023), 1.1.0 (29 January 2024) and 2.0.0 (21 October 2024) — [SGSR repository](https://github.com/SnapdragonGameStudios/snapdragon-gsr).
   - Last push 16 October 2025 — [gittrend](https://gittrend.io/repo/SnapdragonGameStudios/snapdragon-gsr) (an aggregator).
+- **SGSR 1 is one pass:** "The high performance, low latency, single-pass nature of SGSR makes it well suited for XR applications." — [SGSR v1 README](https://raw.githubusercontent.com/SnapdragonGameStudios/snapdragon-gsr/main/sgsr/v1/README.md).
 - **SGSR 1 cost** (vendor figures, input 1,240 × 576 "at maximum GPU frequency") — [SGSR v1 README](https://raw.githubusercontent.com/SnapdragonGameStudios/snapdragon-gsr/main/sgsr/v1/README.md):
   - edge threshold 4: Snapdragon 888 0.4756 ms, 8 Gen 1 0.3563 ms, 8 Gen 2 0.2952 ms;
   - bilinear mode: 0.2476 ms, 0.1963 ms and 0.1558 ms;
@@ -126,7 +131,7 @@ By December 2026 SGSR 1 is in Banana Native (the default), Eden and, per a news 
 
 ### Gaps
 - No Adreno 830 timing for either version, published or measured.
-- GameNative's SGSR filter was seen only in a news summary. This session did not read the gamescope source. The repository's row 30 (cross-framegen notes) lists FSR, NIS, integer, nearest and linear from PR #2220.
+- GameNative's SGSR filter was seen only in a news summary. This session did not read the gamescope source. The repository's row 30 (cross-framegen notes) lists FSR, NIS, integer, nearest and linear from PR #2220, and notes that the PR's summary also lists SGSR.
 - Not checked: whether Dolphin's post-processing shader system could run an SGSR 1 port.
 
 ## Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it
@@ -217,17 +222,18 @@ The useful one for this project is `VK_QCOM_render_pass_transform`, which moves 
 
 ### Cited Findings
 - **Game Booster+ GPU settings** (S24 on the One UI 9 beta) — [SammyGuru, 24 Sep 2026, updated 23 Oct 2026](https://sammyguru.com/game-booster-plus-guide/):
-  - CPU/GPU Control holds per-game "AP clock limitation" with CPU and GPU sliders from Min to Max;
+  - CPU/GPU Control holds "AP clock limitation": "Under AP clock limitation, you get separate options for the CPU and GPU. Each one has a slider running between Min and Max" (as quoted in the repository's W2-5);
   - GPU settings: "PreTransform, Texture Filter, Multisample anti-aliasing (MSAA). Changing these settings can cause the game to restart";
   - "PreTransform is meant for Vulkan games. Samsung describes it as offloading GPU work involved in screen rotation";
-  - Texture Filter offers Default, Performance or Quality; MSAA is a slider;
+  - Texture Filter offers Default, Performance or Quality;
   - "Game category settings" marks apps as games, with Samsung's warning that "setting a non-game app as a game may cause the app to malfunction";
   - "Its wider One UI 8.5 update brought Game Touch Mapping, AP clock limitation, and Game Intro Fast-Forward to more eligible Galaxy devices."
 - **Game Booster+ on One UI 8** — [SamMobile, 18 Aug 2025](https://www.sammobile.com/news/game-booster-one-ui-8-support-finally-arrives-in-latest-update/):
   - version 1.0.01.6 brought One UI 8 support;
   - a June 2025 update "allowed for in-app updates for GPU settings".
+- **The older GPU switch.** Samsung's Good Lock moderator wrote that One UI 8.5's per-game CPU and GPU settings replace the earlier "Turn on Game Booster GPU settings" switch: "CPU 및 GPU 설정 (기존 "게임 부스터 GPU 설정 켜기" 대체)" — repository, [W2-5](../../12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md) (Samsung Community Korea, 21 Jan 2026; the translation is mine).
 - **AP clock limitation needs One UI 8.5** (Game Booster+ 2.0.00.29 or later) — repository, [W2-5](../../12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md) ("all these features will only be available on devices running One UI 8.5").
-- **The phone's own version.** US carrier Fold 7s got One UI 8.5 on 11 May 2026 and One UI 9 from 2 October 2026; the owner's phone shows Android 16 — repository, [W2-12](../../12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md). Research 12 reads the driver build as One UI 8.0's — [05-samsung-settings.md](../../12-fold7-heat-fix/05-samsung-settings.md).
+- **The phone's own version.** "The log shows Android 16, so this phone runs One UI 8.0 or 8.5 (which one is unknown)". US carrier Fold 7s got One UI 8.5 on 11 May 2026 and One UI 9 from 2 October 2026 — repository, [W2-12](../../12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md). "Its GPU driver build points to 8.0 (the 8.5 firmware carries a newer one)" — [05-samsung-settings.md](../../12-fold7-heat-fix/05-samsung-settings.md).
 - **Developer options GPU entries in Android 16** (AOSP text; Samsung may rename or hide them) — [SettingsLib strings, android16-release](https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/packages/SettingsLib/res/values/strings.xml), [Settings strings, lineage-23.0](https://raw.githubusercontent.com/LineageOS/android_packages_apps_Settings/lineage-23.0/res/values/strings.xml) and the controllers in [Settings development, lineage-23.0](https://raw.githubusercontent.com/LineageOS/android_packages_apps_Settings/lineage-23.0/src/com/android/settings/development/HardwareOverlaysPreferenceController.java):
   - "Force 4x MSAA": "Enable 4x MSAA in OpenGL ES 2.0 apps" (sets `debug_force_msaa`);
   - "Disable HW overlays": "Always use GPU for screen compositing" (SurfaceFlinger transaction 1008);
@@ -238,15 +244,16 @@ The useful one for this project is `VK_QCOM_render_pass_transform`, which moves 
   - "Graphics Driver Preferences" with "Default", "Game Driver", "Developer Driver" and "System Graphics Driver";
   - "Experimental: Enable ANGLE": "Warning: Enable ANGLE as default OpenGL ES driver. This feature is in experiment and may not be compatible with some camera and video apps."
 - **The updatable "Game Driver"** needs the phone to define `ro.gfx.driver.0` (production) or `ro.gfx.driver.1` (prerelease). It is never used for privileged or non-updated system apps — [GraphicsEnvironment.java, android16-release](https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/core/java/android/os/GraphicsEnvironment.java), lines 77–78 and 765–770.
-- **On a Samsung phone:** "under graphics driver, I only have option for default and system graphics driver" — [Samsung Community thread](https://community.samsung.com/uk-bp/conversations/discussion/isn-t-it-supposed-to-use-vulkan-instead-of-opengl/eu_11998604) (published 28 Mar 2025, modified 22 Feb 2026; Android 15 / One UI 7 era; device not named).
+- **On a Samsung phone:** "under graphics driver, I only have option for default and system graphics driver" — [Samsung Community thread](https://community.samsung.com/uk-bp/conversations/discussion/isn-t-it-supposed-to-use-vulkan-instead-of-opengl/eu_11998604) (published 28 Mar 2025, modified 22 Feb 2026; the thread is about the One UI 7 beta on Android 15 and shows "2 years ago"; device not named).
 - **Panels.**
   - Samsung: cover "6.5” Dynamic AMOLED X2 FHD+ (2520 x 1080) 1Hz-120Hz Refresh rate"; main "8.0” Dynamic AMOLED 2X QXGA+ (2184 x 1968) Adaptive refresh rate (1-120Hz)"; at launch "Android 16" and "UI 8.0" — [Samsung UK comparison, updated 6 Nov 2026](https://www.samsung.com/uk/support/mobile-devices/galaxy-z-fold7-vs-galaxy-z-fold6-comparison/).
   - GSMArena calls both panels LTPO and lists the main one as "HDR10+" — [GSMArena](https://www.gsmarena.com/samsung_galaxy_z_fold7-13826.php) (undated spec page; an aggregator).
-- **Motion smoothness Standard** (Settings › Display › Motion smoothness) "caps the panel at 60 Hz" — repository, [05-samsung-settings.md](../../12-fold7-heat-fix/05-samsung-settings.md).
-- **GOS and the game label.** The repository settles GOS and Samsung's game list; nothing new was found here. One UI's Light profile "does not affect or apply to game performance" — [W2-6](../../12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md). The no-root GOS tricks are measured non-fixes on another Samsung — [levers rows 01–02](../../fps/notes/device-samsung-software-levers.md).
+- **Motion smoothness Standard** (Settings › Display › Motion smoothness): "Caps the panel at 60 Hz." — repository, [05-samsung-settings.md](../../12-fold7-heat-fix/05-samsung-settings.md).
+- **GOS and the game label.** The repository settles GOS and Samsung's game list; nothing new was found here. A sideloaded app becomes a game for Samsung through "Gaming Hub > My games > More options > Add games, or Good Lock Game Booster+ > Game category settings" — [levers note, summary item 6](../../fps/notes/device-samsung-software-levers.md). One UI's Light profile "does not affect or apply to game performance" — [W2-6](../../12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md). The no-root GOS tricks are measured non-fixes on another Samsung — [levers rows 01–02](../../fps/notes/device-samsung-software-levers.md).
 
 ### Inferences
 - **Game Booster+ GPU settings.** They have existed since June 2025, and the module supports One UI 8 since August 2025, so they are probably on the owner's phone.
+  - The moderator's note points the same way: One UI 8.0 has the older GPU-settings switch that 8.5 replaced.
   - The exact One UI 8.0 menu was not seen.
   - Whether they reach an emulator or a translated Vulkan stream is untested. The repository notes the same for GameNative.
 - **PreTransform and Dolphin.** "Offloading GPU work involved in screen rotation" is exactly what Dolphin lacks on the cover screen (Q5d). Dolphin is a native Android Vulkan app, so it is the best candidate among the owner's apps for PreTransform. How Samsung implements PreTransform is not documented.
@@ -280,16 +287,19 @@ Android 16's CPU and GPU headroom queries exist in the NDK. Whether Samsung's bu
 - **API levels in the same header:**
   - `AWorkDuration_setActualGpuDurationNanos` and `APerformanceHint_reportActualWorkDuration2` are `__INTRODUCED_IN(__ANDROID_API_V__)`, that is API 35 (lines 336–338, 576–577);
   - `APerformanceHint_createSessionUsingConfig` and `APerformanceHint_setNativeSurfaces` are `__INTRODUCED_IN(36)` (lines 206–209, 453–456).
-- **Automatic timing:** "Trying to enable this without also enabling the graphics pipeline mode will cause session creation to fail", and "Trying to use automatic timing when it is unsupported will cause session creation to fail." — [NDK Performance Hint reference](https://developer.android.com/ndk/reference/group/a-performance-hint) (undated).
-- **GPU headroom** — [system_health.h, lineage-23.0](https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/include/android/system_health.h), lines 376–403:
+- **Automatic timing:** "Trying to enable this without also enabling the graphics pipeline mode will cause session creation to fail", and "Trying to use automatic timing when it is unsupported will cause session creation to fail." — [performance_hint.h](https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/include/android/performance_hint.h), lines 708–714 and 728–731. The [NDK Performance Hint reference](https://developer.android.com/ndk/reference/group/a-performance-hint) (undated) gives session creation's error as "ENOTSUP if hint sessions are not supported, or if auto timing is enabled but unsupported."
+- **GPU headroom** — [system_health.h, lineage-23.0](https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/include/android/system_health.h), lines 380–400:
   - `ASystemHealth_getGpuHeadroom`: "Available since API level 36";
   - the value "ranges from [0, 100], where 0 indicates no more gpu resources can be granted", or "`Float.NaN` if it's temporarily unavailable";
   - returns "ENOTSUP if API or requested params is unsupported";
-  - each call does "at least one synchronous binder transaction that can take more than 1ms".
+  - each call does "at least one synchronous binder transaction that can take more than 1ms. So it's not recommended to call or wait for this on critical threads."
 - **On another Samsung,** `dumpsys performance_hint` read "Hint Session Support: false" — repository, [levers row 04](../../fps/notes/device-samsung-software-levers.md) (Tab S8 Ultra, One UI 8; GitHub issue of 28 Sep 2026).
+- **Banana Native's own switches** — repository, [banana/patches/0005](../../../banana/patches/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch) (switch-table context lines):
+  - `DM_VK_ADPF_GPU`: "ADPF work duration reports leave out the frame's GPU time (with `1` they carry it when the platform has `AWorkDuration`, and then the `DM_VK_ADPF_SPAN` span)";
+  - `DM_VK_ADPF_PIPELINE`: "the ADPF session is made plainly instead of as part of the graphics pipeline (`ASessionCreationConfig_setGraphicsPipeline`, API 36; a session the platform refuses as one is made plainly)".
 
 ### Inferences
-- **Feeding GPU time.** Since "report with GPU time yes" and graphics-pipeline mode is off, an app should report its measured GPU time with `reportActualWorkDuration2`. Banana Native's GPU-floor patch (0005) does this. Automatic timing would make session creation fail on this phone.
+- **Feeding GPU time.** Since "report with GPU time yes" and graphics-pipeline mode is off, an app should report its measured GPU time with `reportActualWorkDuration2`. Banana Native's runner has the switch for it (`DM_VK_ADPF_GPU`) and falls back when the platform refuses a graphics-pipeline session. Automatic timing would make session creation fail on this phone.
 - **The Tab S8 Ultra result does not transfer.** The Fold 7's own log shows hint sessions supported.
 - **Headroom calls cost time.** A GPU headroom poll can take over 1 ms per call, so it belongs on a slow side thread, never on the render or present thread.
 
@@ -297,6 +307,7 @@ Android 16's CPU and GPU headroom queries exist in the NDK. Whether Samsung's bu
 - `ASystemHealth_getGpuHeadroom` and `ASystemHealth_getCpuHeadroom` have not been called on the Fold 7.
 - `adb shell dumpsys performance_hint` has not been read on the Fold 7 (the repository's W4-12 lists it).
 - Not known: whether GameNative or Dolphin use ADPF at all.
+- Line 177 labels Banana Native's session "graphics pipeline", although line 172 reports that feature as 0. Whether the platform honoured the mode is unknown.
 
 ## Q5b. The Game Mode API and `adb shell cmd game`
 
@@ -310,15 +321,16 @@ Android 16's CPU and GPU headroom queries exist in the NDK. Whether Samsung's bu
 - Every subcommand requires `android:appCategory="game"`. GameNative and Banana Native F7 have it; Dolphin very likely does not count as a game.
 - The interventions are set by phone makers.
 - Nothing shows them working on One UI 8.0; one One UI 7 user saw downscale accepted but not applied.
-- For Vulkan apps, the fps override paces presentation without touching the app's rendering, and downscale shrinks the window, so the swapchain extent drops.
+- For Vulkan apps, the fps override should pace presentation without touching the app's rendering, and downscale should shrink the window and so the swapchain (both inferred from the source).
+- This confirms, on the android16-release branch, what the repository's levers row 20 read on AOSP main.
 
 ### Cited Findings
 - **The help text** — [GameManagerShellCommand.java, android16-release](https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/services/core/java/com/android/server/app/GameManagerShellCommand.java), lines 393–425:
-  - "set [intervention configs] <PACKAGE_NAME>";
-  - "--downscale [0.3|0.35|0.4|0.45|0.5|0.55|0.6|0.65 |0.7|0.75|0.8|0.85|0.9|disable]";
+  - "set [intervention configs] <PACKAGE_NAME>": "Set app to run at custom mode using provided intervention configs";
+  - "--downscale [0.3|0.35|0.4|0.45|0.5|0.55|0.6|0.65|0.7|0.75|0.8|0.85|0.9|disable]" (printed over two lines);
   - "--fps: Integer value to set app to run at the specified fps, if supported. 0 to disable.";
   - "list-configs <PACKAGE_NAME>", "list-modes <PACKAGE_NAME>";
-  - "mode [--user <USER_ID>] [1|2|3|4|standard|performance|battery|custom] <PACKAGE_NAME>", "reset [--mode [2|3|performance|battery] --user <USER_ID>] <PACKAGE_NAME>";
+  - "mode [--user <USER_ID>] [1|2|3|4|standard|performance|battery|custom] <PACKAGE_NAME>", "reset [--mode [2|3|performance|battery] --user <USER_ID>] <PACKAGE_NAME>", with the note "This should only be used to reset any override to non custom game mode applied using the deprecated `set` command";
   - "downscale … Deprecated. Please use `custom` command."
 - **The category check.** All five subcommands call one check that prints "Package … is not of game type, to use the game mode commands, it must specify game category in the manifest as android:appCategory=\"game\"" — same file, lines 100–108; called at lines 120, 140, 167, 296 and 347.
 - **How downscale works:** `return new CompatScale(1f / scalingFactor);` — [GameManagerService.java, android16-release](https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/services/core/java/com/android/server/app/GameManagerService.java), line 963.
@@ -329,12 +341,13 @@ Android 16's CPU and GPU headroom queries exist in the NDK. Whether Samsung's bu
   - the GameManager override is consulted only `if (!FlagManager::getInstance().game_default_frame_rate())`;
   - then the app's own `setFrameRate` vote;
   - the dump prints "FrameRateOverrides" ("none" when empty) and the sections "setFrameRate", "GameManager" (same flag condition) and "Backdoor", each as "(uid, frameRate)".
-- **The 60 Hz default for games** — GameManagerService lines 152–155, 1594–1596 and 2256–2282:
-  - set by `ro.surface_flinger.game_default_frame_rate_override` ("60" if unset);
+- **The 60 Hz default for games** — GameManagerService lines 152–155, 1594–1596 and 2254–2290:
+  - set by `ro.surface_flinger.game_default_frame_rate_override` (60 if unset);
   - switched off with `debug.graphics.game_default_frame_rate.disabled`;
   - only when the flag `gameDefaultFrameRate()` is on.
 
   The repository's levers rows 17–18 cover the rest.
+- **What else the category switches on.** GameManagerService's own check is `return applicationInfo.category == ApplicationInfo.CATEGORY_GAME;` (lines 1045–1049). When an app that passes it comes to the front, the service logs "Game power mode ON (first game in foreground)", calls `mPowerManagerInternal.setPowerMode(Mode.GAME, true)` and applies the game default frame rate (lines 2318–2349). The `FLAG_IS_GAME` that `isGame` sets is marked "@deprecated use {@link #CATEGORY_GAME} instead." — [ApplicationInfo.java, android16-release](https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/core/java/android/content/pm/ApplicationInfo.java), lines 420–426.
 - **No ANGLE intervention:** `updateUseAngle` is "TODO (b/188475576): Nothing to do yet." — GameManagerService lines 1682–1683.
 - **Google on downscale:** "Enabling resize can result in a reduction of up to 30% of GPU and 10% of overall system power usage." The same page says downscale needs an app restart and that phone makers set the interventions — [Game Mode interventions](https://developer.android.com/games/optimize/adpf/gamemode/gamemode-interventions) (undated).
 - **The apps' manifests:**
@@ -350,13 +363,14 @@ Android 16's CPU and GPU headroom queries exist in the NDK. Whether Samsung's bu
   - FrameGuard's README claims the interventions work on One UI over wireless adb or Shizuku — [FrameGuard](https://github.com/ArtixForLiving/FrameGuard) (search snippet only; the developer's own claim; date not recorded).
 
 ### Inferences
-- **Dolphin is probably refused.** It lacks `appCategory`, `isGame` does not set the category, and the check reads the category. Expect `adb shell cmd game list-modes org.dolphinemu.dolphinemu` to print "is not of game type", unless Samsung's fallback list or the installer gives Dolphin the game category.
+- **Dolphin is probably refused.** It lacks `appCategory`, `isGame` does not set the category, and the check reads the category. Expect `adb shell cmd game list-modes org.dolphinemu.dolphinemu` to print "is not of game type", unless Samsung's fallback list or the installer gives Dolphin the game category. For the same reason Android would send neither the GAME power mode nor the 60 fps default for Dolphin.
 - **What the fps override does to a Vulkan app.**
   - It is a SurfaceFlinger frame-rate override for the app's user ID. The app is paced to that rate, but its rendering is untouched.
   - For GameNative it is a platform cap that sits outside the app's own limiter. The repository's decision (cap 30 with GameNative's FPS limiter) stays; this is only a second route to test.
 - **What downscale does to a Vulkan app.**
   - It shrinks the window, so after a restart the swapchain's `currentExtent` should drop by the ratio, and the display hardware scales the result up.
   - Banana Native and GameNative set their own render resolution, so downscale only shrinks their final presentation pass. The saving is small, which matches the repository's lever 6.
+- **Undoing `set`.** `set` moves the app to custom mode, and the help text limits `reset` to "non custom game mode". So undo with `set --fps 0` (and `--downscale disable`), then `mode standard`.
 - **Where the GameManager override shows in the dump depends on a flag.** If the `game_default_frame_rate` flag is on, the "GameManager" section is not printed. Check the app's own frame rate instead (Banana Native's "window … fps" field, or Developer options › Show refresh rate).
 
 ### Gaps
@@ -367,24 +381,34 @@ Android 16's CPU and GPU headroom queries exist in the NDK. Whether Samsung's bu
 ## Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing
 
 ### Takeaway
-On this phone the way to set the panel's rate is the app's own `ANativeWindow_setFrameRate` vote. It is measured to work, moving the cover panel to about 30 Hz.
+On this phone the way to set the panel's rate is the app's own `ANativeWindow_setFrameRate` vote. It is measured to move the cover panel to about 30 Hz, but the panel went back to about 120 Hz after window, rotation and unfold events, and stayed there on the inner screen.
 
-- Google says games should vote with the DEFAULT compatibility value, which also stops touch boost.
-- VK_GOOGLE_display_timing is available (measured), so Swappy-style pacing works.
+- Google says games should vote with the DEFAULT compatibility value, which also stops SurfaceFlinger's touch boost.
+- The three-argument call only asks for a seamless change; the second strategy, ALWAYS, asks for the change even when it is not seamless.
+- VK_GOOGLE_display_timing is available (measured), so Swappy-style pacing is possible.
 - Android 16 has no present-wait or present-timing extension.
 - Android 15's "adaptive refresh rate" is a UI-toolkit feature, not a game API.
 
 ### Cited Findings
-- **The vote moves the panel** (measured-fold7, [log](../../12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log)):
+- **The vote moves the panel, then the panel goes back** (measured-fold7, [log](../../12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log)):
   - cover screen: "window 30 fps, panel 120.63 Hz" (line 484), then "display refresh 30.17 Hz" (line 549) and "window 30 fps, panel 30.17 Hz" (line 572);
-  - inner screen after the unfold: "refresh 30.00 Hz" (line 1469).
+  - cover screen later: "window 30 fps, panel 120.72 Hz" (line 1297) and "display refresh 120.69 Hz" (line 1375), each followed by a return to about 30 Hz (lines 1310, 1405);
+  - inner screen: the first swapchains read "refresh 30.00 Hz" and "30.01 Hz" (lines 1469, 1474). After the rotation at line 1477 the swapchain read "refresh 120.05 Hz" (line 1478), and the last pace lines read "window 30 fps, panel 120.05 Hz" down to "120.02 Hz" (lines 1518–1590).
+- **The repository's reading of the same logs** — [build-3 dossiers.json](../../../banana/research/2026-12-02-build3/dossiers.json), H10–H12 (2 Dec 2026), and [W10](../../12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power.md):
+  - "The returns to about 120 Hz come with window, rotation and unfold events";
+  - the runner "does not resend the rate after a swapchain is recreated", and the pace line's panel value can be a stale reading (H11);
+  - on touch boost: "Touch is not established as the cause, and a controller is not a fix";
+  - W10's re-count: "22 cover-screen pace lines, 17 near 30 Hz, 5 near 120 Hz; all 4 inner-screen lines 120.02-120.05 Hz".
 - **The call** is `set_rate(g_win, (float)fps, ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE)`, through `dlsym` of `ANativeWindow_setFrameRate` — repository, [banana/patches/0010](../../../banana/patches/0010-Banana-Native-F7-live-panel-readings-and-two-panel-A.patch).
 - **The NDK reference** — [NDK Native Window reference](https://developer.android.com/ndk/reference/group/a-native-window) (undated):
   - `ANativeWindow_setFrameRate` is "Available since API level 30"; `ANativeWindow_setFrameRateWithChangeStrategy` "Available since API level 31";
+  - `ANativeWindow_setFrameRate` is "Same as ANativeWindow_setFrameRateWithChangeStrategy(window, frameRate, compatibility, ANATIVEWINDOW_CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS)";
+  - ONLY_IF_SEAMLESS: "Change the frame rate only if the transition is going to be seamless"; ALWAYS: "Change the frame rate even if the transition is going to be non-seamless, i.e. with visual interruptions for the user";
   - DEFAULT "should be used when displaying game content"; FIXED_SOURCE "should be used for video content"; AT_LEAST "should be used for UIs, animations, scrolling, and anything that is not a game or video";
   - "Usage of this API won't introduce frame rate throttling";
   - frame rate "0 is a special value that indicates the app will accept the system's choice for the display frame rate".
 - **SurfaceFlinger on touch boost:** "This accounts for cases such as games that use `setFrameRate` with Default compatibility to limit the frame rate, which should not have touch boost." — [RefreshRateSelector.cpp, lineage-23.0](https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/services/surfaceflinger/Scheduler/RefreshRateSelector.cpp), lines 928–930; the same rule per app at lines 542–546.
+- **The window's own touch boost.** Android 15's `Window.setFrameRateBoostOnTouchEnabled`: "When enabled, the frame rate will be boosted when a user touches the Window" — repository, [W4 evidence](../../12-fold7-heat-fix/evidence/W4-android-thermal-and-performance-apis.md) (developer.android.com Window reference, read 2 Dec 2026). Banana Native's switch `DM_VK_FRAME_RATE_TOUCH=0` turns it off ([banana/patches/0010](../../../banana/patches/0010-Banana-Native-F7-live-panel-readings-and-two-panel-A.patch)).
 - **Android 17 only:** `ANativeWindow_setProducerThrottlingEnabled` is "Available since API level 37" — [NDK Native Window reference](https://developer.android.com/ndk/reference/group/a-native-window). The reference says "By default Vulkan and EGL producers are CPU throttled … vkPresentKHR() calls will stall the CPU until the GPU is done processing the previous frame".
 - **Swappy** (Android Frame Pacing) — [Frame Pacing library](https://developer.android.com/games/sdk/frame-pacing) (undated):
   - it "uses the presentation timestamp extensions EGL_ANDROID_presentation_time and VK_GOOGLE_display_timing";
@@ -398,12 +422,20 @@ On this phone the way to set the panel's rate is the app's own `ANativeWindow_se
 
 ### Inferences
 - **Display timing implies a property.** VK_GOOGLE_display_timing is on, so `service.sf.present_timestamp` must be true on the Fold 7.
-- **Switching Banana Native's vote to DEFAULT** (its switch `DM_VK_FRAME_RATE_COMPAT`) should stop touch boost from lifting the panel to 120 Hz during touch play. This is the repository's W4-8, now with the SurfaceFlinger lines that state the rule.
+- **The levers are in the app's hands.** They are:
+  - the vote's compatibility: DEFAULT, Banana Native's `DM_VK_FRAME_RATE_COMPAT=1`;
+  - the window's touch boost: `DM_VK_FRAME_RATE_TOUCH=0`;
+  - the change strategy: ALWAYS instead of the three-argument call's ONLY_IF_SEAMLESS;
+  - re-sending the vote after each new swapchain.
+
+  The first two are the repository's planned A/B; the dossier names the other two. Android 16's source supports DEFAULT as the game value, but does not show which lever keeps the inner panel at 30 Hz.
+- **A possible reason for the inner-screen return** (inferred, untested): if a switch from 120 Hz to 30 Hz on the inner panel is not seamless, an ONLY_IF_SEAMLESS request may leave it at 120 Hz. The first inner-screen swapchains did read 30 Hz, so this explains at most part of it.
 - **30, 60 and 120 fit; 40 needs 120 Hz.** On these 120 Hz panels a 30 fps cap divides evenly into 60 and 120 Hz; 40 fps fits only 120 Hz. This is the repository's levers row 19, and it matches Swappy's list.
 - **ARR is irrelevant here.** It covers Android's View toolkit, and none of the three apps draws its game through Views. Their path is the window vote.
 
 ### Gaps
 - Not measured: the panel rate a 20 fps vote produces (20, 40, 60 or 120 Hz).
+- Not known: why the panel returns to 120 Hz. Line 1479 logs "window frame rate 30 fps" right after the new swapchain, while the dossier reads the code as not resending; which is right was not checked here.
 - Not known: whether GameNative, its gamescope path or Dolphin vote a frame rate at all.
 - `Display.hasArrSupport()` and the Android 16 ARR query APIs were not read in this session.
 
@@ -452,7 +484,7 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
   - "// Prefer identity transform if possible", then `VkSurfaceTransformFlagBitsKHR transform = VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR; if (!(surface_capabilities.supportedTransforms & VK_SURFACE_TRANSFORM_IDENTITY_BIT_KHR)) transform = surface_capabilities.currentTransform;`;
   - present mode: FIFO when VSync is on; otherwise "Prefer screen-tearing" (IMMEDIATE), then "Use optimized-vsync above vsync." (MAILBOX).
 - **Overlays:** "Android devices typically support four overlay planes. Attempting to composite more layers than overlays causes the system to use GLES composition for some of them, meaning the number of layers used by an app can have a measurable impact on power consumption and performance." — [Hardware Composer HAL](https://source.android.com/docs/core/graphics/hwc) (undated).
-- **Formats and colour spaces** — [swapchain.cpp](https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/vulkan/libvulkan/swapchain.cpp), lines 155–182 and 780–880; [driver.cpp](https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/vulkan/libvulkan/driver.cpp), lines 1131–1134:
+- **Formats and colour spaces** — [swapchain.cpp](https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/vulkan/libvulkan/swapchain.cpp), lines 162–179 and 789–877; [driver.cpp](https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/vulkan/libvulkan/driver.cpp), lines 1131–1134:
   - R5G6B5, RGBA16F, A2B10G10R10, R8 and R10X6 surface formats are each offered only `if (AHardwareBuffer_isSupported(&desc))`; R10X6 also needs `VK_EXT_rgba10x6_formats`;
   - extra colour spaces need VK_EXT_swapchain_colorspace: Display P3, DCI-P3, BT.709, BT.2020 linear, HDR10 ST2084, HLG, Adobe RGB and pass-through;
   - extended sRGB only on FP16;
@@ -464,7 +496,7 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
   - On the inner screen held the identity way, Dolphin pays nothing.
 - **What the turn costs is unknown on the Fold 7.** At Google's Pixel 4 XL figure of 1–3 ms per frame, it is 3–9% of a 30 fps frame (33.3 ms) and 6–18% of a 60 fps frame (16.7 ms). The Fold 7's display processor may do it for free; only a test on this phone can say (Open questions).
 - **The fix in Dolphin is small in principle.** Create the swapchain with `preTransform = currentTransform` and the panel-native extent, then turn the final presentation pass. Banana Native does the same with its `DM_VK_PRETRANSFORM` switch (repository). `VK_QCOM_render_pass_transform` is the driver-assisted alternative. This is an upstream request, not a repository patch.
-- **Dolphin with VSync off uses MAILBOX on Android.** IMMEDIATE is refused, so Dolphin falls to MAILBOX, which Android runs as swap interval 0: frames can be replaced before they are shown. With VSync on it uses FIFO, like Banana Native.
+- **Dolphin with VSync off uses MAILBOX on Android.** Android does not offer IMMEDIATE, so Dolphin takes MAILBOX, which Android runs as swap interval 0: frames can be replaced before they are shown. With VSync on it uses FIFO, like Banana Native.
 - **The inner panel's own orientation is 2,184 wide by 1,968 high.** An identity swapchain (no turn) had that size in landscape.
   - Samsung writes it "2184 x 1968" and GSMArena "1968 x 2184", so spec-sheet order does not show the scan direction; the log does.
   - The cover panel's own orientation is portrait: 1,080 wide by 2,520 high.
@@ -490,9 +522,9 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 - **The switch is off in code.** `isAngleDeveloperOptionEnabled()` ends with "// Temporarily disabling for broader rollout. // The feature requires further maturation before general availability. return false;" — [GraphicsDriverEnableAngleAsSystemDriverController.java, android16-release](https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/android16-release/src/com/android/settings/development/graphicsdriver/GraphicsDriverEnableAngleAsSystemDriverController.java); same text in [lineage-23.0](https://raw.githubusercontent.com/LineageOS/android_packages_apps_Settings/lineage-23.0/src/com/android/settings/development/graphicsdriver/GraphicsDriverEnableAngleAsSystemDriverController.java), lines 91–106.
   - The switch is disabled unless already on (lines 167–171).
   - It sets `persist.graphics.egl` to "angle" and asks for a reboot (lines 56, 132–144).
-- **Samsung users** — [Samsung Community thread](https://community.samsung.com/uk-bp/conversations/discussion/isn-t-it-supposed-to-use-vulkan-instead-of-opengl/eu_11998604) (published 28 Mar 2025, modified 22 Feb 2026):
-  - a moderator: "Open Developer Options → Experimental: Enable ANGLE";
-  - a user: "At first it's greyed out, but I've tried disabling/enabling dev options to make the ANGLE option clickable, and after it prompted for a restart, my phone/os bricked and I had to factory reset it."
+- **Samsung users** — [Samsung Community thread](https://community.samsung.com/uk-bp/conversations/discussion/isn-t-it-supposed-to-use-vulkan-instead-of-opengl/eu_11998604) (published 28 Mar 2025, modified 22 Feb 2026; about the One UI 7 beta on Android 15):
+  - a beta moderator: "Android 15 includes AnGLE as an optional layer to run OpenGL ES alongside Vulkan. You can enable ANGLE in Developer Options. Open Developer Options → Experimental: Enable ANGLE.";
+  - a user: "At first it's greyed out, but I've tried disabling/enabling dev options to make the ANGLE option clickable, and after it prompted for a restart, my phone/os bricked and I had to factory reset it." and "So I don't recommend people trying to enable this option".
 - **The choice order** — [GraphicsEnvironment.java, android16-release](https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/core/java/android/os/GraphicsEnvironment.java), lines 392–499:
   1. "angle_gl_driver_all_angle" (all apps);
   2. "angle_gl_driver_selection_pkgs" and "angle_gl_driver_selection_values", one value per package: `angle`, `native` or `default`. If the two lists differ in length, the settings are ignored ("Global.Settings values are invalid");
@@ -539,12 +571,12 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 | pv-05 | Cover screen: "swapchain 1080x2520, 4 images, format 37, FIFO, transform 0x2 (surface 0x2: pre-rotated), refresh 120.67 Hz"; "transform 0x8" the other way | panel-native 1,080 × 2,520 (portrait); ROTATE_90 or ROTATE_270 for landscape | measured-fold7 | same log, lines 183, 294 | 1 Dec 2026 | Fold 7 cover screen, landscape game |
 | pv-06 | Inner screen: "swapchain 2184x1968 … transform 0x1 (surface 0x1)" and "transform 0x4 (surface 0x4: pre-rotated)"; "a 2184x1968 view" | panel-native 2,184 × 1,968; IDENTITY or ROTATE_180 for landscape | measured-fold7 | same log, lines 1468, 1474, 1478 | 1 Dec 2026 | Fold 7 inner screen, landscape game |
 | pv-07 | After the unfold one swapchain was "1968x2184 … transform 0x2" until "surface rotation 0x2 → 0x1: new swapchain" | one transitional swapchain | measured-fold7 | same log, lines 1469, 1473 | 1 Dec 2026 | Fold 7, unfold during play; cause unexplained |
-| pv-08 | Frame-rate vote moves the panel: "window 30 fps, panel 120.63 Hz" → "display refresh 30.17 Hz" → "window 30 fps, panel 30.17 Hz"; inner "refresh 30.00 Hz" | 120.63 → 30.17 Hz (cover); 30.00 Hz (inner) | measured-fold7 | same log, lines 484, 549, 572, 1469 | 1 Dec 2026 | Fold 7; Banana Native votes 30 fps with FIXED_SOURCE (banana/patches/0010) |
+| pv-08 | The vote moves the panel, which later goes back: "window 30 fps, panel 120.63 Hz" → "display refresh 30.17 Hz"; later "display refresh 120.69 Hz"; inner screen "refresh 30.00 Hz", then "refresh 120.05 Hz" and pace lines at 120.02–120.05 Hz to the end of the log | 120.63 → 30.17 Hz (cover); back to about 120 Hz at times; inner about 120 Hz at the end | measured-fold7 | same log, lines 484, 549, 1375, 1405, 1469, 1474, 1478, 1518–1590 | 1 Dec 2026 | Fold 7; Banana Native votes 30 fps with FIXED_SOURCE and Android's touch boost on (banana/patches/0010) |
 | pv-09 | "ADPF features: sessions 1,power efficiency 1,surface binding 0,graphics pipeline 0,auto CPU 0,auto GPU 0; report with GPU time yes" | sessions and power efficiency yes; Android 16 modes no | measured-fold7 | same log, line 172 | 1 Dec 2026 | Fold 7, One UI (8.0 most likely) |
 | pv-10 | The six names match Android 16's `APerformanceHintFeature` (`APERF_HINT_SESSIONS` … `APERF_HINT_AUTO_GPU`); `APerformanceHint_isFeatureSupported … __INTRODUCED_IN(36)` | API 36 query | read-in-source-or-docs | https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/include/android/performance_hint.h lines 469–518 | lineage-23.0, read 3 Dec 2026 | Android 16 NDK header |
 | pv-11 | `AWorkDuration_setActualGpuDurationNanos` and `APerformanceHint_reportActualWorkDuration2` are `__INTRODUCED_IN(__ANDROID_API_V__)`; `createSessionUsingConfig` and `setNativeSurfaces` are `__INTRODUCED_IN(36)` | GPU time API 35; config and surfaces API 36 | read-in-source-or-docs | same header, lines 206–209, 336–338, 453–456, 576–577 | lineage-23.0, read 3 Dec 2026 | Android NDK |
-| pv-12 | "Trying to use automatic timing when it is unsupported will cause session creation to fail." | auto timing fails here (pv-09) | read-in-source-or-docs | https://developer.android.com/ndk/reference/group/a-performance-hint | undated, read 3 Dec 2026 | Android NDK |
-| pv-13 | `ASystemHealth_getGpuHeadroom`: "Available since API level 36"; value "ranges from [0, 100]" or "`Float.NaN` if it's temporarily unavailable"; "ENOTSUP if API or requested params is unsupported"; a call "can take more than 1ms" | 0–100; API 36 | read-in-source-or-docs | https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/include/android/system_health.h lines 376–403 | lineage-23.0, read 3 Dec 2026 | Android 16 NDK; untested on the Fold 7 |
+| pv-12 | "Trying to enable this without also enabling the graphics pipeline mode will cause session creation to fail"; "Trying to use automatic timing when it is unsupported will cause session creation to fail." | auto timing fails here (pv-09) | read-in-source-or-docs | https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/include/android/performance_hint.h lines 708–714, 728–731 | lineage-23.0, read 3 Dec 2026 | Android NDK |
+| pv-13 | `ASystemHealth_getGpuHeadroom`: "Available since API level 36"; value "ranges from [0, 100]" or "`Float.NaN` if it's temporarily unavailable"; "ENOTSUP if API or requested params is unsupported"; a call "can take more than 1ms. So it's not recommended to call or wait for this on critical threads." | 0–100; API 36 | read-in-source-or-docs | https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/include/android/system_health.h lines 380–400 | lineage-23.0, read 3 Dec 2026 | Android 16 NDK; untested on the Fold 7 |
 | pv-14 | "`dumpsys performance_hint` reports `Hint Session Support: false`" | false | measured-other-device | repository fps/notes/device-samsung-software-levers.md row 04 (https://github.com/Droid-Deck/DroidDeck/issues/64) | 28 Sep 2026 | Galaxy Tab S8 Ultra, One UI 8; not the Fold 7 (contrast pv-09) |
 | pv-15 | `ANativeWindow_setFrameRate` "Available since API level 30"; DEFAULT "should be used when displaying game content"; FIXED_SOURCE "should be used for video content"; "won't introduce frame rate throttling" | API 30 / 31 | read-in-source-or-docs | https://developer.android.com/ndk/reference/group/a-native-window | undated, read 3 Dec 2026 | Android NDK |
 | pv-16 | "games that use `setFrameRate` with Default compatibility to limit the frame rate, which should not have touch boost" | DEFAULT votes skip touch boost | read-in-source-or-docs | https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/services/surfaceflinger/Scheduler/RefreshRateSelector.cpp lines 542–546, 928–930 | lineage-23.0, read 3 Dec 2026 | Android 16 SurfaceFlinger; Samsung's compositor not read |
@@ -565,16 +597,16 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 | pv-31 | "Android devices typically support four overlay planes. Attempting to composite more layers than overlays causes the system to use GLES composition for some of them" | about 4 planes | read-in-source-or-docs | https://source.android.com/docs/core/graphics/hwc | undated, read 3 Dec 2026 | Android general; Fold 7 plane count not read |
 | pv-32 | "Disable HW overlays": "Always use GPU for screen compositing" (SurfaceFlinger code 1008); "Force 4x MSAA": "Enable 4x MSAA in OpenGL ES 2.0 apps" | — | read-in-source-or-docs | https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/packages/SettingsLib/res/values/strings.xml lines 940–976; Settings controllers (lineage-23.0) | android16-release, read 3 Dec 2026 | AOSP labels; Samsung may differ |
 | pv-33 | "Graphics Driver Preferences": "Default", "Game Driver", "Developer Driver", "System Graphics Driver"; the Game/Developer Driver need `ro.gfx.driver.0` / `ro.gfx.driver.1` | 4 choices in AOSP | read-in-source-or-docs | https://raw.githubusercontent.com/LineageOS/android_packages_apps_Settings/lineage-23.0/res/values/strings.xml lines 12273–12289; GraphicsEnvironment.java lines 77–78 | read 3 Dec 2026 | Android 16 |
-| pv-34 | "under graphics driver, I only have option for default and system graphics driver" | 2 choices on Samsung | community-report | https://community.samsung.com/uk-bp/conversations/discussion/isn-t-it-supposed-to-use-vulkan-instead-of-opengl/eu_11998604 | published 28 Mar 2025, modified 22 Feb 2026 | unnamed Samsung phone, Android 15 / One UI 7 era |
+| pv-34 | "under graphics driver, I only have option for default and system graphics driver" | 2 choices on Samsung | community-report | https://community.samsung.com/uk-bp/conversations/discussion/isn-t-it-supposed-to-use-vulkan-instead-of-opengl/eu_11998604 | published 28 Mar 2025, modified 22 Feb 2026 | unnamed Samsung phone, One UI 7 beta (Android 15) |
 | pv-35 | `isAngleDeveloperOptionEnabled()`: "Temporarily disabling for broader rollout. The feature requires further maturation before general availability." `return false;` | switch disabled | read-in-source-or-docs | https://android.googlesource.com/platform/packages/apps/Settings/+/refs/heads/android16-release/src/com/android/settings/development/graphicsdriver/GraphicsDriverEnableAngleAsSystemDriverController.java | android16-release, read 3 Dec 2026 | AOSP Android 16 |
-| pv-36 | Forcing the ANGLE switch: "my phone/os bricked and I had to factory reset it" | 1 report | community-report | Samsung Community thread (pv-34) | published 28 Mar 2025 | unnamed Samsung phone, Android 15 era |
+| pv-36 | Forcing the ANGLE switch: "my phone/os bricked and I had to factory reset it" | 1 report | community-report | Samsung Community thread (pv-34) | published 28 Mar 2025 | unnamed Samsung phone, One UI 7 beta (Android 15) |
 | pv-37 | Per-app ANGLE: "angle_gl_driver_selection_pkgs" / "angle_gl_driver_selection_values" (`angle`, `native`, `default`), lists must match in length; APK first, then system ("System ANGLE always exists"); debug package only "if it is a debuggable application, or the device is debuggable" | per-app, no debuggable app needed | read-in-source-or-docs | https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/core/java/android/os/GraphicsEnvironment.java lines 392–499, 527–535, 567–592, 666–680 | android16-release, read 3 Dec 2026 | Android 16; Samsung's ANGLE libraries unverified |
 | pv-38 | Game Mode `updateUseAngle`: "TODO (b/188475576): Nothing to do yet." | no ANGLE intervention | read-in-source-or-docs | https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/services/core/java/com/android/server/app/GameManagerService.java lines 1682–1683 | android16-release, read 3 Dec 2026 | Android 16 |
-| pv-39 | `cmd game` help: "--downscale [0.3 … 0.9, disable]"; "--fps: Integer value to set app to run at the specified fps, if supported. 0 to disable."; list-configs, list-modes, mode, reset; "downscale … Deprecated" | downscale 0.3–0.9 in 0.05 steps; fps integer | read-in-source-or-docs | https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/services/core/java/com/android/server/app/GameManagerShellCommand.java lines 393–425 | android16-release, read 3 Dec 2026 | Android 16; untested on One UI 8.0 |
+| pv-39 | `cmd game` help: "--downscale [0.3\|0.35\|0.4\| … \|0.9\|disable]"; "--fps: Integer value to set app to run at the specified fps, if supported. 0 to disable."; list-configs, list-modes, mode, reset; "downscale … Deprecated" | downscale 0.3–0.9 in 0.05 steps; fps integer | read-in-source-or-docs | https://raw.githubusercontent.com/aosp-mirror/platform_frameworks_base/android16-release/services/core/java/com/android/server/app/GameManagerShellCommand.java lines 393–425 | android16-release, read 3 Dec 2026 | Android 16; untested on One UI 8.0 |
 | pv-40 | Every subcommand checks: "it must specify game category in the manifest as android:appCategory=\"game\"" | 5 of 5 subcommands | read-in-source-or-docs | same file, lines 100–108, 120, 140, 167, 296, 347 | android16-release, read 3 Dec 2026 | Android 16 |
 | pv-41 | Downscale: `return new CompatScale(1f / scalingFactor);`; opt-out "com.android.graphics.intervention.wm.allowDownscale" | window compat scale | read-in-source-or-docs | GameManagerService.java lines 512, 963 | android16-release, read 3 Dec 2026 | Android 16; needs app restart (Google page) |
 | pv-42 | fps: `nativeSetGameModeFrameRateOverride(uid, frameRate)`; SurfaceFlinger order Backdoor → GameManager (only when `game_default_frame_rate` flag off) → the app's setFrameRate; dump "FrameRateOverrides", "(uid, frameRate)" | per-app-ID override | read-in-source-or-docs | GameManagerService.java line 2245; https://raw.githubusercontent.com/LineageOS/android_frameworks_native/lineage-23.0/services/surfaceflinger/Scheduler/FrameRateOverrideMappings.cpp lines 22–54, 89–116 | read 3 Dec 2026 | Android 16 |
-| pv-43 | Game default rate from `ro.surface_flinger.game_default_frame_rate_override` (60 if unset), off with `debug.graphics.game_default_frame_rate.disabled`, only with flag `gameDefaultFrameRate()`; Settings "Disable default frame rate for games" | 60 fps default where the flag is on | read-in-source-or-docs | GameManagerService.java lines 152–155, 1594–1596, 2256–2282; Settings strings lines 3098–3100 | read 3 Dec 2026 | Android 16; Samsung's flag state unknown |
+| pv-43 | Game default rate from `ro.surface_flinger.game_default_frame_rate_override` (60 if unset), off with `debug.graphics.game_default_frame_rate.disabled`, only with flag `gameDefaultFrameRate()`; Settings "Disable default frame rate for games" | 60 fps default where the flag is on | read-in-source-or-docs | GameManagerService.java lines 152–155, 1594–1596, 2254–2290; Settings strings lines 3098–3100 | read 3 Dec 2026 | Android 16; Samsung's flag state unknown |
 | pv-44 | "Enabling resize can result in a reduction of up to 30% of GPU and 10% of overall system power usage." | ≤ 30% GPU, ≤ 10% system power | vendor-statement | https://developer.android.com/games/optimize/adpf/gamemode/gamemode-interventions | undated, read 3 Dec 2026 | Google, devices not named |
 | pv-45 | GameNative manifest: `android:isGame="true"`, `android:appCategory="game"` | game category | read-in-source-or-docs | https://raw.githubusercontent.com/utkarshdalal/GameNative/master/app/src/main/AndroidManifest.xml lines 53, 59 | master, read 3 Dec 2026 | official GameNative |
 | pv-46 | Dolphin manifest: `android:isGame="true"`, no appCategory; `applicationId = "org.dolphinemu.dolphinemu"`, `targetSdk = 37` | no game category | read-in-source-or-docs | https://raw.githubusercontent.com/dolphin-emu/dolphin/master/Source/Android/app/src/main/AndroidManifest.xml line 46; …/Source/Android/app/build.gradle.kts lines 39–41 | master, read 3 Dec 2026 | Dolphin development builds |
@@ -599,9 +631,15 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 | pv-65 | Game Booster+ GPU settings: "PreTransform, Texture Filter, Multisample anti-aliasing (MSAA)"; "PreTransform is meant for Vulkan games … offloading GPU work involved in screen rotation"; AP clock limitation came with "One UI 8.5" | 3 GPU settings | community-report | https://sammyguru.com/game-booster-plus-guide/ | 24 Sep 2026, updated 23 Oct 2026 | Galaxy S24, One UI 9 beta |
 | pv-66 | Game Booster+ 1.0.01.6 adds One UI 8; a June 2025 update "allowed for in-app updates for GPU settings" | — | community-report | https://www.sammobile.com/news/game-booster-one-ui-8-support-finally-arrives-in-latest-update/ | 18 Aug 2025 | One UI 8 devices |
 | pv-67 | Ship of Harkinian Android: "Android requires Android 7 or later and compatible OpenGL ES 3.0 hardware." | OpenGL ES 3.0 | read-in-source-or-docs | https://raw.githubusercontent.com/linkzenic/Shipwright-Ports/main/README.md | main, read 3 Dec 2026 | the port in kit/manifests/soh-oot-n64.json |
-| pv-68 | Surface formats beyond RGBA8 only `if (AHardwareBuffer_isSupported(&desc))`; extended sRGB "OnFP16SurfaceOnly" | — | read-in-source-or-docs | swapchain.cpp lines 155–182, 780–880 (lineage-23.0) | read 3 Dec 2026 | Android 16 loader |
-| pv-69 | No `present_wait`, `present_id` or `present_timing` in the Android 16 loader | none | read-in-source-or-docs | swapchain.cpp and driver.cpp (lineage-23.0), text search | read 3 Dec 2026 | Android 16 loader |
+| pv-68 | Surface formats beyond RGBA8 (UNORM and SRGB) only `if (AHardwareBuffer_isSupported(&desc))`; extended sRGB listed in `colorSpaceSupportedByVkEXTSwapchainColorspaceOnFP16SurfaceOnly` | — | read-in-source-or-docs | swapchain.cpp lines 162–179, 762–763, 789–877 (lineage-23.0) | read 3 Dec 2026 | Android 16 loader |
+| pv-69 | No VK_KHR_present_wait, VK_KHR_present_id or present-timing extension in the Android 16 loader; the only `presentID` is VK_GOOGLE_display_timing's own field | none | read-in-source-or-docs | swapchain.cpp and driver.cpp (lineage-23.0), text search | read 3 Dec 2026 | Android 16 loader |
 | pv-70 | Banana Native presents with FIFO and 4 images on both screens | FIFO, 4 images | measured-fold7 | Fold 7 log lines 183, 294, 1474, 1478 | 1 Dec 2026 | Banana Native F7 |
+| pv-71 | The game category, not `isGame`, gates Game Mode: `return applicationInfo.category == ApplicationInfo.CATEGORY_GAME;`; on a game coming to the front, "Game power mode ON (first game in foreground)", `setPowerMode(Mode.GAME, true)` and the game default frame rate; `FLAG_IS_GAME` "@deprecated use {@link #CATEGORY_GAME} instead." | category only | read-in-source-or-docs | GameManagerService.java lines 1045–1049, 2318–2349; ApplicationInfo.java lines 420–426 (aosp-mirror android16-release) | read 3 Dec 2026 | Android 16; what Samsung's power stack does with Mode.GAME is unknown |
+| pv-72 | `ANativeWindow_setFrameRate` is "Same as ANativeWindow_setFrameRateWithChangeStrategy(window, frameRate, compatibility, ANATIVEWINDOW_CHANGE_FRAME_RATE_ONLY_IF_SEAMLESS)"; ALWAYS: "Change the frame rate even if the transition is going to be non-seamless" | 2 strategies; ALWAYS from API 31 | read-in-source-or-docs | https://developer.android.com/ndk/reference/group/a-native-window | undated, read 3 Dec 2026 | Android NDK |
+| pv-73 | "22 cover-screen pace lines, 17 near 30 Hz, 5 near 120 Hz; all 4 inner-screen lines 120.02-120.05 Hz" | 17 of 22 near 30 Hz (cover); 0 of 4 (inner) | measured-fold7 | repository research/12-fold7-heat-fix/evidence/W10-folded-against-unfolded-and-display-power.md (re-count of the 1 Dec log) | 2 Dec 2026 | Fold 7, Banana Native F7, FIXED_SOURCE vote |
+| pv-74 | "The returns to about 120 Hz come with window, rotation and unfold events"; the runner "does not resend the rate after a swapchain is recreated"; "Touch is not established as the cause, and a controller is not a fix" | — | inferred | repository banana/research/2026-12-02-build3/dossiers.json H10–H12 | 2 Dec 2026 | analysis of three Fold 7 Banana Native logs of 1 Dec 2026 and the runner's code |
+| pv-75 | Banana Native's ADPF switches: `DM_VK_ADPF_GPU` carries the frame's GPU time "when the platform has `AWorkDuration`"; `DM_VK_ADPF_PIPELINE`: "a session the platform refuses as one is made plainly" | — | read-in-source-or-docs | repository banana/patches/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch (switch table) | 2 Dec 2026 (repository) | Banana Native F7 runner |
+| pv-76 | Samsung's Good Lock moderator: One UI 8.5's per-game CPU and GPU settings replace "게임 부스터 GPU 설정 켜기" (Turn on Game Booster GPU settings; translation mine) | — | vendor-statement | repository W2-5 (https://community.samsung.com/kr/conversations/good-lock/one-ui-8-5-good-lock-%EC%86%8C%EA%B0%9C/r1_36606559) | 21 Jan 2026 | Samsung Good Lock team, One UI 8.5 |
 
 ## Inventory table
 
@@ -616,7 +654,9 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 | ADPF hint sessions with GPU time | Android 15 API, Samsung power stack | Yes (measured) | App code: `APerformanceHint_reportActualWorkDuration2` | Banana Native (uses it); GameNative and Dolphin unknown |
 | ADPF graphics pipeline, surface binding, auto timing | Android 16 API | No (measured 0) | — | None |
 | CPU and GPU headroom queries | Android 16 NDK (`ASystemHealth_*`) | Unknown (not probed) | App code; ENOTSUP when missing | Banana Native's governor could probe it |
-| App frame-rate vote (`ANativeWindow_setFrameRate`) | Android 11+ | Yes (measured 120 → 30 Hz) | App code; DEFAULT for games | Banana Native (uses it, with FIXED_SOURCE); GameNative and Dolphin unknown |
+| App frame-rate vote (`ANativeWindow_setFrameRate`) | Android 11+ | Yes: measured 120 → 30 Hz, but the panel goes back to about 120 Hz after window, rotation and unfold events | App code; DEFAULT for games; the ALWAYS change strategy since API 31 | Banana Native (uses it, with FIXED_SOURCE and ONLY_IF_SEAMLESS); GameNative and Dolphin unknown |
+| Window touch boost off (`Window.setFrameRateBoostOnTouchEnabled(false)`) | Android 15+ | Yes by API level (35); effect unmeasured | App code; Banana Native `DM_VK_FRAME_RATE_TOUCH=0` | Banana Native (A/B switch); others unknown |
+| GAME power mode | Android GameManager, then the phone maker's power stack | Sent by Android's code for game-category apps; Samsung's response unknown | Automatic | GameNative, Banana Native F7; Dolphin probably not |
 | Game Mode fps override | Android GameManager, SurfaceFlinger | Unverified | `adb shell cmd game set --fps 30 <package>`; undo `--fps 0` | GameNative, Banana Native F7; Dolphin probably refused |
 | Game Mode downscale | Android GameManager, WindowManager | Unverified; a One UI 7 user saw it not applied | `adb shell cmd game set --downscale 0.7 <package>`, then restart the app | Little: these apps set their own render resolution |
 | 60 Hz default for games | Android 15+ GameManager, behind a flag | Unknown | Developer options › Disable default frame rate for games (if shown); `getprop` checks below | GameNative, Banana Native (game category); harmless for 30 fps caps |
@@ -628,8 +668,8 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 | App pre-rotation | Vulkan, Android | Yes | App code: `preTransform = currentTransform` | Banana Native (does it); Dolphin (does not); GameNative unknown |
 | Game Booster+ PreTransform | Samsung (Good Lock) | Probably (module on One UI 8 since Aug 2025) | Good Lock › Game Booster+ › GPU settings (exact 8.0 path unseen) | Dolphin on the cover screen (untested) |
 | Game Booster+ Texture Filter and MSAA | Samsung (Good Lock) | Probably | Same screen | None expected (MSAA adds GPU work) |
-| Game Booster+ AP clock limitation | Samsung (Good Lock) | No: One UI 8.5+ | — | — |
-| Game Booster per-game FPS and resolution | Samsung Gaming Hub | Yes (repository) | Gaming Hub › Game Booster › per-game settings (repository) | Covered in research 12 |
+| Game Booster+ AP clock limitation | Samsung (Good Lock) | No if the phone is on One UI 8.0 (most likely); yes on 8.5 | Good Lock › Game Booster Plus › CPU/GPU Control › game › AP clock limitation (repository lever 10) | GameNative, Banana Native (a per-game ceiling) |
+| Game Booster per-game FPS and resolution | Samsung Gaming Hub | Yes (repository W2-7: FPS 20 to 60 and resolution) | Gaming Hub › More options › Game Booster › Customisations for individual games (repository cross-framegen row 42, from Samsung's page) | Apps Samsung treats as games; covered in research 12 |
 | Motion smoothness Standard (60 Hz) | Samsung | Yes | Settings › Display › Motion smoothness | Covered in research 12 |
 | Panel 1–120 Hz (LTPO); chip VRR 240–1 Hz | Samsung panel, Qualcomm display processor | 1–120 Hz per Samsung; 30 Hz measured under a vote | Through the app's vote | All |
 | Display-processor overlays | Samsung HWC, Qualcomm display processor | Yes, always on | Keep Developer options › Disable HW overlays off | All |
@@ -649,6 +689,7 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
    - It reads 1 if Dolphin was ever drawn needing a turn since the last restart. That clearing on restart is inferred: the stats live in a service's memory.
 2. **Dolphin on the cover screen: try Game Booster+'s PreTransform** for Dolphin (Good Lock › Game Booster+ › GPU settings; the exact One UI 8.0 path was not seen). Then read `falsePrerotation` and Dolphin's own frame time. Untested; may restart the game.
 3. **Read-only checks, 5 minutes over wireless adb:**
+   - `adb shell getprop ro.build.version.oneui`: the One UI version (8.0 or 8.5), which decides the AP clock limitation; `python3 kit/f7.py doctor` reads it too.
    - `adb shell getprop service.sf.present_timestamp`: should print true, since display timing is on.
    - `adb shell getprop ro.surface_flinger.game_default_frame_rate_override` and `adb shell getprop debug.graphics.game_default_frame_rate.disabled`: is the 60 Hz game default set?
    - `adb shell getprop ro.gfx.driver.0`: empty means no Game Driver on this phone.
@@ -660,9 +701,9 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 4. **A platform cap test for GameNative:**
    - `adb shell cmd game set --fps 30 app.gamenative`;
    - then `adb shell dumpsys SurfaceFlinger | grep -A8 FrameRateOverrides`;
-   - undo with `adb shell cmd game set --fps 0 app.gamenative` or `adb shell cmd game reset app.gamenative`.
+   - undo with `adb shell cmd game set --fps 0 app.gamenative`, then `adb shell cmd game mode standard app.gamenative` (the help text limits `reset` to non-custom modes).
 
-   This is a second route to compare with GameNative's own limiter, which stays the decision.
+   If the dump shows nothing, Android's `game_default_frame_rate` flag may be on (Q5b): watch Developer options › Show refresh rate instead. This is a second route to compare with GameNative's own limiter, which stays the decision.
 5. **Keep off:**
    - Developer options › Force 4x MSAA;
    - Disable HW overlays;
@@ -671,7 +712,7 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 
 **For the app builds (repository work, the owner's call):**
 
-6. **Banana Native:** switch the frame-rate vote's compatibility from FIXED_SOURCE to DEFAULT (`DM_VK_FRAME_RATE_COMPAT` already exists). Android's text says DEFAULT is for games, and SurfaceFlinger then skips touch boost.
+6. **Banana Native:** Android 16's source backs the repository's planned panel A/B (`DM_VK_FRAME_RATE_COMPAT=1` for DEFAULT, `DM_VK_FRAME_RATE_TOUCH=0`): DEFAULT is the value for games, and SurfaceFlinger skips touch boost for it. The dossier names two more code changes: re-send the vote after each new swapchain, and try the ALWAYS change strategy (`ANativeWindow_setFrameRateWithChangeStrategy`, API 31).
 7. **Banana Native:** log `ASystemHealth_getGpuHeadroom` once per session from a side thread. ENOTSUP, NaN or a value settles open item W4-11.
 8. **Dolphin (upstream request, not a repository patch):** pre-rotate.
    - Create the swapchain with `preTransform = currentTransform` and the panel-native extent, and turn the final presentation pass.
@@ -696,6 +737,7 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 5. **"Android 15 and later default games to 60 Hz"** (levers row 17).
    - In Android 16's source the default applies only when the `game_default_frame_rate` flag is on (pv-43). Whether Samsung's build turns it on is unknown.
    - So it is "may default to 60 Hz", to be checked with the `getprop` lines above.
+   - Row 18 already doubts that Samsung keeps the mechanism. The flag is one more reason, and the default also needs the game category (pv-71).
 6. **Game Booster+ GPU settings** (levers lever 10: they "target native Android games and are untested on a translated Vulkan stream").
    - That stays true for GameNative.
    - Dolphin is a native Android Vulkan app with a measured-in-source rotation gap, and PreTransform targets "screen rotation" for "Vulkan games". So PreTransform is a candidate for one of the owner's apps, not irrelevant to all of them.
@@ -704,8 +746,8 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 
 - **Blocked hosts.**
   - android.googlesource.com raw files: HTTP 403 through the proxy. Read from the aosp-mirror and LineageOS GitHub mirrors instead.
-  - aosp-mirror's `platform_frameworks_native` returned 404 for android16-release, android15-release and main; read LineageOS `lineage-23.0` instead.
-  - `gh api` on the LineageOS Settings repository returned 403 (not enabled for this session); raw file paths worked.
+  - aosp-mirror's `platform_frameworks_native` returned 404; read LineageOS `lineage-23.0` instead.
+  - `gh api` on the LineageOS repositories returned 403; raw file paths worked.
   - registry.khronos.org and www.samsung.com did not resolve through WebFetch. Khronos text was read from the Vulkan-Docs and Vulkan-Headers GitHub repositories; Samsung's UK comparison page was read through the OpenResearch fetcher.
 - **Pages that did not load.**
   - developer.android.com's SystemHealthManager reference returned 404 through WebFetch and timed out through OpenResearch; the NDK header `system_health.h` was read instead.
@@ -728,18 +770,19 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 5. **Does the Fold 7 ship ANGLE?** `ro.hardware.egl`, an ANGLE package in `adb shell pm list packages`, and a per-app test with `angleInUse`.
 6. **Does `ASystemHealth_getGpuHeadroom` answer on the Fold 7?** Value, NaN or ENOTSUP.
 7. **What panel rate does a 20 fps vote give?** 20, 40, 60 or 120 Hz.
-8. **Does GameNative's gamescope or GL output pre-rotate,** and does GameNative vote a frame rate? Check `falsePrerotation` for `app.gamenative`, and Developer options › Show refresh rate.
-9. **No Adreno 830 SGSR timing.** One logged Banana Native session with SGSR 1 against bilinear would give one.
-10. **What do Game Booster+'s PreTransform, Texture Filter and MSAA do inside the driver?** They are undocumented, and it is unknown whether they reach emulators.
-11. **Which of the two inner-screen landscape directions is the identity one?** The log shows both (0x1 and 0x4) without naming them.
+8. **Which lever keeps the inner panel at 30 Hz?** DEFAULT compatibility, touch boost off, the ALWAYS strategy, or re-sending the vote after a new swapchain. This is the repository's open A/B (dossier H10–H12).
+9. **Does GameNative's gamescope or GL output pre-rotate,** and does GameNative vote a frame rate? Check `falsePrerotation` for `app.gamenative`, and Developer options › Show refresh rate.
+10. **No Adreno 830 SGSR timing.** One logged Banana Native session with SGSR 1 against bilinear would give one.
+11. **What do Game Booster+'s PreTransform, Texture Filter and MSAA do inside the driver?** They are undocumented, and it is unknown whether they reach emulators.
+12. **Which of the two inner-screen landscape directions is the identity one?** The log shows both (0x1 and 0x4) without naming them.
 
 ## Sources
 
 **The phone and the repository:**
 - Fold 7 log, Banana Native F7 session: research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log (1 Dec 2026).
 - banana/patches/0010-Banana-Native-F7-live-panel-readings-and-two-panel-A.patch and 0005 (repository, read 3 Dec 2026).
-- banana/research/2026-12-02-build3/dossiers.json (2 Dec 2026).
-- research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md and W4-android-thermal-and-performance-apis.md (2 Dec 2026).
+- banana/research/2026-12-02-build3/dossiers.json, including H10–H12 on the frame-rate vote (2 Dec 2026).
+- research/12-fold7-heat-fix/evidence/W2-samsungs-settings-on-one-ui-8.md, W4-android-thermal-and-performance-apis.md and W10-folded-against-unfolded-and-display-power.md (2 Dec 2026).
 - research/12-fold7-heat-fix/05-samsung-settings.md (2 Dec 2026).
 - research/fps/notes/device-samsung-software-levers.md and cross-framegen-upscaling.md (2 Dec 2026).
 - kit/manifests/soh-oot-n64.json and kit/f7kit/doctor.py (repository, read 3 Dec 2026).
@@ -796,6 +839,7 @@ Google says an app cannot know whether the system's rotation is free. Khronos sa
 - GSMArena, Galaxy Z Fold7 specifications (undated): https://www.gsmarena.com/samsung_galaxy_z_fold7-13826.php
 - SammyGuru, Game Booster+ guide (24 Sep 2026, updated 23 Oct 2026): https://sammyguru.com/game-booster-plus-guide/
 - SamMobile, Game Booster+ One UI 8 support (18 Aug 2025): https://www.sammobile.com/news/game-booster-one-ui-8-support-finally-arrives-in-latest-update/
+- Samsung Community Korea, the Good Lock team's One UI 8.5 post (21 Jan 2026; quoted through the repository's W2-5, not opened here): https://community.samsung.com/kr/conversations/good-lock/one-ui-8-5-good-lock-%EC%86%8C%EA%B0%9C/r1_36606559
 - Samsung Community, "Isn't it supposed to use Vulkan instead of OpenGL?" (published 28 Mar 2025, modified 22 Feb 2026): https://community.samsung.com/uk-bp/conversations/discussion/isn-t-it-supposed-to-use-vulkan-instead-of-opengl/eu_11998604
 - Notebookcheck, S25 Game Assist leak (19 Nov 2024): https://www.notebookcheck.net/Samsung-Galaxy-S25-series-tipped-to-offer-enhanced-gaming-experience-with-AFME-2-0-powered-Game-Assist.920833.0.html
 - Android Authority, S25 game mode leak (18 Nov 2024, archive copy): https://www.androidauthority.com/samsung-galaxy-s25-game-mode-feature-3500342/
