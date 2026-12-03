@@ -128,7 +128,7 @@ What breaks: any FF input added to the GLSL must also be packed in `D3D9SpecData
 - `DetermineDmaUsage()`: with `d3d9.deviceLocalConstantBuffers` at `Auto`, only discrete GPUs write to a host buffer and copy to a device-local one with a `StreamCommand` that grows while consecutive allocations stay in the same chunk. Otherwise one host-visible buffer is written by the CPU and read by the GPU. Upstream Turnip always reports `VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU` (Mesa, src/freedreno/vulkan/tu_device.cc, at the Mesa pin), so on Turnip shaders read constants from host-visible memory; for the phone this is [inferred], since its Turnip fork build was not read.
 - `UpdateShaderConstants()` (templated on the stage) splits data into a static part (bools, ints, and floats that are never dynamically indexed) and, for vertex shaders that index floats dynamically, a dynamic part sized to the constants the game actually changed plus one zero entry, so an out-of-range relative address reads zeros. Layouts are per shader and deduplicated globally (`5a78c391`, `68799dbf`).
 
-Why the split: SM2/3 vertex shaders address `c[a0.x + n]`; only those need a buffer large enough for every constant, the rest can be packed tight.
+Why the split [inferred]: SM2/3 vertex shaders address `c[a0.x + n]`; only those need a buffer large enough for every constant, the rest can be packed tight.
 
 **Samplers.** Sampler type (2D, cube, volume), "null or unused", Fetch4, depth compare and the Dref clamp go into spec data per slot; `EnsureSamplerLimit()` keeps the live sampler count under `DxvkSamplerPool::MaxSamplerCount`. `d3d8.scaleDref` sets the Dref scale bits (a D3D8 quirk, read in `d3d9_options.cpp` as `drefScaling`).
 
@@ -147,7 +147,7 @@ Why the split: SM2/3 vertex shaders address `c[a0.x + n]`; only those need a buf
 
 1. `d3d9.allowDiscard` false clears `D3DLOCK_DISCARD`.
 2. `DISCARD` survives only when it is the only one of `DISCARD`, `NOOVERWRITE`, `READONLY` (`e553bcce`).
-3. Non-default pools and SWVP-only devices clear `DISCARD` and `NOOVERWRITE`; dynamic buffers clear `DONOTWAIT`; a lost device clears `DISCARD`; `READONLY` is ignored for non-managed pools (`39479c0f`).
+3. Non-default pools and SWVP-only devices clear `DISCARD` and `NOOVERWRITE`; dynamic buffers clear `DONOTWAIT`; a lost device clears `DISCARD`; SWVP-only devices then set `NOOVERWRITE` unless the buffer needs a readback; `READONLY` is ignored for non-managed pools (`39479c0f`).
 4. The lock range is ignored (the whole buffer is dirty) for `DISCARD`, size 0, or `d3d9.ignoreDefaultBufferLockRange` (`00023717`). Doing that for every static default buffer (`3972f883`) was reverted because it made Kane and Lynch "horrible" (`cc13f9de`).
 5. The dirty range grows unless `READONLY` or (non-default and `D3DLOCK_NO_DIRTY_UPDATE`), and bound vertex-buffer slots are marked as needing an upload.
 6. `DISCARD` on a direct or read-back buffer: count it, `ThrottleAllocation()`, take a new slice (`DiscardMapSlice()`), record `invalidateBuffer`.
