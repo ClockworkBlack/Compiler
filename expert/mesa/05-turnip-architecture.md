@@ -189,7 +189,7 @@ Allocation flags (`enum tu_bo_alloc_flags`):
    return TU_BO_ALLOC_NO_32B_ROLLOVER;
 ```
 
-The IB1 users are the command buffer's `cs`, the autotuner's fence stream (`tu_autotune.cc`), the u_trace timestamp-copy stream (`tu_device.cc`), `perfcntrs_pass_cs` and the visibility-stream suballocator. From `118ec7f45b1` (24 Aug 2026) until `cc656a6ce1e` (5 Nov 2026), the flag was set on all `tu_cs` BOs, including shader-read data, which on KGSL A8xx put it in the low 4 GiB and "breaks rendering and compute" [log]. Turnip builds from that window are suspect on an Adreno 830.
+The IB1 users are the command buffer's `cs`, the autotuner's fence stream (`tu_autotune.cc`), the u_trace timestamp-copy stream (`tu_device.cc`), `perfcntrs_pass_cs` and the visibility-stream suballocator. From `118ec7f45b1` (landed 25 Aug 2026) until `cc656a6ce1e` (landed 12 Nov 2026), the flag was set on all `tu_cs` BOs, including shader-read data, which on KGSL A8xx put it in the low 4 GiB and "breaks rendering and compute" [log]. Turnip builds from that window are suspect on an Adreno 830.
 
 **Suballocator** (`src/freedreno/vulkan/tu_suballoc.cc`). A bump allocator over a current BO, with one recycled BO kept for reuse; each suballocation holds a reference on its BO. It exists because BOs are page-granular, and because on DRM without VM_BIND every BO is validated on every submit, so fewer BOs is cheaper. It has no lock: each user holds its own (`pipeline_mutex` for `pipeline_suballoc`, and so on).
 
@@ -387,7 +387,7 @@ The full order is RMV (if tracing), `tu_device_entrypoints`, the generation's ta
 
 ## Pitfalls
 
-- **P1.** [log] `cc656a6ce1e`: the 4 GiB rollover workaround (`118ec7f45b1`) was applied to every `tu_cs` BO; on KGSL that forced shader-read data into the low 4 GiB and broke A8xx. Builds between 24 Aug and 5 Nov 2026 carry it.
+- **P1.** [log] `cc656a6ce1e`: the 4 GiB rollover workaround (`118ec7f45b1`) was applied to every `tu_cs` BO; on KGSL that forced shader-read data into the low 4 GiB and broke A8xx. Builds from `main` between 25 Aug and 12 Nov 2026 (landing dates) carry it.
 - **P2.** [log] `e984ef294ea`: a zero-timeout KGSL wait meant "wait forever". It compiled, passed the conformance tests and starved the GPU.
 - **P3.** [log] `1da50a1b940`: merging KGSL sync objects from two contexts, or a timestamp with a sync file, lost one of them. Any new merge path needs both cases tested (`dEQP-VK.synchronization.*`).
 - **P4.** [log] `baa85bd0782` (after `9dea49d1334`): `kgsl_syncobj_wait_any()` read an uninitialised `u_vector`; the undefined behaviour took the `poll()` path with no fds under Clang. The commit carries "Assisted-by: LLM", as do several KGSL fixes of autumn 2026.

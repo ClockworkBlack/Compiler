@@ -287,7 +287,7 @@ The front-end side is in [06](06-d3d11-and-dxgi.md). The Vulkan inputs, from `D3
 | 12_0 | tiled resources tier 2 (sparse binding, buffer, image 2D, aliased, standard 2D block shape, `shaderResourceResidency`, `shaderResourceMinLod`, `samplerFilterMinmax`, `filterMinmaxSingleComponentFormats`, strict non-resident, no aligned mip size) and typed UAV loads (18 formats with `VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT`) |
 | 12_1 | a conservative rasterization tier above 0 and ROVs (pixel interlock) |
 
-`d3d11.maxFeatureLevel` caps the result (`D3D11Device::GetMaxFeatureLevel`). The device log prints "Maximum supported feature level"; a game asking for more gets E_INVALIDARG with "Minimum required feature level … not supported".
+`d3d11.maxFeatureLevel`, when it names a known level, replaces this result at device creation (`D3D11Device::GetMaxFeatureLevel`, which does not compare it with the device's own maximum), so it can raise the level as well as lower it. The device log prints "Maximum supported feature level"; a game asking for more gets E_INVALIDARG with "Minimum required feature level … not supported".
 
 ## 10. The owner's phone
 

@@ -138,7 +138,7 @@ What each cleanup pass does: `ir3_cf()` folds a half/full `mov` conversion into 
       }
 ```
 
-`02a4cc622d8` (Oct 2025) made the A7xx values `gen == 7` only, with the message "non_alu is still 6. But AFAICT none of this changes since a7xx so these were probably wrong on a7xx as well" `[log]`. So the Adreno 830 is scheduled with the conservative A6xx numbers.
+`02a4cc622d8` (written Oct 2025, landed 8 Dec 2025) made the A7xx values `gen == 7` only, with the message "non_alu is still 6. But AFAICT none of this changes since a7xx so these were probably wrong on a7xx as well" `[log]`. So the Adreno 830 is scheduled with the conservative A6xx numbers.
 
 **Sync producers** (`ir3.h`): `is_ss_producer()` is true for SFU, local-memory loads, local atomics, `shfl`, `resinfo`/`resbase` with a real destination, ALU writing a shared or uniform register, and `a1.x` writes in the early preamble; `is_sy_producer()` for texture and prefetch, non-local loads, and non-local atomics. Three fixes on 6 Nov 2026 corrected exactly these predicates (`046f0aea54f`, `923686d15f1`, `5d986098594`), `dad0b94da60` made `ir3_legalize.c` use them instead of its own logic, and `6a25f45fb35` makes `ir3_validate()` reject an instruction that is both.
 

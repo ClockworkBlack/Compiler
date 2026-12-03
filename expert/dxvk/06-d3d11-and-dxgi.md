@@ -269,7 +269,7 @@ Read in `D3D11Options::D3D11Options()` and `DxgiOptions::DxgiOptions()`. Per-gam
 | `d3d11.reproducibleCommandStream` | false | flush only on explicit flushes; infinite submission timeout (`879fdc82`) |
 | `d3d11.disableDirectImageMapping` | false | never `D3D11_COMMON_TEXTURE_MAP_MODE_DIRECT` for textures |
 | `d3d11.ignoreExplicitFlush` | false | drop `Flush()` without an event |
-| `d3d11.maxFeatureLevel` | none | caps the feature level (section 3) |
+| `d3d11.maxFeatureLevel` | none | replaces the feature level computed from the device when device creation checks the requested levels: it can lower it, and can also raise it past what the device supports, because `D3D11Device::GetMaxFeatureLevel()` returns a matching value without checking (section 3) |
 | `dxgi.maxFrameLatency`, `dxgi.deferSurfaceCreation` | 0, false | read by `D3D11Options`; see [08](08-presentation-and-frame-pacing.md) |
 | `dxgi.customVendorId`, `dxgi.customDeviceId`, `dxgi.customDeviceDesc` | none | section 12 |
 | `dxgi.maxDeviceMemory`, `dxgi.maxSharedMemory` | 0 (off), MiB | section 12 |
