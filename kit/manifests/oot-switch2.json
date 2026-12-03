@@ -306,6 +306,21 @@
         "Every window of all three sessions was at thermal status 2 or worse; the GPU clock floor read KGSL 100 % in every scene (before build 3's floor change)"
       ],
       "grade": "three logs read by the kit's heat tool; no cool start yet, so none of them says what the game does on a cool phone"
+    },
+    {
+      "date": "2026-12-02",
+      "device": "Galaxy Z Fold 7 SM-F966U1, Android 16 (SDK 36, One UI 8.0, F966U1UES5AYJ3), Qualcomm 0x80320027",
+      "build": "Banana Native F7 build 4 (3924821d), Automatic settings off",
+      "tool": "python3 kit/f7.py heat log <file> --table",
+      "start": "thermal status 0, headroom 0.72 (0.76 at the first pace line), battery 33 C, plugged in by USB, folded (cover screen 1080x2520), 8,036 MiB already in compressed swap, about 10 min after the phone read 37.8 C skin; not the cool start run A asks for",
+      "observed": [
+        "14:39, 451 s: HOT. Thermal status 2 from 122 s on while still at the title and menus (19 draws a frame, 2.6 ms of GPU): the heat came from outside the 3D game: the prewarm compile thread (66 s of the first 147 s of CPU time, 45 %, 200+ slow compiles, the list never finished), the USB cable, swapping and a warm phone. Headroom 0.76 -> 0.99, +0.026 a minute",
+        "CPU caps 1996 / 1958 MHz at thermal status 0 (headroom 0.82) for the first minutes, with brief 2227 / 2246: the first reading on this phone of Samsung's ceiling for the app at status 0, as on a Galaxy S25+; then 960-1785 MHz once hot",
+        "GPU cap 1200 MHz for the first 2 minutes, then 525-607 at status 2 in menus and 342-607 in play",
+        "In play at status 2: light views (540-990 draws) 15-24 fps at 35-47 ms of GPU; dense views (2,900-3,160 draws) 8-11 fps at 86-118 ms of GPU at 443-607 MHz. Scaled by clock to 1200 MHz that is about 13-17 ms (light) and 38-45 ms (dense): 30 fps in light views and 20 in dense ones on a cool phone, as the research expects",
+        "MemAvailable down to 1,268 MiB, 5,161 MiB of the game in swap; no automatic-settings lines (off)"
+      ],
+      "decision": "Not a measurement (started warm, plugged in, with a full swap and a cold prewarm list). Before run A: restart, unplug, open the phone, do the one-off warm-up at the title screen until 'prewarm: N of N pipeline keys', cool again until heat check passes, then play"
     }
   ]
 }
