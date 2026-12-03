@@ -119,7 +119,7 @@ def steps_text(res: Dict) -> str:
         "   are on for this game (the INI sets them; long-press the game › Edit Game Settings shows it).",
         "4. Driver: the system driver first; a current Turnip (a Banners-AIO of 24 Nov 2026 or later, or StevenMXZ's R3;",
         "   not Banners' zip named 'A8xx') through Settings › Graphics Settings › GPU Driver (with no game running)",
-        "   only if you see glitches.",
+        "   only if you see glitches, or as Turnip's arm of the manifest's 'driver' A/B, run last.",
         "5. Measure: 'f7 bench --package org.dolphinemu.dolphinemu --target 60 --minutes 30' from a cool start,",
         "   unplugged, phone open: the manifest's target is 60 fps for 30 minutes.",
         "",

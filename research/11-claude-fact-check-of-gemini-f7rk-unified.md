@@ -17,6 +17,8 @@
 > - Banana Native lives at git.eden-emu.dev/moceure/BananaNative (corrected by objects study)
 > - "Shipwright-Ports v9.3.1" and Jet Force Gemini PR #35 are not verified (checked 3 December 2026: both exist)
 > - "-marm64x" builds of DXVK are unsupported, with no build recipe (corrected by the upstream DXVK research, chapter 15); for VKD3D-Proton too (corrected 3 December 2026: its recipe is in tag v3.1; no release archive of either holds ARM64X DLLs)
+> - The Banana/Swap2 app is GPL-3.0-or-later with an MIT core (corrected 3 December 2026: Banana Native's Android app is GPL-3.0-or-later as a whole; Banana Native design study, 06)
+> - Only GameNative needs our fork and our key (corrected 3 December 2026: Banana Native F7 is a second fork, signed with the owner's key)
 
 Author: Claude (Anthropic), 30 November 2026. This report checks a Gemini-written document called "F7RK-Unified" (Fold 7 Unified Runtime Kit), which presents itself as an audit of reports 01–09. The document itself is not reproduced here. Its claims are restated in short form as D1–D28 in section 3.
 
@@ -160,9 +162,9 @@ As a high-FPS, unified Fold 7 build blueprint: 30/100 - its core is a package-na
 **Keep a thin shell plus separately updated back-end apps.** Do not build one monolithic APK.
 
 - **Upstream churn.** Banana Native publishes weekly releases plus hotfixes and previews, and changed maintainer and signing key on 30 Nov 2026. GameNative merged PR #2520 two days after a release. A monolith would make us rebase three fast-moving trees, plus Dolphin, every week, and every rebase risks the frame rate we are trying to protect.
-- **Licences.** GameNative is GPL-3.0. The Banana/Swap2 app is GPL-3.0-or-later with an MIT core. Dolphin is GPL-2.0-or-later. Wine is LGPL-2.1+. FEX is MIT. A combined APK would have to be GPL-3.0, which is possible only if every Dolphin part is "or later". Separate apps avoid the question.
+- **Licences.** GameNative is GPL-3.0. The Banana/Swap2 app is GPL-3.0-or-later with an MIT core. *Corrected 3 Dec 2026 ([design study 06](13-banana-native/design-patterns-and-engines/06-licensing-and-legal.md), section 1; Banana Native v0.3.54, `41b24b42ee`, `android/NOTICE.md` lines 6–24; chain D4.23):* Banana Native's Android app is GPL-3.0-or-later as a whole. Its own files and Ryujinx's translator are MIT, but the mesh translator file from Eglantine, the frame generation ported from Eden and the mesh drawing through compute (after Hokkaido's) are GPL-3.0-or-later, so every APK is GPL-3.0-or-later, the F7 build's included. Dolphin is GPL-2.0-or-later. Wine is LGPL-2.1+. FEX is MIT. A combined APK would have to be GPL-3.0, which is possible only if every Dolphin part is "or later". Separate apps avoid the question.
 - **Process model.** The Switch 2 runner has its own ":game" process with a native main thread. Wine and FEX run as child processes. ADPF sessions can only cover the caller's own threads. So in no design can one governor sit in one process. Each back end must report its own work.
-- **Signing and saves.** Separate apps keep each back end's data directory and update path. Only GameNative needs our fork and our key. Banana is installed once from the new official key. Dolphin stays the official build.
+- **Signing and saves.** Separate apps keep each back end's data directory and update path. Only GameNative needs our fork and our key. *Corrected 3 Dec 2026 ([kit/gamenative README](../kit/gamenative/README.md), "Build"; [banana/README.md](../banana/README.md); chain D4.23):* Banana Native F7 (`dev.nxnative.android.f7`) is a second fork, signed with the owner's key like GameNative F7, and installs beside the official app with its own storage. Banana is installed once from the new official key. Dolphin stays the official build.
 - **How one governor serves all back ends.**
   - Ship a small shared policy, not shared code: a JSON profile per game (cap ladder, thermal thresholds, driver, affinity) that the shell hands to each back end at launch through intent extras, or that we set in the back end's own settings.
   - In our GameNative fork, implement it inside AdaptiveFpsCap and ThermalHeadroom.

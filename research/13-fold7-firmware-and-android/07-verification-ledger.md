@@ -1,6 +1,6 @@
 # 07 Verification ledger
 
-> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 11 statements below were overturned by later work; each is marked where it stands.
 
 Every claim of the first draft, each unconfirmed point, deduction and lead in it, and what the check of 2 December 2026 found. The chapters (01–05) already carry the corrected text; this file shows the working. Sources are listed in [sources.md](sources.md).
 
@@ -45,7 +45,7 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | fw-21 | GPU firmware: GMU, SQE, zap shader, signed, loaded by KGSL | **confirmed** | Named: `gen80000_sqe.fw`, `gen80000_gmu.bin`, `gen80000_zap.mbn`, `gen80000_aqe.fw` | [8E: S25+ KGSL source; OnePlus 13 file list] |
 | fw-22 | Secure boot from fuses; AVB 2.0 with rollback indexes | **confirmed** | The Fold 7 reports `green` and `locked` | [doc]; [F7: property dump] |
 | fw-23 | The Knox warranty bit blows for good with unofficial images | **confirmed** | `ro.boot.warranty_bit=0` on an untouched phone | [vendor]; [F7: property dump] |
-| fw-24 | DEFEX, RKP and Samsung's kernel hardening stop privilege abuse, even by root | **corrected** | In the same-chip config UH, RKP, KDP, DEFEX, FIVE and PROCA are off; DSMS, KNOX_NCM and Kumiho are on. *Corrected 3 Dec 2026 (Samsung's `gki_sec_defconfig` at the S25+ mirror's import commit `aa4ef59` and in the S25 SM-S931B release at `f51ca7b`; chain D10.49, O10.9; [01](01-firmware.md), 1.4):* that was the mirror's head, after its uploader switched them off. Samsung's own config sets all six to `y`, with GAF and `CRYPTO_SKC_FIPS`, so the source does not contradict the draft; what the protections stop was not checked, and the Fold 7's own package is unread | [8E: S25+ source, third-party mirror]; [inferred for the Fold 7] |
+| fw-24 | DEFEX, RKP and Samsung's kernel hardening stop privilege abuse, even by root | **corrected** | In the same-chip config UH, RKP, KDP, DEFEX, FIVE and PROCA are off; DSMS, KNOX_NCM and Kumiho are on. *Corrected 3 Dec 2026 (Samsung's `gki_sec_defconfig` at the S25+ mirror's import commit `aa4ef59` and in the S25 SM-S931B release at `f51ca7b`; chain D10.49, O10.9; [01](01-firmware.md), 1.4):* that was the mirror's head, after its uploader switched them off. Samsung's own config sets all six to `y`, with GAF and `CRYPTO_SKC_FIPS`, so the source does not contradict the draft; what the protections stop was not checked, and the Fold 7's own package is unread. Read in source, these facts are [doc] (Galaxy S25+ and S25 kernel source), not the [8E] in the next cell | [8E: S25+ source, third-party mirror]; [inferred for the Fold 7] |
 | fw-25 | `ro.boot.other.locked=1` hides OEM unlocking, on every region since One UI 8 | **confirmed** | Set on the Fold 7 | [report: SammyGuru, Android Authority]; [F7: property dump] |
 | fw-26 | SELinux enforcing | **confirmed** | The build enforces; `ro.boot.selinux=permissive` in the dump is only the boot loader's request | [F7: property dump]; [inferred] |
 | fw-27 | Odin and Smart Switch cannot go below the binary ("SW REV CHECK FAIL") | **confirmed** | | [doc: samdb] |
@@ -95,8 +95,8 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | arch-24 | 64-bit only, no AArch32 | **confirmed** | `ro.product.cpu.abilist32` is empty | [F7: property dump]; [report: samfrew] |
 | arch-25 | Apps may use `/dev/kgsl-3d0` under SELinux | **confirmed** | Every app domain except isolated processes | [doc: sepolicy `app.te`] |
 | arch-26 | Hinge sensing feeds DeviceStateManager | **kept** | | [inferred] |
-| arch-27 | RAM Plus is LMKD with zram | **corrected** | zram, and the kernel can write it back to storage (`ZRAM_WRITEBACK=y`), which may be what Samsung's "uses storage" means (Q18) | [report: SamMobile Apr 2025]; [8E: source] |
-| arch-28 | Samsung's perf HAL and SSRM clamp clocks (research/fps) | **kept** | Added: Samsung's `cpufreq_limit` driver is built (`CPU_FREQ_LIMIT=m`), the likely mechanism for CPU caps | [8E: source]; [inferred] |
+| arch-27 | RAM Plus is LMKD with zram | **corrected** | zram, and the kernel can write it back to storage (`ZRAM_WRITEBACK=y`), which may be what Samsung's "uses storage" means (Q18). *Corrected 3 Dec 2026 (`oem/sun_sec.config` line 42 at the S25+ mirror's import commit `aa4ef59` and in two Galaxy S25 releases, at `f51ca7b` (SM-S931B) and `f43746f`; chain D10.17):* that is Samsung's own config, read in source, so [doc] (Galaxy S25 and S25+ kernel source), not [8E]; for the Fold 7 [inferred] | [report: SamMobile Apr 2025]; [8E: source] |
+| arch-28 | Samsung's perf HAL and SSRM clamp clocks (research/fps) | **kept** | Added: Samsung's `cpufreq_limit` driver is built (`CPU_FREQ_LIMIT=m`), the likely mechanism for CPU caps. *Corrected 3 Dec 2026 (`oem/sun_sec.config` line 73 at the S25+ mirror's import commit `aa4ef59` and in two Galaxy S25 releases, at `f51ca7b` (SM-S931B) and `f43746f`; chain D5.49, D10.51):* read in source, so [doc] (Galaxy S25 and S25+ kernel source), not [8E]; for the Fold 7 [inferred] | [8E: source]; [inferred] |
 
 ## How it is programmed
 
@@ -108,9 +108,9 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | prog-04 | Kernels build with Kleaf (Bazel) | **confirmed** | Since Android 13; Samsung's `build_kernel_GKI.sh` runs it | [doc]; [8E] |
 | prog-05 | Samsung's kernel uses clang-r510928 (report) | **confirmed** | `CLANG_VERSION` in `build.config.constants` | [8E: source] |
 | prog-06 | Android 16 and 17 builds use newer Clang prebuilts (inferred) | **answered** | clang-r547379 (Android 16) and clang-r584948 (Android 17) | [doc: AOSP] |
-| prog-07 | NDK r30: 8 Sep 2026, clang-r574158c, Clang 21.0.0, max API 37 | **corrected** | clang-r574158c and API 37 confirmed; the date and "Clang 21" were not found in a primary source | [doc: NDK changelog]; [lead] |
+| prog-07 | NDK r30: 8 Sep 2026, clang-r574158c, Clang 21.0.0, max API 37 | **corrected** | clang-r574158c and API 37 confirmed; the date and "Clang 21" were not found in a primary source. *Corrected 3 Dec 2026 (tag `r30` of github.com/android/ndk; the NDK wiki, commit `1ffc0f5`; AOSP's Clang prebuilts, tag `ndk-r30`; chain D10.53):* both found: r30 was tagged and listed as the 2026 LTS on 8 Sep 2026, and clang-r574158c is Clang 21.0.0, so the draft was right in full [doc] | [doc: NDK changelog]; [lead] |
 | prog-08 | NDK r29 used clang-r563880c | **confirmed** | | [doc] |
-| prog-09 | `-mcpu=oryon-1` works from LLVM 19, so NDK r28 and newer | **corrected** | NDK r29 or newer: r28's Clang base commit has no Oryon | [doc: LLVM]; [inferred, strong] |
+| prog-09 | `-mcpu=oryon-1` works from LLVM 19, so NDK r28 and newer | **corrected** | NDK r29 or newer: r28's Clang base commit has no Oryon. *Corrected 3 Dec 2026 (the NDK wiki's `Changelog-r28.md`; AOSP's Clang prebuilts, branch `ndk-r28-release`; chain D10.52, D10.53):* now read in the source of the shipped r28 Clang builds: r28, r28b and r28c ship clang-r530567b, d and e, all from 3b5e7c83 with no CPU cherry-pick, and that LLVM's driver makes an unknown `-mcpu` an error [doc]; no compiler was run, so that they reject the flag is [inferred]. r29 has been on the NDK's unsupported list since 8 Sep 2026: build with r30 | [doc: LLVM]; [inferred, strong] |
 | prog-10 | LLVM's `oryon-1` is based on Armv8.6-A (PR #91022, May 2024) | **confirmed** | Merged 6 Jun 2024 as commit 6b9753a0; full feature list in 04 | [doc: LLVM] |
 | prog-11 | NanoReview and CPU-Monkey give Armv8.7-A | **lead** | Unresolved; no effect on compiler flags | [report] |
 | prog-12 | Expected: FP16, LSE/LSE2, LRCPC/LRCPC2, AES/SHA, probably SHA3/SHA512, dotprod, i8mm, bf16, FlagM, PAC, BTI; MTE and LRCPC3 to check | **answered** | All present in the SM8750's flag table; LRCPC3 absent. The first draft missed that report 03 (B5) already had the table; the phone confirms (Q4). *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4):* the phone's own `Features` line is not read yet | [8E: hrw `arm-socs-table`, via report 03 B5]; [other]; [doc] |
@@ -129,7 +129,7 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | ID | The draft said | Verdict | Now | Label and source |
 |---|---|---|---|---|
 | code-01 | Android Studio runs on ChromeOS through Linux | **confirmed** | Intel i5-class or better recommended; ARM support unclear | [doc] |
-| code-02 | Pin `ndkVersion "30.0.16248370"` (r30 LTS) | **lead** | Not confirmed; read the version from the SDK Manager | [lead] |
+| code-02 | Pin `ndkVersion "30.0.16248370"` (r30 LTS) | **lead** | Not confirmed; read the version from the SDK Manager. *Corrected 3 Dec 2026 (the NDK wiki's `Home.md`, commit `1ffc0f5`; chain D10.53):* confirmed: r30 is `30.0.16248370`, the 2026 LTS since 8 Sep 2026 [doc]; pin it | [lead] |
 | code-03 | JDK 17+ for AGP 8.x and 9.x | **confirmed** | AGP 9.1.1: JDK 17, Gradle 9.3.1, default NDK 28.2.13676358; AGP 9.4: Gradle 9.6.0, API 37 | [doc: AGP release notes] |
 | code-04 | Developer options › Wireless debugging › Pair device with pairing code; `adb pair`, `adb connect` | **confirmed** | Added: Build number seven times shows Developer options | [doc] |
 | code-05 | The launch driver is Vulkan 1.3 and later firmware drivers reach 1.4 (inferred) | **corrected** | 1.3.284 on the owner's phone; every stock driver through June 2026 is 1.3.284 | [F7: the 1 Dec log]; [F7/8E: FauxVkDB] |
@@ -178,4 +178,4 @@ Every claim of the first draft, each unconfirmed point, deduction and lead in it
 | kept | 5 | 6 | 1 | 3 | 0 | 15 |
 | **claims** | **42** | **28** | **21** | **21** | **10** | **122** |
 
-Of the 122, 28 were wrong or out of date (corrected or refuted), 10 open points now have answers, and 13 remain open: 5 for the phone and 8 leads with no source either way. The phone's own log answered the most-asked one, the Vulkan version.
+Of the 122, 28 were wrong or out of date (corrected or refuted), 10 open points now have answers, and 13 remain open: 5 for the phone and 8 leads with no source either way. The phone's own log answered the most-asked one, the Vulkan version. *Corrected 3 Dec 2026 (ref-09, prog-07, code-02; [STATE.md](../STATE.md), "The phone"; chain D10.53):* 27 were wrong or out of date, since prog-07 was right in full, and 11 remain open: 4 for the phone, since `f7 doctor` (2 Dec) answered ref-09, and 7 leads, since code-02 is confirmed. The verdict column and the counts above keep the check of 2 December.

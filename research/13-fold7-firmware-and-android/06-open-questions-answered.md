@@ -1,6 +1,6 @@
 # 06 Open questions, answered
 
-> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 The first draft ended with 15 questions for the phone. Sources and the phone's own log of 1 December now answer seven of them fully and six in part; two still need only the phone or a Samsung account. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* eight fully and five in part, since `f7 doctor` (2 Dec) answered question 1. Four new questions came out of the checks (16–19). Each entry gives the answer now, its label, and the command that settles what is left. The draft's other unconfirmed points, deductions and leads are answered claim by claim in [07-verification-ledger.md](07-verification-ledger.md).
 
@@ -62,7 +62,7 @@ The first draft ended with 15 questions for the phone. Sources and the phone's o
 
 **17. Perfetto GPU counters (new).** A same-chip vendor image ships Qualcomm's GPU data producer (`libgpudataproducer.so`) [8E]. *Phone:* `adb shell perfetto --query | grep -i gpu`; `gpu.counters` and `gpu.renderstages` in the list mean GPU counters can be traced without root.
 
-**18. RAM Plus: RAM only, or also storage? (new).** SamMobile found compressed RAM only [report]; the same-chip kernel can write compressed pages back to storage (`CONFIG_ZRAM_WRITEBACK=y`) [8E]. *Phone:* `adb shell cat /proc/swaps` (a `zram` device), and `adb shell cat /sys/block/zram0/backing_dev` if readable (a path there means write-back to storage).
+**18. RAM Plus: RAM only, or also storage? (new).** SamMobile found compressed RAM only [report]; the same-chip kernel can write compressed pages back to storage (`CONFIG_ZRAM_WRITEBACK=y`) [8E]. *Corrected 3 Dec 2026 (`oem/sun_sec.config` line 42 at the S25+ mirror's import commit `aa4ef59` and in two Galaxy S25 releases, at `f51ca7b` (SM-S931B) and `f43746f`; chain D10.17):* that is Samsung's own config, read in source, so [doc] (Galaxy S25 and S25+ kernel source); that the Fold 7's kernel has it is [inferred]. *Phone:* `adb shell cat /proc/swaps` (a `zram` device), and `adb shell cat /sys/block/zram0/backing_dev` if readable (a path there means write-back to storage).
 
 **19. Which recovery menu the phone has (new).** It follows from the build number: from F966U1UES8AZB6 (26 Feb 2026) on, the recovery menu has only Reboot system now, Wipe data/factory reset and Power off [report; inferred from the dates]. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "The phone"):* the phone's build, F966U1UES5AYJ3 (read 2 Dec), predates UES8AZB6, so it should still have the full menu [inferred from the dates]. Nothing to try: entering recovery is never needed for this project.
 
