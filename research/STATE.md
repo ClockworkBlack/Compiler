@@ -2,14 +2,14 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014).
+**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014; GameNative research in [gamenative/](gamenative/README.md)).
 
 ## The phone (from its own logs)
 
 - Galaxy Z Fold 7, SM-F966U1, **16 GB** (MemTotal 15,103 MiB). Snapdragon 8 Elite for Galaxy, Adreno 830, top GPU step 1,200 MHz. No root, no cooler.
 - **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
 - The owner plays and reads on the phone and uses a Chromebook (ChromeOS Linux) with wireless adb.
-- **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
+- **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone. For GameNative, the game menu's **Export last run metrics** file records the refresh rate, the thermal status at each change, charging and battery temperature ([gamenative/08](gamenative/08-action-plan.md), step 2).
 
 ## Each game
 
@@ -32,7 +32,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 - **Unproven:** 0005. Diagnostic-only: 0002, 0004, 0007, 0011, 0012. A lean build for playing, without the diagnostics, has not been made.
 - **Container variable `STEAMHOST_LAUNCH_PARAMS`:** works. It replaces GameNative's stand-in with Rockstar's real launcher.
 
-**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
+**GameNative F7 patches** (`kit/gamenative/patches/`, 0001–0004): none has a recorded run on the phone. An APK of all four (`GameNative-F7-3686bc9`, side by side as `app.gamenative.f7`) was built and signed with the owner's key on 2 Dec and handed over; the workflow now leaves each APK on `refs/builds/gamenative-f7`. They apply to GameNative `c1dc119`, and 0001's 13 Kotlin tests pass with the heat step at 0.80 (workflow run 46923284038, 2 Dec). They also apply unchanged to GameNative's **v1.4.2-prerelease** (`645da3f`, tagged 2 Dec; checked with `git am`, not built), which adds the Android 17 driver fix, USB-drive installs on Samsung phones, GNAudio, FEX 2611-gn-13, Proton 11.0-3 and an experimental anti-cheat mode ([gamenative/01](gamenative/01-builds-and-versions.md)). 0004 (Show CD key) has never run anywhere; its command-line twin `kit/tools/steam-cdkey` ran and got `Fail`.
 
 **Banana Native F7 build 3** (`banana/`): v0.3.54 plus upstream #629, #776, #661, #697 and our patches 0001–0014. Built in CI; no log yet.
 
@@ -73,6 +73,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
 8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
 9. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
+10. **GameNative 1.4.2:** build the F7 app on `645da3f` (the workflow's `upstream_ref`) and try it side by side; move the official app to 1.4.2 only between GTA V tests, by installing over 1.4.1. Owner: decide on the uploads (Upload FEX code data is on by default) ([gamenative/08](gamenative/08-action-plan.md)).
 
 ## Stale statements fixed on 2 December 2026
 
@@ -90,6 +91,7 @@ What newer work overturned, and where it was corrected. If you find another, fix
 | `kit/gamenative/upstream-report-gta5-activation.md` | Error 433 is why the service rejects every message | Two issues: what the launcher needed (FEX settings for the service, TSO and Wine's Direct3D for `Launcher.exe`, the 433 fix), and activation, which the genuine launcher cannot do either |
 | `kit/wine/ENHANCED.md` | Turnip may lack the sparse memory that tiled resources need, so 12_0 may be only claimed | On the Fold 7's driver, tiled resources work and 12_0 is real (probe, 2 Dec); the Adreno 740 report stays as context |
 | Reports 01–11 | Android 17, 40 fps caps, Keep GPU clock up helps, and so on | Each now opens with a dated note listing its claims that later work overturned, taken from the corrections log in `README.md`; the text below it is unchanged |
+| Report 02 (driver tables) | GameNative v1.4.0 shipped Turnip Gen8 V38 as the A8xx default | New containers on an Adreno 830 get Turnip Gen8 V30 in 1.4.0, 1.4.1 and the 1.4.2 prerelease; V38 is only offered (GameNative source; [gamenative/02](gamenative/02-what-gamenative-sets-on-a-fold-7.md)). Listed in report 02's status note |
 
 ## Housekeeping
 

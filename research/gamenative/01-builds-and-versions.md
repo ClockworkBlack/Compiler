@@ -1,0 +1,90 @@
+# 01. Which GameNative to run on the Fold 7
+
+Written 2 December 2026 from GameNative's own repository (tags, commits and build files read at `645da3f`) and the coverage listed in [sources.md](sources.md). Labels as in the [README](README.md#how-sure-is-this).
+
+## The answer first
+
+- **Keep the official v1.4.1 for the GTA V work that is in progress.** It is the newest release (25 Nov 2026), and every recorded run on the owner's phone was made on it **[F7]**. Changing the app in the middle of the GTA V tests would change two things at once.
+- **Try v1.4.2 first as our side-by-side F7 build, not over the official app.** The 1.4.2 prerelease was tagged on 2 December (`645da3f`) **[doc]**. Our four GameNative patches apply to it without a single conflict (checked with `git am` on 2 December; not compiled) **[doc]**. The *GameNative F7 build* workflow takes the commit as its `upstream_ref` input, so it is one workflow run (section 5).
+- **Do not uninstall the official app to switch builds.** Uninstalling deletes its containers and downloads, which includes GTA V **[doc]** ([kit/gamenative/README.md](../../kit/gamenative/README.md)).
+
+## 1. The release line
+
+| Release | Date (tag commit) | What mattered for a Fold 7 |
+|---|---|---|
+| v1.3.0 | 14 Oct 2026 | Headless Steam client; Rockstar support (GTA V Legacy among the tested titles) **[doc]** |
+| v1.4.0-prerelease | 22 Oct | Gamescope becomes the display server **[doc]** |
+| v1.4.0 | 5 Nov | Gamescope is the default on Adreno; Turnip Gen8 V38, Turnip v27.0.0-R1, DXVK 3.1.1 and vkd3d-proton 3.1 join the download list (#2343); "Limiting factor" in the HUD **[doc]** |
+| v1.4.1-prerelease | 19 Nov | Optimize; shared shader and FEX caches; themes; local cloud-save backups **[doc]** **[report]** |
+| v1.4.1 | 25 Nov | Gamescope fixes (FPS limit, LSFG, cursor, OpenGL games); Proton 11.0-2 rebuild 13 as default; "Rockstar: launch without internet" **[doc]** |
+| **v1.4.2-prerelease** | **2 Dec** | 42 changes on top of 1.4.1; the Fold 7 items are listed in section 3 **[doc]** |
+
+A prerelease has come about a week before each release this autumn (19 → 25 Nov; 22 Oct → 5 Nov) **[inferred]** from the tag dates. On that pattern 1.4.2 would follow in about a week; nothing published says when **[inferred]**.
+
+Members get "early access to builds" as well as the paid features (the in-app membership text) **[doc]**. Those builds were not examined here.
+
+## 2. The two official builds are different apps underneath
+
+GameNative is built in four flavours from the same code **[doc]** (`app/build.gradle.kts`):
+
+| Flavour | Who gets it | Android | Target SDK | Notes |
+|---|---|---|---|---|
+| `legacy` | The APK on GitHub and gamenative.app ("Download") | 8 and newer (min SDK 26) | 28 | ARM64 and 32-bit ARM libraries. This is what the owner runs |
+| `modern` | Google Play | 10 and newer (min SDK 29) | 36 | ARM64 only |
+| `legacyXr`, `modernXr` | Meta Quest | — | — | Landscape, VR options |
+
+- **Google Play.** GameNative has been on Google Play since about November 2026: AppBrain lists one app from a developer active for "less than a month" with 10,000+ installs, and a 16 November guide says it is "on the Play Store now" **[report]**. That guide says the Play build gave up some features at launch (games added from your own folder, the D drive, the glibc container) and that "not everything has come back" **[report]**.
+- **Same package name.** Both use the package `app.gamenative` **[doc]**. Android installs one over the other only when the signatures match. Whether the Play build is signed with the same key as the GitHub APK is not known, so treat a switch between them as an uninstall, which deletes the containers **[inferred]**.
+- **Why our F7 patch 0002 is a Play-build patch.** Declaring Samsung's performance library matters for apps that target newer Android versions; the GitHub APK targets SDK 28. The corrections log in the main [README](../../README.md#corrections-log) already records this.
+
+## 3. What 1.4.2-prerelease adds for a Fold 7
+
+All 42 commits between `v1.4.1` and `v1.4.2-prerelease` were read **[doc]**. The ones a Fold 7 owner would notice:
+
+| Change | Pull request | Why it matters here |
+|---|---|---|
+| **No crash on Android 17** when a custom driver loads (the adrenotools linker trick moved out of a library constructor; the five wrapper archives were replaced) | #2520 (27 Nov) | The owner's phone is on Android 16, so this only matters after a One UI 9 update. STATE.md says not to update yet |
+| **USB drives as install targets on Samsung phones**, and Steam downloads that finish on them | #2527 (30 Nov), #2542 (2 Dec) | Samsung mounts a USB drive only at `/mnt/media_rw/<id>`; before this, *Write to external storage* stayed greyed out, then every Steam download to the drive stopped at 0% on its first file. The commits name a Galaxy S25 Ultra and a Z Fold6. The Fold 7 has no memory-card slot, so a USB-C drive is its only external storage |
+| **GNAudio**, a third audio driver ("pulseaudio equivalent features and lower cpu usage") | #2476 (30 Nov) | Less CPU for sound is less heat. Bionic containers only. Unmeasured anywhere in this repository |
+| **FEX 2611-gn-13** the default for new containers | #2549, #2550, #2552 (1–2 Dec) | Existing containers keep their FEX. gn-10 to gn-13 add code-map recording (see [06](06-privacy-and-uploads.md)) |
+| **Proton 11.0-3** in the download list | #2548 (1 Dec) | Needed for the anti-cheat mode; otherwise a newer base to try |
+| **"Enable anti-cheat"**: a Steam game's 64-bit programs run as x86-64 Wine processes under FEX | #2548 (1 Dec) | Experimental. Read [05](05-anti-cheat-mode.md) before switching it on |
+| .NET Framework installed from a game's own installer; quoted programs in pre-install steps | #2551 (2 Dec) | Fewer first-launch failures for games that bring their own .NET installer |
+| The "Disable libredirect" setting is gone; its behaviour is the default | #2532 (29 Nov) | One fewer setting; *Faster loading from external storage* works on the GitHub build again (#2533) |
+| Rockstar titles owned on Epic; EA and Ubisoft as stores of their own | #2509, #2519 (26 Nov) | GTA V bought on Epic now starts through GameNative's Rockstar helper |
+| Cloud-save rules (`*.*` matches files without an extension; sibling files a Steam rule lists) | #2534, #2535 (29 Nov) | Fewer missed saves |
+| Steam invites under headless Steam; playtime and "in game" status under Gamescope | #2536, #2524 | Social features work on the default setup |
+| Soft keyboard types Cyrillic, CJK and accented letters | #2547 (2 Dec) | — |
+| Several HTML5 (RPG Maker, Electron, Construct) fixes | #2512, #2514, #2523, #2543–#2545 | These games run without Wine at all (see [04](04-features-and-settings.md)) |
+| Optimize judging rules | #2528–#2531, #2539 | Paid feature; see [04](04-features-and-settings.md) |
+
+What happens to an existing install when 1.4.2 goes over 1.4.1 **[doc]**:
+- Containers keep their Wine, FEX, DXVK and driver versions; only new containers get the new defaults (#2518, #2454: "Existing containers keep the FEX version they have").
+- The five wrapper archives replaced by #2520 are downloaded once, at the next launch (the FPS notes, [gtav-gamenative-state.md](../fps/notes/gtav-gamenative-state.md), claim 02).
+- An imported Wine such as our F7 Wine 7014 stays installed; nothing in the 42 commits removes imported components.
+
+## 4. Builds this repository already makes
+
+The *GameNative F7 build* workflow ([kit/gamenative/README.md](../../kit/gamenative/README.md)) builds GameNative plus patches 0001–0004 as a separate app, `app.gamenative.f7`, signed with the owner's key. Its last build (`GameNative-F7-3686bc9`, 2 Dec) is on `c1dc119` (30 Nov). That base already has the Android 17 fix, USB drives as install targets, GNAudio and the Rockstar-on-Epic change. It lacks the 11 commits after it: the anti-cheat mode with Proton 11.0-3 in the list, FEX gn-10 to gn-13, the fix that lets Steam downloads finish on a Samsung USB drive, the .NET step, the keyboard fix and three HTML5 fixes **[doc]**.
+
+| Patch | Applies to `645da3f` (1.4.2-prerelease)? | Still needed upstream? |
+|---|---|---|
+| 0001 Power control: refresh-divisor caps and a heat step | Yes, plain `git am` | Yes: upstream's ladder is still cap, 3/4, 1/2 |
+| 0002 Samsung Performance SDK library declaration | Yes | Upstream still has no `uses-native-library`; matters only for a build that targets a newer SDK (the Play build) |
+| 0003 Upload FEX code data off by default | Yes | Upstream default is still on (`PrefManager.fexCodeMapUploadEnabled` defaults to `true`) |
+| 0004 Show CD key | Yes | Upstream has no equivalent |
+
+(Checked on 2 December 2026 by applying each patch with plain `git am` to a branch at `645da3f`. The Kotlin was not compiled and no APK was built.)
+
+## 5. How to get each build
+
+| Build | How | Keeps the official app's games? |
+|---|---|---|
+| Official 1.4.1 (now) | Already installed | — |
+| Official 1.4.2-prerelease | GitHub → GameNative → Releases → the prerelease's APK (the tag exists; whether the release page and APK were up on 2 Dec was not checked). Install over 1.4.1 | Yes, if installed over the old app |
+| F7 build on 1.4.2 | GitHub → ClockworkBlack/Compiler → Actions → **GameNative F7 build** → Run workflow → `upstream_ref` = `645da3f105a03fd8d48e17361d81b15650fd46c1`, side by side on | It is a separate app with its own storage; games have to be downloaded or imported there |
+| Play Store build | Google Play | No: same package name as the GitHub APK; switching means uninstalling |
+
+## Sources for this page
+
+GameNative repository at `645da3f` (`app/build.gradle.kts`, the `.github/workflows` release files, `git log v1.4.1..v1.4.2-prerelease`), the release tags, and the coverage in [sources.md](sources.md) under "Releases and builds".
