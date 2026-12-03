@@ -148,7 +148,7 @@ These failures go through `vk_errorf()`, so a release build prints them only to 
 **Buffers.**
 
 - `kgsl_bo_init()` maps Vulkan memory properties to KGSL cache modes: cached means write-back, with `KGSL_MEMFLAGS_IOCOHERENT` if it is also coherent; anything else is write-combine.
-- It uses `IOCTL_KGSL_GPUMEM_ALLOC_ID`, or `IOCTL_KGSL_GPUOBJ_ALLOC` when a flag needs the upper 32 bits. `KGSL_MEMFLAGS_FORCE_32BIT` was silently dropped before `df911094d36` (5 Nov 2026).
+- It uses `IOCTL_KGSL_GPUMEM_ALLOC_ID`, or `IOCTL_KGSL_GPUOBJ_ALLOC` when a flag needs the upper 32 bits. `KGSL_MEMFLAGS_FORCE_32BIT` was silently dropped before `df911094d36` (written 5 Nov, landed 12 Nov 2026).
 - Exportable memory (`TU_BO_ALLOC_SHAREABLE`) is allocated from the dma-heap or ION and then imported (`IOCTL_KGSL_GPUOBJ_IMPORT`, `KGSL_USER_MEM_TYPE_DMABUF`). It rejects a fixed capture address ("cannot allocate an exportable BO with a fixed address").
 - A KGSL-native BO is mapped by `mmap` of `/dev/kgsl-3d0` at offset `id << 12` (`kgsl_bo_map()`); an imported one through its dma-buf fd.
 - `9f955af118d` (22 Jul 2026) fixed a leak of every exportable allocation's dma-buf fd.
@@ -304,7 +304,7 @@ History:
 - **P3.** Setting `mesa.tu.debug` or `vendor.mesa.tu.debug` without root, or a bare property on an SDK ≥ 33 build: neither is read. Use `debug.mesa.tu.debug`.
 - **P4.** Trusting the adapter name as proof of the driver (section 9). Check the `driverID` or the `TU` lines in logcat.
 - **P5.** Reporting a fork package's bug to Mesa. The fork asks for this not to happen, and the bug may be in a fork-only patch (section 10).
-- **P6.** `kgsl_bo_init()` silently lost `KGSL_MEMFLAGS_FORCE_32BIT` until `df911094d36` (5 Nov 2026). The lesson: flags above bit 31 need `IOCTL_KGSL_GPUOBJ_ALLOC`.
+- **P6.** `kgsl_bo_init()` silently lost `KGSL_MEMFLAGS_FORCE_32BIT` until `df911094d36` (written 5 Nov, landed 12 Nov 2026). The lesson: flags above bit 31 need `IOCTL_KGSL_GPUOBJ_ALLOC`.
 
 ## How to change it
 

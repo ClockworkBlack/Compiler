@@ -79,7 +79,7 @@ One sentence of lesson per class; then the examples to read. Every example below
 **G. Generation or per-part property** (10 in Turnip, 48 overall). *Lesson: a value that differs per part must come from `struct fd_dev_info` or a computed helper, never from a literal in Turnip.*
 - `69416494db2` "Use computed subgroup size": paths that still assumed 64 (or 128) lanes broke the A702, whose `threadsize_base` is smaller.
 - `7ea5e51c8a3`: on A8xx `TEX_LINE_OFFSET` is in bits, so `tu_desc_set_tex_line_offset()` multiplies by 8 on `CHIP >= A8XX`.
-- `ea8de0742bc`: A8xx reads the border colour from sampler memory, which the A7xx path did not provide.
+- `ea8de0742bc`: reading the border colour back from an A8xx sampler descriptor took the `FASTBORDERCOLOR` field instead of `BCOLOR`.
 
 **M. CPU memory, lifetime and threads** (18). *Lesson: Turnip runs on several threads (submit, u_trace, the application's), and Android phones are weakly ordered ARM CPUs, so every shared counter needs acquire/release and every error path needs its destroy order checked.*
 - `82faea4f58c`: the autotuner dropped a history reference with relaxed ordering and the reaper erased it with relaxed ordering, so "on a weakly ordered CPU" stores through the reference could land after the free. The fix is a release decrement and an acquire check.
@@ -168,10 +168,10 @@ ir3 bugs mostly produce wrong values in a shader, so they are found by a game or
 - `8c589b897b3` the A722's CCU count; `68f79fed521` `reg_size_vec4` on the A608 and A612 (a wrong value hung the GPU); `36109534948` the register size of A8xx gen 1.
 - `0e8f40efb01`, `97b4b1879d3`: magic register values copied or typed wrongly.
 - `85dea57e567` (25 Nov 2026): an entry written as `GPUId(305)` is a wildcard that `dev_id_compare()` matches against any patch level, and the first match wins, so a wildcard listed before a more specific neighbour claimed its id. Emitted entries are now ordered with wildcards last.
-- `5b2db4b8e3e` (no `Fixes:`, so not counted, but the same class): A8xx buffer descriptors wrapped at 2^30 elements.
+- `5b2db4b8e3e` (`Fixes: f448ad3adf7`, picked into 26.3.0 and 26.2.7): A8xx buffer descriptors wrapped at 2^30 elements.
 - `1d715662de4`, `6a010343d47`: the gen8 LRZ fast-clear layout, and a `static` local that kept one call's value for the next.
 
-*Lesson for the device table*: a new part copied from a neighbour inherits every value; read the table for each field the new part's documentation or kernel driver gives, and run `freedreno_dev_info.py -q` to see the quirks it ends up with ([10](10-adreno-hardware-generations.md#invariants)).
+*Lesson for the device table*: a new part copied from a neighbour inherits every value; read the table for each field the new part's documentation or kernel driver gives, and run `python3 src/freedreno/common/freedreno_devices.py -p <build>/src/freedreno/registers/adreno/ -q` to see the quirks it ends up with ([10](10-adreno-hardware-generations.md#invariants)).
 
 ## 7. What the trailers themselves get wrong
 
@@ -201,9 +201,9 @@ What follows from it `[src]`, and what the log shows `[log]`:
 
 1. **Only the first `Fixes:` line counts.** `IS_FIX.search()` returns the first match. If a fix names two commits, the first decides; put the oldest broken commit first.
 2. **A `Fixes:` that is not in the branch silences everything else.** `Backport-to:` and `Cc: mesa-stable` are never read, and the same happens if the hash cannot be resolved (`PickUIException` is swallowed, then `return commit`). Likewise a `Backport-to:` that does not match stops the `Cc:` check. A `Fixes:` overrides `Backport-to:`.
-3. **A `Fixes:` must start with at least six hex digits.** 11 of the 286 commits have a `Fixes:` line the regex cannot parse: a test name (`5a3b0ce4612`, `607aba56976`, `335cc960695`), an issue number (`ba9d0ba9a05`, `b6a049ea4ba`), or `Fixes:` followed by a compiler warning on a later line (`1084ddd8939`, `f9a5524b3be`) or a test list (`a1e9f888421`). None of them is nominated by that line `[inferred]`. `docs/submittingpatches.rst` asks for `Closes:` with the issue's full URL; put test names in the body.
+3. **A `Fixes:` must start with at least six hex digits.** 11 of the 286 commits have no `Fixes:` line the regex can parse: a test name (`5a3b0ce4612`, `607aba56976`, `335cc960695`, `ba054f1c338`, `fd18304e9f0`), an issue number (`ba9d0ba9a05`), or `Fixes:` followed by a compiler warning on a later line (`1084ddd8939`, `f9a5524b3be`, `b0e480d428f`, `dd47c7c0613`) or a test list (`a1e9f888421`). (`b6a049ea4ba` also has `Fixes: #14604`, but its first `Fixes:` line names a commit, so it is parsed.) None of them is nominated by that line `[inferred]`. `docs/submittingpatches.rst` asks for `Closes:` with the issue's full URL; put test names in the body.
 4. **A `Fixes:` on a feature backports the feature.** `64adb6a1bf7` exposes `VK_KHR_shader_maximal_reconvergence` with `Fixes: 825523d2eac`, so it was picked into 26.3.1 as `01fdb126c01`. That may be what the author wanted; if not, leave the trailer off.
-5. **No trailer, no backport.** In 2026 `src/freedreno/` had 221 commits with `Fixes:`, 54 with `Cc: mesa-stable` and 2 with `Backport-to:` (`4f0fb5784f6`, `a6b86d43d30`). Fixes for code that has no single broken commit (A8xx bring-up errors, KGSL behaviour) are often left without any, and stay on `main`.
+5. **No trailer, no backport.** In 2026 `src/freedreno/` had 220 commits with a `Fixes:` line (213 that `IS_FIX` parses), 56 with a `Cc: mesa-stable` that `IS_CC` parses and 2 with `Backport-to:` (`4f0fb5784f6`, `a6b86d43d30`). Fixes for code that has no single broken commit (A8xx bring-up errors, KGSL behaviour) are often left without any, and stay on `main`.
 6. **`Cc: mesa-stable` is undocumented, not dead.** `b04ce90cac2` (landed 27 Nov 2026) removed it from `docs/submittingpatches.rst`, which now calls it "deprecated"; `IS_CC` still parses it. Use `Backport-to: 26.3` or `Backport-to: *` instead.
 
 ## 8. Before you hand over a patch

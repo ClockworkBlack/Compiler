@@ -189,7 +189,7 @@ Allocation flags (`enum tu_bo_alloc_flags`):
    return TU_BO_ALLOC_NO_32B_ROLLOVER;
 ```
 
-The IB1 users are the command buffer's `cs`, the autotuner's fence stream (`tu_autotune.cc`), the u_trace timestamp-copy stream (`tu_device.cc`), `perfcntrs_pass_cs` and the visibility-stream suballocator. From `118ec7f45b1` (landed 25 Aug 2026) until `cc656a6ce1e` (landed 12 Nov 2026), the flag was set on all `tu_cs` BOs, including shader-read data, which on KGSL A8xx put it in the low 4 GiB and "breaks rendering and compute" [log]. Turnip builds from that window are suspect on an Adreno 830.
+The IB1 users are the command buffer's `cs`, the autotuner's fence stream (`tu_autotune.cc`), the u_trace timestamp-copy stream (`tu_device.cc`), `perfcntrs_pass_cs` and the visibility-stream suballocator. From `118ec7f45b1` (landed 25 Aug 2026) until `cc656a6ce1e` (landed 12 Nov 2026), the flag was set on all `tu_cs` BOs, including shader-read data. On KGSL it had no effect in that window: `KGSL_MEMFLAGS_FORCE_32BIT` is bit 32 and was dropped by the 32-bit flags field until `df911094d36`, which landed in the same merge request as `cc656a6ce1e`. `cc656a6ce1e` narrows the flag to IB1 BOs because, once it works on KGSL, shader-read data in the low 4 GiB "breaks rendering and compute" on A8xx [log]. So builds from that window ran on KGSL without the rollover workaround, rather than with a broken one ([15](15-turnip-on-android.md)).
 
 **Suballocator** (`src/freedreno/vulkan/tu_suballoc.cc`). A bump allocator over a current BO, with one recycled BO kept for reuse; each suballocation holds a reference on its BO. It exists because BOs are page-granular, and because on DRM without VM_BIND every BO is validated on every submit, so fewer BOs is cheaper. It has no lock: each user holds its own (`pipeline_mutex` for `pipeline_suballoc`, and so on).
 
@@ -387,7 +387,7 @@ The full order is RMV (if tracing), `tu_device_entrypoints`, the generation's ta
 
 ## Pitfalls
 
-- **P1.** [log] `cc656a6ce1e`: the 4 GiB rollover workaround (`118ec7f45b1`) was applied to every `tu_cs` BO; on KGSL that forced shader-read data into the low 4 GiB and broke A8xx. Builds from `main` between 25 Aug and 12 Nov 2026 (landing dates) carry it.
+- **P1.** [log] `cc656a6ce1e`: the 4 GiB rollover workaround (`118ec7f45b1`) was applied to every `tu_cs` BO; forcing shader-read data into the low 4 GiB breaks A8xx on KGSL. That only bit once `df911094d36` made the flag reach the kernel; both landed on 12 Nov 2026, so the lesson is to restrict a placement workaround to the buffers that need it before making it effective. Builds from `main` between 25 Aug and 12 Nov 2026 had no working rollover workaround on KGSL.
 - **P2.** [log] `e984ef294ea`: a zero-timeout KGSL wait meant "wait forever". It compiled, passed the conformance tests and starved the GPU.
 - **P3.** [log] `1da50a1b940`: merging KGSL sync objects from two contexts, or a timestamp with a sync file, lost one of them. Any new merge path needs both cases tested (`dEQP-VK.synchronization.*`).
 - **P4.** [log] `baa85bd0782` (after `9dea49d1334`): `kgsl_syncobj_wait_any()` read an uninitialised `u_vector`; the undefined behaviour took the `poll()` path with no fds under Clang. The commit carries "Assisted-by: LLM", as do several KGSL fixes of autumn 2026.

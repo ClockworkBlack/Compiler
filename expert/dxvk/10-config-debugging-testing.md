@@ -82,7 +82,7 @@ Some options parse their string further: `d3d11.cachedDynamicResources` takes le
 
 ## 5. Built-in application profiles
 
-**Size and layout at the pin** [src: counted by script over `src/util/config/config.cpp`]: 261 entries holding 338 settings of 66 distinct keys. `g_profiles` has four commented blocks: "D3D12 GAMES (vkd3d-proton with dxvk dxgi)" 7 entries, "D3D11 GAMES" 90, "D3D9 GAMES" 124, "D3D8 GAMES" 39. `g_deckProfiles` has one (Fallout 4). Each entry is a raw-string regex (three are split over two adjacent raw strings) and a list of key/value strings, with a comment that names the game and usually the reason.
+**Size and layout at the pin** [src: counted by script over `src/util/config/config.cpp`]: 261 entries holding 338 settings of 66 distinct keys. `g_profiles` has four commented blocks: "D3D12 GAMES (vkd3d-proton with dxvk dxgi)" 7 entries, "D3D11 GAMES" 90, "D3D9 GAMES" 124, "D3D8 GAMES" 39. `g_deckProfiles` has one (Fallout 4). Each entry is a raw-string regex (two are split over two adjacent raw strings) and a list of key/value strings, with a comment that names the game and usually the reason.
 
 **How a path matches.** Under Wine, `GetModuleFileNameW` returns a Windows path, so patterns start with `\\` (one literal backslash) to anchor on a path separator and end with `\.exe$`. Native Linux builds see `/` separators, so these patterns do not match there [inferred: `env::getExePath()` uses `/proc/self/exe` on Linux]. Patterns may include directories (`\\Fallout( -)? New Vegas.*\\(FalloutNV)?(Launcher)?\.exe$`), alternatives and optional groups. A profile that hits the wrong program is a real risk with generic names such as `Launcher.exe`. All 261 patterns compile with libstdc++'s `std::regex` in extended mode [src: compiled stand-alone with the same flags, 3 Dec 2026].
 
@@ -100,7 +100,7 @@ Some options parse their string further: `d3d11.cachedDynamicResources` takes le
 
 **Instructive entries.**
 
-- **GTA V Legacy**: `\\GTA5\.exe$` sets `d3d11.cachedDynamicResources = vi` ("GTA V performance issues"), added in `977669c6` [log] (25 Mar 2023, "Fixes #3311") and present unchanged in v2.4.1, the version the owner's container uses by default (`kit/manifests/gtav-legacy.json`) [F7: the manifest]. It puts dynamic vertex and index buffers in host-cached coherent memory (`D3D11Buffer` memory-flag selection in `src/d3d11/d3d11_buffer.cpp`) so the game's CPU reads of them are fast. Upstream Turnip exposes a device-local, host-visible, coherent and cached type when the kernel offers cached coherent memory [other: Mesa pin, `tu_device.cc`], so the profile has a type to land on there. GTA V Enhanced runs `GTA5_Enhanced.exe`, which this pattern does not match, and there is no other GTA V entry; GTA IV has its own (`\\(GTAIV|EFLC)\.exe$`).
+- **GTA V Legacy**: `\\GTA5\.exe$` sets `d3d11.cachedDynamicResources = vi` ("GTA V performance issues"), added in `977669c6` [log] (25 Mar 2023, "Fixes #3311") and present unchanged in v2.4.1, the base of the `2.4.1-gplasync` build that is GameNative's default for the owner's container (`kit/manifests/gtav-legacy.json`, a setting, not a measurement; whether the fork changed the profile table was not read [lead]). It puts dynamic vertex and index buffers in host-cached coherent memory (`D3D11Buffer` memory-flag selection in `src/d3d11/d3d11_buffer.cpp`) so the game's CPU reads of them are fast. Upstream Turnip exposes a device-local, host-visible, coherent and cached type when the kernel offers cached coherent memory [other: Mesa pin, `tu_device.cc`], so the profile has a type to land on there. GTA V Enhanced runs `GTA5_Enhanced.exe`, which this pattern does not match, and there is no other GTA V entry; GTA IV has its own (`\\(GTAIV|EFLC)\.exe$`).
 - **A dead key**: Earth Defense Force 5 sets `dxgi.tearFree`, which nothing has read since `ab005912` [log] (May 2023) replaced it with `dxvk.tearFree`. FIFA 19–22 set `dxvk.useRawSsbo`, which is read but used nowhere (09's P7). Profiles are not checked against the option list.
 - **A game bug worked around in the compiler**: Call of Duty Ghosts (`iw6sp64_ship.exe`) sets `dxvk.zeroShaderScratchMemory`, added for it in `eae53c4a` and `f12a4348` [log] (15 Oct 2026).
 - **An over-broad pattern, then a broken one, then a fix**: `7b2c3c2d` [log] (1 Jun 2026, a new contributor, no subject prefix) changed the Fallout New Vegas entry to `(\\FalloutNV(Launcher)?|Launcher)\.exe$`, which inside the raw string is `\\FalloutNV(Launcher)?|Launcher)\.exe$`: an unbalanced parenthesis. libstdc++ throws `std::regex_error` for it [src: compiled stand-alone], while `findProfile()` catches only `std::bad_alloc` (for a locale crash). The next day `02d97846` [log] replaced it with a directory-anchored pattern. Neither was in a release (v3.0 is from 23 Jun). The recipe in [12](12-recipes-and-pitfalls.md) checks every pattern before a profile change is handed over.
@@ -125,7 +125,7 @@ From the `env::getEnvVar()` calls in `src/` at the pin (there are no `getenv` ca
 | `DXVK_SHADER_DUMP_PATH` | directory | dump shaders; **turns the shader cache off** | `DxvkShader::getShaderDumpPath()`, `DxvkDevice` constructor |
 | `DXVK_SHADER_CACHE` | `0` | no shader cache | `DxvkDevice` constructor |
 | `DXVK_SHADER_CACHE_PATH` | directory | cache location, used as given | `DxvkShaderCache::getDefaultFilePaths()` |
-| `LOCALAPPDATA`, `XDG_CACHE_HOME`, `HOME` | | cache location fallbacks, each plus `dxvk` ([04](04-pipelines-and-shaders.md#4-the-shader-cache-dxvk_shader_cachecpp)) | same |
+| `LOCALAPPDATA`, `XDG_CACHE_HOME`, `HOME` | | cache location fallbacks in that order (`LOCALAPPDATA` on Windows builds only), each plus `dxvk`; `HOME` gets `.cache/dxvk` ([04](04-pipelines-and-shaders.md#4-the-shader-cache-dxvk_shader_cachecpp)) | same |
 | `DXVK_HDR` | `1` | default of `dxgi.enableHDR` | `DxgiOptions::DxgiOptions()` |
 | `DXVK_ENABLE_NVAPI` | `1` | NVIDIA GPUs reported as NVIDIA by DXGI; UE4 HDR rule relaxed | `isNvapiEnabled()` |
 | `SteamDeck` | `1` | search `g_deckProfiles` first | `Config::getAppConfig()` |
@@ -138,7 +138,7 @@ Not read by DXVK, though documented next to these: `VK_INSTANCE_LAYERS` (the Vul
 
 ## 7. The option reference
 
-**Which options exist.** 113 keys are read through `getOption()` at the pin, plus the HUD's `scale` and `opacity` [src: grep of every `getOption<` call]. `dxvk.conf` documents 104.
+**Which options exist.** 111 keys are read through `getOption()` at the pin, plus the HUD's `scale` and `opacity` (113 names in all) [src: grep of every `getOption<` call]. `dxvk.conf` documents 104.
 
 **In the code, not in `dxvk.conf`:** `d3d11.ignoreExplicitFlush` (`6fd968e9`), `d3d8.textureUAFGuard` (`f1fa1a53`), `d3d9.allowDirectBufferMapping`, `d3d9.allowDiscard` (`5bf84f39`), `d3d9.forceDrawTimeBufferUpload` (`817081a9`), `dxvk.enableDescriptorUpdateTemplates` (`a137f784`), `dxvk.zeroShaderScratchMemory` (`eae53c4a`) [log].
 
@@ -171,7 +171,7 @@ Not read by DXVK, though documented next to these: `VK_INSTANCE_LAYERS` (the Vul
 | `dxvk.zeroShaderScratchMemory` | false | compile flag `ZeroScratchMemory` | |
 | `dxvk.lowerSinCos` | Auto (Intel before Xe3) | sine/cosine approximation | |
 | `dxvk.enablePresentTiming` | true | VK_EXT_present_timing use ([08](08-presentation-and-frame-pacing.md#9-present-timing-vk_ext_present_timing-and-frame-statistics)) | yes |
-| `dxvk.maxFrameRate` | 0 | frame-rate limit; beats the front-end keys | yes |
+| `dxvk.maxFrameRate` | 0 | frame-rate limit; beats the front-end keys. Read in `DxgiOptions::DxgiOptions()` and `D3D9Options::D3D9Options()`, not in `DxvkOptions` | yes |
 | `dxvk.tearFree` | Auto | MAILBOX (True) or FIFO_RELAXED (False) when VSync is off or on | |
 | `dxvk.enableNvLowLatency2` | Auto (off on 32-bit) | Reflex extension | no |
 | `dxvk.enableNvRawAccessChains`, `dxvk.enableNvCudaInterop` | true | NVIDIA extensions | no |
@@ -182,7 +182,7 @@ Not read by DXVK, though documented next to these: `VK_INSTANCE_LAYERS` (the Vul
 | `dxvk.hideIntegratedGraphics` | false | drop integrated GPUs when a discrete one exists | |
 | `dxvk.allowFse` | false | exclusive full screen on Windows | no |
 
-**Front-end options.** `dxgi.*` and `d3d11.*`: [06, section 14](06-d3d11-and-dxgi.md#14-front-end-options). `d3d9.*` and `d3d8.*`: [07, section 13](07-d3d9-and-d3d8.md#13-options). For the phone the ones to know are `d3d11.cachedDynamicResources` (GTA V, section 5), `d3d11.ignoreExplicitFlush` (drops `Flush()` without an event and outside 11-on-12, `6fd968e9`; on tilers `Flush()` is already dropped while a multisampled pass is unresolved), `dxgi.maxFrameLatency`, `dxgi.syncInterval`, `dxgi.maxDeviceMemory` (what a game sees as VRAM on a UMA phone) and `d3d9.floatEmulation` (Auto gives `Enabled`, not `Strict`, on Turnip, [05](05-dxbc-spirv-compiler.md)). Two D3D9 defaults that surprise: `d3d9.hideIntelGpu` is True, and `d3d9.useFP16` is False since `94c313b5` [log].
+**Front-end options.** `dxgi.*` and `d3d11.*`: [06, section 14](06-d3d11-and-dxgi.md#14-front-end-options). `d3d9.*` and `d3d8.*`: [07, section 13](07-d3d9-and-d3d8.md#13-options). For the phone the ones to know are `d3d11.cachedDynamicResources` (GTA V, section 5), `d3d11.ignoreExplicitFlush` (drops `Flush()` without an event and outside 11-on-12, `6fd968e9`; on tilers `Flush()` is already dropped while a multisampled pass is unresolved), `dxgi.maxFrameLatency`, `dxgi.syncInterval`, `dxgi.maxDeviceMemory` (MiB; it only lowers `DedicatedVideoMemory` in the adapter description, `DxgiAdapter` in `dxgi_adapter.cpp`, and does not change the `QueryVideoMemoryInfo()` budget or any allocation) and `d3d9.floatEmulation` (Auto gives `Enabled`, not `Strict`, on Turnip, [05](05-dxbc-spirv-compiler.md)). Two D3D9 defaults that surprise: `d3d9.hideIntelGpu` is True, and `d3d9.useFP16` is False since `94c313b5` [log].
 
 **Removed options are ignored silently.** Among those a reader of older notes may still set: `d3d11.floatControls` (`34a37f3c`), `d3d9.strictPow` (`0b600963`), `d3d11.useDxbcSpirv` and `d3d9.useDxbcSpirv` (`4ea92589`, `0d72ff05`), `d3d9.forceSwapchainMSAA` (`e668e335`), `dxvk.enableStateCache` (`1b2923ce`), `d3d11.zeroInitWorkgroupMemory` (`7570fd1a`; the sample file had called it `d3d11.zeroWorkgroupMemory`, a name the code never read), `dxvk.latencySleep` (`a248e216`), `dxvk.disableNvLowLatency2` (renamed in `a7e278a6`), `d3d9.cachedDynamicBuffers` (renamed in `ae26b84d`) [log]. A stale key still shows in "Effective configuration:".
 
@@ -193,7 +193,7 @@ Not read by DXVK, though documented next to these: `VK_INSTANCE_LAYERS` (the Vul
 - Under Wine (`__wine_dbg_output` found in `ntdll.dll`), every line goes to Wine's debug output, split into pieces of at most 1018 characters because longer ones hang Wine's buffer. No file is written unless `DXVK_LOG_PATH` is set.
 - On Windows without Wine, the file `<exe base name>_<dll>.log` is written in the working directory.
 - With `DXVK_LOG_PATH=<dir>`, the file is `<dir>/<exe base name>_<dll>.log`, in addition to Wine's output; `none` disables the file only.
-- Native builds write to `stderr`.
+- Native builds write to `stderr` and, since there is no Wine check there, also to `<exe>_<dll>.log` in the working directory unless `DXVK_LOG_PATH=none` (`Logger::getFileName()`).
 
 Every line has a prefix `trace: `, `debug: `, `info:  `, `warn:  ` or `err:   `. `TRACE_ENABLED` is defined in `log_debug.h`, so `TRACE()` calls are compiled in and appear at `DXVK_LOG_LEVEL=trace`; the README lists only five levels.
 
@@ -289,10 +289,10 @@ DXVK's `AGENTS.md` sets the order: a reproducer first, a bisect if it is a regre
 - **P4.** Trusting "Effective configuration:" as proof that an option works: it lists keys, read or not, including removed and misspelt ones.
 - **P5.** `DXVK_LOG_LEVEL=Info` or `WARN`: upper case is not recognised and gives `info`.
 - **P6.** `DXVK_DEBUG=hang` with `dxvk.enableDebugUtils = True` in a file: hang tracking is silently off (section 9).
-- **P7.** Setting `d3d11.maxFeatureLevel` to "lower" the level and getting a higher one on a weak device: it overrides, it does not cap (section 7). Files 06 (table) and 09 (section 9) call it a cap.
+- **P7.** Setting `d3d11.maxFeatureLevel` to "lower" the level and getting a higher one on a weak device: it overrides, it does not cap (section 7). The override applies only in `D3D11InternalCreateDevice()` (`d3d11_main.cpp`); `D3D11Device` itself keeps the device's real maximum (`D3D11DeviceFeatures::GetMaxFeatureLevel()`) for `CreateDeviceContextState()`.
 - **P8.** Expecting `dxvk.enablePresentTiming = False` to be the default because `dxvk.conf` says so (section 7).
 - **P9.** Copying a regex from another entry without the leading `\\`: `GTA5\.exe$` also matches `xGTA5.exe` [src: compiled stand-alone].
-- **P10.** A profile regex that does not compile under the toolchain's `std::regex` breaks start-up for every game after it in the table (section 5, `7b2c3c2d`). Release builds use MinGW GCC for x86 and llvm-mingw for ARM64X (`artifacts.yml`), whose `std::regex` implementations differ [inferred]; check new patterns with both where possible.
+- **P10.** A profile regex that does not compile under the toolchain's `std::regex` breaks start-up for every game after it in the table (section 5, `7b2c3c2d`). CI packages use MinGW GCC for x86 (`build-win64.txt`) and llvm-mingw's `arm64ec-w64-mingw32` compilers for ARM64X (`build-arm64x.txt`, `artifacts.yml`), whose `std::regex` implementations differ [inferred]; check new patterns with both where possible.
 - **P11.** A `dxvk.conf` next to the game but a launcher that starts the game elsewhere: the file is not found (section 3). Use `DXVK_CONFIG_FILE` with a full path.
 
 ## How to change it
@@ -302,7 +302,7 @@ DXVK's `AGENTS.md` sets the order: a reproducer first, a bisect if it is a regre
 1. The field with a `///` comment in the options struct (`d3d11_options.h`, `d3d9_options.h`, `dxvk_options.h`, …).
 2. The read in the constructor (`config.getOption<T>("prefix.name", default)`), in the existing column layout.
 3. The use site, preferably one place. A core option that changes shader code goes into `DxvkShaderOptions` (`eae53c4a` adds `DxvkShaderSpirvFlag::ZeroScratchMemory` in `DxvkDevice`), so the shader cache keys on it ([04](04-pipelines-and-shaders.md#4-the-shader-cache-dxvk_shader_cachecpp)).
-4. A commented block in `dxvk.conf` with "Supported values" and the default. Five options at the pin skipped this step (section 7); reviewers ask for it when the option is meant for users.
+4. A commented block in `dxvk.conf` with "Supported values" and the default. Seven options at the pin skipped this step (section 7); reviewers ask for it when the option is meant for users.
 5. If a game needs it, a separate `[util]` commit with the profile entry.
 
 **Add a profile entry** (exemplar `f12a4348`, four lines [log]): put it in the block of the game's API, with a comment naming the game and the reason, the pattern anchored with `\\` and `\.exe$`, one key per line in the aligned column. Check the pattern compiles and matches only the intended path ([12](12-recipes-and-pitfalls.md)). Commit subject `[util] <what> for <game>`.
