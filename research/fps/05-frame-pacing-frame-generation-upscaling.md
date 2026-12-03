@@ -164,8 +164,8 @@ The project's reading of its preset figures: "most of the GPU time went to per-d
 | Option (as the app shows it) | Where | What it does | Evidence |
 |---|---|---|---|
 | Container screen size, 1280x720 by default. *Corrected 3 Dec 2026 ([GameNative 02](../gamenative/02-what-gamenative-sets-on-a-fold-7.md), section 3):* a new container gets 1280x720 only when GameNative was started on a screen of ratio 1.7 or wider (the cover screen); started on the inner screen it should get 1280x960 [inferred; not yet seen on the phone]. Check **Screen Size** (the game's menu › **Edit container** › General) and set 1280x720 | Container settings | The game renders at this size and Gamescope scales the frame to the panel | [doc] |
-| **Scaling Mode**, **Scaling Filter** (Linear, Nearest, FSR, NIS, Integer, SGSR), **Sharpness**, **Upscaling Resolution** | Container, Gamescope tab; applied at the next launch | Chooses the scaler | [doc]; no cost figures |
-| **Screen Effects**: **Scaling mode**, **FSR 1.0** with **FSR quality** and **FSR sharpness** | Quick menu | A lower internal resolution with FSR 1 | [doc] |
+| **Scaling Mode**, **Scaling Filter** (Linear, Nearest, FSR, NIS, Integer, SGSR), **Sharpness**; **Upscaling Resolution** | The first three: Quick Menu › Gamescope, applied while the game runs and saved for the container; Upscaling Resolution: the game's menu › Edit container › Graphics, shown only with Display Server Gamescope, at the next launch. *Corrected 3 Dec 2026 (GameNative v1.4.1 `GamescopeQuickMenuTab.kt`, `GraphicsTab.kt`): the container editor has no Gamescope tab* | Chooses the scaler | [doc]; no cost figures |
+| **Screen Effects**: **Scaling mode**, **FSR 1.0** with **FSR quality** and **FSR sharpness** | Quick menu, only outside a Gamescope session (Display Server X11) | A lower internal resolution with FSR 1 | [doc] |
 | **Frame Scaling Mode** (Legacy); **Frame Scaling** with FSR 1, FSR 3 or DLSS (Enhanced) | In-game graphics menu | A render scale | [doc]; unmeasured under translation |
 
 ## 7. Counting frames honestly
