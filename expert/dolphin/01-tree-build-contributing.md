@@ -69,7 +69,7 @@ Why this split matters more in Dolphin than in the other three projects: the gen
 
 Zone: host-side; none of it is Dolphin's own code.
 
-- **Submodules.** `.gitmodules` lists 33 submodules, among them `Externals/Qt`, `Externals/FFmpeg-bin`, `Externals/Vulkan-Headers`, `Externals/VulkanMemoryAllocator`, `Externals/glslang/glslang`, `Externals/spirv_cross/SPIRV-Cross`, `Externals/libadrenotools`, `Externals/imgui/imgui`, `Externals/implot/implot`, `Externals/fmt/fmt`, `Externals/zstd/zstd`, `Externals/zlib-ng/zlib-ng`, `Externals/lz4/lz4`, `Externals/curl/curl`, `Externals/rcheevos/rcheevos`, `Externals/mGBA/mgba`, `Externals/SDL/SDL`, `Externals/gtest`, `Externals/cpp-ipc/cpp-ipc`, `Externals/watcher/watcher`. Each submodule has a wrapper directory with Dolphin's own `CMakeLists.txt` next to it (for example `Externals/fmt/`). `Readme.md` says to run `git submodule update --init --recursive` before building; in the pinned clone the submodules are not checked out.
+- **Submodules.** `.gitmodules` lists 33 submodules, among them `Externals/Qt`, `Externals/FFmpeg-bin`, `Externals/Vulkan-Headers`, `Externals/VulkanMemoryAllocator`, `Externals/glslang/glslang`, `Externals/spirv_cross/SPIRV-Cross`, `Externals/libadrenotools`, `Externals/imgui/imgui`, `Externals/implot/implot`, `Externals/fmt/fmt`, `Externals/zstd/zstd`, `Externals/zlib-ng/zlib-ng`, `Externals/lz4/lz4`, `Externals/curl/curl`, `Externals/rcheevos/rcheevos`, `Externals/mGBA/mgba`, `Externals/SDL/SDL`, `Externals/gtest`, `Externals/cpp-ipc/cpp-ipc`, `Externals/watcher/watcher`. Most submodules sit inside a wrapper directory with Dolphin's own `CMakeLists.txt` (for example `Externals/fmt/`); a few are checked out directly at the first level (`Externals/Qt`, `Externals/FFmpeg-bin`, `Externals/Vulkan-Headers`, `Externals/VulkanMemoryAllocator`, `Externals/gtest`, `Externals/libadrenotools`). `Readme.md` says to run `git submodule update --init --recursive` before building; in the pinned clone the submodules are not checked out.
 - **Vendored copies** (in the tree, not submodules): `Externals/Bochs_disasm` (x86-64 only), `Externals/FatFs`, `Externals/FreeSurround` ("There is no system FreeSurround library"), `Externals/LZO`, `Externals/liblzma`, `Externals/libiconv`, `Externals/mbedtls`, `Externals/ed25519` (Apple and Windows only), `Externals/discord-rpc`, `Externals/expr`, `Externals/picojson`, `Externals/OpenAL` (Windows headers), `Externals/gettext` (a Windows `msgfmt.exe`), and `Externals/MoltenVK` (a script and patches).
 - **Fetched at configure time.** `Externals/cubeb/CMakeLists.txt` uses `dolphin_fetchcontent_declare()` to clone cubeb from GitHub at a fixed commit and apply `cubeb.patch`; it forces `USE_AAUDIO` off, with the comment "Requires Android >= 8.0 and we target 7.0". A configure without network access fails here unless a system cubeb is found or `ENABLE_CUBEB` is off [inferred from the fetch].
 - **System or bundled.** `dolphin_find_optional_system_library()` and `dolphin_find_optional_system_library_pkgconfig()` (`CMake/DolphinLibraryTools.cmake`) use a system library or fall back to the bundled one; the cache variable `USE_SYSTEM_LIBS` (`AUTO` by default; `ON` fails when a system library is missing; `OFF` always bundles) controls it. `dolphin_add_bundled_library()` always uses the copy in `Externals/`. On Android `USE_SYSTEM_Iconv` is forced off.
@@ -149,7 +149,7 @@ All in `Source/Android/app/build.gradle.kts` unless named:
 | `ndkVersion` | `"30.0.15729638"` |
 | CMake | `version = "3.25.0+"`, `path = file("../../../CMakeLists.txt")` (the root file) |
 | Java | source and target 17, with core-library desugaring |
-| ABIs | `abiFilters += listOf("arm64-v8a", "x86_64")` ("We only officially support arm64-v8a and x86_64"; other ABIs need `-DENABLE_GENERIC=ON`). Set by `5f395ab7` (27 Sep 2026) [log] |
+| ABIs | `abiFilters += listOf("arm64-v8a", "x86_64")` ("We only officially support arm64-v8a and x86_64"; other ABIs need `-DENABLE_GENERIC=ON`). Moved from the `cmake` block into an `ndk` block by `5f395ab7` (27 Sep 2026); the two-ABI filter is older [log] |
 | CMake arguments | `-DANDROID_STL=c++_static`, `-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` (16 KiB pages, `14a802b5` [log]), `-DCMAKE_BUILD_TYPE=RelWithDebInfo` for every Gradle build type |
 | Application id | `org.dolphinemu.dolphinemu`; the `debug` build type adds `.debug` (and `-debug` to the version name), so both install side by side |
 | Build types | `release`: minified and resource-shrunk with `proguard-rules.pro`, label "Dolphin Emulator"; `debug`: `isJniDebuggable = true`, label "Dolphin Debug" |
@@ -213,30 +213,30 @@ ln -s ../../Tools/lint.sh .git/hooks/pre-commit
 
 Zone: host-side.
 
-- **The tree documents no pull-request procedure** beyond formatting and the legal rules; `Readme.md` links the GitHub project, the issue tracker and the buildbot (`dolphin.ci`). There is no `.github/` directory in the tree. Merges into master are GitHub merge commits, "Merge pull request #N from user/branch": 584 of them between 1 Jan 2026 and the pin [log].
-- **Commit subjects use a component prefix.** Of 934 non-merge commits in 2026, 776 have the form "Prefix: text" [log]. The most common prefixes: `Android` (61), `GameSettings` (45), `AMMediaboard` (45), `VideoCommon` (34), `Core` (31), `DolphinQt` (25), `CMake` (21), `GameINI` (19), `Triforce` (16). Name the class or directory touched (`JitArm64:`, `PerformanceMetrics:`, `State:`). Both `GameSettings:` and `GameINI:` are used for game INI changes.
+- **The tree documents no pull-request procedure** beyond formatting and the legal rules; `Readme.md` links the GitHub project, the issue tracker and the buildbot (`dolphin.ci`). There is no `.github/` directory in the tree. Merges into master are GitHub merge commits, "Merge pull request #N from user/branch": 580 of them between 1 Jan 2026 and the pin, besides 4 merges of release-prep branches [log].
+- **Commit subjects use a component prefix.** Of 934 non-merge commits in 2026, about 770 have the form "Prefix: text" (762 to 787, depending on how a prefix is matched) [log]. The most common prefixes: `Android` (61), `GameSettings` (45), `AMMediaboard` (45), `VideoCommon` (34), `Core` (31), `DolphinQt` (25), `CMake` (21), `GameINI` (19), `Triforce` (16). Name the class or directory touched (`JitArm64:`, `PerformanceMetrics:`, `State:`). Both `GameSettings:` and `GameINI:` are used for game INI changes.
 - **The 🤖 rule** applies to every commit message an AI agent writes (`AGENTS.md`). No commit at the pin carries it [log].
-- **Release numbering** (`CMake/ScmRevGen.cmake`): `DOLPHIN_VERSION_MAJOR` is "2609" at the pin, `DOLPHIN_VERSION_MINOR` "0", and the patch number is the commit count from git (0 on a tag). A release is a commit "ScmRevGen: Bump version to YYMM" on a branch `release-prep-YYMM`, tagged, then merged back ("Merge branch 'release-prep-2609'", `0d93fc03`, 23 Sep 2026 [log]). Hotfix releases add a letter: tags `2503a` and `2506a` exist; `2606a` was bumped (`596d71fb`, 10 Aug 2026) and merged into `release-prep-2609` (`d085f970`) but has no tag in the pinned clone [log].
-- **Releases at the pin** (tags): 2407, 2409, 2412, 2503, 2503a, 2506, 2506a, 2509, 2512, 2603, 2606, 2609 (`f84df020`, 23 Sep 2026). The pin is `2609-336-g44f6a703`. **There is no 2609a or 2609b tag or version bump in the pinned clone**; whether a 2609b release exists elsewhere is a `[lead]` (verify on the project's GitHub releases page). Some tag names are also valid abbreviated hashes, so `git log 2609` warns "refname is ambiguous": use refs/tags/2609.
+- **Release numbering** (`CMake/ScmRevGen.cmake`): `DOLPHIN_VERSION_MAJOR` is "2609" at the pin, `DOLPHIN_VERSION_MINOR` "0", and the patch number is the commit count from git (0 on a tag). A release is a commit "ScmRevGen: Bump version to YYMM" on a branch `release-prep-YYMM`, tagged, then merged back ("Merge branch 'release-prep-2609'", `0d93fc03`, 23 Sep 2026 [log]). Hotfix releases add a letter: tags `2503a` and `2506a` exist in the pinned clone; `2606a` was bumped (`596d71fb`, 10 Aug 2026) and merged into `release-prep-2609` (`d085f970`) but has no tag in the pinned clone [log]. Hotfix tags are made on the release-prep branches, which the clone of master does not hold: the project's GitHub tags page (github.com/dolphin-emu/dolphin/tags, read 3 Dec 2026) lists `2603a` (17 Mar 2026), `2606a` (11 Aug 2026), **`2609a` (8 Oct 2026) and `2609b` (8 Nov 2026, "Second hotfix for 2609")**, none of whose tagged commits is in the pinned clone [web].
+- **Releases in the pinned clone** (tags): 2407, 2409, 2412, 2503, 2503a, 2506, 2506a, 2509, 2512, 2603, 2606, 2609 (`f84df020`, 23 Sep 2026). The pin is `2609-336-g44f6a703`. The clone has no 2609a or 2609b tag or version bump, because those were made off master (above); master's `ScmRevGen.cmake` still says 2609. Some tag names are also valid abbreviated hashes, so `git log 2609` warns "refname is ambiguous": use refs/tags/2609.
 
 ## 10. Licences and file headers
 
 Zone: host-side.
 
-- Dolphin is GPL-2.0-or-later (`Readme.md`, `COPYING`). Every Dolphin source file starts with two lines:
+- Dolphin is GPL-2.0-or-later (`Readme.md`, `COPYING`). Dolphin's own source files start with two lines (28 `.cpp`, `.h`, `.kt` and `.java` files under `Source/` have no SPDX line at the pin, for example `Source/PCH/nopch/pch.h`):
 
 ```cpp src=Source/Core/Core/Core.cpp
 // Copyright 2008 Dolphin Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 ```
 
-- A new file uses the year it is created. At the pin 2,365 files under `Source/` carry `GPL-2.0-or-later`; a few carry `MIT` (49), `CC0-1.0` (13), `MPL-2.0` (5), `BSD-3-Clause` (3) or `Apache-2.0` (2), for code taken from elsewhere. `LICENSES/` holds texts for BSD-3-Clause, CC0-1.0, GPL-2.0-or-later and MIT only.
+- A new file uses the year it is created. At the pin 2,357 files under `Source/` carry `GPL-2.0-or-later` (2,365 SPDX lines: a few files hold two); a few carry `MIT` (49), `CC0-1.0` (13), `MPL-2.0` (5), `BSD-3-Clause` (3) or `Apache-2.0` (2), for code taken from elsewhere. `LICENSES/` holds texts for BSD-3-Clause, CC0-1.0, GPL-2.0-or-later and MIT only.
 - `Tools/update-license-headers.sh` is stale: it writes the old three-line "Licensed under GPLv2+" header, not the SPDX form. Copy the header from a neighbouring file instead.
 - New third-party code goes into `Externals/` with its licence, and a line in `Externals/licenses.md`.
 
 ## Invariants
 
-- **I1. Every source file under `Source/` has the copyright and SPDX lines** (§10). Broken: a review comment; the header is how the project records the licence.
+- **I1. Every new source file under `Source/` gets the copyright and SPDX lines** (§10; 28 older files lack them). Broken: a review comment; the header is how the project records the licence.
 - **I2. `Source/.clang-format` with clang-format 19.1 is the style.** `Tools/lint.sh` enforces the version. Broken: a diff full of reformatting, from a different clang-format version.
 - **I3. The Android native build is the root CMake build.** `externalNativeBuild.cmake.path` points at `../../../CMakeLists.txt`; options set for desktop apply to Android unless the root file overrides them for `ANDROID` (§6.1). Broken: an option added only to a desktop path is silently missing or present on Android.
 - **I4. `Data/Sys/` reaches the APK by a configure-time copy** (`Source/Android/jni/CMakeLists.txt`). Broken: an edited game INI does not appear in a rebuilt APK until CMake configures again [inferred].
@@ -249,7 +249,7 @@ Zone: host-side.
 - **P2. Building offline.** cubeb is fetched from GitHub during configure (§4).
 - **P3. Trusting `Tools/update-license-headers.sh`** (§10).
 - **P4. Using `git log 2512` or `git log 2609`.** Ambiguous with hashes (§9).
-- **P5. Reformatting with the wrong clang-format.** `d9d00820` moved to 19.1 and `bf554edf` (23 Apr 2025) added and applied new rules across the tree [log]; another version produces unrelated changes.
+- **P5. Reformatting with the wrong clang-format.** `d9d00820` moved to 19.1 and `bf554edf` (23 Apr 2025) added three rules (InsertNewlineAtEOF, RemoveSemicolon, RequiresClausePosition) and applied them to eight files [log]; another version produces unrelated changes.
 - **P6. A Windows checkout with CRLF line endings.** `Contributing.md` asks Windows users to check out Unix line endings "to keep clang-format simple".
 - **P7. Forgetting that the debug APK is another app.** `org.dolphinemu.dolphinemu.debug` has its own user directory and settings ([08](08-config-and-game-inis.md#3-where-the-files-live)).
 

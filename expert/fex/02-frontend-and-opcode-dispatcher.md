@@ -190,7 +190,7 @@ Other decoder duties:
    - A dispatch error later in the function ends the block with an `ExitFunction` to the failing instruction.
 5. **Invalid instructions** (no `TableInfo` or no handler). The exception is raised only when the instruction is the first in its block. The handler is chosen by block status: `BreakpointOp()`, `InvalidOp()`, `UnimplementedOp()` or `NoExecOrPartialOp()`. Otherwise the block just ends before it. The reason, from the comment: earlier instructions in the block might be self-modifying code that patches the invalid bytes into valid ones.
 6. **Ending an instruction.** `FinishOp()` closes the instruction. If it was the last in its block and did not set RIP (`BlockSetRIP`), it adds a `Jump` to the next IR block or an `ExitFunction`.
-7. **Finishing.** `Finalize()` emits an `ExitFunction` for any jump target that was created but never filled. The IR is dumped before and after `PassManager->Run()` when `ShouldDumpIR()` is true.
+7. **Finishing.** `Finalize()` emits an `ExitFunction` for any jump target that was created but never filled. `GenerateIR()` would dump the IR before and after `PassManager->Run()` when `ShouldDumpIR()` is true, but nothing at the pin sets it, so dumps come only from the pass manager ([03](03-ir-and-passes.md#65-validation-and-dumping)).
 
 ### 4.2 The register cache and block boundaries
 
