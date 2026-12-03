@@ -188,7 +188,7 @@ Drafted on 3 December 2026 from the Turnip study, the Adreno 830 report with its
 - **Does the phone have an updatable-driver route?** The Adreno 830 report read empty properties as none; report 13 found both set on another owner's Fold 7 (D12.49). open: O12.8.
 - **Does GMEM rendering hang the A830?** D1.13 and L1.9 say it hangs; the builders' notes say a glitchy picture (D12.35). resolved: L12.11.
 - **When did V39 come out?** GameNative 03 says 30 Sep 2026; the Turnip study and report 13 say 7 Nov, base 2648b205 (D12.28). resolved: 7 Nov.
-- **Was the probe's adapter name rewritten by a layer?** The silicon fact-check says yes; the Adreno 830 report read Turnip Gen8's own naming in source (D12.18). resolved: the source reading.
+- **Was the probe's adapter name rewritten by a layer?** The silicon fact-check says yes; the Adreno 830 report read Turnip Gen8's own naming in source (D12.18). resolved: the source reading; which wrapper code ran stays open (L12.22).
 - **Is mesh work a tenth of Hyrule Field's GPU time?** The Turnip study says at most about a tenth; the FPS fact-check measured 8.0 of 35.6 ms (22 %). resolved: refuted, so it stays out of this link; C3.4 holds on other grounds (L12.15).
 
 ## Where the detail is
@@ -215,4 +215,4 @@ Drafted on 3 December 2026 from the Turnip study, the Adreno 830 report with its
 
 ## Changed by later links
 
-Nothing yet.
+- Link 19 runs Dolphin's driver A/B with the Turnip arm last (C19.3, O19.2); C12.2 now names that arm beside the glitch case.

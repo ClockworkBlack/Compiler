@@ -18,7 +18,7 @@ Read from Mesa's GitLab on 2 and 3 December 2026: the `main` branch at `a41b0ca0
 | 20 Jan 2026 | Double-wide (128-lane) waves turned off for all gen 8 GPUs | commit `eb43e95d` (Rob Clark) | 26.0 |
 | 17 Feb 2026 | **A830 properties set up**: "A new GPU ID for a830 is also added, Turnip there runs on top of KGSL" | !39874 (Žan Doberšek, Igalia) | **26.1.0** (6 May 2026) |
 | 11–19 Mar 2026 | A830 renamed before its first release; "a830 bringup fixes" (a register-bank fix and the upstream chip ID) | !40283, !40458 (Rob Clark) | 26.1.0 |
-| 20 Apr 2026 | The forced `TU_DEBUG=flushall` on every A8xx removed: a wait before indirect draws replaces flushing everything | !40550 (Žan Doberšek) | 26.2.0 (5 Aug 2026) |
+| 20 Apr 2026 | The forced `TU_DEBUG=flushall` on every A8xx removed: a wait before indirect draws replaces flushing everything | !40550 (Žan Doberšek) | 26.2.0 (5 Aug 2026). *Corrected 3 Dec 2026 (Mesa's `docs/relnotes/26.1.0.rst` and `26.2.0.rst`, read 3 Dec):* **26.1.0** (6 May 2026). Its release notes already list the commit, "tu/a8xx: remove enforced TU_DEBUG_FLUSHALL", and 26.2.0's list it again |
 | 19 Aug 2026 | Chip ID for "A830v1", tested on weston and glmark2 | !43878 (Qualcomm) | 26.3.0 |
 | 8 Oct 2026 | **KGSL sync fixes**, "fixes some issues in the wild". The key one: "Apparently due to incorrect handling of 0 timeouts we starved GPU" | !44838 (Danylo Piliaiev, Igalia) | **26.3.0** (9 Nov 2026) |
 | 22 Oct 2026 | A8xx: large indirect draws split | !44352 (Qualcomm) | `main` only; backport !45525 open |

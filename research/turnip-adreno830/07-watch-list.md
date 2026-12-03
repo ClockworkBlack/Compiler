@@ -34,5 +34,5 @@ What to check, in date order, and what each item would change on the Fold 7. The
 ## Vendor side
 
 - **Qualcomm:** official Adreno 830 driver releases for Android. None were found from September to December 2026 ([fps notes](../fps/notes/ocarina-adreno830-driver-mesh.md)).
-- **Qualcomm in upstream:** 274 of 899 freedreno commits since June came from Qualcomm addresses ([01](01-upstream-mesa.md#5-who-does-the-work)).
+- **Qualcomm in upstream:** 274 of 899 freedreno commits since June came from Qualcomm addresses ([01](01-upstream-mesa.md#5-who-does-the-work)). *Corrected 3 Dec 2026 ([01](01-upstream-mesa.md#5-who-does-the-work)):* the data file's domain rows add up to 889, not 899, and its header gives 897 unique IDs; the gap was not recounted. Either way the share is about 30 % (274 of 889).
 - **Linux kernel:** Qualcomm posted Adreno 830 support for Linux in August 2026. That matters for Linux handhelds (AYN Odin 3), where most A830 bugs are now found, not for the Fold 7's Samsung kernel.
