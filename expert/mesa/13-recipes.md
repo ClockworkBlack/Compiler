@@ -9,7 +9,7 @@
 
 - **Most routine changes touch three to five files, in a fixed order**: a declaration (an enum, a table, a Python generator), the code that reads it, `docs/features.txt` or the expectation files, and nothing else. The exemplars below are small on purpose: `f5f841333e6` is 3 files, `64adb6a1bf7` is 4, `15d4459ec6d` is 4.
 - **Generated code is everywhere.** Device properties and quirks (`freedreno_devices.py`), drirc options (`tu_drirc_gen.py`), tracepoints (`tu_tracepoints.py`), registers (`src/freedreno/registers/adreno/*.xml`) and shader statistics (`src/util/shader_stats.xml`) are all Python or XML that generates C. Edit the source, never the generated file.
-- **Anything that changes generated shader code must change a cache key.** `struct tu_shader_key` and `compiler_options` are hashed whole (`tu_device_get_cache_uuid()`), so a new field is keyed automatically, but only if it is in one of those structs and has no padding ([14](14-pitfalls-and-review-checklist.md#4-turnips-classes-with-lessons), class X).
+- **Anything that changes generated shader code must change a cache key.** `struct tu_shader_key` (in the pipeline hash, `tu_pipeline.cc`) and `compiler_options` (in `tu_device_get_cache_uuid()`) are hashed whole, so a new field is keyed automatically, but only if it is in one of those structs and has no padding ([14](14-pitfalls-and-review-checklist.md#4-turnips-classes-with-lessons), class X).
 - **The test is part of the change.** An extension removes `Fail` lines from `src/freedreno/ci/`; a compiler change carries statistics; a fix names the CTS test or game it fixes.
 - **Every recipe ends with the same trailers**: `Fixes:` if a commit broke it, otherwise `Backport-to:` if a release needs it, and the AI trailer as `../00-ai-rules.md` says ([14, section 7](14-pitfalls-and-review-checklist.md#7-what-the-trailers-themselves-get-wrong)).
 
@@ -18,7 +18,7 @@
 | # | Recipe | Exemplar | Files in the exemplar |
 |---|---|---|---|
 | 3 | A `TU_DEBUG` flag | `f5f841333e6` | 3 |
-| 4 | A drirc option and a per-application workaround | `a58e5881f5c` (+ `9b322347264`) | 1 (6 for a new option) |
+| 4 | A drirc option and a per-application workaround | `a58e5881f5c` (+ `9b322347264`) | 1 (13 in `9b322347264`, which added the option with its feature) |
 | 5 | Exposing an extension or feature | `64adb6a1bf7` | 4 |
 | 6 | A dynamic state | `f66e3d74cb3` | 3 |
 | 7 | A device id or a hardware quirk | `a4239c5bd99`, `15d4459ec6d` | 1, 4 |
@@ -77,7 +77,7 @@
 
 **Traps:**
 - **The option may do nothing on your GPU.** `enable_ssbo_emulation` is copied only when `max_storage_buffer_range_bytes` is below `TU_D3D12_MAX_STORAGE_BUFFER_RANGE_BYTES`, with `assert(fd_dev_gen(&device->dev_id) <= 7)`. A8xx parts have the real limit (`652864e385f`), so the two games above get no change on an Adreno 830 `[src]`. Check the reader before you add a game to a list.
-- **Cache key.** `fd99d813af9` had to add `allow_oob_indirect_ubo_loads` to the cache UUID after the fact; today it is in `compiler_options` with the rest. And `823a324e335` fixed uninitialised padding in that struct, which made the hash random ([14](14-pitfalls-and-review-checklist.md#4-turnips-classes-with-lessons), class X).
+- **Cache key.** `fd99d813af9` had to add `allow_oob_indirect_ubo_loads` to the cache UUID after the fact; today it is in `compiler_options` with the rest. And `823a324e335` corrected that struct's padding bitfield (five flags plus 28 bits overflowed one `uint32_t`; it is 27 bits now): size the padding again when you add a flag ([14](14-pitfalls-and-review-checklist.md#4-turnips-classes-with-lessons), class X).
 - **Old macros.** Before `aa26be6ea94` (2 Jun 2026) Turnip declared options with `DRI_CONF_*` macros in `src/util/driconf.h` and `00-mesa-defaults.conf` (as `e1fd5a4a573` still did). A patch from before June 2026 must be ported to `tu_drirc_gen.py` ([05](05-turnip-architecture.md#in-flux-at-the-pin)).
 - **Prefer an engine rule** when the bug is the engine's: `a799b0baca9` extended SSBO emulation from single games to all Unreal Engine 5 titles reported by vkd3d-proton, accepting "some collateral damage" because vkd3d-proton cannot always tell UE4 from UE5.
 
@@ -94,7 +94,7 @@
 4. `src/freedreno/ci/`: remove `Fail` lines that now pass (here `dEQP-VK.info.device_extension_dependencies` on the A660), and add slow tests to `freedreno-a6xx-skips.txt` with a comment saying why.
 
 **Traps:**
-- **Dependencies.** `dEQP-VK.info.device_extension_dependencies` fails if an exposed extension's required extension or Vulkan version is missing. `825523d2eac` exposed quad control and left that test failing until this commit [inferred: the removed `Fail` line]; `67a59892af1` had to limit `KHR_internally_synchronized_queues` to devices reporting Vulkan 1.1, and `8116745e085` did the same for the layered FDM extension. (`82b868960e0` later made every A6xx part Vulkan 1.3, removed that helper and set the gate back to `true`: re-check such gates when the API version changes.)
+- **Dependencies.** `dEQP-VK.info.device_extension_dependencies` fails if an exposed extension's required extension or Vulkan version is missing. `825523d2eac` exposed quad control and left that test failing until this commit [inferred: the removed `Fail` line]; `67a59892af1` had to limit `KHR_internally_synchronized_queues` to devices reporting Vulkan 1.1, and `8116745e085` did the same for the layered FDM extension. (`82b868960e0` later made every A6xx part Vulkan 1.3, removed that helper and set the queues gate back to `true`: re-check such gates when the API version changes.)
 - **Condition the extension and the feature the same way**, or a device reports a feature bit for an extension it does not expose.
 - **The A702** lacks much (`is_a702` gates line rasterisation, geometry and tessellation shaders); check its props before writing `true`.
 - **`Fixes:` makes it a backport.** This commit carries `Fixes: 825523d2eac`, so it was picked into 26.3.1 as `01fdb126c01`. Leave the trailer off a feature you do not mean to backport ([14, section 7](14-pitfalls-and-review-checklist.md#7-what-the-trailers-themselves-get-wrong)).
@@ -146,7 +146,7 @@ The Vulkan runtime does the API side: `vkCmdSetPrimitiveRestartIndexEXT` is impl
 3. `src/freedreno/common/freedreno_devices.py`: `QCTDD05884411 = True` on the templates that have the bug (four A6xx templates here).
 4. The use, read with `FD_QUIRK(info, QCTDD05884411_stencil_toggle)` in Turnip or `IR3_QUIRK(compiler, name)` in ir3. Here `tu6_build_depth_plane_z_mode()` forces `A6XX_LATE_Z` for those draws, under `CHIP == A6XX`.
 
-**Traps for quirks:** set the quirk on templates, not on single parts, unless only one part has it; keep the `CHIP ==` guard in Turnip as well, because templates are shared across generations; `FD_DEV_FEATURES=QCTDD05884411_stencil_toggle=0` turns it off for testing (the full field name, [10](10-adreno-hardware-generations.md)); and `python3 src/freedreno/common/freedreno_dev_info.py -q` lists quirks per part to check the result.
+**Traps for quirks:** set the quirk on templates, not on single parts, unless only one part has it; keep the `CHIP ==` guard in Turnip as well, because templates are shared across generations; `FD_DEV_FEATURES=QCTDD05884411_stencil_toggle=0` turns it off for testing (the full field name, [10](10-adreno-hardware-generations.md)); and `python3 src/freedreno/common/freedreno_devices.py -p <build>/src/freedreno/registers/adreno/ -q` (the generator's entry point, as `src/freedreno/common/meson.build` runs it; needs PyYAML and a build that generated the register `.py` files) lists the quirks of every A6xx-and-later part to check the result.
 
 **Tests:** for an id, that the driver loads on the part (only the author's device can show it; no A8xx board is in CI). For a quirk, the hang or failure it avoids, and the performance cost where it forces a slower path.
 
@@ -214,7 +214,7 @@ Preamble Instrs: 2497693 -> 2396297 (-4.06%); split: -6.32%, +2.26%
 **Where the statistics come from.** The names map to `<isa name="Adreno">` in `src/util/shader_stats.xml` (for example "Max Waves Per Core" with `display="MaxWaves"`, "STP Count", "Estimated cycles stalled on SY"), generated into C by `src/util/process_shader_stats.py` and exposed by `tu_GetPipelineExecutableStatisticsKHR()` through `vk_add_adreno_stats()`. So any Vulkan tool that reads pipeline executable statistics can collect them. The tool that replays a shader collection and prints the "Totals from" block is not in the tree `[lead]`: ask the area's maintainers which replay and report scripts they use, and which shader collection gives "176258" shaders.
 
 **Traps:**
-- **Report what got worse too.** The block above shows `(sy)-stall` +1.13 % and `Instrs` +0.06 % alongside the gains; reviewers read the "split" columns.
+- **Report what got worse too.** The full message shows `(sy)-stall` +1.13 % and the block above `Instrs` +0.06 % alongside the gains; reviewers read the "split" columns.
 - **Statistics are not frame times.** Wave count and spills are proxies. For a scheduler change, a frame-time measurement on one or two games is worth adding.
 - **Correctness first.** Scheduler and RA changes produce the IR, IS and ID classes of [14](14-pitfalls-and-review-checklist.md#5-ir3s-classes-with-lessons). Run the CTS compute and subgroup groups, and `IR3_SHADER_DEBUG=spillall` for anything near RA.
 - **A new statistic** goes into `shader_stats.xml` and `struct adreno_stats`; do not print private counters in the message.
@@ -227,7 +227,7 @@ Preamble Instrs: 2497693 -> 2396297 (-4.06%); split: -6.32%, +2.26%
 3. The call sites: `trace_start_concurrent_binning_barrier(&cmd_buffer->trace, cs, cmd_buffer)` and `trace_end_concurrent_binning_barrier(&cmd_buffer->trace, cs)` around the barrier in `tu_emit_cache_flush()`.
 
 **Traps:**
-- **Each tracepoint writes a GPU timestamp** into the command stream; inside a hot path that costs time on the GPU even with tracing off unless `tp_default_enabled=False`.
+- **Each tracepoint writes a GPU timestamp** into the command stream whenever tracing is on (Perfetto, or `MESA_GPU_TRACES`); with tracing off the generated inline `trace_*()` returns after one atomic read of `enabled_traces` (`src/util/perf/u_trace.py`). In a hot path, consider `tp_default_enabled=False`, which keeps it out of the default set of tracepoints.
 - **Begin and end must be on the same command stream and pipe**; with concurrent binning, BV and BR have separate timestamps, and `98e30a598c9` fixed a BV/BR race in trace cloning.
 - **Tracing code runs on another thread** at submission completion: the U class in [14](14-pitfalls-and-review-checklist.md#4-turnips-classes-with-lessons).
 
@@ -248,7 +248,7 @@ Preamble Instrs: 2497693 -> 2396297 (-4.06%); split: -6.32%, +2.26%
 - **Shared layout code.** `freedreno_lrz_layout.h` is used by Turnip (`tu_image.cc`, `tu_clear_blit.cc`) and gallium (`fd6_resource.cc`); a layout change must work for both.
 - **A8xx has its own rules** (slices, pitch alignment 32 instead of 64 since `e1852a339be`); keep them behind `CHIP >= A8XX`.
 - **Latched conditions.** `701d26be9d1` fixed a `force_late_z` that stayed set, "a big perf regression in some games": a condition that disables LRZ must be recomputed each time.
-- **No trailer, no backport.** `2ce86eedc5d` has no `Fixes:`, so it is not in 26.3.x ([12, section 4](12-bleeding-edge-2026.md#4-adreno-8xx-at-the-pin)).
+- **No trailer, no backport.** `2ce86eedc5d` has no `Fixes:`, so it is not in 26.3.0 or 26.3.1 ([12, section 4](12-bleeding-edge-2026.md#4-adreno-8xx-at-the-pin)).
 
 **Tests:** the CTS groups in GMEM mode (`TU_DEBUG=gmem,forcebin`, as CI's `gmem-` jobs do) and the game; for A8xx, only your device.
 
@@ -317,13 +317,13 @@ cd <mesa>
 git show --stat <exemplar>                         # files in the recipe
 git log --oneline -S'TU_DEBUG_GMEM_WARMUP' -- src/freedreno/vulkan   # when a symbol appeared
 meson test -C <build> --suite freedreno            # decoder, register and ir3 unit tests
-python3 src/freedreno/common/freedreno_dev_info.py -q   # quirks per part, after a table change
+python3 src/freedreno/common/freedreno_devices.py -p <build>/src/freedreno/registers/adreno/ -q   # quirks per part, after a table change
 ```
 
 ## In flux at the pin
 
 - drirc options moved to `tu_drirc_gen.py` in June 2026; patches older than that use macros.
-- Register names in `a6xx.xml` continue to be renamed from `UNKNOWN_*` to real names (for example `eb76c4a7599`, 20 Nov 2026).
+- Register definitions in `a6xx.xml` keep changing: fields gain formats (`fa073b37d10`, 2 Oct 2026, `PC_AUTO_VERTEX_STRIDE`) and registers are added (`eb76c4a7599`, 20 Nov 2026, snapshot registers).
 - The CI expectation files change with every CTS uprev; their comments say which.
 
 ## Terms

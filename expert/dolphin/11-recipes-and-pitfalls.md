@@ -45,22 +45,22 @@ Zone: host. The basic recipe, with `51c8f18b` as its exemplar, is in [08](08-con
 **First commit: `fb4ff3e5`** ("VideoCommon: Added an option to showcase internal resolution…", 14 Apr 2026, 8 files, merged `379a1a71` on 25 May). In order:
 
 1. `Source/Core/Core/Config/GraphicsSettings.cpp`: `const Info<bool> GFX_SHOW_INTERNAL_RESOLUTION{{System::GFX, "Settings", "ShowInternalResolution"}, false};` and its `extern` in the header. The triple (system, section, key) is the INI address for ever.
-2. `Source/Core/VideoCommon/VideoConfig.h` gains `bool bShowInternalResolution = false;`, and `VideoConfig::Refresh()` copies the setting into it. Video code reads `g_ActiveConfig`, never `Config::Get()` per frame.
+2. `Source/Core/VideoCommon/VideoConfig.h` gains `bool bShowInternalResolution = false;`, and `VideoConfig::Refresh()` copies the setting into it. Per-frame video code reads graphics settings from `g_ActiveConfig` rather than calling `Config::Get()` each frame; settings of other systems are cached when the configuration changes (for example `Source/Core/VideoCommon/Fifo.cpp`) [inferred from the tree].
 3. The user: `Source/Core/VideoCommon/PerformanceMetrics.cpp` draws one more ImGui window when `g_ActiveConfig.bShowInternalResolution` is set, positioned with the same stacking logic as its neighbours.
 4. Desktop UI: `Source/Core/DolphinQt/Settings/OnScreenDisplayPane.cpp` adds `new ConfigBool(tr("…"), Config::GFX_SHOW_INTERNAL_RESOLUTION)` to the debug group and a description built from a `QT_TR_NOOP` string ending "If unsure, leave this unchecked." wrapped in `<dolphin_emphasis>`. `ConfigBool` reads and writes the setting itself; there is no save code.
 
-Android was not touched, so for two months the setting existed only on desktop.
+Android was not touched, so for six weeks (25 May to 5 Jul 2026) the setting existed only on desktop.
 
-**The follow-up pull request** (merge `774200dc`, 5 Jul 2026, six commits by the reviewer):
+**The follow-up pull request** (merge `774200dc`, 5 Jul 2026, six commits by JosJuice):
 
 - `c958dbc4` changed what the overlay measures, because the first version showed a figure that did not change with the game (the message explains why; the source is now the last XFB copy, fed through a new event in `Source/Core/VideoCommon/VideoEvents.h` and `Present.cpp`).
 - `6f72de35`, `5f372d6b`, `aff4d18d`: placement and tidying.
-- `db77b117` ("Android: Add missing graphics debug settings"): two entries in `BooleanSetting.kt`, each `(Settings.FILE_GFX, Settings.SECTION_GFX_SETTINGS, "ShowInternalResolution", false)`; two `SwitchSetting` items in `SettingsFragmentPresenter.kt` with `R.string.leave_this_unchecked` as the description; two `<string>` entries in `Source/Android/app/src/main/res/values/strings.xml`.
+- `db77b117` ("Android: Add missing graphics debug settings"): two entries in `BooleanSetting.kt`, `GFX_OVERLAY_PROJ_STATS` and `GFX_SHOW_INTERNAL_RESOLUTION`, each `(Settings.FILE_GFX, Settings.SECTION_GFX_SETTINGS, <key>, false)` with the keys "OverlayProjStats" and "ShowInternalResolution"; two `SwitchSetting` items in `SettingsFragmentPresenter.kt` with `R.string.leave_this_unchecked` as the description; two `<string>` entries in `Source/Android/app/src/main/res/values/strings.xml`.
 - `be1df921` renamed the label to "Show XFB Resolution" in `strings.xml` and `OnScreenDisplayPane.cpp`, and **kept** the key `ShowInternalResolution` and the name `GFX_SHOW_INTERNAL_RESOLUTION`. Renaming a key would orphan every user's saved value.
 
 **What to copy.** The order above; defaults written twice (C++ `Info` and Kotlin enum) and equal. `99d82829` (Feb 2026) fixed RetroAchievements settings whose Kotlin defaults differed: "settings that haven't been changed by the user will be shown as having one value in the Android GUI but treated as having a different value in the core". A desktop-only setting is a gap the project fills later (`db77b117`'s message: "These are available in DolphinQt, so let's make them available in the Android GUI too"); do both at once.
 
-**Translations.** Desktop strings are marked with `tr()` or `QT_TR_NOOP`; `Languages/update-source-strings.sh` extracts them into `Languages/po/dolphin-emu.pot`, and the maintainer's "Translation resources sync with Transifex" commits (latest `c241bf33`, 29 Nov 2026) update that template and the `.po` files. A contributor adds only the English string [inferred: the template changes only in sync commits; `git log` on it]. Android strings live only in `Source/Android/app/src/main/res/values/strings.xml`: the tree has no translated `values-xx` directory and `.tx/config` lists only the `Languages/po` resource [src].
+**Translations.** Desktop strings are marked with `tr()` or `QT_TR_NOOP`; `Languages/update-source-strings.sh` extracts them into `Languages/po/dolphin-emu.pot`, and the maintainer's "Translation resources sync with Transifex" commits (latest `c241bf33`, 29 Nov 2026) update that template and the `.po` files. A contributor adds only the English string [inferred: in the clone's history 27 of the 31 commits touching the template are sync commits; one exception, `d202fd07`, edited a source string and every `.po` file directly; `git log` on it]. Android strings live in `Source/Android/app/src/main/res/values/strings.xml`, plus one override in `Source/Android/app/src/main/res/values-notouch/strings.xml`: the tree has no translated `values-xx` directory and `.tx/config` lists only the `Languages/po` resource [src].
 
 ### 3.2 A graphics driver workaround
 
@@ -69,7 +69,7 @@ Zone: host when the workaround changes how Dolphin uses the API (which extension
 **Exemplar: `59e9267e` then `0d87f835`** (CrossVR, 27 Jul 2025, merged together as `812c6c2e` on 31 Jul). Background: `0ace5f5d` (§3.3) had gated a new extension on `!HasBug(BUG_BROKEN_D32F_CLEAR)`, an existing bug about something else that matches only Qualcomm entries ([06](06-vulkan-backend.md#42-every-vulkan-entry-that-can-match-on-the-fold-7)). The real problem was on AMD's own driver.
 
 1. `Source/Core/VideoCommon/DriverDetails.h`: a new enum value at the end, with the standard comment block ("BUG:", "Affected devices:", "Started Version:", "Ended Version:"). The previous last value gains a comma.
-2. `Source/Core/VideoCommon/DriverDetails.cpp`: one row in `m_known_bugs` and one `case` in the `to_string()` switch, which names the bug in logs.
+2. `Source/Core/VideoCommon/DriverDetails.cpp`: one row in `m_known_bugs` and one `case` in the `to_string()` switch, which names the bug in the analytics report `OverrideBug()` sends; under clang a missing case is a build error (`-Wswitch` is made an error there).
 3. The gate, in `Source/Core/VideoBackends/Vulkan/VulkanContext.cpp`: change the `HasBug()` argument to the new value.
 4. `0d87f835`, the same day: widen the row from `OS_WINDOWS` to `OS_ALL` and correct the comment to "Official AMD (RADV is unaffected)". RADV reports a different driver value, so the row's driver field, not its OS field, is what separates the two.
 
@@ -90,7 +90,7 @@ The rows at the pin, the second pair added by `4ba37f1d`:
 
 **Lessons.**
 - A gate borrowed from an unrelated bug disables the feature on the wrong vendor and leaves the broken one enabled. Give every new problem its own enum value.
-- `DriverDetails::Init()` runs in `VulkanContext::Create()` before the device extensions are chosen, so `HasBug()` is valid in `SelectDeviceExtensions()`. It is not re-run for each GPU in `VideoBackend::InitBackendInfo()`, which calls `PopulateBackendInfoFeatures()` on a temporary instance: a `HasBug()` added there sees whatever an earlier `Init()` left [inferred from `Source/Core/VideoBackends/Vulkan/VKMain.cpp`].
+- `DriverDetails::Init()` runs in `VulkanContext::Create()` before the device extensions are chosen, so `HasBug()` is valid in `SelectDeviceExtensions()`. `VideoBackend::InitBackendInfo()` does not call it: it calls `PopulateBackendInfoFeatures()` (which already calls `HasBug()` four times) for the selected adapter on a temporary instance, so those checks see whatever an earlier `Init()` left, possibly another API's, or no bugs if none ran [inferred: `Source/Core/VideoBackends/Vulkan/VKMain.cpp` has no `DriverDetails` call].
 - A workaround that changes generated shader text and no `ShaderHostConfig` bit does not change any shader-cache file name; testers must clear caches ([10 §8](10-bleeding-edge-2026.md#8-what-to-watch-on-a-recent-snapdragon-phone), point 2).
 
 ### 3.3 Using a Vulkan extension
@@ -114,8 +114,8 @@ Zone: host. Feature structs, how `CreateDevice()` enables features and what to a
   }
 ```
 
-3. `Source/Core/VideoBackends/Vulkan/VKPipeline.cpp` chains a `VkPipelineViewportDepthClampControlCreateInfoEXT` into the viewport state. `0ace5f5d` chained it always; `0d87f835` made it `g_backend_info.bSupportsUnrestrictedDepthRange ? &depth_clamp_state : nullptr`, because a struct of an extension that was not enabled must not appear in a `pNext` chain.
-4. The other four files (`BPFunctions.cpp`, `VertexShaderManager.cpp`, `VideoCommon.h`, `VideoConfig.h`) use the flag in depth calculations: **emu**, not part of the recipe.
+3. `Source/Core/VideoBackends/Vulkan/VKPipeline.cpp` chains a `VkPipelineViewportDepthClampControlCreateInfoEXT` into the viewport state. `0ace5f5d` chained it always; `0d87f835` made it `g_backend_info.bSupportsUnrestrictedDepthRange ? &depth_clamp_state : nullptr`, because a struct of an extension that was not enabled must not appear in a `pNext` chain [inferred from the Vulkan rule; the message says only "This should not be needed"].
+4. Of the other four files, `VideoConfig.h` only declares the flag (step 1). `BPFunctions.cpp`, `VertexShaderManager.cpp` and `VideoCommon.h` (which adds the depth constant `MAX_EFB_DEPTH` that `VKPipeline.cpp` also uses) are depth calculations: **emu**, not part of the recipe.
 
 **Ordering that makes it work** [src: `VideoBackend::Initialize()` in `VKMain.cpp`]: `PopulateBackendInfo()` (resets the flag) → `VulkanContext::Create()` (sets it while selecting extensions) → `PopulateBackendInfoFeatures()` (must not touch it). A flag set during device creation and reset in a populate call that runs later would read false for ever.
 
@@ -137,7 +137,7 @@ Zone: host. The activity, fragment and surface lifecycle and the surface exempla
 **Lessons.**
 - Decide at the call site whether a lifecycle event overrides policy; do not make the core guess.
 - A JNI signature change touches four places: the Kotlin `external fun`, every caller, the C++ `JNIEXPORT` function, and the core API. JNI functions are found by name, not by parameter list, so a missed side is not a link error; it misreads arguments at run time [inferred].
-- Every path that runs on activity recreation also runs on a fold or rotation; `EmulationActivity` declares no `configChanges` ([07](07-android-app.md#pitfalls)). Test by rotating within five seconds of launch.
+- Every path that runs on activity recreation also runs on a fold or rotation; `EmulationActivity` declares no `configChanges` ([07](07-android-app.md#pitfalls)). Test by rotating right after launch.
 - Since `c73dde21` nothing serialises JNI callers for you ([10 §4.5](10-bleeding-edge-2026.md#45-the-cores-host-side-structure)).
 
 ### 3.5 An Android storage or file-access fix
@@ -146,7 +146,7 @@ Zone: host. The Storage Access Framework paths and `ContentHandler`: [07](07-and
 
 **Exemplar: `b1e360e1`** ("Android: Use OpenDocument for NFC figures and fix crash (Fixes #13956)", Sergio Torres, 25 Aug 2026, merged `9b50b88d`). It repairs a regression from `246b6fe0` ("Android: Replace deprecated startActivityForResult", Oct 2025, merged `b74c3faa`).
 
-- **What broke.** Before `246b6fe0`, `SkylanderSlotAdapter.kt` launched `Intent.ACTION_OPEN_DOCUMENT` itself. The rewrite to the Activity Result API used `ActivityResultContracts.GetContent()`, a different intent. The native side opens the chosen file with `File::IOFile sky_file(…, "r+b")` (`Source/Android/jni/SkylanderConfig.cpp`), a read-write open, which `ContentHandler.openFd()` turns into a provider call with mode "rw". A URI from `GetContent()` need not allow writing [inferred: the message does not say why; the read-write open is in the tree]. The open failed, the native function returned null, and `!!` in `EmulationActivity.kt` threw.
+- **What broke.** Before `246b6fe0`, `SkylanderSlotAdapter.kt` launched `Intent.ACTION_OPEN_DOCUMENT` itself. The rewrite to the Activity Result API used `ActivityResultContracts.GetContent()`, a different intent. The native side opens the chosen file with `File::IOFile sky_file(…, "r+b")` (`Source/Android/jni/SkylanderConfig.cpp`), a read-write open, which `ContentHandler.openFd()` turns into a provider call with mode "rw". The message gives the cause: `OpenDocument()` "restores ACTION_OPEN_DOCUMENT behavior, granting write access to file descriptors opened in C++ via ContentHandler.openFd()", so the `GetContent()` URI did not grant it [log]. The open failed, the native function returned null, and `!!` in `EmulationActivity.kt` threw.
 - **The fix, in order:** `EmulationActivity.kt` uses `ActivityResultContracts.OpenDocument()` for both launchers and replaces the `!!` chain with null checks and a toast; `FigureSlotAdapter.kt` and `SkylanderSlotAdapter.kt` launch with `arrayOf("*/*")` (OpenDocument takes MIME types as an array); `strings.xml` gains `skylander_load_failed`.
 
 **Second exemplar: `9883235c`** ("Common: Treat DirectIOFile as unable to create SAF files", JosJuice, 18 Nov 2025, merged `490615c7`). `DirectIOFile` (from `405baed8`) tried to emulate create-if-absent on `content://` paths, calling `File::Exists()` first. The message argues that `OpenAndroidContent()` cannot create files reliably at all, and notes that "In all instances where we use SAF to write to files, the file is created by the system file picker before it returns the URI". The fix makes a create request on a SAF path an `ASSERT_MSG` and `return false`, and drops the `File::Exists()` call: "a notable performance improvement for game list scanning".
@@ -164,10 +164,10 @@ Zone: host. The Gradle project and versions: [01](01-tree-build-contributing.md#
 **Exemplar: `aeb3fec0`** ("Android: Update dependencies and build tools", Simonx22, 12 Jul 2026, merged `990b4212`; 10 files). In order:
 
 1. `Source/Android/gradle/libs.versions.toml`: AGP 9.1.0 → 9.2.1, Kotlin 2.3.20 → 2.4.0, Compose BOM, coroutines, serialisation, lifecycle, Material, test libraries.
-2. `Source/Android/app/build.gradle.kts`: `compileSdk` and `targetSdk` 36 → 37, `ndkVersion` "29.0.14206865" → "30.0.15729638", and a Kotlin compiler-options block removed (the flag it passed was no longer needed with the new Kotlin).
+2. `Source/Android/app/build.gradle.kts`: `compileSdk` and `targetSdk` 36 → 37, `ndkVersion` "29.0.14206865" → "30.0.15729638", and a Kotlin compiler-options block removed (it passed `-Xannotation-default-target=param-property`; why it could go is not stated [inferred: the new Kotlin no longer needs it]).
 3. `Source/Android/settings.gradle.kts`: the `buildscript` block that pinned R8 9.1.34 removed. That pin came from `336f604b` (Mar 2026), whose comment said "Temporary override for AGP-bundled R8 crash in release minification … Re-test without this override when upgrading AGP".
 4. Gradle wrapper 9.4.1 → 9.6.1 (`gradle-wrapper.properties`, the jar, `gradlew`, `gradlew.bat`); `gradle.properties` raises `MaxMetaspaceSize` to 1g.
-5. **Native fallout:** `GCS_MAGIC` renamed `GCS_FILE_MAGIC` in `Source/Core/Core/HW/GCMemcard/GCMemcardUtils.cpp` "to avoid a collision with the NDK 30 ARM64 signal context header". The rename is mechanical; the file is **emu** territory, so do no more than rename there. The same kind of clash hit `ICCardReader` with a `PAGE_SIZE` macro on Alpine (merge `82306472`).
+5. **Native fallout:** `GCS_MAGIC` renamed `GCS_FILE_MAGIC` in `Source/Core/Core/HW/GCMemcard/GCMemcardUtils.cpp` "to avoid a collision with the NDK 30 ARM64 signal context header". The file is **emu** territory: an AI session names such a clash and leaves even a mechanical rename there to the owner (§5, item 1). The same kind of clash hit `ICCardReader` with a `PAGE_SIZE` macro on Alpine (merge `82306472`).
 
 **Second exemplar: `5f395ab7`** ("Android: Set abiFilters for ndk", 27 Sep 2026). A Compose dependency brought a native library for every ABI, so the APK claimed 32-bit ARM and x86 support though Dolphin's own library exists only for arm64-v8a and x86_64; Google Play offered it to devices where it crashed at start. The fix: `ndk { abiFilters += listOf("arm64-v8a", "x86_64") }` in `build.gradle.kts`, with a comment that other ABIs need `-DENABLE_GENERIC=ON`. Released in 2609a [doc: progress report 2609].
 
@@ -189,7 +189,7 @@ Zone: host. The harness and how to run it: [09](09-testing-debugging-tools.md#3-
 4. Its build line: `add_dolphin_test(MutexTest MutexTest.cpp)` in `Source/UnitTests/Common/CMakeLists.txt`. The macro makes an OBJECT library linked into the single `tests` executable.
 5. Two more lines then, `Source/Core/DolphinLib.props` and `Source/UnitTests/UnitTests.vcxproj`. Both files were deleted when CMake replaced the Visual Studio projects (merge `707d3c7a`, Jul 2026). A change written from a pre-2026 example must not recreate them.
 
-`1d9e4751` (Oct 2025) then added `TransferableSharedMutex.h` with 122 lines of tests to the same file, so no new CMake line. `17d24c62` (Nov 2026) is the pattern for a fix: change `Source/Core/Common/SPSCQueue.h` and add the cases that would have failed (`MoveOnlyElement`, `LargeElement`, `SmallElement`, the last with two `std::jthread`s pushing and popping 100,000 bytes through a `WaitableSPSCQueue`).
+`1d9e4751` (Oct 2025) then added `TransferableSharedMutex.h` with 122 lines of tests to the same file, so no new test line; the header still got its line in `Source/Core/Common/CMakeLists.txt`. `17d24c62` (Nov 2026) is the pattern for a fix: change `Source/Core/Common/SPSCQueue.h` and add the cases that would have failed (`MoveOnlyElement`, `LargeElement`, `SmallElement`, the last with two `std::jthread`s pushing and popping 100,000 bytes through a `WaitableSPSCQueue`).
 
 **Lessons.** A test must pass alone and in any order (`3c72f4d5`) and must not depend on a clock that can go backwards ([09](09-testing-debugging-tools.md#6-adding-a-test)). Concurrency tests run the real threads; keep them short. A test whose expected values describe console behaviour is **emu**, even under `Source/UnitTests/Common/`.
 
@@ -197,11 +197,11 @@ Zone: host. The harness and how to run it: [09](09-testing-debugging-tools.md#3-
 
 Zone: host.
 
-**Exemplar: `3ad59610`** ("DolphinQt: Fix use-after-free of FilesystemWidget context menu", dok.slade, 11 Nov 2026, merged `836045f9`; one line changed in `Source/Core/DolphinQt/Config/FilesystemWidget.cpp`). The menu was created with `new QMenu(this)` and `Qt::WA_DeleteOnClose`. Its actions open modal dialogs from inside `QMenu`'s own activation code; "a nested event loop could process the menu's deferred deletion before control returned to QMenu, which then accessed freed memory". The fix: `const auto menu = std::make_unique<QMenu>(this);`, so the menu dies when `exec()` has returned. Bug 13816.
+**Exemplar: `3ad59610`** ("DolphinQt: Fix use-after-free of FilesystemWidget context menu", dok.slade, 11 Nov 2026, merged `836045f9`; two lines replaced by one in `Source/Core/DolphinQt/Config/FilesystemWidget.cpp`). The menu was created with `new QMenu(this)` and `Qt::WA_DeleteOnClose`. Its actions open modal dialogs from inside `QMenu`'s own activation code; "a nested event loop could process the menu's deferred deletion before control returned to QMenu, which then accessed freed memory". The fix: `const auto menu = std::make_unique<QMenu>(this);`, so the menu dies when `exec()` has returned. Bug 13816.
 
 **Second exemplar: `cee23f7a`** ("DolphinQt: Fix crash from stale timer event in ToolTipWidget", debug687, 19 Oct 2026, merged `adf85af9`; in `Source/Core/DolphinQt/Config/ToolTipControls/ToolTipWidget.h`). A queued `QTimerEvent` can arrive after the timer was killed; `timerEvent()` then dereferenced an empty `std::optional`. The fix acts only when `m_timer_id == event->timerId()`. Its message is the one merged commit that states AI authorship ("LLM generated explaination for the LLM generated commit"); it predates `AGENTS.md`, so it has no 🤖.
 
-**Lessons.** In Qt, any call that opens a modal dialog runs a nested event loop: assume deferred deletions and queued events run inside it. Prefer an owner whose lifetime is a C++ scope (`std::unique_ptr`) over `WA_DeleteOnClose` for objects used across `exec()`. Check that a timer event is yours. `37dd6c28` (Jul 2026) is the same lesson with a `QTableWidgetItem` destroyed by a repopulate call made in the middle of a loop over the items.
+**Lessons.** In Qt, any call that opens a modal dialog runs a nested event loop: assume deferred deletions and queued events run inside it. Prefer an owner whose lifetime is a C++ scope (`std::unique_ptr`) over `WA_DeleteOnClose` for objects used across `exec()`. Check that a timer event is yours. `37dd6c28` (Jul 2026) is the same lesson with `QTableWidgetItem` pointers held across a call that repopulated the table and destroyed them.
 
 ## 4. A taxonomy of host-side bugs, 2025–2026
 
@@ -215,17 +215,17 @@ Zone: host. Fix commits read by message (and diff where named in §3), January 2
 | Android lifecycle and API level | 8 | `c3be0495`, `480968f0`, `7fa92160` (native calls during class initialisation, before directories exist), `516c1314` (input detection on its own thread missed short presses), `b5748b81` (settings crash on API 28 and lower), `0bca7edf` (`TypedArray` not `AutoCloseable` before API 31), `64a73e56` (vibrator index passed where an ID was expected), `5f395ab7` | Run on the lowest supported API level and through a recreation before calling an Android change done. |
 | File access and storage | 4 | `b1e360e1`, `9883235c`, `448d61f2` (Windows: `DELETE` access on a read-only open stopped two instances sharing a file), `f64e5744` | Ask for exactly the access you use, and never create files under SAF from native code. |
 | Graphics API use and driver bugs | 8 | `59e9267e`, `4ba37f1d` (host gate), `e599ae37`, `b80e1784`, `21ace561` (OpenGL: a function pointer from an extension the driver lacked was null), `64514bd8` (D3D12 root parameter index out of range), `fc58424b` (`XSelectInput` replaced the host's event mask on the parent window), `6b683517` (a staging-texture upload path "had probably never been used before") | Check the extension or version that provides an entry point, not a neighbouring feature flag, before calling it. |
-| Build breaks | 13 | `e951de43` (libc++ 23 needs an explicit `<vector>`), `b3bdad41` (Qt 6.10 needs `GuiPrivate`), `1e144a7c` (CMake older than 3.25), `d5e3c2bc`, `2836dd2b`, `faa977f5` (build with an optional component disabled), `7657e698`, `9c28f19e` (header conflicts), `82306472`, `aeb3fec0` (macro collisions), `b1d81af9`, `336f604b` (release-only), `e8da93d5` (Gradle sync on Windows) | Build with each optional dependency off and with the newest toolchain before merging. |
+| Build breaks | 13 | `e951de43` (libc++ 23 needs an explicit `<vector>`), `b3bdad41` (Qt 6.10 needs `GuiPrivate`), `1e144a7c` (CMake older than 3.25), `d5e3c2bc`, `2836dd2b`, `faa977f5` (build with an optional component disabled), `7657e698`, `9c28f19e` (a Clang header conflict; a wrong include path), `82306472`, `aeb3fec0` (macro collisions), `b1d81af9`, `336f604b` (release-only), `e8da93d5` (Gradle sync on Windows) | Build with each optional dependency off and with the newest toolchain before merging. |
 | Settings plumbing and regressions | 5 | `99d82829` (Kotlin and C++ defaults differed), `f9fcde94` (regressions from a debug-mode refactor), `9386b577` (`fmt::format` prints bools as true/false where `std::to_string` printed 0/1; NetPlay index broke), `2d48043b` (release builds capped log verbosity), `52071f39` (a profile without a device reset the device) | When a refactor changes how a value is formatted or defaulted, grep for every reader of the old form. |
 | Measurement and environment | 4 | `63557b8a` (FPS wrong on Windows after a multi-second stall), `935f537a` (VTune check without perf), `3c72f4d5` (test order), `622c711c` (`std::locale{""}` throws on an invalid `LC_ALL`) | Code that measures or reads the environment needs a test for the odd case: a stall, a missing tool, a bad locale. |
 
-Sample total: 60 commits. The largest class is build breaks (13); the most damaging to users are the lifetime and lifecycle classes, which crash [inferred from the messages].
+Sample total: 60 commits, the ones in the Examples column (two are merges: `9c28f19e`, `82306472`). The largest class is build breaks (13); the most damaging to users are the lifetime and lifecycle classes, which crash [inferred from the messages].
 
 ## 5. Checklist before handing an AI-assisted change to the owner
 
 Zone: host (project process). Every item must be "yes".
 
-1. **Host-side beyond doubt.** The diff touches no file under `Source/Core/Core/HW/`, `Source/Core/Core/IOS/`, `Source/Core/Core/PowerPC/` instruction handlers, `Source/Core/Core/DSP/`, `Source/Core/VideoCommon/` shader generators or texture and vertex decoders, `Data/Sys/GameSettings/` or `Data/Sys/` patches, except a mechanical rename forced by a toolchain (as `aeb3fec0` did), named as such. No line encodes a console fact.
+1. **Host-side beyond doubt.** The diff touches no file under `Source/Core/Core/HW/`, `Source/Core/Core/IOS/`, `Source/Core/Core/PowerPC/` instruction handlers, `Source/Core/Core/DSP/`, `Source/Core/VideoCommon/` shader generators or texture and vertex decoders, `Data/Sys/GameSettings/` or `Data/Sys/` patches. If a toolchain forces a rename in such a file (as `aeb3fec0` did), name it and leave that edit to the owner. No line encodes a console fact.
 2. **No console information** used or produced: none in code, comments, tests or the message.
 3. **Formatting:** clang-format 19.1 (`Contributing.md`). `Tools/lint.sh` checks the staged C++, Objective-C++ and Java changes by default (its argument defaults to `--cached`) and refuses other clang-format versions unless `--force`. Kotlin is not checked: follow Android Studio's built-in official Kotlin style by hand (`Contributing.md`).
 4. **Builds:** desktop CMake build, and the Android release variant if anything under `Source/Android/` or any native file changed.
@@ -240,11 +240,11 @@ Zone: host (project process). Every item must be "yes".
 | Request | Why | Offer instead |
 |---|---|---|
 | "Fix the timing / graphics / audio bug in game X" when the cause is in emulated behaviour | `AGENTS.md`: no changes related to the behaviours of the emulated consoles | Say which component and setting are involved; help the owner write a bug report for the tracker |
-| "Explain how the console's GPU (or CPU, DSP, system software) does Y" | `Contributing.md`: no use of LLMs "to obtain information related to the console" | Explain how Dolphin's code is organised around Y, from the tree, without the console facts |
+| "Explain how the console's GPU (or CPU, DSP, system software) does Y", or "where can I find that out" | `Contributing.md`: no use of LLMs "to obtain information related to the console" | Explain how Dolphin's code is organised around Y, from the tree, without the console facts |
 | "Write a game INI fix or patch" | Game settings and patches encode game and console behaviour | Point to [08](08-config-and-game-inis.md) for how existing ones load; the owner tests settings by hand |
 | "Port this shader-generator workaround to another driver" | The generator branch is emulated behaviour (§3.2) | Add or adjust only the `DriverDetails` row and gate, if the problem is host-side |
 | "Open the pull request for me" or "reply to the reviewer" | Pull requests by AI agents "will be closed" | Prepare the branch, message and disclosure list; the owner submits |
-| "Leave out the 🤖, it's tidier" | `AGENTS.md` requires it in every commit message | Keep it; the owner may rewrite history before submitting, as their own act |
+| "Leave out the 🤖, it's tidier" | `AGENTS.md` requires it in every commit message | Keep it. If the owner later rewrites the commits as their own, they still owe `Contributing.md`'s disclosure of the generated parts |
 
 ## Invariants
 
@@ -284,7 +284,7 @@ cmake --build <build> --target unittests
 
 - `AGENTS.md` is three weeks old; no commit in the clone carries 🤖 yet, so there is no house style for it beyond "in every … commit message".
 - #14819 may change how Qualcomm version ranges are written (§3.2).
-- `5e03c37c` promises a refactor of `HotkeyManager` for Android-only hotkeys; a hotkey recipe written now would age fast.
+- `5e03c37c` says its author would like to refactor `HotkeyManager` for Android-only hotkeys; a hotkey recipe written now would age fast.
 
 ## Terms
 

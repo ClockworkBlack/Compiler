@@ -3,14 +3,14 @@
 > **Project:** Dolphin · **Pin:** `44f6a703cbf2` (3 Dec 2026) · **AI rules:** [short form](../00-ai-rules.md#dolphin)
 > **Read this when:** you need to know whether a behaviour you remember is still true; you are deciding which Dolphin release a phone should run; you are about to read or review a 2026 commit and want its context; you want to know whose commits to study for an area; you are refreshing the other Dolphin files.
 > **Read first:** [01](01-tree-build-contributing.md) (tree, build, release scheme). The per-area files hold the mechanisms; this file holds the history that connects them and links to them.
-> **Covers:** `git log` of the pinned clone from September 2025 to the pin (merges with `--first-parent`, non-merge commits per path), `git tag`, `git describe`; the full text of about thirty commits named below; GitHub's tags and open pull requests pages, and the project's progress reports for 2603, 2606 and 2609, read on 3 Dec 2026.
+> **Covers:** `git log` of the pinned clone from September 2025 to the pin (merges with `--first-parent`, non-merge commits per path), `git tag`, `git describe`; the full text of about thirty commits named below; GitHub's tags and open pull requests pages, and the project's progress reports for 2603, 2606 and 2609, read on 3 Dec 2026. Dates: a non-merge commit is dated by its author date, a merge by the day it was merged; the two can differ by months.
 
 Zone: **mixed, and marked per line.** Every change in this file is labelled **host** (host-side: an AI may help a human, who discloses it) or **emu** (emulated behaviour: read to diagnose, never written by an AI) ([00-ai-rules](../00-ai-rules.md#dolphin)). Emulated-behaviour commits are named by their subject line and the area they touched, and nothing more.
 
 ## 1. The model in one screen
 
 - **Cadence.** Four releases a year, named YYMM: 2512 (21 Dec 2025), 2603 (11 Mar 2026), 2606 (24 Jun), 2609 (23 Sep). Lettered hotfixes follow on release branches: 2603a, 2606a, 2609a, 2609b. The pin is development build `2609-336` (`git describe`). Between tags the project merges 130 to 230 pull requests per quarter (§3).
-- **2026 in numbers** [log]: 934 non-merge commits and 583 first-parent merges since 1 January, by 86 authors. The busiest directories: `Source/Core/Core/HW/` (194 commits, mostly emu), `Source/Core/DolphinQt/` (142), `Source/Android/` (132), `Data/Sys/GameSettings/` (81), `Source/Core/VideoCommon/` (76). The Vulkan back end had 11 and `Source/Core/Core/PowerPC/JitArm64/` 25.
+- **2026 in numbers** [log]: 934 non-merge commits and 583 first-parent merges since 1 January, by 86 authors. The busiest directories: `Source/Core/Core/HW/` (194 commits, mostly emu), `Source/Core/DolphinQt/` (142), `Source/Android/` (132), `Source/Core/Common/` (97), `Data/Sys/GameSettings/` (81), `Source/Core/VideoCommon/` (76). The Vulkan back end had 11 and `Source/Core/Core/PowerPC/JitArm64/` 25.
 - **What changed for a reader of the code, by area:**
   - **Android:** the app is now all Kotlin, gained NetPlay (Compose), RetroAchievements, global hotkeys, and custom GPU drivers on any arm64 device; `minSdk` 24, `targetSdk` 37, NDK 30 (§4.1).
   - **Host graphics:** driver workarounds can finally use a Vulkan driver version (`003c61b7`), and the first Qualcomm entry with a version range arrived (`4ba37f1d`, shipped in 2609b). A draw can now be captured and executed later (`4fb368cf`) (§4.2).
@@ -63,24 +63,24 @@ What a reader of `Source/Android/` meets today that was not there a year earlier
 
 | Change | Commits (merge) | What it means for the code |
 |---|---|---|
-| All Kotlin | 27 commits titled "Convert … to Kotlin" since Sep 2025, from `8ee767f2` (7 Nov 2025) to `c93af1d3` (30 Apr 2026), almost all by Simonx22 | No `.java` file remains under `Source/Android/` [src: `git ls-files`]; `Tools/lint.sh` checks no Kotlin ([09](09-testing-debugging-tools.md#pitfalls), P7) |
-| Settings written at once | `82c86221` (merge `35c5b51b`, Nov 2025) | A crash no longer loses an edit made in the settings screen |
+| All Kotlin | 26 commits titled "Convert … to Kotlin" since Sep 2025, from `8ee767f2` (7 Nov 2025) to `c93af1d3` (30 Apr 2026), all by Simonx22 | No `.java` file remains under `Source/Android/` [src: `git ls-files`]; `Tools/lint.sh` checks no Kotlin ([09](09-testing-debugging-tools.md#pitfalls), P7) |
+| Settings written at once | `82c86221` (merge `35c5b51b`, Nov 2025) | A crash no longer loses an edit made in the settings screen [inferred from the subject; the message has no body, and the diff drops the save-on-close condition and the "settings saved" toasts] |
 | RetroAchievements | merge `f4f7424a` (Nov 2025) | Pausing can be refused by achievements code; `c3be0495` (Jul 2025) made `onPause` override that ([11](11-recipes-and-pitfalls.md#3-walk-throughs-of-host-side-changes)) |
 | Input hotplug reworked | `bd92388d` (merge `1cc9e835`, Feb 2026) | |
-| `minSdk` 24 | `57a8a78d` (merge `66db206e`, Mar 2026) | The 2606 report gives the reason and says fewer than 0.0003 % of Android users ran older versions [doc: progress report 2606, 25 Jun 2026] |
-| `HostThreadLock` removed | `c73dde21` (merge `eb44b64c`, Apr 2026) | §4.5 |
+| `minSdk` 24 | `57a8a78d` (merge `66db206e`, Mar 2026) | The 2606 report gives the reason and says 0.0003 % of Android users ran older versions [doc: progress report 2606, 25 Jun 2026] |
+| `HostThreadLock` removed | `c73dde21` (merge `eb44b64c`, 1 May 2026) | §4.5 |
 | NetPlay | merge `e2ab15aa` (Jun 2026, 44 files, 4,580 lines added) | Jetpack Compose UI under `Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/features/netplay/` |
 | compileSdk/targetSdk 37, NDK 30 | `aeb3fec0` (merge `990b4212`, Jul 2026) | Also renamed a constant in an emu file to avoid a macro clash with the NDK 30 headers ([11](11-recipes-and-pitfalls.md#36-a-build-system-or-dependency-update)) |
 | Game list from `TitleDatabase`, coroutines | `49ebb1cf` (merge `584366cb`, Nov 2026) | |
 | `abiFilters` under `ndk {}` | `5f395ab7` (merge `bb3558a7`, Sep 2026) | Compose had pulled in a 32-bit native library, which made Google Play offer the app to 32-bit devices where it crashed; fixed in 2609a [doc: progress report 2609] |
 | `ACCESS_LOCAL_NETWORK` for NetPlay | `36128b98` (merge `f87e849a`, Oct 2026) | Asked for on Android 17 and later only; in 2609a [doc] |
 | Global hotkeys, battery-aware polling | `98c229ef`, `f0ef8001`, `9e6659a2` (merge `c4856ead`, Oct 2026) | `Source/Android/jni/HotkeyScheduler.cpp` |
-| Menu hotkey | `5e03c37c` (merge `1c5badad`, 29 Nov 2026) | The commit says `HotkeyManager` will be refactored for Android-only hotkeys |
+| Menu hotkey | `5e03c37c` (merge `1c5badad`, 29 Nov 2026) | Its message says the author would like to refactor `HotkeyManager` later for Android-only hotkeys |
 | Custom drivers on any vendor | `a8fc326a` (Mali, merge `613db73a`), `847ac88a` (merge `6b78bcf3`, 2 Dec 2026) | below |
 
 **Exemplar, read in full: `847ac88a` ("Android: Allow custom drivers regardless of GPU vendor", 27 Nov 2026).** Before it, `SupportsCustomDriver()` in `Source/Core/VideoBackends/Vulkan/VulkanLoader.cpp` returned true only on API 28 or later and when `/dev/kgsl-3d0` (Adreno) or, since `a8fc326a`, `/dev/mali0` existed. The message gives the reason for dropping the check: a user reported custom drivers for Xclipse. The commit also deleted two JNI functions in `Source/Android/jni/GpuDriver.cpp`, `supportsForceMaxGpuClocks` and `forceMaxGpuClocks` (the latter called `adrenotools_set_turbo()`), and their Kotlin `external fun` declarations; nothing in the Kotlin code called them [log: `git grep` at `847ac88a^` finds only the declarations]. So at the pin Dolphin has no GPU-clock control at all, and the custom-driver option is offered on every arm64 device with API 28 or later. On an Adreno phone nothing changes except that dead code is gone.
 
-**Still moving:** the hotkey refactor promised in `5e03c37c`; open pull requests on driver metadata, ChromeOS keyboards and directory initialisation (§6).
+**Still moving:** the hotkey refactor proposed in `5e03c37c`; open pull requests on driver metadata, ChromeOS keyboards and directory initialisation (§6).
 
 ### 4.2 Vulkan, driver workarounds and other host graphics
 
@@ -88,7 +88,7 @@ Zone: host, except where a workaround lands in a shader generator (marked).
 
 - **Driver versions reach `DriverDetails`.** `VulkanContext::PhysicalDeviceInfo` had a `u32 driverVersion;` member, with no initialiser, that `InitDriverDetails()` passed to `DriverDetails::Init()`, but the constructor never set it. `003c61b7` (16 Aug 2026, "For use with DriverDetails") added the one line `driverVersion = properties.driverVersion;` [log]. Before it, any Vulkan bug entry with a version range compared against a value nobody had filled in ([06](06-vulkan-backend.md#pitfalls), P5).
 - **The first Android entry that uses it: `4ba37f1d`** ("Work around Adreno TEV zero input miscompilation", 1 Oct 2026; merged with `003c61b7` in `eb236466`, 4 Oct). It adds `BUG_BROKEN_TEV_COLOR_ZERO` to `Source/Core/VideoCommon/DriverDetails.h`, two rows in `m_known_bugs` (OpenGL from 700.0, Vulkan from `0x802bc000`, both Qualcomm on Android, no end), its `to_string()` name "broken-tev-color-zero", and a branch in `WriteStage()` of `Source/Core/VideoCommon/PixelShaderGen.cpp` that, when `HasBug()` is true, substitutes a uniform-backed expression for a constant operand so the driver's compiler cannot fold it. The generator branch is **emu** (shader generation); the bug entry and its gating are host. The 2609b change log lists "Fixed an issue where colors are corrupted on Adreno GPUs when using driver versions 0.7xx.xx+" [doc: progress report 2609, "Hotfix Release 2609b"].
-- **What the matcher does with the number.** `DriverDetails::Init()` stores the version as a double; an entry applies when `m_versionstart <= m_version` (or is −1) and `m_versionend > m_version` (or is −1) (`DriverDetails.cpp`, the loop over `m_known_bugs`). For Vulkan the raw `driverVersion` is cast with `static_cast<double>` in `VulkanContext::InitDriverDetails()`, so the range is in the driver's own encoding.
+- **What the matcher does with the number.** `DriverDetails::Init()` stores the version as a double; an entry applies when `m_versionstart <= m_version` (or is −1) and `m_versionend > m_version` (or is −1) (`DriverDetails.cpp`, the loop over `m_known_bugs`). For Vulkan the raw `driverVersion` is cast with `static_cast<double>` in `VulkanContext::InitDriverDetails()`, so the range is in the driver's own encoding. Exception: on macOS, `DriverDetails::Init()` replaces the version with the macOS version (major × 100 + minor) for Metal and for Vulkan through MoltenVK (`DRIVER_PORTABILITY`).
 - **Retiring a workaround, done properly:** `98ca6537` gave `BUG_BROKEN_DISCARD_WITH_EARLY_Z` an end version (macOS 14) and `26e58ea3` then removed the code path and put a `PanicAlertFmtT()` in `PopulateBackendInfoFeatures()` for older macOS (both 9 Jan 2026, merged `5e95d5e7`, Apr 2026) [log]. An open pull request does the same for old Adreno entries (#14819, §6).
 - **Render passes and present:** `e599ae37` (Oct 2025) added `PrepareForRenderPass()` against hazards when a pass restarts; `b80e1784` (Jul 2025) one present semaphore per swap-chain image ([06](06-vulkan-backend.md#pitfalls), P2, P3).
 - **The draw interface:** `4fb368cf` ("split draw calls into separate commit and render steps", merge `d182533d`, 1 Nov 2026, 10 files) adds `SubmittedDrawCallData` (pipeline, framebuffer, index and vertex bases, bound textures) and `DrawSubmittedDrawData()` to `Source/Core/VideoCommon/VertexManagerBase.h`, with a few lines in each back end's vertex manager, so a draw can be recorded and replayed later ([05](05-videocommon.md#in-flux-at-the-pin)).
@@ -101,14 +101,14 @@ Zone: host for data structures and the emitter; **emu** for instruction handlers
 
 - Host: `c1a26808` (Feb 2026, `RangeSet` for `physical_addresses`), `94070473` (Aug, lazy bit sets), `4c9019d6` (Sep, a vector per block in the fault maps), `819553ea` (Aug, smaller `FixupBranch`, merged 15 Nov), `c9457cf9` (Feb, Branch Watch code emitted only while it is on). The Jit64 register cache was rewritten "using a data oriented design" (`b23f8d91`, `1704baf5`, merge `44a1e006`, 25 Nov 2026): x86-64 only.
 - Emu, named only: `ffc28790` "Jit: Invalidate instruction block cache only with dcbf" (Oct 2026); `1e9c7b40` "JitArm64: Convert NaN to 0x80000000 in fctiwx" (Nov 2026); the FMA series of 2025–2026.
-- Commits touching `Source/Core/Core/PowerPC/JitArm64/` per window: 38, 14, 3, 4, then 7 after 2609 [log]. The directory is quiet; most 2026 work there was data structures.
+- Non-merge commits touching `Source/Core/Core/PowerPC/JitArm64/` per window (2509→2512, →2603, →2606, →2609): 38, 14, 3, 4, then 7 after 2609 [log]. The directory is quiet; most 2026 work there was data structures.
 
 ### 4.4 Video infrastructure
 
 Zone: host unless marked. Detail in [05](05-videocommon.md#16-history-january-2025-to-the-pin).
 
 - **Presentation pacing settings:** "Rush Frame Presentation" (`16260040`) and "Smooth Early Presentation" (`c2a1dce2`), merge `3fd8d072` (Nov 2025). Neither, nor `PrecisionFrameTiming`, has an Android UI entry at the pin ([07](07-android-app.md#9-the-settings-screens-with-the-keys-behind-the-performance-relevant-items)). The same merge includes `d4f68cb1`, "HW/VideoInterface: Selectively throttle on VBlank…" (emu file).
-- **Graphics mods, resources and materials:** merge `0a3aac6d` (Dec 2025, resource vs asset), merge `798f581c` (Apr 2026, blur and bloom graphics mods shipped as data files under `Data/Sys/`), merge `68c3fb53` (Oct 2026, the old custom-shader feature removed). iwubcode's texture-cache refactors (merges `1ab733dd`, `ad087f36`, `a1e636d7`, `0961ec1d`) are "in preparation" for more ([05](05-videocommon.md#in-flux-at-the-pin)).
+- **Graphics mods, resources and materials:** merge `0a3aac6d` (Dec 2025, resource vs asset), merge `798f581c` (Apr 2026, blur and bloom graphics mods shipped as data files under `Data/Sys/`), merge `68c3fb53` (Oct 2026, the old custom-shader feature removed). iwubcode's texture-cache refactors (merges `1ab733dd`, `ad087f36`, `a1e636d7`, `0961ec1d`); one of them, `e051e572`, says it is "in preparation for a future enhancement" ([05](05-videocommon.md#in-flux-at-the-pin)).
 - **ARM64 code paths:** `6103e4f5` adds `Source/Core/VideoCommon/TextureDecoder_ARM64.cpp` with a test first (`d57e2686`), merge `97b33a25` (31 Oct 2026); merge `47075151` optimises `VertexLoaderARM64.cpp`. Both decode console data formats: **emu**, though they run only on ARM64 hosts.
 - **Metrics:** `f9c3f06f` moved `PerformanceMetrics` into `Core::System`; `63557b8a` fixed the FPS figure on Windows after a multi-second delay.
 
@@ -152,7 +152,7 @@ Zone: host. Logging was made cheaper (`d02fc5f4`, `05576739`); `SPSCQueue` holds
 
 ### 4.9 The security wave
 
-Zone: host where the parser is Dolphin's own (files, NetPlay, save-state containers); **emu** where the bounds check sits inside an emulated device. From July 2026 many fixes bound sizes and offsets read from untrusted input: GCZ (merge `ad7e7935`), DOL and ELF loaders (`a3a58341`, `00626b26`), NetPlay LZO and packets (`da1aad51`, `21f12fdc`, `8c16ea6c`), NAND import path traversal (`aabea5b1`), save-state LZO (`4a70679d`), restored FIFO pointers (`f5438ce0`), FIFO-log memory updates (`a95137ad`), dynamic input textures (`85e0ef84`) [log]. The 2609 report says the project received more than ten security reports in 2026 against one in 2024 and none in 2025, attributes the rise to AI-assisted scanning, and asks reporters to use GitHub's private vulnerability reporting [doc: progress report 2609, "Brace for Impact!"]. Thirteen 2026 commits are by one author, Acts1631 [log].
+Zone: host where the parser is Dolphin's own (files, NetPlay, save-state containers); **emu** where the bounds check sits inside an emulated device. From June 2026 many fixes bound sizes and offsets read from untrusted input: GCZ (merge `ad7e7935`), DOL and ELF loaders (`a3a58341`, `00626b26`), NetPlay LZO and packets (`da1aad51`, `21f12fdc`, `8c16ea6c`), NAND import path traversal (`aabea5b1`), save-state LZO (`4a70679d`), restored FIFO pointers (`f5438ce0`), FIFO-log memory updates (`a95137ad`), dynamic input textures (`85e0ef84`) [log]. The 2609 report says the project received more than ten security reports in 2026 against one in 2024 and none in 2025, attributes the rise to AI-assisted scanning, and asks reporters to use GitHub's private vulnerability reporting [doc: progress report 2609, "Brace for Impact!"]. Thirteen 2026 commits are by one author, Acts1631 [log].
 
 ### 4.10 Project policy
 
@@ -203,7 +203,7 @@ Merge hashes are first-parent merges on master; dates are merge dates. **host** 
 | Page-table fastmem switch in the UI (desktop and Android) | `914f5c56` | host |
 | `HostThreadLock` removed | `eb44b64c` | host |
 | Show internal (later "XFB") resolution; custom screen crop | `379a1a71`, `d3217f65` | host |
-| NAND import path traversal | `aabea5b1` | host |
+| NAND import path traversal; NetPlay chunked-data and save-banner overflows | `aabea5b1`, `21f12fdc` | host |
 | "IOS/FS: Rewrite NAND savestating" | `79322e77` | emu |
 | Game Boy Player; Triforce JVS rewrite | `51e83dd7`, `d9544572` | emu |
 
@@ -220,10 +220,10 @@ Merge hashes are first-parent merges on master; dates are merge dates. **host** 
 | UPnP in Android builds | `485f5cae` | host |
 | Visual Studio 2026 required on Windows | `38e70fda` | host |
 | ccache opt-in | `fd8391a8` | host |
-| Security fixes (GCZ, DOL, ELF, NetPlay) | `ad7e7935`, `a3a58341`, `00626b26`, `da1aad51`, `21f12fdc` | host |
+| Security fixes (GCZ, DOL, ELF, NetPlay LZO) | `ad7e7935`, `a3a58341`, `00626b26`, `da1aad51` | host |
 | Emulated memory size adjusted automatically | `fc9fd695` | emu |
 
-2609a (8 Oct 2026) [doc: progress report 2609]: the Android local-network prompt (`36128b98`), the 32-bit Google Play listing (`5f395ab7`), the settings crash on Android 9 and older (`b5748b81`), a NetPlay adapter-port fix, a macOS boot crash. 2609b (8 Nov 2026) [doc]: the Adreno colour fix (`4ba37f1d`), a Windows time-zone crash, a Qt slider crash, macOS translations, a crash on a corrupt graphics mod, and the save-state LZO and FIFO-log bounds (`4a70679d`, `322d8b8d`). The hotfix commits themselves are not in the clone; the master commits named are their counterparts [inferred from subjects].
+2609a (released 7 Oct 2026 per the report; GitHub dates the tag 8 Oct) [doc: progress report 2609]: the Android local-network prompt (`36128b98`), the 32-bit Google Play listing (`5f395ab7`), the settings crash on Android 9 and older (`b5748b81`), a NetPlay adapter-port fix, a macOS boot crash. 2609b (released 7 Nov 2026 per the report; tag dated 8 Nov) [doc]: the Adreno colour fix (`4ba37f1d`), a Windows time-zone crash, a Qt slider crash, macOS translations, a crash on a corrupt graphics mod, and the save-state LZO and FIFO-log bounds (`4a70679d`, `322d8b8d`). The hotfix commits themselves are not in the clone; the master commits named are their counterparts [inferred from subjects].
 
 **2609 → pin (development builds 2609-1 to 2609-336)**
 
@@ -244,7 +244,7 @@ Merge hashes are first-parent merges on master; dates are merge dates. **host** 
 | Jit64 register cache rewrite; smaller `FixupBranch` | `44a1e006`, `19d0dfb0` | host |
 | `dcbx` no longer clears the block cache; `fctiwx` NaN on ARM64 | `f7a0bf5b`, `fd8d4027` | emu |
 
-Commits touching `Source/Android/` in this window: 20; `Source/Core/VideoBackends/`: 10; `Source/Core/DolphinQt/`: 32 [log].
+Non-merge commits touching `Source/Android/` in this window: 20; `Source/Core/VideoBackends/`: 10; `Source/Core/DolphinQt/`: 32 [log].
 
 ## 6. Open at the pin: pull requests that show direction
 
@@ -278,7 +278,7 @@ Not read: the diffs of these pull requests. Their titles and dates only.
 |---|---|---|
 | All | 934 | Jordan Woyak (205), JosJuice (143), Joshua Vandaële (90), Tom Pratt (60), Dentomologist (43), Sepalani (42), Martino Fontana (38), Simonx22 (31) |
 | `Source/Android/` | 132 | Tom Pratt (55), Simonx22 (30), JosJuice (25) |
-| `Source/Core/VideoBackends/Vulkan/` | 11 | JosJuice (3), one each by five others |
+| `Source/Core/VideoBackends/Vulkan/` | 11 | JosJuice (3), one each by eight others |
 | `Source/Core/VideoCommon/` | 76 | iwubcode (14), JosJuice (13), Martino Fontana (8), Dentomologist (8) |
 | `Source/Core/Core/PowerPC/JitArm64/` | 25 | JosJuice (13), Martino Fontana (6), Sintendo (3) |
 | `CMakeLists.txt`, `Externals/` | 34, 30 | Joshua Vandaële (24, 17) |
@@ -303,7 +303,7 @@ Zone: host. For the Fold 7 (Adreno 830, Qualcomm driver `0x80320027`, Android 16
 
 - **I1.** A release tag's commit is a "ScmRevGen: Bump version to NNNN" commit, and `git describe` gives development builds as `<tag>-<count>`; the version code relies on it (`CMake/ScmRevGen.cmake`).
 - **I2.** A hotfix commit has a different hash from its master counterpart (§3). Search by subject, never by hash, across a release branch.
-- **I3.** A Vulkan `DriverDetails` entry with a version range compares the raw `driverVersion` as a double (`VulkanContext::InitDriverDetails()`); before `003c61b7` it compared an unset value.
+- **I3.** A Vulkan `DriverDetails` entry with a version range compares the raw `driverVersion` as a double (`VulkanContext::InitDriverDetails()`), except on macOS, where `DriverDetails::Init()` substitutes the macOS version for MoltenVK; before `003c61b7` it compared an unset value.
 - **I4.** A driver bug that changes generated shader text and no `ShaderHostConfig` bit is not part of any cache file name (`GetDiskShaderCacheFileName()`). Symptom when forgotten: a fix that "does nothing" until the cache is cleared [inferred].
 - **I5.** Every Dolphin release since 2606 contains the AI rule in `Contributing.md`; `AGENTS.md` is master-only at the pin.
 
