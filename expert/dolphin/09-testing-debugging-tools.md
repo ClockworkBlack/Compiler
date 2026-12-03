@@ -42,7 +42,7 @@ A reader who stops here: run tests with the `unittests` target, read Android log
 | `Tools/run-unit-tests-android.sh` | Pushes and runs test binaries over adb | the loop |
 | `Tools/lint.sh` | Pre-commit style check | whole script |
 | `Contributing.md` | clang-format version, the hook, the clean filter | "clang-format" |
-| `Source/Core/Common/Logging/Log.h` | `LogType`, `LogLevel`, `MAX_EFFECTIVE_LOGLEVEL`, the `*_LOG_FMT` macros | `GENERIC_LOG_FMT` |
+| `Source/Core/Common/Logging/Log.h` | `LogType`, `LogLevel`, `MAX_EFFECTIVE_LOGLEVEL`, the `INFO_LOG_FMT` family of macros | `GENERIC_LOG_FMT` |
 | `Source/Core/Common/Logging/LogManager.cpp` | Short names, listeners, the `[Options]` keys | `LogManager::LogManager` |
 | `Source/Core/Common/Logging/ConsoleListenerDroid.cpp` | Android console listener → logcat | `ConsoleListener::Log` |
 | `Source/Core/Core/FifoPlayer/` | `FifoRecorder`, `FifoPlayer`, `FifoDataFile` | `FifoPlayer::Open` |
@@ -70,7 +70,7 @@ A reader who stops here: run tests with the `unittests` target, read Android log
 
 **Panic alerts fail the test.** `UnitTestsMain.cpp` registers `TestMsgHandler` with `Common::RegisterMsgAlertHandler`. The handler prints the text, calls `ADD_FAILURE()` and returns true, so any `PanicAlertFmt` or failed `ASSERT` reached during a test marks the current test failed and answers yes to the question instead of blocking.
 
-**Architecture-dependent content.** `Source/UnitTests/Common/CMakeLists.txt` adds `x64EmitterTest` only under `_M_X86_64` and `Arm64EmitterTest` only under `_M_ARM_64`. `Source/UnitTests/Core/CMakeLists.txt` builds `PowerPCTest` from `Jit64Common/` sources on x86-64, from `JitArm64/` sources on Arm64, and from `DivUtilsTest.cpp` and `PageTableHostMappingTest.cpp` alone elsewhere. So a run on the phone tests the Arm64 emitter and the JitArm64 helpers; a run on an x86-64 desktop does not touch them.
+**Architecture-dependent content.** `Source/UnitTests/Common/CMakeLists.txt` adds `x64EmitterTest` only under `_M_X86_64` and `Arm64EmitterTest` only under `_M_ARM_64`. `Source/UnitTests/Core/CMakeLists.txt` builds `PowerPCTest` from the `Source/UnitTests/Core/PowerPC/Jit64Common/` sources on x86-64, from the `Source/UnitTests/Core/PowerPC/JitArm64/` sources on Arm64, and from `DivUtilsTest.cpp` and `PageTableHostMappingTest.cpp` alone elsewhere. So a run on the phone tests the Arm64 emitter and the JitArm64 helpers; a run on an x86-64 desktop does not touch them.
 
 **State per test.** Tests that need a running core build it themselves. `CoreTimingTest.cpp`'s `ScopeInit` creates a temporary user directory (`File::CreateTempDir`, `UICommon::SetUserDirectory`), declares the CPU thread, initialises `Config`, `SConfig`, `PowerPC` with the interpreter and `CoreTiming`, and shuts them down in reverse order. `FileSystemTest.cpp`, `SkylandersTest.cpp` and `FileUtilTest.cpp` also use temporary directories.
 
@@ -78,18 +78,18 @@ A reader who stops here: run tests with the `unittests` target, read Android log
 
 | Directory / file | Covers | Side |
 |---|---|---|
-| `Source/UnitTests/Common/` | Bit utilities (`BitFieldTest.cpp`, `BitSetTest.cpp`, `BitUtilsTest.cpp`), containers and threads (`SPSCQueueTest.cpp`, `FixedSizeQueueTest.cpp`, `WorkQueueThreadTest.cpp`, `BlockingLoopTest.cpp`, `MutexTest.cpp`, `EventTest.cpp`, `FlagTest.cpp`, `BusyLoopTest.cpp`), strings and files (`StringUtilTest.cpp`, `FileUtilTest.cpp`, `NandPathsTest.cpp`), maths (`MathUtilTest.cpp`, `FloatUtilsTest.cpp`, `SwapTest.cpp`), `Crypto/`, the host code emitters (`x64EmitterTest.cpp`, `Arm64EmitterTest.cpp`), `AssemblerTest.cpp`, `CWDemanglerTest.cpp`, `SettingsHandlerTest.cpp`, `LazyMemoryRegionBitSetTest.cpp` | host-side; `AssemblerTest.cpp` assembles guest code, so its expected outputs are emulated behaviour [inferred] |
+| `Source/UnitTests/Common/` | Bit utilities (`BitFieldTest.cpp`, `BitSetTest.cpp`, `BitUtilsTest.cpp`), containers and threads (`SPSCQueueTest.cpp`, `FixedSizeQueueTest.cpp`, `WorkQueueThreadTest.cpp`, `BlockingLoopTest.cpp`, `MutexTest.cpp`, `EventTest.cpp`, `FlagTest.cpp`, `BusyLoopTest.cpp`), strings and files (`StringUtilTest.cpp`, `FileUtilTest.cpp`, `NandPathsTest.cpp`), maths (`MathUtilTest.cpp`, `FloatUtilsTest.cpp`, `SwapTest.cpp`), `Source/UnitTests/Common/Crypto/`, the host code emitters (`x64EmitterTest.cpp`, `Arm64EmitterTest.cpp`), `AssemblerTest.cpp`, `CWDemanglerTest.cpp`, `SettingsHandlerTest.cpp`, `LazyMemoryRegionBitSetTest.cpp` | host-side; `AssemblerTest.cpp` assembles guest code, so its expected outputs are emulated behaviour [inferred] |
 | `Source/UnitTests/Core/CoreTimingTest.cpp` | The event scheduler as software: order, shared slots, lateness, chaining | host-side mechanism ([02](02-core-threads-timing-state.md#8-coretiming-as-software)) |
 | `Source/UnitTests/Core/PageFaultTest.cpp` | Host page-fault handling cost | host-side |
 | `Source/UnitTests/Core/PatchAllowlistTest.cpp` | The RetroAchievements patch allowlist file in Sys | host-side |
 | `Source/UnitTests/Core/MMIOTest.cpp` | The MMIO handler framework | emulated behaviour |
 | `Source/UnitTests/Core/DSP/` | DSP accelerator, assembler round trips (`DSPTestText.cpp`, `HermesText.cpp` and their binaries) | emulated behaviour |
-| `Source/UnitTests/Core/IOS/` | `ES/FormatsTest.cpp`, `FS/FileSystemTest.cpp`, `USB/SkylandersTest.cpp` | emulated behaviour |
+| `Source/UnitTests/Core/IOS/` | `Source/UnitTests/Core/IOS/ES/FormatsTest.cpp`, `Source/UnitTests/Core/IOS/FS/FileSystemTest.cpp`, `Source/UnitTests/Core/IOS/USB/SkylandersTest.cpp` | emulated behaviour |
 | `Source/UnitTests/Core/PowerPC/` | `DivUtilsTest.cpp`, `PageTableHostMappingTest.cpp`, the per-JIT `Fres.cpp`, `Frsqrte.cpp`, conversion tests, `FPRF.cpp`, `MovI2R.cpp`; `TestValues.h` | emulated behaviour for the expected values; `MovI2R.cpp` tests a host emitter helper [inferred from the name] |
 | `Source/UnitTests/VideoCommon/TextureDecoderTest.cpp` | Compares `TexDecoder_Decode` (per-ISA implementations) against `TexDecoder_DecodeTexel` [log: `d57e2686`] | the comparison is host-side; the decoded formats are emulated behaviour |
 | `Source/UnitTests/VideoCommon/VertexLoaderTest.cpp` | Vertex loader UIDs and loaders | emulated behaviour |
 
-There are no Kotlin unit or instrumented tests: `Source/Android/app/src/` holds only `main/`, although `build.gradle.kts` sets `testInstrumentationRunner`. The `benchmark` module holds `BaselineProfileGenerator.kt` and `StartupBenchmarks.kt` ([07](07-android-app.md)).
+There are no Kotlin unit or instrumented tests: `Source/Android/app/src/` holds only main/, although `build.gradle.kts` sets `testInstrumentationRunner`. The `benchmark` module holds `BaselineProfileGenerator.kt` and `StartupBenchmarks.kt` ([07](07-android-app.md)).
 
 ## 5. Running the tests
 
@@ -97,16 +97,16 @@ There are no Kotlin unit or instrumented tests: `Source/Android/app/src/` holds 
 
 **Android.** The Gradle native build in `Source/Android/app/build.gradle.kts` has no `targets(...)` line; a commented one carries the note "Uncomment the line below if you don't want to build the C++ unit tests", so an ordinary Gradle build also builds `tests` [doc: that comment; that the Android Gradle plugin builds an `EXCLUDE_FROM_ALL` executable when no targets are listed is a [lead], verify by looking for the binary]. Then:
 
-1. `cd` into the test output directory, normally `Source/Android/app/.cxx/cmake/debug/arm64-v8a/Binaries/Tests` (the script's own comment).
+1. `cd` into the test output directory, normally Source/Android/app/.cxx/cmake/debug/arm64-v8a/Binaries/Tests, created by the build (the script's own comment).
 2. Run `Tools/run-unit-tests-android.sh` from there. For each file it runs `adb push` to `/data/local/tmp/dolphin-emu-tests/`, `chmod 775`, runs it with `adb shell`, adds the exit status to `RESULT`, and deletes it.
 3. It prints "Total failed tests: N" and exits with N. N counts failing executables, not failing gtest cases, because it sums exit statuses.
 
-Every file in the directory is pushed, including `Sys/`: the script does not filter. On the phone this runs the Arm64 emitter and JitArm64 tests under Android's own libc, which no desktop run covers.
+Every file in the directory is pushed, including Sys/: the script does not filter. On the phone this runs the Arm64 emitter and JitArm64 tests under Android's own libc, which no desktop run covers.
 
 ## 6. Adding a test
 
 1. Put the source next to its neighbours under `Source/UnitTests/<Common|Core|VideoCommon>/`.
-2. Add `add_dolphin_test(MyTest MyTest.cpp)` to that directory's `CMakeLists.txt`; wrap it in `_M_X86_64` / `_M_ARM_64` if it uses one emitter.
+2. Add add_dolphin_test(MyTest MyTest.cpp) (illustrative name) to that directory's `CMakeLists.txt`; wrap it in `_M_X86_64` / `_M_ARM_64` if it uses one emitter.
 3. Use `TEST(Suite, Name)`. If it needs the core, copy the `ScopeInit` pattern from `CoreTimingTest.cpp`, with its own temporary user directory.
 4. Make it pass when run alone and in any order: `3c72f4d5` fixed `CoreTiming.SharedSlot`, which passed only after another test had advanced the scheduler, by calling `core_timing.Advance()` before scheduling [log].
 5. Use clocks that cannot go backwards for timing assertions: `52d5313e` replaced `high_resolution_clock` in `PageFaultTest.cpp` with a guaranteed monotonic clock [log].
@@ -117,7 +117,7 @@ Exemplar: `d57e2686` (add `TextureDecoderTest.cpp` and one line in `Source/UnitT
 
 - **No CI configuration is in the tree.** There is no `.github/` directory and no other pipeline file at the pin [src: absent]. `Readme.md` links the Buildbot at https://dolphin.ci/ [doc: `Readme.md`]. What the bots build and which checks a pull request must pass is not readable here [lead: read dolphin.ci or a recent pull request's checks].
 - **Formatting.** `Contributing.md` names clang-format 19.1 and says clang-format wins over the written guide. It gives three ways to apply it: format staged files, the pre-commit hook `ln -s ../../Tools/lint.sh .git/hooks/pre-commit`, and a git clean filter.
-- **`Tools/lint.sh`.** Checks staged files, or a commit given as an argument. For `.cpp`, `.h` and `.mm` under `Source/` it requires clang-format 19.1 (the `--force` argument skips the version check) and shows the diff; it checks every file for a final newline; for `.java` files it runs `$ANDROID_STUDIO_ROOT/bin/format.sh` with `Source/Android/code-style-java.xml`. It does not check `.kt` files, and the Android app is all Kotlin ([07](07-android-app.md)), so nothing in the tree checks Kotlin style [inferred].
+- **`Tools/lint.sh`.** Checks staged files, or a commit given as an argument. For `.cpp`, `.h` and `.mm` under `Source/` it requires clang-format 19.1 (the `--force` argument skips the version check) shows the diff, and checks the same files for a final newline; for `.java` files it runs `$ANDROID_STUDIO_ROOT/bin/format.sh` with `Source/Android/code-style-java.xml`. It does not check `.kt` files, and the Android app is all Kotlin ([07](07-android-app.md)), so nothing in the tree checks Kotlin style [inferred].
 - **Other checks** the tree carries: `Tools/find-includes-cycles.py` (run from `Source/Core/`, reports `#include` cycles); `Tools/update-license-headers.sh` (sets the first year in a licence header).
 
 Style rules beyond the formatter: [01](01-tree-build-contributing.md#8-coding-style).
@@ -140,7 +140,7 @@ Use in regression testing: comparing renderer output from .dff files across buil
 
 **Configuration** (`LogManager.cpp`, file Logger.ini, section `[Options]`): `WriteToFile` false, `WriteToConsole` true, `WriteToWindow` true, `Verbosity` `LNOTICE`. Each type is enabled by `[Logs]` `<short name>`, default **false** for every type. The verbosity is clamped between `LNOTICE` and `MAX_EFFECTIVE_LOGLEVEL`. The file listener writes `F_MAINLOG_IDX`, which is User/Logs/dolphin.log (`MAIN_LOG` in `CommonPaths.h`).
 
-**Desktop.** View › Show Log and Show Log Configuration in DolphinQt; `-l`/`--logger` opens the logger from the command line (`CommandLineParse.cpp`) [the Qt menu names are a lead: verify in `MenuBar.cpp`].
+**Desktop.** View › Show Log and Show Log Configuration in DolphinQt; `-l`/`--logger` opens the logger from the command line (`CommandLineParse.cpp`). The menu items are created in `Source/Core/DolphinQt/MenuBar.cpp`.
 
 **Android.** Settings › Config › Log (`SettingsFragmentPresenter.addLogConfigurationSettings`): Write Logs to File, Verbosity (the list offers Debug only when `NativeLibrary.GetMaxLogLevel()` returns 5), Enable all Log Types, Disable all Log Types, Clear Log file, then one switch per type from `NativeLibrary.GetLogTypeNames()`. The console listener on Android is `ConsoleListenerDroid.cpp`: it writes to logcat with tag "Dolphinemu", mapping debug → `ANDROID_LOG_DEBUG`, info and notice → `ANDROID_LOG_INFO`, warning → `ANDROID_LOG_WARN`, error → `ANDROID_LOG_ERROR`. Read it with `adb logcat -s Dolphinemu DolphinEmuNative Dolphin` (the other two tags: [07](07-android-app.md#15-build-install-side-by-side-capture-logs)). Logcat needs no file permission and survives a crash; the file needs Write Logs to File on.
 
@@ -153,7 +153,7 @@ Use in regression testing: comparing renderer output from .dff files across buil
 | Controllers, Android input devices | Controller Interface ("CI") | `Source/Core/InputCommon/ControllerInterface/Android/` |
 | Boot path, what file was opened | Boot ("BOOT"), Core ("CORE") | `Source/Core/Core/Boot/` |
 | Disc image reading | Disc IO ("DIO") | `Source/Core/DiscIO/` |
-| JIT faults and fallbacks | JIT Dynamic Recompiler ("JIT") | `JitArm64/`, `JitCommon/` |
+| JIT faults and fallbacks | JIT Dynamic Recompiler ("JIT") | `Source/Core/Core/PowerPC/JitArm64/`, `Source/Core/Core/PowerPC/JitCommon/` |
 | Audio back end | Audio ("Audio") | `Source/Core/AudioCommon/` |
 | Files, threads, memory mapping | Common ("COMMON") | `Source/Core/Common/` |
 | Frame dumps | FrameDump ("FRAMEDUMP") | `FrameDumper.cpp` |
@@ -175,9 +175,9 @@ The GDB stub (`Source/Core/Core/PowerPC/GDBStub.cpp`, built on every platform by
 
 **Statistics overlay and the counters behind it:** [05](05-videocommon.md#15-performance-metrics-and-statistics). On Android: Settings › Graphics Settings › Statistics.
 
-**Frame times to a file.** `PerformanceMetrics` holds `m_fps_counter{"render_times.txt"}` and `m_vps_counter{"vblank_times.txt"}` (`Source/Core/VideoCommon/PerformanceMetrics.h`). With `GFX_LOG_RENDER_TIME_TO_FILE` (`[Settings]` `LogRenderTimeToFile`) on, `PerformanceTracker::LogRenderTimeToFile` appends each interval in milliseconds, eight decimals, to User/Logs/<name>. Android switch: Settings › Graphics Settings › Statistics › Log Render Time to File. The UI string on both Android (`log_render_time_to_file_description`) and Qt (`AdvancedWidget.cpp`) says "render_time.txt"; the code writes **render_times.txt**. This is the most direct frame-time source on the phone: pull it with `adb` from the user directory ([07](07-android-app.md#10-storage)).
+**Frame times to a file.** `PerformanceMetrics` holds `m_fps_counter{"render_times.txt"}` and `m_vps_counter{"vblank_times.txt"}` (`Source/Core/VideoCommon/PerformanceMetrics.h`). With `GFX_LOG_RENDER_TIME_TO_FILE` (`[Settings]` `LogRenderTimeToFile`) on, `PerformanceTracker::LogRenderTimeToFile` writes each interval in milliseconds, eight decimals, one per line, to User/Logs/<name>. The stream is opened with `std::ios_base::out` the first time it logs, so an earlier file is overwritten (copy it off between runs), and each line ends with `std::endl`, which flushes. Android switch: Settings › Graphics Settings › Statistics › Log Render Time to File. The UI string on both Android (`log_render_time_to_file_description`) and Qt (`AdvancedWidget.cpp`) says "render_time.txt"; the code writes **render_times.txt**. This is the most direct frame-time source on the phone: pull it with `adb` from the user directory ([07](07-android-app.md#10-storage)).
 
-**JIT block profiling.** `MAIN_DEBUG_JIT_ENABLE_PROFILING` (`[Debug]` `JitEnableProfiling`, false) makes each block count runs, cycles and time. `JitInterface::JitBlockLogDump` writes a tab-separated table with the columns ppcFeatureFlags, ppcAddress, ppcSize, hostNearSize, hostFarSize, runCount, cyclesSpent, cyclesAverage, cyclesPercent, timeSpent(ns), timeAverage(ns), timePercent, symbol. On Android, Settings › Config › Debug › Jit Profiling has Enable Jit Block Profiling, Wipe Jit Block Profiling Data and Write Jit Block Log Dump; the last calls `NativeLibrary.WriteJitBlockLogDump()`, which writes User/Dump/Debug/JitBlocks/<game id>.txt (`D_DUMPDEBUG_JITBLOCKS_IDX`) and toasts the path, or "JIT is not active". Profiling adds work to every block, so absolute times are inflated; use the percentages and hostNearSize/hostFarSize [inferred]. The same Debug screen holds the per-instruction-group JIT switches (`MAIN_DEBUG_JIT_OFF` and the `MAIN_DEBUG_JIT_*_OFF` family) and the fastmem switches; the screen warns "Debug settings will slow emulation" (`debug_warning`).
+**JIT block profiling.** `MAIN_DEBUG_JIT_ENABLE_PROFILING` (`[Debug]` `JitEnableProfiling`, false) makes each block count runs, cycles and time. `JitInterface::JitBlockLogDump` writes a tab-separated table with the columns ppcFeatureFlags, ppcAddress, ppcSize, hostNearSize, hostFarSize, runCount, cyclesSpent, cyclesAverage, cyclesPercent, timeSpent(ns), timeAverage(ns), timePercent, symbol. On Android, Settings › Config › Debug › Jit Profiling has Enable Jit Block Profiling, Wipe Jit Block Profiling Data and Write Jit Block Log Dump; the last calls `NativeLibrary.WriteJitBlockLogDump()`, which writes User/Dump/Debug/JitBlocks/<game id>.txt (`D_DUMPDEBUG_JITBLOCKS_IDX`) and toasts the path, or "JIT is not active". Profiling adds work to every block, so absolute times are inflated; use the percentages and hostNearSize/hostFarSize [inferred]. The same Debug screen holds the per-instruction-group JIT switches (`MAIN_DEBUG_JIT_OFF`, `MAIN_DEBUG_JIT_REGISTER_CACHE_OFF` and the other `[Debug]` `Jit...Off` keys) and the fastmem switches; the screen warns "Debug settings will slow emulation" (`debug_warning`).
 
 **perf maps.** With `MAIN_PERF_MAP_DIR` (`[Core]` `PerfMapDir`, empty) set, or `PERF_BUILDID_DIR` in the environment, `Common::JitRegister::Init` (called from `JitCache.cpp`) opens `<dir>/perf-<pid>.map` unbuffered (`_IONBF`); with only the environment variable the directory is /tmp. Blocks are named JIT_PPC_<symbol>_<address> or JIT_PPC_<address>. `USE_VTUNE` builds register with VTune instead. `Tools/perf-disassemble.sh` stands in for objdump so `perf` can annotate JIT code; its example is `dolphin-emu -C Dolphin.Core.PerfMapDir=/tmp -b -e $game`, then `perf top -p $(pidof dolphin-emu) --objdump ./Tools/perf-disassemble.sh -M intel`. `Tools/symbolicate-ppc.py` rewrites JIT_PPC_<address> to symbol names from a .map file. On an unrooted phone, the Android UI has no PerfMapDir switch, and whether simpleperf can read the map from the app's directory is a [lead].
 
