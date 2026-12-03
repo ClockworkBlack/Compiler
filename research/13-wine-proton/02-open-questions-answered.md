@@ -90,7 +90,7 @@
 **Answer: no, as expected. Userspace ntsync stays the fast path on this phone.**
 
 - **Kernel.** A European Fold 7 (SM-F966B, One UI 8.5, 5 June 2026 security patch) reports kernel `6.6.98-android15-8-…-4k`, 4 KB pages [report: another Fold 7 model, GitHub issue of 19 Jul 2026]. The US SM-F966U1 uses the same chip and kernel line [inferred]; the owner's phone has not been read.
-- **ntsync.** The driver was merged in Linux 6.10 but marked broken; the finished version went into Linux 6.14 (early 2025) [doc: Phoronix]. A 6.6 kernel has no ntsync driver [inferred]. Hobbyist custom kernels backport it for rooted phones [report], which a locked SM-F966U1 cannot use.
+- **ntsync.** The driver was merged in Linux 6.10 but marked broken; the finished version went into Linux 6.14 (early 2025) [report: Phoronix; *corrected 3 Dec 2026:* press is [report], not [doc]]. A 6.6 kernel has no ntsync driver [inferred]. Hobbyist custom kernels backport it for rooted phones [report], which a locked SM-F966U1 cannot use.
 - **What GameNative's Wine does about it** [doc: `GameNative/proton-wine`, `android/ntsync_android/README.md`]:
   1. It opens `/dev/ntsync` and tests it with a real ioctl, because the node can exist and still be blocked, for example by SELinux.
   2. If that fails, it switches to the userspace library ntsync-android and logs `ntsync: no usable /dev/ntsync, using userspace ntsync.`

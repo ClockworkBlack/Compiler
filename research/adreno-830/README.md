@@ -729,7 +729,7 @@ What each means for the owner ([Horizon] forward look):
 - **FEX-2611** (5 November): "around a 1.9x perf improvement for heavy SHA code", meaning x86 SHA instructions that FEX translates, and arm64ec "Makes Arxan protected games run slightly faster" **[doc]**. F7 Wine patch 0003 moves Wine's own SHA-256 to the ARMv8 instructions, so the two overlap only in part. Keep 0003 until an A/B says otherwise **[inferred]** ([Horizon check] 39, 57).
 - **GameNative after the F7 base:**
   - **v1.4.2-prerelease** (2 December, `645da3f`): #2520, the 20261127 archives, FEX 2611-gn-13 for new containers, the experimental x86-64 Wine mode (#2548) and Steam downloads to USB drives (#2542). On Android 16 only #2542 is of use ([Horizon check] sweep).
-  - **#2555** (3 December) came after it, so in the prerelease the x86-64 switch sets `PROTON_NO_NTSYNC=1` for the whole container **[inferred]**. Keep that switch off for GTA V (section 3.4).
+  - **#2555** (3 December) came after it, so in the prerelease the x86-64 switch sets `PROTON_NO_NTSYNC=1` for the whole container **[inferred]**. Keep that switch off for GTA V (section 3.4). *Corrected 3 Dec 2026 (chain O16.2):* the tag then moved to `f674209`, which holds #2555, and the prerelease's only APK (3 Dec) was built from it, so in that APK the x86-64 mode keeps in-process sync on (unmeasured); only a build of `645da3f` turns ntsync off for the whole container.
   - **Proton Wine 11.0-3** test builds are "provided for testing purposes only" and were rebuilt on 1 and 3 December. F7 Wine is on 11.0-2, so the patch port (STATE item 6) can wait ([Horizon check] 42).
 - **Banana Native** v0.3.54 and v0.3.55-preview (28 November) are the last builds under the current key: "It installs once as a new app" ([Horizon check] 43).
 - **Dolphin:** 2609b (8 November) is still the newest release ([Horizon check] 44).
@@ -760,7 +760,7 @@ Feeds and pages read between about 02:30 and 03:55 UTC on 3 December ([Horizon c
 | 2 Dec | One UI 9.5 Beta 2 ("ZZKU", 5 December patch), Galaxy S26 only | no Fold 7 build |
 | 2 Dec | Pixel Android 17 December update | Pixels only |
 | 2 Dec | ACNH-Universal merges a copy of the open libadrenotools fixes: "No NDK build ran." | apps fix the crash one by one |
-| 3 Dec 02:51 | GameNative #2555: ntsync stays on in the x86-64 mode | after the prerelease |
+| 3 Dec 02:51 | GameNative #2555: ntsync stays on in the x86-64 mode | after the prerelease's first tag; in the moved tag `f674209` and its APK (corrected 3 Dec 2026) |
 | 3 Dec | Samsung's SM-F966U1 page still ends at UESECZK2 (17 Nov); no December bulletin | a build is likely soon; Android 17 |
 | 3 Dec | Mesa 26.3.2, due 2 Dec, not out | nothing |
 

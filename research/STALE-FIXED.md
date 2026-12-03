@@ -111,6 +111,9 @@ Open items that needed no phone were read at their sources on 3 December (code a
 | `research/adreno-830/README.md` (section 9, test 14) | T30 and Rutabaga run with LRZ on, as a plain fact | Inferred from their Mesa bases (their makers' patches are unpublished); both predate Mesa's 4 Nov fix for partial LRZ fast clears on A8xx, as do V30 and V38 (O12.4) |
 | `research/gamenative/01-builds-and-versions.md` (ways to try 1.4.2, the official prerelease row) | Whether the prerelease's release page and APK were up was not checked | No APK on 2 Dec (the build was cancelled); since 3 Dec, 13:29 UTC, `gamenative-v1.4.2-prerelease.apk` (standard) and a Quest build, from `f674209`. Same package, signing and versionCode 28 as 1.4.1, so it installs over it [inferred]; going back most likely fails, because 1.4.2 moves the database from version 30 to 31 (O16.2) |
 | `research/13-wine-proton/README.md` (section 1), `02` (questions 4 and 18, the #2520 notes) | The 1.4.2 prerelease has no APK | True on 2 Dec; the APK was published on 3 Dec (O16.2) |
+| `research/gamenative/05-anti-cheat-mode.md` (section 3); `research/adreno-830/README.md` (section 8.4 and its timeline) | `hybrid-in-process-sync` is an unmerged branch; in the prerelease the x86-64 switch turns ntsync off for the whole container | Merged on 3 Dec as #2555; the tag moved to `f674209`, and the prerelease's only APK was built from it, so the x86-64 mode keeps in-process sync on there (unmeasured); only a build of `645da3f` turns it off (O16.2, and link 13's check) |
+| `research/13-fold7-firmware-and-android/README.md` (item 8) | "No SVE, SME or MTE" labelled [F7] | LLVM's model of the core [doc]; the phone's CPU `Features` line is unread (link 13's check; D10.19, D10.20) |
+| `research/13-wine-proton/02-open-questions-answered.md` (section 3, ntsync) | Phoronix cited as [doc] | Press is [report] (link 13's check) |
 
 ## Stale statements fixed on 3 December 2026 by the chain's source check
 

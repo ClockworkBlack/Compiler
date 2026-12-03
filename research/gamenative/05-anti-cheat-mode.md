@@ -34,7 +34,7 @@ Where: the game's menu › **Edit container** › General › **Enable anti-chea
 
 ## 3. What is about to change
 
-An unmerged branch of 2 December, `hybrid-in-process-sync`, keeps in-process sync on "when the x86-64 Wine can join the server's region" and adds a test that a container's own `PROTON_NO_NTSYNC` stays set **[doc]**. That would remove part of the cost in section 1, step 6. Until it is in a build, assume the slower path **[inferred]**.
+An unmerged branch of 2 December, `hybrid-in-process-sync`, keeps in-process sync on "when the x86-64 Wine can join the server's region" and adds a test that a container's own `PROTON_NO_NTSYNC` stays set **[doc]**. That would remove part of the cost in section 1, step 6. Until it is in a build, assume the slower path **[inferred]**. *Corrected 3 Dec 2026 (chain O16.2):* it was merged on 3 Dec as #2555 (with #2558), the prerelease tag moved to `f674209`, which holds it, and the prerelease's only APK was built from that commit. So in the APK the x86-64 mode keeps in-process sync on and uses userspace ntsync **[doc]**; what that saves is unmeasured. Only a build of the tag's first target, `645da3f`, has the slower path.
 
 ## 4. What it does not do
 
