@@ -56,19 +56,19 @@ The user directory is chosen by `UICommon::SetUserDirectory()` (`Source/Core/UIC
 
 | Platform | User directory (in the order the code tries) |
 |---|---|
-| Windows | `portable.txt` next to the executable → `User` there; registry `LocalUserConfig` or `UserConfigPath`; the old Documents\Dolphin Emulator if it exists; otherwise AppData\Roaming\Dolphin Emulator (comments in `SetUserDirectory()`) |
-| Linux | `portable.txt` → `user` next to the executable; `$DOLPHIN_EMU_USERPATH`; `~/.dolphin-emu` if it exists and not in Flatpak; otherwise XDG: data in `$XDG_DATA_HOME/dolphin-emu` (default `~/.local/share`), config in `$XDG_CONFIG_HOME/dolphin-emu` (`~/.config`), cache in `$XDG_CACHE_HOME/dolphin-emu` (`~/.cache`) |
-| macOS | `portable.txt` → `User`; `$DOLPHIN_EMU_USERPATH`; otherwise `~/Library/Application Support/Dolphin` (`NORMAL_USER_DIR`) |
+| Windows | portable.txt next to the executable → `User` there; registry `LocalUserConfig` or `UserConfigPath`; the old Documents\Dolphin Emulator if it exists; otherwise AppData\Roaming\Dolphin Emulator (comments in `SetUserDirectory()`) |
+| Linux | portable.txt → `user` next to the executable; `$DOLPHIN_EMU_USERPATH`; `~/.dolphin-emu` if it exists and not in Flatpak; otherwise XDG: data in `$XDG_DATA_HOME/dolphin-emu` (default `~/.local/share`), config in `$XDG_CONFIG_HOME/dolphin-emu` (`~/.config`), cache in `$XDG_CACHE_HOME/dolphin-emu` (`~/.cache`) |
+| macOS | portable.txt → `User`; `$DOLPHIN_EMU_USERPATH`; otherwise `~/Library/Application Support/Dolphin` (`NORMAL_USER_DIR`) |
 | Android | Set by the app ("On Android, custom_path is set, so this code path is never reached"): `DirectoryInitialization.getUserDirectoryPath()` returns the app's external files directory (`context.getExternalFilesDir(null)`), or the legacy `dolphin-emu` folder at the root of external storage when the app has legacy storage access, write permission, an empty external files directory and an existing legacy folder (`preferLegacyUserDirectory()`) |
 
 Files under the user directory (`CONFIG_DIR` "Config", `GAMESETTINGS_DIR` "GameSettings"):
 
 | File | `Config::System` (`system_to_ini` in `BaseConfigLoader.cpp`) | Holds |
 |---|---|---|
-| `Config/Dolphin.ini` | `Main` | Core, DSP, Display, General, Interface, GameList, Movie, Debug, NetPlay and more |
-| `Config/GFX.ini` | `GFX` | `[Hardware]`, `[Settings]`, `[Enhancements]`, `[ColorCorrection]`, `[Stereoscopy]`, `[Hacks]`, `[GameSpecific]` |
-| `Config/GCPadNew.ini`, `Config/WiimoteNew.ini`, `Config/GCKeyNew.ini` | `GCPad`, `WiiPad`, `GCKeyboard` | Controller mappings (written by the input code, not by the Base layer: §4) |
-| `Config/Logger.ini`, `Config/DSUClient.ini`, `Config/FreeLook.ini`, `Config/RetroAchievements.ini` | `Logger`, `DualShockUDPClient`, `FreeLook`, `Achievements` | — |
+| Config/Dolphin.ini | `Main` | Core, DSP, Display, General, Interface, GameList, Movie, Debug, NetPlay and more |
+| Config/GFX.ini | `GFX` | `[Hardware]`, `[Settings]`, `[Enhancements]`, `[ColorCorrection]`, `[Stereoscopy]`, `[Hacks]`, `[GameSpecific]` |
+| Config/GCPadNew.ini, Config/WiimoteNew.ini, Config/GCKeyNew.ini | `GCPad`, `WiiPad`, `GCKeyboard` | Controller mappings (written by the input code, not by the Base layer: §4) |
+| Config/Logger.ini, Config/DSUClient.ini, Config/FreeLook.ini, Config/RetroAchievements.ini | `Logger`, `DualShockUDPClient`, `FreeLook`, `Achievements` | — |
 | Wii SYSCONF in the emulated NAND | `SYSCONF` | Console system settings, read and written by `LoadFromSYSCONF()` and `SaveToSYSCONF()` |
 | `GameSettings/<ID>.ini` | game layer | The user's per-game overrides (§6) |
 
@@ -142,8 +142,8 @@ Each loader reads all of these with `IniFile::Load(path, true)`; keys in a later
   3. Otherwise a section named `[<System>.<Section>]`, where `<System>` is the name in `system_to_name` (`Config.cpp`): `Dolphin`, `Graphics`, `GCPad`, `Wiimote`, `GCKeyboard`, `Logger`, `SYSCONF`, `DualShockUDPClient`, `FreeLook`, `Session`, `GameSettingsOnly`, `Achievements`. So any setting can be set per game, for example `[Graphics.Settings]` (illustrative).
   4. Anything else logs "Unknown game INI option in section …" (WARN, CORE) and is dropped.
 - `Session` locations are skipped.
-- **Controller profiles.** Keys `PadProfile1`–`4`, `GBAProfile1`–`4` and `WiimoteProfile1`–`4` in `[Controls]` load `Config/Profiles/GCPad/<name>.ini` (or `GBA`, `Wiimote`) into the layer; a missing profile raises "Selected controller profile does not exist". Not for id `00000000`.
-- **Sections that are not settings** are lines, not key-value pairs, and are read by other code: `[OnFrame]`, `[OnFrame_Enabled]` (patches, `PatchEngine.cpp`), `[ActionReplay]` (`ActionReplay.cpp`), `[Gecko]`, `[Gecko_Enabled]` (`GeckoCodeConfig.cpp`), `[WC24Patch]`, the `*_RetroAchievements_Verified` sections. Their contents change emulated behaviour.
+- **Controller profiles.** `LoadControllerConfig()` looks in the layer for keys PadProfile1–4 and GBAProfile1–4 (system `GCPad`, section "Controls") and WiimoteProfile1–4 (system `WiiPad`, section "Controls"), so in a game INI they sit in `[GCPad.Controls]` or `[Wiimote.Controls]` [inferred from the `Location` it builds; the legacy `[Controls]` section maps to `GameSettingsOnly` instead]; each loads Profiles/GCPad/<name>.ini (or GBA, Wiimote) from the user's Config directory into the layer; a missing profile raises "Selected controller profile does not exist". Not for id `00000000`.
+- **Sections that are not settings** are lines, not key-value pairs, and are read by other code: `[OnFrame]`, `[OnFrame_Enabled]` (patches, `PatchEngine.cpp`), `[ActionReplay]` (`ActionReplay.cpp`), `[Gecko]`, `[Gecko_Enabled]` (`GeckoCodeConfig.cpp`), `[WC24Patch]`, the sections ending in _RetroAchievements_Verified. Their contents change emulated behaviour.
 
 ### 6.3 Saving
 
@@ -180,7 +180,7 @@ EFBAccessEnable = True
 ImmediateXFBEnable = False
 ```
 
-Through §6.2 these become `GFX/Settings/SafeTextureCacheColorSamples` (`GFX_SAFE_TEXTURE_CACHE_COLOR_SAMPLES`, default 128), `GFX/Hacks/ImmediateXFBEnable` (`GFX_HACK_IMMEDIATE_XFB`, default false) and `GFX/Hacks/EFBAccessEnable` (`GFX_HACK_EFB_ACCESS_ENABLE`, default false) in the `GlobalGame` layer. `ImmediateXFBEnable = False` restates the default. The files were last changed by `939b6d95` (14 Apr 2026: `EFBAccessEnable` for NFL Street 2, comments added, empty template sections removed) [log]. `Data/Sys/GameSettings/G.ini` does not exist, so no system-code file applies to these ids. No file in `Data/Sys/GameSettings/` mentions "NFL Street Reborn"; a modified disc with another id would match none of these files [inferred].
+Through §6.2 these become GFX/Settings/SafeTextureCacheColorSamples (`GFX_SAFE_TEXTURE_CACHE_COLOR_SAMPLES`, default 128), GFX/Hacks/ImmediateXFBEnable (`GFX_HACK_IMMEDIATE_XFB`, default false) and GFX/Hacks/EFBAccessEnable (`GFX_HACK_EFB_ACCESS_ENABLE`, default false) in the `GlobalGame` layer. `ImmediateXFBEnable = False` restates the default. The files were last changed by `939b6d95` (14 Apr 2026: `EFBAccessEnable` for NFL Street 2, comments added, empty template sections removed) [log]. Data/Sys/GameSettings/G.ini does not exist, so no system-code file applies to these ids. No file in `Data/Sys/GameSettings/` mentions "NFL Street Reborn"; a modified disc with another id would match none of these files [inferred].
 
 Where the GFX values are read: `VideoConfig::Refresh()`; the EFB access setting's cost is in [05](05-videocommon.md#43-where-the-cpu-or-the-video-thread-waits).
 
@@ -190,7 +190,7 @@ Zone: the procedure is host-side; choosing the value is a judgement about emulat
 
 - A pull request edits `Data/Sys/GameSettings/<file>.ini`. The pattern at the pin: a first line `# <ids> - <title>`, only the sections that set something, and a `#` comment above each key saying what it avoids (`939b6d95`) [log]. 81 non-merge commits touched `Data/Sys/GameSettings/` in 2026; their subjects start with `GameSettings:` or `GameINI:` (`e23a5adc`, "GameINI: Remove OnLoad sections", Oct 2024) [log].
 - Prefer the 3-character file when all regions need the value; use a 6-character or revision file only when one region or revision differs.
-- Codes and patches meant for RetroAchievements hardcore mode go in the `*_RetroAchievements_Verified` sections and must have their hash listed in `Data/Sys/ApprovedInis.json`; `Source/UnitTests/Core/PatchAllowlistTest.cpp` (`TEST(PatchAllowlist, VerifyHashes)`) recomputes the hashes from every file and fails on a mismatch.
+- Codes and patches meant for RetroAchievements hardcore mode go in the sections ending in _RetroAchievements_Verified and must have their hash listed in `Data/Sys/ApprovedInis.json`; `Source/UnitTests/Core/PatchAllowlistTest.cpp` (`TEST(PatchAllowlist, VerifyHashes)`) recomputes the hashes from every file and fails on a mismatch.
 - Users override shipped values in `User/GameSettings/<id>.ini` (the `LocalGame` layer wins over `GlobalGame`), from the game's Properties dialog on desktop or the per-game settings on Android ([07](07-android-app.md)).
 
 ## 9. Settings for host performance and host graphics
@@ -260,7 +260,7 @@ Zone: host-side.
 - **I3. `CurrentRun` is empty at the start of every boot** (`ClearCurrentRunLayer()` in `RestoreConfig()` and `Config::Init()`). Broken: an adjustment from the previous game leaks into the next.
 - **I4. Only the `LocalGame` and `Base` layers write files** (`INIGameConfigLayerLoader::Save()`, `BaseConfigLayerLoader::Save()`). The shipped `Sys/GameSettings` files are read-only to the program.
 - **I5. Config callbacks may run on any thread and may re-enter** (`s_callbacks_lock` recursive). Code in a callback must not assume the CPU or video thread; it must not block on a thread that may be calling `Config::Set()`.
-- **I6. Locations compare case-insensitively.** `wideScreenHack` and `WideScreenHack` are the same key.
+- **I6. Locations compare case-insensitively.** `wideScreenHack` and WideScreenHack are the same key.
 - **I7. Values read once at boot or back-end start change only at the next boot** (§5).
 
 ## Pitfalls
@@ -269,8 +269,8 @@ Zone: host-side.
 - **P2. Racing callbacks.** Callbacks were added and run from several threads without a lock; `f060baa2` added one, and `31d07568` made it recursive after a deadlock in hardcore mode [log].
 - **P3. A loader that saves less than it loads.** `dcf9ca05` [log] (§11).
 - **P4. Writing `Base` at boot.** `SetBaseOrCurrent()` writes the user's file when no higher layer holds the key; `EmuThread()` does this for `DSP/DSPThread` on every boot ([02](02-core-threads-timing-state.md#5-threads-at-run-time)).
-- **P5. Expecting a 3-character user INI to be written.** The saver writes `<id>.ini` or an existing `<id>r<rev>.ini`, never `<3 chars>.ini` (§6.3); a value the user put in `GNN.ini` by hand is read but edits from the UI go to `GNNE69.ini`.
-- **P6. A key in a section the map does not know** (`[Video_Setting]`, a typo) is dropped with a WARN log only.
+- **P5. Expecting a 3-character user INI to be written.** The saver writes `<id>.ini` or an existing `<id>r<rev>.ini`, never `<3 chars>.ini` (§6.3); a value the user put in `GNN.ini` by hand is read but edits from the UI go to GNNE69.ini.
+- **P6. A key in a section the map does not know** (a typo such as [Video_Setting]) is dropped with a WARN log only.
 - **P7. Changing a default silently changes behaviour for existing users** who never wrote the key, and only on the platforms the default applies to: `ee68efee` changed dual core on desktop and left Android on [log].
 
 ## How to change it
@@ -311,7 +311,7 @@ Zone: adding a host-side setting is work an AI may help with, disclosed. A setti
 ## Not covered
 
 - The SYSCONF settings (`SYSCONFSettings.cpp`) and what they mean to the console: emulated behaviour.
-- `UISettings.cpp`, `NetplaySettings.cpp`, `AchievementSettings.cpp`, `FreeLookSettings.cpp`, `WiimoteSettings.cpp` beyond their names; the controller-mapping INI format (`InputCommon/`).
+- `UISettings.cpp`, `NetplaySettings.cpp`, `AchievementSettings.cpp`, `FreeLookSettings.cpp`, `WiimoteSettings.cpp` beyond their names; the controller-mapping INI format (`Source/Core/InputCommon/`).
 - `MovieConfigLoader.cpp` and `NetPlayConfigLoader.cpp` internals; graphics-mod configuration (`GraphicsModGroup.cpp`).
 - The Android settings screens and their Kotlin model beyond the names above: [07](07-android-app.md).
 - Nothing here was measured on the Fold 7.

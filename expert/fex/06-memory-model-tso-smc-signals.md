@@ -43,7 +43,7 @@ critical section              the store at the section's end faults and delivers
 | Linux set-up | `Source/Tools/FEXInterpreter/FEXInterpreter.cpp` | `SetupTSOEmulation`, `SetupKernelUnalignedAtomics`, `InitMemoryRegions`, `InitAllocator` |
 | SMC on Linux | `Source/Tools/LinuxEmulation/LinuxSyscalls/SyscallsSMCTracking.cpp`, `Syscalls.h` | `HandleSegfault`, `MarkGuestExecutableRange`, `InvalidateCodeRangeIfNecessary`, `GuestMprotect` |
 | Invalidation | `ThreadManager.h`, `FEXCore/Source/Interface/Core/Core.cpp` | `InvalidateGuestCodeRange`, `InvalidateCodeBuffersCodeRange`, `InvalidateThreadCachedCodeRange` |
-| Full SMC checks | `FEXCore/Source/Interface/Core/Core.cpp`, `JIT/BranchOps.cpp` | `CONFIG_SMC_FULL`, `ForceFullSMCDetection`, `_ValidateCode`, `_ThreadRemoveCodeEntry` |
+| Full SMC checks | `FEXCore/Source/Interface/Core/Core.cpp`, `FEXCore/Source/Interface/Core/JIT/BranchOps.cpp` | `CONFIG_SMC_FULL`, `ForceFullSMCDetection`, `_ValidateCode`, `_ThreadRemoveCodeEntry` |
 | Signals | `Source/Tools/LinuxEmulation/LinuxSyscalls/SignalDelegator.cpp`, `docs/DeferredSignals.md` | `HandleGuestSignal`, `HandleDispatcherGuestSignal`, `SpillSRA`, `HandleSIGILL`, `HandleFrontendSIGSEGV`, `IsAsyncSignal` |
 | Guest state at a fault | `FEXCore/Source/Interface/Core/Core.cpp` | `RestoreRIPFromHostPC`, `ReconstructCompactedEFLAGS` |
 | Threads | `ThreadManager.cpp`, `FEXCore/Source/Interface/Core/Core.cpp` | `ThreadManager::CreateThread`, `ContextImpl::CreateThread`, `Pause`, `Stop`, `SleepThread` |
@@ -118,7 +118,7 @@ For 16, 32 and 64 bits a `nop` follows the load: "Half-barrier once back-patched
 
 **The consequence [src, inferred].** Patching is per instruction, not per access. After one unaligned access, *every* later execution of that instruction is a plain access plus a barrier: a "half barrier", ordered like TSO but no longer single-copy atomic. That is what the `HalfBarrierTSOEnabled` description warns about. With `NonAtomic` it is not even ordered.
 
-**Kernel assistance [src].** `UnalignedAtomic::SetupKernelUnalignedAtomics()` calls `prctl(PR_ARM64_SET_UNALIGN_ATOMIC, EMULATE | BACKPATCH? | STRICT_SPLIT_LOCKS?)`. That prctl "Interfaces with downstream FEX kernel patches"; on a kernel without them the call fails and the SIGBUS path above does all the work [inferred: the code ignores the return value].
+**Kernel assistance [src].** `UnalignedAtomic::SetupKernelUnalignedAtomics()` calls `prctl(PR_ARM64_SET_UNALIGN_ATOMIC, Flags)` with `PR_ARM64_UNALIGN_ATOMIC_EMULATE` always, `PR_ARM64_UNALIGN_ATOMIC_BACKPATCH` if `KernelUnalignedAtomicBackpatching`, and `PR_ARM64_UNALIGN_ATOMIC_STRICT_SPLIT_LOCKS` if `StrictInProcessSplitLocks`. That prctl "Interfaces with downstream FEX kernel patches"; on a kernel without them the call fails and the SIGBUS path above does all the work [inferred: the code ignores the return value].
 
 **Windows [src].** ARM64EC and WOW64 call the same `HandleUnalignedAccess` on `EXCEPTION_DATATYPE_MISALIGNMENT` (`Source/Windows/ARM64EC/Module.cpp`, `Source/Windows/WOW64/Module.cpp`), with the handler type from `TSOHandlerConfig`. With `IsJIT = false` (ARM64EC native code), only emulation is possible, never patching. `14580c467` (14 Apr 2026) added atomic memory ops to that path because a game used unaligned critical sections. The configuration side is in [09](09-wine-arm64ec-and-wow64.md).
 
@@ -137,13 +137,15 @@ For 16, 32 and 64 bits a `nop` follows the load: "Half-barrier once back-patched
 | LOCK CMPXCHG8B in 32-bit mode, CMPXCHG16B | `caspal` on an even/odd register pair, moved into place first if the allocator did not give one (`DEF_OP(CASPair)`) | `ldaxp` / `stlxp` loop |
 | LOCK XADD, ADD, SUB, AND, OR, XOR | `ldaddal`, `ldclral`, `ldsetal`, `ldeoral` (`DEF_OP(AtomicFetchAdd)` and siblings) | exclusive loops |
 | XCHG with memory (always locked) | `swpal` (`DEF_OP(AtomicSwap)`) | exclusive loop |
-| LOCK ADC, SBB, NEG, NOT | CAS loops built in IR | same |
+| LOCK ADC | `ldaddal` of source plus carry (`IncrementByCarry` then `_AtomicFetchAdd` in `ADCOp`) | exclusive loop |
+| LOCK NOT | `ldeoral` with all ones (`_AtomicFetchXor`) | exclusive loop |
+| LOCK NEG | a `casal` loop (`DEF_OP(AtomicFetchNeg)`) | `ldaxr` / `neg` / `stlxr` loop |
 
-Tests: `unittests/ASM/Atomics/` (`adc_atomic*.asm`, `sbb_atomic*.asm`, `neg_atomic*.asm`, `not_atomic*.asm`), `unittests/InstructionCountCI/Atomics.json`, `unittests/InstructionCountCI/FlagM/Atomics.json`, `unittests/FEXLinuxTests/tests/signal/lock_inst.cpp`.
+Tests: `unittests/ASM/Atomics/` (for example `unittests/ASM/Atomics/adc_atomic64.asm`, `unittests/ASM/Atomics/neg_atomic32.asm`), `unittests/InstructionCountCI/Atomics.json`, `unittests/InstructionCountCI/FlagM/Atomics.json`, `unittests/FEXLinuxTests/tests/signal/lock_inst.cpp`.
 
 **Ordering [inferred from the instruction choice].** The `al` forms are acquire and release, which with TSO loads and stores elsewhere gives x86's "locked operations are full barriers" for the cases games depend on. FEX adds no separate `dmb` around them.
 
-**MFENCE, LFENCE, SFENCE** are F1's (decoder) and [03](03-ir-and-passes.md)'s (`Fence` IR op).
+**MFENCE, LFENCE, SFENCE**: see [02](02-frontend-and-opcode-dispatcher.md) and [03](03-ir-and-passes.md).
 
 ## 7. Self-modifying code
 
@@ -177,7 +179,7 @@ The writing instruction then re-runs as a single-instruction block, "so any SMC 
 3. calls `ContextImpl::InvalidateThreadCachedCodeRange()` for every thread: it resets the thread's decoder executable-range cache, clears its L1 lookup cache range and, if anything was removed, clears its call-return stack (`VirtualDontNeed` on `CallRetStackBase`);
 4. runs the optional callback while still holding the locks.
 
-Compilation takes `CodeInvalidationMutex` *shared* (`Core.cpp`, and the linking paths in `JIT/JIT.cpp`), so an invalidation waits for compiles in flight, and a compile cannot start in the middle of one.
+Compilation takes `CodeInvalidationMutex` *shared* (`Core.cpp`, and the linking paths in `FEXCore/Source/Interface/Core/JIT/JIT.cpp`), so an invalidation waits for compiles in flight, and a compile cannot start in the middle of one.
 
 **What invalidation does not do [inferred from the code above].** It does not interrupt other threads. A thread already executing a block from the page keeps running the old translation until the block exits to the dispatcher or to a delinked branch. Code buffers are not freed while a thread might be in them (`SignalHandlerRefCounter`, [04](04-arm64-jit-backend.md)). x86 gives a cross-thread code write no stronger guarantee without serialisation, so this is enough in practice.
 
@@ -267,7 +269,7 @@ The code buffer and the L2 cache are shared per process; the L1 cache and call-r
 
 **Reservation at start [src].** `InitMemoryRegions(Is64Bit)` in `FEXInterpreter.cpp`:
 - for a 32-bit guest, it reserves `[0x1_0000_0000, 0x2_0000_0000)` as a "safety net if 32-bit address calculation overflows in to 64-bit range";
-- for a 64-bit guest, it takes the upper half of a 48-bit or larger address space (`Setup48BitAllocatorIfExists`), so the guest sees a 47-bit space as on x86.
+- for a 64-bit guest, it takes the upper half of a 48-bit or larger address space (`Setup48BitAllocatorIfExists`), so the guest sees a 47-bit space as on x86 [inferred from the name and the comment "Destroy the 48th bit if it exists"].
 
 `InitAllocator()` then:
 1. steals all of `[0, 4 GiB)`;
