@@ -165,7 +165,7 @@ BN = Banana Native. Base URL `F` = `https://git.eden-emu.dev/Wick3dPhant0m/Banan
 | Dynamic resolution | hidden for Ocarina unless Tester settings are on | Quality is the game's own dynamic resolution | n/a for Ocarina | not measured |
 | Upscaler | hidden for Ocarina unless Tester settings are on | SGSR 1 default; Native is the game's own network | SGSR 1 | Native 48.7 ms against 42.7; Bilinear no change |
 | Frame rate cap | game page Speed; in-game Performance | 60 / 45 / 40 / 30 / 20 fps for Ocarina; 45 and 40 run at 30 | 60 (profile) | 30 cap: 30.0 fps, cooler |
-| Hold 60 fps | game page Speed (documented for Mario Kart World) | never drop to 30; no frame holds | off | not an fps gain |
+| Hold 60 fps | game page Speed (documented for Mario Kart World; not offered for Ocarina, chain D3.23) | never drop to 30; no frame holds | off | not an fps gain |
 | Full game speed | games that follow their measured rate | normal speed when the rate drops | on | n/a |
 | Unlocked frame rate | Game options | logic follows real time | off | "Does not raise fps" |
 | Keep GPU clock up | game page Speed | stops the system lowering the GPU's top clock after menus | off | 6 of 6 against 5 of 6 starts at 30 fps; warmer |
@@ -245,7 +245,7 @@ BN = Banana Native. Base URL `F` = `https://git.eden-emu.dev/Wick3dPhant0m/Banan
 3. How fast does a bare Fold 7 reach thermal status 2 at a 30 cap, and does a 20 cap avoid it? The S25 log shows status 2 inside 3 minutes.
 4. What do Draw distance 150 and 80 give in fps on an Adreno 830? Only draw counts and Adreno 840 times exist.
 5. Does the 120 Hz panel change anything? The frame step counts 60 Hz vsyncs; which window rate the app asks for at a 20 fps hold on a Samsung panel is not documented (the nx2android fork saw display reconfiguration on the Odin 3 at a 20 Hz request).
-6. Is "Hold 60 fps" shown for Ocarina in the current app? The docs disagree, and the S25 log shows `DM_FPS_HOLD60=1`.
+6. Is "Hold 60 fps" shown for Ocarina in the current app? The docs disagree, and the S25 log shows `DM_FPS_HOLD60=1`. *Answered 3 Dec 2026 ([chain link 3](../../../chain/03-ocarina-runner.md), D3.23):* no. v0.3.54 and the F7 builds show it, and set `DM_FPS_HOLD60=1`, only for games whose profile sets `fps_steps`; Ocarina's does not (its `game.tsv`, line 105). The S25 log's value came from another build or a typed variable [inferred].
 7. What do the Aspect ratio choices (1:1, 10:9, Screen shape) cost on the Fold 7's inner display? Not measured anywhere.
 8. Is a 12 GB Fold 7 killed at Lon Lon Ranch like the 12 GB Odin 2, and do the preview's "lower memory caps for Ocarina of Time on 12 GB phones" prevent it?
 9. When does the new-key release ship, under which package name, and does it carry #629, #700, #776 and #710?

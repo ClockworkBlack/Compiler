@@ -191,7 +191,7 @@ def parse(text: str) -> Dict:
             out["pipelines"].append({"line": n, "kind": m.group(1), "ms": int(m.group(2)), "by": by,
                                      "cache": m.group(5), "at_s": clock})
             continue
-        if "[vk] automatic settings: " in line:   # Banana Native F7 build 4 (patch 0015): Settings › Automatic settings
+        if "[vk] automatic settings: " in line:   # Banana Native F7 build 4 (patch 0015): Settings › Display › Automatic settings
             rest = line.split("[vk] automatic settings: ", 1)[1]
             if rest.startswith("on ("):
                 facts["auto_on"] = True
@@ -348,7 +348,7 @@ def analyze(parsed: Dict) -> Dict:
 
     if facts.get("auto_on") or facts.get("auto_changes"):
         n = facts.get("auto_changes", 0)
-        add(("note", "Automatic settings were on (Settings › Automatic settings): "
+        add(("note", "Automatic settings were on (Settings › Display › Automatic settings): "
                      + (f"the game changed its frame step or draw distance {n} time{'s' if n != 1 else ''} by itself "
                         "(the `[vk] automatic settings:` lines say when and why). " if n else "they changed nothing. ")
                      + "That is fine for play. For report 12's run A, the flicker A/B and a floor test, turn it off so the "
