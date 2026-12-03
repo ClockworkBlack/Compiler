@@ -46,6 +46,12 @@ The full client GameNative ships for *Normal* is from December 2022. GameNative'
 4. Share `bootstrap_log.txt` (shows the update and the new client's version) and `content_log.txt`.
 5. **To undo:** set *Steam Type* to **Headless** and start once. GameNative then removes the client files and puts its own back, and returning to Normal re-extracts the December 2022 client. Then import `kit/gamenative/steam-cfg/enable/steam.cfg` (`BootStrapperInhibitAll=Enable`) the same way.
 
+**Result of C (3 December):**
+- **The update worked.** `bootstrap_log.txt` shows the December 2022 client downloading and installing manifest version 1769731672 (updater built 29 January 2026). Steam restarted itself with the same `-applaunch 271590` arguments, verified its files, and was still running 2½ minutes later (its background update check found nothing newer).
+- **But the new client never reached its download or launch step.** `content_log.txt` and `gameprocess_log.txt` have no new lines at all. Instead Steam showed *steamwebhelper, a critical Steam component, is not responding*.
+- **Likely reason (not confirmed):** the new client is waiting on its web interface, possibly to show a sign-in. GameNative's automatic sign-in was prepared for the 2022 client. `connection_log.txt` would show whether it signed in.
+- **Next:** the dialog's own *Restart Steam with GPU Acceleration disabled*. Then, if a Steam sign-in window appears, sign in by hand (password, then approve in the Steam app). A real sign-in in Valve's own client is what a PC does, and it may also clear the refused download permission.
+
 ### B. The build: GameNative patch 0005
 
 `patches/0005-Full-Steam-client-give-it-Steam-s-current-Steamworks.patch`, for *Steam Type* Normal only:
