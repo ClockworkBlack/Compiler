@@ -12,7 +12,15 @@
 - **Result:** the official APK is a GPL-3.0-or-later combined work, as its own NOTICE says.
 - **Conflicts:**
   - Hokkaido's release notes still describe Banana Native as "(MIT licence)" [doc]. That is outdated, though harmless, because Hokkaido is GPL itself.
-  - lsfg-vk's own licence is reported as MIT by LSFG-Android, PS3Native and CachyOS, but as GPL-3.0(-or-later) by AUR and SourceForge [doc/report]. Treat lsfg-vk as unresolved, and rely on Eden's GPL port as what Banana Native actually uses.
+  - lsfg-vk's own licence is reported as MIT by LSFG-Android, PS3Native and CachyOS, but as GPL-3.0(-or-later) by AUR and SourceForge [doc/report]. *Settled 3 Dec 2026:* both were right at different times, and the licence has changed again since (the next bullet). Eden's GPL port stays what Banana Native actually uses.
+- **lsfg-vk's licence over time (added 3 Dec 2026)** [doc]:
+  - v1 was MIT: its `LICENSE.md` reads "MIT License, Copyright (c) 2025 lsfg-vk" at tags v0.9.0 (26 Jul 2025) and v1.0.0 (30 Jul 2025, commit `7113d7d02d`).
+  - The v2 rewrite is GPL-3.0-or-later: commit `5bedd8dd3e` (17 Nov 2025) replaced `LICENSE.md` with the GPLv3 text, `78bcb05fce` (24 Dec 2025) put `SPDX-License-Identifier: GPL-3.0-or-later` in the sources, and the GitHub tag v2.0.0-dev (`0213be9ff9`) holds that code. The GitHub default branch now holds only a notice that the project moved (5 Sep 2026).
+  - Since 27 Aug 2026 lsfg-vk lives at lsfg-vk.dev under CC BY-NC-ND 4.0, which "prohibits any and all derivatives" (the author's post "Important changes to lsfg-vk" and the project's contributing page). The old code is archived at git.lsfg-vk.dev/lsfg-vk-archive.
+  - Eden's port came first: commit `2000fdfb7b` (17 Aug 2026, PR #4263), "own implementation based on LSFG-VK". Its files keep the GPL-3.0-or-later SPDX lines of Eden (2026) and lsfg-vk (2025). Banana Native's `dm/gfx/vk_android/lsfg/LICENSE.md` at v0.3.54 calls the folder GPL-3.0-or-later, with `COPYING` beside it, and its files keep both SPDX pairs (`lsfg_pacer.c` only Eden's).
+  - So the app's lsfg folder stays GPL-3.0-or-later, since GPLv3 makes the grant irrevocable for copies already released [inferred; not legal advice], and no code from today's lsfg-vk may enter an F7 build.
+  - Sources, read 3 Dec 2026: lsfg-vk's GitHub repository (the tags, commits and branch above); lsfg-vk.dev's post of 27 Aug 2026, its contributing page and its homepage (5 Sep 2026); Eden's commit above; Banana Native v0.3.54 (`41b24b42ee`), `dm/gfx/vk_android/lsfg/`.
+- **NOTICE.md names more GPL parts (added 3 Dec 2026)** [doc]: besides LSFG and the translator, the compute mesh emulation after Hokkaido (`dm/gfx/vk_android/vka_memu.c` and its passes), so that "every `libnxhost.so` is a GPL-3.0-or-later work as a whole", and the optional camera and 2D-layer aspect files in `dm/host/android` (`oot_wide.c` for Ocarina, and those of four other games). Source: Banana Native v0.3.54, `android/NOTICE.md`, read 3 Dec 2026.
 
 ## 2. What it means for Banana Native F7
 
