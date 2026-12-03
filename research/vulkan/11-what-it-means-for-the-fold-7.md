@@ -1,0 +1,90 @@
+# Vulkan 11: what all this means for the Fold 7 project
+
+> Compiled on 2 December 2026. This page turns files 01–10 into actions for the owner's Galaxy Z Fold 7 (SM-F966U1, Android 16, Qualcomm driver 512.800.39). It follows the decisions in [STATE.md](../STATE.md) and changes none of them. Labels as in [README](README.md#labels).
+
+## The short version
+
+1. **Your phone runs "Vulkan 1.3 plus most of 1.4".** That is enough for DXVK and vkd3d-proton, and not enough for DirectX 12 features above level 12_0, hardware mesh shaders, DXR ray tracing or descriptor heaps, on Qualcomm's driver or on the Turnip build GameNative ships **[doc]** **[F7]**.
+2. **DXVK 3.x is not blocked by "Vulkan Version 1.3".** Its code accepts any device of Vulkan 1.3 or newer that has its required feature list, so DXVK 3.2 can join the planned DXVK A/B test as it is **[doc]** **[inferred]**.
+3. **Turnip vs Qualcomm's driver is a feature trade, not just speed.** Turnip has graphics pipeline libraries (less shader stutter in DXVK) and newer fixes; Qualcomm's compiler runs some heavy shaders much faster (Ocarina) **[doc]** **[8E]**. Keep the per-game driver choices already in the repository.
+4. **One new A/B test is worth adding:** GameNative's containers run Turnip with `TU_DEBUG=nolrz`, which turns off the GPU's cheap hidden-surface rejection. On a Turnip build from after Mesa 26.1 it may not be needed **[F7]** **[inferred]**.
+5. **The biggest Vulkan improvements of 2026 come later to this phone:** present timing arrives with Android 17 (One UI 9), descriptor heaps and mesh shaders need driver work nobody has shipped for the Adreno 830 **[doc]**. Do not update the phone yet (the project's rule stands).
+
+## 1. Read your phone's own Vulkan list, once
+
+Several lines in these files say "the owner's Android 16 driver was not checked". One export settles them **[inferred]**:
+
+1. Install **Vulkan Hardware Capability Viewer** (Sascha Willems's app; version 4.13 ships in the Vulkan SDK's tool list **[doc]**) on the phone.
+2. Open it and save the report as a file (do not upload it unless you want to; an upload shares the device model and driver build).
+3. Copy the file to the Chromebook. A session can then compare it with the One UI 9 list in [file 08](08-android-and-adreno.md) and close these questions:
+   - Does driver 512.800.39 list `VK_EXT_present_timing`, `VK_GOOGLE_display_timing`, `VK_KHR_present_id2/wait2`?
+   - Does it pass DXVK's required features (BC textures, null descriptors, maintenance5 and 6, robustness2)?
+   - Which Qualcomm extensions does it have?
+
+This reads the raw driver. What DXVK sees through GameNative's wrapper can differ; the D3D12 probe output already shows that view for DX12 **[F7]**.
+
+## 2. Answers to open questions in the repository
+
+| Question (where it was asked) | Answer now | Label |
+|---|---|---|
+| Does DXVK 3.x start under GameNative's wrapper with "Vulkan Version" 1.3, or must it be 1.4? ([translation-stack notes](../fps/notes/gtav-translation-stack.md), question 6) | DXVK's code (v3.0 and the 2 December main branch) only requires `apiVersion` ≥ 1.3, plus a list of features. With 1.3 it passes the version check; if a feature is missing, DXVK's log names it in an info line of the form `Skipping: Device does not support required feature '…'` | **[doc]** |
+| Can DXVK 3.2's present-timing limiter help GTA V? ([pacing notes](../fps/notes/cross-pacing-measurement.md), question 7) | Not in the chosen set-up: it needs VSync on and Gamescope's WSI layer or Wayland; the project caps at 30 with VSync off. Whether GameNative's Gamescope passes present timing through is still unknown | **[doc]** **[lead]** |
+| Is feature level 12_0 real on the phone? ([ENHANCED.md](../../kit/wine/ENHANCED.md)) | Yes (probe, 2 December, on GameNative's default Turnip build through the wrapper). 12_1 would need fragment-shader interlock (rasterizer-ordered views): Qualcomm's driver does not list it and the probe reported "rasterizer-ordered views no" | **[F7]** **[doc]** |
+| Why no DXR in the probe? | vkd3d-proton needs ray-tracing pipelines for DXR. Qualcomm's driver lists only ray queries; whether the Turnip build used by the probe has pipelines was not checked, and the probe reported tier 0.0 | **[doc]** **[F7]** **[lead]** |
+
+## 3. Per game, through the Vulkan lens
+
+**GTA V Legacy (DirectX 11 through DXVK)** **[inferred]** unless marked:
+
+- DXVK's tiler mode is on for both Adreno drivers **[doc]**.
+- Qualcomm's stock driver has no graphics pipeline libraries, shader objects or extended dynamic state 3 **[doc]**, so first-time shader stalls should be worse there than on Turnip.
+- GameNative's default Turnip (Gen8 V30, May 2026) predates the KGSL wait fix and Mesa 26.1's gen8 work (repository notes) **[doc]**; the newer Turnip builds already listed in the repository's A/B plan are the right next step.
+- Keep the 30 cap and VSync off (decision).
+
+**GTA V Enhanced (DirectX 12 through vkd3d-proton 3.1)** **[inferred]** unless marked:
+
+- 12_0, tiled resources and shader model 6.6 work on the phone **[F7]**.
+- vkd3d-proton 3.1 carries Qualcomm fixes and Wave32 workarounds from Valve's Steam Frame work **[doc]**.
+- Use a Turnip build with the KGSL wait fix (after October 2026); the D3D12 demo figure behind that fix is from an Adreno 750 **[other]**.
+- Expect no ray tracing and no mesh-shader paths; the game must run its non-ray-traced renderer.
+
+**Ocarina (Switch 2 recompile in Banana Native)** **[inferred]** unless marked:
+
+- Mesh shaders are emulated on this chip, so open areas stay heavy (repository's [driver notes](../fps/notes/ocarina-adreno830-driver-mesh.md)) **[8E]**.
+- Qualcomm's driver stays the recommended one there **[doc]**.
+- Pacing: Android 16 offers `VK_GOOGLE_display_timing`; present timing waits for Android 17.
+- Any driver change empties the pipeline cache **[doc]**.
+
+**NFL Street Reborn (Dolphin, Vulkan back end) and Ship of Harkinian:** nothing in 2026's Vulkan changes alters their plans **[inferred]**.
+
+## 4. New A/B tests worth adding
+
+Each follows the repository's method: cool start, unplugged, wireless debugging, `f7 bench` late-frame verdict, one change at a time ([FPS report 07](../fps/07-proving-a-30-fps-floor.md)).
+
+| Test | Arm A | Arm B | Why | Label |
+|---|---|---|---|---|
+| LRZ | Turnip (post-26.1 build), `TU_DEBUG=noconform,nolrz` | Same build, `TU_DEBUG=noconform` | LRZ rejects hidden geometry cheaply; `nolrz` was a workaround for older A8xx builds. Stop at the first picture fault | **[inferred]** |
+| DXVK major version | DXVK 2.4.1-gplasync (default) | DXVK 3.2 | Shader compiles on worker threads and less memory in 3.x; 3.x's own notes say not to expect higher average fps. Add 3.2 to the existing 2.7.1 and 3.1.1 arms | **[doc]** **[inferred]** |
+| Driver replay (method, not a setting) | A GFXReconstruct capture of one scene replayed on Qualcomm's driver | The same capture on Turnip | Driver-only GPU-time comparison without FEX or game randomness; keep captures out of the repository | **[inferred]** |
+
+Not recommended as a test yet: switching off the wrapper's BC-texture emulation. FauxVkDB says the One UI 9 driver passes BC compression, but the owner's Android 16 driver is unchecked and the wrapper's code was not read **[lead]**.
+
+## 5. What not to do
+
+- **Do not update to One UI 9 for present timing** until the cool-start baseline exists ([STATE.md](../STATE.md)).
+- **Do not plan on descriptor heaps, mesh shaders or DXR** on this phone; no driver for the Adreno 830 offers them in shipping form **[doc]**.
+- **Do not build a Vulkan layer of our own** (a new translator is on the "do not build" list). The right lever is choosing driver builds and settings, and taking upstream fixes **[inferred]**.
+- **Do not commit GPU captures** (GFXReconstruct or RenderDoc files hold game assets).
+
+## 6. Watch list
+
+| Event | Expected | What it would change |
+|---|---|---|
+| Mesa 27.0 | About February 2027 | First release with the late-2026 A8xx Turnip work; GameNative and Banana Native builds follow it |
+| `VK_EXT_descriptor_heap` in Turnip or a Qualcomm driver | Unknown | Less CPU spent on binding in DXVK and vkd3d-proton; worth a GTA V Enhanced retest |
+| vkd3d-proton 3.2, DXVK 3.3 | Announced or expected | vkd3d-proton 3.2 promises large changes; read its Qualcomm notes |
+| Proton 11 Arm64 and FEX releases | Monthly | Valve's Arm work flows into GameNative's Wine and FEX |
+| Steam Frame launch | "Later this year" (2026), per Valve | More Turnip and Proton fixes for Adreno |
+| A KHR descriptor heap and a cross-vendor cooperative vector | 2027 or later | Long-term API direction |
+| Qualcomm driver updates for the Adreno 830 | Only through Samsung firmware so far | A 1.4 driver or new Qualcomm extensions would reopen several items here |
+| Samsung's Sokatoa going open source | Promised for later in 2026 | A free Android GPU profiler that understands Qualcomm GPUs |

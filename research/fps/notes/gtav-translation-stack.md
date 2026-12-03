@@ -205,6 +205,7 @@ Refinements:
 4. Is GameNative's "Turnip Gen8 V30" file the 1 May 2026 StevenMXZ build, and does it have the KGSL zero-timeout fault?
 5. Are GameNative's "DXVK 3.1.1" and "DXVK-GPLASYNC 2.7.1-1" packages ARM64EC while the bundled 2.4.1-gplasync is x86-64? If so, a DXVK A/B also changes the architecture of the DLL (claim 09).
 6. Does DXVK 3.x start under GameNative's wrapper with "Vulkan Version" 1.3, or must it be set to 1.4?
+   *Partly answered (2 Dec 2026, [Vulkan research 07](../../vulkan/07-translation-layers.md), section 2):* DXVK's code (the v3.0 tag and main) only requires `apiVersion` 1.3 or higher, plus a fixed list of features; "Vulkan Version" 1.3 passes the version check. Whether the wrapper passes every required feature through is still unknown. A rejected device is logged as `Skipping: Device does not support required feature '…'`.
 7. Does FEX_DISKCACHE=1 work on FEX 2611-gn-13 in an ARM64EC container, and does it collide with GameNative's own code cache?
 8. What does GameNative's own frame limiter act on (Gamescope, the KMS shim, or DXVK)? This decides whether the DXVK_FRAME_RATE removal matters in practice.
 9. Which Oryon generation in FEX's naming is the 8 Elite's core, and does it have the "coherent cachelines" behaviour?
