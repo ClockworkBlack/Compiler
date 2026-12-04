@@ -46,8 +46,9 @@ GPU_TOP_MHZ = {"Adreno (TM) 830": 1200}
 # Kinds of scene by draws a frame, as the first Fold 7 session was read: under 100 is a menu or a movie,
 # under 1,000 a light scene (target 30 fps), 1,000 or more an open scene (target 20 fps).
 MENU_DRAWS, HEAVY_DRAWS = 100, 1000
-# The CPU ceiling Samsung keeps on this runner while it is in front, even on a cool phone: the pair was logged
-# at thermal status 0 on a Galaxy S25+ (same chip) and is the highest pair in the Fold 7's log.
+# The CPU pair Samsung holds on this runner while the skin is warm, even at thermal status 0: logged at headroom
+# about 0.80 on a Galaxy S25+ (same chip) and on the Fold 7 (2 Dec). It is not a fixed ceiling: on 3 Dec the
+# Fold 7's caps rose to its top clocks (3532 / 4473) at headroom 0.75 and under. Below this pair is heat.
 SAMSUNG_APP_CEILING_MHZ = (1996, 1958)
 TARGET_LIGHT_FPS, TARGET_HEAVY_FPS = 30.0, 20.0
 # Pass marks: a kind of scene misses when its median frame rate is below the mark of its target. A window's
@@ -438,11 +439,16 @@ def analyze(parsed: Dict) -> Dict:
                          "the half that holds the chip: play unplugged, or with charging paused (Game Booster's Pause USB "
                          "PD charging), and say which in the notes."))
         if not hot_start and below_top:
-            if at_ceiling:
-                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + ". Samsung keeps about this "
-                             f"ceiling ({ceiling}) on the runner even on a cool phone: the pair was logged at thermal "
-                             "status 0 on a Galaxy S25+, and the overlay's dot turns red from it. It is not heat; a "
-                             "lower pair would be."))
+            if at_ceiling and any(c > 1.05 * m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ)):
+                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + f". That is above the {ceiling} "
+                             "pair Samsung holds when the skin is warm, so it is a light cut, not counted as heat. On "
+                             "the Fold 7 the caps rose to the top clocks once the headroom fell to about 0.75 "
+                             "(3 Dec 2026)."))
+            elif at_ceiling:
+                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + ". Samsung holds about this "
+                             f"pair ({ceiling}) on the runner while the skin is warm, even at thermal status 0 (headroom "
+                             "about 0.80 on a Galaxy S25+ and on this Fold 7), and the overlay's dot turns red from it. "
+                             "It is not heat; a lower pair would be. A cooler phone gets higher caps."))
             elif two:
                 hard = any(c < CAP_HARD * m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
                 partly = True

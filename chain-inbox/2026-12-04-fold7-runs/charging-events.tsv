@@ -1,0 +1,18 @@
+local_time	level_pct	status	ac	voltage_mv	battery_c	current_avg_ua	note
+2026-12-04 02:39:28	47	2 charging	true	4071	33.5	3617812	hvc true (high-voltage charger), charger_type 3
+2026-12-04 02:39:48	48	2	true	4157	33.3	3468124	
+2026-12-04 02:40:39	49	2	true	4118	34.0	3062812	
+2026-12-04 02:41:00	49	2→3→2	true/false	4111	33.6	2930312	02:41:00–02:41:38: the charger connection dropped and came back 8 times (status 2/3, ac true/false)
+2026-12-04 02:41:48	49	2	true	4132	33.1	2030312	
+2026-12-04 02:41:58	50	2	true	4150	33.2	3244999	dumpsys "current now" 4032812 uA at about this time
+2026-12-04 02:42:29	51	2	true	4172	33.6	3928437	
+2026-12-04 02:43:10	52	2	true	4184	34.0	3940312	about 16.5 W into the battery (4.0 A x 4.18 V)
+2026-12-04 02:43:40	53	2	true	4196	34.1	4002812	
+2026-12-04 02:43:47	53	3 discharging	false	4176	34.1	3950312	unplugged (owner: 2:44)
+2026-12-04 02:44:18	53	3	false	3962	32.3	-116563	screen off, open, on the stand
+2026-12-04 02:46:18	53	3	false	3935	31.0	-75313	
+2026-12-04 02:47:59	53	3	false	3928	29.6	-70625	
+2026-12-04 02:50:01	53	3	false	3921	28.2	-70000	
+2026-12-04 02:51:02	52	3	false	3918	27.6	-75000	
+2026-12-04 02:53:35	52	3	false	3908	26.4	-89375	
+2026-12-04 02:57:21	52	3	false	3909	25.2	-63437	about 0.3 W at rest (70-90 mA at 3.9 V); 4.6 C above the room
