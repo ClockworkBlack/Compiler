@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
 - Staged lines: 3368; pass: 3368; fail: 0.
-- Lines that touch an existing chain line (compare them first): 1192.
+- Lines that touch an existing chain line (compare them first): 1215.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -55,15 +55,38 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | GMD11 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:21` | touches D18.39: compare before folding in |
 | GMD13 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:23` | touches C7.6, L7.11: compare before folding in |
 | GMD14 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:24` | touches D11.27, D11.35: compare before folding in |
-| HD10 | `chain-inbox/2026-12-04-gemini-research-2/data.md:35` | no link named; touches S5.1: compare before folding in |
-| HD13 | `chain-inbox/2026-12-04-gemini-research-2/data.md:38` | no link named; touches S5.1: compare before folding in |
-| HD19 | `chain-inbox/2026-12-04-gemini-research-2/data.md:49` | no link named; touches O9.1: compare before folding in |
-| HD22 | `chain-inbox/2026-12-04-gemini-research-2/data.md:52` | no link named; touches O9.1: compare before folding in |
-| HD44 | `chain-inbox/2026-12-04-gemini-research-2/data.md:96` | no link named; touches C5.4: compare before folding in |
-| HD54 | `chain-inbox/2026-12-04-gemini-research-2/data.md:115` | no link named; touches C11.5: compare before folding in |
-| HD55 | `chain-inbox/2026-12-04-gemini-research-2/data.md:116` | no link named; touches C11.5: compare before folding in |
-| HD56 | `chain-inbox/2026-12-04-gemini-research-2/data.md:122` | no link named; touches O9.11: compare before folding in |
-| HD70 | `chain-inbox/2026-12-04-gemini-research-2/data.md:141` | no link named; touches O9.11: compare before folding in |
+| GD1 | `chain-inbox/2026-12-04-gemini-research/data.md:24` | touches O9.1: compare before folding in |
+| GD9 | `chain-inbox/2026-12-04-gemini-research/data.md:32` | touches O9.1: compare before folding in |
+| GD26 | `chain-inbox/2026-12-04-gemini-research/data.md:54` | touches C5.13: compare before folding in |
+| GD27 | `chain-inbox/2026-12-04-gemini-research/data.md:55` | touches C5.13: compare before folding in |
+| GD34 | `chain-inbox/2026-12-04-gemini-research/data.md:62` | touches C11.5: compare before folding in |
+| GD38 | `chain-inbox/2026-12-04-gemini-research/data.md:66` | touches D5.38: compare before folding in |
+| GD39 | `chain-inbox/2026-12-04-gemini-research/data.md:67` | touches O9.1: compare before folding in |
+| GD40 | `chain-inbox/2026-12-04-gemini-research/data.md:68` | touches C5.13: compare before folding in |
+| GD42 | `chain-inbox/2026-12-04-gemini-research/data.md:70` | touches O9.1: compare before folding in |
+| GD45 | `chain-inbox/2026-12-04-gemini-research/data.md:78` | touches L11.3: compare before folding in |
+| GD46 | `chain-inbox/2026-12-04-gemini-research/data.md:79` | touches L11.3: compare before folding in |
+| GD83 | `chain-inbox/2026-12-04-gemini-research/data.md:126` | touches S5.1: compare before folding in |
+| GD85 | `chain-inbox/2026-12-04-gemini-research/data.md:128` | touches S5.1: compare before folding in |
+| GD88 | `chain-inbox/2026-12-04-gemini-research/data.md:131` | touches S5.1: compare before folding in |
+| GD90 | `chain-inbox/2026-12-04-gemini-research/data.md:138` | touches C5.12: compare before folding in |
+| GD92 | `chain-inbox/2026-12-04-gemini-research/data.md:140` | touches O9.11: compare before folding in |
+| GD93 | `chain-inbox/2026-12-04-gemini-research/data.md:141` | touches O9.11: compare before folding in |
+| GD94 | `chain-inbox/2026-12-04-gemini-research/data.md:142` | touches O9.11: compare before folding in |
+| HD10 | `chain-inbox/2026-12-04-gemini-research-2/data.md:35` | touches S5.1: compare before folding in |
+| HD11 | `chain-inbox/2026-12-04-gemini-research-2/data.md:36` | touches S5.1: compare before folding in |
+| HD13 | `chain-inbox/2026-12-04-gemini-research-2/data.md:38` | touches S5.1: compare before folding in |
+| HD17 | `chain-inbox/2026-12-04-gemini-research-2/data.md:42` | touches C5.13: compare before folding in |
+| HD19 | `chain-inbox/2026-12-04-gemini-research-2/data.md:49` | touches O9.1: compare before folding in |
+| HD21 | `chain-inbox/2026-12-04-gemini-research-2/data.md:51` | touches O9.1: compare before folding in |
+| HD22 | `chain-inbox/2026-12-04-gemini-research-2/data.md:52` | touches O9.1: compare before folding in |
+| HD44 | `chain-inbox/2026-12-04-gemini-research-2/data.md:96` | touches C5.4: compare before folding in |
+| HD54 | `chain-inbox/2026-12-04-gemini-research-2/data.md:115` | touches C11.5: compare before folding in |
+| HD55 | `chain-inbox/2026-12-04-gemini-research-2/data.md:116` | touches C11.5: compare before folding in |
+| HD56 | `chain-inbox/2026-12-04-gemini-research-2/data.md:122` | touches O9.11: compare before folding in |
+| HD60 | `chain-inbox/2026-12-04-gemini-research-2/data.md:126` | touches O9.11: compare before folding in |
+| HD70 | `chain-inbox/2026-12-04-gemini-research-2/data.md:141` | touches O9.11: compare before folding in |
+| HD74 | `chain-inbox/2026-12-04-gemini-research-2/data.md:145` | touches D13.33, O13.1: compare before folding in |
 | MD1 | `chain-inbox/2026-12-04-merged-branches/README.md:11` | touches B8.2, D16.34, D8.46: compare before folding in |
 | MD2 | `chain-inbox/2026-12-04-merged-branches/README.md:12` | touches C8.6: compare before folding in |
 | MD10 | `chain-inbox/2026-12-04-merged-branches/README.md:20` | touches C11.5: compare before folding in |

@@ -35,6 +35,46 @@ _ADDS = re.compile(r"^(adds?|refin\w*|confirm\w*|agree\w*|support\w*|with|beside
                    r"already|compare|as|for|behind|mechanism|reason|method|basis|figure\w*|relevant|candidate|step|"
                    r"keeps?|same|like|see|under|from|per|by|also)$", re.I)
 _TWIN = re.compile(r"staged again as ([A-Z]{1,3}[DLCO]\d+)")
+_STAGED = re.compile(r"\b([A-Z]{1,3}[DLCO])(\d+)(?:\s*[–-]\s*(?:\1)?(\d+))?\b")
+
+
+def named_staged(cell: str) -> List[str]:
+    """The staged IDs a cell names, a range written out: "HD10–HD13, RL9" names five lines."""
+    out: List[str] = []
+    for m in _STAGED.finditer(cell):
+        first, last = int(m.group(2)), int(m.group(3) or m.group(2))
+        for n in range(first, last + 1) if 0 <= last - first <= 60 else (first,):
+            if f"{m.group(1)}{n}" not in out:
+                out.append(f"{m.group(1)}{n}")
+    return out
+
+
+def inherit_links(lines: List[Dict]) -> List[str]:
+    """A staged logic or conclusion line that names no link takes the link most of the staged lines it follows
+    from belong to (its From cell; the first-named line wins a tie). The chain puts a logic line where its data is.
+    Changes the lines in place and returns the IDs it gave a link."""
+    by_id = {l["id"]: l for l in reversed(lines)}
+    given: List[str] = []
+    for _ in range(4):                       # a conclusion follows a logic line that follows data
+        moved = False
+        for l in lines:
+            if l["links"] or l["kind"] not in ("L", "C"):
+                continue
+            votes: Counter = Counter()
+            order: List[int] = []
+            for i in named_staged(l["from"]):
+                for n in (by_id[i]["links"] if i in by_id else []):
+                    votes[n] += 1
+                    if n not in order:
+                        order.append(n)
+            if votes:
+                best = max(votes.values())
+                l["links"] = [next(n for n in order if votes[n] == best)]
+                given.append(l["id"])
+                moved = True
+        if not moved:
+            break
+    return given
 _ANSWERED = re.compile(r"^(?:'s)?\W{0,3}(?:is |was |now )?(?:partly |part )?answered", re.I)
 
 
@@ -57,11 +97,14 @@ def contested_ids(belongs_to: str) -> List[str]:
 
 def plan(root: Path, chain: Chain) -> Dict:
     audit = prep.audit(root, chain)
-    every = [l for l in audit["staged"] if l["kind"] != "ref"]
+    every = [dict(l) for l in audit["staged"] if l["kind"] != "ref"]
     known = {l["id"] for l in every}
+    # a claim the checkers rejected (an X line) stays in the inbox so nobody stages it again: it does not wait
+    rejected = [l["id"] for l in every if l["kind"] == "X"]
     # a fact staged under two IDs waits once: the line that says "staged again as X" stands back for X
     twins = [l["id"] for l in every if any(x in known for x in _TWIN.findall(l["belongs_to"]))]
-    staged = [l for l in every if l["id"] not in twins]
+    inherited = inherit_links(every)         # before the twins stand back: a logic line may follow from one
+    staged = [l for l in every if l["id"] not in twins and l["kind"] != "X"]
     room = chain.room()
     by_link: Dict[int, List[Dict]] = defaultdict(list)
     for l in staged:
@@ -102,6 +145,7 @@ def plan(root: Path, chain: Chain) -> Dict:
                           "staged": sorted(set(ids)), "count": len(set(ids))})
     return {"room": room, "links": links, "no_link": [l["id"] for l in by_link.get(0, [])],
             "contested": contested, "moves": moves, "staged": len(staged), "twins": twins,
+            "rejected": rejected, "inherited": inherited,
             "folders": dict(Counter(l["folder"] for l in staged)),
             "fails": sum(1 for l in staged if not l["ok"])}
 
@@ -112,8 +156,11 @@ def render_plan(p: Dict, chain: Chain, only: int = 0) -> str:
            "it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain "
            "lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).", "",
            f"**{p['staged']:,} staged lines** wait, {p['fails']} of them failing the audit; "
-           f"{len(p['no_link'])} name no link. {len(p['twins'])} more are a second staging of a fact (their Belongs "
-           f"to cell says \"staged again as\") and are not counted here. The phone's own runs (`2026-12-04-fold7-runs`, "
+           f"{len(p['no_link'])} name no link. Not counted here: {len(p['twins'])} that are a second staging of a "
+           f"fact (their Belongs to cell says \"staged again as\") and {len(p['rejected'])} claims the checkers "
+           f"rejected (X lines: kept so the same claim is not staged again, never folded in). "
+           f"{len(p['inherited'])} logic and conclusion lines that name no link are counted under the link most of "
+           f"the staged lines they follow from belong to. The phone's own runs (`2026-12-04-fold7-runs`, "
            f"`2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.", ""]
     out += ["## Room on each page", "", "| Page | Bytes | Budget | Free | |", "|---|---|---|---|---|"]
     for r in p["room"]:

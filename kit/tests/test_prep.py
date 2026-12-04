@@ -90,6 +90,30 @@ class PrepTest(unittest.TestCase):
         self.assertFalse(waiting & set(p["twins"]))
         self.assertIn("staged again as", text)
 
+    def test_the_plan_counts_only_what_waits(self):
+        """A rejected claim (an X line) is kept so it is not staged again, and never waits; a logic or conclusion
+        line with no link of its own is counted where most of the staged lines it follows from belong."""
+        from f7kit import plan
+        self.assertEqual(plan.named_staged("HD10–HD13, RL9; rejected HX2–HX4"), ["HD10", "HD11", "HD12", "HD13", "RL9"])
+        self.assertEqual(plan.named_staged("RD36-38 and QAD5"), ["RD36", "RD37", "RD38", "QAD5"])
+        lines = [{"id": "ZD1", "kind": "D", "links": [5], "from": ""}, {"id": "ZD2", "kind": "D", "links": [10], "from": ""},
+                 {"id": "ZD3", "kind": "D", "links": [10], "from": ""}, {"id": "ZD4", "kind": "D", "links": [], "from": ""},
+                 {"id": "ZL1", "kind": "L", "links": [], "from": "ZD1, ZD2, ZD3"},
+                 {"id": "ZL2", "kind": "L", "links": [], "from": "ZD1, ZD2"},        # a tie: the first named wins
+                 {"id": "ZC1", "kind": "C", "links": [], "from": "ZL1"},             # through a logic line
+                 {"id": "ZL3", "kind": "L", "links": [], "from": "ZD4, the phone"},  # nothing to take a link from
+                 {"id": "ZO1", "kind": "O", "links": [], "from": "ZD1"}]             # an open item keeps its own
+        self.assertEqual(plan.inherit_links(lines), ["ZL1", "ZL2", "ZC1"])
+        self.assertEqual({l["id"]: l["links"] for l in lines if l["kind"] != "D"},
+                         {"ZL1": [10], "ZL2": [5], "ZC1": [10], "ZL3": [], "ZO1": []})
+        c = Chain()
+        p = plan.plan(c.root, c)
+        waiting = {i for l in p["links"] for i in l["lines"]} | set(p["no_link"])
+        self.assertTrue(p["rejected"])
+        self.assertFalse(waiting & set(p["rejected"]))
+        self.assertTrue(set(p["inherited"]) <= waiting)
+        self.assertIn("claims the checkers rejected", plan.render_plan(p, c))
+
 
 if __name__ == "__main__":
     unittest.main()
