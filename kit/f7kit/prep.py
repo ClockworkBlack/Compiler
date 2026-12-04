@@ -28,16 +28,48 @@ MD_LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 # Personal details the repository must never hold (CLAUDE.md): a check, not proof they are absent.
 PRIVATE = {
     # a clock time with its zone, or an offset; a bare "PST" can be a parameter name (Samsung's SSRM "PST … (W:15)")
+    # ... or a zone by its tz database name (America/Chicago), which is not the region pair "Asia/Pacific"
     "time zone": re.compile(r"\b\d{1,2}(:\d\d)? ?([ap]\.?m\.? ?)?(EST|EDT|CST|CDT|MST|MDT|PST|PDT)\b|"
-                            r"\b(GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s"),
+                            r"\b(GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s|"
+                            r"\b(America|Europe|Asia|Australia|Pacific|Africa|Atlantic|Indian)/"
+                            r"(?!(?:Pacific|Europe|Africa|America|Asia)\b)[A-Z][A-Za-z_]+\b"),
     "local clock time": re.compile(r"\b\d{1,2} (Dec|Nov|Jan)\w* \d{1,2}:\d[\dx]\b|\(chat, [^)]*\d:\d"),
     # not a HIDL interface name such as vendor.samsung.hardware.thermal@1.0 or health@2.1-service
     "e-mail address": re.compile(r"[\w.+-]+@(?!\d+\.\d)[\w-]+\.[\w.]+"),
     # a session's scratch path or a home directory; /data/local/tmp and a program's own /tmp file are facts
-    "home or temp path": re.compile(r"(/home/\w|/root/|/tmp/claude|/storage/emulated/\d/(?!Download/F7))"),
+    # (a path starts after a space, a quote or a bracket: docs.example.com/nav/home/x.html is a web address)
+    "home or temp path": re.compile(r"(?<![\w./-])(/home/\w|/root/|/tmp/claude|"
+                                    r"/storage/emulated/\d/(?!Download/F7))"),
     # a Samsung serial: R + 10 capitals and digits, at least two digits (not a word such as Reproducible)
     "device serial": re.compile(r"\bR(?=[A-Z0-9]*\d[A-Z0-9]*\d)[A-Z0-9]{10}\b|\bserialno[=:]\s*\w+"),
 }
+
+
+# Whole files of the inbox are scanned too, not only their staged rows: a verification note or a script beside
+# a slice is as public as the slice. The files this module writes quote staged rows, which are checked as rows.
+SCANNED_TYPES = (".md", ".tsv", ".csv", ".txt", ".sh", ".py", ".json", ".jsonl")
+NOT_SCANNED = ("AUDIT.md", "audit.json")
+
+
+def scan_files(root: Path) -> List[Dict]:
+    """Every line of an inbox file that holds a possible personal detail: {where, what, text}. A local clock
+    time alone is allowed (as in a staged row), so it is not looked for here."""
+    found = []
+    for path in sorted((root / INBOX).rglob("*"), key=lambda p: p.parts):
+        if not path.is_file() or path.suffix not in SCANNED_TYPES or path.name in NOT_SCANNED:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        rel = posix(path.relative_to(root))
+        for n, line in enumerate(text.splitlines(), 1):
+            for name, pattern in PRIVATE.items():
+                m = pattern.search(line) if name != "local clock time" else None
+                if m:
+                    found.append({"where": f"{rel}:{n}", "what": f"possible {name}",
+                                  "text": line[max(0, m.start() - 40):m.end() + 40].strip()})
+    return found
 
 
 # ── the pool ────────────────────────────────────────────────────────────────
@@ -214,7 +246,7 @@ def audit(root: Path, chain: Chain) -> Dict:
             l["judge"] = {v: x["v"] for v, x in j.get("verdicts", {}).items()}
             l["judge_reasons"] = {v: x["r"] for v, x in j.get("verdicts", {}).items() if x["v"] != "pass"}
             l["judge_run"] = j.get("run", "")
-    return {"staged": lines, "queue": queue}
+    return {"staged": lines, "queue": queue, "files": scan_files(root)}
 
 
 def render_audit(result: Dict) -> str:
@@ -229,7 +261,13 @@ def render_audit(result: Dict) -> str:
            f"- Staged lines: {len(staged)}; pass: {len(staged) - len(bad)}; fail: {len(bad)}.",
            f"- Lines that touch an existing chain line (compare them first): {len(touch)}.",
            "- Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; "
-           "every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.", ""]
+           "every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.",
+           f"- Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal "
+           f"details: {len(result.get('files', []))} line(s) to fix.", ""]
+    if result.get("files"):
+        out += ["## Personal details outside the staged rows", "", "| Where | What | Text |", "|---|---|---|"]
+        out += [f"| `{f['where']}` | {f['what']} | {f['text'].replace('|', '/')} |" for f in result["files"]]
+        out.append("")
     if bad:
         out += ["## Fails", "", "| ID | Where | Problems |", "|---|---|---|"]
         out += [f"| {l['id']} | `{l['where']}` | {'; '.join(l['problems']).replace('|', '/')} |" for l in bad]

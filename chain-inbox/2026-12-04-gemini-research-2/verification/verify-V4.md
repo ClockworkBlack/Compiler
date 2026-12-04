@@ -15,7 +15,7 @@ How I got there:
 - **Perfetto.** The GitHub copy (google/perfetto main): `docs/data-sources/gpu.md`, `docs/concepts/config.md`, `docs/data-sources/battery-counters.md`, `perfetto.rc`, `src/traced/probes/ftrace/ftrace_config_muxer.cc`, `src/traced/probes/power/android_power_data_source.cc`. perfetto.dev itself was not opened.
 - **Adreno kernel driver.** Samsung's public Galaxy S25+ (pa2q, SM8750) kernel copy that T2 used: `raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/main/vendor/qcom/opensource/graphics-kernel/` (`kgsl_pwrctrl.c`, `kgsl_trace.h`, `kgsl_power_trace.h`, `kgsl.c`, `kgsl_device.h`, `adreno-gpulist.h`).
 - **Unreachable.** The microsoft/onnxruntime issue page and forum.developer.samsung.com were blocked or did not resolve. The web search engines in OpenResearch failed; WebSearch worked for two queries.
-- **Local copies** are in /tmp/claude-0/-home-user-Compiler/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/scratchpad/v4/ (sep/, fw/, cdd/, pf/, kgsl/).
+- **Local copies** are in the checking session's scratch folder (not kept; `v4/`) (sep/, fw/, cdd/, pf/, kgsl/).
 - **Our data:** `chain-inbox/2026-12-04-fold7-runs/data.md` RD4, RD5, RD6; the previous round's data.md GD14, GD29, GD48, GD50, GD58–GD63, GD67; verify-T3, T4 and T6; and the run-A log, `research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log`.
 
 Rule used throughout: an AOSP `allow` rule is the platform's grant. Samsung's vendor policy can label sysfs nodes differently and so take access away, and we cannot read that policy. So any access not seen on the phone is written "allowed by AOSP, untested on Samsung".

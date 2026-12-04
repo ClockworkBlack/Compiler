@@ -5,6 +5,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 - Staged lines: 3361; pass: 3361; fail: 0.
 - Lines that touch an existing chain line (compare them first): 1159.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
+- Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
 ## Touches the chain
 

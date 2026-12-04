@@ -806,10 +806,14 @@ def cmd_chain(args) -> int:
                 print(f"wrote {name}")
         result = prep.write_audit(root, c)
         bad = [l for l in result["staged"] if not l["ok"]]
-        print(f"audit: {len(result['staged'])} staged lines, {len(bad)} fail (chain-inbox/AUDIT.md)")
+        files = result.get("files", [])
+        print(f"audit: {len(result['staged'])} staged lines, {len(bad)} fail; whole files: {len(files)} line(s) with "
+              f"a possible personal detail (chain-inbox/AUDIT.md)")
         for l in bad:
             print(f"  {l['id']} {l['where']}: {'; '.join(l['problems'])}")
-        return 1 if bad and args.action == "audit" else 0
+        for f in files:
+            print(f"  {f['where']}: {f['what']}: {f['text']}")
+        return 1 if (bad or files) and args.action == "audit" else 0
     elif args.action == "queue":
         ix = chainindex.Index(c)
         if not terms:

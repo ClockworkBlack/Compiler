@@ -4,9 +4,9 @@ Scope: every claim in Part 2 of the Gemini Deep Research report of 4 Dec 2026 ([
 
 Network note: curl was refused by the proxy (HTTP 403) for proceedings.mlsys.org, par.nsf.gov and arxiv.org. support.benchmarks.ul.com does not resolve for WebFetch. I read every page through the OpenResearch fetch tool instead. The UL pages needed `render`, and the par.nsf.gov PDF needed `render` after two time-outs. dl.acm.org returned HTTP 403 (browser check). Samsung's own spec pages showed no battery figure. The search engines mostly failed (tavily HTTP 432, ddg time-out).
 
-Statistics: scipy 1.18.1. **Warning for anyone re-running this:** `scipy.stats.nct.cdf` returns NaN at df = 1 with a large λ (e.g. df 1, λ 15). If you take the smallest n with power ≥ 0.8, a NaN silently skips n = 2 and inflates three cells. My first pass had that bug. The power below is computed by integrating over the χ² variable, with no `nct.cdf`. It agrees with `nct` to 1e-12 wherever `nct` is finite. Scripts are in /tmp/claude-0/-home-user-Compiler/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/scratchpad/v3/py/ (`pw2.py`, `power.py`, `ex.py`, `tau.py`).
+Statistics: scipy 1.18.1. **Warning for anyone re-running this:** `scipy.stats.nct.cdf` returns NaN at df = 1 with a large λ (e.g. df 1, λ 15). If you take the smallest n with power ≥ 0.8, a NaN silently skips n = 2 and inflates three cells. My first pass had that bug. The power below is computed by integrating over the χ² variable, with no `nct.cdf`. It agrees with `nct` to 1e-12 wherever `nct` is finite. Scripts are in the checking session's scratch folder (not kept; `v3/py/`) (`pw2.py`, `power.py`, `ex.py`, `tau.py`).
 
-Our data: [F7] lines come from /home/user/Compiler/chain-inbox/2026-12-04-fold7-runs/ (data.md RD1-RD43, timeline.tsv, readings.tsv, open.md). The previous round's statistics check is /home/user/Compiler/chain-inbox/2026-12-04-gemini-research/verification/verify-T7.md (GD113-GD116).
+Our data: [F7] lines come from chain-inbox/2026-12-04-fold7-runs/ (data.md RD1-RD43, timeline.tsv, readings.tsv, open.md). The previous round's statistics check is chain-inbox/2026-12-04-gemini-research/verification/verify-T7.md (GD113-GD116).
 
 ## 1. Claims
 

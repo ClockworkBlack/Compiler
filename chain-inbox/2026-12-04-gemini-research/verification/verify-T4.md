@@ -5,9 +5,9 @@ Checked 4 Dec 2026. The PDF table for T4-04 and T4-05 is garbled: the cells are 
 Hosts blocked from this session: android.googlesource.com (proxy 403), reddit.com (robots), gsmarena.com, samsung.com, filmot.com (bot check), youtube.com pages (429; oEmbed worked). Where a host was blocked, I say what I used instead.
 
 Our own evidence used throughout:
-- `/home/user/Compiler/chain-inbox/2026-12-04-fold7-runs/charging-events.tsv` and data.md RD6, RD12, RD14, RD36.
-- The Samsung SM8750 kernel mirror (Galaxy S25+, GoRhanHee/android_kernel_samsung_sm8750_pa2q, commit 72b1dfeb, 20 Sep 2026). Report 12 had already downloaded it to `/tmp/claude-0/-home-user-Compiler/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/scratchpad/w6dl/GoRhanHee_android_kernel_samsung_sm8750_pa2q`.
-- The AOSP frameworks/base GitHub mirror (main), saved to `/tmp/claude-0/-home-user-Compiler/9b125f40-dfcc-513a-87c2-1c304e3d3a5a/scratchpad/gem/t4dl/`.
+- `chain-inbox/2026-12-04-fold7-runs/charging-events.tsv` and data.md RD6, RD12, RD14, RD36.
+- The Samsung SM8750 kernel mirror (Galaxy S25+, GoRhanHee/android_kernel_samsung_sm8750_pa2q, commit 72b1dfeb, 20 Sep 2026). Report 12 had already downloaded it to the checking session's scratch folder (not kept; `w6dl/GoRhanHee_android_kernel_samsung_sm8750_pa2q`).
+- The AOSP frameworks/base GitHub mirror (main), saved to the checking session's scratch folder (not kept; `gem/t4dl/`).
 
 ## Claims
 

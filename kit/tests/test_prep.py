@@ -26,6 +26,31 @@ class PrepTest(unittest.TestCase):
         self.assertFalse(prep.PRIVATE["time zone"].search('SSRM "PST … (W:15)"'))
         self.assertFalse(prep.PRIVATE["home or temp path"].search("/data/local/tmp/dolphin and /tmp/perf-1.map"))
         self.assertTrue(prep.PRIVATE["home or temp path"].search("/home/user/x"))
+        self.assertTrue(prep.PRIVATE["home or temp path"].search("saved to `/tmp/claude-0/x/scratchpad/y`"))
+        self.assertFalse(prep.PRIVATE["home or temp path"].search("https://docs.example.com/nav/home/sdp.html"))
+        self.assertTrue(prep.PRIVATE["time zone"].search("TZ=America/Chicago"))
+        self.assertFalse(prep.PRIVATE["time zone"].search("sold in Asia/Pacific and Europe/Africa"))
+
+    def test_whole_inbox_files_hold_no_personal_detail(self):
+        """A note, a table or a script beside a slice is as public as the slice: every file is scanned."""
+        c = Chain()
+        self.assertEqual(prep.scan_files(c.root or c.folder.parent), [],
+                         "take the detail out of the file, then run python3 kit/f7.py chain prep")
+
+    def test_the_file_scan_finds_a_detail_outside_a_table(self):
+        import tempfile
+        from pathlib import Path
+        root = Path(tempfile.mkdtemp(prefix="f7-prep-"))
+        folder = root / "chain-inbox" / "2026-12-04-x"
+        folder.mkdir(parents=True)
+        (folder / "note.md").write_text("# Note\n\nCopies are in /tmp/claude-0/abc/scratchpad/x.\n\nSeen at 9 Dec 10:15.\n",
+                                        encoding="utf-8")
+        (folder / "run.sh").write_text("#!/bin/sh\n# mail someone@example.com\n", encoding="utf-8")
+        (root / "chain-inbox" / "AUDIT.md").write_text("| X | /home/user/x |\n", encoding="utf-8")
+        found = prep.scan_files(root)
+        self.assertEqual([(f["where"], f["what"]) for f in found],
+                         [("chain-inbox/2026-12-04-x/note.md:3", "possible home or temp path"),
+                          ("chain-inbox/2026-12-04-x/run.sh:2", "possible e-mail address")])
 
     def test_the_plan_is_current_and_names_every_link(self):
         """chain-inbox/PLAN.md is what `chain plan --write` writes now, and it has a row for every link."""
