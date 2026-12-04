@@ -72,3 +72,36 @@ jobs:
           npm ls --depth=0
           node cdkey.js --check
 
+
+  # The memory-map limit probe (kit/tools/maplimit). On the runner it must find exactly the limit that
+  # vm.max_map_count is set to, at two settings; then it is built for the phone with the runner's Android NDK
+  # and kept as an artifact (research/memory-maps/04, step 2).
+  maplimit:
+    name: f7-maplimit (Linux check, Android arm64 build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check on the runner
+        working-directory: kit/tools/maplimit
+        run: |
+          cc -O2 -Wall -Wextra -Werror -std=c11 -o maplimit-host maplimit.c
+          for want in 65530 70001; do
+            sudo sysctl -qw vm.max_map_count=$want
+            ./maplimit-host | tee out.txt
+            grep -qx "sysctl=$want" out.txt
+            grep -qx "limit=$want" out.txt
+          done
+      - name: Build for the phone (Android arm64, NDK)
+        working-directory: kit/tools/maplimit
+        run: |
+          NDK="${ANDROID_NDK_LATEST_HOME:-${ANDROID_NDK_HOME:-$ANDROID_NDK_ROOT}}"
+          test -d "$NDK" || { echo "no Android NDK on this runner"; exit 1; }
+          "$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android29-clang" \
+            -O2 -Wall -Wextra -Werror -std=c11 -Wl,-z,max-page-size=16384 -o f7-maplimit maplimit.c
+          file f7-maplimit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f7-maplimit-android-arm64
+          path: kit/tools/maplimit/f7-maplimit
+          if-no-files-found: error

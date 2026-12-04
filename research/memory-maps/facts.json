@@ -1,0 +1,1262 @@
+{
+ "schema": "f7-facts/1",
+ "topic": "memory-maps",
+ "title": "Memory maps on the Galaxy Z Fold 7: what fills them, and the limit",
+ "updated": "2026-12-03",
+ "phone": "Galaxy Z Fold 7 SM-F966U1, 16 GB, Android 16 (SDK 36), Qualcomm driver 512.800.39 (0x80320027)",
+ "how_to_read": [
+  "One record per fact. 'statement' says it in words; 'value' and 'unit' hold the number where there is one.",
+  "'label' says where it comes from (the repository's labels, below); 'status' says how far it is known (below).",
+  "'source' points at the evidence: a key of 'sources' with the line or function ('at') and the passage ('quote').",
+  "'rests_on' lists the facts it is built on: ids in this file, or ledger:<id> for the claims ledger (research/fps/08-claims-ledger.md). Follow them down to measurements and source code.",
+  "'supersedes' lists older statements in other files that this fact replaces; 'used_by' lists the kit code that carries it; 'settle' says how to turn an inference or an open question into a measurement.",
+  "When a measurement replaces a record, keep the old one with status 'superseded' and 'superseded_by', and add the new one. kit/tests/test_maps.py checks every link."
+ ],
+ "labels": {
+  "[F7]": "the owner's Fold 7, from its own logs",
+  "[8E]": "another Snapdragon 8 Elite / Adreno 830 device",
+  "[other]": "other hardware, including this repository's Linux test machine",
+  "[doc]": "source code or documentation",
+  "[vendor]": "a maker's statement",
+  "[report]": "someone's write-up",
+  "[inferred]": "follows from the facts in rests_on",
+  "[lead]": "unverified, or an open question"
+ },
+ "statuses": {
+  "measured": "a number from a log or a run; source names the file and line",
+  "read": "stated in source code or documentation; source quotes it",
+  "inferred": "follows from rests_on; the statement says how",
+  "open": "not known; settle says how to find out",
+  "superseded": "replaced by the record in superseded_by"
+ },
+ "sources": {
+  "f7-log-2026-12-01-2330": {
+   "kind": "log",
+   "label": "[F7]",
+   "where": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+   "about": "Ocarina of Time on the Banana Native F7 test build 775548b (before build 3), the owner's Fold 7, 1 December 2026, 23:30, started at thermal status 4"
+  },
+  "probe-run-2026-12-03": {
+   "kind": "result",
+   "label": "[other]",
+   "where": "research/memory-maps/results/2026-12-03-maplimit-linux-test-machine.txt",
+   "about": "f7-maplimit on the Linux test machine"
+  },
+  "ci-run-2026-12-03": {
+   "kind": "result",
+   "label": "[other]",
+   "where": "research/memory-maps/results/2026-12-03-maplimit-github-runner.txt",
+   "about": "f7-maplimit in the Kit tests workflow on GitHub's runner (run 47126711369), and its Android arm64 build"
+  },
+  "fps06": {
+   "kind": "report",
+   "where": "research/fps/06-memory-and-platform-stability.md"
+  },
+  "ack-6.6-mm.h": {
+   "kind": "source code",
+   "where": "https://android.googlesource.com/kernel/common/+/refs/heads/android15-6.6/include/linux/mm.h",
+   "read": "2026-12-03"
+  },
+  "ack-6.6-pgsize_migration.c": {
+   "kind": "source code",
+   "where": "https://android.googlesource.com/kernel/common/+/refs/heads/android15-6.6/mm/pgsize_migration.c",
+   "read": "2026-12-03"
+  },
+  "linux-6.6-mmap.c": {
+   "kind": "source code",
+   "where": "https://github.com/torvalds/linux/blob/v6.6/mm/mmap.c",
+   "read": "2026-12-03"
+  },
+  "linux-6.6-dma-buf.c": {
+   "kind": "source code",
+   "where": "https://github.com/torvalds/linux/blob/v6.6/drivers/dma-buf/dma-buf.c",
+   "read": "2026-12-03"
+  },
+  "kgsl-sm8250": {
+   "kind": "source code",
+   "where": "https://github.com/LineageOS/android_kernel_oneplus_sm8250/tree/lineage-21/drivers/gpu/msm",
+   "read": "2026-12-03",
+   "about": "kgsl.c and kgsl_sharedmem.c of an older Qualcomm kernel (Snapdragon 865)"
+  },
+  "aosp-sepolicy-genfs": {
+   "kind": "source code",
+   "where": "https://android.googlesource.com/platform/system/sepolicy/+/refs/heads/main/private/genfs_contexts",
+   "read": "2026-12-03"
+  },
+  "aosp-sepolicy-init.te": {
+   "kind": "source code",
+   "where": "https://android.googlesource.com/platform/system/sepolicy/+/refs/heads/main/private/init.te",
+   "read": "2026-12-03"
+  },
+  "aosp-sepolicy-vendor_init.te": {
+   "kind": "source code",
+   "where": "https://android.googlesource.com/platform/system/sepolicy/+/refs/heads/main/private/vendor_init.te",
+   "read": "2026-12-03"
+  },
+  "aosp-sepolicy-shell.te": {
+   "kind": "source code",
+   "where": "https://android.googlesource.com/platform/system/sepolicy/+/refs/heads/main/private/shell.te",
+   "read": "2026-12-03"
+  },
+  "aosp-init.rc": {
+   "kind": "source code",
+   "where": "https://android.googlesource.com/platform/system/core/+/refs/heads/main/rootdir/init.rc",
+   "read": "2026-12-03"
+  },
+  "scudo-config": {
+   "kind": "source code",
+   "where": "https://android.googlesource.com/platform/external/scudo/+/refs/heads/main/config/custom_scudo_config.h",
+   "read": "2026-12-03"
+  },
+  "scudo-secondary": {
+   "kind": "source code",
+   "where": "https://android.googlesource.com/platform/external/scudo/+/refs/heads/main/standalone/secondary.h",
+   "read": "2026-12-03"
+  },
+  "vulkan-spec-memory": {
+   "kind": "documentation",
+   "where": "https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-host"
+  },
+  "banana-memory.md": {
+   "kind": "documentation",
+   "label": "[8E] for its measurements",
+   "where": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md",
+   "read": "2026-12-03"
+  },
+  "banana-pr776": {
+   "kind": "source code",
+   "where": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/776",
+   "about": "dm/gfx/vk_android/vka_hostmem.c; carried by the F7 build (banana/picks.tsv)"
+  },
+  "banana-env-switches": {
+   "kind": "documentation",
+   "where": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
+  },
+  "banana-issue-357": {
+   "kind": "report",
+   "where": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/issues/357"
+  },
+  "ledger": {
+   "kind": "report",
+   "where": "research/fps/08-claims-ledger.md",
+   "about": "ids written ledger:<claim id>"
+  }
+ },
+ "facts": [
+  {
+   "id": "maps-limit-kernel-default",
+   "statement": "Linux's default limit on memory maps (VMAs) per process is 65,530: DEFAULT_MAX_MAP_COUNT = USHRT_MAX - MAPCOUNT_ELF_CORE_MARGIN, with a margin of 5.",
+   "value": 65530,
+   "unit": "memory maps per process",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "ack-6.6-mm.h",
+     "at": "DEFAULT_MAX_MAP_COUNT",
+     "quote": "#define DEFAULT_MAX_MAP_COUNT (USHRT_MAX - MAPCOUNT_ELF_CORE_MARGIN)"
+    }
+   ],
+   "rests_on": [],
+   "used_by": [
+    "kit/f7kit/maps.py KERNEL_DEFAULT_LIMIT"
+   ],
+   "doc": "02-the-fold-7-limit.md#1-where-65530-comes-from"
+  },
+  {
+   "id": "maps-limit-why",
+   "statement": "The number comes from ELF core dumps, which once held one section per VMA in an unsigned 16-bit count; the kernel's own comment says extended numbering means the 16-bit bound 'is not a hard limit any more'.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "ack-6.6-mm.h",
+     "at": "comment above MAPCOUNT_ELF_CORE_MARGIN",
+     "quote": "ELF extended numbering allows more than 65535 sections, so 16-bit bound is not a hard limit any more."
+    }
+   ],
+   "rests_on": [
+    "maps-limit-kernel-default"
+   ],
+   "doc": "02-the-fold-7-limit.md#1-where-65530-comes-from"
+  },
+  {
+   "id": "maps-limit-check-split",
+   "statement": "A split of a VMA (part of an mprotect, a munmap in the middle, a madvise that changes flags) is refused with ENOMEM once the process holds the limit: map_count >= sysctl_max_map_count.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "linux-6.6-mmap.c",
+     "at": "split_vma(), do_vmi_align_munmap()",
+     "quote": "if (vma->vm_mm->map_count >= sysctl_max_map_count) return -ENOMEM;"
+    },
+    {
+     "ref": "probe-run-2026-12-03",
+     "at": "runs 1 and 2",
+     "quote": "maps_at_stop=65530 (limit 65530); maps_at_stop=70001 (limit 70001)"
+    },
+    {
+     "ref": "ci-run-2026-12-03",
+     "at": "runs 1 and 2",
+     "quote": "maps_at_stop=65530 (limit 65530); maps_at_stop=70001 (limit 70001)"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#1-what-the-kernel-counts",
+   "note": "Also measured on Linux 6.18 and 7.0 [other] by f7-maplimit."
+  },
+  {
+   "id": "maps-limit-check-mmap",
+   "statement": "A new mmap is refused only when the process already holds more than the limit (map_count > sysctl_max_map_count), so one more map fits after a split was refused and the count can end one above the limit.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "linux-6.6-mmap.c",
+     "at": "do_mmap()",
+     "quote": "if (mm->map_count > sysctl_max_map_count) return -ENOMEM;"
+    },
+    {
+     "ref": "probe-run-2026-12-03",
+     "at": "runs 1 and 2",
+     "quote": "mmap_after_refusal=1"
+    },
+    {
+     "ref": "ci-run-2026-12-03",
+     "at": "runs 1 and 2",
+     "quote": "mmap_after_refusal=1"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#1-what-the-kernel-counts",
+   "note": "Also measured on Linux 6.18 and 7.0 [other] by f7-maplimit."
+  },
+  {
+   "id": "maps-merge-rules",
+   "statement": "The kernel merges two touching VMAs only if their flags are equal (soft-dirty aside), they map the same file (or none) at offsets that run on, their anon_vma is compatible, neither has a close handler where the merge would remove one, and their userfaultfd context and anonymous name match.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "linux-6.6-mmap.c",
+     "at": "is_mergeable_vma(), is_mergeable_anon_vma(), can_vma_merge_before/after()"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#2-when-two-neighbours-merge"
+  },
+  {
+   "id": "maps-limit-who-may-set",
+   "statement": "On Android, /proc/sys/vm/max_map_count has its own SELinux type proc_max_map_count. AOSP's policy lets init write it; vendor_init may write only a few /proc/sys/vm files (page-cluster) and not this one; no app domain and not the shell domain may read it.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "aosp-sepolicy-genfs",
+     "at": "genfscon proc /sys/vm/max_map_count",
+     "quote": "genfscon proc /sys/vm/max_map_count u:object_r:proc_max_map_count:s0"
+    },
+    {
+     "ref": "aosp-sepolicy-init.te",
+     "at": "proc_max_map_count:file w_file_perms"
+    },
+    {
+     "ref": "aosp-sepolicy-vendor_init.te",
+     "at": "/proc/sys/vm rules",
+     "quote": "allow vendor_init proc_page_cluster:file w_file_perms;"
+    },
+    {
+     "ref": "aosp-sepolicy-shell.te",
+     "at": "the proc types shell may read"
+    }
+   ],
+   "rests_on": [],
+   "doc": "02-the-fold-7-limit.md#2-who-may-change-it-on-android"
+  },
+  {
+   "id": "maps-limit-aosp-not-set",
+   "statement": "AOSP's init.rc does not write vm.max_map_count; it writes mmap_min_addr, overcommit_memory, min_free_order_shift and watermark_boost_factor.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "aosp-init.rc",
+     "at": "on init / on boot"
+    }
+   ],
+   "rests_on": [],
+   "doc": "02-the-fold-7-limit.md#2-who-may-change-it-on-android"
+  },
+  {
+   "id": "maps-sysctl-app-denied",
+   "statement": "On the Fold 7, Banana Native's read of /proc/sys/vm/max_map_count was refused (errno 13) and it assumed 65,530. The same refusal is recorded on an Honor and a Xiaomi phone.",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 105",
+     "quote": "vm.max_map_count: /proc/sys/vm/max_map_count could not be read (open, errno 13): 65530, the kernel's default, assumed"
+    }
+   ],
+   "rests_on": [
+    "ledger:memory-stability-11"
+   ],
+   "doc": "02-the-fold-7-limit.md#3-why-nobody-can-read-it"
+  },
+  {
+   "id": "maps-sysctl-adb-expected-denied",
+   "statement": "adb shell is expected to be refused too ('Permission denied'), because AOSP gives the shell domain read access to 15 named /proc types and proc_max_map_count is not one of them. Not yet tried on the Fold 7 (Samsung may add rules).",
+   "label": "[inferred]",
+   "status": "inferred",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "aosp-sepolicy-shell.te",
+     "at": "allow shell { proc_asound ... proc_zoneinfo }:file r_file_perms;"
+    }
+   ],
+   "rests_on": [
+    "maps-limit-who-may-set"
+   ],
+   "supersedes": [
+    {
+     "file": "research/fps/06-memory-and-platform-stability.md",
+     "line": 135,
+     "said": "The kit's `doctor` tries `cat /proc/sys/vm/max_map_count` over adb."
+    },
+    {
+     "file": "research/fps/06-memory-and-platform-stability.md",
+     "line": 294,
+     "said": "What is `vm.max_map_count` on the owner's phone? | The kit's `doctor`, if adb may read the file"
+    },
+    {
+     "file": "kit/f7kit/doctor.py",
+     "said": "printed whatever cat returned as '<text> memory maps per process'"
+    }
+   ],
+   "used_by": [
+    "kit/f7kit/maps.py judge_sysctl()",
+    "kit/f7kit/doctor.py max_map_count check"
+   ],
+   "doc": "02-the-fold-7-limit.md#3-why-nobody-can-read-it",
+   "settle": "python3 kit/f7.py doctor (the max_map_count line) or adb shell cat /proc/sys/vm/max_map_count"
+  },
+  {
+   "id": "maps-crash-points-fit",
+   "statement": "Published crash points of the memory-map crash sit 30 to 746 lines above 65,530 (Odin 3: 66,071 and 66,084; #357: 66,085; Pokopia: 66,083; Galaxy S25 on Turnip: 66,160; #236, S25: 66,276; #265, #338, #349: 65,560-66,276), which is the size of one phone's '[page size compat]' lines: the limit is 65,530 real maps on all of them.",
+   "label": "[inferred]",
+   "status": "inferred",
+   "device": "AYN Odin 3; Galaxy S25 (SM-S931W); others as reported upstream",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "banana-memory.md",
+     "at": "the memory-map crash"
+    },
+    {
+     "ref": "fps06",
+     "at": "section 3.4"
+    }
+   ],
+   "rests_on": [
+    "maps-limit-kernel-default",
+    "maps-pad-lines-not-vmas",
+    "maps-pad-lines-fold7",
+    "maps-limit-check-split",
+    "ledger:memory-stability-07",
+    "ledger:memory-stability-10"
+   ],
+   "supersedes": [
+    {
+     "file": "research/fps/06-memory-and-platform-stability.md",
+     "line": 135,
+     "said": "The project places the failures of three reports, this S25 among them, at 65,560-66,276 maps [8E]."
+    }
+   ],
+   "doc": "02-the-fold-7-limit.md#4-lines-that-are-not-maps",
+   "note": "The crash points are [8E] figures from upstream logs; the reading of the excess as pad lines is the inference."
+  },
+  {
+   "id": "maps-limit-fold7",
+   "statement": "The Fold 7's limit is 65,530 memory maps per process, almost certainly: the kernel default, which only init may change, which stock Android does not change, and which the crashes on the same chip (Samsung's S25 among them) fit. Not read on the phone.",
+   "value": 65530,
+   "unit": "memory maps per process",
+   "label": "[inferred]",
+   "status": "inferred",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-03",
+   "source": [],
+   "rests_on": [
+    "maps-limit-kernel-default",
+    "maps-limit-who-may-set",
+    "maps-limit-aosp-not-set",
+    "maps-sysctl-app-denied",
+    "maps-crash-points-fit"
+   ],
+   "used_by": [
+    "kit/f7kit/maps.py FOLD7_LIMIT",
+    "kit/f7kit/maps.py FOLD7_LIMIT_STATUS"
+   ],
+   "doc": "02-the-fold-7-limit.md#the-answer",
+   "settle": "python3 kit/f7.py maps limit --probe f7-maplimit (research/memory-maps/04, step 2); then set value, label [F7], status measured, and keep this record as superseded"
+  },
+  {
+   "id": "maps-probe-method",
+   "statement": "f7-maplimit finds the limit without root by splitting one reserved range until the kernel refuses, then counting its own maps without the lines that are not maps. On this repository's test machine and on GitHub's runner (Linux 6.18 and 7.0) it found exactly the set limit (65,530, and 70,001 after raising it), and one more new map fit after the refusal; a run takes 0.2 s on the test machine. It has not run on the phone yet.",
+   "label": "[other]",
+   "status": "measured",
+   "device": "this repository's Linux test machine: a cloud VM, x86-64, Linux 6.18.44; and GitHub's runner for the Kit tests workflow: x86-64, Linux 7.0.0-1020-azure",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "probe-run-2026-12-03",
+     "at": "runs 1 to 3"
+    },
+    {
+     "ref": "ci-run-2026-12-03",
+     "at": "runs 1 and 2"
+    }
+   ],
+   "rests_on": [
+    "maps-limit-check-split",
+    "maps-limit-check-mmap",
+    "maps-pad-lines-not-vmas"
+   ],
+   "used_by": [
+    "kit/tools/maplimit/maplimit.c",
+    "kit/f7kit/maps.py parse_probe()",
+    "kit/f7kit/cli.py maps limit"
+   ],
+   "doc": "02-the-fold-7-limit.md#6-how-to-measure-it-f7-maplimit"
+  },
+  {
+   "id": "maps-pad-lines-not-vmas",
+   "statement": "On Android kernels with 16 KB page-size compatibility on a 4 KB kernel, /proc/<pid>/maps prints an extra '[page size compat]' line for each padded library segment. It is printed from a copy on the stack, is not a VMA and does not count against the limit. The feature is on by default (/sys/kernel/mm/pgsize_migration/enabled).",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "ack-6.6-pgsize_migration.c",
+     "at": "show_map_pad_vma()",
+     "quote": "pad does not belong to the VMA tree"
+    }
+   ],
+   "rests_on": [],
+   "used_by": [
+    "kit/f7kit/maps.py PAD_MARK",
+    "kit/tools/maplimit/maplimit.c PAD_MARK"
+   ],
+   "doc": "02-the-fold-7-limit.md#4-lines-that-are-not-maps"
+  },
+  {
+   "id": "maps-pad-mark",
+   "statement": "The text of those lines is '[page size compat]'.",
+   "value": "[page size compat]",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "lines 1086 and 1091",
+     "quote": "---p <=64K [page size compat]"
+    }
+   ],
+   "rests_on": [
+    "maps-pad-lines-not-vmas"
+   ],
+   "used_by": [
+    "kit/f7kit/maps.py PAD_MARK"
+   ],
+   "doc": "02-the-fold-7-limit.md#4-lines-that-are-not-maps"
+  },
+  {
+   "id": "maps-pad-lines-fold7",
+   "statement": "Banana Native's map table on the Fold 7 shows at least 631 '[page size compat]' lines: 463 of 64 KiB or less and 168 of 4 KiB or less (a table lists only its largest groups, so this is a floor). Their presence proves the Fold 7's kernel has the feature on.",
+   "value": 631,
+   "unit": "lines (at least)",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "lines 1086 and 1091",
+     "quote": "maps outside #5: 463 maps ... [page size compat]; maps outside #10: 168 maps ... [page size compat]"
+    }
+   ],
+   "rests_on": [
+    "maps-pad-lines-not-vmas"
+   ],
+   "used_by": [
+    "kit/f7kit/maps.py pad_lines()"
+   ],
+   "doc": "02-the-fold-7-limit.md#4-lines-that-are-not-maps"
+  },
+  {
+   "id": "maps-fold7-page-size",
+   "statement": "The Fold 7's kernel uses pages of 4 KiB: Banana Native tracks dirty pages 'by pages of 4 KiB'.",
+   "value": 4096,
+   "unit": "bytes",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 301",
+     "quote": "dirty tracking by pages of 4 KiB"
+    }
+   ],
+   "rests_on": [],
+   "doc": "02-the-fold-7-limit.md#4-lines-that-are-not-maps"
+  },
+  {
+   "id": "maps-banana-counts-lines",
+   "statement": "Banana Native's 'memory maps: N of L' counts lines of /proc/self/maps, so N includes the '[page size compat]' lines and reads at least 631 too high on the Fold 7; its percent reads about 1 point high.",
+   "label": "[inferred]",
+   "status": "inferred",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 301 and every 'memory maps:' line"
+    },
+    {
+     "ref": "banana-memory.md",
+     "at": "map accounting"
+    }
+   ],
+   "rests_on": [
+    "maps-pad-lines-not-vmas",
+    "maps-pad-lines-fold7"
+   ],
+   "supersedes": [
+    {
+     "file": "research/fps/06-memory-and-platform-stability.md",
+     "line": 140,
+     "said": "**`memory maps: N of 65530`** in the Banana Native log (read as a count of maps)"
+    }
+   ],
+   "used_by": [
+    "kit/f7kit/maps.py analyze()"
+   ],
+   "doc": "02-the-fold-7-limit.md#4-lines-that-are-not-maps"
+  },
+  {
+   "id": "maps-crash-line-fold7",
+   "statement": "On the Fold 7 the first refusal is expected at about 65,530 + 631 = 66,161 of Banana Native's lines, not at 65,530.",
+   "value": 66161,
+   "unit": "lines in Banana Native's count",
+   "label": "[inferred]",
+   "status": "inferred",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-03",
+   "source": [],
+   "rests_on": [
+    "maps-limit-fold7",
+    "maps-banana-counts-lines",
+    "maps-limit-check-split"
+   ],
+   "used_by": [
+    "kit/f7kit/maps.py analyze() findings"
+   ],
+   "doc": "02-the-fold-7-limit.md#4-lines-that-are-not-maps"
+  },
+  {
+   "id": "maps-vulkan-scopes",
+   "statement": "Vulkan lets an app give the driver host-memory callbacks; each request carries a scope (command, object, cache, device, instance). Qualcomm's driver sends its object-scope blocks through the callbacks the app gives the device, which is how Banana Native counts (DM_VK_HOSTMEM=1) and places (the arena) them.",
+   "label": "[doc]",
+   "status": "read",
+   "device": "AYN Odin 3 (Snapdragon 8 Elite, Adreno 830), Android 15, Qualcomm driver 512.800.72 (0x80320048)",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "vulkan-spec-memory",
+     "at": "VkAllocationCallbacks, VkSystemAllocationScope"
+    },
+    {
+     "ref": "banana-memory.md",
+     "at": "DM_VK_HOSTMEM"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure",
+   "note": "The scope list is [doc]; the routing of Qualcomm's object-scope blocks was measured upstream [8E]."
+  },
+  {
+   "id": "maps-driver-blocks-per-pipeline",
+   "statement": "At the Castle Town gate with DM_VK_HOSTMEM=1, the Qualcomm driver held 2,629 object-scope blocks of 64 KiB or more (308.5 MiB), 253 cache-scope and 24 instance-scope blocks (2,906 in all) for 997 live pipelines: about 2.6 object blocks per pipeline.",
+   "value": 2.64,
+   "unit": "object-scope blocks of 64 KiB or more per live pipeline",
+   "label": "[8E]",
+   "status": "measured",
+   "device": "AYN Odin 3 (Snapdragon 8 Elite, Adreno 830), Android 15, Qualcomm driver 512.800.72 (0x80320048)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "banana-memory.md",
+     "at": "host blocks by scope",
+     "quote": "blocks of 64 KiB or more object 2629 (308.5 MiB ...) cache 253 ... instance 24 ...: 2906 blocks"
+    }
+   ],
+   "rests_on": [
+    "maps-vulkan-scopes",
+    "ledger:memory-stability-07"
+   ],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure"
+  },
+  {
+   "id": "maps-driver-blocks-content",
+   "statement": "Of 400 sampled driver blocks, 95 % began with zeros and 2 % with SPIR-V.",
+   "label": "[8E]",
+   "status": "measured",
+   "device": "AYN Odin 3 (Snapdragon 8 Elite, Adreno 830), Android 15, Qualcomm driver 512.800.72 (0x80320048)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "banana-memory.md",
+     "at": "sampled blocks"
+    }
+   ],
+   "rests_on": [
+    "maps-driver-blocks-per-pipeline"
+   ],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure"
+  },
+  {
+   "id": "maps-scudo-secondary-threshold",
+   "statement": "Android's allocator (Scudo, AndroidNormalConfig, 64-bit) serves requests up to 65,536 bytes from its primary allocator (largest class 0x10010 = 65,552 bytes with the 16-byte header), which adds no maps. Larger requests go to its secondary allocator, which maps each block separately.",
+   "value": 65536,
+   "unit": "bytes, the largest request kept off the secondary",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "scudo-config",
+     "at": "AndroidNormalConfig size classes",
+     "quote": "0x10010"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure",
+   "note": "An aligned request needs its alignment on top, so the threshold drops by it."
+  },
+  {
+   "id": "maps-scudo-guard-pages",
+   "statement": "Each secondary block is reserved with a guard page before and after it (no access), and its usable part is remapped read-write and named 'scudo:secondary'. A block alone is three VMAs; in a dense run the guards of neighbours merge, about two VMAs a block.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "scudo-secondary",
+     "at": "MapAllocator::allocate()",
+     "quote": "Blocks allocated will be preceded and followed by a guard page"
+    }
+   ],
+   "rests_on": [
+    "maps-merge-rules"
+   ],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure",
+   "note": "The three-and-two count follows from the layout and the merge rules [inferred]."
+  },
+  {
+   "id": "maps-scudo-cache",
+   "statement": "Scudo keeps at most 32 freed secondary blocks (each up to 2 MiB) for reuse, so a large count of secondary maps means live blocks.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "scudo-config",
+     "at": "secondary cache",
+     "quote": "DefaultMaxEntriesCount 32, DefaultMaxEntrySize 2UL << 20"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure"
+  },
+  {
+   "id": "maps-maps-per-pipeline-noarena",
+   "statement": "Without the arena the driver's blocks cost about 5 maps per pipeline (2.6 blocks times about 2). The Odin 3's crash session fits: 5,197 pipelines, 10,438 scudo:secondary blocks (947 MiB), 10,004 '---p' maps of 4 KiB or less and 7,757 of 64 KiB or less, about 28,000 of its 66,084 maps, 5.4 a pipeline.",
+   "value": 5.4,
+   "unit": "maps per pipeline (crash session)",
+   "label": "[inferred]",
+   "status": "inferred",
+   "device": "AYN Odin 3 (Snapdragon 8 Elite, Adreno 830), Android 15, Qualcomm driver 512.800.72 (0x80320048)",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "banana-memory.md",
+     "at": "the crash session, prewarm off"
+    }
+   ],
+   "rests_on": [
+    "maps-driver-blocks-per-pipeline",
+    "maps-scudo-secondary-threshold",
+    "maps-scudo-guard-pages"
+   ],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure"
+  },
+  {
+   "id": "maps-pipelines-kept",
+   "statement": "Banana Native's replay never destroys a pipeline during a session, so the driver's per-pipeline blocks accumulate.",
+   "label": "[report]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "banana-memory.md",
+     "at": "open items"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure"
+  },
+  {
+   "id": "maps-area-change-jumps",
+   "statement": "On the Odin 3 the driver's blocks jump at area changes, not only with new pipelines: 4,124 to 4,844 blocks while pipelines went from 339 to 1,762 (issue #357, which also counted scudo 14,060 maps, kgsl 9,069 and dma-buf 3,360).",
+   "label": "[8E]",
+   "status": "measured",
+   "device": "AYN Odin 3 (Snapdragon 8 Elite, Adreno 830), Android 15, Qualcomm driver 512.800.72 (0x80320048)",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "banana-issue-357"
+    },
+    {
+     "ref": "banana-memory.md"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure"
+  },
+  {
+   "id": "maps-turnip-blocks",
+   "statement": "On Turnip (Mesa), compile storms held about 27,000 blocks, about 54,000 maps: 'two process maps a block'.",
+   "label": "[8E]",
+   "status": "measured",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "banana-memory.md",
+     "at": "Turnip"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#3-the-drivers-host-blocks-the-26-figure"
+  },
+  {
+   "id": "maps-arena",
+   "statement": "DM_VK_HOSTMEM_ARENA (upstream PR #776, merged 1 Dec 2026, in no release) serves the driver's 64 KiB-1 MiB blocks from one 8 GiB MAP_NORESERVE range named 'nxnative driver arena': five power-of-two classes, each block aligned to its size, freed blocks reused and their pages returned with MADV_DONTNEED (no split); other sizes stay with malloc; a full range falls back to malloc and counts as refused. On by default for driver ID 8 (Qualcomm). The F7 build carries it and had it on.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "banana-pr776",
+     "at": "dm/gfx/vk_android/vka_hostmem.c"
+    },
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 143",
+     "quote": "DM_VK_HOSTMEM_ARENA: the driver's blocks of 64 KiB to 1 MiB come from one 8192 MiB range (one memory map) instead of a map each"
+    }
+   ],
+   "rests_on": [
+    "maps-vulkan-scopes",
+    "ledger:memory-stability-08"
+   ],
+   "doc": "01-why-the-maps-fill.md#4-the-fix-the-f7-build-carries-the-driver-arena"
+  },
+  {
+   "id": "maps-arena-walk",
+   "statement": "A 3-minute walk at the Castle Town gate (prewarm off) ended at 36,825 maps without the arena and 30,069 with it (939 and 997 pipelines), at 19.1 and 19.0 fps; the arena held 2,675 blocks, 491.8 MiB carved, 0 refused.",
+   "label": "[8E]",
+   "status": "measured",
+   "device": "AYN Odin 3 (Snapdragon 8 Elite, Adreno 830), Android 15, Qualcomm driver 512.800.72 (0x80320048)",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "banana-memory.md",
+     "at": "the 3-minute walk"
+    }
+   ],
+   "rests_on": [
+    "maps-arena",
+    "ledger:memory-stability-08"
+   ],
+   "doc": "01-why-the-maps-fill.md#4-the-fix-the-f7-build-carries-the-driver-arena"
+  },
+  {
+   "id": "maps-arena-long-session",
+   "statement": "With the arena, a 25-hour session ended at 45,498 maps after 185,000 frames (10,632 blocks) with no map crash; without it, sessions reached 56,846 after 144,000 frames and 60,898 after 220,000, then crashed at 66,071 and 66,084.",
+   "label": "[8E]",
+   "status": "measured",
+   "device": "AYN Odin 3 (Snapdragon 8 Elite, Adreno 830), Android 15, Qualcomm driver 512.800.72 (0x80320048)",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "banana-memory.md",
+     "at": "long sessions"
+    }
+   ],
+   "rests_on": [
+    "maps-arena",
+    "ledger:memory-stability-08"
+   ],
+   "doc": "01-why-the-maps-fill.md#4-the-fix-the-f7-build-carries-the-driver-arena"
+  },
+  {
+   "id": "maps-arena-fold7",
+   "statement": "On the Fold 7 at 95 s the arena held 2,236 blocks, 418.5 of 8192 MiB carved, 2,889 carved and 144,582 reused so far, and refused none.",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 1490",
+     "quote": "driver arena: 2236 blocks live, 418.5 of 8192 MiB carved, 2889 carved and 144582 reused so far, 0 refused"
+    }
+   ],
+   "rests_on": [
+    "maps-arena"
+   ],
+   "doc": "01-why-the-maps-fill.md#4-the-fix-the-f7-build-carries-the-driver-arena"
+  },
+  {
+   "id": "maps-arena-saved-fold7",
+   "statement": "At about two maps a block, the arena saved about 4,500 maps on the Fold 7 by 95 s.",
+   "value": 4472,
+   "unit": "maps (2,236 blocks x 2)",
+   "label": "[inferred]",
+   "status": "inferred",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-03",
+   "source": [],
+   "rests_on": [
+    "maps-arena-fold7",
+    "maps-scudo-guard-pages"
+   ],
+   "doc": "01-why-the-maps-fill.md#4-the-fix-the-f7-build-carries-the-driver-arena"
+  },
+  {
+   "id": "maps-arena-blocks-per-pipeline-fold7",
+   "statement": "On the Fold 7 (driver 512.800.39, prewarm on) live arena blocks were 0.65, 0.63 and 0.68 per live pipeline at lines 453, 550 and 888, then 1.13 and 1.19 at lines 1077 and 1488 after an area load (+829 blocks with +46 pipelines, while images went +869 and views +1,674). So on this phone the driver's blocks follow images and views as well as pipelines; the 2.6 figure is the Odin 3's, counted another way.",
+   "value": [
+    0.65,
+    0.63,
+    0.68,
+    1.13,
+    1.19
+   ],
+   "unit": "arena blocks per live pipeline",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "lines 453-1490 (memory maps, Vulkan objects live, driver arena)"
+    }
+   ],
+   "rests_on": [
+    "maps-arena",
+    "maps-driver-blocks-per-pipeline",
+    "maps-area-change-jumps"
+   ],
+   "supersedes": [
+    {
+     "file": "research/fps/06-memory-and-platform-stability.md",
+     "line": 121,
+     "said": "With Qualcomm's driver on an Adreno 830 the driver's host blocks fill them, about 2.6 blocks of 64 KiB or more per pipeline."
+    },
+    {
+     "file": "research/fps/notes/cross-memory-stability.md",
+     "line": 32,
+     "said": "On the Fold 7's GPU with Qualcomm's driver, the memory-map blocks belong to the driver's pipelines (about 2.6 blocks of 64 KiB or more per pipeline)."
+    }
+   ],
+   "doc": "01-why-the-maps-fill.md#5-what-fills-the-maps-on-the-fold-7-with-the-arena",
+   "note": "The counts are [F7]; that the blocks follow images and views is an inference from six readings."
+  },
+  {
+   "id": "maps-kgsl-own-file",
+   "statement": "Each GPU allocation that the kgsl driver maps for the CPU is backed by its own unlinked shmem file made by shmem_file_setup(\"kgsl-3d0\", size, VM_NORESERVE), which the map's vm_file is switched to (hence '/kgsl-3d0 (deleted)'), and the map's operations have a close handler: two such maps never merge.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "kgsl-sm8250",
+     "at": "kgsl_sharedmem.c kgsl_memdesc_file_setup(); kgsl.c kgsl_mmap() and kgsl_gpumem_vm_ops",
+     "quote": "memdesc->shmem_filp = shmem_file_setup(\"kgsl-3d0\", size, VM_NORESERVE); ... vma->vm_file = get_file(entry->memdesc.shmem_filp); ... .close = kgsl_gpumem_vm_close"
+    }
+   ],
+   "rests_on": [
+    "maps-merge-rules"
+   ],
+   "doc": "01-why-the-maps-fill.md#2-when-two-neighbours-merge",
+   "note": "Read in an older kgsl (a Snapdragon 865 kernel tree); the Fold 7 shows the same name, '/kgsl-#d# (deleted)' as the log folds digits."
+  },
+  {
+   "id": "maps-kgsl-fold7",
+   "statement": "On the Fold 7 the kgsl maps went from 116 to 3,613 in 95 s: about 0.42 per new pipeline while prewarm made pipelines (lines 301-550), +1,682 when an area loaded (+1,674 image views, +869 images, +46 pipelines; lines 888-1077), +945 after (+1,318 views). 2,878 of them are 64 KiB or less (78.3 MiB, about 28 KiB each).",
+   "value": 3613,
+   "unit": "kgsl maps at 95 s",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "lines 301-1488 and 1494"
+    }
+   ],
+   "rests_on": [
+    "maps-kgsl-own-file"
+   ],
+   "supersedes": [
+    {
+     "file": "research/fps/06-memory-and-platform-stability.md",
+     "line": 136,
+     "said": "The arena leaves 9,000-11,000 small `/kgsl-3d0` maps whose owner is not measured [doc]."
+    }
+   ],
+   "doc": "01-why-the-maps-fill.md#5-what-fills-the-maps-on-the-fold-7-with-the-arena"
+  },
+  {
+   "id": "maps-kgsl-driver-owned",
+   "statement": "The kgsl maps are the driver's own GPU memory (command streams, descriptors, shader code and so on), not Banana Native's memory allocations, which are dma-bufs on this phone.",
+   "label": "[inferred]",
+   "status": "inferred",
+   "date": "2026-12-03",
+   "source": [],
+   "rests_on": [
+    "maps-kgsl-fold7",
+    "maps-dmabuf-guest"
+   ],
+   "doc": "01-why-the-maps-fill.md#5-what-fills-the-maps-on-the-fold-7-with-the-arena"
+  },
+  {
+   "id": "maps-dmabuf-own-file",
+   "statement": "Every dma-buf is its own file: dma_buf_mmap() sets the map's file to the buffer's file, and the map is named '/dmabuf:<buffer name>'. Two dma-buf maps never merge.",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "linux-6.6-dma-buf.c",
+     "at": "dma_buf_mmap(), dmabuffs_dname()",
+     "quote": "vma_set_file(vma, dmabuf->file); ... dynamic_dname(buffer, buflen, \"/%s:%s\", dentry->d_name.name, ...)"
+    }
+   ],
+   "rests_on": [
+    "maps-merge-rules"
+   ],
+   "doc": "01-why-the-maps-fill.md#2-when-two-neighbours-merge"
+  },
+  {
+   "id": "maps-dmabuf-guest",
+   "statement": "On the Fold 7 at 95 s: 4,172 live memory allocations, 4,188 placed maps in 4,052 segments inside the guest block, and at least 4,044 '/dmabuf:system' maps outside it. Each guest allocation is mapped twice, about two maps each.",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "lines 1488, 1489, 1493, 1496 and 1502"
+    }
+   ],
+   "rests_on": [
+    "maps-dmabuf-own-file"
+   ],
+   "doc": "01-why-the-maps-fill.md#5-what-fills-the-maps-on-the-fold-7-with-the-arena",
+   "note": "The counts are [F7]; 'mapped twice' is the reading of the counts [inferred]."
+  },
+  {
+   "id": "maps-placed-not-advertised",
+   "statement": "The Fold 7's driver does not advertise placed maps, and a placed map does not work there.",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 144",
+     "quote": "placed maps: not advertised by the driver; a placed map does not work"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#5-what-fills-the-maps-on-the-fold-7-with-the-arena"
+  },
+  {
+   "id": "maps-guest-block-largest",
+   "statement": "Banana Native's guest block is the largest part on the Fold 7: 18,271 of 31,694 lines at 95 s (58 %; 4,188 placed, 14,083 anonymous pieces), and it grew most between lines 550 and 888 (+7,156).",
+   "value": 18271,
+   "unit": "maps",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "lines 550, 888, 1488 and 1504"
+    }
+   ],
+   "rests_on": [],
+   "doc": "01-why-the-maps-fill.md#5-what-fills-the-maps-on-the-fold-7-with-the-arena"
+  },
+  {
+   "id": "maps-guest-unmerged",
+   "statement": "Inside the guest block, 1,795 neighbours with the same rights and name were not merged, so a hidden property differs (flags or offsets).",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 1504",
+     "quote": "18270 touch the map before them, 1795 of those with the same permissions and name"
+    }
+   ],
+   "rests_on": [
+    "maps-merge-rules"
+   ],
+   "doc": "01-why-the-maps-fill.md#2-when-two-neighbours-merge"
+  },
+  {
+   "id": "maps-banana-levels",
+   "statement": "Banana Native coarsens its write tracking as its count rises: blocks of 64 KiB from 40 % of the limit, 256 KiB from 50 % (speculative compiles held, DM_VK_SPEC_MAPS_PCT), 1 MiB from 60 %, 4 MiB from 70 %, compaction past 75 % (DM_VK_MAPS_BUDGET). The Fold 7's log shows the 40 % step at 41 %.",
+   "value": [
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.75
+   ],
+   "unit": "fractions of the limit",
+   "label": "[doc]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "banana-memory.md",
+     "at": "map budget"
+    },
+    {
+     "ref": "banana-env-switches",
+     "at": "DM_VK_MAPS_BUDGET, DM_VK_SPEC_MAPS_PCT"
+    },
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 1076",
+     "quote": "dirty-page tracking: in blocks of 64 KiB from now on (684 regions protected so far)"
+    }
+   ],
+   "rests_on": [],
+   "used_by": [
+    "kit/f7kit/maps.py BANANA_LEVELS"
+   ],
+   "doc": "01-why-the-maps-fill.md#5-what-fills-the-maps-on-the-fold-7-with-the-arena"
+  },
+  {
+   "id": "maps-fold7-breakdown-end",
+   "statement": "At 95 s (31,694 lines): guest block 18,271 (14,083 anonymous, 4,188 placed); dma-buf outside at least 4,044; kgsl 3,613; files and libraries 1,771; '---p' anonymous at least 1,682; '[page size compat]' at least 631 (not maps); scudo:secondary at least 310; about 1,372 other.",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "lines 1487-1514"
+    }
+   ],
+   "rests_on": [
+    "maps-guest-block-largest",
+    "maps-dmabuf-guest",
+    "maps-kgsl-fold7",
+    "maps-pad-lines-fold7"
+   ],
+   "doc": "03-the-fold-7-map-budget.md#2-what-the-31694-lines-were-at-the-end"
+  },
+  {
+   "id": "maps-fold7-peak-1201",
+   "statement": "The highest count in the stored Fold 7 log: 31,694 lines at 95 s, 31,063 real maps, 47.4 % of 65,530 (the app said 48 %).",
+   "value": 31063,
+   "unit": "real maps",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 1488",
+     "quote": "memory maps: 31694 of 65530 (vm.max_map_count, 48 %)"
+    }
+   ],
+   "rests_on": [
+    "maps-banana-counts-lines",
+    "maps-pad-lines-fold7"
+   ],
+   "doc": "03-the-fold-7-map-budget.md#1-the-six-readings",
+   "note": "The line count is measured; the real count takes out the pad lines [inferred]."
+  },
+  {
+   "id": "maps-fold7-official-0354",
+   "statement": "The owner's official v0.3.54 session without the arena (1 Dec, 19 minutes, 6 in play) reached 33,488 lines (51 %) when play began and 40,705 (62 %) at most; it was killed in the background, not at the map limit.",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, official Banana Native v0.3.54",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "fps06",
+     "at": "section 3.4 table"
+    }
+   ],
+   "rests_on": [],
+   "doc": "03-the-fold-7-map-budget.md#4-the-other-fold-7-sessions-of-1-december",
+   "note": "That log is not stored in the repository."
+  },
+  {
+   "id": "maps-fold7-headroom",
+   "statement": "At line 1488 the session had 34,467 maps to spare: about 7 area loads like line 1077's (about 4,500 each) or 3 rises like the largest between two readings (8,955).",
+   "value": 34467,
+   "unit": "maps",
+   "label": "[inferred]",
+   "status": "inferred",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-03",
+   "source": [],
+   "rests_on": [
+    "maps-limit-fold7",
+    "maps-fold7-peak-1201"
+   ],
+   "doc": "03-the-fold-7-map-budget.md#6-what-the-remaining-space-buys"
+  },
+  {
+   "id": "maps-counting-cost",
+   "statement": "Reading the map list takes Banana Native 15.6 ms at 6,431 lines and 63-99 ms at 27,000-32,000; its vk-maps thread was among the busiest of two long frames (54 of 318 ms at frame 377, 136 of 383 ms at frame 1662).",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "lines 301, 1077, 1488 ('read in ... ms'); lines 622 and 1181"
+    }
+   ],
+   "rests_on": [],
+   "doc": "04-what-to-watch-and-measure.md#1-after-every-session-read-the-log"
+  },
+  {
+   "id": "maps-count-per-process",
+   "statement": "The count belongs to one process: each start of the game begins again, at 6,431 lines on the Fold 7 before the first frame.",
+   "value": 6431,
+   "unit": "lines at the start",
+   "label": "[F7]",
+   "status": "measured",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-01",
+   "source": [
+    {
+     "ref": "f7-log-2026-12-01-2330",
+     "at": "line 301"
+    }
+   ],
+   "rests_on": [],
+   "doc": "02-the-fold-7-limit.md#5-what-happens-at-the-limit"
+  },
+  {
+   "id": "maps-crash-symptom",
+   "statement": "At the limit the next allocation that needs a map fails; in Banana Native that surfaces as std::bad_alloc and an abort (SIGABRT), often at an area change.",
+   "label": "[8E]",
+   "status": "read",
+   "date": "2026-12-03",
+   "source": [
+    {
+     "ref": "fps06",
+     "at": "section 3.5"
+    }
+   ],
+   "rests_on": [
+    "ledger:memory-stability-10",
+    "maps-limit-check-split",
+    "maps-limit-check-mmap"
+   ],
+   "doc": "02-the-fold-7-limit.md#5-what-happens-at-the-limit"
+  },
+  {
+   "id": "maps-open-long-session",
+   "statement": "Open: does the arena hold for a 30-minute session on the Fold 7's driver?",
+   "label": "[lead]",
+   "status": "open",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-03",
+   "source": [],
+   "rests_on": [
+    "maps-arena-fold7",
+    "maps-fold7-headroom"
+   ],
+   "doc": "04-what-to-watch-and-measure.md#3-tests-that-would-settle-the-open-questions",
+   "settle": "One 30-minute session on the F7 build from a cool start; share the log and run python3 kit/f7.py maps log"
+  },
+  {
+   "id": "maps-open-kgsl-owner",
+   "statement": "Open: which driver objects own the '/kgsl-3d0' maps (image views and their descriptors, or pipelines and their shader code)?",
+   "label": "[lead]",
+   "status": "open",
+   "device": "Galaxy Z Fold 7 SM-F966U1, Android 16, Qualcomm driver 512.800.39 (0x80320027), Banana Native F7 test build 775548b (the arena on)",
+   "date": "2026-12-03",
+   "source": [],
+   "rests_on": [
+    "maps-kgsl-fold7",
+    "maps-kgsl-driver-owned"
+   ],
+   "doc": "04-what-to-watch-and-measure.md#3-tests-that-would-settle-the-open-questions",
+   "settle": "Compare readings across a scene that brings images but no pipelines, and the reverse"
+  },
+  {
+   "id": "maps-open-destroy-frees",
+   "statement": "Open: does destroying a pipeline free the driver's blocks for it? The replay never destroys pipelines, so it has not been measured.",
+   "label": "[lead]",
+   "status": "open",
+   "date": "2026-12-03",
+   "source": [],
+   "rests_on": [
+    "maps-pipelines-kept"
+   ],
+   "doc": "04-what-to-watch-and-measure.md#3-tests-that-would-settle-the-open-questions",
+   "settle": "Upstream: a test that destroys pipelines and counts blocks with DM_VK_HOSTMEM=1"
+  }
+ ]
+}

@@ -90,6 +90,19 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 | [06 Test plan](research/turnip-adreno830/06-test-plan.md) | Probe each driver, then V30 against a current Turnip in GTA V, with stop rules |
 | [07 Watch list](research/turnip-adreno830/07-watch-list.md) | Mesa 26.3.x and 27.0 dates, merge requests and builders to follow |
 | [Sources](research/turnip-adreno830/sources.md) | All sources, grouped |
+## Memory maps: the Fold 7's limit and what fills it
+[`research/memory-maps/`](research/memory-maps/README.md) (2026-12-03) explains Banana Native's memory-map crash on the owner's phone:
+- why Qualcomm's driver fills the maps: about 2.6 host blocks a pipeline, each its own map with guard pages;
+- the Fold 7's limit: 65,530, by inference, and how the new f7-maplimit probe measures it without root;
+- why the app's count reads at least 631 lines high;
+- what fills the maps on the phone with the F7 build's arena, where Banana Native's own guest memory is the largest part.
+Every fact is also a record in [facts.json](research/memory-maps/facts.json), tied to its source and to the facts it rests on.
+| [README](research/memory-maps/README.md) | The answer, what to do, how the folder fits the repository |
+| [01 Why the maps fill](research/memory-maps/01-why-the-maps-fill.md) | Kernel accounting and merge rules, the driver's host blocks, Scudo's guard pages, the arena, kgsl and dma-buf maps, the guest block |
+| [02 The Fold 7's limit](research/memory-maps/02-the-fold-7-limit.md) | Where 65,530 comes from, SELinux, the `[page size compat]` lines, the crash points, f7-maplimit |
+| [03 The map budget](research/memory-maps/03-the-fold-7-map-budget.md) | Every reading of the 1 December log, what each group is, rates, other devices, the space left |
+| [04 What to watch and measure](research/memory-maps/04-what-to-watch-and-measure.md) | `f7 maps log`, the levels, measuring the limit, the open tests |
+| [facts.json](research/memory-maps/facts.json), [sources](research/memory-maps/sources.md) | The facts as records with their chain; every source with its passage |
 
 ## Fold7 Runtime Kit
 
@@ -97,7 +110,8 @@ Research notes on running Windows PC games, recompiled console ports and emulate
 
 | Part | What it is |
 |---|---|
-| [`kit/f7.py`](kit/f7.py) | The `f7` command line (Python standard library only): `doctor`, `sources`, `import`, `library`, `classify`, `plan`, `launch`, `bench`, `repeat`, `ab`, `heat`, `ladder`, `watch`, `nfl`, `logs`, `bundle` |
+| [`kit/f7.py`](kit/f7.py) | The `f7` command line (Python standard library only): `doctor`, `sources`, `import`, `library`, `classify`, `plan`, `launch`, `bench`, `repeat`, `ab`, `heat`, `maps`, `ladder`, `watch`, `nfl`, `logs`, `bundle` |
+| [`kit/tools/maplimit/`](kit/tools/maplimit/README.md) | f7-maplimit: measures the phone's memory-map limit without root (built for the phone by the Kit tests workflow) |
 | [`kit/manifests/`](kit/manifests) | GTA V Legacy, Ocarina of Time (Switch 2), NFL Street Reborn, Ship of Harkinian, and one template per path |
 | [`kit/watch/projects.json`](kit/watch/projects.json) | The tracked recompile projects, back ends, runners and drivers |
 | [`kit/gamenative/`](kit/gamenative/README.md) | Patches: frame caps on divisors of 120 Hz that step down on heat, the Samsung Performance SDK fix, FEX code uploads off |
@@ -178,6 +192,8 @@ Later reports overturned some assumptions in earlier ones. The earlier reports h
 | "Keep GPU clock up" follows thermal headroom; its "6 of 6 runs" was a Swap2-Native measurement | 11, kit manifest | FPS 03 | A per-game switch against a GPU clock left low after a menu, measured in Banana Native on an AYN Odin 3. It adds heat: leave it off, except for one start that sticks at 20 fps after a menu on a cool phone |
 | No Adreno 830 driver exposes mesh shaders | 06, 07 | FPS 03 | Turnip v27.0.0-R3 does, by emulation, and was still about 20% slower than Qualcomm's driver. The measured levers are scene settings |
 | The owner of the memory maps is unproven and there is no fix | 11 | FPS 06 | Measured on an Adreno 830 (the Qualcomm driver's host blocks). A fix (PR #776, 1 Dec 2026) is merged in Banana Native's development branch and is in no release yet; the Banana Native F7 build above carries it |
+| The Fold 7's memory maps fill at about 2.6 driver blocks per pipeline | FPS 06 | memory-maps | That is the Odin 3's figure (driver 512.800.72), about 5 maps a pipeline without the arena. On the owner's phone with the F7 build's arena the arena held 0.63–1.19 blocks a pipeline, and Banana Native's own guest memory was the largest part (58 % at 95 s) |
+| The phone's map limit can be read with `cat` over adb, and `memory maps: N of 65530` counts maps | FPS 06, kit | memory-maps | SELinux refuses the read to apps (errno 13 on the phone) and almost certainly to `adb shell`; the f7-maplimit probe measures it. N counts lines: at least 631 are `[page size compat]` lines, not maps, so the crash comes near 66,160 of the app's lines. The published crash points (65,560–66,276) fit the default 65,530 |
 | Clocks fall after about 10–15 (or 10–20) minutes | 01, 06 | FPS 02 | Under full load throttling starts within the first minutes, and a Samsung policy clamp was measured arriving about 14 s after launch on a Galaxy tablet |
 | Fold 7 stress stability is "roughly 45–64%" | 11 (the phrase, claim D7c); 02, 03, 06 (45.4%, 52% and 64.3%) | FPS 02 | Ten published runs: 45.4–66.9%, median about 52%, and 22% in one warmer room. The phone has no vapour chamber |
 | Test a clip-on cooler on the cover side; a cooler helps a lot | 01, 07 | FPS 02 | The heat sits in the camera half. No cooler has been measured on a book-style foldable; on other phones one clip-on cooler lifted the worst loop by 3% to 43% |

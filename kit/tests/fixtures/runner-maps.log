@@ -1,0 +1,100 @@
+[dm] vm.max_map_count: /proc/sys/vm/max_map_count could not be read (open, errno 13): 65530, the kernel's default, assumed
+[dm] [vk] DM_VK_HOSTMEM_ARENA: the driver's blocks of 64 KiB to 1 MiB come from one 8192 MiB range (one memory map) instead of a map each
+[dm] [vk] memory maps: 6431 of 65530 (vm.max_map_count, 9 %): placed memory 46 in 46 segments (0 split, 0 pieces more than one each), guest block anonymous 1728, outside the guest block 4657 (116 of them kgsl); dirty tracking by pages of 4 KiB; read in 15.6 ms (DM_VK_MAPS); the driver's CPU maps kept after vkUnmapMemory 0 of 0
+[dm] [vk] Vulkan objects live (made in all): images 7 (7), image views 19 (23), buffers 47 (51), buffer views 0 (0), samplers 9 (9), pipelines 1 (1), shader modules 2 (2), descriptor pools 3 (3), command buffers 26 (26), memory allocations 48 (53)
+[dm] [vk] driver arena: 0 blocks live, 0.0 of 8192 MiB carved, 0 carved and 0 reused so far, 0 refused (range full: malloc)
+[dm] [vk] malloc in use: 218.0 MiB in all of the process (host, driver, the driver's compiler; mallinfo), 224.5 MiB mapped by the allocator
+[dm] [longframe] frame 1 (11.73 s) whole frame 449.6 ms, submit+present 0.0 ms, GPU 0.3 ms (busy; span 0.3 ms, 0.0 waiting for the recording); new pipelines 1 + shader libraries 0, 1.6 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0
+[dm] [longframe] frame 2 (11.79 s) whole frame 58.7 ms, submit+present 0.1 ms, GPU 0.0 ms (busy; span 0.0 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; waits: GPU fences 9.5, acquire 0.0; this thread's CPU 0.5, process CPU 87.8; page faults 4 major / 15287 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 0; guest waits 3.8 (longest 3.8), sleeps 12.7, service waits 0.0; game waited for the replay worker 0.0, replay recording 0.0 (its CPU 0.0), replay waited for the encoder 2.5, cache save 0.0, waited for prewarm 0.0; pool placement 0.0 ms (0 pools, 0.0 MB), give-back 0.0 ms, the pool table's lock waited for: replay 0.0, others 0.0; new images 1, 54.4 ms with their first content
+[dm] [vk] memory maps: 11767 of 65530 (vm.max_map_count, 17 %): placed memory 1789 in 1789 segments (0 split, 0 pieces more than one each), guest block anonymous 2588, outside the guest block 7390 (520 of them kgsl); dirty tracking by pages of 4 KiB; read in 78.6 ms (DM_VK_MAPS); the driver's CPU maps kept after vkUnmapMemory 0 of 0
+[dm] [vk] Vulkan objects live (made in all): images 12 (12), image views 28 (32), buffers 1795 (1799), buffer views 0 (0), samplers 139 (139), pipelines 980 (980), shader modules 1385 (1409), descriptor pools 4 (4), command buffers 29 (29), memory allocations 1800 (1805)
+[dm] [vk] driver arena: 639 blocks live, 111.5 of 8192 MiB carved, 639 carved and 240 reused so far, 0 refused (range full: malloc)
+[dm] [vk] malloc in use: 406.3 MiB in all of the process (host, driver, the driver's compiler; mallinfo), 415.1 MiB mapped by the allocator
+[dm] [vk] memory maps: 13945 of 65530 (vm.max_map_count, 21 %): placed memory 1907 in 1907 segments (0 split, 0 pieces more than one each), guest block anonymous 4003, outside the guest block 8035 (784 of them kgsl); dirty tracking by pages of 4 KiB; read in 83.3 ms (DM_VK_MAPS); the driver's CPU maps kept after vkUnmapMemory 0 of 0
+[dm] [vk] Vulkan objects live (made in all): images 14 (15), image views 31 (40), buffers 1913 (1920), buffer views 0 (0), samplers 140 (140), pipelines 1583 (1583), shader modules 2269 (2311), descriptor pools 4 (4), command buffers 29 (29), memory allocations 1918 (1927)
+[dm] [vk] driver arena: 991 blocks live, 170.2 of 8192 MiB carved, 993 carved and 748 reused so far, 0 refused (range full: malloc)
+[dm] [vk] malloc in use: 632.3 MiB in all of the process (host, driver, the driver's compiler; mallinfo), 641.4 MiB mapped by the allocator
+[dm] [longframe] frame 1459 (61.12 s) whole frame 62.4 ms, submit+present 0.1 ms, GPU 0.8 ms (busy; span 0.8 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; waits: GPU fences 0.0, acquire 27.7; this thread's CPU 0.4, process CPU 212.8; page faults 63 major / 2800 minor; files: read 1.8 MB 7.7 ms, opens 0.0 ms; write faults 0; guest waits 32.4 (longest 32.4: address, ended by 0x1001 'main thread'), sleeps 29.6, service waits 0.0; game waited for the replay worker 0.0, replay recording 1.7 (its CPU 1.6), replay waited for the encoder 0.0, cache save 0.0, waited for prewarm 0.0; pool placement 64.5 ms (16 pools, 0.4 MB), give-back 0.0 ms, the pool table's lock waited for: replay 0.0, others 0.0; new images 0, 0.0 ms with their first content
+[dm] [vk] memory maps: 22900 of 65530 (vm.max_map_count, 34 %): placed memory 3375 in 3343 segments (2 split, 32 pieces more than one each), guest block anonymous 9691, outside the guest block 9834 (986 of them kgsl); dirty tracking by pages of 4 KiB; read in 34.0 ms (DM_VK_MAPS); the driver's CPU maps kept after vkUnmapMemory 0 of 0
+[dm] [vk] Vulkan objects live (made in all): images 108 (146), image views 169 (223), buffers 3349 (3380), buffer views 0 (0), samplers 144 (144), pipelines 1722 (1722), shader modules 2473 (2515), descriptor pools 4 (4), command buffers 29 (29), memory allocations 3354 (3387)
+[dm] [vk] driver arena: 1177 blocks live, 207.4 of 8192 MiB carved, 1228 carved and 8756 reused so far, 0 refused (range full: malloc)
+[dm] [vk] malloc in use: 592.4 MiB in all of the process (host, driver, the driver's compiler; mallinfo), 668.8 MiB mapped by the allocator
+[dm] [longframe] frame 1618 (68.26 s) whole frame 45.7 ms, submit+present 0.1 ms, GPU 26.5 ms (busy; span 26.5 ms, 0.0 waiting for the recording); new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; waits: GPU fences 0.0, acquire 0.0; this thread's CPU 0.3, process CPU 154.2; page faults 2 major / 2126 minor; files: read 0.0 MB 0.0 ms, opens 0.0 ms; write faults 1; guest waits 37.2 (longest 37.2: address, ended by 0x1001 'main thread'), sleeps 8.0, service waits 0.0; game waited for the replay worker 0.0, replay recording 44.4 (its CPU 28.4), replay waited for the encoder 3.2, cache save 0.0, waited for prewarm 0.0; pool placement 0.0 ms (0 pools, 0.0 MB), give-back 0.0 ms, the pool table's lock waited for: replay 0.0, others 0.0; new images 0, 0.0 ms with their first content
+[dm] [vk] memory maps: 27371 of 65530 (vm.max_map_count, 41 %): placed memory 3572 in 3442 segments (6 split, 130 pieces more than one each), guest block anonymous 12120, outside the guest block 11679 (2668 of them kgsl); dirty tracking by blocks of 64 KiB; read in 99.0 ms (DM_VK_MAPS); the driver's CPU maps kept after vkUnmapMemory 0 of 0
+[dm] [vk] Vulkan objects live (made in all): images 977 (1223), image views 1843 (2250), buffers 3462 (3519), buffer views 0 (0), samplers 170 (170), pipelines 1768 (1768), shader modules 2567 (2612), descriptor pools 8 (8), command buffers 36 (36), memory allocations 3506 (3572)
+[dm] [vk] driver arena: 2006 blocks live, 316.5 of 8192 MiB carved, 2097 carved and 11219 reused so far, 0 refused (range full: malloc)
+[dm] [vk] malloc in use: 628.6 MiB in all of the process (host, driver, the driver's compiler; mallinfo), 709.2 MiB mapped by the allocator
+[dm] [vk] memory maps outside the guest block: 11679 of 27371 in all (41 % of the limit), 30396 MiB, in 1024 groups of (name, permissions, size), some not sorted: the table is full; the largest by maps (DM_VK_MAPS_HIST):
+[dm] [vk]   maps outside #1: 3002 maps (25.7 %), 59.1 MiB: rw-s <=64K /dmabuf:system
+[dm] [vk]   maps outside #2: 2154 maps (18.4 %), 59.8 MiB: rw-s <=64K /kgsl-#d# (deleted)
+[dm] [vk]   maps outside #3: 811 maps (6.9 %), 11.2 MiB: ---p <=64K (anonymous)
+[dm] [vk]   maps outside #4: 517 maps (4.4 %), 2.0 MiB: ---p <=4K (anonymous)
+[dm] [vk]   maps outside #5: 463 maps (4.0 %), 4.5 MiB: ---p <=64K [page size compat]
+[dm] [vk]   maps outside #6: 327 maps (2.8 %), 42.3 MiB: rw-s <=1M /kgsl-#d# (deleted)
+[dm] [vk]   maps outside #7: 314 maps (2.7 %), 87.1 MiB: rw-s <=1M /dmabuf:system
+[dm] [vk]   maps outside #8: 252 maps (2.2 %), 51.0 MiB: rw-p <=1M [anon:scudo:secondary]
+[dm] [vk]   maps outside #9: 222 maps (1.9 %), 1871.6 MiB: ---p <=16M (anonymous)
+[dm] [vk]   maps outside #10: 168 maps (1.4 %), 0.7 MiB: ---p <=4K [page size compat]
+[dm] [vk]   maps outside: 885 maps not sorted (more than 1024 groups)
+[dm] [vk] memory maps inside the guest block: 15692, 18048 MiB; 15691 touch the map before them, 1783 of those with the same permissions and name (the kernel merges such neighbours unless their flags or file offsets differ); the largest by maps:
+[dm] [vk]   maps inside #1: 3580 maps (22.8 %), 163.3 MiB: ---p <=64K [anon:nxnative guest]
+[dm] [vk]   maps inside #2: 2996 maps (19.1 %), 127.2 MiB: rw-p <=64K [anon:nxnative guest]
+[dm] [vk]   maps inside #3: 2455 maps (15.6 %), 668.6 MiB: rw-p <=1M [anon:nxnative guest]
+[dm] [vk]   maps inside #4: 1617 maps (10.3 %), 6.3 MiB: rw-s <=4K /dmabuf:system
+[dm] [vk]   maps inside #5: 1413 maps (9.0 %), 30.5 MiB: rw-s <=64K /dmabuf:system
+[dm] [vk]   maps inside #6: 1024 maps (6.5 %), 4.0 MiB: rw-p <=4K [anon:nxnative guest]
+[dm] [vk]   maps inside #7: 588 maps (3.7 %), 119.7 MiB: ---p <=1M [anon:nxnative guest]
+[dm] [vk]   maps inside #8: 436 maps (2.8 %), 1408.5 MiB: rw-p <=16M [anon:nxnative guest]
+[dm] [vk]   maps inside #9: 420 maps (2.7 %), 1.6 MiB: ---p <=4K [anon:nxnative guest]
+[dm] [vk]   maps inside #10: 321 maps (2.0 %), 107.1 MiB: rw-s <=1M /dmabuf:system
+[dm] [longframe] frame 1708 (94.78 s) whole frame 308.7 ms, submit+present 0.9 ms, GPU 300.9 ms (busy; span 301.2 ms, 0.3 waiting for the recording); busiest threads over 369 ms: 'vk-prewarm' 353, '0x105d Optimize' 221, 'vk-replay' 157; new pipelines 0 + shader libraries 0, 0.0 ms in all; texture uploads 0 first + 0 re-uploads, 0.0 MB / 0.0 ms; draws with a hybrid pipeline 0; waits: GPU fences 215.2, acquire 0.0; this thread's CPU 4.6, process CPU 941.0; page faults 2200 major / 21126 minor; files: read 2.7 MB 9.7 ms, opens 0.0 ms; write faults 2; guest waits 90.6 (longest 90.6: address, ended by 0x1001 'main thread'), sleeps 215.1, service waits 0.0; game waited for the replay worker 0.0, replay recording 375.8 (its CPU 153.5), replay waited for the encoder 73.6, cache save 0.0, waited for prewarm 0.0; pool placement 74.4 ms (6 pools, 6.3 MB), give-back 0.0 ms, the pool table's lock waited for: replay 0.1, others 0.0; new images 28, 71.6 ms with their first content
+[dm] [vk] memory maps outside the guest block: 13106 of 31377 in all (47 % of the limit), 31535 MiB, in 1024 groups of (name, permissions, size), some not sorted: the table is full; the largest by maps (DM_VK_MAPS_HIST):
+[dm] [vk]   maps outside #1: 3174 maps (24.2 %), 63.5 MiB: rw-s <=64K /dmabuf:system
+[dm] [vk]   maps outside #2: 2725 maps (20.8 %), 73.8 MiB: rw-s <=64K /kgsl-#d# (deleted)
+[dm] [vk]   maps outside #3: 805 maps (6.1 %), 11.2 MiB: ---p <=64K (anonymous)
+[dm] [vk]   maps outside #4: 663 maps (5.1 %), 186.6 MiB: rw-s <=1M /dmabuf:system
+[dm] [vk]   maps outside #5: 594 maps (4.5 %), 2.3 MiB: ---p <=4K (anonymous)
+[dm] [vk]   maps outside #6: 463 maps (3.5 %), 4.5 MiB: ---p <=64K [page size compat]
+[dm] [vk]   maps outside #7: 414 maps (3.2 %), 49.6 MiB: rw-s <=1M /kgsl-#d# (deleted)
+[dm] [vk]   maps outside #8: 280 maps (2.1 %), 57.3 MiB: rw-p <=1M [anon:scudo:secondary]
+[dm] [vk]   maps outside #9: 224 maps (1.7 %), 1895.9 MiB: ---p <=16M (anonymous)
+[dm] [vk]   maps outside #10: 207 maps (1.6 %), 591.2 MiB: rw-s <=16M /dmabuf:system
+[dm] [vk]   maps outside: 885 maps not sorted (more than 1024 groups)
+[dm] [vk] memory maps inside the guest block: 18271, 18048 MiB; 18270 touch the map before them, 1795 of those with the same permissions and name (the kernel merges such neighbours unless their flags or file offsets differ); the largest by maps:
+[dm] [vk]   maps inside #1: 4052 maps (22.2 %), 173.7 MiB: ---p <=64K [anon:nxnative guest]
+[dm] [vk]   maps inside #2: 3937 maps (21.5 %), 148.2 MiB: rw-p <=64K [anon:nxnative guest]
+[dm] [vk]   maps inside #3: 2983 maps (16.3 %), 800.5 MiB: rw-p <=1M [anon:nxnative guest]
+[dm] [vk]   maps inside #4: 1682 maps (9.2 %), 6.6 MiB: rw-s <=4K /dmabuf:system
+[dm] [vk]   maps inside #5: 1541 maps (8.4 %), 34.6 MiB: rw-s <=64K /dmabuf:system
+[dm] [vk]   maps inside #6: 1006 maps (5.5 %), 3.9 MiB: rw-p <=4K [anon:nxnative guest]
+[dm] [vk]   maps inside #7: 653 maps (3.6 %), 206.7 MiB: rw-s <=1M /dmabuf:system
+[dm] [vk]   maps inside #8: 638 maps (3.5 %), 164.2 MiB: ---p <=1M [anon:nxnative guest]
+[dm] [vk]   maps inside #9: 528 maps (2.9 %), 2.1 MiB: ---p <=4K [anon:nxnative guest]
+[dm] [vk]   maps inside #10: 267 maps (1.5 %), 838.7 MiB: rw-p <=16M [anon:nxnative guest]
+[dm] [vk] memory maps: 31694 of 65530 (vm.max_map_count, 48 %): placed memory 4188 in 4052 segments (6 split, 136 pieces more than one each), guest block anonymous 14083, outside the guest block 13423 (3613 of them kgsl); dirty tracking by blocks of 64 KiB; read in 63.1 ms (DM_VK_MAPS); the driver's CPU maps kept after vkUnmapMemory 0 of 0
+[dm] [vk] Vulkan objects live (made in all): images 1830 (5320), image views 3161 (9363), buffers 4072 (4397), buffer views 0 (0), samplers 171 (171), pipelines 1875 (1875), shader modules 2735 (2780), descriptor pools 8 (8), command buffers 37 (37), memory allocations 4172 (4563)
+[dm] [vk] driver arena: 2236 blocks live, 418.5 of 8192 MiB carved, 2889 carved and 144582 reused so far, 0 refused (range full: malloc)
+[dm] [vk] malloc in use: 716.5 MiB in all of the process (host, driver, the driver's compiler; mallinfo), 848.5 MiB mapped by the allocator
+[dm] [vk] memory maps outside the guest block: 13423 of 31694 in all (48 % of the limit), 31824 MiB, in 1024 groups of (name, permissions, size), some not sorted: the table is full; the largest by maps (DM_VK_MAPS_HIST):
+[dm] [vk]   maps outside #1: 3174 maps (23.6 %), 63.5 MiB: rw-s <=64K /dmabuf:system
+[dm] [vk]   maps outside #2: 2878 maps (21.4 %), 78.3 MiB: rw-s <=64K /kgsl-#d# (deleted)
+[dm] [vk]   maps outside #3: 814 maps (6.1 %), 11.2 MiB: ---p <=64K (anonymous)
+[dm] [vk]   maps outside #4: 663 maps (4.9 %), 186.6 MiB: rw-s <=1M /dmabuf:system
+[dm] [vk]   maps outside #5: 644 maps (4.8 %), 2.5 MiB: ---p <=4K (anonymous)
+[dm] [vk]   maps outside #6: 472 maps (3.5 %), 55.2 MiB: rw-s <=1M /kgsl-#d# (deleted)
+[dm] [vk]   maps outside #7: 463 maps (3.4 %), 4.5 MiB: ---p <=64K [page size compat]
+[dm] [vk]   maps outside #8: 310 maps (2.3 %), 61.7 MiB: rw-p <=1M [anon:scudo:secondary]
+[dm] [vk]   maps outside #9: 224 maps (1.7 %), 1895.9 MiB: ---p <=16M (anonymous)
+[dm] [vk]   maps outside #10: 207 maps (1.5 %), 591.2 MiB: rw-s <=16M /dmabuf:system
+[dm] [vk]   maps outside: 886 maps not sorted (more than 1024 groups)
+[dm] [vk] memory maps inside the guest block: 18271, 18048 MiB; 18270 touch the map before them, 1795 of those with the same permissions and name (the kernel merges such neighbours unless their flags or file offsets differ); the largest by maps:
+[dm] [vk]   maps inside #1: 4051 maps (22.2 %), 173.7 MiB: ---p <=64K [anon:nxnative guest]
+[dm] [vk]   maps inside #2: 3938 maps (21.6 %), 148.3 MiB: rw-p <=64K [anon:nxnative guest]
+[dm] [vk]   maps inside #3: 2984 maps (16.3 %), 801.5 MiB: rw-p <=1M [anon:nxnative guest]
+[dm] [vk]   maps inside #4: 1684 maps (9.2 %), 6.6 MiB: rw-s <=4K /dmabuf:system
+[dm] [vk]   maps inside #5: 1541 maps (8.4 %), 34.6 MiB: rw-s <=64K /dmabuf:system
+[dm] [vk]   maps inside #6: 1006 maps (5.5 %), 3.9 MiB: rw-p <=4K [anon:nxnative guest]
+[dm] [vk]   maps inside #7: 653 maps (3.6 %), 206.7 MiB: rw-s <=1M /dmabuf:system
+[dm] [vk]   maps inside #8: 638 maps (3.5 %), 164.2 MiB: ---p <=1M [anon:nxnative guest]
+[dm] [vk]   maps inside #9: 529 maps (2.9 %), 2.1 MiB: ---p <=4K [anon:nxnative guest]
+[dm] [vk]   maps inside #10: 265 maps (1.5 %), 835.6 MiB: rw-p <=16M [anon:nxnative guest]
