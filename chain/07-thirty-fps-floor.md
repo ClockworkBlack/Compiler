@@ -8,6 +8,12 @@
 
 Checked line by line on 3 December 2026 against the full text of those reports, their [notes and fact-check files](../research/fps/notes/README.md), and the kit's code (`kit/f7kit/stats.py`, `bench.py`, `cli.py`, `thermal.py`, `heatlog.py`, and `kit/tests/test_floor.py`). No line rests on the ledger's one refuted claim (a hardware mesh path as "a tenth" of Hyrule Field's GPU time) or its one unconfirmed claim (a second lab that saw no change from a cooler). The Fold 7 figures here are the owner's hot Ocarina logs, reviewers' phones and GameNative's crowd telemetry, each labelled so; every other figure names its device. **Added later that day** from the research tracks and other links' lines, and checked line by line at their sources: D7.26–D7.32, L7.20–L7.27, C7.9, S7.1, B7.1, O7.1, M7.1 and the replacement marks. Of the phone's own readings they add only the `f7 doctor` list (D7.26). The exam of 3 Dec added D7.33–D7.39 and L7.28, read at their sources that day.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](07-thirty-fps-floor.2.md) | no lines yet |
+
 ## Data
 
 | ID | Fact | Label | Source |

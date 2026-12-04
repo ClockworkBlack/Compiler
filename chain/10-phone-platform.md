@@ -8,6 +8,12 @@
 
 Checked line by line on 3 Dec 2026 at each Source cell's section, the kit's code, the manifest and the build pins; nothing new was run on the phone. [F7] is a Fold 7's reading: the owner's phone unless the label names another unit (report 13's '[F7: property dump]' is D10.3's SM-F966U).
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](10-phone-platform.2.md) | no lines yet |
+
 ## How it works
 
 - No Fold 7 can be unlocked, and the anti-rollback binary only rises (D10.4–D10.7): everything runs in the app sandbox (L10.8), and an update is for good (L10.2).

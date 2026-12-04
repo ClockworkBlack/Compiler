@@ -8,6 +8,12 @@
 
 Drafted on 3 Dec 2026 from readers' extracts and checked line by line at the sources that day; newer evidence that overrules an extract is cited (D13.49). Desk reads answered O13.10 (D13.46–D13.48) and read the anti-cheat mode (D13.49–D13.51); the exam's fixes added D13.52–D13.57 (D13.54 withdrawn, a copy of D4.14) and settled D13.19's date, each at its source. Only D13.12 is from the owner's phone; D13.28 and D13.30 name the other Fold 7. Report 13's raw 01 enters only as [lead] (D13.15), D13.45's caveat and unchecked steps (O13.6, O13.7).
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](13-wine-proton-fex.2.md) | no lines yet |
+
 ## How it works
 
 - GameNative's Proton is ARM64EC: Wine's own code runs natively and FEX translates only the game's x86-64 code (D13.16, D13.12), the only path on which Rockstar's launcher started (L1.7, L13.21).

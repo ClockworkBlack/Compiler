@@ -8,6 +8,12 @@
 
 Written on 3 December 2026 from the checked extracts and checked line by line at the sources the same day. Dolphin's behaviour is from its source (2609b, or master where a line says so). Added later that day: D19.52 to D19.57 (Dolphin's files at its tags, the two Turnip zips, the kit's changes), replacing D19.19 and D19.38 and partly D19.41, D19.42 and D19.52. From the owner's phone: the installed Dolphin (D19.1) and the screens' rotation (D19.51); D19.47 is another Fold 7.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](19-dolphin-and-native-ports.2.md) | no lines yet |
+
 ## How it works
 
 - The route: NFL Street Reborn offline in official Dolphin for Android, from an image patched on a PC (C1.3). The phone has 2603a; 2609b is the first release with Qualcomm's colour work-around, so update first (L19.1).

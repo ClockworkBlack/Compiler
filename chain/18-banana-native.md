@@ -6,6 +6,12 @@
 
 **Read in full:** report 13's README and file 04, the design study's README and file 06, FPS 03, the objects study's README and file 03, banana/README.md and the Ocarina manifest. Checked line by line at the sources on 3 Dec 2026; then the desk reads (O18.8, O10.10) and graders' fixes, each at its source (v0.3.54, 41b24b42ee). "The 23:30 log" is [the stored log of 1 Dec](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log), cited by line. Nothing new was measured on the phone.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](18-banana-native.2.md) | no lines yet |
+
 ## How it works
 
 - Banana Native runs the game's ARM64 code natively and replays NVN on Vulkan, mesh work through compute, so the GPU sets the pace (D18.6, D18.14, L18.1). Recommended picked the system driver, which the same-chip timings favour, and beats the all-games pick (D18.12, D18.13, S18.2).

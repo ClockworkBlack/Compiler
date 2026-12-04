@@ -8,6 +8,12 @@
 
 Both reports are dated 30 November 2026, before any log from the phone. Neither holds a Fold 7 measurement: every frame rate below names the device it came from. The runners' own pages behind D3.1, D3.7, D3.13, D3.14 and D3.18 were read again on 3 December 2026. The lines added on 3 December (D3.19 to D3.22, L3.15 to L3.26, M3.1 to M3.5, the conclusions' From cells and new statuses) were checked the same day at the sections they cite, together with the lines of other links they name. Banana Native's own pages on git.eden-emu.dev could not be opened in that check, so D3.19's Galaxy S25 figures are as the FPS note and report 12 quote them; its v0.3.54 tree was read instead at the tagged commit, 41b24b42ee, from the public mirror github.com/Kaoz625/BananaNative (D3.7, D3.20 to D3.22).
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](03-ocarina-runner.2.md) | no lines yet |
+
 ## Data
 
 | ID | Fact | Label | Source |

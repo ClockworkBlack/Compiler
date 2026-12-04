@@ -8,6 +8,12 @@
 
 **How the sources are written.** "12" is report 12's README and "12/01" to "12/08" its numbered files; "L1-3", "W4-1" and the like are rows of its evidence files; "log" with a number is a line of the stored [23:30 log](../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) (`python3 kit/f7.py heat log <file> --table` prints its five-second lines). The other three sessions' logs are the owner's and are not stored, so their figures cannot be re-checked here: 22:23 and 23:20 were read from their logs on 2 December (12/01, section 8, and the [build 3 analysis](../banana/research/2026-12-02-build3/README.md)); 08:05 is known from its record in `kit/manifests/oot-switch2.json`, read from that session's log (PR #1's; dropped by the merge of 2 December, restored on 3 December as the first `results` entry). Every line was checked against these sources on 3 December 2026. Lines added later that day were checked at their sources too; the 2 December session is known only from its record, the file's last `results` entry.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](05-heat.2.md) | no lines yet |
+
 ## Data
 
 | ID | Fact | Label | Source |

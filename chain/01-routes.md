@@ -6,6 +6,12 @@
 
 **Read in full:** [report 01](../research/01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](../research/02-cutting-edge-fixes-build-vs-use-roadmap.md). **Also read on 3 December 2026:** [report 03](../research/03-running-recompiled-ports-and-open-questions.md), answers B1, B2, B6, B9 and B10, which 02's corrections cite; and, for "Changed by later links", the report that made each correction. The public sources behind D1.8, D1.9, D1.10, D1.14, D1.15 and D1.19 were opened again that day; D1.5 and D1.13 say what could not be found. **Added later that day** from the research tracks, then checked line by line at their sources: D1.20–D1.26, L1.14–L1.17 and M1.1–M1.5; the From cells of L1.4, L1.7, L1.12 and every conclusion; the marks on D1.13, L1.3, L1.5, L1.8, L1.9 and L1.10; the conclusions' statuses; and the bullets below from "Links 11, 12 and 16 replaced D1.13" on. Their sources: reports 01 and 02, the kit's GameNative README, GTA V manifest and [ENHANCED.md](../kit/wine/ENHANCED.md), the Ocarina manifest's results, [GameNative 02](../research/gamenative/02-what-gamenative-sets-on-a-fold-7.md), the [Adreno 830 report](../research/adreno-830/README.md) (sections 3.2, 3.3, 4 and 4.4) and the lines of other links they name. **Folded in at the end of that day**, from the other links' checkers, each settled at its source: D1.27, D1.28, L1.18 and L1.19; D1.14's "Checked" sentence; C1.3's From; the statuses of C1.3, C1.5 and C1.9; the bullet on D1.14's FEX line and the last two bullets below. Their sources: report 02 (sections 5.1, 5.2 and 5.4), report 08 (B12), GameNative's source at v1.4.1 with its manifest there and on master, and the kit's GTA V manifest. **From the exam's graders, last**, each fact checked at its source: D1.10's esync run (the controlled test's notes at 4abe481); the word "size" in D1.12; D1.16's platforms (02 sections 5.1 and 5.2; 03, B6) and L1.18; D7.5 and D7.38 in L1.6; the generated frames in L1.15 (D7.13); the pointers to D4.41 (the fork's README-NSR.md at dcac653), D7.7, D4.14, D13.56 (GameNative/proton-wine at `63a44331fa` has no esync file or patch; `f7c0166` of the proton_11.0 branch has them) and, in the bypass bullet, D5.53; and C1.9's manifest sentence and the last bullet, from the kit's GTA V manifest as rewritten on 3 Dec. **Round 4c**: for the commit its 1.4.2 APKs were built from, D1.14 cites GameNative's own workflow run #73 (D16.46), not STATE.md.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](01-routes.2.md) | no lines yet |
+
 ## Data
 
 | ID | Fact | Label | Source |

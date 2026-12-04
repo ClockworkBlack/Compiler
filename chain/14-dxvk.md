@@ -8,6 +8,12 @@
 
 Drafted on 3 December 2026 from the DXVK track (DXVK master 736e80b; checked only by its authors) and the Adreno 830, Turnip, Vulkan and GameNative tracks; checked line by line the same day against each cited section, DXVK's feature table, FauxVkDB's A830 lists, the phone's Banana Native log of 1 December, the probe's result and source (no Direct3D 11 device), F7 Wine patch 0011 and the GTA V manifest. Later that day the desk reads of O14.9 and O15.2 and the exam's fixes were folded in, each fact read at its source (DXVK at v3.2 and its CI, GameNative at v1.4.1 and f674209, its PR #2343 and discussion #2173): D14.42–D14.44 and L14.21 added, D14.29 partly replaced, O14.9 answered. Nothing here was measured with DXVK in a game on the phone.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](14-dxvk.2.md) | no lines yet |
+
 ## How it works
 
 - DXVK turns Direct3D 8 to 11 and DXGI into Vulkan inside Wine. Here it matters only for GTA V: Legacy's Direct3D 11, Enhanced's DXGI (D14.15) and the launcher's Direct3D 10 window (D14.39, D8.4).

@@ -8,6 +8,12 @@
 
 Written and checked line by line on 3 Dec 2026 from the GameNative track (source read at 645da3f), the kit's pages, the Adreno 830 report, report 13 and the Turnip study; then O16.2's desk read and GameNative at f674209 added D16.46–D16.49, and PR #2520's page D16.50. The phone readings are the installed version and the probe's present rate; no F7 GameNative APK has run.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](16-gamenative-app.2.md) | no lines yet |
+
 ## How it works
 
 - GameNative is one Android app that runs Windows games in containers, each with its own Wine (Proton ARM64EC), FEX, DXVK or VKD3D-Proton and GPU driver. It needs no root: the GPU node is open to every app, and its GitHub build targets SDK 28, so it may run the files it unpacks (D16.29, D16.30, L16.9).

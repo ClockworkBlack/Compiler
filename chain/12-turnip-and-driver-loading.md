@@ -8,6 +8,12 @@
 
 Drafted on 3 December 2026 and checked line by line at its sources that day, the desk reads D12.59–D12.75 included. Nothing new was measured on the phone: its only Turnip run is the DirectX 12 probe of 2 December on V30.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](12-turnip-and-driver-loading.2.md) | no lines yet |
+
 ## How it works
 
 - Any other driver runs inside one app, loaded by adrenotools: without root nothing is system-wide, and a bad driver costs one app's session (L12.1).

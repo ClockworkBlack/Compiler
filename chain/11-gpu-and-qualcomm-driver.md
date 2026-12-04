@@ -8,6 +8,12 @@
 
 Written on 3 December 2026 from the readers' extracts and checked line by line at its sources the same day: the phone's stored 1 December log, the Adreno 830 report with its notes and fact-checks, report 13, the kit's code and the 2 December record in `kit/manifests/oot-switch2.json` (neither that session's log nor f7 doctor's raw output is in the repository). FauxVkDB was re-opened only for D11.51 (other phones' reports). Desk read O10.9 added D11.46–D11.49 (three releases of Samsung's SM8750 kernel source); the exam, D11.50–D11.52. Nothing new was measured on the phone.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](11-gpu-and-qualcomm-driver.2.md) | no lines yet |
+
 ## How it works
 
 - Heat sets the clock and the clock sets the memory: each of the 15 steps asks for a memory speed D11.6, so at status 4 the GPU ran at 160–222 MHz asking for a ninth of its top bandwidth D11.4 D11.7. The steps are revision 2's, which this phone most likely runs D11.46 L11.26. The host picks the step and every cap clamps it D11.9; the runner's floor holds the top allowed step D11.50.
