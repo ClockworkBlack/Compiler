@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from .chain import LABELS, Chain, id_key
+from .inbox import Inbox
 
 INDEX_NAME = "CHAIN-INDEX.md"
 # One index per folder: (folder from the repository root, also its subfolders?).
@@ -46,6 +47,9 @@ BOLD_OPENER = re.compile(r"(?:[-*] |\d+\. )?\*\*([^*]+)\*\*")
 # The queue. A section's status: ready (facts with labels), label (facts, but no label on them yet), none (a
 # heading over its subsections, a list of contents or sources, a few words: nothing to fold in).
 READY, NEEDS_LABEL, NOTHING = "ready", "needs a label", "nothing to fold in"
+# staged: a line in chain-inbox/ cites the section (read and staged, not folded into the chain yet)
+STAGED = "staged"
+STATUSES = (READY, NEEDS_LABEL, STAGED, NOTHING)
 NAVIGATION = re.compile(r"^(\d+[.)]?\s*)?(contents|sources?|references|see also|reading order|how to read( it| this)?|"
                         r"files|what is (here|in this folder)|index|links|glossary|labels)\b", re.I)
 FACT = re.compile(r"\d")
@@ -173,6 +177,10 @@ class Index:
             for target, number, heading in self.chain.citations(r):
                 self.cites.setdefault(self.chain.shown_path(target).replace("\\", "/"), []).append(
                     (r, number, heading))
+        # file -> [(staged ID, section number, heading)] from chain-inbox/; slice files are staging, not research
+        self.inbox = Inbox(self.root, self.chain)
+        self.staged = self.inbox.staged_citations()
+        self.slice_files = {s.rel: s for s in self.inbox.slices}
 
     # ── one file ─────────────────────────────────────────────────────────────
 
@@ -180,6 +188,13 @@ class Index:
         rel = posix(path.relative_to(self.root))
         cites = self.cites.get(rel, [])
         entry: Dict = {"path": rel, "title": "", "labels": [], "whole": [], "sections": [], "lost": []}
+        if rel in self.slice_files:
+            sl = self.slice_files[rel]
+            kinds = [r["kind"] for r in sl.rows]
+            entry.update({"title": sl.title, "labels": [lab for lab in LABELS if lab in sl.text],
+                          "staging": f"{len(sl.sections)} sections read; staged {kinds.count('D')} data, "
+                                     f"{kinds.count('L')} logic, {kinds.count('O')} open items (not in the chain yet)"})
+            return entry
         try:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
@@ -209,6 +224,13 @@ class Index:
                 by_section.setdefault(owner, []).append(r)
         entry["whole"] = self._ids(entry["whole"])
         covered = bool(entry["whole"])
+        staged_by: Dict[int, List[str]] = {}
+        for sid, number, heading in self.staged.get(rel, []):
+            n = cited_line(lines, number, heading)
+            owner = None if n is None else max((i for i, (start, _, _) in enumerate(heads) if start <= n),
+                                               default=None)
+            if owner is not None:
+                staged_by.setdefault(owner, []).append(sid)
         # a section counts as in the chain when a line cites it, a section above it, or one inside it
         for i, (start, level, text_) in enumerate(heads):
             if i == 0 and level == 1:
@@ -217,9 +239,11 @@ class Index:
             above = any(by_section.get(j) for j in self._ancestors(heads, i))
             below = any(by_section.get(j) for j in self._descendants(heads, i))
             end = heads[i + 1][0] if i + 1 < len(heads) else len(lines)
+            staged = sorted(set(staged_by.get(i, []) + [x for j in self._ancestors(heads, i) + self._descendants(heads, i)
+                                                         for x in staged_by.get(j, [])]))
             entry["sections"].append({"level": level, "heading": text_, "ids": own, "line": start + 1,
                                       "body": "\n".join(lines[start + 1:end]),
-                                      "parent": bool(self._descendants(heads, i)),
+                                      "parent": bool(self._descendants(heads, i)), "staged": staged,
                                       "covered": bool(own) or above or below or covered,
                                       "how": "" if own else ("by its parent section" if above else
                                                              "inside it" if below else
@@ -273,7 +297,7 @@ class Index:
         entries = [self.file_entry(p) for p in files_of(folder, deep)]
         rel = posix(folder.relative_to(self.root))
         queue = self.queue(folder, deep, entries)
-        count = {k: sum(1 for q in queue if q["status"] == k) for k in (READY, NEEDS_LABEL, NOTHING)}
+        count = {k: sum(1 for q in queue if q["status"] == k) for k in STATUSES}
         where = (f"`{QUEUE_NAME}` (`python3 kit/f7.py chain queue {rel}`)" if queue else "none here")
         sections = [s for e in entries for s in e["sections"]]
         open_sections = [s for s in sections if not s["covered"]]
@@ -289,6 +313,7 @@ class Index:
                f"{NOT_YET}: {len(open_sections)}.",
                f"- The same list for a program, {where}: "
                f"{count[READY]} ready to fold in, {count[NEEDS_LABEL]} need a label first, "
+               f"{count[STAGED]} staged in `chain-inbox/` (read, waiting to be folded in), "
                f"{count[NOTHING]} hold nothing to fold in.",
                "- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other "
                "hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead]."]
@@ -303,12 +328,16 @@ class Index:
             out += [f"### {name}", "", f"- **Title:** {e['title']}",
                     f"- **Labels used:** {' '.join(e['labels']) or 'none'}",
                     f"- **Cited as a whole by:** {', '.join(e['whole']) or 'no line'}"]
+            if e.get("staging"):
+                out.append(f"- **Staging for the chain:** {e['staging']}")
             if e["lost"]:
                 out.append(f"- **Citations whose section was not found:** {'; '.join(sorted(e['lost']))}")
             if e["sections"]:
                 out += ["", "| Section | Chain lines |", "|---|---|"]
                 for s in e["sections"]:
-                    cell = ", ".join(s["ids"]) or (f"({s['how']})" if s["covered"] else f"**{NOT_YET}**")
+                    cell = ", ".join(s["ids"]) or (f"({s['how']})" if s["covered"] else f"**{NOT_YET}**" + (
+                        f"; staged as {', '.join(s['staged'][:4])}" + (" …" if len(s["staged"]) > 4 else "")
+                        if s["staged"] else ""))
                     indent = "· " * max(0, s["level"] - 2)
                     out.append(f"| {indent}{s['heading'].replace('|', '/')} | {cell} |")
             out.append("")
@@ -328,7 +357,9 @@ class Index:
                 words = len(body.split())
                 labels = {lab: body.count(lab) for lab in LABELS if lab in body}
                 facts = sum(1 for l in body.splitlines() if FACT.search(l))
-                if NAVIGATION.match(s["heading"]) or words < 25 or (s["parent"] and facts < 2):
+                if s["staged"]:
+                    status = STAGED
+                elif NAVIGATION.match(s["heading"]) or words < 25 or (s["parent"] and facts < 2):
                     status = NOTHING
                 elif labels or rel in FOLDER_LABEL:
                     status = READY
@@ -339,7 +370,7 @@ class Index:
                             "sources": sum(1 for l in body.splitlines() if URL.search(l)),
                             "labels": labels, "file_labels": e["labels"],
                             "folder_label": FOLDER_LABEL.get(rel, ("", ""))[0], "links": likely_links(rel, e["path"], s["heading"], body),
-                            "status": status})
+                            "status": status, **({"staged_as": s["staged"]} if s["staged"] else {})})
         return out
 
     def render_queue(self, folder: Path, deep: bool) -> str:
@@ -347,6 +378,8 @@ class Index:
         rel = posix(folder.relative_to(self.root))
         head = {"folder": rel, "written_by": "python3 kit/f7.py chain index --write",
                 "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; "
+                        "staged = read, and its facts staged in chain-inbox/ (staged_as: the staged IDs; "
+                        "chain-inbox/STAGED.json holds them as data), waiting to be folded in; "
                         "needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); folder_label = the one label every statement of the folder carries, where its README says so; nothing to fold in = a heading "
                         "over its subsections, contents, sources or a few words. links = the chain links the "
                         "section most likely belongs to (by its words; a guess to start from). Read a section "
@@ -416,15 +449,15 @@ def render_queue_totals(index: Index) -> str:
     for folder, deep in folders(index.root):
         q = index.queue(folder, deep)
         by_folder.append((posix(folder.relative_to(index.root)),
-                          *(sum(1 for x in q if x["status"] == k) for k in (READY, NEEDS_LABEL, NOTHING))))
+                          *(sum(1 for x in q if x["status"] == k) for k in (READY, NEEDS_LABEL, STAGED, NOTHING))))
         for x in q:
-            if x["status"] != NOTHING:
+            if x["status"] in (READY, NEEDS_LABEL, STAGED):
                 for n in x["links"] or [0]:
-                    by_link.setdefault(n, [0, 0])[x["status"] == NEEDS_LABEL] += 1
-    out = [f"{'folder':<52}{'ready':>7}{'label':>7}{'nothing':>9}"]
-    out += [f"{name:<52}{a:>7}{b:>7}{c:>9}" for name, a, b, c in by_folder]
-    out.append(f"{'all':<52}{sum(r[1] for r in by_folder):>7}{sum(r[2] for r in by_folder):>7}"
-               f"{sum(r[3] for r in by_folder):>9}")
-    out += ["", f"{'likely link (a section can count for two)':<52}{'ready':>7}{'label':>7}"]
-    out += [f"{('link ' + str(n)) if n else 'no link found':<52}{a:>7}{b:>7}" for n, (a, b) in sorted(by_link.items())]
+                    by_link.setdefault(n, [0, 0, 0])[(READY, NEEDS_LABEL, STAGED).index(x["status"])] += 1
+    out = [f"{'folder':<52}{'ready':>7}{'label':>7}{'staged':>8}{'nothing':>9}"]
+    out += [f"{name:<52}{a:>7}{b:>7}{s:>8}{c:>9}" for name, a, b, s, c in by_folder]
+    out.append(f"{'all':<52}" + "".join(f"{sum(r[i] for r in by_folder):>{w}}" for i, w in ((1, 7), (2, 7), (3, 8), (4, 9))))
+    out += ["", f"{'likely link (a section can count for two)':<52}{'ready':>7}{'label':>7}{'staged':>8}"]
+    out += [f"{('link ' + str(n)) if n else 'no link found':<52}{a:>7}{b:>7}{s:>8}"
+            for n, (a, b, s) in sorted(by_link.items())]
     return "\n".join(out)

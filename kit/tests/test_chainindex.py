@@ -25,7 +25,7 @@ class ChainIndexTest(unittest.TestCase):
             self.assertEqual(len(queue), [t for t in ix.totals() if t[0] == chainindex.posix(
                 folder.relative_to(ix.root))][0][4])
             for q in queue:
-                self.assertIn(q["status"], (chainindex.READY, chainindex.NEEDS_LABEL, chainindex.NOTHING))
+                self.assertIn(q["status"], chainindex.STATUSES)
                 self.assertTrue((ix.root / q["file"]).is_file())
                 if q["status"] == chainindex.READY:
                     self.assertTrue(q["labels"] or q["folder_label"])
