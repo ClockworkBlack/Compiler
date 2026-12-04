@@ -31,10 +31,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:42Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -82,10 +82,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:42Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -133,10 +133,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -184,10 +184,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -235,10 +235,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -286,10 +286,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -337,10 +337,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -388,10 +388,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -439,10 +439,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -490,10 +490,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -541,10 +541,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -592,10 +592,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -643,10 +643,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -694,10 +694,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -745,10 +745,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -796,10 +796,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -847,10 +847,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -898,10 +898,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -949,10 +949,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1000,10 +1000,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1051,10 +1051,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1102,10 +1102,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1153,10 +1153,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1204,10 +1204,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1255,10 +1255,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1306,10 +1306,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1357,10 +1357,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1412,10 +1412,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:57:36Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1467,10 +1467,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:57:36Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1534,10 +1534,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:57:36Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",

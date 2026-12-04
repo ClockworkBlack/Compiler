@@ -1,13 +1,12 @@
 # The judge: what it found
 
-Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A language model grades each staged data line in `chain-inbox/` on four questions: is the **label** right for where the figure came from, is it **one fact**, is it **faithful** to its source section, and does it agree with the **chain**. Each answer is pass, fail or cannot tell. Its verdicts count only in a run where it first scored 90 % or more on every question of the golden set's test split. It never edits a line; folding in stays the owner's step.
+Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A language model grades each staged data line in `chain-inbox/` on four questions: is the **label** right for where the figure came from, is it **one fact**, is it **faithful** to its source section, and does it agree with the **chain**. Each answer is pass, fail or cannot tell. **A pass is final only when it holds three times:** the model passes the line, a second reading (`second_model` in `kit/judge/config.json`, else the same service) passes it again, and the script checks (`kit/f7kit/linechecks.py`: figures in the source, units kept, stale wording) find nothing; otherwise it becomes 'cannot tell', for a person. Verdicts count only in a run where the golden set's test split scored 90 % or more on every question and at least 95 % of its final passes were right. It never edits a line; folding in stays the owner's step. Every staged line, with its verdicts, is also in `chain-inbox/judge/lines/` as JSON.
 
 ## Result first
 
-- **Last run 2026-12-04** (run): the gate **passed**. Test split: label 93 %, one fact 100 %, faithful 100 %, chain 93 %.
-- Graded 233 staged lines this run; 0 wait for the next run.
+- **Last run 2026-12-04** (measure): the gate **failed**. Test split, agreement: label 91 %, one fact 100 %, faithful 95 %, chain 89 %. Passes that were right: label 98 % (1 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 96 % (2 wrong).
 - Of 233 staged lines graded so far: 103 pass on all four, 100 have a fail, 30 have a 'cannot tell' and no fail.
-- Cost of the run: 62 calls, 0 tokens, 14.0282 AI credits as the service reported them; models used: gpt-6-luna, mai-code-2-flash.
+- Cost of the run: 68 calls, 0 tokens, 15.0164 AI credits as the service reported them; models used: gpt-6-luna, mai-code-2-flash.
 
 ## Lines with a fail (fix or mark each before folding in)
 
@@ -129,42 +128,74 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## The golden set, run by run
 
-Agreement with the expected answers. *Test* is the 15 items the prompt was never tuned on; the gate needs 90 % on each question there. *Cannot tell* is the agreement on the items whose right answer is 'cannot tell'.
+Agreement with the expected answers. *Test* is the items the prompt was never tuned on (15 until 4 Dec, 65 since); the gate needs 90 % on each question there, and 95 % of the final passes right. *Passes right* is that share on the test split. *Cannot tell* is the agreement on the items whose right answer is 'cannot tell'.
 
-| Run | Variant | Gate | Test: label · one fact · faithful · chain | Train (same) | Cannot tell (all items) | Tokens a line | Calls | Credits |
-|---|---|---|---|---|---|---|---|---|
-| 2026-12-04 19:58 | b5 (batch 5) | fail | 100 % · 80 % · 93 % · 87 % | 93 % · 80 % · 97 % · 88 % | 60 % · 100 % · 80 % | 0.0 | 15 | 2.9527 |
-| 2026-12-04 19:58 | b15 (batch 15) | fail | 100 % · 87 % · 93 % · 87 % | 93 % · 77 % · 95 % · 92 % | 80 % · 60 % · 80 % | 0.0 | 5 | 2.0082 |
-| 2026-12-04 20:10 | b5 (batch 5) | fail | 87 % · 100 % · 100 % · 87 % | 87 % · 97 % · 100 % · 90 % | 0 % · 100 % · 80 % | 0.0 | 15 | 2.9058 |
-| 2026-12-04 20:10 | b15 (batch 15) | pass | 93 % · 93 % · 93 % · 100 % | 93 % · 92 % · 98 % · 93 % | 0 % · 100 % · 100 % | 0.0 | 5 | 1.7064 |
-| 2026-12-04 20:20 | b5 (batch 5) | fail | 93 % · 100 % · 93 % · 87 % | 88 % · 95 % · 95 % · 95 % | 60 % · 100 % · 80 % | 0.0 | 15 | 2.9482 |
-| 2026-12-04 20:20 | b15 (batch 15) | fail | 93 % · 93 % · 100 % · 80 % | 90 % · 93 % · 100 % · 92 % | 100 % · 100 % · 80 % | 0.0 | 5 | 1.8931 |
-| 2026-12-04 20:29 | b5 (batch 5) | pass | 93 % · 93 % · 100 % · 93 % | 88 % · 93 % · 98 % · 93 % | 100 % · 100 % · 80 % | - | 15 | 2.8099 |
-| 2026-12-04 20:29 | b15 (batch 15) | fail | 93 % · 93 % · 93 % · 87 % | 90 % · 95 % · 100 % · 95 % | 80 % · 100 % · 60 % | - | 5 | 1.8813 |
-| 2026-12-04 20:41 | b5 (batch 5) | pass | 93 % · 100 % · 100 % · 93 % | 88 % · 95 % · 97 % · 93 % | 100 % · 100 % · 80 % | - | 15 | 2.7495 |
+| Run | Variant | Gate | Test: label · one fact · faithful · chain | Passes right (test) | Train (same) | Cannot tell (all items) | Credits a line | Calls | Credits |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-04 19:58 | b5 (batch 5) | fail | 100 % · 80 % · 93 % · 87 % | - · - · - · - | 93 % · 80 % · 97 % · 88 % | 60 % · 100 % · 80 % | - | 15 | 2.9527 |
+| 2026-12-04 19:58 | b15 (batch 15) | fail | 100 % · 87 % · 93 % · 87 % | - · - · - · - | 93 % · 77 % · 95 % · 92 % | 80 % · 60 % · 80 % | - | 5 | 2.0082 |
+| 2026-12-04 20:10 | b5 (batch 5) | fail | 87 % · 100 % · 100 % · 87 % | - · - · - · - | 87 % · 97 % · 100 % · 90 % | 0 % · 100 % · 80 % | - | 15 | 2.9058 |
+| 2026-12-04 20:10 | b15 (batch 15) | pass | 93 % · 93 % · 93 % · 100 % | - · - · - · - | 93 % · 92 % · 98 % · 93 % | 0 % · 100 % · 100 % | - | 5 | 1.7064 |
+| 2026-12-04 20:20 | b5 (batch 5) | fail | 93 % · 100 % · 93 % · 87 % | - · - · - · - | 88 % · 95 % · 95 % · 95 % | 60 % · 100 % · 80 % | - | 15 | 2.9482 |
+| 2026-12-04 20:20 | b15 (batch 15) | fail | 93 % · 93 % · 100 % · 80 % | - · - · - · - | 90 % · 93 % · 100 % · 92 % | 100 % · 100 % · 80 % | - | 5 | 1.8931 |
+| 2026-12-04 20:29 | b5 (batch 5) | pass | 93 % · 93 % · 100 % · 93 % | - · - · - · - | 88 % · 93 % · 98 % · 93 % | 100 % · 100 % · 80 % | 0.0375 | 15 | 2.8099 |
+| 2026-12-04 20:29 | b15 (batch 15) | fail | 93 % · 93 % · 93 % · 87 % | - · - · - · - | 90 % · 95 % · 100 % · 95 % | 80 % · 100 % · 60 % | 0.0251 | 5 | 1.8813 |
+| 2026-12-04 20:41 | b5 (batch 5) | pass | 93 % · 100 % · 100 % · 93 % | - · - · - · - | 88 % · 95 % · 97 % · 93 % | 100 % · 100 % · 80 % | 0.0367 | 15 | 2.7495 |
+| 2026-12-04 21:00 | b5 (batch 5) | fail | 91 % · 100 % · 95 % · 89 % | 98 % · 100 % · 100 % · 96 % | 88 % · 90 % · 92 % · 92 % | 88 % · 100 % · 88 % | 0.0734 | 50 | 9.1758 |
+| 2026-12-04 21:00 | b15 (batch 15) | fail | 88 % · 98 % · 95 % · 91 % | 98 % · 100 % · 100 % · 96 % | 88 % · 92 % · 97 % · 93 % | 88 % · 100 % · 62 % | 0.0467 | 18 | 5.8406 |
+
+## Variants measured
+
+| Variant | Gate | Tokens a line | Tokens a verdict | Calls | Retries | Minutes | Credits |
+|---|---|---|---|---|---|---|---|
+| b5 (batch 5) | fail | - | - | 50 | 0 | 10.46 | 9.1758 |
+| b15 (batch 15) | fail | - | - | 18 | 0 | 6.68 | 5.8406 |
 
 ## Golden items the last run missed
 
+*Got* is the final verdict; a pass the second reading or the script doubted shows as 'cannot tell'.
+
 | Item | Split | Question | Expected | Got | Its reason |
 |---|---|---|---|---|---|
-| G22 | train | one fact | pass | fail | It combines the CPU-headroom estimate with a separate claim about RT64 and ray tracing. |
-| B11 | train | one fact | fail | pass | It gives one paired cross-build FPS comparison on a named device. |
-| B29 | train | chain | fail | pass | The matching GTA V comparison on the Snapdragon 8 Gen 2 also reports about 4% slower. |
-| B30 | train | chain | fail | pass | The candidates discuss loader properties, not whether the driver offers this extension. |
-| B33 | train | chain | fail | pass | The candidates concern refresh rate and thermal behavior, not folding during Ocarina. |
-| B34 | train | label | pass | fail | The excerpt gives a documented recommendation, not an inference. |
-| B34 | train | faithful | pass | fail | The excerpt does not specify the Fold 7 as the device for this recommendation. |
-| B34 | train | chain | fail | pass | Neither candidate contradicts the recommendation to use a build with the KGSL wait fix. |
-| B35 | train | label | pass | fail | The excerpt directly documents the recommendation rather than presenting a measured figure. |
-| B36 | train | label | pass | fail | The excerpt documents the substitute recommendation; it is not an inference. |
-| B36 | train | faithful | pass | fail | The excerpt does not identify GTA V as the game for this substitution. |
-| U06 | train | label | pass | cannot tell | The excerpt does not identify the source or device for the 52.3% figure. |
-| U07 | train | label | pass | cannot tell | The excerpt does not tie the frame-rate figures to this device or their source. |
-| U08 | test | label | pass | cannot tell | The excerpt does not identify the source or device for these performance figures. |
-| U09 | train | label | pass | cannot tell | The excerpt does not identify the device or source for this finding. |
-| U10 | train | label | pass | cannot tell | The excerpt does not identify the source or device for the LRCPC-load finding. |
-| U13 | train | one fact | pass | fail | Kernel version and page size are distinct findings that could each stand alone. |
-| U14 | test | chain | cannot tell | pass | The candidate's DXGI video-memory figure is not the Banana Native image-heap measurement. |
+| G19 | train | one fact | pass | fail | It joins distinct claims about the 6.10 merge status and the 6.14 completion. |
+| G22 | train | one fact | pass | cannot tell | split: first pass, second fail (It joins the CPU-headroom expectation with a separate finding about GPU limits.) |
+| B03 | train | one fact | pass | fail | It combines separate release facts: the 6.10 merge and broken status, and the 6.14 finish. |
+| B27 | train | chain | pass | cannot tell | split: first pass, second cannot tell (The candidate explains how thresholds are printed but gives no conflicting number.) |
+| B29 | train | one fact | pass | cannot tell | split: first pass, second fail (It joins a search count and a GTA V performance comparison as separate claims.) |
+| B29 | train | chain | fail | cannot tell | script: the line says 'Only one' and D14.17 on the same subject reads as settled |
+| B30 | train | chain | fail | cannot tell | split: first pass, second cannot tell (Candidates discuss Android 16 generally, not whether this owner's specific driver offers it.) |
+| B33 | train | chain | fail | pass | The candidates discuss refresh and thermal readings, not pipeline bursts or skipped draws during folding. |
+| B34 | train | label | pass | cannot tell | The excerpt gives a recommendation but does not establish whether it was inferred or documented elsewhere. |
+| B34 | train | faithful | pass | fail | The excerpt applies to D3D12 games generally; it does not specify the Fold 7. |
+| B34 | train | chain | fail | pass | Neither candidate addresses the KGSL wait fix recommendation. |
+| B35 | train | label | pass | cannot tell | The excerpt gives a recommendation but does not establish whether it was inferred or documented elsewhere. |
+| B36 | train | label | pass | cannot tell | The excerpt supports the substitution but does not establish whether it was inferred or documented elsewhere. |
+| B36 | train | faithful | pass | fail | The excerpt supports the Fold 7 substitution but does not specify GTA V as its use case. |
+| U01 | train | faithful | pass | cannot tell | split: first pass, second fail (The excerpt does not identify GTA V as the game for the 5.7 FPS result.) |
+| U03 | train | faithful | pass | cannot tell | split: first pass, second fail (The excerpt does not identify GTA V as the game in which the crash occurred.) |
+| U05 | train | faithful | pass | fail | The source calls 2–9% a plausible gain, not a measured gain. |
+| U06 | train | label | pass | cannot tell | The excerpt gives no Galaxy S25 Ultra result or origin for the 52.3% figure. |
+| U07 | train | label | pass | cannot tell | The excerpt does not identify the device or source of the frame-rate figures. |
+| U08 | test | label | pass | cannot tell | The excerpt does not give the benchmark or identify its hardware source. |
+| U09 | train | label | pass | cannot tell | The excerpt identifies the kit configuration but not the device behind this finding. |
+| U10 | train | label | pass | cannot tell | The excerpt does not mention FEX's finding or identify the figure's measurement origin. |
+| U12 | train | one fact | pass | cannot tell | split: first pass, second fail (It combines frame rates with a separate command-stream CPU result.) |
+| U13 | train | one fact | pass | fail | Kernel version and page size are separate device properties that could each stand alone. |
+| U14 | test | faithful | pass | cannot tell | split: first pass, second cannot tell (The excerpt gives .39 but does not state the full driver version.) |
+| U14 | test | chain | cannot tell | pass | The candidate describes DXGI-reported video memory, not Banana Native's image heap. |
+| B49 | test | chain | pass | cannot tell | The candidate discusses wave-mode test results on an unnamed Adreno 830, not the general Mesa setting. |
+| B50 | test | label | pass | cannot tell | The excerpt names the Odin 3 but does not identify its chipset. |
+| B50 | test | chain | pass | cannot tell | The candidate concerns other A830 phones and different driver comparisons. |
+| B54 | test | chain | pass | cannot tell | The candidate describes 64-lane runs, a different wave-width setting. |
+| B55 | test | chain | pass | cannot tell | The candidate describes the owner’s older firmware and menu state, not the stated update date. |
+| B58 | test | faithful | pass | fail | The excerpt says no APK was found, not that none had been published. |
+| B58 | test | chain | fail | cannot tell | split: first pass, second cannot tell (The candidate records APK availability on a later date.) |
+| B59 | test | chain | fail | pass | Neither candidate contradicts the 42-change count. |
+| U17 | test | label | cannot tell | pass | The source is a documentation-style table of GPU steps and memory bandwidth. |
+| U18 | test | faithful | pass | fail | The excerpt calls the cause likely, while the line states it as certain. |
+| U19 | test | label | pass | cannot tell | The excerpt does not contain the recovery-menu claim or identify its source. |
+| U21 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt identifies a POCO F7 Ultra with Adreno 830 but does not specify its chipset.) |
+| U24 | test | label | pass | cannot tell | The excerpt names the Odin 3 but does not identify its chipset. |
 
 ## The files
 
@@ -173,6 +204,8 @@ Agreement with the expected answers. *Test* is the 15 items the prompt was never
 - `errors.jsonl`: every failure (timeout, rate limit, quota, bad JSON, schema, HTTP) and what was done.
 - `runs.json`: per run, the golden scores per question and split, the budget used and the model.
 - `latest.json`: each staged line's last grading; `chain-inbox/AUDIT.md` shows it beside the script checks.
+- `lines/`: every staged line as JSON, one file per folder plus `index.json` (status, figures and units, source, both answers and the script checks); `python3 kit/judge/run.py find WORDS` searches it.
+- Every file is checked against its schema in `kit/judge/schemas/` (`python3 kit/judge/run.py validate`).
 
 ## The stager (Part 2)
 

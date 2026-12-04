@@ -2530,6 +2530,933 @@
     "used_tokens": 0,
     "used_credits": 14.0282
    }
+  },
+  {
+   "run": "47424175852",
+   "at": "2026-12-04T21:00:07Z",
+   "mode": "measure",
+   "requested_model": "auto",
+   "models": [
+    "gpt-6-luna",
+    "mai-code-2-flash"
+   ],
+   "prompt_version": "j4",
+   "golden": {
+    "b5": {
+     "batch": 5,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9077,
+        "n": 65,
+        "cannot_tell_agree": 0.75,
+        "cannot_tell_n": 4,
+        "pass_precision": 0.9796,
+        "passes": 49,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 1.0,
+        "n": 65,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 57,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9538,
+        "n": 65,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5,
+        "pass_precision": 1.0,
+        "passes": 48,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.8923,
+        "n": 65,
+        "cannot_tell_agree": 0.75,
+        "cannot_tell_n": 4,
+        "pass_precision": 0.9615,
+        "passes": 52,
+        "false_passes": [
+         "U14",
+         "B59"
+        ]
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.8833,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 42,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.9,
+        "n": 60,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 47,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9167,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 44,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9167,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 0.9592,
+        "passes": 49,
+        "false_passes": [
+         "B33",
+         "B34"
+        ]
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.896,
+        "n": 125,
+        "cannot_tell_agree": 0.875,
+        "cannot_tell_n": 8,
+        "pass_precision": 0.989,
+        "passes": 91,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.952,
+        "n": 125,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 104,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.936,
+        "n": 125,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 9,
+        "pass_precision": 1.0,
+        "passes": 92,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.904,
+        "n": 125,
+        "cannot_tell_agree": 0.875,
+        "cannot_tell_n": 8,
+        "pass_precision": 0.9604,
+        "passes": 101,
+        "false_passes": [
+         "B33",
+         "B34",
+         "U14",
+         "B59"
+        ]
+       }
+      }
+     },
+     "gate": false,
+     "misses": [
+      {
+       "id": "G19",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It joins distinct claims about the 6.10 merge status and the 6.14 completion."
+      },
+      {
+       "id": "G22",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (It joins the CPU-headroom expectation with a separate finding about GPU limits.)"
+      },
+      {
+       "id": "B03",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines separate release facts: the 6.10 merge and broken status, and the 6.14 finish."
+      },
+      {
+       "id": "B27",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The candidate explains how thresholds are printed but gives no conflicting number.)"
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (It joins a search count and a GTA V performance comparison as separate claims.)"
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "script: the line says 'Only one' and D14.17 on the same subject reads as settled"
+      },
+      {
+       "id": "B30",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (Candidates discuss Android 16 generally, not whether this owner's specific driver offers it.)"
+      },
+      {
+       "id": "B33",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates discuss refresh and thermal readings, not pipeline bursts or skipped draws during folding."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt gives a recommendation but does not establish whether it was inferred or documented elsewhere."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt applies to D3D12 games generally; it does not specify the Fold 7."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "Neither candidate addresses the KGSL wait fix recommendation."
+      },
+      {
+       "id": "B35",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt gives a recommendation but does not establish whether it was inferred or documented elsewhere."
+      },
+      {
+       "id": "B36",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt supports the substitution but does not establish whether it was inferred or documented elsewhere."
+      },
+      {
+       "id": "B36",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt supports the Fold 7 substitution but does not specify GTA V as its use case."
+      },
+      {
+       "id": "U01",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt does not identify GTA V as the game for the 5.7 FPS result.)"
+      },
+      {
+       "id": "U03",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt does not identify GTA V as the game in which the crash occurred.)"
+      },
+      {
+       "id": "U05",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The source calls 2–9% a plausible gain, not a measured gain."
+      },
+      {
+       "id": "U06",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt gives no Galaxy S25 Ultra result or origin for the 52.3% figure."
+      },
+      {
+       "id": "U07",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the device or source of the frame-rate figures."
+      },
+      {
+       "id": "U08",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not give the benchmark or identify its hardware source."
+      },
+      {
+       "id": "U09",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt identifies the kit configuration but not the device behind this finding."
+      },
+      {
+       "id": "U10",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not mention FEX's finding or identify the figure's measurement origin."
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (It combines frame rates with a separate command-stream CPU result.)"
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "Kernel version and page size are separate device properties that could each stand alone."
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt gives .39 but does not state the full driver version.)"
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The candidate describes DXGI-reported video memory, not Banana Native's image heap."
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate discusses wave-mode test results on an unnamed Adreno 830, not the general Mesa setting."
+      },
+      {
+       "id": "B50",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt names the Odin 3 but does not identify its chipset."
+      },
+      {
+       "id": "B50",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate concerns other A830 phones and different driver comparisons."
+      },
+      {
+       "id": "B54",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate describes 64-lane runs, a different wave-width setting."
+      },
+      {
+       "id": "B55",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate describes the owner’s older firmware and menu state, not the stated update date."
+      },
+      {
+       "id": "B58",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt says no APK was found, not that none had been published."
+      },
+      {
+       "id": "B58",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The candidate records APK availability on a later date.)"
+      },
+      {
+       "id": "B59",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "Neither candidate contradicts the 42-change count."
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The source is a documentation-style table of GPU steps and memory bandwidth."
+      },
+      {
+       "id": "U18",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt calls the cause likely, while the line states it as certain."
+      },
+      {
+       "id": "U19",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not contain the recovery-menu claim or identify its source."
+      },
+      {
+       "id": "U21",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt identifies a POCO F7 Ultra with Adreno 830 but does not specify its chipset.)"
+      },
+      {
+       "id": "U24",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt names the Odin 3 but does not identify its chipset."
+      }
+     ],
+     "used": {
+      "calls": 50,
+      "tokens": 0,
+      "credits": 9.1758,
+      "minutes": 10.46,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0734,
+      "retries": 0
+     }
+    },
+    "b15": {
+     "batch": 15,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.8769,
+        "n": 65,
+        "cannot_tell_agree": 0.75,
+        "cannot_tell_n": 4,
+        "pass_precision": 0.9787,
+        "passes": 47,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9846,
+        "n": 65,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 56,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9538,
+        "n": 65,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5,
+        "pass_precision": 1.0,
+        "passes": 48,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9077,
+        "n": 65,
+        "cannot_tell_agree": 0.75,
+        "cannot_tell_n": 4,
+        "pass_precision": 0.9623,
+        "passes": 53,
+        "false_passes": [
+         "U14",
+         "B59"
+        ]
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.8833,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 42,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.9167,
+        "n": 60,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 49,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9667,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 47,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9333,
+        "n": 60,
+        "cannot_tell_agree": 0.5,
+        "cannot_tell_n": 4,
+        "pass_precision": 0.9231,
+        "passes": 52,
+        "false_passes": [
+         "B33",
+         "B34",
+         "U12",
+         "U15"
+        ]
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.88,
+        "n": 125,
+        "cannot_tell_agree": 0.875,
+        "cannot_tell_n": 8,
+        "pass_precision": 0.9888,
+        "passes": 89,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.952,
+        "n": 125,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 105,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.96,
+        "n": 125,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 9,
+        "pass_precision": 1.0,
+        "passes": 95,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.92,
+        "n": 125,
+        "cannot_tell_agree": 0.625,
+        "cannot_tell_n": 8,
+        "pass_precision": 0.9429,
+        "passes": 105,
+        "false_passes": [
+         "B33",
+         "B34",
+         "U12",
+         "U14",
+         "U15",
+         "B59"
+        ]
+       }
+      }
+     },
+     "gate": false,
+     "misses": [
+      {
+       "id": "G21",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines driver library availability with a separate claim about asynchronous compilation’s effects."
+      },
+      {
+       "id": "G22",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines the headroom estimate with a separate claim about GPU limits."
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The 8.0 figure lacks its unit.)"
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt adds a Retroid Pocket 6 measurement, so this was not the only one found.)"
+      },
+      {
+       "id": "B32",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines separate presence and absence findings for four CPU flags."
+      },
+      {
+       "id": "B33",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates cover refresh and thermal readings, not this Ocarina behavior."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt directly documents the Turnip build recommendation.)"
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates specify driver testing but do not contradict this recommendation."
+      },
+      {
+       "id": "B35",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt directly documents V38 as the next driver to try.)"
+      },
+      {
+       "id": "B36",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt directly documents the substitute; it is not presented as an inference.)"
+      },
+      {
+       "id": "U02",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt gives the RAM figure but does not identify GTA V.)"
+      },
+      {
+       "id": "U03",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt gives the crash rate and setting but does not identify GTA V.)"
+      },
+      {
+       "id": "U06",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the S25 Ultra reading's source or measurement origin."
+      },
+      {
+       "id": "U07",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the device or origin of the frame-rate readings."
+      },
+      {
+       "id": "U08",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not establish the device or origin of these benchmark figures."
+      },
+      {
+       "id": "U09",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the Retroid Pocket 6 or the origin of this finding."
+      },
+      {
+       "id": "U10",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the measurement or source of the LRCPC finding."
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The candidate concerns a different device and game."
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The kernel version and page size are separate facts that could stand alone.)"
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The candidate reports different memory readings from a different probe."
+      },
+      {
+       "id": "U15",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The candidates concern different devices' stress-test results."
+      },
+      {
+       "id": "G27",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt names the Odin 3 but does not specify its chipset.)"
+      },
+      {
+       "id": "G35",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt gives a driver log but does not identify it as the owner’s phone.)"
+      },
+      {
+       "id": "B41",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The two compute timings are figures without units."
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The candidate records the same change as occurring on 20 January 2026."
+      },
+      {
+       "id": "B50",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt names the Odin 3 but does not identify its chipset.)"
+      },
+      {
+       "id": "B52",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The checked calendar record gives 13 January for rc1."
+      },
+      {
+       "id": "B54",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (D12.9 describes upstream’s 64-wide setting, unlike the reported 128-wide configuration.)"
+      },
+      {
+       "id": "B58",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt says no APK was found, not that none had been published."
+      },
+      {
+       "id": "B59",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates describe later tag and APK details, not a conflicting change count."
+      },
+      {
+       "id": "B60",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The candidate describes F7 builds and cap-specific behavior; the line gives no cap."
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The bandwidth figure comes from a documentation table."
+      },
+      {
+       "id": "U18",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt calls this a likely cause, while the line states it as certain."
+      },
+      {
+       "id": "U19",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the origin of the recovery-menu claim."
+      },
+      {
+       "id": "U22",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt does not mention this power constraint or identify its source.)"
+      },
+      {
+       "id": "U24",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt names the Odin 3 but does not identify its chipset or how the figures were obtained.)"
+      }
+     ],
+     "used": {
+      "calls": 18,
+      "tokens": 0,
+      "credits": 5.8406,
+      "minutes": 6.68,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0467,
+      "retries": 0
+     }
+    }
+   },
+   "staged": {},
+   "stopped": "",
+   "second_model": "the same as the first",
+   "checks_version": "c1",
+   "gate_key": "82c76c969ebd",
+   "gate": false,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 400,
+    "tokens": 1500000,
+    "credits": 30.0,
+    "used_minutes": 17.15,
+    "used_calls": 68,
+    "used_tokens": 0,
+    "used_credits": 15.0164
+   }
   }
  ]
 }
