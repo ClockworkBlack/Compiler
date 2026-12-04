@@ -11,6 +11,14 @@ name: Chain prep
 # Start a run by hand: Actions › Chain prep › Run workflow. GitHub runs the schedule only from the default branch.
 
 on:
+  # when new research lands: the agent stages what it adds
+  push:
+    paths: ["research/**", "expert/**", "kit/wine/*.md", "kit/gamenative/*.md", "!**/CHAIN-INDEX.md", "!**/CHAIN-QUEUE.json", "!research/pool/**"]
+  # after each source pool run that finished
+  workflow_run:
+    workflows: ["Source pool"]
+    types: [completed]
+  # and a slow sweep through the old queue
   schedule:
     - cron: "17 11 * * *"
   workflow_dispatch:
@@ -31,7 +39,7 @@ concurrency:
 
 jobs:
   prep:
-    if: vars.PREP_ENABLED == 'true'
+    if: vars.PREP_ENABLED == 'true' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -53,6 +61,9 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           claude_args: "--max-turns 120 --allowedTools Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch"
           prompt: |
+            This run was started by: ${{ github.event_name }}.
+            If "push": first stage the sections of the files changed in ${{ github.event.before }}..${{ github.sha }} that are in the queue.
+            If "workflow_run": first stage what research/pool/DIGEST.md lists under its newest date that the chain does not hold, as [doc]/[vendor]/[report]/[lead] lines.
             Follow chain-inbox/README.md, "The job of a preparing agent", exactly.
             Folder: ${{ inputs.folder || 'the one `python3 kit/f7.py chain queue` shows with most "needs a label"' }}.
             At most ${{ inputs.sections || '20' }} sections. Prefer "needs a label": find each fact's source and label it.
