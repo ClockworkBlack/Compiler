@@ -26,7 +26,7 @@ Turnip at Mesa main (d6cc2dc) has no mesh shaders, ray-tracing pipelines, cooper
 | Specification and registry | [vulkan/claims-ledger](../../research/vulkan/claims-ledger.md), "Specification and registry" | ZKD2 | D11.26 |
 | Translation layers | [vulkan/claims-ledger](../../research/vulkan/claims-ledger.md), "Translation layers" | nothing new: X-01 is D14.1 (read again: `DxvkVulkanApiVersion = VK_API_VERSION_1_3`, `dxvk_instance.h` line 12, DXVK 736e80b); X-05 is C14.2; X-13 is D17.1 | D14.1, C14.2, D17.1, D15.1 |
 | Android, Adreno and Snapdragon | [vulkan/claims-ledger](../../research/vulkan/claims-ledger.md), "Android, Adreno and Snapdragon" | nothing new: A-03 and A-06 are D11.35 and D11.19 | D11.35, D11.19 |
-| Not confirmed (used only as leads) | [vulkan/claims-ledger](../../research/vulkan/claims-ledger.md), "Not confirmed (used only as leads)" | nothing new: L-01 is confirmed for RADV only (the link 11-01 file of this queue); L-04 is corrected in place from the 1 Dec log | D11.18, D11.19 |
+| Not confirmed (used only as leads) | [vulkan/claims-ledger](../../research/vulkan/claims-ledger.md), "Not confirmed (used only as leads)" | nothing new: L-01's "confirmed only for RADV" is too narrow, since Mesa 26.2.0's notes turn heaps on by default on ANV too (the correction is staged in this queue's link 12 file); L-04 is corrected in place from the 1 Dec log | D11.18, D11.19 |
 
 ## Data
 
