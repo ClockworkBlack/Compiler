@@ -687,6 +687,171 @@
    "notes": []
   },
   {
+   "id": "SD1",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SD2",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches L11.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "SD3",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SD4",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SD5",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SD6",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SD7",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SD8",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.51: compare before folding in"
+   ]
+  },
+  {
+   "id": "SD9",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SL1",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SL2",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SL3",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SL4",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SL5",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SL6",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SC1",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SC2",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SC3",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SC4",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SO1",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SO2",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SO3",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SO4",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -1021,6 +1186,11 @@
   "chain-inbox/2026-12-04-merged-branches": {
    "ready": 1,
    "needs a label": 1,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-04-sonnet-max-research-village-encoder": {
+   "ready": 1,
+   "needs a label": 4,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {

@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 113; pass: 113; fail: 0.
-- Lines that touch an existing chain line (compare them first): 5.
+- Staged lines: 136; pass: 136; fail: 0.
+- Lines that touch an existing chain line (compare them first): 7.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -15,6 +15,8 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | MD10 | `chain-inbox/2026-12-04-merged-branches/README.md:20` | touches C11.5: compare before folding in |
 | MD11 | `chain-inbox/2026-12-04-merged-branches/README.md:21` | touches D5.5, D7.2: compare before folding in |
 | MD12 | `chain-inbox/2026-12-04-merged-branches/README.md:22` | touches C7.6: compare before folding in |
+| SD2 | `chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:16` | touches L11.3: compare before folding in |
+| SD8 | `chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:22` | touches D10.51: compare before folding in |
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
@@ -49,5 +51,6 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | expert/mesa | 294 | 0 | 2 |
 | chain-inbox/2026-12-04-fold7-runs | 6 | 5 | 2 |
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
+| chain-inbox/2026-12-04-sonnet-max-research-village-encoder | 1 | 4 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1542 | 897 | 220 |
+| all | 1543 | 901 | 220 |
