@@ -397,7 +397,7 @@ class Chain:
         for pattern in OUTSIDE_GLOBS:
             for p in self.root.glob(pattern):
                 parts = p.relative_to(self.root).parts
-                if (p.is_file() and not (len(parts) > 1 and parts[0] == "kit" and parts[1] == "tests")
+                if (p.is_file() and p.name != "CHAIN-INDEX.md" and not (len(parts) > 1 and parts[0] == "kit" and parts[1] == "tests")
                         and p.resolve() != Path(__file__).resolve() and self.folder.resolve() not in p.resolve().parents
                         and ".git" not in parts):
                     found.add(p)

@@ -1,0 +1,31 @@
+"""Each research folder's CHAIN-INDEX.md is what `f7 chain index --write` would write now."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from f7kit import chainindex  # noqa: E402
+
+
+class ChainIndexTest(unittest.TestCase):
+    def test_every_index_is_current(self):
+        self.assertEqual(chainindex.Index().stale(), [],
+                         "a report or a chain link changed: run python3 kit/f7.py chain index --write")
+
+    def test_every_research_folder_has_one(self):
+        ix = chainindex.Index()
+        names = [str(f.relative_to(ix.root)) for f, _ in chainindex.folders(ix.root)]
+        for d in sorted(p for p in (ix.root / "research").iterdir() if p.is_dir()):
+            self.assertIn(f"research/{d.name}", names)
+
+    def test_a_citation_finds_its_section(self):
+        lines = ["# Title", "## 2. Two", "text", "## 12. Twelve", "### 2.1 Inside", "**How it was checked.** so"]
+        self.assertEqual(chainindex.cited_line(lines, "2", ""), 1)       # the heading numbered 2, not 12 or 2.1
+        self.assertEqual(chainindex.cited_line(lines, "2.1", ""), 4)
+        self.assertEqual(chainindex.cited_line(lines, "", "How it was checked"), 5)
+        self.assertIsNone(chainindex.cited_line(lines, "", ""))
+        self.assertEqual([h[2] for h in chainindex.headings(["# A", "```", "# not one", "```", "## B"])], ["A", "B"])
+
+
+if __name__ == "__main__":
+    unittest.main()

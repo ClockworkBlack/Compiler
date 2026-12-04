@@ -15,6 +15,8 @@ This folder is the project's reasoning in a form that can be followed step by st
 
 `python3 kit/f7.py chain` reads the chain as a graph: `find WORDS`, `link N`, `show ID`, `read ID` (only the cited report section), `trace ID` (a line and everything it rests on, down to the data; `--assumed`), `uses ID` (everything that rests on a line, and the pages that restate it: what to redo when it changes), `sources FILE`, `open` (`--needs`), `weak`, `gaps`, `depth`, `next LINK` and `check`.
 
+`chain index` keeps a `CHAIN-INDEX.md` in every folder of research: each file, its labels and sections, and the lines that cite each section; "not cited yet" is what is left to check and fold in. After editing a report or a link, run `chain index --write` (a test fails until you do).
+
 ## The spine
 
 | Link | The thought | Because | Therefore |

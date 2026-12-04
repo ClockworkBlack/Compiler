@@ -58,6 +58,10 @@ The saved edits are in `wip/`. Each patch applies cleanly to `c880aee` (`git app
    - **NDK pins:** `banana/pins.env` (r28c) and the Wine workflow (r27d) pin NDKs the NDK wiki lists as unsupported; B18.10 plans r30.
    - **nocb:** GameNative's Environment tab cannot set `TU_DEBUG=nocb`.
 
+## 3a. Added 4 Dec 2026: the chain indexes
+
+The owner asked that all researched data, staying in its folders, be formatted and ready to fold into the chain. Done as `python3 kit/f7.py chain index` (`kit/f7kit/chainindex.py`): a generated `CHAIN-INDEX.md` in each research folder. A kit test fails when an index is out of date, so **every round above must end with `chain index --write`** before its commit. The "not cited yet" sections (1,395 of 2,181 on 4 Dec) are the next work list after the plan above: for each, check whether a chain line already holds its facts through another citation, and add a line or a citation where not.
+
 ## 4. Rules this work has kept (beyond CLAUDE.md)
 
 - Every claim is checked at its source before it is written. A chain line overturned by later evidence keeps its ID and text, marked "Replaced by" or "Partly replaced by". An answered open item keeps its We expect word for word, followed by Held: or Failed:.

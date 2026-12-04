@@ -11,7 +11,7 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, chain, classify, doctor, heat, heatlog, importer, ladder, library, log, manifest,
+from . import (__version__, bench, chain, chainindex, classify, doctor, heat, heatlog, importer, ladder, library, log, manifest,
                nfl, routes, sources, stats, thermal, watch, winediag)
 from .adb import Adb, AdbError, quote
 from .manifest import ManifestError
@@ -746,6 +746,25 @@ def cmd_chain(args) -> int:
             print(f"link {n}: " + " ".join(c.next_free(n).values()))
     elif args.action == "export":
         print(chain.export(c))
+    elif args.action == "index":
+        ix = chainindex.Index(c)
+        if terms:
+            want = terms[0].strip("/")
+            hit = [(f, deep) for f, deep in chainindex.folders(ix.root)
+                   if str(f.relative_to(ix.root)).replace("\\", "/") == want]
+            if not hit:
+                raise ManifestError(f"{want} has no chain index (chain index lists the folders)")
+            print(ix.render(*hit[0]))
+            return 0
+        if args.write:
+            for name in ix.write():
+                print(f"wrote {name}")
+        print(chainindex.render_totals(ix))
+        stale = ix.stale()
+        if stale:
+            print("\nOut of date (run: chain index --write): " + ", ".join(stale))
+            return 1
+        print("\nEvery CHAIN-INDEX.md is current.")
     elif args.action == "check":
         problems = c.check()
         for line in problems:
@@ -1024,7 +1043,7 @@ def build_parser() -> argparse.ArgumentParser:
                                       "evidence, see what rests on a line, search, check")
     ch.add_argument("action", nargs="?", default="list",
                     choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
-                             "builds", "weak", "gaps", "depth", "check", "next", "export"],
+                             "builds", "weak", "gaps", "depth", "check", "next", "export", "index"],
                     help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
                          "read ID: only the report sections its Source cites. trace ID: the line and everything it "
                          "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
@@ -1034,7 +1053,9 @@ def build_parser() -> argparse.ArgumentParser:
                          "changed, what could be built. weak: conclusions with nothing measured on a Fold 7 under "
                          "them. gaps: what nothing tests, proves or uses yet. depth: where each link's data comes "
                          "from. check: is the structure sound. next [LINK]: the next free IDs. export: all of it "
-                         "as JSON")
+                         "as JSON. index [FOLDER]: the CHAIN-INDEX.md of each research folder (every file "
+                         "and section against the chain lines that cite it; --write writes them again)")
+    ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again")
     ch.add_argument("terms", nargs="*", help="line IDs (show, read, trace, uses), link numbers (link, next), a file "
                                              "and section (sources) or words to search for (find, settings, builds)")
     ch.add_argument("--kind", default="", help="find: only these kinds of line, e.g. D or CL (D data, L logic, "

@@ -1,0 +1,940 @@
+# Chain index: research/fps
+
+Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
+
+- Files: 46; cited by the chain: 22; not cited: 24.
+- Sections: 493; in the chain: 127; not cited yet: 366.
+- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+
+## Files no chain line cites
+
+- `01-action-plan.md`: FPS research 01: action plan for holding 30 fps
+- `README.md`: FPS research: holding at least 30 fps on a Galaxy Z Fold 7
+- `notes/README.md`: Working notes behind the FPS research
+- `notes/cross-android17-platform.md`: Android 17 / One UI 9 on the Galaxy Z Fold 7 (SM-F966U1): platform facts the 30 fps plan depends on
+- `notes/cross-framegen-upscaling.md`: Frame generation and upscaling on an Adreno 830 phone: what can and cannot help hold 30 fps
+- `notes/cross-memory-stability.md`: Cross-cutting track: memory and process stability
+- `notes/cross-pacing-measurement.md`: Frame pacing and measurement: what "holding 30 fps" means, where to cap, how to prove it without root
+- `notes/device-cooling-charging.md`: External levers on a Galaxy Z Fold 7: coolers, charging and passive measures
+- `notes/device-fold7-thermal-envelope.md`: Galaxy Z Fold 7 sustained performance: the thermal envelope in numbers
+- `notes/device-samsung-software-levers.md`: Device track: One UI 9 / Android 17 software switches (no root) and a 30 fps floor
+- `notes/gap-power-budget.md`: Galaxy Z Fold 7: the sustained power budget in watts, and what frame-capped games draw
+- `notes/gtav-gamenative-state.md`: GameNative: current state and every performance-relevant feature and setting (GTA V track)
+- `notes/gtav-measurements.md`: GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
+- `notes/prior-device.md`: Device track: what the earlier research already says (ledger)
+- `notes/prior-gtav.md`: GTA V in GameNative on Snapdragon 8 Elite phones: what this repository's earlier research already says
+- `notes/prior-ocarina.md`: Prior-research ledger: the Switch 2 Ocarina of Time remake on Adreno 830 class phones
+- `notes/verification/README.md`: Fact-check files
+- `notes/verification/cross-android17-platform.verify.md`: Verification of cross-android17-platform.md (adversarial check, 2 December 2026)
+- `notes/verification/cross-framegen-upscaling.verify.md`: Verification: frame generation and upscaling on an Adreno 830 phone
+- `notes/verification/cross-memory-stability.verify.md`: Verification of cross-memory-stability.md
+- `notes/verification/device-cooling-charging.verify.md`: Verification of device-cooling-charging.md
+- `notes/verification/device-fold7-thermal-envelope.verify.md`: Verification: Galaxy Z Fold 7 sustained performance, the thermal envelope in numbers
+- `notes/verification/device-samsung-software-levers.verify.md`: Verification: device-samsung-software-levers (One UI 9 / Android 17 software switches)
+- `notes/verification/ocarina-measurements.verify.md`: Verification of ocarina-ocarina-measurements.md
+
+## Files
+
+### 01-action-plan.md
+
+- **Title:** FPS research 01: action plan for holding 30 fps
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Bottom line | **not cited yet** |
+| Words used here | **not cited yet** |
+| 1. Start cool, then read the phone once | **not cited yet** |
+| · 1.1 Every session: start cool | **not cited yet** |
+| · 1.2 Once: read the phone | **not cited yet** |
+| 2. Ocarina of Time in Banana Native | **not cited yet** |
+| · 2.1 Build | **not cited yet** |
+| · 2.2 Settings | **not cited yet** |
+| · 2.3 What to expect | **not cited yet** |
+| · 2.4 When outdoor scenes miss | **not cited yet** |
+| · 2.5 Session survival | **not cited yet** |
+| 3. GTA V in GameNative | **not cited yet** |
+| · 3.1 Which edition | **not cited yet** |
+| · 3.2 Container and launcher | **not cited yet** |
+| · 3.3 In the game | **not cited yet** |
+| · 3.4 What to expect | **not cited yet** |
+| · 3.5 Experiments, in order | **not cited yet** |
+| · 3.6 Enhanced: the short test | **not cited yet** |
+| 4. When the floor breaks | **not cited yet** |
+| 5. Not worth the time | **not cited yet** |
+| 6. What would change this plan | **not cited yet** |
+
+### 02-fold-7-heat-power-and-samsung-limits.md
+
+- **Title:** FPS research 02: The Fold 7 as a heat and power problem, and what Samsung's software does to a sideloaded game
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Bottom line | **not cited yet** |
+| 1. What the hardware can sustain | (inside it) |
+| · 1.1 Cooling hardware | D5.8 |
+| · 1.2 Every published stress run on a bare Fold 7 | D1.11 |
+| · 1.3 What the owner's phone allowed on 1 December | **not cited yet** |
+| · 1.4 The time course | **not cited yet** |
+| · 1.5 The temperature ceiling | **not cited yet** |
+| · 1.6 CPU: the data conflict | **not cited yet** |
+| · 1.7 The watt budget | **not cited yet** |
+| 2. The headroom rule | **not cited yet** |
+| 3. Heat or policy: Samsung's clock clamp | (inside it) |
+| · 3.1 What was measured, and what did not lift it | D4.4 |
+| · 3.2 Telling policy from heat on the owner's phone | **not cited yet** |
+| 4. Software switches | D5.47 |
+| 5. Coolers | D5.51 |
+| 6. Charging | **not cited yet** |
+| 7. Passive measures and posture | **not cited yet** |
+| What changes against the earlier reports | **not cited yet** |
+| Open questions and what would settle them | **not cited yet** |
+| Sources | **not cited yet** |
+
+### 03-ocarina-of-time-in-banana-native.md
+
+- **Title:** FPS research 03: Ocarina of Time (Switch 2) in Banana Native: what holds 30 fps and what does not
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Bottom line | **not cited yet** |
+| 1. Where the project stands | D18.2, D18.3, D18.4, D18.24 |
+| 2. How the frame rate works in this game | **not cited yet** |
+| 3. What has been measured on this chip | **not cited yet** |
+| · 3.1 The owner's Fold 7, 1 December 2026: every session started hot [F7] | **not cited yet** |
+| · 3.2 Fan-cooled: AYN Odin 3, Banana Native v0.3.51 and test builds based on it, system driver 512.800.72, Performance preset [8E] | **not cited yet** |
+| · 3.3 Other thin Samsung phones in Kokiri Forest (DroidPlay Core unless noted) | **not cited yet** |
+| · 3.4 Thermal records, and how short they are | **not cited yet** |
+| 4. Why outdoor scenes sit at 20 | D3.20 |
+| 5. The levers, ranked | D18.12 |
+| 6. Driver | D18.13, D18.17, D18.18 |
+| 7. Heat and clocks | D18.23 |
+| 8. Session survival in brief | **not cited yet** |
+| 9. Other runners as a plan B | M3.5 |
+| 10. What to expect on a Fold 7, scene by scene | **not cited yet** |
+| What changes against the earlier reports | **not cited yet** |
+| Open questions and what would settle them | **not cited yet** |
+| Sources | **not cited yet** |
+
+### 04-gta-v-in-gamenative.md
+
+- **Title:** FPS research 04: GTA V in GameNative: holding 30 fps under translation
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Bottom line | **not cited yet** |
+| 1. Where things stand | D1.14, D16.8 |
+| 2. What limits the frame rate | **not cited yet** |
+| 3. What has been measured | D7.38 |
+| 4. The cap: 30 against 40 | **not cited yet** |
+| 5. Stack settings | **not cited yet** |
+| 6. In-game settings | **not cited yet** |
+| 7. Session survival | D14.43 |
+| 8. The Enhanced edition | D8.14 |
+| 9. Frame generation and scaling in brief | **not cited yet** |
+| What changes against the earlier reports | **not cited yet** |
+| Open questions and what would settle them | **not cited yet** |
+| Sources | **not cited yet** |
+
+### 05-frame-pacing-frame-generation-upscaling.md
+
+- **Title:** FPS research 05: Frame pacing, where to cap, and what frame generation and upscaling can and cannot do
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Bottom line | **not cited yet** |
+| 1. What a capped 30 looks like on this phone | **not cited yet** |
+| 2. Refresh rate: which mode the panel is really in | D7.27, M7.1 |
+| 3. Where to cap, per stack | D7.32 |
+| 4. Adaptive caps | **not cited yet** |
+| 5. Frame generation | **not cited yet** |
+| 6. Upscaling and resolution | **not cited yet** |
+| 7. Counting frames honestly | **not cited yet** |
+| What changes against the earlier reports | **not cited yet** |
+| Open questions and what would settle them | **not cited yet** |
+| Sources | **not cited yet** |
+
+### 06-memory-and-platform-stability.md
+
+- **Title:** FPS research 06: Memory and platform stability: what ends a 30-minute session before heat does
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Bottom line | **not cited yet** |
+| 1. Why memory belongs in a frame-rate study | **not cited yet** |
+| 2. Android 17's per-app memory limit (only after an update) | D7.29 |
+| 3. Ocarina on 12 GB and on 16 GB | **not cited yet** |
+| · 3.1 The measured kills | **not cited yet** |
+| · 3.2 Settings in the released app | **not cited yet** |
+| · 3.3 Merged but unreleased | **not cited yet** |
+| · 3.4 The memory-map crash | **not cited yet** |
+| · 3.5 What to watch | **not cited yet** |
+| 4. GTA V | **not cited yet** |
+| · 4.1 The DXVK memory budget | **not cited yet** |
+| · 4.2 The launcher's helper processes | **not cited yet** |
+| · 4.3 Resolution and texture settings as memory levers | **not cited yet** |
+| 5. Process and background limits | **not cited yet** |
+| 6. Firmware and platform | (inside it) |
+| · 6.1 Where the owner's phone stands, and what an update does | **not cited yet** |
+| · 6.2 The Android base and the driver after an update to One UI 9 | **not cited yet** |
+| · 6.3 What the custom-driver crash depends on | D7.29, D18.18 |
+| · 6.4 Auto Blocker and sideloading rules | **not cited yet** |
+| · 6.5 What Android 17 would and would not add for performance | **not cited yet** |
+| 7. Checklists | **not cited yet** |
+| · 12 GB model | **not cited yet** |
+| · 16 GB model (the owner's phone) | **not cited yet** |
+| · After every firmware update | **not cited yet** |
+| What changes against the earlier reports | **not cited yet** |
+| Open questions and what would settle them | **not cited yet** |
+| Sources | **not cited yet** |
+
+### 07-proving-a-30-fps-floor.md
+
+- **Title:** FPS research 07: Proving a 30 fps floor: definition, tools, protocol and the order of experiments
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Bottom line | **not cited yet** |
+| 1. The definition | **not cited yet** |
+| 2. Tools without root | **not cited yet** |
+| 3. The kit today | D7.35, D7.36, D7.37 |
+| 4. Day-one reads | **not cited yet** |
+| 5. The run protocol | **not cited yet** |
+| 6. The order of experiments | **not cited yet** |
+| 7. Reading a failed run | D5.54 |
+| What changes against the earlier reports | **not cited yet** |
+| Open questions and what would settle them | **not cited yet** |
+| Sources | **not cited yet** |
+
+### 08-claims-ledger.md
+
+- **Title:** FPS research 08: claims ledger
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** D4.13
+
+| Section | Chain lines |
+|---|---|
+| How to read it | (the file as a whole) |
+| Summary | (the file as a whole) |
+| Ocarina of Time in Banana Native | (the file as a whole) |
+| · Banana Native and sibling runners: state, releases and settings | (the file as a whole) |
+| · Measured frame rates of the remake on Snapdragon 8 Elite and neighbouring chips | (the file as a whole) |
+| · Adreno 830 drivers on the Fold 7 and the mesh-shader problem | (the file as a whole) |
+| GTA V in GameNative | (the file as a whole) |
+| · GameNative: current state and performance-relevant settings | (the file as a whole) |
+| · Measured GTA V frame rates under translation layers | (the file as a whole) |
+| · GTA V settings, files and launch options | (the file as a whole) |
+| · FEX, Proton, DXVK / VKD3D-Proton and Turnip settings | (the file as a whole) |
+| Gap-fill round | (the file as a whole) |
+| · GTA V Enhanced on Snapdragon 8 Elite Android phones | (the file as a whole) |
+| The Fold 7 itself | (the file as a whole) |
+| · Galaxy Z Fold 7 sustained performance | (the file as a whole) |
+| · One UI 9 and Android 17 software switches | (the file as a whole) |
+| · Coolers, charging and passive measures | (the file as a whole) |
+| Gap-fill round | (the file as a whole) |
+| · The Fold 7's sustained power budget in watts | (the file as a whole) |
+| Cross-cutting | (the file as a whole) |
+| · Frame generation and upscaling | (the file as a whole) |
+| · Memory and process stability | (the file as a whole) |
+| · Frame pacing and measurement | (the file as a whole) |
+| · Android 17 / One UI 9 platform | (the file as a whole) |
+| Claims the fact-check refuted or could not confirm | (the file as a whole) |
+| Further findings from the fact-checkers | (the file as a whole) |
+
+### README.md
+
+- **Title:** FPS research: holding at least 30 fps on a Galaxy Z Fold 7
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| The short answer | **not cited yet** |
+| Reports | **not cited yet** |
+| How sure is this | **not cited yet** |
+| What this changes in the earlier reports | **not cited yet** |
+| The kit | **not cited yet** |
+
+### notes/README.md
+
+- **Title:** Working notes behind the FPS research
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Files | **not cited yet** |
+
+### notes/cross-android17-platform.md
+
+- **Title:** Android 17 / One UI 9 on the Galaxy Z Fold 7 (SM-F966U1): platform facts the 30 fps plan depends on
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Firmware timeline (SM-F966U1 and its carrier twin SM-F966U) | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes (25 words or fewer) | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · A. Does the Android 17 fix (PR #2520) cost frames? AYN Odin 3, Adreno 830, Android 15 | **not cited yet** |
+| · B. Does ADPF on Android 17 hold the GPU clock? Honor PNM-N49, Adreno 840, Android 17, Turnip v32 | **not cited yet** |
+| · C. Memory Limiter tiers (AOSP default configuration) | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Things to re-check after every firmware update | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/cross-framegen-upscaling.md
+
+- **Title:** Frame generation and upscaling on an Adreno 830 phone: what can and cannot help hold 30 fps
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Verdict per stack | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes (25 words or fewer) | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026) | **not cited yet** |
+| · Ocarina on the same SoC as the Fold 7 (AYN Odin 3, Adreno 830, 26 Nov 2026) | **not cited yet** |
+| · Frame generation cost in Banana Native | **not cited yet** |
+| · Ocarina with LSFG over 30 minutes (AYN Thor, Adreno 740, Turnip Gen8 V32, Banana 0.3.51, 30 cap, DM_LSFG_MULT=2 DM_LSFG_TARGET=60) | **not cited yet** |
+| · Latency arithmetic (inferred) | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/cross-memory-stability.md
+
+- **Title:** Cross-cutting track: memory and process stability
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes (25 words or fewer) | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | **not cited yet** |
+| · B. Memory maps against the 65,530 limit | **not cited yet** |
+| · C. Android 17 Memory Limiter platform limits (AOSP documentation) | **not cited yet** |
+| · D. GTA V memory in a Wine container | **not cited yet** |
+| Levers | **not cited yet** |
+| Checklists | **not cited yet** |
+| · 12 GB Fold 7 (256 GB and 512 GB models) | **not cited yet** |
+| · 16 GB Fold 7 (1 TB model) | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/cross-pacing-measurement.md
+
+- **Title:** Frame pacing and measurement: what "holding 30 fps" means, where to cap, how to prove it without root
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Definitions | **not cited yet** |
+| · What serious sources measure | **not cited yet** |
+| · Arithmetic of a capped floor (computed, 120 Hz panel, one refresh = 8.33 ms) | **not cited yet** |
+| · Recommended definition of "maintains at least 30 fps" | **not cited yet** |
+| Pacing on the Fold 7 panels | **not cited yet** |
+| Where to cap | **not cited yet** |
+| · PC and Linux evidence | **not cited yet** |
+| · GameNative (GTA V) | **not cited yet** |
+| · Banana Native (Ocarina) | **not cited yet** |
+| No-root measurement on Android 17 | **not cited yet** |
+| · Recipe | **not cited yet** |
+| Adaptive caps | **not cited yet** |
+| Claims | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/device-cooling-charging.md
+
+- **Title:** External levers on a Galaxy Z Fold 7: coolers, charging and passive measures
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · Cooler against no cooler (3DMark stress tests) | **not cited yet** |
+| · Temperatures with a strong cooler (maker-published, creator-run) | **not cited yet** |
+| · Charging against not charging | **not cited yet** |
+| · Fold 7 surface temperatures at maximum load (Notebookcheck, room 22 °C) | **not cited yet** |
+| Estimate (inferred; working shown) | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/device-fold7-thermal-envelope.md
+
+- **Title:** Galaxy Z Fold 7 sustained performance: the thermal envelope in numbers
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · GPU stress tests on a Galaxy Z Fold 7 | **not cited yet** |
+| · CPU throttling tests | **not cited yet** |
+| · Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck) | **not cited yet** |
+| · Temperature ceilings under 3DMark stress | **not cited yet** |
+| Working for the derived figures (all inferred) | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/device-samsung-software-levers.md
+
+- **Title:** Device track: One UI 9 / Android 17 software switches (no root) and a 30 fps floor
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes (25 words or fewer) | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| Levers | **not cited yet** |
+| Myths and unproven tips | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions (to settle on the phone) | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/gap-gtav-enhanced.md
+
+- **Title:** GTA V Enhanced (DX12, Steam app 3240220) on Snapdragon 8 Elite Android phones: does it start, in which container, at what frame rate
+- **Labels used:** [doc] [inferred]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | D13.42, D15.28, D15.31, M15.9 |
+| Verbatim quotes (25 words or fewer) | **not cited yet** |
+| Measurement tables | (inside it) |
+| · A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled) | **not cited yet** |
+| · B. Linux and Windows proxies for Enhanced (x86, no CPU translation) | **not cited yet** |
+| · C. ARM64EC against x64 wrapper builds (GameNative PR #2343, 4 Nov 2026) | D15.35 |
+| Decision table | **not cited yet** |
+| First-test protocol for the owner | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/gap-power-budget.md
+
+- **Title:** Galaxy Z Fold 7: the sustained power budget in watts, and what frame-capped games draw
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · A. Measured watts (and watts derived from measured runtimes) | **not cited yet** |
+| · B. Heat balance from Notebookcheck's surface grids (inferred) | **not cited yet** |
+| · C. Energy per frame (inferred) | **not cited yet** |
+| · D. Display share (measured and derived) | **not cited yet** |
+| · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | **not cited yet** |
+| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | **not cited yet** |
+| Rule for the first five minutes of a capped run (inferred) | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/gtav-gamenative-state.md
+
+- **Title:** GameNative: current state and every performance-relevant feature and setting (GTA V track)
+- **Labels used:** [inferred]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes (25 words or fewer) | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | **not cited yet** |
+| · GTA V Enhanced (Steam 3240220), Adreno 830 devices | **not cited yet** |
+| · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet** |
+| · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/gtav-measurements.md
+
+- **Title:** GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | **not cited yet** |
+| · B. Runs with stated settings | **not cited yet** |
+| · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | **not cited yet** |
+| · D. Ratios | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/gtav-settings.md
+
+- **Title:** GTA V settings, files and launch options ranked by the CPU and GPU work they remove
+- **Labels used:** none
+- **Cited as a whole by:** D7.22
+
+| Section | Chain lines |
+|---|---|
+| Summary | (the file as a whole) |
+| Ranked table: what to set on a CPU-limited translated phone at 1280x720 | (the file as a whole) |
+| Claims | (the file as a whole) |
+| Verbatim quotes (25 words or fewer) | (the file as a whole) |
+| Measurement tables | (the file as a whole) |
+| · A. Where the CPU time goes under GameNative (AYN Thor, Snapdragon 8 Gen 2, all settings Low, 720p; tarikbc PERFORMANCE.md, 10 Oct 2026) | (the file as a whole) |
+| · B. Draw calls in one frame (Courrèges, 2 Nov 2015, PC, DirectX 11) | (the file as a whole) |
+| · C. PC processors (Digital Foundry, 2 May 2015: 1920x1080, FXAA, maximum settings, Titan X) | (the file as a whole) |
+| · D. VSync Half against Off under DXVK (AYN Thor, 60 s in the prologue, player standing still; tarikbc README) | (the file as a whole) |
+| · E. Legacy against Enhanced on x86 handhelds (not translated) | (the file as a whole) |
+| · F. settings.xml field to menu option (field names verified; the pairing is by name unless marked) | (the file as a whole) |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
+
+### notes/gtav-translation-stack.md
+
+- **Title:** GTA V track: the translation stack (FEX, Box64, Proton ARM64EC, DXVK / VKD3D-Proton, Turnip)
+- **Labels used:** [doc] [inferred]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | D13.3, D13.9 |
+| Verbatim quotes (25 words or fewer) | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | **not cited yet** |
+| · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | **not cited yet** |
+| · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | **not cited yet** |
+| · ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose) | **not cited yet** |
+| Candidate A/B items for GTA V, ranked by evidence | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/ocarina-adreno830-driver-mesh.md
+
+- **Title:** Adreno 830 drivers on the Fold 7 and the mesh-shader problem: what sets Ocarina's GPU cost and what could change it
+- **Labels used:** [vendor]
+- **Cited as a whole by:** D18.14
+
+| Section | Chain lines |
+|---|---|
+| Summary | (the file as a whole) |
+| Claims | (the file as a whole) |
+| Verbatim quotes that pin a number or a setting | (the file as a whole) |
+| Measurement tables | (the file as a whole) |
+| · A. Stock driver builds seen on Adreno 830 phones (FauxVkDB, read 2 Dec 2026) | (the file as a whole) |
+| · B. Ocarina driver comparisons on Adreno 830 | (the file as a whole) |
+| · C. Where a GPU frame goes on Qualcomm 891.14 (POCO F7 Ultra, Swap2-Native) | (the file as a whole) |
+| · D. Hardware mesh shaders against compute lowering where both exist | (the file as a whole) |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | D18.13 |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
+
+### notes/ocarina-banana-state.md
+
+- **Title:** Banana Native and sibling runners: state on 2 December 2026, and every frame-rate setting
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | D4.31 |
+| Short verbatim quotes | **not cited yet** |
+| Measurement tables | **not cited yet** |
+| · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | **not cited yet** |
+| · B. Lever effects | **not cited yet** |
+| · C. Sibling runners on Adreno 830 | **not cited yet** |
+| Every frame-rate or pacing setting (exact names) | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/ocarina-measurements.md
+
+- **Title:** Measured frame rates of the Switch 2 Ocarina of Time remake on Snapdragon 8 Elite (Adreno 830) and neighbouring chips
+- **Labels used:** none
+- **Cited as a whole by:** D7.2
+
+| Section | Chain lines |
+|---|---|
+| Summary | (the file as a whole) |
+| Claims | D3.19 |
+| Short verbatim quotes | (the file as a whole) |
+| Measurement tables | (inside it) |
+| · M1. Samsung phones and foldables (the nearest analogs to a Fold 7) | D3.19 |
+| · M2. AYN Odin 3 and OnePlus Pad 3 (Adreno 830, large devices) | (the file as a whole) |
+| · M3. POCO F7 Ultra (Adreno 830, 16 GB), Swap2-Native | (the file as a whole) |
+| · M4. Other devices | (the file as a whole) |
+| · M5. Heat and session length, all devices | (the file as a whole) |
+| Scene ladder for Adreno 830 (rendered frames, no frame generation) | (the file as a whole) |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
+
+### notes/prior-device.md
+
+- **Title:** Device track: what the earlier research already says (ledger)
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary: the earlier position on holding 30 fps | **not cited yet** |
+| Ledger (108 entries) | **not cited yet** |
+| · A. Hardware and firmware facts | **not cited yet** |
+| · B. Stress tests, heat and the throttling timeline | **not cited yet** |
+| · C. Frame rates the earlier research expects to hold | **not cited yet** |
+| · D. Samsung software and clock controls | **not cited yet** |
+| · E. Android APIs (thermal headroom, ADPF, game mode, memory killer) | **not cited yet** |
+| · F. Refresh rate and frame pacing | **not cited yet** |
+| · G. Coolers, charging and test conditions | **not cited yet** |
+| · H. Memory on 12 GB and 16 GB | **not cited yet** |
+| · I. Measurement method and pass rules (the kit) | **not cited yet** |
+| · J. On-device evidence so far | **not cited yet** |
+| Inconsistencies between reports | **not cited yet** |
+| Claims never sourced | **not cited yet** |
+| Open questions and planned experiments | **not cited yet** |
+| · Open questions | **not cited yet** |
+| · Experiments the earlier research planned (device track) | **not cited yet** |
+| What a new study should check first | **not cited yet** |
+
+### notes/prior-gtav.md
+
+- **Title:** GTA V in GameNative on Snapdragon 8 Elite phones: what this repository's earlier research already says
+- **Labels used:** [F7]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| How to read it | **not cited yet** |
+| Summary: the earlier position on holding 30 fps | **not cited yet** |
+| Ledger | **not cited yet** |
+| · 1. Position on holding 30 fps, targets and edition choice | **not cited yet** |
+| · 2. Where the time goes | **not cited yet** |
+| · 3. Measurements and database figures | **not cited yet** |
+| · 4. Container, Wine and launcher settings | **not cited yet** |
+| · 5. FEX and CPU translation settings | **not cited yet** |
+| · 6. DXVK, VKD3D-Proton and presentation | **not cited yet** |
+| · 7. Vulkan driver and firmware | **not cited yet** |
+| · 8. In-game settings | **not cited yet** |
+| · 9. Phone, Android and Samsung settings | **not cited yet** |
+| · 10. Frame cap strategy | **not cited yet** |
+| · 11. A/B list, protocols and pass/fail rules | **not cited yet** |
+| · 12. Reliability and crash causes | **not cited yet** |
+| · 13. Status of the owner's copy | **not cited yet** |
+| · 14. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet** |
+| Inconsistencies between reports | **not cited yet** |
+| Claims never sourced | **not cited yet** |
+| Open questions and planned experiments | **not cited yet** |
+| What a new study should check first | **not cited yet** |
+
+### notes/prior-ocarina.md
+
+- **Title:** Prior-research ledger: the Switch 2 Ocarina of Time remake on Adreno 830 class phones
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary: the earlier position on holding 30 fps | **not cited yet** |
+| Ledger | **not cited yet** |
+| · 1. Position and targets | **not cited yet** |
+| · 2. Bottleneck analysis | **not cited yet** |
+| · 3. Measurements | **not cited yet** |
+| · 4. Settings and their effect | **not cited yet** |
+| · 5. Frame caps and game speed | **not cited yet** |
+| · 6. Thermal behaviour | **not cited yet** |
+| · 7. Memory limits that end sessions | **not cited yet** |
+| · 8. Frame generation and upscaling | **not cited yet** |
+| · 9. Drivers and mesh shaders | **not cited yet** |
+| · 10. Shader compilation and first start | **not cited yet** |
+| · 11. What the kit holds and plans to measure | **not cited yet** |
+| · 12. Measurement plans and experiment designs in the reports | **not cited yet** |
+| · 13. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet** |
+| Inconsistencies between reports | **not cited yet** |
+| Claims never sourced | **not cited yet** |
+| Open questions and planned experiments | **not cited yet** |
+| What a new study should check first | **not cited yet** |
+
+### notes/verification/README.md
+
+- **Title:** Fact-check files
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### notes/verification/cross-android17-platform.verify.md
+
+- **Title:** Verification of cross-android17-platform.md (adversarial check, 2 December 2026)
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Verdicts | **not cited yet** |
+| Corrections the final report needs | **not cited yet** |
+| New findings (not in the researcher's notes) | **not cited yet** |
+| Working notes | **not cited yet** |
+
+### notes/verification/cross-framegen-upscaling.verify.md
+
+- **Title:** Verification: frame generation and upscaling on an Adreno 830 phone
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Claims | **not cited yet** |
+| New findings | **not cited yet** |
+
+### notes/verification/cross-memory-stability.verify.md
+
+- **Title:** Verification of cross-memory-stability.md
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Verdict table | **not cited yet** |
+| New findings (not in the researcher's notes, or correcting them) | **not cited yet** |
+| Could not be opened | **not cited yet** |
+
+### notes/verification/cross-pacing-measurement.verify.md
+
+- **Title:** Verification of cross-pacing-measurement.md
+- **Labels used:** none
+- **Cited as a whole by:** D18.29
+
+| Section | Chain lines |
+|---|---|
+| New findings (not in the researcher's notes, or correcting them) | (the file as a whole) |
+| Not reached | (the file as a whole) |
+
+### notes/verification/device-cooling-charging.verify.md
+
+- **Title:** Verification of device-cooling-charging.md
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Verdicts | **not cited yet** |
+| Searches run to refute | **not cited yet** |
+| New findings | **not cited yet** |
+
+### notes/verification/device-fold7-thermal-envelope.verify.md
+
+- **Title:** Verification: Galaxy Z Fold 7 sustained performance, the thermal envelope in numbers
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Claims | **not cited yet** |
+| New findings the researcher missed | **not cited yet** |
+| Tool notes | **not cited yet** |
+
+### notes/verification/device-samsung-software-levers.verify.md
+
+- **Title:** Verification: device-samsung-software-levers (One UI 9 / Android 17 software switches)
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Verdicts | **not cited yet** |
+| New findings (not in the researcher's notes) | **not cited yet** |
+| Not re-opened or not reachable | **not cited yet** |
+
+### notes/verification/gap-gtav-enhanced.verify.md
+
+- **Title:** Verification: GTA V Enhanced (DX12, Steam app 3240220) on Snapdragon 8 Elite Android phones
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Verdicts | D15.35 |
+| Corrected statements for the report | **not cited yet** |
+| New findings | D7.32 |
+| Dead ends in this check | **not cited yet** |
+
+### notes/verification/gap-power-budget.verify.md
+
+- **Title:** Verification of gap-power-budget.md (Fold 7 sustained power budget; watts of frame-capped games)
+- **Labels used:** none
+- **Cited as a whole by:** D7.21
+
+| Section | Chain lines |
+|---|---|
+| 1. Verdicts | (the file as a whole) |
+| 2. Statements as the final report should carry them | (the file as a whole) |
+| 3. New findings | (the file as a whole) |
+| 4. Pages to keep out of the report, and leads not opened | (the file as a whole) |
+
+### notes/verification/gtav-gamenative-state.verify.md
+
+- **Title:** Verification of gtav-gamenative-state.md
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Verdict table | **not cited yet** |
+| New findings (not in the researcher's notes) | D16.33 |
+| Not done / limits | **not cited yet** |
+
+### notes/verification/gtav-measurements.verify.md
+
+- **Title:** Verification: GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
+- **Labels used:** none
+- **Cited as a whole by:** D7.5, D7.6, D7.7, D7.13, D7.25, D7.38, D14.43
+
+| Section | Chain lines |
+|---|---|
+| How the sources were read | (the file as a whole) |
+| Claims | (the file as a whole) |
+| Statements as the final report should carry them | (the file as a whole) |
+| New findings | (the file as a whole) |
+| Not found | (the file as a whole) |
+
+### notes/verification/gtav-settings.verify.md
+
+- **Title:** Verification: GTA V settings, files and launch options (gtav-gtav-settings.md)
+- **Labels used:** none
+- **Cited as a whole by:** D7.8
+
+| Section | Chain lines |
+|---|---|
+| Verdicts | (the file as a whole) |
+| New findings | (the file as a whole) |
+
+### notes/verification/gtav-translation-stack.verify.md
+
+- **Title:** Verification: GTA V track, the translation stack (FEX, Box64, Proton ARM64EC, DXVK / VKD3D-Proton, Turnip)
+- **Labels used:** none
+- **Cited as a whole by:** D1.10, D7.5, D15.20
+
+| Section | Chain lines |
+|---|---|
+| Claims | (the file as a whole) |
+| Statements as the report should carry them | (the file as a whole) |
+| New findings (not in the researcher's notes, or contradicting them) | (the file as a whole) |
+| Not checked | (the file as a whole) |
+
+### notes/verification/ocarina-adreno830-driver-mesh.verify.md
+
+- **Title:** Verification: Adreno 830 drivers on the Fold 7 and the mesh-shader problem
+- **Labels used:** none
+- **Cited as a whole by:** D3.20
+
+| Section | Chain lines |
+|---|---|
+| Verdicts | (the file as a whole) |
+| Corrected statements for the final report | (the file as a whole) |
+| New findings (not in the notes, or stronger than the notes) | (the file as a whole) |
+| Method and limits | (the file as a whole) |
+
+### notes/verification/ocarina-banana-state.verify.md
+
+- **Title:** Verification of ocarina-banana-state.md (adversarial check, 2 Dec 2026)
+- **Labels used:** none
+- **Cited as a whole by:** D7.4
+
+| Section | Chain lines |
+|---|---|
+| Verdict table | (the file as a whole) |
+| Corrections to carry into the report | (the file as a whole) |
+| New findings (missed by the researcher) | (the file as a whole) |
+| Pages that failed | (the file as a whole) |
+
+### notes/verification/ocarina-measurements.verify.md
+
+- **Title:** Verification of ocarina-ocarina-measurements.md
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Verdicts | **not cited yet** |
+| New findings the researcher missed | **not cited yet** |
+| Not done | **not cited yet** |

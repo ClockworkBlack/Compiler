@@ -8,6 +8,8 @@ Every piece of research in this repository, in one place. Start with [STATE.md](
 
 **Reading order for a question:** STATE.md, then the newest report on the topic (the dates below), then its evidence. Older reports were corrected in place, but newer ones overrule them, and the [corrections log](../README.md#corrections-log) lists every change. Three folders of 2 December carry the number 13 (Banana Native, firmware and Android, Wine and Proton): they are parallel tracks, cited elsewhere as "report 13, <topic>".
 
+**Per-folder chain indexes.** Each folder here (and `kit/wine`, `kit/gamenative`, `kit/manifests`; not `banana/`, where any pushed file starts a build) holds a `CHAIN-INDEX.md`: every file, the labels it uses, its sections and the chain lines that cite each one. Sections marked "not cited yet" are the work list for folding into `chain/`. `python3 kit/f7.py chain index` shows the totals; `--write` writes the pages again.
+
 ## Newest first
 
 | Folder or file | Date | Read it for |
