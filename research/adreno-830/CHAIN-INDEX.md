@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 19; cited by the chain: 15; not cited: 4.
 - Sections: 425; in the chain: 153; not cited yet: 272.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 152 need a label first, 75 staged in `chain-inbox/` (read, waiting to be folded in), 45 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 104 need a label first, 125 staged in `chain-inbox/` (read, waiting to be folded in), 43 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -72,7 +72,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 10. Corrections for the repository | (inside it) |
 | · 10.1 The DirectX 12 probe and GTA V Enhanced | **not cited yet**; staged as XPD1, XPD2 |
 | · 10.2 GameNative, DXVK and Turnip | D14.21, D17.8 |
-| · 10.3 Dolphin and NFL Street | **not cited yet** |
+| · 10.3 Dolphin and NFL Street | **not cited yet**; staged as research-adreno-830-link19-01 |
 | · 10.4 Measuring | **not cited yet**; staged as XMD1 |
 | · 10.5 Platform and driver notes | D7.27 |
 | · 10.6 Reports 01–11 (dated note and corrections log only) | D4.39 |
@@ -134,12 +134,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | D12.37 |
 | Driver table | M12.11 |
 | Variable table | **not cited yet**; staged as XPD10, XPD11, XPD7, XPD8 … |
-| What the Fold 7 can use | **not cited yet**; staged as XPD12, XSD1, XSD2, XTD1 … |
+| What the Fold 7 can use | **not cited yet**; staged as UQD1, XPD12, XSD1, XSD2 … |
 | · GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton) | **not cited yet**; staged as XPD12 |
 | · Banana Native: Ocarina | **not cited yet**; staged as XSD1, XSD2 |
 | · Dolphin: NFL Street Reborn | **not cited yet**; staged as XTD1, XTD2 |
 | · Ship of Harkinian | **not cited yet** |
-| · If a Winlator fork or Eden is ever used | **not cited yet** |
+| · If a Winlator fork or Eden is ever used | **not cited yet**; staged as UQD1 |
 | Contradictions with the repository | **not cited yet**; staged as XPD13, XPD14 |
 | · Updates to the Ocarina driver note (research/fps/notes/ocarina-adreno830-driver-mesh.md) | **not cited yet**; staged as XPD13, XPD14 |
 | Dead ends | **not cited yet**; staged as XPD22 |
@@ -157,7 +157,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | **not cited yet**; staged as XTD3, XTD4, XTD5, XTD6 … |
 | Claims | **not cited yet**; staged as UED1, UED10, UED11, UED12 … |
 | Per-emulator table | D19.49, M19.4 |
-| What the Fold 7 can use | **not cited yet** |
+| What the Fold 7 can use | **not cited yet**; staged as UPD1, UPD2 |
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -183,9 +183,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Contradictions with the repository | **not cited yet**; staged as research-adreno-830-link19-01 |
+| Dead ends | **not cited yet**; staged as research-adreno-830-link3 |
+| Open questions | **not cited yet**; staged as research-adreno-830-link19-01 |
 | Sources | **not cited yet** |
 
 ### notes/horizon.md
@@ -199,12 +199,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | **not cited yet**; staged as UED18 |
 | Claims | **not cited yet**; staged as UED18, UED19, UED20, UED21 … |
 | Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
-| Forward look, to about March 2027 | **not cited yet** |
-| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UED25, UED28, UED35 … |
+| Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1, ULD2, ULD3 |
+| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UED22, UED25, UED28 … |
 | · Takeaway | **not cited yet**; staged as UED18, UED25, UED28, UED35 … |
-| · Cited Findings | **not cited yet**; staged as UED18, UED28, UED35 |
-| · Inferences | **not cited yet**; staged as UEL2, UFD12, research-adreno-830-link12-01 |
-| · Gaps | **not cited yet**; staged as UED35, research-adreno-830-link11-01 |
+| · Cited Findings | **not cited yet**; staged as UED18, UED22, UED28, UED35 … |
+| · Inferences | **not cited yet**; staged as UED25, UEL2, UFD12, research-adreno-830-link10-01 … |
+| · Gaps | **not cited yet**; staged as UED35, research-adreno-830-link10-01, research-adreno-830-link11-01 |
 | 2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware | **not cited yet** |
 | · Takeaway | **not cited yet** |
 | · Cited Findings | **not cited yet** |
@@ -231,7 +231,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Inferences | **not cited yet** |
 | · Gaps | **not cited yet** |
 | What the Fold 7 can use | **not cited yet**; staged as UED23, UFD13 |
-| Contradictions with the repository | **not cited yet** |
+| Contradictions with the repository | **not cited yet**; staged as UED5 |
 | Dead ends | **not cited yet**; staged as research-adreno-830-link11-02 |
 | Open questions | **not cited yet**; staged as research-adreno-830-link11-02 |
 | Sources | **not cited yet** |
@@ -245,11 +245,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as UFD3 |
-| Benchmarks: the Fold 7 and the other "for Galaxy" phones against standard 8 Elite phones | **not cited yet**; staged as HD54, UFD1, UFD10, UFD11 … |
-| · Takeaway | **not cited yet**; staged as XOD2, research-adreno-830-link11-02 |
-| · Cited Findings | **not cited yet**; staged as HD54, UFD10, UFD11, UFD3 … |
-| · Inferences | **not cited yet**; staged as UFD1, UFD2 |
-| · Gaps | **not cited yet**; staged as UFD14, UFD15, XOD4 |
+| Benchmarks: the Fold 7 and the other "for Galaxy" phones against standard 8 Elite phones | **not cited yet**; staged as GD71, HD54, TND9, UFD1 … |
+| · Takeaway | **not cited yet**; staged as XOD2, research-adreno-830-link11-02, research-adreno-830-link5-01 |
+| · Cited Findings | **not cited yet**; staged as GD71, HD54, TND9, UFD10 … |
+| · Inferences | **not cited yet**; staged as UFD1, UFD2, XMD3, research-adreno-830-link11-03 |
+| · Gaps | **not cited yet**; staged as UFD14, UFD15, XOD4, research-adreno-830-link10-01 … |
 | Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | **not cited yet** |
 | · Takeaway | **not cited yet** |
 | · Cited Findings | **not cited yet** |
@@ -270,16 +270,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | **not cited yet** |
 | · Inferences | **not cited yet** |
 | · Gaps | **not cited yet** |
-| Claims | **not cited yet** |
-| Benchmark tables | **not cited yet** |
+| Claims | **not cited yet**; staged as UGD1, UGD10, UGD11, UGD12 … |
+| Benchmark tables | **not cited yet**; staged as UGD21, UGD22, UGD23 |
 | Power and efficiency table | **not cited yet**; staged as XOD2, XOD3 |
 | Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | **not cited yet**; staged as XND1 |
 | Observability table | **not cited yet**; staged as XOD6 |
-| What the Fold 7 can use | **not cited yet** |
-| What the kit could add | **not cited yet** |
+| What the Fold 7 can use | **not cited yet**; staged as UGD24 |
+| What the kit could add | **not cited yet**; staged as research-adreno-830-link5-01 |
 | Contradictions with the repository | **not cited yet**; staged as XMD1, XMD2, XMD3 |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Dead ends | **not cited yet**; staged as UGO2 |
+| Open questions | **not cited yet**; staged as UGO1 |
 | Sources | **not cited yet** |
 
 ### notes/platform-vendor-features.md
@@ -290,12 +290,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary (most useful first) | **not cited yet** |
-| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Summary (most useful first) | **not cited yet**; staged as ULD13, ULD14, ULD15 |
+| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | **not cited yet**; staged as HAD7, QYD9, TAD26, TXD8 … |
+| · Takeaway | **not cited yet**; staged as TAD26, UEL2, UGD25, UGD28 … |
+| · Cited Findings | **not cited yet**; staged as HAD7, QYD9, TAD26, TXD8 … |
+| · Inferences | **not cited yet**; staged as UGD26, UGD27, UGD35, UGD36 … |
+| · Gaps | **not cited yet**; staged as UGD38, UGO4, UHD3, UMO3 … |
 | Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it | **not cited yet** |
 | · Takeaway | **not cited yet** |
 | · Cited Findings | **not cited yet** |
@@ -336,12 +336,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | **not cited yet** |
 | · Inferences | **not cited yet** |
 | · Gaps | **not cited yet** |
-| Claims table | **not cited yet** |
-| Inventory table | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Claims table | **not cited yet**; staged as ULD13, ULD18, ULD19, ULD20 … |
+| Inventory table | **not cited yet**; staged as ULD13 |
+| What the Fold 7 can use | **not cited yet**; staged as research-adreno-830-link19-01 |
+| Contradictions with the repository | **not cited yet**; staged as TAD26, UMD1 |
+| Dead ends | **not cited yet**; staged as research-adreno-830-link19-01 |
+| Open questions | **not cited yet**; staged as UMO1 |
 | Sources | **not cited yet** |
 
 ### notes/silicon-architecture.md
@@ -352,20 +352,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims table | **not cited yet** |
+| Summary | **not cited yet**; staged as UHD4, UHD5 |
+| Claims table | **not cited yet**; staged as UHD10, UHD11, UHD12, UHD21 … |
 | Spec and measurement tables | (inside it) |
-| · Table 1. The 830 against its neighbours (from the drivers unless marked) | **not cited yet** |
+| · Table 1. The 830 against its neighbours (from the drivers unless marked) | **not cited yet**; staged as UHD13 |
 | · Table 2. GPU clock tables in Samsung's SM8750 tree ([sun-v2-gpu-pwrlevels.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi), 20 Sep 2026) | D11.3 |
 | · Table 3. The for-Galaxy table: each GPU step, its DRAM request and its peak rates | D11.6, D11.7 |
 | · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | **not cited yet**; staged as UND2, UND3, UND4 |
 | · Table 5. Waves in flight per SP against registers used (inferred from Mesa's formula) | D11.38 |
-| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | **not cited yet** |
-| 1. Identity and naming | **not cited yet**; staged as TXD16, UND10, UND2, UND3 … |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet**; staged as UND10, UND2, UND8, UND9 |
-| · Inferences | **not cited yet**; staged as TXD16, UND3, UND5, UND6 … |
-| · Gaps | **not cited yet**; staged as WQD12, XOD15 |
+| · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | **not cited yet**; staged as UHD14 |
+| 1. Identity and naming | **not cited yet**; staged as TXD16, UHD15, UHD16, UHD17 … |
+| · Takeaway | **not cited yet**; staged as UHD18, UHD36, UHD37, UHD4 … |
+| · Cited Findings | **not cited yet**; staged as UHD15, UHD16, UHD17, UHD18 … |
+| · Inferences | **not cited yet**; staged as TXD16, UHD34, UHD35, UJD17 … |
+| · Gaps | **not cited yet**; staged as UJD11, UJD7, WID23, WQD12 … |
 | 2. Organization: slices, shader processors, waves, registers, ALUs | **not cited yet** |
 | · Takeaway | **not cited yet** |
 | · Cited Findings | **not cited yet** |
@@ -407,8 +407,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Inferences | **not cited yet** |
 | · Gaps | **not cited yet** |
 | What the Fold 7 can use | **not cited yet**; staged as XOD11 |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
+| Contradictions with the repository | **not cited yet**; staged as UJD25, UJD26 |
+| Dead ends | **not cited yet**; staged as UKD1, UKD2, UKD3 |
 | Open questions | **not cited yet**; staged as XOO1 |
 | Sources | **not cited yet** |
 
@@ -432,18 +432,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Ray tracing, presentation and vendor | (by its parent section) |
 | · Textures | (by its parent section) |
 | Other tables | (inside it) |
-| · Stock driver builds on Adreno 830 phones, oldest first | **not cited yet** |
+| · Stock driver builds on Adreno 830 phones, oldest first | **not cited yet**; staged as UKD4, UKD5, UKD6 |
 | · Limits | D11.21, D11.22 |
 | · Memory | **not cited yet** |
-| · Formats (.64.8; .39 inferred the same, claim 17) | **not cited yet** |
+| · Formats (.64.8; .39 inferred the same, claim 17) | **not cited yet**; staged as UKD9 |
 | · The VK_QCOM extensions | D11.20 |
 | · What each project does about Qualcomm's driver, and whether it applies to .39 | D11.43 |
-| · Driver defects reported in 2026 on Samsung's newer builds | **not cited yet** |
-| · The update path | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| · Driver defects reported in 2026 on Samsung's newer builds | **not cited yet**; staged as UKD10, UKD11 |
+| · The update path | **not cited yet**; staged as research-adreno-830-link10-02 |
+| What the Fold 7 can use | **not cited yet**; staged as QVD2 |
+| Contradictions with the repository | **not cited yet**; staged as research-adreno-830-link11-06 |
+| Dead ends | **not cited yet**; staged as ZID12 |
+| Open questions | **not cited yet**; staged as UKD12, UKD13 |
 | Sources | **not cited yet** |
 
 ### notes/translation-layers.md
@@ -477,9 +477,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| What "checked" counts in each file | **not cited yet** |
-| What each check changed most | **not cited yet** |
-| How the checks were made | **not cited yet** |
+| What "checked" counts in each file | **not cited yet**; staged as research-adreno-830-link11-06 |
+| What each check changed most | **not cited yet**; staged as XPD2 |
+| How the checks were made | **not cited yet**; staged as research-adreno-830-link11-06 |
 
 ### notes/verification/custom-drivers.verify.md
 
@@ -554,14 +554,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | D7.28, D19.24 |
-| Cross-note questions | **not cited yet** |
-| · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | **not cited yet** |
-| · 2. What would an update to One UI 9 really add for apps? | **not cited yet** |
-| · 3. What this changes in the stock-driver note | **not cited yet** |
+| Cross-note questions | **not cited yet**; staged as UKD14, UKD15, UMD5, UMD6 … |
+| · 1. Does Android's Vulkan loader, not Qualcomm's driver, supply the six presentation extensions? | **not cited yet**; staged as UMD5, UMD6 |
+| · 2. What would an update to One UI 9 really add for apps? | **not cited yet**; staged as UKD14, UKD15 |
+| · 3. What this changes in the stock-driver note | **not cited yet**; staged as research-adreno-830-link10-02 |
 | Corrected statements for the final report | D7.27, D11.44 |
 | Further findings the researcher missed | D10.36, D11.2, D19.48, M19.9 |
 | Sources | **not cited yet** |
-| Method and limits | **not cited yet** |
+| Method and limits | **not cited yet**; staged as research-adreno-830-link10-02 |
 
 ### notes/verification/silicon-architecture.verify.md
 
@@ -594,7 +594,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Corrected statements for the final report | D11.25, D15.12 |
 | Further findings the researcher missed | D18.9 |
 | Sources | **not cited yet** |
-| Method and limits | **not cited yet** |
+| Method and limits | **not cited yet**; staged as research-adreno-830-link11-06 |
 
 ### notes/verification/translation-layers.verify.md
 

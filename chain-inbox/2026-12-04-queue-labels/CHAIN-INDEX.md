@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 28; cited by the chain: 0; not cited: 28.
+- Files: 37; cited by the chain: 0; not cited: 37.
 - Sections: 0; in the chain: 0; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -17,9 +17,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-12-fold7-heat-fix-link5-01.md`: research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
 - `research-12-fold7-heat-fix-link5-02.md`: research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
 - `research-12-fold7-heat-fix-link5-05.md`: research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
+- `research-adreno-830-link10-01.md`: research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
+- `research-adreno-830-link10-02.md`: research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
 - `research-adreno-830-link11-01.md`: research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
 - `research-adreno-830-link11-02.md`: research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
+- `research-adreno-830-link11-03.md`: research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
+- `research-adreno-830-link11-04.md`: research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
+- `research-adreno-830-link11-05.md`: research/adreno-830, link 11: the silicon note's memory, fixed-function, peak-rate and generation sections
+- `research-adreno-830-link11-06.md`: research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
 - `research-adreno-830-link12-01.md`: research/adreno-830, link 12: Turnip's tiles, waves and the A8xx kernel code in the silicon notes; dead ends
+- `research-adreno-830-link19-01.md`: research/adreno-830, link 19: Dolphin's practical notes, the kit fixes and Android's game category
+- `research-adreno-830-link3.md`: research/adreno-830, link 3: Switch emulators on the Adreno 830, and Qualcomm's SGSR upscalers
+- `research-adreno-830-link5-01.md`: research/adreno-830, link 5: the GPU clock machinery, the kit's next reads and the panel's frame-rate vote
 - `research-fps-link10-01.md`: research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - `research-fps-link10-02.md`: research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
 - `research-fps-link11-01.md`: research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
@@ -87,7 +96,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 30 data, 4 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 31 data, 6 logic, 4 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
@@ -95,6 +104,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 17 sections read; staged 19 data, 4 logic, 2 open items (not in the chain yet)
+
+### research-adreno-830-link10-01.md
+
+- **Title:** research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 20 sections read; staged 23 data, 2 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link10-02.md
+
+- **Title:** research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
+- **Labels used:** [doc] [vendor] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 9 sections read; staged 6 data, 0 logic, 3 open items (not in the chain yet)
 
 ### research-adreno-830-link11-01.md
 
@@ -110,12 +133,61 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 18 sections read; staged 15 data, 2 logic, 2 open items (not in the chain yet)
 
+### research-adreno-830-link11-03.md
+
+- **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 18 sections read; staged 38 data, 3 logic, 5 open items (not in the chain yet)
+
+### research-adreno-830-link11-04.md
+
+- **Title:** research/adreno-830, link 11: the frame-rate vote, and the Adreno 830's silicon from the drivers
+- **Labels used:** [F7] [8E] [doc] [vendor] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 18 sections read; staged 37 data, 8 logic, 1 open items (not in the chain yet)
+
+### research-adreno-830-link11-05.md
+
+- **Title:** research/adreno-830, link 11: the silicon note's memory, fixed-function, peak-rate and generation sections
+- **Labels used:** [8E] [other] [doc] [vendor] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 18 sections read; staged 26 data, 3 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link11-06.md
+
+- **Title:** research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
+- **Labels used:** [F7] [8E] [doc] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 14 sections read; staged 15 data, 1 logic, 1 open items (not in the chain yet)
+
 ### research-adreno-830-link12-01.md
 
 - **Title:** research/adreno-830, link 12: Turnip's tiles, waves and the A8xx kernel code in the silicon notes; dead ends
 - **Labels used:** [doc] [vendor] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 10 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link19-01.md
+
+- **Title:** research/adreno-830, link 19: Dolphin's practical notes, the kit fixes and Android's game category
+- **Labels used:** [8E] [doc] [vendor]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 8 sections read; staged 7 data, 1 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link3.md
+
+- **Title:** research/adreno-830, link 3: Switch emulators on the Adreno 830, and Qualcomm's SGSR upscalers
+- **Labels used:** [doc] [vendor] [report]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 7 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link5-01.md
+
+- **Title:** research/adreno-830, link 5: the GPU clock machinery, the kit's next reads and the panel's frame-rate vote
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link10-01.md
 

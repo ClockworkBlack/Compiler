@@ -170,7 +170,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. The pass test | **not cited yet**; staged as TBD26 |
 | 4. The runs, in order | **not cited yet**; staged as QAD18 |
 | 5. With a PC | D5.44 |
-| 6. Without a PC | **not cited yet**; staged as TBD27, TBD28, TBD29 |
+| 6. Without a PC | **not cited yet**; staged as TAD6, TBD27, TBD28, TBD29 |
 | 7. Results go here | **not cited yet**; staged as research-12-fold7-heat-fix-link5-02 |
 
 ### HANDOFF.md
