@@ -15,6 +15,14 @@
    }
   },
   {
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "file": "chain-inbox/judge/lines/2026-12-04-gemini-measurement-gaps.json",
+   "lines": 14,
+   "status": {
+    "not graded": 14
+   }
+  },
+  {
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/judge/lines/2026-12-04-gemini-research.json",
    "lines": 121,

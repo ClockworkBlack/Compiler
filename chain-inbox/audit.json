@@ -1777,6 +1777,586 @@
    "from": "a hygrometer"
   },
   {
+   "id": "GMD1",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.33, O11.3: compare before folding in"
+   ],
+   "text": "Perfetto's `counter` table has the columns id, ts, track_id, value and arg_set_id, and no `dur`. Time at each GPU clock comes from the standard-library table `android_gpu_frequency` (`INCLUDE PERFETTO MODULE android.gpu.frequency;`: ts, dur, gpu_id, gpu_freq, prev_gpu_freq, next_gpu_freq), built from tracks named `gpufreq`. Checked: read in Perfetto main, 4 Dec (gm-21)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), section T1",
+   "belongs_to": "link 11 (O11.3: the query for test 3); link 10 (D10.33)",
+   "links": [
+    10,
+    11
+   ],
+   "touches": [
+    "D10.33",
+    "O11.3"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD2",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O9.6: compare before folding in"
+   ],
+   "text": "Perfetto's FrameTimeline page: \"SurfaceViews are currently not supported, but will be, in future\" (`docs/data-sources/frametimeline.md`, lines 14–15). A game drawn into a SurfaceView cannot be timed with it; `dumpsys SurfaceFlinger --latency` (the last 127 frames) and `--timestats` (after `-clear -enable`) can. Checked: read in Perfetto main, 4 Dec (gm-23, gm-24)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), section T3",
+   "belongs_to": "link 7 (O9.6, gap 8: the second frame source)",
+   "links": [
+    7,
+    9
+   ],
+   "touches": [
+    "O9.6"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD3",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O7.1: compare before folding in"
+   ],
+   "text": "On stock Android 16 the adb shell may read any app's `/proc/<pid>/task/<tid>/stat` and `schedstat`: `/proc` is mounted `hidepid=2` with the readproc group, which adbd gives the shell; the shell policy allows reading every domain's files; the shell is `mlstrustedsubject`. No debuggable build is needed. Untested on the Fold 7. Checked: confirmed by report 13's fact-check in Google's `android16-release` sources (cpu-heat-30; gm-17)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[13-measurement-gaps, verification](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), cpu-heat-30",
+   "belongs_to": "link 10 (what the shell can read); link 5 (O7.1, the CPU ceiling for GameNative)",
+   "links": [
+    5,
+    7,
+    10
+   ],
+   "touches": [
+    "O7.1"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD4",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.49, O7.1: compare before folding in"
+   ],
+   "text": "Android 16's policy lets every domain, the adb shell included, read `/sys/devices/system/cpu` (label `sysfs_devices_system_cpu`): `scaling_max_freq`, `scaling_cur_freq`, `cpuinfo_max_freq`, `stats/time_in_state`. Untested over adb on the Fold 7 beyond `cpuinfo_max_freq`, which `f7 doctor` read. Checked: report 13, cpu-heat-29, in LineageOS's copy of the Android 16 policy (gm-12)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[13-measurement-gaps, cpu heat note](../../research/13-measurement-gaps/notes/gap-cpu-heat-budget.md), cpu-heat-29",
+   "belongs_to": "link 10; link 5 (D5.49, O7.1)",
+   "links": [
+    5,
+    7,
+    10
+   ],
+   "touches": [
+    "D5.49",
+    "O7.1"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD5",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.49: compare before folding in"
+   ],
+   "text": "Samsung's CPU limit node on the SM8750 kernel is `/sys/devices/system/cpu/cpufreq_limit/cpufreq_max_limit`, not `/sys/power/cpufreq_max_limit` (Gemini's path). Whether the shell may read it on the Fold 7 is unknown. Checked: report 12's evidence W3-2 and the S25+ kernel reading behind D5.49 (gm-13)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[report 12, W3](../../research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md), W3-2",
+   "belongs_to": "link 5 (D5.49: add the path)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.49"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD6",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Mainline Linux's `arch/arm64/boot/dts/qcom/sm8750.dtsi` gives its eight `qcom,oryon` CPU nodes no `dynamic-power-coefficient` and no `operating-points-v2`; CPU frequency goes through SCMI performance domains (`scmi_dvfs 0` for CPUs 0–5, `scmi_dvfs 1` for CPUs 6–7). Checked: read at torvalds/linux master `5dff0c81e94c`, 4 Dec (gm-18)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), section C5",
+   "belongs_to": "link 10 (the phone's CPU, per-core power)",
+   "links": [
+    10
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "GMD7",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Qualcomm's SM8750 device tree (`sun.dtsi`, LineageOS's copy, branch lineage-22.2): CPUs 0–5 `capacity-dmips-mhz = <1792>`, `dynamic-power-coefficient = <238>`; CPUs 6–7 `<1894>`, `<588>` (2.47× at equal voltage and clock). Linux's binding: Pdyn = coefficient × V² × f, in µW/MHz/V². No voltages in the file, so ratios, not watts; Samsung's Fold 7 tree unread. Checked: confirmed by report 13's fact-check (cpu-heat-09, cpu-heat-10; gm-19)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[13-measurement-gaps, verification](../../research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md), cpu-heat-09",
+   "belongs_to": "link 10; link 5 (the CPU share of the heat)",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "GMD8",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B4.1, D4.27: compare before folding in"
+   ],
+   "text": "Android's broadcast page: since API 26 apps \"can't register broadcast receivers for implicit broadcasts in their manifest unless the broadcast is sent specifically to them\". An explicit broadcast reaches an exported receiver with no signature-level permission in an app signed with another key. Checked: developer.android.com, broadcasts and broadcast exceptions, read 4 Dec (gm-25). Contradicts D4.27 (\"a broadcast would work only between apps signed with one key\"); this line is newer",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), section L1",
+   "belongs_to": "link 4 (D4.27, B4.1)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "B4.1",
+    "D4.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD9",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B4.1, D4.27: compare before folding in"
+   ],
+   "text": "Android's package-visibility page: limited visibility \"also affects explicit interactions with other apps, such as starting another app's service\"; it names no rule for broadcasts, so the sender should declare its target in `<queries>`. Checked: developer.android.com, package visibility, read 4 Dec (gm-26)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), section L1",
+   "belongs_to": "link 4 (D4.27, B4.1)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "B4.1",
+    "D4.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD10",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B18.1, D18.39: compare before folding in"
+   ],
+   "text": "GPLv3 6(d): object code offered from a designated place needs \"equivalent access to the Corresponding Source in the same way through the same place at no further charge\"; the source may sit on \"a different server (operated by you or a third party)\" with clear directions next to the object code, and \"you remain obligated to ensure that it is available for as long as needed to satisfy these requirements\". Checked: SPDX's GPL-3.0-or-later text, read 4 Dec (gm-28)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), section L2",
+   "belongs_to": "link 18 (D18.39, B18.1)",
+   "links": [
+    18
+   ],
+   "touches": [
+    "B18.1",
+    "D18.39"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD11",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.39: compare before folding in"
+   ],
+   "text": "\"At least three years\" and \"for as long as you offer spare parts or customer support for that product model\" are GPLv3 6(b), the written offer with a physical product, not 6(d). Checked: SPDX's text, read 4 Dec (gm-29)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), section L2",
+   "belongs_to": "link 18 (D18.39)",
+   "links": [
+    18
+   ],
+   "touches": [
+    "D18.39"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD12",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "In the hot 1 Dec log (status 4, swapping, compiling) Banana Native's two frame threads, a replay thread and an encoder working as a pipeline, took 43.0–48.1 ms and 48.2–62.9 ms of core time a frame at CPU caps 1,996 / 1,958 MHz (six samples, one heavy scene). Checked: report 13's fact-check, cpu-heat-24, corrected form (gm-11)",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[13-measurement-gaps, claims ledger](../../research/13-measurement-gaps/claims-ledger.md), cpu-heat-24",
+   "belongs_to": "link 18 (how the runner works); link 7 (the CPU as a second limit)",
+   "links": [
+    7,
+    18
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "GMD13",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C7.6, L7.11: compare before folding in"
+   ],
+   "text": "The smallest two-sided p-value of an exact rank test is 2 / C(n+m, n): 0.10 for 3 runs against 3, 0.029 for 4 against 4; a paired sign-flip test reaches 0.031 with 6 pairs. Two runs per arm give a finite t interval (df ≥ 1), only a very wide one. Checked: report 13's fact-check, error-bars-46; the t point recomputed 4 Dec (gm-02, gm-03)",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[13-measurement-gaps, claims ledger](../../research/13-measurement-gaps/claims-ledger.md), error-bars-46",
+   "belongs_to": "link 7 (C7.6, L7.11: the A/B rule)",
+   "links": [
+    7
+   ],
+   "touches": [
+    "C7.6",
+    "L7.11"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GMD14",
+   "kind": "D",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.27, D11.35: compare before folding in"
+   ],
+   "text": "Qualcomm's app-loaded 891.14 reports Vulkan 1.3.351 on an Adreno 830 and has no mesh shaders; Gemini's \"891.x is Vulkan 1.4\" and \"Qualcomm offers mesh shading earlier\" do not hold for this chip. Checked: against D11.27 and D11.35 (gm-22)",
+   "labels": [
+    "[8E]"
+   ],
+   "label": "[8E]",
+   "source": "[02-verification](../../research/14-gemini-measurement-gaps/02-verification.md), section T2",
+   "belongs_to": "link 11 (confirms D11.27; nothing new)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "D11.27",
+    "D11.35"
+   ],
+   "from": ""
+  },
+  {
+   "id": "GML1",
+   "kind": "L",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Scaling GPU time by the core clock is an approximation, not an invalid method: on this phone it came within 4 % once (run A's 76.0 ms at 734 MHz predicts 46.5 ms at 1,200; run E measured 48.5). But the memory request rises 3.06× from 443 to 1,200 MHz against the core's 2.71× (D11.6), and waits do not scale, so carry a band of about ±10 % on any clock-scaled GPU time, not a point",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 11 (L11.3, C11.6)",
+   "links": [
+    11
+   ],
+   "touches": [
+    "C11.6",
+    "D11.6",
+    "L11.3"
+   ],
+   "from": "RD22, RD32, RL5 (runs inbox), D11.6, L11.3"
+  },
+  {
+   "id": "GML2",
+   "kind": "L",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Gemini's C3 (the status-0 cap is Samsung policy and cooling won't lift it) does not hold on this phone: at status 0 the caps followed headroom, top clocks at 0.73 and under, and with the cooler every clock was at its top. It supports RL2's rewording of C5.13. Its read-only signals stand as tests: `sys.siop.level`, `dumpsys activity service com.samsung.android.game.gos` and `scaling_max_freq` beside headroom (GMO2). `chain/01-routes.md`, \"Changed by later links\", still calls the pair \"Samsung's ceiling for the app, not heat\": change it with C5.13",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (C5.13, L5.20); link 1 (its \"Changed by later links\")",
+   "links": [
+    1,
+    5
+   ],
+   "touches": [
+    "C5.13",
+    "D5.42",
+    "D5.49",
+    "L5.20",
+    "L5.26"
+   ],
+   "from": "RD8, RD32, RL2 (runs inbox), D5.42, D5.49, L5.26"
+  },
+  {
+   "id": "GML3",
+   "kind": "L",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Banana Native is not a Yuzu or Eden emulator (it comes from nxnative and runs the game's code directly), so no Yuzu thread name or file path applies to it; its CPU limit is the two frame threads of GMD12, whose slower one bounds a heavy scene near 16–21 fps at the 2.0 GHz pair, hot",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 18; link 7 (C7.1)",
+   "links": [
+    7,
+    18
+   ],
+   "touches": [
+    "C7.1",
+    "D18.44"
+   ],
+   "from": "GMD12, D18.44"
+  },
+  {
+   "id": "GML4",
+   "kind": "L",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "A per-minute floor verdict can rest on one run, but an A/B winner cannot rest on fewer than 4 runs per arm or 6 pairs; `f7 ab` and `f7 repeat` should say so rather than name a winner",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 7 (C7.6; O9.6)",
+   "links": [
+    7,
+    9
+   ],
+   "touches": [
+    "C7.6",
+    "L7.11",
+    "O9.6"
+   ],
+   "from": "GMD13, L7.11, C7.6"
+  },
+  {
+   "id": "GML5",
+   "kind": "L",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "For a second frame source beside the app's own log, use SurfaceFlinger's `--latency` and `--timestats`, not FrameTimeline; measured at SurfaceFlinger they compare Turnip and Qualcomm's driver like for like",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 7 (O9.6, gap 8)",
+   "links": [
+    7,
+    9
+   ],
+   "touches": [
+    "O9.6"
+   ],
+   "from": "GMD2, O9.6"
+  },
+  {
+   "id": "GML6",
+   "kind": "L",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The status feed (f7.status@1) can use an explicit broadcast between apps with different signing keys, with `<queries>` declared; one key for every F7 build is a convenience, not a need. A certificate pin guards against an uninstall-and-reinstall under the same package name, which is less than D4.29 claims, since Android already refuses an update signed with another key",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 4 (D4.27, B4.1, B4.2)",
+   "links": [
+    4
+   ],
+   "touches": [
+    "B4.1",
+    "B4.2",
+    "D4.27",
+    "D4.29"
+   ],
+   "from": "GMD8, GMD9, D4.27, D4.29"
+  },
+  {
+   "id": "GML7",
+   "kind": "L",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "For an F7 APK offered for download, only an archive the project hosts is complete Corresponding Source: upstream holds neither the F7 patches nor the build scripts. A third party may host it under 6(d), but the duty to keep it available lasts as long as the APK is offered; the three-year floor of 6(b) does not apply to downloads",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 18 (B18.1; STATE open item 11)",
+   "links": [
+    18
+   ],
+   "touches": [
+    "B18.1",
+    "D18.39",
+    "D18.49"
+   ],
+   "from": "GMD10, GMD11, D18.39, D18.49"
+  },
+  {
+   "id": "GML8",
+   "kind": "L",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "A cap on the CPU clock slows Dolphin's CPU thread and GTA V's main thread only in their CPU-bound share of the frame; for GTA V that share was well under 100 % on the one profiled device (32–38 % of the main thread's samples were waits)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 7 (C7.3); link 19 (L19.9)",
+   "links": [
+    7,
+    19
+   ],
+   "touches": [
+    "C7.3",
+    "D7.5",
+    "L19.9"
+   ],
+   "from": "D7.5"
+  },
+  {
+   "id": "GMO1",
+   "kind": "O",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "What adb can read of the CPU cap and of an app's threads on One UI 8",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": "phone, adb"
+  },
+  {
+   "id": "GMO2",
+   "kind": "O",
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Does anything but skin heat move Samsung's CPU cap at status 0 (charger, rate of heating, a game profile)?",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    5
+   ],
+   "touches": [
+    "C5.13"
+   ],
+   "from": "phone, adb, charger, cool start"
+  },
+  {
    "id": "GD1",
    "kind": "D",
    "folder": "2026-12-04-gemini-research",
@@ -77446,6 +78026,11 @@
    "needs a label": 5,
    "nothing to fold in": 3
   },
+  "research/14-gemini-measurement-gaps": {
+   "ready": 39,
+   "needs a label": 0,
+   "nothing to fold in": 7
+  },
   "research/adreno-830": {
    "ready": 0,
    "needs a label": 175,
@@ -77510,6 +78095,11 @@
    "ready": 0,
    "needs a label": 5,
    "nothing to fold in": 2
+  },
+  "chain-inbox/2026-12-04-gemini-measurement-gaps": {
+   "ready": 2,
+   "needs a label": 1,
+   "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-gemini-research": {
    "ready": 18,

@@ -2,14 +2,25 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 3337; pass: 3337; fail: 0.
-- Lines that touch an existing chain line (compare them first): 1148.
+- Staged lines: 3361; pass: 3361; fail: 0.
+- Lines that touch an existing chain line (compare them first): 1159.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
 
 | ID | Where | Notes |
 |---|---|---|
+| GMD1 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:11` | touches D10.33, O11.3: compare before folding in |
+| GMD2 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:12` | touches O9.6: compare before folding in |
+| GMD3 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:13` | touches O7.1: compare before folding in |
+| GMD4 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:14` | touches D5.49, O7.1: compare before folding in |
+| GMD5 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:15` | touches D5.49: compare before folding in |
+| GMD8 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:18` | touches B4.1, D4.27: compare before folding in |
+| GMD9 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:19` | touches B4.1, D4.27: compare before folding in |
+| GMD10 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:20` | touches B18.1, D18.39: compare before folding in |
+| GMD11 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:21` | touches D18.39: compare before folding in |
+| GMD13 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:23` | touches C7.6, L7.11: compare before folding in |
+| GMD14 | `chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:24` | touches D11.27, D11.35: compare before folding in |
 | HD10 | `chain-inbox/2026-12-04-gemini-research-2/data.md:35` | no link named; touches S5.1: compare before folding in |
 | HD13 | `chain-inbox/2026-12-04-gemini-research-2/data.md:38` | no link named; touches S5.1: compare before folding in |
 | HD19 | `chain-inbox/2026-12-04-gemini-research-2/data.md:49` | no link named; touches O9.1: compare before folding in |
@@ -1315,6 +1326,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | research/13-fold7-firmware-and-android | 0 | 8 | 3 |
 | research/13-measurement-gaps | 1 | 54 | 9 |
 | research/13-wine-proton | 0 | 5 | 3 |
+| research/14-gemini-measurement-gaps | 39 | 0 | 7 |
 | research/adreno-830 | 0 | 175 | 47 |
 | research/fps | 0 | 207 | 32 |
 | research/gamenative | 0 | 9 | 2 |
@@ -1328,6 +1340,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | expert/fex | 0 | 0 | 0 |
 | expert/mesa | 0 | 0 | 0 |
 | chain-inbox/2026-12-04-fold7-runs | 0 | 5 | 2 |
+| chain-inbox/2026-12-04-gemini-measurement-gaps | 2 | 1 | 0 |
 | chain-inbox/2026-12-04-gemini-research | 18 | 34 | 3 |
 | chain-inbox/2026-12-04-gemini-research-2 | 35 | 36 | 11 |
 | chain-inbox/2026-12-04-merged-branches | 0 | 1 | 0 |
@@ -1336,4 +1349,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2 | 1 | 1 | 0 |
 | chain-inbox/2026-12-04-queue-mesa-link12 | 1 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 59 | 949 | 180 |
+| all | 100 | 950 | 187 |
