@@ -9,6 +9,7 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | [2026-12-04-fold7-runs](2026-12-04-fold7-runs/README.md) | The phone's runs of 3–4 December: the heat table, run A, run E with the cooler | Staged; fold in first (the phone's own logs win) |
 | [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source |
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
+| [2026-12-04-gemini-measurement-gaps](2026-12-04-gemini-measurement-gaps/README.md) | Report 14: Gemini's measurement-gaps answer, only the statements its 4 Dec check confirmed (GD, GL, GO IDs) | Staged; checked at the sources; fold in after the Fold 7 runs |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 

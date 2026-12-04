@@ -552,6 +552,196 @@
    "notes": []
   },
   {
+   "id": "GD1",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.33, O11.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD2",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O9.6: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD3",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O7.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD4",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.49, O7.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD5",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.49: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD6",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD7",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD8",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B4.1, D4.27: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD9",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B4.1, D4.27: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD10",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B18.1, D18.39: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD11",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.39: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD12",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD13",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C7.6, L7.11: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD14",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.27, D11.35: compare before folding in"
+   ]
+  },
+  {
+   "id": "GL1",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL2",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL3",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL4",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL5",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL6",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL7",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL8",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO1",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO2",
+   "where": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "MD1",
    "where": "chain-inbox/2026-12-04-merged-branches/README.md:11",
    "ok": true,
@@ -953,6 +1143,11 @@
    "needs a label": 6,
    "nothing to fold in": 3
   },
+  "research/14-gemini-measurement-gaps": {
+   "ready": 39,
+   "needs a label": 0,
+   "nothing to fold in": 7
+  },
   "research/adreno-830": {
    "ready": 39,
    "needs a label": 179,
@@ -1017,6 +1212,11 @@
    "ready": 6,
    "needs a label": 5,
    "nothing to fold in": 2
+  },
+  "chain-inbox/2026-12-04-gemini-measurement-gaps": {
+   "ready": 2,
+   "needs a label": 1,
+   "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-merged-branches": {
    "ready": 1,
