@@ -7,6 +7,7 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | Folder | Holds | State |
 |---|---|---|
 | [2026-12-04-fold7-runs](2026-12-04-fold7-runs/README.md) | The phone's runs of 3–4 December: the heat table, run A, run E with the cooler | Staged; fold in first (the phone's own logs win) |
+| [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source |
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
@@ -19,7 +20,7 @@ The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.j
 
 ## The job of a preparing agent
 
-A session, or the scheduled agent in `.github/workflows/chain-prep.yml`, that prepares research for the chain does this and no more:
+A session that prepares research for the chain does this and no more:
 
 1. Take one slice of the queue: one folder and one link, at most 20 sections.
 2. Read each section at its `file:line`. For each fact the chain does not already hold (`python3 kit/f7.py chain find WORDS`), write one staged line.
@@ -43,6 +44,10 @@ Rules for every line:
 - **Checked or not.** Say whether the line was read again at its outside source (the code, the page) or only in the report. Unchecked lines stay marked so.
 - **Contradictions are the point.** When a section disagrees with a chain line, name that line's ID in "Belongs to" and say which is newer.
 - **No game material and no personal details**: no account names, serials, signer hashes, dump paths, time zones or local clock times.
+
+## The audit (no AI)
+
+`.github/workflows/chain-prep.yml` runs on GitHub's runners after each source pool run, on every push of research and daily. It runs `python3 kit/f7.py chain prep`: stages the pool here, rewrites every index and queue, and checks every staged line (unique ID, a label, links that open, chain IDs that exist, no personal details). The result is [AUDIT.md](AUDIT.md) and `audit.json`. It commits only those files, never `chain/` or STATE.md. Read the audit before folding anything in.
 
 ## Checking the form
 

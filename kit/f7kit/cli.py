@@ -11,7 +11,7 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, chain, chainindex, classify, doctor, heat, heatlog, importer, ladder, library, log,
+from . import (__version__, bench, chain, chainindex, prep, classify, doctor, heat, heatlog, importer, ladder, library, log,
                manifest, maps,
                nfl, routes, sources, stats, thermal, watch, winediag)
 from .adb import Adb, AdbError, quote
@@ -766,6 +766,17 @@ def cmd_chain(args) -> int:
             print("\nOut of date (run: chain index --write): " + ", ".join(stale))
             return 1
         print("\nEvery CHAIN-INDEX.md is current.")
+    elif args.action in ("prep", "audit"):
+        root = c.root or c.folder.parent
+        if args.action == "prep":
+            for name in prep.stage_pool(root, c):
+                print(f"wrote {name}")
+        result = prep.write_audit(root, c)
+        bad = [l for l in result["staged"] if not l["ok"]]
+        print(f"audit: {len(result['staged'])} staged lines, {len(bad)} fail (chain-inbox/AUDIT.md)")
+        for l in bad:
+            print(f"  {l['id']} {l['where']}: {'; '.join(l['problems'])}")
+        return 1 if bad and args.action == "audit" else 0
     elif args.action == "queue":
         ix = chainindex.Index(c)
         if not terms:
@@ -1125,7 +1136,7 @@ def build_parser() -> argparse.ArgumentParser:
                                       "evidence, see what rests on a line, search, check")
     ch.add_argument("action", nargs="?", default="list",
                     choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
-                             "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue"],
+                             "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue", "prep", "audit"],
                     help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
                          "read ID: only the report sections its Source cites. trace ID: the line and everything it "
                          "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
