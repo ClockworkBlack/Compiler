@@ -331,7 +331,7 @@ For hotfix contents: the "Hotfix Release" sections of the progress reports on do
 
 ## In flux at the pin
 
-- `847ac88a` merged the day before the pin; `5e03c37c` six days before; #14819 waits on review.
+- `847ac88a` merged the day before the pin; `5e03c37c` four days before (its merge `1c5badad`, 29 Nov); #14819 waits on review.
 - `4fb368cf` (draw interface), `44a1e006` (Jit64 register cache) and `19018c42` (FetchContent) are under five weeks old.
 - The security wave continues: three bounds fixes merged in November 2026 and #15083 ("Netplay: zero-initialize packet-relay structs", opened 3 Dec) [web].
 

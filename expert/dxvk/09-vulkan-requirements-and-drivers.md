@@ -147,7 +147,7 @@ The heart of this file. "Policy" means `disableUnusedFeatures()` may switch it o
 | VK_EXT_descriptor_heap | binding model "Descriptor heap"; waives the 256-byte push limit | policy: on only for RADV, NVK, llvmpipe, ANV and Nvidia ≥ 595.84 |
 | VK_EXT_descriptor_buffer | binding model "Descriptor buffer" (`canUseDescriptorBuffer()`: buffer and not heap) | binding model "Legacy" (descriptor sets). Policy: off on Turnip and Qualcomm |
 | VK_EXT_multi_draw | context feature `DirectMultiDraw`, if `maxMultiDrawCount` ≥ `DirectMultiDrawBatchSize` (256) | one draw call per draw. Policy: off on Qualcomm's driver |
-| VK_EXT_memory_budget | real budgets in `getMemoryHeapInfo()` and `updateMemoryHeapBudgets()`; a "Budget:" line in the device log | budget = heap size; `dxvk.maxMemoryBudget` still caps device-local heaps but cannot see other apps' use |
+| VK_EXT_memory_budget | real budgets in `getMemoryHeapInfo()` and `updateMemoryHeapBudgets()`; a "Budget:" line in the device log | budget = heap size; `dxvk.maxMemoryBudget` does nothing, as its only reader, `updateMemoryHeapBudgets()`, returns at once without the extension |
 | VK_EXT_memory_priority, VK_EXT_pageable_device_local_memory | allocation priority; `vkSetDeviceMemoryPriorityEXT` | driver default placement |
 | VK_EXT_transform_feedback | D3D11 stream output, D3D10 geometry shaders with output | `CreateGeometryShaderWithStreamOutput` returns `DXGI_ERROR_INVALID_CALL` |
 | VK_EXT_conservative_rasterization | D3D11 conservative raster tier 1–3 (tier from `degenerateTrianglesRasterized` and `fullyCoveredFragmentShaderInputVariable`); needed for 12_1 | tier 0, feature level at most 12_0 |
@@ -232,7 +232,7 @@ Every `matchesDriver()` condition and driver check at the pin, with the commit t
 ### Elsewhere
 
 - **Presenter:** Nvidia's fence bug (`1c27dd44`); the trusted calibration list for present timing under Wine names ANV, RADV, llvmpipe, Turnip, NVK and Nvidia, not Qualcomm's driver (`ca53d543`). See [08](08-presentation-and-frame-pacing.md).
-- **D3D9:** an Adreno 7xx MSAA comment: "Adreno 7XX GPUs cannot report general support for 8x MSAA", so per-format limits are queried (`8c877df0`). `hasMulz` float emulation for RADV, NVK, AMD open source ≥ 2.0.316 (`6308266a`) and Nvidia ≥ 565.57.1 (`62970d24`). Vendor masking: a vendor that is not AMD, Nvidia or Intel is reported as an AMD RX 6700 XT, "Detected nonclassical vendor ID" (`d121ec5d`); D3D9 caps keyed on vendor then follow the *reported* vendor.
+- **D3D9:** an Adreno 7xx MSAA comment: "Adreno 7XX GPUs cannot report general support for 8x MSAA", so per-format limits are queried (`8c877df0`). `hasMulz` float emulation for RADV, NVK, AMD open source ≥ 2.0.316 (`6308266a`) and Nvidia ≥ 565.57.1 (`62970d24`). Vendor masking: a vendor that is not AMD, Nvidia or Intel is reported as an AMD RX 6700 XT, "Detected nonclassical vendor ID" (`d121ec5d`, first in v2.7; 2.4.1, GameNative's default, passes the real vendor ID); D3D9 caps keyed on vendor then follow the *reported* vendor.
 - **DXGI** hides only AMD, Nvidia or Intel per option; Qualcomm's 0x5143 passes through.
 - **Descriptor worker:** a Steam Deck hack (`4ffa5810`); ANV defragmentation needs `minSubgroupSize` ≥ 16 (`389702c0`).
 
@@ -344,7 +344,7 @@ Whether the fork build, the wrapper and winevulkan pass all of this through to a
 - **P5.** Imported devices: the extension list must be the imported one (`0d0217c9`, a crash, #5031).
 - **P6.** Present ID pairs: DXVK enables one pair. Preferring the new pair (id2/wait2) caused issues with external layers and some Wayland setups on Mesa, so `2e9ef72b` made the old pair preferred; present timing needs id2 and is the exception.
 - **P7.** Option names: `dxvk.disableNvLowLatency2` worked from `c700d764` (v2.6) until `3e924608` (v2.7) stopped using it; it was then read but ignored until `a7e278a6` renamed it `dxvk.enableNvLowLatency2`. The header comment still says "Disable". `dxvk.useRawSsbo` is read but has done nothing since `fcc91dc8`; `dxvk.conf` still documents it.
-- **P8.** `dxvk.maxMemoryBudget` without VK_EXT_memory_budget caps a heap size, not a live budget.
+- **P8.** `dxvk.maxMemoryBudget` without VK_EXT_memory_budget caps nothing: `DxvkMemoryAllocator::updateMemoryHeapBudgets()` returns before it reads the option, and the budget stays the heap size.
 
 ## How to change it
 

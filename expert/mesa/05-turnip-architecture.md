@@ -370,7 +370,7 @@ Entrypoints. `meson.build` runs `vk_entrypoints_gen.py` with `--tmpl-prefix tu -
       break;
 ```
 
-The full order is RMV (if tracing), `tu_device_entrypoints`, the generation's table, `wsi_device_entrypoints`, then `tu_install_sw_multiview_draw_entrypoints()` on GPUs without hardware multiview (`f5bf54ac837`, April 2026 [log]), then the back end's `device_entrypoints` (set by no back end at the pin). The template `tu_CmdDraw<CHIP>` (`tu_cmd_buffer.cc`) is followed by `TU_GENX(tu_CmdDraw);`. [inferred] A templated entrypoint without its `TU_GENX` line leaves a weak NULL in the table, so the call crashes at run time, not at link time.
+The full order is RMV (if tracing), `tu_device_entrypoints`, the generation's table, `wsi_device_entrypoints`, then `tu_install_sw_multiview_draw_entrypoints()` on GPUs without hardware multiview (`f5bf54ac837`, written April, landed 23 Sep 2026 [log]), then the back end's `device_entrypoints` (set by no back end at the pin). The template `tu_CmdDraw<CHIP>` (`tu_cmd_buffer.cc`) is followed by `TU_GENX(tu_CmdDraw);`. [inferred] A templated entrypoint without its `TU_GENX` line leaves a weak NULL in the table, so the call crashes at run time, not at link time.
 
 ## Invariants
 
@@ -422,7 +422,7 @@ The full order is RMV (if tracing), `tu_device_entrypoints`, the generation's ta
 - KGSL synchronisation was reworked from late September to mid-November 2026 (`9dea49d1334`, `1da50a1b940`, `e984ef294ea`, `baa85bd0782` and others). Re-read `tu_knl_kgsl.cc` before relying on the wait paths.
 - The IB1 rollover workaround carries "TODO don't do this workaround when newer FW comes out" (`tu_bo_ib1_flags()`).
 - msm preemption: `has_preemption` is probed with `submitqueue_priority_count / 2` on a line from `6494d8cfbe6` (27 Aug 2026) that runs before the count is read (`4f9ab1774fd6`, 28 Aug 2026), so the probe uses priority 0 [inferred]. Check the order in `tu_knl_drm_msm_load()` before changing either.
-- Software multiview for GPUs without it (`f5bf54ac837`, April 2026) replaces draw entrypoints after the generation tables.
+- Software multiview for GPUs without it (`f5bf54ac837`, written April, landed 23 Sep 2026) replaces draw entrypoints after the generation tables.
 - drirc moved to a generator in 2026: `src/util/drirc_gen.py` (`a9aeae71f55`, 18 May), Turnip on it from 28 May (`aa26be6ea94`), refined in June (`e984014d56f`, `47298397dca`, `482e9f3002b`). Before that, options were `DRI_CONF_SECTION_PERFORMANCE`-style macros in `tu_device.cc` and `src/util/driconf.h`; a backport to an older branch must use that form.
 
 ## Terms

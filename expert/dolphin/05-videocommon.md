@@ -405,7 +405,7 @@ Zone: host-side.
   - "Show Frame Times" prints the average frame time (dt), its standard deviation (±) and "ofs": the latest actual present time minus the intended one (`bf61c890`) [log].
   - `ShowInternalResolution` (false) shows the EFB and XFB sizes (`fb4ff3e5`, `6f72de35`, `c958dbc4`) [log].
   - Android: Graphics Settings › Statistics.
-- **Logging to file.** `Settings/LogRenderTimeToFile` (false; Android "Log Render Time to File") appends each frame time to render_times.txt and each field time to vblank_times.txt in the user folder's Logs directory (`PerformanceTracker::LogRenderTimeToFile()`). This is the frame-time log to collect on the phone.
+- **Logging to file.** `Settings/LogRenderTimeToFile` (false; Android "Log Render Time to File") appends each frame time to render_times.txt and each field time to vblank_times.txt in the user folder's Logs directory (`PerformanceTracker::LogRenderTimeToFile()`). The setting's own description says render_time.txt; look for render_times.txt, the name in `PerformanceMetrics.h` ([09](09-testing-debugging-tools.md), P5). This is the frame-time log to collect on the phone.
 - **Statistics** (`Statistics.cpp`, `g_stats`): shader, texture and vertex-loader counts, and per-frame counters (draw calls, primitives, streamed bytes, EFB peeks and pokes). They are reset at `before_frame_event` and shown with `Settings/OverlayStats`, `OverlayProjStats` and `OverlayScissorStats` (all false). They are plain integers, safe because only the video thread touches them [inferred].
 
 ## 16. History, January 2025 to the pin

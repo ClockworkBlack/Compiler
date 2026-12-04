@@ -2,6 +2,57 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 4 December 2026: corrections found by the queue's staging
+
+Staging the 1,542 queued sections ([chain-inbox/2026-12-04-queue](../chain-inbox/2026-12-04-queue/README.md)) read each one at its source and recorded where a report or note disagreed with it. Each item was read again at its source (the pinned upstream trees of [expert/pins.json](../expert/pins.json), the phone's logs, the chain) before the file was changed. Most were Mesa commits dated by when they were written; where a build's base is compared, the date a commit landed on main counts. Expert corrections are also in [expert/CHANGELOG.md](../expert/CHANGELOG.md).
+
+| File | Said | Now |
+|---|---|---|
+| `expert/mesa/06` (section 3 (Failure)) | `584a0997c8e` (28 May 2026) | written 28 May, landed 12 Jul 2026 |
+| `expert/mesa/06` (packet builders; section 4 cache blob; draw section (indirect); Pitfalls P2; In flux) | `1b93a4b7787` 13 Aug 2025; `481a0c40f7d` 14 Aug / "in Aug 2026"; `9931034dca0` 5 Apr 2026; `14656cee8c3`/`7638039f12d` 2 Sep 2026; `789e7651610` 20 Mar 2026; `07f3b0b45d3` 23 Nov | landed 11 Dec 2025; landed 29 Sep 2026; landed 20 Apr 2026; landed 22 Oct 2026; landed 1 May 2026; landed 25 Nov |
+| `expert/mesa/09` ("In flux at the pin", Pitfalls P1, P9) | `a4a7807c0c5` landed 30 Nov; `7e40a350598` 28 Nov 2026 | both written 30 and 28 Nov, landed 2 Dec 2026 |
+| `expert/mesa/09` (section 7) | Three fixes on 6 Nov 2026 | written 6 Nov, landed 25 Nov 2026 |
+| `expert/mesa/09` (section 8 and In flux) | `8d91b02391e` Nov 2026 / on 24 Nov; `cd6564aba7d` Jun 2026 | landed 25 Nov 2026 (written 24 Nov); written Jun, landed 26 Aug 2026 |
+| `expert/mesa/09` (section 12) | `a3c6dff67a6` (Jul 2026) | written Jul, landed 23 Sep 2026 |
+| `expert/mesa/11` (section 5 and Pitfalls P2) | `noconform` removed in `82b868960e0` (10 Apr 2026), "dead since"; V30 a [lead] | written 10 Apr, landed on main 23 Sep 2026, first in 26.3; V30 (main of 25 Apr) still accepts it, with no effect on the A830 |
+| `expert/mesa/11` (bisect and crash-dump paragraphs) | `b101aecb03e` 18 Feb 2025; `f0db87c0a43` 14 Oct 2026 | landed 3 Aug 2025; landed 20 Nov 2026 |
+| `expert/mesa/10` (sections 10 and 12) | `75fad9e2c4e` Jan 2026 (under "Dec 2025 – Jan 2026") | written 13 Jan, landed 2 Apr 2026, first in 26.1 |
+| `expert/mesa/10` (matching and quirks) | `85dea57e567` Sep 2026; `a3c6dff67a6` 28 Jul 2026, conversions "over the next weeks" | landed 25 Nov 2026; landed 23 Sep 2026, conversions on the same day |
+| `expert/mesa/12` (sections 3 and 4) | `9931034dca0` in 26.2 (by ancestry) | on main 20 Apr 2026 (26.2), also picked into 26.1.0 (`docs/relnotes/26.1.0.rst`) |
+| `expert/mesa/README` ("By symptom on the phone") | `noconform` removed in April 2026 | removed from main 23 Sep 2026, first in 26.3; V30 still accepts it |
+| `expert/mesa/15` (section 9 and KGSL paragraph) | `2061a5ee618` 13 Aug, `712e23c1b30` 13 Nov, `f6e1717e242`/`791d6d0fafe` 23 Nov, `e4415d24616` 6 Nov 2026 | landed 19 Aug, 25 Nov, 24 Nov, 11 Nov 2026 |
+| `expert/mesa/01` (CI section) | `2b0901be020` March 2026 | written March, landed 30 Jun 2026 |
+| `expert/mesa/02` (style table) | `1b93a4b7787` Aug 2025 | landed Dec 2025 |
+| `expert/mesa/03` (algebraic rules and Pitfalls P2) | `d6767255ce2` Nov 2026; `36c632c5303` Sep 2026 | landed 1 Dec 2026; landed 17 Nov 2026 |
+| `expert/mesa/04` (teardown, workarounds layer, allocation scope, render pass, new helpers) | `db5503a26f7` Oct; `358c9e045a6` Oct; `a22d259f797` 24 Nov; `3a8ab87f927` Nov; `515a6b045b3`/`d0d6612b58e` 23–26 Nov 2026 | landed 11 Nov; 4 Nov; 30 Nov; 1 Dec; 25 and 29 Nov 2026 |
+| `expert/mesa/05` (entrypoint order and In flux) | `f5bf54ac837` April 2026 | written April, landed 23 Sep 2026 |
+| `expert/01-stack-on-the-fold7.md` (section 8) | `82b868960e0` (10 Apr 2026); whether V30 has the flag a [lead] | written 10 Apr, landed 23 Sep 2026, first in 26.3; V30 (base `642bed9eba`, 25 Apr) still accepts it, with no effect on the A830 |
+| `expert/01-stack-on-the-fold7.md` (section 5) | `103887766cb` (1 May 2026), whether V30 has it "is not known"; `aa26be6ea94` 28 May 2026 | written 1 May, landed 8 May 2026, not in V30's 25 Apr base, so V30 most likely lacks it unless the fork carries it; `aa26be6ea94` landed 2 Jun 2026 |
+| `expert/dxvk/08` (section 13) | "The container's DXVK frame-rate field works through `DXVK_FRAME_RATE`" | Only DXVK 2.x reads `DXVK_FRAME_RATE`. In GameNative 1.4.1 no screen sets its key, and GameNative removes the variable before launch. The cap is GameNative's FPS limiter, with `DXVK_CONFIG=dxgi.maxFrameRate=30` as the fallback (chain C14.5) |
+| `expert/dxvk/11` ("Two settings the owner's notes use…" (Frame rate)) | "The container's DXVK frame-rate field sets `DXVK_FRAME_RATE`" (from report 04) | Same as the row above; report 04's "DX Wrapper" row is marked as older |
+| `expert/dxvk/09` ("Extensions" table and Pitfall P8) | Without VK_EXT_memory_budget, `dxvk.maxMemoryBudget` "still caps device-local heaps" (P8: "caps a heap size") | It does nothing there: `updateMemoryHeapBudgets()` returns before it reads the option |
+| `expert/dxvk/08` (section 11) | Only native Wayland returns a dummy 1920x1080 at 60 Hz | Wayland and XCB both do (`getWaylandMode()`, `getXcbMode()`, "TODO dummy") |
+| `expert/dxvk/README` ("By symptom on the phone") | Any GPU not from NVIDIA, AMD or Intel is reported to D3D9 as an AMD RX 6700 XT | That holds from DXVK 2.7 on (`d121ec5d`, first in v2.7). GameNative's default 2.4.1-gplasync passes Qualcomm's own vendor ID |
+| `expert/dxvk/07` (section 3) | "On an Adreno the D3D9 front end therefore reports itself as an AMD card" (no version) | Same, from 2.7 on. On 2.4.1 `D3D9Adapter::GetAdapterIdentifier()` passes the real vendor ID unless `d3d9.customVendorId` is set |
+| `expert/dxvk/09` (Workarounds (D3D9 vendor masking) and expert/dxvk/06, vendor ID) | D3D9 hides every vendor other than NVIDIA, AMD and Intel (no version) | Says "first in v2.7" / "from v2.7"; 09 adds that 2.4.1 passes the real ID |
+| `expert/fex/09` (section 6, item 3) | Wine's `services.exe` kept few FEX variables, "so services ran on FEX defaults" | Wine kept the three variables that locate FEX's config files. The service lost only the container's other `FEX_*` variables, such as Denuvo's `FEX_SMCCHECKS=full`. GameNative's per-program file gave it Stability's values |
+| `expert/fex/09` (section 6, patch table (0006)) | "Needed: before it, the Rockstar service ran at FEX defaults…" | In the working build, need untested. The service most likely had Stability's values all along. With 0006 in (7011) the Denuvo preset still failed: the blocker was the launcher's own memory ordering (0009) |
+| `expert/fex/09` (Pitfall P5) | A service "runs at FEX defaults unless its environment carries `FEX_*` variables" | It gets none of its parent's `FEX_*` variables except the three config locators. It runs on Config.json and its per-program file, not on FEX's bare defaults |
+| `expert/fex/08` (banner above section 1) | None of the Linux loader, FEXServer, Linux system-call layer or thunks runs on the phone's path | True for a normal GameNative container, GTA V's included. GameNative's anti-cheat mode (1.4.2 prerelease, Enable Anti-Cheat) runs the game's programs as x86-64 Wine under FEX's Linux mode, with FEX and FEXServer built for Android |
+| `expert/fex/08` ("Not covered") | "Whether any Android launcher runs FEX's Linux user mode" | GameNative's anti-cheat mode does. Its Android-libc FEX build was not read, and the phone's recorded runs used only the Wine DLLs |
+| `expert/fex/04` (section 11 and "In flux at the pin") | Synchronous faults stop faulting the host "since `065ea01e1` (23 Nov 2026)" | ARM64EC since `27cfd41bf` (13 Oct, in FEX-2611), WOW64 since `5b5ac681f` (22 Nov). On Linux `ff2e21451` (23 Nov) moved the handler to the frontend ("not technically fault free"). `065ea01e1` (23 Nov) removed the old path |
+| `expert/fex/03` (section 1) | IR.json declares "about 440 ops" | 445 ops |
+| `expert/fex/01` (section 6 and "Not covered") | The Fold 7's CPU part number "is not in the tree" (a lead) | The phone's DirectX 12 probe shows FEX naming the CPU "Oryon-1" [F7: `kit/wine/results/2026-12-02-d3d12-probe-1.txt`]. FEX gives that name only to implementer 0x51, part 0x001 (`CPUMIDRs`, the same at FEX-2611). So the part is 1 [inferred]; the register itself is still unread |
+| `expert/dolphin/03` ("How to check") | A pass of `Tools/run-unit-tests-android.sh` is "Total failed tests: 0" | A pass is gtest's `[  PASSED  ]` with no `[  FAILED  ]`. The script's total adds up every entry's exit status, the pushed Sys/ folder included, so it is probably not 0 |
+| `expert/dolphin/04` ("How to check") | Same as the row above | Same as the row above |
+| `expert/dolphin/10` ("In flux at the pin") | `5e03c37c` merged "six days before" the pin | Four days before: its merge `1c5badad` is dated 29 Nov, the pin 3 Dec |
+| `expert/dolphin/03` (section 9) | The Fold 7's page size was not read (a lead) | 4,096-byte pages (f7 doctor, 3 Dec) [F7: `chain-inbox/2026-12-04-fold7-runs/data.md`, RD4], so Dolphin takes the small-page fastmem path, not the combining one |
+| `expert/dolphin/05` ("Logging to file") | Named render_times.txt with no warning about the menu text | Adds that the setting's own description says render_time.txt; the file is render_times.txt |
+| `chain-inbox/2026-12-04-fold7-runs/data.md` RD20 | The run's headroom, GPU and CPU caps as narrower ranges | Headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287 of 331 lines); CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 and 1,785 / 1,689 (read again in the log) |
+| `chain-inbox/2026-12-04-fold7-runs/data.md` RD9 | The GPU cap's lines without the 832 MHz ones | Adds 832 MHz on 12 of those 147 lines |
+| `chain-inbox/2026-12-04-fold7-runs/readings.tsv` RR7; `research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md` | Run E's cached thermal block read as its own | The cached block repeats run A's values except the skin (37.6 °C, status 0, against 45.0 °C, status 3) |
+| `chain-inbox/2026-12-04-merged-branches/README.md` MD6 | One headroom range for the session | 0.63–0.68 while prewarm made pipelines, 1.13–1.19 after an area load |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

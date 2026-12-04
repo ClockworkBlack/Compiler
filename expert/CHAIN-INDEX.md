@@ -65,7 +65,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### CHANGELOG.md
 
 - **Title:** Changes to the expert files
-- **Labels used:** none
+- **Labels used:** [F7] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 ### CONVENTIONS.md
