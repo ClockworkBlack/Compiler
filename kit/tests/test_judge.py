@@ -1,0 +1,269 @@
+"""The chain judge, offline: a fake model stands in for the service (schema, retry, timeout, budget, resume, gate)."""
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from f7kit import judge  # noqa: E402
+from f7kit.chain import Chain  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+CHAIN = Chain()
+
+STAGED = """# A test slice
+
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| ZD1 | The source says 42 frames a second on a test rig | [other] | [notes.md](notes.md), "Speed" | link 7 |
+| ZD2 | A second line, 7 MB on the same rig | [other] | [notes.md](notes.md), "Speed" | link 7 |
+| ZD3 | A third line with no stored source | [lead] | owner's chat | link 7 |
+"""
+NOTES = "# Notes\n\n## Speed\n\nThe test rig ran 42 frames a second and used 7 MB.\n"
+
+
+def answer_all(verdict):
+    def answer(items):
+        return {"items": [{"id": it["id"], **{v: {"v": verdict, "r": "test"} for v in judge.VERDICTS}}
+                          for it in items]}
+    return answer
+
+
+def expected_answers(golden, wrong=()):
+    """Answer every golden item as expected, except the (id, verdict) pairs in `wrong`."""
+    exp = {g.id: g.expected for g in golden}
+
+    def answer(items):
+        out = []
+        for it in items:
+            row = {"id": it["id"]}
+            for v in judge.VERDICTS:
+                want = exp.get(it["id"], {}).get(v, judge.UNSURE)
+                if (it["id"], v) in wrong:
+                    want = judge.FAIL if want != judge.FAIL else judge.PASS
+                row[v] = {"v": want, "r": "test"}
+            out.append(row)
+        return {"items": out}
+    return answer
+
+
+class Sandbox(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="judge-test-"))
+        (self.tmp / "kit/judge/golden").mkdir(parents=True)
+        shutil.copy(ROOT / judge.GOLDEN, self.tmp / judge.GOLDEN)
+        shutil.copy(ROOT / judge.CONFIG, self.tmp / judge.CONFIG)
+        slice_dir = self.tmp / "chain-inbox/2026-12-04-queue-test-link7"
+        slice_dir.mkdir(parents=True)
+        (slice_dir / "README.md").write_text(STAGED, encoding="utf-8")
+        (slice_dir / "notes.md").write_text(NOTES, encoding="utf-8")
+        self.golden = judge.load_golden(self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def run_judge(self, backend, budget=None, mode="run"):
+        return judge.run(self.tmp, backend, "fake", "r1" if not hasattr(self, "n") else f"r{self.n}",
+                         budget or judge.Budget(), mode=mode, chain=CHAIN, sleep=lambda s: None)
+
+
+class ReplyTest(unittest.TestCase):
+    def test_a_good_reply_passes_the_schema(self):
+        obj = {"items": [{"id": "A", **{v: {"v": "pass", "r": "ok"} for v in judge.VERDICTS}}]}
+        self.assertEqual(judge.check_reply(obj, ["A"])["A"]["label"], ("pass", "ok"))
+
+    def test_json_inside_a_code_fence_is_read(self):
+        text = "Here:\n```json\n{\"items\": []}\n```"
+        self.assertEqual(judge.extract_json(text), {"items": []})
+
+    def test_bad_replies_are_errors(self):
+        with self.assertRaises(judge.ReplyError) as e:
+            judge.extract_json("no json here")
+        self.assertEqual(e.exception.kind, "bad json")
+        bad = {"items": [{"id": "A", "label": {"v": "maybe", "r": ""}}]}
+        with self.assertRaises(judge.ReplyError) as e:
+            judge.check_reply(bad, ["A"])
+        self.assertEqual(e.exception.kind, "schema")
+        with self.assertRaises(judge.ReplyError):
+            judge.check_reply({"items": []}, ["A"])          # an asked item is missing
+
+    def test_cannot_tell_is_accepted_in_any_spelling(self):
+        obj = {"items": [{"id": "A", **{v: {"v": "Cannot_Tell", "r": "x"} for v in judge.VERDICTS}}]}
+        self.assertEqual(judge.check_reply(obj, ["A"])["A"]["chain"][0], judge.UNSURE)
+
+    def test_the_schema_file_matches_the_code(self):
+        on_disk = json.loads((ROOT / "kit/judge/reply.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(on_disk, judge.SCHEMA)
+
+    def test_nothing_private_is_logged(self):
+        text = judge.scrub("token ghs_abcdefghijklmnopqrstuvwxyz0123 at /home/runner/work/x.txt by a@b.com")
+        self.assertNotIn("ghs_", text)
+        self.assertNotIn("/home/", text)
+        self.assertNotIn("a@b.com", text)
+
+    def test_the_cli_event_stream_is_parsed(self):
+        events = [
+            {"type": "assistant.message", "data": {"content": "{\"items\": []}"}},
+            {"type": "assistant.usage", "data": {"model": "m1", "inputTokens": 100, "outputTokens": 20,
+                                                 "cacheReadTokens": 50, "duration": 900}},
+            {"type": "session.usage_checkpoint", "data": {"totalNanoAiu": 2_500_000_000}},
+        ]
+        r = judge.parse_events("\n".join(json.dumps(e) for e in events))
+        self.assertEqual((r.text, r.model, r.input_tokens, r.output_tokens, r.credits, r.latency_ms),
+                         ("{\"items\": []}", "m1", 100, 20, 2.5, 900))
+        err = judge.parse_events(json.dumps({"type": "session.error", "data": {
+            "errorType": "rate_limit", "message": "slow down, retry after 12 seconds", "statusCode": 429}}))
+        self.assertEqual((err.ok, err.error, err.retry_after), (False, "rate limit", 12.0))
+        self.assertEqual(judge.parse_events("plain words").text, "plain words")
+
+
+class GoldenTest(unittest.TestCase):
+    def test_the_golden_set_has_its_shape(self):
+        golden = judge.load_golden(ROOT)
+        self.assertEqual(len(golden), 75)
+        test = [g for g in golden if g.split == "test"]
+        self.assertEqual(sorted(g.kind for g in test).count("good"), 5)
+        self.assertEqual(sorted(g.kind for g in test).count("bad"), 7)
+        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 3)
+        unsure = [g for g in golden if any(v == judge.UNSURE for v in g.expected.values())]
+        self.assertGreaterEqual(len(unsure), 15)           # one item in five teaches "cannot tell"
+        self.assertTrue(all(g.expected["one_fact"] != judge.UNSURE for g in golden))
+        for g in golden:
+            self.assertTrue(g.source_text.strip(), g.id)
+            for c in g.candidates:
+                self.assertIn(c["id"], CHAIN.rows, g.id)
+
+    def test_scores_count_cannot_tell_both_ways(self):
+        golden = judge.load_golden(ROOT)
+        perfect = {g.id: {v: (g.expected[v], "") for v in judge.VERDICTS} for g in golden}
+        self.assertTrue(judge.score(golden, perfect)["gate"])
+        guessing = {g.id: {v: (judge.PASS if g.expected[v] == judge.UNSURE else g.expected[v], "")
+                           for v in judge.VERDICTS} for g in golden}
+        sc = judge.score(golden, guessing)
+        self.assertLess(sc["all"]["faithful"]["agree"], 1.0)
+        self.assertEqual(sc["all"]["faithful"]["cannot_tell_agree"], 0.0)
+        hedging = {g.id: {v: (judge.UNSURE, "") for v in judge.VERDICTS} for g in golden}
+        self.assertFalse(judge.score(golden, hedging)["gate"])
+
+
+class RunTest(Sandbox):
+    def test_the_gate_passes_and_the_staged_lines_are_graded(self):
+        rec = self.run_judge(judge.FakeBackend(answer=expected_answers(self.golden)))
+        self.assertTrue(rec["gate"])
+        self.assertEqual(rec["staged"]["graded"], 3)
+        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text())["lines"]
+        self.assertEqual(sorted(latest), ["ZD1", "ZD2", "ZD3"])
+        report = (self.tmp / "chain-inbox/judge/REPORT.md").read_text()
+        self.assertIn("the gate **passed**", report)
+
+    def test_a_failed_gate_writes_no_verdicts(self):
+        test_ids = [g.id for g in self.golden if g.split == "test"]
+        wrong = {(i, "label") for i in test_ids[:2]}            # 13 of 15: under 90 %
+        rec = self.run_judge(judge.FakeBackend(answer=expected_answers(self.golden, wrong)))
+        self.assertFalse(rec["gate"])
+        self.assertIn("gate failed", rec["stopped"])
+        decisions = judge.Log(self.tmp, "x", "fake").read("decisions")
+        self.assertFalse([d for d in decisions if d["kind"] == "staged"])
+        self.assertTrue([d for d in decisions if d["kind"] == "golden"])   # the misses are logged
+        runs = json.loads((self.tmp / "chain-inbox/judge/runs.json").read_text())["runs"]
+        self.assertEqual(len(runs), 1)
+
+    def test_a_bad_reply_is_retried_once_then_cannot_tell(self):
+        items = [judge.Item(id="X1", data="d", label="[doc]", source_text="s", candidates=[])]
+        log = judge.Log(self.tmp, "r", "fake")
+        good = {"items": [{"id": "X1", **{v: {"v": "pass", "r": "ok"} for v in judge.VERDICTS}}]}
+        fb = judge.FakeBackend(replies=["not json", good])
+        res = judge.grade(items, fb, log, judge.Budget(), judge.Settings(batch=1), "staged")
+        self.assertEqual(res["X1"]["label"][0], "pass")
+        self.assertEqual(len(fb.prompts), 2)
+        fb = judge.FakeBackend(replies=["not json", "still not json"])
+        res = judge.grade(items, fb, log, judge.Budget(), judge.Settings(batch=1), "staged")
+        self.assertEqual(res["X1"]["faithful"][0], judge.UNSURE)
+        errors = log.read("errors")
+        self.assertEqual([e["done"].split(";")[0] for e in errors][-2:],
+                         ["retried once", "after one retry: 'cannot tell', graded again next run"])
+
+    def test_a_partial_reply_retries_only_the_missing_items(self):
+        items = [judge.Item(id=f"X{n}", data="d", label="[doc]", source_text="s", candidates=[]) for n in (1, 2)]
+        one = lambda i: {"id": i, **{v: {"v": "fail", "r": "no"} for v in judge.VERDICTS}}
+        fb = judge.FakeBackend(replies=[{"items": [one("X1")]}, {"items": [one("X2")]}])
+        res = judge.grade(items, fb, judge.Log(self.tmp, "r", "fake"), judge.Budget(),
+                          judge.Settings(batch=2), "staged")
+        self.assertEqual(res["X2"]["chain"][0], "fail")
+        self.assertNotIn('"id":"X1"', fb.prompts[1])
+
+    def test_a_timeout_is_cannot_tell_and_graded_again_next_run(self):
+        timeout = judge.Reply(ok=False, error="timeout", message="no reply in 1 s")
+        seq = []
+
+        def backend_call(prompt, t):
+            seq.append(prompt)
+            if "ZD1" in prompt and len([p for p in seq if "ZD1" in p]) == 1:
+                return timeout
+            return judge.FakeBackend(answer=expected_answers(self.golden)).call(prompt, t)
+        fb = judge.FakeBackend()
+        fb.call = backend_call
+        self.n = 1
+        rec = self.run_judge(fb)
+        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text())["lines"]
+        self.assertTrue(latest["ZD1"]["error"])
+        self.assertEqual(latest["ZD1"]["verdicts"]["label"]["v"], judge.UNSURE)
+        self.n = 2
+        rec = self.run_judge(fb)
+        self.assertEqual(rec["staged"]["todo_at_start"], 3)       # the timed-out batch is due again
+        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text())["lines"]
+        self.assertFalse(latest["ZD1"]["error"])
+
+    def test_resume_skips_lines_already_graded(self):
+        fb = judge.FakeBackend(answer=expected_answers(self.golden))
+        self.n = 1
+        self.run_judge(fb)
+        self.n = 2
+        rec = self.run_judge(fb)
+        self.assertEqual(rec["staged"]["todo_at_start"], 0)
+        p = self.tmp / "chain-inbox/2026-12-04-queue-test-link7/README.md"
+        p.write_text(p.read_text().replace("42 frames", "43 frames"))
+        self.n = 3
+        rec = self.run_judge(fb)
+        self.assertEqual(rec["staged"]["todo_at_start"], 1)       # only the changed line
+
+    def test_the_budget_stops_the_run_cleanly(self):
+        fb = judge.FakeBackend(answer=expected_answers(self.golden))
+        rec = self.run_judge(fb, budget=judge.Budget(calls=3))
+        self.assertEqual(rec["stopped"], "budget: calls")
+        self.assertEqual(len(fb.prompts), 3)
+        self.assertTrue((self.tmp / "chain-inbox/judge/runs.json").is_file())
+
+    def test_a_rate_limit_backs_off_then_a_quota_stops(self):
+        items = [judge.Item(id="X1", data="d", label="[doc]", source_text="s", candidates=[])]
+        good = {"items": [{"id": "X1", **{v: {"v": "pass", "r": "ok"} for v in judge.VERDICTS}}]}
+        waits = []
+        limited = judge.Reply(ok=False, error="rate limit", message="429", retry_after=7)
+        fb = judge.FakeBackend(replies=[limited, good])
+        s = judge.Settings(batch=1, sleep=waits.append)
+        res = judge.grade(items, fb, judge.Log(self.tmp, "r", "fake"), judge.Budget(), s, "staged")
+        self.assertEqual((waits, res["X1"]["label"][0]), ([7], "pass"))
+        fb = judge.FakeBackend(replies=[judge.Reply(ok=False, error="quota", message="402")])
+        with self.assertRaises(judge.Stop):
+            judge.grade(items, fb, judge.Log(self.tmp, "r", "fake"), judge.Budget(), s, "staged")
+
+    def test_measure_grades_every_variant(self):
+        fb = judge.FakeBackend(answer=expected_answers(self.golden))
+        rec = self.run_judge(fb, mode="measure")
+        self.assertEqual(sorted(rec["golden"]), ["b15", "b5"])
+        self.assertLess(rec["golden"]["b15"]["used"]["calls"], rec["golden"]["b5"]["used"]["calls"])
+        self.assertIn("Variants measured", (self.tmp / "chain-inbox/judge/REPORT.md").read_text())
+
+    def test_sources_are_cut_to_the_cited_section(self):
+        items = judge.staged_items(self.tmp, CHAIN)
+        by_id = {i.id: i for i in items}
+        self.assertIn("42 frames", by_id["ZD1"].source_text)
+        self.assertEqual(by_id["ZD3"].source_text, "")
+        self.assertIn("not stored", by_id["ZD3"].source_how)
+
+
+if __name__ == "__main__":
+    unittest.main()

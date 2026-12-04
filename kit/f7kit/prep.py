@@ -19,6 +19,7 @@ from .chain import LABELS, Chain, split_cells
 from .chainindex import READY, NEEDS_LABEL, NOTHING, Index, folders, likely_links, posix
 
 INBOX = "chain-inbox"
+JUDGE = "judge"                    # chain-inbox/judge/: the judge's logs and report (kit/f7kit/judge.py)
 POOL_STAGE = "chain-inbox/pool"
 STAGED_ID = re.compile(r"^[A-Z]{1,3}[A-Z]\d+$")           # RD1, MD13, PD4: never the chain's D5.3 form
 CHAIN_ID = re.compile(r"\b[DLCSBOM]\d{1,2}\.\d{1,3}\b")
@@ -108,7 +109,8 @@ def audit(root: Path, chain: Chain) -> Dict:
     seen: Dict[str, str] = {}
     lines = []
     for path in sorted((root / INBOX).rglob("*.md"), key=lambda p: p.parts):
-        if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == root / INBOX / "README.md":
+        if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == root / INBOX / "README.md" \
+                or JUDGE in path.relative_to(root / INBOX).parts[:1]:
             continue
         rel = posix(path.relative_to(root))
         for n, row in staged_rows(path):
@@ -155,6 +157,19 @@ def audit(root: Path, chain: Chain) -> Dict:
         q = ix.queue(folder, deep)
         queue[posix(folder.relative_to(root))] = {k: sum(1 for x in q if x["status"] == k)
                                                   for k in (READY, NEEDS_LABEL, NOTHING)}
+    judged = {}
+    latest = root / INBOX / JUDGE / "latest.json"
+    if latest.is_file():
+        try:
+            judged = json.loads(latest.read_text(encoding="utf-8")).get("lines", {})
+        except ValueError:
+            judged = {}
+    for l in lines:
+        j = judged.get(l["id"])
+        if j and j.get("where", "").split(":")[0] == l["where"].split(":")[0]:
+            l["judge"] = {v: x["v"] for v, x in j.get("verdicts", {}).items()}
+            l["judge_reasons"] = {v: x["r"] for v, x in j.get("verdicts", {}).items() if x["v"] != "pass"}
+            l["judge_run"] = j.get("run", "")
     return {"staged": lines, "queue": queue}
 
 
@@ -178,6 +193,25 @@ def render_audit(result: Dict) -> str:
     if touch:
         out += ["## Touches the chain", "", "| ID | Where | Notes |", "|---|---|---|"]
         out += [f"| {l['id']} | `{l['where']}` | {'; '.join(l['notes']).replace('|', '/')} |" for l in touch]
+        out.append("")
+    judged = [l for l in staged if l.get("judge")]
+    if judged:
+        flagged = [l for l in judged if any(v != "pass" for v in l["judge"].values())]
+        out += ["## The judge's verdicts (AI, beside the checks above)", "",
+                f"A language model graded {len(judged)} staged data lines on four questions (label, one fact, "
+                f"faithful to its source, against the chain), in runs where it first passed its golden set "
+                f"([judge/REPORT.md](judge/REPORT.md)). {len(judged) - len(flagged)} pass on all four; the "
+                f"{len(flagged)} below have a fail or a 'cannot tell'. A verdict is advice for the owner's reading, "
+                f"not a check that blocks.", "",
+                "| ID | Where | Label | One fact | Faithful | Chain | Why (fails first) |",
+                "|---|---|---|---|---|---|---|"]
+        for l in sorted(flagged, key=lambda l: (not any(v == "fail" for v in l["judge"].values()), l["where"])):
+            j = l["judge"]
+            why = "; ".join(f"{k.replace('_', ' ')}: {r}" for k, r in sorted(
+                l.get("judge_reasons", {}).items(), key=lambda kv: j.get(kv[0]) != "fail"))
+            out.append(f"| {l['id']} | `{l['where']}` | " + " | ".join(j.get(v, "-") for v in
+                                                                         ("label", "one_fact", "faithful", "chain"))
+                       + f" | {why.replace('|', '/')[:400]} |")
         out.append("")
     if clock:
         out += ["## Local clock times (allowed alone; never beside a public CI time)", "",

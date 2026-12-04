@@ -1,0 +1,5 @@
+{
+ "note": "The variant every run uses; 'measure' grades the golden set once per variant. Chosen by the measured cost among the variants that pass the gate (chain-inbox/judge/REPORT.md, 'Variants measured').",
+ "variant": "b5",
+ "variants": {"b5": {"batch": 5}, "b15": {"batch": 15}}
+}
