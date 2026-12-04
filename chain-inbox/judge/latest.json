@@ -1,4 +1,6296 @@
 {
  "written_by": "kit/judge/run.py",
- "lines": {}
+ "lines": {
+  "RD1": {
+   "run": "47420291326",
+   "digest": "4c890b2c22db",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:01Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:11",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines skin thresholds, headroom thresholds, severity mappings, and a formula as separate claims."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The headroom values are rounded differently from the excerpt’s figures."
+    },
+    "chain": {
+     "v": "fail",
+     "r": "The newer record says the light, moderate, and critical thresholds remain unread."
+    }
+   },
+   "error": false
+  },
+  "RD2": {
+   "run": "47420291326",
+   "digest": "3ffb6b292f52",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:01Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:12",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The battery threshold values and absence of lower steps describe one threshold state."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt shows five absent lower thresholds followed by 55.0 and 85.0 °C."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records battery thresholds under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "RD3": {
+   "run": "47420291326",
+   "digest": "73827a73a5a8",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:01Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:13",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt gives readings but does not identify the device or how they were obtained."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The paired readings and status describe one skin-sensor state."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt gives both readings but does not identify either as current or cached."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate status and threshold readings are from different conditions."
+    }
+   },
+   "error": false
+  },
+  "RD4": {
+   "run": "47420291326",
+   "digest": "7b9ffc0cf1b4",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:01Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:14",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "No source excerpt identifies the device or origin of these figures."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines kernel, page-size, permission, game-mode, and library-presence findings."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source excerpt is available to verify the claims."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates mention related GPU readings, but for another date or device."
+    }
+   },
+   "error": false
+  },
+  "RD5": {
+   "run": "47420291326",
+   "digest": "0d3042c5a52c",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:01Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:15",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt contains memory readings but does not identify the device or how they were obtained."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines several memory quantities, a derived swap amount, and a permission result."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt omits the claimed `/proc/swaps` permission result."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records these memory quantities under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "RD6": {
+   "run": "47420291326",
+   "digest": "3340289e95d2",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:32Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:16",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt gives battery readings but does not identify whose device they came from."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines an access error, a current reading, and several other battery measurements."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The current reading is present, but the excerpt is silent about the permission error."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records battery current under these conditions."
+    }
+   },
+   "error": false
+  },
+  "RD7": {
+   "run": "47420291326",
+   "digest": "d9294983f2f8",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:32Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:17",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source identifies the readings as the owner's terminal output and kit log."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It reports one memory quantity, with units and restart context."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source records 4,706 MiB still in swap after the fresh restart."
+    },
+    "chain": {
+     "v": "fail",
+     "r": "C5.12 says a restart empties swap, contradicting the recorded 4,706 MiB."
+    }
+   },
+   "error": false
+  },
+  "RD8": {
+   "run": "47420291326",
+   "digest": "047854e7cb82",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:32Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:23",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source is the Fold 7 warmup log and its corresponding timeline."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It reports CPU caps across headroom conditions as one comparative finding, with MHz units."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt supports some caps, but does not show the stated 0.73-and-under condition."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates discuss CPU caps at different headroom readings or on another date."
+    }
+   },
+   "error": false
+  },
+  "RD9": {
+   "run": "47420291326",
+   "digest": "0057752cbab5",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:32Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:24",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source identifies run E's Fold 7 timeline."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It reports GPU cap ranges across headroom conditions, with MHz units."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt records an 832 MHz cap at headroom 0.78, outside the stated 900–967 MHz range."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "The related GPU-cap candidate is from a different run, date, and thermal condition."
+    }
+   },
+   "error": false
+  },
+  "RD10": {
+   "run": "47420291326",
+   "digest": "b524086c91d4",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:32Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:25",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source is the Fold 7 title-screen warmup log."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one GPU clock reading and cap, with MHz units and context."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source records GPU clocks of 160/1,200 MHz during the warmup."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate describes documented clock tables, not a reading under this condition."
+    }
+   },
+   "error": false
+  },
+  "RD11": {
+   "run": "47420291326",
+   "digest": "abcc8a49a110",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:57Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:31",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The dated Fold 7 log excerpts tie the prewarm figures to the owner's phone."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines warm-up counts and times with a separate claim about missing log lines."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpts show both prewarm times but do not establish whether the specified lines are absent from either full log."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "The conflicting unfinished-warm-up candidate refers to earlier dates, so it does not settle these runs."
+    }
+   },
+   "error": false
+  },
+  "RD12": {
+   "run": "47420291326",
+   "digest": "a4478b818b0b",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:57Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:32",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The charging table is the owner's logged battery reading."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines current, voltage, power, temperature, and charger state."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt does not identify the charger as the owner's wall charger."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "A candidate reports a battery temperature on another phone during charging."
+    }
+   },
+   "error": false
+  },
+  "RD13": {
+   "run": "47420291326",
+   "digest": "8b4863f88ffa",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:57Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:33",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The owner-linked charging log records this connection event."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the number of connection drops in a stated interval."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt gives the same interval and says the connection dropped and came back eight times."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records a conflicting charger-connection count for this interval."
+    }
+   },
+   "error": false
+  },
+  "RD14": {
+   "run": "47420291326",
+   "digest": "0e1c20a66b2d",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:57Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:34",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The dated battery and rest-current readings come from the owner's log."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines cooling, room temperature, current draw, and power."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt supports the unplugged interval, temperatures, room reading, and stated rest-draw figures."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "A candidate gives a charging temperature on another phone, not a comparable post-unplug reading."
+    }
+   },
+   "error": false
+  },
+  "RD15": {
+   "run": "47420291326",
+   "digest": "6ee5bd66dd23",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:46:57Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:35",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt identifies the owner's terminal and kit log as the reading sources."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one timed heat-check reading with its conditions and measurements."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The time, conditions, and four readings match the RR6 excerpt."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates report similar readings on other dates or under different conditions."
+    }
+   },
+   "error": false
+  },
+  "RD16": {
+   "run": "47420291326",
+   "digest": "49a008389c08",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:27Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:36",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt identifies these readings as the owner's terminal readings."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines separate skin, headroom, battery, and room measurements."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The time, charging context, and listed readings match RR2."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates touch headroom or battery readings under different dates or conditions."
+    }
+   },
+   "error": false
+  },
+  "RD17": {
+   "run": "47420291326",
+   "digest": "c7e57de9089e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:27Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:37",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The readings come from the owner's run log and notes."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It describes one headroom trend across idle and title-screen conditions."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The notes give 0.69 idle, 0.72–0.74 on the title screen, then 0.70."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "A candidate discusses title-screen heat on a different date."
+    }
+   },
+   "error": false
+  },
+  "RD18": {
+   "run": "47420291326",
+   "digest": "a95f9b484d62",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:27Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:43",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt ties the run and setup to the owner's phone."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one start reading and its accompanying conditions."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt does not show the claimed 01:43:23 reading."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "A candidate gives a related start headroom reading from another date."
+    }
+   },
+   "error": false
+  },
+  "RD19": {
+   "run": "47420291326",
+   "digest": "0b09d80732c6",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:27Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:44",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt identifies a run log but not whose device produced it."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It reports one sequence of status and headroom changes after the save loaded."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The logged timestamps and status/headroom values match the stated elapsed times."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates mention status readings from different dates or session conditions."
+    }
+   },
+   "error": false
+  },
+  "RD20": {
+   "run": "47420291326",
+   "digest": "9e828ad7371b",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:27Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:45",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt identifies a run log but not whose device produced it."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines status, headroom, GPU cap, and CPU cap claims."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt records a 1,100 MHz GPU cap, exceeding the claimed 1,050 MHz maximum."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates discuss CPU or GPU caps from other dates or conditions."
+    }
+   },
+   "error": false
+  },
+  "RD21": {
+   "run": "47420291326",
+   "digest": "1091d58df064",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:56Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:46",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "FPS, GPU time, and host CPU time are separate quantities that could each stand as a line."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt does not identify Link's house or substantiate the stated median."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "The closest house comparison is on another device, so it neither confirms nor contradicts this result."
+    }
+   },
+   "error": false
+  },
+  "RD22": {
+   "run": "47420291326",
+   "digest": "4f77e541e2b6",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:56Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:47",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "FPS, draw count, GPU time, and host CPU time are separate quantities that could each stand as a line."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt gives 76.0 ms at 660 MHz, not 734 MHz; it also does not identify the porch setting."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate gives a conflicting porch result under these same conditions."
+    }
+   },
+   "error": false
+  },
+  "RD23": {
+   "run": "47420291326",
+   "digest": "1cba63dfab75",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:56Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:48",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "The play-window state and title-screen state are two separate findings."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt shows 100% readings but does not identify a title-screen reading."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate records 0% in menus and 100% in play, consistent with the line."
+    }
+   },
+   "error": false
+  },
+  "RD24": {
+   "run": "47420291326",
+   "digest": "a54bf74d4636",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:56Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:49",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt identifies a Banana Native test log but does not say whose device produced it."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "Available memory, game memory in swap, and total swap use are separate findings."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt does not contain the stated 1,090 MiB, 5,190 MiB, or 6,878 MiB figures."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates report swap and memory readings from other dates or sessions, not these conditions."
+    }
+   },
+   "error": false
+  },
+  "RD25": {
+   "run": "47420291326",
+   "digest": "932d32f88939",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:47:56Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:50",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt explicitly identifies the readings as an owner's ADB dump."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "Thermal status, skin temperature, AP temperature, and battery temperature are separate findings."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The end-of-run excerpt matches the stated status and cached/current temperature pairs."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate conflicts with these end-of-run readings under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "RD26": {
+   "run": "47420291326",
+   "digest": "70de1e42e9c5",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:20Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:51",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt identifies these readings as the owner's run A cool-down log."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The measurements and READY time describe one cool-down state under the stated conditions."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The values and conditions match RR5, with 3.03 minutes rounded to 3.0."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this cool-down sequence under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "RD27": {
+   "run": "47420291326",
+   "digest": "64af0c99f8aa",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:20Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:52",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt attributes this observation to the owner's notes for run A."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "This is one timed observation of the phone's warmth."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The location, wording, and time match the run A notes."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate gives a conflicting warmth observation under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "RD28": {
+   "run": "47420291326",
+   "digest": "d9ff6b24ce51",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:20Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:58",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt identifies this as the owner's run E setup."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "These details together describe one run setup."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The cooler, charging, lighting, attachment, and phone setup match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts this recorded setup under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "RD29": {
+   "run": "47420291326",
+   "digest": "5ae0bd738f18",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:20Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:59",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt shows a runtime log reading but does not identify whose device produced it."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The values and rest condition describe one start state."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt supports the overlay values, but not the first-line timing or roughly 20-minute post-charge rest."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates discuss headroom in other sessions or settings, so they neither confirm nor contradict this reading."
+    }
+   },
+   "error": false
+  },
+  "RD30": {
+   "run": "47420291326",
+   "digest": "899461f7d239",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:20Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:60",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt identifies these confounds in the owner's run E notes."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "Cooler reseating and apartment airflow are separate findings that could each stand alone."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt does not establish that the cooler slid before every listed reseating."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records these run E confounds differently under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "RD31": {
+   "run": "47420291326",
+   "digest": "4a0c22ca5347",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:53Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:61",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It joins multiple independent findings: status, headroom, clocks, frame rate and frame times."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt includes an 832 MHz cap and host CPU readings above 33 ms in this interval."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts the house run's measured frame rate under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "RD32": {
+   "run": "47420291326",
+   "digest": "1674341015f0",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:53Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:62",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the status timeline with several independent performance measurements."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The stated porch readings and time ranges match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate's 20 fps inference concerns a different scene workload, not this porch run."
+    }
+   },
+   "error": false
+  },
+  "RD33": {
+   "run": "47420291326",
+   "digest": "9cef349b5089",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:53Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:63",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt ties these overlay readings to the Fold 7 run and its phone."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It reports battery temperature over one run; room temperature is a condition."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt shows 19 °C in a log line but does not establish the full 18–20 °C range."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates mention battery temperatures under different dates or conditions."
+    }
+   },
+   "error": false
+  },
+  "RD34": {
+   "run": "47420291326",
+   "digest": "23b8f4ab6e6f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:53Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:64",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The readings are from the Fold 7 run's thermal-service dump."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines thermal status, several temperatures and the glass condition."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The glass being dry is recorded at 03:43, not at the 03:42 dump."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates touch skin temperature or thermal status under different dates or conditions."
+    }
+   },
+   "error": false
+  },
+  "RD35": {
+   "run": "47420291326",
+   "digest": "2218d2e42ed9",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:48:53Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:65",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The check is identified as the Fold 7 run's reading."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one cool-down check with its measured readings."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The 03:43 READY result and all three readings match RR8."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates touch these quantities under different dates or conditions."
+    }
+   },
+   "error": false
+  },
+  "RD36": {
+   "run": "47420291326",
+   "digest": "babe2716155a",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:10Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:66",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The F7 app path and overlay log tie the battery reading to the owner's phone."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The percentages and elapsed time describe one battery change over an interval."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt shows 51%, but not 24% at 03:41 or the stated interval."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same battery change."
+    }
+   },
+   "error": false
+  },
+  "RD37": {
+   "run": "47420291326",
+   "digest": "a8c6afee6f71",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:10Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:67",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The timeline and log paths identify Fold 7 runs."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines GPU floor, available memory, game swap, and total swap as separate findings."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt supports the GPU floor, but does not show the memory or swap figures."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "The candidates' memory and swap figures concern other dated sessions."
+    }
+   },
+   "error": false
+  },
+  "RD38": {
+   "run": "47420291326",
+   "digest": "5fd688b94af3",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:10Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:73",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "No source text identifies where these observations came from."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines start conditions, a notice and launch timing, and a later background closure."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source text was available to verify the claims."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Candidates discuss other starts or sessions, not this 16:24 run."
+    }
+   },
+   "error": false
+  },
+  "RD39": {
+   "run": "47420291326",
+   "digest": "0d7901642e60",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:10Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:74",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "No source text identifies where the permission findings came from."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines install-time permission grants with the separate finding about runtime grants."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source text was available to verify the permissions."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this app's permission grants."
+    }
+   },
+   "error": false
+  },
+  "RD40": {
+   "run": "47420291326",
+   "digest": "e3768262d0d0",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:10Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:75",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "No source text is available to establish that these are the maker's claims."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines operating modes, button functions, a charger requirement, and mounting instructions."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source text was available to verify the manual's details."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates do not record these cooler specifications or controls."
+    }
+   },
+   "error": false
+  },
+  "RD41": {
+   "run": "47420291326",
+   "digest": "a440e8c1adc3",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:25Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:76",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "No source excerpt identifies where these observations came from."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It joins the debugging shutdown, duplicate listing, and kit refusal as separate findings."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source text is available to verify the claims."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts these specific observations."
+    }
+   },
+   "error": false
+  },
+  "RD42": {
+   "run": "47420291326",
+   "digest": "1f999f724e92",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:25Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:77",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "No source excerpt identifies where these claims came from."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It makes separate claims about Share log and reading older logs with adb."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source text is available to verify the claims."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts these specific log-access claims."
+    }
+   },
+   "error": false
+  },
+  "RD43": {
+   "run": "47420291326",
+   "digest": "0d8bf59eaa2f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:25Z",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:78",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The dash marks missing measurements, as specified."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It lists several distinct missing measurements."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source text is available to verify the missing-data statement."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Candidates mention proposed readings and methods, not contrary measured values."
+    }
+   },
+   "error": false
+  },
+  "HAD1": {
+   "run": "47420291326",
+   "digest": "cef129804636",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:25Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:13",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is a device-specific app log reporting the cache read."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The size and shader count describe the same cache at session start."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt gives 66,505,497 bytes and 2,106 shaders."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate gives a conflicting cache size or shader count for this read."
+    }
+   },
+   "error": false
+  },
+  "HAD2": {
+   "run": "47420291326",
+   "digest": "c18775b2a9e0",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:25Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:14",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The log reports measurements but does not identify whose device produced them."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The total, breakdown, and creation time describe pipelines made by frame 300."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt reports 1,271 graphics, 399 compute, and 3,571 ms."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate's later session total is not the count at frame 300."
+    }
+   },
+   "error": false
+  },
+  "HAD3": {
+   "run": "47420291326",
+   "digest": "6515ffc8f8e3",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:47Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:15",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The decoder and resolution come from the phone's debug log."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one decoding finding with its decoder and resolution."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt identifies a movie but does not establish that it was the opening movie."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts the decoder or its resolution."
+    }
+   },
+   "error": false
+  },
+  "HAD4": {
+   "run": "47420291326",
+   "digest": "bf5192ce38bb",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:47Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:16",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The sampling rate is recorded in the phone's input log."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the gyroscope's sampling rate, with units."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The log says the phone gyroscope sampled 233 times a second."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the gyroscope sampling rate."
+    }
+   },
+   "error": false
+  },
+  "HAD5": {
+   "run": "47420291326",
+   "digest": "4f0b8726dcba",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:47Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:17",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "MemAvailable is reported in the phone's debug log."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one memory reading with its time, session, and unit."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt reports MemAvailable as 4502 MiB."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "A candidate gives a different reading later in the same session."
+    }
+   },
+   "error": false
+  },
+  "HAD6": {
+   "run": "47420291326",
+   "digest": "990f545ccca0",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:47Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:18",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The memory readings come from the phone's debug log."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "Resident and swap figures are a paired reading from one snapshot."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt contains the memory figures but not the claimed elapsed time."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts these paired readings at this time."
+    }
+   },
+   "error": false
+  },
+  "HAD7": {
+   "run": "47420291326",
+   "digest": "7329aaf7ec8d",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:49:47Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:19",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The swapchain dimensions and refresh rate are from the phone's log."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one swapchain state with dimensions and refresh rate."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt reports the swapchain values but does not establish the unfold or session context."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate's inner-screen dimensions agree with this reading."
+    }
+   },
+   "error": false
+  },
+  "HAD8": {
+   "run": "47420291326",
+   "digest": "7982e1417081",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:16Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:20",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The matching 23:30 record identifies these readings as the owner's phone log."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one performance finding with paired FPS and GPU-time ranges under the stated conditions."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The table contains the figures but does not identify them as boot screens, movie, or menus."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "D5.4 records the same 23:30 FPS range for menus and title."
+    }
+   },
+   "error": false
+  },
+  "HAD9": {
+   "run": "47420291326",
+   "digest": "d4e2418129d6",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:16Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:21",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The matching record identifies this setup as the owner's phone."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one setup state: charged to 57%, unplugged, and restarted."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt states the 57% charge, unplugging, and restart."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts this run's charging and restart setup."
+    }
+   },
+   "error": false
+  },
+  "HAD10": {
+   "run": "47420291326",
+   "digest": "60618fedc000",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:16Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:22",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt explicitly identifies the Fold's taskbar."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It reports one brief taskbar appearance and its timing."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The 1:56 appearance is 23 minutes after the 1:33 start."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the taskbar appearance."
+    }
+   },
+   "error": false
+  },
+  "HAD11": {
+   "run": "47420291326",
+   "digest": "143345c977d9",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:16Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:23",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source explicitly describes the clock-scaled values as estimates."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one comparison of scaled GPU frame times across two views."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source gives about 46 ms for the porch and 20 ms for the house."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "Other candidates discuss scaled GPU costs, but their matching scenes and conditions are unclear."
+    }
+   },
+   "error": false
+  },
+  "HAD12": {
+   "run": "47420291326",
+   "digest": "cbac0c347a3c",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:16Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:24",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line records missing data, matching the dash label."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It lists several independent missing measurements that could each stand alone."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt explicitly says each listed temperature, charge, environment, brightness, and power detail is unavailable."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records these same log fields as known."
+    }
+   },
+   "error": false
+  },
+  "SAD1": {
+   "run": "47420291326",
+   "digest": "159418277388",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:30Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:9",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt ties the 160 MHz readings to the 23:30 F7 session."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The paired frame-time and GPU-busy-time ranges describe one finding under the same condition."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source gives 285–305 ms per frame for both times at 160 MHz."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "D5.5 records the same 160 MHz range and says frame time matched GPU busy time."
+    }
+   },
+   "error": false
+  },
+  "SAD2": {
+   "run": "47420291326",
+   "digest": "04a849427818",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:30Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:10",
+   "verdicts": {
+    "label": {
+     "v": "fail",
+     "r": "The full-clock figures are scaled estimates, so they are inferred rather than measured."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The paired time and frame-rate figures express one scaled result."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source gives about 40 ms and about 20 fps after scaling to full clock."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "D5.5 reports measurements at 160 and 222 MHz, not the scaled full-clock result."
+    }
+   },
+   "error": false
+  },
+  "SAD3": {
+   "run": "47420291326",
+   "digest": "08870d8aff31",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:30Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:11",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line records missing measurement data, matching the dash label."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one unmeasured cooling duration for the owner's Fold 7."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source says cooling speed with the game closed has not been measured."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "D5.34 and L5.17 likewise say cooling speed is unmeasured."
+    }
+   },
+   "error": false
+  },
+  "SAD4": {
+   "run": "47420291326",
+   "digest": "be3f90664aed",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:30Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:12",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt gives the temperature range but does not identify its source or how it was obtained."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about throttling at a stated outside-temperature range."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt states Samsung throttles while the outside temperature is 40–43 °C."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates do not record a contrary finding under the same temperature conditions."
+    }
+   },
+   "error": false
+  },
+  "SAD5": {
+   "run": "47420291326",
+   "digest": "e7412d6e05e1",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:30Z",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:13",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source identifies an open Fold 8, which is hardware other than the owner's Fold 7."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The temperature and score change form one paired observation on the same device."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source says an open Fold 8 read 36 °C outside while its score halved."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this Fold 8 temperature-and-score observation."
+    }
+   },
+   "error": false
+  },
+  "SBD1": {
+   "run": "47420291326",
+   "digest": "1ed1a2411ae1",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:9",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports build requirements from documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "Meson and Python are separate requirements that could each stand alone."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The versions and build requirement match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same build requirements."
+    }
+   },
+   "error": false
+  },
+  "SBD2": {
+   "run": "47420291326",
+   "digest": "2f02d90eb22e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:10",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports build requirements from documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "The Mako, PyYAML, and packaging requirements could each stand alone."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The dependencies and distutils fallback match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns Android packaging, not these build dependencies."
+    }
+   },
+   "error": false
+  },
+  "SBD3": {
+   "run": "47420291326",
+   "digest": "0c92963cdc96",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:11",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports Turnip requirements from documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "The dependency list and the LLVM and CL compiler exclusions are distinct findings."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The dependencies and exclusions match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates concern Android compiler behavior, not Turnip requirements."
+    }
+   },
+   "error": false
+  },
+  "SBD4": {
+   "run": "47420291326",
+   "digest": "83b7074be709",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:12",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports build defaults from documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "Build type, language standards, assertion state, and MESA_DEBUG are separate findings."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The stated defaults match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns Android build items, not these Mesa defaults."
+    }
+   },
+   "error": false
+  },
+  "SBD5": {
+   "run": "47420291326",
+   "digest": "c1784412c091",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:13",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports generated build artifacts from documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "The different generated artifact types could each stand as separate findings."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The generated artifacts listed match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Neither candidate records the same generated artifacts."
+    }
+   },
+   "error": false
+  },
+  "SBD6": {
+   "run": "47420291326",
+   "digest": "40b0eacb9dc4",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:14",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents GitLab CI configuration and the Marge bot merge process."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines two independent claims: CI file inclusion and the merge pipeline."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "Both the inclusion pattern and Marge bot pipeline match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates do not address CI file inclusion or the merge pipeline."
+    }
+   },
+   "error": false
+  },
+  "SBD7": {
+   "run": "47420291326",
+   "digest": "cef9bc4fedd7",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:15",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the CI hardware coverage and schedule."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The board list and schedules describe one CI coverage finding."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The boards, nightly A702 job, and absence of A8xx match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns Adreno 830 clock steps, not CI coverage."
+    }
+   },
+   "error": false
+  },
+  "SBD8": {
+   "run": "47420291326",
+   "digest": "870daf4d5874",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:16",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The expectation-file requirement is documented in the excerpt."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one requirement and its consequence."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The same-commit removal requirement and unexpected-pass consequence match."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses removing fixed tests from expectation files."
+    }
+   },
+   "error": false
+  },
+  "SBD9": {
+   "run": "47420291326",
+   "digest": "04238421644f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:17",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the release cadence."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The release timing is one coherent cadence claim."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The intervals and branch months match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates do not contradict the release cadence under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "SBD10": {
+   "run": "47420291326",
+   "digest": "1f6f83600ec9",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:50:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:18",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The trailer mechanism and script are documented in the excerpt."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about trailers used for stable-branch fixes."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The trailer names and bin/pick-ui.sh match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate notes one fix with a stable trailer, consistent with the general mechanism."
+    }
+   },
+   "error": false
+  },
+  "SBD11": {
+   "run": "47420291326",
+   "digest": "1f2fb2fb82b0",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:50:58Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:19",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports source-code structure and is labeled documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one finding about the contents of two build files."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It accurately summarizes the source's build-option description."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate line records the same build-file contents."
+    }
+   },
+   "error": false
+  },
+  "SBD12": {
+   "run": "47420291326",
+   "digest": "2940c99df607",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:50:58Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:20",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line describes source code and is correctly labeled documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one state about one directory's scope."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "All listed src/freedreno contents match the source excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Candidates concern unrelated build artifacts and compilation targets."
+    }
+   },
+   "error": false
+  },
+  "SBD13": {
+   "run": "47420291326",
+   "digest": "659e9e143d8c",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:50:58Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:21",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line describes source-code structure and is labeled documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about src/compiler's component contents."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The listed contents accurately match the source map."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses src/compiler or the same finding."
+    }
+   },
+   "error": false
+  },
+  "SBD14": {
+   "run": "47420291326",
+   "digest": "179e1969d8e9",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:50:58Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:22",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes source code and is correctly labeled documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one directory-contents claim."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The runtime, helpers, window systems, registry, and layers match."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate discusses the src/vulkan directory contents."
+    }
+   },
+   "error": false
+  },
+  "SBD15": {
+   "run": "47420291326",
+   "digest": "e58a09ea6078",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:50:58Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:23",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes source code and is labeled documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about src/util's contents."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "Each listed utility category matches the source excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Candidates do not record the same src/util finding."
+    }
+   },
+   "error": false
+  },
+  "SBD16": {
+   "run": "47420291326",
+   "digest": "febab7065add",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:07Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:24",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the include directory and its pinned Vulkan header version."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the directory contents with a separate claim about the header version."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists those contents and specifies VK_HEADER_VERSION 368 at the pin."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate gives a conflicting value for this pinned header version."
+    }
+   },
+   "error": false
+  },
+  "SBD17": {
+   "run": "47420291326",
+   "digest": "5dce48cf2841",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:07Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:25",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The claim comes from the source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one fact about the KGSL interface header."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt identifies this path as Turnip’s KGSL kernel interface for Android."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this header or interface."
+    }
+   },
+   "error": false
+  },
+  "SBD18": {
+   "run": "47420291326",
+   "digest": "f6cbd6213355",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:07Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:26",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The claim comes from the source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one fact about the stubs and their build option."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt gives the same path, purpose, and option."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses these Android stubs."
+    }
+   },
+   "error": false
+  },
+  "SBD19": {
+   "run": "47420291326",
+   "digest": "b4b18c4acdbf",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:07Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:27",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The claim comes from the source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one fact about the two shim directories."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says these paths provide a fake DRM device so the driver runs without a GPU."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the DRM shim."
+    }
+   },
+   "error": false
+  },
+  "SBD20": {
+   "run": "47420291326",
+   "digest": "fd9f79918ad2",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:07Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:28",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The claim comes from the source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The listed tools are one inventory claim about src/tool."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists pps, gamma, and dlclose-skip in src/tool."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the tools in src/tool."
+    }
+   },
+   "error": false
+  },
+  "SBD21": {
+   "run": "47420291326",
+   "digest": "65c4f594b742",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:17Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:29",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes the documented Meson fallback wraps in subprojects."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about which fallback wraps subprojects contains."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The listed wraps and Rust crates match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same directory contents."
+    }
+   },
+   "error": false
+  },
+  "SBD22": {
+   "run": "47420291326",
+   "digest": "2e3545a6a068",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:17Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:30",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source is project documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines two separately stateable claims: the build wraps Meson and is not the NDK route."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "Both the AOSP build description and NDK distinction match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this Android build path."
+    }
+   },
+   "error": false
+  },
+  "SBD23": {
+   "run": "47420291326",
+   "digest": "87399f075671",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:17Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:31",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source is project documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines multiple separately stateable descriptions of scripts and their functions."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt names pick-ui.sh but does not identify it as a release-selection script."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates concern unrelated projects and topics."
+    }
+   },
+   "error": false
+  },
+  "SBD24": {
+   "run": "47420291326",
+   "digest": "7eba99afe0ef",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:17Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:32",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source is project documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the CI contents of the listed paths."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The paths and listed CI components match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records these CI directory contents."
+    }
+   },
+   "error": false
+  },
+  "SBD25": {
+   "run": "47420291326",
+   "digest": "6cf4f54c89d4",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:17Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:33",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source is project documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one consequence of moving a farm marker file."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The marker, directories, and effect match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates concern unrelated Dolphin settings."
+    }
+   },
+   "error": false
+  },
+  "SBD26": {
+   "run": "47420291326",
+   "digest": "e6d306ebee27",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:25Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:34",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents reStructuredText docs, release notes, the release calendar, and CI documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It lists several distinct kinds of documentation that could each stand as separate claims."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The line accurately summarizes the docs entry in the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same documentation inventory."
+    }
+   },
+   "error": false
+  },
+  "SBD27": {
+   "run": "47420291326",
+   "digest": "0a48940a761b",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:25Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:35",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The claim comes from the source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one finding about what a Turnip build compiles."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt explicitly says a Turnip build does not compile those other directories."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses which source directories a Turnip build compiles."
+    }
+   },
+   "error": false
+  },
+  "SBD28": {
+   "run": "47420291326",
+   "digest": "66c1660b4c3b",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:25Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:36",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The directory order and generated-header relationship come from documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the directory order with a separate claim about generated-header dependencies."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "Both the stated order and the generated-header relationship match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate concerns this directory order or dependency."
+    }
+   },
+   "error": false
+  },
+  "SBD29": {
+   "run": "47420291326",
+   "digest": "6a16ba1b38ed",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:25Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:37",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The build conditions are stated in the source documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines inclusion conditions for several distinct subdirectories and tools."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The listed subdirectories are conditioned on build options as summarized."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records these subdirectory build conditions."
+    }
+   },
+   "error": false
+  },
+  "SBD30": {
+   "run": "47420291326",
+   "digest": "51a88639cef0",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:25Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:38",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The register-file details come from documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines register locations with the separate claim about generation-specific XML files."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The register location and generation-specific XML details match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate concerns these register definitions or XML files."
+    }
+   },
+   "error": false
+  },
+  "SBD31": {
+   "run": "47420291326",
+   "digest": "733b4d92988b",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:39",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes source-code documentation about the directory."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines distinct directory contents that could each stand as separate claims."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists these tables, headers, and helpers under src/freedreno/common."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses these directory contents."
+    }
+   },
+   "error": false
+  },
+  "SBD32": {
+   "run": "47420291326",
+   "digest": "d9bd68cd9980",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:40",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes source-code documentation about the directory."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the instruction-set description with separate encoder and disassembler contents."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt identifies the ir3 XML instruction set, encode.c, and ir3-disasm.c."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the ISA directory contents."
+    }
+   },
+   "error": false
+  },
+  "SBD33": {
+   "run": "47420291326",
+   "digest": "d807fd8a2d2b",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:41",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes source-code documentation about the directory."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines multiple compiler functions that could stand as separate claims."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists NIR-to-ir3 compilation, scheduling, register allocation, and assembly."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the ir3 compiler contents."
+    }
+   },
+   "error": false
+  },
+  "SBD34": {
+   "run": "47420291326",
+   "digest": "2c84af989465",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:42",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes source-code documentation about the directory."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It makes separate claims about the disassembler and Turnip usage."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt identifies the A2xx disassembler and says ir2 is not used by Turnip."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses ir2 or its Turnip usage."
+    }
+   },
+   "error": false
+  },
+  "SBD35": {
+   "run": "47420291326",
+   "digest": "4175bf3c7616",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:43",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes source-code documentation about the directory."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines several directory contents with a separate claim about Turnip usage."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists these fdl contents and marks the directory as used by Turnip."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses fdl contents or Turnip usage of fdl."
+    }
+   },
+   "error": false
+  },
+  "SBD36": {
+   "run": "47420291326",
+   "digest": "c3fb4a74aef6",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:44",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the source directories and their roles."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It makes separate claims about Gallium's DRM layer and Turnip's kernel backends."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt identifies the DRM layer as Gallium's and says Turnip has separate backends."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns Vulkan extensions, not these driver layers."
+    }
+   },
+   "error": false
+  },
+  "SBD37": {
+   "run": "47420291326",
+   "digest": "e662339d5da2",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:45",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes documented Mesa source contents."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It separately claims the directory has counter tables and provides the fdperf tool."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt names generation-specific tables, fd8_perfcntr.c, and fdperf."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses these counter tables or tool."
+    }
+   },
+   "error": false
+  },
+  "SBD38": {
+   "run": "47420291326",
+   "digest": "94448214ae31",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:46",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports documentation about a source directory."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one directory role and its Perfetto condition."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt describes a Perfetto data source for pps, enabled with Perfetto."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns ray queries and a kernel fuse, not this data source."
+    }
+   },
+   "error": false
+  },
+  "SBD39": {
+   "run": "47420291326",
+   "digest": "e8b7799310fb",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:47",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line describes documented source-directory roles."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one shared finding: these directories provide tools, not runtime components."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt marks these directories as tools only, including the register-database reader."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate covers these directories or their runtime status."
+    }
+   },
+   "error": false
+  },
+  "SBD40": {
+   "run": "47420291326",
+   "digest": "1231d2854ce9",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:48",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes documented test-directory contents."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one directory summary, including its contents and testing context."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists XML include checks and reference decodes, with build and meson test."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses these tests or reference decodes."
+    }
+   },
+   "error": false
+  },
+  "SBD41": {
+   "run": "47420291326",
+   "digest": "ee4c867c943e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:49",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes Turnip's documented link dependencies."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one finding: which dependencies Turnip links."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists these same libraries and dependencies."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same dependency list."
+    }
+   },
+   "error": false
+  },
+  "SBD42": {
+   "run": "47420291326",
+   "digest": "0394b8044ab8",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:50",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "Both claims come from build documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the Meson minimum version with separate build-type defaults."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt gives Meson >= 1.7.0 and debugoptimized with -O2 -g."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Neither candidate addresses these build settings."
+    }
+   },
+   "error": false
+  },
+  "SBD43": {
+   "run": "47420291326",
+   "digest": "a508def1d75e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:51",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The settings and effects are documented from source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one build-setting behavior across build types."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says NDEBUG applies only to release by default."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns Samsung thermal limits, not build settings."
+    }
+   },
+   "error": false
+  },
+  "SBD44": {
+   "run": "47420291326",
+   "digest": "3e43fdea55af",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:52",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The build setting is documented from source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about when MESA_DEBUG is defined."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt limits MESA_DEBUG to debug builds."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses MESA_DEBUG build settings."
+    }
+   },
+   "error": false
+  },
+  "SBD45": {
+   "run": "47420291326",
+   "digest": "512e9a3e9303",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:51:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:53",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The LTO restriction is documented from source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one LTO configuration restriction."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says b_lto=true is refused without the option."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the LTO restriction."
+    }
+   },
+   "error": false
+  },
+  "SBD46": {
+   "run": "47420291326",
+   "digest": "3f14321aa5a7",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:02Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:54",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents this build behavior and runtime override."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one validation behavior, its build conditions, and its runtime exception."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says validation runs after successful NIR passes and can be disabled with NIR_DEBUG=novalidate."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns driver performance, not NIR validation."
+    }
+   },
+   "error": false
+  },
+  "SBD47": {
+   "run": "47420291326",
+   "digest": "df26ea88e78a",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:02Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:55",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the required mirror layout."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one build requirement."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says the layout must be mirror."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records a conflicting layout."
+    }
+   },
+   "error": false
+  },
+  "SBD48": {
+   "run": "47420291326",
+   "digest": "6297488dc163",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:02Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:56",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the Vulkan driver default and its aarch64-with-KMS resolution."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It describes one driver-selection setting and its conditional resolution."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The listed default and conditional driver selection match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates do not record this default driver selection."
+    }
+   },
+   "error": false
+  },
+  "SBD49": {
+   "run": "47420291326",
+   "digest": "e59cf2351ae2",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:02Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:57",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the build effects of an empty Gallium driver list."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one configuration effect and its related consequences."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says an empty list disables Gallium, DRI, GL, GLES, and GLX."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "A candidate discusses GLES on another device, not this build setting."
+    }
+   },
+   "error": false
+  },
+  "SBD50": {
+   "run": "47420291326",
+   "digest": "3d09606693da",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:02Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:58",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the default freedreno-kmds list and its build effects."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the default list with separate consequences when msm is absent."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "Both the default and conditional build effects match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns Turnip status and Adreno behavior, not freedreno-kmds."
+    }
+   },
+   "error": false
+  },
+  "SBD51": {
+   "run": "47420291326",
+   "digest": "81a187527a8a",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:59",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents both platform settings."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the default platform selection with a separate Android compatibility constraint."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "Both the KMS default and Android restriction match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Neither candidate addresses these platform settings."
+    }
+   },
+   "error": false
+  },
+  "SBD52": {
+   "run": "47420291326",
+   "digest": "a67ce95fb771",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:60",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents sanitizer build behavior."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines address-sanitizer behavior with separate thread-sanitizer behavior."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "Both macros and the thread-sanitizer blacklist match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses sanitizer build behavior."
+    }
+   },
+   "error": false
+  },
+  "SBD53": {
+   "run": "47420291326",
+   "digest": "4137d50f0eae",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:61",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents shader-cache options."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines default enablement, compression requirements, and a Windows restriction."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt gives a true default, automatic feature selection, compression requirements, and Windows refusal."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Neither candidate addresses shader caching."
+    }
+   },
+   "error": false
+  },
+  "SBD54": {
+   "run": "47420291326",
+   "digest": "8a7ecd62f19f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:62",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents runtime XML configuration behavior."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one configuration behavior under two operating-system conditions."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "Both the platform restrictions and compiled-in defaults match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns Game Mode, not XML configuration."
+    }
+   },
+   "error": false
+  },
+  "SBD55": {
+   "run": "47420291326",
+   "digest": "bd99839c4915",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:63",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the shader-cache size default."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one default size with its unit and condition."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt specifies 1GB when the size is unset."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns shader occupancy, not cache size."
+    }
+   },
+   "error": false
+  },
+  "SBD56": {
+   "run": "47420291326",
+   "digest": "22d7c8978ecf",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:64",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt lists platform-sdk-version with a default of 35."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one default option value, identified as an Android platform SDK version."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The option’s listed default is 35."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this option’s default."
+    }
+   },
+   "error": false
+  },
+  "SBD57": {
+   "run": "47420291326",
+   "digest": "735879c4fc49",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:65",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is documentation describing generated entrypoint tables."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines which generation tables are generated with how they are layered."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt names A6XX, A7XX, and A8XX tables layered over the common table by device generation."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Candidates mention driver builds or hardware generations, not entrypoint table generation or layering."
+    }
+   },
+   "error": false
+  },
+  "SBD58": {
+   "run": "47420291326",
+   "digest": "ba8801c7467d",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:66",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is documentation about generated Vulkan code."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It joins several independently describable generated code categories in one claim."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists these Vulkan outputs as generated from vk.xml."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Candidates do not contradict the generation source of these Vulkan structures and outputs."
+    }
+   },
+   "error": false
+  },
+  "SBD59": {
+   "run": "47420291326",
+   "digest": "359f356a549f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:67",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents manifest generation and development-environment setup."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the manifest API version with development-manifest environment setup."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt specifies API version 1.4 and VK_DRIVER_FILES in Meson devenv."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate states a conflicting manifest version or environment behavior."
+    }
+   },
+   "error": false
+  },
+  "SBD60": {
+   "run": "47420291326",
+   "digest": "f749bc8ea976",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:68",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents generated register and pack-structure headers."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines register-header generation and pack-structure-header generation."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt identifies gen_header.py generation for both XML register and pack headers."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns unrelated project build flags and generated code."
+    }
+   },
+   "error": false
+  },
+  "SBD61": {
+   "run": "47420291326",
+   "digest": "17963dd6dd54",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:69",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt identifies Python sources as generating the Freedreno device table."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about how the device table is generated."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says freedreno_devices.h is generated from Python device information sources."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the device table generation."
+    }
+   },
+   "error": false
+  },
+  "SBD62": {
+   "run": "47420291326",
+   "digest": "705d4866fd8c",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:70",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents code generation from the ir3 specification."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about generating the disassembler and encoder."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says decode.py and encode.py generate these from ir3.xml."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses ir3 code generation."
+    }
+   },
+   "error": false
+  },
+  "SBD63": {
+   "run": "47420291326",
+   "digest": "8a06492bee41",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:71",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The stage order comes from project documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one ordered sequence of CI stages."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists these stages in the stated order."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns driver testing, not CI stage order."
+    }
+   },
+   "error": false
+  },
+  "SBD64": {
+   "run": "47420291326",
+   "digest": "9b5b78ace59a",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:72",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents this CI setting."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one setting and value; the variable identifies the failure-count threshold."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says DEQP_RUNNER_MAX_FAILS is 40 and stops a run early."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this CI setting."
+    }
+   },
+   "error": false
+  },
+  "SBD65": {
+   "run": "47420291326",
+   "digest": "76278ddf0a5f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:33Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:73",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The claim is drawn from project CI documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines job execution behavior with the separate claim that manual jobs are not created."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says matching jobs use on_success and manual jobs are never created."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses merge pipeline behavior."
+    }
+   },
+   "error": false
+  },
+  "SBD66": {
+   "run": "47420291326",
+   "digest": "8f95a0e18ced",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:74",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line summarizes pipeline behavior from documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines separate pre-merge and fork-push job behaviors."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says pre-merge and fork-push jobs are all manual."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same pipeline behavior."
+    }
+   },
+   "error": false
+  },
+  "SBD67": {
+   "run": "47420291326",
+   "digest": "a50e247aa486",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:75",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The scheduled time comes from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one schedule detail."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt specifies nightly runs at 04:00 UTC."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the nightly schedule."
+    }
+   },
+   "error": false
+  },
+  "SBD68": {
+   "run": "47420291326",
+   "digest": "f619953567f7",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:76",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The job behavior comes from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one post-merge pipeline behavior."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says Marge's push to main runs only the website."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records post-merge behavior."
+    }
+   },
+   "error": false
+  },
+  "SBD69": {
+   "run": "47420291326",
+   "digest": "46ee4142a9cf",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:77",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The release-branch behavior comes from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one direct-push pipeline behavior."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says direct pushes to release branches behave like merge pipelines."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records release-branch pipeline behavior."
+    }
+   },
+   "error": false
+  },
+  "SBD70": {
+   "run": "47420291326",
+   "digest": "ea5de660a921",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:40Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:78",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The path-list summary comes from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the core path list."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists those CI, build-support, compiler, util, Meson, subproject, and src paths."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns game routing, not core CI paths."
+    }
+   },
+   "error": false
+  },
+  "SBD71": {
+   "run": "47420291326",
+   "digest": "fe69dadcbe24",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:79",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt identifies this as the documented Vulkan path list."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one path-list finding."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says src/vulkan and everything below it are included."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this path list."
+    }
+   },
+   "error": false
+  },
+  "SBD72": {
+   "run": "47420291326",
+   "digest": "cd06e8e30c8a",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:80",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The list comes from source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about which source directories the list covers."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "All six named directories appear in the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses these source directories."
+    }
+   },
+   "error": false
+  },
+  "SBD73": {
+   "run": "47420291326",
+   "digest": "4d0056517428",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:81",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents this path list."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one path-list finding."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says src/freedreno/vulkan and everything below it are included."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns driver behavior, not this path list."
+    }
+   },
+   "error": false
+  },
+  "SBD74": {
+   "run": "47420291326",
+   "digest": "f3ce1c925ee5",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:82",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The statement comes from source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about a change path and its effect."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt explicitly says this change does not run the Turnip boards."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns runtime driver behavior, not CI triggers."
+    }
+   },
+   "error": false
+  },
+  "SBD75": {
+   "run": "47420291326",
+   "digest": "261c7126b9d0",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:48Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:83",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the pipeline input and hardware-job condition."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the input's pin with a separate claim about when hardware jobs run."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt associates the input with that pin and lists the same three triggering values."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the pipeline input or its triggering values."
+    }
+   },
+   "error": false
+  },
+  "SBD76": {
+   "run": "47420291326",
+   "digest": "93efbf199e1d",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:55Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:84",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The statement comes from the cited CI rules documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one behavior for unexpected passes."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says unexpected passes become passes for that pipeline."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate chain lines cover this behavior."
+    }
+   },
+   "error": false
+  },
+  "SBD77": {
+   "run": "47420291326",
+   "digest": "0fe055e9a2f9",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:55Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:85",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The board and merge-blocking details come from CI documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the parallel-job count and merge-blocking status, which could be separate claims."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt gives 11-way parallelism for the Collabora A618 job and says it blocks merges."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate chain lines cover these details."
+    }
+   },
+   "error": false
+  },
+  "SBD78": {
+   "run": "47420291326",
+   "digest": "bf72e427252f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:55Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:86",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The timeout and concurrency setting come from CI documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines two independently stated configuration facts: timeout and concurrency."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt specifies a two-hour timeout and FDO_CI_CONCURRENT set to 2."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate chain lines cover these settings."
+    }
+   },
+   "error": false
+  },
+  "SBD79": {
+   "run": "47420291326",
+   "digest": "915cf161b59d",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:55Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:87",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The board and parallel setting come from CI documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one parallelism setting for one board."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists the sm8350 HDK A660 job with parallel set to 3."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate chain lines cover this setting."
+    }
+   },
+   "error": false
+  },
+  "SBD80": {
+   "run": "47420291326",
+   "digest": "7a7ff081aae4",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:52:55Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:88",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The board settings come from CI documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the parallel setting and DEQP_FRACTION, which could be separate claims."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists parallel set to 3 and DEQP_FRACTION set to 2 for the A750 job."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate chain lines cover these settings."
+    }
+   },
+   "error": false
+  },
+  "SBD81": {
+   "run": "47420291326",
+   "digest": "bfd422a2ffec",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:89",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports a CI configuration detail from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the A702 job's board and farm."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt identifies A702-vk as qrb2210 RB1 in Qualcomm's farm."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this CI configuration."
+    }
+   },
+   "error": false
+  },
+  "SBD82": {
+   "run": "47420291326",
+   "digest": "032854d7eed4",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:90",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The driver name comes from documented board definitions."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the four GPUs' shared driver name."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says all four board definitions set DRIVER_NAME to freedreno-a6xx."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this driver-name detail."
+    }
+   },
+   "error": false
+  },
+  "SBD83": {
+   "run": "47420291326",
+   "digest": "8d5e819b6f5f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:91",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The statement comes from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim listing the GPUs used in Turnip CI."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt names exactly these four GPUs as the only Turnip GPUs in CI."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the GPUs used in Turnip CI."
+    }
+   },
+   "error": false
+  },
+  "SBD84": {
+   "run": "47420291326",
+   "digest": "13e04ad648df",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:92",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The statement comes from documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines separate claims about A8xx GPUs and KGSL."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says no job runs on A8xx and none runs Turnip on KGSL."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns a build archive, not CI coverage."
+    }
+   },
+   "error": false
+  },
+  "SBD85": {
+   "run": "47420291326",
+   "digest": "b13d8a1d181d",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:93",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line records missing configuration data stated in the excerpt."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It connects Meson's unavailability to the single state that configuration never occurred."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says Meson was unavailable and the exact option set was never configured."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records whether this option set was configured."
+    }
+   },
+   "error": false
+  },
+  "SBD86": {
+   "run": "47420291326",
+   "digest": "c11ac9080a9f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:13Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:94",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The version is explicitly identified as Mesa main’s VERSION in documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one version status for Mesa main."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt identifies main’s VERSION as 27.0.0-devel."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "D12.13 independently agrees that 27.0.0-devel is a Mesa main build."
+    }
+   },
+   "error": false
+  },
+  "SBD87": {
+   "run": "47420291326",
+   "digest": "5e6ddff22b88",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:13Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:95",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The schedule is presented in documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The release dates and cadence form one schedule claim."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt gives the same planned date and two-week schedule through 26.3.8."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "D12.13’s later calendar details are consistent with the stated plan."
+    }
+   },
+   "error": false
+  },
+  "SBD88": {
+   "run": "47420291326",
+   "digest": "47411c15e6da",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:13Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:96",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The schedule is presented in documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The dates together describe one release-candidate schedule."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt says 3 February is rc4 or the 27.0.0 final, not definitively a candidate."
+    },
+    "chain": {
+     "v": "fail",
+     "r": "D12.13 records the 27.0.0 final around 3 February, rather than confirming an rc4 then."
+    }
+   },
+   "error": false
+  },
+  "SBD89": {
+   "run": "47420291326",
+   "digest": "956863737f70",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:13Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:97",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "These release rules are attributed to documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines release cadence, branch timing, and candidate count, each independently stateable."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt states these same release rules."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate states a conflicting Mesa release rule."
+    }
+   },
+   "error": false
+  },
+  "SBD90": {
+   "run": "47420291326",
+   "digest": "c78899edbc91",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:13Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:98",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The release rule is attributed to documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one bug-fix release policy."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says bug-fix releases are biweekly and only on the latest branch."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts this Mesa release policy."
+    }
+   },
+   "error": false
+  },
+  "SBD91": {
+   "run": "47420291326",
+   "digest": "645742c80275",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:99",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt attributes both release-branch rules to the documented release process."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "Who pushes and how picks are staged are separate claims that could each stand alone."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says only the release manager pushes to X.Y and picks are staged on rebased staging/X.Y branches."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate states a conflicting release-manager or staging rule."
+    }
+   },
+   "error": false
+  },
+  "SBD92": {
+   "run": "47420291326",
+   "digest": "84202021d22d",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:100",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents this stable-branch nomination rule."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The nomination condition and its consequence together describe one rule."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says a missing fixed commit prevents nomination and makes Backport-to or Cc entries ignored."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this Fixes nomination condition."
+    }
+   },
+   "error": false
+  },
+  "SBD93": {
+   "run": "47420291326",
+   "digest": "0bc707ddf7ed",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:101",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents these Backport-to and Cc nomination rules."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "The YY.N scope and wildcard or Cc scope are distinct claims that could stand alone."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt supports branch-and-newer nomination for YY.N and all-branch nomination for the wildcard and its Cc synonym."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses these Mesa nomination scopes."
+    }
+   },
+   "error": false
+  },
+  "SBD94": {
+   "run": "47420291326",
+   "digest": "4da177352eb2",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:102",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt attributes the stable-branch acceptance criteria to documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "The line combines multiple independent acceptance criteria."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists these requirements, including hardware and program numbers for performance fixes."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate states conflicting stable-branch acceptance criteria."
+    }
+   },
+   "error": false
+  },
+  "SBD95": {
+   "run": "47420291326",
+   "digest": "26da35c0f1f9",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:23Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:103",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt presents both build invariants as documented rules."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "The build condition and subdirectory ordering are separate claims."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt states both the freedreno condition and the generated-header ordering requirement."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses these Turnip build invariants."
+    }
+   },
+   "error": false
+  },
+  "SBD96": {
+   "run": "47420291326",
+   "digest": "345ef81deea1",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:32Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:104",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source states this as an invariant in documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about which headers include XML headers directly."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It matches invariant I2."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this header-inclusion rule."
+    }
+   },
+   "error": false
+  },
+  "SBD97": {
+   "run": "47420291326",
+   "digest": "a19e76f4648d",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:32Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:105",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source documents the export rule and version-script behavior."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The export restriction and demotion describe one symbol-visibility rule."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It accurately summarizes invariant I3."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this symbol-export rule."
+    }
+   },
+   "error": false
+  },
+  "SBD98": {
+   "run": "47420291326",
+   "digest": "2fe57695e872",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:32Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:106",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source documents the baseline comparison behavior."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about expected failure status."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It matches invariant I4’s baseline comparison."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this test-baseline rule."
+    }
+   },
+   "error": false
+  },
+  "SBD99": {
+   "run": "47420291326",
+   "digest": "22ab02bf00be",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:32Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:107",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source explicitly marks this conclusion as inferred."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about testing the series tip."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It matches invariant I5’s stated inference."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses merge-pipeline series testing."
+    }
+   },
+   "error": false
+  },
+  "SBD100": {
+   "run": "47420291326",
+   "digest": "65798c029083",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:32Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:108",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source documents this stable-nomination dependency."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the Fixes nomination condition."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It matches invariant I6."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts this nomination dependency."
+    }
+   },
+   "error": false
+  },
+  "SBD101": {
+   "run": "47420291326",
+   "digest": "fb0a23960134",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:53:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:109",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports behavior described in source documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines driver selection and their LLVM/compiler requirements as separate claims."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt supports all listed drivers and their requirements."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate concerns these ARM64 Meson driver selections."
+    }
+   },
+   "error": false
+  },
+  "SBD102": {
+   "run": "47420291326",
+   "digest": "114686781c8a",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:53:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:110",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The release-build mechanism is documented in the source excerpt."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one configuration claim with the setting and mechanism."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It matches the excerpt's release build and b_ndebug details."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidates record this same quantity or finding."
+    }
+   },
+   "error": false
+  },
+  "SBD103": {
+   "run": "47420291326",
+   "digest": "74c316846bc1",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:53:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:111",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The compiled-out behavior comes directly from source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one shared compiled-out behavior under NDEBUG."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The names and NDEBUG condition match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate concerns these compile-time exclusions."
+    }
+   },
+   "error": false
+  },
+  "SBD104": {
+   "run": "47420291326",
+   "digest": "6c7405d2926b",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:53:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:112",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line identifies source-generation behavior documented in the excerpt."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one finding about all three listed symbols."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says the listed names are generated."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns unrelated build flags and generated code."
+    }
+   },
+   "error": false
+  },
+  "SBD105": {
+   "run": "47420291326",
+   "digest": "db94eae3d09a",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:53:42Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:113",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The configure failure is stated in source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one finding about including a6xx.xml.h."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It matches the excerpt's configure-failure claim."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate concerns this header or configure behavior."
+    }
+   },
+   "error": false
+  },
+  "SBD106": {
+   "run": "47420291326",
+   "digest": "90675a8de14e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:54Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:114",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents CI configuration and compiler choices."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines warning settings with a separate claim about which compilers CI uses."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists these warning settings and says CI builds with GCC and clang."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns Wine patches, not CI build settings."
+    }
+   },
+   "error": false
+  },
+  "SBD107": {
+   "run": "47420291326",
+   "digest": "f69e70d60209",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:54Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:115",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents Turnip's warning configuration."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one warning-related fact."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says this GCC-only warning is disabled for Turnip."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this warning setting."
+    }
+   },
+   "error": false
+  },
+  "SBD108": {
+   "run": "47420291326",
+   "digest": "21d2c3ffb432",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:54Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:116",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents merge-pipeline behavior."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one condition and its result."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says an unexpected pass causes the merge pipeline to fail."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Neither candidate concerns tests listed in fails files."
+    }
+   },
+   "error": false
+  },
+  "SBD109": {
+   "run": "47420291326",
+   "digest": "2f03975319c3",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:54Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:117",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents the environment variable's behavior."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one setting and its effect."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says the setting has no effect because it matters at boot."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this variable or setting."
+    }
+   },
+   "error": false
+  },
+  "SBD110": {
+   "run": "47420291326",
+   "digest": "5852baaa1ac1",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:53:54Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:118",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt documents CI job coverage."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines separate claims about Adreno 830 coverage and KGSL coverage."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt states both coverage gaps."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "A candidate mentions a different recipe tested on Adreno 830, not whether the A750 job covers it."
+    }
+   },
+   "error": false
+  },
+  "SBD111": {
+   "run": "47420291326",
+   "digest": "629a11ae48ec",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:119",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is documentation describing commit and backport behavior."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines two independently reportable claims: Fixes nomination and Backport-to handling."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says a main-only Fixes commit is not nominated and Backport-to is not read."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses branch nomination or Backport-to handling."
+    }
+   },
+   "error": false
+  },
+  "SBD112": {
+   "run": "47420291326",
+   "digest": "980f6073b684",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:120",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is documentation describing LTO build guidance."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines build refusal with separate guidance about bug reports."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "Both claims match the excerpt's LTO pitfall."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses LTO builds or their bug reports."
+    }
+   },
+   "error": false
+  },
+  "SBD113": {
+   "run": "47420291326",
+   "digest": "43980714c1f5",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:121",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is documentation describing register XML validation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about what validation checks and when."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says validation checks XML against rules-fd.xsd during the build."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses register XML validation."
+    }
+   },
+   "error": false
+  },
+  "SBD114": {
+   "run": "47420291326",
+   "digest": "a039721d3062",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:122",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is documentation describing commit prefixes."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about prefixes for CI expectation changes."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The stated prefixes match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses CI expectation-change prefixes."
+    }
+   },
+   "error": false
+  },
+  "SBD115": {
+   "run": "47420291326",
+   "digest": "f8bcb0b7139b",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:03Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:123",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line records missing check-command data."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the section's contents."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt ends at an open shell fence, so later content is unknown."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses whether this section contains a check command."
+    }
+   },
+   "error": false
+  },
+  "SBD116": {
+   "run": "47420291326",
+   "digest": "07b339a6af54",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:124",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports a source-code change documented in the excerpt."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the options rework and the new form of the generator option."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt gives the same date, commit, and new option form."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this generator-options change."
+    }
+   },
+   "error": false
+  },
+  "SBD117": {
+   "run": "47420291326",
+   "digest": "4399a996355e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:125",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports documented CI status."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "Added in June and still manual describe one set of CI jobs."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says the a702 jobs were added in June and remain manual."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate concerns ARM64X packaging, not a702 CI."
+    }
+   },
+   "error": false
+  },
+  "SBD118": {
+   "run": "47420291326",
+   "digest": "8a800c7753e0",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:126",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports documented CI activity."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one finding about a750 CI flakes."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says a750 began reporting flakes to IRC on 16 November."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses a750 CI flakes."
+    }
+   },
+   "error": false
+  },
+  "SBD119": {
+   "run": "47420291326",
+   "digest": "69ed9e273bf1",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:127",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports a documented CI change."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one change to a702-vk CI concurrency."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt records a702-vk concurrency changing on 16 November."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses a702-vk concurrency."
+    }
+   },
+   "error": false
+  },
+  "SBD120": {
+   "run": "47420291326",
+   "digest": "520b74d7df77",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:11Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:128",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line reports what the source documentation says."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The two options are grouped in one removal-status claim."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt names both options and says removal follows the 27.1 branch point."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses these deprecated options."
+    }
+   },
+   "error": false
+  },
+  "SBD121": {
+   "run": "47420291326",
+   "digest": "5c6a3ae3bfbe",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:19Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:129",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The definition comes from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one definition of a merge pipeline."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It matches the excerpt’s pipeline and merge-gating definition."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the merge-pipeline definition differently."
+    }
+   },
+   "error": false
+  },
+  "SBD122": {
+   "run": "47420291326",
+   "digest": "c65e5415a777",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:19Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:130",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The bot’s responsibilities come from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "The actions are grouped as one description of Marge’s role."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It matches the excerpt’s description of Marge’s actions."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records Marge’s responsibilities differently."
+    }
+   },
+   "error": false
+  },
+  "SBD123": {
+   "run": "47420291326",
+   "digest": "fe6c67c30b3a",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:19Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:131",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The file list comes from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one category and lists its file patterns."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The patterns and directory match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses expectation-file patterns."
+    }
+   },
+   "error": false
+  },
+  "SBD124": {
+   "run": "47420291326",
+   "digest": "9d1b39265352",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:19Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:132",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The definition comes from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one definition and its default outcome."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "It matches the excerpt’s definition and default job result."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidates were found."
+    }
+   },
+   "error": false
+  },
+  "SBD125": {
+   "run": "47420291326",
+   "digest": "51f1552ff822",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:19Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:133",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The variable’s meaning comes from documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one variable’s role and use."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The device name and selection uses match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records GPU_VERSION differently."
+    }
+   },
+   "error": false
+  },
+  "SBD126": {
+   "run": "47420291326",
+   "digest": "c9fbd711061b",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:26Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:134",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is a documentation definition of a farm."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one fact about which labs host CI boards."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt lists Collabora LAVA, Valve ci-tron, and Qualcomm as farms."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this farm definition."
+    }
+   },
+   "error": false
+  },
+  "SBD127": {
+   "run": "47420291326",
+   "digest": "2a39cffa19e6",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:26Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:135",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is a documentation definition of a branch point."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one fact defining a branch point."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The line matches the excerpt’s definition and tag format."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts the branch-point definition."
+    }
+   },
+   "error": false
+  },
+  "SBD128": {
+   "run": "47420291326",
+   "digest": "76b292104f60",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:26Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:136",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is a documentation definition of a staging branch."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one fact about the staging branch."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt says staging branches collect picks and are rebased."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate adds a specific pick but does not contradict this definition."
+    }
+   },
+   "error": false
+  },
+  "SBD129": {
+   "run": "47420291326",
+   "digest": "d4869c0c92b1",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:26Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:137",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is a documentation definition of a nomination."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one definition, including the qualifying trailers and their effect."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The line reproduces the listed trailers and their stated effect."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate’s stable-trailer detail does not contradict this definition."
+    }
+   },
+   "error": false
+  },
+  "SBD130": {
+   "run": "47420291326",
+   "digest": "b4d488fb3245",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:54:26Z",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:138",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt is a documentation definition of devenv."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one fact about the shell and driver found by the loader."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The line matches the excerpt’s description of meson devenv."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this devenv behavior."
+    }
+   },
+   "error": false
+  },
+  "MD1": {
+   "run": "47420291326",
+   "digest": "0d78de0445b1",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:04Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:11",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt ties the cancellation to the phone and the timeout behavior to JavaSteam."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It describes one CD-key request outcome, its timeout, and uncertainty about the cause."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt supports the timeout but does not mention the proposed reasons for it."
+    },
+    "chain": {
+     "v": "fail",
+     "r": "C16.9 says no patch had run on the phone, contrary to this reported run."
+    }
+   },
+   "error": false
+  },
+  "MD2": {
+   "run": "47420291326",
+   "digest": "a3d8775be613",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:04Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:12",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt identifies a Fold 7 run on 2 December, not the claimed 3 December route C run."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the client update and running state with the web-helper failure and launch outcome."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt does not contain the claimed 3 December update or web-helper result."
+    },
+    "chain": {
+     "v": "fail",
+     "r": "Candidates say route C is still next or its outcome is unknown, contrary to this completed run."
+    }
+   },
+   "error": false
+  },
+  "MD3": {
+   "run": "47420291326",
+   "digest": "16f897b7ea0e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:04Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:13",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The excerpt reports this build in the documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one build, identified by its name and workflow run."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The build name and workflow run match the excerpt."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records this build or contradicts its details."
+    }
+   },
+   "error": false
+  },
+  "MD4": {
+   "run": "47420291326",
+   "digest": "1e8cb6bd2b88",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:04Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:14",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The log and inferred limit are labeled as Fold 7 evidence and inference, respectively."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the limit, access refusals, page-size compatibility, map-line count, and percentage effect."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt supports the limit estimate, refusals, compatibility lines, and percentage effect."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates provide no conflicting result for these claims under the same conditions."
+    }
+   },
+   "error": false
+  },
+  "MD5": {
+   "run": "47420291326",
+   "digest": "f02d154e16ec",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:04Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:15",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "The excerpt discusses Fold 7 readings but does not tie these claimed figures to that phone."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines arena blocks, refusals, maps saved, total maps, and guest-memory share."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt does not contain the claimed 23:30 test figures."
+    },
+    "chain": {
+     "v": "cannot tell",
+     "r": "A candidate discusses arena map outcomes, but its conditions do not establish whether they agree."
+    }
+   },
+   "error": false
+  },
+  "MD6": {
+   "run": "47420291326",
+   "digest": "24236a2e33de",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:23Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:16",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The 2.6 figure is attributed to the Odin 3, and the arena range to the owner's phone."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines pipeline block rates, a map count, and an unresolved ownership finding."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt supports the block rates and open ownership, but does not give 3,613 at 95 seconds."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate agrees with the Odin 3's 2.6 host blocks per pipeline and does not contradict the other claims."
+    }
+   },
+   "error": false
+  },
+  "MD7": {
+   "run": "47420291326",
+   "digest": "35e8b8be65da",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:23Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:17",
+   "verdicts": {
+    "label": {
+     "v": "cannot tell",
+     "r": "No source text is available to establish whether these commands are documented."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines two command functions with the separate state that the probe has not run."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source excerpt is available to verify the command descriptions."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses these map commands or whether the probe ran."
+    }
+   },
+   "error": false
+  },
+  "MD8": {
+   "run": "47420291326",
+   "digest": "4983c5606257",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:23Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:18",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line attributes the firmware listing to Samsung, the vendor."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one firmware listing with its Android version, regions, and check date."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt describes the firmware-listing source but does not show this build or its regions."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Candidates identify the same build and do not contradict the 3 December listing."
+    }
+   },
+   "error": false
+  },
+  "MD9": {
+   "run": "47420291326",
+   "digest": "943d26069020",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:23Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:19",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source-pool documentation supports the [doc] attribution."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines pool coverage and commit behavior with separate activation requirements."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt supports scheduled reads, commits on changes, the disabled default, and the default-branch requirement."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses the source pool's schedule or activation."
+    }
+   },
+   "error": false
+  },
+  "MD10": {
+   "run": "47420291326",
+   "digest": "169b4f492726",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:23Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:20",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line attributes the information to report documentation and marks unread data as missing."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines separate questions about adb access, Perfetto event availability, and energy reporting."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt supports the untested cap access, but cuts off before covering all listed gaps."
+    },
+    "chain": {
+     "v": "fail",
+     "r": "C11.5 says shell GPU-clock access is refused, contradicting the line's claim that it was untested."
+    }
+   },
+   "error": false
+  },
+  "MD11": {
+   "run": "47420291326",
+   "digest": "3c6858e9b077",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:42Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:21",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The bounds are presented as derived estimates, not measurements from a device."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the frame-time lead with a separate claim about 13 unapplied edits."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt gives these bounds, calls them a lead, and lists 13 edits as not applied."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate reports measurements at specific clock readings, not a conflicting full-clock estimate."
+    }
+   },
+   "error": false
+  },
+  "MD12": {
+   "run": "47420291326",
+   "digest": "77a1b4fd362e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:42Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:22",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "These are documented recommendations for changes to the kit."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines separate recommendations about floor testing, comparison outputs, and run counts."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt specifies each of these proposed kit changes."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates describe current floor-test behavior but do not contradict these proposed changes."
+    }
+   },
+   "error": false
+  },
+  "MD13": {
+   "run": "47420291326",
+   "digest": "8039db33b0d5",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:42Z",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:23",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line describes documentation based on project source code."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the notes’ scope, source, date, and AI-help rules."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt confirms the four projects, code review dates, and AI-help rules."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Neither candidate makes a conflicting claim about these expert notes."
+    }
+   },
+   "error": false
+  },
+  "PD1": {
+   "run": "47420291326",
+   "digest": "bbacfddb2396",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:42Z",
+   "where": "chain-inbox/pool/README.md:7",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source is repository metadata documenting its archived status."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the repository’s archived state and its consequence."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt confirms archived status but does not state that releases or fixes will cease."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Neither candidate concerns this repository’s archived status."
+    }
+   },
+   "error": false
+  },
+  "PD2": {
+   "run": "47420291326",
+   "digest": "028fb13b2fce",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:42Z",
+   "where": "chain-inbox/pool/README.md:8",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The source is repository metadata documenting its archived status."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one claim about the repository’s archived state and its consequence."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt confirms archived status but does not state that releases or fixes will cease."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Neither candidate concerns this repository’s archived status."
+    }
+   },
+   "error": false
+  },
+  "PD3": {
+   "run": "47420291326",
+   "digest": "32fb5d1e8a7e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:53Z",
+   "where": "chain-inbox/pool/README.md:9",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The archival status comes from repository metadata."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state and its consequence."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt marks the repository archived, consistent with the read-only status."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this repository's archival status."
+    }
+   },
+   "error": false
+  },
+  "PD4": {
+   "run": "47420291326",
+   "digest": "3f7d2c1aac15",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:53Z",
+   "where": "chain-inbox/pool/README.md:10",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The archival status comes from repository metadata."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state and its consequence."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The repository name differs only in capitalization; the excerpt confirms it is archived."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this repository's archival status."
+    }
+   },
+   "error": false
+  },
+  "PD5": {
+   "run": "47420291326",
+   "digest": "95ea4df2b026",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:53Z",
+   "where": "chain-inbox/pool/README.md:11",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The archival status comes from repository metadata."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state and its consequence."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt marks the repository archived, consistent with the read-only status."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this repository's archival status."
+    }
+   },
+   "error": false
+  },
+  "PD6": {
+   "run": "47420291326",
+   "digest": "a157784b6a5d",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:53Z",
+   "where": "chain-inbox/pool/README.md:12",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The archival status comes from repository metadata."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state and its consequence."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The excerpt marks the repository archived, consistent with the read-only status."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this repository's archival status."
+    }
+   },
+   "error": false
+  },
+  "PD7": {
+   "run": "47420291326",
+   "digest": "b46b88ab6e18",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:55:53Z",
+   "where": "chain-inbox/pool/README.md:13",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The archival status comes from repository metadata."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state and its consequence."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt identifies slickdaddyy as the owner, not gamehublite."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this repository's archival status."
+    }
+   },
+   "error": false
+  },
+  "PD8": {
+   "run": "47420291326",
+   "digest": "63671c79d709",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:03Z",
+   "where": "chain-inbox/pool/README.md:14",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub repository metadata supports the documentation label."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state with its URL and date."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source marks the repository archived, consistent with the read-only status stated."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates make no claim about this repository’s archive status."
+    }
+   },
+   "error": false
+  },
+  "PD9": {
+   "run": "47420291326",
+   "digest": "e2ba5097428e",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:03Z",
+   "where": "chain-inbox/pool/README.md:15",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub repository metadata supports the documentation label."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state with its URL and date."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source marks the repository archived, consistent with the read-only status stated."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates make no claim about this repository’s archive status."
+    }
+   },
+   "error": false
+  },
+  "PD10": {
+   "run": "47420291326",
+   "digest": "146453ef39b5",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:03Z",
+   "where": "chain-inbox/pool/README.md:16",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub repository metadata supports the documentation label."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state with its URL and date."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source marks the repository archived, consistent with the read-only status stated."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates make no claim about this repository’s archive status."
+    }
+   },
+   "error": false
+  },
+  "PD11": {
+   "run": "47420291326",
+   "digest": "1c83483b8fe1",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:03Z",
+   "where": "chain-inbox/pool/README.md:17",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub repository metadata supports the documentation label."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state with its URL and date."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source marks the repository archived, consistent with the read-only status stated."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates discuss other findings, not this repository’s archive status."
+    }
+   },
+   "error": false
+  },
+  "PD12": {
+   "run": "47420291326",
+   "digest": "5cb82783c998",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:03Z",
+   "where": "chain-inbox/pool/README.md:18",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub repository metadata supports the documentation label."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository state with its URL and date."
+    },
+    "faithful": {
+     "v": "pass",
+     "r": "The source marks the repository archived, consistent with the read-only status stated."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidates make no claim about this repository’s archive status."
+    }
+   },
+   "error": false
+  },
+  "PD13": {
+   "run": "47420291326",
+   "digest": "d02096d5c32f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:20Z",
+   "where": "chain-inbox/pool/README.md:19",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line cites GitHub repository metadata, a documentary source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one repository status and its direct consequence."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this repository’s archived status."
+    }
+   },
+   "error": false
+  },
+  "PD14": {
+   "run": "47420291326",
+   "digest": "82ea2574f874",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:20Z",
+   "where": "chain-inbox/pool/README.md:20",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line cites GitHub repository metadata, a documentary source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It states one repository status and its direct consequence."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this repository’s archived status."
+    }
+   },
+   "error": false
+  },
+  "PD15": {
+   "run": "47420291326",
+   "digest": "2eedbd8d2547",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:20Z",
+   "where": "chain-inbox/pool/README.md:21",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line attributes the firmware listing to Samsung."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one firmware listing for the specified model and Android version."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source text is available to verify the listing."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Candidates report the same UESECZK2 build and Android 17."
+    }
+   },
+   "error": false
+  },
+  "PD16": {
+   "run": "47420291326",
+   "digest": "504f0f98c091",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:20Z",
+   "where": "chain-inbox/pool/README.md:22",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line attributes the firmware listing to Samsung."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one firmware listing for the specified model and Android version."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "No source text is available to verify the listing."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Candidates report the same UESECZK2 build and Android 17."
+    }
+   },
+   "error": false
+  },
+  "PD17": {
+   "run": "47420291326",
+   "digest": "4bcb2c0559f4",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:20Z",
+   "where": "chain-inbox/pool/README.md:23",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line cites a GitHub API response as documentary evidence."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines the repository’s 404 status with a separate citation count."
+    },
+    "faithful": {
+     "v": "fail",
+     "r": "The excerpt reports 404 for the API endpoint, not the GitHub page URL in the line."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate addresses this repository’s availability."
+    }
+   },
+   "error": false
+  },
+  "PD18": {
+   "run": "47420291326",
+   "digest": "e600b019191e",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:56:50Z",
+   "where": "chain-inbox/pool/README.md:24",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The 404 matches, but the citation count and date are absent."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate states or contradicts this repository's HTTP availability."
+    }
+   },
+   "error": false
+  },
+  "PD19": {
+   "run": "47420291326",
+   "digest": "7a0e0a8f2c4f",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:56:50Z",
+   "where": "chain-inbox/pool/README.md:25",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The 404 matches, but the citation count and date are absent."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate states or contradicts this repository's HTTP availability."
+    }
+   },
+   "error": false
+  },
+  "PD20": {
+   "run": "47420291326",
+   "digest": "351d85c5c389",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:56:50Z",
+   "where": "chain-inbox/pool/README.md:26",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The Eden server 404 is repository availability evidence, fitting source documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The 404 matches, but the citation count and date are absent."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "The candidate discusses account suspension, not this fork URL's availability."
+    }
+   },
+   "error": false
+  },
+  "PD21": {
+   "run": "47420291326",
+   "digest": "c5ee7bc913ea",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:56:50Z",
+   "where": "chain-inbox/pool/README.md:27",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The 404 matches, but the citation count and date are absent."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidates were found for repository availability."
+    }
+   },
+   "error": false
+  },
+  "PD22": {
+   "run": "47420291326",
+   "digest": "89820ce1c3dd",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:56:50Z",
+   "where": "chain-inbox/pool/README.md:28",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The 404 matches, but the citation count and date are absent."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidates were found for repository availability."
+    }
+   },
+   "error": false
+  },
+  "PD23": {
+   "run": "47420291326",
+   "digest": "606c9ca3a1de",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:58Z",
+   "where": "chain-inbox/pool/README.md:29",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line concerns repository identity and URL metadata from a documentation source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository move, with its date and related update instruction."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same repository move."
+    }
+   },
+   "error": false
+  },
+  "PD24": {
+   "run": "47420291326",
+   "digest": "9f218cea4f47",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:58Z",
+   "where": "chain-inbox/pool/README.md:30",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line concerns repository identity and URL metadata from a documentation source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository move, with its date and related update instruction."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "A candidate records the same rename to K1r0h/FEX-xla."
+    }
+   },
+   "error": false
+  },
+  "PD25": {
+   "run": "47420291326",
+   "digest": "910e90037803",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:58Z",
+   "where": "chain-inbox/pool/README.md:31",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line concerns repository identity and URL metadata from a documentation source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository move, with its date and related update instruction."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same repository move."
+    }
+   },
+   "error": false
+  },
+  "PD26": {
+   "run": "47420291326",
+   "digest": "76b72a771c8f",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:58Z",
+   "where": "chain-inbox/pool/README.md:32",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line concerns repository identity and URL metadata from a documentation source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository move, with its date and related update instruction."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same repository move."
+    }
+   },
+   "error": false
+  },
+  "PD27": {
+   "run": "47420291326",
+   "digest": "4da4b2e9d5a1",
+   "prompt_version": "j4",
+   "model": "gpt-6-luna",
+   "at": "2026-12-04T20:56:58Z",
+   "where": "chain-inbox/pool/README.md:33",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The line concerns repository identity and URL metadata from a documentation source."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It records one repository move, with its date and related update instruction."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate records the same repository move."
+    }
+   },
+   "error": false
+  },
+  "PD28": {
+   "run": "47420291326",
+   "digest": "195c4d7d7bb5",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:57:36Z",
+   "where": "chain-inbox/pool/README.md:34",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub release page is source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It makes one comparative finding and includes its release name and date."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt confirms FEX-2611.1 and 11 November, but not the comparative count."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "No candidate contradicts FEX-2611.1 as the 11 November release."
+    }
+   },
+   "error": false
+  },
+  "PD29": {
+   "run": "47420291326",
+   "digest": "a106d5d278d8",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:57:36Z",
+   "where": "chain-inbox/pool/README.md:35",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub release page is source documentation."
+    },
+    "one_fact": {
+     "v": "pass",
+     "r": "It gives one comparative finding with the release name and date."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt confirms v1.4.2-prerelease and 3 December, but not the comparative count."
+    },
+    "chain": {
+     "v": "fail",
+     "r": "Candidate D16.2 gives 2 December, while the line and source give 3 December."
+    }
+   },
+   "error": false
+  },
+  "PD30": {
+   "run": "47420291326",
+   "digest": "aa3329363c22",
+   "prompt_version": "j4",
+   "model": "mai-code-2-flash",
+   "at": "2026-12-04T20:57:36Z",
+   "where": "chain-inbox/pool/README.md:36",
+   "verdicts": {
+    "label": {
+     "v": "pass",
+     "r": "The GitHub release page is source documentation."
+    },
+    "one_fact": {
+     "v": "fail",
+     "r": "It reports a count and five separate release tags and dates."
+    },
+    "faithful": {
+     "v": "cannot tell",
+     "r": "The excerpt confirms only the 3 December release, not the other four releases."
+    },
+    "chain": {
+     "v": "pass",
+     "r": "Candidates agree on the 11.0-3 release line and include overlapping tags."
+    }
+   },
+   "error": false
+  }
+ }
 }

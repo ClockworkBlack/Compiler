@@ -2258,6 +2258,278 @@
     "used_tokens": 0,
     "used_credits": 4.6913
    }
+  },
+  {
+   "run": "47420291326",
+   "at": "2026-12-04T20:41:50Z",
+   "mode": "run",
+   "requested_model": "auto",
+   "models": [
+    "gpt-6-luna",
+    "mai-code-2-flash"
+   ],
+   "prompt_version": "j4",
+   "golden": {
+    "b5": {
+     "batch": 5,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9333,
+        "n": 15,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 1
+       },
+       "one_fact": {
+        "agree": 1.0,
+        "n": 15,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 15,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 1
+       },
+       "chain": {
+        "agree": 0.9333,
+        "n": 15,
+        "cannot_tell_agree": 0.0,
+        "cannot_tell_n": 1
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.8833,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4
+       },
+       "one_fact": {
+        "agree": 0.95,
+        "n": 60,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0
+       },
+       "faithful": {
+        "agree": 0.9667,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4
+       },
+       "chain": {
+        "agree": 0.9333,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.8933,
+        "n": 75,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5
+       },
+       "one_fact": {
+        "agree": 0.96,
+        "n": 75,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0
+       },
+       "faithful": {
+        "agree": 0.9733,
+        "n": 75,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5
+       },
+       "chain": {
+        "agree": 0.9333,
+        "n": 75,
+        "cannot_tell_agree": 0.8,
+        "cannot_tell_n": 5
+       }
+      }
+     },
+     "gate": true,
+     "misses": [
+      {
+       "id": "G22",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines the CPU-headroom estimate with a separate claim about RT64 and ray tracing."
+      },
+      {
+       "id": "B11",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "It gives one paired cross-build FPS comparison on a named device."
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The matching GTA V comparison on the Snapdragon 8 Gen 2 also reports about 4% slower."
+      },
+      {
+       "id": "B30",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates discuss loader properties, not whether the driver offers this extension."
+      },
+      {
+       "id": "B33",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates concern refresh rate and thermal behavior, not folding during Ocarina."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt gives a documented recommendation, not an inference."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt does not specify the Fold 7 as the device for this recommendation."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "Neither candidate contradicts the recommendation to use a build with the KGSL wait fix."
+      },
+      {
+       "id": "B35",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt directly documents the recommendation rather than presenting a measured figure."
+      },
+      {
+       "id": "B36",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt documents the substitute recommendation; it is not an inference."
+      },
+      {
+       "id": "B36",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt does not identify GTA V as the game for this substitution."
+      },
+      {
+       "id": "U06",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the source or device for the 52.3% figure."
+      },
+      {
+       "id": "U07",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not tie the frame-rate figures to this device or their source."
+      },
+      {
+       "id": "U08",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the source or device for these performance figures."
+      },
+      {
+       "id": "U09",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the device or source for this finding."
+      },
+      {
+       "id": "U10",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the source or device for the LRCPC-load finding."
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "Kernel version and page size are distinct findings that could each stand alone."
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The candidate's DXGI video-memory figure is not the Banana Native image-heap measurement."
+      }
+     ],
+     "used": {
+      "calls": 15,
+      "tokens": 0,
+      "credits": 2.7495,
+      "minutes": 3.44,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0367,
+      "retries": 0
+     }
+    }
+   },
+   "staged": {
+    "lines": 233,
+    "todo_at_start": 233,
+    "graded": 233,
+    "errors": 0,
+    "left": 0
+   },
+   "stopped": "",
+   "gate": true,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 120,
+    "tokens": 1500000,
+    "credits": 30.0,
+    "used_minutes": 15.77,
+    "used_calls": 62,
+    "used_tokens": 0,
+    "used_credits": 14.0282
+   }
   }
  ]
 }
