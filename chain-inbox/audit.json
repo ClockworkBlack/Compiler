@@ -754,99 +754,108 @@
    "notes": []
   },
   {
-   "id": "SL1",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:29",
+   "id": "SD10",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:24",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [
+    "touches D10.51, D5.49, O10.9: compare before folding in"
+   ]
   },
   {
-   "id": "SL2",
+   "id": "SL1",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:30",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SL3",
+   "id": "SL2",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:31",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SL4",
+   "id": "SL3",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:32",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SL5",
+   "id": "SL4",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:33",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SL6",
+   "id": "SL5",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:34",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SC1",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:40",
+   "id": "SL6",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:35",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SC2",
+   "id": "SC1",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:41",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SC3",
+   "id": "SC2",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:42",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SC4",
+   "id": "SC3",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:43",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SO1",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:51",
+   "id": "SC4",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:44",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SO2",
+   "id": "SO1",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:52",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SO3",
+   "id": "SO2",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:53",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SO4",
+   "id": "SO3",
    "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "SO4",
+   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:55",
    "ok": true,
    "problems": [],
    "notes": []
@@ -1065,7 +1074,7 @@
  "queue": {
   "research": {
    "ready": 7,
-   "needs a label": 123,
+   "needs a label": 124,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -1190,8 +1199,8 @@
   },
   "chain-inbox/2026-12-04-sonnet-max-research-village-encoder": {
    "ready": 1,
-   "needs a label": 4,
-   "nothing to fold in": 0
+   "needs a label": 6,
+   "nothing to fold in": 1
   },
   "chain-inbox/pool": {
    "ready": 0,

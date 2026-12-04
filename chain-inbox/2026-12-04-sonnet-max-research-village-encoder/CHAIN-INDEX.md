@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 1; cited by the chain: 0; not cited: 1.
-- Sections: 5; in the chain: 0; not cited yet: 5.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-sonnet-max-research-village-encoder`): 1 ready to fold in, 4 need a label first, 0 hold nothing to fold in.
+- Sections: 8; in the chain: 0; not cited yet: 8.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-sonnet-max-research-village-encoder`): 1 ready to fold in, 6 need a label first, 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Sonnet max research: what limits Ocarina's village on the Fold 7, staged for the chain
-- **Labels used:** [F7]
+- **Labels used:** [F7] [doc]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -25,4 +25,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Logic | **not cited yet** |
 | Conclusions | **not cited yet** |
 | Open items | **not cited yet** |
+| Compared with the chain (4 Dec) | **not cited yet** |
+| · L11.3 (SD2, SL2) | **not cited yet** |
+| · D10.51 (SD8, SD10) | **not cited yet** |
 | Not shown | **not cited yet** |

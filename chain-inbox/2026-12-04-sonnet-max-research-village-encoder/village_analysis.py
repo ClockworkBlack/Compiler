@@ -154,3 +154,61 @@ rec, passes = med([r[0] for r in rows]), med([r[9] for r in rows])
 for cut in (0.75, 0.90):
     t = rec - cut * passes
     print(f"  {int(cut*100)} % fewer: recording {rec:.1f} -> {t:.1f} ms = {1000/t:.1f} fps (GPU busy would stay {med([x['gpu_busy_p50_ms'] for x in windows('run-e','village')]):.1f} ms)")
+
+# Added 4 Dec in the comparison with chain L11.3 and D10.51 (SD2, SD8, SD10, SD11).
+# Samsung's CPU limiter table, `limit,max_table` of the cpufreq_limit node (vfreq, prime, perf; MHz): the Galaxy S25+
+# board tree pa2q_kor_singlex_w00_r10.dts lines 756-763 (GitHub mirror android_kernel_samsung_sm8750_pa2q, read 4 Dec 2026);
+# the same 23 rows as in chain D10.51 and report 12's evidence W3. The Fold 7's own table is unread.
+LIMIT_TABLE = [(4473.6, 4473.6, 3532.8), (4281.6, 4281.6, 3532.8), (4089.6, 4089.6, 3321.6), (3840.0, 3840.0, 3072.0),
+               (3513.6, 3513.6, 3072.0), (3283.2, 3283.2, 2918.4), (3072.0, 3072.0, 2745.6), (2841.6, 2841.6, 2745.6),
+               (2649.6, 2649.6, 2745.6), (2438.4, 2438.4, 2400.0), (2246.4, 2246.4, 2227.2), (1958.4, 1958.4, 1996.8),
+               (1689.6, 1689.6, 1785.6), (1401.6, 1689.6, 1555.2), (1200.0, 1401.6, 1363.2), (1113.6, 1401.6, 1152.0),
+               (998.4, 1017.6, 960.0), (892.8, 1017.6, 748.8), (777.6, 1017.6, 748.8), (681.6, 1017.6, 748.8),
+               (576.0, 1017.6, 748.8), (480.0, 1017.6, 748.8), (374.4, 1017.6, 748.8)]
+
+
+def table_row(perf, prime):
+    """The table's row number (1 = top) whose perf and prime caps the logged pair matches (the log truncates kHz), or None."""
+    for i, (_, pr, pf) in enumerate(LIMIT_TABLE, 1):
+        if abs(pf - perf) < 1.5 and abs(pr - prime) < 1.5:
+            return i
+    return None
+
+
+print("\nTABLE 7  GPU cycles a frame at each GPU step, within one run and scene (draws held by the scene; steps with 3 or more windows)")
+for run in ("run-a", "run-e"):
+    for scene in SCENES:
+        by = collections.defaultdict(list)
+        for x in windows(run, scene):
+            by[x["gpu_mhz"][1]].append(x)
+        for mhz, v in sorted(by.items()):
+            if len(v) >= 3:
+                mc = [x["gpu_busy_p50_ms"] * mhz / 1000 for x in v]
+                print(f"  {run} {scene:7s} {mhz:5d} MHz n={len(v):3d}  draws {med([x['draws'] for x in v]):5.0f}  {med(mc):5.1f} M"
+                      f"  ({min(mc):.1f}-{max(mc):.1f})  GPU busy {med([x['gpu_busy_p50_ms'] for x in v]):5.1f} ms"
+                      f"  floor 100 % in {sum(1 for x in v if x['floor'].startswith('KGSL 100 %'))} of {len(v)}")
+
+print("\nTABLE 8  every CPU cap pair the three logs recorded, against Samsung's S25+ limiter table (perf / prime MHz, row, windows)")
+seen = collections.Counter()
+for run in RUNS:
+    for x in data[run][0]["pace"]:
+        if x["cpu_mhz"] and len(x["cpu_mhz"]) >= 2:
+            seen[(x["cpu_mhz"][0][1], x["cpu_mhz"][1][1])] += 1
+for (perf, prime), n in sorted(seen.items(), key=lambda k: table_row(*k[0]) or 99):
+    print(f"  {perf:5d} / {prime:5d}  row {table_row(perf, prime) or 'NONE':>4}  n={n}")
+rows_seen = sorted({table_row(*k) for k in seen if table_row(*k)})
+print(f"  {len(seen)} distinct pairs, {sum(1 for k in seen if not table_row(*k))} off the table; rows seen {rows_seen[0]}-{rows_seen[-1]}"
+      f" ({len(rows_seen)} of {len(LIMIT_TABLE)}); never seen: rows {[i for i in range(1, len(LIMIT_TABLE) + 1) if i not in rows_seen]}")
+
+print("\nTABLE 9  the CPU cap pairs inside each headroom bin of table 5 (perf / prime: windows), with the scenes")
+for run in ("run-a", "run-e"):
+    for lo, hi in ((0.60, 0.76), (0.76, 0.85), (0.85, 0.95), (0.95, 1.05)):
+        s = [x for x in data[run][0]["pace"] if x["draws"] and x["draws"] > 900 and x["headroom"] is not None and lo <= x["headroom"] < hi
+             and x["gpu_mhz"] and x["cpu_mhz"] and len(x["cpu_mhz"]) >= 2]
+        if len(s) >= 4:
+            pairs = collections.Counter((x["cpu_mhz"][0][1], x["cpu_mhz"][1][1]) for x in s)
+            scene = collections.Counter("house" if x["draws"] < 1200 else "village" if 2900 <= x["draws"] < 3600 else "other" for x in s)
+            gpu = collections.Counter(x["gpu_mhz"][1] for x in s)
+            print(f"  {run} headroom {lo:.2f}-{hi:.2f} n={len(s):3d}  {dict(scene)}")
+            print("      CPU " + ", ".join(f"{a}/{b}: {n}" for (a, b), n in pairs.most_common()))
+            print("      GPU " + ", ".join(f"{m}: {n}" for m, n in sorted(gpu.items())))
