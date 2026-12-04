@@ -552,6 +552,175 @@
    "notes": []
   },
   {
+   "id": "GD1",
+   "where": "chain-inbox/2026-12-04-grading/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B16.3, D16.38, O16.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD2",
+   "where": "chain-inbox/2026-12-04-grading/README.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C18.6: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD3",
+   "where": "chain-inbox/2026-12-04-grading/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B13.5, B13.6, C13.3, C8.2, L13.10: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD4",
+   "where": "chain-inbox/2026-12-04-grading/README.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C11.6, L11.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD5",
+   "where": "chain-inbox/2026-12-04-grading/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.13: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD6",
+   "where": "chain-inbox/2026-12-04-grading/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.10, D5.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD7",
+   "where": "chain-inbox/2026-12-04-grading/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C15.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD8",
+   "where": "chain-inbox/2026-12-04-grading/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C7.8: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD9",
+   "where": "chain-inbox/2026-12-04-grading/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C7.6: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD10",
+   "where": "chain-inbox/2026-12-04-grading/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GD11",
+   "where": "chain-inbox/2026-12-04-grading/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D8.15, D8.16: compare before folding in"
+   ]
+  },
+  {
+   "id": "GD12",
+   "where": "chain-inbox/2026-12-04-grading/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.18: compare before folding in"
+   ]
+  },
+  {
+   "id": "GL1",
+   "where": "chain-inbox/2026-12-04-grading/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL2",
+   "where": "chain-inbox/2026-12-04-grading/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL3",
+   "where": "chain-inbox/2026-12-04-grading/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL4",
+   "where": "chain-inbox/2026-12-04-grading/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL5",
+   "where": "chain-inbox/2026-12-04-grading/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GL6",
+   "where": "chain-inbox/2026-12-04-grading/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO1",
+   "where": "chain-inbox/2026-12-04-grading/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO2",
+   "where": "chain-inbox/2026-12-04-grading/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "GO3",
+   "where": "chain-inbox/2026-12-04-grading/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "MD1",
    "where": "chain-inbox/2026-12-04-merged-branches/README.md:11",
    "ok": true,
@@ -900,7 +1069,7 @@
  "queue": {
   "research": {
    "ready": 7,
-   "needs a label": 123,
+   "needs a label": 124,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -1017,6 +1186,11 @@
    "ready": 6,
    "needs a label": 5,
    "nothing to fold in": 2
+  },
+  "chain-inbox/2026-12-04-grading": {
+   "ready": 2,
+   "needs a label": 1,
+   "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-merged-branches": {
    "ready": 1,

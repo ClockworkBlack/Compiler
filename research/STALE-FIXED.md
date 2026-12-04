@@ -2,6 +2,16 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 4 December 2026 by the grading of 4 Dec
+
+The grading ([audit/2026-12-04-grading/](../audit/2026-12-04-grading/README.md)) read each statement below at its source. Only STATE.md was changed; the chain lines that say the same are full links, so the facts are staged in [chain-inbox/2026-12-04-grading/](../chain-inbox/2026-12-04-grading/README.md) for the session that folds the 3–4 Dec runs in.
+
+| File | Said | Now |
+|---|---|---|
+| `research/STATE.md` (Fixes, GameNative F7 patches) | `GameNative-F7-51f07a6` (all five patches) "waits on `refs/builds/gamenative-f7` for the owner's signature" | The ref holds `GameNative-F7-c0115b2` (0001–0004 and 0006, not 0005), read with `git ls-tree` on 4 Dec: do not sign it for route B (inbox GD1). Still to change: chain D16.38, B16.3, O16.1 and `kit/gamenative/FULL-STEAM.md` |
+| `research/STATE.md` (open item 4) | Patch 0001 "can go in during the freeze" of Wine 12.0 | Wine refuses LLM-written code (its clean-room guidelines, April 2026; inbox GD3); the route is a plain bug report in the owner's own words (chain B13.6). Still to change: chain C13.3, B13.5, L13.10, C8.2 |
+| `research/STATE.md` (Kit) | "183 tests pass" | 204 pass (4 Dec) |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

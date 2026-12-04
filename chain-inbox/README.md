@@ -9,6 +9,7 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | [2026-12-04-fold7-runs](2026-12-04-fold7-runs/README.md) | The phone's runs of 3–4 December: the heat table, run A, run E with the cooler | Staged; fold in first (the phone's own logs win) |
 | [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source |
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
+| [2026-12-04-grading](2026-12-04-grading/README.md) | Facts the grading of 4 December read at their sources: the hand-over APK, the licence files, Wine's rule on LLM code, what sets the village frame and the caps, the measured watts, the probe, kit bugs | Staged; fold in with the 3–4 Dec runs, as several correct how those were read |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 
