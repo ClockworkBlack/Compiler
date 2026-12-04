@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 44; cited by the chain: 14; not cited: 30.
 - Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 54 need a label first, 76 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 50 need a label first, 80 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -59,7 +59,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. Headroom in degrees | **not cited yet**; staged as QAD1 |
 | 8. The day's sessions side by side | D11.4 |
 | 9. What this log cannot tell | **not cited yet**; staged as HAD12 |
-| 10. What a passing log looks like | **not cited yet**; staged as TAL1 |
+| 10. What a passing log looks like | **not cited yet**; staged as TAD29 |
 
 ### 02-start-cool-checklist.md
 
@@ -88,7 +88,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. First test: two lines | **not cited yet** |
 | 3. In the game: frame cap and distances | D18.20 |
 | 4. A small saving, after the first test is measured | **not cited yet**; staged as TAD13, TAD14, TAD15 |
-| 5. The one-off warm-up | **not cited yet** |
+| 5. The one-off warm-up | **not cited yet**; staged as TKD1, TKD2, TKD3, TKD4 … |
 | 6. Do not use these for cooling | **not cited yet** |
 | 7. Experiments for later, one at a time, on a cool phone | **not cited yet**; staged as TAD16 |
 | 8. Reading the result | **not cited yet**; staged as TAD11, TAD17, TAD18 |
@@ -121,8 +121,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. No setting removes the limits | **not cited yet**; staged as TAD28 |
 | 3. Thermal Guardian | D5.15, D5.46 |
 | 4. Is the runner a game, to Samsung? | **not cited yet**; staged as TFD1, TFD2 |
-| 5. Settings worth using | **not cited yet** |
-| 6. Settings to test, one at a time, after a cool-start baseline | **not cited yet** |
+| 5. Settings worth using | **not cited yet**; staged as TJD1, TJD2, TJD3, TJD4 … |
+| 6. Settings to test, one at a time, after a cool-start baseline | **not cited yet**; staged as TJD10, TJD11, TJD12, TJD13 … |
 | 7. Settings to leave alone | D10.55 |
 | 8. Updating to One UI 9 | D10.54 |
 
@@ -299,7 +299,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet** |
+| Found by the re-check | **not cited yet**; staged as TKD10, TKD11, TKD12, TKD13 … |
 | Open questions | **not cited yet**; staged as HAD6, TFD3, TFD4 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md

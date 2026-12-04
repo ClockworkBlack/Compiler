@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 46; cited by the chain: 23; not cited: 23.
 - Sections: 494; in the chain: 146; not cited yet: 348.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 207 need a label first, 109 staged in `chain-inbox/` (read, waiting to be folded in), 32 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 102 need a label first, 225 staged in `chain-inbox/` (read, waiting to be folded in), 21 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -63,7 +63,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.6 Enhanced: the short test | **not cited yet**; staged as research-fps-link8 |
 | 4. When the floor breaks | **not cited yet**; staged as XWL4 |
 | 5. Not worth the time | **not cited yet**; staged as XUD4 |
-| 6. What would change this plan | **not cited yet** |
+| 6. What would change this plan | **not cited yet**; staged as research-fps-link10-01 |
 
 ### 02-fold-7-heat-power-and-samsung-limits.md
 
@@ -140,7 +140,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 8. The Enhanced edition | D8.14 |
 | 9. Frame generation and scaling in brief | **not cited yet**; staged as YAD25 |
 | What changes against the earlier reports | **not cited yet**; staged as XZD8 |
-| Open questions and what would settle them | **not cited yet** |
+| Open questions and what would settle them | **not cited yet**; staged as research-fps-link7-03 |
 | Sources | **not cited yet** |
 
 ### 05-frame-pacing-frame-generation-upscaling.md
@@ -160,7 +160,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Upscaling and resolution | **not cited yet**; staged as YED6 |
 | 7. Counting frames honestly | **not cited yet**; staged as research-fps-link7-02 |
 | What changes against the earlier reports | **not cited yet**; staged as XXD1 |
-| Open questions and what would settle them | **not cited yet** |
+| Open questions and what would settle them | **not cited yet**; staged as TQO2 |
 | Sources | **not cited yet** |
 | Added 3 Dec 2026 (chain link 7) | D7.33 |
 
@@ -192,12 +192,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 6.3 What the custom-driver crash depends on | D18.18 |
 | · 6.4 Auto Blocker and sideloading rules | **not cited yet**; staged as XZD1, XZD22, XZD23, XZD24 |
 | · 6.5 What Android 17 would and would not add for performance | **not cited yet**; staged as XZD25, XZD26 |
-| 7. Checklists | **not cited yet**; staged as YFD13, YFL2 |
+| 7. Checklists | **not cited yet**; staged as TSD1, TSD2, YFD13, YFL2 |
 | · 12 GB model | **not cited yet**; staged as YFD13 |
 | · 16 GB model (the owner's phone) | **not cited yet**; staged as YFL2 |
-| · After every firmware update | **not cited yet** |
+| · After every firmware update | **not cited yet**; staged as TSD1, TSD2 |
 | What changes against the earlier reports | **not cited yet**; staged as XZD27 |
-| Open questions and what would settle them | **not cited yet** |
+| Open questions and what would settle them | **not cited yet**; staged as XYO1 |
 | Sources | **not cited yet** |
 
 ### 07-proving-a-30-fps-floor.md
@@ -264,10 +264,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short answer | **not cited yet**; staged as XVL3 |
-| Reports | **not cited yet** |
+| Reports | **not cited yet**; staged as research-fps-link7-03 |
 | How sure is this | **not cited yet**; staged as YAD9 |
-| What this changes in the earlier reports | **not cited yet** |
-| The kit | **not cited yet** |
+| What this changes in the earlier reports | **not cited yet**; staged as research-fps-link5-03 |
+| The kit | **not cited yet**; staged as research-fps-link7-03 |
 
 ### notes/README.md
 
@@ -313,14 +313,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | **not cited yet**; staged as YAD10 |
 | Verdict per stack | **not cited yet** |
 | Claims | **not cited yet**; staged as YAD10, YAD11, YAD12, YAD13 … |
-| Verbatim quotes (25 words or fewer) | **not cited yet** |
-| Measurement tables | **not cited yet** |
+| Verbatim quotes (25 words or fewer) | **not cited yet**; staged as YAD10 |
+| Measurement tables | **not cited yet**; staged as TQD1 |
 | · Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026) | **not cited yet** |
 | · Ocarina on the same SoC as the Fold 7 (AYN Odin 3, Adreno 830, 26 Nov 2026) | **not cited yet** |
 | · Frame generation cost in Banana Native | **not cited yet** |
 | · Ocarina with LSFG over 30 minutes (AYN Thor, Adreno 740, Turnip Gen8 V32, Banana 0.3.51, 30 cap, DM_LSFG_MULT=2 DM_LSFG_TARGET=60) | **not cited yet** |
-| · Latency arithmetic (inferred) | **not cited yet** |
-| Levers | **not cited yet** |
+| · Latency arithmetic (inferred) | **not cited yet**; staged as TQD1 |
+| Levers | **not cited yet**; staged as YAD15 |
 | Contradictions with the earlier reports | **not cited yet** |
 | Dead ends | **not cited yet** |
 | Open questions | **not cited yet** |
@@ -334,21 +334,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes (25 words or fewer) | **not cited yet** |
-| Measurement tables | **not cited yet** |
+| Summary | **not cited yet**; staged as TSD3 |
+| Claims | **not cited yet**; staged as TSD10, TSD11, TSD12, TSD13 … |
+| Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD17, TSD18 |
+| Measurement tables | **not cited yet**; staged as TQD2, TQD3, TQD4 |
 | · A. Ocarina on a 12 GB phone, low-memory kills (Banana Native PR #700, 27 Nov 2026) | **not cited yet** |
 | · B. Memory maps against the 65,530 limit | **not cited yet** |
-| · C. Android 17 Memory Limiter platform limits (AOSP documentation) | **not cited yet** |
+| · C. Android 17 Memory Limiter platform limits (AOSP documentation) | **not cited yet**; staged as TQD2, TQD3, TQD4 |
 | · D. GTA V memory in a Wine container | **not cited yet** |
-| Levers | **not cited yet** |
-| Checklists | **not cited yet** |
+| Levers | **not cited yet**; staged as TQD5 |
+| Checklists | **not cited yet**; staged as XYD3 |
 | · 12 GB Fold 7 (256 GB and 512 GB models) | **not cited yet** |
-| · 16 GB Fold 7 (1 TB model) | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| · 16 GB Fold 7 (1 TB model) | **not cited yet**; staged as XYD3 |
+| Contradictions with the earlier reports | **not cited yet**; staged as XXD2 |
+| Dead ends | **not cited yet**; staged as TSD17 |
+| Open questions | **not cited yet**; staged as TSO1 |
 | Sources | **not cited yet** |
 
 ### notes/cross-pacing-measurement.md
@@ -360,22 +360,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as XXD5 |
-| Definitions | **not cited yet** |
-| · What serious sources measure | **not cited yet** |
-| · Arithmetic of a capped floor (computed, 120 Hz panel, one refresh = 8.33 ms) | **not cited yet** |
-| · Recommended definition of "maintains at least 30 fps" | **not cited yet** |
-| Pacing on the Fold 7 panels | **not cited yet** |
-| Where to cap | **not cited yet**; staged as YFD14, YFD15, YFD16, YFD17 … |
-| · PC and Linux evidence | **not cited yet** |
-| · GameNative (GTA V) | **not cited yet** |
+| Definitions | **not cited yet**; staged as TQD6, TQD7, TQD8, research-fps-link7-03 |
+| · What serious sources measure | **not cited yet**; staged as TQD6, TQD7, TQD8 |
+| · Arithmetic of a capped floor (computed, 120 Hz panel, one refresh = 8.33 ms) | **not cited yet**; staged as research-fps-link7-03 |
+| · Recommended definition of "maintains at least 30 fps" | **not cited yet**; staged as research-fps-link7-03 |
+| Pacing on the Fold 7 panels | **not cited yet**; staged as TSD19, TSD20, TSD21, TSD22 … |
+| Where to cap | **not cited yet**; staged as TQD10, TQD11, TQD12, TQD13 … |
+| · PC and Linux evidence | **not cited yet**; staged as TQD10, TQD9 |
+| · GameNative (GTA V) | **not cited yet**; staged as TQD11, TQD12, TQD13 |
 | · Banana Native (Ocarina) | **not cited yet**; staged as YFD14, YFD15, YFD16, YFD17 … |
-| No-root measurement on Android 17 | **not cited yet** |
-| · Recipe | **not cited yet** |
-| Adaptive caps | **not cited yet** |
-| Claims | **not cited yet** |
-| Levers | **not cited yet** |
+| No-root measurement on Android 17 | **not cited yet**; staged as TQD14, TQD15, TQD16, TQD17 … |
+| · Recipe | **not cited yet**; staged as TQD14, TQD15, TQD16, TQD17 … |
+| Adaptive caps | **not cited yet**; staged as TMD1, TMD2, TMD3, TMD4 … |
+| Claims | **not cited yet**; staged as TQD18, TQD19, TQD20, TQD21 … |
+| Levers | **not cited yet**; staged as research-fps-link7-03 |
 | Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
+| Dead ends | **not cited yet**; staged as TSD26 |
 | Open questions | **not cited yet** |
 | Sources | **not cited yet** |
 
@@ -387,20 +387,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes | **not cited yet** |
-| Measurement tables | **not cited yet** |
-| · Cooler against no cooler (3DMark stress tests) | **not cited yet** |
-| · Temperatures with a strong cooler (maker-published, creator-run) | **not cited yet** |
-| · Charging against not charging | **not cited yet** |
-| · Fold 7 surface temperatures at maximum load (Notebookcheck, room 22 °C) | **not cited yet** |
-| Estimate (inferred; working shown) | **not cited yet** |
-| Levers | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Sources | **not cited yet** |
+| Summary | **not cited yet**; staged as TMD10, TMD11, TMD6, TML2 |
+| Claims | **not cited yet**; staged as TMD12, TMD13, TMD14, TMD15 … |
+| Verbatim quotes | **not cited yet**; staged as TML2, TSD27, TSD28, TSD29 |
+| Measurement tables | **not cited yet**; staged as TBD2, TED19, TMD18, TML2 … |
+| · Cooler against no cooler (3DMark stress tests) | **not cited yet**; staged as TMD18, TML2 |
+| · Temperatures with a strong cooler (maker-published, creator-run) | **not cited yet**; staged as TED19, TML2 |
+| · Charging against not charging | **not cited yet**; staged as TML2, TQD30 |
+| · Fold 7 surface temperatures at maximum load (Notebookcheck, room 22 °C) | **not cited yet**; staged as TBD2, TML2 |
+| Estimate (inferred; working shown) | **not cited yet**; staged as TMD19, TML2 |
+| Levers | **not cited yet**; staged as TML2 |
+| Contradictions with the earlier reports | **not cited yet**; staged as TMD8, TML2 |
+| Dead ends | **not cited yet**; staged as TBD13, TML2 |
+| Open questions | **not cited yet**; staged as TBL4, TML2 |
+| Sources | **not cited yet**; staged as TML2 |
 
 ### notes/device-fold7-thermal-envelope.md
 
@@ -410,19 +410,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes | **not cited yet** |
-| Measurement tables | **not cited yet** |
-| · GPU stress tests on a Galaxy Z Fold 7 | **not cited yet** |
-| · CPU throttling tests | **not cited yet** |
-| · Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck) | **not cited yet** |
-| · Temperature ceilings under 3DMark stress | **not cited yet** |
-| Working for the derived figures (all inferred) | **not cited yet** |
-| Levers | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Summary | **not cited yet**; staged as TMD20 |
+| Claims | **not cited yet**; staged as GD77, TSD30, TSD31, TSD32 … |
+| Verbatim quotes | **not cited yet**; staged as research-fps-link5-03 |
+| Measurement tables | **not cited yet**; staged as TBD5, TMD21, TND1, TND2 … |
+| · GPU stress tests on a Galaxy Z Fold 7 | **not cited yet**; staged as TMD21 |
+| · CPU throttling tests | **not cited yet**; staged as TND1, TND2 |
+| · Same test, same lab, other Snapdragon 8 Elite phones (Notebookcheck) | **not cited yet**; staged as TBD5, TQD31, TQD32 |
+| · Temperature ceilings under 3DMark stress | **not cited yet**; staged as TND3, TND4 |
+| Working for the derived figures (all inferred) | **not cited yet**; staged as TBD9, TND5, TND6 |
+| Levers | **not cited yet**; staged as TED8 |
+| Contradictions with the earlier reports | **not cited yet**; staged as HD34 |
+| Dead ends | **not cited yet**; staged as TND7 |
+| Open questions | **not cited yet**; staged as RD1 |
 | Sources | **not cited yet** |
 
 ### notes/device-samsung-software-levers.md
@@ -433,12 +433,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes (25 words or fewer) | **not cited yet** |
-| Measurement tables | **not cited yet** |
-| Levers | **not cited yet** |
-| Myths and unproven tips | **not cited yet** |
+| Summary | **not cited yet**; staged as TSD46 |
+| Claims | **not cited yet**; staged as HD72, TSD17, TSD46, TSD47 … |
+| Verbatim quotes (25 words or fewer) | **not cited yet**; staged as TSD46 |
+| Measurement tables | **not cited yet**; staged as TED15, TSD57 |
+| Levers | **not cited yet**; staged as TSD58 |
+| Myths and unproven tips | **not cited yet**; staged as TSD25 |
 | Contradictions with the earlier reports | **not cited yet** |
 | Dead ends | **not cited yet** |
 | Open questions (to settle on the phone) | **not cited yet** |
@@ -475,21 +475,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes | **not cited yet** |
-| Measurement tables | **not cited yet** |
-| · A. Measured watts (and watts derived from measured runtimes) | **not cited yet** |
-| · B. Heat balance from Notebookcheck's surface grids (inferred) | **not cited yet** |
-| · C. Energy per frame (inferred) | **not cited yet** |
-| · D. Display share (measured and derived) | **not cited yet** |
-| · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | **not cited yet** |
-| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | **not cited yet** |
-| Rule for the first five minutes of a capped run (inferred) | **not cited yet** |
-| Levers | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
+| Summary | **not cited yet**; staged as research-fps-link5-04 |
+| Claims | **not cited yet**; staged as GD73, TND10, TND11, TND12 … |
+| Verbatim quotes | **not cited yet**; staged as research-fps-link5-04 |
+| Measurement tables | **not cited yet**; staged as GD73, HD48, TBD2, TND25 … |
+| · A. Measured watts (and watts derived from measured runtimes) | **not cited yet**; staged as GD73, TND25 |
+| · B. Heat balance from Notebookcheck's surface grids (inferred) | **not cited yet**; staged as TBD2, TND26, TND27 |
+| · C. Energy per frame (inferred) | **not cited yet**; staged as TRD1, TRD2 |
+| · D. Display share (measured and derived) | **not cited yet**; staged as TRD3, TRD4, TRD5, TRD6 … |
+| · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | **not cited yet**; staged as HD48 |
+| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | **not cited yet**; staged as TND28 |
+| Rule for the first five minutes of a capped run (inferred) | **not cited yet**; staged as TND29 |
+| Levers | **not cited yet**; staged as TRD10, TRD11, TRD8, TRD9 |
+| Contradictions with the earlier reports | **not cited yet**; staged as TND30 |
 | Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Open questions | **not cited yet**; staged as TRO1 |
 | Sources | **not cited yet** |
 
 ### notes/gtav-gamenative-state.md
@@ -503,11 +503,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | **not cited yet** |
 | Claims | **not cited yet** |
 | Verbatim quotes (25 words or fewer) | **not cited yet** |
-| Measurement tables | **not cited yet** |
+| Measurement tables | **not cited yet**; staged as TRD12 |
 | · GTA V Legacy (Steam 271590), Snapdragon 8 Elite / Adreno 830 devices | **not cited yet** |
 | · GTA V Enhanced (Steam 3240220), Adreno 830 devices | **not cited yet** |
 | · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet** |
-| · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet** |
+| · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet**; staged as TRD12 |
 | Levers | **not cited yet**; staged as YBD12, YBD13, YBD4 |
 | Contradictions with the earlier reports | **not cited yet** |
 | Dead ends | **not cited yet** |
@@ -525,11 +525,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | **not cited yet** |
 | Claims | **not cited yet** |
 | Verbatim quotes | **not cited yet** |
-| Measurement tables | **not cited yet** |
+| Measurement tables | **not cited yet**; staged as TRD13, TRD14, TRD15, TRD16 … |
 | · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | **not cited yet** |
 | · B. Runs with stated settings | **not cited yet** |
-| · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | **not cited yet** |
-| · D. Ratios | **not cited yet** |
+| · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | **not cited yet**; staged as research-fps-link7-04 |
+| · D. Ratios | **not cited yet**; staged as TRD13, TRD14, TRD15, TRD16 |
 | Levers | **not cited yet** |
 | Contradictions with the earlier reports | **not cited yet** |
 | Dead ends | **not cited yet** |
@@ -616,13 +616,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | **not cited yet** |
 | Claims | D4.31 |
-| Short verbatim quotes | **not cited yet** |
+| Short verbatim quotes | **not cited yet**; staged as TRD17, TRD18 |
 | Measurement tables | **not cited yet** |
 | · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | **not cited yet** |
 | · B. Lever effects | **not cited yet** |
 | · C. Sibling runners on Adreno 830 | **not cited yet** |
 | Every frame-rate or pacing setting (exact names) | **not cited yet** |
-| Levers | **not cited yet** |
+| Levers | **not cited yet**; staged as TPD1, TPD2, TPD3, TPD4 |
 | Contradictions with the earlier reports | **not cited yet** |
 | Dead ends | **not cited yet** |
 | Open questions | **not cited yet**; staged as YFD19 |
@@ -660,23 +660,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary: the earlier position on holding 30 fps | **not cited yet** |
-| Ledger (108 entries) | **not cited yet**; staged as research-fps-link7-02 |
+| Summary: the earlier position on holding 30 fps | **not cited yet**; staged as research-fps-link7-04 |
+| Ledger (108 entries) | **not cited yet**; staged as HD34, TPD5, TPD6, TPD7 … |
 | · A. Hardware and firmware facts | **not cited yet** |
-| · B. Stress tests, heat and the throttling timeline | **not cited yet** |
-| · C. Frame rates the earlier research expects to hold | **not cited yet** |
+| · B. Stress tests, heat and the throttling timeline | **not cited yet**; staged as HD34 |
+| · C. Frame rates the earlier research expects to hold | **not cited yet**; staged as TRD19 |
 | · D. Samsung software and clock controls | **not cited yet** |
-| · E. Android APIs (thermal headroom, ADPF, game mode, memory killer) | **not cited yet** |
+| · E. Android APIs (thermal headroom, ADPF, game mode, memory killer) | **not cited yet**; staged as TPD5 |
 | · F. Refresh rate and frame pacing | **not cited yet**; staged as research-fps-link7-02 |
-| · G. Coolers, charging and test conditions | **not cited yet** |
+| · G. Coolers, charging and test conditions | **not cited yet**; staged as research-fps-link5-05 |
 | · H. Memory on 12 GB and 16 GB | **not cited yet** |
-| · I. Measurement method and pass rules (the kit) | **not cited yet** |
+| · I. Measurement method and pass rules (the kit) | **not cited yet**; staged as TPD6, TPD7, TPD8 |
 | · J. On-device evidence so far | **not cited yet** |
-| Inconsistencies between reports | **not cited yet** |
-| Claims never sourced | **not cited yet** |
-| Open questions and planned experiments | **not cited yet** |
-| · Open questions | **not cited yet** |
-| · Experiments the earlier research planned (device track) | **not cited yet** |
+| Inconsistencies between reports | **not cited yet**; staged as research-fps-link5-05 |
+| Claims never sourced | **not cited yet**; staged as research-fps-link5-05 |
+| Open questions and planned experiments | **not cited yet**; staged as research-fps-link5-05 |
+| · Open questions | **not cited yet**; staged as research-fps-link5-05 |
+| · Experiments the earlier research planned (device track) | **not cited yet**; staged as research-fps-link5-05 |
 | What a new study should check first | **not cited yet** |
 
 ### notes/prior-gtav.md
@@ -689,8 +689,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | How to read it | **not cited yet** |
 | Summary: the earlier position on holding 30 fps | **not cited yet** |
-| Ledger | **not cited yet**; staged as YAD34, YAD35, YCD3, YCD4 … |
-| · 1. Position on holding 30 fps, targets and edition choice | **not cited yet** |
+| Ledger | **not cited yet**; staged as TRD20, YAD34, YAD35, YCD3 … |
+| · 1. Position on holding 30 fps, targets and edition choice | **not cited yet**; staged as research-fps-link7-04 |
 | · 2. Where the time goes | **not cited yet** |
 | · 3. Measurements and database figures | **not cited yet** |
 | · 4. Container, Wine and launcher settings | **not cited yet** |
@@ -699,15 +699,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 7. Vulkan driver and firmware | **not cited yet**; staged as YAD34, YAD35 |
 | · 8. In-game settings | **not cited yet** |
 | · 9. Phone, Android and Samsung settings | **not cited yet** |
-| · 10. Frame cap strategy | **not cited yet** |
+| · 10. Frame cap strategy | **not cited yet**; staged as TRD20 |
 | · 11. A/B list, protocols and pass/fail rules | **not cited yet** |
 | · 12. Reliability and crash causes | **not cited yet** |
 | · 13. Status of the owner's copy | **not cited yet** |
 | · 14. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet** |
 | Inconsistencies between reports | **not cited yet** |
-| Claims never sourced | **not cited yet** |
+| Claims never sourced | **not cited yet**; staged as TPD9 |
 | Open questions and planned experiments | **not cited yet** |
-| What a new study should check first | **not cited yet** |
+| What a new study should check first | **not cited yet**; staged as TRD21 |
 
 ### notes/prior-ocarina.md
 
@@ -718,13 +718,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary: the earlier position on holding 30 fps | **not cited yet**; staged as XXL4 |
-| Ledger | **not cited yet**; staged as XXL4, YFD20, YFD21, YFD22 |
+| Ledger | **not cited yet**; staged as RD18, XXL4, YFD20, YFD21 … |
 | · 1. Position and targets | **not cited yet** |
 | · 2. Bottleneck analysis | **not cited yet** |
 | · 3. Measurements | **not cited yet** |
 | · 4. Settings and their effect | **not cited yet** |
 | · 5. Frame caps and game speed | **not cited yet**; staged as XXL4 |
-| · 6. Thermal behaviour | **not cited yet** |
+| · 6. Thermal behaviour | **not cited yet**; staged as RD18 |
 | · 7. Memory limits that end sessions | **not cited yet** |
 | · 8. Frame generation and upscaling | **not cited yet** |
 | · 9. Drivers and mesh shaders | **not cited yet**; staged as YFD20, YFD21, YFD22 |
@@ -733,8 +733,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 12. Measurement plans and experiment designs in the reports | **not cited yet** |
 | · 13. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet** |
 | Inconsistencies between reports | **not cited yet**; staged as research-fps-link7-02 |
-| Claims never sourced | **not cited yet** |
-| Open questions and planned experiments | **not cited yet** |
+| Claims never sourced | **not cited yet**; staged as TRD22, TRD23 |
+| Open questions and planned experiments | **not cited yet**; staged as research-fps-link7-04 |
 | What a new study should check first | **not cited yet** |
 
 ### notes/verification/README.md
@@ -752,7 +752,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | **not cited yet** |
-| Corrections the final report needs | **not cited yet** |
+| Corrections the final report needs | **not cited yet**; staged as TRD24 |
 | New findings (not in the researcher's notes) | **not cited yet** |
 | Working notes | **not cited yet** |
 
@@ -764,7 +764,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Claims | **not cited yet** |
+| Claims | **not cited yet**; staged as YAD10 |
 | New findings | **not cited yet** |
 
 ### notes/verification/cross-memory-stability.verify.md
@@ -777,7 +777,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Verdict table | **not cited yet** |
 | New findings (not in the researcher's notes, or correcting them) | **not cited yet** |
-| Could not be opened | **not cited yet** |
+| Could not be opened | **not cited yet**; staged as research-fps-link7-04 |
 
 ### notes/verification/cross-pacing-measurement.verify.md
 
@@ -798,9 +798,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Verdicts | **not cited yet** |
-| Searches run to refute | **not cited yet** |
-| New findings | **not cited yet** |
+| Verdicts | **not cited yet**; staged as TPD10, TPD11 |
+| Searches run to refute | **not cited yet**; staged as research-fps-link5-05 |
+| New findings | **not cited yet**; staged as TPD12, TPD13, TPD14, TPD15 |
 
 ### notes/verification/device-fold7-thermal-envelope.verify.md
 
@@ -810,9 +810,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Claims | **not cited yet** |
+| Claims | **not cited yet**; staged as TPD16 |
 | New findings the researcher missed | **not cited yet** |
-| Tool notes | **not cited yet** |
+| Tool notes | **not cited yet**; staged as research-fps-link7-04 |
 
 ### notes/verification/device-samsung-software-levers.verify.md
 

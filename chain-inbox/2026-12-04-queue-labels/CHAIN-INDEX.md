@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 5; cited by the chain: 0; not cited: 5.
+- Files: 13; cited by the chain: 0; not cited: 13.
 - Sections: 0; in the chain: 0; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -11,9 +11,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - `research-12-fold7-heat-fix-link10.md`: research/12-fold7-heat-fix, link 10: is the runner a game to Samsung, the L4 questions and nine source lists
 - `research-12-fold7-heat-fix-link11.md`: research/12-fold7-heat-fix, link 11: upstream's GPU clock floor default (pull request 710)
+- `research-12-fold7-heat-fix-link17.md`: research/12-fold7-heat-fix, link 17: Samsung's settings worth using and worth testing
+- `research-12-fold7-heat-fix-link18.md`: research/12-fold7-heat-fix, link 18: the one-off warm-up and what the re-check found
 - `research-12-fold7-heat-fix-link5-01.md`: research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
 - `research-12-fold7-heat-fix-link5-02.md`: research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
 - `research-12-fold7-heat-fix-link5-05.md`: research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
+- `research-fps-link10-01.md`: research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
+- `research-fps-link5-03.md`: research/fps, link 5: coolers, charging, the reviewers' stress runs and adaptive caps
+- `research-fps-link5-04.md`: research/fps, link 5: the thermal envelope's comparisons and the watt budget's working
+- `research-fps-link5-05.md`: research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
+- `research-fps-link7-03.md`: research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
+- `research-fps-link7-04.md`: research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
 
 ## Files
 
@@ -22,7 +30,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/12-fold7-heat-fix, link 10: is the runner a game to Samsung, the L4 questions and nine source lists
 - **Labels used:** [F7] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 11 sections read; staged 5 data, 3 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 11 sections read; staged 5 data, 3 logic, 1 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link11.md
 
@@ -31,12 +39,26 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 1 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
 
+### research-12-fold7-heat-fix-link17.md
+
+- **Title:** research/12-fold7-heat-fix, link 17: Samsung's settings worth using and worth testing
+- **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 2 sections read; staged 14 data, 3 logic, 1 open items (not in the chain yet)
+
+### research-12-fold7-heat-fix-link18.md
+
+- **Title:** research/12-fold7-heat-fix, link 18: the one-off warm-up and what the re-check found
+- **Labels used:** [F7] [8E] [doc] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 2 sections read; staged 14 data, 4 logic, 1 open items (not in the chain yet)
+
 ### research-12-fold7-heat-fix-link5-01.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
 - **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 20 sections read; staged 28 data, 3 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 20 sections read; staged 29 data, 3 logic, 4 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-02.md
 
@@ -51,3 +73,45 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 17 sections read; staged 19 data, 4 logic, 2 open items (not in the chain yet)
+
+### research-fps-link10-01.md
+
+- **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 20 sections read; staged 58 data, 2 logic, 3 open items (not in the chain yet)
+
+### research-fps-link5-03.md
+
+- **Title:** research/fps, link 5: coolers, charging, the reviewers' stress runs and adaptive caps
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 15 sections read; staged 21 data, 2 logic, 1 open items (not in the chain yet)
+
+### research-fps-link5-04.md
+
+- **Title:** research/fps, link 5: the thermal envelope's comparisons and the watt budget's working
+- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 15 sections read; staged 30 data, 3 logic, 2 open items (not in the chain yet)
+
+### research-fps-link5-05.md
+
+- **Title:** research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
+- **Labels used:** [8E] [other] [doc] [vendor] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 15 sections read; staged 16 data, 3 logic, 1 open items (not in the chain yet)
+
+### research-fps-link7-03.md
+
+- **Title:** research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
+- **Labels used:** [8E] [other] [doc] [vendor] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 20 sections read; staged 32 data, 2 logic, 2 open items (not in the chain yet)
+
+### research-fps-link7-04.md
+
+- **Title:** research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
+- **Labels used:** [F7] [8E] [other] [doc] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 20 sections read; staged 24 data, 2 logic, 3 open items (not in the chain yet)
