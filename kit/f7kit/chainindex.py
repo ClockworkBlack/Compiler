@@ -22,9 +22,11 @@ INDEX_NAME = "CHAIN-INDEX.md"
 # One index per folder: (folder from the repository root, also its subfolders?).
 FIXED_FOLDERS: Tuple[Tuple[str, bool], ...] = (
     ("research", False),  # reports 01-11 and the pages at the top; each subfolder has its own index
-    ("kit/wine", True), ("kit/gamenative", True), ("kit/manifests", True),
+    ("kit/wine", True), ("kit/gamenative", True), ("kit/manifests", True), ("research/pool", False), ("expert", False),
 )
 # Not banana/: any pushed file under it starts a full Banana Native build, and an index changes with the chain.
+# Machine-written folders: their top level is indexed (FIXED_FOLDERS), not every generated file.
+GENERATED = (("research", "pool"), ("expert", "tools"))
 SUFFIXES = (".md", ".json", ".txt", ".tsv", ".log")
 SKIP_NAMES = (INDEX_NAME,)
 SKIP_PARTS = ("patches", "__pycache__", "tests", "node_modules")
@@ -38,9 +40,10 @@ def folders(root: Path) -> List[Tuple[Path, bool]]:
     for name, deep in FIXED_FOLDERS:
         if (root / name).is_dir():
             out.append((root / name, deep))
-    for base in ("research",):
+    for base in ("research", "expert", "chain-inbox"):
         if (root / base).is_dir():
-            out += [(d, True) for d in sorted((root / base).iterdir()) if d.is_dir()]
+            out += [(d, True) for d in sorted((root / base).iterdir())
+                    if d.is_dir() and (base, d.name) not in GENERATED]
     return out
 
 

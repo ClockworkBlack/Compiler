@@ -10,6 +10,7 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 - **The exam:** [chain/exam/](chain/exam/README.md), 52 questions answered from the chain alone and graded at the sources (3 Dec: 16 correct, 35 partly, none wrong; the fixes are folded in). Sit it again after a large change to the chain.
 - **The audit of 3 Dec:** [audit/2026-12-03/](audit/2026-12-03/README.md), every chain line checked at its sources, ratings per discipline and a fix queue, in order. Work the queue before adding to a full link.
 - **What changed in our sources:** [research/pool/DIGEST.md](research/pool/DIGEST.md), the same facts as JSON in `research/pool/data/` (`state.json` says when it last ran). Written by `kit/pool`: change `research/pool/registry/`, never the generated files. Check it before stating a project's newest release or a pull request's state.
+- **Staged for the chain:** [chain-inbox/](chain-inbox/) holds facts not yet folded into `chain/` or STATE.md (the Fold 7 runs of 3–4 Dec, and facts from the branches merged on 4 Dec). Fold a line in, then delete it there.
 - **Tools:**
   - `kit/`: the `f7` command line, manifests, the F7 Wine and GameNative patches;
   - `banana/`: the Banana Native F7 build.
@@ -30,7 +31,5 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 - **Keep the memory current.** When a session learns something that changes a fact, a status, a decision or an open item, update `research/STATE.md` in the same commit, and when you correct a stale statement anywhere, add a row to `research/STALE-FIXED.md`. Add a row to the corrections log in `README.md` when an earlier report is overturned.
 - **Keep the chain true.** When new data arrives or a conclusion moves, add or mark the line in its `chain/` link (never renumber or reuse an ID) in the same commit as the STATE.md change.
 - **Keep the indexes current.** Every research folder has a `CHAIN-INDEX.md`, written by `python3 kit/f7.py chain index --write`: each file and section against the chain lines that cite it. Run it after editing a report or a link, and read a folder's index before its reports.
-- **Tests:** `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`.
-- **Keep the memory current.** When a session learns something that changes a fact, a status, a decision or an open item, update `research/STATE.md` in the same commit, and when you correct a stale statement in a doc, add it to its "Stale statements fixed" table. Add a row to the corrections log in `README.md` when an earlier report is overturned.
 - **Tests:** `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`; the source pool: `cd kit/pool/tests && python3 -m unittest` (after `pip install -r kit/pool/requirements.txt`).
 - **Git:** push only to the branch the session is given; open a pull request only when the owner asks.

@@ -334,7 +334,7 @@ Driver Branch:
 [dm] [nvn] nvnCommandBufferSetComputeOverlapMode 0: the host runs compute in submission order
 [dm] MapMemory 0x4214efb000 <- 0x422ac3d000 +0x10000
 [dm] [vk] target 1280x720 VkFormat 122: 3710976 bytes (4.03 a texel)
-[dm] ToCalendarTime: first conversion 1796348858 → 2026-12-03 20:47 (time zone EST, offset -18000 s)
+[dm] ToCalendarTime: first conversion 1796348858 → 2026-12-03 20:47 (time zone removed)
 [dm] [vk] subgroup shaders (built for 64 lanes; the device's 64, 64-64, pinnable in 0x20, pinned in 0): vertex one lane, tess control one lane, tess evaluation one lane, geometry one lane, fragment as built, compute as built
 [dm] [vk] compute subgroup shuffles: the instruction (DM_VK_SHUFFLE_LDS=1: through workgroup memory)
 [dm] [vk] shader library /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/packs/0400486024DEC000/shaders/v-6eaa66f9f1e4/dmsh_vk.lib: 42848 shaders, 52863 modules, 695.5 MB (chain c87c663335cf, Vulkan chain 6eaa66f9f1e4, inputs 0a7aeafde2d0; 64-lane subgroups, storage buffers at 64)

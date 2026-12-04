@@ -1,0 +1,194 @@
+# Chain index: research/13-measurement-gaps
+
+Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
+
+- Files: 11; cited by the chain: 0; not cited: 11.
+- Sections: 75; in the chain: 0; not cited yet: 75.
+- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+
+## Files no chain line cites
+
+- `MERGE.md`: Merging report 13: how the chain works, what is already wired in, what is left
+- `README.md`: Report 13 (Claude): three measurement gaps: error bars, the CPU's share of the heat, and reading the GPU clock
+- `claims-ledger.md`: Report 13: claims ledger
+- `notes/README.md`: Working notes behind report 13
+- `notes/gap-cpu-heat-budget.md`: The CPU side of the heat budget: what the processor cores cost in watts, and how to read it without root
+- `notes/gap-error-bars.md`: Error bars on derived numbers: how sure each calculated figure is
+- `notes/gap-gpu-clock-readers.md`: Other ways to read the GPU clock: Perfetto, thermal service, sysfs and vendor tools, without root
+- `notes/verification/README.md`: Fact-check files
+- `notes/verification/gap-cpu-heat-budget.verify.md`: Verification of gap-cpu-heat-budget.md (the CPU side of the heat budget: watts per core, and what an unrooted shell can read)
+- `notes/verification/gap-error-bars.verify.md`: Verification of gap-error-bars.md (error bars on derived numbers: how sure each calculated figure is)
+- `notes/verification/gap-gpu-clock-readers.verify.md`: Verification of gap-gpu-clock-readers.md (other ways to read the GPU clock without root: Perfetto, thermal service, sysfs, vendor tools)
+
+## Files
+
+### MERGE.md
+
+- **Title:** Merging report 13: how the chain works, what is already wired in, what is left
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| 1. The chain this repository uses | **not cited yet** |
+| 2. Already wired in by this branch | **not cited yet** |
+| 3. Not applied: edits to the older reports | **not cited yet** |
+| 4. The STATE.md lines, for a conflicted merge | **not cited yet** |
+| 5. Check before merging | **not cited yet** |
+
+### README.md
+
+- **Title:** Report 13 (Claude): three measurement gaps: error bars, the CPU's share of the heat, and reading the GPU clock
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| 1. Bottom line | **not cited yet** |
+| 2. Error bars: what to change in how numbers are stated | **not cited yet** |
+| 3. The CPU side of the heat budget | **not cited yet** |
+| 4. Reading the GPU clock | **not cited yet** |
+| 5. What this changes | **not cited yet** |
+| 6. Limits | **not cited yet** |
+| 7. Files in this folder | **not cited yet** |
+
+### claims-ledger.md
+
+- **Title:** Report 13: claims ledger
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| How to read it | **not cited yet** |
+| Summary | **not cited yet** |
+| Gap-fill round of 4 December 2026 | **not cited yet** |
+| · Error bars on derived numbers | **not cited yet** |
+| · The CPU side of the heat budget | **not cited yet** |
+| · Other ways to read the GPU clock | **not cited yet** |
+| Further findings from the fact-checkers | **not cited yet** |
+
+### notes/README.md
+
+- **Title:** Working notes behind report 13
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Files | **not cited yet** |
+| Read with the fact-check | **not cited yet** |
+
+### notes/gap-cpu-heat-budget.md
+
+- **Title:** The CPU side of the heat budget: what the processor cores cost in watts, and how to read it without root
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes | **not cited yet** |
+| Measurement and working tables | **not cited yet** |
+| · A. One busy core, by clock (inferred from the tuner's table, base 1.0 W) | **not cited yet** |
+| · B. Device-tree model against the tuner's table (inferred) | **not cited yet** |
+| · C. What an unrooted adb shell can read (Android 16 source; all untested on the Fold 7 unless marked) | **not cited yet** |
+| · D. Worked estimates (inferred; every input labelled) | **not cited yet** |
+| Levers | **not cited yet** |
+| Readings to take once, on a cool phone | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/gap-error-bars.md
+
+- **Title:** Error bars on derived numbers: how sure each calculated figure is
+- **Labels used:** [8E] [other]
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes | **not cited yet** |
+| Working tables | **not cited yet** |
+| · A. The repository's derived numbers, with an honest interval (inferred) | **not cited yet** |
+| · B. How many frames, minutes and sessions (inferred) | **not cited yet** |
+| · C. Which unit to count | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/gap-gpu-clock-readers.md
+
+- **Title:** Other ways to read the GPU clock: Perfetto, thermal service, sysfs and vendor tools, without root
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Summary | **not cited yet** |
+| Claims | **not cited yet** |
+| Verbatim quotes | **not cited yet** |
+| What each source can and cannot show | **not cited yet** |
+| Recipes | **not cited yet** |
+| · A. The 30-minute low-overhead trace (GPU clock, CPU clock, thermal, battery) | **not cited yet** |
+| · B. The 20-second smoke test (no config file) | **not cited yet** |
+| · C. SQL (in the Perfetto UI's query box, or trace_processor_shell) | **not cited yet** |
+| · D. Without a computer | **not cited yet** |
+| · E. Overhead and heat of tracing | **not cited yet** |
+| The five-minute probe | **not cited yet** |
+| Levers | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet** |
+| Dead ends | **not cited yet** |
+| Open questions | **not cited yet** |
+| Sources | **not cited yet** |
+
+### notes/verification/README.md
+
+- **Title:** Fact-check files
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### notes/verification/gap-cpu-heat-budget.verify.md
+
+- **Title:** Verification of gap-cpu-heat-budget.md (the CPU side of the heat budget: watts per core, and what an unrooted shell can read)
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| 1. Verdicts | **not cited yet** |
+| 2. Statements as the final report should carry them | **not cited yet** |
+| 3. New findings | **not cited yet** |
+| 4. Pages to keep out of the report, and leads not opened | **not cited yet** |
+
+### notes/verification/gap-error-bars.verify.md
+
+- **Title:** Verification of gap-error-bars.md (error bars on derived numbers: how sure each calculated figure is)
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| 1. Verdicts | **not cited yet** |
+| 2. Statements as the final report should carry them | **not cited yet** |
+| 3. New findings | **not cited yet** |
+| 4. Pages to keep out of the report, and leads not opened | **not cited yet** |
+
+### notes/verification/gap-gpu-clock-readers.verify.md
+
+- **Title:** Verification of gap-gpu-clock-readers.md (other ways to read the GPU clock without root: Perfetto, thermal service, sysfs, vendor tools)
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| 1. Verdicts | **not cited yet** |
+| 2. Statements as the final report should carry them | **not cited yet** |
+| 3. New findings | **not cited yet** |
+| 4. Pages to keep out of the report, and leads not opened | **not cited yet** |

@@ -8,7 +8,7 @@ The owner's notes and readings for [2026-12-04-030731-fold7-oot-run-e-cooler.log
 - Cooler on its own magnetic sheet on the camera-side back, its own 40 W charger, Intelligent mode, lights off; attached after the start check passed. Phone unplugged, open, on a stand.
 - Room 69 °F (20.6 °C). **The apartment's AC ran for about 4–5 minutes before 3:34 and blew toward the phone**: a confound for the porch minutes 3:29–3:34.
 
-## Times (local, EST)
+## Times (local)
 
 | Time | What |
 |---|---|

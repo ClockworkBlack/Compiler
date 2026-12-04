@@ -2,7 +2,7 @@
 
     python3 chain-inbox/2026-12-04-fold7-runs/make_timeline.py
 
-Columns: run, log_line, clock (local time, EST, from the log's start time plus the pace windows), thermal,
+Columns: run, log_line, clock (local time, from the log's start time plus the pace windows), thermal,
 headroom, fps, draws, gpu_ms_p50, host_cpu_ms (the replay recording's own CPU time a frame), gpu_mhz_now,
 gpu_mhz_cap, cpu0_cap_mhz, cpu6_cap_mhz, floor, cap_fps.
 """

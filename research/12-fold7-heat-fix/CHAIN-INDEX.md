@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 33; cited by the chain: 14; not cited: 19.
-- Sections: 166; in the chain: 29; not cited yet: 137.
+- Files: 44; cited by the chain: 14; not cited: 30.
+- Sections: 175; in the chain: 29; not cited yet: 146.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -26,6 +26,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `evidence/W6-charging-and-battery-heat.md`: Evidence W6: Charging and battery heat
 - `evidence/W7-coolers-fans-cases.md`: Evidence W7: Coolers, fans, cases
 - `evidence/W8-what-the-emulation-community-does-about-heat.md`: Evidence W8: What the emulation community does about heat
+- `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt`: Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
+- `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log`: Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
+- `logs/2026-12-03-204735-fold7-oot-title-warmup.log`: Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
+- `logs/2026-12-03-meminfo.txt`: Text, 56 lines; first: MemTotal:       15465172 kB
+- `logs/2026-12-03-thermalservice.txt`: Text, 35 lines; first: IsStatusOverride: false
+- `logs/2026-12-04-013335-fold7-oot-run-a.log`: Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
+- `logs/2026-12-04-0214-thermalservice-after-run-a.txt`: Text, 35 lines; first: IsStatusOverride: false
+- `logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`: Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
+- `logs/2026-12-04-0342-thermalservice-after-run-e.txt`: Text, 35 lines; first: IsStatusOverride: false
+- `logs/2026-12-04-run-a-notes.md`: Run A, 4 December 2026: the baseline (bare phone, no cooler)
+- `logs/2026-12-04-run-e-notes.md`: Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
 - `sources.md`: Sources
 
 ## Files
@@ -457,6 +468,87 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** Log, 1599 lines; first: [nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
 - **Labels used:** none
 - **Cited as a whole by:** D2.19, D3.23, D7.34, D10.51, D11.13, D11.18, D11.19, M11.13, D14.8, M14.14, D19.51
+
+### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt
+
+- **Title:** Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log
+
+- **Title:** Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-03-204735-fold7-oot-title-warmup.log
+
+- **Title:** Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-03-meminfo.txt
+
+- **Title:** Text, 56 lines; first: MemTotal:       15465172 kB
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-03-thermalservice.txt
+
+- **Title:** Text, 35 lines; first: IsStatusOverride: false
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-04-013335-fold7-oot-run-a.log
+
+- **Title:** Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-04-0214-thermalservice-after-run-a.txt
+
+- **Title:** Text, 35 lines; first: IsStatusOverride: false
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-04-030731-fold7-oot-run-e-cooler.log
+
+- **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-04-0342-thermalservice-after-run-e.txt
+
+- **Title:** Text, 35 lines; first: IsStatusOverride: false
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-04-run-a-notes.md
+
+- **Title:** Run A, 4 December 2026: the baseline (bare phone, no cooler)
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Set-up | **not cited yet** |
+| Times (local) | **not cited yet** |
+| Read from the log | **not cited yet** |
+| After | **not cited yet** |
+
+### logs/2026-12-04-run-e-notes.md
+
+- **Title:** Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+| Section | Chain lines |
+|---|---|
+| Set-up | **not cited yet** |
+| Times (local) | **not cited yet** |
+| Read from the log | **not cited yet** |
+| After | **not cited yet** |
+| Also stored | **not cited yet** |
 
 ### sources.md
 

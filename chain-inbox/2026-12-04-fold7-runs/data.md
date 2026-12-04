@@ -1,6 +1,6 @@
 # Data: the Fold 7 sittings of 3 and 4 December 2026
 
-Staged for the chain (see [README.md](README.md)). Every line is [F7]: measured on the owner's Galaxy Z Fold 7, SM-F966U1, F7 build `3924821`, Ocarina of Time, Qualcomm system driver 512.800.39. A dash in the Source column marks a line that records missing data. Times are local (EST).
+Staged for the chain (see [README.md](README.md)). Every line is [F7]: measured on the owner's Galaxy Z Fold 7, SM-F966U1, F7 build `3924821`, Ocarina of Time, Qualcomm system driver 512.800.39. A dash in the Source column marks a line that records missing data. Times are local.
 
 Short source names: **A** = `research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log`, **E** = `…/2026-12-04-030731-fold7-oot-run-e-cooler.log`, **W** = `…/2026-12-03-204735-fold7-oot-title-warmup.log`, **T** = [timeline.tsv](timeline.tsv) (one row a five-second pace line of W, A and E), **R** = [readings.tsv](readings.tsv), **C** = [charging-events.tsv](charging-events.tsv), **notes A / E** = the owner's run notes in that logs folder.
 

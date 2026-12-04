@@ -335,7 +335,7 @@ Driver Branch:
 [dm] [nvn] WindowCrop 0,0 1280x720
 [dm] [nvn] nvnCommandBufferSetComputeOverlapMode 0: the host runs compute in submission order
 [dm] [vk] target 1280x720 VkFormat 122: 3710976 bytes (4.03 a texel)
-[dm] ToCalendarTime: first conversion 1796366018 → 2026-12-04 01:33 (time zone EST, offset -18000 s)
+[dm] ToCalendarTime: first conversion 1796366018 → 2026-12-04 01:33 (time zone removed)
 [dm] [nvn] frame step cap 0 → 30 fps at present 1
 [dm] [nvn] call counts off (DM_NVN_COUNT=1 turns them on)
 [dm] [vk] subgroup shaders (built for 64 lanes; the device's 64, 64-64, pinnable in 0x20, pinned in 0): vertex one lane, tess control one lane, tess evaluation one lane, geometry one lane, fragment as built, compute as built
