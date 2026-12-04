@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 113; pass: 113; fail: 0.
+- Staged lines: 115; pass: 115; fail: 0.
 - Lines that touch an existing chain line (compare them first): 5.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
@@ -24,7 +24,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 7 | 123 | 21 |
+| research | 7 | 124 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -47,7 +47,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | expert/dxvk | 269 | 0 | 11 |
 | expert/fex | 247 | 0 | 8 |
 | expert/mesa | 294 | 0 | 2 |
-| chain-inbox/2026-12-04-fold7-runs | 6 | 5 | 2 |
+| chain-inbox/2026-12-04-fold7-runs | 7 | 4 | 2 |
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1542 | 897 | 220 |
+| all | 1543 | 897 | 220 |

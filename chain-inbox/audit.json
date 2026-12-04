@@ -461,36 +461,43 @@
    "notes": []
   },
   {
-   "id": "RC1",
-   "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:24",
+   "id": "RL11",
+   "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:19",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "RC2",
+   "id": "RC1",
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:25",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "RC3",
+   "id": "RC2",
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:26",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "RC4",
+   "id": "RC3",
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:27",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "RC5",
+   "id": "RC4",
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RC5",
+   "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:29",
    "ok": true,
    "problems": [],
    "notes": []
@@ -545,8 +552,15 @@
    "notes": []
   },
   {
-   "id": "RO8",
+   "id": "RO9",
    "where": "chain-inbox/2026-12-04-fold7-runs/open.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RO8",
+   "where": "chain-inbox/2026-12-04-fold7-runs/open.md:15",
    "ok": true,
    "problems": [],
    "notes": []
@@ -900,7 +914,7 @@
  "queue": {
   "research": {
    "ready": 7,
-   "needs a label": 123,
+   "needs a label": 124,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -1014,8 +1028,8 @@
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-fold7-runs": {
-   "ready": 6,
-   "needs a label": 5,
+   "ready": 7,
+   "needs a label": 4,
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-merged-branches": {

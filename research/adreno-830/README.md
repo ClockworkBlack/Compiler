@@ -614,7 +614,7 @@ adb pull /data/misc/perfetto-traces/gpu.perfetto-trace
 
 In order of value for effort ([Power] "What the kit could add"):
 1. `gpu_clock_stats`, `thermal_time` and `ifpc_count` at the start and end of every `f7 bench` run, with the share of work per step.
-2. Both caps in every sample: `max_pwrlevel`, `min_pwrlevel` and `thermal_pwrlevel` beside `max_gpuclk`.
+2. Both caps in every sample: `max_pwrlevel`, `min_pwrlevel` and `thermal_pwrlevel` beside `max_gpuclk`. *Done in part 4 Dec 2026:* `heat check`, `heat wait` and `bench` read `thermal_pwrlevel` and `max_pwrlevel` each sample (adb read both on the Fold 7 on 3 Dec, `gpuclk` refused; [chain-inbox](../../chain-inbox/2026-12-04-fold7-runs/data.md), RD4), and `f7 doctor` keeps both answers; `min_pwrlevel` is not read. Whether the level rises as the cap falls on this phone is staged as RO9.
 3. Busy from `gpubusy` once a second; treat "0 0" as "GPU asleep at the read", not idle.
 4. The GPU's own `temp` beside the battery temperature.
 5. A per-step memory-vote table in `heatlog.py`.
