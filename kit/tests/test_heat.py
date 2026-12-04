@@ -211,7 +211,7 @@ class RunnerLogTest(unittest.TestCase):
         rep, text = judge(cool)
         self.assertEqual(rep["verdict"], "cool")
         self.assertEqual(kinds(rep, "It is not heat"), ["note"])
-        self.assertIn("logged at thermal status 0 on a Galaxy S25+", text)
+        self.assertIn("even at thermal status 0 (headroom about 0.80 on a Galaxy S25+", text)
         self.assertNotIn("two Galaxy S25", text)
         self.assertIn("too short to tell whether the phone was warming", text)   # 60 s of pace lines
         # A warm start with the same pair: the warm-start warning plus the note. WARM, not HOT.
