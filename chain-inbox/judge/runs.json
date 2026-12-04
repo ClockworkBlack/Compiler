@@ -1217,6 +1217,541 @@
     "used_tokens": 0,
     "used_credits": 4.6122
    }
+  },
+  {
+   "run": "47417539045",
+   "at": "2026-12-04T20:20:37Z",
+   "mode": "measure",
+   "requested_model": "auto",
+   "models": [
+    "auto"
+   ],
+   "prompt_version": "j3",
+   "golden": {
+    "b5": {
+     "batch": 5,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9333,
+        "n": 15,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 1
+       },
+       "one_fact": {
+        "agree": 1.0,
+        "n": 15,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0
+       },
+       "faithful": {
+        "agree": 0.9333,
+        "n": 15,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 1
+       },
+       "chain": {
+        "agree": 0.8667,
+        "n": 15,
+        "cannot_tell_agree": 0.0,
+        "cannot_tell_n": 1
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.8833,
+        "n": 60,
+        "cannot_tell_agree": 0.5,
+        "cannot_tell_n": 4
+       },
+       "one_fact": {
+        "agree": 0.95,
+        "n": 60,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0
+       },
+       "faithful": {
+        "agree": 0.95,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4
+       },
+       "chain": {
+        "agree": 0.95,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.8933,
+        "n": 75,
+        "cannot_tell_agree": 0.6,
+        "cannot_tell_n": 5
+       },
+       "one_fact": {
+        "agree": 0.96,
+        "n": 75,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0
+       },
+       "faithful": {
+        "agree": 0.9467,
+        "n": 75,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5
+       },
+       "chain": {
+        "agree": 0.9333,
+        "n": 75,
+        "cannot_tell_agree": 0.8,
+        "cannot_tell_n": 5
+       }
+      }
+     },
+     "gate": false,
+     "misses": [
+      {
+       "id": "G01",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt identifies client logs but does not say whose device produced them."
+      },
+      {
+       "id": "G15",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines two independently reportable measurements: screen size and pixel resolution."
+      },
+      {
+       "id": "G22",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines the CPU-headroom estimate with a separate GPU-limit finding."
+      },
+      {
+       "id": "B11",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "It gives one FPS comparison for the AYN Thor build pair."
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidate reports about 4% slower on the same device and game."
+      },
+      {
+       "id": "B31",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidate also identifies the loaded DLL as DXVK’s."
+      },
+      {
+       "id": "B33",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates concern refresh rate and thermal behavior, not pipeline or draw effects."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt does not specify the Fold 7 as the device for this recommendation."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates discuss other driver choices and fixes, not the KGSL wait fix."
+      },
+      {
+       "id": "U01",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The 5.7 FPS result and disabled-WINEESYNC condition match, but the excerpt does not identify GTA V."
+      },
+      {
+       "id": "U02",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The RAM figure and 1080p condition match, but the excerpt does not identify GTA V."
+      },
+      {
+       "id": "U03",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The crash count and TSO condition match, but the excerpt does not identify GTA V."
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt attributes the measured gain to the Fold 7, not another 8 Elite device."
+      },
+      {
+       "id": "U05",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt attributes the measured result to the Fold 7, not different hardware."
+      },
+      {
+       "id": "U06",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not give the 52.3% figure or say where it came from."
+      },
+      {
+       "id": "U07",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not give the frame-rate figure or identify its source."
+      },
+      {
+       "id": "U08",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not give these frame rates or their measurement origin."
+      },
+      {
+       "id": "U09",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not state where this finding came from."
+      },
+      {
+       "id": "U10",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not give this performance finding or its measurement origin."
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "Candidates concern DXGI memory and budget figures, not this BN heap reading."
+      }
+     ],
+     "used": {
+      "calls": 15,
+      "tokens": 0,
+      "credits": 2.9482,
+      "minutes": 3.47,
+      "tokens_per_line": 0.0,
+      "tokens_per_verdict": 0.0,
+      "retries": 0
+     }
+    },
+    "b15": {
+     "batch": 15,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9333,
+        "n": 15,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 1
+       },
+       "one_fact": {
+        "agree": 0.9333,
+        "n": 15,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 15,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 1
+       },
+       "chain": {
+        "agree": 0.8,
+        "n": 15,
+        "cannot_tell_agree": 0.0,
+        "cannot_tell_n": 1
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4
+       },
+       "one_fact": {
+        "agree": 0.9333,
+        "n": 60,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4
+       },
+       "chain": {
+        "agree": 0.9167,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.9067,
+        "n": 75,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5
+       },
+       "one_fact": {
+        "agree": 0.9333,
+        "n": 75,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 75,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5
+       },
+       "chain": {
+        "agree": 0.8933,
+        "n": 75,
+        "cannot_tell_agree": 0.8,
+        "cannot_tell_n": 5
+       }
+      }
+     },
+     "gate": false,
+     "misses": [
+      {
+       "id": "G01",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt identifies the log entry but does not say whose phone produced it."
+      },
+      {
+       "id": "G15",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "Screen size and pixel resolution are distinct quantities that could stand separately."
+      },
+      {
+       "id": "G21",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines the driver's library state with async-fork benefits and their visual tradeoff."
+      },
+      {
+       "id": "B11",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "It gives one measured three-value comparison on the same device and build setup."
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "It gives one screen specification with a size and matching pixel dimensions."
+      },
+      {
+       "id": "B16",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "It states one inferred GMEM allocation quantity for Turnip."
+      },
+      {
+       "id": "B18",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The clock table and memory-request conclusion come from source documentation, not the line's [doc] label? The label is [doc], so should pass? Wait: source and line origin doc for both, so pass."
+      },
+      {
+       "id": "B20",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate discusses the switch generally but gives no matching OnePlus 30-to-20 result."
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate concerns Turnip’s ray-tracing support, a different driver context."
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "One candidate agrees, while the other reports a comparison on a different device and software version."
+      },
+      {
+       "id": "B30",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The candidates discuss loader availability and app use, not whether this driver offers the extension."
+      },
+      {
+       "id": "B31",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidate confirms the DLL is DXVK’s."
+      },
+      {
+       "id": "B33",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates describe other unfolding observations, not this Ocarina test."
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The candidates do not state whether the driver has the KGSL wait fix."
+      },
+      {
+       "id": "U06",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not mention the S25 Ultra measurement or its origin."
+      },
+      {
+       "id": "U07",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not tie the claimed FPS result to any device."
+      },
+      {
+       "id": "U08",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not include this measurement or identify its source."
+      },
+      {
+       "id": "U09",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not identify the device behind this finding."
+      },
+      {
+       "id": "U10",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt does not include the FEX finding or identify its measurement source."
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The candidate concerns DXGI-reported video memory, not Banana Native's image heap."
+      }
+     ],
+     "used": {
+      "calls": 5,
+      "tokens": 0,
+      "credits": 1.8931,
+      "minutes": 2.56,
+      "tokens_per_line": 0.0,
+      "tokens_per_verdict": 0.0,
+      "retries": 0
+     }
+    }
+   },
+   "staged": {},
+   "stopped": "",
+   "gate": false,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 120,
+    "tokens": 1500000,
+    "credits": 30.0,
+    "used_minutes": 6.02,
+    "used_calls": 20,
+    "used_tokens": 0,
+    "used_credits": 4.8413
+   }
   }
  ]
 }
