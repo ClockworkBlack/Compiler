@@ -45,3 +45,8 @@ ab60de76d32127d1e0eedd3e63c0d9bc49af0b35	dm/gfx/vk_android/vka_auto.h dm/gfx/vk_
 # left out (the Makefile differs on v0.3.54); patch 0004 adds the test's rule.
 2d8a13d3208a29d03b44a4e8553fb136b9406ccc	dm/gfx/vk_android/vka_pworder.h dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_ctl.c dm/host/tests/t_android_pworder.c docs/env_switches.tsv docs/advanced_settings.tsv	refs/pull/697/head	docs/env_switches.tsv docs/advanced_settings.tsv
 745b029c076b2a7f52da63fc10de923c1650e89f	dm/gfx/vk_android/vka_pso.c	refs/pull/697/head
+# PR #710 (merged 30 Nov 2026, closes #683): with DM_VK_GPU_FLOOR unset the GPU clock floor is 0 (the driver's governor) where it is the KGSL
+# constraint on a host-DCVS kernel, as on the Fold 7 with Qualcomm's driver; Game settings › Keep GPU clock up turns it back on at 100. Only the
+# floor and its docs: the per-game keep_gpu recommendation (Java, recommend.py, a Mario Tennis profile) is left out. It replaces our patch 0005
+# (withdrawn 4 Dec 2026), whose floor that follows the frame sat at 100 % in every play window of 3-4 Dec, as #683 found on other phones.
+024b2509d82e4341df886b0f02c477ebdc5e12e2	dm/gfx/vk_android/vka_dev.c docs/env_switches.tsv docs/reference/frame-rate.md docs/agents/symptoms.md	refs/pull/710/head	docs/env_switches.tsv

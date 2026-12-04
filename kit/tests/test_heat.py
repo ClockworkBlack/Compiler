@@ -86,7 +86,7 @@ def phone(status=0, skin=30.0, battery=29.0, level=70, charge_status=3, ac="fals
           caps=((3532800, 3532800), (4473600, 4473600)), gpu=(160000000, 1200000000), gpu_steps="",
           headroom="cmd: Can't find service: thermalservice", mem_kb=9000000, swap_total_kb=20971520,
           swap_free_kb=20000000, override="false", skin_thresholds="NaN, 39.0, 41.0, 43.0, 45.0, 47.0, 55.0",
-          more_temps="", more_thresholds="", battery_section=True):
+          more_temps="", more_thresholds="", battery_section=True, gpu_levels=None):
     cpu = "".join(f"/sys/devices/system/cpu/cpufreq/policy{i * 6} {cap} {top}\n" for i, (cap, top) in enumerate(caps))
     bat = (f"  AC powered: {ac}\n  USB powered: {usb}\n  Wireless powered: {wireless}\n"
            f"  status: {charge_status}\n  level: {level}\n  temperature: {int(battery * 10)}\n") if battery_section else ""
@@ -97,6 +97,7 @@ def phone(status=0, skin=30.0, battery=29.0, level=70, charge_status=3, ac="fals
             + "@@BATTERY\n" + bat
             + "@@CPU\n" + cpu
             + "@@GPU\n" + "".join(f"{x}\n" for x in gpu)
+            + ("@@GPULEVEL\n" + "".join(f"{k} {v}\n" for k, v in gpu_levels.items()) if gpu_levels else "")
             + f"@@GPUSTEPS\n{gpu_steps}\n"
             + f"@@MEM\nMemAvailable:   {mem_kb} kB\nSwapTotal:      {swap_total_kb} kB\nSwapFree:       {swap_free_kb} kB\n"
             + "@@END\n")
@@ -802,12 +803,28 @@ def floor_log(device_line, floors):
 
 
 class ReviewFixesTest(unittest.TestCase):
-    def test_build3_floor_that_follows_the_frame_is_fine(self):
+    def test_build3_floor_that_follows_the_frame_points_to_build5_when_it_pins(self):
+        # 4 Dec 2026: patch 0005's floor sat at 100 % in every play window, so it is a note, not an ok
         rep, text = judge(floor_log(FOLLOWS, ["KGSL 0 % (0)"] * 12 + ["KGSL 100 % (0)"] * 12))
         self.assertEqual(rep["verdict"], "cool")
-        self.assertEqual(kinds(rep, "followed the frame"), ["ok"])
+        self.assertEqual(kinds(rep, "followed the frame"), ["note"])
         self.assertIn("12 windows at 0 % (the driver's governor), 12 at 100 %", text)
+        self.assertIn("#683", text)
+        self.assertIn("F7 build 5 replaces it with upstream PR #710", text)
         self.assertNotIn("DM_VK_GPU_FLOOR=0", text)
+        rep, text = judge(floor_log(FOLLOWS, ["KGSL 0 % (0)"] * 24))
+        self.assertEqual(kinds(rep, "followed the frame"), ["ok"])
+        self.assertIn("none at 100 %", text)
+
+    def test_pr710_floor_off_by_default_and_on_with_keep_gpu_clock_up(self):
+        on = FLOOR_OFF.replace("host DCVS: highest clock only, so off unless Keep GPU clock up (DM_VK_ADPF_SPAN_ANY) or "
+                               "DM_VK_GPU_FLOOR is set)", "host DCVS: highest clock only; on with Keep GPU clock up)")
+        self.assertIn("on with Keep GPU clock up)", on)
+        rep, text = judge(floor_log(on.split("[dm] [vk] swapchain")[0], ["KGSL 100 % (0)"] * 24))
+        self.assertEqual(kinds(rep, "Keep GPU clock up is on, so the GPU stays"), ["note"])
+        self.assertNotIn("Use F7 build", text)
+        rep, text = judge(floor_log(FLOOR_OFF.split("[dm] [vk] swapchain")[0], ["KGSL 0 % (0)"] * 24))
+        self.assertNotIn("highest clock the system allows", text)
 
     def test_build3_floor_held_fixed_says_how_to_free_it(self):
         rep, text = judge(floor_log(FIXED, ["KGSL 100 % (0)"] * 24))
@@ -815,10 +832,10 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertIn("in every scene", text)
         self.assertNotIn("DM_VK_GPU_FLOOR=0", text)
 
-    def test_old_floor_advice_names_build3_and_counts_windows(self):
+    def test_old_floor_advice_names_build5_and_counts_windows(self):
         rep, text = judge(floor_log(OLD, ["KGSL 100 % (0)"] * 24))
         self.assertIn("in every scene", text)
-        self.assertIn("Use F7 build 3 or later", text)
+        self.assertIn("Use F7 build 5 or later", text)
         rep, text = judge(floor_log(OLD, ["KGSL 100 % (0)"] * 20 + ["KGSL 0 % (0)"] * 4))
         self.assertIn("in 20 of 24 windows (GPU clock floor", text)
         self.assertNotIn("every scene", text)
@@ -1025,3 +1042,51 @@ class PhoneReviewFixesTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# ── 4 December 2026: the GPU's heat level over adb, and swap after a restart ─────────
+
+DENIED = ("cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied",
+          "cat: /sys/class/kgsl/kgsl-3d0/max_gpuclk: Permission denied")
+
+
+class GpuLevelAndSwapTest(unittest.TestCase):
+    def test_heat_level_is_judged_when_the_clock_is_not_readable(self):
+        r = heat.parse(phone(gpu=DENIED, gpu_levels={"thermal_pwrlevel": 0, "max_pwrlevel": 0}))
+        self.assertEqual((r["gpu_cap_mhz"], r["gpu_heat_level"], r["gpu_user_level"]), (None, 0, 0))
+        v = heat.judge(r)
+        self.assertTrue(v["ready"])
+        self.assertTrue(any("GPU heat level 0" in x for x in v["ok"]))
+        r = heat.parse(phone(gpu=DENIED, gpu_levels={"thermal_pwrlevel": 4, "max_pwrlevel": 0}))
+        v = heat.judge(r)
+        self.assertFalse(v["ready"])
+        self.assertTrue(v["clocks_only"])
+        self.assertTrue(any("heat cap is at level 4" in x for x in v["wait"]))
+
+    def test_user_cap_is_noted_and_an_unreadable_level_changes_nothing(self):
+        v = heat.judge(heat.parse(phone(gpu=DENIED, gpu_levels={"thermal_pwrlevel": 0, "max_pwrlevel": 2})))
+        self.assertTrue(any("user cap (max_pwrlevel) is at level 2" in x for x in v["note"]))
+        r = heat.parse(phone(gpu=DENIED, gpu_levels={"thermal_pwrlevel": "cat: Permission denied"}))
+        self.assertIsNone(r["gpu_heat_level"])
+        self.assertTrue(any("not readable over adb" in x for x in heat.judge(r)["note"]))
+
+    def test_a_cap_that_is_readable_still_wins(self):
+        r = heat.parse(phone(gpu=(160000000, 1200000000), gpu_levels={"thermal_pwrlevel": 3, "max_pwrlevel": 0}))
+        v = heat.judge(r)
+        self.assertTrue(v["ready"])
+        self.assertFalse(any("heat cap is at level" in x for x in v["wait"]))
+
+    def test_swap_a_fresh_restart_leaves_is_not_a_fix(self):
+        total = 20971520
+        rested = heat.judge(heat.parse(phone(swap_free_kb=total - 4706 * 1024)))   # 4 Dec, after a restart
+        self.assertFalse(any("compressed swap" in x for x in rested["fix"]))
+        busy = heat.judge(heat.parse(phone(swap_free_kb=total - 8000 * 1024)))
+        msg = [x for x in busy["fix"] if "compressed swap" in x]
+        self.assertEqual(len(msg), 1)
+        self.assertIn("more than a fresh restart leaves", msg[0])
+        self.assertIn("Close them or restart the phone", msg[0])
+
+    def test_gpu_levels_reader(self):
+        self.assertEqual(thermal.gpu_levels("thermal_pwrlevel 0\nmax_pwrlevel 0\n"), {"heat": 0, "user": 0})
+        self.assertEqual(thermal.gpu_levels("thermal_pwrlevel cat: x: Permission denied\n"), {"heat": None, "user": None})
+        self.assertEqual(thermal.gpu_levels(""), {"heat": None, "user": None})

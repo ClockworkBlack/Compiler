@@ -118,6 +118,23 @@ def power_watts(current_now: Optional[int], voltage_now: Optional[int]) -> Optio
     return round(amps * volts, 3)
 
 
+# KGSL's power levels, read over adb where gpuclk and max_gpuclk are not (the Fold 7 on F966U1UES5AYJ3, 3 Dec 2026:
+# gpuclk Permission denied, thermal_pwrlevel and max_pwrlevel readable). Level 0 is the top step; a higher number
+# is a lower step. thermal_pwrlevel is the cap the kernel's cooling device sets (heat), max_pwrlevel the user cap.
+GPU_LEVEL_SCRIPT = ("for f in thermal_pwrlevel max_pwrlevel; do "
+                    "echo \"$f $(cat /sys/class/kgsl/kgsl-3d0/$f 2>&1)\"; done; ")
+
+
+def gpu_levels(text: str) -> Dict[str, Optional[int]]:
+    """{'heat': thermal_pwrlevel, 'user': max_pwrlevel} from GPU_LEVEL_SCRIPT's output; None where not readable."""
+    out: Dict[str, Optional[int]] = {"heat": None, "user": None}
+    for ln in (text or "").splitlines():
+        m = re.match(r"\s*(thermal_pwrlevel|max_pwrlevel)\s+(\d+)\s*$", ln)
+        if m:
+            out["heat" if m.group(1) == "thermal_pwrlevel" else "user"] = int(m.group(2))
+    return out
+
+
 def status_name(n: Optional[int]) -> str:
     if n is None:
         return "?"

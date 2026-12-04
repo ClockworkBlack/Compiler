@@ -294,7 +294,7 @@ Android 16's CPU and GPU headroom queries exist in the NDK. Whether Samsung's bu
   - returns "ENOTSUP if API or requested params is unsupported";
   - each call does "at least one synchronous binder transaction that can take more than 1ms. So it's not recommended to call or wait for this on critical threads."
 - **On another Samsung,** `dumpsys performance_hint` read "Hint Session Support: false" — repository, [levers row 04](../../fps/notes/device-samsung-software-levers.md) (Tab S8 Ultra, One UI 8; GitHub issue of 28 Sep 2026).
-- **Banana Native's own switches** — repository, [banana/patches/0005](../../../banana/patches/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch) (switch-table context lines):
+- **Banana Native's own switches** — repository, [banana/patches/0005](../../../banana/withdrawn/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch) (switch-table context lines):
   - `DM_VK_ADPF_GPU`: "ADPF work duration reports leave out the frame's GPU time (with `1` they carry it when the platform has `AWorkDuration`, and then the `DM_VK_ADPF_SPAN` span)";
   - `DM_VK_ADPF_PIPELINE`: "the ADPF session is made plainly instead of as part of the graphics pipeline (`ASessionCreationConfig_setGraphicsPipeline`, API 36; a session the platform refuses as one is made plainly)".
 

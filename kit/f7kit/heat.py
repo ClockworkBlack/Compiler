@@ -24,7 +24,12 @@ from .heatlog import (CAP_FREE, GPU_STEPS_MHZ, GPU_TOP_MHZ, SAMSUNG_APP_CEILING_
 
 BATTERY_OK_C = START_OK_BATTERY_C   # the kit's cool-down target since report 06; not yet tuned on a rested Fold 7
 MEM_OK_MIB = 8000            # the game adds about 6 GiB after its first frame; under 4.6 GiB free it compiles one at a time
-SWAP_BUSY_MIB = 4000         # this much already in compressed swap: other apps are holding memory
+# More than a fresh restart leaves in compressed swap: other apps are holding memory. On 4 Dec 2026 a restart left
+# 4,706 MiB on the Fold 7 [F7] (chain-inbox 2026-12-04-fold7-runs, RD7), and sessions began at 2.9-4.7 GiB, so the
+# old mark of 4,000 failed rested phones and its advice (restart) did not clear it. One restart's reading: retune it
+# from more.
+SWAP_BUSY_MIB = 6000
+SWAP_AFTER_RESTART_MIB = 4706
 UNREAD_LIMIT = 3             # heat wait stops after this many readings in a row with no thermal reading
 FROM_ANDROID = "Android's forecast"
 FROM_SKIN = "estimated from the skin sensor"
@@ -36,6 +41,7 @@ CHECK_SCRIPT = (
     "echo @@CPU; for p in /sys/devices/system/cpu/cpufreq/policy*; do "
     "echo \"$p $(cat $p/scaling_max_freq 2>&1) $(cat $p/cpuinfo_max_freq 2>&1)\"; done; "
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_gpuclk 2>&1; "
+    "echo @@GPULEVEL; " + thermal.GPU_LEVEL_SCRIPT +
     "echo @@GPUSTEPS; cat /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies 2>&1; "
     "echo @@MEM; grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo 2>&1; "
     "echo @@END"
@@ -114,6 +120,7 @@ def parse(text: str) -> Dict:
             caps.append({"policy": m.group(1), "cap_mhz": cap_v, "top_mhz": top_v})
     gpu_now, gpu_cap_hz = _gpu_clocks(sec.get("GPU", ""))
     gpu_cap = gpu_cap_hz // 1_000_000 if gpu_cap_hz else None
+    levels = thermal.gpu_levels(sec.get("GPULEVEL", ""))
     mem = {k: int(v) // 1024 for k, v in re.findall(r"(MemAvailable|SwapTotal|SwapFree):\s+(\d+) kB", sec.get("MEM", ""))}
     wall = bool(bat.get("ac_powered"))
     wireless = bool(bat.get("wireless_powered"))
@@ -134,6 +141,7 @@ def parse(text: str) -> Dict:
         "cpu_caps": caps,
         "gpu_mhz": gpu_now // 1_000_000 if gpu_now else None, "gpu_cap_mhz": gpu_cap,
         "gpu_top_mhz": _gpu_top_mhz(sec.get("GPUSTEPS", ""), gpu_cap),
+        "gpu_heat_level": levels["heat"], "gpu_user_level": levels["user"],
         "mem_available_mib": mem.get("MemAvailable"),
         "swap_used_mib": (mem["SwapTotal"] - mem["SwapFree"]) if "SwapTotal" in mem and "SwapFree" in mem else None,
     }
@@ -233,8 +241,17 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
     elif cap:
         note.append(f"The GPU clock cap reads {cap} MHz, but this GPU's top clock is not known over adb (not one of the "
                     "known clock steps, and the kernel's list is not readable), so it is not judged.")
+    elif r.get("gpu_heat_level") is not None:
+        lv = r["gpu_heat_level"]
+        if lv > 0:      # the kernel's cooling device holds the GPU below its top step
+            clocks.append(f"The GPU's heat cap is at level {lv} (thermal_pwrlevel; 0 is the top clock): wait for 0.")
+        else:
+            ok.append("GPU heat level 0 (thermal_pwrlevel): no heat cap on the GPU. Its clock is not readable over adb.")
     else:
         note.append("The GPU clock cap is not readable over adb on this firmware; the runner's own pace line shows it.")
+    if r.get("gpu_user_level"):
+        note.append(f"The GPU's user cap (max_pwrlevel) is at level {r['gpu_user_level']}, not 0: something has "
+                    "lowered its top step. Note it with the session.")
     power, status = r.get("power"), r.get("charge_status")
     if power is None:
         note.append("The charger state was not read (no battery section in the reading).")
@@ -259,7 +276,8 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
         fix.append(f"Only {m} MiB of memory is available: restart the phone or close other apps (aim for {MEM_OK_MIB} or more).")
     s = r.get("swap_used_mib")
     if s is not None and s > SWAP_BUSY_MIB:
-        fix.append(f"{s} MiB is already in compressed swap: other apps hold memory. Restart the phone before a long session.")
+        fix.append(f"{s} MiB is already in compressed swap, more than a fresh restart leaves on this phone (about "
+                   f"{SWAP_AFTER_RESTART_MIB} MiB): other apps hold memory. Close them or restart the phone, then check again.")
     # Cool needs a whole reading: the thermal status (not a tester's override) and at least one of headroom or
     # battery temperature.
     was_read = st is not None and not override and (h is not None or b is not None) and r.get("complete", True)

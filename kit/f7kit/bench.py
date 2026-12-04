@@ -57,6 +57,7 @@ SAMPLE_SCRIPT = (
     "echo @@BATTERY; dumpsys battery 2>&1; "
     "echo @@CPU; for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p $(cat $p/scaling_cur_freq 2>&1)\"; done; "
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage 2>&1; "
+    "echo @@GPULEVEL; " + thermal.GPU_LEVEL_SCRIPT +
     "echo @@POWER; cat /sys/class/power_supply/battery/current_now 2>&1; cat /sys/class/power_supply/battery/voltage_now 2>&1; "
     "echo @@PS; ps -A -o PID,UID,NAME 2>&1"
 )
@@ -135,6 +136,7 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
     gpu_lines = [ln for ln in sec.get("GPU", "").splitlines() if ln.strip()]
     gpu_hz = _int(gpu_lines[0]) if gpu_lines else None
     gpu_busy = _int(gpu_lines[1].replace("%", "")) if len(gpu_lines) > 1 else None
+    levels = thermal.gpu_levels(sec.get("GPULEVEL", ""))
     pw = [ln for ln in sec.get("POWER", "").splitlines() if ln.strip()]
     cur = _int(pw[0]) if pw else None
     volt = _int(pw[1]) if len(pw) > 1 else None
@@ -157,7 +159,8 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
         "battery_c": bat.get("temp_c") or th.get("battery_max"), "thermal_status": th.get("status"),
         "headroom_approx": stats._r(headroom, 3),
         "cpu_mhz": cpu, "gpu_mhz": round(gpu_hz / 1e6) if gpu_hz and gpu_hz > 1e5 else gpu_hz,
-        "gpu_busy_pct": gpu_busy, "battery_level": bat.get("level"), "charging": bat.get("charging"),
+        "gpu_busy_pct": gpu_busy, "gpu_heat_level": levels["heat"], "gpu_user_level": levels["user"],
+        "battery_level": bat.get("level"), "charging": bat.get("charging"),
         "power_w": thermal.power_watts(cur, volt), "_pids": sorted(pids),
         "_gpu_readable": gpu_hz is not None, "_power_readable": cur is not None,
     }
@@ -462,7 +465,7 @@ class Bench:
             f"t={elapsed:5.1f} min | fps med {f.get('median_fps', '-')} | 1% low {f.get('low1_fps', '-')} | "
             f"stutters {f.get('stutters', '-')} | skin {v('skin_c')} C | headroom {v('headroom_approx')}"
             + (f" | screen fps {self.screen_fps(self.progress_s)}" if self.screen else "")
-            + f" | CPU {cpu_s} GHz | GPU {v('gpu_mhz')} MHz | {v('power_w')} W"
+            + f" | CPU {cpu_s} GHz | GPU {v('gpu_mhz')} MHz, heat level {v('gpu_heat_level')} | {v('power_w')} W"
             + (f" | events {dict(self.relevant)}" if self.relevant else ""))
         self.s.record("bench.progress", minute=round(elapsed, 2), frames=f, sample=smp, events=dict(self.relevant),
                       screen_fps=self.screen_fps(self.progress_s))
@@ -483,7 +486,7 @@ def _read_jsonl(path: str) -> List[Dict]:
 
 
 SAMPLE_COLUMNS = ("t", "skin_c", "cpu_c", "gpu_c", "soc_c", "battery_c", "thermal_status", "headroom_approx",
-                  "gpu_mhz", "gpu_busy_pct", "battery_level", "charging", "power_w")
+                  "gpu_mhz", "gpu_busy_pct", "gpu_heat_level", "gpu_user_level", "battery_level", "charging", "power_w")
 
 
 def write_samples_csv(samples: List[Dict], path: str) -> None:
@@ -534,6 +537,7 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
         "gpu_mhz_first_min": round(sum(m1) / len(m1)) if m1 else None,
         "gpu_mhz_min20": round(sum(m20) / len(m20)) if m20 else None,
         "gpu_fail": gpu_fail,
+        "gpu_heat_level_max": max(series("gpu_heat_level")) if series("gpu_heat_level") else None,
         "power_w_avg": stats._r(sum(series("power_w")) / len(series("power_w")), 2) if series("power_w") else None,
     }
     if th["power_w_avg"] and frames.get("avg_fps"):

@@ -15,7 +15,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `logic-and-conclusions.md`: Logic, conclusions and what they change in the chain
 - `open.md`: Open items after the 4 December runs
 - `readings.tsv`: Table (tab-separated), 9 lines; first: id	local_time	context	source	thermal	skin_c	headroom	battery_c	battery_pct	plugged	room_c	
-- `timeline.tsv`: Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	host_cpu_ms	gpu_mhz_now	gpu_mhz_c
+- `timeline.tsv`: Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	replay_cpu_ms	gpu_mhz_now	gpu_mhz
 
 ## Files
 
@@ -79,6 +79,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 ### timeline.tsv
 
-- **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	host_cpu_ms	gpu_mhz_now	gpu_mhz_c
+- **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	replay_cpu_ms	gpu_mhz_now	gpu_mhz
 - **Labels used:** none
 - **Cited as a whole by:** no line
