@@ -85,6 +85,14 @@ FOLDER_LINKS: Dict[str, Tuple[int, ...]] = {
 }
 
 
+# Folders whose every statement has one source, said at the top of the folder: a section there without a label
+# of its own takes this one.
+FOLDER_LABEL: Dict[str, Tuple[str, str]] = {
+    name: ("[doc]", "expert/README.md: every statement was read in the project's source at the pin each file names")
+    for name in ("expert/dolphin", "expert/dxvk", "expert/fex", "expert/mesa")
+}
+
+
 def posix(path) -> str:
     return str(path).replace("\\", "/")
 
@@ -320,14 +328,15 @@ class Index:
                 facts = sum(1 for l in body.splitlines() if FACT.search(l))
                 if NAVIGATION.match(s["heading"]) or words < 25 or (s["parent"] and facts < 2):
                     status = NOTHING
-                elif labels:
+                elif labels or rel in FOLDER_LABEL:
                     status = READY
                 else:
                     status = NEEDS_LABEL
                 out.append({"file": e["path"], "line": s["line"], "section": s["heading"], "level": s["level"],
                             "words": words, "lines_with_figures": facts,
                             "sources": sum(1 for l in body.splitlines() if URL.search(l)),
-                            "labels": labels, "file_labels": e["labels"], "links": likely_links(rel, e["path"], s["heading"], body),
+                            "labels": labels, "file_labels": e["labels"],
+                            "folder_label": FOLDER_LABEL.get(rel, ("", ""))[0], "links": likely_links(rel, e["path"], s["heading"], body),
                             "status": status})
         return out
 
@@ -336,7 +345,7 @@ class Index:
         rel = posix(folder.relative_to(self.root))
         head = {"folder": rel, "written_by": "python3 kit/f7.py chain index --write",
                 "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; "
-                        "needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); nothing to fold in = a heading "
+                        "needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); folder_label = the one label every statement of the folder carries, where its README says so; nothing to fold in = a heading "
                         "over its subsections, contents, sources or a few words. links = the chain links the "
                         "section most likely belongs to (by its words; a guess to start from). Read a section "
                         "at file:line; cite it from a chain line and it leaves this list."}

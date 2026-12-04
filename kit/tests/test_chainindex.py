@@ -28,7 +28,7 @@ class ChainIndexTest(unittest.TestCase):
                 self.assertIn(q["status"], (chainindex.READY, chainindex.NEEDS_LABEL, chainindex.NOTHING))
                 self.assertTrue((ix.root / q["file"]).is_file())
                 if q["status"] == chainindex.READY:
-                    self.assertTrue(q["labels"])
+                    self.assertTrue(q["labels"] or q["folder_label"])
             break  # one folder is enough: the totals walk every file
 
     def test_likely_links(self):
