@@ -21,7 +21,7 @@ Short source names: **A** = `research/12-fold7-heat-fix/logs/2026-12-04-013335-f
 | ID | Data | Label | Source |
 |---|---|---|---|
 | RD8 | CPU caps rise as headroom falls, all at status 0: 2,745 / 2,649–3,072 MHz at 0.77–0.78; 3,072 / 3,513–3,840 at 0.75; the top clocks 3,532 / 4,473 at 0.73 and under | [F7] | W overlay lines 244, 845; T (warmup-3dec rows) |
-| RD9 | GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80** (Link's house, run E, 03:15–03:24) | [F7] | T (run-e rows 03:12–03:24) |
+| RD9 | GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80**, with 832 MHz on 12 of those 147 lines (Link's house, run E, 03:15–03:24) | [F7] | T (run-e rows 03:12–03:24) |
 | RD10 | At the title screen with the floor at 0 the GPU ran 160 of 1,200 MHz (`GPU MHz 160/1200`) | [F7] | T (all three runs' title rows); owner's screen, 01:42 |
 
 ## Warm-up, charging and rest
@@ -42,7 +42,7 @@ Short source names: **A** = `research/12-fold7-heat-fix/logs/2026-12-04-013335-f
 |---|---|---|---|
 | RD18 | Start: headroom 0.70 at 01:43:23 (title screen), after a restart; room 20.6–21.1 °C; phone open on a stand, case off, unplugged | [F7] | T; notes A |
 | RD19 | The save loaded at 01:44:13. Status 1 at +10 s (headroom 0.84), status 2 at +35 s (0.92), status 3 at +2 min 55 s (1.00) | [F7] | T (run-a rows 01:44:13–01:47:08) |
-| RD20 | From 01:47 to 02:14 thermal status 3 held, headroom 0.96–1.00; GPU cap 607–1,050 MHz (mostly 607–734), CPU caps 1,785 / 1,689 to 2,745 / 2,841 MHz | [F7] | T |
+| RD20 | From 01:47 to 02:14 thermal status 3 held, headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287 of 331 lines), CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 and 1,785 / 1,689 | [F7] | T |
 | RD21 | Link's house, cap 30, about 1,055 draws, at status 3: 21.9 fps median, GPU 36.0 ms a frame at a 660 MHz cap, host CPU 33.0 ms | [F7] | T (run-a rows with 1,000–1,100 draws) |
 | RD22 | Link's porch facing the village, cap 20, about 3,250 draws, at status 3: 12.2 fps, GPU 76.0 ms at a 734 MHz cap, host CPU 40.8 ms | [F7] | T (rows with 3,200–3,400 draws) |
 | RD23 | The GPU clock floor read `KGSL 100 % (0)` in every play window, `0 %` at the title screen | [F7] | T (floor column) |
