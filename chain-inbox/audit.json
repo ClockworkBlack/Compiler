@@ -72744,6 +72744,2928 @@
    "judge_run": "47420291326"
   },
   {
+   "id": "TFD1",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.29, D5.31: compare before folding in"
+   ],
+   "text": "Samsung US (support answer ANS10002534, 11 Sep 2025): \"The Light performance profile does not affect or apply to game performance.\" Samsung Canada's page (updated 2 Jun 2026) says the same. So Settings › Device care › Performance profile › Light can cool the runner only if One UI does not class it as a game; which it does for the F7 build is unread.",
+   "labels": [
+    "[vendor]"
+   ],
+   "label": "[vendor]",
+   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 4",
+   "belongs_to": "link 10; link 5: a condition on run I (D5.31, the Light profile), beside D18.29 (the app declares Android's game category)",
+   "links": [
+    5,
+    10,
+    18
+   ],
+   "touches": [
+    "D18.29",
+    "D5.31"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TFD2",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.31, D5.53, O9.8: compare before folding in"
+   ],
+   "text": "Good Lock's Game Booster+ › Game category settings can \"Set an unclassified game app as a game\" (SamMobile, 15 Mar 2025), and Samsung's text for it warns that \"if you set a non-game app as a game, the app may malfunction\" (as Sammy Fans quoted it on 15 Mar 2025; SammyGuru's guide of 24 Sep 2026 has the same warning). What Samsung then applies to the runner (modes, the charging pause, clock limits, heat policy) is untested on any phone.",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "[research/12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 4",
+   "belongs_to": "link 10; adds the warning to D5.53 and to run H (D5.31, O9.8)",
+   "links": [
+    5,
+    9,
+    10
+   ],
+   "touches": [
+    "D5.31",
+    "D5.53",
+    "O9.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TFD3",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.31: compare before folding in"
+   ],
+   "text": "Banana Native v0.3.54's \"Use fast cores\" switch (per game, under the game's Advanced settings; off by default) calls `Native.pinThreads`, which \"places the replay thread on the phone's fastest cores and the encoder and the game's threads off the small ones\" and returns −1 when the phone reports no clocks; the default is off because it is \"not measured yet, and it may work against the ADPF hint session\" (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`, `android/app/src/main/java/dev/nxnative/android/Native.java` lines 154–155, `Prefs.java` lines 110–114, `GameSettings.java` line 530). The native side (`nxlaunch.c`) was not read.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Open questions\"",
+   "belongs_to": "link 18; link 5: the opposite of run K (D5.31: hot threads off the prime cores); answers the section's question in part",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.31"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TFD4",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.11: compare before folding in"
+   ],
+   "text": "In the stored 1 Dec 2026 log of the owner's Fold 7 (`2026-12-01-233021-fold7-oot-banana-f7.log`), at the game's first trip to the background (log line 1229), the game's own thread `0x105d Optimize` had used 14.21 s of the process's 178.09 CPU-seconds (8 %): the second-busiest thread after the pipeline warm-up's 51.98 s, ahead of the replay thread's 13.16 s. The log has no line that tells whether that thread works or polls.",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile](../../research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md), \"Open questions\"",
+   "belongs_to": "link 5; adds to D5.11 (which holds the warm-up thread's 51.98 of 178.09 s): the busiest game thread at that point",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.11"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TFD5",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.3, D11.46, D5.20, O10.9: compare before folding in"
+   ],
+   "text": "Samsung's GPU clock table for this chip (`sun-v2-gpu-pwrlevels.dtsi`, 1,099 lines, in the Galaxy S25+ kernel mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q` at commit `72b1dfe`) differs from Qualcomm's reference file in LineageOS's trees (`android_kernel_qcom_sm8750-devicetrees`, branch lineage-22.2, and the OnePlus tree at `d77b6851`) in one comment (line 368) and trailing spaces on two lines. So the 15 steps from 1,200 down to 160 MHz are Qualcomm's own table for the chip, not a Samsung tuning.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W5: Chip power and the thermal budget\"",
+   "belongs_to": "link 11; adds to D11.3, D11.46 and D5.20 (the steps, read in Samsung's tree); the Fold 7's own file is still unread (O10.9)",
+   "links": [
+    5,
+    10,
+    11
+   ],
+   "touches": [
+    "D11.3",
+    "D11.46",
+    "D5.20",
+    "O10.9"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TFL1",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Which Samsung settings reach the runner hangs on Samsung's own classing, not yet read: classed as a game, the Light profile does nothing for it and Game Booster's settings and the charging pause may apply; classed as an app, the reverse. So read the class first (is the F7 build listed in Gaming Hub; `cmd game list-modes`), and plan run I (Light) only if it is not a game. If One UI follows the manifest's game category, run I has nothing to test [inferred].",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 10 (L10.20); link 5 (D5.31)",
+   "links": [
+    5,
+    10,
+    18
+   ],
+   "touches": [
+    "D18.29",
+    "D5.31",
+    "D5.53",
+    "L10.20"
+   ],
+   "from": "TFD1, TFD2, D18.29, D5.53"
+  },
+  {
+   "id": "TFL2",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "\"Use fast cores\" is a ready switch for the question report 12 left open (a prime core against a performance core for the replay thread), but it moves threads the opposite way to run K; keep it off for the baseline and for run K, and treat it as an arm of its own.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 18; link 5",
+   "links": [
+    5,
+    10,
+    18
+   ],
+   "touches": [
+    "D10.18",
+    "D5.31"
+   ],
+   "from": "TFD3, D5.31, D10.18"
+  },
+  {
+   "id": "TFL3",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link10.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "As Samsung ships Qualcomm's step table unchanged, what Samsung adds to the GPU's clocks is only the cap on top of it; that fits the staged runs, where the cap moved between the table's steps with headroom at thermal status 0.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 11; link 5 (L5.26)",
+   "links": [
+    5,
+    11
+   ],
+   "touches": [
+    "D11.3",
+    "L11.26",
+    "L5.26"
+   ],
+   "from": "TFD5, D11.3, L11.26, QAD9"
+  },
+  {
+   "id": "TLD1",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.24, D5.13: compare before folding in"
+   ],
+   "text": "Banana Native's change of the GPU clock floor default is upstream commit `024b2509d82e4341df886b0f02c477ebdc5e12e2` of 29 Nov 2026 (\"vk_android: GPU clock floor off by default on host-DCVS KGSL; Keep GPU clock up turns it on\"), pull request 710, merged into the project's `android` branch on 30 Nov 2026, two days after v0.3.54; it closes issue 683. Re-read in the header of the stored patch `research/12-fold7-heat-fix/banana-f7/0004-…patch` and in evidence W8's re-check of W8-3, which quotes the merge record.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
+   "belongs_to": "link 18; adds to D5.13 and D18.24 (the commit's hash and title, its branch, the issue it closes)",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D18.24",
+    "D5.13"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TLD2",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.47, D5.13: compare before folding in"
+   ],
+   "text": "What commit `024b2509` changes in `dm/gfx/vk_android/vka_dev.c`, read in the stored patch: a new `floor_def()` gives 0 (the driver's governor) where the floor is the KGSL power constraint on a host-DCVS kernel and Keep GPU clock up (`DM_VK_ADPF_SPAN_ANY=1`) is off, else 100, and `floor_top()` asks it only when `DM_VK_GPU_FLOOR` is unset. So a typed `DM_VK_GPU_FLOOR` line still wins, Keep GPU clock up brings the fixed floor of 100 back, and a driver with `VK_QCOM_queue_perf_hint` or a GMU-DCVS kernel (the Adreno 840) keeps 100.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
+   "belongs_to": "link 18; adds to D18.47 and D5.13 (the exceptions: what turns the floor back on)",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D18.47",
+    "D5.13"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TLD3",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.46: compare before folding in"
+   ],
+   "text": "A build with commit `024b2509` writes on a host-DCVS kernel: on the KGSL line `host DCVS: highest clock only, so off unless Keep GPU clock up (DM_VK_ADPF_SPAN_ANY) or DM_VK_GPU_FLOOR is set` (with Keep GPU clock up on: `host DCVS: highest clock only; on with Keep GPU clock up`), as the first floor line `GPU clock floor (KGSL): 0 % (default governor): 0`, and on each pace line `GPU clock floor KGSL 0 % (0)`. Read in the stored patch (its code and header). The F7 builds 3 and 4 do not carry the commit; their KGSL line says `the floor follows the frame` (staged as XUD1).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
+   "belongs_to": "link 18; tells from a log whether a build carries pull request 710 (the next official release most likely will); beside D18.46",
+   "links": [
+    18
+   ],
+   "touches": [
+    "D18.46"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TLD4",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.13, D5.50: compare before folding in"
+   ],
+   "text": "Why upstream changed the default, per the commit's own reference entries (stored patch, the hunks for `docs/reference/frame-rate.md` and `docs/agents/symptoms.md`): before the runner's builds of 17 Nov 2026 the KGSL floor was taken but never applied on Turnip, so the driver's governor scaled the clock; from then on the GPU sat at the highest allowed clock in every game whatever the load, and issue 683 reported a phone heating quickly at an unchanged frame rate (Donkey Kong Bananza; an Adreno 830 phone on Turnip).",
+   "labels": [
+    "[doc]",
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
+   "belongs_to": "link 18; the reason behind D5.13's commit; the same effect D5.50 shows in this phone's menus",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.13",
+    "D5.50"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TLD5",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.19, D5.13, O9.5: compare before folding in"
+   ],
+   "text": "Upstream's frame-rate reference at v0.3.54 (public mirror Kaoz625/BananaNative, tag `v0.3.54`, `docs/reference/frame-rate.md`, lines 561–566) says the runner's KGSL filter exists for drivers the app loads itself: Turnip creates its kernel context without the power-constraint flag, and Qualcomm 891.14 resets the constraint before nearly every submission, while \"Qualcomm's system driver needs neither part\" (its contexts carry the flag). So line 148 of the owner's 1 Dec log (`… in 0 libraries; 0 kernel contexts created, KGSL_CONTEXT_PWR_CONSTRAINT added to 0`) is the expected reading on the system driver, not a sign that the floor failed to apply [inferred].",
+   "labels": [
+    "[F7]",
+    "[doc]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
+   "belongs_to": "link 18, also link 5; adds to D5.13 and O9.5, which read line 148 as leaving the hold unshown; D11.19",
+   "links": [
+    5,
+    9,
+    11,
+    18
+   ],
+   "touches": [
+    "D11.19",
+    "D5.13",
+    "O9.5"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TLD6",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.47, D5.50, L18.7: compare before folding in"
+   ],
+   "text": "On an AYN Odin 3 (Adreno 830) on 17 Nov 2026, in Mario Tennis Fever with its 30 fps cap switched off during play, the runner's fixed KGSL floor held Qualcomm's system driver at 1,050 MHz and 60 fps, while four app-loaded drivers (Turnip V39, Mainline v32, PurpleVK T30, Qualcomm 891.14) stayed at 342–389 MHz and 30 fps for 2 minutes; with the runner's filter all four held 1,033–1,050 MHz and were back at 60 within 25 s. Same mirror file, lines 563 and 566.",
+   "labels": [
+    "[8E]"
+   ],
+   "label": "[8E]",
+   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
+   "belongs_to": "link 18, also link 5; a same-chip sign that the fixed floor does hold the top clock on Qualcomm's system driver (D5.50, L18.7); the measured case behind D18.47's Mario Tennis Fever remark",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D18.47",
+    "D5.50",
+    "L18.7"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TLD7",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "names lines that no longer stand: B18.8",
+    "touches B18.8, D5.27: compare before folding in"
+   ],
+   "text": "Report 12's two ready-made ways to take that commit are stored and unused. `banana-f7/picks-line-pr710.tsv` picks four of its paths from `refs/pull/710/head` (`dm/gfx/vk_android/vka_dev.c`, `docs/env_switches.tsv`, `docs/reference/frame-rate.md`, `docs/agents/symptoms.md`); `banana-f7/0004-…patch` is the same change as a patch (4 files, 25 insertions, 7 deletions). Both leave out the launcher's `keep_gpu` recommend key (build.gradle, three Java files, recommend.py, two tests, Mario Tennis Fever's row). `banana/picks.tsv` has no line for 710 and `banana/README.md` lists it under \"Left out on purpose\".",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
+   "belongs_to": "link 18; the pieces behind D5.27's \"PR 710 is left out\" and B18.8's reopen clause",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "B18.8",
+    "D5.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TLD8",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Report 12 says its stored patch was checked only this far: the four files rebuilt from v0.3.54 match upstream's byte for byte (by blob ID, per the patch header: ff12796a1, 3f1f56c6c, 44f829c49, eeab6b3d1), the patch passed `git apply --check` and `git am` on the F7 tree of 2 Dec, the build's patches 0001 to 0003 still applied after it, and pick and patch gave the same tree. The Android compile and upstream's Python checks were not run. Not re-run for this slice.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 1",
+   "belongs_to": "link 18; how far TLD7's pieces were tested",
+   "links": [
+    18
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "TLL1",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "names lines that no longer stand: B18.8"
+   ],
+   "text": "The stored patch was checked on a tree with the build's patches 0001 to 0003 only. The F7 build's own patch 0005 (builds 3 and 4) has since rewritten `floor_mode`, which is a context line of the stored patch's third hunk, and gives the floor a default of its own. Taking pull request 710 on top of today's F7 tree would therefore need a rebase and a decision on how `floor_def`'s 0 and the frame-following default combine, which is D18.47's reason for leaving it out [inferred].",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 18 (B18.8)",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "B18.8",
+    "D18.46",
+    "D18.47",
+    "D5.27"
+   ],
+   "from": "TLD2, TLD7, TLD8, D18.46, D18.47, D5.27"
+  },
+  {
+   "id": "TLL2",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link11.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The commit is on upstream's `android` branch and in no release (D18.24), so the new team's first release, not before about 12 Dec (D18.3), will most likely carry it [inferred]. On that official app this phone's floor would then be 0 unless Keep GPU clock up is on, its log would show TLD3's lines, and C5.2's `DM_VK_GPU_FLOOR=0` line would no longer be needed there; the F7 build keeps its own rule (D18.46).",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 18 (L18.7); link 5 (C5.2)",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "C5.2",
+    "D18.24",
+    "D18.3",
+    "D18.46",
+    "L18.7"
+   ],
+   "from": "TLD1, TLD2, TLD3, D18.3, D18.24, D18.46, C5.2"
+  },
+  {
+   "id": "TAD1",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.12, D5.55, O18.4: compare before folding in"
+   ],
+   "text": "The fourth Ocarina session of 1 Dec 2026 on the owner's phone (Banana Native F7 build `775548bf`, thermal status 4 on every five-second line) was ended by the player: line 1598 of the stored log reads `[nxlaunch] stopped by the user`, about 150 s after the app's start (the last audio stamp reads 149.7 s, line 1593), and the log holds no crash, GPU-hang or kill line.",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 1; the stored 1 Dec log, lines 1593 and 1598",
+   "belongs_to": "link 5; beside D5.12 and D5.55 (the two sessions of that day Android closed): neither heat nor memory ended this one; answers O18.4 for this session",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.12",
+    "D5.55",
+    "O18.4"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD2",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.48, D6.10: compare before folding in"
+   ],
+   "text": "In that session frame 1 came 11.73 s after the app's start and took 449.6 ms, 424.3 ms of it one graphics pipeline made on the frame path because the background compile threads had not reached its key yet (the stored 1 Dec log, lines 366 and 390).",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 4",
+   "belongs_to": "link 18 (and link 5); adds to D5.48 (frame 1 at 11.7 s) and D6.10 (compile times on the hot phone): a start's first frame can wait on a compile even with a prewarm list",
+   "links": [
+    5,
+    6,
+    18
+   ],
+   "touches": [
+    "D5.48",
+    "D6.10"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD3",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.11, D5.48: compare before folding in"
+   ],
+   "text": "The load of the first 3D scene in that session (frames 1,612–1,701, from 66.3 to 92.0 s) kept 2.58 CPU cores busy on average over its 60 logged long frames (56.1 s of the app's CPU time in 21.7 s of frames), 3.36 without the one 7.0 s frame that covers the trip to the background, and 4.3–5.5 in its first five frames; those frames read 563 MB of files, uploaded 660 MB of textures and took 130,230 major page faults (the stored 1 Dec log, lines 1000–1275).",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 4; the same figures stand in section 6",
+   "belongs_to": "link 5; adds to D5.48 (the CPU caps fell back to 960 / 1,017 MHz during this load) and D5.11: a scene load is a heat source of its own beside the compile thread",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.11",
+    "D5.48"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD4",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.11: compare before folding in"
+   ],
+   "text": "About 72 s into that session, during the scene load, MemAvailable read 909 of 15,103 MiB, the lowest of the log's eight readings, with 3,994 of 20,480 MiB of compressed swap in use; the game held 4,093 MiB resident and 1,130 MiB in swap (the stored 1 Dec log, line 1124).",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 4",
+   "belongs_to": "link 5 (and link 10); adds to D5.11 (swap in use 625 to 8,443 MiB over the session) and the staged HAD5 and HAD6: free memory was under the kit's 2,048 MiB mark 72 s after a start that had 4,502 MiB",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [
+    "D5.11"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD5",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.11: compare before folding in"
+   ],
+   "text": "Audio was a small load in that session: the audio renderer's mean render time was 0.08–0.33 ms of each 5 ms period on 12 of its 13 report lines, 2–7 % of one core, and 2.79 ms on the one line that spans the pause (the stored 1 Dec log, lines 527–1576).",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[12-fold7-heat-fix/01-log-analysis](../../research/12-fold7-heat-fix/01-log-analysis.md), section 6",
+   "belongs_to": "link 5; adds to D5.11's account of what used the CPU: audio is not a heat source worth a setting",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.11"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD6",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.19, D6.29: compare before folding in"
+   ],
+   "text": "Where the start check's on-screen readings are in v0.3.54, the F7 builds' base (read in the public mirror github.com/Kaoz625/BananaNative at tag v0.3.54): the overlay has seven items (frame rate, throttle dot, GPU time, CPU clock caps, battery temperature and level, build tag, memory), each with its own switch and all on by default, under Settings › Display and in the in-game panel › Display; the battery shows in whole degrees and each CPU cluster as cap / top clock in GHz (`Overlay.java`, lines 40–41, 57–65, 190 and 234; `SidePanel.java`, lines 790–797). The log's last lines show bottom left over the game with in-game panel › Controls › Show the log over the game, off by default (`TouchControls.java`, lines 729–776; `strings.xml`, line 389).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/02-start-cool-checklist](../../research/12-fold7-heat-fix/02-start-cool-checklist.md), \"The start check\"",
+   "belongs_to": "link 18 (and link 5); adds to D6.29 (the in-game panel's four sections) and D5.19 (the overlay's CPU pair): the paths the start check needs without a computer; TBD27 of this batch holds the Controls path as read in the report only",
+   "links": [
+    5,
+    6,
+    18
+   ],
+   "touches": [
+    "D5.19",
+    "D6.29"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD7",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.24: compare before folding in"
+   ],
+   "text": "Where the overlay dot's CPU marks come from, in the runner's own source comment (`Overlay.java`, lines 44–53, github.com/Kaoz625/BananaNative at tag v0.3.54): on the project's Honor PNM-N49 (an Adreno 840 phone; cpu0–5 up to 3.63 GHz, cpu6–7 up to 4.61 GHz) the game, which the comment does not name, runs 30 fps with the main cluster at 2.5 GHz or more and drops to 20 fps at the 2.0–2.23 GHz caps (55–61 %) that phone sets once warm while its thermal status still reads 1. The comment sets the yellow mark, headroom 0.85, beside that phone's 0.69–0.75 at full clocks.",
+   "labels": [
+    "[other]"
+   ],
+   "label": "[other]",
+   "source": "[12-fold7-heat-fix/02-start-cool-checklist](../../research/12-fold7-heat-fix/02-start-cool-checklist.md), \"The start check\"",
+   "belongs_to": "link 5; adds to D5.24 (the dot's rules): the 65 % and 85 % marks were set on another phone's clock steps, one more reason not to go by the dot on this one",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.24"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD8",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S5.5: compare before folding in"
+   ],
+   "text": "Samsung Germany (7 Nov 2024) describes Thermal Guardian as giving insight into CPU load, the temperature values and the threshold (\"Einblicke in die CPU-Auslastung, die Temperaturwerte und den Schwellenwert\"), as quoted in the evidence note W11-8, whose own re-check did not open that page again.",
+   "labels": [
+    "[vendor]"
+   ],
+   "label": "[vendor]",
+   "source": "[12-fold7-heat-fix/02-start-cool-checklist](../../research/12-fold7-heat-fix/02-start-cool-checklist.md), \"The start check\"",
+   "belongs_to": "link 5; adds to S5.5 (the module, not seen on this phone): the one quoted description of what it shows",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.5"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD9",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.22: compare before folding in"
+   ],
+   "text": "Samsung documents no screen that shows the battery temperature: its Device care diagnostics page (Samsung US, ANS10003632, 20 Aug 2026) lists \"Battery status\" and \"Cable charging\" and mentions no temperature. One site (Beebom, 20 May 2026) says the dialler code `*#0228#` \"doesn't work on One UI 8 or later\" while its own table still lists the code; no second source was found. Both as quoted in the evidence note W11-8; neither was tried on this phone.",
+   "labels": [
+    "[vendor]",
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "[12-fold7-heat-fix/02-start-cool-checklist](../../research/12-fold7-heat-fix/02-start-cool-checklist.md), \"The start check\"",
+   "belongs_to": "link 10 (and link 5); without a computer the battery temperature comes only from the runner's overlay (TAD6), which D5.22's start check uses",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [
+    "D5.22"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD10",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:45",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "While the fourth session of 1 Dec waited paused for 4.1 s, none of the six busiest threads was a game thread: after the compile thread (1.77 s, finishing one pipeline that took 2,659 ms) came the log's own thread sampler (0.10 s), the Android runtime's JIT pool (0.06 s) and three app and system threads (0.05, 0.03 and 0.02 s); the stored log, lines 1230–1236.",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[12-fold7-heat-fix/02-start-cool-checklist](../../research/12-fold7-heat-fix/02-start-cool-checklist.md), \"During a session\"",
+   "belongs_to": "link 5; backs the section's \"a paused game uses no game CPU\"; the 2.09 s of CPU in those 4.1 s is staged in this batch as TBD28: a pause is a real break only when no compile is in flight",
+   "links": [
+    5
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "TAD11",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:46",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "In v0.3.54 the `[lifecycle]` CPU line is written by the routine that suspends the game and lets it continue (a pause or a trip to the background): the app's CPU time since the last such line, the first one since the process started, and its six busiest threads (`dm/host/android/input_android.c`, lines 546–583). A `[longframe]` line of a frame of 100 ms or more names its three busiest threads, from a sampler that reads every thread's run time every 250 ms (`DM_LONGFRAME_THREADS`; `docs/env_switches.tsv`, line 127). Read in github.com/Kaoz625/BananaNative at tag v0.3.54.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 8",
+   "belongs_to": "link 5 (and link 18); the two per-thread CPU probes an Android log has, behind the advice to pause two seconds every five minutes; TBD28 of this batch holds the first as the evidence note quotes it",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "TAD12",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:47",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.44, O18.4: compare before folding in"
+   ],
+   "text": "Samsung's own pages word its response to overheating as a list, without an order, temperatures or a model: \"the screen may get dimmer, the device may slow down, charging may pause, and apps will be automatically closed\" (Samsung US, ANS10002887, 24 Jul 2024) and \"Running apps may be closed. Overall performance may be limited. Charging may stop. Wi-Fi and cellular networks may be disconnected.\", with the advice \"Remove cases or covers you may be using. Unplug it from the charger.\" (TSG10004885, 24 Mar 2025); as quoted in the evidence notes W3-11 and W11-12. Neither quote has a power-off step.",
+   "labels": [
+    "[vendor]"
+   ],
+   "label": "[vendor]",
+   "source": "[12-fold7-heat-fix/02-start-cool-checklist](../../research/12-fold7-heat-fix/02-start-cool-checklist.md), \"Safety lines\"",
+   "belongs_to": "link 5 (and link 10); beside D5.44 (case off, unplugged): Samsung may close a hot app, so an exit while hot is not always a memory kill (O18.4); the phone's own emergency and shutdown lines are staged as QAD1 and QAD2",
+   "links": [
+    5,
+    10,
+    18
+   ],
+   "touches": [
+    "D5.44",
+    "O18.4"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD13",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.28: compare before folding in"
+   ],
+   "text": "`DM_VK_ENC_SPIN` (live, default 200, at most 100,000, in microseconds) is how long v0.3.54's command encoder thread and replay thread wait for each other on WFE before they sleep on a futex; the wait \"counts as CPU time and keeps the core out of idle\" (`docs/env_switches.tsv`, line 522; `vka_enc.c`, line 540; github.com/Kaoz625/BananaNative at tag v0.3.54). Setting it to 0 would save about 3 % of one core in menus: there the encoder was on a core 1.5 ms a frame with 0.57 ms of it busy, at 30 fps (the stored 1 Dec log, lines 687 and 713), so about 0.9 ms a frame was that wait; in heavy scenes almost nothing. Untested.",
+   "labels": [
+    "[doc]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 4",
+   "belongs_to": "link 18 (and link 5); a live switch for D5.28's cool profile, too small to earn a test session (TAL3)",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.28"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD14",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.12: compare before folding in"
+   ],
+   "text": "The fourth session of 1 Dec rewrote the pipeline cache file 8 times in about 150 s, growing it from 66,505,497 to 77,277,694 bytes (564.5 MB written in all); the 8 saves took 2,173 ms on the saver thread (206, 395, 83, 339, 715, 165, 77 and 193 ms; the stored log, lines 383, 678, 786, 1128, 1227, 1358, 1463 and 1585). v0.3.54 saves at most every 20 s while new pipelines are made (`DM_VK_PCACHE_SAVE_S`, live, at least 1), with a forced save at suspend and at the end of the run (`docs/env_switches.tsv`, line 658, github.com/Kaoz625/BananaNative at tag v0.3.54).",
+   "labels": [
+    "[F7]",
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 4",
+   "belongs_to": "link 18 (and link 5); the saves cost about 1.4 % of one core here and keep compiles when Android closes the game (D5.12): leave the interval alone",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.12"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD15",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches L7.8: compare before folding in"
+   ],
+   "text": "What the log's own probes cost in the fourth session of 1 Dec: the thread sampler used 0.10 s of CPU time in 4.1 s, 2.4 % of one core (line 1236); the once-a-minute memory line took 535, 338 and 316 ms to read (lines 384, 1124 and 1487); the six `memory maps:` lines took 15.6–99.0 ms each, the last counting 31,694 of 65,530 maps, 48 % (lines 301–1488 of the stored log).",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 4",
+   "belongs_to": "link 18 (and link 7); the probes (`DM_LONGFRAME_THREADS`, `DM_MEM_RSSLOG`, `DM_VK_MAPS`) are cheap enough to leave on for every measured run; the map count also watches the limit L7.8 names",
+   "links": [
+    7,
+    18
+   ],
+   "touches": [
+    "L7.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD16",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.23, D18.30: compare before folding in"
+   ],
+   "text": "In v0.3.54's switch table (`docs/env_switches.tsv`, lines 474, 477 and 562, github.com/Kaoz625/BananaNative at tag v0.3.54) the app's ADPF work reports give \"the period against the period\" unless `DM_VK_ADPF_SPAN` is on: unset, it is 100 only when the ADPF session is itself the GPU clock floor, or when `DM_VK_ADPF_SPAN_ANY=1` (what Keep GPU clock up sends, per F7 patch 0005) and any floor is on. With it on, each frame's span, from the start of recording to the GPU's end of its last submission, is reported against the game's shortest period, which `DM_VK_GPU_FLOOR_PERIOD=33.3` sets to 33.3 ms (default: the shortest present period the game asked for, at most 16.7 ms). On this phone the floor is KGSL's, so with Keep GPU clock up off the reports show the system no slack; `DM_VK_ADPF=0` ends the reports. None of the three has been tried.",
+   "labels": [
+    "[doc]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 7",
+   "belongs_to": "link 18; adds to D18.23 (the cap that ADPF reports moved on an Odin 3) and D18.30 (the app's ADPF session): the switches behind TAO1",
+   "links": [
+    18
+   ],
+   "touches": [
+    "D18.23",
+    "D18.30"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD17",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.30, D7.35: compare before folding in"
+   ],
+   "text": "`f7 heat log` takes per-thread CPU only from a log's first `[lifecycle] background:` line (\"since the process started\") and reports it only when the compile thread is the busiest with 20 % or more of the app's CPU time; it reads no later pause or continue line. It keeps the launch's `[nxlaunch] env DM_…` switch lines among its facts, judges none of them, and does not read the `[adv]` line (`kit/f7kit/heatlog.py`, lines 63, 255–264 and 744–752).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 8",
+   "belongs_to": "link 7 (and link 5); adds to D7.35 (what the kit's log reader leaves out) and D5.30: after a profile run the switches set and the pause readings are read by hand; TBD26 of this batch holds the marks it does judge",
+   "links": [
+    5,
+    7
+   ],
+   "touches": [
+    "D5.30",
+    "D7.35"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD18",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.12, D5.28: compare before folding in"
+   ],
+   "text": "The fourth session of 1 Dec ran with no extra switch: line 60 of the stored log reads `[nxlaunch] [adv] none: no Advanced row is set and no DM_ line of env.txt or Extra environment`, and its settings line (58) marks only Resolution performance and Frame rate cap 30 as the player's own, the rest recommended or default (GPU driver system, Upscaler sgsr1, Full vegetation off, Keep cave walls on).",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[12-fold7-heat-fix/03-runner-cool-profile](../../research/12-fold7-heat-fix/03-runner-cool-profile.md), section 8",
+   "belongs_to": "link 18 (and link 5); the `[adv]` line is where a later log lists the cool profile's switches (D5.28); beside D18.12 (Recommended's picks, the same line 58)",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D18.12",
+    "D5.28"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD19",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.26, D5.27: compare before folding in"
+   ],
+   "text": "Upstream's boot hold (`DM_VK_PREPARE`, on by default; added after v0.3.54): when the prewarm threads start, at the game's first pipeline, \"the frame path's next pipeline call waits until every key is taken\", behind a Compiling shaders screen with Skip (upstream's `docs/reference/rendering.md`, line 1860, and `docs/env_switches.tsv`, line 728, as quoted in the evidence notes L4-7 and L5-8). Upstream marks it \"Not yet run\" on Qualcomm's driver (line 1861), and of its commit `45d461cf` (2 Dec 2026) the note quotes that compiling imported keys in the hold \"stalled a cold Qualcomm run\". v0.3.54 has no such switch: no `DM_VK_PREPARE` row in `docs/env_switches.tsv` at github.com/Kaoz625/BananaNative, tag v0.3.54. The report's \"up to four compiles at once\" is not among the quoted lines.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 2",
+   "belongs_to": "link 18 (and link 5); adds to D5.26 and D5.27 (the hold: not taken): the newest upstream sign that the hold is still unproven on Qualcomm's driver",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.26",
+    "D5.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD20",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.26, D5.27: compare before folding in"
+   ],
+   "text": "Upstream issue 627 (23 Nov 2026, one user's report from an AYN Thor): the packer process used \"374 s of CPU inside a 300 s window\" beside a running Ocarina session, and \"Today nothing in `PackService` asks whether a game is running.\"; as quoted in the evidence note L5-10.",
+   "labels": [
+    "[other]"
+   ],
+   "label": "[other]",
+   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 3",
+   "belongs_to": "link 18 (and link 5); the measured case behind pull request 655 (D5.26); D5.27 holds why an F7 update never starts that job by itself",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.26",
+    "D5.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD21",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:56",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.27: compare before folding in"
+   ],
+   "text": "In v0.3.54, the F7 builds' base, heat never pauses a Prepare or shader-update job: \"from `SEVERE` a step starts with one worker (`PackPolicy.workers`), and only a battery under 20 % that is not charging pauses it\"; cool, the job runs on the big and mid cores, at most 4 (`docs/reference/packing.md`, lines 279 and 287, github.com/Kaoz625/BananaNative at tag v0.3.54).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 3",
+   "belongs_to": "link 18 (and link 5); beside D5.27 (the Prepare pause: not needed for F7 updates): a Prepare started by hand on a warm phone still runs on up to four cores until thermal status 3",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD22",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "names lines that no longer stand: B18.8",
+    "touches B18.8, D5.26: compare before folding in"
+   ],
+   "text": "Upstream after v0.3.54, as quoted in the evidence notes L5-10, L3 and W11-4: pull request 655, merged into upstream's `android` branch on 30 Nov 2026, pauses Prepare while a game runs; the packer now pauses at thermal status 4 and \"resumes from the completed work after cooling to `MODERATE`\" (upstream's `docs/reference/packing.md`, line 373); and upstream's wiki names a switch Settings › System › Update shaders automatically, on by default, for the background shader updates and the quick check (`Updates.md`, line 49). v0.3.54 has no such switch: its Settings › System list ends at keeping the screen on while preparing, and its `strings.xml` has no such label (github.com/Kaoz625/BananaNative at tag v0.3.54, `android/README.md`, line 91).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 3",
+   "belongs_to": "link 18; adds to D5.26 (pull request 655) and B18.8 (left out on purpose): what the next upstream base brings without a pick",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "B18.8",
+    "D5.26"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD23",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "names lines that no longer stand: B18.7",
+    "touches B18.7, D5.26, D5.27: compare before folding in"
+   ],
+   "text": "The unbuilt heat governor patch in report 12 (`banana-f7/0005-Banana-Native-F7-a-thermal-governor.patch`: 14 files, 498 lines added and 16 removed, about 130 of the added lines tests; its policy test has 36 checks) would act in steps: the GPU clock floor to 0 from thermal status 1; one background compile at a time from status 2; prewarm and the optimizer wait from status 3; the frame step holds 20 fps at full game speed from status 3 or headroom 1.0 and lets go 0.05 lower; each part ends 30 s after the reading falls back. It reads the status once a second and the headroom every 5 s, and its header says \"Not yet built for Android and not yet run on a phone.\"",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 4; the patch and `banana-f7/thermal-governor-design.md`, line 191",
+   "belongs_to": "link 5; adds to D5.26 and D5.27 (the host part: not taken) and B18.7 (rejected): the exact marks, should run A's data reopen it; by the phone's own table (QAD1, staged) its 20 fps step at status 3 or headroom 1.0 is the 45 °C line",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "B18.7",
+    "D5.26",
+    "D5.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD24",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.27: compare before folding in"
+   ],
+   "text": "Android's NDK has a call that returns the headroom value of every thermal status, `AThermal_getThermalHeadroomThresholds` (\"Gets the thermal headroom thresholds for all available thermal status\"; NDK reference, page updated 27 Aug 2026, as quoted in the evidence note L1), so a runner can log the phone's own thresholds at each start without adb. Report 12 gives Android 15 and later for it; the note does not quote the level.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 5",
+   "belongs_to": "link 18 (and link 5); D5.27 lists the thresholds line as still missing from the F7 builds; QAD1 (staged) shows what the call would return here: 0.83, 0.90, 1.00 and 1.07",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD25",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.27, D18.28: compare before folding in"
+   ],
+   "text": "v0.3.54 gives its window the game's frame rate as a fixed-source vote: `set_rate(g_win, (float)fps, ANATIVEWINDOW_FRAME_RATE_COMPATIBILITY_FIXED_SOURCE)` (`dm/gfx/vk_android/vka_present.c`, line 804, github.com/Kaoz625/BananaNative at tag v0.3.54). The F7 builds keep that by default: patch 0010's `DM_VK_FRAME_RATE_COMPAT` is \"default 0 = FIXED_SOURCE, as before\", and 1 gives the vote Android means for game content (`banana/patches/0010`, header lines 22–24).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 6",
+   "belongs_to": "link 18; adds to D18.28 (the three untested routes to hold the panel at 30 Hz) and D18.27 (the panel still read about 120 Hz at times on 1 Dec): what the default vote is",
+   "links": [
+    18
+   ],
+   "touches": [
+    "D18.27",
+    "D18.28"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD26",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:61",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.30: compare before folding in"
+   ],
+   "text": "This phone's ADPF reports the power-efficiency session mode as supported: line 172 of the stored 1 Dec log reads `ADPF features: sessions 1,power efficiency 1,surface binding 0,graphics pipeline 0,auto CPU 0,auto GPU 0; report with GPU time yes` (Android 16, the firmware of 1 Dec).",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[12-fold7-heat-fix/04-build-changes](../../research/12-fold7-heat-fix/04-build-changes.md), section 6",
+   "belongs_to": "link 18 (and link 10); adds to D18.30 (which holds the sessions and GPU-time reports of the same line): a hint session marked to prefer power efficiency for the compile threads is possible here; its effect is unmeasured",
+   "links": [
+    10,
+    18
+   ],
+   "touches": [
+    "D18.30"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD27",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.13, D5.16: compare before folding in"
+   ],
+   "text": "Reports 12/01 and 12/05 say the research notes hold a second log line with the 1,996 / 1,958 MHz CPU pair at thermal status 0, from a Galaxy S25 at headroom 0.62, \"not re-checked\". No evidence file in the repository holds that line (W12-3 holds only the Galaxy S25+ at headroom 0.81, D5.16); it needs the upstream issue or log it came from.",
+   "labels": [
+    "[lead]"
+   ],
+   "label": "[lead]",
+   "source": "[12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 1",
+   "belongs_to": "link 5; would bear on C5.13 and the staged RL2: on the owner's phone the caps at headroom 0.60 were the top clocks (QAD28, staged)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "C5.13",
+    "D5.16"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAD28",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:63",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.37: compare before folding in"
+   ],
+   "text": "The \"disable thermal throttling\" switch: unboxdiaries (4 Nov 2024) and SamMobile re-report one leak, from a One UI 7 build still in development, of a Developer options toggle that \"may not even reach the final version\"; no report of it in a retail build was found. One UI 6.0 had a hidden Device Health Manager screen (`com.sec.android.sdhms.debugger.ui.ThermalLimitSettingActivity`, XDA, June 2024) that turned thermal limits off without root; an XDA post of 24 Apr 2025 says \"On S24U with One UI 6.1, Samsung has patched this thermal limitation bypass technique\" and \"The only current solution is rooting.\", and a Shizuku route to the same service's \"Limit control\" is reported gone on One UI 7 and the Galaxy S25. As quoted in the evidence notes W2-3 and W3; nothing is from a Fold 7.",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "[12-fold7-heat-fix/05-samsung-settings](../../research/12-fold7-heat-fix/05-samsung-settings.md), section 2",
+   "belongs_to": "link 5 (and link 10); adds to D5.37 (which holds only \"a leaked screenshot of an internal build\"): the one bypass that worked without root, closed since One UI 6.1",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [
+    "D5.37"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TAL1",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:69",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The pass test's GPU-cap mark fails inside thermal status 0. 01 section 10 asks for the second `GPU MHz` number at 1,200 throughout and D5.30 for 1,020 or more in play; the kit's `heat log` on the stored run E log warns of a cap under 1,020 MHz in 135 of 400 windows, and 126 of those were at status 0 (caps 832–967 MHz, headroom 0.76–0.80; QAD9) with a median 29.5 fps at the 30 cap, at the 29 fps mark for light scenes (QAD30). So a cap under the mark is a warm-skin step (RL1), not a missed frame rate: the pass test has to say which mark wins, and keep 1,200 only as the start mark.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (D5.30, L5.21)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.30",
+    "L5.21"
+   ],
+   "from": "D5.30, QAD9, QAD30, RL1"
+  },
+  {
+   "id": "TAL2",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:70",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "On 1 Dec thermal status 4 outlasted its own trip line. By the phone's table critical trips at 47.0 °C, headroom 1.07 (QAD1), yet the last seven five-second lines of the stored log (lines 1401–1590) read headroom 1.04–1.06, 46.2–46.8 °C, with status 4 still set. That fits the late clearing measured in run E (HD22: a status clears about one threshold lower), so a phone at status 4 has to cool to about 45 °C, not 47, before the status moves [inferred].",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (L5.3; O9.1)",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "D5.7",
+    "L5.3",
+    "O9.1"
+   ],
+   "from": "D5.7, QAD1, HD22"
+  },
+  {
+   "id": "TAL3",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:71",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The cool profile's small switches are not worth a session of their own: `DM_VK_ENC_SPIN=0` would save about 3 % of one core in menus (TAD13), the cache saves took 2.2 s in 150 s (TAD14) and the probes about 2 % of a core plus under 0.6 s a minute (TAD15). Against them the scene load kept 2.6 cores busy for about 26 s (TAD3) and the compile thread took 29 % of the app's CPU time (D5.11). The CPU heat to cut is in compiles and loads, which the warm-up and a quiet start address.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (D5.28)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.11",
+    "D5.28"
+   ],
+   "from": "TAD3, TAD13, TAD14, TAD15, D5.11"
+  },
+  {
+   "id": "TAO1",
+   "kind": "O",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:77",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Whether One UI moves the GPU cap from the app's ADPF work reports, as an Odin 3's system did (D18.23)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    18
+   ],
+   "touches": [
+    "D18.23"
+   ],
+   "from": "phone, two cool starts"
+  },
+  {
+   "id": "TAO2",
+   "kind": "O",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:78",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Whether the dialler code `*#0228#` opens a battery screen on this phone (One UI 8.0)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": "phone"
+  },
+  {
+   "id": "TAO3",
+   "kind": "O",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md:79",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The Galaxy S25 log line with 1,996 / 1,958 MHz at thermal status 0 and headroom 0.62 (TAD27)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    5
+   ],
+   "touches": [
+    "C5.13"
+   ],
+   "from": "web access to the runner's tracker"
+  },
+  {
+   "id": "TBD1",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8: compare before folding in"
+   ],
+   "text": "Samsung's Head of Smartphone Product Planning told T3 (interview of 14 Jul 2025) that on the Galaxy Z Fold 7 \"we changed the vapour chamber to high-density graphene sheet\" and that the sheet's area \"has more than doubled compared to the Fold 6 vapour chamber\". Whether the sheet crosses the hinge is not known.",
+   "labels": [
+    "[vendor]"
+   ],
+   "label": "[vendor]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1",
+   "belongs_to": "link 5; adds the maker's own words and the area to D5.8 (quote read in evidence W10, \"Found by the re-check\")",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD2",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8, S5.1, S5.2: compare before folding in"
+   ],
+   "text": "Notebookcheck's surface grid of a reviewer's Fold 7 under full load in a 22 °C room (review of 21 Aug 2025): upper side at most 42.1 °C (average 35.1 °C), bottom at most 42.5 °C (average 35.3 °C); the hottest back cell is at the top on the hinge side, and the camera-island corner read 35.8 °C. The review does not state the fold state; by the grid's layout it was most likely folded, and then the cover glass over the chip gets about as hot as the back.",
+   "labels": [
+    "[F7]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1",
+   "belongs_to": "link 5; adds to D5.8, S5.1 (where a cooler's plate goes) and S5.2; XUD8 (staged) holds only the 42.5 °C peak",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.8",
+    "S5.1",
+    "S5.2"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD3",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O9.8, S5.2: compare before folding in"
+   ],
+   "text": "Tom's Guide (4 Aug 2026) filmed a reviewer's Fold 7 beside a Galaxy Z Fold 8 Ultra with a thermal camera in a stress test of about ten minutes. Open, the heat on both foldables began at the camera bar and stayed mostly on that side, \"with minimal transference over to the left half\" (\"the heat struggled to bypass the hinge\"), before \"slowly spreading out over both halves\". Folded, the cover screens read 30 °C at 4 minutes and 35–37 °C near 10, front face only, with no scores.",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1",
+   "belongs_to": "link 5; adds to XVD6 and XUD7 (staged: 40 °C at about 80 s open) that the hinge keeps the heat in one half for the first ten minutes; S5.2, run D (O9.8)",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "O9.8",
+    "S5.2"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD4",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8: compare before folding in"
+   ],
+   "text": "PhoneArena's stress test of a Galaxy S25 Ultra (26 Jan 2025; same chip, a \"40% larger vapor chamber\"): the score fell from about 6,200 to \"around 3,000 points, half the initial score\", while a OnePlus 13 held \"nearly 4,500\".",
+   "labels": [
+    "[8E]"
+   ],
+   "label": "[8E]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1",
+   "belongs_to": "link 5; a third S25 Ultra result beside D5.8's 54.9 % and 50.6 % (here about 48 %, 3,000 of 6,200): the fall to half is Samsung's policy more than the cooling hardware",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD5",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8: compare before folding in"
+   ],
+   "text": "An Oppo Find N5, a foldable with a vapor chamber and the same Snapdragon 8 Elite, kept 55.1 % in a stress test at Gizmochina (6,012 to 3,312 points, 2 Aug 2025) and 56.1 % at Notebookcheck, beside reviewers' Fold 7s at 55.5 % (5,952 to 3,302) and 51.5 % in the same two labs.",
+   "labels": [
+    "[F7]",
+    "[8E]"
+   ],
+   "label": "[8E]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1",
+   "belongs_to": "link 5; adds to D5.8: a vapor chamber did not change the share a thin foldable keeps",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD6",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8: compare before folding in"
+   ],
+   "text": "In two labs a reviewer's Fold 7 sustained 10 to 16 % less than a Galaxy S25 Ultra: Notebookcheck's Wild Life stress test averaged 77.4 against 91 fps (15 % less; lowest loops 66.8 against 76, 12 % less), and Mobilissimo's Solar Bay 10,295 against 12,303 (16 % less) with CPU throttling at 56 % against 62 %.",
+   "labels": [
+    "[F7]",
+    "[8E]"
+   ],
+   "label": "[8E]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1",
+   "belongs_to": "link 5; adds the absolute gap to D5.8 (which gives each phone's share of its own best loop); XUD6 (staged) holds the Fold 7's three figures alone",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD7",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C7.1, D5.33: compare before folding in"
+   ],
+   "text": "DroidPlay Core's notes for Ocarina (public repository enjoyerofslop/droidplay-core, ref `main`, `dm/games/0400486024DEC000/README.md`, entry of 18 Nov 2026) on a Galaxy Z Fold 8 (Adreno 840): a 13-minute Kokiri route from a cool start read thermal status 2 within 2 minutes and 3–4 later. At full settings it ran 20.4 and 21.1 fps for the first 12 minutes (GPU 37–38 ms a frame at 500–612 MHz); with Render scale 75 % and Fewer plants it reached 30 after 3.5 minutes and held 29.1–30.0 fps through status 3 and 4 (GPU 26 ms a frame at 826 MHz). The entry names no cooler.",
+   "labels": [
+    "[other]"
+   ],
+   "label": "[other]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1",
+   "belongs_to": "link 5; adds to D5.33 the status 3–4, the full-settings figure and what \"reduced settings\" were; link 7 (C7.1)",
+   "links": [
+    5,
+    7
+   ],
+   "touches": [
+    "C7.1",
+    "D5.33"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD8",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Android Headlines measured a reviewer's Fold 7 at a hottest surface of 101.2 °F (38.4 °C) after an hour of Genshin Impact at maximum brightness and graphics, against 110.1 °F (43.4 °C) after its 20-minute stress test (review of 22 Jul 2025; the table prints no unit, °F by context). Surface temperatures, not throttle state.",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 1",
+   "belongs_to": "link 5; a capped game runs about 5 °C cooler outside than a stress test; XUD8 (staged) holds the 43.4 °C alone",
+   "links": [
+    5
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "TBD9",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.9, O9.8, S5.2: compare before folding in"
+   ],
+   "text": "Report 12's surface model of a Fold 7 in still air (0.027 m² folded, 0.024 m² for the hot half when open, about 10 W per m² per degree, the 13.2-degree average surface rise Notebookcheck measured): folded it sheds near 3.3 W, open 3 to 4 W, with an error of a third or more, because little heat crosses the hinge in ten minutes. Neither posture's sustained power has been measured.",
+   "labels": [
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 3",
+   "belongs_to": "link 5; splits D5.9's 3–4 W by posture: unfolding probably does not double it; S5.2, run D (O9.8)",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "D5.9",
+    "O9.8",
+    "S5.2"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD10",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:45",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.9, S5.2: compare before folding in"
+   ],
+   "text": "PhoneArena (July 2025) ran a reviewer's Fold 7 at equal brightness on each screen: video 7 h 46 min on the cover screen against 6 h 38 min on the main screen, web browsing 14 h 55 min against 14 h 18 min. On the 17.07 Wh battery that is 2.20 against 2.57 W and 1.14 against 1.19 W, so the main screen, 2.07 times the area (31.7 against 15.3 square inches), costs about 0.05 to 0.4 W more. Whole-phone power; the brightness value is not given.",
+   "labels": [
+    "[F7]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 3",
+   "belongs_to": "link 5; the price of playing open (S5.2): at most about a tenth of D5.9's 3.5 W",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.9",
+    "S5.2"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD11",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:46",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Scaled from DisplayMate's measurement of older Samsung OLED panels (1.00 W at 460 cd/m² over 14.4 square inches at a half-bright picture, 0.151 mW per square inch per nit; Galaxy S10 and S20 Ultra panels), a 16 by 9 game picture on the Fold 7 would draw about 0.35 W at 200 nits and 1.23 W at 700 on the cover screen, and 0.60 W and 2.09 W on the main screen. GSMArena measured a reviewer's Fold 7 at a manual maximum of 688 nits on the cover screen, 707 on the main screen with Extra brightness, and about 1,408 in automatic mode.",
+   "labels": [
+    "[F7]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 3",
+   "belongs_to": "link 5; the basis of XVD5 (staged: 0.9 and 1.5 W between 200 nits and the manual maximum), with a second reviewer's limits",
+   "links": [
+    5
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "TBD12",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:47",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.31, D5.35: compare before folding in"
+   ],
+   "text": "Samsung's Battery protection page (UK, 26 May 2026): after the chosen limit is reached, \"When the battery decreases by about 2% from the selected charging limit, charging automatically starts again\". GSMArena's Fold 7 review lists only 80, 85 and 90 % as limits on this model.",
+   "labels": [
+    "[vendor]",
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6",
+   "belongs_to": "link 5; adds the restart to D5.35 and XZD6 (staged): the \"limit holding\" arm of run G (D5.31) charges again about 2 % under the limit",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.31",
+    "D5.35"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD13",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.31, D5.53: compare before folding in"
+   ],
+   "text": "No published test gives temperatures for playing on battery against charging against bypass on a Samsung phone (searched 2 Dec 2026). Only power was measured: on a Galaxy S22+ in a mobile shooter the charger's draw fell from about 18 W to about 6 W with bypass charging on (SamMobile, 15 Feb 2023).",
+   "labels": [
+    "[other]"
+   ],
+   "label": "[other]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6",
+   "belongs_to": "link 5; adds to D5.53 and to XZD5 (staged, a OnePlus 13): why run G (D5.31) is needed",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.31",
+    "D5.53"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD14",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.31, D5.35, O10.9: compare before folding in"
+   ],
+   "text": "Samsung's battery driver table for a Galaxy S25+ (same chip; a public mirror of its kernel source, `pa2q`, commit 72b1dfeb, read 2 Dec 2026): with the screen on, charge current is cut to 3.4 A at a skin estimate (\"LRP\") of 38.0 °C and to 2.2 A at 40.0 °C; at a battery temperature of 42.0 °C the charge voltage drops to 4.20 V; charging stops at 50.0 °C and at 0 °C. The zones apply only when plugged in, and the Fold 7's own table was found in no public mirror.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6",
+   "belongs_to": "link 5; adds to D5.35 and run G (D5.31): charging already weakens at the 38 °C where this phone's skin table begins (QAD1, staged); link 10 (O10.9: the Fold 7's own kernel package is unread)",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [
+    "D5.31",
+    "D5.35",
+    "O10.9"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD15",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.35, D5.44: compare before folding in"
+   ],
+   "text": "Samsung's support page on a phone heating up (India, 20 Oct 2026) lists among the causes \"using demanding apps while fast charging\"; its UK page (19 Aug 2026) says to unplug the charger and let the device cool before charging again.",
+   "labels": [
+    "[vendor]"
+   ],
+   "label": "[vendor]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6",
+   "belongs_to": "link 5; the maker's own words for D5.35 and D5.44 (\"Charge earlier, then unplug\")",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.35",
+    "D5.44"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD16",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.43: compare before folding in"
+   ],
+   "text": "Report 12's limit for the battery in play, under 40 °C, is a battery-health rule of thumb, not a Samsung threshold: Android Authority (14 Mar 2025) calls 40 °C \"the upper limit acceptable peak temperature for long-term battery health\", and Battery University gives lithium-ion cells 0 to 45 °C for charging and up to 60 °C for discharging, with no charge below freezing.",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "[research/12-fold7-heat-fix/06-cooling-and-charging](../../research/12-fold7-heat-fix/06-cooling-and-charging.md), section 6",
+   "belongs_to": "link 5; beside D5.43's 35 °C start mark; the phone's own battery steps are 55 and 85 °C only (QAD2, staged), and run A ended at 36.4 °C (QAD25, staged)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.43"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD17",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "One tuner's power table for the Snapdragon 8 Elite, read at its source (public repository helloklf/scheduler, ref `master`, `scene9/9.0/ep/sun/8GEN4`): its columns are clock and whole-device power. The performance-core table is headed `mix2 6t` (six threads; the file explains neither word) and runs from 1.7 W at 748,800 kHz to 4.8 W at 2,400,000 and \"10w+\" at 3,321,600. The prime-core table (1.4 W at 1,017,600 kHz, 3.5 W at 2,438,400, 10 W at 4,089,600) states no thread count. The clock lists are the standard chip's (prime cores up to 4,320,000 kHz, GPU up to 1,100 MHz), not the Galaxy part's 4,473 and 1,200 MHz, and the file names no phone, load or meter. A note in it says six cores at 748,800 kHz perform about like four at 1,152,000, the four drawing slightly less.",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 2",
+   "belongs_to": "link 5; confirms the rows of GD75 and XGD12 (staged) at the source and corrects their \"prime pair\": XGD12's and XGL4's per-core watts rest on an assumed two threads; link 10",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "TBD18",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.42: compare before folding in"
+   ],
+   "text": "By that table the top of each range is steep: on the performance cores the step from 2,745,600 to 3,321,600 kHz is 21 % more clock for at least 75 % more whole-device power (5.7 W to \"10w+\"); on the prime cores 3,283,200 to 4,089,600 kHz is 25 % more clock for 79 % more (5.6 to 10 W).",
+   "labels": [
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 2",
+   "belongs_to": "link 5; why Samsung's CPU caps near 2.0 to 2.7 GHz (D5.42; QAD8, staged) save far more heat than they cost speed; steeper than XGD12's overall \"clock^2.3\" (staged)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.42"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD19",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.21, D6.33: compare before folding in"
+   ],
+   "text": "In the 3D scene of the stored 1 Dec 2026 log (thermal status 4), Banana Native's encoder made 1,370 to 1,819 render-pass begin, end and clear calls a frame for 2,395 to 3,120 draws (the 12 pace-cost windows at log lines 1247–1591), taking 28.4 to 41.3 ms of encoder time a frame in the ten windows after the scene load. In the window where the GPU was busy 209 ms a frame at 222 MHz (lines 1444–1445) it was 1,379 calls for 2,410 draws. The counter groups begin, end and clear calls, so that is about 660 to 900 render passes a frame; the replay's own count over frames 1501–1800 (line 1419: 333 render passes for 1,211 draws a frame) gives the same share, about 660 for 2,410 draws.",
+   "labels": [
+    "[F7]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 3",
+   "belongs_to": "link 5; adds the passes to D5.21's 46 million cycles a frame; link 6 (D6.33: what the split's passes cost); run E's village view read much the same (GD45, staged: 1,818 calls)",
+   "links": [
+    5,
+    6
+   ],
+   "touches": [
+    "D5.21",
+    "D6.33"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD20",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.34: compare before folding in"
+   ],
+   "text": "Report 12's lumped heat model of the Fold 7: 215 g holding about 180 joules per degree and shedding 0.27 W per degree when folded gives a time constant of about 11 minutes folded and about 6 minutes open (open, 1.76 times the area for the same mass). A model, not a measurement.",
+   "labels": [
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 5",
+   "belongs_to": "link 5; the figures behind D5.34's half-times; the phone's own cool-down after run A, open, was about 9 minutes (QAD26 and GD86, staged), between the two",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.34"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD21",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:56",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "By the same model a cool, folded Fold 7 fed 10 W reaches throttling in about 7 minutes (report 12's own arithmetic; its evidence files do not hold the figure).",
+   "labels": [
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 5",
+   "belongs_to": "link 5; overtaken: in run A the skin sensor read status 2 35 s after the save loaded and status 3 after 2 min 55 s (QAD19, staged), 12 and 2.4 times sooner, open and from headroom 0.70: the sensor follows the chip, not the body's heat capacity (HD18, staged)",
+   "links": [
+    5
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "TBD22",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.12, D5.11, L5.12: compare before folding in"
+   ],
+   "text": "Report 12's estimate for a cool phone: four pipeline-compile threads at uncapped clocks would draw roughly 6 to 10 W by the tuner's table and warm the whole phone 2 to 3 °C a minute (about 480 J a minute at 8 W into about 183 J per degree), about a sixth of a cool phone's margin. On 1 Dec the CPU was already capped at 960–1,996 MHz, so the compiles cost far less there.",
+   "labels": [
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 5",
+   "belongs_to": "link 5; a size for the compile heat of D5.11 and L5.12 and for C5.12's \"finish the warm-up, then cool again\"; the warm-up has since finished on this install (QAD11, staged)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "C5.12",
+    "D5.11",
+    "L5.12"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD23",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.30, O9.8: compare before folding in"
+   ],
+   "text": "Two published figures for how long a phone's surfaces take to settle under load, both quoted in report 12's evidence and neither re-read there: \"within 20 minutes\" (Kang et al., MobiCom 2019) and a test method that waits 40 minutes (Electronics Cooling, 19 Sep 2023); the phones are not named in the note. A third paper (Bhat et al., 2019, on a Nexus 6P and an Odroid board) saw throttling begin when a CPU-heavy job raised total power to 3.65 W.",
+   "labels": [
+    "[report]"
+   ],
+   "label": "[report]",
+   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 5",
+   "belongs_to": "link 5; how long a run must be before \"levels off\" in D5.30 means anything: a 15-minute arm (run D, O9.8) may end before the surfaces settle",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "D5.30",
+    "O9.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD24",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.14, D5.52: compare before folding in"
+   ],
+   "text": "By line 1425 of the stored 1 Dec 2026 log Banana Native had drawn 13,871 mesh draws through compute in 6,143 batches (2.3 a batch) and had split 2,311 render passes to do so, with 19,852 compute barriers besides one full barrier a batch.",
+   "labels": [
+    "[F7]"
+   ],
+   "label": "[F7]",
+   "source": "[research/12-fold7-heat-fix/07-power-budget](../../research/12-fold7-heat-fix/07-power-budget.md), section 6",
+   "belongs_to": "link 18; adds the split passes and the barriers to D18.14 (which holds the draws and batches); link 5: where report 12 says a pass cut would have to come from (D5.52)",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D18.14",
+    "D5.52"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD25",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S18.14: compare before folding in"
+   ],
+   "text": "Banana Native has two places to share a log: the game's page (tap its card) › Storage › Share log, and Settings › Help › Share log, which sends the newest log of any game (report 12 and the kit's manifest note; the app's source is not in this repository).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 1",
+   "belongs_to": "link 18; adds the second path to S18.14; QAD39 (staged) found the game page's Share log also sends only the newest log",
+   "links": [
+    18
+   ],
+   "touches": [
+    "S18.14"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD26",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:61",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.30, L5.21: compare before folding in"
+   ],
+   "text": "`f7 heat log` prints WARM at best, never COOL, when the log shows one of the runner's own heat makers, whatever the thermal readings: the GPU clock floor at `KGSL 100 % (0)` on a build whose floor does not follow the frame; slow pipeline compiles of 30 s or more in all, or the compile thread at 20 % or more of the app's CPU time at its first pause; MemAvailable under 2,048 MiB, or 1,024 MiB or more of the game's own memory in compressed swap (`kit/f7kit/heatlog.py`: `COMPILE_WARN_S`, `PREWARM_CPU_SHARE`, `MEM_LOW_MIB`, `OWN_SWAP_HIGH_MIB`).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 3",
+   "belongs_to": "link 5; adds the marks to D5.30 and L5.21; by the memory marks runs A and E cannot read COOL (about 5.2 GiB of the game in swap: QAD24, QAD35, staged), as XXL2 (staged) says of the pass test",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.30",
+    "L5.21"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD27",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.22, O18.2, S18.14: compare before folding in"
+   ],
+   "text": "Banana Native's in-game panel (the phone's Back, or a swipe in from the right edge) › Controls › Show the log over the game puts the runner's five-second pace lines on the screen within a few seconds, so the start check and the warm-up's end line can be read on the phone without a computer (report 12's files 02, 03 and 08; the app's source is not in this repository).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 6",
+   "belongs_to": "link 18; S18.14 and O18.2, which names \"a computer to read the log\" as a need (the audit of 3 Dec noted the chain leaves this switch out); link 5 (D5.22's start check)",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.22",
+    "O18.2",
+    "S18.14"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD28",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:63",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.11: compare before folding in"
+   ],
+   "text": "Banana Native writes a CPU line each time the game is paused, resumed or sent to the background: the threads' CPU time since the last such line and the six busiest threads (`input_android.c` line 570 of the F7 source, as quoted in evidence L4). In the stored 1 Dec 2026 log a 4.1 s pause used 2.09 s of CPU, 1.77 s of it one `vk-prewarm` compile finishing (log line 1236); the line counts only threads still alive.",
+   "labels": [
+    "[F7]",
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 6",
+   "belongs_to": "link 5; the probe behind D5.11's 51.98 of 178.09 s (log line 1229) and the proof plan's two-second pause every five minutes; link 18",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.11"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD29",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:64",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.46, S5.5: compare before folding in"
+   ],
+   "text": "Thermal Guardian (Galaxy Store › Good Guardians) is said to draw the phone's temperature over 24 hours against Samsung's threshold and to list the apps that were running. No source in report 12's evidence: file W2 names the graph only inside an open question. Needs a look at the module on the phone, or Samsung's page for it.",
+   "labels": [
+    "[lead]"
+   ],
+   "label": "[lead]",
+   "source": "[research/12-fold7-heat-fix/08-proof-plan](../../research/12-fold7-heat-fix/08-proof-plan.md), section 6",
+   "belongs_to": "link 5; S5.5 (\"not seen on this phone\"), D5.46",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.46",
+    "S5.5"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBD30",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:65",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.14: compare before folding in"
+   ],
+   "text": "A Galaxy S25 Ultra owner wrote on XDA (posts of Oct 2024 to Apr 2025) that the phone \"throttles the CPU as soon as the temperature passes around 40 degrees\": the one quoted origin of report 12's \"on Samsung phones with this chip the clock cuts start at a skin temperature near 40 °C\".",
+   "labels": [
+    "[8E]"
+   ],
+   "label": "[8E]",
+   "source": "[research/12-fold7-heat-fix/README](../../research/12-fold7-heat-fix/README.md), section 1",
+   "belongs_to": "link 5; beside D5.14 (the S25 Ultra's light line at 40 °C); the owner's phone cuts sooner: CPU caps step down from headroom 0.64–0.73 (34–37 °C) and the GPU cap by 0.76–0.80 (38–39 °C), inside status 0 (QAL1, QAD8, QAD9, staged)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.14"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TBL1",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:71",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Flat out, the chip puts 13.8 to 16.7 W into a phone, 3.9 to 4.8 times the body's best estimate of 3.5 W (3.5 to 5.6 times across 3 to 4 W). Sustained play therefore has to sit near a quarter of full power on any phone with this chip; the Fold 7's thin body leaves the smallest margin.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (L5.4, C5.4)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "C5.4",
+    "D5.9",
+    "L5.4"
+   ],
+   "from": "D5.9"
+  },
+  {
+   "id": "TBL2",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:72",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "At the Odin 3's 29 million GPU cycles a frame, 30 fps needs about 880 million cycles a second: 98 % of the 900 MHz step, 84 % of 1,050 MHz and 73 % of this phone's 1,200 MHz, all the time, which report 12 prices at about 10 W. The phone's own village view needs about twice that work a frame (56 to 58 million cycles; XVL1, staged), about 1.7 billion cycles a second at 30 fps, more than the top clock gives: there 30 fps is out of reach at any clock.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (L5.14, C5.4); link 7 (C7.1)",
+   "links": [
+    5,
+    7,
+    11
+   ],
+   "touches": [
+    "C5.4",
+    "C7.1",
+    "D11.3",
+    "D5.10",
+    "D5.21",
+    "L5.14"
+   ],
+   "from": "D5.21, D5.10, D11.3"
+  },
+  {
+   "id": "TBL3",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:73",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Folded, both outer faces of the chip's half get hot (42.1 and 42.5 °C), so hands, clamps and a case must stay off the top of the cover screen as well as the back. Open, the heat stays in the camera-side half for the first ten minutes, so unfolding adds little shedding at first, but it frees both faces of the hot half and leaves the other half cool to hold. The hottest back cell is at the top on the hinge side, not the camera island: that is where a cooler's plate belongs, and a telescopic controller clamped over that edge covers the hot spot.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (S5.1, S5.2; run D of O9.8)",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "O9.8",
+    "S5.1",
+    "S5.2"
+   ],
+   "from": "TBD2, TBD3, TBD9, S5.1, S5.2"
+  },
+  {
+   "id": "TBL4",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:74",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "With Battery protection on, the phone charges again each time the level falls about 2 % under the limit, so run G's \"plugged with the limit holding\" arm must start at or above the limit and be checked by a battery current near zero through the run (`dumpsys battery`; QAD6, staged), not by the charging icon. Started below the limit it is the charging arm.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (D5.35; run G)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.31",
+    "D5.35",
+    "D5.43"
+   ],
+   "from": "TBD12, D5.31, D5.43"
+  },
+  {
+   "id": "TBO1",
+   "kind": "O",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:80",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Whether this phone cuts its charge current at a skin estimate of 38 and 40 °C, as the Galaxy S25+ table does (TBD14)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    10
+   ],
+   "touches": [
+    "O10.9"
+   ],
+   "from": "phone, adb, wall charger, a cool start"
+  },
+  {
+   "id": "TBO2",
+   "kind": "O",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:81",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "What Thermal Guardian shows on this phone: a 24-hour graph or not, its default threshold in °C, and where the phone sat before a session",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.5"
+   ],
+   "from": "phone"
+  },
+  {
+   "id": "TBO3",
+   "kind": "O",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-02.md:82",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "What each screen draws on this phone at a set brightness (TBD10 is a reviewer's battery hours, TBD11 a scaling from other panels)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    5,
+    7
+   ],
+   "touches": [
+    "D5.9",
+    "D7.37",
+    "S5.2"
+   ],
+   "from": "phone, adb"
+  },
+  {
+   "id": "TED1",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.35, D5.53: compare before folding in"
+   ],
+   "text": "In Samsung's battery driver for the Galaxy S25+ (same chip; GitHub mirror `GoRhanHee/android_kernel_samsung_sm8750_pa2q` at commit `72b1dfe`, `kernel_platform/msm-kernel/drivers/battery/common/`), the charging pause starts only from a PPS charger (`sb_pass_through.c` line 135), with the battery status CHARGING (line 138) and the level above its minimum (line 147). At or above the charge limit `sb_full_soc.c` sets the status to NOT_CHARGING (line 511) and votes \"charging off\", or \"buck off\" when the HIGHSOC event is set (lines 512–514), which `sec_charging_common.h` (line 340) describes as converter and charging both off: the phone then runs from its battery while plugged in. What sets HIGHSOC was not read. Not the Fold 7's own source.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Found by the re-check\"",
+   "belongs_to": "link 5; adds to D5.53 (why the pause cannot be combined with the charge limit, and that a fixed charger without PPS cannot start it) and D5.35",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.35",
+    "D5.53"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED2",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.35: compare before folding in"
+   ],
+   "text": "At the charge limit the same driver's \"charging off\" mode keeps the phone's own switching converter feeding it, as the mode names in `sec_charging_common.h` lines 340–344 say (re-read at the mirror named in TED1); that this is the switching charger and not the 2:1 direct charger, so that the converter's loss stays inside the phone, is the re-check's inference. No source measures heat in this state against an unplugged phone.",
+   "labels": [
+    "[doc]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Found by the re-check\"",
+   "belongs_to": "link 5; adds to D5.35 (the 80 % limit is unmeasured): a reason it may not equal unplugged; beside XZD6 (staged)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.35"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED3",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.29, D5.53, O11.4: compare before folding in"
+   ],
+   "text": "A developer's note on GitHub (a gist, seen only as a search summary on 2 Dec 2026; the page was not read) says Samsung's game detection is keyed on the package name in Samsung's own database. If so, no manifest entry would make One UI class the runner as a game, and Game Booster+ › Game category settings would stay the only reported route. Missing: the page itself, and any test on One UI 8.",
+   "labels": [
+    "[lead]"
+   ],
+   "label": "[lead]",
+   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Found by the re-check\"",
+   "belongs_to": "link 18; beside D18.29 (the manifest declares Android's game category, which is not Samsung's own classing) and D5.53; O11.4's test reads Android's side only",
+   "links": [
+    5,
+    11,
+    18
+   ],
+   "touches": [
+    "D18.29",
+    "D5.53",
+    "O11.4"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED4",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.35, L5.18, O10.9: compare before folding in"
+   ],
+   "text": "The Galaxy S25+ board file (`pa2q_kor_singlex_w00_r10.dts` in the mirror named in TED1, under `arch/arm64/boot/dts/samsung/pa/pa2q/`) sets 25 W charging with the screen on to 3.4 A (1.7 A input) once Samsung's \"LRP\" temperature reaches 38.0 °C and to 2.2 A (1.1 A input) at 40.0 °C, each clearing 1.0 °C lower (line 266, laid out by `sec_battery_dt.c` lines 186–197; screen off: 38.8 and 41.0 °C). From a battery temperature of 42.0 °C the charge voltage target drops to 4.20 V, and at 50.0 °C charging stops (lines 94, 95 and 241; `sec_battery_thermal.c` from line 1679). The Fold 7's own table is in no public source.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Open questions\"",
+   "belongs_to": "link 5; adds to D5.35 and L5.18 (charging already slows at a 38 °C estimate, the start check's own line); the Fold 7's table waits on O10.9",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [
+    "D5.35",
+    "L5.18",
+    "O10.9"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED5",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.31, D5.53: compare before folding in"
+   ],
+   "text": "Samsung's battery driver (the mirror named in TED1, `sec_battery.h` lines 144–145) keeps a `misc_event` word with one bit for the charge limit (`BATT_MISC_EVENT_FULL_CAPACITY`, 0x01000000) and one for the charging pause (`BATT_MISC_EVENT_PASS_THROUGH`, 0x02000000). Whether `adb shell dumpsys battery` prints that word on One UI 8 is not known.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat](../../research/12-fold7-heat-fix/evidence/W6-charging-and-battery-heat.md), \"Open questions\"",
+   "belongs_to": "link 5; a way to prove which charging state run G is in (D5.31), beside D5.53's \"keeps saying charging\"",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.31",
+    "D5.53"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED6",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.31, O9.8: compare before folding in"
+   ],
+   "text": "LTT Labs (29 Oct 2026) moved an iPhone Duo, a thin foldable, to another desk during a stress test: \"Even that little movement and airflow allowed it to dissipate more heat and restore some performance.\" Not a Fold 7, and no figure is given.",
+   "labels": [
+    "[other]"
+   ],
+   "label": "[other]",
+   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
+   "belongs_to": "link 5; backs the desk-fan arm of run E in D5.31 and O9.8; no desk-fan run exists on this phone",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "D5.31",
+    "O9.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED7",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8: compare before folding in"
+   ],
+   "text": "In PhoneArena's stress test (26 Jan 2025) a Galaxy S25 Ultra, the Fold 7's chip with a vapour chamber, fell from about 6,200 points to \"around 3,000 points, half the initial score\" (about 48 %), while a OnePlus 13 held nearly 4,500.",
+   "labels": [
+    "[8E]"
+   ],
+   "label": "[8E]",
+   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
+   "belongs_to": "link 5; adds to D5.8 (another lab's S25 Ultra kept 54.9 % and 50.6 %): on this chip Samsung's policy, not only the Fold 7's thin body, halves the score",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.8"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED8",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.24, D5.31, S5.2: compare before folding in"
+   ],
+   "text": "By arithmetic from Samsung's published sizes, the Fold 7's 8.0-inch inner screen (2184 × 1968) has about 2.1 times the area of its 6.5-inch cover screen (2520 × 1080): about 205 against 99 cm², corners not counted. At equal brightness the open phone's screen would draw roughly twice the power.",
+   "labels": [
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
+   "belongs_to": "link 5; from D10.24's sizes; a cost S5.2 and run D (D5.31) do not count: fix a low brightness when comparing folded with open",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [
+    "D10.24",
+    "D5.31",
+    "S5.2"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED9",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S5.2: compare before folding in"
+   ],
+   "text": "In Digital Trends' table for a Vivo X Fold 3 Pro (25 Jun 2024) the stress test used 7 % of the battery folded and 10 % unfolded, one run each.",
+   "labels": [
+    "[other]"
+   ],
+   "label": "[other]",
+   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
+   "belongs_to": "link 5; adds the battery side to XVD6 (staged: unfolding raised that phone's worst loop by 33 %); S5.2",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.2"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED10",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.53: compare before folding in"
+   ],
+   "text": "Samsung's support pages on Pause USB PD charging when gaming: from One UI 6.0 the phone shows whether it supports the pause \"without prior connection to the charger\" (Gaming Hub › More › Game Booster), and the pause ends when the screen goes off or on \"switching to another screen\".",
+   "labels": [
+    "[vendor]"
+   ],
+   "label": "[vendor]",
+   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Found by the re-check\"",
+   "belongs_to": "link 5; adds to D5.53: whether the Fold 7 has the pause can be seen in its menu with no charger, and a trip out of the game ends it",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.53"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED11",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S5.1: compare before folding in"
+   ],
+   "text": "Samsung documents (UK support page, 25 Aug 2026) that magnetic cases and stickers can make a Galaxy Z Flip \"behave as if it were folded\"; it says this for the Z Flip only, not for a Fold.",
+   "labels": [
+    "[vendor]"
+   ],
+   "label": "[vendor]",
+   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Open questions\"",
+   "belongs_to": "link 5; a risk for S5.1's magnetic cooler; see TED12",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.1"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED12",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S5.1: compare before folding in"
+   ],
+   "text": "Run E's log (4 Dec, the owner's Fold 7, the Black Shark cooler on its magnetic sheet on the camera-side back for about 31 minutes) has one swapchain line, `swapchain 2184x1968` at line 183, and none after it in 14,564 lines; on 1 Dec an unfold wrote new swapchain lines at once. So the game stayed on the inner screen for the whole session: the magnet did not make the phone act as folded at that spot [inferred].",
+   "labels": [
+    "[F7]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Open questions\"",
+   "belongs_to": "link 5; answers the fold-sensor question for run E's spot (S5.1); a spot nearer the hinge is untried",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.1"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED13",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:45",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S5.1: compare before folding in"
+   ],
+   "text": "SamMobile (26 Jul 2025) gives the Fold 7's body as 8.66 mm thick and 14 mm at the camera assembly, a camera bump of about 5.3 mm [inferred]; the question's \"roughly 56 mm\" magnetic ring has no source in the file.",
+   "labels": [
+    "[report]",
+    "[inferred]"
+   ],
+   "label": "[inferred]",
+   "source": "[research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases](../../research/12-fold7-heat-fix/evidence/W7-coolers-fans-cases.md), \"Open questions\"",
+   "belongs_to": "link 5; adds to S5.1: a cooler plate that rides on the camera bar loses contact with the glass (in run E the cooler slid and was re-seated five times, QAD29)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.1"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED14",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:46",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.1: compare before folding in"
+   ],
+   "text": "Banana Native v0.3.54 (public mirror `Kaoz625/BananaNative`, tag `v0.3.54`, `android/app/src/main/java/dev/nxnative/android/Prefs.java`) has two cap lists: `FPS_CAPS = {0, 60, 30, 20, 15}` (line 471; 0 is the game's own rate, and \"40 and 45 are no longer offered\") for games the host does not limit, and `PACE_CAPS = {0, 45, 40, 30, 20}` (line 178; 0 is 60) for limited games. Ocarina is a limited game (`dm/games/0400486024DEC000/game.tsv` line 53, `fps_limit 60`), so its menus (`GameSettings.java` line 998, `SidePanel.java` line 668) list 60, 45, 40, 30 and 20, and a saved 15 reads as 20 (`paceOf`, line 214).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Found by the re-check\"",
+   "belongs_to": "link 7 and link 18; confirms D7.1's menu (60 / 45 / 40 / 30 / 20) and corrects the section: a 15 fps cap exists in the app but not for Ocarina",
+   "links": [
+    7,
+    18
+   ],
+   "touches": [
+    "D7.1"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED15",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:47",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.10, D5.49: compare before folding in"
+   ],
+   "text": "One Galaxy S25 owner's readings over adb (same chip; a comment of 31 Oct 2026 on DroidDeck issue 64): after the game's load was cut (720p, HDR off) and a clock was pinned, \"the GPU ceiling sat at 443-734 MHz\" in the session, up from 222 MHz, and the frame rate went from 8 to 88 fps. The three changes were not separated.",
+   "labels": [
+    "[8E]"
+   ],
+   "label": "[8E]",
+   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Found by the re-check\"",
+   "belongs_to": "link 5; adds to D5.49 and D11.10 (that phone's 222 MHz ceiling at status 2): the one same-chip sign that less load raises Samsung's ceiling; fits the staged runs' caps following headroom (QAD9)",
+   "links": [
+    5,
+    11
+   ],
+   "touches": [
+    "D11.10",
+    "D5.49"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED16",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.33, D4.13: compare before folding in"
+   ],
+   "text": "Banana Native v0.3.54's Android app targets SDK 35 (`android/app/build.gradle` line 249 in the mirror named in TED14; `compileSdk 36`), while GameNative's legacy flavours target 28 and its modern ones 36 (`utkarshdalal/GameNative` master, `app/build.gradle.kts` lines 136–160, read 4 Dec 2026). So the runner, unlike the target-28 GameNative, would have to declare Samsung's performance library with `uses-native-library` before it could load it.",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Found by the re-check\"",
+   "belongs_to": "link 18; adds to D4.13 and D16.33 (a target-28 app needs no declaration); the library is on the phone (QAD4, staged)",
+   "links": [
+    4,
+    16,
+    18
+   ],
+   "touches": [
+    "D16.33",
+    "D4.13"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED17",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.24, D5.13: compare before folding in"
+   ],
+   "text": "Upstream never ran pull request 710 (the GPU clock floor off by default) on Qualcomm's own driver: its text says \"Not run: ... Qualcomm's drivers: nothing changes there.\" Issue 683 (26 Nov 2026) reports Ocarina's Kokiri Forest \"GPU-bound at 17.4 fps\" on a REDMAGIC Astra (Adreno 830, Turnip V39), where the automatic floor stayed at 100 % on every frame \"with the same fps and GPU time as the fixed floor\".",
+   "labels": [
+    "[8E]",
+    "[doc]"
+   ],
+   "label": "[8E]",
+   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Found by the re-check\"",
+   "belongs_to": "link 18 and link 5; adds to D5.13 and D18.24 (its 832 against 342–443 MHz was another game); fits QAD23 (staged: the F7 floor read 100 % in every play window)",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D18.24",
+    "D5.13"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED18",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.25: compare before folding in"
+   ],
+   "text": "DroidPlay Core (`enjoyerofslop/droidplay-core`, main branch, `dm/android/plat_android.c` lines 262–265, read 4 Dec 2026) maps Android's thermal status to its own heat state: none 0; light and moderate 1; severe 2, \"where the frame step's thermal cap holds 30 fps\"; critical and above 3. From state 2 it also closes its performance hint session (lines 231–238).",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat](../../research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md), \"Open questions\"",
+   "belongs_to": "link 5 and link 18; beside D5.25 (Banana Native's own 30 fps heat cap is iOS-only): a sibling runner caps at Android status 3; answers the section's doubt from the code",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D5.25"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TED19",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S5.1: compare before folding in"
+   ],
+   "text": "The Galaxy S25 Ultra chilled to 13 °C at the start and 15 °C at the end of a Wild Life run, with charging runs started at 10–12 °C, is a creator's test hosted on the cooler maker's own site (KryoZon, 19 Aug 2026; a 30 W liquid-loop cooler at its maximum), and the same maker's \"15–35 °C reduction\" is its own unpublished bench test.",
+   "labels": [
+    "[vendor]"
+   ],
+   "label": "[vendor]",
+   "source": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W7: Coolers, fans, cases\"",
+   "belongs_to": "link 5; the footing of XCD2 (staged: \"10–13 °C\") and of S5.1's dew-point caution: a seller's page, and the 10–12 °C are the charging runs",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.1"
+   ],
+   "from": ""
+  },
+  {
+   "id": "TEL1",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Run G's \"at the charge limit\" arm is not the charging pause and not unplugged play: the limit and the pause exclude each other, at the limit the phone is fed through its own converter or, with the HIGHSOC event, from the battery, and nobody has measured that state's heat. So each arm of run G needs its battery current and status written down, and unplugged stays the only state known to add no heat.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (L5.18, D5.31)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.31",
+    "D5.35",
+    "D5.53",
+    "L5.18"
+   ],
+   "from": "TED1, TED2, D5.53, D5.35"
+  },
+  {
+   "id": "TEL2",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "For Ocarina the lowest cap a player can set is 20; 15 exists only for games the host does not limit. The 20 fps hold of build 4's Automatic settings and a hand-set 20 cap are therefore the floor of what the app offers this game.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 7 (C7.1); link 18",
+   "links": [
+    7,
+    18
+   ],
+   "touches": [
+    "C7.1",
+    "D7.1",
+    "D7.33"
+   ],
+   "from": "TED14, D7.1, D7.33"
+  },
+  {
+   "id": "TEL3",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The cooler's magnet at the spot used in run E did not disturb the fold state, so that spot is safe to keep; Samsung's warning is for the Z Flip, and a placement nearer the hinge would need the same check (one swapchain line for the whole log).",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (S5.1)",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.1"
+   ],
+   "from": "TED11, TED12"
+  },
+  {
+   "id": "TEL4",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Upstream's floor-off default was never run on Qualcomm's driver, and in a GPU-bound Ocarina scene on the same chip the floor made no difference; so on this phone a lower floor can save clock only in menus and light scenes, which is where build 4's floor already drops to 0.",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 18 (L18.7); link 5",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "D18.24",
+    "D5.13",
+    "L18.7"
+   ],
+   "from": "TED17, D5.13, D18.24, QAD23, QAD10"
+  },
+  {
+   "id": "TEO1",
+   "kind": "O",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:66",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Whether `dumpsys battery` on One UI 8 prints the driver's `misc_event` word (charge limit 0x01000000, pause 0x02000000)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.53"
+   ],
+   "from": "phone, adb, a PPS charger"
+  },
+  {
+   "id": "TEO2",
+   "kind": "O",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-05.md:67",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "The Fold 7's own charging temperature table (the lines TED4 reads in the S25+ file)",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [
+    "D5.35",
+    "L5.18",
+    "O10.9"
+   ],
+   "from": "a computer"
+  },
+  {
    "id": "SBD1",
    "kind": "D",
    "folder": "2026-12-04-queue-mesa-link12",
@@ -78827,7 +81749,7 @@
   },
   "research/12-fold7-heat-fix": {
    "ready": 0,
-   "needs a label": 123,
+   "needs a label": 54,
    "nothing to fold in": 16
   },
   "research/13-banana-native": {
@@ -78954,6 +81876,11 @@
    "ready": 0,
    "needs a label": 0,
    "nothing to fold in": 2
+  },
+  "chain-inbox/2026-12-04-queue-labels": {
+   "ready": 0,
+   "needs a label": 0,
+   "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-queue-mesa-link12": {
    "ready": 0,
