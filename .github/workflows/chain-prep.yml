@@ -1,0 +1,70 @@
+name: Chain prep
+
+# A Claude agent on GitHub's own runners prepares research for the chain, as chain-inbox/README.md says:
+# one slice of the queue (CHAIN-QUEUE.json) a run, staged lines into chain-inbox/, pushed to the branch
+# chain-prep. It never edits chain/, research/STATE.md or a report, and never opens a pull request.
+#
+# Off until you set, in Settings › Secrets and variables › Actions:
+#   Secrets:   CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`, uses your Claude plan)
+#              or ANTHROPIC_API_KEY (billed per use)
+#   Variables: PREP_ENABLED = true
+# Start a run by hand: Actions › Chain prep › Run workflow. GitHub runs the schedule only from the default branch.
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: "Folder of the queue (empty = the one with most 'needs a label')"
+        default: ""
+      sections:
+        description: "At most this many sections"
+        default: "20"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chain-prep
+  cancel-in-progress: false
+
+jobs:
+  prep:
+    if: vars.PREP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Work on the branch chain-prep
+        run: |
+          git fetch origin chain-prep && git checkout -B chain-prep origin/chain-prep && git merge --no-edit "origin/${GITHUB_REF_NAME}" || git checkout -B chain-prep
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prepare one slice
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_args: "--max-turns 120 --allowedTools Bash,Read,Edit,Write,Glob,Grep,WebFetch,WebSearch"
+          prompt: |
+            Follow chain-inbox/README.md, "The job of a preparing agent", exactly.
+            Folder: ${{ inputs.folder || 'the one `python3 kit/f7.py chain queue` shows with most "needs a label"' }}.
+            At most ${{ inputs.sections || '20' }} sections. Prefer "needs a label": find each fact's source and label it.
+            Then run `python3 kit/f7.py chain index --write` and `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`.
+            Do not commit or push; the next step does.
+      - name: Commit and push to chain-prep
+        run: |
+          git add chain-inbox
+          git diff --cached --quiet && { echo "Nothing staged."; exit 0; }
+          if git status --porcelain | grep -vE '^.. (chain-inbox/|.*CHAIN-(INDEX\.md|QUEUE\.json)$)'; then
+            echo "The agent changed files outside chain-inbox: not pushed."; exit 1
+          fi
+          git add -A '*CHAIN-INDEX.md' '*CHAIN-QUEUE.json'
+          git commit -q -m "Chain prep: one slice staged in chain-inbox" -m "Written by .github/workflows/chain-prep.yml."
+          git push origin chain-prep

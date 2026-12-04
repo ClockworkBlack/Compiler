@@ -19,7 +19,7 @@ The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.j
 
 ## The job of a preparing agent
 
-A session, or an agent on a schedule, that prepares research for the chain does this and no more:
+A session, or the scheduled agent in `.github/workflows/chain-prep.yml`, that prepares research for the chain does this and no more:
 
 1. Take one slice of the queue: one folder and one link, at most 20 sections.
 2. Read each section at its `file:line`. For each fact the chain does not already hold (`python3 kit/f7.py chain find WORDS`), write one staged line.
