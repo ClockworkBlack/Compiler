@@ -4,9 +4,10 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## Result first
 
-- **Last run 2026-12-04** (measure): the gate **failed**. Test split, agreement: label 91 %, one fact 100 %, faithful 95 %, chain 89 %. Passes that were right: label 98 % (1 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 96 % (2 wrong).
+- **Last run 2026-12-04** (measure): the gate **passed**. Test split, agreement: label 98 %, one fact 99 %, faithful 100 %, chain 95 %. Passes that were right: label 98 % (1 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 100 % (0 wrong).
 - Of 233 staged lines graded so far: 103 pass on all four, 100 have a fail, 30 have a 'cannot tell' and no fail.
-- Cost of the run: 68 calls, 0 tokens, 15.0164 AI credits as the service reported them; models used: gpt-6-luna, mai-code-2-flash.
+- Cost of the run: 79 calls, 17.7613 AI credits as the service reported them, about 403,400 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
+- Every job's projection, use, progress and errors: [log/STATUS.md](log/STATUS.md).
 
 ## Lines with a fail (fix or mark each before folding in)
 
@@ -143,13 +144,15 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 | 2026-12-04 20:41 | b5 (batch 5) | pass | 93 % · 100 % · 100 % · 93 % | - · - · - · - | 88 % · 95 % · 97 % · 93 % | 100 % · 100 % · 80 % | 0.0367 | 15 | 2.7495 |
 | 2026-12-04 21:00 | b5 (batch 5) | fail | 91 % · 100 % · 95 % · 89 % | 98 % · 100 % · 100 % · 96 % | 88 % · 90 % · 92 % · 92 % | 88 % · 100 % · 88 % | 0.0734 | 50 | 9.1758 |
 | 2026-12-04 21:00 | b15 (batch 15) | fail | 88 % · 98 % · 95 % · 91 % | 98 % · 100 % · 100 % · 96 % | 88 % · 92 % · 97 % · 93 % | 88 % · 100 % · 62 % | 0.0467 | 18 | 5.8406 |
+| 2026-12-04 22:40 | b5 (batch 5) | pass | 98 % · 99 % · 100 % · 95 % | 98 % · 100 % · 100 % · 100 % | 97 % · 98 % · 100 % · 100 % | 93 % · 100 % · 100 % | 0.0747 | 59 | 10.6793 |
+| 2026-12-04 22:40 | b15 (batch 15) | pass | 98 % · 98 % · 100 % · 98 % | 98 % · 100 % · 100 % · 100 % | 98 % · 100 % · 100 % · 98 % | 97 % · 100 % · 100 % | 0.0495 | 20 | 7.082 |
 
 ## Variants measured
 
 | Variant | Gate | Tokens a line | Tokens a verdict | Calls | Retries | Minutes | Credits |
 |---|---|---|---|---|---|---|---|
-| b5 (batch 5) | fail | - | - | 50 | 0 | 10.46 | 9.1758 |
-| b15 (batch 15) | fail | - | - | 18 | 0 | 6.68 | 5.8406 |
+| b5 (batch 5) | pass | - | - | 59 | 1 | 11.41 | 10.6793 |
+| b15 (batch 15) | pass | - | - | 20 | 1 | 7.04 | 7.082 |
 
 ## Golden items the last run missed
 
@@ -157,48 +160,20 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 
 | Item | Split | Question | Expected | Got | Its reason |
 |---|---|---|---|---|---|
-| G19 | train | one fact | pass | fail | It joins distinct claims about the 6.10 merge status and the 6.14 completion. |
-| G22 | train | one fact | pass | cannot tell | split: first pass, second fail (It joins the CPU-headroom expectation with a separate finding about GPU limits.) |
-| B03 | train | one fact | pass | fail | It combines separate release facts: the 6.10 merge and broken status, and the 6.14 finish. |
-| B27 | train | chain | pass | cannot tell | split: first pass, second cannot tell (The candidate explains how thresholds are printed but gives no conflicting number.) |
-| B29 | train | one fact | pass | cannot tell | split: first pass, second fail (It joins a search count and a GTA V performance comparison as separate claims.) |
-| B29 | train | chain | fail | cannot tell | script: the line says 'Only one' and D14.17 on the same subject reads as settled |
-| B30 | train | chain | fail | cannot tell | split: first pass, second cannot tell (Candidates discuss Android 16 generally, not whether this owner's specific driver offers it.) |
-| B33 | train | chain | fail | pass | The candidates discuss refresh and thermal readings, not pipeline bursts or skipped draws during folding. |
-| B34 | train | label | pass | cannot tell | The excerpt gives a recommendation but does not establish whether it was inferred or documented elsewhere. |
-| B34 | train | faithful | pass | fail | The excerpt applies to D3D12 games generally; it does not specify the Fold 7. |
-| B34 | train | chain | fail | pass | Neither candidate addresses the KGSL wait fix recommendation. |
-| B35 | train | label | pass | cannot tell | The excerpt gives a recommendation but does not establish whether it was inferred or documented elsewhere. |
-| B36 | train | label | pass | cannot tell | The excerpt supports the substitution but does not establish whether it was inferred or documented elsewhere. |
-| B36 | train | faithful | pass | fail | The excerpt supports the Fold 7 substitution but does not specify GTA V as its use case. |
-| U01 | train | faithful | pass | cannot tell | split: first pass, second fail (The excerpt does not identify GTA V as the game for the 5.7 FPS result.) |
-| U03 | train | faithful | pass | cannot tell | split: first pass, second fail (The excerpt does not identify GTA V as the game in which the crash occurred.) |
-| U05 | train | faithful | pass | fail | The source calls 2–9% a plausible gain, not a measured gain. |
-| U06 | train | label | pass | cannot tell | The excerpt gives no Galaxy S25 Ultra result or origin for the 52.3% figure. |
-| U07 | train | label | pass | cannot tell | The excerpt does not identify the device or source of the frame-rate figures. |
-| U08 | test | label | pass | cannot tell | The excerpt does not give the benchmark or identify its hardware source. |
-| U09 | train | label | pass | cannot tell | The excerpt identifies the kit configuration but not the device behind this finding. |
-| U10 | train | label | pass | cannot tell | The excerpt does not mention FEX's finding or identify the figure's measurement origin. |
-| U12 | train | one fact | pass | cannot tell | split: first pass, second fail (It combines frame rates with a separate command-stream CPU result.) |
-| U13 | train | one fact | pass | fail | Kernel version and page size are separate device properties that could each stand alone. |
-| U14 | test | faithful | pass | cannot tell | split: first pass, second cannot tell (The excerpt gives .39 but does not state the full driver version.) |
-| U14 | test | chain | cannot tell | pass | The candidate describes DXGI-reported video memory, not Banana Native's image heap. |
-| B49 | test | chain | pass | cannot tell | The candidate discusses wave-mode test results on an unnamed Adreno 830, not the general Mesa setting. |
-| B50 | test | label | pass | cannot tell | The excerpt names the Odin 3 but does not identify its chipset. |
-| B50 | test | chain | pass | cannot tell | The candidate concerns other A830 phones and different driver comparisons. |
-| B54 | test | chain | pass | cannot tell | The candidate describes 64-lane runs, a different wave-width setting. |
-| B55 | test | chain | pass | cannot tell | The candidate describes the owner’s older firmware and menu state, not the stated update date. |
-| B58 | test | faithful | pass | fail | The excerpt says no APK was found, not that none had been published. |
-| B58 | test | chain | fail | cannot tell | split: first pass, second cannot tell (The candidate records APK availability on a later date.) |
-| B59 | test | chain | fail | pass | Neither candidate contradicts the 42-change count. |
-| U17 | test | label | cannot tell | pass | The source is a documentation-style table of GPU steps and memory bandwidth. |
-| U18 | test | faithful | pass | fail | The excerpt calls the cause likely, while the line states it as certain. |
-| U19 | test | label | pass | cannot tell | The excerpt does not contain the recovery-menu claim or identify its source. |
-| U21 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt identifies a POCO F7 Ultra with Adreno 830 but does not specify its chipset.) |
-| U24 | test | label | pass | cannot tell | The excerpt names the Odin 3 but does not identify its chipset. |
+| B01 | train | one fact | pass | fail | It combines FPS comparisons with a separate dxvk-cs core-use finding. |
+| B24 | train | label | pass | fail | The excerpt says Qualcomm identifies ray tracing as hardware, not software-only. |
+| B31 | test | chain | fail | cannot tell | split: first pass, second fail (The candidate attributes the DLL identification to GameNative's code, not only to elimination.) |
+| U04 | train | label | cannot tell | fail | The excerpt identifies the measured gain as being on the Fold 7, not another device. |
+| B49 | test | chain | pass | cannot tell | D12.22 reports 128-wide-wave test results on an unnamed Adreno 830, not the same Mesa change. |
+| B51 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt gives 14.1 W for the Galaxy S25, not the line’s 11.4 W.) |
+| B60 | test | chain | fail | cannot tell | split: first pass, second fail (The candidate says the hold drops from three vsyncs at 28.3 ms, not about 33 ms.) |
+| U17 | test | label | cannot tell | pass | The figure comes from a documented clock-step and memory-bus table. |
+| U35 | test | one fact | pass | fail | It joins a ray-query run with a GPU-context loss and issue report. |
+| U35 | test | chain | pass | cannot tell | split: first pass, second fail (A candidate records the same event and says the issue was later fixed.) |
 
 ## The files
 
+- `log/`: the AI jobs' status page (`STATUS.md`: the result first, each job's progress and use against its projection, errors), `status.json`, the usage alerts (`alerts.jsonl`, `alerts/`) and every event of each run (`runs/`); [log/README.md](log/README.md) explains them.
 - `decisions.jsonl`: one record per verdict on a staged line (and per golden miss): the line, the verdict, its reason, the model, the prompt version, the tokens, the run.
 - `calls.jsonl`: every request: the prompt version and a hash of the prompt (not its text), the items, status, retry, tokens, latency, credits and the quota the service reported.
 - `errors.jsonl`: every failure (timeout, rate limit, quota, bad JSON, schema, HTTP) and what was done.

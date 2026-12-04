@@ -3457,6 +3457,454 @@
     "used_tokens": 0,
     "used_credits": 15.0164
    }
+  },
+  {
+   "run": "47440241737",
+   "at": "2026-12-04T22:40:56Z",
+   "mode": "measure",
+   "requested_model": "auto",
+   "models": [
+    "gpt-6-luna",
+    "mai-code-2-flash"
+   ],
+   "prompt_version": "j5",
+   "golden": {
+    "b5": {
+     "batch": 5,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9759,
+        "n": 83,
+        "cannot_tell_agree": 0.9524,
+        "cannot_tell_n": 21,
+        "pass_precision": 0.9815,
+        "passes": 54,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.988,
+        "n": 83,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 74,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 83,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 63,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9518,
+        "n": 83,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 10,
+        "pass_precision": 1.0,
+        "passes": 64,
+        "false_passes": []
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9667,
+        "n": 60,
+        "cannot_tell_agree": 0.875,
+        "cannot_tell_n": 8,
+        "pass_precision": 1.0,
+        "passes": 44,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.9833,
+        "n": 60,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 52,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 49,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 1.0,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 48,
+        "false_passes": []
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.972,
+        "n": 143,
+        "cannot_tell_agree": 0.931,
+        "cannot_tell_n": 29,
+        "pass_precision": 0.9898,
+        "passes": 98,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.986,
+        "n": 143,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 126,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 143,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 15,
+        "pass_precision": 1.0,
+        "passes": 112,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.972,
+        "n": 143,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 14,
+        "pass_precision": 1.0,
+        "passes": 112,
+        "false_passes": []
+       }
+      }
+     },
+     "gate": true,
+     "misses": [
+      {
+       "id": "B01",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines FPS comparisons with a separate dxvk-cs core-use finding."
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The excerpt says Qualcomm identifies ray tracing as hardware, not software-only."
+      },
+      {
+       "id": "B31",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The candidate attributes the DLL identification to GameNative's code, not only to elimination.)"
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt identifies the measured gain as being on the Fold 7, not another device."
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "D12.22 reports 128-wide-wave test results on an unnamed Adreno 830, not the same Mesa change."
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt gives 14.1 W for the Galaxy S25, not the line’s 11.4 W.)"
+      },
+      {
+       "id": "B60",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The candidate says the hold drops from three vsyncs at 28.3 ms, not about 33 ms.)"
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The figure comes from a documented clock-step and memory-bus table."
+      },
+      {
+       "id": "U35",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It joins a ray-query run with a GPU-context loss and issue report."
+      },
+      {
+       "id": "U35",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (A candidate records the same event and says the issue was later fixed.)"
+      }
+     ],
+     "used": {
+      "calls": 59,
+      "tokens": 0,
+      "credits": 10.6793,
+      "minutes": 11.41,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0747,
+      "retries": 1
+     }
+    },
+    "b15": {
+     "batch": 15,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9759,
+        "n": 83,
+        "cannot_tell_agree": 0.9524,
+        "cannot_tell_n": 21,
+        "pass_precision": 0.9815,
+        "passes": 54,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9759,
+        "n": 83,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 73,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 83,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 63,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9759,
+        "n": 83,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 10,
+        "pass_precision": 1.0,
+        "passes": 64,
+        "false_passes": []
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9833,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 8,
+        "pass_precision": 1.0,
+        "passes": 44,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 1.0,
+        "n": 60,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 53,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 49,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9833,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 47,
+        "false_passes": []
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.979,
+        "n": 143,
+        "cannot_tell_agree": 0.9655,
+        "cannot_tell_n": 29,
+        "pass_precision": 0.9898,
+        "passes": 98,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.986,
+        "n": 143,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 126,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 143,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 15,
+        "pass_precision": 1.0,
+        "passes": 112,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.979,
+        "n": 143,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 14,
+        "pass_precision": 1.0,
+        "passes": 111,
+        "false_passes": []
+       }
+      }
+     },
+     "gate": true,
+     "misses": [
+      {
+       "id": "G18",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "D12.17 records that the reporter later said the latest main branch fixed the issue."
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt attributes hardware ray tracing to Qualcomm, not software-only ray tracing.)"
+      },
+      {
+       "id": "U08",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (It combines FPS results with a separate command-stream CPU measurement.)"
+      },
+      {
+       "id": "U08",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate reports frame rates for another device and game."
+      },
+      {
+       "id": "B41",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The timing figures lack their unit."
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt ties the Galaxy S25 to [8E] but gives 14.1 W, not the line’s 11.4 W.)"
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The excerpt gives the bandwidth figure in a documentation table."
+      },
+      {
+       "id": "U35",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "D12.17 records that the reporter later said the issue was fixed on the latest main branch."
+      }
+     ],
+     "used": {
+      "calls": 20,
+      "tokens": 0,
+      "credits": 7.082,
+      "minutes": 7.04,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0495,
+      "retries": 1
+     }
+    }
+   },
+   "staged": {},
+   "stopped": "",
+   "held": [],
+   "set_aside": [],
+   "second_model": "the same as the first",
+   "checks_version": "c3",
+   "gate_key": "ac423ff359ed",
+   "gate": true,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 400,
+    "tokens": 1500000,
+    "credits": 30.0,
+    "used_minutes": 18.45,
+    "used_calls": 79,
+    "used_tokens": 0,
+    "est_tokens": 403400,
+    "used_credits": 17.7613
+   }
   }
  ]
 }
