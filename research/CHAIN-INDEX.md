@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 14; cited by the chain: 10; not cited: 4.
 - Sections: 244; in the chain: 93; not cited yet: 151.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 7 ready to fold in, 123 need a label first, 21 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 123 need a label first, 7 staged in `chain-inbox/` (read, waiting to be folded in), 21 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -65,7 +65,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.7 What you could build or contribute (drivers) | **not cited yet** |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |
 | · 3.1 Failure modes → causes → fixes | D1.24 |
-| · 3.2 Best-known GTA V configuration (adapt to Fold 7) | **not cited yet** |
+| · 3.2 Best-known GTA V configuration (adapt to Fold 7) | **not cited yet**; staged as XAD1, XAD2 |
 | · 3.3 Why do the Magic V5 (83%) and S25 Edge (90%) beat the Fold 7 (67%) and S25 Ultra (62%)? | **not cited yet** |
 | · 3.4 Thermal management | **not cited yet** |
 | · 3.5 Test matrix to work through | **not cited yet** |
@@ -358,13 +358,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | **not cited yet** |
-| Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | **not cited yet** |
+| Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | **not cited yet**; staged as WYD1, WYD2, WYD3, WYD4 … |
 | Stale statements fixed on 3 December 2026: the kit's tests on Windows | **not cited yet** |
-| Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | **not cited yet** |
-| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | **not cited yet** |
+| Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | **not cited yet**; staged as XAD3, XAD4, XAD6, XAD7 … |
+| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | **not cited yet**; staged as research-link16 |
 | Stale statements fixed on 3 December 2026 by the research-track check | D16.7 |
-| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | **not cited yet** |
-| Stale statements fixed on 3 December 2026 by the chain's source check | **not cited yet** |
+| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | **not cited yet**; staged as XBD1 |
+| Stale statements fixed on 3 December 2026 by the chain's source check | **not cited yet**; staged as XAD10, XAD5 |
 | Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December | **not cited yet** |
 
 ### STATE.md
@@ -376,7 +376,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The phone (from its own logs) | D1.1, D1.13, D5.38, D5.39, D5.42, D7.26, D10.1, D10.14, D10.18, D11.12, D16.1, D17.31, D18.5, D19.1 |
-| The GPU and its drivers (report research/adreno-830/, 3 Dec; nothing new measured on the phone) | **not cited yet** |
+| The GPU and its drivers (report research/adreno-830/, 3 Dec; nothing new measured on the phone) | **not cited yet**; staged as WZD1, WZD2, WZD3, WZD4 |
 | Each game | D6.25 |
 | Fixes, and whether they work | D13.44, D16.2, D16.35, D17.36 |
 | Decisions already made (do not reopen without new evidence) | **not cited yet** |

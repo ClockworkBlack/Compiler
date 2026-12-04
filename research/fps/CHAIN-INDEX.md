@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 46; cited by the chain: 23; not cited: 23.
 - Sections: 494; in the chain: 146; not cited yet: 348.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 99 ready to fold in, 207 need a label first, 42 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 207 need a label first, 109 staged in `chain-inbox/` (read, waiting to be folded in), 32 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -43,26 +43,26 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet** |
-| Words used here | **not cited yet** |
-| 1. Start cool, then read the phone once | **not cited yet** |
-| · 1.1 Every session: start cool | **not cited yet** |
-| · 1.2 Once: read the phone | **not cited yet** |
-| 2. Ocarina of Time in Banana Native | **not cited yet** |
-| · 2.1 Build | **not cited yet** |
-| · 2.2 Settings | **not cited yet** |
-| · 2.3 What to expect | **not cited yet** |
-| · 2.4 When outdoor scenes miss | **not cited yet** |
-| · 2.5 Session survival | **not cited yet** |
-| 3. GTA V in GameNative | **not cited yet** |
-| · 3.1 Which edition | **not cited yet** |
-| · 3.2 Container and launcher | **not cited yet** |
-| · 3.3 In the game | **not cited yet** |
-| · 3.4 What to expect | **not cited yet** |
-| · 3.5 Experiments, in order | **not cited yet** |
-| · 3.6 Enhanced: the short test | **not cited yet** |
-| 4. When the floor breaks | **not cited yet** |
-| 5. Not worth the time | **not cited yet** |
+| Bottom line | **not cited yet**; staged as XWL1 |
+| Words used here | **not cited yet**; staged as XUD1 |
+| 1. Start cool, then read the phone once | **not cited yet**; staged as XUD2, XUD3, XZD1, XZD2 |
+| · 1.1 Every session: start cool | **not cited yet**; staged as XUD2, XUD3 |
+| · 1.2 Once: read the phone | **not cited yet**; staged as XZD1, XZD2 |
+| 2. Ocarina of Time in Banana Native | **not cited yet**; staged as RD5, XWL1, YFD1, YFD2 … |
+| · 2.1 Build | **not cited yet**; staged as research-fps-link18 |
+| · 2.2 Settings | **not cited yet**; staged as YFD1, YFD2, YFD3, YFD4 |
+| · 2.3 What to expect | **not cited yet**; staged as XWL1 |
+| · 2.4 When outdoor scenes miss | **not cited yet**; staged as research-fps-link5-01 |
+| · 2.5 Session survival | **not cited yet**; staged as RD5 |
+| 3. GTA V in GameNative | **not cited yet**; staged as XWD1, YBD1, YBD4, YED4 … |
+| · 3.1 Which edition | **not cited yet**; staged as YBD1 |
+| · 3.2 Container and launcher | **not cited yet**; staged as YBD4 |
+| · 3.3 In the game | **not cited yet**; staged as YED4 |
+| · 3.4 What to expect | **not cited yet**; staged as research-fps-link7-01 |
+| · 3.5 Experiments, in order | **not cited yet**; staged as XWD1 |
+| · 3.6 Enhanced: the short test | **not cited yet**; staged as research-fps-link8 |
+| 4. When the floor breaks | **not cited yet**; staged as XWL4 |
+| 5. Not worth the time | **not cited yet**; staged as XUD4 |
 | 6. What would change this plan | **not cited yet** |
 
 ### 02-fold-7-heat-power-and-samsung-limits.md
@@ -73,25 +73,25 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet** |
+| Bottom line | **not cited yet**; staged as XUL2 |
 | 1. What the hardware can sustain | (inside it) |
 | · 1.1 Cooling hardware | D5.8 |
 | · 1.2 Every published stress run on a bare Fold 7 | D1.11 |
-| · 1.3 What the owner's phone allowed on 1 December | **not cited yet** |
-| · 1.4 The time course | **not cited yet** |
-| · 1.5 The temperature ceiling | **not cited yet** |
-| · 1.6 CPU: the data conflict | **not cited yet** |
-| · 1.7 The watt budget | **not cited yet** |
-| 2. The headroom rule | **not cited yet** |
+| · 1.3 What the owner's phone allowed on 1 December | **not cited yet**; staged as XUD5 |
+| · 1.4 The time course | **not cited yet**; staged as XUD6, XUD7 |
+| · 1.5 The temperature ceiling | **not cited yet**; staged as XUD8, XUD9 |
+| · 1.6 CPU: the data conflict | **not cited yet**; staged as XUD10, XUD11 |
+| · 1.7 The watt budget | **not cited yet**; staged as XUD12, XUD13, XUD14 |
+| 2. The headroom rule | **not cited yet**; staged as XUD15 |
 | 3. Heat or policy: Samsung's clock clamp | (inside it) |
 | · 3.1 What was measured, and what did not lift it | D4.4 |
-| · 3.2 Telling policy from heat on the owner's phone | **not cited yet** |
+| · 3.2 Telling policy from heat on the owner's phone | **not cited yet**; staged as XVD1, XVD2, XVD3 |
 | 4. Software switches | D5.47, D17.45 |
 | 5. Coolers | D5.51 |
-| 6. Charging | **not cited yet** |
-| 7. Passive measures and posture | **not cited yet** |
-| What changes against the earlier reports | **not cited yet** |
-| Open questions and what would settle them | **not cited yet** |
+| 6. Charging | **not cited yet**; staged as XZD3, XZD4, XZD5, XZD6 … |
+| 7. Passive measures and posture | **not cited yet**; staged as XVD4, XVD5, XVD6 |
+| What changes against the earlier reports | **not cited yet**; staged as research-fps-link5-02 |
+| Open questions and what would settle them | **not cited yet**; staged as XVD7 |
 | Sources | **not cited yet** |
 
 ### 03-ocarina-of-time-in-banana-native.md
@@ -102,23 +102,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet** |
+| Bottom line | **not cited yet**; staged as XWL1 |
 | 1. Where the project stands | D18.2, D18.3, D18.4, D18.24 |
-| 2. How the frame rate works in this game | **not cited yet** |
-| 3. What has been measured on this chip | **not cited yet** |
-| · 3.1 The owner's Fold 7, 1 December 2026: every session started hot [F7] | **not cited yet** |
-| · 3.2 Fan-cooled: AYN Odin 3, Banana Native v0.3.51 and test builds based on it, system driver 512.800.72, Performance preset [8E] | **not cited yet** |
-| · 3.3 Other thin Samsung phones in Kokiri Forest (DroidPlay Core unless noted) | **not cited yet** |
-| · 3.4 Thermal records, and how short they are | **not cited yet** |
+| 2. How the frame rate works in this game | **not cited yet**; staged as XWD3 |
+| 3. What has been measured on this chip | **not cited yet**; staged as XVD8, XVD9, YAD1, research-fps-link18 |
+| · 3.1 The owner's Fold 7, 1 December 2026: every session started hot [F7] | **not cited yet**; staged as XVD8 |
+| · 3.2 Fan-cooled: AYN Odin 3, Banana Native v0.3.51 and test builds based on it, system driver 512.800.72, Performance preset [8E] | **not cited yet**; staged as YAD1 |
+| · 3.3 Other thin Samsung phones in Kokiri Forest (DroidPlay Core unless noted) | **not cited yet**; staged as research-fps-link18 |
+| · 3.4 Thermal records, and how short they are | **not cited yet**; staged as XVD9 |
 | 4. Why outdoor scenes sit at 20 | D3.20 |
 | 5. The levers, ranked | D18.12 |
 | 6. Driver | D18.13, D18.17, D18.18 |
 | 7. Heat and clocks | D18.23 |
-| 8. Session survival in brief | **not cited yet** |
+| 8. Session survival in brief | **not cited yet**; staged as XWD4 |
 | 9. Other runners as a plan B | M3.5 |
-| 10. What to expect on a Fold 7, scene by scene | **not cited yet** |
-| What changes against the earlier reports | **not cited yet** |
-| Open questions and what would settle them | **not cited yet** |
+| 10. What to expect on a Fold 7, scene by scene | **not cited yet**; staged as XWD5 |
+| What changes against the earlier reports | **not cited yet**; staged as YAD2 |
+| Open questions and what would settle them | **not cited yet**; staged as XVL2 |
 | Sources | **not cited yet** |
 
 ### 04-gta-v-in-gamenative.md
@@ -129,17 +129,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet** |
+| Bottom line | **not cited yet**; staged as research-fps-link17 |
 | 1. Where things stand | D1.14, D16.8 |
-| 2. What limits the frame rate | **not cited yet** |
+| 2. What limits the frame rate | **not cited yet**; staged as YBD2, YBD3 |
 | 3. What has been measured | D7.38 |
 | 4. The cap: 30 against 40 | D17.27 |
-| 5. Stack settings | **not cited yet** |
-| 6. In-game settings | **not cited yet** |
+| 5. Stack settings | **not cited yet**; staged as YBD10, YBD4, YBD5, YBD6 … |
+| 6. In-game settings | **not cited yet**; staged as YED1, YED2, YED3, YED4 … |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
-| 9. Frame generation and scaling in brief | **not cited yet** |
-| What changes against the earlier reports | **not cited yet** |
+| 9. Frame generation and scaling in brief | **not cited yet**; staged as YAD25 |
+| What changes against the earlier reports | **not cited yet**; staged as XZD8 |
 | Open questions and what would settle them | **not cited yet** |
 | Sources | **not cited yet** |
 
@@ -151,15 +151,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet** |
-| 1. What a capped 30 looks like on this phone | **not cited yet** |
+| Bottom line | **not cited yet**; staged as research-fps-link7-01 |
+| 1. What a capped 30 looks like on this phone | **not cited yet**; staged as research-fps-link7-01 |
 | 2. Refresh rate: which mode the panel is really in | D7.27, M7.1 |
 | 3. Where to cap, per stack | D7.32 |
-| 4. Adaptive caps | **not cited yet** |
-| 5. Frame generation | **not cited yet** |
-| 6. Upscaling and resolution | **not cited yet** |
-| 7. Counting frames honestly | **not cited yet** |
-| What changes against the earlier reports | **not cited yet** |
+| 4. Adaptive caps | **not cited yet**; staged as XWD2 |
+| 5. Frame generation | **not cited yet**; staged as XWD6 |
+| 6. Upscaling and resolution | **not cited yet**; staged as YED6 |
+| 7. Counting frames honestly | **not cited yet**; staged as research-fps-link7-02 |
+| What changes against the earlier reports | **not cited yet**; staged as XXD1 |
 | Open questions and what would settle them | **not cited yet** |
 | Sources | **not cited yet** |
 | Added 3 Dec 2026 (chain link 7) | D7.33 |
@@ -172,31 +172,31 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet** |
-| 1. Why memory belongs in a frame-rate study | **not cited yet** |
+| Bottom line | **not cited yet**; staged as XZD8, XZD9 |
+| 1. Why memory belongs in a frame-rate study | **not cited yet**; staged as XZD10, XZD11, XZD12, XZD13 … |
 | 2. Android 17's per-app memory limit (only after an update) | D7.29 |
-| 3. Ocarina on 12 GB and on 16 GB | **not cited yet** |
-| · 3.1 The measured kills | **not cited yet** |
-| · 3.2 Settings in the released app | **not cited yet** |
-| · 3.3 Merged but unreleased | **not cited yet** |
-| · 3.4 The memory-map crash | **not cited yet** |
-| · 3.5 What to watch | **not cited yet** |
-| 4. GTA V | **not cited yet** |
-| · 4.1 The DXVK memory budget | **not cited yet** |
-| · 4.2 The launcher's helper processes | **not cited yet** |
-| · 4.3 Resolution and texture settings as memory levers | **not cited yet** |
-| 5. Process and background limits | **not cited yet** |
+| 3. Ocarina on 12 GB and on 16 GB | **not cited yet**; staged as XXD2, XXD3, YAD3, YAD4 … |
+| · 3.1 The measured kills | **not cited yet**; staged as XXD2, YAD3, YFD5, YFD7 … |
+| · 3.2 Settings in the released app | **not cited yet**; staged as YAD3, YED7, YED8, YFD5 … |
+| · 3.3 Merged but unreleased | **not cited yet**; staged as XXD3, YAD3, YFD5, YFD6 … |
+| · 3.4 The memory-map crash | **not cited yet**; staged as YAD3, YAD4, YAD5, YAD6 … |
+| · 3.5 What to watch | **not cited yet**; staged as YAD3, YFD10, YFD11, YFD12 … |
+| 4. GTA V | **not cited yet**; staged as XYD1, XYD2, XYD3, YCD1 … |
+| · 4.1 The DXVK memory budget | **not cited yet**; staged as YCD1, YCD2 |
+| · 4.2 The launcher's helper processes | **not cited yet**; staged as XYD1, XYD2, XYD3 |
+| · 4.3 Resolution and texture settings as memory levers | **not cited yet**; staged as YED5, YED9 |
+| 5. Process and background limits | **not cited yet**; staged as XZD16, XZD17, XZD18, XZD19 |
 | 6. Firmware and platform | (inside it) |
-| · 6.1 Where the owner's phone stands, and what an update does | **not cited yet** |
-| · 6.2 The Android base and the driver after an update to One UI 9 | **not cited yet** |
+| · 6.1 Where the owner's phone stands, and what an update does | **not cited yet**; staged as XZD20 |
+| · 6.2 The Android base and the driver after an update to One UI 9 | **not cited yet**; staged as XZD21 |
 | · 6.3 What the custom-driver crash depends on | D18.18 |
-| · 6.4 Auto Blocker and sideloading rules | **not cited yet** |
-| · 6.5 What Android 17 would and would not add for performance | **not cited yet** |
-| 7. Checklists | **not cited yet** |
-| · 12 GB model | **not cited yet** |
-| · 16 GB model (the owner's phone) | **not cited yet** |
+| · 6.4 Auto Blocker and sideloading rules | **not cited yet**; staged as XZD1, XZD22, XZD23, XZD24 |
+| · 6.5 What Android 17 would and would not add for performance | **not cited yet**; staged as XZD25, XZD26 |
+| 7. Checklists | **not cited yet**; staged as YFD13, YFL2 |
+| · 12 GB model | **not cited yet**; staged as YFD13 |
+| · 16 GB model (the owner's phone) | **not cited yet**; staged as YFL2 |
 | · After every firmware update | **not cited yet** |
-| What changes against the earlier reports | **not cited yet** |
+| What changes against the earlier reports | **not cited yet**; staged as XZD27 |
 | Open questions and what would settle them | **not cited yet** |
 | Sources | **not cited yet** |
 
@@ -208,16 +208,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet** |
-| 1. The definition | **not cited yet** |
-| 2. Tools without root | **not cited yet** |
+| Bottom line | **not cited yet**; staged as XXL2 |
+| 1. The definition | **not cited yet**; staged as XXD4 |
+| 2. Tools without root | **not cited yet**; staged as XVD10, XVD11, XVD12, XVD13 |
 | 3. The kit today | D7.35, D7.36, D7.37 |
-| 4. Day-one reads | **not cited yet** |
-| 5. The run protocol | **not cited yet** |
-| 6. The order of experiments | **not cited yet** |
+| 4. Day-one reads | **not cited yet**; staged as XZD2 |
+| 5. The run protocol | **not cited yet**; staged as XVD14, XVD15 |
+| 6. The order of experiments | **not cited yet**; staged as XXD6 |
 | 7. Reading a failed run | D5.54 |
-| What changes against the earlier reports | **not cited yet** |
-| Open questions and what would settle them | **not cited yet** |
+| What changes against the earlier reports | **not cited yet**; staged as research-fps-link7-02 |
+| Open questions and what would settle them | **not cited yet**; staged as XVL2 |
 | Sources | **not cited yet** |
 
 ### 08-claims-ledger.md
@@ -263,9 +263,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short answer | **not cited yet** |
+| The short answer | **not cited yet**; staged as XVL3 |
 | Reports | **not cited yet** |
-| How sure is this | **not cited yet** |
+| How sure is this | **not cited yet**; staged as YAD9 |
 | What this changes in the earlier reports | **not cited yet** |
 | The kit | **not cited yet** |
 
@@ -310,9 +310,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
+| Summary | **not cited yet**; staged as YAD10 |
 | Verdict per stack | **not cited yet** |
-| Claims | **not cited yet** |
+| Claims | **not cited yet**; staged as YAD10, YAD11, YAD12, YAD13 … |
 | Verbatim quotes (25 words or fewer) | **not cited yet** |
 | Measurement tables | **not cited yet** |
 | · Ocarina: what resolution and the upscaler are worth (Adreno 840, Qualcomm 842.44, Kokiri Forest, 12 Nov 2026) | **not cited yet** |
@@ -359,16 +359,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
+| Summary | **not cited yet**; staged as XXD5 |
 | Definitions | **not cited yet** |
 | · What serious sources measure | **not cited yet** |
 | · Arithmetic of a capped floor (computed, 120 Hz panel, one refresh = 8.33 ms) | **not cited yet** |
 | · Recommended definition of "maintains at least 30 fps" | **not cited yet** |
 | Pacing on the Fold 7 panels | **not cited yet** |
-| Where to cap | **not cited yet** |
+| Where to cap | **not cited yet**; staged as YFD14, YFD15, YFD16, YFD17 … |
 | · PC and Linux evidence | **not cited yet** |
 | · GameNative (GTA V) | **not cited yet** |
-| · Banana Native (Ocarina) | **not cited yet** |
+| · Banana Native (Ocarina) | **not cited yet**; staged as YFD14, YFD15, YFD16, YFD17 … |
 | No-root measurement on Android 17 | **not cited yet** |
 | · Recipe | **not cited yet** |
 | Adaptive caps | **not cited yet** |
@@ -452,17 +452,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
+| Summary | **not cited yet**; staged as YDD1, YDD2 |
 | Claims | D13.42, D15.28, D15.31, M15.9 |
 | Verbatim quotes (25 words or fewer) | **not cited yet** |
 | Measurement tables | (inside it) |
 | · A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled) | **not cited yet** |
 | · B. Linux and Windows proxies for Enhanced (x86, no CPU translation) | **not cited yet** |
 | · C. ARM64EC against x64 wrapper builds (GameNative PR #2343, 4 Nov 2026) | D15.35 |
-| Decision table | **not cited yet** |
-| First-test protocol for the owner | **not cited yet** |
+| Decision table | **not cited yet**; staged as YBD11 |
+| First-test protocol for the owner | **not cited yet**; staged as XYD4, XYD5, XYD6, XYD7 |
 | Levers | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
+| Contradictions with the earlier reports | **not cited yet**; staged as XYD8, XYD9 |
 | Dead ends | **not cited yet** |
 | Open questions | **not cited yet** |
 | Sources | **not cited yet** |
@@ -508,7 +508,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · GTA V Enhanced (Steam 3240220), Adreno 830 devices | **not cited yet** |
 | · FEXCore presets (FEXCorePresetManager.java, master) | **not cited yet** |
 | · Adaptive cap ladder (AdaptiveFpsCap.kt, master) | **not cited yet** |
-| Levers | **not cited yet** |
+| Levers | **not cited yet**; staged as YBD12, YBD13, YBD4 |
 | Contradictions with the earlier reports | **not cited yet** |
 | Dead ends | **not cited yet** |
 | Open questions | **not cited yet** |
@@ -581,7 +581,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Levers | **not cited yet** |
 | Contradictions with the earlier reports | **not cited yet** |
 | Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Open questions | **not cited yet**; staged as YBD14, YBD15, YBD16, YBD17 … |
 | Sources | **not cited yet** |
 
 ### notes/ocarina-adreno830-driver-mesh.md
@@ -625,7 +625,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Levers | **not cited yet** |
 | Contradictions with the earlier reports | **not cited yet** |
 | Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Open questions | **not cited yet**; staged as YFD19 |
 | Sources | **not cited yet** |
 
 ### notes/ocarina-measurements.md
@@ -661,13 +661,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary: the earlier position on holding 30 fps | **not cited yet** |
-| Ledger (108 entries) | **not cited yet** |
+| Ledger (108 entries) | **not cited yet**; staged as research-fps-link7-02 |
 | · A. Hardware and firmware facts | **not cited yet** |
 | · B. Stress tests, heat and the throttling timeline | **not cited yet** |
 | · C. Frame rates the earlier research expects to hold | **not cited yet** |
 | · D. Samsung software and clock controls | **not cited yet** |
 | · E. Android APIs (thermal headroom, ADPF, game mode, memory killer) | **not cited yet** |
-| · F. Refresh rate and frame pacing | **not cited yet** |
+| · F. Refresh rate and frame pacing | **not cited yet**; staged as research-fps-link7-02 |
 | · G. Coolers, charging and test conditions | **not cited yet** |
 | · H. Memory on 12 GB and 16 GB | **not cited yet** |
 | · I. Measurement method and pass rules (the kit) | **not cited yet** |
@@ -689,14 +689,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | How to read it | **not cited yet** |
 | Summary: the earlier position on holding 30 fps | **not cited yet** |
-| Ledger | **not cited yet** |
+| Ledger | **not cited yet**; staged as YAD34, YAD35, YCD3, YCD4 … |
 | · 1. Position on holding 30 fps, targets and edition choice | **not cited yet** |
 | · 2. Where the time goes | **not cited yet** |
 | · 3. Measurements and database figures | **not cited yet** |
 | · 4. Container, Wine and launcher settings | **not cited yet** |
 | · 5. FEX and CPU translation settings | **not cited yet** |
-| · 6. DXVK, VKD3D-Proton and presentation | **not cited yet** |
-| · 7. Vulkan driver and firmware | **not cited yet** |
+| · 6. DXVK, VKD3D-Proton and presentation | **not cited yet**; staged as YCD3, YCD4, YCD5 |
+| · 7. Vulkan driver and firmware | **not cited yet**; staged as YAD34, YAD35 |
 | · 8. In-game settings | **not cited yet** |
 | · 9. Phone, Android and Samsung settings | **not cited yet** |
 | · 10. Frame cap strategy | **not cited yet** |
@@ -717,22 +717,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary: the earlier position on holding 30 fps | **not cited yet** |
-| Ledger | **not cited yet** |
+| Summary: the earlier position on holding 30 fps | **not cited yet**; staged as XXL4 |
+| Ledger | **not cited yet**; staged as XXL4, YFD20, YFD21, YFD22 |
 | · 1. Position and targets | **not cited yet** |
 | · 2. Bottleneck analysis | **not cited yet** |
 | · 3. Measurements | **not cited yet** |
 | · 4. Settings and their effect | **not cited yet** |
-| · 5. Frame caps and game speed | **not cited yet** |
+| · 5. Frame caps and game speed | **not cited yet**; staged as XXL4 |
 | · 6. Thermal behaviour | **not cited yet** |
 | · 7. Memory limits that end sessions | **not cited yet** |
 | · 8. Frame generation and upscaling | **not cited yet** |
-| · 9. Drivers and mesh shaders | **not cited yet** |
+| · 9. Drivers and mesh shaders | **not cited yet**; staged as YFD20, YFD21, YFD22 |
 | · 10. Shader compilation and first start | **not cited yet** |
 | · 11. What the kit holds and plans to measure | **not cited yet** |
 | · 12. Measurement plans and experiment designs in the reports | **not cited yet** |
 | · 13. Leads in reports 09 and 10 that report 11 did not judge | **not cited yet** |
-| Inconsistencies between reports | **not cited yet** |
+| Inconsistencies between reports | **not cited yet**; staged as research-fps-link7-02 |
 | Claims never sourced | **not cited yet** |
 | Open questions and planned experiments | **not cited yet** |
 | What a new study should check first | **not cited yet** |

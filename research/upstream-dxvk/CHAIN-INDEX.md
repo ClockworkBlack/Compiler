@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 35; cited by the chain: 23; not cited: 12.
 - Sections: 228; in the chain: 70; not cited yet: 158.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 128 ready to fold in, 22 need a label first, 8 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 22 need a label first, 132 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -32,9 +32,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
+| The short version | **not cited yet**; staged as ZAD1, ZAD2 |
 | 1. What DXVK is, and is not | **not cited yet** |
-| 2. People and pace | **not cited yet** |
+| 2. People and pace | **not cited yet**; staged as ZAD3 |
 | 3. Release history | D14.21 |
 | · 0.x: making D3D11 work (2018) | (by its parent section) |
 | · 1.x: stability and D3D9 (2019–2022) | (by its parent section) |
@@ -51,11 +51,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. The layers | **not cited yet** |
+| The short version | **not cited yet**; staged as ZAD4 |
+| 1. The layers | **not cited yet**; staged as ZAD4, ZAD5 |
 | 2. The object model | **not cited yet** |
 | 3. One draw call, end to end | **not cited yet** |
-| 4. Threads | **not cited yet** |
+| 4. Threads | **not cited yet**; staged as ZAD6 |
 | 5. Configuration flow | **not cited yet** |
 | 6. Outside dependencies | **not cited yet** |
 
@@ -68,7 +68,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | D14.1 |
-| 1. The version and feature gate | **not cited yet** |
+| 1. The version and feature gate | **not cited yet**; staged as YYD1, YYD2, YYD3, YYD4 |
 | 2. The 53 required features, grouped, and what DXVK uses them for | D14.2, M14.2 |
 | · Vulkan 1.0 core (22) | (by its parent section) |
 | · Vulkan 1.1 (2) | (by its parent section) |
@@ -77,11 +77,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Extensions (7 entries: 5 extensions, VK_EXT_robustness2 with two features, plus the swapchain) | (by its parent section) |
 | 3. Optional features and what you lose without them | D14.10 |
 | 4. Features DXVK switches off on purpose | D14.7, D14.10 |
-| 5. Queues | **not cited yet** |
-| 6. Choosing the GPU | **not cited yet** |
+| 5. Queues | **not cited yet**; staged as ZAD7, ZAD8 |
+| 6. Choosing the GPU | **not cited yet**; staged as ZAD9 |
 | 7. Per-driver tuning, in one table | D14.5 |
-| 8. The Vulkan profile file | **not cited yet** |
-| 9. Instance setup worth knowing | **not cited yet** |
+| 8. The Vulkan profile file | **not cited yet**; staged as ZAD10 |
+| 9. Instance setup worth knowing | **not cited yet**; staged as ZAD11 |
 
 ### 04-command-stream-context-and-submission.md
 
@@ -92,19 +92,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | D14.16 |
-| 1. The front end records closures, not Vulkan calls | **not cited yet** |
-| 2. The CS thread | **not cited yet** |
-| 3. DxvkContext: the state machine that records Vulkan | **not cited yet** |
-| · 3.1 State tracking and commit | **not cited yet** |
-| · 3.2 Render passes without render-pass objects | **not cited yet** |
-| · 3.3 Barriers and hazard tracking | **not cited yet** |
-| · 3.4 Hoisting: the init and transfer command buffers | **not cited yet** |
+| 1. The front end records closures, not Vulkan calls | **not cited yet**; staged as ZAD12, ZAD13 |
+| 2. The CS thread | **not cited yet**; staged as ZAD14 |
+| 3. DxvkContext: the state machine that records Vulkan | **not cited yet**; staged as ZAD15, ZAD16, ZAD17, ZAD18 … |
+| · 3.1 State tracking and commit | **not cited yet**; staged as ZAD15 |
+| · 3.2 Render passes without render-pass objects | **not cited yet**; staged as ZAD16, ZAD17 |
+| · 3.3 Barriers and hazard tracking | **not cited yet**; staged as ZAD18 |
+| · 3.4 Hoisting: the init and transfer command buffers | **not cited yet**; staged as ZAD19 |
 | · 3.5 Other context duties | **not cited yet** |
-| 4. Submitting a command list | **not cited yet** |
+| 4. Submitting a command list | **not cited yet**; staged as ZAD20 |
 | 5. When DXVK decides to submit | D14.41 |
-| 6. The submission and completion threads | **not cited yet** |
-| 7. Every thread DXVK starts | **not cited yet** |
-| 8. Synchronisation primitives used across the stack | **not cited yet** |
+| 6. The submission and completion threads | **not cited yet**; staged as ZAD21, ZAD22 |
+| 7. Every thread DXVK starts | **not cited yet**; staged as ZAD23, ZAD6 |
+| 8. Synchronisation primitives used across the stack | **not cited yet**; staged as ZAD24 |
 | 9. What this means in practice | D14.16 |
 
 ### 05-memory-resources-and-synchronization.md
@@ -115,16 +115,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. The allocator's building blocks | **not cited yet** |
-| 2. Picking memory types | **not cited yet** |
-| 3. Renaming, relocation and stable addresses | **not cited yet** |
+| The short version | **not cited yet**; staged as ZAD25, ZAD26 |
+| 1. The allocator's building blocks | **not cited yet**; staged as ZBD1, ZBD2 |
+| 2. Picking memory types | **not cited yet**; staged as ZBD3 |
+| 3. Renaming, relocation and stable addresses | **not cited yet**; staged as ZBD4 |
 | 4. Budget, defragmentation and eviction | D14.14 |
-| 5. Images: layouts, views and usage | **not cited yet** |
-| 6. Sparse (tiled) resources | **not cited yet** |
-| 7. Staging and uploads | **not cited yet** |
-| 8. Shared resources and interop | **not cited yet** |
-| 9. Reading the HUD's memory items | **not cited yet** |
+| 5. Images: layouts, views and usage | **not cited yet**; staged as ZBD5, ZBD6 |
+| 6. Sparse (tiled) resources | **not cited yet**; staged as ZBD7 |
+| 7. Staging and uploads | **not cited yet**; staged as ZBD8 |
+| 8. Shared resources and interop | **not cited yet**; staged as ZBD9 |
+| 9. Reading the HUD's memory items | **not cited yet**; staged as ZBD10 |
 
 ### 06-shader-compilation-dxbc-spirv.md
 
@@ -134,21 +134,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. A short history of DXVK's shader compilers | **not cited yet** |
-| 2. dxbc-spirv in one page | **not cited yet** |
-| 2.1 The legalisation pipeline, in order | **not cited yet** |
-| 3. How DXVK drives it | **not cited yet** |
-| · 3.1 Creating a shader (D3D11 example) | **not cited yet** |
-| · 3.2 Converting on a worker: DxvkIrShader::convertIr() | **not cited yet** |
-| · 3.3 Per-pipeline code: getCode(bindings, linkage) | **not cited yet** |
-| · 3.4 Device-level compile options | **not cited yet** |
-| · 3.5 D3D11 slot mapping | **not cited yet** |
+| The short version | **not cited yet**; staged as ZBD11 |
+| 1. A short history of DXVK's shader compilers | **not cited yet**; staged as ZBD11 |
+| 2. dxbc-spirv in one page | **not cited yet**; staged as ZBD12 |
+| 2.1 The legalisation pipeline, in order | **not cited yet**; staged as ZBD13 |
+| 3. How DXVK drives it | **not cited yet**; staged as ZBD14, ZBD15, ZBD16, ZBD17 … |
+| · 3.1 Creating a shader (D3D11 example) | **not cited yet**; staged as ZBD14, ZBD15 |
+| · 3.2 Converting on a worker: DxvkIrShader::convertIr() | **not cited yet**; staged as ZBD16 |
+| · 3.3 Per-pipeline code: getCode(bindings, linkage) | **not cited yet**; staged as ZBD17 |
+| · 3.4 Device-level compile options | **not cited yet**; staged as ZBD18, ZBD19 |
+| · 3.5 D3D11 slot mapping | **not cited yet**; staged as ZBD20 |
 | 4. The IR shader cache (3.0+) | D14.19 |
-| 5. Dumping and inspecting shaders | **not cited yet** |
-| 6. Correctness rules worth knowing | **not cited yet** |
-| 7. Built-in shaders | **not cited yet** |
-| 8. Performance notes | **not cited yet** |
+| 5. Dumping and inspecting shaders | **not cited yet**; staged as ZBD21 |
+| 6. Correctness rules worth knowing | **not cited yet**; staged as ZBD22, ZBD23 |
+| 7. Built-in shaders | **not cited yet**; staged as ZBD24 |
+| 8. Performance notes | **not cited yet**; staged as research-upstream-dxvk-link14-03 |
 
 ### 07-pipelines-gpl-and-stutter.md
 
@@ -159,14 +159,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | D14.11 |
-| 1. Objects | **not cited yet** |
-| 2. The GPL path step by step | **not cited yet** |
-| 3. When the fast path is refused | **not cited yet** |
+| 1. Objects | **not cited yet**; staged as ZCD1, ZCD2 |
+| 2. The GPL path step by step | **not cited yet**; staged as YXD1, YXD2, YXD3, YXD4 |
+| 3. When the fast path is refused | **not cited yet**; staged as ZCD3 |
 | 4. Worker threads and priorities | D14.18 |
-| 5. Memory and lifetime | **not cited yet** |
-| 6. The state cache, 2018–2025 | **not cited yet** |
-| 7. Why upstream has no async, and what the forks do | **not cited yet** |
-| 8. Practical rules | **not cited yet** |
+| 5. Memory and lifetime | **not cited yet**; staged as YXD5, YXD6, YXD7 |
+| 6. The state cache, 2018–2025 | **not cited yet**; staged as YXD8 |
+| 7. Why upstream has no async, and what the forks do | **not cited yet**; staged as YXD10, YXD9 |
+| 8. Practical rules | **not cited yet**; staged as ZCD4 |
 
 ### 08-descriptors-and-binding-model.md
 
@@ -176,19 +176,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. What D3D asks for | **not cited yet** |
-| 2. Set layout | **not cited yet** |
-| 3. The three models | **not cited yet** |
-| · 3.1 Legacy descriptor sets | **not cited yet** |
-| · 3.2 Descriptor buffers (2.7, deprecated by 3.0) | **not cited yet** |
-| · 3.3 Descriptor heaps (3.0) | **not cited yet** |
-| · 3.4 Choosing, and overriding | **not cited yet** |
-| 4. Push data | **not cited yet** |
-| 5. Samplers | **not cited yet** |
-| 6. Null descriptors and robustness | **not cited yet** |
-| 7. Descriptor work off the CS thread | **not cited yet** |
-| 8. What the models mean for a phone | **not cited yet** |
+| The short version | **not cited yet**; staged as ZCD5 |
+| 1. What D3D asks for | **not cited yet**; staged as ZCD6 |
+| 2. Set layout | **not cited yet**; staged as ZCD7 |
+| 3. The three models | **not cited yet**; staged as ZCD10, ZCD11, ZCD12, ZCD8 … |
+| · 3.1 Legacy descriptor sets | **not cited yet**; staged as ZCD8 |
+| · 3.2 Descriptor buffers (2.7, deprecated by 3.0) | **not cited yet**; staged as ZCD9 |
+| · 3.3 Descriptor heaps (3.0) | **not cited yet**; staged as ZCD10, ZCD11 |
+| · 3.4 Choosing, and overriding | **not cited yet**; staged as ZCD12 |
+| 4. Push data | **not cited yet**; staged as ZCD13 |
+| 5. Samplers | **not cited yet**; staged as ZCD14 |
+| 6. Null descriptors and robustness | **not cited yet**; staged as ZCD15 |
+| 7. Descriptor work off the CS thread | **not cited yet**; staged as ZAD6 |
+| 8. What the models mean for a phone | **not cited yet**; staged as ZCD16 |
 
 ### 09-presentation-pacing-latency-hdr.md
 
@@ -198,18 +198,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
+| The short version | **not cited yet**; staged as ZCD17, ZCD18 |
 | 1. The presenter | D14.27 |
 | · Present-mode policy (pickPresentMode) | (by its parent section) |
-| 2. The blit at present | **not cited yet** |
+| 2. The blit at present | **not cited yet**; staged as ZCD19 |
 | 3. Frame latency and the frame thread | D14.26 |
 | 4. Frame-rate limiting | D14.26 |
 | 5. Present timing (3.2) | D14.28 |
-| 6. Reflex and latency markers | **not cited yet** |
-| 7. HDR | **not cited yet** |
-| 8. Fullscreen behaviour | **not cited yet** |
-| 9. VR | **not cited yet** |
-| 10. Practical checklist for pacing problems | **not cited yet** |
+| 6. Reflex and latency markers | **not cited yet**; staged as ZCD20 |
+| 7. HDR | **not cited yet**; staged as ZCD21, ZCD22 |
+| 8. Fullscreen behaviour | **not cited yet**; staged as ZDD1 |
+| 9. VR | **not cited yet**; staged as ZAD11 |
+| 10. Practical checklist for pacing problems | **not cited yet**; staged as ZDD2 |
 
 ### 10-d3d11-and-d3d10.md
 
@@ -219,20 +219,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. Device and feature levels | **not cited yet** |
-| 2. Contexts | **not cited yet** |
-| 3. Resources and mapping | **not cited yet** |
-| · 3.1 Buffers | **not cited yet** |
-| · 3.2 Textures: the five map modes | **not cited yet** |
-| · 3.3 Initial data and creation-time uploads | **not cited yet** |
-| · 3.4 Views and formats | **not cited yet** |
-| 4. Pipeline state and draws | **not cited yet** |
-| 5. Queries, events, fences | **not cited yet** |
-| 6. Interop and extension interfaces | **not cited yet** |
-| 7. Video | **not cited yet** |
+| The short version | **not cited yet**; staged as ZDD3 |
+| 1. Device and feature levels | **not cited yet**; staged as ZDD4, ZDD5, ZDD6 |
+| 2. Contexts | **not cited yet**; staged as ZDD7 |
+| 3. Resources and mapping | **not cited yet**; staged as ZDD10, ZDD11, ZDD8, ZDD9 |
+| · 3.1 Buffers | **not cited yet**; staged as ZDD8 |
+| · 3.2 Textures: the five map modes | **not cited yet**; staged as ZDD9 |
+| · 3.3 Initial data and creation-time uploads | **not cited yet**; staged as ZDD10 |
+| · 3.4 Views and formats | **not cited yet**; staged as ZDD11 |
+| 4. Pipeline state and draws | **not cited yet**; staged as ZDD12 |
+| 5. Queries, events, fences | **not cited yet**; staged as ZDD13 |
+| 6. Interop and extension interfaces | **not cited yet**; staged as ZDD14 |
+| 7. Video | **not cited yet**; staged as ZDD15 |
 | 8. D3D10 | D14.39 |
-| 9. Things that surprise people | **not cited yet** |
+| 9. Things that surprise people | **not cited yet**; staged as ZDD16 |
 
 ### 11-dxgi.md
 
@@ -242,13 +242,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. Factories, adapters, devices | **not cited yet** |
-| 2. Vendor and device ID reporting | **not cited yet** |
+| The short version | **not cited yet**; staged as ZDD17, ZDD18 |
+| 1. Factories, adapters, devices | **not cited yet**; staged as ZDD18, ZDD19 |
+| 2. Vendor and device ID reporting | **not cited yet**; staged as ZDD20 |
 | 3. Memory reporting | D14.13 |
-| 4. Outputs, monitors and modes | **not cited yet** |
+| 4. Outputs, monitors and modes | **not cited yet**; staged as ZDD21 |
 | 5. Swap chains | D15.30 |
-| 6. DXGI options at a glance | **not cited yet** |
+| 6. DXGI options at a glance | **not cited yet**; staged as ZDD22 |
 
 ### 12-d3d9-and-d3d8.md
 
@@ -258,15 +258,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
+| The short version | **not cited yet**; staged as ZED1 |
 | 1. D3D9 architecture | **not cited yet** |
-| 2. Shaders | **not cited yet** |
-| 3. The fixed-function pipeline (3.0) | **not cited yet** |
-| 4. Resources and memory | **not cited yet** |
-| 5. Formats and vendor behaviour | **not cited yet** |
-| 6. Rendering features with D3D9-specific handling | **not cited yet** |
-| 7. D3D8 | **not cited yet** |
-| 8. Beyond D3D8: d7vk | **not cited yet** |
+| 2. Shaders | **not cited yet**; staged as ZED2 |
+| 3. The fixed-function pipeline (3.0) | **not cited yet**; staged as ZED3 |
+| 4. Resources and memory | **not cited yet**; staged as ZED4 |
+| 5. Formats and vendor behaviour | **not cited yet**; staged as ZED5 |
+| 6. Rendering features with D3D9-specific handling | **not cited yet**; staged as ZED6 |
+| 7. D3D8 | **not cited yet**; staged as ZED7 |
+| 8. Beyond D3D8: d7vk | **not cited yet**; staged as ZED8 |
 | 9. D3D9 options in one place | **not cited yet** |
 
 ### 13-configuration-reference.md
@@ -286,8 +286,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.4 d3d9. (also used by D3D8) | (by its parent section) |
 | · 3.5 d3d8. | (by its parent section) |
 | · 3.6 Options that no longer exist (seen in old guides) | (by its parent section) |
-| 4. The HUD | **not cited yet** |
-| 5. Ready-made snippets | **not cited yet** |
+| 4. The HUD | **not cited yet**; staged as ZED9 |
+| 5. Ready-made snippets | **not cited yet**; staged as research-upstream-dxvk-link14-05 |
 
 ### 14-app-profiles.md
 
@@ -297,12 +297,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. How a profile is chosen | **not cited yet** |
-| 2. Categories | **not cited yet** |
+| The short version | **not cited yet**; staged as ZED10 |
+| 1. How a profile is chosen | **not cited yet**; staged as ZED11, ZED12 |
+| 2. Categories | **not cited yet**; staged as ZED13 |
 | 3. Patterns worth recognising | D14.30 |
 | 4. Changing or adding a profile for yourself | D14.30 |
-| 5. Observations | **not cited yet** |
+| 5. Observations | **not cited yet**; staged as ZED14 |
 
 ### 14a-app-profile-list.md
 
@@ -326,13 +326,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. Requirements and submodules | **not cited yet** |
-| 2. Meson specifics | **not cited yet** |
-| 3. The packaging scripts | **not cited yet** |
+| The short version | **not cited yet**; staged as ZED15 |
+| 1. Requirements and submodules | **not cited yet**; staged as ZED16 |
+| 2. Meson specifics | **not cited yet**; staged as ZED17, ZED18 |
+| 3. The packaging scripts | **not cited yet**; staged as ZED19 |
 | 4. ARM64X (2026) | D14.29, M14.15 |
-| 5. DXVK-native | **not cited yet** |
-| 6. Continuous integration | **not cited yet** |
+| 5. DXVK-native | **not cited yet**; staged as ZED20 |
+| 6. Continuous integration | **not cited yet**; staged as ZED21 |
 | 7. Contributor rules (for anyone patching DXVK) | D14.34 |
 
 ### 16-deployment-wine-proton-windows.md
@@ -343,12 +343,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
+| The short version | **not cited yet**; staged as YZD1, YZD9 |
 | 1. Which DLLs an API needs | D15.30 |
-| 2. A plain Wine prefix | **not cited yet** |
-| 3. Proton | **not cited yet** |
-| 4. Launchers | **not cited yet** |
-| 5. Windows | **not cited yet** |
+| 2. A plain Wine prefix | **not cited yet**; staged as YZD4, YZD5 |
+| 3. Proton | **not cited yet**; staged as YZD2, YZD3, YZD6, YZD7 … |
+| 4. Launchers | **not cited yet**; staged as research-upstream-dxvk-link13 |
+| 5. Windows | **not cited yet**; staged as ZFD1 |
 | 6. Checking what is actually running | D14.36 |
 
 ### 17-debugging-and-profiling.md
@@ -359,14 +359,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
+| The short version | **not cited yet**; staged as ZFD2 |
 | 1. Logging | D14.31, M14.8 |
 | 2. The HUD as a profiler | D14.36 |
 | 3. DXVK_DEBUG modes | D14.37 |
 | 4. Hang debugging (3.0.2) | D14.37 |
-| 5. Capture tools | **not cited yet** |
+| 5. Capture tools | **not cited yet**; staged as ZFD3, ZFD4 |
 | 6. Making problems reproducible | D14.33 |
-| 7. Reporting upstream | **not cited yet** |
+| 7. Reporting upstream | **not cited yet**; staged as YZD10, YZD11 |
 
 ### 18-performance-guide.md
 
@@ -376,10 +376,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
+| The short version | **not cited yet**; staged as research-upstream-dxvk-link14-06 |
 | 1. For players and tuners | D14.33 |
-| 2. For developers and porters (paraphrasing the guidelines) | **not cited yet** |
-| 3. Costs DXVK adds that native drivers don't | **not cited yet** |
+| 2. For developers and porters (paraphrasing the guidelines) | **not cited yet**; staged as ZFD5 |
+| 3. Costs DXVK adds that native drivers don't | **not cited yet**; staged as ZFD6 |
 | 4. Upstream's own expectations by version | D14.41 |
 
 ### 19-forks-and-ecosystem.md
@@ -390,15 +390,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
-| 1. Lineage | **not cited yet** |
-| 2. Proton and Valve | **not cited yet** |
+| The short version | **not cited yet**; staged as ZFD7 |
+| 1. Lineage | **not cited yet**; staged as ZFD8 |
+| 2. Proton and Valve | **not cited yet**; staged as YZD12 |
 | 3. Asynchronous shader compilation | D17.19 |
-| 4. DXVK-Sarek (older GPUs) | **not cited yet** |
-| 5. D7VK (Direct3D 7, 6, 5 and 3) | **not cited yet** |
-| 6. Android packaging | **not cited yet** |
+| 4. DXVK-Sarek (older GPUs) | **not cited yet**; staged as ZFD10, ZFD9 |
+| 5. D7VK (Direct3D 7, 6, 5 and 3) | **not cited yet**; staged as ZFD11 |
+| 6. Android packaging | **not cited yet**; staged as ZFD12 |
 | 7. Neighbours that DXVK works with | D15.32 |
-| 8. Choosing between upstream and a fork | **not cited yet** |
+| 8. Choosing between upstream and a fork | **not cited yet**; staged as ZFD13 |
 
 ### 20-dxvk-on-the-fold-7.md
 
@@ -408,7 +408,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet** |
+| The short version | **not cited yet**; staged as research-upstream-dxvk-link14-06 |
 | 1. What is running now | D2.22, D14.15, D16.18, M16.14, D17.3, D17.4 |
 | 2. What DXVK decides when it meets these drivers | D14.3, D14.4, D14.7, D14.9, D14.28, M14.3 |
 | 3. Tiler mode: what changes on the phone | D14.6 |
@@ -461,10 +461,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| History and project | **not cited yet** |
+| History and project | **not cited yet**; staged as ZFD14, ZFD15 |
 | Core behaviour | D14.5, D14.13 |
 | On the Fold 7 | D14.35 |
-| Ecosystem | **not cited yet** |
+| Ecosystem | **not cited yet**; staged as ZFD16 |
 | Observations about upstream (not reported anywhere; filing is the owner's call) | D14.38 |
 | Corrections made while writing | **not cited yet** |
 | Earlier repository claims this folder changes | **not cited yet** |
@@ -534,5 +534,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Primary sources read locally (cloned 2 December 2026) | **not cited yet** |
 | DXVK release pages | **not cited yet** |
 | Forks, packagers and neighbours (project pages read on 2 December 2026) | **not cited yet** |
-| This repository | **not cited yet** |
-| How sources were weighed | **not cited yet** |
+| This repository | **not cited yet**; staged as ZFD17 |
+| How sources were weighed | **not cited yet**; staged as ZFD18, ZFD19 |

@@ -181,6 +181,8 @@ class Index:
         self.inbox = Inbox(self.root, self.chain)
         self.staged = self.inbox.staged_citations()
         self.slice_files = {s.rel: s for s in self.inbox.slices}
+        # the README of a folder of slices summarises them: staging too, not research to queue
+        self.slice_summaries = {posix(Path(rel).parent / "README.md") for rel in self.slice_files}
 
     # ── one file ─────────────────────────────────────────────────────────────
 
@@ -199,6 +201,12 @@ class Index:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             entry["title"] = "(not text)"
+            return entry
+        if rel in self.slice_summaries:
+            heads0 = headings(text.splitlines())
+            entry.update({"title": heads0[0][2] if heads0 else "(no heading)",
+                          "labels": [lab for lab in LABELS if lab in text],
+                          "staging": "the summary of this folder's slice files (not in the chain yet)"})
             return entry
         lines = text.splitlines()
         entry["labels"] = [lab for lab in LABELS if lab in text]
