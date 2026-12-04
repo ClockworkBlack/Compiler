@@ -1,0 +1,1562 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines.schema.json",
+ "folder": "pool",
+ "lines": [
+  {
+   "id": "PD1",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 7,
+   "data": "android/adpf-unreal-plugin was archived (read-only): no more releases or fixes will come from it. https://github.com/android/adpf-unreal-plugin (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/android/adpf-unreal-plugin",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "6a27982089e9",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:42Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source is repository metadata documenting its archived status."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the repository’s archived state and its consequence."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt confirms archived status but does not state that releases or fixes will cease."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Neither candidate concerns this repository’s archived status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD2",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 8,
+   "data": "aosp-mirror/platform_build was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_build (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/aosp-mirror/platform_build",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "7b4e5800062c",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:42Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source is repository metadata documenting its archived status."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the repository’s archived state and its consequence."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt confirms archived status but does not state that releases or fixes will cease."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Neither candidate concerns this repository’s archived status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD3",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 9,
+   "data": "aosp-mirror/platform_frameworks_base was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_frameworks_base (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/aosp-mirror/platform_frameworks_base",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "3810207f0eb0",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:53Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The archival status comes from repository metadata."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state and its consequence."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt marks the repository archived, consistent with the read-only status."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository's archival status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD4",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 10,
+   "data": "aosp-mirror/platform_packages_apps_Settings was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_packages_apps_Settings (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/aosp-mirror/platform_packages_apps_Settings",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "2854e6c35f16",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:53Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The archival status comes from repository metadata."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state and its consequence."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The repository name differs only in capitalization; the excerpt confirms it is archived."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository's archival status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD5",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 11,
+   "data": "aosp-mirror/platform_system_core was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_system_core (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/aosp-mirror/platform_system_core",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "62b583be22a2",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:53Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The archival status comes from repository metadata."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state and its consequence."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt marks the repository archived, consistent with the read-only status."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository's archival status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD6",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 12,
+   "data": "catapult-project/catapult was archived (read-only): no more releases or fixes will come from it. https://github.com/catapult-project/catapult (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/catapult-project/catapult",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "0c40fa31dee9",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:53Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The archival status comes from repository metadata."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state and its consequence."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt marks the repository archived, consistent with the read-only status."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository's archival status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD7",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 13,
+   "data": "gamehublite/gamehub-oss was archived (read-only): no more releases or fixes will come from it. https://github.com/gamehublite/gamehub-oss (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/gamehublite/gamehub-oss",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "e7eca600cab6",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:53Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The archival status comes from repository metadata."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state and its consequence."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt identifies slickdaddyy as the owner, not gamehublite."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository's archival status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD8",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 14,
+   "data": "ravindu644/-android_kernel_sm_s931b was archived (read-only): no more releases or fixes will come from it. https://github.com/ravindu644/-android_kernel_sm_s931b (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/ravindu644/-android_kernel_sm_s931b",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "8afe2c15a5d8",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:03Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub repository metadata supports the documentation label."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state with its URL and date."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source marks the repository archived, consistent with the read-only status stated."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates make no claim about this repository’s archive status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD9",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 15,
+   "data": "slickdaddyy/gamehub-oss was archived (read-only): no more releases or fixes will come from it. https://github.com/slickdaddyy/gamehub-oss (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/slickdaddyy/gamehub-oss",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "41d458968b6b",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:03Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub repository metadata supports the documentation label."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state with its URL and date."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source marks the repository archived, consistent with the read-only status stated."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates make no claim about this repository’s archive status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD10",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 16,
+   "data": "Sporif/dxvk-async was archived (read-only): no more releases or fixes will come from it. https://github.com/Sporif/dxvk-async (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Sporif/dxvk-async",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "338efa995e15",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:03Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub repository metadata supports the documentation label."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state with its URL and date."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source marks the repository archived, consistent with the read-only status stated."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates make no claim about this repository’s archive status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD11",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 17,
+   "data": "whitebelyash/mesa-tu8 was archived (read-only): no more releases or fixes will come from it. https://github.com/whitebelyash/mesa-tu8 (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/whitebelyash/mesa-tu8",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "203121b0f7f8",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:03Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub repository metadata supports the documentation label."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state with its URL and date."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source marks the repository archived, consistent with the read-only status stated."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates discuss other findings, not this repository’s archive status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD12",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 18,
+   "data": "WinNative-Emu/Components was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/Components (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/WinNative-Emu/Components",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "e01fe33fc73b",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:03Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub repository metadata supports the documentation label."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state with its URL and date."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source marks the repository archived, consistent with the read-only status stated."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates make no claim about this repository’s archive status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD13",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 19,
+   "data": "WinNative-Emu/Drivers was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/Drivers (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/WinNative-Emu/Drivers",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "389ef30dc94b",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line cites GitHub repository metadata, a documentary source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one repository status and its direct consequence."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository’s archived status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD14",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 20,
+   "data": "WinNative-Emu/WinNative was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/WinNative (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/WinNative-Emu/WinNative",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "e4e21e782606",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line cites GitHub repository metadata, a documentary source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one repository status and its direct consequence."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository’s archived status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD15",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 21,
+   "data": "First reading: Samsung lists SM-F966U1 (USC): F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2, Android 17 . Compare with the phone's own build (Settings › About phone › Software information) (2026-12-04)",
+   "label": "[vendor]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "research/pool/DIGEST.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "1b3901edaacc",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line attributes the firmware listing to Samsung."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one firmware listing for the specified model and Android version."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "No source text is available to verify the listing."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Candidates report the same UESECZK2 build and Android 17."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD16",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 22,
+   "data": "First reading: Samsung lists SM-F966U1 (XAA): F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2, Android 17 . Compare with the phone's own build (Settings › About phone › Software information) (2026-12-04)",
+   "label": "[vendor]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "research/pool/DIGEST.md",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "0459ac461682",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line attributes the firmware listing to Samsung."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one firmware listing for the specified model and Android version."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "No source text is available to verify the listing."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Candidates report the same UESECZK2 build and Android 17."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD17",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 23,
+   "data": "NotRexed/Hookshot is gone: https://github.com/NotRexed/Hookshot answers HTTP 404. The research cites it 2 times (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/NotRexed/Hookshot",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "8d2b328ea2df",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line cites a GitHub API response as documentary evidence."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the repository’s 404 status with a separate citation count."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt reports 404 for the API endpoint, not the GitHub page URL in the line."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository’s availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD18",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 24,
+   "data": "Rinto02/RE5-Android-Recomp is gone: https://github.com/Rinto02/RE5-Android-Recomp answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/Rinto02/RE5-Android-Recomp",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "cab99f115f24",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "mai-code-2-flash",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines repository disappearance, HTTP status, and research citation count."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The 404 matches, but the citation count and date are absent."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate states or contradicts this repository's HTTP availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD19",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 25,
+   "data": "shamonj03/BananaNative is gone: https://github.com/shamonj03/BananaNative answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/shamonj03/BananaNative",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "9ac740539f69",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "mai-code-2-flash",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines repository disappearance, HTTP status, and research citation count."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The 404 matches, but the citation count and date are absent."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate states or contradicts this repository's HTTP availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD20",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 26,
+   "data": "Wick3dPhant0m/BananaNativeFork is gone: https://git.eden-emu.dev/Wick3dPhant0m/BananaNativeFork answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNativeFork",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "bbb419b02eff",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "mai-code-2-flash",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The Eden server 404 is repository availability evidence, fitting source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines repository disappearance, HTTP status, and research citation count."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The 404 matches, but the citation count and date are absent."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate discusses account suspension, not this fork URL's availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD21",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 27,
+   "data": "wiki/doitsujin is gone: https://github.com/wiki/doitsujin answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/wiki/doitsujin",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "57dea2d1ff4d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "mai-code-2-flash",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines repository disappearance, HTTP status, and research citation count."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The 404 matches, but the citation count and date are absent."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidates were found for repository availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD22",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 28,
+   "data": "xlulx/DroidDeck-Proton is gone: https://github.com/xlulx/DroidDeck-Proton answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/xlulx/DroidDeck-Proton",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "6988bced6dc9",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "mai-code-2-flash",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines repository disappearance, HTTP status, and research citation count."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The 404 matches, but the citation count and date are absent."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidates were found for repository availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD23",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 29,
+   "data": "crueter/GameHub-8Elite-Drivers has moved: https://github.com/crueter/GameHub-8Elite-Drivers now answers as eden-emulator/GameHub-8Elite-Drivers. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/crueter/GameHub-8Elite-Drivers",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "55f5a65bee8f",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line concerns repository identity and URL metadata from a documentation source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository move, with its date and related update instruction."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same repository move."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD24",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 30,
+   "data": "fex-k1r0h has moved: https://github.com/K1r0h/FEX now answers as K1r0h/FEX-xla. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/K1r0h/FEX",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "0b551f2ba676",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line concerns repository identity and URL metadata from a documentation source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository move, with its date and related update instruction."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "A candidate records the same rename to K1r0h/FEX-xla."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD25",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 31,
+   "data": "gamehublite/gamehub-oss has moved: https://github.com/gamehublite/gamehub-oss now answers as slickdaddyy/gamehub-oss. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/gamehublite/gamehub-oss",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "4fc175af6abe",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line concerns repository identity and URL metadata from a documentation source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository move, with its date and related update instruction."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same repository move."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD26",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 32,
+   "data": "whitebelyash/freedreno_turnip-CI has moved: https://github.com/whitebelyash/freedreno_turnip-CI now answers as whitebelyash/AdrenoToolsDrivers. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/whitebelyash/freedreno_turnip-CI",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 12",
+   "checked": "",
+   "digest": "ae6f56c38100",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line concerns repository identity and URL metadata from a documentation source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository move, with its date and related update instruction."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same repository move."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD27",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 33,
+   "data": "zFitness/nx2androidX has moved: https://github.com/zFitness/nx2androidX now answers as zFitness/nx2arm. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/zFitness/nx2androidX",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "-",
+   "checked": "",
+   "digest": "ba1d797e6957",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line concerns repository identity and URL metadata from a documentation source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository move, with its date and related update instruction."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same repository move."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD28",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 34,
+   "data": "FEX has 1 release newer than the research knows (FEX-2611): FEX-2611.1 (11 Nov 2026)  https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611.1 (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "11",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611.1",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "2534561b72fa",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "mai-code-2-flash",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub release page is source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one comparative finding and includes its release name and date."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt confirms FEX-2611.1 and 11 November, but not the comparative count."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts FEX-2611.1 as the 11 November release."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD29",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 35,
+   "data": "GameNative has 1 release newer than the research knows (v1.4.1, 25 Nov 2026): v1.4.2-prerelease (3 Dec 2026)  https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "25",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 16",
+   "checked": "",
+   "digest": "f6a6a4233d93",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "mai-code-2-flash",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub release page is source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one comparative finding with the release name and date."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt confirms v1.4.2-prerelease and 3 December, but not the comparative count."
+     },
+     "chain": {
+      "v": "fail",
+      "r": "Candidate D16.2 gives 2 December, while the line and source give 3 December."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD30",
+   "folder": "pool",
+   "file": "chain-inbox/pool/README.md",
+   "row": 36,
+   "data": "GameNative proton-wine has 5 releases newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026): proton-11.0-3-20261203 (3 Dec 2026), proton-11.0-3-20261201 (1 Dec 2026), proton-11.0-3-20261130 (30 Nov 2026), proton-11.0-3-20261127 (27 Nov 2026), proton-11.0-3-20261126 (26 Nov 2026)  https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203 (2026-12-04)",
+   "label": "[doc]",
+   "figures": [
+    {
+     "value": "20",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "27",
+     "unit": ""
+    },
+    {
+     "value": "26",
+     "unit": ""
+    },
+    {
+     "value": "2026",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 13",
+   "checked": "",
+   "digest": "01c9a0de465d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "mai-code-2-flash",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub release page is source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It reports a count and five separate release tags and dates."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt confirms only the 3 December release, not the other four releases."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Candidates agree on the 11.0-3 release line and include overlapping tags."
+     }
+    }
+   }
+  }
+ ]
+}

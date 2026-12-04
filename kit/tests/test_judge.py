@@ -96,7 +96,7 @@ class ReplyTest(unittest.TestCase):
         self.assertEqual(judge.check_reply(obj, ["A"])["A"]["chain"][0], judge.UNSURE)
 
     def test_the_schema_file_matches_the_code(self):
-        on_disk = json.loads((ROOT / "kit/judge/reply.schema.json").read_text(encoding="utf-8"))
+        on_disk = json.loads((ROOT / "kit/judge/schemas/reply.schema.json").read_text(encoding="utf-8"))
         self.assertEqual(on_disk, judge.SCHEMA)
 
     def test_nothing_private_is_logged(self):
@@ -124,13 +124,17 @@ class ReplyTest(unittest.TestCase):
 class GoldenTest(unittest.TestCase):
     def test_the_golden_set_has_its_shape(self):
         golden = judge.load_golden(ROOT)
-        self.assertEqual(len(golden), 75)
+        self.assertGreaterEqual(len(golden), 120)          # the owner's floor, 4 Dec
+        self.assertEqual(len(golden), 125)
         test = [g for g in golden if g.split == "test"]
-        self.assertEqual(sorted(g.kind for g in test).count("good"), 5)
-        self.assertEqual(sorted(g.kind for g in test).count("bad"), 7)
-        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 3)
+        self.assertEqual(sorted(g.kind for g in test).count("good"), 20)
+        self.assertEqual(sorted(g.kind for g in test).count("bad"), 32)
+        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 13)
+        # enough test items for the gate: each question has at least 13 items whose right answer is not "pass"
+        for v in judge.VERDICTS:
+            self.assertGreaterEqual(sum(1 for g in test if g.expected[v] != judge.PASS), 7 if v == "one_fact" else 9, v)
         unsure = [g for g in golden if any(v == judge.UNSURE for v in g.expected.values())]
-        self.assertGreaterEqual(len(unsure), 15)           # one item in five teaches "cannot tell"
+        self.assertEqual(len(unsure) * 5, len(golden))     # one item in five teaches "cannot tell"
         self.assertTrue(all(g.expected["one_fact"] != judge.UNSURE for g in golden))
         for g in golden:
             self.assertTrue(g.source_text.strip(), g.id)
@@ -162,7 +166,7 @@ class RunTest(Sandbox):
 
     def test_a_failed_gate_writes_no_verdicts(self):
         test_ids = [g.id for g in self.golden if g.split == "test"]
-        wrong = {(i, "label") for i in test_ids[:2]}            # 13 of 15: under 90 %
+        wrong = {(i, "label") for i in test_ids[:7]}            # 58 of 65: under 90 %
         rec = self.run_judge(judge.FakeBackend(answer=expected_answers(self.golden, wrong)))
         self.assertFalse(rec["gate"])
         self.assertIn("gate failed", rec["stopped"])
@@ -264,6 +268,131 @@ class RunTest(Sandbox):
         self.assertIn("42 frames", by_id["ZD1"].source_text)
         self.assertEqual(by_id["ZD3"].source_text, "")
         self.assertIn("not stored", by_id["ZD3"].source_how)
+
+class PrecisionTest(Sandbox):
+    """The precision layer of 4 Dec: script checks, the second opinion on a pass, pass precision in the gate,
+    the same-day gate, the lines files and the schemas."""
+
+    def test_the_script_never_doubts_a_right_golden_answer(self):
+        from f7kit import linechecks
+        for g in self.golden:
+            got = linechecks.check(g.data, g.label, g.source_text, g.candidates)
+            for v, (effect, why) in got.items():
+                if effect == "fail":
+                    self.assertEqual(g.expected[v], judge.FAIL, (g.id, v, why))
+                if effect == "veto":
+                    self.assertNotEqual(g.expected[v], judge.PASS, (g.id, v, why))
+
+    def test_the_script_catches_a_dropped_unit_and_a_changed_figure(self):
+        from f7kit import linechecks
+        src = "The scene took 19.2 ms on Turnip against 2.1 ms on Qualcomm's driver."
+        c = linechecks.check("The scene took 19.2 on Turnip against 2.1 on Qualcomm's driver", "[8E]", src, [])
+        self.assertEqual(c["one_fact"][0], "fail")
+        c = linechecks.check("The scene took 19.7 ms on Turnip", "[8E]", src, [])
+        self.assertEqual(c["faithful"][0], "veto")
+        c = linechecks.check("The scene took 19.2 ms on Turnip against 2.1 ms on Qualcomm's driver", "[8E]", src, [])
+        self.assertEqual({e for e, _ in c.values()}, {""})
+
+    def test_combine(self):
+        from f7kit.linechecks import combine
+        P, F, U = judge.PASS, judge.FAIL, judge.UNSURE
+        self.assertEqual(combine((P, "a"), (P, "b"), ("", ""))[0], P)
+        self.assertEqual(combine((P, "a"), (F, "b"), ("", ""))[0], U)          # a split is for a person
+        self.assertEqual(combine((P, "a"), None, ("", ""))[0], U)
+        self.assertEqual(combine((P, "a"), (P, "b"), ("veto", "x"))[0], U)    # the script doubts it
+        self.assertEqual(combine((P, "a"), (P, "b"), ("fail", "x"))[0], F)    # the script is sure
+        self.assertEqual(combine((F, "a"), None, ("", ""))[0], F)
+        self.assertEqual(combine((U, "a"), None, ("veto", "x"))[0], U)
+
+    def test_a_pass_needs_a_second_pass(self):
+        seen = {}
+
+        def answer(items):
+            out = []
+            for it in items:
+                seen[it["id"]] = seen.get(it["id"], 0) + 1
+                v = judge.PASS if seen[it["id"]] == 1 else judge.FAIL     # the second reading disagrees
+                out.append({"id": it["id"], **{q: {"v": v, "r": "t"} for q in judge.VERDICTS}})
+            return {"items": out}
+        items = [g for g in self.golden if g.split == "test"][:4]
+        res = judge.grade_final(items, judge.FakeBackend(answer=answer), judge.Log(self.tmp, "r", "fake"),
+                                judge.Budget(), judge.Settings(batch=5), "golden")
+        for it in items:
+            for q in judge.VERDICTS:
+                self.assertEqual(res[it.id][q][0], judge.UNSURE, (it.id, q))
+        self.assertTrue(all(n == 2 for n in seen.values()))
+
+    def test_false_passes_fail_the_gate(self):
+        # four stale lines of the test split passed on chain: agreement 61 of 65 (94 %), but 4 wrong passes
+        stale = [g.id for g in self.golden if g.split == "test" and g.expected["chain"] == judge.FAIL][:4]
+        res = {g.id: {v: (g.expected[v], "") for v in judge.VERDICTS} for g in self.golden}
+        for i in stale:
+            res[i]["chain"] = (judge.PASS, "")
+        sc = judge.score(self.golden, res)
+        self.assertGreaterEqual(sc["test"]["chain"]["agree"], judge.GATE)
+        self.assertLess(sc["test"]["chain"]["pass_precision"], judge.PASS_PRECISION)
+        self.assertEqual(sorted(sc["test"]["chain"]["false_passes"]), sorted(stale))
+        self.assertFalse(sc["gate"])
+
+    def test_the_gate_is_graded_once_a_day(self):
+        fb = judge.FakeBackend(answer=expected_answers(self.golden))
+        first = self.run_judge(fb)
+        self.assertTrue(first["gate"])
+        calls = len(judge.Log(self.tmp, "x", "fake").read("calls"))
+        self.n = 2
+        second = self.run_judge(fb)
+        self.assertTrue(second["gate"])
+        self.assertEqual(second["golden"]["b5"]["reused_from"], "r1")
+        golden_calls = [c for c in judge.Log(self.tmp, "x", "fake").read("calls")[calls:]
+                        if c["kind"].startswith("golden")]
+        self.assertEqual(golden_calls, [])
+
+    def test_the_lines_files_and_every_file_pass_their_schemas(self):
+        from f7kit import schemas, staged_lines
+        self.run_judge(judge.FakeBackend(answer=expected_answers(self.golden)))
+        shutil.copytree(ROOT / schemas.SCHEMAS, self.tmp / schemas.SCHEMAS)
+        lines = json.loads((self.tmp / staged_lines.OUT / "2026-12-04-queue-test-link7.json").read_text())
+        self.assertEqual([r["id"] for r in lines["lines"]], ["ZD1", "ZD2", "ZD3"])
+        self.assertEqual(lines["lines"][0]["figures"][0]["value"], "42")
+        self.assertIn(lines["lines"][0]["status"], ("passed", "needs a person", "has a fail"))
+        self.assertEqual([h["id"] for h in staged_lines.find(self.tmp, ["7", "rig"])], ["ZD1", "ZD2"])
+        problems = schemas.validate_all(self.tmp)
+        self.assertIn("chain-inbox/judge/lines/index.json", problems)
+        self.assertEqual({f: p for f, p in problems.items() if p}, {})
+        # a broken file is caught
+        bad = self.tmp / staged_lines.OUT / "2026-12-04-queue-test-link7.json"
+        doc = json.loads(bad.read_text())
+        doc["lines"][0]["status"] = "fine"
+        del doc["lines"][1]["digest"]
+        bad.write_text(json.dumps(doc))
+        problems = schemas.validate_all(self.tmp)["chain-inbox/judge/lines/2026-12-04-queue-test-link7.json"]
+        self.assertTrue(any("status" in p for p in problems) and any("digest" in p for p in problems), problems)
+
+
+class SchemaTest(unittest.TestCase):
+    def test_the_repository_files_pass_their_schemas(self):
+        from f7kit import schemas
+        problems = {f: p for f, p in schemas.validate_all(ROOT).items() if p}
+        self.assertEqual(problems, {})
+
+    def test_the_reply_schema_on_disk_is_the_one_in_code(self):
+        on_disk = json.loads((ROOT / "kit/judge/schemas/reply.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(on_disk, json.loads(json.dumps(judge.SCHEMA)))
+
+    def test_every_schema_is_a_schema_and_agrees_with_jsonschema(self):
+        from f7kit import schemas
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema is not installed (the built-in checker still ran above)")
+        for name, schema_name in schemas.FILES.items():
+            schema = schemas.load(ROOT, schema_name)
+            jsonschema.Draft202012Validator.check_schema(schema)
+            for path in sorted(ROOT.glob(name)):
+                if path.suffix == ".json" and path.is_file():
+                    data = json.loads(path.read_text(encoding="utf-8"))
+                    errors = list(jsonschema.Draft202012Validator(schema).iter_errors(data))
+                    self.assertEqual([e.message for e in errors][:3], [], path)
 
 
 if __name__ == "__main__":

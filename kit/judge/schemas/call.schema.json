@@ -1,0 +1,42 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/call.schema.json",
+ "title": "One line of chain-inbox/judge/calls.jsonl",
+ "description": "Every request: no prompt text, its hash; tokens and credits as reported.",
+ "type": "object",
+ "properties": {
+  "run": {
+   "type": "string"
+  },
+  "call": {
+   "type": "integer"
+  },
+  "at": {
+   "type": "string"
+  },
+  "kind": {
+   "type": "string"
+  },
+  "status": {
+   "type": "string"
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "credits": {
+   "type": "number"
+  }
+ },
+ "required": [
+  "run",
+  "call",
+  "at",
+  "kind",
+  "status",
+  "items"
+ ],
+ "additionalProperties": true
+}

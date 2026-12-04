@@ -6,6 +6,9 @@
     python3 kit/judge/run.py stage    # the stager: the next queue slice, staged, then graded (see kit/f7kit/stager.py)
     python3 kit/judge/run.py report   # REPORT.md again from the logs
     python3 kit/judge/run.py claim --claim 3   # reserve the next 3 slices for Claude sessions (no service)
+    python3 kit/judge/run.py lines    # chain-inbox/judge/lines/: every staged line as JSON (no service)
+    python3 kit/judge/run.py find WORDS   # search those lines
+    python3 kit/judge/run.py validate # every judge file against its schema in kit/judge/schemas/
 
 The model: --model, else the repository variable JUDGE_MODEL (the workflow passes it), else "auto".
 --fake answers every item with its expected verdicts (golden) or "cannot tell": a dry run with no service.
@@ -56,13 +59,15 @@ def fake_backend(root: Path) -> judge.FakeBackend:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("run", "golden", "measure", "stage", "report", "claim"))
+    ap.add_argument("mode", choices=("run", "golden", "measure", "stage", "report", "claim", "lines", "find",
+                                     "validate"))
+    ap.add_argument("words", nargs="*", help="find: the words a staged line must hold")
     ap.add_argument("--model", default=os.environ.get("JUDGE_MODEL") or judge.DEFAULT_MODEL)
     ap.add_argument("--variant", default=None)
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID") or time.strftime("local-%Y%m%dT%H%M%SZ",
                                                                                          time.gmtime()))
     ap.add_argument("--budget-minutes", type=float, default=25.0)
-    ap.add_argument("--budget-calls", type=int, default=60)
+    ap.add_argument("--budget-calls", type=int, default=400)
     ap.add_argument("--budget-tokens", type=int, default=1_500_000)
     ap.add_argument("--budget-credits", type=float, default=40.0)
     ap.add_argument("--timeout", type=float, default=180.0, help="seconds a call may take")
@@ -81,6 +86,28 @@ def main(argv=None) -> int:
             print(f"{g['slice']} (prefix {g['prefix']}, {len(g['sections'])} sections): chain-inbox/{g['slice']}/README.md")
         print(json.dumps(got, indent=1, ensure_ascii=False) if os.environ.get("CLAIM_JSON") else "")
         return 0
+    if args.mode == "lines":
+        from f7kit import staged_lines
+        idx = staged_lines.write(ROOT)
+        print(f"wrote {staged_lines.OUT}/: {len(idx['folders'])} folders, "
+              f"{sum(f['lines'] for f in idx['folders'])} lines")
+        return 0
+    if args.mode == "find":
+        from f7kit import staged_lines
+        hits = staged_lines.find(ROOT, args.words)
+        for h in hits:
+            print(f"{h['id']:7} {h['status']:15} {h['label']:10} {h['data'][:110]}  ({h['file']}:{h['row']})")
+        print(f"{len(hits)} lines")
+        return 0
+    if args.mode == "validate":
+        from f7kit import schemas
+        res = schemas.validate_all(ROOT)
+        bad = {f: p for f, p in res.items() if p}
+        for f, p in res.items():
+            print(f"{'ok  ' if not p else 'FAIL'} {f}" + (f": {len(p)} problems" if p else ""))
+            for x in p[:10]:
+                print("     " + x)
+        return 1 if bad else 0
     if args.mode == "report":
         judge.write_report(ROOT, judge.Log(ROOT, args.run_id, args.model))
         return 0

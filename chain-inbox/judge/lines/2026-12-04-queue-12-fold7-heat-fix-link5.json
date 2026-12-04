@@ -1,0 +1,720 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines.schema.json",
+ "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+ "lines": [
+  {
+   "id": "HAD1",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 13,
+   "data": "At the start of the 1 December 23:30 session Banana Native read a pipeline cache of 66,505,497 bytes (66.5 MB) whose stamp listed 2,106 shaders",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "66505497",
+     "unit": "bytes"
+    },
+    {
+     "value": "66.5",
+     "unit": "MB"
+    },
+    {
+     "value": "2106",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 361",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "heading": null,
+    "lines": "361"
+   },
+   "belongs": "link 5 (D5.11); link 18",
+   "checked": "checked at the source",
+   "digest": "96b09a120c4d",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:25Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt is a device-specific app log reporting the cache read."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The size and shader count describe the same cache at session start."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt gives 66,505,497 bytes and 2,106 shaders."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate gives a conflicting cache size or shader count for this read."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD2",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 14,
+   "data": "By frame 300 of the 23:30 session the runner had made 1,670 pipelines (1,271 graphics and 399 compute) in 3,571 ms of creation time",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "300",
+     "unit": ""
+    },
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "1670",
+     "unit": ""
+    },
+    {
+     "value": "1271",
+     "unit": ""
+    },
+    {
+     "value": "399",
+     "unit": ""
+    },
+    {
+     "value": "3571",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 581",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "heading": null,
+    "lines": "581"
+   },
+   "belongs": "link 5 (D5.11); link 18",
+   "checked": "checked at the source",
+   "digest": "36ed5d99d5dd",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:25Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The log reports measurements but does not identify whose device produced them."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "The total, breakdown, and creation time describe pipelines made by frame 300."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt reports 1,271 graphics, 399 compute, and 3,571 ms."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate's later session total is not the count at frame 300."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD3",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 15,
+   "data": "The game's opening movie was decoded by the phone's hardware AV1 decoder, `c2.qti.av1.decoder`, at 1920x1080",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "192",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 529",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "heading": null,
+    "lines": "529"
+   },
+   "belongs": "link 5; link 18",
+   "checked": "checked at the source",
+   "digest": "7086813d47a1",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:47Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The decoder and resolution come from the phone's debug log."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one decoding finding with its decoder and resolution."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt identifies a movie but does not establish that it was the opening movie."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts the decoder or its resolution."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD4",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 16,
+   "data": "The phone's gyroscope fed the game 233 samples a second",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "233",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 439",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "heading": null,
+    "lines": "439"
+   },
+   "belongs": "link 5 (section 6's heat sources); link 18",
+   "checked": "checked at the source",
+   "digest": "e7fe7b6b2259",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:47Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The sampling rate is recorded in the phone's input log."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the gyroscope's sampling rate, with units."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The log says the phone gyroscope sampled 233 times a second."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses the gyroscope sampling rate."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD5",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 17,
+   "data": "MemAvailable at the start of the 23:30 session was 4,502 MiB",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "4502",
+     "unit": "MiB"
+    }
+   ],
+   "source": {
+    "cell": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 368",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "heading": null,
+    "lines": "368"
+   },
+   "belongs": "link 5 (D5.11); link 10",
+   "checked": "checked at the source",
+   "digest": "ec0ff67dfc58",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:47Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "MemAvailable is reported in the phone's debug log."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one memory reading with its time, session, and unit."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt reports MemAvailable as 4502 MiB."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "A candidate gives a different reading later in the same session."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD6",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 18,
+   "data": "About 131 s into the 23:30 session 4,421 MiB of the game's own memory was in compressed swap and 1,145 MiB resident",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "1",
+     "unit": ""
+    },
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "4421",
+     "unit": "MiB"
+    },
+    {
+     "value": "1145",
+     "unit": "MiB"
+    }
+   ],
+   "source": {
+    "cell": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 1487",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "heading": null,
+    "lines": "1487"
+   },
+   "belongs": "link 5; link 10",
+   "checked": "checked at the source",
+   "digest": "8fbfe0725b81",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:47Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The memory readings come from the phone's debug log."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "Resident and swap figures are a paired reading from one snapshot."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt contains the memory figures but not the claimed elapsed time."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts these paired readings at this time."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD7",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 19,
+   "data": "After the phone was unfolded in the 23:30 session the game's swapchain was 2184x1968 at 120.05 Hz",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "120.05",
+     "unit": "Hz"
+    }
+   ],
+   "source": {
+    "cell": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 1478",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "heading": null,
+    "lines": "1478"
+   },
+   "belongs": "link 5 (D5.7, the unfolding); link 18",
+   "checked": "checked at the source",
+   "digest": "cf57ee26b305",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:47Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The swapchain dimensions and refresh rate are from the phone's log."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one swapchain state with dimensions and refresh rate."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt reports the swapchain values but does not establish the unfold or session context."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidate's inner-screen dimensions agree with this reading."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD8",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 20,
+   "data": "At thermal status 4 and a 160 MHz GPU cap, the boot screens, opening movie and menus of the 23:30 session ran 27.7 to 30.2 fps on 0.4 to 7.9 ms of GPU time a frame",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "160",
+     "unit": "MHz"
+    },
+    {
+     "value": "23",
+     "unit": ""
+    },
+    {
+     "value": "30",
+     "unit": ""
+    },
+    {
+     "value": "27.7",
+     "unit": ""
+    },
+    {
+     "value": "30.2",
+     "unit": "fps"
+    },
+    {
+     "value": "0.4",
+     "unit": ""
+    },
+    {
+     "value": "7.9",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[01-log-analysis.md](../../research/12-fold7-heat-fix/01-log-analysis.md), section 3",
+    "file": "../../research/12-fold7-heat-fix/01-log-analysis.md",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 (D5.21)",
+   "checked": "read in the report only",
+   "digest": "5f04bf6b482e",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:16Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The matching 23:30 record identifies these readings as the owner's phone log."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one performance finding with paired FPS and GPU-time ranges under the stated conditions."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The table contains the figures but does not identify them as boot screens, movie, or menus."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "D5.4 records the same 23:30 FPS range for menus and title."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD9",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 21,
+   "data": "Run A started from a phone charged to 57 %, then unplugged and restarted",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "57",
+     "unit": "%"
+    }
+   ],
+   "source": {
+    "cell": "[run A's notes](../../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md), \"Set-up\"",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md",
+    "heading": "Set-up",
+    "lines": null
+   },
+   "belongs": "link 5 (RD18)",
+   "checked": "read in the report only (the owner's note)",
+   "digest": "252c2b95bafc",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:16Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The matching record identifies this setup as the owner's phone."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one setup state: charged to 57%, unplugged, and restarted."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt states the 57% charge, unplugging, and restart."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts this run's charging and restart setup."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD10",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 22,
+   "data": "In run A the Fold's taskbar came up briefly over the game once, about 23 minutes after the start",
+   "label": "[F7]",
+   "figures": [
+    {
+     "value": "23",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[run A's notes](../../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md), \"Times (local)\"",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md",
+    "heading": "Times (local)",
+    "lines": null
+   },
+   "belongs": "link 18",
+   "checked": "read in the report only (the owner's note)",
+   "digest": "a46f098e4d27",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:16Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The excerpt explicitly identifies the Fold's taskbar."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It reports one brief taskbar appearance and its timing."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The 1:56 appearance is 23 minutes after the 1:33 start."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses the taskbar appearance."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD11",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 23,
+   "data": "Scaled by clock to 1,200 MHz, run A's porch view needed about 46 ms of GPU a frame and the inside of Link's house about 20 ms",
+   "label": "[inferred]",
+   "figures": [
+    {
+     "value": "1200",
+     "unit": "MHz"
+    },
+    {
+     "value": "46",
+     "unit": "ms"
+    },
+    {
+     "value": "20",
+     "unit": "ms"
+    }
+   ],
+   "source": {
+    "cell": "[run A's notes](../../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md), \"Read from the log\"",
+    "file": "../../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md",
+    "heading": "Read from the log",
+    "lines": null
+   },
+   "belongs": "link 7 (RD21, RD22)",
+   "checked": "read in the report only; the arithmetic holds (76.0 ms × 734 / 1,200 = 46.5; 36.0 × 660 / 1,200 = 19.8)",
+   "digest": "85aeccc74db8",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:16Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source explicitly describes the clock-scaled values as estimates."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It states one comparison of scaled GPU frame times across two views."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source gives about 46 ms for the porch and 20 ms for the house."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "Other candidates discuss scaled GPU costs, but their matching scenes and conditions are unclear."
+     }
+    }
+   }
+  },
+  {
+   "id": "HAD12",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md",
+   "row": 24,
+   "data": "— The 1 December 23:30 log holds no temperature in degrees, battery level, charging state, case, room temperature, screen brightness or power in watts",
+   "label": "—",
+   "figures": [
+    {
+     "value": "30",
+     "unit": ""
+    }
+   ],
+   "source": {
+    "cell": "[01-log-analysis.md](../../research/12-fold7-heat-fix/01-log-analysis.md), section 9",
+    "file": "../../research/12-fold7-heat-fix/01-log-analysis.md",
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "link 5 (D5.25)",
+   "checked": "checked at the source: no such line in the log",
+   "digest": "c3829f192803",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:16Z",
+    "prompt_version": "j4",
+    "procedure": null,
+    "checks_version": null,
+    "model": "gpt-6-luna",
+    "second_model": null,
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line records missing data, matching the dash label."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It lists several independent missing measurements that could each stand alone."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt explicitly says each listed temperature, charge, environment, brightness, and power detail is unavailable."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records these same log fields as known."
+     }
+    }
+   }
+  }
+ ]
+}
