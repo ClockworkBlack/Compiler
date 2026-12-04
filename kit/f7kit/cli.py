@@ -11,7 +11,7 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, chain, chainindex, inbox, prep, classify, doctor, heat, heatlog, importer, ladder,
+from . import (__version__, bench, chain, chainindex, inbox, plan, prep, classify, doctor, heat, heatlog, importer, ladder,
                library, log,
                manifest, maps,
                nfl, routes, sources, stats, thermal, watch, winediag)
@@ -767,6 +767,13 @@ def cmd_chain(args) -> int:
             print("\nOut of date (run: chain index --write): " + ", ".join(stale))
             return 1
         print("\nEvery CHAIN-INDEX.md is current.")
+    elif args.action == "plan":
+        root = c.root or c.folder.parent
+        only = int(terms[0]) if terms else 0
+        if args.write:
+            print(f"wrote {plan.write_plan(root, c)}")
+        else:
+            print(plan.render_plan(plan.plan(root, c), c, only), end="")
     elif args.action in ("prep", "audit"):
         root = c.root or c.folder.parent
         if args.action == "prep":
@@ -1167,7 +1174,7 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("action", nargs="?", default="list",
                     choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
                              "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue",
-                             "inbox", "prep", "audit"],
+                             "inbox", "prep", "audit", "plan"],
                     help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
                          "read ID: only the report sections its Source cites. trace ID: the line and everything it "
                          "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
@@ -1181,7 +1188,9 @@ def build_parser() -> argparse.ArgumentParser:
                          "and section against the chain lines that cite it; --write writes them again). queue [FOLDER]: "
                          "the sections no chain line cites: ready, staged or needing a label. inbox: the lines "
                          "staged in chain-inbox/ (--check [FILE]: their form; --write: chain-inbox/STAGED.json; "
-                         "--json; --coverage: ready sections not staged yet)")
+                         "--json; --coverage: ready sections not staged yet). prep: stage the pool, rewrite indexes, audit "
+                         "every staged line (audit: only the audit). plan [LINK]: what waits for each link, the room "
+                         "its pages have left, the chain lines it contests (--write: chain-inbox/PLAN.md)")
     ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again")
     ch.add_argument("--status", help="queue: only this status (ready, needs, staged, nothing)")
     ch.add_argument("--check", action="store_true", help="inbox: check the form of the slice files named (or all)")

@@ -37,6 +37,9 @@ ID = re.compile(rf"\b([{LETTERS}])(\d+)\.(\d+)\b")
 RANGE = re.compile(rf"\b([{LETTERS}])(\d+)\.(\d+)–[{LETTERS}]\2\.(\d+)\b")
 ROW = re.compile(rf"^\| ([{LETTERS}]\d+\.\d+) \|")
 HEADER = re.compile(r"^\| ID \|")
+# A link's pages: 05-heat.md is link 5's first page, 05-heat.2.md its second. IDs stay D5.n on every page; the
+# head page opens each continuation page and the spine opens the head page.
+PAGE = re.compile(r"^(\d\d)-([^.]+?)(?:\.(\d+))?\.md$")
 FILE_LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
 LABELS = ("[F7]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
 
@@ -71,6 +74,28 @@ BUDGETS = {"README.md": 14 * 1024}
 LINK_BUDGET = 56 * 1024
 # STATE.md is loaded into every session as well; its history tables live in research/STALE-FIXED.md.
 OUTSIDE_BUDGETS: Dict[str, int] = {"research/STATE.md": 32 * 1024}
+
+
+def page_of(name: str) -> Tuple[Optional[int], int]:
+    """(link number, page number) of a chain file name; (None, 1) for a page that is not a link's."""
+    m = PAGE.match(name)
+    if not m:
+        return None, 1
+    return int(m.group(1)), int(m.group(3) or 1)
+
+
+def page_key(name: str):
+    """Sort order of the chain's files: the spine and other pages first, then each link's pages in order."""
+    number, page = page_of(name)
+    return (0, 0, name) if number is None else (1, number, page)
+
+
+def next_page_name(name: str) -> str:
+    """The file name of the page after this one: 05-heat.md -> 05-heat.2.md, 05-heat.2.md -> 05-heat.3.md."""
+    m = PAGE.match(name)
+    if not m:
+        return name
+    return f"{m.group(1)}-{m.group(2)}.{int(m.group(3) or 1) + 1}.md"
 
 
 def split_cells(line: str) -> List[str]:
@@ -181,11 +206,12 @@ class Row:
 @dataclass
 class Link:
     number: int
-    file: str
+    file: str                                   # the head page
     title: str = ""
     question: str = ""
     rests_on: str = ""
     counts: Dict[str, int] = field(default_factory=dict)
+    pages: List[str] = field(default_factory=list)      # every page, the head page first
 
 
 class Chain:
@@ -205,15 +231,24 @@ class Chain:
     # ── reading ──────────────────────────────────────────────────────────────
 
     def _read(self) -> None:
-        for path in sorted(self.folder.glob("*.md")):
+        for path in sorted(self.folder.glob("*.md"), key=lambda p: page_key(p.name)):
             text = path.read_text(encoding="utf-8")
             self.texts[path.name] = text
-            number = int(path.name[:2]) if path.name[:2].isdigit() else None
-            link = Link(number, path.name) if number is not None else None
+            number, page = page_of(path.name)
+            link = None
+            if number is not None:
+                if page == 1 or number not in self.links:
+                    link = Link(number, path.name)
+                    if page != 1:
+                        self.parse_problems.append(f"{path.name}: page {page} of link {number}, whose first page "
+                                                   f"is missing")
+                else:
+                    link = self.links[number]
+                link.pages.append(path.name)
             columns: List[str] = []
             section = ""
             for n, line in enumerate(text.splitlines(), 1):
-                if link and line.startswith("# ") and not link.title:
+                if link and line.startswith("# ") and not link.title and page == 1:
                     link.title = line[2:].strip()
                 elif link and line.startswith("**Question.**"):
                     link.question = line[len("**Question.**"):].strip()
@@ -470,6 +505,19 @@ class Chain:
                 out.append(rel)
         return out
 
+    def room(self) -> List[Dict]:
+        """Each budgeted page of the chain: its bytes, its budget and what is left (the spine, every link page)."""
+        out = []
+        for name in sorted(self.texts, key=page_key):
+            limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
+            if not limit:
+                continue
+            size = len(self.texts[name].encode("utf-8"))
+            number, page = page_of(name)
+            out.append({"file": name, "link": number, "page": page, "bytes": size, "budget": limit,
+                        "free": limit - size})
+        return out
+
     # ── checks (the kit's tests run these too) ───────────────────────────────
 
     def check(self) -> List[str]:
@@ -489,9 +537,20 @@ class Chain:
                 p.append(f"{link.file}: no '**Question.**' line")
             if f"]({link.file})" not in spine:
                 p.append(f"README.md: the spine has no row that opens {link.file}")
+            head = self.texts.get(link.file, "")
+            for page in link.pages[1:]:
+                number = page_of(page)[1]
+                first = next((l for l in self.texts[page].splitlines() if l.startswith("# ")), "")
+                if not first.startswith(f"# Link {n}, page {number}:"):
+                    p.append(f"{page}: its first heading is not '# Link {n}, page {number}: ...'")
+                if f"]({page})" not in head:
+                    p.append(f"{link.file}: does not open its page {number} ({page}); add it to the Pages table")
+            if len(link.pages) > 1 and "## Pages" not in head:
+                p.append(f"{link.file}: has {len(link.pages)} pages and no '## Pages' table")
         for r in self.rows.values():
-            if self.links.get(r.link) is None or self.links[r.link].file != r.file:
-                p.append(f"{r.file}:{r.line}: {r.id} is not in link {r.link}'s own file")
+            if self.links.get(r.link) is None or r.file not in self.links[r.link].pages:
+                p.append(f"{r.file}:{r.line}: {r.id} is not in link {r.link}'s own "
+                         f"{'file' if len(self.links.get(r.link, Link(0, '')).pages) < 2 else 'pages'}")
         defined = set(self.rows)
         for name, text in self.texts.items():
             for i in ids_in(text):
@@ -505,7 +564,7 @@ class Chain:
             limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
             if limit and size > limit:
                 p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (move detail to a report, or continue the "
-                         f"link in a new one)")
+                         f"link on a new page: {next_page_name(name)})")
         for r in sorted(self.rows.values(), key=lambda r: id_key(r.id)):
             where = f"{r.file}:{r.line}: {r.id}"
             if any(not v for v in r.cells.values()):
@@ -740,7 +799,8 @@ def render_list(chain: Chain) -> str:
     for n in sorted(chain.links):
         link = chain.links[n]
         counts = " ".join(f"{k}{link.counts[k]}" for k in LETTERS if link.counts.get(k))
-        out.append(f"{link.title}  [{counts}]  chain/{link.file}")
+        pages = f" (+{len(link.pages) - 1} page{'s' if len(link.pages) > 2 else ''})" if len(link.pages) > 1 else ""
+        out.append(f"{link.title}  [{counts}]  chain/{link.file}{pages}")
         if link.question:
             out.append("    " + shorten(link.question, 200))
     total = Counter(r.kind for r in chain.rows.values())
@@ -844,11 +904,11 @@ def render_link(chain: Chain, n: int, width: int = 170) -> str:
     if n not in chain.links:
         raise KeyError(f"there is no link {n}")
     link = chain.links[n]
-    out = [f"{link.title}  (chain/{link.file})", f"Question: {link.question}"]
+    out = [f"{link.title}  (chain/{', chain/'.join(link.pages)})", f"Question: {link.question}"]
     if link.rests_on:
         out.append(link.rests_on.replace("**", ""))
     section = None
-    for r in sorted((r for r in chain.rows.values() if r.link == n), key=lambda r: r.line):
+    for r in sorted((r for r in chain.rows.values() if r.link == n), key=lambda r: (link.pages.index(r.file), r.line)):
         if r.section != section:
             section = r.section
             out += ["", f"## {section}"]
@@ -913,7 +973,8 @@ def weak(chain: Chain) -> List[Tuple[Row, str]]:
 
 def export(chain: Chain) -> str:
     return json.dumps({
-        "links": [{"number": l.number, "file": "chain/" + l.file, "title": l.title, "question": l.question,
-                   "counts": l.counts} for _, l in sorted(chain.links.items())],
+        "links": [{"number": l.number, "file": "chain/" + l.file, "pages": ["chain/" + p for p in l.pages],
+                   "title": l.title, "question": l.question, "counts": l.counts}
+                  for _, l in sorted(chain.links.items())],
         "lines": [chain.rows[i].as_dict() for i in sorted(chain.rows, key=id_key)],
     }, ensure_ascii=False, indent=1)

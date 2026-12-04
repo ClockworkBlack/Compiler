@@ -49,13 +49,19 @@ class ChainTest(unittest.TestCase):
     def test_links_are_numbered_and_in_the_spine(self):
         names = [f.name for f in self.files]
         self.assertIn("README.md", names)
-        numbers = sorted(int(n[:2]) for n in names if n[:2].isdigit())
-        self.assertGreaterEqual(len(numbers), 9)
-        self.assertEqual(numbers, list(range(1, len(numbers) + 1)), "a link number is missing or used twice")
+        heads = sorted(int(n[:2]) for n in names if n[:2].isdigit() and chain.page_of(n)[1] == 1)
+        self.assertGreaterEqual(len(heads), 9)
+        self.assertEqual(heads, list(range(1, len(heads) + 1)), "a link number is missing or used twice")
         spine = self.text[CHAIN / "README.md"]
         for n in names:
-            if n[:2].isdigit():
+            number, page = chain.page_of(n)
+            if number is None:
+                continue
+            if page == 1:
                 self.assertIn(f"]({n})", spine, f"the spine in README.md has no row for {n}")
+            else:       # a continuation page is opened by its link's head page
+                head = next(f for f in names if chain.page_of(f) == (number, 1))
+                self.assertIn(f"]({n})", self.text[CHAIN / head], f"{head} does not open its page {n}")
 
     def test_each_id_is_defined_once(self):
         defs = self.definitions()
@@ -276,6 +282,39 @@ class ChainReaderTest(unittest.TestCase):
         self.assertIn("B2.1: a 'no' keeps its way back", faults("02-two.md", "| idea |", "| rejected: too slow |"))
         self.assertNotIn("way back", faults("02-two.md", "| idea |", "| rejected: too slow; reopen if it gets faster |"))
         self.assertIn("S2.1: a 'no' keeps its way back", faults("02-two.md", "untested: never run", "ruled out: hot"))
+
+    def test_a_link_may_continue_on_a_second_page(self):
+        """02-two.2.md is page 2 of link 2: its IDs are link 2's, the head page opens it, each page has its own
+        budget, and the spine still opens only the head page."""
+        page2 = ("# Link 2, page 2: two, continued\n\n## Open items\n\n| ID | The missing data | How to get it | "
+                 "It decides |\n|---|---|---|---|\n| O2.2 | A second reading | read it again | C1.1 |\n")
+        pages = "\n## Pages\n\n| Page | Holds |\n|---|---|\n| [2](02-two.2.md) | more open items |\n"
+        c = fixture({"02-two.md": ("## Settings", pages + "\n## Settings")}, outside={"02-two.2.md": ""})
+        (c.folder / "02-two.2.md").write_text(page2, encoding="utf-8")
+        c = chain.Chain(c.folder)
+        self.assertEqual(c.check(), [])
+        self.assertEqual(c.links[2].pages, ["02-two.md", "02-two.2.md"])
+        self.assertEqual(c.rows["O2.2"].file, "02-two.2.md")
+        self.assertEqual(c.next_free(2)["O"], "O2.3")
+        self.assertIn("chain/02-two.md, chain/02-two.2.md", chain.render_link(c, 2))
+        self.assertIn("(+1 page)", chain.render_list(c))
+        self.assertEqual([r["file"] for r in c.room()], ["README.md", "01-one.md", "02-two.md", "02-two.2.md"])
+        self.assertEqual(chain.next_page_name("02-two.2.md"), "02-two.3.md")
+        self.assertEqual(chain.page_of("05-heat.md"), (5, 1))
+        self.assertEqual(chain.page_of("README.md"), (None, 1))
+        # faults: a page the head does not open, a wrong heading, an ID of another link on the page
+        (c.folder / "02-two.md").write_text(c.texts["02-two.md"].replace("| [2](02-two.2.md) | more open items |\n", ""),
+                                            encoding="utf-8")
+        faults = "\n".join(chain.Chain(c.folder).check())
+        self.assertIn("02-two.md: does not open its page 2 (02-two.2.md)", faults)
+        (c.folder / "02-two.md").write_text(c.texts["02-two.md"], encoding="utf-8")
+        (c.folder / "02-two.2.md").write_text(page2.replace("# Link 2, page 2:", "# Link 2:"), encoding="utf-8")
+        self.assertIn("02-two.2.md: its first heading is not '# Link 2, page 2: ...'", "\n".join(chain.Chain(c.folder).check()))
+        (c.folder / "02-two.2.md").write_text(page2.replace("O2.2", "O1.9"), encoding="utf-8")
+        self.assertIn("O1.9 is not in link 1's own file", "\n".join(chain.Chain(c.folder).check()))
+        (c.folder / "02-two.2.md").unlink()
+        (c.folder / "03-three.2.md").write_text("# Link 3, page 2: lost\n", encoding="utf-8")
+        self.assertIn("03-three.2.md: page 2 of link 3, whose first page is missing", "\n".join(chain.Chain(c.folder).check()))
 
     def test_budgets(self):
         old = chain.LINK_BUDGET

@@ -171,8 +171,9 @@ def audit(root: Path, chain: Chain) -> Dict:
                 if not src.strip() or src.strip() == "-":
                     notes.append("no source cell")
             belongs = row.get("belongs to", "")
+            # the links a line names, or those of the chain lines it touches ("D5.3" belongs to link 5)
             links = sorted({int(x) for x in re.findall(r"\blinks? (\d{1,2})\b", belongs + " " + whole)
-                            if 1 <= int(x) <= 99})
+                            if 1 <= int(x) <= 99} | {int(i[1:].split(".")[0]) for i in named})
             if kind == "D" and "pool" not in rel and not LINK_NAMED.search(belongs + " " + whole):
                 notes.append("no link named")
             if named and kind == "D":

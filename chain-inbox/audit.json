@@ -1291,7 +1291,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "S5.1"
    ],
@@ -4237,7 +4239,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "C5.12"
    ],
@@ -4307,7 +4311,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    9
+   ],
    "touches": [
     "O9.1"
    ],
@@ -4343,7 +4349,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    11
+   ],
    "touches": [
     "C11.5"
    ],
@@ -4413,7 +4421,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "S5.1"
    ],
@@ -5884,7 +5894,9 @@
    "label": "[report]",
    "source": "run E notes (\"Cooler on its own magnetic sheet on the camera-side back\"); androidcentral.com (7 Aug 2025), 9to5google.com (5 Aug 2025); checked",
    "belongs_to": "RD28, S5.1",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "S5.1"
    ],
@@ -5950,7 +5962,9 @@
    "label": "[report]",
    "source": "gizmochina.com/2025/09/04/galaxy-z-fold-7-teardown-…; checked",
    "belongs_to": "S5.1; HL1",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "S5.1"
    ],
@@ -6083,7 +6097,9 @@
    "label": "[doc]",
    "source": "ThermalManagerService.java line 356 `if (t.getType() == Temperature.TYPE_SKIN && t.getStatus() >= newStatus) {`, lines 1947–1948; checked",
    "belongs_to": "Repeats GD42; O9.1",
-   "links": [],
+   "links": [
+    9
+   ],
    "touches": [
     "O9.1"
    ],
@@ -6149,7 +6165,9 @@
    "label": "[F7]",
    "source": "TL run-e status changes and per-status headroom ranges; dump A line 27 (`mValue=42.0 … mName=SKIN, mStatus=3`); re-derived",
    "belongs_to": "O9.1, RD3, GD9, GO7",
-   "links": [],
+   "links": [
+    9
+   ],
    "touches": [
     "O9.1"
    ],
@@ -6615,7 +6633,9 @@
    "label": "[F7]",
    "source": "TL; RD22, RD32; checked",
    "belongs_to": "C5.4, GL16",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "C5.4"
    ],
@@ -6831,7 +6851,9 @@
    "label": "[doc]",
    "source": "kgsl_pwrctrl.c lines 947–954, 1255–1273; checked",
    "belongs_to": "C11.5, GD34, GO9",
-   "links": [],
+   "links": [
+    11
+   ],
    "touches": [
     "C11.5"
    ],
@@ -6857,7 +6879,9 @@
    "label": "[inferred]",
    "source": "RD4; pa2q kgsl_pwrctrl.c lines 1197–1206; checked",
    "belongs_to": "C11.5",
-   "links": [],
+   "links": [
+    11
+   ],
    "touches": [
     "C11.5"
    ],
@@ -6881,7 +6905,9 @@
    "label": "[doc]",
    "source": "genfs_contexts lines 41, 87, 144; system_server.te, mmd.te, gmscore_app.te line 10, dumpstate.te lines 278–284, init.te lines 608–610; checked",
    "belongs_to": "GD93, O9.11",
-   "links": [],
+   "links": [
+    9
+   ],
    "touches": [
     "O9.11"
    ],
@@ -7183,7 +7209,9 @@
    "label": "[doc]",
    "source": "ActivityManagerService lines 10958–10959; OomAdjuster lines 4087–4088; CachedAppOptimizer lines 607–614; AggregatedCompactionStats lines 71, 100; checked",
    "belongs_to": "GD94, O9.11, GO3",
-   "links": [],
+   "links": [
+    9
+   ],
    "touches": [
     "O9.11"
    ],
@@ -7288,7 +7316,9 @@
    "label": "",
    "source": "",
    "belongs_to": "S5.1, RL9, GD10, GD85",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "S5.1"
    ],
@@ -7307,7 +7337,9 @@
    "label": "",
    "source": "",
    "belongs_to": "O9.1, RC1, RC4, GD9",
-   "links": [],
+   "links": [
+    9
+   ],
    "touches": [
     "O9.1"
    ],
@@ -7377,7 +7409,9 @@
    "label": "",
    "source": "",
    "belongs_to": "C5.4, GO14, GL16",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "C5.4"
    ],
@@ -9082,7 +9116,8 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"The phone's own heat table and platform\"; `research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt` lines 33–35",
    "belongs_to": "link 5: answers O9.1, adds to D5.38 (severe only) and confirms D5.14's S25 Ultra table and D5.18's scale on this phone; the start check's 0.70 is 36 °C and the heat step 0.80 is 39 °C, under the light line",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "D5.14",
@@ -9161,6 +9196,7 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"The phone's own heat table and platform\" (the doctor bundle is not stored)",
    "belongs_to": "link 11: contradicts C11.5's \"the GPU clock comes only from apps' own logs\" in part (the thermal power level is readable; C11.5 is older); partly answers O9.11",
    "links": [
+    9,
     11
    ],
    "touches": [
@@ -9254,7 +9290,8 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"The clocks against headroom, at thermal status 0\"; `timeline.tsv` (thermal 0 rows of warmup-3dec, run-a, run-e); run E log line 244 (`CPU caps (MHz) 3532/3532 4473/4473`, headroom 0.60)",
    "belongs_to": "link 5: contradicts C5.13 (the chain line is older): the 1,996 / 1,958 pair is a warm-skin step near 0.8, not a ceiling for the app; answers the test O9.2 set for C5.13",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "C5.13",
@@ -9280,7 +9317,8 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"The clocks against headroom, at thermal status 0\" (it gives 900–967; the timeline also holds 832); `timeline.tsv` run-e rows",
    "belongs_to": "link 5: the GPU cap falls inside status 0, so \"GPU cap 1,200\" in the start check (D5.43) is a real gate; refines D11.10",
    "links": [
-    5
+    5,
+    11
    ],
    "touches": [
     "D11.10",
@@ -9331,6 +9369,7 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Warm-up, charging and rest\"; warm-up log line 501, run A log line 460",
    "belongs_to": "link 18: answers C5.8's \"no log shows a finished warm-up\" and D18.44; compiles were not a heat source in runs A and E",
    "links": [
+    5,
     18
    ],
    "touches": [
@@ -9499,7 +9538,8 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)\"; `logs/2026-12-04-run-a-notes.md`",
    "belongs_to": "link 5: O9.2 run from a 0.70 start, not a rested one",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "O9.2"
@@ -9524,7 +9564,8 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)\"; `timeline.tsv` run-a rows",
    "belongs_to": "link 5: far faster than O9.2's expectation of status 2 within 20 min; compare D5.33 (other phones 2–8 min)",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "D5.33",
@@ -9621,7 +9662,8 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)\"; `timeline.tsv` floor column",
    "belongs_to": "link 5: partly answers O9.5: the frame-following floor is at 100 % throughout play, because frames miss their slot",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "O9.5"
@@ -9692,7 +9734,8 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)\"; `readings.tsv` RR5",
    "belongs_to": "link 5: answers part of O9.8 (cool-down time): far faster than D5.34's model (half in 4 min open), for the skin only",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "D5.34",
@@ -9785,7 +9828,8 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro\"; `timeline.tsv` run-e rows",
    "belongs_to": "link 5: first Fold 7 measurement of a cooler: status 3 and 22 fps became status 0 and 29–30 fps; answers part of O9.8 and S5.1",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "O9.8",
@@ -9811,7 +9855,8 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro\"; `timeline.tsv` run-e rows",
    "belongs_to": "link 7: the village view is work-bound, not heat-bound; confirms L11.3's 38–45 ms prediction for dense views (48.5 measured)",
    "links": [
-    7
+    7,
+    11
    ],
    "touches": [
     "L11.3"
@@ -9928,6 +9973,7 @@
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Other\"; `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log` line 47 and its digest",
    "belongs_to": "link 18: the first logged firing of patch 0014's notice (D5.25); the notice does not stop a start",
    "links": [
+    5,
     18
    ],
    "touches": [
@@ -10062,7 +10108,8 @@
    "source": "",
    "belongs_to": "link 5: refines C5.4 and O9.2's expectation",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "C5.4",
@@ -10105,7 +10152,8 @@
    "source": "",
    "belongs_to": "link 7: confirms L11.3; contradicts C7.1's 20 outdoors at Draw distance Auto",
    "links": [
-    7
+    7,
+    11
    ],
    "touches": [
     "C7.1",
@@ -10148,6 +10196,7 @@
    "source": "",
    "belongs_to": "link 18: answers C5.8's open part",
    "links": [
+    5,
     18
    ],
    "touches": [
@@ -10168,7 +10217,10 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    5,
+    7
+   ],
    "touches": [
     "C7.1",
     "S5.1"
@@ -10188,7 +10240,10 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    5,
+    7
+   ],
    "touches": [
     "C5.4",
     "C7.1"
@@ -10351,6 +10406,7 @@
    "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/memory-maps/02-the-fold-7-limit.md` (the 631 lines and `maps-pad-lines-fold7`)",
    "belongs_to": "link 18: refines how the map percent is read (D5.11's half-limit pause)",
    "links": [
+    5,
     18
    ],
    "touches": [
@@ -10537,7 +10593,8 @@
    "source": "[chain-inbox/merged-branches](../../chain-inbox/2026-12-04-merged-branches/README.md), \"Data\"; `research/13-measurement-gaps/README.md`, section 1 item 4; `MERGE.md` section 3",
    "belongs_to": "link 5: D5.5 and L11.3 rest on it; run E's cool porch (QAD31, 48.6 ms at 1,200 MHz) now measures the dense case directly",
    "links": [
-    5
+    5,
+    11
    ],
    "touches": [
     "D5.5",
@@ -10647,7 +10704,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    8
+   ],
    "touches": [
     "B8.2"
    ],
@@ -10666,7 +10725,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    8
+   ],
    "touches": [
     "C8.6"
    ],
@@ -10685,7 +10746,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "D5.11"
    ],
@@ -10704,7 +10767,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    11
+   ],
    "touches": [
     "C11.5"
    ],
@@ -10940,6 +11005,7 @@
    "belongs_to": "link 19, link 11: Dolphin uses neither driver's 1.3 or 1.4 features; its gate is far lower than DXVK's (D14.1)",
    "links": [
     11,
+    14,
     19
    ],
    "touches": [
@@ -11033,6 +11099,7 @@
    "source": "[expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.2",
    "belongs_to": "link 19: memory grows in 64 MiB steps, relevant to the phone's memory pressure (L7.8)",
    "links": [
+    7,
     19
    ],
    "touches": [
@@ -12130,6 +12197,7 @@
    "belongs_to": "link 19, link 4: the same trap as Banana Native's key change (D18.3)",
    "links": [
     4,
+    18,
     19
    ],
    "touches": [
@@ -13104,6 +13172,7 @@
    "source": "",
    "belongs_to": "link 19: S19.8 should not be on by default without a memory reading",
    "links": [
+    5,
     19
    ],
    "touches": [
@@ -13169,7 +13238,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    19
+   ],
    "touches": [
     "S19.8"
    ],
@@ -16241,7 +16312,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    10
+   ],
    "touches": [
     "D10.12"
    ],
@@ -17360,6 +17433,7 @@
    "source": "[expert/dolphin/05](../../expert/dolphin/05-videocommon.md), section 8.5",
    "belongs_to": "link 19; new: the first session after any Dolphin update is a warm-up, like D18.32 for Banana Native",
    "links": [
+    18,
     19
    ],
    "touches": [
@@ -17973,6 +18047,7 @@
    "source": "",
    "belongs_to": "link 19; adds to O19.3",
    "links": [
+    18,
     19
    ],
    "touches": [
@@ -21646,7 +21721,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    19
+   ],
    "touches": [
     "D19.12"
    ],
@@ -21758,7 +21835,8 @@
    "source": "[expert/dolphin/01](../../expert/dolphin/01-tree-build-contributing.md), section 10",
    "belongs_to": "link 4: the list is incomplete: `Externals/libadrenotools` (a git submodule, D19.35) has no line in `Externals/licenses.md` at the pin",
    "links": [
-    4
+    4,
+    19
    ],
    "touches": [
     "D19.35"
@@ -22255,6 +22333,7 @@
    "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), \"Qualcomm and Turnip, in one list\"",
    "belongs_to": "link 11, link 14; adds to D5.1 and D14.32: how a DXVK log from the phone shows 512.800.39",
    "links": [
+    5,
     11,
     14
    ],
@@ -22304,6 +22383,7 @@
    "source": "",
    "belongs_to": "link 11, link 14; adds to B14.1 and O14.2",
    "links": [
+    5,
     11,
     14
    ],
@@ -22350,7 +22430,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "B14.6",
     "D14.15",
@@ -22728,7 +22810,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "S14.1"
    ],
@@ -22796,7 +22880,8 @@
    "belongs_to": "link 13, link 14; new: an ARM64EC DXVK built with MinGW before 3.2, such as the hub's 3.1.1 (D15.41), may not have used DXVK's ARM paths [inferred]",
    "links": [
     13,
-    14
+    14,
+    15
    ],
    "touches": [
     "D15.41"
@@ -22843,6 +22928,7 @@
    "source": "[expert/dxvk/01](../../expert/dxvk/01-tree-build-contributing.md), \"Installing into a Wine prefix\"",
    "belongs_to": "link 13, link 14; adds to D2.34",
    "links": [
+    2,
     13,
     14
    ],
@@ -22910,7 +22996,8 @@
    "belongs_to": "link 13, link 14; adds to B14.5 and C14.9",
    "links": [
     13,
-    14
+    14,
+    15
    ],
    "touches": [
     "B14.5",
@@ -22956,7 +23043,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "B14.5"
    ],
@@ -23573,7 +23662,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "L14.8"
    ],
@@ -24240,6 +24331,7 @@
    "source": "[expert/dxvk/02](../../expert/dxvk/02-device-context-and-cs-thread.md), section 7",
    "belongs_to": "link 14; refines D14.37: the 5 s timeout is not only a hang-mode feature in 3.2; a hot phone with the GPU at 160 MHz (D5.3) would need one submission to run 5 s to trip it",
    "links": [
+    5,
     14
    ],
    "touches": [
@@ -24368,6 +24460,7 @@
    "source": "[expert/dxvk/02](../../expert/dxvk/02-device-context-and-cs-thread.md), \"Pitfalls\"",
    "belongs_to": "link 14 and link 12; rules this 3.x tiler bug out on Turnip; Qualcomm's 512.800.39 (Vulkan 1.3.284, D11.13) most likely lacks maintenance10 too",
    "links": [
+    11,
     12,
     14
    ],
@@ -24504,7 +24597,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "O14.1"
    ],
@@ -24523,7 +24618,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "S14.2"
    ],
@@ -24573,6 +24670,7 @@
    "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), section 3.1",
    "belongs_to": "link 14; confirms D14.14 with the condition; holds for Qualcomm's driver too, whose phone log shows one device-local heap (D11.21)",
    "links": [
+    11,
     14
    ],
    "touches": [
@@ -24668,7 +24766,8 @@
    "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), section 3.3",
    "belongs_to": "link 14; refines D14.14 (4 to 256 MiB) with the mapped size",
    "links": [
-    14
+    14,
+    15
    ],
    "touches": [
     "D14.14",
@@ -24766,7 +24865,8 @@
    "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), section 3.5",
    "belongs_to": "link 14; refines D14.14, D15.7: on Turnip the budget never stops an allocation, it only makes DXVK free empty chunks sooner",
    "links": [
-    14
+    14,
+    15
    ],
    "touches": [
     "D14.14",
@@ -25095,7 +25195,9 @@
    "source": "",
    "belongs_to": "link 14; adds to L14.9, C14.7",
    "links": [
-    14
+    11,
+    14,
+    15
    ],
    "touches": [
     "C14.7",
@@ -25140,7 +25242,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "O14.2",
     "S14.1"
@@ -25283,6 +25387,7 @@
    "source": "[expert/dxvk/03](../../expert/dxvk/03-memory-and-resources.md), \"Not covered\"",
    "belongs_to": "link 14 and links 12, 15; the probe's working tiled resources on Turnip (D8.27) imply the Fold 7's kgsl supports virtual objects, which also lets DXVK keep its sparse features (D14.10, L14.18)",
    "links": [
+    8,
     12,
     14
    ],
@@ -25850,7 +25955,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "L14.6",
     "O14.6"
@@ -25870,7 +25977,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "O14.2",
     "O14.5"
@@ -26312,6 +26421,7 @@
    "source": "",
    "belongs_to": "link 14; a caution for driver A/B of GTA V's picture (C12.2, C14.3)",
    "links": [
+    12,
     14
    ],
    "touches": [
@@ -26379,7 +26489,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "L14.6"
    ],
@@ -26878,6 +26990,7 @@
    "source": "",
    "belongs_to": "link 14; candidate S-lines beside S14.6, not defaults",
    "links": [
+    7,
     14
    ],
    "touches": [
@@ -27142,7 +27255,8 @@
    "belongs_to": "link 14 and link 13; GameNative's DXVKs are x86-64 (D15.41), so the x86 hookable entries (3.1 on) are the ones that apply under FEX; the ARM64EC marks matter only for a B14.5 build",
    "links": [
     13,
-    14
+    14,
+    15
    ],
    "touches": [
     "B14.5",
@@ -27486,7 +27600,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "S14.1"
    ],
@@ -27772,6 +27888,7 @@
    "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), \"The blit: scaling, colour space, HDR, gamma, cursor and HUD\"",
    "belongs_to": "link 14; Android 16's loader adds swapchain_mutable_format (D11.28), but what reaches DXVK through the Wrapper and X server is unread; the HUD's own cost may differ between drivers",
    "links": [
+    11,
     14
    ],
    "touches": [
@@ -27996,7 +28113,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    15
+   ],
    "touches": [
     "D15.41"
    ],
@@ -28015,7 +28134,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "S14.1"
    ],
@@ -28116,6 +28237,7 @@
    "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 8",
    "belongs_to": "link 14; refines L7.21 (VSync Half in DXVK 2.5+)",
    "links": [
+    7,
     14
    ],
    "touches": [
@@ -28427,6 +28549,7 @@
    "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 13",
    "belongs_to": "link 14; supports C14.5 (GameNative's limiter, not DXVK's) and C7.3 (30, not 40)",
    "links": [
+    7,
     14
    ],
    "touches": [
@@ -28453,6 +28576,7 @@
    "source": "[expert/dxvk/08](../../expert/dxvk/08-presentation-and-frame-pacing.md), section 13",
    "belongs_to": "link 14; refines L7.21 (true for GameNative's 2.4.1-gplasync, not for the 2.7.1-1, 3.1.1 or 3.2 arms of C14.4)",
    "links": [
+    7,
     14
    ],
    "touches": [
@@ -28777,6 +28901,7 @@
    "source": "",
    "belongs_to": "link 14; refines L7.21",
    "links": [
+    7,
     14
    ],
    "touches": [
@@ -28910,7 +29035,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "B14.4",
     "O14.2",
@@ -28948,7 +29075,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "L14.3",
     "O14.1"
@@ -29095,7 +29224,8 @@
    "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 9",
    "belongs_to": "link 14; refines L14.18: forcing 12_0 on Qualcomm's driver would claim features it lacks (sparse aliasing, D15.8)",
    "links": [
-    14
+    14,
+    15
    ],
    "touches": [
     "D15.8",
@@ -29121,6 +29251,7 @@
    "source": "[expert/dxvk/09](../../expert/dxvk/09-vulkan-requirements-and-drivers.md), section 10",
    "belongs_to": "link 14 and link 12; refines D14.3 and L14.18 for Turnip; matches the probe's 12_0 without ROVs (D8.27)",
    "links": [
+    8,
     12,
     14
    ],
@@ -29321,7 +29452,8 @@
    "source": "[expert/dxvk/10](../../expert/dxvk/10-config-debugging-testing.md), section 4",
    "belongs_to": "link 14; refines D17.17; S14.6's switches must be written `True`/`False`, never `1`/`0`",
    "links": [
-    14
+    14,
+    17
    ],
    "touches": [
     "D17.17",
@@ -29422,7 +29554,8 @@
    "source": "[expert/dxvk/10](../../expert/dxvk/10-config-debugging-testing.md), section 6",
    "belongs_to": "link 14; refines D14.19 and D16.16 (DXVK 3.x only); a dump run is also a cold-cache run",
    "links": [
-    14
+    14,
+    16
    ],
    "touches": [
     "D14.19",
@@ -29815,7 +29948,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "L14.10",
     "S14.4"
@@ -29835,7 +29970,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "B14.1",
     "S14.1"
@@ -29935,7 +30072,8 @@
    "source": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), section 1",
    "belongs_to": "link 14; matches D17.19 and L14.13: no async on 3.1.1 or 3.2 arms of C14.4",
    "links": [
-    14
+    14,
+    17
    ],
    "touches": [
     "C14.4",
@@ -30453,7 +30591,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "S14.5"
    ],
@@ -30472,7 +30612,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "L14.14"
    ],
@@ -30597,7 +30739,8 @@
    "source": "[expert/dxvk/11](../../expert/dxvk/11-bleeding-edge-2026.md), \"Two settings the owner's notes use, read against 2.4.1\"",
    "belongs_to": "link 14; refines D14.14 (the debug cap does nothing on 2.4.1, and nothing on Qualcomm's stock driver, which lacks the budget extension, D14.9)",
    "links": [
-    14
+    14,
+    17
    ],
    "touches": [
     "D14.14",
@@ -30930,7 +31073,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "C14.4"
    ],
@@ -31207,7 +31352,8 @@
    "source": "",
    "belongs_to": "link 4; adds to B14.5 and D4.23",
    "links": [
-    4
+    4,
+    14
    ],
    "touches": [
     "B14.5",
@@ -31435,7 +31581,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    13
+   ],
    "touches": [
     "D13.23"
    ],
@@ -31564,6 +31712,7 @@
    "source": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), section 5.2",
    "belongs_to": "link 13; confirms D8.16's \"FEX ranks `FEX_*` variables above the files\", and that F7 Wine patch 0009's TSO variables override GameNative's per-program file",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -31589,6 +31738,7 @@
    "source": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), section 5.2",
    "belongs_to": "link 13; GameNative's per-program file for `RockstarService.exe` (D8.16) is matched by name",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -31614,6 +31764,7 @@
    "source": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), section 5.3",
    "belongs_to": "link 13; the three variables D8.16 says `services.exe` keeps are exactly the ones that find the files",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -31681,6 +31832,7 @@
    "source": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), section 5.4",
    "belongs_to": "link 13; Denuvo's `FEX_SMCCHECKS=full` (D8.16, D8.17) is spelled right",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -31707,6 +31859,7 @@
    "source": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), section 5.5",
    "belongs_to": "link 13; FEX's own default is Stability-like on TSO; GameNative's presets change it (D8.16); FEX logs nothing unless `SilentLog` is 0",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -31732,6 +31885,7 @@
    "source": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), section 6",
    "belongs_to": "link 13; on the phone FEX emits no SVE whatever the CPU has; agrees with D13.23 and D2.9",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -31758,6 +31912,7 @@
    "source": "[expert/fex/01](../../expert/fex/01-tree-build-config.md), section 6",
    "belongs_to": "link 13; the phone's probe saw the CPU as \"Oryon-1\" (D2.9, [F7]), so its cores report part 1 and the erratum applies [inferred]; this answers section 6's lead on the part number",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -31829,6 +31984,7 @@
    "source": "",
    "belongs_to": "link 13; WGO1 decides whether GameNative's own files are affected",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -31871,6 +32027,7 @@
    "source": "",
    "belongs_to": "link 13",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -31939,6 +32096,7 @@
    "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 1",
    "belongs_to": "link 13; on the phone SVE is forced off (slice `expert-fex-link13-01`), so GTA V's AVX always takes the 128-bit path; agrees with D2.9",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -31985,6 +32143,7 @@
    "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 3.3",
    "belongs_to": "link 13; what Multiblock on (C7.3) buys: loops compiled whole when entered at their head",
    "links": [
+    7,
     13
    ],
    "touches": [
@@ -32031,6 +32190,7 @@
    "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 4.1",
    "belongs_to": "link 13; the cost of Denuvo's `FEX_SMCCHECKS=full` (D8.17) is paid on every instruction of every program that gets the variable [inferred]",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -32186,6 +32346,7 @@
    "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), section 4.7",
    "belongs_to": "link 13; GameNative's Stability preset keeps full precision (D8.16)",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -32271,6 +32432,7 @@
    "source": "",
    "belongs_to": "link 13",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -32292,6 +32454,7 @@
    "source": "",
    "belongs_to": "link 13; method [inferred]",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -32312,7 +32475,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    13
+   ],
    "touches": [
     "L13.17"
    ],
@@ -32336,7 +32501,9 @@
    "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), \"How to change it\"",
    "belongs_to": "link 13; refines D17.21 and D7.7 (Multiblock on in Intermediate; off cost 31% on a Xiaomi 17T Pro): how far one FEX compile unit reaches in GTA V's code under GameNative's ARM64EC FEX",
    "links": [
-    13
+    7,
+    13,
+    17
    ],
    "touches": [
     "D17.21",
@@ -32362,7 +32529,8 @@
    "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), \"How to change it\"",
    "belongs_to": "link 13; adds to D17.21: GameNative's Stability preset (Multiblock off) and the other presets make different code from the same game; FEX's own description names stutter as Multiblock's cost",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.21"
@@ -32387,6 +32555,7 @@
    "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), \"How to change it\"",
    "belongs_to": "link 13; fits C4.2 and C13.5 (no translator work of ours): the path exists only for a private diagnostic build",
    "links": [
+    4,
     13
    ],
    "touches": [
@@ -32505,7 +32674,8 @@
    "source": "[expert/fex/02](../../expert/fex/02-frontend-and-opcode-dispatcher.md), \"In flux at the pin\"",
    "belongs_to": "link 13; adds to D17.28 and D13.53 (code caching and code maps in GameNative): the disk-cache code is new in the FEX GameNative ships",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D13.53",
@@ -32998,7 +33168,9 @@
    "source": "",
    "belongs_to": "link 13; refines C7.3 (Multiblock stays on) with the cost FEX names",
    "links": [
-    13
+    7,
+    13,
+    17
    ],
    "touches": [
     "C7.3",
@@ -33343,6 +33515,7 @@
    "source": "[expert/fex/04](../../expert/fex/04-arm64-jit-backend.md), section 5",
    "belongs_to": "link 13; each such call costs a full register spill; the AFP toggling ties to D4.14 and D13.19 (lazy AFP)",
    "links": [
+    4,
     13
    ],
    "touches": [
@@ -33549,7 +33722,8 @@
    "source": "[expert/fex/04](../../expert/fex/04-arm64-jit-backend.md), section 7",
    "belongs_to": "link 13; fixed in GameNative's 2611-based FEX; any FEX older than FEX-2611 (an older container's FEX step, D16.7) may carry the bug [inferred]",
    "links": [
-    13
+    13,
+    16
    ],
    "touches": [
     "D16.7"
@@ -33599,6 +33773,7 @@
    "source": "[expert/fex/04](../../expert/fex/04-arm64-jit-backend.md), section 8",
    "belongs_to": "link 13; with no SVE on the 8 Elite (D2.9, D13.23), an ungated SVE path in a FEX build would crash on the phone",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -33846,6 +34021,7 @@
    "source": "",
    "belongs_to": "link 13; adds a reason to C13.9's watch on FEX-2612, not a reason to build FEX ourselves (C4.2)",
    "links": [
+    4,
     13
    ],
    "touches": [
@@ -33870,6 +34046,7 @@
    "source": "",
    "belongs_to": "link 13; adds to C7.3's per-minute late-frame test (D7.9, L7.11) a CPU-side cause to separate",
    "links": [
+    7,
     13
    ],
    "touches": [
@@ -34192,6 +34369,7 @@
    "source": "[expert/fex/05](../../expert/fex/05-flags-x87-and-vectors.md), section 6",
    "belongs_to": "link 13; refines D2.9: under GameNative's ARM64EC FEX the SVE question does not matter, SVE is off in FEX's own code",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -34217,6 +34395,7 @@
    "source": "[expert/fex/05](../../expert/fex/05-flags-x87-and-vectors.md), section 6",
    "belongs_to": "link 13; with VYD12, GTA V's AVX and AVX2 code always takes the AVX_128 path on the phone; adds to D2.9, D13.12",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -34306,6 +34485,7 @@
    "source": "[expert/fex/05](../../expert/fex/05-flags-x87-and-vectors.md), section 7",
    "belongs_to": "link 13; the 8 Elite lists afp (D13.23), so on the phone DAZ and FTZ behave as on x86 [inferred]; ties to D4.14 and D13.19 (lazy AFP)",
    "links": [
+    4,
     13
    ],
    "touches": [
@@ -34639,6 +34819,7 @@
    "source": "",
    "belongs_to": "link 13; refines D2.9 and L2.1 for FEX under Wine",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -34662,6 +34843,7 @@
    "source": "",
    "belongs_to": "link 13; adds a caution to any AVX experiment (D2.7)",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -34704,6 +34886,8 @@
    "source": "",
    "belongs_to": "link 13; supports B13.9's premise; the phone's own afp flag is unread (O10.1)",
    "links": [
+    4,
+    10,
     13
    ],
    "touches": [
@@ -34762,7 +34946,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    10
+   ],
    "touches": [
     "O10.1"
    ],
@@ -34812,7 +34998,8 @@
    "source": "[expert/fex/06](../../expert/fex/06-memory-model-tso-smc-signals.md), section 3",
    "belongs_to": "link 13; FEX's own defaults equal GameNative's Intermediate preset (D17.21): TSO and half-barrier on, vector and memcpy off",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.21"
@@ -35028,7 +35215,8 @@
    "source": "[expert/fex/06](../../expert/fex/06-memory-model-tso-smc-signals.md), section 5",
    "belongs_to": "link 13; refines D17.21: the Performance preset (all four TSO settings off) loses ordering for every patched instruction",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.21"
@@ -35099,6 +35287,7 @@
    "source": "[expert/fex/06](../../expert/fex/06-memory-model-tso-smc-signals.md), section 7",
    "belongs_to": "link 13; explains D8.17: the Denuvo preset's `FEX_SMCCHECKS=full` checks every instruction, the slowest mode",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -35325,6 +35514,7 @@
    "source": "[expert/fex/06](../../expert/fex/06-memory-model-tso-smc-signals.md), \"Pitfalls\"",
    "belongs_to": "link 13; agrees with D13.57, D7.7 (TSO off crashed GTA V on a Xiaomi 17T Pro) and C7.3",
    "links": [
+    7,
     13
    ],
    "touches": [
@@ -35390,7 +35580,9 @@
    "source": "",
    "belongs_to": "link 13; supports C13.8 and C7.3",
    "links": [
-    13
+    7,
+    13,
+    17
    ],
    "touches": [
     "C13.8",
@@ -35413,6 +35605,7 @@
    "source": "",
    "belongs_to": "link 13; explains why S13.6's per-program split costs the game nothing",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -35435,6 +35628,7 @@
    "source": "",
    "belongs_to": "link 13; adds to C13.8 and S13.6",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -35569,7 +35763,8 @@
    "source": "[expert/fex/07](../../expert/fex/07-code-cache-and-performance.md), section 4.1",
    "belongs_to": "link 13; each GameNative FEXCore preset (D17.21) gets its own process database",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.21"
@@ -35594,6 +35789,7 @@
    "source": "[expert/fex/07](../../expert/fex/07-code-cache-and-performance.md), section 4.1",
    "belongs_to": "link 13; adds to D8.16 (Wine keeps `FEX_APP_DATA_LOCATION` and `FEX_APP_CONFIG_LOCATION` for services): where GameNative points `FEX_APP_CACHE_LOCATION` is unread (WAO1)",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -35619,7 +35815,8 @@
    "source": "[expert/fex/07](../../expert/fex/07-code-cache-and-performance.md), section 4.1",
    "belongs_to": "link 13; a container's FEX step change (D16.7) is a cold disk cache",
    "links": [
-    13
+    13,
+    16
    ],
    "touches": [
     "D16.7"
@@ -35804,7 +36001,8 @@
    "source": "[expert/fex/07](../../expert/fex/07-code-cache-and-performance.md), section 5",
    "belongs_to": "link 13; agrees with D17.32 and O17.5 (no measurement bears on the `fex-cache` arm); GameNative's code caches are FEX's AOT system [inferred by the report]",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.32",
@@ -35872,6 +36070,7 @@
    "source": "[expert/fex/07](../../expert/fex/07-code-cache-and-performance.md), section 8",
    "belongs_to": "link 13; no FEX profiler is usable on the unrooted Fold 7 except the stats object (C10.3: no root)",
    "links": [
+    10,
     13
    ],
    "touches": [
@@ -35897,7 +36096,8 @@
    "source": "[expert/fex/07](../../expert/fex/07-code-cache-and-performance.md), section 9",
    "belongs_to": "link 13; the baseline against which GameNative's presets (D17.21) differ",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.21"
@@ -35985,7 +36185,8 @@
    "source": "[expert/fex/07](../../expert/fex/07-code-cache-and-performance.md), section 11",
    "belongs_to": "link 13; D13.12's \"Oryon-1\" brand string shows the phone's Wine does fill the MIDR [inferred]; core placement stays with Android and the kit's `cores` arm (O17.5)",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D13.12",
@@ -36095,7 +36296,8 @@
    "source": "[expert/fex/07](../../expert/fex/07-code-cache-and-performance.md), \"How to change it\"",
    "belongs_to": "link 13; matches the kit's `fex-cache` test in `kit/manifests/gtav-legacy.json` (D17.32, O17.5)",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.32",
@@ -36159,7 +36361,8 @@
    "source": "",
    "belongs_to": "link 13; refines L13.15 and C13.5; the upload switch is an A/B variable for memory pressure on the 16 GB phone",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "C13.5",
@@ -36183,7 +36386,8 @@
    "source": "",
    "belongs_to": "link 13; a condition for O17.5's fex-cache arm",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.32",
@@ -36205,7 +36409,8 @@
    "source": "",
    "belongs_to": "link 13; supports keeping Use FEX code caches off (S17.29, L17.14)",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.28",
@@ -36870,7 +37075,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    13
+   ],
    "touches": [
     "D13.51"
    ],
@@ -36936,6 +37143,7 @@
    "source": "[expert/fex/09](../../expert/fex/09-wine-arm64ec-and-wow64.md), section 1",
    "belongs_to": "link 13; the mechanism under D8.16 and S13.6: why a service or child can run on other FEX settings than the container's",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -37029,6 +37237,7 @@
    "source": "[expert/fex/09](../../expert/fex/09-wine-arm64ec-and-wow64.md), section 4",
    "belongs_to": "link 13; x87 control word 0x27f is 53-bit (double) precision, the Windows default, which `X87ReducedPrecision` relates to (D8.17)",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -37104,6 +37313,7 @@
    "source": "[expert/fex/09](../../expert/fex/09-wine-arm64ec-and-wow64.md), section 6",
    "belongs_to": "link 13; the ranking D8.16's GameNative comment relies on: `FEX_*` variables beat every file, a per-program file beats `Config.json`",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -37150,6 +37360,7 @@
    "source": "[expert/fex/09](../../expert/fex/09-wine-arm64ec-and-wow64.md), section 6",
    "belongs_to": "link 13; with D8.16: the three FEX variables Wine keeps for a service are what keep its config directory the container's",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -37175,7 +37386,8 @@
    "source": "[expert/fex/09](../../expert/fex/09-wine-arm64ec-and-wow64.md), section 6",
    "belongs_to": "link 13; refines D17.21, S13.6: 0009's `prog.exe:tso` (TSO only) leaves vector and memcpy TSO off whatever their variables say",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.21",
@@ -37227,6 +37439,7 @@
    "source": "[expert/fex/09](../../expert/fex/09-wine-arm64ec-and-wow64.md), section 6",
    "belongs_to": "link 13; the phone's runs so far had no FEX log at all (no `FEX_SILENTLOG=0` in D8.18's container)",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -37630,6 +37843,7 @@
    "source": "[expert/fex/09](../../expert/fex/09-wine-arm64ec-and-wow64.md), section 9",
    "belongs_to": "link 13; the source of D8.15's thousands of write faults per message under any mode but none",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -38256,6 +38470,7 @@
    "source": "[expert/fex/10](../../expert/fex/10-testing-and-debugging.md), section 4",
    "belongs_to": "link 13; memory-ordering faults, the kind D8.17 showed, are never exercised by this suite",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -38591,7 +38806,9 @@
    "source": "[expert/fex/10](../../expert/fex/10-testing-and-debugging.md), section 11",
    "belongs_to": "link 13; with D17.22, D16.7",
    "links": [
-    13
+    13,
+    16,
+    17
    ],
    "touches": [
     "D16.7",
@@ -38790,6 +39007,7 @@
    "source": "",
    "belongs_to": "link 13; adds a reason to C13.5 (keep each container on its FEX step)",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -38814,7 +39032,8 @@
    "belongs_to": "link 13 (link 7); like D18.32's rule for Banana Native's pipeline cache",
    "links": [
     7,
-    13
+    13,
+    18
    ],
    "touches": [
     "D18.32",
@@ -39050,6 +39269,7 @@
    "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 3.5",
    "belongs_to": "link 13 (link 17); the engine `FEX_X87REDUCEDPRECISION` picks; D8.17's launcher did not need full precision",
    "links": [
+    8,
     13,
     17
    ],
@@ -39499,6 +39719,7 @@
    "source": "[expert/fex/11](../../expert/fex/11-bleeding-edge-2026.md), section 7",
    "belongs_to": "link 13; the open fault class nearest D8.15's write faults",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -39606,6 +39827,7 @@
    "source": "",
    "belongs_to": "link 13 (link 9)",
    "links": [
+    8,
     9,
     13
    ],
@@ -39644,7 +39866,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    13
+   ],
    "touches": [
     "D13.17"
    ],
@@ -40234,6 +40458,7 @@
    "source": "[expert/fex/12](../../expert/fex/12-recipes-and-pitfalls.md), section 6",
    "belongs_to": "link 13 (link 9); the FEX counterpart of the WineHQ and GameNative reports (B13.5, B8.3)",
    "links": [
+    8,
     9,
     13
    ],
@@ -40462,6 +40687,7 @@
    "source": "",
    "belongs_to": "link 13 (link 17); a check before any FEX A/B",
    "links": [
+    8,
     13,
     17
    ],
@@ -40484,7 +40710,10 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    8,
+    17
+   ],
    "touches": [
     "D17.21",
     "D8.16"
@@ -40593,7 +40822,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    13
+   ],
    "touches": [
     "D13.23"
    ],
@@ -40804,6 +41035,7 @@
    "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 4",
    "belongs_to": "link 13: the code behind D8.16 and F7 Wine patch 0006; every FEX variable must be in GameNative's container environment before the program starts",
    "links": [
+    8,
     13
    ],
    "touches": [
@@ -41022,7 +41254,9 @@
    "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 6",
    "belongs_to": "link 12: the probe's 1.3.284 (D14.3, D17.10) is GameNative's Wrapper, not Turnip",
    "links": [
-    12
+    12,
+    14,
+    17
    ],
    "touches": [
     "D14.3",
@@ -41048,7 +41282,8 @@
    "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 6; `kit/wine/results/2026-12-02-d3d12-probe-1.txt`",
    "belongs_to": "link 11: held as D11.47 and D14.15; listed for completeness, nothing new",
    "links": [
-    11
+    11,
+    14
    ],
    "touches": [
     "D11.47",
@@ -41223,7 +41458,8 @@
    "source": "",
    "belongs_to": "link 12: S12.9 and S18.2's property route applies to Banana Native and Dolphin, not GameNative",
    "links": [
-    12
+    12,
+    18
    ],
    "touches": [
     "D12.42",
@@ -41290,7 +41526,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    18
+   ],
    "touches": [
     "S18.2"
    ],
@@ -41335,6 +41573,7 @@
    "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3; `kit/wine/results/2026-12-02-d3d12-probe-1.txt`",
    "belongs_to": "link 13: confirms the ARM64EC path; adds to D2.9 what FEX presents",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -41360,6 +41599,7 @@
    "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3",
    "belongs_to": "link 13: refines D2.9 (which rested on a feature table): under Wine the question of the 8 Elite's SVE does not arise",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -41410,6 +41650,7 @@
    "source": "[expert/01](../../expert/01-stack-on-the-fold7.md), section 3",
    "belongs_to": "link 13: FEX's own defaults equal GameNative's Intermediate preset on TSO (vector and memcpy TSO off); C7.3 keeps TSO and Multiblock on",
    "links": [
+    7,
     13
    ],
    "touches": [
@@ -41585,6 +41826,7 @@
    "source": "",
    "belongs_to": "link 13: closes D2.9's \"the SVE flag has not been read\" for the Wine path",
    "links": [
+    2,
     13
    ],
    "touches": [
@@ -41622,7 +41864,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "C14.4"
    ],
@@ -42224,6 +42468,7 @@
    "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 5",
    "belongs_to": "link 12 (link 15); Enhanced on Turnip hits a hard 11,327 MiB GPU allocation ceiling, below the stock driver's 15,103 MiB (D11.21)",
    "links": [
+    11,
     12,
     15
    ],
@@ -42297,6 +42542,7 @@
    "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 7",
    "belongs_to": "link 12; against D11.21 (Qualcomm's .39: uniform alignment 256 B, storage 64 B): the two drivers hand DXVK different alignments",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -42349,7 +42595,8 @@
    "belongs_to": "link 12 (link 14); a driver swap in GameNative costs a cold DXVK/VKD3D pipeline cache, like D18.32's rule",
    "links": [
     12,
-    14
+    14,
+    18
    ],
    "touches": [
     "D18.32"
@@ -42503,6 +42750,7 @@
    "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 6",
    "belongs_to": "link 12; agrees with D11.37 (12 MiB GMEM); the 32 KiB compute shared memory D12.25 and D12.26 compare against",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -42647,6 +42895,7 @@
    "source": "",
    "belongs_to": "link 12 (link 15); turns D12.56's heap point from [inferred] into arithmetic on source",
    "links": [
+    11,
     12,
     15
    ],
@@ -43261,6 +43510,7 @@
    "source": "[expert/mesa/15](../../expert/mesa/15-turnip-on-android.md), section 5",
    "belongs_to": "link 12; with D11.46, WIL4",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -43504,6 +43754,7 @@
    "source": "",
    "belongs_to": "link 12; with O11.13",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -43524,7 +43775,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    12
+   ],
    "touches": [
     "C12.3",
     "O12.1"
@@ -43544,7 +43797,10 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    10,
+    12
+   ],
    "touches": [
     "D10.28",
     "L12.11"
@@ -43898,7 +44154,8 @@
    "source": "[expert/mesa/01](../../expert/mesa/01-tree-build-ci.md), section 7.4",
    "belongs_to": "link 12; `forcecb` is a CI switch (D17.9, C12.7: never on the phone)",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "C12.7",
@@ -44121,6 +44378,7 @@
    "belongs_to": "link 12 (link 17); adds to L15.17, S17.20, O12.5",
    "links": [
     12,
+    15,
     17
    ],
    "touches": [
@@ -44259,6 +44517,7 @@
    "source": "[expert/mesa/02](../../expert/mesa/02-contributing-and-style.md), section 1",
    "belongs_to": "link 12: the route for C3.5's proposed report and any Turnip fix",
    "links": [
+    3,
     12
    ],
    "touches": [
@@ -44779,6 +45038,7 @@
    "source": "[expert/mesa/02](../../expert/mesa/02-contributing-and-style.md), section 11",
    "belongs_to": "link 12: the facts C3.5's proposed report must carry; the KGSL version is unread (D12.52)",
    "links": [
+    3,
     12
    ],
    "touches": [
@@ -44801,6 +45061,7 @@
    "source": "",
    "belongs_to": "link 12: what filing C3.5's report or an O12.9 finding would take",
    "links": [
+    3,
     12
    ],
    "touches": [
@@ -44890,7 +45151,10 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    3,
+    12
+   ],
    "touches": [
     "C3.5",
     "O12.6",
@@ -45276,7 +45540,8 @@
    "source": "[expert/mesa/03](../../expert/mesa/03-nir.md), \"How to check\"",
    "belongs_to": "link 12: the one shader dump a release Turnip in GameNative can give; GameNative's TU_DEBUG line (D17.44)",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D17.44"
@@ -45321,6 +45586,7 @@
    "source": "",
    "belongs_to": "link 15: a Turnip-specific cost to look for when Enhanced first runs (O12.2)",
    "links": [
+    12,
     15
    ],
    "touches": [
@@ -45632,6 +45898,7 @@
    "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 8",
    "belongs_to": "link 12: refines D3.21 and C3.7 for Turnip: a cache saved under one Turnip build is ignored by another",
    "links": [
+    3,
     12
    ],
    "touches": [
@@ -45726,6 +45993,7 @@
    "source": "[expert/mesa/04](../../expert/mesa/04-vulkan-runtime.md), section 12",
    "belongs_to": "link 12: the probe's environment (D8.27) holds a setting upstream Turnip ignores",
    "links": [
+    8,
     12
    ],
    "touches": [
@@ -45823,7 +46091,8 @@
    "belongs_to": "link 12 and link 14: refines L14.14's caution about DXVK 2.5+ on KGSL",
    "links": [
     12,
-    14
+    14,
+    15
    ],
    "touches": [
     "D14.21",
@@ -45846,6 +46115,7 @@
    "source": "",
    "belongs_to": "link 12: applies C3.7's rule (one cache per driver, the first session a warm-up) to GameNative's driver A/B (O12.2)",
    "links": [
+    3,
     12
    ],
    "touches": [
@@ -45988,7 +46258,8 @@
    "source": "[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 3",
    "belongs_to": "link 12: GameNative's forced nolrz (D17.7, L12.10) switches LRZ off for the device, not per pass",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D17.7",
@@ -46544,7 +46815,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    12
+   ],
    "touches": [
     "D12.73"
    ],
@@ -46563,7 +46836,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    12
+   ],
    "touches": [
     "O12.1",
     "O12.3"
@@ -46862,6 +47137,7 @@
    "belongs_to": "link 12 and link 17: GameNative always sets `TU_DEBUG` (D12.42, D16.14), so every GameNative game pays it; its size is unmeasured",
    "links": [
     12,
+    16,
     17
    ],
    "touches": [
@@ -46888,7 +47164,8 @@
    "source": "[expert/mesa/07](../../expert/mesa/07-turnip-tiled-rendering.md), section 1",
    "belongs_to": "link 12: adds to L15.17",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "L15.17"
@@ -47022,6 +47299,7 @@
    "source": "",
    "belongs_to": "link 12 and link 17: a reason to measure once with `TU_DEBUG` emptied, if GameNative allows it",
    "links": [
+    7,
     12,
     17
    ],
@@ -47044,7 +47322,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    12
+   ],
    "touches": [
     "C12.3",
     "O12.2"
@@ -47185,7 +47465,8 @@
    "source": "[expert/mesa/07](../../expert/mesa/07-turnip-tiled-rendering.md), section 5",
    "belongs_to": "link 12: how Turnip picks the mode for Dolphin and other native Vulkan apps (D19.36)",
    "links": [
-    12
+    12,
+    19
    ],
    "touches": [
     "D19.36"
@@ -47767,7 +48048,8 @@
    "source": "",
    "belongs_to": "link 12: confirms L12.4's concurrent-binning difference at the source dates; under WQL1 it matters only for GTA V's rare tiled passes",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D12.20",
@@ -47838,7 +48120,8 @@
    "source": "",
    "belongs_to": "link 15: D15.15's last sentence is stale",
    "links": [
-    15
+    15,
+    17
    ],
    "touches": [
     "D15.15",
@@ -47859,7 +48142,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    11
+   ],
    "touches": [
     "D11.52"
    ],
@@ -47878,7 +48163,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    15
+   ],
    "touches": [
     "L15.17",
     "S15.11"
@@ -48439,6 +48726,7 @@
    "source": "",
    "belongs_to": "link 12 and link 15: removes one doubt about Enhanced's tiled resources on Turnip",
    "links": [
+    8,
     12,
     15
    ],
@@ -48498,7 +48786,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    12
+   ],
    "touches": [
     "C12.3"
    ],
@@ -48598,6 +48888,7 @@
    "source": "[expert/mesa/09](../../expert/mesa/09-ir3-compiler.md), section 6",
    "belongs_to": "link 12; context for D11.38's occupancy table on the A830",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -48847,7 +49138,8 @@
    "source": "[expert/mesa/09](../../expert/mesa/09-ir3-compiler.md), section 10",
    "belongs_to": "link 12; confirms D12.9 at the source; V30 sets the property True (D15.16), which is the only reason it exposes 64–128",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "D12.9",
@@ -48873,7 +49165,8 @@
    "source": "[expert/mesa/09](../../expert/mesa/09-ir3-compiler.md), section 10",
    "belongs_to": "link 12; the first named game hurt by 128-wide subgroups on Adreno (an A7xx, not the A830): adds to O12.3 and C12.5; V30 most likely lacks the option [inferred], so FD_DEV_FEATURES stays the route there (S15.5)",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "C12.5",
@@ -49161,7 +49454,8 @@
    "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 1",
    "belongs_to": "link 12; restates D17.15 at the source's level; quirks are overridable too",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D17.15"
@@ -49186,6 +49480,7 @@
    "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 4",
    "belongs_to": "link 12; with D11.46: a KGSL revision-1 chip (`0x44050000`) has no exact entry and matches only the fuse wildcard [inferred]; same properties either way",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -49259,6 +49554,7 @@
    "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 4",
    "belongs_to": "link 12; on the phone the kernel's GMEM figure, not the table's, sizes tiles (D11.52)",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -49304,7 +49600,8 @@
    "source": "",
    "belongs_to": "link 12; refines C12.5 and O12.3 (assumes V30's ir3 keeps upstream's rule of Jul 2025)",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "C12.5",
@@ -49370,7 +49667,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    12
+   ],
    "touches": [
     "L12.4",
     "O12.1"
@@ -49483,6 +49782,7 @@
    "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), section 10",
    "belongs_to": "link 12; the mechanism behind D11.52's 10,032 KiB",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -49639,6 +49939,7 @@
    "source": "[expert/mesa/10](../../expert/mesa/10-adreno-hardware-generations.md), \"Invariants\"",
    "belongs_to": "link 12; no A830 effect; a KGSL revision-1 chip (`0x44050000`, D11.46) still gets the A830 entry through the fuse wildcard (WSD30)",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -49925,6 +50226,7 @@
    "source": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 5",
    "belongs_to": "link 12; the two variables that turn a silent GTA V hang on Turnip into a tombstone (D10.28)",
    "links": [
+    10,
     12
    ],
    "touches": [
@@ -50086,6 +50388,7 @@
    "source": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 9",
    "belongs_to": "link 12; adds to D10.28's list of what a no-root phone can read after a hang",
    "links": [
+    10,
     12
    ],
    "touches": [
@@ -50158,7 +50461,8 @@
    "source": "[expert/mesa/11](../../expert/mesa/11-debugging-and-testing.md), section 11",
    "belongs_to": "link 12; the value list for S12.9 and S15.11; `preempt_optimize` cannot act on the phone (WTD7)",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "S12.9",
@@ -50180,6 +50484,7 @@
    "source": "",
    "belongs_to": "link 12; refines C12.7 and O12.2's stop rule",
    "links": [
+    10,
     12
    ],
    "touches": [
@@ -50204,7 +50509,8 @@
    "source": "",
    "belongs_to": "link 12; confirms O12.5",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D17.7",
@@ -50247,7 +50553,10 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    11,
+    12
+   ],
    "touches": [
     "D11.46",
     "D12.52"
@@ -50574,7 +50883,8 @@
    "source": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 5",
    "belongs_to": "link 12; V30, exposing 64–128 (D15.16), most likely lacks this extension [inferred]",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "D15.16"
@@ -50766,7 +51076,8 @@
    "belongs_to": "link 12 and link 14; adds three DXVK/vkd3d defaults to D15.15",
    "links": [
     12,
-    14
+    14,
+    15
    ],
    "touches": [
     "D15.15"
@@ -50836,7 +51147,9 @@
    "source": "",
    "belongs_to": "link 12; context for O12.2's B2 (LRZ) arm",
    "links": [
-    12
+    12,
+    14,
+    15
    ],
    "touches": [
     "D15.15",
@@ -50860,7 +51173,8 @@
    "belongs_to": "link 12 and link 7; confirms O12.2",
    "links": [
     7,
-    12
+    12,
+    18
    ],
    "touches": [
     "D18.32",
@@ -50881,7 +51195,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    12
+   ],
    "touches": [
     "O12.1"
    ],
@@ -50905,7 +51221,8 @@
    "source": "[expert/mesa/12](../../expert/mesa/12-bleeding-edge-2026.md), section 13",
    "belongs_to": "link 12; agrees with D12.7; the Steam Frame is also why VKD3D-Proton 3.1 caters to Qualcomm (D15.26) [inferred]",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "D12.7",
@@ -51204,6 +51521,7 @@
    "source": "",
    "belongs_to": "link 12 and link 15; adds a fourth V30-against-current difference to L12.4, pending WSO1",
    "links": [
+    8,
     12,
     15
    ],
@@ -51248,7 +51566,10 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    9,
+    12
+   ],
    "touches": [
     "C12.3",
     "O12.3",
@@ -52368,6 +52689,7 @@
    "source": "[research/13-banana-native/design-patterns-and-engines/01](../../research/13-banana-native/design-patterns-and-engines/01-design-patterns.md), \"P5. Per-game, per-version profiles + \"Recommended\"\"",
    "belongs_to": "link 18; where the owner sees D3.7's recommendation",
    "links": [
+    3,
     18
    ],
    "touches": [
@@ -52389,6 +52711,7 @@
    "source": "",
    "belongs_to": "link 11",
    "links": [
+    3,
     11
    ],
    "touches": [
@@ -52560,6 +52883,8 @@
    "source": "[research/13-banana-native/design-patterns-and-engines/01](../../research/13-banana-native/design-patterns-and-engines/01-design-patterns.md), \"P9. Pinned upstream + patch files + verified archives\"",
    "belongs_to": "link 18; the NDK is D10.23; the base commit is what D3.7 and D3.21 were read at",
    "links": [
+    3,
+    10,
     18
    ],
    "touches": [
@@ -52633,6 +52958,7 @@
    "source": "[research/13-banana-native/design-patterns-and-engines/01](../../research/13-banana-native/design-patterns-and-engines/01-design-patterns.md), \"P11. Memory patterns: placed mapping, fd aliasing, file-backed pools, RAM saver\"",
    "belongs_to": "link 18 (and 5); bears on D5.12 (the second 1 Dec session closed for memory with 2,324 MiB of the game in swap)",
    "links": [
+    5,
     18
    ],
    "touches": [
@@ -52830,6 +53156,7 @@
    "source": "[research/13-fold7-firmware-and-android/02](../../research/13-fold7-firmware-and-android/02-android-architecture.md), section 2.7",
    "belongs_to": "link 10 (and 5); a Store update can change Game Booster's behaviour on the owner's One UI 8.0, but not Samsung's throttling (D5.37)",
    "links": [
+    5,
     10
    ],
    "touches": [
@@ -52880,6 +53207,7 @@
    "source": "[research/13-fold7-firmware-and-android/README](../../research/13-fold7-firmware-and-android/README.md), section 2",
    "belongs_to": "link 10; adds to D10.38 and D4.13",
    "links": [
+    4,
     10
    ],
    "touches": [
@@ -52948,6 +53276,7 @@
    "source": "",
    "belongs_to": "link 16",
    "links": [
+    4,
     16
    ],
    "touches": [
@@ -52995,6 +53324,7 @@
    "source": "[research/13-measurement-gaps/claims-ledger](../../research/13-measurement-gaps/claims-ledger.md), \"Other ways to read the GPU clock\"",
    "belongs_to": "link 11; adds the source to D10.32; the Fold 7's own kernel is unread",
    "links": [
+    10,
     11
    ],
    "touches": [
@@ -53066,6 +53396,7 @@
    "source": "[research/13-measurement-gaps/claims-ledger](../../research/13-measurement-gaps/claims-ledger.md), \"Other ways to read the GPU clock\"",
    "belongs_to": "link 11; with D10.33: the cap event exists but is expected to be closed on a retail Fold 7",
    "links": [
+    10,
     11
    ],
    "touches": [
@@ -53375,7 +53706,8 @@
    "source": "[research/13-measurement-gaps/claims-ledger](../../research/13-measurement-gaps/claims-ledger.md), \"Error bars on derived numbers\"",
    "belongs_to": "link 7; every A/B in the chain's plans (O12.2, the flicker A/B)",
    "links": [
-    7
+    7,
+    12
    ],
    "touches": [
     "O12.2"
@@ -53492,7 +53824,8 @@
    "source": "[research/13-measurement-gaps/README](../../research/13-measurement-gaps/README.md), section 2",
    "belongs_to": "link 5; beside D5.9 and D11.40 (other phones' retention)",
    "links": [
-    5
+    5,
+    11
    ],
    "touches": [
     "D11.40",
@@ -53543,7 +53876,9 @@
    "source": "[research/13-measurement-gaps/README](../../research/13-measurement-gaps/README.md), section 2",
    "belongs_to": "link 5; D11.40, D1.11 (reviewers' units)",
    "links": [
-    5
+    1,
+    5,
+    11
    ],
    "touches": [
     "D1.11",
@@ -53590,7 +53925,8 @@
    "source": "[research/13-measurement-gaps/claims-ledger](../../research/13-measurement-gaps/claims-ledger.md), \"The CPU side of the heat budget\"",
    "belongs_to": "link 10; beside D15.2; the scheduler's own cost model for moving threads off the prime cores",
    "links": [
-    10
+    10,
+    15
    ],
    "touches": [
     "D15.2"
@@ -53657,7 +53993,8 @@
    "source": "[research/13-measurement-gaps/claims-ledger](../../research/13-measurement-gaps/claims-ledger.md), \"The CPU side of the heat budget\"",
    "belongs_to": "link 5 (and 6); a hot, swapping, compiling session; adds to D6.33 (encoder CPU)",
    "links": [
-    5
+    5,
+    6
    ],
    "touches": [
     "D6.33"
@@ -53725,7 +54062,8 @@
    "source": "",
    "belongs_to": "link 5",
    "links": [
-    5
+    5,
+    6
    ],
    "touches": [
     "D5.42",
@@ -53912,6 +54250,7 @@
    "source": "",
    "belongs_to": "link 11",
    "links": [
+    10,
     11
    ],
    "touches": [
@@ -54031,6 +54370,7 @@
    "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 4",
    "belongs_to": "link 13; adds to D4.14 (`FEX_DISKCACHE` is real): FEX's own cache is off in a GameNative container unless set",
    "links": [
+    4,
     13
    ],
    "touches": [
@@ -54183,6 +54523,7 @@
    "source": "[research/13-wine-proton/01](../../research/13-wine-proton/01-deep-research-report.md), section 3",
    "belongs_to": "link 16; adds PR numbers to D1.14 and D1.28",
    "links": [
+    1,
     16
    ],
    "touches": [
@@ -54272,6 +54613,7 @@
    "source": "",
    "belongs_to": "link 13",
    "links": [
+    4,
     13
    ],
    "touches": [
@@ -54319,6 +54661,7 @@
    "source": "[research/adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part)\"",
    "belongs_to": "link 11 (and 10); adds the corners and ACD to D11.3 and D11.6; the Fold 7's own device tree is unread (D10.51)",
    "links": [
+    10,
     11
    ],
    "touches": [
@@ -54342,7 +54685,8 @@
    "source": "",
    "belongs_to": "link 5",
    "links": [
-    5
+    5,
+    11
    ],
    "touches": [
     "D11.6",
@@ -54364,7 +54708,8 @@
    "source": "",
    "belongs_to": "link 5",
    "links": [
-    5
+    5,
+    11
    ],
    "touches": [
     "D11.6",
@@ -54704,7 +55049,8 @@
    "source": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Open questions\"",
    "belongs_to": "link 14; refines D14.19 and D16.16: the cache lives in the container's prefix, and moving or renaming the game's folder starts a new cache",
    "links": [
-    14
+    14,
+    16
    ],
    "touches": [
     "D14.19",
@@ -54776,6 +55122,7 @@
    "source": "",
    "belongs_to": "link 17",
    "links": [
+    11,
     17
    ],
    "touches": [
@@ -54855,7 +55202,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    11
+   ],
    "touches": [
     "D11.6"
    ],
@@ -54879,6 +55228,7 @@
    "source": "[adreno-830/README](../../research/adreno-830/README.md), section 10.1",
    "belongs_to": "link 15: refines D15.34 and L15.19; read pass 2's line, never the summary, in every probe of O12.1",
    "links": [
+    12,
     15
    ],
    "touches": [
@@ -54906,6 +55256,7 @@
    "source": "[adreno-830/README](../../research/adreno-830/README.md), section 10.1",
    "belongs_to": "link 15: adds to D15.4 and B12.3; matters for O12.1's System arm, where 11_1 is expected and no warning line will appear",
    "links": [
+    12,
     15
    ],
    "touches": [
@@ -54960,7 +55311,8 @@
    "source": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Summary\"",
    "belongs_to": "link 12: dates D12.20; any Turnip built from Mesa before 26.1.3 or a 26.2 base older than the change bins concurrently by default, as V30 (D17.6) does",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D12.20",
@@ -55011,7 +55363,8 @@
    "source": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Summary\"",
    "belongs_to": "link 12: narrows D12.32 and S12.10 to the \"-p\" builds; WN-Turnip-1.19-b is the driver of DroidDeck's Hitman report (D17.14)",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D12.32",
@@ -55064,7 +55417,8 @@
    "source": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Variable table\"",
    "belongs_to": "link 12: adds the value set to D15.15 and S12.9; `TU_AUTOTUNE_ALGO=bandwidth` in a GameNative container undoes the DXVK sysmem preference on a current Turnip (V30 unchecked)",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "D15.15",
@@ -55111,7 +55465,8 @@
    "source": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Variable table\"",
    "belongs_to": "link 12: adds to S12.11's list of switches not to use; the 12 MiB is D15.6's",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "D15.6",
@@ -55137,6 +55492,7 @@
    "source": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Variable table\"",
    "belongs_to": "link 17: a caution for S17.20 (`1G` is right; always write the suffix); refines D16.16",
    "links": [
+    16,
     17
    ],
    "touches": [
@@ -55242,6 +55598,8 @@
    "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Summary\"",
    "belongs_to": "link 17: the reason behind S17.5's BCn Emulation auto; BCn Emulation Type, Cache, Transcoder and Quality do nothing on either driver here (both have native BC, D11.39)",
    "links": [
+    11,
+    12,
     17
    ],
    "touches": [
@@ -55291,7 +55649,9 @@
    "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Summary\"",
    "belongs_to": "link 15: adds the third cache to D14.19 and D16.16; Enhanced's first run fills it, so only its second run counts (D14.19's rule)",
    "links": [
-    15
+    14,
+    15,
+    16
    ],
    "touches": [
     "D14.19",
@@ -55421,7 +55781,8 @@
    "source": "[adreno-830/verification/custom-drivers.verify](../../research/adreno-830/notes/verification/custom-drivers.verify.md), \"Corrected statements for the final report\"",
    "belongs_to": "link 12: adds the version string to D12.19 and D17.6; games see 1.3.284 through the wrapper anyway (D17.16)",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D12.19",
@@ -55551,7 +55912,8 @@
    "source": "[adreno-830/verification/silicon-architecture.verify](../../research/adreno-830/notes/verification/silicon-architecture.verify.md), \"Corrected statements for the final report\"",
    "belongs_to": "link 11: adds the window to D15.6; no FP32 figure for the A830 is sourced",
    "links": [
-    11
+    11,
+    15
    ],
    "touches": [
     "D15.6"
@@ -55668,7 +56030,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    12
+   ],
    "touches": [
     "L12.19",
     "S12.7"
@@ -55769,6 +56133,7 @@
    "source": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"GTA V Enhanced (DirectX 12)\"",
    "belongs_to": "link 17: a setting no chain line names; part of C15.7's \"nothing else changed\"",
    "links": [
+    15,
     17
    ],
    "touches": [
@@ -55794,7 +56159,8 @@
    "source": "[adreno-830/verification/translation-layers.verify](../../research/adreno-830/notes/verification/translation-layers.verify.md), section 2",
    "belongs_to": "link 15: the mechanism and log string behind D17.14 and L15.7",
    "links": [
-    15
+    15,
+    17
    ],
    "touches": [
     "D17.14",
@@ -55820,6 +56186,7 @@
    "source": "[adreno-830/verification/translation-layers.verify](../../research/adreno-830/notes/verification/translation-layers.verify.md), section 2",
    "belongs_to": "link 17: adds the menu's range to D17.13; S15.9's \"nodxr does not undo 12_2\" by its code",
    "links": [
+    15,
     17
    ],
    "touches": [
@@ -55871,6 +56238,7 @@
    "source": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Banana Native: Ocarina\"",
    "belongs_to": "link 18: adds the base and patch set to S12.6 and D12.52; its base predates the 24 Nov private-memory fix (L12.6)",
    "links": [
+    12,
     18
    ],
    "touches": [
@@ -55915,6 +56283,7 @@
    "source": "",
    "belongs_to": "link 18: S12.9 as it applies to Banana Native",
    "links": [
+    12,
     18
    ],
    "touches": [
@@ -55942,6 +56311,7 @@
    "source": "[adreno-830/notes/custom-drivers](../../research/adreno-830/notes/custom-drivers.md), \"Dolphin: NFL Street Reborn\"",
    "belongs_to": "link 19: adds the messages to D19.10 and D19.11; unlike GameNative (D16.20), a refused zip in Dolphin says why",
    "links": [
+    16,
     19
    ],
    "touches": [
@@ -56020,6 +56390,8 @@
    "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
    "belongs_to": "link 18: Eden's preference is Turnip, the reverse of Banana Native's (L3.15); fan-cooled ceiling only (D11.45)",
    "links": [
+    3,
+    11,
     18
    ],
    "touches": [
@@ -56046,6 +56418,7 @@
    "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
    "belongs_to": "link 18: the two areas match D11.43's Qualcomm work-arounds and the UBWC lines of link 12; no Banana Native measurement",
    "links": [
+    11,
     12,
     18
    ],
@@ -56093,7 +56466,8 @@
    "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Summary\"",
    "belongs_to": "link 14: a weak hint for C14.4 (keep 2.4.1-gplasync first); its DX12 claim cannot apply to Enhanced, which needs Turnip (C15.2)",
    "links": [
-    14
+    14,
+    15
    ],
    "touches": [
     "C14.4",
@@ -56115,6 +56489,7 @@
    "source": "",
    "belongs_to": "link 19: S19.3, O19.2",
    "links": [
+    16,
     19
    ],
    "touches": [
@@ -56140,6 +56515,8 @@
    "source": "",
    "belongs_to": "link 18: C12.2",
    "links": [
+    3,
+    12,
     18
    ],
    "touches": [
@@ -56240,7 +56617,8 @@
    "source": "",
    "belongs_to": "link 5",
    "links": [
-    5
+    5,
+    11
    ],
    "touches": [
     "D11.40"
@@ -56293,6 +56671,7 @@
    "source": "[fps/07](../../research/fps/07-proving-a-30-fps-floor.md), section 4; [fps/01](../../research/fps/01-action-plan.md), section 1.2; `kit/f7kit/thermal.py`, `power_watts`",
    "belongs_to": "link 10; adds the base-draw figures to D7.37; the read is FPS 07's read 8",
    "links": [
+    7,
     10
    ],
    "touches": [
@@ -56413,6 +56792,7 @@
    "source": "[fps/02](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 6",
    "belongs_to": "link 10; an update could remove the bypass; adds to D5.53",
    "links": [
+    5,
     10
    ],
    "touches": [
@@ -56489,6 +56869,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 1",
    "belongs_to": "link 18; 16 GB is not immune (adds to D7.11)",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -56625,6 +57006,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 5",
    "belongs_to": "link 17; adds to D13.32 and C17.5 (turn the switch on before Enhanced's first start)",
    "links": [
+    13,
     17
    ],
    "touches": [
@@ -56698,6 +57080,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 5",
    "belongs_to": "link 18; staying in the game is part of the session rule (as the owner's 19-minute background kill, D7.23)",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -56724,7 +57107,9 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 6.1",
    "belongs_to": "link 10; held in substance by D11.14 and L3.25; staged only for the prewarm-list detail behind C10.1",
    "links": [
-    10
+    3,
+    10,
+    11
    ],
    "touches": [
     "C10.1",
@@ -56753,7 +57138,9 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 6.2",
    "belongs_to": "link 10; adds the build ID to D11.14 and D7.29",
    "links": [
-    10
+    7,
+    10,
+    11
    ],
    "touches": [
     "D11.14",
@@ -56779,7 +57166,8 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 6.4",
    "belongs_to": "link 10; a risk of an update for sideloaded runners, and for Banana Native's next release under a new key (D18.3)",
    "links": [
-    10
+    10,
+    18
    ],
    "touches": [
     "D18.3"
@@ -56876,6 +57264,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 6.5",
    "belongs_to": "link 11; hint sessions alone do not hold the GPU clock; adds to D4.11",
    "links": [
+    4,
     11
    ],
    "touches": [
@@ -56903,6 +57292,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), \"What changes against the earlier reports\"",
    "belongs_to": "link 18; refines D10.15 (5,161 MiB of the game in swap on 2 Dec)",
    "links": [
+    10,
     18
    ],
    "touches": [
@@ -56924,6 +57314,7 @@
    "source": "",
    "belongs_to": "link 17",
    "links": [
+    13,
     17
    ],
    "touches": [
@@ -56946,7 +57337,8 @@
    "source": "",
    "belongs_to": "link 7",
    "links": [
-    7
+    7,
+    10
    ],
    "touches": [
     "D10.15",
@@ -56969,7 +57361,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    17
+   ],
    "touches": [
     "D17.31"
    ],
@@ -56993,6 +57387,8 @@
    "source": "[fps/03](../../research/fps/03-ocarina-of-time-in-banana-native.md), section 3.2",
    "belongs_to": "link 18; adds Castle Town to D3.20 and D7.2: open areas sit near 20, Castle Town lower",
    "links": [
+    3,
+    7,
     18
    ],
    "touches": [
@@ -57045,6 +57441,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.4",
    "belongs_to": "link 18; adds the short-walk figures to D7.23",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -57071,6 +57468,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.4",
    "belongs_to": "link 18; refines D7.23: prewarm on brings the limit within one session",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -57096,6 +57494,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.4",
    "belongs_to": "link 18; names the abort behind D7.23's 57,807",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -57122,6 +57521,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.4; `research/memory-maps/03-the-fold-7-map-budget.md`, the session table (lines 21, 77–78)",
    "belongs_to": "link 18; adds the start counts and the arena's per-pipeline cost to D7.23; the earlier F7-build session's close was memory, not maps",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -57240,6 +57640,7 @@
    "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Claims\", rows 05–06",
    "belongs_to": "link 11; the only Adreno 830 frame-generation cost, and not for LSFG (D7.10 has none)",
    "links": [
+    7,
     11
    ],
    "touches": [
@@ -57286,7 +57687,9 @@
    "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Claims\", row 10; `research/fps/notes/verification/cross-framegen-upscaling.verify.md`, framegen-upscaling-10",
    "belongs_to": "link 11; a second reason to keep frame generation off on Android 16 (S18.9), beside D7.10",
    "links": [
-    11
+    7,
+    11,
+    18
    ],
    "touches": [
     "D7.10",
@@ -57312,6 +57715,7 @@
    "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Claims\", row 11; `research/fps/notes/verification/cross-framegen-upscaling.verify.md`, framegen-upscaling-11",
    "belongs_to": "link 18; adds the 4x and quality-set costs to D7.10",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -57435,6 +57839,7 @@
    "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Claims\", rows 19 and 22",
    "belongs_to": "link 18; adds the preset sizes to D3.8 and L3.6 (pixels are not the cost)",
    "links": [
+    3,
     18
    ],
    "touches": [
@@ -57461,6 +57866,7 @@
    "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Claims\", row 21",
    "belongs_to": "link 18; keep SGSR 1 (L11.24); Native costs 6 ms",
    "links": [
+    11,
     18
    ],
    "touches": [
@@ -57508,6 +57914,7 @@
    "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Claims\", rows 26–28",
    "belongs_to": "link 3; adds to D2.16 and D3.10; no runner beats Banana Native here",
    "links": [
+    2,
     3
    ],
    "touches": [
@@ -57559,6 +57966,8 @@
    "source": "[fps/notes/cross-framegen-upscaling](../../research/fps/notes/cross-framegen-upscaling.md), \"Claims\", row 30; `research/fps/notes/verification/cross-framegen-upscaling.verify.md`, framegen-upscaling-30",
    "belongs_to": "link 17; refines D1.14 and D17.43: a container made before 1.4.0 may still be X11 (whether the counter includes generated frames depends on it, D7.10)",
    "links": [
+    1,
+    7,
     17
    ],
    "touches": [
@@ -57804,7 +58213,8 @@
    "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 7, rows prior-gtav-60 and -63",
    "belongs_to": "link 12; supports recording a driver's file and date in each run (O17.10)",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "O17.10"
@@ -57829,6 +58239,7 @@
    "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 7, row prior-gtav-61",
    "belongs_to": "link 16; adds the merge commit to D16.5 and L10.5",
    "links": [
+    10,
     16
    ],
    "touches": [
@@ -57851,7 +58262,9 @@
    "source": "",
    "belongs_to": "link 7",
    "links": [
-    7
+    7,
+    16,
+    18
    ],
    "touches": [
     "D7.10",
@@ -57874,6 +58287,8 @@
    "source": "",
    "belongs_to": "link 18",
    "links": [
+    4,
+    7,
     18
    ],
    "touches": [
@@ -57896,6 +58311,7 @@
    "source": "",
    "belongs_to": "link 18",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -57938,6 +58354,7 @@
    "source": "[fps/01](../../research/fps/01-action-plan.md), section 3.1",
    "belongs_to": "link 17; a measured run must not carry the launcher-diagnosis variables; note that the Legacy launcher worked only on F7 Wine 7013 (D8.17, D8.18), so going back to arm64ec-13 is for measuring, not for starting",
    "links": [
+    8,
     17
    ],
    "touches": [
@@ -57964,6 +58381,7 @@
    "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 2",
    "belongs_to": "link 13; refines D7.5 (where the CPU time goes)",
    "links": [
+    7,
     13
    ],
    "touches": [
@@ -57990,6 +58408,7 @@
    "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 2",
    "belongs_to": "link 13; supports D7.5's reading; unmeasured on an Adreno 830",
    "links": [
+    7,
     13
    ],
    "touches": [
@@ -58042,6 +58461,7 @@
    "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
    "belongs_to": "link 13; adds the measured gain to D7.39 and C13.2 (F7 Wine 7014 lacks #142, D13.2)",
    "links": [
+    7,
     13
    ],
    "touches": [
@@ -58070,6 +58490,7 @@
    "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
    "belongs_to": "link 13; Processor Affinity stays on all cores (D1.9's 3 % is noise)",
    "links": [
+    1,
     13
    ],
    "touches": [
@@ -58095,7 +58516,9 @@
    "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5",
    "belongs_to": "link 14; bears on L2.13 and D15.41 (GameNative's packages are x86-64): no speed reason to import an ARM64EC DXVK",
    "links": [
-    14
+    2,
+    14,
+    15
    ],
    "touches": [
     "D15.41",
@@ -58173,7 +58596,8 @@
    "source": "[fps/04](../../research/fps/04-gta-v-in-gamenative.md), section 5; Mesa at `d6cc2dc`, `git log --grep \"indefinite wait\"`, `src/freedreno/vulkan/tu_knl_kgsl.cc`",
    "belongs_to": "link 12; adds the size of the effect to D15.20 (V30 lacks the fix): the reason V38 or a Banners-AIO may matter for Enhanced, not Legacy",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "D15.20"
@@ -58271,6 +58695,8 @@
    "source": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Open questions\", question 9; FEX at `efe2bb7`",
    "belongs_to": "link 13; answers the first half of question 9: in FEX's naming the 8 Elite is Oryon-1; with D2.9 and D10.19",
    "links": [
+    2,
+    10,
     13
    ],
    "touches": [
@@ -58318,7 +58744,8 @@
    "source": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"Open questions\", question 7; FEX at `efe2bb7`",
    "belongs_to": "link 13; bears on S17.29 (Use FEX code caches)",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "S17.29"
@@ -58365,7 +58792,8 @@
    "source": "",
    "belongs_to": "link 12",
    "links": [
-    12
+    12,
+    15
    ],
    "touches": [
     "D15.20",
@@ -58442,7 +58870,8 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 4.1; DXVK at `736e80b`, `src/util/config/config.cpp`",
    "belongs_to": "link 14; the mechanism behind D17.16 and S17.23 (\"GameNative's unreadable value\"); DXVK side read upstream, not in GameNative's DXVK builds",
    "links": [
-    14
+    14,
+    17
    ],
    "touches": [
     "D17.16",
@@ -58518,6 +58947,7 @@
    "source": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 6, row prior-gtav-56; DXVK at `736e80b`, `src/dxvk/dxvk_presenter.cpp`",
    "belongs_to": "link 14; with D7.29 (present timing comes with Android 17's API 37): no DXVK 3.2 pacing on this phone's Android 16 driver",
    "links": [
+    7,
     14
    ],
    "touches": [
@@ -58560,6 +58990,7 @@
    "source": "",
    "belongs_to": "link 14",
    "links": [
+    7,
     14
    ],
    "touches": [
@@ -58586,6 +59017,7 @@
    "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Summary\", item 3",
    "belongs_to": "link 15; adds the dates behind D8.12 and C15.4 (pick VKD3D 3.1 by hand)",
    "links": [
+    8,
     15
    ],
    "touches": [
@@ -58764,6 +59196,7 @@
    "source": "[fps/05](../../research/fps/05-frame-pacing-frame-generation-upscaling.md), section 6",
    "belongs_to": "link 18; with D7.4: a lower render scale helped only on a cool phone; warm, the clock cap set the rate whatever the scale",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -58790,6 +59223,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.2",
    "belongs_to": "link 18; adds the switches beside D7.11 and D18.4",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -58816,6 +59250,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.2",
    "belongs_to": "link 18; the app cannot outrun lmkd, so free memory at the start matters (D10.15, L10.13)",
    "links": [
+    10,
     18
    ],
    "touches": [
@@ -58842,6 +59277,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 4.3",
    "belongs_to": "link 17; matches D1.10's 4 against 3.3 GB free",
    "links": [
+    1,
     17
    ],
    "touches": [
@@ -58863,6 +59299,7 @@
    "source": "",
    "belongs_to": "link 17 (and link 12)",
    "links": [
+    7,
     12,
     17
    ],
@@ -58933,6 +59370,7 @@
    "source": "[fps/01](../../research/fps/01-action-plan.md), section 2.2; `banana/patches/0012-Banana-Native-F7-four-live-A-B-sliders-for-Ocarina-a.patch`, lines 21 and 39",
    "belongs_to": "link 18; a lighter lever than D7.3's five settings, kept in builds 3 and 4",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -58983,7 +59421,8 @@
    "source": "[fps/01](../../research/fps/01-action-plan.md), section 2.2",
    "belongs_to": "link 6; a CPU cost beside D6.5's GPU cost; input to the flicker A/B (O9.3)",
    "links": [
-    6
+    6,
+    9
    ],
    "touches": [
     "D6.5",
@@ -59010,6 +59449,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3; `banana/patches/0003-Banana-Native-F7-compile-less-at-once-when-the-phone.patch`, lines 8–17",
    "belongs_to": "link 18; the rule behind D5.11's one compile thread in the stored F7-build log of 1 Dec (FPS 06 words it as \"under 4,608 MiB, one at a time\")",
    "links": [
+    5,
     18
    ],
    "touches": [
@@ -59035,6 +59475,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.3",
    "belongs_to": "link 18; the switches behind D7.11's two passing runs; a candidate pick for a later F7 build",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -59060,6 +59501,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.1",
    "belongs_to": "link 18; refines D7.11",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -59185,6 +59627,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 3.5",
    "belongs_to": "link 18; with D7.23's background kill: stay in the game",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -59282,6 +59725,7 @@
    "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Banana Native (Ocarina)\"",
    "belongs_to": "link 5; supports L3.26 (cap at 30 halves the warming)",
    "links": [
+    3,
     5
    ],
    "touches": [
@@ -59329,6 +59773,7 @@
    "source": "[fps/notes/cross-pacing-measurement](../../research/fps/notes/cross-pacing-measurement.md), \"Banana Native (Ocarina)\"",
    "belongs_to": "link 18; draw count, not pixels, sets the frame (L3.6)",
    "links": [
+    3,
     18
    ],
    "touches": [
@@ -59380,6 +59825,7 @@
    "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 9, row prior-ocarina-95",
    "belongs_to": "link 18; adds the reason to D3.7; One UI 9's 0x80320040 is a known-good driver, so an update would not drop the system driver",
    "links": [
+    3,
     18
    ],
    "touches": [
@@ -59405,7 +59851,8 @@
    "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 9, row prior-ocarina-98",
    "belongs_to": "link 11; adds to D18.17 (891.14 not shown faster)",
    "links": [
-    11
+    11,
+    18
    ],
    "touches": [
     "D18.17"
@@ -59473,6 +59920,7 @@
    "source": "",
    "belongs_to": "link 18",
    "links": [
+    10,
     18
    ],
    "touches": [
@@ -59493,7 +59941,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    18
+   ],
    "touches": [
     "O18.4"
    ],
@@ -59512,7 +59962,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    6
+   ],
    "touches": [
     "C6.2"
    ],
@@ -59564,7 +60016,8 @@
    "source": "[fps/01-action-plan](../../research/fps/01-action-plan.md), section 1.1",
    "belongs_to": "link 5: adds to D5.44 and C5.12; the 60 Hz hold under power saving matters to C7.1's 30 and 20 caps",
    "links": [
-    5
+    5,
+    7
    ],
    "touches": [
     "C5.12",
@@ -59618,6 +60071,7 @@
    "source": "[fps/01-action-plan](../../research/fps/01-action-plan.md), section 5",
    "belongs_to": "link 5: adds to D5.37 and D4.13; none is a route to lift the clamp (C5.11)",
    "links": [
+    4,
     5
    ],
    "touches": [
@@ -59670,7 +60124,8 @@
    "source": "[fps/02-fold-7-heat-power-and-samsung-limits](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 1.4",
    "belongs_to": "link 5: the time course behind D5.8 and L5.3; supports L7.13 (cap from the first minute)",
    "links": [
-    5
+    5,
+    7
    ],
    "touches": [
     "D5.8",
@@ -59746,7 +60201,8 @@
    "source": "[fps/02-fold-7-heat-power-and-samsung-limits](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 1.5",
    "belongs_to": "link 5: answers O9.1's thresholds; replaces D5.14's borrowed table (the section is older)",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "D5.14",
@@ -59877,7 +60333,8 @@
    "source": "[fps/02-fold-7-heat-power-and-samsung-limits](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 1.7",
    "belongs_to": "link 5: D5.52's watts; the unit and sign are still unchecked (D7.37)",
    "links": [
-    5
+    5,
+    7
    ],
    "touches": [
     "D5.52",
@@ -59925,7 +60382,8 @@
    "source": "",
    "belongs_to": "link 5: contradicts C5.12 (\"it empties the swap\"; the chain line is older)",
    "links": [
-    5
+    5,
+    10
    ],
    "touches": [
     "C5.12",
@@ -59994,7 +60452,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    5
+   ],
    "touches": [
     "C5.4"
    ],
@@ -60018,7 +60478,8 @@
    "source": "[fps/02-fold-7-heat-power-and-samsung-limits](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 3.2",
    "belongs_to": "link 5: D5.54's policy-or-heat signs need ceilings through the run, which only Banana Native's own pace lines give; for GameNative (O7.1) the bench alone cannot tell",
    "links": [
-    5
+    5,
+    7
    ],
    "touches": [
     "D5.54",
@@ -60045,7 +60506,8 @@
    "source": "[fps/02-fold-7-heat-power-and-samsung-limits](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 3.2",
    "belongs_to": "link 5: the method for O7.1; the GPU ceiling must come from `max_gpuclk` or the power levels, not `gpuclk`",
    "links": [
-    5
+    5,
+    7
    ],
    "touches": [
     "O7.1"
@@ -60148,7 +60610,8 @@
    "source": "[fps/02-fold-7-heat-power-and-samsung-limits](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), section 7",
    "belongs_to": "link 5: the only basis for run D (O9.8); S5.2",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "O9.8",
@@ -60175,7 +60638,8 @@
    "source": "[fps/02-fold-7-heat-power-and-samsung-limits](../../research/fps/02-fold-7-heat-power-and-samsung-limits.md), \"Open questions and what would settle them\"",
    "belongs_to": "link 5: the read for run G and D5.53; the kit's watts (D7.37) cannot come from `current_now` here",
    "links": [
-    5
+    5,
+    7
    ],
    "touches": [
     "D5.53",
@@ -60249,7 +60713,8 @@
    "source": "[fps/07-proving-a-30-fps-floor](../../research/fps/07-proving-a-30-fps-floor.md), section 2",
    "belongs_to": "link 7: a second counter for D7.14's verdict; O9.6",
    "links": [
-    7
+    7,
+    9
    ],
    "touches": [
     "D7.14",
@@ -60355,6 +60820,7 @@
    "source": "[fps/07-proving-a-30-fps-floor](../../research/fps/07-proving-a-30-fps-floor.md), section 5",
    "belongs_to": "link 7: adds to C7.8's conditions; none is in `f7 ab` or `f7 bench`",
    "links": [
+    5,
     7
    ],
    "touches": [
@@ -60429,7 +60895,9 @@
    "source": "",
    "belongs_to": "link 5: O9.1, O9.8 (both answered in part; the staged runs are newer)",
    "links": [
-    5
+    5,
+    7,
+    9
    ],
    "touches": [
     "O7.1",
@@ -60452,7 +60920,8 @@
    "source": "",
    "belongs_to": "link 5: contradicts C5.4's \"30 in light scenes (likely)\" (the chain line is older)",
    "links": [
-    5
+    5,
+    7
    ],
    "touches": [
     "C5.4",
@@ -60648,6 +61117,7 @@
    "belongs_to": "link 7: refines C7.1 (20 before open areas needs less work a frame, not only cooling); link 5: C5.4",
    "links": [
     5,
+    6,
     7
    ],
    "touches": [
@@ -60699,7 +61169,8 @@
    "belongs_to": "link 7: refines L7.22; link 5: C5.13 (see XUL2 in this queue)",
    "links": [
     5,
-    7
+    7,
+    18
    ],
    "touches": [
     "C5.13",
@@ -60745,7 +61216,9 @@
    "source": "",
    "belongs_to": "link 5: C5.3 (\"provisional until O9\": the table part is answered)",
    "links": [
-    5
+    5,
+    7,
+    16
    ],
    "touches": [
     "C5.3",
@@ -60790,7 +61263,8 @@
    "source": "[fps/05-frame-pacing-frame-generation-upscaling](../../research/fps/05-frame-pacing-frame-generation-upscaling.md), \"What changes against the earlier reports\"",
    "belongs_to": "link 3: an explanation for D3.13's 14.7, which the chain leaves open; the advice (C7.5) stands either way",
    "links": [
-    3
+    3,
+    7
    ],
    "touches": [
     "C7.5",
@@ -60919,7 +61393,8 @@
    "source": "[fps/07-proving-a-30-fps-floor](../../research/fps/07-proving-a-30-fps-floor.md), section 6",
    "belongs_to": "link 5: O9.2 is answered for Auto, not for the plan's 150 (Medium)",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "O9.2"
@@ -60940,6 +61415,7 @@
    "source": "",
    "belongs_to": "link 7: L7.8 (16 GB is not a wide margin for this game)",
    "links": [
+    5,
     7
    ],
    "touches": [
@@ -61037,7 +61513,9 @@
    "belongs_to": "link 5: O9.2 (answered for Auto only); link 7: L7.16",
    "links": [
     5,
-    7
+    6,
+    7,
+    9
    ],
    "touches": [
     "D6.8",
@@ -61064,6 +61542,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 4.2",
    "belongs_to": "link 8; adds to L1.16 (memory as a cause of unplayable sessions); the Fold 7 has 16 GB, so the 12 GB case bounds the risk, not the phone",
    "links": [
+    1,
     8
    ],
    "touches": [
@@ -61110,6 +61589,7 @@
    "source": "[fps/06](../../research/fps/06-memory-and-platform-stability.md), section 4.2",
    "belongs_to": "link 8; refines D1.10 (names the helpers as the memory cost); whether they start under 1.4.1's stand-in on the Fold 7 is XYO1",
    "links": [
+    1,
     8
    ],
    "touches": [
@@ -61135,7 +61615,8 @@
    "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"First-test protocol for the owner\"; `kit/wine/ENHANCED.md`, \"Step 5: play\"; `research/gamenative/03-components-for-the-adreno-830.md` (version table)",
    "belongs_to": "link 8; the section is older than D8.24 and C15.7: follow ENHANCED.md",
    "links": [
-    8
+    8,
+    15
    ],
    "touches": [
     "C15.7",
@@ -61161,6 +61642,7 @@
    "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"First-test protocol for the owner\"",
    "belongs_to": "link 8; contradicts D7.15 and C7.6 (the per-minute late-frame verdict; the section is older)",
    "links": [
+    7,
     8
    ],
    "touches": [
@@ -61187,7 +61669,9 @@
    "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"First-test protocol for the owner\"",
    "belongs_to": "link 8; adds to D16.41 (Steam's log folder) and S17.33 (the game's own settings, read from settings.xml)",
    "links": [
-    8
+    8,
+    16,
+    17
    ],
    "touches": [
     "D16.41",
@@ -61213,7 +61697,8 @@
    "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"First-test protocol for the owner\"; `research/gamenative/04-features-and-settings.md`, section 2 table",
    "belongs_to": "link 8; a reading to take in O9.4, not a measurement of the limit",
    "links": [
-    8
+    8,
+    9
    ],
    "touches": [
     "O9.4"
@@ -61238,7 +61723,9 @@
    "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Contradictions with the earlier reports\"; `research/fps/notes/verification/gap-gtav-enhanced.verify.md`, gtav-enhanced-16 and -17",
    "belongs_to": "link 8; refines D7.10 and D7.13 (why the crowd medians are not gameplay rates) and D16.26 (what Export last run metrics' `fps_by_5min` holds)",
    "links": [
-    8
+    7,
+    8,
+    16
    ],
    "touches": [
     "D16.26",
@@ -61266,6 +61753,7 @@
    "source": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"Contradictions with the earlier reports\"; `research/fps/notes/verification/gap-gtav-enhanced.verify.md`, gtav-enhanced-18",
    "belongs_to": "link 8; adds the 57% and the counter-examples to D7.13",
    "links": [
+    7,
     8
    ],
    "touches": [
@@ -61311,7 +61799,9 @@
    "source": "",
    "belongs_to": "link 8",
    "links": [
-    8
+    8,
+    15,
+    17
    ],
    "touches": [
     "C15.7",
@@ -61334,7 +61824,10 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    1,
+    9
+   ],
    "touches": [
     "D1.10",
     "O9.10",
@@ -61361,7 +61854,8 @@
    "belongs_to": "link 12 and link 13; adds the floors to S12.7 and S17.15",
    "links": [
     12,
-    13
+    13,
+    17
    ],
    "touches": [
     "S12.7",
@@ -61439,6 +61933,7 @@
    "source": "[gamenative/02](../../research/gamenative/02-what-gamenative-sets-on-a-fold-7.md), section 5",
    "belongs_to": "link 17; a config applied by Auto-apply known config (D17.29) can add the hint; by D12.41 it does nothing here, but it is a changed variable in a driver A/B",
    "links": [
+    12,
     17
    ],
    "touches": [
@@ -61490,7 +61985,8 @@
    "source": "[gamenative/03](../../research/gamenative/03-components-for-the-adreno-830.md), section 7; Mesa at `d6cc2dc`",
    "belongs_to": "link 12; a second route besides `TU_DEBUG` (D17.44) for driver options in a container's Environment tab",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D17.44"
@@ -61634,8 +62130,10 @@
    "source": "",
    "belongs_to": "link 13 and link 8",
    "links": [
+    1,
     8,
-    13
+    13,
+    15
    ],
    "touches": [
     "D1.4",
@@ -61657,7 +62155,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    13
+   ],
    "touches": [
     "D13.10"
    ],
@@ -61752,7 +62252,8 @@
    "source": "[gamenative/04](../../research/gamenative/04-features-and-settings.md), \"The answer first\" and section 10; [gamenative/06](../../research/gamenative/06-privacy-and-uploads.md), section 4",
    "belongs_to": "link 16; why C17.7 keeps them out of baselines",
    "links": [
-    16
+    16,
+    17
    ],
    "touches": [
     "C17.7"
@@ -61866,7 +62367,8 @@
    "belongs_to": "link 16 and link 7",
    "links": [
     7,
-    16
+    16,
+    17
    ],
    "touches": [
     "C17.5",
@@ -61910,6 +62412,7 @@
    "source": "[gamenative/04](../../research/gamenative/04-features-and-settings.md), section 4",
    "belongs_to": "link 17; adds to D17.2; not in 1.4.1, which the GTA V tests keep (C16.1)",
    "links": [
+    16,
     17
    ],
    "touches": [
@@ -61955,7 +62458,9 @@
    "belongs_to": "link 16 (anti-cheat mode, D13.43, D13.49); link 5 for the cool start (C5.1); not a GTA V route (Legacy keeps it off, D17.24)",
    "links": [
     5,
-    16
+    13,
+    16,
+    17
    ],
    "touches": [
     "C5.1",
@@ -62246,6 +62751,8 @@
    "source": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 3.2",
    "belongs_to": "link 13; adds the container to D1.9 and D1.10; on the Fold 7 the driver is V30 (C12.3), FEX 2611-gn-7 (D1.28) and esync does not exist in Proton 11.0-2 (D13.56)",
    "links": [
+    1,
+    12,
     13
    ],
    "touches": [
@@ -62275,6 +62782,7 @@
    "source": "[research/02](../../research/02-cutting-edge-fixes-build-vs-use-roadmap.md), section 3.2",
    "belongs_to": "link 13 (and link 7); refines D1.9: the pin's pass-4 gain is not in the overall figure",
    "links": [
+    1,
     7,
     13
    ],
@@ -62351,7 +62859,8 @@
    "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
    "belongs_to": "link 12; adds to D17.43 and D12.8; Turnip builds older than 20 Nov have the 65 KiB typo; the 831 ID is not in the chain",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D12.8",
@@ -62403,6 +62912,7 @@
    "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
    "belongs_to": "link 16; adds to D13.49 and D16.4; a GPU floor in Power Control is not in any APK",
    "links": [
+    13,
     16
    ],
    "touches": [
@@ -62497,6 +63007,7 @@
    "source": "",
    "belongs_to": "link 7",
    "links": [
+    1,
     7
    ],
    "touches": [
@@ -62519,7 +63030,9 @@
    "source": "",
    "belongs_to": "link 5",
    "links": [
-    5
+    5,
+    9,
+    16
    ],
    "touches": [
     "C5.3",
@@ -62542,6 +63055,7 @@
    "source": "",
    "belongs_to": "link 13",
    "links": [
+    1,
     13
    ],
    "touches": [
@@ -62563,7 +63077,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    1
+   ],
    "touches": [
     "C1.5"
    ],
@@ -62587,7 +63103,8 @@
    "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items\"",
    "belongs_to": "link 12; adds to D17.41 (the fix's date) and O12.2 (arm B2, LRZ on): a Turnip without both commits can draw wrong depth on a partly fast-cleared LRZ on the A830",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D17.41",
@@ -62609,7 +63126,8 @@
    "source": "",
    "belongs_to": "link 12",
    "links": [
-    12
+    12,
+    17
    ],
    "touches": [
     "D17.41",
@@ -62661,7 +63179,8 @@
    "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
    "belongs_to": "link 5; the basis of O9.2's choice of settings for run A",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "O9.2"
@@ -62687,7 +63206,8 @@
    "belongs_to": "link 5 and link 6; run A's frame rates compare with the last 1 Dec session's settings, not with the manifest's first record (WYL1)",
    "links": [
     5,
-    6
+    6,
+    9
    ],
    "touches": [
     "O9.2"
@@ -62751,7 +63271,8 @@
    "source": "",
    "belongs_to": "link 5",
    "links": [
-    5
+    5,
+    9
    ],
    "touches": [
     "C5.13",
@@ -62823,6 +63344,7 @@
    "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), \"In short\"",
    "belongs_to": "link 10 and link 18; names D4.40's \"owner unproven\"",
    "links": [
+    4,
     10,
     18
    ],
@@ -62893,6 +63415,7 @@
    "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 4",
    "belongs_to": "link 18; adds the walk and the block count to D7.23",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -62964,6 +63487,7 @@
    "source": "[memory-maps/02](../../research/memory-maps/02-the-fold-7-limit.md), \"The answer\"",
    "belongs_to": "link 10; turns D7.23's \"by default\" into an open reading (YPO1)",
    "links": [
+    7,
     10
    ],
    "touches": [
@@ -63147,6 +63671,7 @@
    "source": "[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 4",
    "belongs_to": "link 18; adds the start counts and the endings to D7.23",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -63365,6 +63890,7 @@
    "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), section 3; `facts.json`, `maps-driver-blocks-per-pipeline`, `maps-driver-blocks-content`",
    "belongs_to": "link 18; the counts behind D7.23's \"about 2.6\"",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -63526,6 +64052,7 @@
    "source": "[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md), section 5",
    "belongs_to": "link 18; the prewarm figure is new beside D7.23",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -63614,6 +64141,7 @@
    "source": "",
    "belongs_to": "link 18",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -63673,7 +64201,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    9
+   ],
    "touches": [
     "O9.2"
    ],
@@ -63749,6 +64279,7 @@
    "belongs_to": "link 3 and link 18; splits D3.11's total by owner; with D4.40 (report 11 saw scudo and kgsl, owner unproven)",
    "links": [
     3,
+    4,
     18
    ],
    "touches": [
@@ -63775,6 +64306,7 @@
    "source": "[memory-maps/sources](../../research/memory-maps/sources.md), \"Banana Native upstream [doc], [8E], [report]\"; [banana/picks.tsv](../../banana/picks.tsv), the PR #776 block",
    "belongs_to": "link 18; with D18.15 and D7.23",
    "links": [
+    7,
     18
    ],
    "touches": [
@@ -63796,7 +64328,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    6
+   ],
    "touches": [
     "D6.17"
    ],
@@ -63815,7 +64349,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    18
+   ],
    "touches": [
     "D18.15"
    ],
@@ -63851,7 +64387,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    6
+   ],
    "touches": [
     "D6.1"
    ],
@@ -63912,6 +64450,7 @@
    "belongs_to": "link 12 and link 18",
    "links": [
     12,
+    16,
     18
    ],
    "touches": [
@@ -64027,6 +64566,7 @@
    "source": "[turnip-adreno830/02](../../research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md), \"In short\"",
    "belongs_to": "link 12; refines D11.37, D11.52 (the GMEM figure) with the rest of Mesa's A830 profile; the 32 KiB is the upstream value that D12.26's 64 KiB departs from",
    "links": [
+    11,
     12
    ],
    "touches": [
@@ -64054,7 +64594,10 @@
    "source": "[turnip-adreno830/02](../../research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md), \"In short\"",
    "belongs_to": "link 12; adds to D11.36, D12.16 (kernel features Turnip can use); the virtual buffers are what Turnip's tiled resources rest on (D15.8, D8.27)",
    "links": [
-    12
+    8,
+    11,
+    12,
+    15
    ],
    "touches": [
     "D11.36",
@@ -64354,6 +64897,7 @@
    "source": "[turnip-adreno830/06](../../research/turnip-adreno830/06-test-plan.md), section 1",
    "belongs_to": "link 12; restates O12.1's must lines with the V30 baseline of D8.27 (repo: `kit/wine/results/2026-12-02-d3d12-probe-1.txt`)",
    "links": [
+    8,
     12
    ],
    "touches": [
@@ -64407,7 +64951,8 @@
    "source": "[turnip-adreno830/README](../../research/turnip-adreno830/README.md), \"What this changes in earlier reports\"",
    "belongs_to": "link 12; contradicts D12.68 and D13.50 (the chain lines are newer): the published v1.4.2-prerelease is `f674209`, uploaded 3 Dec; the run on `645da3f` was cancelled. #2520 stays in no stable release",
    "links": [
-    12
+    12,
+    13
    ],
    "touches": [
     "D12.68",
@@ -64475,6 +65020,7 @@
    "source": "[turnip-adreno830/04](../../research/turnip-adreno830/04-what-to-use-in-each-app.md), section 4",
    "belongs_to": "link 19; agrees with D19.43 (OpenGL ES 3.0 only, so a Turnip zip has nothing to replace) and C12.2",
    "links": [
+    12,
     19
    ],
    "touches": [
@@ -64497,6 +65043,7 @@
    "source": "",
    "belongs_to": "link 19; adds to C12.2 (Ship of Harkinian's row)",
    "links": [
+    12,
     19
    ],
    "touches": [
@@ -64791,7 +65338,8 @@
    "source": "[upstream-dxvk/16](../../research/upstream-dxvk/16-deployment-wine-proton-windows.md), section 3",
    "belongs_to": "link 13; Valve's Proton switches, not GameNative's, which sets DX Wrapper and its own variables (D17.17)",
    "links": [
-    13
+    13,
+    17
    ],
    "touches": [
     "D17.17"
@@ -64817,7 +65365,8 @@
    "belongs_to": "link 13 and link 15; GameNative's pairs (DXVK 2.4.1-gplasync with VKD3D-Proton 3.1, D17.3) meet the vkd3d-proton 2.8 floor",
    "links": [
     13,
-    15
+    15,
+    17
    ],
    "touches": [
     "D17.3"
@@ -64917,7 +65466,9 @@
    "source": "[upstream-dxvk/19](../../research/upstream-dxvk/19-forks-and-ecosystem.md), section 2",
    "belongs_to": "link 13; there is no current Valve DXVK fork to follow; D2.22 and D15.43 (Valve's ARM64X builds) are built from upstream branches",
    "links": [
-    13
+    2,
+    13,
+    15
    ],
    "touches": [
     "D15.43",
@@ -64939,8 +65490,10 @@
    "source": "",
    "belongs_to": "link 13 and link 14; refines L14.15 and S15.14's Valve arm",
    "links": [
+    2,
     13,
-    14
+    14,
+    15
    ],
    "touches": [
     "C14.4",
@@ -64965,7 +65518,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    15
+   ],
    "touches": [
     "D15.43",
     "S15.14"
@@ -64990,6 +65545,7 @@
    "source": "[upstream-dxvk/01](../../research/upstream-dxvk/01-what-dxvk-is-and-history.md), \"The short version\"",
    "belongs_to": "link 14; the licence is why GameNative can bundle DXVK in its GPL APK (D4.23 lists the app licences)",
    "links": [
+    4,
     14
    ],
    "touches": [
@@ -65501,6 +66057,7 @@
    "source": "[upstream-dxvk/04](../../research/upstream-dxvk/04-command-stream-context-and-submission.md), section 6",
    "belongs_to": "link 14; adds to D14.37: a GPU stall over 5 s on the phone (heat-throttled at 160 MHz, D5.3) would be read by DXVK as a hang",
    "links": [
+    5,
     14
    ],
    "touches": [
@@ -65624,6 +66181,7 @@
    "source": "",
    "belongs_to": "link 14 and link 15; adds to L14.14 (2.5+'s timelines all land on one KGSL queue)",
    "links": [
+    8,
     14,
     15
    ],
@@ -65669,7 +66227,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "O14.1"
    ],
@@ -65979,6 +66539,7 @@
    "source": "[upstream-dxvk/06](../../research/upstream-dxvk/06-shader-compilation-dxbc-spirv.md), section 2.1",
    "belongs_to": "link 14; the scratch cleanup matters on Adreno, where indexable temps spill (D12.46's Turnip spilling is the same class of cost)",
    "links": [
+    12,
     14
    ],
    "touches": [
@@ -66292,7 +66853,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "O14.1"
    ],
@@ -66694,6 +67257,7 @@
    "source": "[upstream-dxvk/08](../../research/upstream-dxvk/08-descriptors-and-binding-model.md), section 8",
    "belongs_to": "link 14; the lead is answered by D12.54 (no A830 driver lists heaps; Turnip's !45146 was open on 3 Dec)",
    "links": [
+    12,
     14
    ],
    "touches": [
@@ -66874,7 +67438,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "O14.5"
    ],
@@ -66991,6 +67557,7 @@
    "source": "[upstream-dxvk/10](../../research/upstream-dxvk/10-d3d11-and-d3d10.md), section 1",
    "belongs_to": "link 14 and link 15; refines L14.18 (min-LOD is a tier-2 requirement too, which D12.47 says 891.14 lacks)",
    "links": [
+    12,
     14,
     15
    ],
@@ -67776,7 +68343,8 @@
    "belongs_to": "link 14 and link 13; FEX runs every x86-64 DXVK GameNative lists (D15.41) without AVX, so no DXVK build needs FEX's AVX path",
    "links": [
     13,
-    14
+    14,
+    15
    ],
    "touches": [
     "D15.41"
@@ -68617,6 +69185,7 @@
    "source": "[upstream-dxvk/07](../../research/upstream-dxvk/07-pipelines-gpl-and-stutter.md), section 5",
    "belongs_to": "link 14; D11.51 lists which A830 builds lack related extensions",
    "links": [
+    11,
     14
    ],
    "touches": [
@@ -68698,7 +69267,8 @@
    "source": "[upstream-dxvk/07](../../research/upstream-dxvk/07-pipelines-gpl-and-stutter.md), section 7",
    "belongs_to": "link 14; already D17.3, D14.22; restated, not new (checked against `research/fps/notes/gtav-translation-stack.md`)",
    "links": [
-    14
+    14,
+    17
    ],
    "touches": [
     "D14.22",
@@ -68743,7 +69313,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "L14.8"
    ],
@@ -68768,7 +69340,8 @@
    "belongs_to": "link 10 and link 11; confirms the ledger's P-01 date behind D14.28",
    "links": [
     10,
-    11
+    11,
+    14
    ],
    "touches": [
     "D14.28"
@@ -68844,7 +69417,8 @@
    "source": "[vulkan/04-presentation-and-frame-pacing](../../research/vulkan/04-presentation-and-frame-pacing.md), \"The short version\"",
    "belongs_to": "link 10; confirms \"X11 from 26.2\"; none of these back ends runs on Android, where the loader owns the swap chain (D11.28, D11.29)",
    "links": [
-    10
+    10,
+    11
    ],
    "touches": [
     "D11.28",
@@ -68946,7 +69520,8 @@
    "source": "[vulkan/07-translation-layers](../../research/vulkan/07-translation-layers.md), section 5",
    "belongs_to": "link 10; confirms the section's \"April 2026\"; the .39 driver (Vulkan 1.3 base, D11.24) is not shown to have it",
    "links": [
-    10
+    10,
+    11
    ],
    "touches": [
     "D11.24"
@@ -69019,6 +69594,7 @@
    "source": "[vulkan/claims-ledger](../../research/vulkan/claims-ledger.md), \"Presentation\"",
    "belongs_to": "link 15; for GTA V Enhanced it would need VSync at half rate and a loader that offers present timing, neither of which the Fold 7's set-up has (C14.6's reasons apply to vkd3d-proton too)",
    "links": [
+    14,
     15
    ],
    "touches": [
@@ -69065,7 +69641,9 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
+   "links": [
+    14
+   ],
    "touches": [
     "C14.6",
     "D14.27"
@@ -69091,7 +69669,8 @@
    "belongs_to": "link 12 and link 11; gives the code behind D12.44 (\"every Turnip reports Vulkan 1.4\") and D19.54's 1.4.368",
    "links": [
     11,
-    12
+    12,
+    19
    ],
    "touches": [
     "D12.44",
@@ -69232,6 +69811,7 @@
    "source": "[vulkan/02-new-extensions-2025-2026](../../research/vulkan/02-new-extensions-2025-2026.md), section 2",
    "belongs_to": "link 12 and link 14; the section names v3dv but not Turnip; DXVK 3.0 uses the extension, so on Turnip it can skip most layout transitions; the stock .39 driver (1.3.284, May 2024 headers, D11.26) predates it [inferred]",
    "links": [
+    11,
     12,
     14
    ],
@@ -69416,6 +69996,7 @@
    "source": "[vulkan/03-descriptor-heaps](../../research/vulkan/03-descriptor-heaps.md), section 8",
    "belongs_to": "link 15; adds a Qualcomm-specific choice to D15.1 (push descriptors, which .39 lists with 32, D11.18); matters for GTA V Enhanced on the stock driver",
    "links": [
+    11,
     15
    ],
    "touches": [
@@ -69469,7 +70050,8 @@
    "source": "[vulkan/04-presentation-and-frame-pacing](../../research/vulkan/04-presentation-and-frame-pacing.md), section 4",
    "belongs_to": "link 11; confirms the section and D14.28's dependency list word for word; the calibrated-timestamps dependency is why Android 17's loader adds present timing only for drivers that have them (D11.29)",
    "links": [
-    11
+    11,
+    14
    ],
    "touches": [
     "D11.29",
@@ -69520,6 +70102,7 @@
    "source": "[vulkan/06-drivers-2026](../../research/vulkan/06-drivers-2026.md), section 5",
    "belongs_to": "link 14 and link 11; confirms the section's packing (D5.1) and shows how DXVK's log on this phone will print the stock driver's version",
    "links": [
+    5,
     11,
     14
    ],
@@ -69546,6 +70129,7 @@
    "source": "[vulkan/08-android-and-adreno](../../research/vulkan/08-android-and-adreno.md), section 3",
    "belongs_to": "link 12 and link 19; against D11.20's twelve on .39: on Turnip an app has no render-pass transform for pre-rotation (L19.7: Dolphin never pre-rotates anyway) and no tile-size query",
    "links": [
+    11,
     12,
     19
    ],
@@ -69569,6 +70153,7 @@
    "source": "",
    "belongs_to": "link 14; prevents a misread when checking which driver a GTA V run used",
    "links": [
+    5,
     14
    ],
    "touches": [
@@ -69639,6 +70224,7 @@
    "source": "",
    "belongs_to": "link 11 and link 12; holds L12.15 and L3.15; no new test",
    "links": [
+    3,
     11,
     12
    ],
@@ -69694,6 +70280,7 @@
    "belongs_to": "link 11 and link 14; contradicts the report's \"ANV experimental\" (see Corrections); no effect on the phone, whose drivers have no heaps (D12.54)",
    "links": [
     11,
+    12,
     14
    ],
    "touches": [
@@ -69859,8 +70446,10 @@
    "source": "[vulkan/09-performance-playbook](../../research/vulkan/09-performance-playbook.md), section 5",
    "belongs_to": "link 14 and link 12; adds to D15.13 (budget on every Turnip, none on the stock driver) and D11.19 (no placed maps on .39): on Turnip DXVK has budget and placed maps but cannot rank allocations, on the stock driver it has none of the three",
    "links": [
+    11,
     12,
-    14
+    14,
+    15
    ],
    "touches": [
     "D11.19",
@@ -69934,6 +70523,7 @@
    "belongs_to": "link 15 and link 11; confirms the section's names; no effect now, since no Adreno 830 driver has heaps (D12.54)",
    "links": [
     11,
+    12,
     15
    ],
    "touches": [
@@ -69959,6 +70549,7 @@
    "source": "[vulkan/05-shaders-spirv-slang-hlsl](../../research/vulkan/05-shaders-spirv-slang-hlsl.md), sections 2 and 5",
    "belongs_to": "link 15; the path GTA V Enhanced's shaders take on the phone; adds the translator's name to D8.27's shader model 6.6 result; 6.9 is not in reach on the Adreno 830",
    "links": [
+    8,
     15
    ],
    "touches": [
@@ -70010,6 +70601,7 @@
    "source": "[vulkan/05-shaders-spirv-slang-hlsl](../../research/vulkan/05-shaders-spirv-slang-hlsl.md), section 6",
    "belongs_to": "link 14 and link 12; holds D14.11's stutter rule on Turnip at the code level (whether GameNative's V30 sets the property too is not read); on the stock driver, without pipeline libraries (D11.24), every new state compiles in full at its first draw",
    "links": [
+    11,
     12,
     14
    ],
@@ -70037,6 +70629,7 @@
    "source": "[vulkan/04-presentation-and-frame-pacing](../../research/vulkan/04-presentation-and-frame-pacing.md), section 8",
    "belongs_to": "link 18 and link 15; out of reach on the Fold 7: neither Adreno 830 driver offers cooperative matrices (D11.24); the floor rule for frame generation stands",
    "links": [
+    11,
     15,
     18
    ],
@@ -70090,6 +70683,7 @@
    "belongs_to": "link 5 and link 12; adds to D11.19 and D11.35 (Adreno 840 only, [report]): on the Fold 7 clock control stays with Android's performance hints and Samsung's settings, whichever driver runs",
    "links": [
     5,
+    11,
     12
    ],
    "touches": [
@@ -70112,7 +70706,8 @@
    "source": "",
    "belongs_to": "link 5; supports the cap decisions in STATE.md; no new test",
    "links": [
-    5
+    5,
+    11
    ],
    "touches": [
     "D11.19"
