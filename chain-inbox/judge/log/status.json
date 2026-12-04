@@ -1,16 +1,16 @@
 {
  "written_by": "kit/judge/run.py",
- "at": "2026-12-04T22:59:29Z",
- "run": "47440241737",
- "result": "Every AI job of run 47440241737 stayed within its projection.",
+ "at": "2026-12-04T23:18:48Z",
+ "run": "47441489890",
+ "result": "Every AI job of run 47441489890 stayed within its projection.",
  "jobs": {
   "golden:b5": {
    "title": "the golden set under variant b5",
    "state": "done",
-   "run": "47440241737",
+   "run": "47441489890",
    "mode": "measure",
-   "started": "2026-12-04T22:40:56Z",
-   "ended": "2026-12-04T22:52:21Z",
+   "started": "2026-12-04T22:59:59Z",
+   "ended": "2026-12-04T23:11:20Z",
    "progress": {
     "done": 143,
     "total": 143,
@@ -18,27 +18,27 @@
    },
    "projected": {
     "calls": 64,
-    "credits": 16.3973,
-    "tokens": 347668
+    "credits": 16.2874,
+    "tokens": 315696
    },
    "used": {
-    "calls": 59,
-    "credits": 10.6793,
-    "tokens": 224552,
-    "priced": 11.6384
+    "calls": 58,
+    "credits": 10.565,
+    "tokens": 220618,
+    "priced": 11.3542
    },
-   "errors": 1,
+   "errors": 0,
    "costly_requests": 0,
    "note": "the gate passed",
-   "basis": "58 planned requests priced at 0.107 credits a request plus 0.0068 a thousand prompt characters (fitted on the last 222 billed requests); 6 more requests for retries; then 30 % more. Tokens: a quarter of the characters sent and expected back (700 a line), plus the same margin"
+   "basis": "58 planned requests priced at 0.104 credits a request plus 0.0069 a thousand prompt characters (fitted on the last 300 billed requests); 6 more requests for retries; then 30 % more. Tokens: a quarter of the characters sent and expected back (388 a line), plus the same margin"
   },
   "golden:b15": {
    "title": "the golden set under variant b15",
    "state": "done",
-   "run": "47440241737",
+   "run": "47441489890",
    "mode": "measure",
-   "started": "2026-12-04T22:52:21Z",
-   "ended": "2026-12-04T22:59:23Z",
+   "started": "2026-12-04T23:11:20Z",
+   "ended": "2026-12-04T23:18:42Z",
    "progress": {
     "done": 143,
     "total": 143,
@@ -46,19 +46,19 @@
    },
    "projected": {
     "calls": 22,
-    "credits": 8.9567,
-    "tokens": 289198
+    "credits": 8.9829,
+    "tokens": 257327
    },
    "used": {
     "calls": 20,
-    "credits": 7.082,
-    "tokens": 178848,
-    "priced": 6.2634
+    "credits": 7.1312,
+    "tokens": 179347,
+    "priced": 6.2818
    },
    "errors": 0,
    "costly_requests": 0,
    "note": "the gate passed",
-   "basis": "20 planned requests priced at 0.107 credits a request plus 0.0068 a thousand prompt characters (fitted on the last 222 billed requests); 2 more requests for retries; then 30 % more. Tokens: a quarter of the characters sent and expected back (700 a line), plus the same margin"
+   "basis": "20 planned requests priced at 0.104 credits a request plus 0.0069 a thousand prompt characters (fitted on the last 300 billed requests); 2 more requests for retries; then 30 % more. Tokens: a quarter of the characters sent and expected back (388 a line), plus the same margin"
   }
  },
  "holds": {},
@@ -77,6 +77,20 @@
      "stopped": ""
     }
    }
+  },
+  {
+   "run": "47441489890",
+   "at": "2026-12-04T23:18:42Z",
+   "parts": {
+    "measure": {
+     "credits": 17.6962,
+     "calls": 78,
+     "jobs": 2,
+     "set_aside": [],
+     "held": [],
+     "stopped": ""
+    }
+   }
   }
  ],
  "steps": {
@@ -87,11 +101,19 @@
    "judge": "success",
    "audit": "success",
    "alerts": "success"
+  },
+  "47441489890": {
+   "tests": "success",
+   "holds": "success",
+   "stage": "skipped",
+   "judge": "success",
+   "audit": "success",
+   "alerts": "success"
   }
  },
  "today": {
   "date": "2026-12-04",
-  "calls": 301,
-  "credits": 68.1648
+  "calls": 379,
+  "credits": 85.861
  }
 }

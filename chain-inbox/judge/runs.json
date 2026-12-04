@@ -3905,6 +3905,510 @@
     "est_tokens": 403400,
     "used_credits": 17.7613
    }
+  },
+  {
+   "run": "47441489890",
+   "at": "2026-12-04T22:59:59Z",
+   "mode": "measure",
+   "requested_model": "auto",
+   "models": [
+    "gpt-6-luna",
+    "mai-code-2-flash"
+   ],
+   "prompt_version": "j5",
+   "golden": {
+    "b5": {
+     "batch": 5,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.988,
+        "n": 83,
+        "cannot_tell_agree": 0.9524,
+        "cannot_tell_n": 21,
+        "pass_precision": 0.9818,
+        "passes": 55,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9759,
+        "n": 83,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 73,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 83,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 63,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9398,
+        "n": 83,
+        "cannot_tell_agree": 0.9,
+        "cannot_tell_n": 10,
+        "pass_precision": 1.0,
+        "passes": 64,
+        "false_passes": []
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9833,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 8,
+        "pass_precision": 1.0,
+        "passes": 44,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.9833,
+        "n": 60,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 53,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9833,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 49,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 1.0,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 48,
+        "false_passes": []
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.986,
+        "n": 143,
+        "cannot_tell_agree": 0.9655,
+        "cannot_tell_n": 29,
+        "pass_precision": 0.9899,
+        "passes": 99,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.979,
+        "n": 143,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 126,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.993,
+        "n": 143,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 15,
+        "pass_precision": 1.0,
+        "passes": 112,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.965,
+        "n": 143,
+        "cannot_tell_agree": 0.9286,
+        "cannot_tell_n": 14,
+        "pass_precision": 1.0,
+        "passes": 112,
+        "false_passes": []
+       }
+      }
+     },
+     "gate": true,
+     "misses": [
+      {
+       "id": "G09",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (It combines the frame-rate comparison with a separate dxvk-cs workload finding.)"
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The 8.0 figure has no unit.)"
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt says ray tracing is in hardware, not that Qualcomm says it is software-only."
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The excerpt does not support the stated software-only finding."
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate tests 128-wide waves under a different report and setting."
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The figure lacks its unit; the excerpt states watts."
+      },
+      {
+       "id": "B57",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The candidate says !46332 is also in the 26.3.2 staging branch.)"
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The candidate records a later state where userspace NTSYNC is enabled for those processes.)"
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The excerpt documents the GPU-step-to-memory-bandwidth mapping."
+      },
+      {
+       "id": "U36",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "D12.9 says 128-wide waves are turned off and A830 runs 64 lanes, contrary to this present run."
+      },
+      {
+       "id": "U39",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "D12.21 says V38 likely still runs 128-wide waves, contrary to this turnip setting being off."
+      }
+     ],
+     "used": {
+      "calls": 58,
+      "tokens": 0,
+      "credits": 10.565,
+      "minutes": 11.36,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0739,
+      "retries": 0
+     }
+    },
+    "b15": {
+     "batch": 15,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9639,
+        "n": 83,
+        "cannot_tell_agree": 0.9524,
+        "cannot_tell_n": 21,
+        "pass_precision": 0.9811,
+        "passes": 53,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9759,
+        "n": 83,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 73,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 83,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 63,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9518,
+        "n": 83,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 10,
+        "pass_precision": 1.0,
+        "passes": 63,
+        "false_passes": []
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.95,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 8,
+        "pass_precision": 1.0,
+        "passes": 42,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 1.0,
+        "n": 60,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 53,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 49,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9667,
+        "n": 60,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 4,
+        "pass_precision": 1.0,
+        "passes": 46,
+        "false_passes": []
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.958,
+        "n": 143,
+        "cannot_tell_agree": 0.9655,
+        "cannot_tell_n": 29,
+        "pass_precision": 0.9895,
+        "passes": 95,
+        "false_passes": [
+         "U17"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.986,
+        "n": 143,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 126,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 143,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 15,
+        "pass_precision": 1.0,
+        "passes": 112,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.958,
+        "n": 143,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 14,
+        "pass_precision": 1.0,
+        "passes": 109,
+        "false_passes": []
+       }
+      }
+     },
+     "gate": true,
+     "misses": [
+      {
+       "id": "B19",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt gives 52.3%, not the line's 57.3% result."
+      },
+      {
+       "id": "B21",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt says lrcpc3 is absent, so it does not support the line's finding."
+      },
+      {
+       "id": "B21",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D13.23 says lrcpc3 is lacking, contradicting the line.)"
+      },
+      {
+       "id": "B23",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The candidate's clock ranges include 1,200 MHz, contrary to the stated 1,100 MHz top."
+      },
+      {
+       "id": "B27",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt ties a 45.0 °C threshold to the phone, not the line's 47.0 °C figure.)"
+      },
+      {
+       "id": "B41",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The compute figures have no unit in the line."
+      },
+      {
+       "id": "B45",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt gives values read by `f7 doctor` but does not identify whose phone it was."
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The candidate records the same change on 20 January, contradicting the line’s date.)"
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt gives 14.1 W for the Galaxy S25, not the line’s 11.4 W.)"
+      },
+      {
+       "id": "B54",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate gives wave-width information for upstream Turnip, not Banners-Turnip."
+      },
+      {
+       "id": "B57",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D12.66 says the staging branch contains the same repair.)"
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The excerpt presents the bandwidth mapping in documentation."
+      },
+      {
+       "id": "U28",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines two independently reportable quantities: frame rate and GPU time."
+      },
+      {
+       "id": "U35",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The candidate says the reporter later fixed the same issue, contradicting the undated present-state claim.)"
+      }
+     ],
+     "used": {
+      "calls": 20,
+      "tokens": 0,
+      "credits": 7.1313,
+      "minutes": 7.36,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0499,
+      "retries": 0
+     }
+    }
+   },
+   "staged": {},
+   "stopped": "",
+   "held": [],
+   "set_aside": [],
+   "second_model": "the same as the first",
+   "checks_version": "c3",
+   "gate_key": "ac423ff359ed",
+   "gate": true,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 400,
+    "tokens": 1500000,
+    "credits": 30.0,
+    "used_minutes": 18.72,
+    "used_calls": 78,
+    "used_tokens": 0,
+    "est_tokens": 399965,
+    "used_credits": 17.6963
+   }
   }
  ]
 }

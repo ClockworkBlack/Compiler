@@ -4,9 +4,9 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## Result first
 
-- **Last run 2026-12-04** (measure): the gate **passed**. Test split, agreement: label 98 %, one fact 99 %, faithful 100 %, chain 95 %. Passes that were right: label 98 % (1 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 100 % (0 wrong).
+- **Last run 2026-12-04** (measure): the gate **passed**. Test split, agreement: label 99 %, one fact 98 %, faithful 100 %, chain 94 %. Passes that were right: label 98 % (1 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 100 % (0 wrong).
 - Of 233 staged lines graded so far: 103 pass on all four, 100 have a fail, 30 have a 'cannot tell' and no fail.
-- Cost of the run: 79 calls, 17.7613 AI credits as the service reported them, about 403,400 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
+- Cost of the run: 78 calls, 17.6963 AI credits as the service reported them, about 399,965 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
 - Every job's projection, use, progress and errors: [log/STATUS.md](log/STATUS.md).
 
 ## Lines with a fail (fix or mark each before folding in)
@@ -146,13 +146,15 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 | 2026-12-04 21:00 | b15 (batch 15) | fail | 88 % · 98 % · 95 % · 91 % | 98 % · 100 % · 100 % · 96 % | 88 % · 92 % · 97 % · 93 % | 88 % · 100 % · 62 % | 0.0467 | 18 | 5.8406 |
 | 2026-12-04 22:40 | b5 (batch 5) | pass | 98 % · 99 % · 100 % · 95 % | 98 % · 100 % · 100 % · 100 % | 97 % · 98 % · 100 % · 100 % | 93 % · 100 % · 100 % | 0.0747 | 59 | 10.6793 |
 | 2026-12-04 22:40 | b15 (batch 15) | pass | 98 % · 98 % · 100 % · 98 % | 98 % · 100 % · 100 % · 100 % | 98 % · 100 % · 100 % · 98 % | 97 % · 100 % · 100 % | 0.0495 | 20 | 7.082 |
+| 2026-12-04 22:59 | b5 (batch 5) | pass | 99 % · 98 % · 100 % · 94 % | 98 % · 100 % · 100 % · 100 % | 98 % · 98 % · 98 % · 100 % | 97 % · 100 % · 93 % | 0.0739 | 58 | 10.565 |
+| 2026-12-04 22:59 | b15 (batch 15) | pass | 96 % · 98 % · 100 % · 95 % | 98 % · 100 % · 100 % · 100 % | 95 % · 100 % · 100 % · 97 % | 97 % · 100 % · 100 % | 0.0499 | 20 | 7.1313 |
 
 ## Variants measured
 
 | Variant | Gate | Tokens a line | Tokens a verdict | Calls | Retries | Minutes | Credits |
 |---|---|---|---|---|---|---|---|
-| b5 (batch 5) | pass | - | - | 59 | 1 | 11.41 | 10.6793 |
-| b15 (batch 15) | pass | - | - | 20 | 1 | 7.04 | 7.082 |
+| b5 (batch 5) | pass | - | - | 58 | 0 | 11.36 | 10.565 |
+| b15 (batch 15) | pass | - | - | 20 | 0 | 7.36 | 7.1313 |
 
 ## Golden items the last run missed
 
@@ -160,16 +162,17 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 
 | Item | Split | Question | Expected | Got | Its reason |
 |---|---|---|---|---|---|
-| B01 | train | one fact | pass | fail | It combines FPS comparisons with a separate dxvk-cs core-use finding. |
-| B24 | train | label | pass | fail | The excerpt says Qualcomm identifies ray tracing as hardware, not software-only. |
-| B31 | test | chain | fail | cannot tell | split: first pass, second fail (The candidate attributes the DLL identification to GameNative's code, not only to elimination.) |
-| U04 | train | label | cannot tell | fail | The excerpt identifies the measured gain as being on the Fold 7, not another device. |
-| B49 | test | chain | pass | cannot tell | D12.22 reports 128-wide-wave test results on an unnamed Adreno 830, not the same Mesa change. |
-| B51 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt gives 14.1 W for the Galaxy S25, not the line’s 11.4 W.) |
-| B60 | test | chain | fail | cannot tell | split: first pass, second fail (The candidate says the hold drops from three vsyncs at 28.3 ms, not about 33 ms.) |
-| U17 | test | label | cannot tell | pass | The figure comes from a documented clock-step and memory-bus table. |
-| U35 | test | one fact | pass | fail | It joins a ray-query run with a GPU-context loss and issue report. |
-| U35 | test | chain | pass | cannot tell | split: first pass, second fail (A candidate records the same event and says the issue was later fixed.) |
+| G09 | test | one fact | pass | cannot tell | split: first pass, second fail (It combines the frame-rate comparison with a separate dxvk-cs workload finding.) |
+| B14 | train | one fact | fail | cannot tell | split: first pass, second fail (The 8.0 figure has no unit.) |
+| B24 | train | label | pass | cannot tell | The excerpt says ray tracing is in hardware, not that Qualcomm says it is software-only. |
+| B24 | train | faithful | fail | cannot tell | The excerpt does not support the stated software-only finding. |
+| B49 | test | chain | pass | cannot tell | The candidate tests 128-wide waves under a different report and setting. |
+| B51 | test | one fact | pass | fail | The figure lacks its unit; the excerpt states watts. |
+| B57 | test | chain | fail | cannot tell | split: first pass, second fail (The candidate says !46332 is also in the 26.3.2 staging branch.) |
+| B61 | test | chain | fail | cannot tell | split: first pass, second fail (The candidate records a later state where userspace NTSYNC is enabled for those processes.) |
+| U17 | test | label | cannot tell | pass | The excerpt documents the GPU-step-to-memory-bandwidth mapping. |
+| U36 | test | chain | pass | fail | D12.9 says 128-wide waves are turned off and A830 runs 64 lanes, contrary to this present run. |
+| U39 | test | chain | cannot tell | fail | D12.21 says V38 likely still runs 128-wide waves, contrary to this turnip setting being off. |
 
 ## The files
 
