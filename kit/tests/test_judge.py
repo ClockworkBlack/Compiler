@@ -379,7 +379,7 @@ class PrecisionTest(Sandbox):
         doc = json.loads(bad.read_text(encoding="utf-8"))
         doc["lines"][0]["status"] = "fine"
         del doc["lines"][1]["digest"]
-        bad.write_text(json.dumps(doc))
+        bad.write_text(json.dumps(doc), encoding="utf-8")
         problems = schemas.validate_all(self.tmp)["chain-inbox/judge/lines/2026-12-04-queue-test-link7.json"]
         self.assertTrue(any("status" in p for p in problems) and any("digest" in p for p in problems), problems)
 
@@ -493,7 +493,7 @@ class StagerTest(Sandbox):
         latest = {"lines": {i: {"run": "j", "digest": "x", "prompt_version": "j1", "error": False, "where": "",
                                 "verdicts": {v: {"v": "fail", "r": "no"} for v in judge.VERDICTS}}
                             for i in re.findall(r"\| (SAD\d+) \|", text)}}
-        (self.tmp / "chain-inbox/judge/latest.json").write_text(json.dumps(latest))
+        (self.tmp / "chain-inbox/judge/latest.json").write_text(json.dumps(latest), encoding="utf-8")
         state = self.stager.load_state(self.tmp)
         again = self.stager.review_slices(self.tmp, state, "2026-12-05")
         self.assertEqual(state["slices"][name]["status"], "failed")

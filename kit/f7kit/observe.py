@@ -4,8 +4,9 @@ Every AI job gets a projection before it starts: its planned requests, each pric
 the rate the last requests cost (a fixed part a request plus a part a prompt character, fitted on calls.jsonl),
 plus requests for retries, plus a margin (kit/judge/config.json, "usage"). After every request the job's use is
 checked against that projection: AI credits, requests and estimated tokens, and, from the fifth request on, the
-credits a request against the price (a price jump shows within five requests, long before the job's total). A job
-that goes over any of them is stopped at once and set aside:
+credits a request against the price: twice the price stops the job (a change of price or model shows within five
+requests, long before the job's total; normal jobs ran up to 1.37 times it on 4 Dec). A job that goes over any of
+them is stopped at once and set aside:
 
 - an alert is written: log/alerts.jsonl, and a review file in log/alerts/ with every request the job made;
 - the job is held: every later run skips it until the owner releases it;
@@ -61,7 +62,9 @@ DEFAULTS: Dict = {
     "price": {"per_call": 0.107, "per_char": 6.76e-06},   # credits, while the history is short (fitted 4 Dec 2026)
     "reply_chars_per_item": {"judge": 700, "stager": 900},
     "costly_call": 3.0,             # a request that costs this many times its price is logged as a warning
-    "rate_after": 5,                # from this many requests on, the job's credits a request are checked too
+    "rate_after": 5,                # from this many requests on, the job's credits a request are checked too ...
+    "rate_limit": 2.0,              # ... and stop it at this many times their price (a change of price or model;
+                                    # normal jobs ran to 1.37 times it on 4 Dec 2026, so 1 + margin would stop them)
 }
 
 PROCESS = {"run": "The judge", "golden": "The judge (golden set only)", "measure": "The judge (measure: every variant)",
@@ -239,7 +242,7 @@ class Job:
     tokens: int = 0
     errors: int = 0
     costly: int = 0
-    rate: float = 1.3             # the most credits a request may cost, as a multiple of its price
+    rate: float = 2.0             # the most credits a request may cost, as a multiple of its price
     rate_after: int = 5
     state: str = "running"
     note: str = ""
@@ -281,8 +284,9 @@ def usage_table(alert: Dict, margin: float) -> List[str]:
             f"| Requests | {p['calls']} | {u['calls']} |",
             f"| Tokens (estimated) | {p['tokens']:,} | {u['tokens']:,} |"]
     if u.get("calls") and u.get("priced"):
-        rows.append(f"| Credits a request | at most {u['priced'] / u['calls'] * (1 + margin):.3f} (priced "
-                    f"{u['priced'] / u['calls']:.3f}, plus {round(100 * margin)} %) | {u['credits'] / u['calls']:.3f} |")
+        limit = p.get("rate_limit") or 1 + margin
+        rows.append(f"| Credits a request | at most {u['priced'] / u['calls'] * limit:.3f} ({limit:g} times the "
+                    f"price, {u['priced'] / u['calls']:.3f}) | {u['credits'] / u['calls']:.3f} |")
     return rows
 
 
@@ -444,7 +448,7 @@ class Meter:
         self.require(key, title)
         self.finish_open("stopped", "a new job started before it finished")
         job = Job(key=key, title=title, projection=projection, run=self.run_id, mode=self.mode, unit=unit,
-                  total=total, started=now(), rate=1 + float(self.usage["margin"]),
+                  total=total, started=now(), rate=float(self.usage["rate_limit"]),
                   rate_after=int(self.usage["rate_after"]))
         self.job = job
         self.jobs.append(job)
@@ -532,7 +536,8 @@ class Meter:
         what = "; ".join(f"{w}: {self._pair(j, w)}" for w in over)
         j.note = f"over its projection ({what}); set aside, held until the owner releases it"
         alert = {"event": "overrun", "run": self.run_id, "at": j.ended, "mode": self.mode, "job": j.key,
-                 "title": j.title, "over": over, "projected": j.projection.as_dict(), "used": j.used(),
+                 "title": j.title, "over": over, "projected": {**j.projection.as_dict(), "rate_limit": j.rate},
+                 "used": j.used(),
                  "progress": j.progress(), "basis": j.projection.basis,
                  "calls": [j.requests[0]["call"], j.requests[-1]["call"]] if j.requests else [],
                  "review": review,
@@ -563,8 +568,8 @@ class Meter:
         if what == "requests":
             return f"{j.calls} used, {p.calls} projected"
         if what == "credits a request":
-            return (f"{j.credits / j.calls:.3f} on average over {j.calls} requests, priced at "
-                    f"{j.priced / j.calls:.3f}, {round(100 * (j.rate - 1))} % over allowed")
+            return (f"{j.credits / j.calls:.3f} on average over {j.calls} requests, {j.credits / j.priced:.2f} "
+                    f"times their price of {j.priced / j.calls:.3f}; the limit is {j.rate:g} times")
         return f"about {j.tokens:,} used, {p.tokens:,} projected"
 
     def _write_review(self, j: Job, alert: Dict) -> None:

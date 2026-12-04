@@ -82,6 +82,32 @@ class PriceTest(unittest.TestCase):
             ratio = sum(c["credits"] for c in cs) / sum(price.of(c["prompt_chars"]) for c in cs)
             self.assertLess(ratio, 1.2, key)
 
+    def test_no_job_of_4_december_trips_the_price_check(self):
+        """From its fifth request on, a job stops when its credits a request reach rate_limit times their price. The
+        worst normal job of 4 Dec, one staged folder, ran at 1.37 times after five requests and ended at 0.99: a limit
+        of 1 + margin (1.3) would have stopped it; the limit leaves 30 % above it."""
+        runs = {"47413713465", "47415754415", "47417539045", "47419007044", "47420291326", "47424175852"}
+        calls = [c for c in observe.read_jsonl(ROOT / observe.CALLS) if c.get("run") in runs]
+        if len(calls) < 200:
+            self.skipTest("the repository's call log lacks the runs of 4 Dec")
+        usage = observe.usage_config(None)
+        price = observe.fit_price(calls, usage)
+        jobs = {}
+        for c in calls:          # as the jobs run now: one golden job a variant, one staged job a folder
+            folder = re.match(r"[A-Z]+", c["items"][0]).group(0) if c["kind"] == "staged" else ""
+            key = (c["run"], c["kind"].replace(" (second opinion)", ""), c.get("variant"), folder)
+            jobs.setdefault(key, []).append(c)
+        worst = 0.0
+        for cs in jobs.values():
+            credits = priced = 0.0
+            for n, c in enumerate(cs, 1):
+                credits += c["credits"]
+                priced += price.of(c["prompt_chars"])
+                if n >= usage["rate_after"]:
+                    worst = max(worst, credits / priced)
+        self.assertGreater(worst, 1 + usage["margin"])
+        self.assertLess(worst * (1 + usage["margin"]), usage["rate_limit"])
+
     def test_a_projection_is_the_priced_plan_with_retries_and_the_margin(self):
         usage = observe.usage_config(None)
         price = observe.Price(0.1, 1e-5, "test", {"judge": 700})
@@ -122,17 +148,28 @@ class MeterTest(unittest.TestCase):
     def test_a_price_jump_trips_at_the_fifth_request(self):
         m = self.meter()
         proj = observe.Projection(calls=100, credits=100.0, tokens=10 ** 9)
-        m.start("staged:x", "grading x", proj, 100, "lines")
+        # 1.5 times the price is the spread of normal jobs (4 Dec: up to 1.37): it never stops a job by itself
+        m.start("staged:y", "grading y", proj, 100, "lines")
         priced = m.price.of(10000)
-        for n in range(1, 5):
+        for n in range(1, 11):
             m.charge(calls_rec(n, 10000, priced * 1.5))
+            m.check()
+        m.finish("ok")
+        # 2.5 times the price (another price or model): stopped at the fifth request
+        m.start("staged:x", "grading x", proj, 100, "lines")
+        for n in range(11, 15):
+            m.charge(calls_rec(n, 10000, priced * 2.5))
             m.check()                                              # four requests: not judged on its rate yet
-        m.charge(calls_rec(5, 10000, priced * 1.5))
+        m.charge(calls_rec(15, 10000, priced * 2.5))
         with self.assertRaises(observe.Overrun) as cm:
             m.check()
         self.assertEqual(cm.exception.over, ["credits a request"])
         self.assertEqual(m.status["jobs"]["staged:x"]["state"], "set aside")
         self.assertIn("staged:x", m.holds)
+        alert = m.holds["staged:x"]["alert"]
+        self.assertEqual(alert["projected"]["rate_limit"], 2.0)
+        self.assertIn("2.50 times their price", m.holds["staged:x"]["why"])
+        self.assertIn("(2 times the price,", "\n".join(observe.usage_table(alert, 0.3)))
 
     def test_one_costly_request_is_a_warning_not_a_stop(self):
         m = self.meter()

@@ -29,7 +29,7 @@ After every request the job is checked against its projection on four counts:
 - AI credits;
 - requests;
 - estimated tokens;
-- from the fifth request on, the credits a request against their price, which catches a price change early.
+- from the fifth request on, the credits a request against their price: at twice the price the job stops. This catches a change of price or model early, long before the job's total. Normal jobs vary: on 4 December one folder ran at 1.37 times the price after five requests and still finished well within its projection, so the limit sits at 2, not at the 30 % margin.
 
 A job that goes over any of them is **stopped at once and set aside**:
 

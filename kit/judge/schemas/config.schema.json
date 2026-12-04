@@ -105,6 +105,10 @@
      "type": "integer",
      "minimum": 1,
      "maximum": 100
+    },
+    "rate_limit": {
+     "type": "number",
+     "minimum": 1.1
     }
    },
    "additionalProperties": false
