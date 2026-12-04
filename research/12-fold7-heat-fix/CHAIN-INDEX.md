@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 44; cited by the chain: 14; not cited: 30.
 - Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 50 need a label first, 80 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 47 need a label first, 83 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -562,8 +562,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | L1: The session log of 1 December 2026 | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | L2: The runner's GPU clock floor | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | L3: What the runner does about heat on Android, and a heat governor for our build | **not cited yet** |
-| L4: Where the runner uses the CPU, and the cool profile | **not cited yet** |
-| L5: The runner project's own guidance and device reports | **not cited yet** |
+| L4: Where the runner uses the CPU, and the cool profile | **not cited yet**; staged as research-12-fold7-heat-fix-link3 |
+| L5: The runner project's own guidance and device reports | **not cited yet**; staged as THD1, THD2, THD3, THD4 … |
 | L6: What this repository already said and measured | **not cited yet**; staged as research-12-fold7-heat-fix-link5-05 |
 | W1: The Fold 7 as hardware | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | W2: Samsung's settings on One UI 8 | **not cited yet**; staged as TFD1 |
@@ -572,7 +572,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | W5: Chip power and the thermal budget | **not cited yet**; staged as TFD5 |
 | W6: Charging and battery heat | **not cited yet**; staged as TED1 |
 | W7: Coolers, fans, cases | **not cited yet**; staged as TED19 |
-| W8: What the emulation community does about heat | **not cited yet** |
+| W8: What the emulation community does about heat | **not cited yet**; staged as THD10, THD11, THD12, THD13 … |
 | W10: Folded against unfolded, and display power | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |
 | W11: Hidden heat sources and cooling down | **not cited yet**; staged as research-12-fold7-heat-fix-link5-05 |
 | W12: Firmware and driver state of the SM-F966U1 | **not cited yet**; staged as research-12-fold7-heat-fix-link10 |

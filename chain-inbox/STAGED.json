@@ -2,14 +2,14 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 171,
-  "sections": 1840,
-  "data": 2697,
-  "logic": 362,
-  "open": 173,
-  "checked_src": 1372,
-  "checked_repo": 310,
-  "contradictions": 28
+  "slices": 174,
+  "sections": 1875,
+  "data": 2742,
+  "logic": 369,
+  "open": 176,
+  "checked_src": 1391,
+  "checked_repo": 330,
+  "contradictions": 30
  },
  "slices": [
   {
@@ -99209,6 +99209,801 @@
    ]
   },
   {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link3.md",
+   "slice": "research-12-fold7-heat-fix-link3",
+   "prefix": "TH",
+   "title": "research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)",
+   "sections": [
+    {
+     "section": "L4: Where the runner uses the CPU, and the cool profile",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L4: Where the runner uses the CPU, and the cool profile",
+       "found_at_line": 45
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D10.18",
+      "D10.19",
+      "D18.24",
+      "D5.13",
+      "L10.11"
+     ]
+    },
+    {
+     "section": "L5: The runner project's own guidance and device reports",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "staged_as": [
+      "THD1",
+      "THD2",
+      "THD3",
+      "THD4",
+      "THD5",
+      "THD6",
+      "THD7",
+      "THD8",
+      "THD9",
+      "THL1",
+      "THO1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D18.16",
+      "D18.24",
+      "D18.3",
+      "D3.11",
+      "D3.18",
+      "D3.19",
+      "D5.13",
+      "D5.24",
+      "D5.25",
+      "D5.26",
+      "D5.27",
+      "D5.33",
+      "D7.20",
+      "D7.3"
+     ]
+    },
+    {
+     "section": "W8: What the emulation community does about heat",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "staged_as": [
+      "THD10",
+      "THD11",
+      "THD12",
+      "THD13",
+      "THD14",
+      "THD15",
+      "THD16",
+      "THD17",
+      "THD18",
+      "THD19",
+      "THD20",
+      "THL2",
+      "THL3"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.10",
+      "D16.33",
+      "D17.27",
+      "D17.45",
+      "D18.23",
+      "D18.24",
+      "D18.3",
+      "D4.13",
+      "D4.34",
+      "D4.4",
+      "D5.13",
+      "D5.25",
+      "D5.33",
+      "D5.37",
+      "D5.46",
+      "D5.47",
+      "D5.49",
+      "D7.12",
+      "D7.4"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "THD1",
+     "kind": "D",
+     "line": 19,
+     "text": "A Galaxy S25 player wrote on Banana Native's issue 636 on 25 Nov 2026 that in Ocarina's Kokiri Forest \"i was getting 30fps and now between 9-17\". The quote gives no app version, driver, cap, thermal reading or log. Read in evidence L5's re-check notes (row L5-2 and \"Found by the re-check\"); the issue page was not opened for this slice.",
+     "label": "[8E]",
+     "labels": [
+      "[8E]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
+     "belongs_to": "link 3, also link 5; beside D3.19 (Galaxy S25 log medians of 30 and 47.9 fps) and D18.16: a same-chip Samsung phone can also sit under 20 fps in the forest; the cause is not stated",
+     "links": [
+      3,
+      5
+     ],
+     "chain_ids": [
+      "D18.16",
+      "D3.19"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD2",
+     "kind": "D",
+     "line": 20,
+     "text": "Banana Native issue 53 (9 Nov 2026), a Galaxy Z Fold 8 owner's first full run of Ocarina (Snapdragon 8 Elite Gen 5, Adreno 840, 16 GB, Android 17; Banana Native v0.2.2, system driver, `DM_VK_PSO_ASYNC=3`): about 8 minutes at 20–48 fps while the pipeline cache filled, then \"The phone throttled at the end (thermal status 2, CPU capped at ~2.5 GHz), which explains the 20–25 fps dips\"; on v0.2.4 with a warm cache 20–45 fps. Evidence L5's re-check adds that the run had about 705 s of pipeline compiles. Read in `research/fps/notes/ocarina-measurements.md` (row 03) and in evidence L5's notes on row L5-7.",
+     "label": "[other]",
+     "labels": [
+      "[other]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
+     "belongs_to": "link 5; gives the figures behind D5.33's \"status 2 at the end of 8 minutes, while still compiling\"",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "D5.33"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD3",
+     "kind": "D",
+     "line": 21,
+     "text": "Banana Native issue 14 (closed 9 Nov 2026), a Galaxy Z Fold 8 (SM-F971B) owner's log: \"throttle red: thermal status 1, headroom 0.90, CPU caps (MHz) 2227/3628 2227/4742\", that is both CPU clusters capped at 2,227 MHz, 61 % and 47 % of their top clocks, at Android thermal status 1. The owner reports \"60 at the start, then 25-35 once throttled. No phone cooler.\" The quote names no game; evidence L5's re-check calls the Fold 8's Mario Kart run \"a second session in a row\". Read in evidence L5's notes on rows L5-7 and L5-12.",
+     "label": "[other]",
+     "labels": [
+      "[other]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
+     "belongs_to": "link 5; beside D5.42 and C5.13 (this phone's 1,996 / 1,958 MHz at status 0) and L5.26: on Samsung's next foldable the CPU caps also come at a low thermal status, and 2,227 MHz is the first number of this phone's 2,227 / 2,246 pair",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "C5.13",
+      "D5.42",
+      "L5.26"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD4",
+     "kind": "D",
+     "line": 22,
+     "text": "Banana Native's own player guide gives no measured heat or battery saving. Its wiki page \"Heat and battery\" at v0.3.54 (public mirror Kaoz625/BananaNative, tag `v0.3.54`, `wiki/Heat-and-Battery.md`, lines 3 and 24–31; report 12 read the online page, edited 22 Nov 2026, with the same text) says battery drain and temperature figures are \"not measured yet (there is no test of watts or percent per hour)\" and that the savings of its advice \"are not measured yet in watts\". The advice, in its order: a lower frame cap (\"the cheapest change\"), a lower resolution or the Performance preset and Full vegetation off, no frame generation on a hot phone, the overlay's battery and CPU items on while testing, Keep GPU clock up left off, and \"Take the phone out of a case or let it cool between sessions\". `wiki/Troubleshooting.md` line 47 adds \"a phone cooler helps\" and `wiki/Installation.md` line 11 recommends one. In those three pages and in `wiki/Getting-Higher-FPS.md` and `wiki/Quick-Start.md` charging appears only for Prepare, and no start temperature is given.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
+     "belongs_to": "link 18, also link 5; widens D18.23's \"no floor-only heat or power figure is published\" to every setting upstream advises; the start-cool rule (C5.1) and the charging rule are this project's own, not upstream's",
+     "links": [
+      5,
+      18
+     ],
+     "chain_ids": [
+      "C5.1",
+      "D18.23"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD5",
+     "kind": "D",
+     "line": 23,
+     "text": "The same wiki page (line 13) records a CPU cap costing a frame-rate step on the project's own test phone, an Honor PNM-N49 (Adreno 840): a game \"ran at 30 fps with the main cluster at 2.5 GHz or more and dropped to 20 fps when the phone, once warm, capped it at 2.0 to 2.23 GHz (55 to 61 % of the top clock), while the thermal status still read light\"; the phone keeps a 2.5 GHz cap (69 %) even when cool. Line 38 adds a Mario Kart World race on a phone it does not name, with CPU caps of 2,227 and 1,862 MHz (of 3,628 and 4,608) and the overlay's dot red at thermal status 1. The game of the first observation is not named, and each is a single run.",
+     "label": "[other]",
+     "labels": [
+      "[other]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
+     "belongs_to": "link 5; beside C5.13 and D5.36: this phone's 1,996 MHz cap is 57 % of its 3,532 MHz (D5.24), inside the 55–61 % at which the Honor fell from 30 to 20 fps",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "C5.13",
+      "D5.24",
+      "D5.36"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD6",
+     "kind": "D",
+     "line": 24,
+     "text": "Upstream's open pull request 703 holds the project's first heat rule for Android, in a commit of 28 Nov 2026 (\"add thermal-aware NPU/GPU/CPU throttling relief\", patch 6 of 8): a switch `DM_VK_GPU_FLOOR_THERMAL` that, \"when Android thermal status reaches LIGHT or headroom >= 0.80, caps GPU clock floor at 75 %\" and makes the floor adaptive, releasing at headroom 0.72, and a rule that moves the `vk-replay` thread to a mid core when the fast cluster is throttled. It sets no frame cap. On 2 Dec 2026 the request was open against the `preview` branch and unmerged. Read in evidence L5's \"Found by the re-check\" and evidence W8's notes on row W8-4, which quote the patch; the public mirror's `preview` branch, as read on 4 Dec 2026, has no such switch in its frame-rate reference.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
+     "belongs_to": "link 18, also link 5; beside D5.25 (the app has no Android heat rule) and this project's own marks (C5.3: 0.80; C6.4: 0.85): prior art for stepping on at 0.80 and off at 0.72; on this phone's kernel a floor of 75 % is still the highest clock (L11.11), so the cap alone would change nothing here",
+     "links": [
+      5,
+      18
+     ],
+     "chain_ids": [
+      "C5.3",
+      "C6.4",
+      "D5.25",
+      "L11.11"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD7",
+     "kind": "D",
+     "line": 25,
+     "text": "How far upstream has moved past the release the F7 builds start from: the project's releases page listed v0.3.54 (28 Nov 2026) first and counted \"678 commits to android since this release\" at the read quoted in evidence L5, then 696 and 702 at two reads of 2 Dec 2026 quoted in evidence W8 (\"count moves; was 696\"); the tags page showed nothing after 28 Nov. Read in evidence L5's notes on row L5-12 and evidence W8's on row W8-3.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
+     "belongs_to": "link 18; gives a size to D18.24's \"in no release\" and to D4.2: about 700 commits sit between the F7 base and upstream's `android` branch, pull requests 710 and 655 among them (D5.26)",
+     "links": [
+      18
+     ],
+     "chain_ids": [
+      "D18.24",
+      "D4.2",
+      "D5.26"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD8",
+     "kind": "D",
+     "line": 26,
+     "text": "Upstream's packing reference at v0.3.54 (public mirror Kaoz625/BananaNative, tag `v0.3.54`, `docs/reference/packing.md`, line 303) records a Prepare on a Galaxy Z Fold 7. After the fix that moved the shader step's result files into the app's own storage: \"Mario Tennis Fever's 35,045 shaders in about 14 minutes on a Galaxy Z Fold 7 (the same SM8750 / Adreno 830 as the Odin 3), up to about 3,300 a minute\", which is about 2,500 a minute on average. Before the fix the same step took 2 h 13 min or more on an AYN Odin 3, falling from about 770 to about 130 shaders a minute. The page gives no date, firmware or heat state for the Fold 7 and does not say whose phone it was.",
+     "label": "[8E]",
+     "labels": [
+      "[F7]",
+      "[8E]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
+     "belongs_to": "link 18; adds a Fold 7 figure to D18.7 (a first Prepare takes \"about 20–45 minutes\") beside staged XED3 (the 35,045 shaders); contradicts D3.18's \"Neither runner has published a Fold 7 measurement\" as worded: this one is of Prepare's shader step, not of a game, and the device pages still list no Fold 7",
+     "links": [
+      18
+     ],
+     "chain_ids": [
+      "D18.7",
+      "D3.18"
+     ],
+     "contradicts": [
+      "D3.18"
+     ]
+    },
+    {
+     "id": "THD9",
+     "kind": "D",
+     "line": 27,
+     "text": "Upstream's wiki at v0.3.54 (the same mirror and tag, `wiki/Multiplayer.md`, line 8) names a second use of a Fold 7, in Pokémon Pokopia's experimental Link Play: \"One test on a Samsung Galaxy Z Fold 7 (Turnip driver) had two players in the same world for over 90 seconds, each seeing the other move.\" So Banana Native has run a game on a Galaxy Z Fold 7 with a Turnip driver loaded by the app; the page gives no Turnip build, frame rate, date or owner.",
+     "label": "[F7]",
+     "labels": [
+      "[F7]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "L5: The runner project's own guidance and device reports",
+       "found_at_line": 53
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"L5: The runner project's own guidance and device reports\"",
+     "belongs_to": "link 18, also link 3; adds to D3.18 (the device pages list no Fold 7) and D12.3 (Turnip only per app on a Fold 7): a sign that the app's own driver loading works on this model; no figure",
+     "links": [
+      3,
+      18
+     ],
+     "chain_ids": [
+      "D12.3",
+      "D3.18"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD10",
+     "kind": "D",
+     "line": 28,
+     "text": "DroidPlay Core, the sibling runner, tested the same top-clock floor as a setting (\"Keep the GPU clock up\", `DM_VK_GPU_FLOOR=100`) in Ocarina's Kokiri Forest and left it off (`enjoyerofslop/droidplay-core`, branch `main` as read on 4 Dec 2026, `dm/games/0400486024DEC000/README.md`, line 109; report 12 quotes the same figures from that project's pull request 404, merged 12 Nov 2026). On a Galaxy S25 Edge no gain: 25 fps with the floor against 26.5 without (single 15-minute runs, the battery 0.6 °C warmer, by the pull request). On a cool Galaxy Z Fold 8 26–29.5 fps against 21 over 15 minutes, the battery about 2 °C warmer. On the same Fold warm (battery 33 °C) 17.6–17.8 fps against 19.9, \"as the thermal engine held the GPU at 461 MHz for most of each run\".",
+     "label": "[other]",
+     "labels": [
+      "[8E]",
+      "[other]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 18, also link 5; gives D18.23's words (\"nothing on an S25 Edge, and on a Fold 8 more frames cool but fewer warm\") their figures; bears on O9.5 (proof-plan run B)",
+     "links": [
+      5,
+      18
+     ],
+     "chain_ids": [
+      "D18.23",
+      "O9.5"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD11",
+     "kind": "D",
+     "line": 29,
+     "text": "With no floor, Samsung's GPU governor let Ocarina settle at 20 fps on two Samsung phones in DroidPlay Core (the same file and branch, lines 158, 163, 180 and 181; runs of 18 Nov 2026). Galaxy S25 Edge, Kokiri Forest at Render scale 100 %, a 15-minute run from thermal status 0: 21.0 fps, \"hold 3 from minute 4 to the end, the cap back at 1,200 MHz and the GPU at 607 (the frame step's lock-in)\"; in another scene 20.0 fps with the GPU taking 37.5 ms a frame \"at 389 of 1,200 MHz\". Galaxy Z Fold 8, a 13-minute forest route at full settings: 20.4 and 21.1 fps for the first 12 minutes with the GPU at 500–612 MHz and 37–38 ms a frame, \"its governor keeping the clock low while the GPU waits between frames\", though at 826 MHz the same frame takes about 27 ms; in one 10-minute run 39 trials back to 30 fps failed before the clock rose. That project cured it in its frame pacing (a grace period for the trial back to 30 fps, 18–19 Nov 2026), not with a clock floor.",
+     "label": "[other]",
+     "labels": [
+      "[8E]",
+      "[other]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 3 (the second runner: M3.5, L3.16), also link 18; explains D7.4's 21.0 fps at 100 %; the stuck 20 fps that D18.47 and L18.7 name, seen on a same-chip Samsung phone",
+     "links": [
+      3,
+      18
+     ],
+     "chain_ids": [
+      "D18.47",
+      "D7.4",
+      "L18.7",
+      "L3.16",
+      "M3.5"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD12",
+     "kind": "D",
+     "line": 30,
+     "text": "Banana Native's tracker holds clock and heat reports from two Galaxy S25 owners (issues 224, 264 and 372 by one owner, 338 by another; opened 13–16 Nov 2026; 224 and 338 still open on 2 Dec 2026), none solved. Issue 224 (SM-S931B, system driver; the owner writes \"I have a cooler\"): the log digest reads \"thermal status 0 / 0 / 0\", yet the overlay's dot went yellow and red and the app's heat line fired (\"The phone was hot and slowed its CPU or GPU down\"). Issue 264: the clock \"goes down to 1.7 Ghz\" in play. Issue 372: \"max Ghz 1.4\" in two other games. Issue 338 (SM-S931W): thermal status 0, 1 and 2, the dot red four times. Read in evidence W8's notes on row W8-5, which confirmed the bodies and digests through the tracker's API.",
+     "label": "[8E]",
+     "labels": [
+      "[8E]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 5; adds to D3.19 (issue 264's log) and D5.49 (a Galaxy S25's caps at status 2): a same-chip Samsung phone capped at Android thermal status 0, as this phone was (C5.13), here with a cooler on",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "C5.13",
+      "D3.19",
+      "D5.49"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD13",
+     "kind": "D",
+     "line": 31,
+     "text": "An XDA thread of 2 Aug 2025 (\"Samsung heavy throttling in games\"), a Galaxy S24 Ultra owner with a clip-on cooler: \"no matter what temperature it was the gpu downclocks to 366mhz and doesnt boost higher anymore\", with \"Battery is below 25 degrees celsius, cpu and gpu are below 80\". The owner also writes that the cooler \"isnt directly mounted on the area where the chipset is\" (the chip at \"70-75 degrees\") and that pausing charging in Game Booster changed nothing (\"the same when plugged in too\"). Read in evidence W8's notes on rows W8-6 and W8-8, re-read there on 2 Dec 2026.",
+     "label": "[other]",
+     "labels": [
+      "[other]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 5; beside S5.1 (the cooler belongs over the chip) and C5.11: a cold battery did not lift Samsung's GPU clamp while the chip itself stayed at 70 °C or more",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "C5.11",
+      "S5.1"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD14",
+     "kind": "D",
+     "line": 32,
+     "text": "The Samsung recipe that emulation write-ups repeat (Game Booster+ 2.0.00.29 with Good Guardians' Thermal Guardian) has no published before-and-after. The article that spread it (Technastic, 11 Aug 2026, \"Via: Reddit\") has no numbers, and the two owner reports found are negative: a Galaxy S25 Ultra owner (Samsung Community, 12 Apr 2025) wrote \"the community say to try Thermal Guardian and it didnt work, it pass thermal threshold easly\" (a reply says the slider was misunderstood), and THD13's Galaxy S24 Ultra owner called it \"very much useless especially with a cooler\". Read in evidence W8's notes on row W8-8.",
+     "label": "[report]",
+     "labels": [
+      "[8E]",
+      "[other]",
+      "[report]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 5; adds two owner reports to D5.46 (nobody has measured what Thermal Guardian does to the clocks) and L5.19; S5.5 stands (leave the slider at 0)",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "D5.46",
+      "L5.19",
+      "S5.5"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD15",
+     "kind": "D",
+     "line": 33,
+     "text": "The one Game Booster report with clocks that report 12 found: a Samsung Community Korea post of 5 Aug 2025 about the fourth One UI 8 beta (one owner, a native game, phone not named) says that in Balanced mode the CPU clock stayed mostly at 900–1,100 MHz and the GPU clock moved between 220 and 604 MHz with the load. Read in evidence W8's notes on row W8-8, which quote the Korean text.",
+     "label": "[report]",
+     "labels": [
+      "[report]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 5; adds to D5.47 (no measurement of Samsung's clock limiter is published) and staged TJD13 (Game Booster's modes): a game Samsung manages in Balanced mode may be held below this phone's 1,996 MHz cap at status 0 (C5.13); decides nothing until proof-plan run H reads it here (D5.31)",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "C5.13",
+      "D5.31",
+      "D5.47"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD16",
+     "kind": "D",
+     "line": 34,
+     "text": "Banana Native pull request 472 (shipped in v0.3.50, November 2026), Ocarina on a fan-cooled AYN Odin 3, about 20 s of play a run: Qualcomm's system driver v800.72 held 30 fps in 6 of 6 runs, while \"Mainline Turnip v32, OoT, 1 run: unchanged (20-21 fps, 40 ms GPU at 1050 MHz, as stock)\"; \"Power was not measured.\" Upstream's frame-rate reference at v0.3.54 (public mirror Kaoz625/BananaNative, `docs/reference/frame-rate.md`, line 578) gives the system driver 28 ms of GPU at 1,050 MHz in the same entry, so this Turnip needed 43 % more GPU time at the same clock (40 / 28 = 1.43). Read in evidence W8's notes on row W8-9; the 28 ms read again at the mirror.",
+     "label": "[8E]",
+     "labels": [
+      "[8E]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 3; a second Turnip build behind L3.15 (Turnip v27.0.0-R3: 46 against about 38 ms, about 20 % slower); D18.23 holds the 6 of 6",
+     "links": [
+      3
+     ],
+     "chain_ids": [
+      "D18.23",
+      "L3.15"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD17",
+     "kind": "D",
+     "line": 35,
+     "text": "Eden's user handbook (`docs/user/Architectures.md`, master branch, read 2 Dec 2026) says of Adreno phones that \"Stock\" (system) drivers \"will have better performance on Adreno, but compatibility will suffer\", and that \"A cooler is always recommended.\" Its setting to force the GPU's maximum clock (`renderer_force_max_clock`, `src/common/settings.h`) is off by default, and a search of its repository found no sustained-performance setting. Read in evidence W8's notes on rows W8-9 and W8-12.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 3; a second project's word for L3.15 (the system driver is the faster one) beside staged XTL2 (Eden still leans on Turnip for compatibility); no figure",
+     "links": [
+      3
+     ],
+     "chain_ids": [
+      "L3.15"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD18",
+     "kind": "D",
+     "line": 36,
+     "text": "Android Authority's emulator test of a Galaxy S25 Ultra (30 Mar 2025): \"30 minutes of high-end emulation is enough to cause the Samsung Galaxy S25 Ultra to throttle back on performance\", with throttling \"for the last two minutes of this test\". Report 12's first pass read it in an archived copy; its re-check was refused by the site and saw the two sentences only in a search summary. No clocks or temperatures are quoted.",
+     "label": "[8E]",
+     "labels": [
+      "[8E]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 5; beside D5.8 (the S25 Ultra has a vapour chamber, the Fold 7 none) and staged XVD9 (no run of 20 minutes or more of this game with clock data): a same-chip Samsung phone with better cooling ran about 28 minutes of another emulator before it slowed",
+     "links": [
+      5
+     ],
+     "chain_ids": [
+      "D5.8"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD19",
+     "kind": "D",
+     "line": 37,
+     "text": "The tools that promise to switch Samsung's throttling off all need root, which no Fold 7 can have: the \"Thermal Throttling Quick Tile\" for the Galaxy S25+ and Ultra (XDA, 9 Feb 2025: \"Rooted Devices Only\"), and Bannerlator's \"lock GPU to max clock, disable thermal throttling\", which sit in an opt-in root tier behind a \"USE AT YOUR OWN RISK\" notice with a temperature watchdog on by default (its README, main branch, 2 Dec 2026). Read in evidence W8's notes on row W8-12.",
+     "label": "[report]",
+     "labels": [
+      "[doc]",
+      "[report]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 5, also link 10; names two tools under D5.37 (no setting lifts Samsung's limits without root) and C10.2, D10.6 (no root on any Fold 7)",
+     "links": [
+      5,
+      10
+     ],
+     "chain_ids": [
+      "C10.2",
+      "D10.6",
+      "D5.37"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THD20",
+     "kind": "D",
+     "line": 38,
+     "text": "The Galaxy S25 Edge, the phone behind the sibling runner's 15-minute figures (D7.4), has a vapour chamber; the Fold 7 has none (D5.8). The source is Samsung's launch page for the S25 Edge, which evidence W8's re-check of row W8-1 read only as a search summary; the page was not opened for this slice either.",
+     "label": "[vendor]",
+     "labels": [
+      "[vendor]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/12-fold7-heat-fix/sources.md",
+       "section": "",
+       "heading": "W8: What the emulation community does about heat",
+       "found_at_line": 397
+      }
+     ],
+     "source_text": "[research/12-fold7-heat-fix/sources](../../research/12-fold7-heat-fix/sources.md), \"W8: What the emulation community does about heat\"",
+     "belongs_to": "link 5, also link 3; why D7.4's and D5.33's S25 Edge figures are an upper bound for a Fold 7",
+     "links": [
+      3,
+      5
+     ],
+     "chain_ids": [
+      "D5.33",
+      "D7.4"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "THL1",
+     "kind": "L",
+     "line": 44,
+     "text": "CPU caps at a low thermal status are not peculiar to this phone. A Galaxy Z Fold 8 logged 2,227 MHz on both clusters, 61 % and 47 % of their top clocks, at status 1 (THD3); a Galaxy S25 fired the app's heat line at status 0 with a cooler on (THD12); upstream's own Honor phone fell from 30 to 20 fps at a cap of 55–61 % while its status read light (THD5). This phone's 1,996 / 1,958 MHz at status 0 is 57 % and 44 %. So C5.13's \"policy, not heat\" is better read with L5.26 and the staged runs (QAD8): the caps follow temperature below the status steps on every phone seen, and a cap near 57 % can by itself cost the step from 30 to 20 fps in a view that loads the CPU [inferred].",
+     "from_chain": [
+      "C5.13",
+      "D5.24",
+      "D5.42",
+      "L5.26"
+     ],
+     "from_staged": [
+      "QAD8",
+      "THD3",
+      "THD5",
+      "THD12"
+     ],
+     "belongs_to": "link 5 (C5.13)",
+     "links": [
+      5
+     ]
+    },
+    {
+     "id": "THL2",
+     "kind": "L",
+     "line": 45,
+     "text": "The sibling runner's result says a fixed top-clock floor pays only while the phone has heat to spare: on the Fold 8 it gained 5 to 8.5 fps cool (26–29.5 against 21) and lost 2.1 to 2.3 fps warm (17.6–17.8 against 19.9), and on the S25 Edge it lost 1.5 fps (25 against 26.5). So proof-plan run B on this phone (O9.5: the old fixed floor against the F7 rule) can come out either way with the start temperature, and its verdict holds only for the heat state it ran in: run both arms from run A's cool start, and treat a warm repeat as a second question [inferred].",
+     "from_chain": [
+      "D18.23",
+      "D18.46",
+      "O9.5"
+     ],
+     "from_staged": [
+      "THD10"
+     ],
+     "belongs_to": "link 5 (O9.5); link 18",
+     "links": [
+      5,
+      18
+     ]
+    },
+    {
+     "id": "THL3",
+     "kind": "L",
+     "line": 46,
+     "text": "The sibling runner's lock-in (THD11) is the stuck 20 fps that L18.7 expects from a floor of 0 at a 60 cap, now seen under Samsung's own governor on a same-chip phone: the clock sat at 607 MHz under a 1,200 MHz cap from minute 4 to the end of a 15-minute run. Two things follow. If DroidPlay Core is tried here as the second runner (L3.16), a steady 20 fps with the GPU clock far under its cap is that runner's pacing, not this phone's limit: use a build of 19 Nov 2026 or later and Render scale 50 %. And in Banana Native the same state needs the frame to step to 3 vsyncs, which a 30 cap never does (D7.33, D7.34): at the owner's 30 cap a floor of 0 would show as late frames, not as a steady 20 fps [inferred].",
+     "from_chain": [
+      "D7.33",
+      "D7.34",
+      "D7.4",
+      "L18.7",
+      "L3.16"
+     ],
+     "from_staged": [
+      "THD11"
+     ],
+     "belongs_to": "link 3 (L3.16); link 18 (L18.7)",
+     "links": [
+      3,
+      18
+     ]
+    },
+    {
+     "id": "THO1",
+     "kind": "O",
+     "line": 52,
+     "text": "What upstream's memory reference says about a Galaxy Z Fold 7. Evidence L5's re-check names a second mention at `docs/reference/memory.md` line 880 on upstream's `android` branch of 2 Dec 2026; the page at v0.3.54, and the public mirror's branches read on 4 Dec 2026, have no Fold 7 line",
+     "how": "Open upstream's `docs/reference/memory.md` on its `android` branch (the project's own site) and search it for \"Fold 7\"; note the figure, the driver and the date. Expected: a memory or map count from the same Fold 7 as THD8 and THD9, on a Turnip driver",
+     "needs": "a session that can reach the project's site; no phone",
+     "decides": "Whether upstream holds a memory-map or memory figure from a Fold 7 to set beside this phone's own counts (D7.23)"
+    }
+   ]
+  },
+  {
    "file": "chain-inbox/2026-12-04-queue-labels/research-12-fold7-heat-fix-link5-01.md",
    "slice": "research-12-fold7-heat-fix-link5-01",
    "prefix": "TA",
@@ -104707,6 +105502,1502 @@
       "UED20"
      ],
      "belongs_to": "link 11 (D11.34)",
+     "links": [
+      11
+     ]
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link11-02.md",
+   "slice": "research-adreno-830-link11-02",
+   "prefix": "UF",
+   "title": "research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections",
+   "sections": [
+    {
+     "section": "Inferences",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/horizon.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 221
+      }
+     ],
+     "staged_as": [
+      "UFD12",
+      "UFL2"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D12.47"
+     ]
+    },
+    {
+     "section": "Gaps",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/horizon.md",
+       "section": "",
+       "heading": "Gaps",
+       "found_at_line": 231
+      }
+     ],
+     "staged_as": [
+      "UED35"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D12.47"
+     ]
+    },
+    {
+     "section": "What the Fold 7 can use",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/horizon.md",
+       "section": "",
+       "heading": "What the Fold 7 can use",
+       "found_at_line": 388
+      }
+     ],
+     "staged_as": [
+      "UED23",
+      "UFD13"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "C10.1",
+      "C19.1",
+      "D11.31",
+      "D16.3",
+      "D16.5"
+     ]
+    },
+    {
+     "section": "Dead ends",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/horizon.md",
+       "section": "",
+       "heading": "Dead ends",
+       "found_at_line": 421
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "Open questions",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/horizon.md",
+       "section": "",
+       "heading": "Open questions",
+       "found_at_line": 434
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "C11.1",
+      "D11.30",
+      "D12.41",
+      "D12.54",
+      "D17.38"
+     ]
+    },
+    {
+     "section": "Summary",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Summary",
+       "found_at_line": 11
+      }
+     ],
+     "staged_as": [
+      "UFD3",
+      "XMD1",
+      "XMD3",
+      "XOD2",
+      "XOD3"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D10.31",
+      "D10.32",
+      "D10.33",
+      "D11.10",
+      "D11.11",
+      "D11.12",
+      "D11.40",
+      "D11.41",
+      "D11.9"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Takeaway",
+       "found_at_line": 40
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D11.40",
+      "D11.45"
+     ]
+    },
+    {
+     "section": "Inferences",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 67
+      }
+     ],
+     "staged_as": [
+      "UFD1",
+      "UFD2"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.40",
+      "D11.45"
+     ]
+    },
+    {
+     "section": "Gaps",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Gaps",
+       "found_at_line": 73
+      }
+     ],
+     "staged_as": [
+      "XOD4"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "Takeaway",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Takeaway",
+       "found_at_line": 40
+      }
+     ],
+     "staged_as": [
+      "XOD2",
+      "XOD3"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D11.41",
+      "D11.8",
+      "D5.9"
+     ]
+    },
+    {
+     "section": "Inferences",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 67
+      }
+     ],
+     "staged_as": [
+      "UFD2",
+      "XNL1",
+      "XOD3"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D11.6",
+      "D11.8"
+     ]
+    },
+    {
+     "section": "Gaps",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Gaps",
+       "found_at_line": 73
+      }
+     ],
+     "staged_as": [
+      "UFD14"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "O11.9"
+     ]
+    },
+    {
+     "section": "Cited Findings",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "staged_as": [
+      "UFD3",
+      "UFD4",
+      "UFD5",
+      "UFD6",
+      "UFD7",
+      "UFD8",
+      "UFL1",
+      "UFO2",
+      "XJD9",
+      "XOD6"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.10",
+      "D11.48",
+      "D11.49",
+      "D11.50",
+      "D11.9"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Takeaway",
+       "found_at_line": 40
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D10.31",
+      "D10.34",
+      "D11.11",
+      "D11.12",
+      "D11.42"
+     ]
+    },
+    {
+     "section": "Cited Findings",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "staged_as": [
+      "HD54",
+      "UFD9",
+      "UFD10",
+      "UFD11",
+      "XJD3",
+      "XJD5",
+      "XMD3",
+      "XOD6"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D10.30",
+      "D10.31",
+      "D10.32",
+      "D10.33",
+      "D10.34",
+      "D11.10",
+      "D11.11",
+      "D11.12"
+     ]
+    },
+    {
+     "section": "Gaps",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Gaps",
+       "found_at_line": 73
+      }
+     ],
+     "staged_as": [
+      "UFD15",
+      "UFO1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D10.34",
+      "O11.2"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Takeaway",
+       "found_at_line": 40
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "B11.1",
+      "D11.11"
+     ]
+    },
+    {
+     "section": "Cited Findings",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D11.11",
+      "D11.12",
+      "D11.3",
+      "D5.43"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "UFD1",
+     "kind": "D",
+     "line": 34,
+     "text": "Notebookcheck's 20-loop Steel Nomad Light stress test, lowest loop: a reviewer's Fold 7 10.3 fps and an Oppo Find N5 9.05 (Fold 7 review, 21 Aug 2025), a Galaxy S25 Ultra 10.0 and an Honor Magic7 Pro 11.3 (S25 Ultra review, 28 Feb 2025; Magic7 Pro stability 68.4 %). So the four Snapdragon 8 Elite phones' floors span 9.05–11.3 fps, not the note's 10.0–11.3; quotes read in the note's verification, rows 03, 04, 05 and 07.",
+     "label": "[8E]",
+     "labels": [
+      "[F7]",
+      "[8E]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 67
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Inferences\"",
+     "belongs_to": "link 11; adds to D11.40 and D11.45 (the Wild Life floors of the same phones are staged elsewhere)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.40",
+      "D11.45"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD2",
+     "kind": "D",
+     "line": 35,
+     "text": "Notebookcheck's Honor Magic V3 (Snapdragon 8 Gen 3, Adreno 750, a foldable) against its 12 GB Fold 7 review unit: Wild Life Extreme 4,626 against 6,126 (Fold 7 +32 %), Wild Life Unlimited 18,997 against 26,398 (+39 %), Steel Nomad Light 1,633 against 2,255 (+38 %), Aztec Normal offscreen 173 against 196 fps (+13 %); lowest stress loops 50.9 against 66.8 fps in Wild Life (+31 %) and 8.38 against 10.3 in Steel Nomad Light (+23 %); quotes and arithmetic in the note's verification, row 08. No power figure for the Magic V3 was read.",
+     "label": "[other]",
+     "labels": [
+      "[F7]",
+      "[other]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 67
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Inferences\"",
+     "belongs_to": "link 11; adds to D11.40: the Adreno 830 foldable against the previous chip's",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.40"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD3",
+     "kind": "D",
+     "line": 36,
+     "text": "Galaxy S25+ kernel source (same SM8750; GoRhanHee mirror, main, fetched 4 Dec 2026), `governor_msm_adreno_tz.c` lines 32–46 and 387–393: the clock governor makes no decision until its bin holds at least 5 ms of time (`FLOOR 5000`, \"to capture up to 3 re-draws per frame for 60fps content\") and 1 ms of busy time (`MIN_BUSY 1000`); until then the samples, taken every 10 ms, keep adding up.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Cited Findings\"",
+     "belongs_to": "link 11; adds to D11.9 (the 10 ms poll and the 50 ms burst)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.9"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD4",
+     "kind": "D",
+     "line": 37,
+     "text": "Same source, `kgsl_pwrscale.c` lines 588–610: KGSL has context-aware clock scaling (`qcom,enable-ca-jump`, `qcom,ca-target-pwrlevel`, `qcom,ca-busy-penalty`), but neither GPU device-tree file of the S25+ (`sun-gpu.dtsi`, `sun-v2-gpu-pwrlevels.dtsi`, fetched 4 Dec 2026) sets any of them, so it is off on that phone; the Fold 7's tree is unread.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Cited Findings\"",
+     "belongs_to": "link 11; adds to D11.48 (the burst setting read the same way)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.48"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD5",
+     "kind": "D",
+     "line": 38,
+     "text": "Same source, `governor_gpubw_mon.c` lines 13–20 and 118–137, and the A830 v2 entry in `adreno-gpulist.h` (`.fast_bus_hint = true`): the memory-bus governor (a second devfreq device, `kgsl-busmon`) asks for more bandwidth at once when the GPU sits at its lowest allowed clock and waits on memory over 80 % of the time (\"fast\"), or over 95 % (\"super fast\"); otherwise it asks for more only when the GPU is over 75 % busy (`CAP`) and its memory cycles pass the step's up mark or it waits on memory over 10 % of the time.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Cited Findings\"",
+     "belongs_to": "link 11; adds to D11.6 and D11.9 (the bus governor moves only inside each step's range)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.6",
+      "D11.9"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD6",
+     "kind": "D",
+     "line": 39,
+     "text": "Same source, `kgsl_pwrscale.c` lines 485–505: when the heat cap (`thermal_pwrlevel`) or the PM QoS cap sits at the lowest GPU step, KGSL drops the GPU's average-bandwidth (AB) vote, \"as a last resort to lower CX voltage and to prevent thermal reset\"; at any other cap it keeps the vote.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Cited Findings\"",
+     "belongs_to": "link 11; adds to D11.6 and D11.10",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.10",
+      "D11.6"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD7",
+     "kind": "D",
+     "line": 40,
+     "text": "Same source, `adreno_gen8_gmu.c` lines 928–940 and 2721: with battery current limiting on (the A830 entry has `ADRENO_BCL` and `.bcl_data = 1`), the GPU's microcontroller is set to throttle the GPU in three steps, 25 %, 58 % and 75 %; the current levels that trigger each step are not in this source.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Cited Findings\"",
+     "belongs_to": "link 11; adds to D11.49 (three battery current-limit levels also point at the GPU's cooling device): a second throttle path that `max_gpuclk` does not show [inferred]",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.49"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD8",
+     "kind": "D",
+     "line": 41,
+     "text": "Same source, `adreno-gpulist.h` lines 2902–2920 and `adreno_gen8_hwsched_hfi.c` lines 2218–2240: the A830 entries send the GPU's microcontroller a thermal profile, `therm_profile_8_0_0` (`tj_limit` 900, `tskin_limit` 0, sensor limits 1130 and 10 with margins 30 and 20, hysteresis 250, three throttle levels 50, 37 and 20), only when the GMU thermal-mitigation flag is set; its struct is defined in none of `adreno_hfi.h`, `adreno_gen8.h` or `adreno_gen8_hfi.h`, so the units stay unknown (900 reads like 90.0 °C, unconfirmed).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Cited Findings\"",
+     "belongs_to": "link 11; adds to D11.49; the units are UFO2",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.49"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD9",
+     "kind": "D",
+     "line": 42,
+     "text": "Same source, `kgsl_pwrscale.c` lines 116–121 and `kgsl_pwrctrl.c` lines 2754–2782: `gpu_clock_stats` sums only busy microseconds per step; the time spent at each step (`time_in_pwrlevel`) leaves the driver only through the kernel function `kgsl_gpu_stat` (EXPORT_SYMBOL, which reports idle time per step as that time minus the busy time), and no sysfs node of KGSL shows it.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Cited Findings\"",
+     "belongs_to": "link 11; adds to D11.11 and O11.2: residency per step needs devfreq's `trans_stat` (staged as a lead) or a Perfetto trace",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.11",
+      "O11.2"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD10",
+     "kind": "D",
+     "line": 43,
+     "text": "DroidDeck pull request 127 (date not recorded), as the note quotes it: GameNative, WinNative and Bannerlator read GPU load from `gpu_busy_percentage`, then devfreq `gpu_load`, `gpuload`, `/sys/kernel/gpu/gpu_busy`, else computed from `gpubusy`; the clock from `clock_mhz`, `gpu_clock`, `gpuclk`, devfreq `cur_freq`, `/sys/kernel/gpu/gpu_clock`, then the devfreq class; temperature from `kgsl/temp`, devfreq `temp`, `/sys/kernel/gpu/temp`, then the GPU thermal zone. On an AYN Thor with SELinux enforced every clock source was refused to apps, but load still came from `gpubusy`.",
+     "label": "[report]",
+     "labels": [
+      "[report]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Cited Findings\"",
+     "belongs_to": "link 10; adds to D10.30 (the Thor's refusals): an app's HUD can show load where it shows no clock",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "D10.30"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD11",
+     "kind": "D",
+     "line": 44,
+     "text": "GameNative pull request 2302, \"Session telemetry: GPU and thermal sources on every vendor…\", merged 1 Nov 2026 as commit 0352ca8 (confirmed in the note's verification, row 59); per the note its commits add GPU usage on MediaTek and Mali, a bottleneck classifier for CPU, GPU, thermal and capped frame rates, and skin temperature in the 5-minute performance buckets (commit subjects not re-read).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 43
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Cited Findings\"",
+     "belongs_to": "link 16; adds to D16.1 (the phone runs 1.4.1, released after it): what GameNative's own run metrics may record",
+     "links": [
+      16
+     ],
+     "chain_ids": [
+      "D16.1"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD12",
+     "kind": "D",
+     "line": 45,
+     "text": "Mesa (pinned tree d6cc2dc2e4): Turnip advertises `VK_KHR_shader_maximal_reconvergence` where `has_getfiberid` is set, which the Adreno 830 inherits from `a7xx_base` (`freedreno_devices.py`), since commit 64adb6a1bf (authored 24 Sep, committed 8 Nov 2026); the base of StevenMXZ's Turnip V39, 2648b2059f (7 Nov 2026), does not contain it, which fits FauxVkDB listing the extension as stock-only against V39.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/horizon.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 221
+      }
+     ],
+     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Inferences\"",
+     "belongs_to": "link 12; adds to D12.47; the note's \"Turnip builds from Mesa after 18 Nov\" (26.3.1's date) is too late a bound: any base from 8 Nov on has it",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "D12.47"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD13",
+     "kind": "D",
+     "line": 46,
+     "text": "The kit's `f7 doctor` (`kit/f7kit/doctor.py` line 38 and 140) records the GPU driver only from the GLES line of `dumpsys SurfaceFlinger`; it runs no `cmd gpu vkjson` and records no Vulkan feature or extension list.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/horizon.md",
+       "section": "",
+       "heading": "What the Fold 7 can use",
+       "found_at_line": 388
+      }
+     ],
+     "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"What the Fold 7 can use\"",
+     "belongs_to": "link 11; adds to B11.3 and C11.1: recording the driver's Vulkan profile before an update still needs a step outside doctor",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "B11.3",
+      "C11.1"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFD14",
+     "kind": "D",
+     "line": 47,
+     "text": "Qualcomm's figures for the Adreno 840 against the 830 (\"23% faster\", \"20% more efficient\") and for the 830 against the 750 (\"40% faster\") were seen only in search snippets; no page was opened, and no measured pair at equal power exists in the note.",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Gaps",
+       "found_at_line": 73
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Gaps\"",
+     "belongs_to": "link 11; needs Qualcomm's product briefs for the 8 Elite and 8 Elite Gen 5 read at the source",
+     "links": [
+      11
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "UFD15",
+     "kind": "D",
+     "line": 48,
+     "text": "Search snippets (no page opened) say Snapdragon Profiler offers \"over 150 different hardware performance counters in 22 categories\" and CPU real-time metrics \"only for rooted devices\"; its current version and whether it works without root on this phone are unknown.",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/performance-power-observability.md",
+       "section": "",
+       "heading": "Gaps",
+       "found_at_line": 73
+      }
+     ],
+     "source_text": "[adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), \"Gaps\"",
+     "belongs_to": "link 10; adds to D10.34 (its power profiling needs root); needs Qualcomm's own documentation",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "D10.34"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UFL1",
+     "kind": "L",
+     "line": 54,
+     "text": "At thermal status 4 on 1 Dec the GPU cap sat at 160 MHz, the lowest step (D11.4), so by UFD6 KGSL had also dropped the GPU's average-bandwidth vote: on those lines the GPU ran at its lowest clock with its lowest memory request (547 MHz, D11.6) and no AB vote, so frame time there need not scale with clock alone [inferred].",
+     "from_chain": [
+      "D11.4",
+      "D11.6"
+     ],
+     "from_staged": [
+      "UFD6"
+     ],
+     "belongs_to": "link 11 (adds to C11.5's reading of the logged caps)",
+     "links": [
+      11
+     ]
+    },
+    {
+     "id": "UFL2",
+     "kind": "L",
+     "line": 55,
+     "text": "Qualcomm extractions for A8xx came about every two to three weeks (891.11 on 23 Oct as the horizon note dates it, 891.14 on 6 Nov, 891.17 on 24 Nov: 14 and 18 days apart), so another before the new year is likely, still a community package; it changes nothing for run A, which stays on the system driver.",
+     "from_chain": [
+      "D12.47",
+      "L3.22"
+     ],
+     "from_staged": [],
+     "belongs_to": "link 12 (D12.47)",
+     "links": [
+      12
+     ]
+    },
+    {
+     "id": "UFO1",
+     "kind": "O",
+     "line": 61,
+     "text": "Whether Qualcomm's driver 512.800.39 exposes `VK_KHR_performance_query` (Turnip never does on KGSL)",
+     "how": "`adb shell cmd gpu vkjson` or a Vulkan Hardware Capability Viewer report, with C11.1's reads; expected: absent, as nothing in the notes shows it on a Samsung build",
+     "needs": "phone, adb",
+     "decides": "whether any no-root GPU counter path exists on this phone"
+    },
+    {
+     "id": "UFO2",
+     "kind": "O",
+     "line": 62,
+     "text": "The units of the A830's GMU thermal profile (`tj_limit` 900, sensor limit 1130)",
+     "how": "The `hfi_therm_profile_ctrl` definition in another Qualcomm graphics-kernel tree or the Fold 7's own kernel package; expected: tenths of a degree, so 90.0 °C junction",
+     "needs": "desk",
+     "decides": "whether the GPU's microcontroller throttles on its own at a junction temperature the phone can reach in play"
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-adreno-830-link12-01.md",
+   "slice": "research-adreno-830-link12-01",
+   "prefix": "UN",
+   "title": "research/adreno-830, link 12: Turnip's tiles, waves and the A8xx kernel code in the silicon notes; dead ends",
+   "sections": [
+    {
+     "section": "How the sources were reached",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/README.md",
+       "section": "",
+       "heading": "How the sources were reached",
+       "found_at_line": 46
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "Dead ends",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/custom-drivers.md",
+       "section": "",
+       "heading": "Dead ends",
+       "found_at_line": 623
+      }
+     ],
+     "staged_as": [
+      "XPD22"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D12.60"
+     ]
+    },
+    {
+     "section": "Cited Findings",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/emulator-ecosystem.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 195
+      }
+     ],
+     "staged_as": [
+      "UED6",
+      "UED7",
+      "UED8",
+      "UED9",
+      "UED10",
+      "UED17",
+      "UND1",
+      "XRD3",
+      "XTD7"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "C12.7",
+      "D12.36",
+      "D17.14",
+      "D17.26"
+     ]
+    },
+    {
+     "section": "Inferences",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/emulator-ecosystem.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 224
+      }
+     ],
+     "staged_as": [
+      "UNL1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "C12.7",
+      "C15.3",
+      "S15.9"
+     ]
+    },
+    {
+     "section": "Cited Findings",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/horizon.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 202
+      }
+     ],
+     "staged_as": [
+      "UED28",
+      "UED31",
+      "UED32",
+      "WVD1"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D12.13",
+      "D12.66",
+      "D18.14"
+     ]
+    },
+    {
+     "section": "Inferences",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/horizon.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 221
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D12.13",
+      "D12.24"
+     ]
+    },
+    {
+     "section": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
+       "found_at_line": 224
+      }
+     ],
+     "staged_as": [
+      "UND2",
+      "UND3",
+      "UND4"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.52",
+      "D19.36"
+     ]
+    },
+    {
+     "section": "Inferences",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 335
+      }
+     ],
+     "staged_as": [
+      "TXD16",
+      "UND5",
+      "UND6",
+      "UND7",
+      "WSD18",
+      "XOD15",
+      "XPD27"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.38",
+      "D12.22",
+      "D12.64",
+      "D12.9",
+      "L15.13"
+     ]
+    },
+    {
+     "section": "Cited Findings",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 293
+      }
+     ],
+     "staged_as": [
+      "UND8",
+      "UND9",
+      "UND10",
+      "WQD1",
+      "WQD5",
+      "WQD7",
+      "WQD9",
+      "WQD11",
+      "WQD13",
+      "WSD30",
+      "WTD4"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.37",
+      "D11.52",
+      "D12.8",
+      "D17.40"
+     ]
+    },
+    {
+     "section": "Gaps",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Gaps",
+       "found_at_line": 346
+      }
+     ],
+     "staged_as": [
+      "WQD12"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D1.25"
+     ]
+    },
+    {
+     "section": "Cited Findings",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 293
+      }
+     ],
+     "staged_as": [
+      "UND2",
+      "UND4",
+      "WQD5"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D12.64",
+      "D15.5"
+     ]
+    },
+    {
+     "section": "Inferences",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 335
+      }
+     ],
+     "staged_as": [
+      "UND3",
+      "UNL2"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D11.7",
+      "D15.15",
+      "D15.18",
+      "L15.17"
+     ]
+    },
+    {
+     "section": "What the Fold 7 can use",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "What the Fold 7 can use",
+       "found_at_line": 821
+      }
+     ],
+     "staged_as": [
+      "XOD11"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "B12.6",
+      "D1.25",
+      "D11.36",
+      "D11.7",
+      "D12.8",
+      "L15.17"
+     ]
+    },
+    {
+     "section": "Dead ends",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/translation-layers.md",
+       "section": "",
+       "heading": "Dead ends",
+       "found_at_line": 349
+      }
+     ],
+     "staged_as": [
+      "XOD8",
+      "XOD10"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    }
+   ],
+   "lines": [
+    {
+     "id": "UND1",
+     "kind": "D",
+     "line": 30,
+     "text": "A search snippet of a Reddit post (r/EmulationOnAndroid, undated, page blocked) says an AYN Odin 3's Adreno 830 \"is granted full 12.0 feature level, there is no fix, until full sparse features are enabled in a new Mesa version\"; the post itself was never opened.",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/emulator-ecosystem.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 195
+      }
+     ],
+     "source_text": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Cited Findings\"",
+     "belongs_to": "link 15; contradicted for the owner's phone by D15.5 and D8.27 (tiled resources tier 2 worked on Turnip V30); needs the post and its driver",
+     "links": [
+      15
+     ],
+     "chain_ids": [
+      "D15.5",
+      "D8.27"
+     ],
+     "contradicts": [
+      "D15.5",
+      "D8.27"
+     ]
+    },
+    {
+     "id": "UND2",
+     "kind": "D",
+     "line": 31,
+     "text": "Pixels per GMEM tile under upstream Turnip on the A830 (10,032 KiB usable, blocks of 24,576 B): 1,284,096 at 8 bytes per pixel (RGBA8 + D24S8), 854,016 at 12, 509,952 at 20 (four RGBA8 targets + D24S8), 319,488 at 32 (4x MSAA RGBA8) and 211,968 at 48 (4x MSAA RGBA16F + D32); computed from Mesa main's tables, not measured.",
+     "label": "[inferred]",
+     "labels": [
+      "[inferred]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
+       "found_at_line": 224
+      }
+     ],
+     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)\"",
+     "belongs_to": "link 11; adds to D11.52 (re-run with `research/adreno-830/tools/a830_tiles.py` on 4 Dec 2026, same figures; the fact-check's C44 also matches)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.52"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UND3",
+     "kind": "D",
+     "line": 32,
+     "text": "Tiles per frame under upstream Turnip on the A830 in GMEM mode, by the same script: 1280×720 is 1 tile at 8 bytes per pixel, 2 at 12 and at 20 (a deferred G-buffer), 4 with 4x MSAA; 1600×900 is 2, 2, 4 and 5; a 20-byte G-buffer is 5 tiles at 1920×1080 and 9 (1×9 tiles of 2208×224) at the inner screen; 2 tiles or fewer run no binning pass.",
+     "label": "[inferred]",
+     "labels": [
+      "[inferred]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
+       "found_at_line": 224
+      }
+     ],
+     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)\"",
+     "belongs_to": "link 11; adds to D11.52 and WQD10 (1920×1080 at 8 bytes); applies only where Turnip renders in GMEM, not to DXVK or VKD3D games by default (D15.15, L15.17); re-run with the folder's script on 4 Dec 2026",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.52",
+      "D15.15",
+      "L15.17"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UND4",
+     "kind": "D",
+     "line": 33,
+     "text": "With D32S8 depth in place of D24S8, Turnip stores stencil separately at 1 byte per pixel, the tile width steps by 192 px and a tile holds 1,136,640 px: the inner screen then takes 5 tiles, 1920×1080 2 and 1280×720 1 (computed from Mesa main's tables).",
+     "label": "[inferred]",
+     "labels": [
+      "[inferred]"
+     ],
+     "checked": "repo",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
+       "found_at_line": 224
+      }
+     ],
+     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)\"",
+     "belongs_to": "link 11; adds to D11.52 (script re-run on 4 Dec 2026; WQD10 states the 192-px step for 1-byte attachments)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.52"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UND5",
+     "kind": "D",
+     "line": 34,
+     "text": "Mesa models the A830 as 6 shader processors, two per slice: its entry has `num_ccu = 6` and `num_slices = 3`, and `freedreno_dev_info.py` sets `num_sp_cores = num_ccu` (\"The # of SP cores seems to always match # of CCU\"). Mesa's model, not a die figure.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 335
+      }
+     ],
+     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Inferences\"",
+     "belongs_to": "link 11; adds to D11.1 (three slices); read in the pinned Mesa tree d6cc2dc2e4",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.1"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UND6",
+     "kind": "D",
+     "line": 35,
+     "text": "Register file per shader processor in Mesa's occupancy model: 96 vec4 × 16 bytes × 64 lanes × 2 waves per pair = 196,608 bytes (about 192 KiB), about 1,152 KiB over 6 SPs; the Adreno 840's 128 vec4 gives 256 KiB per SP.",
+     "label": "[inferred]",
+     "labels": [
+      "[inferred]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 335
+      }
+     ],
+     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Inferences\"",
+     "belongs_to": "link 11; adds to D11.38 and D11.35 (inputs `reg_size_vec4` 96 in `a8xx_base`, 128 in `a8xx_gen2`, and `wave_granularity` 2, read in the pinned Mesa tree d6cc2dc2e4; the product is arithmetic)",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.35",
+      "D11.38"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UND7",
+     "kind": "D",
+     "line": 36,
+     "text": "airidosas252's third-party Turnip patch set lists patch 0003, \"Emulate 32-wide subgroups\", for A8XX (README of airidosas252/turnip-patches, branch main, raw file read 4 Dec 2026).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Inferences",
+       "found_at_line": 335
+      }
+     ],
+     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Inferences\"",
+     "belongs_to": "link 12; beside D12.74 (Banners-AIO's half-wave subgroups) and D12.15 (the same author's mesh patches); no A830 run of it",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "D12.15",
+      "D12.74"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UND8",
+     "kind": "D",
+     "line": 37,
+     "text": "Mainline Linux's A8xx start-up code (`drivers/gpu/drm/msm/adreno/a8xx_gpu.c`, torvalds/linux master, raw file read 4 Dec 2026) holds \"/* Disable concurrent binning before sending CP init */\"; this is the desktop Linux kernel driver, not Android's KGSL.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 293
+      }
+     ],
+     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Cited Findings\"",
+     "belongs_to": "link 11; context for D17.40 and WQD12 (Turnip's own concurrent-binning switches); says nothing about the phone's KGSL",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D17.40"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UND9",
+     "kind": "D",
+     "line": 38,
+     "text": "Mainline Linux's A830 register list (`a8xx_catalog.c`, torvalds/linux master, raw file read 4 Dec 2026) has \"/* Enable full concurrent resolve and unresolves */\", and upstream Turnip has two matching run-time switches, `TU_DEBUG=noconcurrentresolves` and `noconcurrentunresolves` (`tu_util.cc`, pinned Mesa d6cc2dc2e4, both among the flags `TU_DEBUG_FILE` can change while running).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 293
+      }
+     ],
+     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Cited Findings\"",
+     "belongs_to": "link 12; adds two switches to D12.42 and XPD7's run-time list; no reason found to use them",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "D12.42"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UND10",
+     "kind": "D",
+     "line": 39,
+     "text": "Qualcomm's best-practices page (last published 22 Sep 2026): in binning mode a triangle that spans several tiles is rasterized in full for each tile, with no added vertices at tile edges, and \"MSAAx2 is likely to be practically free\".",
+     "label": "[vendor]",
+     "labels": [
+      "[vendor]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/adreno-830/notes/silicon-architecture.md",
+       "section": "",
+       "heading": "Cited Findings",
+       "found_at_line": 293
+      }
+     ],
+     "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Cited Findings\"",
+     "belongs_to": "link 11; adds to D11.37; docs.qualcomm.com not reachable here",
+     "links": [
+      11
+     ],
+     "chain_ids": [
+      "D11.37"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UNL1",
+     "kind": "L",
+     "line": 45,
+     "text": "The forum claim that an Adreno 830 stops at 12_0 for lack of sparse features does not hold for the owner's set-up: on Turnip V30 the phone's probe reached 12_0 with tiled resources tier 2 and working tiled buffers and textures, so sparse support is not what limits Enhanced there.",
+     "from_chain": [
+      "D15.5",
+      "D8.27"
+     ],
+     "from_staged": [
+      "UND1"
+     ],
+     "belongs_to": "link 15 (C15.3)",
+     "links": [
+      15
+     ]
+    },
+    {
+     "id": "UNL2",
+     "kind": "L",
+     "line": 46,
+     "text": "Tile counts matter only for passes Turnip renders in GMEM: for GTA V under DXVK or VKD3D-Proton every pass goes direct by default (prefer_sysmem), light or heavy, so the silicon note's \"heavy scene passes still tile\" and its advice to choose GTA V's render size by tile count do not apply; for Banana Native, a native Vulkan app on the autotuner's bandwidth rule, and for Dolphin under Turnip, the counts of UND3 do.",
+     "from_chain": [
+      "D15.15",
+      "D19.36",
+      "L15.17"
+     ],
+     "from_staged": [
+      "UND3"
+     ],
+     "belongs_to": "link 11 (L15.17)",
      "links": [
       11
      ]

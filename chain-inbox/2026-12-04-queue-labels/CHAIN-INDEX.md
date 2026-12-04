@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 25; cited by the chain: 0; not cited: 25.
+- Files: 28; cited by the chain: 0; not cited: 28.
 - Sections: 0; in the chain: 0; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -13,10 +13,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-12-fold7-heat-fix-link11.md`: research/12-fold7-heat-fix, link 11: upstream's GPU clock floor default (pull request 710)
 - `research-12-fold7-heat-fix-link17.md`: research/12-fold7-heat-fix, link 17: Samsung's settings worth using and worth testing
 - `research-12-fold7-heat-fix-link18.md`: research/12-fold7-heat-fix, link 18: the one-off warm-up and what the re-check found
+- `research-12-fold7-heat-fix-link3.md`: research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
 - `research-12-fold7-heat-fix-link5-01.md`: research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
 - `research-12-fold7-heat-fix-link5-02.md`: research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
 - `research-12-fold7-heat-fix-link5-05.md`: research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
 - `research-adreno-830-link11-01.md`: research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
+- `research-adreno-830-link11-02.md`: research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
+- `research-adreno-830-link12-01.md`: research/adreno-830, link 12: Turnip's tiles, waves and the A8xx kernel code in the silicon notes; dead ends
 - `research-fps-link10-01.md`: research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - `research-fps-link10-02.md`: research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
 - `research-fps-link11-01.md`: research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
@@ -65,6 +68,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 2 sections read; staged 14 data, 4 logic, 1 open items (not in the chain yet)
 
+### research-12-fold7-heat-fix-link3.md
+
+- **Title:** research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 20 data, 3 logic, 1 open items (not in the chain yet)
+
 ### research-12-fold7-heat-fix-link5-01.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
@@ -92,6 +102,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [F7] [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 18 sections read; staged 39 data, 2 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link11-02.md
+
+- **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
+- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 18 sections read; staged 15 data, 2 logic, 2 open items (not in the chain yet)
+
+### research-adreno-830-link12-01.md
+
+- **Title:** research/adreno-830, link 12: Turnip's tiles, waves and the A8xx kernel code in the silicon notes; dead ends
+- **Labels used:** [doc] [vendor] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 14 sections read; staged 10 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link10-01.md
 
