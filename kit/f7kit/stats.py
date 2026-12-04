@@ -13,10 +13,10 @@ from __future__ import annotations
 
 import math
 import statistics
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence, Tuple
 
 FAIL_KINDS = ("crash", "kill", "anr", "device_lost")
-GAP_MS = 1000.0  # longer intervals are pauses or loads: counted, kept out of the frame statistics
+GAP_MS = 1000.0  # longer intervals are pauses, loads or freezes: counted, kept out of the frame statistics; the floor test fails a run on any after minute 1
 
 
 def percentile(values: Sequence[float], p: float) -> Optional[float]:
@@ -95,7 +95,10 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
     minutes 2-6 (runs of 30 minutes or more).
     practical ("holds"): at most 5% late overall and 10% in any minute, P99 at most 50 ms, at most 2 frames over
     66.7 ms a minute on average, a median of at least target - 1 fps in every minute, at most 10% of play time in
-    late frames.
+    late frames, and no interval over 1 s (GAP_MS) after the first minute.
+    An interval over 1 s in minutes 2 on is a freeze and fails the floor, strict and practical alike (the owner's call
+    of 4 Dec 2026; report 07 had set such gaps aside as loads and pauses). The frame data cannot tell a load or a pause
+    from a freeze, so a route that loads in the judged minutes fails too.
     void: no target, under min_minutes of judged play, frames lost between polls, or external power during the run.
     Step-down events are not in the frame data: read them from the app's log (Banana Native's `frame step:` lines).
     """
@@ -107,16 +110,18 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
     on_ms, tol = 1000.0 / target_fps, 500.0 / refresh_hz
     out["late_line_ms"] = round(line, 1)
     buckets: Dict[int, List[float]] = {}
-    gaps = 0
+    gap_list: List[Tuple[int, float]] = []  # (minute, interval in ms) of each interval over GAP_MS after the first minute
     for t, x in zip(times_s, intervals_ms):
         if t < 60:
             continue  # the first minute is left out
         if x > GAP_MS:
-            gaps += 1
+            gap_list.append((int(t // 60) + 1, x))
             continue
         if x > 0:
             buckets.setdefault(int(t // 60), []).append(x)
+    gaps = len(gap_list)
     out["gaps_over_1s"] = gaps
+    out["longest_gap_ms"] = _r(max(x for _, x in gap_list), 1) if gap_list else None
     iv = [x for m in sorted(buckets) for x in buckets[m]]
     for m in sorted(buckets):
         b = buckets[m]
@@ -126,8 +131,17 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
                                "on_pace_pct": _r(100.0 * sum(1 for x in b if abs(x - on_ms) <= tol) / len(b), 1)})
     judged_min = len(buckets)
     out["judged_minutes"] = judged_min
+    freeze = None
+    if gap_list:
+        # a freeze fails the floor (the owner's call, 4 Dec 2026); a load or a pause looks the same in the frame data
+        worst = max(gap_list, key=lambda g: g[1])
+        freeze = (f"{gaps} interval{'s' if gaps != 1 else ''} over 1 s after the first minute (longest "
+                  f"{worst[1] / 1000:.1f} s, in minute {worst[0]}): a freeze fails the floor, and a load or a "
+                  "pause looks the same in the frame data, so keep both out of minutes 2 on")
     if not iv:
         out["reasons"].append("no frames after the first minute")
+        if freeze:
+            out["reasons"].append(freeze)
         return out
     late_all = sum(1 for x in iv if x > line)
     out["late_pct"] = _r(100.0 * late_all / len(iv), 2)
@@ -143,7 +157,7 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
         void.append(f"{overruns} frame window overrun(s): frames were lost between polls")
     if charging:
         void.append("the phone was on external power during the run")
-    strict_fail, prac_fail = [], []
+    strict_fail, prac_fail = [], ([freeze] if freeze else [])
     if any(m["late_pct"] > 1 for m in out["minutes"]):
         strict_fail.append(f"a minute had {out['worst_minute_late_pct']}% late frames (strict: 1%)")
     if out["p999_ms"] > 50:
@@ -181,10 +195,6 @@ def floor_test(times_s: Sequence[float], intervals_ms: Sequence[float], target_f
         out["result"], out["reasons"] = "practical", ["holds 30 but not locked: " + "; ".join(strict_fail)]
     else:
         out["result"], out["reasons"] = "strict", [f"locked: at most 1% late frames (over {line:.1f} ms) in every minute"]
-    if gaps:
-        # FPS 07 counts them apart, as loads and pauses; the frame data cannot tell a load from a freeze in play
-        out["reasons"].append(f"{gaps} interval{'s' if gaps != 1 else ''} over 1 s after the first minute left out as "
-                              "loads or pauses: check that none was a freeze in play")
     out["reasons"].append("check the app's log for frame step-down events (not in the frame data)")
     return out
 

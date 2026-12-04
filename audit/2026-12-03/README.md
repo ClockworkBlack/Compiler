@@ -93,7 +93,7 @@ All were read again at their sources. **Fixed** means changed in this audit's co
    - **Fixed** (`cb325a9`), with a test: it now reports whether the warm-up finished.
 9. **A freeze over one second never reached the floor verdict** ([04](04-picture-and-floor.md) 2).
    - FPS 07's method counts gaps over 1 s apart as loads and pauses, so a run with a 4.6 s freeze in play could read "strict".
-   - **Fixed** (`8db1c65`): the verdict now names the left-out gaps. **Queued:** whether a freeze should fail the floor.
+   - **Fixed:** `8db1c65` made the verdict name the gaps, and on 4 Dec the owner decided that a freeze fails the floor: any interval over 1 s after minute 1 now fails the verdict. **Queued:** a list of every gap, and a minimum frame count for a judged minute (file 04).
 10. **The flicker A/B's rule cannot see the zero hold work** ([04](04-picture-and-floor.md) 1).
     - Patch 0007 counts "lost" on the true count, before the hold acts; its separate "held" counter is the one that moves.
     - **Queued:** the rule in D6.19, D6.20, L6.8, B6.1 and `banana/README.md` should read "held". The patch is right.
@@ -144,6 +144,7 @@ Each file lists its other findings, its fix queue and what lay outside its scope
 | `00889c0` | The chain reader counts a page's text and prints forward slashes, so the kit's tests pass on Windows (they had failed there on every push since `7a42393`) |
 | `cb325a9` | `f7 heat log` reads the warm-up's end line on its own |
 | `8db1c65` | `f7 bench`'s floor verdict names the intervals over 1 s it left out |
+| 4 Dec, on top of `988014b` | `f7 bench` and `f7 report` fail the floor on any interval over 1 s after minute 1 (the owner's decision); `kit/README.md`, FPS 07, chain D7.14 and C7.6, STATE.md and STALE-FIXED.md follow |
 | `87bf337` | STATE.md; the chain (D8.48 new; C5.13, L5.20, L5.27, C8.4, C11.5, L11.6, D16.36, O17.5, O9.2; link 9's record); report 12's run A row; `chain/README.md`'s spine and tracing table; three stale rows in `README.md`; and STALE-FIXED.md's newest table, which lists every statement changed |
 
 No build input was changed: not `banana/patches/`, `pins.env`, `picks.tsv`, `banana/scripts/`, or the GameNative and Wine patches.
@@ -164,7 +165,7 @@ No build input was changed: not `banana/patches/`, `pins.env`, `picks.tsv`, `ban
 | The next data | Ready | Not ready |
 |---|---|---|
 | Open item 1: thresholds, adb session, Vulkan report | The 2 Dec doctor session already holds the thresholds and the GPU reads (STATE, open item 1) | `f7 doctor` lacks `ro.gfx.driver.*`, vkjson, the other GPU clock files and Perfetto ([06](06-gpu-and-driver.md) 4); a missing file reads as a refused one |
-| Run A (Ocarina, cool start) | `f7 heat check` and `heat log`, now with the warm-up's end line; `f7 bench`'s floor verdict, now naming its gaps; O9.2 now names the settings, what to write down and how its first lines test C5.13 | No room in links 5, 7 and 18 ([00](00-mechanical.md)); `--minutes` still defaults to 10 where a verdict needs 21; the settings line, the cache-read line and the refresh lines are not read ([02](02-ocarina-runner-banana.md) 5); the kit reads no brightness, and a USB cable passes the start check ([03](03-heat-and-phone.md) 2, 3) |
+| Run A (Ocarina, cool start) | `f7 heat check` and `heat log`, now with the warm-up's end line; `f7 bench`'s floor verdict, which now fails on an interval over 1 s; O9.2 now names the settings, what to write down and how its first lines test C5.13 | No room in links 5, 7 and 18 ([00](00-mechanical.md)); `--minutes` still defaults to 10 where a verdict needs 21; the settings line, the cache-read line and the refresh lines are not read ([02](02-ocarina-runner-banana.md) 5); the kit reads no brightness, and a USB cable passes the start check ([03](03-heat-and-phone.md) 2, 3) |
 | The flicker A/B | Build 4 and patch 0007's counters | The rule reads "lost", not "held" ([04](04-picture-and-floor.md) 1) |
 | GTA V Enhanced's first start | The DirectX 12 probe; `kit/wine/ENHANCED.md`'s stop rules | No Enhanced manifest. `winediag` does not know `GTA5_Enhanced.exe` ([05](05-gta-v-and-wine.md) 2). Nothing reads GameNative's exported run file ([00](00-mechanical.md)). The steps before the start are now in STATE, but not yet in ENHANCED.md |
 | GTA V driver and DXVK A/Bs | `f7 ab` and the manifest's arms | The kit's launches force V30 and drop typed variables in `env` arms: start them by hand (D8.47). The DXVK ladder's second step changes two things ([08](08-dxvk-and-vkd3d.md)) |
@@ -224,7 +225,7 @@ Owner means a decision or a step on the phone; session means work a Claude sessi
 | 12 | Session | Licence: the packer stage's sources and notices in B18.1 and D18.39; keep the source archive beside each APK (STATE item 11) | [02](02-ocarina-runner-banana.md), [01](01-routes-ports-build.md) |
 | 13 | Session | O18.2's expectation has a basis (about 3,469 keys; minutes per start, up to about 25 if the cache was lost); C3.7's four threads ran one compile at a time | [02](02-ocarina-runner-banana.md) |
 | 14 | Session | `f7 ab` and `f7 repeat`: refuse to start warm, or mark such a run void, instead of starting anyway after 15 minutes | [04](04-picture-and-floor.md) |
-| 15 | Owner | Whether a freeze over 1 s in play fails the floor (now only named in the verdict) | [04](04-picture-and-floor.md) |
+| 15 | Owner, done 4 Dec | A freeze over 1 s fails the floor: decided, and built into `stats.floor_test`. A load or a pause looks the same in the frame data, so a route keeps both out of minutes 2 on. Left from file 04: list every gap, and count a minute as judged only with enough frames | [04](04-picture-and-floor.md) |
 | 16 | Session | Put D13.24 back as Withdrawn; mark D8.12 partly replaced by D15.37–D15.39; give the #142 rebuild a new `version_code` (7015), as the workflow's default is 7001 | [05](05-gta-v-and-wine.md) |
 | 17 | Owner | Privacy: the local clock times next to Actions run IDs in `kit/wine/README.md`'s device runs | [05](05-gta-v-and-wine.md) |
 | 18 | Session | Traceability: give the 139 short-name citations in links 1–8 a file link, so `f7 chain read` can open them | [00](00-mechanical.md) |
@@ -237,4 +238,4 @@ Owner means a decision or a step on the phone; session means work a Claude sessi
 - **Every finding above** was read again at its source before this page or any research file changed: the chain line, the report section, the kit's code or the patch.
 - **Web checks** went through a public web reader. Nothing personal was sent.
 - **Before each commit**, the files were scanned for personal details: names, e-mail, serials, signer hashes, dump paths and time zones.
-- **The kit's tests:** `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`. 177 pass. `python3 kit/f7.py chain check` passes.
+- **The kit's tests:** `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest`. 177 passed when the audit's corrections were committed, and 183 pass after the 4 Dec floor change. `python3 kit/f7.py chain check` passes.

@@ -2,6 +2,19 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
+
+The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.
+
+| File | Said | Now |
+|---|---|---|
+| `kit/README.md` (`bench` row) | "minute 1 and gaps over 1 s are left out" | Minute 1 is left out; an interval over 1 s after it fails the verdict: a freeze, and a load or a pause looks the same in the frame data (chain D7.14) |
+| `research/fps/07-proving-a-30-fps-floor.md` (section 1; "What `f7 bench` records"; "How the verdict is computed"; the length-and-exclusions row) | The kit counts gaps over 1 s apart, or leaves them out of the test | In the kit a gap over 1 s after minute 1 fails the floor, strict and practical alike; the proposal's own wording ("outside loads") stays as the method |
+| `chain/07-thirty-fps-floor.md` D7.14 | "gaps over 1 s counted apart"; "Ten tests in `test_floor.py`" | An interval over 1 s after minute 1 fails it; the test file is named, not counted |
+| `chain/07-thirty-fps-floor.md` C7.6, C7.8 | C7.6 "as the code still reads on 3 Dec"; C7.8's status repeats that `f7 repeat` passes on median fps and 1% low | C7.6: built 2 Dec, with the freeze rule since 4 Dec; C7.8 points to L7.27 for the repeat rule |
+| `audit/2026-12-03/README.md` (finding 9; fix queue 15) | "Queued: whether a freeze should fail the floor" | Decided and built on 4 Dec |
+| `research/STATE.md` (Kit) | "177 tests pass" | 183: the floor test's gap tests were rewritten for the new rule (six more) |
+
 ## Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec
 
 The audit ([audit/2026-12-03/](../audit/2026-12-03/README.md)) checked every chain line against its sources and the top pages against the chain. Each statement below was read again at its source before it was changed; the rest of the audit's findings wait in its fix queue.

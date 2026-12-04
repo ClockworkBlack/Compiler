@@ -50,6 +50,7 @@
   - For any gap after minute 1 that the app's log does not show as a load or a pause: fail "strict" and void the run.
   - Count a minute only if it holds about 1,500 frames or more.
   - Add all three to L7.11's list, C7.6's status and O9.6.
+- **Resolved in part, 4 Dec 2026.** The owner decided that a freeze fails the floor. `stats.floor_test` now fails any interval over 1 s after minute 1, strict and practical alike (a fail, not a void), and its first reason gives the count, the longest and its minute. A load or a pause looks the same in the frame data, so a route keeps both out of minutes 2 on. Still open from this finding: a list of every gap, and a minimum frame count for a judged minute.
 
 ### 3. "30 in light scenes" leaves out the phone's own evidence on both sides (medium)
 
