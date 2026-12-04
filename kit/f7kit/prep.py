@@ -27,11 +27,16 @@ LINK_NAMED = re.compile(r"\blink (\d{1,2})\b")
 MD_LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 # Personal details the repository must never hold (CLAUDE.md): a check, not proof they are absent.
 PRIVATE = {
-    "time zone": re.compile(r"\b(EST|EDT|CST|CDT|MST|MDT|PST|PDT|GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s"),
+    # a clock time with its zone, or an offset; a bare "PST" can be a parameter name (Samsung's SSRM "PST … (W:15)")
+    "time zone": re.compile(r"\b\d{1,2}(:\d\d)? ?([ap]\.?m\.? ?)?(EST|EDT|CST|CDT|MST|MDT|PST|PDT)\b|"
+                            r"\b(GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s"),
     "local clock time": re.compile(r"\b\d{1,2} (Dec|Nov|Jan)\w* \d{1,2}:\d[\dx]\b|\(chat, [^)]*\d:\d"),
-    "e-mail address": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
-    "home or temp path": re.compile(r"(/home/\w|/root/|/tmp/|/storage/emulated/\d/(?!Download/F7))"),
-    "device serial": re.compile(r"\b(R[A-Z0-9]{10}|serialno[=:]\s*\w+)\b", re.I),
+    # not a HIDL interface name such as vendor.samsung.hardware.thermal@1.0 or health@2.1-service
+    "e-mail address": re.compile(r"[\w.+-]+@(?!\d+\.\d)[\w-]+\.[\w.]+"),
+    # a session's scratch path or a home directory; /data/local/tmp and a program's own /tmp file are facts
+    "home or temp path": re.compile(r"(/home/\w|/root/|/tmp/claude|/storage/emulated/\d/(?!Download/F7))"),
+    # a Samsung serial: R + 10 capitals and digits, at least two digits (not a word such as Reproducible)
+    "device serial": re.compile(r"\bR(?=[A-Z0-9]*\d[A-Z0-9]*\d)[A-Z0-9]{10}\b|\bserialno[=:]\s*\w+"),
 }
 
 
@@ -88,6 +93,14 @@ def stage_pool(root: Path, chain: Chain) -> List[str]:
 
 # ── the audit ───────────────────────────────────────────────────────────────
 
+FIRMNESS = ("[lead]", "[inferred]", "[report]", "[vendor]", "[other]", "[8E]", "[doc]", "[F7]")
+
+
+def weakest(labels: List[str]) -> str:
+    """The label a line as a whole can claim: the least firm of those on it."""
+    return min(labels, key=lambda l: FIRMNESS.index(l) if l in FIRMNESS else 0)
+
+
 def staged_rows(path: Path):
     """(line number, {column: cell}) for every table row whose first cell is a staged ID."""
     header: Optional[List[str]] = None
@@ -101,34 +114,29 @@ def staged_rows(path: Path):
             continue
         if cells and set("".join(cells)) <= set("-: "):
             continue
-        if cells and STAGED_ID.match(cells[0]):
-            yield n, dict(zip(header, cells))
+        if cells and STAGED_ID.match(cells[0].split(",")[0].strip()):
+            row = dict(zip(header, cells))
+            row["id"] = cells[0]
+            # a table whose first column is not "ID" names lines defined elsewhere (a "Line | Change | From" table)
+            row["defines"] = header[0] == "id"
+            yield n, row
 
 
 def audit(root: Path, chain: Chain) -> Dict:
     seen: Dict[str, str] = {}
     lines = []
+    references = []            # rows of a "Line | Change | From" table: they name staged lines, they define none
     for path in sorted((root / INBOX).rglob("*.md"), key=lambda p: p.parts):
         if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == root / INBOX / "README.md" \
                 or JUDGE in path.relative_to(root / INBOX).parts[:1]:
             continue
         rel = posix(path.relative_to(root))
+        folder = rel.split("/")[1] if rel.count("/") > 1 else ""
         for n, row in staged_rows(path):
             sid = row.get("id", "")
             where = f"{rel}:{n}"
             problems, notes = [], []
-            if sid in seen:
-                problems.append(f"ID also at {seen[sid]}")
-            seen.setdefault(sid, where)
-            whole = " | ".join(row.values())
-            kind = re.sub(r"\d+$", "", sid)[-1]
-            if kind == "D":
-                lab = row.get("label", "") or whole
-                if not any(l in lab for l in LABELS) and lab.strip() not in ("-", "–", "—"):
-                    problems.append("no label")
-                src = row.get("source", "")
-                if not src.strip() or src.strip() == "-":
-                    notes.append("no source cell")
+            whole = " | ".join(v for k, v in row.items() if k != "defines")
             for target in MD_LINK.findall(whole):
                 if target.startswith("http"):
                     continue
@@ -145,12 +153,47 @@ def audit(root: Path, chain: Chain) -> Dict:
             moved = [i for i in named if i in chain.rows and not chain.rows[i].stands]
             if moved:
                 notes.append("names lines that no longer stand: " + ", ".join(moved))
+            if not row.get("defines", True):
+                ids = [x.strip() for x in re.split(r"[,;]", sid) if STAGED_ID.match(x.strip())]
+                references.append({"names": ids, "where": where, "problems": problems, "notes": notes})
+                continue
+            if sid in seen:
+                problems.append(f"ID also at {seen[sid]}")
+            seen.setdefault(sid, where)
+            kind = re.sub(r"\d+$", "", sid)[-1]
+            labels = []
+            if kind == "D":
+                lab = row.get("label", "") or whole
+                labels = [l for l in LABELS if l in lab]
+                if not labels and lab.strip() not in ("-", "–", "—"):
+                    problems.append("no label")
+                src = row.get("source", "")
+                if not src.strip() or src.strip() == "-":
+                    notes.append("no source cell")
             belongs = row.get("belongs to", "")
+            links = sorted({int(x) for x in re.findall(r"\blinks? (\d{1,2})\b", belongs + " " + whole)
+                            if 1 <= int(x) <= 99})
             if kind == "D" and "pool" not in rel and not LINK_NAMED.search(belongs + " " + whole):
                 notes.append("no link named")
             if named and kind == "D":
                 notes.append("touches " + ", ".join(named) + ": compare before folding in")
-            lines.append({"id": sid, "where": where, "ok": not problems, "problems": problems, "notes": notes})
+            text_col = next((k for k in ("data", "what follows", "the missing data", "conclusion", "finding", "claim",
+                                         "fact", "line") if k in row and k != "id"), None)
+            lines.append({"id": sid, "kind": kind, "folder": folder, "where": where, "ok": not problems,
+                          "problems": problems, "notes": notes, "text": row.get(text_col, "") if text_col else "",
+                          "labels": labels, "label": weakest(labels) if labels else "", "source": row.get("source", ""),
+                          "belongs_to": belongs, "links": links, "touches": named,
+                          "from": row.get("from", row.get("needs", ""))})
+    # a reference must name lines that are defined somewhere in the inbox
+    for ref in references:
+        missing = [i for i in ref["names"] if i not in seen]
+        if missing:
+            ref["problems"].append("names staged lines that are not defined: " + ", ".join(missing))
+        lines.append({"id": ", ".join(ref["names"]), "kind": "ref", "folder": ref["where"].split("/")[1],
+                      "where": ref["where"], "ok": not ref["problems"], "problems": ref["problems"],
+                      "notes": ref["notes"] + ["a reference to lines defined elsewhere, not a definition"],
+                      "text": "", "labels": [], "label": "", "source": "", "belongs_to": "", "links": [],
+                      "touches": [], "from": ""})
     ix = Index(chain)
     queue = {}
     for folder, deep in folders(root):

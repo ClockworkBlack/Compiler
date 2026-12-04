@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 44; cited by the chain: 14; not cited: 30.
 - Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 128 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 123 need a label first, 7 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -52,13 +52,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. What the log says, in short | **not cited yet** |
 | 2. How to read the runner's heat lines | **not cited yet** |
-| 3. Every five-second summary | **not cited yet** |
+| 3. Every five-second summary | **not cited yet**; staged as HAD8 |
 | 4. Timeline | **not cited yet** |
 | 5. Why 3 to 5 fps | **not cited yet** |
 | 6. What was making heat during the session | **not cited yet** |
 | 7. Headroom in degrees | **not cited yet** |
 | 8. The day's sessions side by side | D11.4 |
-| 9. What this log cannot tell | **not cited yet** |
+| 9. What this log cannot tell | **not cited yet**; staged as HAD12 |
 | 10. What a passing log looks like | **not cited yet** |
 
 ### 02-start-cool-checklist.md
@@ -532,9 +532,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Set-up | **not cited yet** |
-| Times (local) | **not cited yet** |
-| Read from the log | **not cited yet** |
+| Set-up | **not cited yet**; staged as HAD9 |
+| Times (local) | **not cited yet**; staged as HAD10 |
+| Read from the log | **not cited yet**; staged as HAD11 |
 | After | **not cited yet** |
 
 ### logs/2026-12-04-run-e-notes.md
