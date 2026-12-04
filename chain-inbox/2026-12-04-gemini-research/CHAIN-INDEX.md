@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 14; cited by the chain: 0; not cited: 14.
 - Sections: 55; in the chain: 0; not cited yet: 55.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-gemini-research`): 18 ready to fold in, 34 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-gemini-research`): 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 55 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites

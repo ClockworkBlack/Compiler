@@ -78415,28 +78415,28 @@
   },
   "chain-inbox/2026-12-04-fold7-runs": {
    "ready": 0,
-   "needs a label": 6,
-   "nothing to fold in": 2
+   "needs a label": 0,
+   "nothing to fold in": 8
   },
   "chain-inbox/2026-12-04-gemini-measurement-gaps": {
-   "ready": 2,
-   "needs a label": 1,
-   "nothing to fold in": 0
-  },
-  "chain-inbox/2026-12-04-gemini-research": {
-   "ready": 18,
-   "needs a label": 34,
+   "ready": 0,
+   "needs a label": 0,
    "nothing to fold in": 3
   },
+  "chain-inbox/2026-12-04-gemini-research": {
+   "ready": 0,
+   "needs a label": 0,
+   "nothing to fold in": 55
+  },
   "chain-inbox/2026-12-04-gemini-research-2": {
-   "ready": 35,
-   "needs a label": 36,
-   "nothing to fold in": 11
+   "ready": 0,
+   "needs a label": 0,
+   "nothing to fold in": 82
   },
   "chain-inbox/2026-12-04-merged-branches": {
    "ready": 0,
-   "needs a label": 1,
-   "nothing to fold in": 0
+   "needs a label": 0,
+   "nothing to fold in": 1
   },
   "chain-inbox/2026-12-04-queue": {
    "ready": 0,
@@ -78444,19 +78444,19 @@
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5": {
-   "ready": 1,
-   "needs a label": 1,
-   "nothing to fold in": 0
+   "ready": 0,
+   "needs a label": 0,
+   "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2": {
-   "ready": 1,
-   "needs a label": 1,
-   "nothing to fold in": 0
+   "ready": 0,
+   "needs a label": 0,
+   "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-queue-mesa-link12": {
-   "ready": 1,
-   "needs a label": 1,
-   "nothing to fold in": 0
+   "ready": 0,
+   "needs a label": 0,
+   "nothing to fold in": 2
   },
   "chain-inbox/pool": {
    "ready": 0,

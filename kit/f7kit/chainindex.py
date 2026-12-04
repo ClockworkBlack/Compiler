@@ -367,6 +367,10 @@ class Index:
                 facts = sum(1 for l in body.splitlines() if FACT.search(l))
                 if s["staged"]:
                     status = STAGED
+                elif rel.startswith("chain-inbox/"):
+                    # the inbox's own files are staging, not research: their lines are staged where they stand.
+                    # Queued, they were staged a second time (the QA lines of 4 Dec restate the RD lines).
+                    status = NOTHING
                 elif NAVIGATION.match(s["heading"]) or words < 25 or (s["parent"] and facts < 2):
                     status = NOTHING
                 elif labels or rel in FOLDER_LABEL:

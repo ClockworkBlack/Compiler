@@ -31,6 +31,18 @@ class ChainIndexTest(unittest.TestCase):
                     self.assertTrue(q["labels"] or q["folder_label"])
             break  # one folder is enough: the totals walk every file
 
+    def test_the_inbox_is_not_queued_for_staging_again(self):
+        """A file in chain-inbox/ is staging, not research: none of its sections waits to be staged."""
+        ix = chainindex.Index()
+        seen = 0
+        for folder, deep in chainindex.folders(ix.root):
+            if not chainindex.posix(folder.relative_to(ix.root)).startswith("chain-inbox/"):
+                continue
+            for q in ix.queue(folder, deep):
+                seen += 1
+                self.assertIn(q["status"], (chainindex.STAGED, chainindex.NOTHING), q["file"])
+        self.assertTrue(seen)
+
     def test_likely_links(self):
         self.assertEqual(chainindex.likely_links("research/fps", "research/fps/x.md", "Turnip and LRZ", "mesa mesa"),
                          [12])
