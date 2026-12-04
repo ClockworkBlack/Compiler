@@ -316,6 +316,79 @@ class ChainReaderTest(unittest.TestCase):
         (c.folder / "03-three.2.md").write_text("# Link 3, page 2: lost\n", encoding="utf-8")
         self.assertIn("03-three.2.md: page 2 of link 3, whose first page is missing", "\n".join(chain.Chain(c.folder).check()))
 
+    def test_a_full_first_page_can_still_open_its_second_page(self):
+        """The Pages table only opens the other pages, so it is not counted against the first page's budget: a
+        page with no byte left still gets its second page. The new page carries the first page's tables with no
+        lines, and a page that is still empty is used before another is opened."""
+        old = chain.LINK_BUDGET
+        try:
+            chain.LINK_BUDGET = 2000
+            pad = chain.LINK_BUDGET - len(FIXTURE["02-two.md"].encode("utf-8"))
+            rests = "**Rests on:** C1.1.\n"
+            c = fixture({"02-two.md": (rests, rests + "\n" + "x" * (pad - 2) + "\n")})      # exactly full
+            full = c.texts["02-two.md"]
+            self.assertEqual([r["free"] for r in c.room() if r["file"] == "02-two.md"], [0])
+            self.assertEqual(c.new_page(2)["file"], "02-two.2.md")
+            self.assertFalse((c.folder / "02-two.2.md").exists(), "new_page writes nothing")
+            self.assertEqual(c.write_page(2), "02-two.2.md")
+            c = chain.Chain(c.folder)
+            self.assertEqual(c.check(), [])
+            self.assertEqual([r["free"] for r in c.room() if r["file"] == "02-two.md"], [0])
+            head = c.texts["02-two.md"]
+            self.assertIn("## Pages\n\n| Page | Holds |\n|---|---|\n| [2](02-two.2.md) | no lines yet |\n\n## Settings",
+                          head)
+            self.assertEqual(head.replace(chain.pages_section(head), ""), full, "no line changed")
+            page = c.texts["02-two.2.md"]
+            self.assertTrue(page.startswith("# Link 2, page 2: two, continued\n\nPage 2 of [link 2](02-two.md)"))
+            for table in ("## Settings\n\n| ID | Setting | Where | Effect | State | From |\n|---|---|---|---|---|---|\n",
+                          "## Builds\n\n| ID | Build | Rests on | Proof | Status |\n|---|---|---|---|---|\n",
+                          "## Open items\n\n| ID | The missing data | How to get it | It decides |\n|---|---|---|---|\n"):
+                self.assertIn(table, page)
+            self.assertEqual(c.page_rows("02-two.2.md"), [])
+            self.assertEqual(c.holds("02-two.md"), "S2.1 · B2.1 · O2.1")
+            self.assertEqual(c.holds("02-two.2.md"), "no lines")
+            with self.assertRaisesRegex(ValueError, "has no line yet"):
+                c.new_page(2)
+            # a line on page 2, under the columns the first page gave it; then page 3 joins the same table
+            (c.folder / "02-two.2.md").write_text(page.replace(
+                "| ID | The missing data | How to get it | It decides |\n|---|---|---|---|\n",
+                "| ID | The missing data | How to get it | It decides |\n|---|---|---|---|\n"
+                "| O2.2 | A second reading | read it again | C1.1 |\n"), encoding="utf-8")
+            c = chain.Chain(c.folder)
+            self.assertEqual(c.check(), [])
+            self.assertEqual(c.rows["O2.2"].cells["it decides"], "C1.1")
+            self.assertEqual(c.write_page(2), "02-two.3.md")
+            c = chain.Chain(c.folder)
+            self.assertEqual(c.check(), [])
+            self.assertIn("| [2](02-two.2.md) | no lines yet |\n| [3](02-two.3.md) | no lines yet |\n\n## Settings",
+                          c.texts["02-two.md"])
+            self.assertEqual(c.links[2].pages, ["02-two.md", "02-two.2.md", "02-two.3.md"])
+            # a line too many on the full first page is still caught, and the message names the page to use
+            (c.folder / "02-two.md").write_text(c.texts["02-two.md"] + "\nOne more sentence.\n", encoding="utf-8")
+            self.assertIn("continue the link on a new page: 02-two.4.md", "\n".join(chain.Chain(c.folder).check()))
+        finally:
+            chain.LINK_BUDGET = old
+
+    def test_the_pages_table_holds_only_pages(self):
+        """What is not counted must not hold lines or long text: the table has a small budget of its own."""
+        pages = "\n## Pages\n\n| Page | Holds |\n|---|---|\n| [2](02-two.2.md) | more |\n"
+        page2 = "# Link 2, page 2: two, continued\n"
+
+        def faults(extra):
+            c = fixture({"02-two.md": ("## Settings", pages + extra + "\n## Settings")})
+            (c.folder / "02-two.2.md").write_text(page2, encoding="utf-8")
+            return "\n".join(chain.Chain(c.folder).check())
+
+        self.assertEqual(faults(""), "")
+        self.assertIn("02-two.md: its Pages table holds a chain line",
+                      faults("\n| ID | The missing data | How to get it | It decides |\n|---|---|---|---|\n"
+                             "| O2.2 | Hidden | here | C1.1 |\n"))
+        self.assertIn("02-two.md: its Pages table is ", faults("\n" + "Long text. " * 200 + "\n"))
+        self.assertEqual(chain.pages_section("# Link 2: two\n\ntext\n"), "")
+        self.assertEqual(chain.counted_bytes("02-two.2.md", "# x\n" + pages), len(("# x\n" + pages).encode("utf-8")),
+                         "only a first page's table is left out")
+        self.assertEqual(chain.counted_bytes("README.md", "# x\n" + pages), len(("# x\n" + pages).encode("utf-8")))
+
     def test_budgets(self):
         old = chain.LINK_BUDGET
         try:

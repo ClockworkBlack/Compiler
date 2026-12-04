@@ -76,8 +76,9 @@ def render_plan(p: Dict, chain: Chain, only: int = 0) -> str:
     for r in p["room"]:
         flag = "**full**" if r["free"] < NEAR * r["budget"] else ""
         out.append(f"| `{r['file']}` | {r['bytes']:,} | {r['budget']:,} | {r['free']:,} | {flag} |")
-    out += ["", "A full page continues on the next numbered page (`05-heat.2.md`): see the spine's \"Growing the "
-            "chain\". The spine and `research/STATE.md` have budgets too (`f7 chain check`).", ""]
+    out += ["", "A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain "
+            "page N --write` opens: see the spine's \"Growing The Chain\". A first page's `## Pages` table is "
+            "not counted. The spine and `research/STATE.md` have budgets too (`f7 chain check`).", ""]
     out += ["## What waits for each link", "",
             "| Link | Waiting | Data · logic · open | From | Room left | Pages to add | Own lines contested |",
             "|---|---|---|---|---|---|---|"]

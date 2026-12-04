@@ -72,6 +72,11 @@ OUTSIDE_GLOBS = ("*.md", "research/**/*.md", "kit/**/*.md", "kit/**/*.json", "ki
 # source check and the desk reads filled the links).
 BUDGETS = {"README.md": 14 * 1024}
 LINK_BUDGET = 56 * 1024
+# A link's first page opens its other pages in a '## Pages' table. That table is not counted against the page's
+# budget: a page is full when its lines fill it, and a full page must still be able to open its second page
+# (on 4 Dec 2026 thirteen first pages had under 100 bytes left). The table has a small budget of its own.
+PAGES_HEADING = "## Pages"
+PAGES_BUDGET = 2 * 1024
 # STATE.md is loaded into every session as well; its history tables live in research/STALE-FIXED.md.
 OUTSIDE_BUDGETS: Dict[str, int] = {"research/STATE.md": 32 * 1024}
 
@@ -96,6 +101,25 @@ def next_page_name(name: str) -> str:
     if not m:
         return name
     return f"{m.group(1)}-{m.group(2)}.{int(m.group(3) or 1) + 1}.md"
+
+
+def pages_section(text: str) -> str:
+    """A page's '## Pages' section, from its heading to the next '## ' heading (or the end); '' when it has none."""
+    lines = text.splitlines(keepends=True)
+    start = next((i for i, l in enumerate(lines) if l.rstrip() == PAGES_HEADING), None)
+    if start is None:
+        return ""
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    return "".join(lines[start:end])
+
+
+def counted_bytes(name: str, text: str) -> int:
+    """The bytes of a chain page that count against its budget: all of it, less a first page's Pages table."""
+    size = len(text.encode("utf-8"))
+    number, page = page_of(name)
+    if number is not None and page == 1:
+        size -= len(pages_section(text).encode("utf-8"))
+    return size
 
 
 def split_cells(line: str) -> List[str]:
@@ -512,11 +536,72 @@ class Chain:
             limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
             if not limit:
                 continue
-            size = len(self.texts[name].encode("utf-8"))
+            size = counted_bytes(name, self.texts[name])
             number, page = page_of(name)
             out.append({"file": name, "link": number, "page": page, "bytes": size, "budget": limit,
                         "free": limit - size})
         return out
+
+    # ── pages ────────────────────────────────────────────────────────────────
+
+    def page_rows(self, name: str) -> List[Row]:
+        """The lines written on one page, in ID order."""
+        return sorted((r for r in self.rows.values() if r.file == name), key=lambda r: id_key(r.id))
+
+    def holds(self, name: str) -> str:
+        """What a page holds, in short: 'D5.1–D5.55 · L5.1–L5.28' (first and last ID of each kind; 'no lines')."""
+        spans = []
+        for kind in LETTERS:
+            ids = [r.id for r in self.page_rows(name) if r.kind == kind]
+            if ids:
+                spans.append(ids[0] if len(ids) == 1 else f"{ids[0]}–{ids[-1]}")
+        return " · ".join(spans) or "no lines"
+
+    def new_page(self, link: int) -> Dict[str, str]:
+        """The next page of a link, not written: its file name and text, and the first page's text with the new
+        page in its Pages table. The new page carries the first page's ID tables with no lines in them, so a
+        line can be added under the columns its kind has in this link. Raises ValueError when the link's last
+        page has no line yet (use that page first)."""
+        l = self.links[link]
+        last = l.pages[-1]
+        if len(l.pages) > 1 and not self.page_rows(last):
+            raise ValueError(f"link {link}'s last page ({last}) has no line yet: use it before opening another")
+        name = next_page_name(last)
+        number = page_of(name)[1]
+        head = self.texts[l.file]
+        title = l.title.split(":", 1)[1].strip() if ":" in l.title else l.title
+        out = [f"# Link {link}, page {number}: {title}, continued", "",
+               f"Page {number} of [link {link}]({l.file}), whose first page holds the question, what the link "
+               f"rests on and the earlier lines. Lines here continue link {link}'s numbering (`python3 kit/f7.py "
+               f"chain next {link}` gives the next free IDs) and are never moved to another page.", ""]
+        lines = head.splitlines()
+        section = ""
+        for i, line in enumerate(lines):
+            if line.startswith("## "):
+                section = line
+            elif HEADER.match(line) and section and i + 1 < len(lines) and lines[i + 1].startswith("|---"):
+                out += [section, "", line, lines[i + 1], ""]
+                section = ""
+        row = f"| [{number}]({name}) | no lines yet |"
+        if pages_section(head):
+            old = pages_section(head)
+            kept = old.rstrip("\n").split("\n")
+            at = max(i for i, x in enumerate(kept) if x.startswith("|"))
+            new = "\n".join(kept[:at + 1] + [row] + kept[at + 1:]) + old[len(old.rstrip("\n")):]
+            head_text = head.replace(old, new, 1)
+        else:
+            table = "\n".join([PAGES_HEADING, "", "| Page | Holds |", "|---|---|", row, "", ""])
+            at = head.find("\n## ")
+            head_text = head.rstrip("\n") + "\n\n" + table.rstrip("\n") + "\n" if at < 0 \
+                else head[:at + 1] + table + head[at + 1:]
+        return {"file": name, "text": "\n".join(out), "head": l.file, "head_text": head_text}
+
+    def write_page(self, link: int) -> str:
+        """Open a link's next page on disk and add it to the first page's Pages table; its file name."""
+        page = self.new_page(link)
+        (self.folder / page["file"]).write_text(page["text"], encoding="utf-8", newline="\n")
+        (self.folder / page["head"]).write_text(page["head_text"], encoding="utf-8", newline="\n")
+        return page["file"]
 
     # ── checks (the kit's tests run these too) ───────────────────────────────
 
@@ -545,8 +630,14 @@ class Chain:
                     p.append(f"{page}: its first heading is not '# Link {n}, page {number}: ...'")
                 if f"]({page})" not in head:
                     p.append(f"{link.file}: does not open its page {number} ({page}); add it to the Pages table")
-            if len(link.pages) > 1 and "## Pages" not in head:
+            table = pages_section(head)
+            if len(link.pages) > 1 and not table:
                 p.append(f"{link.file}: has {len(link.pages)} pages and no '## Pages' table")
+            if len(table.encode("utf-8")) > PAGES_BUDGET:
+                p.append(f"{link.file}: its Pages table is {len(table.encode('utf-8')):,} bytes; it only opens the "
+                         f"other pages and may take {PAGES_BUDGET:,}")
+            if any(ROW.match(x) for x in table.splitlines()):
+                p.append(f"{link.file}: its Pages table holds a chain line; lines go in the link's own tables")
         for r in self.rows.values():
             if self.links.get(r.link) is None or r.file not in self.links[r.link].pages:
                 p.append(f"{r.file}:{r.line}: {r.id} is not in link {r.link}'s own "
@@ -560,11 +651,12 @@ class Chain:
                 if "://" not in target and not (self.folder / target).exists():
                     p.append(f"{name}: the link to {target} does not open")
         for name, text in sorted(self.texts.items()):
-            size = len(text.encode("utf-8"))
+            size = counted_bytes(name, text)
             limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
             if limit and size > limit:
+                last = self.links[page_of(name)[0]].pages[-1] if page_of(name)[0] in self.links else name
                 p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (move detail to a report, or continue the "
-                         f"link on a new page: {next_page_name(name)})")
+                         f"link on a new page: {next_page_name(last)})")
         for r in sorted(self.rows.values(), key=lambda r: id_key(r.id)):
             where = f"{r.file}:{r.line}: {r.id}"
             if any(not v for v in r.cells.values()):

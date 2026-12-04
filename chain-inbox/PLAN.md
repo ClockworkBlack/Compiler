@@ -8,7 +8,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 
 | Page | Bytes | Budget | Free | |
 |---|---|---|---|---|
-| `README.md` | 13,029 | 14,336 | 1,307 |  |
+| `README.md` | 13,098 | 14,336 | 1,238 |  |
 | `01-routes.md` | 54,132 | 57,344 | 3,212 |  |
 | `02-recompiled-ports.md` | 40,181 | 57,344 | 17,163 |  |
 | `03-ocarina-runner.md` | 50,205 | 57,344 | 7,139 |  |
@@ -29,7 +29,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `18-banana-native.md` | 57,343 | 57,344 | 1 | **full** |
 | `19-dolphin-and-native-ports.md` | 57,338 | 57,344 | 6 | **full** |
 
-A full page continues on the next numbered page (`05-heat.2.md`): see the spine's "Growing the chain". The spine and `research/STATE.md` have budgets too (`f7 chain check`).
+A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine and `research/STATE.md` have budgets too (`f7 chain check`).
 
 ## What waits for each link
 

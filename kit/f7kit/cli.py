@@ -767,6 +767,31 @@ def cmd_chain(args) -> int:
             print("\nOut of date (run: chain index --write): " + ", ".join(stale))
             return 1
         print("\nEvery CHAIN-INDEX.md is current.")
+    elif args.action == "page":
+        numbers = link_numbers()
+        if args.write:
+            if len(numbers) != 1:
+                raise ManifestError("chain page --write opens one link's next page: name the link (chain page 5 --write)")
+            try:
+                name = c.write_page(numbers[0])
+            except ValueError as e:
+                raise ManifestError(str(e))
+            print(f"wrote chain/{name} and its row in chain/{c.links[numbers[0]].file}'s Pages table\n"
+                  f"Now: chain check, chain index --write, chain plan --write.")
+            return 0
+        room = {r["file"]: r for r in c.room()}
+        for n in numbers or sorted(c.links):
+            link = c.links[n]
+            print(f"link {n}: {link.title.split(':', 1)[-1].strip()}")
+            for name in link.pages:
+                r = room[name]
+                print(f"  page {r['page']}  chain/{name}  {r['bytes']:,} of {r['budget']:,} bytes, {r['free']:,} free  "
+                      f"{c.holds(name)}")
+            last = link.pages[-1]
+            if len(link.pages) > 1 and not c.page_rows(last):
+                print(f"  next lines go on page {room[last]['page']} (it has none yet)")
+            else:
+                print(f"  --write would open chain/{chain.next_page_name(last)}")
     elif args.action == "plan":
         root = c.root or c.folder.parent
         only = int(terms[0]) if terms else 0
@@ -1174,7 +1199,7 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("action", nargs="?", default="list",
                     choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
                              "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue",
-                             "inbox", "prep", "audit", "plan"],
+                             "inbox", "prep", "audit", "plan", "page"],
                     help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
                          "read ID: only the report sections its Source cites. trace ID: the line and everything it "
                          "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
@@ -1190,8 +1215,12 @@ def build_parser() -> argparse.ArgumentParser:
                          "staged in chain-inbox/ (--check [FILE]: their form; --write: chain-inbox/STAGED.json; "
                          "--json; --coverage: ready sections not staged yet). prep: stage the pool, rewrite indexes, audit "
                          "every staged line (audit: only the audit). plan [LINK]: what waits for each link, the room "
-                         "its pages have left, the chain lines it contests (--write: chain-inbox/PLAN.md)")
-    ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again")
+                         "its pages have left, the chain lines it contests (--write: chain-inbox/PLAN.md). page [LINK]: each "
+                         "link's pages, their room and the lines they hold (page LINK --write: open the link's "
+                         "next page, with the first page's tables and no lines, and add it to the first page's "
+                         "Pages table)")
+    ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again; "
+                                                         "inbox, plan: write their file; page: open the next page")
     ch.add_argument("--status", help="queue: only this status (ready, needs, staged, nothing)")
     ch.add_argument("--check", action="store_true", help="inbox: check the form of the slice files named (or all)")
     ch.add_argument("--coverage", action="store_true", help="inbox: list the ready sections no staged line cites")
