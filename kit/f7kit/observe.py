@@ -886,7 +886,7 @@ def issue_body(alert: Dict, status: Dict, env: Dict[str, str], margin: float = D
         (f"[{alert['review']}]({review})" if review else f"`{alert['review']}`") +
         f" (also in the run's artifact `chain-judge-{alert['run']}`).",
         f"- The run's other jobs: {'; '.join(others) if others else 'none after it'}.",
-        f"- How the projection was made: {alert.get('basis', '')}.", "",
+        f"- How the projection was made: {alert.get('basis') or 'not recorded'}.", "",
         f"**Close this issue after review to release the job**; the next run picks it up again (a set-aside slice "
         f"is staged first, from where it stopped). Until then every run skips it. Job key: `{alert['job']}`.", "",
         "Written by the Chain judge workflow (`kit/f7kit/observe.py`)."])

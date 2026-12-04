@@ -107,6 +107,9 @@ jobs:
         id: tests
         if: steps.due.outputs.go == 'true'
         working-directory: kit/tests
+        env:
+          GITHUB_TOKEN: ""   # offline: no test may reach GitHub or the AI service with the workflow's token
+          GH_TOKEN: ""
         run: F7_LOG_DIR=/tmp/f7-logs python3 -m unittest test_judge test_observe -v
       - name: Read the held jobs (open usage-alert issues)
         id: holds

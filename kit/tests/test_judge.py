@@ -410,10 +410,20 @@ class SchemaTest(unittest.TestCase):
                     self.assertEqual([e.message for e in errors][:3], [], path)
 
 
+_SAVED: dict = {}
+
+
 def setUpModule():
-    # the workflow's held jobs and releases must not reach the tests' own sandboxes
-    for k in ("JUDGE_HOLDS", "JUDGE_RELEASE"):
-        os.environ.pop(k, None)
+    # the workflow's held jobs and releases must not reach the tests' own sandboxes, and no test may reach GitHub:
+    # on 4 Dec a test that ran with the workflow's token opened a real usage-alert issue (#2)
+    for k in ("JUDGE_HOLDS", "JUDGE_RELEASE", "GITHUB_TOKEN", "GH_TOKEN"):
+        if k in os.environ:
+            _SAVED[k] = os.environ.pop(k)
+
+
+def tearDownModule():
+    os.environ.update(_SAVED)
+    _SAVED.clear()
 
 
 if __name__ == "__main__":

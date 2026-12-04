@@ -407,6 +407,8 @@ class AlertTest(unittest.TestCase):
         # the alert command fails the step: exit 3, an overrun in this run
         mod = run_module()
         mod.ROOT = self.tmp
+        # outside a checkout of the repository no client is made, whatever token the environment holds
+        self.assertIsNone(mod.github_client({"GITHUB_TOKEN": "ghs_" + "x" * 30, "GITHUB_REPOSITORY": "o/r"}))
         with contextlib.redirect_stdout(io.StringIO()) as printed:
             self.assertEqual(mod.main(["alert", "--run-id", "41", "--summary", str(self.tmp / "summary.md")]), 3)
             self.assertEqual(mod.main(["alert", "--run-id", "43"]), 0)   # a later run without an overrun
@@ -516,9 +518,20 @@ class GoldenFloorTest(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+_SAVED: dict = {}
+
+
 def setUpModule():
-    for k in ("JUDGE_HOLDS", "JUDGE_RELEASE"):
-        os.environ.pop(k, None)
+    # the workflow's held jobs and releases must not reach the tests' own sandboxes, and no test may reach GitHub:
+    # on 4 Dec a test that ran with the workflow's token opened a real usage-alert issue (#2)
+    for k in ("JUDGE_HOLDS", "JUDGE_RELEASE", "GITHUB_TOKEN", "GH_TOKEN"):
+        if k in os.environ:
+            _SAVED[k] = os.environ.pop(k)
+
+
+def tearDownModule():
+    os.environ.update(_SAVED)
+    _SAVED.clear()
 
 
 if __name__ == "__main__":

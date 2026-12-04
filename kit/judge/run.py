@@ -88,7 +88,7 @@ def main(argv=None) -> int:
     from f7kit import observe
 
     if args.mode == "holds":
-        http = observe.github(dict(os.environ))
+        http = github_client(dict(os.environ))
         got = observe.open_alerts(http) if http else None
         if got is None:
             print("The open usage-alert issues could not be read: the holds in chain-inbox/judge/log/status.json "
@@ -102,7 +102,7 @@ def main(argv=None) -> int:
         return 0
     if args.mode == "alert":
         env = dict(os.environ)
-        result = observe.file_alerts(ROOT, args.run_id, observe.github(env), env)
+        result = observe.file_alerts(ROOT, args.run_id, github_client(env), env)
         status = observe.read_status(ROOT)
         notes = observe.annotations(result, status)
         for n in notes:
@@ -181,6 +181,15 @@ def main(argv=None) -> int:
     print(json.dumps({k: record.get(k) for k in ("gate", "stopped", "budget", "models", "set_aside", "held")},
                      indent=1))
     return exit_code(record, ok)
+
+
+def github_client(env: dict):
+    """The REST client with the workflow's token, only in a checkout of the repository (it has .git): a test's
+    scratch copy never reads or opens an issue, whatever token its environment holds."""
+    from f7kit import observe
+    if not (ROOT / ".git").exists():
+        return None
+    return observe.github(env)
 
 
 def exit_code(record: dict, ok: bool) -> int:
