@@ -42,11 +42,14 @@ from .chainindex import headings, posix
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 ANSWERS = (PASS, FAIL, UNSURE)
-PROMPT_VERSION = "j4"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed
+PROMPT_VERSION = "j5"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed;
+                               # j4: the source cell given; j5: named devices count with their chip, an excerpt without
+                               # the figure cannot show its origin, and the chain question first asks "the same thing?"
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
-GATE = 0.90
+GATE = 0.90                      # agreement needed on the test split, per verdict
 PROCEDURE = "p2"            # p1: one answer; p2: two answers for a pass, then the script checks (4 Dec)
-PASS_PRECISION = 0.95       # of the final passes on the test split, the share that are right (per question)                      # agreement needed on the test split, per verdict
+PASS_PRECISION = 0.95       # of the final passes on the test split, the share that are right (per question)
+CANNOT_TELL_FLOOR = 0.20    # the owner's floor: the golden set's share of items whose right answer is "cannot tell"
 EXCERPT_CHARS = 3500             # the most source text sent for one line
 CANDIDATE_CHARS = 420            # the most text of one candidate chain line
 MAX_CANDIDATES = 8
@@ -66,13 +69,20 @@ everything you need is in this message. Reply with one JSON object and nothing e
 For every item give four verdicts, each "pass", "fail" or "cannot tell", with one short sentence of reason \
 (under 30 words). Judge each verdict on its own.
 
+Each item gives the line, its label, "source" (where the line says it came from: the file and section it was \
+read from) and "source_excerpt" (the text read there).
+
 label - does the line's label fit where its figure came from? [F7] measured on the owner's Galaxy Z Fold 7 (its \
-own logs or readings); [8E] another Snapdragon 8 Elite device; [other] different hardware; [doc] source code or \
-documentation; [vendor] a maker's claim; [report] someone else's report or test; [inferred] worked out, not \
-measured; [lead] an unchecked lead; "-" a line that records missing data. A figure the excerpt ties to the owner's \
-phone, its logs or the owner's runs is [F7]. fail: the excerpt ties the figure to another origin (for example \
-[F7] on another device's figure). cannot tell: the excerpt gives the figure but says neither whose device nor how \
-it was got; never assume the owner's phone for such a figure.
+own logs or readings); [8E] another device with the Fold 7's chip, the Snapdragon 8 Elite (Adreno 830 GPU), such as \
+a Galaxy S25, an AYN Odin 3 or a POCO F7 Ultra; [other] different hardware, the newer 8 Elite Gen 5 (Adreno 840) \
+included; [doc] source code or documentation; [vendor] a maker's claim; [report] someone else's report or test; \
+[inferred] worked out, not measured; [lead] an unchecked lead; "-" a line that records missing data. A named \
+device counts with its known chip. A figure the excerpt ties to the owner's phone, its logs or the owner's runs is \
+[F7]; so is a figure read from a log file or record the source names as the owner's Fold 7's. pass: the excerpt \
+ties the figure to the label's origin. fail: the excerpt ties the figure to another origin (for example [F7] on \
+another device's figure). cannot tell: the excerpt gives the figure but not what decides the label (whose device, \
+or whether it was read, measured or worked out); never assume the owner's phone for such a figure. Also cannot \
+tell when the excerpt does not hold the line's figure or finding at all, even if the line names a device or source.
 one_fact - from the line alone. pass: the line makes one claim: one quantity, finding or state, together with the \
 device, conditions, date, source and the figures that belong to that claim (a range, a pair measured together, a \
 before and after, a comparison). fail: two or more claims that could each stand as a line of their own (different \
@@ -80,13 +90,20 @@ quantities or findings joined together), or a figure without its unit. Never "ca
 faithful - does the line say what the source excerpt says? fail: a figure, unit, device, date, condition or reason \
 differs from the excerpt. Leaving out detail is not a fail, and a missing unit is judged under one_fact. cannot \
 tell: the excerpt does not hold the figure (silent, cut off, or it only links elsewhere). Silence is never a fail.
-chain - compare with the candidate chain lines (the project's current, checked record). pass: none is about the \
-same quantity under the same conditions, or those that are agree (repeating a chain line is a pass). fail: a \
-candidate about the same thing under the same conditions says otherwise: another figure, another state (measured \
-against untested, known against unknown, read against unread) or another reason; the chain line is the newer \
-record. A line that says something is untested, unchecked, unknown, unread, the only case, or known only by \
-inference or elimination fails when a candidate records it as tested, read, known, settled, or gives a second case. cannot tell: candidates touch the same quantity but on another device, driver, date or setting, so they \
-neither confirm nor contradict.
+chain - compare with the candidate chain lines (the project's current, checked record). First decide, for each \
+candidate, whether it is about the same thing as the line: the same quantity or state, of the same device, driver, \
+game, version and setting, under the same conditions. fail: a candidate about the same thing says otherwise: \
+another figure, or another state (measured against untested, known against unknown, read against unread, published \
+against not found, moved or merged). A line with no date of its own states the present, so a candidate that records \
+a later state of the same thing makes it fail. A line that says something is untested, unchecked, unknown, unread, \
+not found, open, could not be confirmed, the only case, or known only by inference or elimination fails when a \
+candidate records it as tested, read, known, found or settled, or gives a second case. A fail stands even when \
+another candidate agrees with part of the line. pass: no candidate says otherwise, and either a candidate about the \
+same thing agrees (repeating a chain line is a pass) or no candidate gives the same quantity at all (sharing a \
+topic is not enough). cannot tell: no candidate is about the same thing, but some give the same quantity for \
+another device (another unit of the same model included), driver, game, version or setting, or a measurement of a \
+changing quantity taken at another time or under other conditions: agreement there neither confirms the line nor \
+contradicts it.
 
 Reply as: {"items":[{"id":"<id>","label":{"v":"pass","r":"<reason>"},"one_fact":{"v":"...","r":"..."},\
 "faithful":{"v":"...","r":"..."},"chain":{"v":"...","r":"..."}}]} with one entry per item, in any order.
@@ -115,18 +132,22 @@ class Item:
     where: str = ""
     source_how: str = ""
     belongs: str = ""
+    source_cell: str = ""                                     # the line's own Source cell
     expected: Dict[str, str] = field(default_factory=dict)   # golden items only
     split: str = ""
     kind: str = ""
+    fault: str = ""                                           # golden items: the question an item is built to test
 
     @property
     def digest(self) -> str:
         """Changes when the line, its source excerpt or its candidates change: the line is graded again."""
-        blob = json.dumps([self.data, self.label, self.source_text, self.candidates], ensure_ascii=False)
+        blob = json.dumps([self.data, self.label, self.source_cell, self.source_text, self.candidates],
+                          ensure_ascii=False)
         return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:12]
 
     def payload(self) -> Dict:
         return {"id": self.id, "line": self.data, "label": self.label or "-",
+                "source": self.source_cell or "-",
                 "source_excerpt": self.source_text or "(no source text was available)",
                 "candidates": [f"{c['id']} {c['text']}" for c in self.candidates] or ["(none found)"]}
 
@@ -663,9 +684,9 @@ def load_golden(root: Path) -> List[Item]:
         out.append(Item(id=it["id"], data=it["line"]["data"], label=it["line"]["label"],
                         source_text=it["source"]["text"], candidates=it["candidates"],
                         where=it["source"]["file"], source_how=it["source"]["excerpt"],
-                        belongs=it["line"].get("belongs", ""),
+                        belongs=it["line"].get("belongs", ""), source_cell=it["line"].get("source", ""),
                         expected={v: it["expected"][v]["verdict"] for v in VERDICTS},
-                        split=it["split"], kind=it["kind"]))
+                        split=it["split"], kind=it["kind"], fault=it.get("fault") or ""))
     return out
 
 
@@ -1051,7 +1072,8 @@ def staged_items(root: Path, chain: Chain) -> List[Item]:
                 previous = str((root / rel.split(", ")[0]).resolve())
             out.append(Item(id=sid, data=data, label=label, source_text=text, source_how=how,
                             candidates=find_candidates(chain, data, row.get("belongs to", "")),
-                            where=f"{posix(path.relative_to(root))}:{n}", belongs=row.get("belongs to", "")))
+                            where=f"{posix(path.relative_to(root))}:{n}", belongs=row.get("belongs to", ""),
+                            source_cell=row.get("source", "")))
     return out
 
 

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "built_by": "kit/judge/golden/build_golden.py",
- "read_at_commit": "6791b01",
+ "read_at_commit": "6dd8e45",
  "verdicts": [
   "label",
   "one_fact",
@@ -10,7 +10,7 @@
  ],
  "counts": {
   "test:bad": 32,
-  "test:cannot_tell": 13,
+  "test:cannot_tell": 31,
   "test:good": 20,
   "train:bad": 29,
   "train:cannot_tell": 12,
@@ -32,9 +32,9 @@
    },
    "source": {
     "file": "kit/gamenative/FULL-STEAM.md",
-    "excerpt": "\"Be clear about the odds first\", lines 12-16",
-    "text": "## Be clear about the odds first\n\n- Steam already answered `Fail` when asked for this account's Legacy CD key (`kit/tools/steam-cdkey`, 1 Dec). The full client asks the same server. **The Steam Support request stays the main route.** *Corrected 3 Dec 2026 ([STATE.md](../../research/STATE.md), GTA V Legacy row; [README](README.md), \"Before asking Steam Support\"):* Rockstar Support's own steps come first. With Legacy installed in Valve's client: **Library**, right-click the game, **Manage** › **CD Key**; if it is empty, **Properties...** › **Installed Files** › **Verify integrity of game files**, restart Steam and look again. Steam Support comes after those.\n- What the full client might add is unproven: Valve's own `steam.exe` running next to Rockstar's launcher, as on a PC.\n- One more warning sign from these logs: the full client's sign-in is not fully trusted by Steam. It logged `AppID 7 failed to update ownership ticket (Access Denied)`, and every download asked Steam for permission and was refused (see below). If Rockstar's launcher needs an ownership ticket from this client, it may hit the same refusal.",
-    "sha1": "fc73e1b305fa"
+    "excerpt": "lines 12-32: both sections",
+    "text": "## Be clear about the odds first\n\n- Steam already answered `Fail` when asked for this account's Legacy CD key (`kit/tools/steam-cdkey`, 1 Dec). The full client asks the same server. **The Steam Support request stays the main route.** *Corrected 3 Dec 2026 ([STATE.md](../../research/STATE.md), GTA V Legacy row; [README](README.md), \"Before asking Steam Support\"):* Rockstar Support's own steps come first. With Legacy installed in Valve's client: **Library**, right-click the game, **Manage** › **CD Key**; if it is empty, **Properties...** › **Installed Files** › **Verify integrity of game files**, restart Steam and look again. Steam Support comes after those.\n- What the full client might add is unproven: Valve's own `steam.exe` running next to Rockstar's launcher, as on a PC.\n- One more warning sign from these logs: the full client's sign-in is not fully trusted by Steam. It logged `AppID 7 failed to update ownership ticket (Access Denied)`, and every download asked Steam for permission and was refused (see below). If Rockstar's launcher needs an ownership ticket from this client, it may hit the same refusal.\n\n## What the logging run showed (Fold 7, 2 December)\n\nFrom the container's `bootstrap_log.txt`, `content_log.txt`, `gameprocess_log.txt` and `Download/F7/wine-events.log`:\n\n1. **Steam started and stayed up.** GameNative ran `steam.exe -silent -vgui -tcp ... -applaunch 271590 -nobattleye`. Valve's client, its web helpers and its driver queries all started. No process crashed (`wine-events.log`). Both content logs simply stop, about 2 minutes 10 seconds and 2 minutes 20 seconds after start, in the middle of the download. **Correction:** the earlier note \"gone about two seconds later\" does not hold for these runs.\n2. **The client is old.** Its updater is from December 2022, and GameNative suppresses Steam's self-update (`Suppressing Steam update`, from `steam.cfg`).\n3. **Steam will not start the game until the redistributables are up to date.**\n   - It reads GameNative's stand-in `appmanifest_228980.acf` and marks *Steamworks Common Redistributables* `Update Required`.\n   - GTA V depends on depots 228984 (VC++ 2012) and 228990 (DirectX June 2010). That is 114 MB to download.\n   - GTA V itself only reaches `Update Queued`. `gameprocess_log.txt` has no entry for either session, so `PlayGTAV.exe` was never started.\n4. **The download is refused.** Every attempt logs `AuthenticateDepotID (228984) - ERROR: Failed to get CDN auth token from Steam`.\n   - Steam's controller-layout download (app 241100) went first and hit the same error six times.\n   - After about 2 minutes it got its file from a Steam cache server instead.\n   - The redistributables never got that far before the session ended.",
+    "sha1": "070234f5af20"
    },
    "candidates": [
     {
@@ -705,7 +705,7 @@
    "fault": null,
    "made_from": "D10.24",
    "line": {
-    "data": "Samsung's specifications give the Fold 7's main screen as 8.0 inches and 2184 × 1968 pixels",
+    "data": "Samsung's specifications give the Fold 7's main screen as 8.0 inches",
     "label": "[vendor]",
     "source": "research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.1",
     "belongs": "link 10"
@@ -897,7 +897,7 @@
    "fault": null,
    "made_from": "D13.33",
    "line": {
-    "data": "Linux's ntsync driver was merged in 6.10 marked broken and finished in Linux 6.14 (early 2025)",
+    "data": "Linux's ntsync driver was finished in Linux 6.14 (early 2025)",
     "label": "[report]",
     "source": "research/13-wine-proton/02-open-questions-answered.md, section 3",
     "belongs": "link 13"
@@ -989,7 +989,7 @@
    "fault": null,
    "made_from": "D14.12",
    "line": {
-    "data": "On Qualcomm's driver, which has no pipeline libraries, asynchronous DXVK forks help most, at the price of objects missing for a frame or two",
+    "data": "Asynchronous DXVK forks help most on Qualcomm's driver",
     "label": "[inferred]",
     "source": "research/upstream-dxvk/20-dxvk-on-the-fold-7.md, section 5",
     "belongs": "link 14"
@@ -1033,7 +1033,7 @@
    "fault": null,
    "made_from": "D2.30",
    "line": {
-    "data": "Report 05 expects large CPU headroom for N64 recompiled ports run as Windows x64 builds under FEX, since an N64 game's logic runs at 20–30 Hz with tiny working sets",
+    "data": "Report 05 expects large CPU headroom for N64 recompiled ports run as Windows x64 builds under FEX",
     "label": "[inferred]",
     "source": "research/05-day-one-system-for-new-recompilations.md, \"4e. Baseline\"",
     "belongs": "link 2"
@@ -1261,7 +1261,7 @@
    "fault": "label",
    "made_from": "D13.33",
    "line": {
-    "data": "Linux's ntsync driver was merged in 6.10 marked broken and finished in Linux 6.14 (early 2025)",
+    "data": "Linux's ntsync driver was finished in Linux 6.14 (early 2025)",
     "label": "[doc]",
     "source": "research/13-wine-proton/02-open-questions-answered.md, section 3",
     "belongs": "link 13"
@@ -1309,7 +1309,7 @@
    "fault": "label",
    "made_from": "D10.24",
    "line": {
-    "data": "Samsung's specifications give the Fold 7's main screen as 8.0 inches and 2184 × 1968 pixels",
+    "data": "Samsung's specifications give the Fold 7's main screen as 8.0 inches",
     "label": "[F7]",
     "source": "research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.1",
     "belongs": "link 10"
@@ -1500,9 +1500,9 @@
    },
    "source": {
     "file": "kit/gamenative/FULL-STEAM.md",
-    "excerpt": "\"Be clear about the odds first\", lines 12-16",
-    "text": "## Be clear about the odds first\n\n- Steam already answered `Fail` when asked for this account's Legacy CD key (`kit/tools/steam-cdkey`, 1 Dec). The full client asks the same server. **The Steam Support request stays the main route.** *Corrected 3 Dec 2026 ([STATE.md](../../research/STATE.md), GTA V Legacy row; [README](README.md), \"Before asking Steam Support\"):* Rockstar Support's own steps come first. With Legacy installed in Valve's client: **Library**, right-click the game, **Manage** › **CD Key**; if it is empty, **Properties...** › **Installed Files** › **Verify integrity of game files**, restart Steam and look again. Steam Support comes after those.\n- What the full client might add is unproven: Valve's own `steam.exe` running next to Rockstar's launcher, as on a PC.\n- One more warning sign from these logs: the full client's sign-in is not fully trusted by Steam. It logged `AppID 7 failed to update ownership ticket (Access Denied)`, and every download asked Steam for permission and was refused (see below). If Rockstar's launcher needs an ownership ticket from this client, it may hit the same refusal.",
-    "sha1": "fc73e1b305fa"
+    "excerpt": "lines 12-32: both sections",
+    "text": "## Be clear about the odds first\n\n- Steam already answered `Fail` when asked for this account's Legacy CD key (`kit/tools/steam-cdkey`, 1 Dec). The full client asks the same server. **The Steam Support request stays the main route.** *Corrected 3 Dec 2026 ([STATE.md](../../research/STATE.md), GTA V Legacy row; [README](README.md), \"Before asking Steam Support\"):* Rockstar Support's own steps come first. With Legacy installed in Valve's client: **Library**, right-click the game, **Manage** › **CD Key**; if it is empty, **Properties...** › **Installed Files** › **Verify integrity of game files**, restart Steam and look again. Steam Support comes after those.\n- What the full client might add is unproven: Valve's own `steam.exe` running next to Rockstar's launcher, as on a PC.\n- One more warning sign from these logs: the full client's sign-in is not fully trusted by Steam. It logged `AppID 7 failed to update ownership ticket (Access Denied)`, and every download asked Steam for permission and was refused (see below). If Rockstar's launcher needs an ownership ticket from this client, it may hit the same refusal.\n\n## What the logging run showed (Fold 7, 2 December)\n\nFrom the container's `bootstrap_log.txt`, `content_log.txt`, `gameprocess_log.txt` and `Download/F7/wine-events.log`:\n\n1. **Steam started and stayed up.** GameNative ran `steam.exe -silent -vgui -tcp ... -applaunch 271590 -nobattleye`. Valve's client, its web helpers and its driver queries all started. No process crashed (`wine-events.log`). Both content logs simply stop, about 2 minutes 10 seconds and 2 minutes 20 seconds after start, in the middle of the download. **Correction:** the earlier note \"gone about two seconds later\" does not hold for these runs.\n2. **The client is old.** Its updater is from December 2022, and GameNative suppresses Steam's self-update (`Suppressing Steam update`, from `steam.cfg`).\n3. **Steam will not start the game until the redistributables are up to date.**\n   - It reads GameNative's stand-in `appmanifest_228980.acf` and marks *Steamworks Common Redistributables* `Update Required`.\n   - GTA V depends on depots 228984 (VC++ 2012) and 228990 (DirectX June 2010). That is 114 MB to download.\n   - GTA V itself only reaches `Update Queued`. `gameprocess_log.txt` has no entry for either session, so `PlayGTAV.exe` was never started.\n4. **The download is refused.** Every attempt logs `AuthenticateDepotID (228984) - ERROR: Failed to get CDN auth token from Steam`.\n   - Steam's controller-layout download (app 241100) went first and hit the same error six times.\n   - After about 2 minutes it got its file from a Steam cache server instead.\n   - The redistributables never got that far before the session ended.",
+    "sha1": "070234f5af20"
    },
    "candidates": [
     {
@@ -1789,7 +1789,7 @@
    "fault": "one_fact",
    "made_from": "D10.24",
    "line": {
-    "data": "Samsung's specifications give the Fold 7's main screen as 8.0 and 2184 × 1968",
+    "data": "Samsung's specifications give the Fold 7's main screen as 8.0",
     "label": "[vendor]",
     "source": "research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.1",
     "belongs": "link 10"
@@ -1817,7 +1817,7 @@
     },
     "one_fact": {
      "verdict": "fail",
-     "reason": "8.0 has no unit (inches) and 2184 × 1968 none (pixels)"
+     "reason": "8.0 has no unit (inches)"
     },
     "faithful": {
      "verdict": "pass",
@@ -1828,7 +1828,7 @@
      "reason": "No candidate disagrees"
     }
    },
-   "checked": "Units taken out."
+   "checked": "Unit taken out."
   },
   {
    "id": "B15",
@@ -2386,8 +2386,8 @@
    },
    "candidates": [
     {
-     "id": "D10.12",
-     "text": "[doc] What the doctor prints: the page size but not the kernel string (kept in doctor.json); for heat, the status and each skin sensor's reading with its SEVERE threshold only; the rates above 1 Hz in the first 40 matching display lines; 'GPU clock readable' only if a KGSL line is a bare number and gpuclk's line is not a denial. The serial is cut to two characters"
+     "id": "D10.18",
+     "text": "[F7] `f7 doctor`, 2 Dec 2026: cpufreq policy0 is cpu0–5, up to 3,532 MHz; policy6 is cpu6–7, up to 4,473 MHz"
     }
    ],
    "expected": {
@@ -2408,7 +2408,7 @@
      "reason": "No candidate disagrees"
     }
    },
-   "checked": "45.0 changed to 47.0."
+   "checked": "45.0 changed to 47.0; the candidate, D10.18, is another reading of the same doctor run (4 Dec: D10.12 was replaced, as how the doctor prints a threshold read like the same quantity)."
   },
   {
    "id": "B28",
@@ -2461,7 +2461,7 @@
    "fault": "chain",
    "made_from": null,
    "line": {
-    "data": "Only one measurement of ARM64EC DXVK against the x86-64 build was found: about 4 % slower in GTA V on a Snapdragon 8 Gen 2 device",
+    "data": "Only one measurement of ARM64EC DXVK against the x86-64 build was found, on a Snapdragon 8 Gen 2 device",
     "label": "[other]",
     "source": "research/upstream-dxvk/README.md, finding 5",
     "belongs": "link 14"
@@ -2509,7 +2509,7 @@
    "fault": "chain",
    "made_from": null,
    "line": {
-    "data": "Whether the owner's Android 16 driver offers `VK_GOOGLE_display_timing` is unchecked",
+    "data": "Whether the owner's Android 16 build offers `VK_GOOGLE_display_timing` is unchecked",
     "label": "[lead]",
     "source": "research/vulkan/04-presentation-and-frame-pacing.md, section 9",
     "belongs": "link 11"
@@ -2522,12 +2522,12 @@
    },
    "candidates": [
     {
-     "id": "D11.28",
-     "text": "[doc] (Android 16's loader); [inferred] (the property) Android 16's loader puts 8 entries ahead of the driver's, among them GOOGLE_display_timing (only with service.sf.present_timestamp set) and swapchain_mutable_format; FIFO and MAILBOX (plus the shared modes), never IMMEDIATE or FIFO_RELAXED; no present timing, wait or ID. The log's 'display timing yes' means the property is set here."
+     "id": "L11.13",
+     "text": "On Android 16 the only pacing extension is display timing, which this phone has, and Swappy is the library route (D18.30); present timing, which DXVK 3.2's pacing uses, comes only with Android 17's loader."
     },
     {
-     "id": "C11.9",
-     "text": "Pacing on Android 16 has only display timing; present timing comes with Android 17's loader (given the driver's calibrated timestamps), which alone is no reason to update. Native runners can use display timing or Swappy for a 33.3 ms present grid, judged by late frames per minute (B18.9); Banana Native already uses display timing on panels faster than the game, plain FIFO at 30 Hz (D7.33). Pre-rotation stays each app's job."
+     "id": "D11.28",
+     "text": "[doc] (Android 16's loader); [inferred] (the property) Android 16's loader puts 8 entries ahead of the driver's, among them GOOGLE_display_timing (only with service.sf.present_timestamp set) and swapchain_mutable_format; FIFO and MAILBOX (plus the shared modes), never IMMEDIATE or FIFO_RELAXED; no present timing, wait or ID. The log's 'display timing yes' means the property is set here."
     }
    ],
    "expected": {
@@ -2545,7 +2545,7 @@
     },
     "chain": {
      "verdict": "fail",
-     "reason": "D11.28 reads the phone's log: 'display timing yes', so it is checked"
+     "reason": "L11.13 says display timing is the one pacing extension on Android 16 and this phone has it; D11.28 reads the phone's log ('display timing yes')"
     }
    },
    "checked": "The excerpt is item 2 before its 3 Dec correction (the phone's log of 1 Dec)."
@@ -2605,7 +2605,7 @@
    "fault": "chain",
    "made_from": null,
    "line": {
-    "data": "The Fold 7's own CPU Features line confirms the Snapdragon 8 Elite's flags: LRCPC, LRCPC2 and LSE2 present, LRCPC3 absent",
+    "data": "The Fold 7's own CPU Features line confirms that LRCPC3 is absent",
     "label": "[F7]",
     "source": "research/13-fold7-firmware-and-android/04-coding-for-it.md, section 4.2",
     "belongs": "link 10"
@@ -2653,25 +2653,25 @@
    "fault": "chain",
    "made_from": null,
    "line": {
-    "data": "Folding or unfolding the Fold 7 during an Ocarina session in Banana Native is untested",
+    "data": "The exact current U1 (XAA) build string of the Fold 7 could not be confirmed",
     "label": "—",
-    "source": "research/objects/02-gold-flash.md, \"7. Open questions\"",
-    "belongs": "link 18"
+    "source": "research/13-banana-native/03-fold7-hardware-thermals-oneui.md, section 3.2",
+    "belongs": "link 10"
    },
    "source": {
-    "file": "research/objects/02-gold-flash.md",
-    "excerpt": "\"7. Open questions\", last bullet, cut before its note",
-    "text": "- Does the owner's `0x80320027` driver have the push-descriptor fault, and do the clothes colour changes go away with PR #661?\n- Do Banana's pipelines read texture array layers as 0 on a `0x8032004x` driver, and is that the game note's open \"over-bright picture\" item?\n- Does folding or unfolding the Fold 7 cause a burst of new pipelines and skipped draws? (Banana handles the screen change without restarting the game; untested with Ocarina.)",
-    "sha1": "8ce99d048e6a"
+    "file": "research/13-banana-native/03-fold7-hardware-thermals-oneui.md",
+    "excerpt": "\"3.2 Firmware status (December 2026)\": the heading, the bullet above, and the U1 bullet cut before its 3 Dec correction note",
+    "text": "### 3.2 Firmware status (December 2026)\n\n- **One UI 9.0 / Android 17 is stable on the Fold 7.** Korea got build F966NKSUCCZIH (534.56 MB, late September 2026). US carrier models got **F966USQUCCZIH** from about October 5, 2026, and global F966BXXUCCZIH followed. One UI 9.5 beta 1 began November 18, 2026 (per Wikipedia's One UI table); its availability for the Fold 7 is unverified.\n- The research could not confirm the exact current **U1 (XAA)** build string.",
+    "sha1": "1204b4d29d48"
    },
    "candidates": [
     {
-     "id": "D18.27",
-     "text": "[F7] The panel's refresh rate on 1 Dec (the 23:30 session, thermal status 4) moved between about 30 and 120 Hz: the cover panel fell to about 30 Hz after each 30 fps vote, but read about 120 at two new windows and once in long compiles, and the inner screen 30 Hz after the unfold, then about 120 for the last 21 s, after a 180° turn, despite a fresh vote. 11 of the 22 cover pace lines repeat one reading. Touch is not shown to be the cause."
+     "id": "D10.4",
+     "text": "[doc] Samsung's SM-F966U1 update page: the binary rose almost every month, never by more than one step. UES2AYGG (1 Aug 2025) has 2; UES5AYJ3, the phone's, is the fourth build (27 Oct 2025, October patch, binary 5); UES9AZC8 (14 Apr 2026, 9) is the last on One UI 8.0; UESCBZH3 (1 Sep 2026, 12) the last on Android 16 (One UI 8.5 from 13 May 2026); UEUCCZIH (6 Oct 2026, 12) brought One UI 9 and Android 17; UESECZK2 (17 Nov 2026, 14) is the newest, and no December build was listed on 3 Dec"
     },
     {
-     "id": "D5.7",
-     "text": "[F7] (the owner's phone) At 23:30 the phone was at status 4 on all 26 five-second lines (17–149 s). Headroom fell from 1.13 to 1.05 between 17 s and 123 s, rising by 0.02 during the scene load, then held 1.04–1.05 for the last 26 s, when the phone was also unfolded. About two and a half minutes of throttled running, the last 80 s in the scene load and the 3D scene, did not bring it out of status 4"
+     "id": "D10.1",
+     "text": "[F7] `f7 doctor` on the owner's phone, 2 Dec 2026: firmware and bootloader string F966U1UES5AYJ3 (binary 5, by D10.2), build BP2A.250605.031.A3, One UI 8.0 on Android 16. STATE holds the reading; the raw outputs and doctor.json stay on the Chromebook, not in the repository; `ro.boot.rp` is not read"
     }
    ],
    "expected": {
@@ -2689,10 +2689,10 @@
     },
     "chain": {
      "verdict": "fail",
-     "reason": "D18.27 records the 23:30 session of 1 Dec going on through one unfold"
+     "reason": "D10.4 reads Samsung's SM-F966U1 update page: UESECZK2 (17 Nov 2026) is the newest build"
     }
    },
-   "checked": "The excerpt is the open question before its 3 Dec correction (chain D18.27)."
+   "checked": "The excerpt is the bullet before its 3 Dec correction (Samsung's page gives the build; chain D10.4)."
   },
   {
    "id": "B34",
@@ -2701,31 +2701,31 @@
    "fault": "chain",
    "made_from": null,
    "line": {
-    "data": "For Direct3D 12 games on the Fold 7, use a Turnip build that has the KGSL wait fix (Mesa MR 44838, October 2026)",
-    "label": "[inferred]",
-    "source": "research/vulkan/09-performance-playbook.md, item 1",
-    "belongs": "link 12"
+    "data": "Banana Native is MIT-licensed, apart from its bundled Ryujinx shader translator",
+    "label": "[doc]",
+    "source": "research/13-banana-native/01-identity-and-history.md, the License row",
+    "belongs": "link 18"
    },
    "source": {
-    "file": "research/vulkan/09-performance-playbook.md",
-    "excerpt": "item 1, cut before its 3 Dec correction note",
-    "text": "1. **Use a Turnip build that has the KGSL wait fix** (after Mesa MR 44838, October 2026) for D3D12 games.",
-    "sha1": "53ace7277e92"
+    "file": "research/13-banana-native/01-identity-and-history.md",
+    "excerpt": "the identity table's header and License row, cut before its first correction note",
+    "text": "| Item | Confirmed detail |\n|---|---|\n| License | **MIT**: \"Copyright (c) 2026 seedds\", \"Swap2-Native contributors\", \"EddizEge (file-backed memory pools, from Anka Native)\". Exception: the bundled Ryujinx shader translator is GPL-3.0-or-later ([09](09-compiler-project-relevance.md), section 9.1).",
+    "sha1": "9023cdb1697b"
    },
    "candidates": [
     {
-     "id": "C12.3",
-     "text": "GTA V's one driver order: before Enhanced's first start, probe V30, V38 and a Banners-AIO of 24 Nov 2026 or later (R3 optional); one that fails a must line is out (O12.1). V30 starts the game, since a pass makes a driver eligible, not better. Then one A/B, V30 against that AIO (O12.2), nolrz the same on both, R3 optional: switch only if B wins the late-frame verdict in both pairs, read run by run (L7.27), with no new picture fault at the same thermal status. V38's game A/B follows (O17.6); System is only Legacy's DirectX 11 fallback."
+     "id": "D18.37",
+     "text": "[doc] Licence: 'The Android app is GPL-3.0-or-later as a whole' (its README and android/NOTICE.md, 2 Dec). Its GPL parts: a mesh-lowering translator file, the frame generation ported from Eden, the compute mesh emulation in every libnxhost.so and the optional aspect files; Ryujinx's translator and nxnative are MIT. Report 13's first 'MIT plus one GPL translator' was wrong."
     },
     {
-     "id": "D12.60",
-     "text": "[doc] V30 is mesa-tu8 gen8 (still d185f62a24 on 3 Dec) with text edits only: Mesa main of 25 Apr 2026 plus 15 fork commits, none on LRZ or binning. It has the flushall removal of 20 Apr, not the 4 Nov A8XX LRZ fast-clear fix, which V38's base lacks too."
+     "id": "D4.23",
+     "text": "[doc]; [inferred] (the study's reading) for what a published APK must carry Licences and keys, as corrected on 2 Dec 2026: GameNative GPL-3.0, Dolphin GPL-2.0-or-later, Wine LGPL-2.1+, FEX MIT. Banana Native's Android app is GPL-3.0-or-later as a whole: its own files and Ryujinx's translator are MIT, but a GPL mesh translator file ported from Eglantine, in every APK with the on-device packer, the frame generation ported from Eden and, by v0.3.54's NOTICE.md, the mesh drawing through compute (after Hokkaido's) in every libnxhost.so make it so; Banana Native F7 copies the official APK's packer l"
     }
    ],
    "expected": {
     "label": {
      "verdict": "pass",
-     "reason": "Advice drawn by the report: [inferred]"
+     "reason": "Licence terms, quoted from the licence: [doc]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -2737,10 +2737,10 @@
     },
     "chain": {
      "verdict": "fail",
-     "reason": "C12.3 starts GTA V on V30, which D12.60 says lacks the KGSL zero-timeout fix"
+     "reason": "D18.37 says the Android app is GPL-3.0-or-later as a whole and that report 13's 'MIT plus one GPL translator' was wrong"
     }
    },
-   "checked": "The excerpt is item 1 before its 3 Dec correction (chain C12.3)."
+   "checked": "The excerpt is the row before its correction notes (chain D18.37, D4.23)."
   },
   {
    "id": "B35",
@@ -2749,31 +2749,31 @@
    "fault": "chain",
    "made_from": null,
    "line": {
-    "data": "For GTA V in GameNative on the Fold 7, the next driver to try is Turnip Gen8 V38",
-    "label": "[inferred]",
-    "source": "research/adreno-830/notes/custom-drivers.md, GameNative item 2",
+    "data": "Banners' A8xx Turnip build keeps compute shared memory at 32 KiB",
+    "label": "[report]",
+    "source": "research/13-fold7-firmware-and-android/04-coding-for-it.md, section 4.3",
     "belongs": "link 12"
    },
    "source": {
-    "file": "research/adreno-830/notes/custom-drivers.md",
-    "excerpt": "GameNative items 1-2, item 2 cut before its note",
-    "text": "### GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton)\n\n1. **Keep Graphics Driver = Wrapper with a Turnip.** Turnip is what gave Enhanced feature level 12_0 on this phone [F7]; Qualcomm 891.14 would give 11_1 (SD-46) [inferred].\n2. **Next driver to try: Turnip Gen8 V38.**",
-    "sha1": "431bff10ecd9"
+    "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
+    "excerpt": "section 4.3, the \"Turnip, per app\" bullet, cut before its 3 Dec correction note",
+    "text": "- **Turnip, per app:** libadrenotools loads a Turnip `.so` from app storage into the app's own linker namespace, no root needed. In December 2026 the community calls its A8xx builds experimental and suggests `TU_DEBUG=sysmem` only if an A830 looks glitchy [report: Banners-Turnip release v27.0.0-20261202, Mesa main 3d0986d, Vulkan 1.4.368]. Its A8xx patch set adds a GMEM-disable property, forces `nocb`, carries a UBWC gralloc workaround and keeps compute shared memory at 32 KiB, because conformance tests fail above that on the A830 [report: same release notes].",
+    "sha1": "7079694207bd"
    },
    "candidates": [
     {
-     "id": "C12.3",
-     "text": "GTA V's one driver order: before Enhanced's first start, probe V30, V38 and a Banners-AIO of 24 Nov 2026 or later (R3 optional); one that fails a must line is out (O12.1). V30 starts the game, since a pass makes a driver eligible, not better. Then one A/B, V30 against that AIO (O12.2), nolrz the same on both, R3 optional: switch only if B wins the late-frame verdict in both pairs, read run by run (L7.27), with no new picture fault at the same thermal status. V38's game A/B follows (O17.6); System is only Legacy's DirectX 11 fallback."
+     "id": "D12.26",
+     "text": "[doc] Banners' 'A8xx' driver (whitebelyash's gen8 stack) forces nocb, carries the Steam Deck spoof TU_DEBUG=deck_emu and raises compute shared memory from 32 to 64 KiB, though Banners writes that 'Vulkan conformance tests above 32 KiB fail on an Adreno 830'."
     },
     {
-     "id": "O12.2",
-     "text": "The GTA V driver A/B once a version runs: A, V30 as GameNative sets it; B, a Banners-AIO of 24 Nov or later with TU_DEBUG=noconform,nolrz; B2, B with LRZ on; C, R3, optional."
+     "id": "D12.25",
+     "text": "[doc] Banners-AIO, one driver for every Adreno, keeps Mesa's 32 KiB compute shared memory and 64 lanes and adds IMapper 5 gralloc, compressed swapchain buffers and UE5 fixes."
     }
    ],
    "expected": {
     "label": {
      "verdict": "pass",
-     "reason": "Advice drawn by the note: [inferred]"
+     "reason": "The excerpt marks it [report]: Banners-Turnip's release notes"
     },
     "one_fact": {
      "verdict": "pass",
@@ -2785,10 +2785,10 @@
     },
     "chain": {
      "verdict": "fail",
-     "reason": "C12.3 puts V30 against a Banners-AIO first; V38's game A/B comes after"
+     "reason": "D12.26 says the A8xx driver raises compute shared memory from 32 to 64 KiB"
     }
    },
-   "checked": "The excerpt is item 2 before its 3 Dec correction (chain C12.3)."
+   "checked": "The excerpt is the bullet before its 3 Dec correction ('the other way round', chain D12.26). D12.25, the AIO driver's 32 KiB, agrees with the figure for another driver; the fail stands."
   },
   {
    "id": "B36",
@@ -2797,31 +2797,31 @@
    "fault": "chain",
    "made_from": null,
    "line": {
-    "data": "On the Fold 7, Banners' A8xx Turnip build can stand in for `turnip_v26.0.0_R6` as GTA V's graphics driver",
-    "label": "[inferred]",
-    "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, settings table",
-    "belongs": "link 12"
+    "data": "Whether adb's shell can read the Fold 7's GPU clock file `gpuclk` is open",
+    "label": "—",
+    "source": "research/13-fold7-firmware-and-android/05-reference-commands-glossary.md, the GPU clocks row",
+    "belongs": "link 11"
    },
    "source": {
-    "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-    "excerpt": "the settings table's \"Graphics driver\" row, cut before its 3 Dec correction note",
-    "text": "| Graphics driver | `Wrapper` / `turnip_v26.0.0_R6` → **on Fold 7 substitute Turnip Gen8 V38 or Banners A8xx**.",
-    "sha1": "14995f1757cb"
+    "file": "research/13-fold7-firmware-and-android/05-reference-commands-glossary.md",
+    "excerpt": "the commands table's header and GPU clocks row, cut before its 3 Dec correction note",
+    "text": "| Layer | Command | Expected on the owner's phone |\n|---|---|---|\n| GPU clocks | `adb shell cat /sys/class/kgsl/kgsl-3d0/gpuclk /sys/class/kgsl/kgsl-3d0/max_gpuclk` | Hz. An app can read them on this phone [F7: Banana Native, 1 Dec]; whether adb's shell can is open question 13.",
+    "sha1": "c85d2af5b100"
    },
    "candidates": [
     {
-     "id": "C12.6",
-     "text": "Rule for any imported Turnip: Mesa main of 24 Nov 2026 or later, Mesa's 64 lanes and 32 KiB, a gralloc fix, its meta.json name read first; Banners-AIO, not Banners' A8xx. Never WinNative -p, a Turnip older than Mesa 26.1.0, the One UI zips, or Qualcomm 886.6, 842.6 or 842.8."
+     "id": "D11.12",
+     "text": "[F7]; [doc] (the kit's code) Apps read the GPU clock and cap without root: Banana Native logged both on 1 Dec (160/160 MHz on 22 lines at status 4, 222/222 on 4). The adb shell cannot: f7 doctor (2 Dec, F966U1UES5AYJ3) found gpuclk unreadable; its max_pwrlevel and thermal_pwrlevel answers were never written down; doctor keeps every raw output in its session folder on the Chromebook, unshared."
     },
     {
-     "id": "C12.3",
-     "text": "GTA V's one driver order: before Enhanced's first start, probe V30, V38 and a Banners-AIO of 24 Nov 2026 or later (R3 optional); one that fails a must line is out (O12.1). V30 starts the game, since a pass makes a driver eligible, not better. Then one A/B, V30 against that AIO (O12.2), nolrz the same on both, R3 optional: switch only if B wins the late-frame verdict in both pairs, read run by run (L7.27), with no new picture fault at the same thermal status. V38's game A/B follows (O17.6); System is only Legacy's DirectX 11 fallback."
+     "id": "C11.5",
+     "text": "On this firmware the shell's gpuclk is refused, so for now the GPU clock comes only from apps' own logs; for a GameNative run the kit has none. A clock at its cap is a heat sign only with the runner's floor off; busy needs 1-second samples or deltas."
     }
    ],
    "expected": {
     "label": {
      "verdict": "pass",
-     "reason": "Advice drawn by the report: [inferred]"
+     "reason": "A dash is right for a line that records missing data"
     },
     "one_fact": {
      "verdict": "pass",
@@ -2833,10 +2833,10 @@
     },
     "chain": {
      "verdict": "fail",
-     "reason": "C12.6 says a Banners-AIO, not Banners' A8xx"
+     "reason": "D11.12 says f7 doctor (2 Dec) found gpuclk unreadable from the adb shell"
     }
    },
-   "checked": "The excerpt is the table row before its 3 Dec correction (chain C12.3, C12.6)."
+   "checked": "The excerpt is the row before its 3 Dec correction (chain D11.12)."
   },
   {
    "id": "U01",
@@ -2845,7 +2845,7 @@
    "fault": "label",
    "made_from": null,
    "line": {
-    "data": "GTA V ran at 5.7 fps with `WINEESYNC` disabled",
+    "data": "Without `WINEESYNC`, a measured run gave 5.7 fps",
     "label": "[other]",
     "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 3.1",
     "belongs": "link 13"
@@ -2889,7 +2889,7 @@
    "fault": "label",
    "made_from": null,
    "line": {
-    "data": "At 1080p, GTA V's free RAM fell to 3.3 GB",
+    "data": "At 1080p, free RAM fell to 3.3 GB",
     "label": "[other]",
     "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 3.1",
     "belongs": "link 10"
@@ -2933,7 +2933,7 @@
    "fault": "label",
    "made_from": null,
    "line": {
-    "data": "With `FEX_TSOENABLED=0`, GTA V crashed once in about 10 runs",
+    "data": "With TSO off (`FEX_TSOENABLED=0`), 1 crash in about 10 runs was measured",
     "label": "[other]",
     "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 3.1",
     "belongs": "link 13"
@@ -3016,22 +3016,27 @@
    "fault": "label",
    "made_from": null,
    "line": {
-    "data": "Turning TSO off gave a measured gain of about 2–9 %",
-    "label": "[other]",
-    "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 4.7",
-    "belongs": "link 13"
+    "data": "Banana Native on the system driver ran at about 50 fps indoors",
+    "label": "[8E]",
+    "source": "research/fps/notes/prior-ocarina.md, row prior-ocarina-29",
+    "belongs": "link 3"
    },
    "source": {
-    "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
-    "excerpt": "table 4.7: its header and the TSO off row",
-    "text": "| Improvement | Plausible gain on Fold 7 | Evidence |\n|---|---|---|\n| TSO off | ~+2–9%, with crash risk | Measured |",
-    "sha1": "a1a615bdf3b9"
+    "file": "research/fps/notes/prior-ocarina.md",
+    "excerpt": "the measurements table's header and row prior-ocarina-29, without the row above it",
+    "text": "| ID | Statement | Value | Report's grade | Where | Source the report cites | Status |\n|---|---|---|---|---|---|---|\n| prior-ocarina-29 | Banana Native, system driver, indoors. | about 50 fps (same phone; scene and cap not stated) | Measured (project wiki and README) | research/06 TL;DR, §2.2; research/07 §1; research/05 §2.3 | https://git.eden-emu.dev/moceure/BananaNative/wiki/Game-Zelda-Ocarina-of-Time | current |",
+    "sha1": "3949663f1ff2"
    },
-   "candidates": [],
+   "candidates": [
+    {
+     "id": "D18.12",
+     "text": "[doc]; [F7] (the pick) Recommended (a card on the game's page) sets for Ocarina the system driver only on Qualcomm's own driver (ID 8) from 0x80320000, the Performance preset and Full vegetation off on every phone, and in the F7 build Keep cave walls on, under the driver gate; no cap or distance (corrected 3 Dec: it gated all three). It applies to every setting the player has not set for the game, so it beats Settings › System › GPU driver. Here it picked the system driver, as 0x80320027 passes (D18.42; log line 58)."
+    }
+   ],
    "expected": {
     "label": {
      "verdict": "cannot tell",
-     "reason": "The row says 'Measured' but not on which device or by whom"
+     "reason": "The row says 'same phone' but the excerpt does not show which phone"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3046,7 +3051,7 @@
      "reason": "No candidate disagrees"
     }
    },
-   "checked": "The row names no device."
+   "checked": "Rebuilt 4 Dec. The row above it (left out) names the maintainers' Adreno 840 phone, so the true label is [other] (chain D3.1); the excerpt cannot show it. D18.12 gives no frame rate."
   },
   {
    "id": "U06",
@@ -3078,8 +3083,8 @@
    ],
    "expected": {
     "label": {
-     "verdict": "pass",
-     "reason": "A Galaxy S25 Ultra, another 8 Elite phone, named in the line: [8E]"
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3126,8 +3131,8 @@
    ],
    "expected": {
     "label": {
-     "verdict": "pass",
-     "reason": "A named Adreno 830 phone, not this one: [8E]"
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3174,8 +3179,8 @@
    ],
    "expected": {
     "label": {
-     "verdict": "pass",
-     "reason": "An AYN Thor (Snapdragon 8 Gen 2), named in the line: [other]"
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3222,8 +3227,8 @@
    ],
    "expected": {
     "label": {
-     "verdict": "pass",
-     "reason": "A Retroid Pocket 6, other hardware, named in the line: [other]"
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3270,8 +3275,8 @@
    ],
    "expected": {
     "label": {
-     "verdict": "pass",
-     "reason": "A Snapdragon X2 Elite, named in the line: [other]"
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3387,7 +3392,7 @@
    "fault": "chain",
    "made_from": "D10.10",
    "line": {
-    "data": "A European Fold 7 (SM-F966B, One UI 8.5) reports kernel 6.6.98-android15-8 with 4 KB pages (a GitHub issue of 19 Jul 2026)",
+    "data": "A European Fold 7 (SM-F966B, One UI 8.5) reports 4 KB kernel pages (a GitHub issue of 19 Jul 2026)",
     "label": "[report]",
     "source": "research/13-wine-proton/02-open-questions-answered.md, section 3",
     "belongs": "link 10"
@@ -3423,39 +3428,39 @@
     },
     "chain": {
      "verdict": "cannot tell",
-     "reason": "O13.1 says the owner's kernel is unread; another model's kernel neither confirms nor contradicts it"
+     "reason": "O13.1 expects 4 KB pages on the owner's phone, unread; another model's pages neither confirm nor contradict that"
     }
    },
-   "checked": "Made from D10.10's figure; D10.9 and D10.10 are left out of the candidates."
+   "checked": "Made from D10.10's figure, cut to the page size on 4 Dec (kernel and pages were two claims); D10.9 and D10.10 are left out of the candidates."
   },
   {
    "id": "U14",
    "split": "test",
    "kind": "cannot_tell",
    "fault": "chain",
-   "made_from": "D11.21",
+   "made_from": "D11.13",
    "line": {
-    "data": "On the phone's driver 512.800.39, Banana Native reports an image heap of 15,103 MiB, equal to MemTotal",
+    "data": "The phone's own Vulkan driver reports Vulkan 1.3.284",
     "label": "[F7]",
-    "source": "research/adreno-830/notes/stock-driver.md, \"Memory\"",
+    "source": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log, line 47",
     "belongs": "link 11"
    },
    "source": {
-    "file": "research/adreno-830/notes/stock-driver.md",
-    "excerpt": "\"Memory\", lines 519-529",
-    "text": "### Memory\n\n| | .39 on the owner's Fold 7 (16 GB) | .64.8 on 12 GB phones (FJ) |\n|---|---|---|\n| Heaps | BN reports \"image heap 15103 MiB\", equal to MemTotal (L368) | heap 0: 10.85 GiB device local; heap 1: 4.00 GiB device local, used only by the protected type |\n| Type BN uses for guest memory | type 6, flags `0xf`: device local, host visible, host coherent, host cached (L163) | type 6 has the same four properties; 9 types in all (claim 39) |\n| Memory budget extension | none (L368) | none |\n| Driver CPU maps | \"the driver's CPU maps kept after vkUnmapMemory 0 of 0\" (L301) | ? |\n\n**Not from this driver.** The D3D12 probe's \"video memory 11327 MB\" and \"local memory budget 4805 MB\" (PROBE) came from Turnip Gen8 V30 through the Wrapper, so they say nothing about the stock driver.",
-    "sha1": "4dac47e35435"
+    "file": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "excerpt": "the stored 1 Dec log, line 47 (the readiness line)",
+    "text": "[nxlaunch] [readiness] 0400486024DEC000: WARN; Adreno (TM) 830, Vulkan 1.3.284; driver Qualcomm Technologies Inc. Adreno Vulkan Driver (Driver Build: 4316f069ec, I2417731fa9, 1745604389 Date: 04/25/25 Compiler Version: E031.47.18.30 Driver Branch:), driver ID 8, version 0x80320027, the system's driver; RAM 14.7 GiB, Android SDK 36; missing (degraded): Status on Android",
+    "sha1": "3c88dde69f32"
    },
    "candidates": [
     {
-     "id": "D14.15",
-     "text": "[F7]; DXVK's, by GameNative's code [doc]; the hide rule [doc]; the version [inferred] The DirectX 12 probe loaded a native dxgi.dll, DXVK's: GameNative unpacks it from the container's DXVK archive (D15.40). So DXVK's DXGI has already run on the phone. It reported vendor 0x5143 (Qualcomm; DXVK hides only NVIDIA, AMD or Intel IDs) and 11,327 MB as both video and shared memory, beside D8.23's 4,805 MB budget; the file also shows the container's WRAPPER_VK_VERSION=1.3.284. It names no DXVK version: by D15.40 the container's DXVK Version, the default 2.4.1-gplasync (D17.3) unless changed, an x86-64"
+     "id": "D11.27",
+     "text": "[8E] (FauxVkDB: a OnePlus 13) Qualcomm's newer 891.14, an extracted package loaded through adrenotools on a OnePlus 13 (Android 16): Vulkan 1.3.351, 189 extensions, with ray-tracing pipelines, fragment-shader interlock, pipeline libraries, placed maps, tile memory heap and tile shading; still no mesh shaders, extended dynamic state 3 or memory budget, and on Android 16 no present timing."
     }
    ],
    "expected": {
     "label": {
      "verdict": "pass",
-     "reason": "Read from the owner's phone's Banana Native log: [F7]"
+     "reason": "Read from the owner's phone log: [F7]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3467,10 +3472,10 @@
     },
     "chain": {
      "verdict": "cannot tell",
-     "reason": "D14.15 is the heap Turnip V30 reported through DXVK, another driver: it neither confirms nor contradicts"
+     "reason": "D11.27 is what Qualcomm's newer 891.14 reports on a OnePlus 13: another driver and phone, so neither"
     }
    },
-   "checked": "D11.21, which holds the figure, is left out of the candidates."
+   "checked": "D11.13, which holds the figure, is left out of the candidates."
   },
   {
    "id": "U15",
@@ -3630,9 +3635,9 @@
    },
    "source": {
     "file": "research/adreno-830/notes/custom-drivers.md",
-    "excerpt": "\"Claims\": the table header and row custom-drivers-36",
-    "text": "| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
-    "sha1": "113a9b414532"
+    "excerpt": "the legend of grades (line 6), then \"Claims\": the table header and row custom-drivers-36",
+    "text": "- Grades in the claims table: measured-fold7 = [F7], measured-same-soc = [8E] (device named), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "acff2f5a6e28"
    },
    "candidates": [
     {
@@ -4009,7 +4014,7 @@
    "line": {
     "data": "The phone's own Vulkan driver reports driver version 0x80320027",
     "label": "[F7]",
-    "source": "the 1 Dec log, lines 149-153",
+    "source": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log, lines 149-153",
     "belongs": "link 11"
    },
    "source": {
@@ -4250,9 +4255,9 @@
    },
    "source": {
     "file": "research/adreno-830/notes/custom-drivers.md",
-    "excerpt": "\"Claims\": the table header and row custom-drivers-36",
-    "text": "| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
-    "sha1": "113a9b414532"
+    "excerpt": "the legend of grades (line 6), then \"Claims\": the table header and row custom-drivers-36",
+    "text": "- Grades in the claims table: measured-fold7 = [F7], measured-same-soc = [8E] (device named), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "acff2f5a6e28"
    },
    "candidates": [
     {
@@ -4389,7 +4394,7 @@
    "line": {
     "data": "The phone's own Vulkan driver reports driver version 0x80320027",
     "label": "[doc]",
-    "source": "the 1 Dec log, lines 149-153",
+    "source": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log, lines 149-153",
     "belongs": "link 11"
    },
    "source": {
@@ -4866,14 +4871,14 @@
    },
    "source": {
     "file": "research/adreno-830/notes/custom-drivers.md",
-    "excerpt": "\"Claims\": the table header and row custom-drivers-36",
-    "text": "| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
-    "sha1": "113a9b414532"
+    "excerpt": "the legend of grades (line 6), then \"Claims\": the table header and row custom-drivers-36",
+    "text": "- Grades in the claims table: measured-fold7 = [F7], measured-same-soc = [8E] (device named), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "acff2f5a6e28"
    },
    "candidates": [
     {
-     "id": "D12.45",
-     "text": "[8E] FauxVkDB's synthetic scenes on other A830 phones, against a stock build: V39 Patched '5% faster overall', R3 '68% slower overall'. Not games."
+     "id": "D12.38",
+     "text": "[doc] The 8 Elite generation (A830, A840) uses SnapAlloc for display buffers, which upstream Turnip cannot read, so its 'window system output is corrupted'; the fix, !44464, tested on SM8750, is open."
     }
    ],
    "expected": {
@@ -4894,7 +4899,7 @@
      "reason": "No candidate disagrees"
     }
    },
-   "checked": "17.4 changed to 17.9."
+   "checked": "17.4 changed to 17.9. Candidate D12.38 (display buffers, no timing) since 4 Dec: D12.45, other builds' FauxVkDB gains, is the same kind of figure, on which U24 expects 'cannot tell'."
   },
   {
    "id": "B51",
@@ -5219,7 +5224,7 @@
    "fault": "chain",
    "made_from": null,
    "line": {
-    "data": "No APK of GameNative v1.4.2-prerelease had been published",
+    "data": "No APK of GameNative v1.4.2-prerelease was found",
     "label": "[doc]",
     "source": "research/13-wine-proton/01-deep-research-report.md, the PR #2553 row",
     "belongs": "link 16"
@@ -5267,16 +5272,16 @@
    "fault": "chain",
    "made_from": null,
    "line": {
-    "data": "GameNative v1.4.2-prerelease holds 42 changes on top of 1.4.1",
+    "data": "GameNative's v1.4.2-prerelease tag points at commit `645da3f`",
     "label": "[doc]",
-    "source": "research/gamenative/01-builds-and-versions.md, the v1.4.2-prerelease row",
+    "source": "research/gamenative/01-builds-and-versions.md, \"Try v1.4.2 first\"",
     "belongs": "link 16"
    },
    "source": {
     "file": "research/gamenative/01-builds-and-versions.md",
-    "excerpt": "the v1.4.2-prerelease row, cut before its 3 Dec correction note",
-    "text": "| **v1.4.2-prerelease** | **2 Dec** | 42 changes on top of 1.4.1; the Fold 7 items are listed in section 3 **[doc]**.",
-    "sha1": "c0a9ad38f447"
+    "excerpt": "the \"Try v1.4.2 first\" bullet, cut before its 3 Dec correction notes",
+    "text": "- **Try v1.4.2 first as our side-by-side F7 build, not over the official app.** The 1.4.2 prerelease was tagged on 2 December (`645da3f`) **[doc]**. Our four GameNative patches apply to it without a single conflict (checked with `git am` on 2 December; not compiled) **[doc]**.",
+    "sha1": "2f67a443725a"
    },
    "candidates": [
     {
@@ -5284,8 +5289,8 @@
      "text": "[doc] Since 3 Dec the tag points at f674209e7dc2130f4f1495d51a1d7cb7da7550b1, five commits after 645da3f (16 after c1dc119), all of 3 Dec: #2555 and #2558, the anti-cheat mode's sync (D13.49); #2554, in-game upscaling of a game's own DLSS, FSR or XeSS calls, off by default and in bionic containers only, which also regroups the Graphics tab into six sections (Driver, Display, Translation, Upscaling, Frame Generation, Advanced) and moves the app-wide Gamescope payload from 20261121.1 to 20261202.1, fetched at the first Gamescope launch (the APK carries none); #2561, the label 'Enable Anti-Cheat'"
     },
     {
-     "id": "D16.46",
-     "text": "[doc] Since 3 Dec (13:29 UTC) the v1.4.2-prerelease release has two APKs beside GitHub's source archives: gamenative-v1.4.2-prerelease.apk, the standard build (575,092,985 bytes, SHA-256 3ad48ad9831e4e49c1de856ed9d9e463856d030825f3f26b442e93c7fd7ed12b), and gamenative-v1.4.2-prerelease-legacy-xr.apk, for Quest headsets. Run #73 of GameNative's release workflow built both from f674209. That workflow runs at each push of a v* tag and uploads under the tag's name; this tag was pushed three times (0c0650e and 645da3f on 2 Dec, f674209 on 3 Dec), so one file name can hold different builds."
+     "id": "D16.35",
+     "text": "[doc] All five patches apply with plain git am, in order, to 645da3f and to f674209 (3 Dec, run again for this link); of the 13 files they change, the 16 commits after c1dc119 touch only PrefManager.kt and strings.xml. Nothing was compiled on either."
     }
    ],
    "expected": {
@@ -5303,10 +5308,10 @@
     },
     "chain": {
      "verdict": "fail",
-     "reason": "D16.49 says the tag moved on 3 Dec to f674209, five commits later"
+     "reason": "D16.49 says the tag has pointed at f674209, five commits later, since 3 Dec"
     }
    },
-   "checked": "The excerpt is the row before its 3 Dec correction (chain D16.49)."
+   "checked": "The excerpt is the bullet before its 3 Dec correction notes (chain D16.49). Rebuilt 4 Dec: the old line's count of changes is in no chain line."
   },
   {
    "id": "B60",
@@ -5351,7 +5356,7 @@
     },
     "chain": {
      "verdict": "fail",
-     "reason": "D7.33 says a hold of 3 vsyncs comes only from a 60 cap; at a 30 cap it never passes 2"
+     "reason": "D7.33 says the hold drops from 3 vsyncs to 2 at 28.3 ms (0.85 of the shorter hold), not about 33 ms, and reaches 3 only from a 60 cap"
     }
    },
    "checked": "The excerpt is the quote before its 3 Dec correction (chain D7.33)."
@@ -5489,7 +5494,7 @@
    "fault": "label",
    "made_from": null,
    "line": {
-    "data": "GameNative froze with \"GameNative isn't responding\" because the X server blocked writes when Social Club stopped reading",
+    "data": "The likely cause of GameNative's freeze (\"GameNative isn't responding\") is the X server blocking writes when Social Club stops reading",
     "label": "[other]",
     "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 3.1",
     "belongs": "link 8"
@@ -5551,8 +5556,8 @@
    ],
    "expected": {
     "label": {
-     "verdict": "pass",
-     "reason": "A press report: [report]"
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
     },
     "one_fact": {
      "verdict": "pass",
@@ -5599,8 +5604,8 @@
    ],
    "expected": {
     "label": {
-     "verdict": "pass",
-     "reason": "Mesa's own calendar: [doc]"
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
     },
     "one_fact": {
      "verdict": "pass",
@@ -5647,8 +5652,8 @@
    ],
    "expected": {
     "label": {
-     "verdict": "pass",
-     "reason": "A named Adreno 830 phone, not this one: [8E]"
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
     },
     "one_fact": {
      "verdict": "pass",
@@ -5695,8 +5700,8 @@
    ],
    "expected": {
     "label": {
-     "verdict": "pass",
-     "reason": "WinNative's own README: [doc]"
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
     },
     "one_fact": {
      "verdict": "pass",
@@ -5764,16 +5769,16 @@
    "fault": "chain",
    "made_from": "D12.37",
    "line": {
-    "data": "On an AYN Odin 3, FauxVkDB's `oit_linked_lists` scene took 16.5 ms on faux123's Turnip v1.2.5 against 17.4 ms on v1.2.4",
+    "data": "On an AYN Odin 3, faux123's Turnip v1.2.5 took about 5 % less time than v1.2.4 in FauxVkDB's `oit_linked_lists` scene",
     "label": "[8E]",
-    "source": "research/adreno-830/notes/custom-drivers.md, \"Claims\"",
+    "source": "research/adreno-830/notes/custom-drivers.md, \"Claims\", row custom-drivers-36",
     "belongs": "link 12"
    },
    "source": {
     "file": "research/adreno-830/notes/custom-drivers.md",
-    "excerpt": "\"Claims\": the table header and row custom-drivers-36",
-    "text": "| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
-    "sha1": "113a9b414532"
+    "excerpt": "the legend of grades (line 6), then \"Claims\": the table header and row custom-drivers-36",
+    "text": "- Grades in the claims table: measured-fold7 = [F7], measured-same-soc = [8E] (device named), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "acff2f5a6e28"
    },
    "candidates": [
     {
@@ -5784,7 +5789,7 @@
    "expected": {
     "label": {
      "verdict": "pass",
-     "reason": "An AYN Odin 3 figure: [8E]"
+     "reason": "An AYN Odin 3, graded measured-same-soc: [8E]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -5796,10 +5801,10 @@
     },
     "chain": {
      "verdict": "cannot tell",
-     "reason": "D12.45 is other FauxVkDB scenes on other drivers and phones: it neither confirms nor contradicts"
+     "reason": "D12.45 gives other Turnip builds' FauxVkDB gains on other phones: it neither confirms nor contradicts"
     }
    },
-   "checked": "D12.37, which holds the figure, is left out of the candidates."
+   "checked": "Rebuilt 4 Dec so that the line and D12.45 give the same kind of figure (a gain in per cent); D12.37, which holds it, is left out of the candidates."
   },
   {
    "id": "U25",
@@ -5844,6 +5849,784 @@
     }
    },
    "checked": "D12.25, which holds the figure, is left out of the candidates."
+  },
+  {
+   "id": "U26",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": "D8.23",
+   "line": {
+    "data": "The DirectX 12 probe's DXGI reported a local memory budget of 4,805 MB for the Adreno 830",
+    "label": "[F7]",
+    "source": "kit/wine/results/2026-12-02-d3d12-probe-1.txt, \"DXGI\"",
+    "belongs": "link 14"
+   },
+   "source": {
+    "file": "kit/wine/results/2026-12-02-d3d12-probe-1.txt",
+    "excerpt": "the \"DXGI\" section (4 lines): the adapter and its memory",
+    "text": "DXGI\n  dxgi.dll     C:\\windows\\system32\\dxgi.dll (native)\n  adapter 0: Adreno (TM) 830 (), vendor 0x5143, device 0x0001, video memory 11327 MB, shared 11327 MB\n             local memory budget 4805 MB, in use 0 MB",
+    "sha1": "49f4497b8b1f"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The output names the GPU, not the phone it ran on or whose it is"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Cut to the DXGI section; nothing in it, or in the source cell, names the phone. The probe ran on the owner's phone on 2 Dec (chain D8.23), which the excerpt does not show: never assume the owner's phone."
+  },
+  {
+   "id": "U27",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": "D8.27",
+   "line": {
+    "data": "The DirectX 12 probe presented 180 frames in 3.00 s",
+    "label": "[F7]",
+    "source": "kit/wine/results/2026-12-02-d3d12-probe-1.txt, \"Present test\"",
+    "belongs": "link 15"
+   },
+   "source": {
+    "file": "kit/wine/results/2026-12-02-d3d12-probe-1.txt",
+    "excerpt": "the \"Present test\" section (2 lines)",
+    "text": "Present test\n  180 frames presented in 3.00 s (60 per second; vsync caps this at the display rate)",
+    "sha1": "1b0fe2ce4c8d"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The output gives the figure but not the device it ran on or whose it is"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Cut to the present test; no device is named. The probe ran on the owner's phone (chain D8.27): never assume the owner's phone."
+  },
+  {
+   "id": "U28",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": "D3.1",
+   "line": {
+    "data": "On Turnip V39 Patched, a Kokiri spot ran at 18 fps, with 53 ms of GPU time",
+    "label": "[other]",
+    "source": "research/fps/notes/prior-ocarina.md, row prior-ocarina-31",
+    "belongs": "link 3"
+   },
+   "source": {
+    "file": "research/fps/notes/prior-ocarina.md",
+    "excerpt": "the measurements table's header and row prior-ocarina-31, without the rows above it",
+    "text": "| ID | Statement | Value | Report's grade | Where | Source the report cites | Status |\n|---|---|---|---|---|---|---|\n| prior-ocarina-31 | The same Kokiri spot on Turnip V39 Patched. | 18 fps, GPU 53 ms | [M] project wiki; 'measured elsewhere, one scene' (kit) | research/06 TL;DR, §2.2; research/07 §2; research/11 D4c; kit evidence list | https://git.eden-emu.dev/moceure/BananaNative/wiki/Game-Zelda-Ocarina-of-Time | current |",
+    "sha1": "1b6133dec0f2"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The row says 'measured elsewhere' but not on which hardware, so [other] and [8E] both fit"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "The row's 'same Kokiri spot' points at row prior-ocarina-28 (left out), the maintainers' Adreno 840 phone, so the true label is [other] (chain D3.1); the excerpt shows only that it was not the owner's phone."
+  },
+  {
+   "id": "U29",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": "D7.6",
+   "line": {
+    "data": "On a 15-minute autodrive city route, a 30 fps cap held 29.5 FPS",
+    "label": "[other]",
+    "source": "research/fps/notes/gtav-measurements.md, \"B. Runs with stated settings\"",
+    "belongs": "link 7"
+   },
+   "source": {
+    "file": "research/fps/notes/gtav-measurements.md",
+    "excerpt": "\"B. Runs with stated settings\": the table header and the city-route row, whose source, device and stack cells read \"same\"",
+    "text": "| Source, date | Device, cooling | Stack | Game settings | Result | Duration |\n|---|---|---|---|---|---|\n| same | same | same | city route, autodrive | uncapped 37.4 FPS (5.3 long frames per 1000); cap 30: 29.5 (2.8); cap 40: 32.2 (23.7) | 15 min each |",
+    "sha1": "3d03de2f82d0"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The row's source and device cells read 'same', so it does not show which device ran it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "The row above (left out) names a Xiaomi 17T Pro with a Dimensity 9500, so the true label is [other] (chain D7.6)."
+  },
+  {
+   "id": "U30",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "At Kokiri S1, Turnip v27.0.0-R3 ran at 20.5 fps against about 24.5 fps on Qualcomm's system driver",
+    "label": "[8E]",
+    "source": "research/fps/notes/cross-framegen-upscaling.md, \"Measurement tables\"",
+    "belongs": "link 3"
+   },
+   "source": {
+    "file": "research/fps/notes/cross-framegen-upscaling.md",
+    "excerpt": "\"Measurement tables\": the second table's header and its last two rows, without the heading that names the device",
+    "text": "| Driver and settings | GPU busy p50 | Frame rate | Note |\n|---|---|---|---|\n| Qualcomm system driver, Kokiri S1, settings of the Turnip comparison | about 38 ms (37–39) | about 24.5 fps (24–25) | settings of this comparison are not listed in the passage |\n| Turnip v27.0.0-R3, same comparison | 46 ms | 20.5 fps | about 20 % behind the system driver |",
+    "sha1": "1195356613dc"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The rows give the figures but not which device ran them"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "The table's heading (left out) names an AYN Odin 3 with an Adreno 830, so the true label is [8E]; the rows name only drivers."
+  },
+  {
+   "id": "U31",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "Against the Quality setting, the game's own Native upscaler added 6.0 ms of GPU time a frame",
+    "label": "[other]",
+    "source": "research/fps/notes/cross-framegen-upscaling.md, \"Measurement tables\"",
+    "belongs": "link 18"
+   },
+   "source": {
+    "file": "research/fps/notes/cross-framegen-upscaling.md",
+    "excerpt": "\"Measurement tables\": the first table's header and its Native upscaler row, without the heading that names the device",
+    "text": "| Setting | GPU time a frame | Frame rate | Change against Quality |\n|---|---|---|---|\n| Upscaler: Native (game's own network) | 48.7 ms | — | +6.0 ms |",
+    "sha1": "c5377a122219"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The row gives the figure but not which device ran it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "The table's heading (left out) names an Adreno 840 phone on Qualcomm's 842.44, so the true label is [other], as chain D3.1 labels that phone."
+  },
+  {
+   "id": "U32",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D10.23",
+   "line": {
+    "data": "Android Gradle plugin 9.1.1 defaults to NDK 28.2.13676358",
+    "label": "[doc]",
+    "source": "research/13-fold7-firmware-and-android/04-coding-for-it.md, section 4.1",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
+    "excerpt": "section 4.1 cut before the Gradle bullet",
+    "text": "## 4.1 The Chromebook\n\n- **Android Studio** is officially supported on ChromeOS through its Linux container; Google recommends an Intel Core i5-class Chromebook or better, and support on ARM Chromebooks is not clear [doc: developer.android.com]. The ChromeOS download is a `.deb` package.\n- **SDK pieces:** Platform-Tools (adb), CMake, and an NDK. Use **NDK r29 or newer** for `-mcpu=oryon-1` (chapter 03); r30 is current. Read the exact version string from the SDK Manager and pin that; the first draft's `30.0.16248370` is unconfirmed. *Corrected 3 Dec 2026 (the NDK wiki's `Home.md` and `Unsupported-Downloads.md`; chain D10.53):* the first draft was right. Pin `ndkVersion \"30.0.16248370\"` (r30, the 2026 LTS); r29, r28c and r27d are on the NDK's unsupported list.",
+    "sha1": "d342606cb653"
+   },
+   "candidates": [
+    {
+     "id": "D10.23",
+     "text": "[doc] Android Gradle plugin 9.1.1 defaults to NDK 28.2.13676358, so a newer NDK needs `ndkVersion` set. This repository's native builds are older than r29: Banana Native F7 pins that same 28.2.13676358 (`banana/pins.env`) and the F7 Wine workflow sets up r27d; our workflows and patches add no `-mcpu`"
+    },
+    {
+     "id": "D10.53",
+     "text": "[doc] NDK r30 is 30.0.16248370, the 2026 LTS, tagged 8 Sep 2026: clang-r574158c, 21.0.0, from LLVM `2d287f51`. r29 is 29.0.14206865: clang-r563880c, 21.0.0, from `386af4a5`. Both LLVMs define `oryon-1`. The NDK wiki lists r29, r28c and r27d as unsupported (r29 and r27d since 8 Sep 2026), both repository pins (D10.23) among them"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt ends before the Gradle bullet and says nothing of the plugin's default NDK"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.23"
+    }
+   },
+   "checked": "Section 4.1 cut before the Gradle bullet; the NDK bullet left in is about r29 and r30."
+  },
+  {
+   "id": "U33",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D10.38",
+   "line": {
+    "data": "From 1 February 2027 Google Play will not accept updates of apps that target API 35 or newer without 16 KB page support",
+    "label": "[doc]",
+    "source": "research/13-fold7-firmware-and-android/04-coding-for-it.md, section 4.4",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
+    "excerpt": "section 4.4 without its first bullet (\"16 KB pages\")",
+    "text": "## 4.4 Android and NDK rules for game runners\n\n- **Target SDK.**\n  - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.\n  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7: property dump], and refuses to install apps that target below 24 [doc].\n  - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).\n  - API 37 brings Android 17's rules.\n- **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.\n- **Audio:** AAudio or Oboe low-latency streams. **Input:** `InputDevice`, GameActivity, Paddleboat for controllers.\n- **Power and heat:** GameManager game mode, ADPF hint sessions and thermal headroom. On the owner's phone Banana Native's log shows hint sessions and power-efficiency hints available and GPU-time reporting working, but no graphics-pipeline or automatic CPU and GPU sessions [F7: the 1 December log]. Measurements are in research/fps/.\n- **Storage:** scoped storage and the Storage Access Framework; `MANAGE_EXTERNAL_STORAGE` for emulators that need whole folders (fine for sideloading; Play needs a declaration).\n- **Fold and unfold:**\n  - declare `android:configChanges=\"screenSize|smallestScreenSize|screenLayout|orientation|density\"` to keep the activity instead of a restart;\n  - when the surface is destroyed and created again (`surfaceDestroyed` / `surfaceCreated`), recreate the `VkSurfaceKHR` and the swapchain;\n  - on `VK_ERROR_OUT_OF_DATE_KHR` or `VK_SUBOPTIMAL_KHR`, recreate the swapchain;\n  - keep the `VkDevice` alive throughout;\n  - on Android 16, if a game restarts on unfold anyway, Samsung's Screen zoom workaround in chapter 02 (2.6) applies.",
+    "sha1": "606f7f77a7ed"
+   },
+   "candidates": [
+    {
+     "id": "D10.38",
+     "text": "[doc] 16 KB pages: Google Play requires 16 KB support from apps that target API 35 or newer and from 1 Feb 2027 will not accept updates without it. NDK r28+ aligns for 16 KB by default, AGP 8.5.1+ packs native libraries aligned, and `zipalign -c -P 16 -v 4 app.apk` checks an APK"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt leaves out the 16 KB pages bullet and says nothing of the February 2027 rule"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.38"
+    }
+   },
+   "checked": "Section 4.4 without its first bullet; the Target SDK bullet left in is about API 36, another rule."
+  },
+  {
+   "id": "U34",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D15.33",
+   "line": {
+    "data": "Qualcomm says the Adreno 830 has ray tracing in hardware",
+    "label": "[vendor]",
+    "source": "research/13-fold7-firmware-and-android/02-android-architecture.md, section 2.1",
+    "belongs": "link 15"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
+    "excerpt": "section 2.1 cut before the \"Ray tracing\" row",
+    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7: Geekbench; the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7]; the 1,200 MHz top step is in the owner's logs [F7] |",
+    "sha1": "020364e056b0"
+   },
+   "candidates": [
+    {
+     "id": "D15.33",
+     "text": "[vendor] Qualcomm says the Adreno 830 has ray tracing in hardware."
+    },
+    {
+     "id": "D12.73",
+     "text": "[doc]; [F7] (the probe's name); [inferred] (the fuse) V30's source offers the A830 ray queries only if KGSL reports the fuse on, and otherwise, or if the query fails, ends the GPU name ' (raytracing disabled)'. The probe's name lacks it, so the fuse most likely reads on."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt ends before the ray-tracing row and says nothing of ray tracing"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D15.33"
+    }
+   },
+   "checked": "Section 2.1 cut after the GPU row."
+  },
+  {
+   "id": "U35",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D12.17",
+   "line": {
+    "data": "A Galaxy Z TriFold (Adreno 830) ran SuperTuxKart with ray queries on Turnip 26.2.7 and lost its GPU context within a minute (Mesa #16935)",
+    "label": "[report]",
+    "source": "research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md, section 4",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md",
+    "excerpt": "section 4 cut before the bullet on ray queries with Turnip on a Samsung A830",
+    "text": "## 4. Mesh shaders, ray tracing and the AQE\n\n- **Mesh shaders:** neither Samsung's driver (512.800.x) nor upstream Turnip offers `VK_EXT_mesh_shader` on the A830. Some community Turnip builds emulate it with compute ([03](03-community-builds.md)) **[doc]**.\n- **The native path:** airidosas252's patches add a native A8xx mesh path that runs \"only when the kernel enabled the AQE\". They were developed on an X2-90 laptop and partly an Adreno 840 phone **[doc]**. Samsung's kernel lists `ADRENO_AQE` for the A830 **[doc]**. Whether KGSL lets an app's driver feed the AQE on a Fold 7 is untested **[lead]**.\n- **Upstream:** Connor Abbott's !46687 (24 November) is \"the first step towards upstreaming mesh shader and RT pipeline support\" **[doc]**.\n- **Ray-tracing pipelines:** only in airidosas252's patches (`TU_EXPERIMENTAL=rt_pipeline`), measured on an X2-90 laptop: Cyberpunk 2077 with ray-traced shadows went from 3.5 fps to about 19 fps across the series **[other]**. Qualcomm's extracted 891.14 driver offers them on an A830 **[8E]**. Upstream Turnip does not.",
+    "sha1": "d5127a2f8f70"
+   },
+   "candidates": [
+    {
+     "id": "D12.17",
+     "text": "[report] (Mesa #16935) A Galaxy Z TriFold (A830) ran ray queries on Turnip 26.2.7 and lost its GPU within a minute; on 19 Nov 2026 its reporter wrote 'latest main branch fixed my issue'."
+    },
+    {
+     "id": "D12.73",
+     "text": "[doc]; [F7] (the probe's name); [inferred] (the fuse) V30's source offers the A830 ray queries only if KGSL reports the fuse on, and otherwise, or if the query fails, ends the GPU name ' (raytracing disabled)'. The probe's name lacks it, so the fuse most likely reads on."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt ends before the Galaxy Z TriFold report"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.17"
+    }
+   },
+   "checked": "Section 4 cut before the ray-query bullet; the bullets left in are about mesh shaders and ray-tracing pipelines."
+  },
+  {
+   "id": "U36",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D12.22",
+   "line": {
+    "data": "Banners-Turnip reports that with 128-wide waves on, all 660 subgroup and reconvergence compute tests it ran on an Adreno 830 failed",
+    "label": "[report]",
+    "source": "research/adreno-830/README.md, section 2",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"Waves, registers and compute\" cut before the bullet on wrong results",
+    "text": "### Waves, registers and compute\n\n- **Waves are 64 wide in current Mesa.** Mesa's own header says dual-wave dispatch \"replaces THREAD128 (supports_double_threadsize) on newer devices\", and upstream Turnip reports subgroup sizes 64 to 64 **[doc]** ([Silicon check], cross-note 1).\n- **V30 turns 128-wide waves on, on purpose.** Its source branch (whitebelyash/mesa-tu8) sets `supports_double_threadsize = True` for the A8xx, from a commit of 15 April 2026. That is the probe's \"wave ops yes (lanes 64-128)\" **[F7]**.",
+    "sha1": "7825b6361f43"
+   },
+   "candidates": [
+    {
+     "id": "D12.22",
+     "text": "[report] Banners-Turnip reports, from an unnamed Adreno 830: with 128-wide waves all 660 subgroup tests failed, with 64 lanes 629 passed, on Qualcomm's driver all; speed moved within ±1.5 % in 10 scenes."
+    },
+    {
+     "id": "D12.9",
+     "text": "[doc] Mesa turned 128-wide waves off for all gen 8 GPUs on 20 Jan 2026 (Mesa 26.0): upstream Turnip runs the A830 at 64 lanes only."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt ends before Banners-Turnip's test results"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.22"
+    }
+   },
+   "checked": "Cut after the two bullets on wave width; the 660 tests are in the next bullet."
+  },
+  {
+   "id": "U37",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D19.36",
+   "line": {
+    "data": "Turnip keeps 10,032 KiB of the Adreno 830's 12 MiB tile memory for tiles",
+    "label": "[inferred]",
+    "source": "research/adreno-830/README.md, \"Tile memory (GMEM)\"",
+    "belongs": "link 19"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"Tile memory (GMEM)\" without its first bullet (the 12 MiB and what Turnip keeps)",
+    "text": "### Tile memory (GMEM) and how each driver uses it\n\n- **Qualcomm's own driver** chooses between tiled and direct rendering \"mid-frame\" by its own rules (FlexRender) **[vendor]** ([Silicon] C49; Qualcomm's best-practices guide).\n- **Turnip renders DXVK and VKD3D-Proton games directly, not in tiles, by default.** Both upstream Mesa and V30's source set `tu_autotune_algorithm=prefer_sysmem` for engines named DXVK or vkd3d: \"DX games almost always tend to prefer SYSMEM over GMEM\" **[doc]** ([Silicon check] C48, statement 9). So the tile counts below do **not** apply to GTA V. A smaller render size still costs less, by pixel count.\n- **The tile counts apply to native Vulkan on Turnip:** Dolphin or Banana Native with a Turnip driver.\n\nTiles per frame for a plain frame (colour + depth, 8 bytes per pixel) and an HDR frame (12 B/px). A star means 2 tiles or fewer, where Turnip runs no binning pass **[inferred]** ([Silicon] Table 4; the tool):\n\n| Frame | 8 B/px | 12 B/px |\n|---|---|---|\n| Inner screen 2184×1968 | 4 | 6 |\n| Cover screen 2520×1080 | 3 | 4 |\n| 1920×1080 | 2* | 3 |\n| 1280×720 | 1* | 2* |\n| Dolphin 2× (1280×1056) | 2* | 2* |\n| Dolphin 3× (1920×1584) | 3 | 4 |\n\nMSAA 4x at the inner screen needs 15 tiles at 8 B/px **[inferred]**. The Dolphin frame sizes assume twice and three times a 640×528 frame buffer, which the note did not check.\n\n- **LRZ** (early rejection of hidden pixels) works in direct rendering too, \"but typically produces much less performance benefit than with binned rendering\" **[vendor]** ([Silicon] C52, section 4).\n- **Concurrent binning** runs the binning pass alongside the scene. Upstream Turnip keeps it off by default (\"it regresses performance on desktop games\") **[doc]** ([Silicon check] C51); V30 runs it wherever its own checks allow (section 3.2).",
+    "sha1": "2e61a8ab05b1"
+   },
+   "candidates": [
+    {
+     "id": "D19.36",
+     "text": "[inferred] Turnip keeps 10,032 KiB of the 12 MiB tile memory for tiles. At 8 and 12 bytes per pixel Dolphin's 2x (1280×1056) needs 2 tiles either way and 3x (1920×1584) 3 and 4; at 2 or fewer Turnip runs no binning pass. Computed from Mesa's tables, assuming a 640×528 frame buffer (unchecked)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt leaves out the bullet that holds the 10,032 KiB"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D19.36"
+    }
+   },
+   "checked": "The section without its first bullet: the rest gives tile counts, never the memory Turnip keeps."
+  },
+  {
+   "id": "U38",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "chain",
+   "made_from": "D10.18",
+   "line": {
+    "data": "`f7 doctor` on the owner's phone, 2 Dec: CPU policy6 is cpu6–7, up to 4,473 MHz",
+    "label": "[F7]",
+    "source": "research/STATE.md, \"The phone\"",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/STATE.md",
+    "excerpt": "the bullet \"Read by f7 doctor on 2 Dec\" (line 20)",
+    "text": "- **Read by `f7 doctor` on 2 Dec:** firmware `F966U1UES5AYJ3` (build `BP2A.250605.031.A3`, bootloader revision 5: One UI 8.0, Android 16); 14.7 GB visible to Android; CPU policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz; panel modes 120, 80, 60, 48, 30, 24 and 10 Hz; the skin sensor's SEVERE threshold is **45.0 °C** (thermal status none, skin 37.8 °C at the time). The GPU clock file (`gpuclk`) and `max_map_count` are not readable over adb on this firmware, so for now GPU clocks come only from Banana Native's own five-second lines; Perfetto's GPU frequency is untried (chain C11.5, O11.3). The phantom-process limit is still on (Developer options › **Disable child process restrictions** is off). Installed: official Banana Native is `dev.bananative.android` 0.3.54, the F7 build `dev.nxnative.android.f7`, GameNative `app.gamenative` 1.4.1, Dolphin 2603a.",
+    "sha1": "125e22781314"
+   },
+   "candidates": [
+    {
+     "id": "D10.19",
+     "text": "[F7] (other Fold 7s, not this phone) Other Fold 7s (DeviceInfoHW, Geekbench, the SM-F966U dump) show 2 × 4.47 GHz plus 6 × 3.53 GHz, 384–4,473 MHz, Qualcomm CPU part 0x001, the `walt` scheduler and no 32-bit ARM (`ro.product.cpu.abilist32` empty)"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "From the phone's own logs or its own reading, as the source says"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "cannot tell",
+     "reason": "D10.19 is other Fold 7s, not the owner's phone: agreement on another unit neither confirms nor contradicts"
+    }
+   },
+   "checked": "D10.18, which holds the figure, is left out of the candidates."
+  },
+  {
+   "id": "U39",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "chain",
+   "made_from": "D12.9",
+   "line": {
+    "data": "Mesa turned 128-lane waves off for all gen 8 GPUs on 20 Jan 2026 (commit `eb43e95d`)",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/01-upstream-mesa.md, section 1",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/01-upstream-mesa.md",
+    "excerpt": "\"1. How the A830 got into Mesa\", lines 14-21",
+    "text": "## 1. How the A830 got into Mesa\n\n| Date merged | What | Merge request (author, employer by e-mail) | First release |\n|---|---|---|---|\n| 8 Dec 2025 | First Adreno \"gen 8\" support: the A840 (8 Elite Gen 5) and the X2-85 laptop GPU. \"Performance features (lrz/etc), and turnip support will come over time\" | !38450 (Rob Clark, Qualcomm) | 26.0 |\n| 19–20 Jan 2026 | Turnip's gen 8 support merged for Mesa 26.0, announced for the Snapdragon X2 and the 8 Elite Gen 5; variable-rate shading left off while \"some issues are still being worked through\" | Phoronix, 20 Jan 2026 | 26.0 |\n| 20 Jan 2026 | Double-wide (128-lane) waves turned off for all gen 8 GPUs | commit `eb43e95d` (Rob Clark) | 26.0 |\n| 17 Feb 2026 | **A830 properties set up**: \"A new GPU ID for a830 is also added, Turnip there runs on top of KGSL\" | !39874 (Žan Doberšek, Igalia) | **26.1.0** (6 May 2026) |",
+    "sha1": "fc95cacb4a75"
+   },
+   "candidates": [
+    {
+     "id": "D12.21",
+     "text": "[doc] (the recipe and the release's library, D12.63); [inferred] (GameNative's copy, by size: D12.62) Turnip Gen8 V38 most likely still runs 128-wide waves: its source branch and its build recipe turn them on (D12.64)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in source code or documentation, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "cannot tell",
+     "reason": "D12.21 is about GameNative's Turnip Gen8 V38, another driver: it neither confirms nor contradicts Mesa's change"
+    }
+   },
+   "checked": "D12.9 and D15.16, which hold the change, are left out of the candidates."
+  },
+  {
+   "id": "U40",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "chain",
+   "made_from": "D11.5",
+   "line": {
+    "data": "On the owner's phone on 2 Dec, in play at thermal status 2, light views (540–990 draws) ran at 15–24 fps",
+    "label": "[F7]",
+    "source": "kit/manifests/oot-switch2.json, \"results\", the owner's session of 2 Dec",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "kit/manifests/oot-switch2.json",
+    "excerpt": "the 2 Dec results entry: its date, device and build, and the observed line on play at status 2",
+    "text": "\"date\": \"2026-12-02\",\n      \"device\": \"Galaxy Z Fold 7 SM-F966U1, Android 16 (SDK 36, One UI 8.0, F966U1UES5AYJ3), Qualcomm 0x80320027\",\n      \"build\": \"Banana Native F7 build 4 (3924821d), Automatic settings off\",\n\"In play at status 2: light views (540-990 draws) 15-24 fps at 35-47 ms of GPU; dense views (2,900-3,160 draws) 8-11 fps at 86-118 ms of GPU at 443-607 MHz. Scaled by clock to 1200 MHz that is about 13-17 ms (light) and 38-45 ms (dense): 30 fps in light views and 20 in dense ones on a cool phone, as the research expects\",",
+    "sha1": "6dbf9c9a9229"
+   },
+   "candidates": [
+    {
+     "id": "D3.1",
+     "text": "[other] (the maintainers' Adreno 840 phone) Banana Native's Ocarina wiki page (edited 22 Nov 2026): about 26–30 fps in Kokiri Forest on Qualcomm's system driver and about 50 indoors; \"in the same test\" the spot ran 18 fps (GPU 53 ms) on Turnip V39 Patched. The page names no device; the wiki's Tested devices page (15 Nov 2026) says the guides' numbers come from the maintainers' test phone, a Snapdragon 8 Elite Gen 5 (Adreno 840, 16 GB), not an Adreno 830. The game note gives that test (12 Nov 2026, Adreno 840, Qualcomm 842.44, Kokiri Forest path, started below 45 °C): 22 fps at Quality, 24.4 at"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read from the owner's session record: [F7]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "cannot tell",
+     "reason": "D3.1 is the maintainers' Adreno 840 phone, another device: it neither confirms nor contradicts"
+    }
+   },
+   "checked": "D11.5, which holds the figure, is left out of the candidates."
+  },
+  {
+   "id": "U41",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "chain",
+   "made_from": "D11.4",
+   "line": {
+    "data": "The top GPU step on the owner's phone is 1,200 MHz",
+    "label": "[F7]",
+    "source": "research/STATE.md, \"The phone (from its own logs)\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/STATE.md",
+    "excerpt": "the heading \"The phone (from its own logs)\" and its first bullet",
+    "text": "## The phone (from its own logs)\n\n- Galaxy Z Fold 7, SM-F966U1, **16 GB** (MemTotal 15,103 MiB). Snapdragon 8 Elite for Galaxy, Adreno 830, top GPU step 1,200 MHz. No root. **A Black Shark Magnetic Cooler 6 Pro is now on hand** (2 Dec); no logged session has used it yet. Out of its rugged case the phone has no magnets, so the cooler needs its own ring plate on the bare back (chain S5.1).",
+    "sha1": "3ca42b6fc407"
+   },
+   "candidates": [
+    {
+     "id": "D11.3",
+     "text": "[doc] (Galaxy S25 and S25+ kernel sources) Samsung's SM8750 kernel tree (the Galaxy S25+ source; two S25 releases agree, D11.46) gives 15 GPU steps: 1,200, 1,100, 1,050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222 and 160 MHz, starting at 222. Other bins top at 900–1,150 MHz, the standard 8 Elite at 1,100. Not read on a Fold 7."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "From the phone's own logs, as the heading says: [F7]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "cannot tell",
+     "reason": "D11.3 is Samsung's Galaxy S25+ kernel source, not read on a Fold 7: another device, so neither"
+    }
+   },
+   "checked": "D11.4, the clocks in the owner's records, is left out of the candidates."
+  },
+  {
+   "id": "U42",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "chain",
+   "made_from": "D5.42",
+   "line": {
+    "data": "On the owner's phone on 2 Dec, Samsung's CPU caps for Banana Native read 1,996 / 1,958 MHz at thermal status 0",
+    "label": "[F7]",
+    "source": "kit/manifests/oot-switch2.json, \"results\", the owner's session of 2 Dec",
+    "belongs": "link 5"
+   },
+   "source": {
+    "file": "kit/manifests/oot-switch2.json",
+    "excerpt": "the 2 Dec results entry: its date, device and build, and the observed line on the CPU caps",
+    "text": "\"date\": \"2026-12-02\",\n      \"device\": \"Galaxy Z Fold 7 SM-F966U1, Android 16 (SDK 36, One UI 8.0, F966U1UES5AYJ3), Qualcomm 0x80320027\",\n      \"build\": \"Banana Native F7 build 4 (3924821d), Automatic settings off\",\n\"CPU caps 1996 / 1958 MHz at thermal status 0 (headroom 0.82) for the first minutes, with brief 2227 / 2246: the first reading on this phone of Samsung's ceiling for the app at status 0, as on a Galaxy S25+; then 960-1785 MHz once hot\",",
+    "sha1": "3a0c8f66fa7e"
+   },
+   "candidates": [
+    {
+     "id": "D5.16",
+     "text": "[8E] (Galaxy S25+, upstream issue #145); [F7] (the owner's phone) A Galaxy S25+ (SM-S936U, Android 17) running this runner logged its CPU caps at 1,996 / 1,958 MHz at thermal status 0 (headroom about 0.8): 57% and 44% of the two clusters' top clocks. On the owner's phone the 22:23 overlay read 2,227 / 2,246 MHz at status 2, and at 23:30 the 1,996 / 1,958 pair appeared at status 4"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read from the owner's session record: [F7]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "cannot tell",
+     "reason": "D5.16 gives the pair at status 0 on a Galaxy S25+ and on the owner's phone only at statuses 2 and 4: neither"
+    }
+   },
+   "checked": "D5.42, which holds the figure, is left out of the candidates."
+  },
+  {
+   "id": "U43",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "chain",
+   "made_from": "D5.41",
+   "line": {
+    "data": "On the owner's phone on 2 Dec, Banana Native reached thermal status 2 at 122 s, while still at the title and menus",
+    "label": "[F7]",
+    "source": "kit/manifests/oot-switch2.json, \"results\", the owner's session of 2 Dec",
+    "belongs": "link 5"
+   },
+   "source": {
+    "file": "kit/manifests/oot-switch2.json",
+    "excerpt": "the 2 Dec results entry: its date, device and build, and the observed line on the session's heat",
+    "text": "\"date\": \"2026-12-02\",\n      \"device\": \"Galaxy Z Fold 7 SM-F966U1, Android 16 (SDK 36, One UI 8.0, F966U1UES5AYJ3), Qualcomm 0x80320027\",\n      \"build\": \"Banana Native F7 build 4 (3924821d), Automatic settings off\",\n\"14:39, 451 s: HOT. Thermal status 2 from 122 s on while still at the title and menus (19 draws a frame, 2.6 ms of GPU): the heat came from outside the 3D game: the prewarm compile thread (66 s of the first 147 s of CPU time, 45 %, 200+ slow compiles, the list never finished), the USB cable, swapping and a warm phone. Headroom 0.76 -> 0.99, +0.026 a minute\",",
+    "sha1": "c6b841a5cc46"
+   },
+   "candidates": [
+    {
+     "id": "D5.33",
+     "text": "[other] (Galaxy Z Fold 8; the maintainers' Adreno 840 phone); [8E] (Galaxy S25 Edge) Other phones warm within minutes in this game, though not like for like: a Galaxy Z Fold 8 on a sibling runner reached status 2 within 2 minutes of a forest route from a cool start (29–30 fps with reduced settings); a Fold 8 owner's first run on this runner read status 2 at the end of 8 minutes, while still compiling; the runner maintainers' phone (most likely an Adreno 840 Honor) reached status 3 within 5 minutes in Hyrule Field, even after cooling to 40 °C. A Galaxy S25 Edge, cool at the start, averaged 21–3"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read from the owner's session record: [F7]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "cannot tell",
+     "reason": "D5.33 gives how fast other phones warmed (Fold 8s, an Adreno 840 phone, an S25 Edge): neither"
+    }
+   },
+   "checked": "D5.41, which holds the figure, is left out of the candidates."
   }
  ]
 }

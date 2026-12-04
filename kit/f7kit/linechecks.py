@@ -16,7 +16,7 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Optional, Tuple
 
-CHECKS_VERSION = "c1"
+CHECKS_VERSION = "c3"    # c2: the label check reads the best-matching row; c3: units written out in words
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 
 # Units of measure only: a word after a figure ("15 steps", "660 tests") is a count's noun, not a unit, and a line
@@ -24,6 +24,10 @@ PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 UNITS = ("ms", "µs", "ns", "s", "min", "fps", "Hz", "kHz", "MHz", "GHz", "W", "mW", "mA", "mAh", "V", "°C", "%",
          "bytes", "KB", "KiB", "MB", "MiB", "GB", "GiB", "TB", "GB/s", "MB/s")
 _UNIT_RE = "|".join(sorted((re.escape(u) for u in UNITS), key=len, reverse=True))
+# A unit written out ("a 15-minute route", "3 seconds", "40 per cent") is the same unit as its symbol.
+WORD_UNITS = (("ms", r"milliseconds?"), ("s", r"seconds?"), ("min", r"minutes?"), ("%", r"per ?cent"),
+              ("°C", r"degrees(?: C| Celsius)?"), ("W", r"watts?"), ("MHz", r"megahertz"), ("GB", r"gigabytes?"))
+_WORD_RE = re.compile(r"[\s-]?(" + "|".join(w for _, w in WORD_UNITS) + r")\b", re.I)
 # A figure: 1,234.5 or 12 or 0.4; not part of an ID such as D12.3, !46640, a hash or a version such as 26.1.0.
 FIG = re.compile(r"(?<![\w.!#/-])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w.]*\d\.\d)(?![\w])")
 VERSIONISH = re.compile(r"\d+\.\d+\.\d+|0x[0-9a-f]+|[0-9a-f]{7,}", re.I)
@@ -31,7 +35,8 @@ LABEL = re.compile(r"\[(F7|8E|other|doc|vendor|report|inferred|lead)\b[^\]]*\]")
 STALE_WORDS = re.compile(r"\b(untested|unchecked|unknown|unread|not (?:yet )?(?:read|tested|measured|checked|known|"
                          r"published|found|merged|released)|only one|the only|only by|by elimination|no \w+ (?:was|"
                          r"were|has been) (?:found|published|released)|none (?:is|was) (?:merged|released)|"
-                         r"main only|never (?:run|tested|measured))\b", re.I)
+                         r"main only|never (?:run|tested|measured)|(?:is|are|stays|remains) (?:still )?open|could not (?:be )?confirm(?:ed)?)\b",
+                         re.I)
 SETTLED_WORDS = re.compile(r"\b(measured|reads?|read on|records?|recorded|logged|confirmed|merged|released|"
                            r"published|tested|ran|shows|staged|holds|second|since|answered|now)\b", re.I)
 _STOP = set("""about after against also another because been before being between both does each from have into
@@ -64,9 +69,13 @@ def units_after(text: str, fig: str) -> List[str]:
     out = []
     plain = text.replace(",", "")
     for m in re.finditer(rf"(?<![\d.]){re.escape(fig)}(?![\d.]\d)", plain):
-        after = plain[m.end():m.end() + 12]
+        after = plain[m.end():m.end() + 24]
         u = re.match(rf"\s?({_UNIT_RE})(?![A-Za-z])", after)
-        out.append(u.group(1) if u else "")
+        if u:
+            out.append(u.group(1))
+            continue
+        w = _WORD_RE.match(after)
+        out.append(next((sym for sym, word in WORD_UNITS if w and re.fullmatch(word, w.group(1), re.I)), "") if w else "")
     return out
 
 
@@ -103,12 +112,15 @@ def check(line: str, label: str, source: str, candidates: List[Dict[str, str]]) 
     # carries labels that belong to other figures.)
     want = (LABEL.search(label or "") or [None, None])[1] if label else None
     if want == "F7" and src.strip() and figs:
+        # the row that holds the most of the line's figures is the one the line was read from
+        best, hits = "", 0
         for row in src.splitlines():
-            if any(f in {norm(x) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", row)} for f in figs):
-                seen = {m.group(1) for m in LABEL.finditer(row)}
-                if len(seen) == 1 and "F7" not in seen and "F7" not in row:
-                    out["label"] = ("veto", f"script: the source marks this figure [{seen.pop()}], not [F7]")
-                    break
+            n = len(set(figs) & {norm(x) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", row)})
+            if n > hits:
+                best, hits = row, n
+        seen = {m.group(1) for m in LABEL.finditer(best)}
+        if hits and len(seen) == 1 and "F7" not in seen and "F7" not in best:
+            out["label"] = ("veto", f"script: the source marks this figure [{seen.pop()}], not [F7]")
     # chain: a line that calls something untested or unknown, beside a chain line on the same thing that records it
     m = STALE_WORDS.search(line)
     if m and candidates:
