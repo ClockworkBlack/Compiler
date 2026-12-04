@@ -4,6 +4,8 @@
 
 [doc] GitHub · https://github.com/evilmfkr/Hookshot · checked monthly · followed because the research cites it 1 time
 
-Not read yet: it is read on the next run that has time for it.
+## Code the research quotes
 
-**Code the research quotes from it:** `docs/design.md` on main
+The latest commit that touched each file on its branch.
+
+- [`docs/design.md` on main](https://github.com/evilmfkr/Hookshot/blob/main/docs/design.md): 7 Nov 2026 “Release” · quoted in research/objects/sources.md

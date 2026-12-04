@@ -11,4 +11,23 @@
 
 **Official mirror of:** https://gitlab.winehq.org/wine/wine (its home, where merge requests and issues live; citations there count for this project)
 
-Not read yet: it is read on the next run that has time for it.
+**The research is built on:** wine-11.23. Nothing newer has been released.
+
+## Tags (newest first)
+
+- [wine-11.23](https://github.com/wine-mirror/wine/releases/tag/wine-11.23) · 27 Nov 2026
+- [wine-11.22](https://github.com/wine-mirror/wine/releases/tag/wine-11.22) · 13 Nov 2026
+- [wine-11.21](https://github.com/wine-mirror/wine/releases/tag/wine-11.21) · 30 Oct 2026
+- [wine-11.20](https://github.com/wine-mirror/wine/releases/tag/wine-11.20)
+- [wine-11.19](https://github.com/wine-mirror/wine/releases/tag/wine-11.19)
+- [wine-11.18](https://github.com/wine-mirror/wine/releases/tag/wine-11.18)
+- [wine-11.17](https://github.com/wine-mirror/wine/releases/tag/wine-11.17)
+- [wine-11.16](https://github.com/wine-mirror/wine/releases/tag/wine-11.16)
+- [wine-11.15](https://github.com/wine-mirror/wine/releases/tag/wine-11.15)
+- [wine-11.14](https://github.com/wine-mirror/wine/releases/tag/wine-11.14)
+
+## Code the research quotes
+
+The latest commit that touched each file on its branch.
+
+- [`dlls/ntdll/unix/env.c` on master](https://github.com/wine-mirror/wine/blob/master/dlls/ntdll/unix/env.c): 6 Nov 2026 “ntdll: Load the process mitigation options.” · quoted in research/adreno-830/notes/verification/translation-layers.verify.md

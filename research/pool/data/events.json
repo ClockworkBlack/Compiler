@@ -1,3 +1,99 @@
 {
- "events": []
+ "events": [
+  {
+   "date": "2026-12-04",
+   "id": "newer:gamenative:v1.4.2-prerelease",
+   "section": "look",
+   "title": "**GameNative** has 1 release newer than the research knows (v1.4.1, 25 Nov 2026): v1.4.2-prerelease (3 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease",
+   "why": "The kit's four GameNative patches apply to master c1dc119: rebase them and rebuild GameNative F7. Read the notes for the FPS limiter, the adaptive cap, power control, the Samsung SDK and anything about Activation Required (STATE open item 3, open item 4)."
+  },
+  {
+   "date": "2026-12-04",
+   "id": "newer:proton-wine:proton-11.0-3-20261203",
+   "section": "look",
+   "title": "**GameNative proton-wine** has 5 releases newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026): proton-11.0-3-20261203 (3 Dec 2026), proton-11.0-3-20261201 (1 Dec 2026), proton-11.0-3-20261130 (30 Nov 2026), proton-11.0-3-20261127 (27 Nov 2026), proton-11.0-3-20261126 (26 Nov 2026) [doc] https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203",
+   "why": "F7 Wine is patched onto proton-11.0-2-20261120: check whether a new tag already contains patch 0001 (the lowercase drive letter), 0003, 0006, 0008, 0009 or 0010, then rebase kit/wine/patches and rebuild (STATE open item 6, the lean build)."
+  },
+  {
+   "date": "2026-12-04",
+   "id": "newer:fex:FEX-2611.1",
+   "section": "look",
+   "title": "**FEX** has 1 release newer than the research knows (FEX-2611): FEX-2611.1 (11 Nov 2026) [doc] https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611.1",
+   "why": "GameNative bundles its own FEX builds: a FEX release reaches the phone through a GameNative release. A/B items for GTA V (kit manifest gtav-legacy)."
+  },
+  {
+   "date": "2026-12-04",
+   "id": "moved:fex-k1r0h:K1r0h/FEX-xla",
+   "section": "look",
+   "title": "**fex-k1r0h** has moved: https://github.com/K1r0h/FEX now answers as **K1r0h/FEX-xla**. Update the registry and the citations [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:android-adpf-unreal-plugin",
+   "section": "look",
+   "title": "**android/adpf-unreal-plugin** was archived (read-only): no more releases or fixes will come from it. https://github.com/android/adpf-unreal-plugin [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:aosp-mirror-platform_build",
+   "section": "look",
+   "title": "**aosp-mirror/platform_build** was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_build [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:aosp-mirror-platform_frameworks_base",
+   "section": "look",
+   "title": "**aosp-mirror/platform_frameworks_base** was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_frameworks_base [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:aosp-mirror-platform_packages_apps_settings",
+   "section": "look",
+   "title": "**aosp-mirror/platform_packages_apps_Settings** was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_packages_apps_Settings [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:aosp-mirror-platform_system_core",
+   "section": "look",
+   "title": "**aosp-mirror/platform_system_core** was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_system_core [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:catapult-project-catapult",
+   "section": "look",
+   "title": "**catapult-project/catapult** was archived (read-only): no more releases or fixes will come from it. https://github.com/catapult-project/catapult [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "moved:crueter-gamehub-8elite-drivers:eden-emulator/GameHub-8Elite-Drivers",
+   "section": "look",
+   "title": "**crueter/GameHub-8Elite-Drivers** has moved: https://github.com/crueter/GameHub-8Elite-Drivers now answers as **eden-emulator/GameHub-8Elite-Drivers**. Update the registry and the citations [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "moved:gamehublite-gamehub-oss:slickdaddyy/gamehub-oss",
+   "section": "look",
+   "title": "**gamehublite/gamehub-oss** has moved: https://github.com/gamehublite/gamehub-oss now answers as **slickdaddyy/gamehub-oss**. Update the registry and the citations [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "archived:gamehublite-gamehub-oss",
+   "section": "look",
+   "title": "**gamehublite/gamehub-oss** was archived (read-only): no more releases or fixes will come from it. https://github.com/gamehublite/gamehub-oss [doc]"
+  },
+  {
+   "date": "2026-12-04",
+   "id": "fw:sm-f966u1:USC:F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
+   "section": "vendor",
+   "title": "First reading: Samsung lists SM-F966U1 (USC): **F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2**, Android 17 [vendor]. Compare with the phone's own build (Settings › About phone › Software information)",
+   "why": "STATE: do not update until a cool-start baseline exists. Updates are one-way, and a new GPU driver empties Banana Native's pipeline cache. Before any update, read the new build's Android version and driver, and run report 12's run A on the current firmware first."
+  },
+  {
+   "date": "2026-12-04",
+   "id": "fw:sm-f966u1:XAA:F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
+   "section": "vendor",
+   "title": "First reading: Samsung lists SM-F966U1 (XAA): **F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2**, Android 17 [vendor]. Compare with the phone's own build (Settings › About phone › Software information)",
+   "why": "STATE: do not update until a cool-start baseline exists. Updates are one-way, and a new GPU driver empties Banana Native's pipeline cache. Before any update, read the new build's Android version and driver, and run report 12's run A on the current firmware first."
+  }
+ ]
 }

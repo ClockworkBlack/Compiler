@@ -1,1675 +1,3076 @@
 {
- "failing": [],
- "last_run": null,
- "rendered": "2026-12-03T07:36:10+00:00",
+ "failing": [
+  {
+   "id": "p:ph42on-dxvk-gplasync",
+   "last_ok": null,
+   "reason": "robots.txt asks crawlers not to read it",
+   "url": "https://gitlab.com/Ph42oN/dxvk-gplasync"
+  }
+ ],
+ "last_run": "2026-12-04T15:29:19+00:00",
+ "rendered": "2026-12-04T15:29:20+00:00",
  "sources": {
   "feed:9to5google": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:19+00:00",
+   "status": "ok"
   },
   "feed:android-developers-blog": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:27+00:00",
+   "status": "ok"
   },
   "feed:androidauthority": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:19+00:00",
+   "status": "ok"
   },
   "feed:fex-blog": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:28+00:00",
+   "status": "ok"
   },
   "feed:gamingonlinux": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:19+00:00",
+   "status": "ok"
   },
   "feed:phoronix": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:19+00:00",
+   "status": "ok"
   },
   "feed:sammyfans": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:19+00:00",
+   "status": "ok"
   },
   "feed:xda": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:19+00:00",
+   "status": "ok"
   },
   "fw:sm-f966u1": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:22+00:00",
+   "status": "ok"
   },
   "links:9to5google.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:01+00:00",
+   "status": "ok"
   },
   "links:abit.ee": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:04+00:00",
+   "status": "ok"
+  },
+  "links:adaptiva.com": {
+   "last_ok": "2026-12-04T15:02:05+00:00",
+   "status": "ok"
   },
   "links:allrecomps.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:05+00:00",
+   "status": "ok"
   },
   "links:android-developers.googleblog.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:07+00:00",
+   "status": "ok"
+  },
+  "links:android.gadgethacks.com": {
+   "last_ok": "2026-12-04T15:02:07+00:00",
+   "status": "ok"
   },
   "links:android.googlesource.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:09+00:00",
+   "status": "ok"
   },
   "links:android.ithome.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:10+00:00",
+   "status": "ok"
   },
   "links:androidauthority.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:10+00:00",
+   "status": "ok"
   },
   "links:aop3d.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:13+00:00",
+   "status": "ok"
+  },
+  "links:apkpure.com": {
+   "last_ok": "2026-12-04T15:02:16+00:00",
+   "status": "ok"
   },
   "links:ar5iv.labs.arxiv.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:17+00:00",
+   "status": "ok"
   },
   "links:arbinkumarmahara.com.np": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:19+00:00",
+   "status": "ok"
+  },
+  "links:arch.readthedocs.io": {
+   "last_ok": "2026-12-04T15:02:20+00:00",
+   "status": "ok"
   },
   "links:arda.pw": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:23+00:00",
+   "status": "ok"
   },
   "links:armsx3.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:23+00:00",
+   "status": "ok"
   },
   "links:arxiv.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:26+00:00",
+   "status": "ok"
+  },
+  "links:asawicki.info": {
+   "last_ok": "2026-12-04T15:02:26+00:00",
+   "status": "ok"
+  },
+  "links:aur.archlinux.org": {
+   "last_ok": "2026-12-04T15:02:29+00:00",
+   "status": "ok"
   },
   "links:averagetechnerds.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:33+00:00",
+   "status": "ok"
   },
   "links:bandicootlab.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:48+00:00",
+   "status": "ok"
   },
   "links:basic-tutorials.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:54+00:00",
+   "status": "ok"
   },
   "links:batteryuniversity.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:58+00:00",
+   "status": "ok"
   },
   "links:bayton.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:07+00:00",
+   "status": "ok"
   },
   "links:beebom.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:10+00:00",
+   "status": "ok"
   },
   "links:benchmarks.ul.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:17+00:00",
+   "status": "ok"
+  },
+  "links:blog.4dpipeline.com": {
+   "last_ok": "2026-12-04T15:03:20+00:00",
+   "status": "ok"
   },
   "links:blog.csdn.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:23+00:00",
+   "status": "ok"
+  },
+  "links:blog.google": {
+   "last_ok": "2026-12-04T15:03:26+00:00",
+   "status": "ok"
   },
   "links:blogs.remobjects.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:28+00:00",
+   "status": "ok"
   },
   "links:blogs.sw.siemens.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:31+00:00",
+   "status": "ok"
   },
   "links:blurbusters.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:33+00:00",
+   "status": "ok"
   },
   "links:blurt.blog": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:36+00:00",
+   "status": "ok"
   },
   "links:boilingsteam.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:37+00:00",
+   "status": "ok"
   },
   "links:box86.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:40+00:00",
+   "status": "ok"
+  },
+  "links:brandons-journal.com": {
+   "last_ok": "2026-12-04T15:03:44+00:00",
+   "status": "ok"
   },
   "links:browser.geekbench.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:03:48+00:00",
+   "status": "ok"
+  },
+  "links:bugs.dolphin-emu.org": {
+   "last_ok": "2026-12-04T15:03:51+00:00",
+   "status": "ok"
+  },
+  "links:bugs.winehq.org": {
+   "status": "partial (api full): 4 new / 4 seen (time budget)"
   },
   "links:buymeacoffee.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:04:01+00:00",
+   "status": "ok"
   },
   "links:chipsandcheese.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:04:01+00:00",
+   "status": "ok"
   },
   "links:cj.sina.com.cn": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:04:04+00:00",
+   "status": "ok"
+  },
+  "links:clang.llvm.org": {
+   "last_ok": "2026-12-04T15:04:08+00:00",
+   "status": "ok"
   },
   "links:clip.dor.gg": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:04:11+00:00",
+   "status": "ok"
   },
   "links:cloudloadout.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:04:14+00:00",
+   "status": "ok"
   },
   "links:cloudplay.now": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:04:14+00:00",
+   "status": "ok"
+  },
+  "links:code.vance.land": {
+   "last_ok": "2026-12-04T15:04:17+00:00",
+   "status": "ok"
   },
   "links:community.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:04:20+00:00",
+   "status": "ok"
+  },
+  "links:connection.com": {
+   "last_ok": "2026-12-04T15:05:27+00:00",
+   "status": "ok"
   },
   "links:consumerrights.wiki": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:05:28+00:00",
+   "status": "ok"
+  },
+  "links:counterpointresearch.com": {
+   "last_ok": "2026-12-04T15:05:31+00:00",
+   "status": "ok"
   },
   "links:cryptobriefing.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:05:34+00:00",
+   "status": "ok"
   },
   "links:daily.dev": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:05:37+00:00",
+   "status": "ok"
   },
   "links:deckpointer.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:05:49+00:00",
+   "status": "ok"
   },
   "links:deepwiki.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:05:52+00:00",
+   "status": "ok"
   },
   "links:dev.to": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:05:56+00:00",
+   "status": "ok"
   },
   "links:developer.android.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:05:59+00:00",
+   "status": "ok"
   },
   "links:developer.arm.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:06:05+00:00",
+   "status": "ok"
+  },
+  "links:developer.qualcomm.com": {
+   "last_ok": "2026-12-04T15:06:08+00:00",
+   "status": "ok"
   },
   "links:developer.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:06:30+00:00",
+   "status": "ok"
   },
   "links:developers.google.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:06+00:00",
+   "status": "ok"
   },
   "links:doc.samsungmobile.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:08+00:00",
+   "status": "ok"
   },
   "links:docs.andronix.app": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:09+00:00",
+   "status": "ok"
   },
   "links:docs.clice.io": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:09+00:00",
+   "status": "ok"
+  },
+  "links:docs.kernel.org": {
+   "last_ok": "2026-12-04T15:07:12+00:00",
+   "status": "ok"
   },
   "links:docs.mesa3d.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:12+00:00",
+   "status": "ok"
   },
   "links:docs.qualcomm.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:24+00:00",
+   "status": "ok"
   },
   "links:docs.samsungknox.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:33+00:00",
+   "status": "ok"
   },
   "links:docs.unity3d.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:37+00:00",
+   "status": "ok"
   },
   "links:docs.vulkan.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:40+00:00",
+   "status": "ok"
+  },
+  "links:dolphin.ci": {
+   "last_ok": "2026-12-04T15:07:40+00:00",
+   "status": "ok"
+  },
+  "links:dragonwingdocs.qualcomm.com": {
+   "last_ok": "2026-12-04T15:07:43+00:00",
+   "status": "ok"
+  },
+  "links:dri.es": {
+   "last_ok": "2026-12-04T15:07:46+00:00",
+   "status": "ok"
   },
   "links:droid-developers.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:46+00:00",
+   "status": "ok"
   },
   "links:droiddeck.cc": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:49+00:00",
+   "status": "ok"
+  },
+  "links:droiddeck.org": {
+   "last_ok": "2026-12-04T15:07:49+00:00",
+   "status": "ok"
+  },
+  "links:droidports.com": {
+   "last_ok": "2026-12-04T15:07:52+00:00",
+   "status": "ok"
   },
   "links:droidwin.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:53+00:00",
+   "status": "ok"
   },
   "links:droix.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:07:55+00:00",
+   "status": "ok"
+  },
+  "links:dxvk.dev": {
+   "last_ok": "2026-12-04T15:07:59+00:00",
+   "status": "ok"
+  },
+  "links:electronics.alibaba.com": {
+   "last_ok": "2026-12-04T15:08:01+00:00",
+   "status": "ok"
+  },
+  "links:emulation.gametechwiki.com": {
+   "last_ok": "2026-12-04T15:08:02+00:00",
+   "status": "ok"
   },
   "links:en.androidayuda.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:08:02+00:00",
+   "status": "ok"
   },
   "links:en.gamegpu.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:08:05+00:00",
+   "status": "ok"
   },
   "links:en.kalvo.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:08:12+00:00",
+   "status": "ok"
+  },
+  "links:en.linuxadictos.com": {
+   "last_ok": "2026-12-04T15:08:19+00:00",
+   "status": "ok"
   },
   "links:en.wikipedia.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:08:19+00:00",
+   "status": "ok"
   },
   "links:eprints.soton.ac.uk": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:08:26+00:00",
+   "status": "ok"
   },
   "links:eu.community.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:08:32+00:00",
+   "status": "ok"
+  },
+  "links:experts.illinois.edu": {
+   "last_ok": "2026-12-04T15:08:39+00:00",
+   "status": "ok"
   },
   "links:f-droid.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:08:42+00:00",
+   "status": "ok"
   },
   "links:fauxvkdb.canonspike.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:08:45+00:00",
+   "status": "ok"
   },
   "links:fex-emu.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:09:19+00:00",
+   "status": "ok"
   },
   "links:finance.sina.com.cn": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:09:28+00:00",
+   "status": "ok"
   },
   "links:forum.developer.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:09:32+00:00",
+   "status": "ok"
+  },
+  "links:forums.anandtech.com": {
+   "last_ok": "2026-12-04T15:09:41+00:00",
+   "status": "ok"
+  },
+  "links:forums.developer.nvidia.com": {
+   "last_ok": "2026-12-04T15:09:53+00:00",
+   "status": "ok"
+  },
+  "links:forums.macrumors.com": {
+   "last_ok": "2026-12-04T15:09:56+00:00",
+   "status": "ok"
   },
   "links:g2a.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:09:59+00:00",
+   "status": "ok"
   },
   "links:gadgets.beebom.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:17+00:00",
+   "status": "ok"
   },
   "links:galaxystore.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:33+00:00",
+   "status": "ok"
   },
   "links:game8.co": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:33+00:00",
+   "status": "ok"
   },
   "links:gamebanana.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:36+00:00",
+   "status": "ok"
   },
   "links:gamehelptech.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:36+00:00",
+   "status": "ok"
   },
   "links:gamenative.app": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:39+00:00",
+   "status": "ok"
   },
   "links:gamerant.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:42+00:00",
+   "status": "ok"
   },
   "links:gamersnexus.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:45+00:00",
+   "status": "ok"
   },
   "links:games.gg": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:48+00:00",
+   "status": "ok"
   },
   "links:gamrconnect.vgchartz.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:10:54+00:00",
+   "status": "ok"
+  },
+  "links:gardinerbryant.com": {
+   "last_ok": "2026-12-04T15:11:00+00:00",
+   "status": "ok"
   },
   "links:geekculture.co": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:03+00:00",
+   "status": "ok"
   },
   "links:gist.github.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:07+00:00",
+   "status": "ok"
   },
   "links:git.codelinaro.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:08+00:00",
+   "status": "ok"
   },
   "links:git.triforceproject.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:12+00:00",
+   "status": "ok"
   },
   "links:github.blog": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:13+00:00",
+   "status": "ok"
   },
   "links:github.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:15+00:00",
+   "status": "ok"
+  },
+  "links:gittrend.io": {
+   "last_ok": "2026-12-04T15:11:15+00:00",
+   "status": "ok"
+  },
+  "links:glitchmod.com": {
+   "last_ok": "2026-12-04T15:11:18+00:00",
+   "status": "ok"
   },
   "links:global.techradar.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:19+00:00",
+   "status": "ok"
+  },
+  "links:goldcall.co": {
+   "last_ok": "2026-12-04T15:11:20+00:00",
+   "status": "ok"
   },
   "links:gpuopen.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:21+00:00",
+   "status": "ok"
+  },
+  "links:groups.google.com": {
+   "last_ok": "2026-12-04T15:11:22+00:00",
+   "status": "ok"
   },
   "links:gta-zone.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:23+00:00",
+   "status": "ok"
   },
   "links:gta.com.ua": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:26+00:00",
+   "status": "ok"
   },
   "links:guibai.dev": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:29+00:00",
+   "status": "ok"
+  },
+  "links:hackaday.com": {
+   "last_ok": "2026-12-04T15:11:29+00:00",
+   "status": "ok"
   },
   "links:hauntystech.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:32+00:00",
+   "status": "ok"
+  },
+  "links:heise.de": {
+   "last_ok": "2026-12-04T15:11:33+00:00",
+   "status": "ok"
   },
   "links:heldgames.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:33+00:00",
+   "status": "ok"
+  },
+  "links:hmc-tech.com": {
+   "last_ok": "2026-12-04T15:11:37+00:00",
+   "status": "ok"
   },
   "links:hone.gg": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:40+00:00",
+   "status": "ok"
   },
   "links:hothardware.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:43+00:00",
+   "status": "ok"
   },
   "links:howmanyfps.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:11:49+00:00",
+   "status": "ok"
+  },
+  "links:htor.inf.ethz.ch": {
+   "last_ok": "2026-12-04T15:11:51+00:00",
+   "status": "ok"
+  },
+  "links:hwbusters.com": {
+   "last_ok": "2026-12-04T15:11:52+00:00",
+   "status": "ok"
+  },
+  "links:igalia.com": {
+   "last_ok": "2026-12-04T15:11:55+00:00",
+   "status": "ok"
+  },
+  "links:image-us.samsung.com": {
+   "last_ok": "2026-12-04T15:11:56+00:00",
+   "status": "ok"
+  },
+  "links:indico.freedesktop.org": {
+   "last_ok": "2026-12-04T15:11:59+00:00",
+   "status": "ok"
   },
   "links:infozme.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:02+00:00",
+   "status": "ok"
   },
   "links:innoreviews.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:05+00:00",
+   "status": "ok"
   },
   "links:isitported.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:07+00:00",
+   "status": "ok"
   },
   "links:itch.io": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:08+00:00",
+   "status": "ok"
   },
   "links:jacobg44.sg-host.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:09+00:00",
+   "status": "ok"
+  },
+  "links:jqjo.com": {
+   "last_ok": "2026-12-04T15:12:11+00:00",
+   "status": "ok"
   },
   "links:junubgames.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:12+00:00",
+   "status": "ok"
   },
   "links:k.sina.cn": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:12+00:00",
+   "status": "ok"
+  },
+  "links:kar.kent.ac.uk": {
+   "last_ok": "2026-12-04T15:12:13+00:00",
+   "status": "ok"
   },
   "links:kernel.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:15+00:00",
+   "status": "ok"
   },
   "links:launchpad.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:17+00:00",
+   "status": "ok"
   },
   "links:learn.microsoft.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:18+00:00",
+   "status": "ok"
   },
   "links:lin.in.ua": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:18+00:00",
+   "status": "ok"
+  },
+  "links:list.winehq.org": {
+   "last_ok": "2026-12-04T15:12:22+00:00",
+   "status": "ok"
+  },
+  "links:lists.freedesktop.org": {
+   "last_ok": "2026-12-04T15:12:24+00:00",
+   "status": "ok"
   },
   "links:lists.infradead.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:25+00:00",
+   "status": "ok"
   },
   "links:lkml.iu.edu": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:29+00:00",
+   "status": "ok"
   },
   "links:lore.kernel.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:31+00:00",
+   "status": "ok"
   },
   "links:lovegame.space": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:31+00:00",
+   "status": "ok"
   },
   "links:lutris.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:31+00:00",
+   "status": "ok"
+  },
+  "links:lwn.net": {
+   "last_ok": "2026-12-04T15:12:35+00:00",
+   "status": "ok"
   },
   "links:m.gsmarena.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:37+00:00",
+   "status": "ok"
   },
   "links:m.mydrivers.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:37+00:00",
+   "status": "ok"
   },
   "links:m.youtube.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:39+00:00",
+   "status": "ok"
   },
   "links:macmyths.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:41+00:00",
+   "status": "ok"
+  },
+  "links:man7.org": {
+   "last_ok": "2026-12-04T15:12:44+00:00",
+   "status": "ok"
   },
   "links:manpages.debian.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:44+00:00",
+   "status": "ok"
+  },
+  "links:mc-stan.org": {
+   "last_ok": "2026-12-04T15:12:46+00:00",
+   "status": "ok"
   },
   "links:medium.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:49+00:00",
+   "status": "ok"
   },
   "links:memeburn.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:50+00:00",
+   "status": "ok"
   },
   "links:missoutpc.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:52+00:00",
+   "status": "ok"
   },
   "links:mobile.zol.com.cn": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:52+00:00",
+   "status": "ok"
   },
   "links:mpedram.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:53+00:00",
+   "status": "ok"
   },
   "links:multicoreperformance.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:53+00:00",
+   "status": "ok"
+  },
+  "links:my.biggo.com": {
+   "last_ok": "2026-12-04T15:12:55+00:00",
+   "status": "ok"
+  },
+  "links:mymobile.com.pk": {
+   "last_ok": "2026-12-04T15:12:55+00:00",
+   "status": "ok"
   },
   "links:mysupport.razer.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:56+00:00",
+   "status": "ok"
   },
   "links:nanoreview.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:56+00:00",
+   "status": "ok"
   },
   "links:nasilemaktech.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:58+00:00",
+   "status": "ok"
+  },
+  "links:ncc.nesdis.noaa.gov": {
+   "last_ok": "2026-12-04T15:12:58+00:00",
+   "status": "ok"
   },
   "links:nerdschalk.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:59+00:00",
+   "status": "ok"
   },
   "links:newreleases.io": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:59+00:00",
+   "status": "ok"
   },
   "links:news.mydrivers.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:12:59+00:00",
+   "status": "ok"
   },
   "links:news.qq.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:01+00:00",
+   "status": "ok"
   },
   "links:news.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:02+00:00",
+   "status": "ok"
+  },
+  "links:news.samsungsemiconductor.com": {
+   "last_ok": "2026-12-04T15:13:02+00:00",
+   "status": "ok"
   },
   "links:news.xbox.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:05+00:00",
+   "status": "ok"
   },
   "links:news.ycombinator.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:06+00:00",
+   "status": "ok"
   },
   "links:nflstreetreborn.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:11+00:00",
+   "status": "ok"
   },
   "links:nintendoeverything.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:24+00:00",
+   "status": "ok"
   },
   "links:nio03.github.io": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:27+00:00",
+   "status": "ok"
   },
   "links:nmsl.kaist.ac.kr": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:29+00:00",
+   "status": "ok"
   },
   "links:nokiamob.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:34+00:00",
+   "status": "ok"
   },
   "links:nokiapoweruser.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:37+00:00",
+   "status": "ok"
   },
   "links:none.cs.umass.edu": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:39+00:00",
+   "status": "ok"
   },
   "links:nostr.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:41+00:00",
+   "status": "ok"
   },
   "links:nxnative.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:43+00:00",
+   "status": "ok"
   },
   "links:ocarinarecomp.wiki": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:43+00:00",
+   "status": "ok"
   },
   "links:officialaptivi.wordpress.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:52+00:00",
+   "status": "ok"
   },
   "links:openbenchmarking.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:13:52+00:00",
+   "status": "ok"
+  },
+  "links:opensource.samsung.com": {
+   "last_ok": "2026-12-04T15:13:55+00:00",
+   "status": "ok"
+  },
+  "links:outputlag.com": {
+   "last_ok": "2026-12-04T15:13:56+00:00",
+   "status": "ok"
+  },
+  "links:overclocked-gamma.vercel.app": {
+   "last_ok": "2026-12-04T15:13:56+00:00",
+   "status": "ok"
+  },
+  "links:overclockedhq.com": {
+   "last_ok": "2026-12-04T15:13:59+00:00",
+   "status": "ok"
+  },
+  "links:p.codekk.com": {
+   "last_ok": "2026-12-04T15:14:02+00:00",
+   "status": "ok"
+  },
+  "links:packages.cachyos.org": {
+   "last_ok": "2026-12-04T15:14:05+00:00",
+   "status": "ok"
+  },
+  "links:particle.news": {
+   "last_ok": "2026-12-04T15:14:09+00:00",
+   "status": "ok"
   },
   "links:patch-diff.githubusercontent.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:09+00:00",
+   "status": "ok"
   },
   "links:patchew.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:12+00:00",
+   "status": "ok"
+  },
+  "links:peanutsnative.com": {
+   "last_ok": "2026-12-04T15:14:12+00:00",
+   "status": "ok"
   },
   "links:perfetto.dev": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:12+00:00",
+   "status": "ok"
   },
   "links:phforner0.github.io": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:15+00:00",
+   "status": "ok"
   },
   "links:phonedb.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:18+00:00",
+   "status": "ok"
   },
   "links:phoneverdict.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:20+00:00",
+   "status": "ok"
+  },
+  "links:phoronix.com": {
+   "last_ok": "2026-12-04T15:14:24+00:00",
+   "status": "ok"
+  },
+  "links:physics.nist.gov": {
+   "last_ok": "2026-12-04T15:14:30+00:00",
+   "status": "ok"
   },
   "links:piunikaweb.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:30+00:00",
+   "status": "ok"
+  },
+  "links:pixelkit-labs.github.io": {
+   "last_ok": "2026-12-04T15:14:33+00:00",
+   "status": "ok"
   },
   "links:play.google.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:36+00:00",
+   "status": "ok"
+  },
+  "links:pmc.ncbi.nlm.nih.gov": {
+   "last_ok": "2026-12-04T15:14:39+00:00",
+   "status": "ok"
   },
   "links:pocket-gaming.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:42+00:00",
+   "status": "ok"
   },
   "links:pokde.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:46+00:00",
+   "status": "ok"
   },
   "links:portedgames.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:49+00:00",
+   "status": "ok"
+  },
+  "links:printserver.ink": {
+   "last_ok": "2026-12-04T15:14:51+00:00",
+   "status": "ok"
+  },
+  "links:prismix.dev": {
+   "last_ok": "2026-12-04T15:14:52+00:00",
+   "status": "ok"
+  },
+  "links:pro-gamer.gg": {
+   "last_ok": "2026-12-04T15:14:54+00:00",
+   "status": "ok"
   },
   "links:proandroiddev.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:56+00:00",
+   "status": "ok"
   },
   "links:project-zero.issues.chromium.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:56+00:00",
+   "status": "ok"
   },
   "links:pubs.acs.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:14:57+00:00",
+   "status": "ok"
   },
   "links:qualcomm.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:00+00:00",
+   "status": "ok"
+  },
+  "links:r.datuan.dev": {
+   "last_ok": "2026-12-04T15:15:02+00:00",
+   "status": "ok"
   },
   "links:r1.community.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:02+00:00",
+   "status": "ok"
   },
   "links:r2.community.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:04+00:00",
+   "status": "ok"
   },
   "links:raw.githubusercontent.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:09+00:00",
+   "status": "ok"
+  },
+  "links:recomp.gg": {
+   "last_ok": "2026-12-04T15:15:30+00:00",
+   "status": "ok"
   },
   "links:recompedia.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:33+00:00",
+   "status": "ok"
   },
   "links:recompendium.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:36+00:00",
+   "status": "ok"
   },
   "links:recomphub.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:42+00:00",
+   "status": "ok"
+  },
+  "links:redmagic.tech": {
+   "last_ok": "2026-12-04T15:15:42+00:00",
+   "status": "ok"
+  },
+  "links:registry.khronos.org": {
+   "last_ok": "2026-12-04T15:15:45+00:00",
+   "status": "ok"
+  },
+  "links:reporanking.com": {
+   "last_ok": "2026-12-04T15:15:46+00:00",
+   "status": "ok"
   },
   "links:researchrepository.ul.ie": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:46+00:00",
+   "status": "ok"
+  },
+  "links:retroarchemu.gitlab.io": {
+   "last_ok": "2026-12-04T15:15:47+00:00",
+   "status": "ok"
   },
   "links:retrobroker.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:49+00:00",
+   "status": "ok"
   },
   "links:retrohandhelds.gg": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:50+00:00",
+   "status": "ok"
   },
   "links:rockforgestudios.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:52+00:00",
+   "status": "ok"
   },
   "links:rockstarintel.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:15:55+00:00",
+   "status": "ok"
   },
   "links:rog.asus.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:06+00:00",
+   "status": "ok"
+  },
+  "links:rootfs.fex-emu.gg": {
+   "last_ok": "2026-12-04T15:16:09+00:00",
+   "status": "ok"
   },
   "links:rosetta.to": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:12+00:00",
+   "status": "ok"
   },
   "links:s3.amazonaws.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:15+00:00",
+   "status": "ok"
   },
   "links:samdb.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:15+00:00",
+   "status": "ok"
   },
   "links:samfirm.shop": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:19+00:00",
+   "status": "ok"
   },
   "links:samfrew.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:20+00:00",
+   "status": "ok"
   },
   "links:samfw.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:22+00:00",
+   "status": "ok"
+  },
+  "links:sammobile.com": {
+   "last_ok": "2026-12-04T15:16:25+00:00",
+   "status": "ok"
   },
   "links:sammyguru.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:25+00:00",
+   "status": "ok"
   },
   "links:samsung.gadgethacks.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:29+00:00",
+   "status": "ok"
   },
   "links:samsungmagazine.eu": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:32+00:00",
+   "status": "ok"
+  },
+  "links:samsungmobilepress.com": {
+   "last_ok": "2026-12-04T15:16:35+00:00",
+   "status": "ok"
   },
   "links:samupdater.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:39+00:00",
+   "status": "ok"
   },
   "links:sbcwiki.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:42+00:00",
+   "status": "ok"
+  },
+  "links:shader-slang.org": {
+   "last_ok": "2026-12-04T15:16:45+00:00",
+   "status": "ok"
   },
   "links:shattered.io": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:48+00:00",
+   "status": "ok"
   },
   "links:shiftdelete.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:50+00:00",
+   "status": "ok"
   },
   "links:smartphones.gadgethacks.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:52+00:00",
+   "status": "ok"
   },
   "links:source.android.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:53+00:00",
+   "status": "ok"
   },
   "links:sourceforge.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:16:55+00:00",
+   "status": "ok"
   },
   "links:sportskeeda.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:17:05+00:00",
+   "status": "ok"
   },
   "links:steamcommunity.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:17:06+00:00",
+   "status": "ok"
   },
   "links:steamdeckhq.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:17:23+00:00",
+   "status": "ok"
   },
   "links:store.steampowered.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:17:27+00:00",
+   "status": "ok"
   },
   "links:support.benchmarks.ul.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:17:30+00:00",
+   "status": "ok"
   },
   "links:support.google.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:17:36+00:00",
+   "status": "ok"
   },
   "links:support.rockstargames.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:17:48+00:00",
+   "status": "ok"
+  },
+  "links:switch2e.com": {
+   "last_ok": "2026-12-04T15:17:59+00:00",
+   "status": "ok"
+  },
+  "links:sysapps.bayton.org": {
+   "last_ok": "2026-12-04T15:18:02+00:00",
+   "status": "ok"
+  },
+  "links:t.me": {
+   "last_ok": "2026-12-04T15:18:08+00:00",
+   "status": "ok"
+  },
+  "links:taketalkbd.com": {
+   "last_ok": "2026-12-04T15:18:11+00:00",
+   "status": "ok"
   },
   "links:tech-insider.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:16+00:00",
+   "status": "ok"
+  },
+  "links:tech.slashdot.org": {
+   "last_ok": "2026-12-04T15:18:19+00:00",
+   "status": "ok"
   },
   "links:tech.yahoo.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:23+00:00",
+   "status": "ok"
   },
   "links:techibee.in": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:28+00:00",
+   "status": "ok"
   },
   "links:techloverhd.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:32+00:00",
+   "status": "ok"
   },
   "links:technastic.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:32+00:00",
+   "status": "ok"
   },
   "links:techpana.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:35+00:00",
+   "status": "ok"
+  },
+  "links:techspot.com": {
+   "last_ok": "2026-12-04T15:18:35+00:00",
+   "status": "ok"
   },
   "links:techwiser.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:41+00:00",
+   "status": "ok"
   },
   "links:tecnobits.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:41+00:00",
+   "status": "ok"
   },
   "links:testerhome.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:44+00:00",
+   "status": "ok"
+  },
+  "links:thenextweb.com": {
+   "last_ok": "2026-12-04T15:18:45+00:00",
+   "status": "ok"
   },
   "links:thinborne.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:48+00:00",
+   "status": "ok"
   },
   "links:torrentfreak.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:48+00:00",
+   "status": "ok"
   },
   "links:triforcerecomp.wiki": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:48+00:00",
+   "status": "ok"
   },
   "links:tweakers.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:51+00:00",
+   "status": "ok"
   },
   "links:twistedvoxel.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:51+00:00",
+   "status": "ok"
   },
   "links:ubuntuhandbook.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:51+00:00",
+   "status": "ok"
+  },
+  "links:ui.perfetto.dev": {
+   "last_ok": "2026-12-04T15:18:54+00:00",
+   "status": "ok"
   },
   "links:unboxdiaries.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:55+00:00",
+   "status": "ok"
+  },
+  "links:unfite.co.in": {
+   "last_ok": "2026-12-04T15:18:57+00:00",
+   "status": "ok"
   },
   "links:us.amazon.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:58+00:00",
+   "status": "ok"
   },
   "links:us.community.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:18:58+00:00",
+   "status": "ok"
+  },
+  "links:users.cs.northwestern.edu": {
+   "last_ok": "2026-12-04T15:18:59+00:00",
+   "status": "ok"
+  },
+  "links:utw10235.utweb.utexas.edu": {
+   "last_ok": "2026-12-04T15:19:01+00:00",
+   "status": "ok"
+  },
+  "links:vcpkg.link": {
+   "last_ok": "2026-12-04T15:19:01+00:00",
+   "status": "ok"
+  },
+  "links:vgtimes.com": {
+   "last_ok": "2026-12-04T15:19:02+00:00",
+   "status": "ok"
   },
   "links:videocardz.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:04+00:00",
+   "status": "ok"
   },
   "links:vphoneos.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:05+00:00",
+   "status": "ok"
   },
   "links:vulkan.gpuinfo.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:05+00:00",
+   "status": "ok"
+  },
+  "links:vulkan.lunarg.com": {
+   "last_ok": "2026-12-04T15:19:06+00:00",
+   "status": "ok"
+  },
+  "links:vulkan.org": {
+   "last_ok": "2026-12-04T15:19:09+00:00",
+   "status": "ok"
   },
   "links:warwick.ac.uk": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:09+00:00",
+   "status": "ok"
   },
   "links:wccftech.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:09+00:00",
+   "status": "ok"
   },
   "links:wesolveall.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:15+00:00",
+   "status": "ok"
+  },
+  "links:wiki.dolphin-emu.org": {
+   "last_ok": "2026-12-04T15:19:18+00:00",
+   "status": "ok"
   },
   "links:wiki.fex-emu.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:25+00:00",
+   "status": "ok"
   },
   "links:windowsforum.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:28+00:00",
+   "status": "ok"
   },
   "links:winlatorapp.pro": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:28+00:00",
+   "status": "ok"
   },
   "links:www.163.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:29+00:00",
+   "status": "ok"
   },
   "links:www.91mobiles.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:31+00:00",
+   "status": "ok"
   },
   "links:www.adriancourreges.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:32+00:00",
+   "status": "ok"
+  },
+  "links:www.amazon.de": {
+   "last_ok": "2026-12-04T15:19:32+00:00",
+   "status": "ok"
   },
   "links:www.androidauthority.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:35+00:00",
+   "status": "ok"
   },
   "links:www.androidcentral.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:35+00:00",
+   "status": "ok"
   },
   "links:www.androidheadlines.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:36+00:00",
+   "status": "ok"
   },
   "links:www.androidpolice.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:38+00:00",
+   "status": "ok"
+  },
+  "links:www.androidsage.com": {
+   "last_ok": "2026-12-04T15:19:40+00:00",
+   "status": "ok"
   },
   "links:www.apkmirror.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:43+00:00",
+   "status": "ok"
+  },
+  "links:www.appbrain.com": {
+   "last_ok": "2026-12-04T15:19:45+00:00",
+   "status": "ok"
   },
   "links:www.batteryuniversity.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:48+00:00",
+   "status": "ok"
   },
   "links:www.bbc.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:48+00:00",
+   "status": "ok"
   },
   "links:www.bgr.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:49+00:00",
+   "status": "ok"
+  },
+  "links:www.bipm.org": {
+   "last_ok": "2026-12-04T15:19:51+00:00",
+   "status": "ok"
   },
   "links:www.capframex.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:19:52+00:00",
+   "status": "ok"
+  },
+  "links:www.channelnews.com.au": {
+   "last_ok": "2026-12-04T15:19:55+00:00",
+   "status": "ok"
+  },
+  "links:www.chasms.com": {
+   "last_ok": "2026-12-04T15:19:56+00:00",
+   "status": "ok"
+  },
+  "links:www.citronneo.org": {
+   "last_ok": "2026-12-04T15:19:56+00:00",
+   "status": "ok"
+  },
+  "links:www.collabora.com": {
+   "last_ok": "2026-12-04T15:19:59+00:00",
+   "status": "ok"
+  },
+  "links:www.comp.nus.edu.sg": {
+   "last_ok": "2026-12-04T15:19:59+00:00",
+   "status": "ok"
   },
   "links:www.cpu-monkey.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:00+00:00",
+   "status": "ok"
   },
   "links:www.destructoid.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:01+00:00",
+   "status": "ok"
   },
   "links:www.devicespecifications.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:02+00:00",
+   "status": "ok"
   },
   "links:www.dexerto.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:02+00:00",
+   "status": "ok"
   },
   "links:www.digit.in": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:05+00:00",
+   "status": "ok"
   },
   "links:www.digitalfoundry.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:05+00:00",
+   "status": "ok"
   },
   "links:www.digitaltrends.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:05+00:00",
+   "status": "ok"
   },
   "links:www.digitbin.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:07+00:00",
+   "status": "ok"
   },
   "links:www.displaymate.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:08+00:00",
+   "status": "ok"
   },
   "links:www.droid-life.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:08+00:00",
+   "status": "ok"
   },
   "links:www.ea.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:11+00:00",
+   "status": "ok"
+  },
+  "links:www.eclipse.org": {
+   "last_ok": "2026-12-04T15:20:11+00:00",
+   "status": "ok"
   },
   "links:www.electronics-cooling.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:15+00:00",
+   "status": "ok"
   },
   "links:www.engadget.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:18+00:00",
+   "status": "ok"
+  },
+  "links:www.esper.io": {
+   "last_ok": "2026-12-04T15:20:20+00:00",
+   "status": "ok"
   },
   "links:www.everysamsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:23+00:00",
+   "status": "ok"
+  },
+  "links:www.facebook.com": {
+   "last_ok": "2026-12-04T15:20:24+00:00",
+   "status": "ok"
   },
   "links:www.forbes.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:24+00:00",
+   "status": "ok"
   },
   "links:www.gamepressure.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:24+00:00",
+   "status": "ok"
   },
   "links:www.gamespot.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:26+00:00",
+   "status": "ok"
   },
   "links:www.gamesradar.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:27+00:00",
+   "status": "ok"
   },
   "links:www.gamingonlinux.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:28+00:00",
+   "status": "ok"
   },
   "links:www.geekpark.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:28+00:00",
+   "status": "ok"
   },
   "links:www.geeky-gadgets.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:29+00:00",
+   "status": "ok"
+  },
+  "links:www.ghacks.net": {
+   "last_ok": "2026-12-04T15:20:30+00:00",
+   "status": "ok"
   },
   "links:www.gizchina.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:33+00:00",
+   "status": "ok"
   },
   "links:www.gizmochina.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:33+00:00",
+   "status": "ok"
   },
   "links:www.griplux.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:33+00:00",
+   "status": "ok"
   },
   "links:www.gsmarena.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:34+00:00",
+   "status": "ok"
   },
   "links:www.gta5-mods.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:36+00:00",
+   "status": "ok"
   },
   "links:www.gtaboom.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:36+00:00",
+   "status": "ok"
   },
   "links:www.hawxtech.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:40+00:00",
+   "status": "ok"
   },
   "links:www.heise.de": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:45+00:00",
+   "status": "ok"
   },
   "links:www.hk01.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:45+00:00",
+   "status": "ok"
   },
   "links:www.ifixit.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:48+00:00",
+   "status": "ok"
+  },
+  "links:www.igalia.com": {
+   "last_ok": "2026-12-04T15:20:49+00:00",
+   "status": "ok"
   },
   "links:www.ign.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:49+00:00",
+   "status": "ok"
+  },
+  "links:www.igorslab.de": {
+   "last_ok": "2026-12-04T15:20:51+00:00",
+   "status": "ok"
   },
   "links:www.intel.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:51+00:00",
+   "status": "ok"
   },
   "links:www.inverse.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:55+00:00",
+   "status": "ok"
   },
   "links:www.ithome.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:55+00:00",
+   "status": "ok"
+  },
+  "links:www.iwocl.org": {
+   "last_ok": "2026-12-04T15:20:58+00:00",
+   "status": "ok"
   },
   "links:www.jamesfmackenzie.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:20:59+00:00",
+   "status": "ok"
+  },
+  "links:www.joeysretrohandhelds.com": {
+   "last_ok": "2026-12-04T15:21:00+00:00",
+   "status": "ok"
   },
   "links:www.keengamer.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:02+00:00",
+   "status": "ok"
+  },
+  "links:www.kernel.org": {
+   "last_ok": "2026-12-04T15:21:02+00:00",
+   "status": "ok"
   },
   "links:www.khronos.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:05+00:00",
+   "status": "ok"
   },
   "links:www.kryozon.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:06+00:00",
+   "status": "ok"
+  },
+  "links:www.lei.chat": {
+   "last_ok": "2026-12-04T15:21:09+00:00",
+   "status": "ok"
   },
   "links:www.linuxcompatible.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:10+00:00",
+   "status": "ok"
   },
   "links:www.linuxtoday.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:11+00:00",
+   "status": "ok"
   },
   "links:www.lttlabs.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:12+00:00",
+   "status": "ok"
+  },
+  "links:www.lunarg.com": {
+   "last_ok": "2026-12-04T15:21:14+00:00",
+   "status": "ok"
   },
   "links:www.macgameslist.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:15+00:00",
+   "status": "ok"
   },
   "links:www.macrumors.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:18+00:00",
+   "status": "ok"
   },
   "links:www.macwelt.de": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:21+00:00",
+   "status": "ok"
   },
   "links:www.makeuseof.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:23+00:00",
+   "status": "ok"
   },
   "links:www.mi.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:25+00:00",
+   "status": "ok"
   },
   "links:www.mjdousti.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:25+00:00",
+   "status": "ok"
   },
   "links:www.mobilissimo.ro": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:28+00:00",
+   "status": "ok"
   },
   "links:www.mobygames.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:28+00:00",
+   "status": "ok"
   },
   "links:www.mountguys.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:29+00:00",
+   "status": "ok"
   },
   "links:www.neogaf.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:31+00:00",
+   "status": "ok"
   },
   "links:www.neoteo.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:32+00:00",
+   "status": "ok"
   },
   "links:www.newegg.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:32+00:00",
+   "status": "ok"
+  },
+  "links:www.nflstreetreborn.com": {
+   "last_ok": "2026-12-04T15:21:33+00:00",
+   "status": "ok"
   },
   "links:www.nintendolife.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:33+00:00",
+   "status": "ok"
   },
   "links:www.nintendoreporters.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:34+00:00",
+   "status": "ok"
+  },
+  "links:www.nist.gov": {
+   "last_ok": "2026-12-04T15:21:35+00:00",
+   "status": "ok"
   },
   "links:www.notebookcheck.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:37+00:00",
+   "status": "ok"
+  },
+  "links:www.nuget.org": {
+   "last_ok": "2026-12-04T15:21:38+00:00",
+   "status": "ok"
   },
   "links:www.nvidia.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:41+00:00",
+   "status": "ok"
   },
   "links:www.oled-a.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:41+00:00",
+   "status": "ok"
   },
   "links:www.ootrecompiled.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:44+00:00",
+   "status": "ok"
   },
   "links:www.opennet.ru": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:45+00:00",
+   "status": "ok"
   },
   "links:www.pcgamer.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:46+00:00",
+   "status": "ok"
   },
   "links:www.pcgameshardware.de": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:47+00:00",
+   "status": "ok"
   },
   "links:www.pcgamingwiki.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:48+00:00",
+   "status": "ok"
   },
   "links:www.pcguide.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:51+00:00",
+   "status": "ok"
   },
   "links:www.pcmag.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:51+00:00",
+   "status": "ok"
+  },
+  "links:www.pcworld.com": {
+   "last_ok": "2026-12-04T15:21:51+00:00",
+   "status": "ok"
   },
   "links:www.phonearena.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:54+00:00",
+   "status": "ok"
   },
   "links:www.phonerepairguru.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:54+00:00",
+   "status": "ok"
   },
   "links:www.phoronix.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:57+00:00",
+   "status": "ok"
+  },
+  "links:www.pixelzones.com": {
+   "last_ok": "2026-12-04T15:21:57+00:00",
+   "status": "ok"
   },
   "links:www.polygon.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:58+00:00",
+   "status": "ok"
   },
   "links:www.qualcomm.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:21:59+00:00",
+   "status": "ok"
   },
   "links:www.respec.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:01+00:00",
+   "status": "ok"
   },
   "links:www.revu.com.ph": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:01+00:00",
+   "status": "ok"
   },
   "links:www.samflux.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:04+00:00",
+   "status": "ok"
   },
   "links:www.sammyfans.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:04+00:00",
+   "status": "ok"
   },
   "links:www.samsung.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:05+00:00",
+   "status": "ok"
   },
   "links:www.sciencedirect.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:07+00:00",
+   "status": "ok"
+  },
+  "links:www.scribd.com": {
+   "last_ok": "2026-12-04T15:22:07+00:00",
+   "status": "ok"
+  },
+  "links:www.servethehome.com": {
+   "last_ok": "2026-12-04T15:22:10+00:00",
+   "status": "ok"
   },
   "links:www.shi.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:14+00:00",
+   "status": "ok"
   },
   "links:www.sina.cn": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:14+00:00",
+   "status": "ok"
   },
   "links:www.slashgear.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:17+00:00",
+   "status": "ok"
   },
   "links:www.smartprix.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:20+00:00",
+   "status": "ok"
+  },
+  "links:www.socpk.com": {
+   "last_ok": "2026-12-04T15:22:27+00:00",
+   "status": "ok"
   },
   "links:www.softpedia.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:30+00:00",
+   "status": "ok"
   },
   "links:www.sogi.com.tw": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:33+00:00",
+   "status": "ok"
+  },
+  "links:www.sourceforge.net": {
+   "last_ok": "2026-12-04T15:22:33+00:00",
+   "status": "ok"
   },
   "links:www.switchbladegaming.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:36+00:00",
+   "status": "ok"
   },
   "links:www.t3.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:37+00:00",
+   "status": "ok"
   },
   "links:www.talkandroid.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:39+00:00",
+   "status": "ok"
   },
   "links:www.techadvisor.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:43+00:00",
+   "status": "ok"
   },
   "links:www.techarp.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:43+00:00",
+   "status": "ok"
+  },
+  "links:www.techinsights.com": {
+   "last_ok": "2026-12-04T15:22:46+00:00",
+   "status": "ok"
+  },
+  "links:www.technetbooks.com": {
+   "last_ok": "2026-12-04T15:22:46+00:00",
+   "status": "ok"
   },
   "links:www.techpowerup.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:46+00:00",
+   "status": "ok"
   },
   "links:www.techradar.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:47+00:00",
+   "status": "ok"
   },
   "links:www.techrepublic.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:50+00:00",
+   "status": "ok"
   },
   "links:www.techspot.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:50+00:00",
+   "status": "ok"
   },
   "links:www.techtimes.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:53+00:00",
+   "status": "ok"
   },
   "links:www.thegamer.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:57+00:00",
+   "status": "ok"
+  },
+  "links:www.thelec.net": {
+   "last_ok": "2026-12-04T15:22:59+00:00",
+   "status": "ok"
   },
   "links:www.thenews.com.pk": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:22:59+00:00",
+   "status": "ok"
   },
   "links:www.theverge.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:00+00:00",
+   "status": "ok"
+  },
+  "links:www.threads.com": {
+   "last_ok": "2026-12-04T15:23:02+00:00",
+   "status": "ok"
   },
   "links:www.tomsguide.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:02+00:00",
+   "status": "ok"
   },
   "links:www.tomshardware.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:02+00:00",
+   "status": "ok"
   },
   "links:www.trustedreviews.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:03+00:00",
+   "status": "ok"
   },
   "links:www.tweaktown.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:03+00:00",
+   "status": "ok"
   },
   "links:www.usenix.org": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:08+00:00",
+   "status": "ok"
   },
   "links:www.verizon.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:11+00:00",
+   "status": "ok"
   },
   "links:www.vphoneos.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:12+00:00",
+   "status": "ok"
   },
   "links:www.warp2search.net": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:14+00:00",
+   "status": "ok"
   },
   "links:www.whats-on-netflix.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:15+00:00",
+   "status": "ok"
+  },
+  "links:www.windowscentral.com": {
+   "last_ok": "2026-12-04T15:23:16+00:00",
+   "status": "ok"
+  },
+  "links:www.winehq.org": {
+   "last_ok": "2026-12-04T15:23:18+00:00",
+   "status": "ok"
   },
   "links:www.wirelessplace.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:18+00:00",
+   "status": "ok"
   },
   "links:www.xbox.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:19+00:00",
+   "status": "ok"
   },
   "links:www.xda-developers.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:21+00:00",
+   "status": "ok"
   },
   "links:www.youtube.com": {
-   "status": "not read yet"
+   "status": "partial (api full): 11 new / 11 seen (time budget)"
   },
   "links:www.ytechb.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:25+00:00",
+   "status": "ok"
   },
   "links:www.zeldaxtreme.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:27+00:00",
+   "status": "ok"
   },
   "links:x.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:29+00:00",
+   "status": "ok"
   },
   "links:xdaforums.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:29+00:00",
+   "status": "ok"
+  },
+  "links:xenospectrum.com": {
+   "last_ok": "2026-12-04T15:23:29+00:00",
+   "status": "ok"
   },
   "links:youtu.be": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:30+00:00",
+   "status": "ok"
   },
   "links:yuzu-mirror.github.io": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:35+00:00",
+   "status": "ok"
   },
   "links:zelda.fandom.com": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:37+00:00",
+   "status": "ok"
+  },
+  "links:zhuanlan.zhihu.com": {
+   "last_ok": "2026-12-04T15:23:37+00:00",
+   "status": "ok"
   },
   "p:9klips-gta-v": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:38+00:00",
+   "status": "ok"
   },
   "p:aanze-wow-arm64-armada": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:41+00:00",
+   "status": "ok"
   },
   "p:adesyaefull-winlatormaliplus": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:41+00:00",
+   "status": "ok"
   },
   "p:adrenotools-drivers": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:31+00:00",
+   "status": "ok"
   },
   "p:agnostic-apollo-android-docs": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:43+00:00",
+   "status": "ok"
+  },
+  "p:aidencantcode-switchunative": {
+   "last_ok": "2026-12-04T15:23:43+00:00",
+   "status": "ok"
   },
   "p:airidosas252-turnip-patches": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:43+00:00",
+   "status": "ok"
   },
   "p:android-adpf-unreal-plugin": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:46+00:00",
+   "status": "ok"
   },
   "p:android-games-samples": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:48+00:00",
+   "status": "ok"
+  },
+  "p:android-ndk": {
+   "last_ok": "2026-12-04T15:23:51+00:00",
+   "status": "ok"
   },
   "p:anka-native": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:31+00:00",
+   "status": "ok"
   },
   "p:ant0-blase-gekkoaot": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:52+00:00",
+   "status": "ok"
   },
   "p:aosp-mirror-platform_build": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:54+00:00",
+   "status": "ok"
   },
   "p:aosp-mirror-platform_frameworks_base": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:23:54+00:00",
+   "status": "ok"
+  },
+  "p:aosp-mirror-platform_packages_apps_settings": {
+   "last_ok": "2026-12-04T15:23:55+00:00",
+   "status": "ok"
+  },
+  "p:aosp-mirror-platform_system_core": {
+   "last_ok": "2026-12-04T15:24:13+00:00",
+   "status": "ok"
   },
   "p:arcanite24-pinyon-shift": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:24:17+00:00",
+   "status": "ok"
   },
   "p:arihany-winlatorwcphub": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:24:23+00:00",
+   "status": "ok"
   },
   "p:arm-accuracy-super-resolution-generic-library": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:24:26+00:00",
+   "status": "ok"
+  },
+  "p:artixforliving-frameguard": {
+   "last_ok": "2026-12-04T15:24:29+00:00",
+   "status": "ok"
   },
   "p:asadsi-ocarina-of-time-recomp": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:24:33+00:00",
+   "status": "ok"
   },
   "p:athei-mach9": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:24:33+00:00",
+   "status": "ok"
   },
   "p:azahar-emu-azahar": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:24:37+00:00",
+   "status": "ok"
+  },
+  "p:azkali-phosh-termux-gpu": {
+   "last_ok": "2026-12-04T15:24:37+00:00",
+   "status": "ok"
+  },
+  "p:baldurk-renderdoc": {
+   "last_ok": "2026-12-04T15:24:43+00:00",
+   "status": "ok"
   },
   "p:banana-native": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:22+00:00",
+   "status": "ok"
   },
   "p:banners-turnip": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:31+00:00",
+   "status": "ok"
+  },
+  "p:beginor-nx-native": {
+   "last_ok": "2026-12-04T15:24:43+00:00",
+   "status": "ok"
+  },
+  "p:bevyengine-bevy": {
+   "last_ok": "2026-12-04T15:24:47+00:00",
+   "status": "ok"
   },
   "p:bottlesdevs-bottles": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:24:53+00:00",
+   "status": "ok"
+  },
+  "p:brunodev85-winlator": {
+   "last_ok": "2026-12-04T15:24:53+00:00",
+   "status": "ok"
   },
   "p:bryanthaboi-gen1recomp": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:24:58+00:00",
+   "status": "ok"
+  },
+  "p:busung-dev-root-my-galaxy": {
+   "last_ok": "2026-12-04T15:24:59+00:00",
+   "status": "ok"
   },
   "p:bylaws-libadrenotools": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:10+00:00",
+   "status": "ok"
   },
   "p:bylaws-liblinkernsbypass": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:11+00:00",
+   "status": "ok"
+  },
+  "p:c1nderc0ated-dcx-neo": {
+   "last_ok": "2026-12-04T15:25:12+00:00",
+   "status": "ok"
   },
   "p:carsongoodwin32-rosetta2_avx_dive": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:14+00:00",
+   "status": "ok"
   },
   "p:catapult-project-catapult": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:29+00:00",
+   "status": "ok"
+  },
+  "p:chaotic-cx-mesa-mirror": {
+   "last_ok": "2026-12-04T15:25:35+00:00",
+   "status": "ok"
+  },
+  "p:claytown-banananative": {
+   "last_ok": "2026-12-04T15:25:38+00:00",
+   "status": "ok"
   },
   "p:codebuffai-freebuff": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:40+00:00",
+   "status": "ok"
   },
   "p:coop-deluxe-sm64coopdx": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:41+00:00",
+   "status": "ok"
   },
   "p:cranebeaker-coop-anything": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:45+00:00",
+   "status": "ok"
+  },
+  "p:crueter-gamehub-8elite-drivers": {
+   "last_ok": "2026-12-04T15:25:45+00:00",
+   "status": "ok"
   },
   "p:darkaxt-shipwright-android-dual-screen-bleeding-edge": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:46+00:00",
+   "status": "ok"
   },
   "p:deathkhan-nx2android": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:47+00:00",
+   "status": "ok"
   },
   "p:deaththoughts-oneos-test": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:50+00:00",
+   "status": "ok"
+  },
+  "p:digger1955-dxvk-gplall": {
+   "last_ok": "2026-12-04T15:25:51+00:00",
+   "status": "ok"
   },
   "p:dji-sdk-mobile-sdk-android-v5": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:52+00:00",
+   "status": "ok"
+  },
+  "p:docko-banananative": {
+   "last_ok": "2026-12-04T15:25:54+00:00",
+   "status": "ok"
   },
   "p:doctormckay-node-steam-user": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:25:56+00:00",
+   "status": "ok"
+  },
+  "p:doitsujin-dxbc-spirv": {
+   "last_ok": "2026-12-04T15:25:57+00:00",
+   "status": "ok"
   },
   "p:dolphin": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:34+00:00",
+   "status": "ok"
+  },
+  "p:dreamboyn81-banananative": {
+   "last_ok": "2026-12-04T15:26:00+00:00",
+   "status": "ok"
   },
   "p:dreamucxe-gamecore": {
-   "status": "not read yet"
-  },
-  "p:droid-deck-drivers": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:01+00:00",
+   "status": "ok"
   },
   "p:droid-deck-droiddeck": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:04+00:00",
+   "status": "ok"
   },
   "p:droid-deck-droiddeck-proton": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:04+00:00",
+   "status": "ok"
+  },
+  "p:droiddeck-drivers": {
+   "last_ok": "2026-12-04T14:59:44+00:00",
+   "status": "ok"
   },
   "p:droidplay-core": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:48+00:00",
+   "status": "ok"
   },
   "p:dubrowgn-wattz": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:04+00:00",
+   "status": "ok"
   },
   "p:ducvd89-bloodframe": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:05+00:00",
+   "status": "ok"
   },
   "p:dxvk": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:49+00:00",
+   "status": "ok"
   },
   "p:edde746-plezy": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:09+00:00",
+   "status": "ok"
   },
   "p:eddizege-anka": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:14+00:00",
+   "status": "ok"
   },
   "p:eden-emu-eden": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:14+00:00",
+   "status": "ok"
+  },
+  "p:eden-emulator-gamehub-8elite-drivers": {
+   "last_ok": "2026-12-04T15:26:18+00:00",
+   "status": "ok"
   },
   "p:eden-emulator-issue-reports": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:19+00:00",
+   "status": "ok"
+  },
+  "p:eden-emulator-mirror": {
+   "last_ok": "2026-12-04T15:26:20+00:00",
+   "status": "ok"
   },
   "p:evilmfkr-hookshot": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:29+00:00",
+   "status": "ok"
   },
   "p:faux123-turnip-faux123-driver": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:29+00:00",
+   "status": "ok"
   },
   "p:fex": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:54+00:00",
+   "status": "ok"
   },
   "p:fex-k1r0h": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:19+00:00",
+   "status": "ok"
   },
   "p:flightlessmango-mangohud": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:30+00:00",
+   "status": "ok"
   },
   "p:fortifying-nfsmw-recompiled-mobile": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:34+00:00",
+   "status": "ok"
   },
   "p:frankbarretta-lsfg-android": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:39+00:00",
+   "status": "ok"
+  },
+  "p:frankea-whisky": {
+   "last_ok": "2026-12-04T15:26:39+00:00",
+   "status": "ok"
+  },
+  "p:frenklinfish-banananative": {
+   "last_ok": "2026-12-04T15:26:41+00:00",
+   "status": "ok"
+  },
+  "p:gamehublite-gamehub-oss": {
+   "last_ok": "2026-12-04T15:26:43+00:00",
+   "status": "ok"
   },
   "p:gamenative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:22+00:00",
+   "status": "ok"
+  },
+  "p:gamenative-fex": {
+   "last_ok": "2026-12-04T15:26:44+00:00",
+   "status": "ok"
   },
   "p:gamenative-gamescope": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:46+00:00",
+   "status": "ok"
   },
   "p:gamenative-lsfg-vk-android": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:26:47+00:00",
+   "status": "ok"
+  },
+  "p:gamenative-mesa": {
+   "last_ok": "2026-12-04T15:26:49+00:00",
+   "status": "ok"
+  },
+  "p:ggml-org-llama.cpp": {
+   "last_ok": "2026-12-04T15:26:52+00:00",
+   "status": "ok"
+  },
+  "p:ggml-org-whisper.cpp": {
+   "last_ok": "2026-12-04T15:26:53+00:00",
+   "status": "ok"
+  },
+  "p:google-agi": {
+   "last_ok": "2026-12-04T15:26:56+00:00",
+   "status": "ok"
   },
   "p:google-ai-edge-litert": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:00+00:00",
+   "status": "ok"
+  },
+  "p:google-perfetto": {
+   "last_ok": "2026-12-04T15:27:01+00:00",
+   "status": "ok"
   },
   "p:gorhanhee-android_kernel_samsung_sm8750_pa2q": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:03+00:00",
+   "status": "ok"
+  },
+  "p:gpuopen-drivers-amdvlk": {
+   "last_ok": "2026-12-04T15:27:05+00:00",
+   "status": "ok"
+  },
+  "p:grapheneos-platform_build_release": {
+   "last_ok": "2026-12-04T15:27:07+00:00",
+   "status": "ok"
+  },
+  "p:grapheneos-platform_frameworks_native": {
+   "last_ok": "2026-12-04T15:27:10+00:00",
+   "status": "ok"
+  },
+  "p:hedge-dev-hedgemodmanager": {
+   "last_ok": "2026-12-04T15:27:20+00:00",
+   "status": "ok"
   },
   "p:hedge-dev-xenonrecomp": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:22+00:00",
+   "status": "ok"
   },
   "p:helloklf-scheduler": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:28+00:00",
+   "status": "ok"
   },
   "p:heylisten": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:26+00:00",
+   "status": "ok"
   },
   "p:hokkaido": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:30+00:00",
+   "status": "ok"
   },
   "p:home-assistant-android": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:28+00:00",
+   "status": "ok"
   },
   "p:hookshot": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:32+00:00",
+   "status": "ok"
   },
   "p:hrydgard-ppsspp": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:33+00:00",
+   "status": "ok"
+  },
+  "p:hukachaga-banananative": {
+   "last_ok": "2026-12-04T15:27:36+00:00",
+   "status": "ok"
+  },
+  "p:iannitram-acnh-universal": {
+   "last_ok": "2026-12-04T15:27:39+00:00",
+   "status": "ok"
   },
   "p:iannitram-gamenative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:39+00:00",
+   "status": "ok"
   },
   "p:igawa6-peanuts-native": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:45+00:00",
+   "status": "ok"
   },
   "p:igorcv88-dfreroot-s25u": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:47+00:00",
+   "status": "ok"
   },
   "p:jfg-recompiled": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:43+00:00",
+   "status": "ok"
+  },
+  "p:jhaizhou-ops-s2arm": {
+   "last_ok": "2026-12-04T15:27:48+00:00",
+   "status": "ok"
+  },
+  "p:jostinvaron-substrateos-s25": {
+   "last_ok": "2026-12-04T15:27:49+00:00",
+   "status": "ok"
+  },
+  "p:juanfunkin-shipwrightandroid": {
+   "last_ok": "2026-12-04T15:27:53+00:00",
+   "status": "ok"
   },
   "p:juliuspinsker-gamenative": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:54+00:00",
+   "status": "ok"
+  },
+  "p:juniorbocchini-banananative": {
+   "last_ok": "2026-12-04T15:27:56+00:00",
+   "status": "ok"
   },
   "p:k1r0h-fex-xla": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:27:57+00:00",
+   "status": "ok"
+  },
+  "p:kaminofilms-banananative": {
+   "last_ok": "2026-12-04T15:27:58+00:00",
+   "status": "ok"
+  },
+  "p:khronosgroup-spirv-registry": {
+   "last_ok": "2026-12-04T15:27:59+00:00",
+   "status": "ok"
   },
   "p:khronosgroup-vulkan-docs": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:00+00:00",
+   "status": "ok"
+  },
+  "p:khronosgroup-vulkan-headers": {
+   "last_ok": "2026-12-04T15:28:01+00:00",
+   "status": "ok"
+  },
+  "p:khronosgroup-vulkan-loader": {
+   "last_ok": "2026-12-04T15:28:01+00:00",
+   "status": "ok"
   },
   "p:kingdariusstim-lswtcs-360-to-switch-port": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:05+00:00",
+   "status": "ok"
+  },
+  "p:kite7928-nxnativecc": {
+   "last_ok": "2026-12-04T15:28:05+00:00",
+   "status": "ok"
   },
   "p:lamborghini-recomp": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:45+00:00",
+   "status": "ok"
   },
   "p:leggettc18-oot-recomp": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:13+00:00",
+   "status": "ok"
   },
   "p:leodas-code-gtav-config": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:15+00:00",
+   "status": "ok"
   },
   "p:lfdevs-mesa-for-android-container": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:16+00:00",
+   "status": "ok"
   },
   "p:lfdevs-termux-packages": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:18+00:00",
+   "status": "ok"
   },
   "p:lineageos-android_art": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:20+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_build_release": {
+   "last_ok": "2026-12-04T15:28:20+00:00",
+   "status": "ok"
   },
   "p:lineageos-android_device_google_caimito": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:22+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_device_oneplus_sm8750-common": {
+   "last_ok": "2026-12-04T15:28:24+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_device_qcom_sepolicy_vndr": {
+   "last_ok": "2026-12-04T15:28:26+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_frameworks_base": {
+   "last_ok": "2026-12-04T15:28:28+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_frameworks_native": {
+   "last_ok": "2026-12-04T15:28:30+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_hardware_interfaces": {
+   "last_ok": "2026-12-04T15:28:34+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_kernel_oneplus_sm8250": {
+   "last_ok": "2026-12-04T15:28:34+00:00",
+   "status": "ok"
   },
   "p:lineageos-android_kernel_oneplus_sm8750-devicetrees": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:35+00:00",
+   "status": "ok"
   },
   "p:lineageos-android_kernel_oneplus_sm8750-modules": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:36+00:00",
+   "status": "ok"
   },
   "p:lineageos-android_kernel_qcom_sm8750-devicetrees": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:28:42+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_packages_apps_settings": {
+   "last_ok": "2026-12-04T15:28:44+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_packages_modules_adb": {
+   "last_ok": "2026-12-04T15:28:45+00:00",
+   "status": "ok"
+  },
+  "p:lineageos-android_system_sepolicy": {
+   "last_ok": "2026-12-04T15:28:55+00:00",
+   "status": "ok"
+  },
+  "p:llvm-llvm-project": {
+   "last_ok": "2026-12-04T15:28:55+00:00",
+   "status": "ok"
   },
   "p:longshot": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:48+00:00",
+   "status": "ok"
+  },
+  "p:loopnull3-hokkaido": {
+   "last_ok": "2026-12-04T15:28:57+00:00",
+   "status": "ok"
+  },
+  "p:loopnull3-loopnull2": {
+   "last_ok": "2026-12-04T15:28:59+00:00",
+   "status": "ok"
   },
   "p:lz4-lz4": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:29:05+00:00",
+   "status": "ok"
   },
   "p:magicbeandev-longshot": {
-   "status": "not read yet"
+   "status": "partial (api full): 13 new / 13 seen (time budget)"
   },
   "p:mahmutaunal-adaptive-hz": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:29:06+00:00",
+   "status": "ok"
   },
   "p:mamcjr-swap2-turnip": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:29:07+00:00",
+   "status": "ok"
   },
   "p:maniscat2-sm64coopdx": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:29:08+00:00",
+   "status": "ok"
   },
   "p:mastag-linux-cachyos-bc250": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:29:11+00:00",
+   "status": "ok"
+  },
+  "p:maxjivi05-ps3native": {
+   "last_ok": "2026-12-04T15:29:11+00:00",
+   "status": "ok"
+  },
+  "p:metalsharp-metalsharp-wine": {
+   "status": "partial (api full): 10 new / 10 seen (time budget)"
   },
   "p:methanepowered-methanekit": {
-   "status": "not read yet"
+   "status": "partial (api full): 10 new / 10 seen (time budget)"
+  },
+  "p:microsoft-directx-headers": {
+   "status": "partial (api full): 10 new / 10 seen (time budget)"
+  },
+  "p:microsoftdocs-sdk-api": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:mihsian77-wine-proton-builder": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:misobadev-neostation-frontend": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:misteralex95-xrecomp": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:mobdon-rustcube": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:mohitkyadav-gta-v-fps-fix-patch": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:mrpurple666-purple-turnip": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:mythosofs-orchid": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:n64hub-oot-recompiled-web": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:n64recomp": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:54+00:00",
+   "status": "ok"
   },
   "p:niceandeevee-gamenative": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:notrexed-hookshot": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:novaoot-oot-pc": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:ntsync-android": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:57+00:00",
+   "status": "ok"
   },
   "p:official-stockfish-stockfish": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:omnicrash-banananative-fork": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:oot-native": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:00:58+00:00",
+   "status": "ok"
   },
   "p:oot-recompiled": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:00+00:00",
+   "status": "ok"
   },
   "p:optiscaler-optiscaler": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:otpr26-ocarina-retuned": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:p1r4n351-banananative": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:pancaketas-lsfg-vk": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:pareshvpk-bhashabridgev4-arm-ai-optimization": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:pepelespooder-proton-arm64-nightlies": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:petarkirov-sparkles": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:peterknecht93-samsungsiopcrypt": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:ph42on-dxvk-gplasync": {
+   "status": "robots.txt asks crawlers not to read it"
   },
   "p:phforner0-xendroid-plus": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:picklehik3-tlstore": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:piperella-piperella-turnip": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:pipetto-crypto-mesa": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:pixl27-projectrelink": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:praydog-reframework": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:prodante69-gamenative67": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:producdevity-gamehub-lite": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:proton-wine": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:22+00:00",
+   "status": "ok"
   },
   "p:ptitseb-box64": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:pythonlover02-dxvk-sarek": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:qemu-qemu": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:qualcomm-linux-kgsl": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:ravindu644--android_kernel_sm_s931b": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:rdevz-ph-fps-meter-android": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:recompia": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:04+00:00",
+   "status": "ok"
+  },
+  "p:retrodeck-es-de": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:rexglue-sdk": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:08+00:00",
+   "status": "ok"
   },
   "p:rinto02-re5-android-recomp": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:roadrash64": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:12+00:00",
+   "status": "ok"
   },
   "p:robzombie91-gcn-recomp": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:rt64-rt64": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:ruban0-banananative": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:sabamdarif-termux-desktop": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:sargunv-orbis": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:sebsth-fex": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:seedds-nxnative": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:shader-slang-slang": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:shamonj03-banananative": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:shineex1-a8xx-mesa-turnip": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:shipwright-ports": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:13+00:00",
+   "status": "ok"
   },
   "p:shirai91-nx2android": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:shizcalev-quiver-launcher": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:sikarugir-app-sikarugir": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:simdjson-simdjson": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:slickdaddyy-gamehub-oss": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:slopization-wine": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:snapdragongamestudios-adreno-neural-fusion": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:snapdragongamestudios-snapdragon-gsr": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:sodrooome-debloat-samsung-and-genshin": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:solarwolf07-dualkinian": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:sp00nznet-ikaruga": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:sp00nznet-rt64": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:sp00nznet-ww": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:spacefarergames-redtunic": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
-  "p:stevenmxz-adreno-tools-drivers": {
-   "status": "not read yet"
+  "p:sporif-dxvk-async": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:stenzek-duckstation": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:stevenmxz-drivers": {
+   "last_ok": "2026-12-04T15:01:21+00:00",
+   "status": "ok"
   },
   "p:stevenmxz-winlator-ludashi": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:swap2-native": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:23+00:00",
+   "status": "ok"
   },
   "p:tangerineturtle1-nx2navi": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:tapiocafox-daijishou": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:tarikbc-gtav-android": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:termux-termux-packages": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:the-gekko-gekko-adb": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:the412banner-bannerlator": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:the412banner-nightlies": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:the412banner-proton-wine": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:thebcd69-bcd-games": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:torvalds-linux": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:unleashed-recomp": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:26+00:00",
+   "status": "ok"
   },
   "p:unleashed-recomp-android": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:27+00:00",
+   "status": "ok"
+  },
+  "p:utkarshdalal-fex": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:utkarshdalal-gamenative-landing-page": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:utkarshdalal-vkd3d-proton": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:valvesoftware-dxvk": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:valvesoftware-proton": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:valvesoftware-wine": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:vauzi-17-proton-wine": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:vita3k-vita3k": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:vkd3d-proton": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:34+00:00",
+   "status": "ok"
   },
   "p:waterdish-shipwright-android": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:wcandillon-react-native-skia": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:wcw-nwo-world-tour": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:37+00:00",
+   "status": "ok"
+  },
+  "p:weab-chan-freedreno_turnip-ci": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:whitebelyash-adrenotoolsdrivers": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:whitebelyash-freedreno_turnip-ci": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:whitebelyash-mesa-tu8": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:whitebelyash-mesa-unified": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:wick3dphant0m-banananativefork": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:wiki-doitsujin": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:wine": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:39+00:00",
+   "status": "ok"
   },
   "p:winebox64-winlator": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:winnative-emu-components": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:winnative-emu-drivers": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:winnative-emu-winnative": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:wintersnowfall-d7vk": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
+  },
+  "p:wraphs-banananative": {
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:xdanfr-raymanoriginsrecomp": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:xlulx-droiddeck-proton": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:yoshirodriguez-longshot": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:yurnayt-yurnlator": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:zelda64recomp": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:40+00:00",
+   "status": "ok"
   },
   "p:zelda64recomp-android": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:41+00:00",
+   "status": "ok"
   },
   "p:zeldawwhdrecomp-zeldawwhdrecomp": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:zfitness-gow3_android": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:zfitness-nixport": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:zfitness-nx2androidx": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:zoerakk-qualcomm-adreno-driver": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:zorrobyte-razr-fold-2026-lindroid": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "p:zortos293-lichii": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "page:android-adpf-thermal": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:29:18+00:00",
+   "status": "ok"
   },
   "page:android-build-numbers": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:50+00:00",
+   "status": "ok"
   },
   "page:android-memory-limiter": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:29:18+00:00",
+   "status": "ok"
   },
   "page:android-thermal-mitigation": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "page:fex-wiki-gtav-enhanced": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:51+00:00",
+   "status": "ok"
   },
   "page:gn-fold7": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:22+00:00",
+   "status": "ok"
   },
   "page:gn-gtav-enhanced": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:22+00:00",
+   "status": "ok"
   },
   "page:gn-gtav-legacy": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:53+00:00",
+   "status": "ok"
   },
   "page:gn-gtav-legacy-fold7": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:24+00:00",
+   "status": "ok"
   },
   "page:lossless-scaling-lsfg3": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "page:mesa-freedreno-doc": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:29:18+00:00",
+   "status": "ok"
   },
   "page:mesa-relnotes": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:54+00:00",
+   "status": "ok"
   },
   "page:nfl-street-reborn": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:54+00:00",
+   "status": "ok"
   },
   "page:nfl-street-reborn-blog": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:55+00:00",
+   "status": "ok"
   },
   "page:nxnative-platforms": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:57+00:00",
+   "status": "ok"
   },
   "page:ocarinarecomp-download": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:01:57+00:00",
+   "status": "ok"
   },
   "page:ocarinarecomp-wiki": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:01+00:00",
+   "status": "ok"
   },
   "page:pcgw-gtav": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:29:18+00:00",
+   "status": "ok"
   },
   "page:pcgw-gtav-enhanced": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "page:recompendium-recomps": {
-   "status": "not read yet"
+   "status": "partial (api full): 1 new / 1 seen"
   },
   "page:samsung-perf-sdk": {
-   "status": "not read yet"
+   "status": "partial (api full): 1 new / 1 seen"
   },
   "page:samsung-perf-sdk-faq": {
-   "status": "not read yet"
+   "status": "partial (api full): 0 new / 0 seen (time budget)"
   },
   "page:samsung-security-bulletin": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T15:02:01+00:00",
+   "status": "ok"
   },
   "steam:gtav-enhanced": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:25+00:00",
+   "status": "ok"
   },
   "steam:gtav-legacy": {
-   "status": "not read yet"
+   "last_ok": "2026-12-04T14:59:26+00:00",
+   "status": "ok"
   }
  }
 }

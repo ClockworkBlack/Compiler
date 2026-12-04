@@ -2,6 +2,11 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-[doc] GitHub · https://github.com/airidosas252/turnip-patches · checked monthly · followed because the research cites it 1 time
+[doc] GitHub · https://github.com/airidosas252/turnip-patches · checked monthly · followed because the research cites it 3 times
 
-Not read yet: it is read on the next run that has time for it.
+## Code the research quotes
+
+The latest commit that touched each file on its branch.
+
+- [`README.md` on main](https://github.com/airidosas252/turnip-patches/blob/main/README.md): 23 Nov 2026 “readme: rewrite it around what each feature needs” · quoted in research/adreno-830/notes/silicon-architecture.md
+- [`patches/mesh_shader/0009-tu-Use-the-native-mesh-path-only-when-the-kernel-ena.patch` on main](https://github.com/airidosas252/turnip-patches/blob/main/patches/mesh_shader/0009-tu-Use-the-native-mesh-path-only-when-the-kernel-ena.patch): 22 Nov 2026 “patches: sort the patches into folders by feature” · quoted in research/adreno-830/notes/silicon-architecture.md

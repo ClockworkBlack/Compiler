@@ -4,4 +4,6 @@
 
 One file a month, newest first. Older months stay as they were written.
 
-No news yet.
+- [December 2026](2026-12.md)
+- [November 2026](2026-11.md)
+- [August 2026](2026-08.md)

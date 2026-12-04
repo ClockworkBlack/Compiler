@@ -6,174 +6,282 @@ One page per project: its releases, the pull requests and issues the research ci
 
 ## Checked daily
 
-- [Banana Native](banana-native.md) · git.eden-emu.dev/Wick3dPhant0m/BananaNative · not read yet
-- [GameNative](gamenative.md) · github.com/utkarshdalal/GameNative · not read yet
-- [GameNative proton-wine](proton-wine.md) · github.com/GameNative/proton-wine · not read yet
+- [Banana Native](banana-native.md) · git.eden-emu.dev/Wick3dPhant0m/BananaNative · newest v0.3.54 (28 Nov 2026) · 72 followed (26 open)
+- [GameNative](gamenative.md) · github.com/utkarshdalal/GameNative · newest v1.4.2-prerelease (3 Dec 2026) · 69 followed (3 open)
+- [GameNative proton-wine](proton-wine.md) · github.com/GameNative/proton-wine · newest proton-11.0-3-20261203 (3 Dec 2026) · 6 followed (1 open)
 
 ## Checked weekly
 
-- [AdrenoToolsDrivers (Qualcomm driver packages)](adrenotools-drivers.md) · github.com/K11MCH1/AdrenoToolsDrivers · not read yet
-- [Anka Native](anka-native.md) · github.com/EddizEge/AnkaNative · not read yet
-- [Banners-Turnip](banners-turnip.md) · github.com/The412Banner/Banners-Turnip · not read yet
-- [Dolphin](dolphin.md) · github.com/dolphin-emu/dolphin · not read yet
-- [droidplay-core](droidplay-core.md) · github.com/enjoyerofslop/droidplay-core · not read yet
-- [DXVK](dxvk.md) · github.com/doitsujin/dxvk · not read yet
-- [FEX](fex.md) · github.com/FEX-Emu/FEX · not read yet
-- [fex-k1r0h](fex-k1r0h.md) · github.com/K1r0h/FEX · not read yet
-- [heylisten](heylisten.md) · github.com/Sacrappy/HeyListen · not read yet
-- [hokkaido](hokkaido.md) · github.com/pavelgajdo/Hokkaido · not read yet
-- [Hookshot (Ocarina PC recompile)](hookshot.md) · github.com/ItsNotRexed/Hookshot · not read yet
-- [jfg-recompiled](jfg-recompiled.md) · github.com/VibinToast/JetForceGemini-Recompiled · not read yet
-- [lamborghini-recomp](lamborghini-recomp.md) · github.com/alondero/automobililamborghini-recomp · not read yet
-- [longshot](longshot.md) · github.com/longshot-hookshot/Longshot-Ocarina-Recomp · not read yet
-- [n64recomp](n64recomp.md) · github.com/N64Recomp/N64Recomp · not read yet
-- [ntsync-android](ntsync-android.md) · github.com/GameNative/ntsync-android · not read yet
-- [oot-native](oot-native.md) · github.com/P1R4N351/oot-android · not read yet
-- [oot-recompiled](oot-recompiled.md) · github.com/JonB-Dev/oot-recompiled · not read yet
-- [recompia](recompia.md) · github.com/Dittobyte/Recompia · not read yet
-- [rexglue-sdk](rexglue-sdk.md) · github.com/rexglue/rexglue-sdk · not read yet
-- [roadrash64](roadrash64.md) · github.com/linkssy2/RoadRash64Recompiled · not read yet
-- [shipwright-ports](shipwright-ports.md) · github.com/linkzenic/Shipwright-Ports · not read yet
-- [swap2-native](swap2-native.md) · github.com/mamcjr/Swap2-Native · not read yet
-- [unleashed-recomp](unleashed-recomp.md) · github.com/hedge-dev/UnleashedRecomp · not read yet
-- [unleashed-recomp-android](unleashed-recomp-android.md) · github.com/SansNope/UnleashedRecomp-Android · not read yet
-- [vkd3d-proton](vkd3d-proton.md) · github.com/HansKristian-Work/vkd3d-proton · not read yet
-- [wcw-nwo-world-tour](wcw-nwo-world-tour.md) · github.com/jessetbh/WCWvsNWOWorldTourRecomp · not read yet
-- [Wine](wine.md) · github.com/wine-mirror/wine · not read yet
-- [zelda64recomp](zelda64recomp.md) · github.com/Zelda64Recomp/Zelda64Recomp · not read yet
-- [zelda64recomp-android](zelda64recomp-android.md) · github.com/linkzenic/Zelda64Recomp-Android · not read yet
+- [AdrenoToolsDrivers (Qualcomm driver packages)](adrenotools-drivers.md) · github.com/K11MCH1/AdrenoToolsDrivers · newest v840 (14 Jan 2026)
+- [Anka Native](anka-native.md) · github.com/EddizEge/AnkaNative · newest v0.3.0 (15 Nov 2026) · 9 followed (8 open)
+- [Banners-Turnip](banners-turnip.md) · github.com/The412Banner/Banners-Turnip · newest v27.0.0-20261204 (4 Dec 2026) · 1 followed (0 open)
+- [Dolphin](dolphin.md) · github.com/dolphin-emu/dolphin · newest 2609b (7 Nov 2026) · 5 followed (1 open)
+- [droiddeck-drivers](droiddeck-drivers.md) · github.com/Droid-Deck/Drivers · newest DD-Turnip-v1.2.0 (3 Dec 2026)
+- [droidplay-core](droidplay-core.md) · github.com/enjoyerofslop/droidplay-core · newest v0.8.14 (25 Nov 2026) · 6 followed (1 open)
+- [DXVK](dxvk.md) · github.com/doitsujin/dxvk · newest v3.2 (26 Nov 2026) · 1 followed (0 open)
+- [FEX](fex.md) · github.com/FEX-Emu/FEX · newest FEX-2611.1 (11 Nov 2026) · 6 followed (4 open)
+- [fex-k1r0h](fex-k1r0h.md) · github.com/K1r0h/FEX · newest FEX-2611.1-xla (28 Nov 2026) · **moved**
+- [heylisten](heylisten.md) · github.com/Sacrappy/HeyListen · newest v0.4.4 (29 Nov 2026) · 5 followed (3 open)
+- [hokkaido](hokkaido.md) · github.com/pavelgajdo/Hokkaido · newest android-0.8.0 (28 Nov 2026) · 1 followed (1 open)
+- [Hookshot (Ocarina PC recompile)](hookshot.md) · github.com/ItsNotRexed/Hookshot · newest v3.0.2 (21 Nov 2026)
+- [jfg-recompiled](jfg-recompiled.md) · github.com/VibinToast/JetForceGemini-Recompiled · newest v1.3.2 (30 Oct 2026) · 2 followed (2 open)
+- [lamborghini-recomp](lamborghini-recomp.md) · github.com/alondero/automobililamborghini-recomp · newest v0.11.1 (19 Nov 2026) · 1 followed (0 open)
+- [longshot](longshot.md) · github.com/longshot-hookshot/Longshot-Ocarina-Recomp · newest v3.1.1 (23 Nov 2026)
+- [n64recomp](n64recomp.md) · github.com/N64Recomp/N64Recomp · newest mod-tool-release (4 May 2025)
+- [ntsync-android](ntsync-android.md) · github.com/GameNative/ntsync-android · newest v0.2.0 (24 Oct 2026)
+- [oot-native](oot-native.md) · github.com/P1R4N351/oot-android · newest v0.2.0-beta.2 (21 Nov 2026) · 4 followed (4 open)
+- [oot-recompiled](oot-recompiled.md) · github.com/JonB-Dev/oot-recompiled
+- [recompia](recompia.md) · github.com/Dittobyte/Recompia · newest v0.22.5 (3 Dec 2026) · 1 followed (0 open)
+- [rexglue-sdk](rexglue-sdk.md) · github.com/rexglue/rexglue-sdk · newest nightly-20261204-890687a8 (4 Dec 2026)
+- [roadrash64](roadrash64.md) · github.com/linkssy2/RoadRash64Recompiled · newest v1.5.0 (14 Nov 2026) · 1 followed (0 open)
+- [shipwright-ports](shipwright-ports.md) · github.com/linkzenic/Shipwright-Ports · newest v9.3.1-ports.2 (30 Oct 2026)
+- [stevenmxz-drivers](stevenmxz-drivers.md) · github.com/StevenMXZ/Adreno-Tools-Drivers · newest v886.6 (24 Nov 2026) · 1 followed (0 open)
+- [swap2-native](swap2-native.md) · github.com/mamcjr/Swap2-Native · newest v0.2.1-beta (2 Dec 2026)
+- [unleashed-recomp](unleashed-recomp.md) · github.com/hedge-dev/UnleashedRecomp · newest v1.0.3 (3 Apr 2025)
+- [unleashed-recomp-android](unleashed-recomp-android.md) · github.com/SansNope/UnleashedRecomp-Android · newest v0.6.1 (10 Oct 2026) · 1 followed (0 open)
+- [vkd3d-proton](vkd3d-proton.md) · github.com/HansKristian-Work/vkd3d-proton · newest v3.1 (28 Oct 2026) · 5 followed (1 open)
+- [wcw-nwo-world-tour](wcw-nwo-world-tour.md) · github.com/jessetbh/WCWvsNWOWorldTourRecomp · newest v0.3.2 (15 Nov 2026) · 1 followed (0 open)
+- [Wine](wine.md) · github.com/wine-mirror/wine · newest wine-11.23 (27 Nov 2026)
+- [zelda64recomp](zelda64recomp.md) · github.com/Zelda64Recomp/Zelda64Recomp · newest v1.2.2 (27 Aug 2025) · 1 followed (0 open)
+- [zelda64recomp-android](zelda64recomp-android.md) · github.com/linkzenic/Zelda64Recomp-Android · newest 1.0 (24 Nov 2026)
 
 ## Checked monthly (cited)
 
-- [9klips/GTA-V](9klips-gta-v.md) · github.com/9klips/GTA-V · not read yet
-- [aanze/wow-arm64-armada](aanze-wow-arm64-armada.md) · github.com/aanze/wow-arm64-armada · not read yet
-- [adesyaefull/WinlatorMaliPlus](adesyaefull-winlatormaliplus.md) · github.com/adesyaefull/WinlatorMaliPlus · not read yet
-- [agnostic-apollo/Android-Docs](agnostic-apollo-android-docs.md) · github.com/agnostic-apollo/Android-Docs · not read yet
-- [airidosas252/turnip-patches](airidosas252-turnip-patches.md) · github.com/airidosas252/turnip-patches · not read yet
-- [android/adpf-unreal-plugin](android-adpf-unreal-plugin.md) · github.com/android/adpf-unreal-plugin · not read yet
-- [android/games-samples](android-games-samples.md) · github.com/android/games-samples · not read yet
-- [ant0-blase/GekkoAOT](ant0-blase-gekkoaot.md) · github.com/ant0-blase/GekkoAOT · not read yet
-- [aosp-mirror/platform_build](aosp-mirror-platform_build.md) · github.com/aosp-mirror/platform_build · not read yet
-- [aosp-mirror/platform_frameworks_base](aosp-mirror-platform_frameworks_base.md) · github.com/aosp-mirror/platform_frameworks_base · not read yet
-- [arcanite24/pinyon-shift](arcanite24-pinyon-shift.md) · github.com/arcanite24/pinyon-shift · not read yet
-- [Arihany/WinlatorWCPHub](arihany-winlatorwcphub.md) · github.com/Arihany/WinlatorWCPHub · not read yet
-- [arm/accuracy-super-resolution-generic-library](arm-accuracy-super-resolution-generic-library.md) · github.com/arm/accuracy-super-resolution-generic-library · not read yet
-- [AsadSi/ocarina-of-time-recomp](asadsi-ocarina-of-time-recomp.md) · github.com/AsadSi/ocarina-of-time-recomp · not read yet
-- [athei/mach9](athei-mach9.md) · github.com/athei/mach9 · not read yet
-- [azahar-emu/azahar](azahar-emu-azahar.md) · github.com/azahar-emu/azahar · not read yet
-- [bottlesdevs/Bottles](bottlesdevs-bottles.md) · github.com/bottlesdevs/Bottles · not read yet
-- [bryanthaboi/gen1recomp](bryanthaboi-gen1recomp.md) · github.com/bryanthaboi/gen1recomp · not read yet
-- [bylaws/libadrenotools](bylaws-libadrenotools.md) · github.com/bylaws/libadrenotools · not read yet
-- [bylaws/liblinkernsbypass](bylaws-liblinkernsbypass.md) · github.com/bylaws/liblinkernsbypass · not read yet
-- [carsongoodwin32/rosetta2_avx_dive](carsongoodwin32-rosetta2_avx_dive.md) · github.com/carsongoodwin32/rosetta2_avx_dive · not read yet
-- [catapult-project/catapult](catapult-project-catapult.md) · github.com/catapult-project/catapult · not read yet
-- [CodebuffAI/freebuff](codebuffai-freebuff.md) · github.com/CodebuffAI/freebuff · not read yet
-- [coop-deluxe/sm64coopdx](coop-deluxe-sm64coopdx.md) · github.com/coop-deluxe/sm64coopdx · not read yet
-- [cranebeaker/coop-anything](cranebeaker-coop-anything.md) · github.com/cranebeaker/coop-anything · not read yet
-- [Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge](darkaxt-shipwright-android-dual-screen-bleeding-edge.md) · github.com/Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge · not read yet
-- [DeathKhan/nx2android](deathkhan-nx2android.md) · github.com/DeathKhan/nx2android · not read yet
-- [DeathThoughts/OneOS-test](deaththoughts-oneos-test.md) · github.com/DeathThoughts/OneOS-test · not read yet
-- [dji-sdk/Mobile-SDK-Android-V5](dji-sdk-mobile-sdk-android-v5.md) · github.com/dji-sdk/Mobile-SDK-Android-V5 · not read yet
-- [DoctorMcKay/node-steam-user](doctormckay-node-steam-user.md) · github.com/DoctorMcKay/node-steam-user · not read yet
-- [Dreamucxe/GameCore](dreamucxe-gamecore.md) · github.com/Dreamucxe/GameCore · not read yet
-- [Droid-Deck/Drivers](droid-deck-drivers.md) · github.com/Droid-Deck/Drivers · not read yet
-- [Droid-Deck/DroidDeck](droid-deck-droiddeck.md) · github.com/Droid-Deck/DroidDeck · not read yet
-- [Droid-Deck/DroidDeck-Proton](droid-deck-droiddeck-proton.md) · github.com/Droid-Deck/DroidDeck-Proton · not read yet
-- [dubrowgn/wattz](dubrowgn-wattz.md) · github.com/dubrowgn/wattz · not read yet
-- [ducvd89/bloodframe](ducvd89-bloodframe.md) · github.com/ducvd89/bloodframe · not read yet
-- [edde746/plezy](edde746-plezy.md) · github.com/edde746/plezy · not read yet
-- [EddizEge/Anka](eddizege-anka.md) · github.com/EddizEge/Anka · not read yet
-- [eden-emu/eden](eden-emu-eden.md) · git.eden-emu.dev/eden-emu/eden · not read yet
-- [eden-emulator/Issue-Reports](eden-emulator-issue-reports.md) · github.com/eden-emulator/Issue-Reports · not read yet
-- [evilmfkr/Hookshot](evilmfkr-hookshot.md) · github.com/evilmfkr/Hookshot · not read yet
-- [faux123/turnip-faux123-driver](faux123-turnip-faux123-driver.md) · github.com/faux123/turnip-faux123-driver · not read yet
-- [flightlessmango/MangoHud](flightlessmango-mangohud.md) · github.com/flightlessmango/MangoHud · not read yet
-- [fortifying/nfsmw-recompiled-mobile](fortifying-nfsmw-recompiled-mobile.md) · github.com/fortifying/nfsmw-recompiled-mobile · not read yet
-- [FrankBarretta/LSFG-Android](frankbarretta-lsfg-android.md) · github.com/FrankBarretta/LSFG-Android · not read yet
-- [GameNative/gamescope](gamenative-gamescope.md) · github.com/GameNative/gamescope · not read yet
-- [GameNative/lsfg-vk-android](gamenative-lsfg-vk-android.md) · github.com/GameNative/lsfg-vk-android · not read yet
-- [google-ai-edge/LiteRT](google-ai-edge-litert.md) · github.com/google-ai-edge/LiteRT · not read yet
-- [GoRhanHee/android_kernel_samsung_sm8750_pa2q](gorhanhee-android_kernel_samsung_sm8750_pa2q.md) · github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q · not read yet
-- [hedge-dev/XenonRecomp](hedge-dev-xenonrecomp.md) · github.com/hedge-dev/XenonRecomp · not read yet
-- [helloklf/scheduler](helloklf-scheduler.md) · github.com/helloklf/scheduler · not read yet
-- [home-assistant/android](home-assistant-android.md) · github.com/home-assistant/android · not read yet
-- [hrydgard/ppsspp](hrydgard-ppsspp.md) · github.com/hrydgard/ppsspp · not read yet
-- [iannitram/GameNative](iannitram-gamenative.md) · github.com/iannitram/GameNative · not read yet
-- [igawa6/peanuts-native](igawa6-peanuts-native.md) · github.com/igawa6/peanuts-native · not read yet
-- [igorcv88/DFReroot-S25U](igorcv88-dfreroot-s25u.md) · github.com/igorcv88/DFReroot-S25U · not read yet
-- [JuliusPinsker/GameNative](juliuspinsker-gamenative.md) · github.com/JuliusPinsker/GameNative · not read yet
-- [K1r0h/FEX-xla](k1r0h-fex-xla.md) · github.com/K1r0h/FEX-xla · not read yet
-- [KhronosGroup/Vulkan-Docs](khronosgroup-vulkan-docs.md) · github.com/KhronosGroup/Vulkan-Docs · not read yet
-- [KingDariusStim/LSWTCS-360-to-Switch-Port](kingdariusstim-lswtcs-360-to-switch-port.md) · github.com/KingDariusStim/LSWTCS-360-to-Switch-Port · not read yet
-- [leggettc18/oot-recomp](leggettc18-oot-recomp.md) · github.com/leggettc18/oot-recomp · not read yet
-- [Leodas-code/GTAV-Config](leodas-code-gtav-config.md) · github.com/Leodas-code/GTAV-Config · not read yet
-- [lfdevs/mesa-for-android-container](lfdevs-mesa-for-android-container.md) · github.com/lfdevs/mesa-for-android-container · not read yet
-- [lfdevs/termux-packages](lfdevs-termux-packages.md) · github.com/lfdevs/termux-packages · not read yet
-- [LineageOS/android_art](lineageos-android_art.md) · github.com/LineageOS/android_art · not read yet
-- [LineageOS/android_device_google_caimito](lineageos-android_device_google_caimito.md) · github.com/LineageOS/android_device_google_caimito · not read yet
-- [LineageOS/android_kernel_oneplus_sm8750-devicetrees](lineageos-android_kernel_oneplus_sm8750-devicetrees.md) · github.com/LineageOS/android_kernel_oneplus_sm8750-devicetrees · not read yet
-- [LineageOS/android_kernel_oneplus_sm8750-modules](lineageos-android_kernel_oneplus_sm8750-modules.md) · github.com/LineageOS/android_kernel_oneplus_sm8750-modules · not read yet
-- [LineageOS/android_kernel_qcom_sm8750-devicetrees](lineageos-android_kernel_qcom_sm8750-devicetrees.md) · github.com/LineageOS/android_kernel_qcom_sm8750-devicetrees · not read yet
-- [lz4/lz4](lz4-lz4.md) · github.com/lz4/lz4 · not read yet
-- [MagicBeanDev/Longshot](magicbeandev-longshot.md) · git.magicbean.dev/MagicBeanDev/Longshot · not read yet
-- [mahmutaunal/Adaptive-Hz](mahmutaunal-adaptive-hz.md) · github.com/mahmutaunal/Adaptive-Hz · not read yet
-- [mamcjr/Swap2-Turnip](mamcjr-swap2-turnip.md) · github.com/mamcjr/Swap2-Turnip · not read yet
-- [ManIsCat2/sm64coopdx](maniscat2-sm64coopdx.md) · github.com/ManIsCat2/sm64coopdx · not read yet
-- [MastaG/linux-cachyos-bc250](mastag-linux-cachyos-bc250.md) · github.com/MastaG/linux-cachyos-bc250 · not read yet
-- [MethanePowered/MethaneKit](methanepowered-methanekit.md) · github.com/MethanePowered/MethaneKit · not read yet
+- [9klips/GTA-V](9klips-gta-v.md) · github.com/9klips/GTA-V
+- [aanze/wow-arm64-armada](aanze-wow-arm64-armada.md) · github.com/aanze/wow-arm64-armada · newest turnip-e54926ad1a-1 (23 Oct 2026)
+- [adesyaefull/WinlatorMaliPlus](adesyaefull-winlatormaliplus.md) · github.com/adesyaefull/WinlatorMaliPlus · newest bionic-mali-1.2.1-plus-r3 (3 Nov 2026)
+- [agnostic-apollo/Android-Docs](agnostic-apollo-android-docs.md) · github.com/agnostic-apollo/Android-Docs
+- [aidencantcode/SwitchUNative](aidencantcode-switchunative.md) · github.com/aidencantcode/SwitchUNative · newest v0.1.10-13 (4 Dec 2026)
+- [airidosas252/turnip-patches](airidosas252-turnip-patches.md) · github.com/airidosas252/turnip-patches
+- [android/adpf-unreal-plugin](android-adpf-unreal-plugin.md) · github.com/android/adpf-unreal-plugin · archived
+- [android/games-samples](android-games-samples.md) · github.com/android/games-samples
+- [android/ndk](android-ndk.md) · github.com/android/ndk · newest r31-beta1 (1 Dec 2026)
+- [ant0-blase/GekkoAOT](ant0-blase-gekkoaot.md) · github.com/ant0-blase/GekkoAOT · newest v0.0.9 (5 Nov 2026)
+- [aosp-mirror/platform_build](aosp-mirror-platform_build.md) · github.com/aosp-mirror/platform_build · newest frc\_350822020 (no date) · archived
+- [aosp-mirror/platform_frameworks_base](aosp-mirror-platform_frameworks_base.md) · github.com/aosp-mirror/platform_frameworks_base · newest frc\_350822020 (no date) · archived
+- [aosp-mirror/platform_packages_apps_Settings](aosp-mirror-platform_packages_apps_settings.md) · github.com/aosp-mirror/platform_packages_apps_Settings · newest frc\_350822020 (no date) · archived
+- [aosp-mirror/platform_system_core](aosp-mirror-platform_system_core.md) · github.com/aosp-mirror/platform_system_core · newest frc\_350822020 (no date) · archived
+- [arcanite24/pinyon-shift](arcanite24-pinyon-shift.md) · github.com/arcanite24/pinyon-shift · newest v0.9.5 (20 Nov 2026) · 1 followed (1 open)
+- [Arihany/WinlatorWCPHub](arihany-winlatorwcphub.md) · github.com/Arihany/WinlatorWCPHub · newest meowww (24 Aug 2026)
+- [arm/accuracy-super-resolution-generic-library](arm-accuracy-super-resolution-generic-library.md) · github.com/arm/accuracy-super-resolution-generic-library · newest 25.03 (23 Jun 2025)
+- [ArtixForLiving/FrameGuard](artixforliving-frameguard.md) · github.com/ArtixForLiving/FrameGuard · newest v1.0.8 (26 Nov 2026)
+- [AsadSi/ocarina-of-time-recomp](asadsi-ocarina-of-time-recomp.md) · github.com/AsadSi/ocarina-of-time-recomp
+- [athei/mach9](athei-mach9.md) · github.com/athei/mach9 · newest v0.5.0 (4 Dec 2026) · 1 followed (1 open)
+- [azahar-emu/azahar](azahar-emu-azahar.md) · github.com/azahar-emu/azahar · newest 2127.1 (29 Nov 2026) · 1 followed (0 open)
+- [Azkali/phosh-termux-gpu](azkali-phosh-termux-gpu.md) · github.com/Azkali/phosh-termux-gpu
+- [baldurk/renderdoc](baldurk-renderdoc.md) · github.com/baldurk/renderdoc · newest v1.47 (31 Oct 2026)
+- [beginor/nx-native](beginor-nx-native.md) · github.com/beginor/nx-native
+- [bevyengine/bevy](bevyengine-bevy.md) · github.com/bevyengine/bevy · newest v0.20.1 (28 Oct 2026) · 1 followed (1 open)
+- [bottlesdevs/Bottles](bottlesdevs-bottles.md) · github.com/bottlesdevs/Bottles · newest 67.7 (17 Nov 2026) · 1 followed (0 open)
+- [brunodev85/winlator](brunodev85-winlator.md) · github.com/brunodev85/winlator · newest v11.2.0 (19 Aug 2026)
+- [bryanthaboi/gen1recomp](bryanthaboi-gen1recomp.md) · github.com/bryanthaboi/gen1recomp · newest v0.4.8 (17 Nov 2026) · 2 followed (0 open)
+- [BuSung-dev/Root-My-Galaxy](busung-dev-root-my-galaxy.md) · github.com/BuSung-dev/Root-My-Galaxy · newest v0.2.65 (24 Aug 2026) · 1 followed (1 open)
+- [bylaws/libadrenotools](bylaws-libadrenotools.md) · github.com/bylaws/libadrenotools · newest v1.0 (13 Jul 2022) · 2 followed (2 open)
+- [bylaws/liblinkernsbypass](bylaws-liblinkernsbypass.md) · github.com/bylaws/liblinkernsbypass · 2 followed (2 open)
+- [C1nderC0ated/DCX-neo](c1nderc0ated-dcx-neo.md) · github.com/C1nderC0ated/DCX-neo · newest v1.0-animated (3 Dec 2026)
+- [carsongoodwin32/rosetta2_avx_dive](carsongoodwin32-rosetta2_avx_dive.md) · github.com/carsongoodwin32/rosetta2_avx_dive
+- [catapult-project/catapult](catapult-project-catapult.md) · github.com/catapult-project/catapult · archived
+- [chaotic-cx/mesa-mirror](chaotic-cx-mesa-mirror.md) · github.com/chaotic-cx/mesa-mirror · newest mesa\_20090313 (no date)
+- [claytown/BananaNative](claytown-banananative.md) · git.eden-emu.dev/claytown/BananaNative · newest v0.3.51 (22 Nov 2026)
+- [CodebuffAI/freebuff](codebuffai-freebuff.md) · github.com/CodebuffAI/freebuff · newest v1.0.420-beta.185 (21 Oct 2025) · 1 followed (1 open)
+- [coop-deluxe/sm64coopdx](coop-deluxe-sm64coopdx.md) · github.com/coop-deluxe/sm64coopdx · newest v1.5.1 (1 Jun 2026)
+- [cranebeaker/coop-anything](cranebeaker-coop-anything.md) · github.com/cranebeaker/coop-anything
+- [crueter/GameHub-8Elite-Drivers](crueter-gamehub-8elite-drivers.md) · github.com/crueter/GameHub-8Elite-Drivers · newest 842.8 (27 Oct 2025) · **moved**
+- [Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge](darkaxt-shipwright-android-dual-screen-bleeding-edge.md) · github.com/Darkaxt/Shipwright-Android-Dual-Screen-Bleeding-Edge · newest 9.3.1.1 (25 Oct 2026)
+- [DeathKhan/nx2android](deathkhan-nx2android.md) · github.com/DeathKhan/nx2android · newest switch2-v1.0 (10 Nov 2026)
+- [DeathThoughts/OneOS-test](deaththoughts-oneos-test.md) · github.com/DeathThoughts/OneOS-test · newest oneos-build-45733803330 (26 Nov 2026) · 1 followed (0 open)
+- [Digger1955/dxvk-gplall](digger1955-dxvk-gplall.md) · github.com/Digger1955/dxvk-gplall · newest DXVK-GPLALL-2.6.9-1 (23 Oct 2026)
+- [dji-sdk/Mobile-SDK-Android-V5](dji-sdk-mobile-sdk-android-v5.md) · github.com/dji-sdk/Mobile-SDK-Android-V5 · newest V5.21.0 (2 Dec 2026) · 2 followed (2 open)
+- [docko/BananaNative](docko-banananative.md) · git.eden-emu.dev/docko/BananaNative · newest v0.3.50 (21 Nov 2026)
+- [DoctorMcKay/node-steam-user](doctormckay-node-steam-user.md) · github.com/DoctorMcKay/node-steam-user · newest v5.2.3 (25 May 2025)
+- [doitsujin/dxbc-spirv](doitsujin-dxbc-spirv.md) · github.com/doitsujin/dxbc-spirv
+- [dreamboyn81/BananaNative](dreamboyn81-banananative.md) · git.eden-emu.dev/dreamboyn81/BananaNative · newest v0.2.7 (9 Nov 2026)
+- [Dreamucxe/GameCore](dreamucxe-gamecore.md) · github.com/Dreamucxe/GameCore · newest v5.16.0 (4 Dec 2026)
+- [Droid-Deck/DroidDeck](droid-deck-droiddeck.md) · github.com/Droid-Deck/DroidDeck · newest 0.7.11 (25 Nov 2026) · 11 followed (9 open)
+- [Droid-Deck/DroidDeck-Proton](droid-deck-droiddeck-proton.md) · github.com/Droid-Deck/DroidDeck-Proton · newest DroidDeck-Bionic-14.1-r104 (3 Dec 2026)
+- [dubrowgn/wattz](dubrowgn-wattz.md) · github.com/dubrowgn/wattz · newest v1.20 (6 Aug 2025) · 1 followed (0 open)
+- [ducvd89/bloodframe](ducvd89-bloodframe.md) · github.com/ducvd89/bloodframe
+- [edde746/plezy](edde746-plezy.md) · github.com/edde746/plezy · newest 3.0.0-beta.4 (2 Dec 2026) · 1 followed (0 open)
+- [EddizEge/Anka](eddizege-anka.md) · github.com/EddizEge/Anka · newest anka-v1.1.2 (11 Nov 2026)
+- [eden-emu/eden](eden-emu-eden.md) · git.eden-emu.dev/eden-emu/eden · newest v0.2.1 (1 Jun 2026) · 4 followed (4 open)
+- [eden-emulator/GameHub-8Elite-Drivers](eden-emulator-gamehub-8elite-drivers.md) · github.com/eden-emulator/GameHub-8Elite-Drivers · newest 842.8 (27 Oct 2025)
+- [eden-emulator/Issue-Reports](eden-emulator-issue-reports.md) · github.com/eden-emulator/Issue-Reports · 2 followed (2 open)
+- [eden-emulator/mirror](eden-emulator-mirror.md) · github.com/eden-emulator/mirror · newest test-tag2 (no date)
+- [evilmfkr/Hookshot](evilmfkr-hookshot.md) · github.com/evilmfkr/Hookshot
+- [faux123/turnip-faux123-driver](faux123-turnip-faux123-driver.md) · github.com/faux123/turnip-faux123-driver · newest v1.2.10 (10 Nov 2026)
+- [flightlessmango/MangoHud](flightlessmango-mangohud.md) · github.com/flightlessmango/MangoHud · newest v0.8.5-rc1 (25 Nov 2026) · 1 followed (0 open)
+- [fortifying/nfsmw-recompiled-mobile](fortifying-nfsmw-recompiled-mobile.md) · github.com/fortifying/nfsmw-recompiled-mobile
+- [FrankBarretta/LSFG-Android](frankbarretta-lsfg-android.md) · github.com/FrankBarretta/LSFG-Android · newest 0.1.2 (8 May 2026)
+- [frankea/Whisky](frankea-whisky.md) · github.com/frankea/Whisky · newest v4.8.11-beta.1 (30 Nov 2026) · 1 followed (1 open)
+- [FrenklinFish/BananaNative](frenklinfish-banananative.md) · github.com/FrenklinFish/BananaNative · newest v8 (12 Nov 2026)
+- [gamehublite/gamehub-oss](gamehublite-gamehub-oss.md) · github.com/gamehublite/gamehub-oss · newest Gamehub-Lite-Release-v4 (31 Oct 2025) · 1 followed (0 open) · **moved** · archived
+- [GameNative/FEX](gamenative-fex.md) · github.com/GameNative/FEX · newest gn-13 (2 Dec 2026)
+- [GameNative/gamescope](gamenative-gamescope.md) · github.com/GameNative/gamescope · 1 followed (0 open)
+- [GameNative/lsfg-vk-android](gamenative-lsfg-vk-android.md) · github.com/GameNative/lsfg-vk-android · newest v1.0.6-android (16 Nov 2026)
+- [GameNative/mesa](gamenative-mesa.md) · github.com/GameNative/mesa
+- [ggml-org/llama.cpp](ggml-org-llama.cpp.md) · github.com/ggml-org/llama.cpp · newest b12986 (4 Dec 2026) · 2 followed (0 open)
+- [ggml-org/whisper.cpp](ggml-org-whisper.cpp.md) · github.com/ggml-org/whisper.cpp · newest v1.9.6 (23 Nov 2026) · 1 followed (1 open)
+- [google-ai-edge/LiteRT](google-ai-edge-litert.md) · github.com/google-ai-edge/LiteRT · newest v2.4.1 (28 Nov 2026) · 1 followed (0 open)
+- [google/agi](google-agi.md) · github.com/google/agi · newest v3.3.3 (20 Jan 2025) · 1 followed (0 open)
+- [google/perfetto](google-perfetto.md) · github.com/google/perfetto · newest v59.1 (27 Oct 2026)
+- [GoRhanHee/android_kernel_samsung_sm8750_pa2q](gorhanhee-android_kernel_samsung_sm8750_pa2q.md) · github.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q · newest toolchain (19 Sep 2026)
+- [GPUOpen-Drivers/AMDVLK](gpuopen-drivers-amdvlk.md) · github.com/GPUOpen-Drivers/AMDVLK · newest v-2025.Q2.1 (30 Apr 2025)
+- [GrapheneOS/platform_build_release](grapheneos-platform_build_release.md) · github.com/GrapheneOS/platform_build_release · newest 2026113000 (no date)
+- [GrapheneOS/platform_frameworks_native](grapheneos-platform_frameworks_native.md) · github.com/GrapheneOS/platform_frameworks_native · newest 2026113000 (no date)
+- [hedge-dev/HedgeModManager](hedge-dev-hedgemodmanager.md) · github.com/hedge-dev/HedgeModManager · newest 8.0.0-beta7 (27 Jun 2026) · 1 followed (1 open)
+- [hedge-dev/XenonRecomp](hedge-dev-xenonrecomp.md) · github.com/hedge-dev/XenonRecomp
+- [helloklf/scheduler](helloklf-scheduler.md) · github.com/helloklf/scheduler
+- [home-assistant/android](home-assistant-android.md) · github.com/home-assistant/android · newest 2026.12.1 (2 Dec 2026) · 1 followed (0 open)
+- [hrydgard/ppsspp](hrydgard-ppsspp.md) · github.com/hrydgard/ppsspp · newest v1.20.4 (16 May 2026) · 3 followed (0 open)
+- [hukachaga/BananaNative](hukachaga-banananative.md) · git.eden-emu.dev/hukachaga/BananaNative · newest v0.3.45 (19 Nov 2026)
+- [iannitram/ACNH-Universal](iannitram-acnh-universal.md) · github.com/iannitram/ACNH-Universal · 1 followed (0 open)
+- [iannitram/GameNative](iannitram-gamenative.md) · github.com/iannitram/GameNative · newest wine-9.21 (no date) · 1 followed (0 open)
+- [igawa6/peanuts-native](igawa6-peanuts-native.md) · github.com/igawa6/peanuts-native · newest v0.1.11-1 (3 Dec 2026)
+- [igorcv88/DFReroot-S25U](igorcv88-dfreroot-s25u.md) · github.com/igorcv88/DFReroot-S25U · newest v2.0.45-dzif (13 Nov 2026) · 1 followed (0 open)
+- [jhaizhou-ops/S2Arm](jhaizhou-ops-s2arm.md) · github.com/jhaizhou-ops/S2Arm · newest v0.6.13 (1 Dec 2026)
+- [JostinVaron/substrateos-s25](jostinvaron-substrateos-s25.md) · github.com/JostinVaron/substrateos-s25 · 1 followed (0 open)
+- [JuanFunkin/ShipwrightAndroid](juanfunkin-shipwrightandroid.md) · github.com/JuanFunkin/ShipwrightAndroid
+- [JuliusPinsker/GameNative](juliuspinsker-gamenative.md) · github.com/JuliusPinsker/GameNative · newest gta5-mali-g1-v1 (17 Oct 2026)
+- [juniorbocchini/BananaNative](juniorbocchini-banananative.md) · git.eden-emu.dev/juniorbocchini/BananaNative · newest v0.3.55-preview (28 Nov 2026)
+- [K1r0h/FEX-xla](k1r0h-fex-xla.md) · github.com/K1r0h/FEX-xla · newest FEX-2611.1-xla (28 Nov 2026)
+- [kaminofilms/BananaNative](kaminofilms-banananative.md) · github.com/kaminofilms/BananaNative
+- [KhronosGroup/SPIRV-Registry](khronosgroup-spirv-registry.md) · github.com/KhronosGroup/SPIRV-Registry
+- [KhronosGroup/Vulkan-Docs](khronosgroup-vulkan-docs.md) · github.com/KhronosGroup/Vulkan-Docs · newest v1.4.370 (no date)
+- [KhronosGroup/Vulkan-Headers](khronosgroup-vulkan-headers.md) · github.com/KhronosGroup/Vulkan-Headers · newest v1.4.370 (no date)
+- [KhronosGroup/Vulkan-Loader](khronosgroup-vulkan-loader.md) · github.com/KhronosGroup/Vulkan-Loader · newest khronos-master-20141209 (no date)
+- [KingDariusStim/LSWTCS-360-to-Switch-Port](kingdariusstim-lswtcs-360-to-switch-port.md) · github.com/KingDariusStim/LSWTCS-360-to-Switch-Port
+- [Kite7928/nxnativecc](kite7928-nxnativecc.md) · github.com/Kite7928/nxnativecc
+- [leggettc18/oot-recomp](leggettc18-oot-recomp.md) · github.com/leggettc18/oot-recomp
+- [Leodas-code/GTAV-Config](leodas-code-gtav-config.md) · github.com/Leodas-code/GTAV-Config · newest v1.0 (1 Feb 2025)
+- [lfdevs/mesa-for-android-container](lfdevs-mesa-for-android-container.md) · github.com/lfdevs/mesa-for-android-container · newest mesa-27.0.0-devel-20261129 (30 Nov 2026) · 1 followed (0 open)
+- [lfdevs/termux-packages](lfdevs-termux-packages.md) · github.com/lfdevs/termux-packages · newest freedreno-27.0.0-devel-20261129 (30 Nov 2026) · 1 followed (0 open)
+- [LineageOS/android_art](lineageos-android_art.md) · github.com/LineageOS/android_art · newest cm-11.0-XNPH44S-bacon-5fa8c79c0b (no date)
+- [LineageOS/android_build_release](lineageos-android_build_release.md) · github.com/LineageOS/android_build_release
+- [LineageOS/android_device_google_caimito](lineageos-android_device_google_caimito.md) · github.com/LineageOS/android_device_google_caimito
+- [LineageOS/android_device_oneplus_sm8750-common](lineageos-android_device_oneplus_sm8750-common.md) · github.com/LineageOS/android_device_oneplus_sm8750-common
+- [LineageOS/android_device_qcom_sepolicy_vndr](lineageos-android_device_qcom_sepolicy_vndr.md) · github.com/LineageOS/android_device_qcom_sepolicy_vndr
+- [LineageOS/android_frameworks_base](lineageos-android_frameworks_base.md) · github.com/LineageOS/android_frameworks_base · newest cm-11.0-XNPH44S-bacon-5fa8c79c0b (no date)
+- [LineageOS/android_frameworks_native](lineageos-android_frameworks_native.md) · github.com/LineageOS/android_frameworks_native · newest cm-11.0-XNPH44S-bacon-5fa8c79c0b (no date)
+- [LineageOS/android_hardware_interfaces](lineageos-android_hardware_interfaces.md) · github.com/LineageOS/android_hardware_interfaces
+- [LineageOS/android_kernel_oneplus_sm8250](lineageos-android_kernel_oneplus_sm8250.md) · github.com/LineageOS/android_kernel_oneplus_sm8250
+- [LineageOS/android_kernel_oneplus_sm8750-devicetrees](lineageos-android_kernel_oneplus_sm8750-devicetrees.md) · github.com/LineageOS/android_kernel_oneplus_sm8750-devicetrees
+- [LineageOS/android_kernel_oneplus_sm8750-modules](lineageos-android_kernel_oneplus_sm8750-modules.md) · github.com/LineageOS/android_kernel_oneplus_sm8750-modules
+- [LineageOS/android_kernel_qcom_sm8750-devicetrees](lineageos-android_kernel_qcom_sm8750-devicetrees.md) · github.com/LineageOS/android_kernel_qcom_sm8750-devicetrees
+- [LineageOS/android_packages_apps_Settings](lineageos-android_packages_apps_settings.md) · github.com/LineageOS/android_packages_apps_Settings · newest cm-11.0-XNPH44S-bacon-5fa8c79c0b (no date)
+- [LineageOS/android_packages_modules_adb](lineageos-android_packages_modules_adb.md) · github.com/LineageOS/android_packages_modules_adb
+- [LineageOS/android_system_sepolicy](lineageos-android_system_sepolicy.md) · github.com/LineageOS/android_system_sepolicy
+- [llvm/llvm-project](llvm-llvm-project.md) · github.com/llvm/llvm-project · newest llvmorg-23.1.7 (2 Dec 2026) · 1 followed (0 open)
+- [loopnull3/Hokkaido](loopnull3-hokkaido.md) · github.com/loopnull3/Hokkaido
+- [loopnull3/loopnull2](loopnull3-loopnull2.md) · github.com/loopnull3/loopnull2
+- [lz4/lz4](lz4-lz4.md) · github.com/lz4/lz4 · newest v1.11.1 (10 Nov 2026)
+- [MagicBeanDev/Longshot](magicbeandev-longshot.md) · git.magicbean.dev/MagicBeanDev/Longshot · newest nightly-1089-d6e819e0 (4 Dec 2026) · 3 followed (2 open)
+- [mahmutaunal/Adaptive-Hz](mahmutaunal-adaptive-hz.md) · github.com/mahmutaunal/Adaptive-Hz · newest 2.4.0 (14 Sep 2026)
+- [mamcjr/Swap2-Turnip](mamcjr-swap2-turnip.md) · github.com/mamcjr/Swap2-Turnip · newest v0.1.1 (28 Nov 2026)
+- [ManIsCat2/sm64coopdx](maniscat2-sm64coopdx.md) · github.com/ManIsCat2/sm64coopdx · newest Av1.5.1 (1 Jun 2026)
+- [MastaG/linux-cachyos-bc250](mastag-linux-cachyos-bc250.md) · github.com/MastaG/linux-cachyos-bc250 · newest rocm-pytorch (14 Nov 2026)
+- [maxjivi05/PS3Native](maxjivi05-ps3native.md) · github.com/maxjivi05/PS3Native · newest v0.4.0 (6 Sep 2026)
+- [metalsharp/MetalSharp-Wine](metalsharp-metalsharp-wine.md) · github.com/metalsharp/MetalSharp-Wine · newest v11.12 (1 Dec 2026)
+- [MethanePowered/MethaneKit](methanepowered-methanekit.md) · github.com/MethanePowered/MethaneKit · newest v0.8.2 (27 Aug 2026)
+- [microsoft/DirectX-Headers](microsoft-directx-headers.md) · github.com/microsoft/DirectX-Headers · newest v1.621.0 (2 Dec 2026)
+- [MicrosoftDocs/sdk-api](microsoftdocs-sdk-api.md) · github.com/MicrosoftDocs/sdk-api · not read yet
+- [mihsian77/wine-proton-builder](mihsian77-wine-proton-builder.md) · github.com/mihsian77/wine-proton-builder · not read yet
+- [misobadev/neostation-frontend](misobadev-neostation-frontend.md) · github.com/misobadev/neostation-frontend · not read yet
 - [MisterAlex95/Xrecomp](misteralex95-xrecomp.md) · github.com/MisterAlex95/Xrecomp · not read yet
 - [mobdon/RustCube](mobdon-rustcube.md) · github.com/mobdon/RustCube · not read yet
 - [mohitkyadav/GTA-V-FPS-fix-Patch](mohitkyadav-gta-v-fps-fix-patch.md) · github.com/mohitkyadav/GTA-V-FPS-fix-Patch · not read yet
+- [MrPurple666/purple-turnip](mrpurple666-purple-turnip.md) · github.com/MrPurple666/purple-turnip · not read yet
 - [MythosOfs/Orchid](mythosofs-orchid.md) · github.com/MythosOfs/Orchid · not read yet
 - [n64hub/oot-recompiled-web](n64hub-oot-recompiled-web.md) · github.com/n64hub/oot-recompiled-web · not read yet
 - [niceandeevee/GameNative](niceandeevee-gamenative.md) · github.com/niceandeevee/GameNative · not read yet
 - [NotRexed/Hookshot](notrexed-hookshot.md) · github.com/NotRexed/Hookshot · not read yet
 - [NovaOOT/OOT-PC](novaoot-oot-pc.md) · github.com/NovaOOT/OOT-PC · not read yet
 - [official-stockfish/Stockfish](official-stockfish-stockfish.md) · github.com/official-stockfish/Stockfish · not read yet
+- [Omnicrash/BananaNative-fork](omnicrash-banananative-fork.md) · git.eden-emu.dev/Omnicrash/BananaNative-fork · not read yet
 - [optiscaler/OptiScaler](optiscaler-optiscaler.md) · github.com/optiscaler/OptiScaler · not read yet
 - [OTPR26/Ocarina-ReTuned](otpr26-ocarina-retuned.md) · github.com/OTPR26/Ocarina-ReTuned · not read yet
+- [P1R4N351/BananaNative](p1r4n351-banananative.md) · git.eden-emu.dev/P1R4N351/BananaNative · not read yet
 - [PancakeTAS/lsfg-vk](pancaketas-lsfg-vk.md) · github.com/PancakeTAS/lsfg-vk · not read yet
 - [pareshvpk/BhashaBridgeV4-ARM-AI-Optimization](pareshvpk-bhashabridgev4-arm-ai-optimization.md) · github.com/pareshvpk/BhashaBridgeV4-ARM-AI-Optimization · not read yet
 - [Pepelespooder/proton-arm64-nightlies](pepelespooder-proton-arm64-nightlies.md) · github.com/Pepelespooder/proton-arm64-nightlies · not read yet
+- [PetarKirov/sparkles](petarkirov-sparkles.md) · github.com/PetarKirov/sparkles · not read yet
 - [PeterKnecht93/SamsungSIOPCrypt](peterknecht93-samsungsiopcrypt.md) · github.com/PeterKnecht93/SamsungSIOPCrypt · not read yet
+- [Ph42oN/dxvk-gplasync](ph42on-dxvk-gplasync.md) · gitlab.com/Ph42oN/dxvk-gplasync · not read yet
 - [phforner0/Xendroid-Plus](phforner0-xendroid-plus.md) · github.com/phforner0/Xendroid-Plus · not read yet
 - [PickleHik3/tlstore](picklehik3-tlstore.md) · github.com/PickleHik3/tlstore · not read yet
+- [Piperella/Piperella-Turnip](piperella-piperella-turnip.md) · github.com/Piperella/Piperella-Turnip · not read yet
+- [Pipetto-crypto/mesa](pipetto-crypto-mesa.md) · github.com/Pipetto-crypto/mesa · not read yet
 - [pixl27/ProjectReLink](pixl27-projectrelink.md) · github.com/pixl27/ProjectReLink · not read yet
 - [praydog/REFramework](praydog-reframework.md) · github.com/praydog/REFramework · not read yet
+- [ProDanTe69/GameNative67](prodante69-gamenative67.md) · github.com/ProDanTe69/GameNative67 · not read yet
+- [Producdevity/gamehub-lite](producdevity-gamehub-lite.md) · github.com/Producdevity/gamehub-lite · not read yet
 - [ptitSeb/box64](ptitseb-box64.md) · github.com/ptitSeb/box64 · not read yet
+- [pythonlover02/DXVK-Sarek](pythonlover02-dxvk-sarek.md) · github.com/pythonlover02/DXVK-Sarek · not read yet
+- [qemu/qemu](qemu-qemu.md) · github.com/qemu/qemu · not read yet
 - [qualcomm-linux/kgsl](qualcomm-linux-kgsl.md) · github.com/qualcomm-linux/kgsl · not read yet
+- [ravindu644/-android_kernel_sm_s931b](ravindu644--android_kernel_sm_s931b.md) · github.com/ravindu644/-android_kernel_sm_s931b · not read yet
 - [rdevz-ph/FPS-Meter-Android](rdevz-ph-fps-meter-android.md) · github.com/rdevz-ph/FPS-Meter-Android · not read yet
+- [RetroDECK/ES-DE](retrodeck-es-de.md) · github.com/RetroDECK/ES-DE · not read yet
 - [Rinto02/RE5-Android-Recomp](rinto02-re5-android-recomp.md) · github.com/Rinto02/RE5-Android-Recomp · not read yet
 - [robzombie91/gcn-recomp](robzombie91-gcn-recomp.md) · github.com/robzombie91/gcn-recomp · not read yet
 - [rt64/rt64](rt64-rt64.md) · github.com/rt64/rt64 · not read yet
+- [ruban0/BananaNative](ruban0-banananative.md) · github.com/ruban0/BananaNative · not read yet
 - [sabamdarif/termux-desktop](sabamdarif-termux-desktop.md) · github.com/sabamdarif/termux-desktop · not read yet
+- [sargunv/orbis](sargunv-orbis.md) · github.com/sargunv/orbis · not read yet
 - [sebsth/FEX](sebsth-fex.md) · github.com/sebsth/FEX · not read yet
 - [seedds/nxnative](seedds-nxnative.md) · github.com/seedds/nxnative · not read yet
+- [shader-slang/slang](shader-slang-slang.md) · github.com/shader-slang/slang · not read yet
+- [shamonj03/BananaNative](shamonj03-banananative.md) · github.com/shamonj03/BananaNative · not read yet
 - [ShineeX1/A8xx-Mesa-Turnip](shineex1-a8xx-mesa-turnip.md) · github.com/ShineeX1/A8xx-Mesa-Turnip · not read yet
 - [shirai91/nx2android](shirai91-nx2android.md) · github.com/shirai91/nx2android · not read yet
 - [ShizCalev/quiver-launcher](shizcalev-quiver-launcher.md) · github.com/ShizCalev/quiver-launcher · not read yet
 - [Sikarugir-App/Sikarugir](sikarugir-app-sikarugir.md) · github.com/Sikarugir-App/Sikarugir · not read yet
 - [simdjson/simdjson](simdjson-simdjson.md) · github.com/simdjson/simdjson · not read yet
+- [slickdaddyy/gamehub-oss](slickdaddyy-gamehub-oss.md) · github.com/slickdaddyy/gamehub-oss · not read yet
 - [slopization/wine](slopization-wine.md) · github.com/slopization/wine · not read yet
+- [SnapdragonGameStudios/adreno-neural-fusion](snapdragongamestudios-adreno-neural-fusion.md) · github.com/SnapdragonGameStudios/adreno-neural-fusion · not read yet
 - [SnapdragonGameStudios/snapdragon-gsr](snapdragongamestudios-snapdragon-gsr.md) · github.com/SnapdragonGameStudios/snapdragon-gsr · not read yet
 - [sodrooome/debloat-samsung-and-genshin](sodrooome-debloat-samsung-and-genshin.md) · github.com/sodrooome/debloat-samsung-and-genshin · not read yet
+- [solarwolf07/Dualkinian](solarwolf07-dualkinian.md) · github.com/solarwolf07/Dualkinian · not read yet
 - [sp00nznet/ikaruga](sp00nznet-ikaruga.md) · github.com/sp00nznet/ikaruga · not read yet
 - [sp00nznet/rt64](sp00nznet-rt64.md) · github.com/sp00nznet/rt64 · not read yet
 - [sp00nznet/ww](sp00nznet-ww.md) · github.com/sp00nznet/ww · not read yet
 - [spacefarergames/RedTunic](spacefarergames-redtunic.md) · github.com/spacefarergames/RedTunic · not read yet
-- [StevenMXZ/Adreno-Tools-Drivers](stevenmxz-adreno-tools-drivers.md) · github.com/StevenMXZ/Adreno-Tools-Drivers · not read yet
+- [Sporif/dxvk-async](sporif-dxvk-async.md) · github.com/Sporif/dxvk-async · not read yet
+- [stenzek/duckstation](stenzek-duckstation.md) · github.com/stenzek/duckstation · not read yet
 - [StevenMXZ/Winlator-Ludashi](stevenmxz-winlator-ludashi.md) · github.com/StevenMXZ/Winlator-Ludashi · not read yet
 - [tangerineturtle1/NX2navi](tangerineturtle1-nx2navi.md) · github.com/tangerineturtle1/NX2navi · not read yet
+- [TapiocaFox/Daijishou](tapiocafox-daijishou.md) · github.com/TapiocaFox/Daijishou · not read yet
 - [tarikbc/gtav-android](tarikbc-gtav-android.md) · github.com/tarikbc/gtav-android · not read yet
 - [termux/termux-packages](termux-termux-packages.md) · github.com/termux/termux-packages · not read yet
+- [The-Gekko/gekko-adb](the-gekko-gekko-adb.md) · github.com/The-Gekko/gekko-adb · not read yet
 - [The412Banner/Bannerlator](the412banner-bannerlator.md) · github.com/The412Banner/Bannerlator · not read yet
 - [The412Banner/Nightlies](the412banner-nightlies.md) · github.com/The412Banner/Nightlies · not read yet
 - [The412Banner/proton-wine](the412banner-proton-wine.md) · github.com/The412Banner/proton-wine · not read yet
+- [thebcd69/bcd-games](thebcd69-bcd-games.md) · github.com/thebcd69/bcd-games · not read yet
+- [torvalds/linux](torvalds-linux.md) · github.com/torvalds/linux · not read yet
+- [utkarshdalal/FEX](utkarshdalal-fex.md) · github.com/utkarshdalal/FEX · not read yet
+- [utkarshdalal/gamenative-landing-page](utkarshdalal-gamenative-landing-page.md) · github.com/utkarshdalal/gamenative-landing-page · not read yet
+- [utkarshdalal/vkd3d-proton](utkarshdalal-vkd3d-proton.md) · github.com/utkarshdalal/vkd3d-proton · not read yet
+- [ValveSoftware/dxvk](valvesoftware-dxvk.md) · github.com/ValveSoftware/dxvk · not read yet
 - [ValveSoftware/Proton](valvesoftware-proton.md) · github.com/ValveSoftware/Proton · not read yet
+- [ValveSoftware/wine](valvesoftware-wine.md) · github.com/ValveSoftware/wine · not read yet
+- [Vauzi-17/proton-wine](vauzi-17-proton-wine.md) · github.com/Vauzi-17/proton-wine · not read yet
+- [Vita3K/Vita3K](vita3k-vita3k.md) · github.com/Vita3K/Vita3K · not read yet
 - [Waterdish/Shipwright-Android](waterdish-shipwright-android.md) · github.com/Waterdish/Shipwright-Android · not read yet
+- [wcandillon/react-native-skia](wcandillon-react-native-skia.md) · github.com/wcandillon/react-native-skia · not read yet
+- [Weab-chan/freedreno_turnip-CI](weab-chan-freedreno_turnip-ci.md) · github.com/Weab-chan/freedreno_turnip-CI · not read yet
 - [whitebelyash/AdrenoToolsDrivers](whitebelyash-adrenotoolsdrivers.md) · github.com/whitebelyash/AdrenoToolsDrivers · not read yet
+- [whitebelyash/freedreno_turnip-CI](whitebelyash-freedreno_turnip-ci.md) · github.com/whitebelyash/freedreno_turnip-CI · not read yet
 - [whitebelyash/mesa-tu8](whitebelyash-mesa-tu8.md) · github.com/whitebelyash/mesa-tu8 · not read yet
+- [whitebelyash/mesa-unified](whitebelyash-mesa-unified.md) · github.com/whitebelyash/mesa-unified · not read yet
+- [Wick3dPhant0m/BananaNativeFork](wick3dphant0m-banananativefork.md) · git.eden-emu.dev/Wick3dPhant0m/BananaNativeFork · not read yet
+- [wiki/doitsujin](wiki-doitsujin.md) · github.com/wiki/doitsujin · not read yet
 - [winebox64/winlator](winebox64-winlator.md) · github.com/winebox64/winlator · not read yet
+- [WinNative-Emu/Components](winnative-emu-components.md) · github.com/WinNative-Emu/Components · not read yet
+- [WinNative-Emu/Drivers](winnative-emu-drivers.md) · github.com/WinNative-Emu/Drivers · not read yet
+- [WinNative-Emu/WinNative](winnative-emu-winnative.md) · github.com/WinNative-Emu/WinNative · not read yet
+- [WinterSnowfall/d7vk](wintersnowfall-d7vk.md) · github.com/WinterSnowfall/d7vk · not read yet
+- [wraphs/BananaNative](wraphs-banananative.md) · git.eden-emu.dev/wraphs/BananaNative · not read yet
 - [XDanfr/RaymanOriginsRecomp](xdanfr-raymanoriginsrecomp.md) · github.com/XDanfr/RaymanOriginsRecomp · not read yet
 - [xlulx/DroidDeck-Proton](xlulx-droiddeck-proton.md) · github.com/xlulx/DroidDeck-Proton · not read yet
 - [YoshiRodriguez/Longshot](yoshirodriguez-longshot.md) · github.com/YoshiRodriguez/Longshot · not read yet
@@ -189,3 +297,5 @@ One page per project: its releases, the pull requests and issues the research ci
 ## Check by hand (the site refuses automated reading)
 
 - [Mesa (Turnip)](mesa.md) · gitlab.freedesktop.org/mesa/mesa · Its robots.txt disallows the whole site for every crawler, and its API answered 403 (3 Dec 2026).
+- [wine/wine-staging](wine-wine-staging.md) · gitlab.winehq.org/wine/wine-staging · Its robots.txt disallows /api/ for every crawler, and its API answers with a bot check (Anubis) (3 Dec 2026). Wine is read through its official mirror, …
+- [wine/wine.git](wine-wine.git.md) · gitlab.winehq.org/wine/wine.git · Its robots.txt disallows /api/ for every crawler, and its API answers with a bot check (Anubis) (3 Dec 2026). Wine is read through its official mirror, …

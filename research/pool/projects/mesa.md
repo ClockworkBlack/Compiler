@@ -12,4 +12,6 @@
 **Not read: its site refuses automated reading.** Its robots.txt disallows the whole site for every crawler, and its API answered 403 (3 Dec 2026). Check it by hand: https://gitlab.freedesktop.org/mesa/mesa (releases: https://gitlab.freedesktop.org/mesa/mesa/-/tags)
 
 **Pull requests and issues the research follows, to check by hand:**
+- !28447: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/28447
+- !46396: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46396
 - !46551: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46551

@@ -1,0 +1,33 @@
+# ggml-org/llama.cpp
+
+<!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
+
+[doc] GitHub · https://github.com/ggml-org/llama.cpp · checked monthly · followed because the research cites it 2 times
+
+## Releases
+
+- [**b12986**](https://github.com/ggml-org/llama.cpp/releases/tag/b12986) · 4 Dec 2026 · pre-release · 30 files
+  - opencl : fix build (#33691) Website: · Attestations: · macOS/iOS: · macOS Apple Silicon (arm64) · macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED · macOS Intel (x64) · iOS XCFramework Linux: · Ubuntu x64 (CPU) · Ubuntu arm64 (CPU) · Ubuntu 24.04 s390x (CPU) · Ubuntu 26.04 s390x (CPU) · …
+- [**v1.1.1**](https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1) · 4 Dec 2026 · 1 file
+  - Overview llama.cpp v1.1.1 adds Qwen4-35B-A3B, Amazon-FMR/Ergo (1.1T MoE), clef-omni, Apertus v1.5 text support and MiniCPM5 MoE, reworks the decision-model batch API into pool spans and attention scopes, and brings background tasks for the built-in shell tool in llama-server together with the …
+- [**b12977**](https://github.com/ggml-org/llama.cpp/releases/tag/b12977) · 4 Dec 2026 · pre-release · 30 files
+  - llama.cpp : bump version to 1.1.1 (#33672) · llama.cpp : bump version to 1.1.1 · authors : update Website: · Attestations: · macOS/iOS: · macOS Apple Silicon (arm64) · macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED · macOS Intel (x64) · iOS XCFramework Linux: · Ubuntu x64 (CPU) · Ubuntu …
+- [**b12974**](https://github.com/ggml-org/llama.cpp/releases/tag/b12974) · 4 Dec 2026 · pre-release · 30 files
+  - hexagon: CONV\_2D/3D Cin chunking and cost-based tile solver (#32989) · hexagon: CONV\_2D/3D Cin chunking and cost-based tile solver · stage input channels in chunks · stage per (channel, kd) channel stride \> 24-bit 2D DMA stride limit · split weight packing into work items · replace first-fit tile …
+- [**b12973**](https://github.com/ggml-org/llama.cpp/releases/tag/b12973) · 3 Dec 2026 · pre-release · 30 files
+  - hexagon: move conv2d\_dw kernels to a separate file (#32982) · hexagon: move conv2d-dw kernels to conv2d-dw-ops.c · hexagon: split conv2d-dw headers as well · hexagon: add support for f16/f32 mixed types in conv2d --------- Co-authored-by: Max Krasnyansky Website: · Attestations: · macOS/iOS: · …
+- [**b12972**](https://github.com/ggml-org/llama.cpp/releases/tag/b12972) · 3 Dec 2026 · pre-release · 30 files
+  - vulkan: add subgroup shader for pool1d (#33221) · vulkan: add subgroup shader for pool1d Assisted-by: Google AI Search Website: · Attestations: · macOS/iOS: · macOS Apple Silicon (arm64) · macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED · macOS Intel (x64) · iOS XCFramework Linux: · Ubuntu …
+- [**b12971**](https://github.com/ggml-org/llama.cpp/releases/tag/b12971) · 3 Dec 2026 · pre-release · 30 files
+  - rpc : fix stale alloc\_size cache entry reused for larger src tensor (#33611) The RPC client's alloc-size cache key for ggml\_backend\_rpc\_buffer\_type\_get\_alloc\_size() omits the src tensors. For ops in ggml\_op\_alloc\_size\_may\_expand() the server-side allocation size can depend on a src, e.g. TOP\_K on …
+- [**b12969**](https://github.com/ggml-org/llama.cpp/releases/tag/b12969) · 3 Dec 2026 · pre-release · 30 files
+  - model: qwen4 (#33626) Co-authored-by: Sigbjørn Skjæret Co-authored-by: Pedro Cuenca Co-authored-by: Pascal Website: · Attestations: · macOS/iOS: · macOS Apple Silicon (arm64) · macOS Apple Silicon (arm64, KleidiAI enabled) DISABLED · macOS Intel (x64) · iOS XCFramework Linux: · Ubuntu x64 (CPU) · …
+- [**b12966**](https://github.com/ggml-org/llama.cpp/releases/tag/b12966) · 3 Dec 2026 · pre-release · 30 files
+  - hexagon: conv2d\_dw 5x5 performance improvement (#32979) · hexagon: conv2d-dw 5x5 kernel dbl buf DMA Co-authored-by: Todor Boinovski · hexagon: update conv2d to support f16/f32 mixed types, proper f16 lowering, use generic dma\_pipeline --------- Co-authored-by: Todor Boinovski Co-authored-by: Max …
+- [**b12963**](https://github.com/ggml-org/llama.cpp/releases/tag/b12963) · 3 Dec 2026 · pre-release · 30 files
+  - ui: answer a list of CORS origins with the origin that asked (#33602) · server: answer a list of CORS origins with the one that asked With more than one origin in --cors-origins, Access-Control-Allow-Origin carried the whole comma-separated list, which browsers reject. The request's own origin is …
+
+## Pull requests and issues the research follows
+
+- [#10597](https://github.com/ggml-org/llama.cpp/pull/10597) pull request: **merged** 7 Dec 2024 · “Vulkan: VK\_KHR\_cooperative\_matrix support to speed up prompt processing” · cited in research/vulkan/sources.md
+- [#20603](https://github.com/ggml-org/llama.cpp/issues/20603) issue: **closed** 30 Apr 2026 · “Eval bug: Vulkan Performance Regression, slower than CPU” · cited in research/vulkan/sources.md

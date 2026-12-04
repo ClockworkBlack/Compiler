@@ -4,6 +4,8 @@
 
 [doc] GitHub · https://github.com/KingDariusStim/LSWTCS-360-to-Switch-Port · checked monthly · followed because the research cites it 1 time
 
-Not read yet: it is read on the next run that has time for it.
+## Code the research quotes
 
-**Code the research quotes from it:** `HANDOFF_2026-10-07_switch.md` on main
+The latest commit that touched each file on its branch.
+
+- [`HANDOFF_2026-10-07_switch.md` on main](https://github.com/KingDariusStim/LSWTCS-360-to-Switch-Port/blob/main/HANDOFF_2026-10-07_switch.md): 8 Oct 2026 “Switch build: OpenGL (switch-mesa) backend, shader pipeline, depth fix” · quoted in research/10-gemini-fact-check-of-research-archive.md

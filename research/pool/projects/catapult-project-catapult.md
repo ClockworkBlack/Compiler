@@ -4,6 +4,10 @@
 
 [doc] GitHub · https://github.com/catapult-project/catapult · checked monthly · followed because the research cites it 1 time
 
-Not read yet: it is read on the next run that has time for it.
+**Archived:** read-only; nothing new will come from it.
 
-**Code the research quotes from it:** `telemetry/telemetry/internal/story_runner.py` on main
+## Code the research quotes
+
+The latest commit that touched each file on its branch.
+
+- [`telemetry/telemetry/internal/story_runner.py` on main](https://github.com/catapult-project/catapult/blob/main/telemetry/telemetry/internal/story_runner.py): 28 Jul 2025 “Allow running telemetry benchmarks on Android XR” · quoted in research/12-fold7-heat-fix/evidence/W11-hidden-heat-sources-and-cooling-down.md, research/12-fold7-heat-fix/sources.md

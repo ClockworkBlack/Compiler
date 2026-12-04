@@ -4,6 +4,6 @@
 
 [doc] GitHub · https://github.com/GameNative/gamescope · checked monthly · followed because the research cites it 1 time
 
-Not read yet: it is read on the next run that has time for it.
+## Pull requests and issues the research follows
 
-**Pull requests and issues it will follow:** #3
+- [#3](https://github.com/GameNative/gamescope/pull/3) pull request: **merged** 22 Oct 2026 · “android: exec children directly, linker only when exec is refused (A42)” · cited in research/08-claude-build-plan-fold7-runtime-layer.md

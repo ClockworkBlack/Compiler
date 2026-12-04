@@ -4,6 +4,8 @@
 
 [doc] GitHub · https://github.com/cranebeaker/coop-anything · checked monthly · followed because the research cites it 1 time
 
-Not read yet: it is read on the next run that has time for it.
+## Code the research quotes
 
-**Code the research quotes from it:** `playbook/decomp-and-recomp.md` on main
+The latest commit that touched each file on its branch.
+
+- [`playbook/decomp-and-recomp.md` on main](https://github.com/cranebeaker/coop-anything/blob/main/playbook/decomp-and-recomp.md): 17 Oct 2026 “DecompPipeline: agent-driven console decomp workflow (community contribution)” · quoted in research/10-gemini-fact-check-of-research-archive.md

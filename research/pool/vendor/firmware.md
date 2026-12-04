@@ -8,4 +8,5 @@
 
 *Why it matters:* STATE: do not update until a cool-start baseline exists. Updates are one-way, and a new GPU driver empties Banana Native's pipeline cache. Before any update, read the new build's Android version and driver, and run report 12's run A on the current firmware first.
 
-Not read yet.
+- USC: **F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2** · Android 17 · listed since 4 Dec 2026
+- XAA: **F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2** · Android 17 · listed since 4 Dec 2026

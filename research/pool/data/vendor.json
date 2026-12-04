@@ -1,23 +1,319 @@
 {
  "firmware": {
   "sm-f966u1": {
-   "history": [],
+   "history": [
+    {
+     "android": "17",
+     "date": "2026-12-04",
+     "latest": "F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
+     "region": "XAA"
+    },
+    {
+     "android": "17",
+     "date": "2026-12-04",
+     "latest": "F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
+     "region": "USC"
+    }
+   ],
    "model": "SM-F966U1",
-   "regions": {}
+   "regions": {
+    "USC": {
+     "android": "17",
+     "latest": "F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
+     "since": "2026-12-04"
+    },
+    "XAA": {
+     "android": "17",
+     "latest": "F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2",
+     "since": "2026-12-04"
+    }
+   }
   }
  },
  "steam": {
   "gtav-enhanced": {
    "appid": 3240220,
-   "items": [],
+   "items": [
+    {
+     "date": "2026-12-04",
+     "feed": "Community Announcements",
+     "gid": "1851095567577383",
+     "label": "vendor",
+     "notes": "Get ready for the most wonderful time of the year in Southern San Andreas. December 3–9: Warm up with a showcase of Los Santos’ clandestine side as FIB Files are awarding 2X GTA$ and RP while Operation Paper Trail and Money Laundering Missions are dishing out 3X GTA$ and RP. December 10–16: Take …",
+     "title": "Enjoy the Holidays in GTA Online with a Free Maibatsu MonstroCiti",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567577383"
+    },
+    {
+     "date": "2026-12-01",
+     "feed": "SteamDB",
+     "gid": "1850460853003699",
+     "label": "lead",
+     "notes": "Cyberpunk 2077 ; * Red Dead Redemption 2 ; * Warhammer 40,000: Dawn of War IV ; * EA SPORTS FC™ 27 ; * Grand Theft Auto V Enhanced ; * Call of Duty®: Modern Warfare® 4 ; * Dead by Daylight ; * Baldur's Gate 3 ; * Steam Deck ; * 007 First Light ; * excluding free to play games View top 100 on SteamDB",
+     "title": "Steam Global Top Sellers for week of 24 Nov — 1 December 2026",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/SteamDB/1850460853003699"
+    },
+    {
+     "date": "2026-11-30",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1850460852998897",
+     "label": "lead",
+     "notes": "Во время недавнего матча НФЛ между командами «Миннесота Вайкингс» и «Атланта Фэлконс», завершившегося победой хозяев со счётом 28:14, зрители на стадионе и в сети заметили забавную отсылку к Grand Theft Auto 6. Чтобы разогреть трибуны и заставить болельщиков шуметь как можно громче, дизайнеры …",
+     "title": "\"Люсия это оценит\": на матче НФЛ трибуны разогревали с помощью поддельной Люсии из GTA 6",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1850460852998897"
+    },
+    {
+     "date": "2026-11-24",
+     "feed": "SteamDB",
+     "gid": "1849827110446418",
+     "label": "lead",
+     "notes": "Steam Deck ; * EA SPORTS FC™ 27 ; * Call of Duty®: Modern Warfare® 4 ; * Bodycam ; * Grand Theft Auto V Enhanced ; * Disney Dreamlight Valley ; * Phantom Blade Zero ; * It Takes Two ; * Crimson Desert Enhanced ; * Kingdom Come: Deliverance II ; * excluding free to play games View top 100 on SteamDB",
+     "title": "Steam Global Top Sellers for week of 17 Nov — 24 November 2026",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/SteamDB/1849827110446418"
+    },
+    {
+     "date": "2026-11-24",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1849827110445090",
+     "label": "lead",
+     "notes": "Компания Take-Two Interactive, владеющая Rockstar Games, развернула масштабную кампанию против неофициальных портов Grand Theft Auto V для мобильных устройств и компьютеров. Издатель направил GitHub четыре уведомления о нарушении авторских прав, потребовав удалить несколько проектов и сотни …",
+     "title": "Take-Two добилась блокировки сотен неофициальных портов GTA V на GitHub - под удар попали версии для iOS и Android",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1849827110445090"
+    },
+    {
+     "date": "2026-11-17",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1849458702694429",
+     "label": "lead",
+     "notes": "Бывший сотрудник Rockstar Games Мэтт Фридман раскрыл небольшую, но довольно необычную деталь GTA 5, которую, по его собственному признанию, вряд ли заметили многие игроки. Речь идет о следах крови на джинсах Тревора после его первой встречи с Джонни Клебицем — главным героем дополнения The Lost and …",
+     "title": "Бывший разработчик Rockstar рассказал о незаметной детали GTA 5, на которую потратил немало времени",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1849458702694429"
+    },
+    {
+     "date": "2026-11-17",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1849458702693609",
+     "label": "lead",
+     "notes": "В преддверии выхода GTA 6, где игроки смогут свободно переключаться между Джейсоном и Люсией, бывший технический дизайнер Rockstar Мэтт Фридман рассказал порталу IGN, каких усилий стоила реализация этой механики в GTA 5 на устаревших консолях PS3 и Xbox 360. В открытом мире пятой части смена героя …",
+     "title": "Миссия невыполнима: как разработчики GTA 5 реализовали мгновенную смену персонажей на старых консолях",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1849458702693609"
+    },
+    {
+     "date": "2026-11-15",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1849458702686353",
+     "label": "lead",
+     "notes": "Grand Theft Auto V получила ещё один неофициальный порт, на этот раз для Nintendo Switch 2. Разработчик под псевдонимом PLK опубликовал видеоролики, демонстрирующие экспериментальную версию игры Rockstar Games, работающую непосредственно на новейшей консоли Nintendo благодаря технологии …",
+     "title": "GTA 5 удалось запустить на Nintendo Switch 2 без эмуляции - энтузиаст исправил графические ошибки и показал геймплей",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1849458702686353"
+    },
+    {
+     "date": "2026-11-14",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1849458702684094",
+     "label": "lead",
+     "notes": "Разработчик под ником LVLtheEngineer выпустил версию 1.0 модификации GTAVXR для Grand Theft Auto V Legacy. Проект превращает классическое ПК-издание экшена в полноценную игру для виртуальной реальности с нативным стереоскопическим рендерингом, отслеживанием головы по 6 степеням свободы и поддержкой …",
+     "title": "Для GTA V Legacy вышел VR-мод GTAVXR с нативным стереорендерингом и отслеживанием движений",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1849458702684094"
+    },
+    {
+     "date": "2026-11-11",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1849192144178464",
+     "label": "lead",
+     "notes": "Поклонники Grand Theft Auto V готовятся необычным образом попрощаться с Лос-Сантосом перед долгожданным выходом GTA VI. 18 ноября, за день до релиза новой части, игроки планируют устроить массовый автомобильный заезд по знакомым улицам, чтобы символически завершить 13-летнюю эпоху одной из самых …",
+     "title": "Последний заезд по Лос-Сантосу: фанаты GTA 5 устроят массовое прощание с игрой за день до выхода GTA 6",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1849192144178464"
+    },
+    {
+     "date": "2026-11-06",
+     "feed": "Community Announcements",
+     "gid": "1848664643345922",
+     "label": "vendor",
+     "notes": "Get in, get out, and make a killing in this week’s GTA Online Heist Event. Assemble a crew of familiar faces or perfect strangers, gather your gear, execute a robbery, and exfiltrate safely to earn doubled first-time completion bonuses for completing all the Original Heists, The Doomsday Heist, and …",
+     "title": "Take Down the Kortz Center and More High-Value Targets in The Heist Event",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643345922"
+    },
+    {
+     "date": "2026-11-03",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1847920302252200",
+     "label": "lead",
+     "notes": "Энтузиаст представил релизную версию инструмента gtav-recomp под номером 0.3.0, которая выполняет статическую рекомпиляцию версии Grand Theft Auto 5 для Xbox 360 с обновлением Title Update 27. Программа транслирует инструкции консольного процессора PowerPC в нативный код C++ для Windows, Linux и …",
+     "title": "Энтузиаст выпустил статическую рекомпиляцию Grand Theft Auto 5 для ПК, Mac, iOS и Android",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1847920302252200"
+    },
+    {
+     "date": "2026-11-02",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1847920302248632",
+     "label": "lead",
+     "notes": "2 ноября 2011 года Rockstar Games представила дебютный трейлер Grand Theft Auto V. За полторы минуты ролик познакомил игроков с атмосферой будущей игры, показал первые виды Лос-Сантоса и раскрыл главного героя — Майкла де Санту, который за кадром рассказывал о попытке начать новую жизнь вдали от …",
+     "title": "Первому трейлеру GTA V исполнилось 15 лет - тогда Rockstar впервые показала солнечный Лос-Сантос",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1847920302248632"
+    },
+    {
+     "date": "2026-10-31",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1847920302242230",
+     "label": "lead",
+     "notes": "Для прошивки PS4 версии 14.00 вышел джейлбрейк, открывающий пользователям возможность применять читы в GTA Online и других многопользовательских играх. Версия 14.00 — это актуальная на данный момент прошивка для PS4. Это означает, что до тех пор, пока Sony Interactive Entertainment не выпустит …",
+     "title": "Выпущен джейлбрейк для прошивки PS4 версии 14.00, позволяющий использовать читы в GTA Online",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1847920302242230"
+    },
+    {
+     "date": "2026-10-26",
+     "feed": "PlayGround.ru - официальная группа",
+     "gid": "1847286114044623",
+     "label": "lead",
+     "notes": "Поклонники GTA 5 получат редкую возможность лично познакомиться с одним из главных героев игры. Американский актёр Нед Люк приедет в Москву для участия в мероприятии «Ночь видеоигр», которое состоится 31 октября в Московском кластере видеоигр и анимации. Программа начнётся в 21:00, а выступление …",
+     "title": "Майкл из GTA 5 приедет в Москву: Нед Люк встретится с фанатами и раздаст автографы",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PlayGround.ru%20-%20официальная%20группа/1847286114044623"
+    }
+   ],
    "name": "GTA V Enhanced",
-   "read": false
+   "read": true
   },
   "gtav-legacy": {
    "appid": 271590,
-   "items": [],
+   "items": [
+    {
+     "date": "2026-12-04",
+     "feed": "Community Announcements",
+     "gid": "1851095567577386",
+     "label": "vendor",
+     "notes": "Get ready for the most wonderful time of the year in Southern San Andreas. December 3–9: Warm up with a showcase of Los Santos’ clandestine side as FIB Files are awarding 2X GTA$ and RP while Operation Paper Trail and Money Laundering Missions are dishing out 3X GTA$ and RP. December 10–16: Take …",
+     "title": "Enjoy the Holidays in GTA Online with a Free Maibatsu MonstroCiti",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851095567577386"
+    },
+    {
+     "date": "2026-12-02",
+     "feed": "PCGamesN",
+     "gid": "1851095567569469",
+     "label": "lead",
+     "notes": "Dan Houser and Absurd Ventures are working on a second open-world game with publisher Smilegate, this time in the satirical Absurdaverse. Read the full story on PCGamesN: Ex GTA writer Dan Houser promises \"plenty of unusual and unhinged weirdos\" in his new open-world action-adventure game",
+     "title": "Ex GTA writer Dan Houser promises \"plenty of unusual and unhinged weirdos\" in his new open-world action-adventure game",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PCGamesN/1851095567569469"
+    },
+    {
+     "date": "2026-11-19",
+     "feed": "PC Gamer",
+     "gid": "1849827110429433",
+     "label": "lead",
+     "notes": "It is time to say goodbye to Grand Theft Auto 5. Did we not say goodbye literally yesterday , when I installed a mod named Farewell Los Santos, and there was even a video and everything, and we put Komm Susser Tod over it ?.. Read more.",
+     "title": "It's time for GTA 5's last challenge: 20 more mods aimed at finally breaking it completely",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1849827110429433"
+    },
+    {
+     "date": "2026-11-18",
+     "feed": "PC Gamer",
+     "gid": "1849827110425418",
+     "label": "lead",
+     "notes": "Well, it's almost time. The big day is upon us: Grand Theft Auto 6 is here... Read more.",
+     "title": "It's almost time to say goodbye to modding GTA 5, if the game doesn't shatter into a thousand pieces first",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1849827110425418"
+    },
+    {
+     "date": "2026-11-17",
+     "feed": "PC Gamer",
+     "gid": "1849458702694860",
+     "label": "lead",
+     "notes": "Right, I've had it. I have been rolled out like bread dough by errant minivans one too many times, and I've decided to do something about it. I am abolishing cars (within a very specific radius, sometimes)... Read more.",
+     "title": "I have replaced (most) cars in GTA 5 with bicycles and also my own clones",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1849458702694860"
+    },
+    {
+     "date": "2026-11-17",
+     "feed": "PCGamesN",
+     "gid": "1849458702693547",
+     "label": "lead",
+     "notes": "With the GTA 6 console release date coming, we picked the upgrades every player should be using right now, to get the most from Rockstar's 11 year-old PC game GTA 5. Read the full story on PCGamesN: No GTA 6 on PC? Here are five GTA 5 mods you can install to make release day bearable",
+     "title": "No GTA 6 on PC? Here are five GTA 5 mods you can install to make release day bearable",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PCGamesN/1849458702693547"
+    },
+    {
+     "date": "2026-11-16",
+     "feed": "PC Gamer",
+     "gid": "1849458702690720",
+     "label": "lead",
+     "notes": "Look, I'll be real with you. When I installed Drag Meets – Quick n Dirty Edition , I was not expecting it to go well. Cars spend most of their time flying and exploding in my copy of Grand Theft Auto 5, and these circumstances aren't conducive to gentlemanly racing... Read more.",
+     "title": "I installed a GTA 5 drag racing mod that got derailed by my roving band of hitmen mod",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1849458702690720"
+    },
+    {
+     "date": "2026-11-13",
+     "feed": "PC Gamer",
+     "gid": "1849192144188560",
+     "label": "lead",
+     "notes": "s we've covered in previous lectures, everyone is Franklin . This is disconcerting. Even more disconcerting is that, as of today, all the Franklins now have a singular object of cathexis: Franklin... Read more.",
+     "title": "I cannot stop everyone staring at me in GTA 5",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1849192144188560"
+    },
+    {
+     "date": "2026-11-12",
+     "feed": "PC Gamer",
+     "gid": "1849192144184046",
+     "label": "lead",
+     "notes": "The police, GTA 5 informs me, have my description. This is not a surprise; everyone has my description. I have installed Everyone Is Franklin , and now everyone is Franklin. Or, well, nearly everyone is Franklin. Here is a comprehensive list of entities who are not Franklin:.. Read more.",
+     "title": "Everyone is Franklin in GTA 5 now",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1849192144184046"
+    },
+    {
+     "date": "2026-11-11",
+     "feed": "PC Gamer",
+     "gid": "1849192144179763",
+     "label": "lead",
+     "notes": "s we've already discussed, I regard the personal automobile as a vector of poisonous ideology . Its beneficent alternative? The train: socialised, communal, predictable, subject to the gentle yet firm hand of rational state planning. If the world had more trains in it, we wouldn't be where we are …",
+     "title": "I have converted GTA 5 from crime sim to train sim",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1849192144179763"
+    },
+    {
+     "date": "2026-11-10",
+     "feed": "PC Gamer",
+     "gid": "1848664643360672",
+     "label": "lead",
+     "notes": "Bring Up The Bodies, often regarded as Hilary Mantel's masterpiece (more of a Place Of Greater Safety man myself), opens thus: \"His children are falling from the sky. He watches from horse-back, acres of England stretching behind him; they drop, gilt-winged, each with a blood-filled gaze\"... Read …",
+     "title": "I installed a GTA 5 mod that makes it rain human beings, and no I don't know why either",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1848664643360672"
+    },
+    {
+     "date": "2026-11-10",
+     "feed": "PC Gamer",
+     "gid": "1848664643358918",
+     "label": "lead",
+     "notes": "It's almost here. It's almost here . Look down at your glass of water, see the ripples as it approaches. Turn your face to the wind, scent the faintest whiff of it as it slouches towards your PlayStation to be born. That's the reek of money ... Read more.",
+     "title": "I have converted GTA 5 to its final form: A GTA 6 countdown app",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1848664643358918"
+    },
+    {
+     "date": "2026-11-06",
+     "feed": "PC Gamer",
+     "gid": "1848664643346864",
+     "label": "lead",
+     "notes": "m I cheating? I might be cheating. I did not actually install a new mod for today's iteration of Los Santos Customs. Like I mentioned yesterday, updating my Script Hook thing seems to have breathed life into a host of old mods I'd installed, but which did not work. Now they work, and here we are... …",
+     "title": "It's hard to meet women when I keep teleporting all the time",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1848664643346864"
+    },
+    {
+     "date": "2026-11-06",
+     "feed": "Community Announcements",
+     "gid": "1848664643345005",
+     "label": "vendor",
+     "notes": "Get in, get out, and make a killing in this week’s GTA Online Heist Event. Assemble a crew of familiar faces or perfect strangers, gather your gear, execute a robbery, and exfiltrate safely to earn doubled first-time completion bonuses for completing all the Original Heists, The Doomsday Heist, and …",
+     "title": "Take Down the Kortz Center and More High-Value Targets in The Heist Event",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848664643345005"
+    },
+    {
+     "date": "2026-11-05",
+     "feed": "PC Gamer",
+     "gid": "1848664643342548",
+     "label": "lead",
+     "notes": "Today's article is about ParkourV , but it is also about the vast graveyard of mods I have hitherto infected Grand Theft Auto 5 with and which then did not work. Did you know I at some point tried to install some sort of dating mod? I'd forgotten, but then there it was, asking me precisely how I …",
+     "title": "I have added parkour to GTA 5, and also accidentally turned on like 20 mods I forgot I'd installed",
+     "url": "https://steamstore-a.akamaihd.net/news/externalpost/PC%20Gamer/1848664643342548"
+    }
+   ],
    "name": "GTA V Legacy",
-   "read": false
+   "read": true
   }
  }
 }

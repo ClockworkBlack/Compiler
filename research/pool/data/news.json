@@ -1,4 +1,84 @@
 {
- "feeds_seen": [],
- "items": {}
+ "feeds_seen": [
+  "9to5google",
+  "androidauthority",
+  "fex-blog",
+  "gamingonlinux"
+ ],
+ "items": {
+  "9to5google|https://9to5google.com/?p=732316": {
+   "date": "2026-12-02",
+   "feed": "9to5google",
+   "groups": [
+    "firmware"
+   ],
+   "label": "lead",
+   "rules": [
+    "firmware"
+   ],
+   "site": "9to5Google",
+   "title": "Android 17 December update rolling out with eight Pixel fixes",
+   "url": "https://9to5google.com/2026/12/02/android-17-december-pixel-update/"
+  },
+  "androidauthority|https://www.androidauthority.com/gamenative-anticheat-fsr-upscaling-3742912/": {
+   "date": "2026-12-04",
+   "feed": "androidauthority",
+   "groups": [
+    "GameNative and Winlator"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "Android Authority",
+   "title": "GameNative now puts your Snapdragon device’s NPU to good use for upscaling graphics",
+   "url": "https://www.androidauthority.com/gamenative-anticheat-fsr-upscaling-3742912/"
+  },
+  "fex-blog|https://fex-emu.com/FEX-2611": {
+   "date": "2026-11-05",
+   "feed": "fex-blog",
+   "groups": [
+    "translation"
+   ],
+   "label": "doc",
+   "rules": [],
+   "site": "FEX",
+   "title": "FEX 2611 Tagged",
+   "url": "https://fex-emu.com/FEX-2611/"
+  },
+  "fex-blog|https://fex-emu.com/New-Logo": {
+   "date": "2026-08-08",
+   "feed": "fex-blog",
+   "groups": [
+    "translation"
+   ],
+   "label": "doc",
+   "rules": [],
+   "site": "FEX",
+   "title": "New Logo!",
+   "url": "https://fex-emu.com/New-Logo/"
+  },
+  "gamingonlinux|https://www.gamingonlinux.com/2026/11/ge-proton-11-15-out-with-dxvk-v3-2-and-numerous-bug-fixes-for-windows-games-on-steamos-linux/": {
+   "date": "2026-11-30",
+   "feed": "gamingonlinux",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "GamingOnLinux",
+   "title": "GE-Proton 11-15 out with DXVK v3.2 and numerous bug fixes for Windows games on SteamOS / Linux",
+   "url": "https://www.gamingonlinux.com/2026/11/ge-proton-11-15-out-with-dxvk-v3-2-and-numerous-bug-fixes-for-windows-games-on-steamos-linux/"
+  },
+  "gamingonlinux|https://www.gamingonlinux.com/2026/12/ge-proton-11-16-brings-upgrades-for-dxvk-vkd3d-proton-and-more-wayland-fixes/": {
+   "date": "2026-12-01",
+   "feed": "gamingonlinux",
+   "groups": [
+    "translation"
+   ],
+   "label": "lead",
+   "rules": [],
+   "site": "GamingOnLinux",
+   "title": "GE-Proton 11-16 brings upgrades for DXVK, VKD3D-Proton and more Wayland fixes",
+   "url": "https://www.gamingonlinux.com/2026/12/ge-proton-11-16-brings-upgrades-for-dxvk-vkd3d-proton-and-more-wayland-fixes/"
+  }
+ }
 }
