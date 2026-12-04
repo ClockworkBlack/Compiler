@@ -1,0 +1,43 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/config.schema.json",
+ "title": "The judge's settings (kit/judge/config.json)",
+ "description": "variant: the batch size the daily run uses; second_model: an optional pinned model for the second opinion on a pass.",
+ "type": "object",
+ "properties": {
+  "variant": {
+   "type": "string"
+  },
+  "chosen": {
+   "type": "string"
+  },
+  "second_model": {
+   "type": "string"
+  },
+  "variants": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "batch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 40
+     }
+    },
+    "required": [
+     "batch"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "note": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "variant",
+  "variants"
+ ],
+ "additionalProperties": false
+}

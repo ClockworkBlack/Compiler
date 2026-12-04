@@ -36,27 +36,27 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WKD1 |
-| 2. Map | **not cited yet**; staged as WKD2 |
-| 3. src/freedreno/, directory by directory | **not cited yet**; staged as WJD26, WKD3 |
-| 4. The top-level build: defaults and what a build type turns on | **not cited yet**; staged as WKD4, WKD5, WKD6, WKD7 |
-| 5. The options that change a Turnip build | **not cited yet**; staged as WKD10, WKD11, WKD8, WKD9 |
-| 6. Code generated at build time | **not cited yet**; staged as WKD12 |
-| 7. CI | **not cited yet**; staged as WKD13, WKD14, WKD15, WKD16 … |
-| · 7.1 How the files fit together | **not cited yet**; staged as WKD13 |
-| · 7.2 Which changes trigger Turnip jobs | **not cited yet**; staged as WKD14 |
-| · 7.3 The Turnip jobs at the pin | **not cited yet**; staged as WKD15 |
+| 1. The model in one screen | **not cited yet**; staged as SBD1, SBD10, SBD2, SBD3 … |
+| 2. Map | **not cited yet**; staged as SBD11, SBD12, SBD13, SBD14 … |
+| 3. src/freedreno/, directory by directory | **not cited yet**; staged as SBD28, SBD29, SBD30, SBD31 … |
+| 4. The top-level build: defaults and what a build type turns on | **not cited yet**; staged as SBD42, SBD43, SBD44, SBD45 … |
+| 5. The options that change a Turnip build | **not cited yet**; staged as SBD48, SBD49, SBD50, SBD51 … |
+| 6. Code generated at build time | **not cited yet**; staged as SBD57, SBD58, SBD59, SBD60 … |
+| 7. CI | **not cited yet**; staged as SBD63, SBD64, SBD65, SBD66 … |
+| · 7.1 How the files fit together | **not cited yet**; staged as SBD63, SBD64, SBD65, SBD66 … |
+| · 7.2 Which changes trigger Turnip jobs | **not cited yet**; staged as SBD70, SBD71, SBD72, SBD73 … |
+| · 7.3 The Turnip jobs at the pin | **not cited yet**; staged as SBD77, SBD78, SBD79, SBD80 … |
 | · 7.4 Suites and expectation files | **not cited yet**; staged as WKD16, WKD17 |
 | · 7.5 Traces, fossils and performance | **not cited yet**; staged as WKD18 |
 | · 7.6 The merge bot and farm switches | **not cited yet**; staged as WKD19 |
-| 8. Building for Turnip | **not cited yet**; staged as WKD15 |
-| 9. Releases and stable branches | **not cited yet**; staged as WKD20, WKD21, WKD22 |
-| Invariants | **not cited yet**; staged as WJD26 |
-| Pitfalls | **not cited yet**; staged as WKD23, WKD4 |
-| How to change it | **not cited yet**; staged as WKD24 |
-| How to check | **not cited yet**; staged as expert-mesa-link12-01 |
-| In flux at the pin | **not cited yet**; staged as WJD28 |
-| Terms | **not cited yet**; staged as WLD1, WLD2 |
+| 8. Building for Turnip | **not cited yet**; staged as SBD85, WKD15 |
+| 9. Releases and stable branches | **not cited yet**; staged as SBD86, SBD87, SBD88, SBD89 … |
+| Invariants | **not cited yet**; staged as SBD100, SBD95, SBD96, SBD97 … |
+| Pitfalls | **not cited yet**; staged as SBD101, SBD102, SBD103, SBD104 … |
+| How to change it | **not cited yet**; staged as SBD113, SBD114, WKD24 |
+| How to check | **not cited yet**; staged as SBD115, expert-mesa-link12-01 |
+| In flux at the pin | **not cited yet**; staged as SBD116, SBD117, SBD118, SBD119 … |
+| Terms | **not cited yet**; staged as SBD121, SBD122, SBD123, SBD124 … |
 | Not covered | **not cited yet**; staged as expert-mesa-link12-02 |
 
 ### 02-contributing-and-style.md

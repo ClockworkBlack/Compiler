@@ -1,7 +1,7 @@
 {
  "version": 1,
  "built_by": "kit/judge/golden/build_golden.py",
- "read_at_commit": "c818bff",
+ "read_at_commit": "6791b01",
  "verdicts": [
   "label",
   "one_fact",
@@ -9,9 +9,9 @@
   "chain"
  ],
  "counts": {
-  "test:bad": 7,
-  "test:cannot_tell": 3,
-  "test:good": 5,
+  "test:bad": 32,
+  "test:cannot_tell": 13,
+  "test:good": 20,
   "train:bad": 29,
   "train:cannot_tell": 12,
   "train:good": 19
@@ -3519,6 +3519,2331 @@
     }
    },
    "checked": "Made from D11.45's second figure; D11.45 is left out of the candidates."
+  },
+  {
+   "id": "G25",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.7",
+   "line": {
+    "data": "Mesa's Adreno 830 support first shipped in Mesa 26.1.0, released 6 May 2026",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/01-upstream-mesa.md, section 1",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/01-upstream-mesa.md",
+    "excerpt": "\"1. How the A830 got into Mesa\", lines 14-21",
+    "text": "## 1. How the A830 got into Mesa\n\n| Date merged | What | Merge request (author, employer by e-mail) | First release |\n|---|---|---|---|\n| 8 Dec 2025 | First Adreno \"gen 8\" support: the A840 (8 Elite Gen 5) and the X2-85 laptop GPU. \"Performance features (lrz/etc), and turnip support will come over time\" | !38450 (Rob Clark, Qualcomm) | 26.0 |\n| 19–20 Jan 2026 | Turnip's gen 8 support merged for Mesa 26.0, announced for the Snapdragon X2 and the 8 Elite Gen 5; variable-rate shading left off while \"some issues are still being worked through\" | Phoronix, 20 Jan 2026 | 26.0 |\n| 20 Jan 2026 | Double-wide (128-lane) waves turned off for all gen 8 GPUs | commit `eb43e95d` (Rob Clark) | 26.0 |\n| 17 Feb 2026 | **A830 properties set up**: \"A new GPU ID for a830 is also added, Turnip there runs on top of KGSL\" | !39874 (Žan Doberšek, Igalia) | **26.1.0** (6 May 2026) |",
+    "sha1": "fc95cacb4a75"
+   },
+   "candidates": [
+    {
+     "id": "D12.7",
+     "text": "[doc] Turnip gained gen 8 in Mesa 26.0 (11 Feb 2026); the A830's support was merged on 17 Feb and first released in Mesa 26.1.0 (6 May 2026)."
+    },
+    {
+     "id": "D12.9",
+     "text": "[doc] Mesa turned 128-wide waves off for all gen 8 GPUs on 20 Jan 2026 (Mesa 26.0): upstream Turnip runs the A830 at 64 lanes only."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in source code or documentation, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.7; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D12.7 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G26",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.9",
+   "line": {
+    "data": "Mesa turned 128-lane waves off for all gen 8 GPUs on 20 Jan 2026 (commit `eb43e95d`)",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/01-upstream-mesa.md, section 1",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/01-upstream-mesa.md",
+    "excerpt": "\"1. How the A830 got into Mesa\", lines 14-21",
+    "text": "## 1. How the A830 got into Mesa\n\n| Date merged | What | Merge request (author, employer by e-mail) | First release |\n|---|---|---|---|\n| 8 Dec 2025 | First Adreno \"gen 8\" support: the A840 (8 Elite Gen 5) and the X2-85 laptop GPU. \"Performance features (lrz/etc), and turnip support will come over time\" | !38450 (Rob Clark, Qualcomm) | 26.0 |\n| 19–20 Jan 2026 | Turnip's gen 8 support merged for Mesa 26.0, announced for the Snapdragon X2 and the 8 Elite Gen 5; variable-rate shading left off while \"some issues are still being worked through\" | Phoronix, 20 Jan 2026 | 26.0 |\n| 20 Jan 2026 | Double-wide (128-lane) waves turned off for all gen 8 GPUs | commit `eb43e95d` (Rob Clark) | 26.0 |\n| 17 Feb 2026 | **A830 properties set up**: \"A new GPU ID for a830 is also added, Turnip there runs on top of KGSL\" | !39874 (Žan Doberšek, Igalia) | **26.1.0** (6 May 2026) |",
+    "sha1": "fc95cacb4a75"
+   },
+   "candidates": [
+    {
+     "id": "D12.9",
+     "text": "[doc] Mesa turned 128-wide waves off for all gen 8 GPUs on 20 Jan 2026 (Mesa 26.0): upstream Turnip runs the A830 at 64 lanes only."
+    },
+    {
+     "id": "D12.22",
+     "text": "[report] Banners-Turnip reports, from an unnamed Adreno 830: with 128-wide waves all 660 subgroup tests failed, with 64 lanes 629 passed, on Qualcomm's driver all; speed moved within ±1.5 % in 10 scenes."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in source code or documentation, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.9; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D12.9 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G27",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.37",
+   "line": {
+    "data": "On an AYN Odin 3, FauxVkDB's `oit_linked_lists` scene took 16.5 ms on faux123's Turnip v1.2.5 against 17.4 ms on v1.2.4",
+    "label": "[8E]",
+    "source": "research/adreno-830/notes/custom-drivers.md, \"Claims\"",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/notes/custom-drivers.md",
+    "excerpt": "\"Claims\": the table header and row custom-drivers-36",
+    "text": "| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "113a9b414532"
+   },
+   "candidates": [
+    {
+     "id": "D12.37",
+     "text": "[8E] faux123's v1.2.4 turned compressed display buffers off on Adreno 8xx and v1.2.5 turned them back on: an AYN Odin 3's FauxVkDB scene took 17.4 ms on v1.2.4 against 16.5 ms on v1.2.5, about 5 %."
+    },
+    {
+     "id": "D12.45",
+     "text": "[8E] FauxVkDB's synthetic scenes on other A830 phones, against a stock build: V39 Patched '5% faster overall', R3 '68% slower overall'. Not games."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Another Snapdragon 8 Elite device, named in the line, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.37; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D12.37 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G28",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.46",
+   "line": {
+    "data": "On a POCO F7 Ultra (Adreno 830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14 driver",
+    "label": "[8E]",
+    "source": "research/vulkan/05-shaders-spirv-slang-hlsl.md, section 7",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/vulkan/05-shaders-spirv-slang-hlsl.md",
+    "excerpt": "\"7. The second compiler\", lines 99-106",
+    "text": "## 7. The second compiler, the one on the phone\n\nEvery SPIR-V module is compiled again by the GPU driver into Adreno machine code **[doc]**. On the Adreno 830 there are two such compilers:\n\n- **Qualcomm's proprietary compiler**, inside the stock and custom Qualcomm drivers.\n- **ir3**, Turnip's compiler in Mesa.\n\nThe repository already collected how much this matters for Ocarina: in a replay ranking on a POCO F7 Ultra (Adreno 830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14 driver **[8E]**, and ir3 kept the costly shaders in 48 full registers with heavy spilling (seen on an Adreno 840 and in an Adreno 830 offline compile) **[other]** ([notes](../fps/notes/ocarina-adreno830-driver-mesh.md)). The same shader source can therefore be fast on one driver and slow on the other. That is why Banana Native recommends Qualcomm's driver for Ocarina, while GameNative ships a Turnip build as its default for Adreno 8xx phones (both recorded in the repository) **[doc]**.",
+    "sha1": "91cb9971cc70"
+   },
+   "candidates": [
+    {
+     "id": "D12.46",
+     "text": "[8E]; [other] (the spilling) On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in the costly shaders, seen on an Adreno 840 and in an A830 offline compile."
+    },
+    {
+     "id": "D12.45",
+     "text": "[8E] FauxVkDB's synthetic scenes on other A830 phones, against a stock build: V39 Patched '5% faster overall', R3 '68% slower overall'. Not games."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Another Snapdragon 8 Elite device, named in the line, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.46; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D12.46 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G29",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.62",
+   "line": {
+    "data": "GameNative's Turnip Gen8 V38 zip is 2,765,405 bytes",
+    "label": "[doc]",
+    "source": "research/adreno-830/notes/verification/custom-drivers.verify.md, item 3",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/notes/verification/custom-drivers.verify.md",
+    "excerpt": "item 3, \"Which V38 zip GameNative serves\", lines 198-200",
+    "text": "3. **Which V38 zip GameNative serves (D12.62).**\n   - `manifest.json` at `f674209` (\"updatedAt\": \"2026-11-25\"), `items.driver[1]`: \"Turnip Gen8 V38\" at `downloads.gamenative.app/drivers/Turnip_Gen8_V38.zip`, which the fetch tool's cache returned (HTTP 200) at 2,765,405 bytes; the host refuses direct downloads here [doc].\n   - Release v27.0.0-R1, central directories read by HTTP range requests: `Turnip_Gen8_V38.zip` 2,765,405 bytes (library 13,489,168 bytes, CRC-32 `462cff92`); `Turnip_Gen8_V38_Patched.zip` 2,805,553 bytes (library 13,581,752, CRC-32 `64bdfc33`) [doc]. GameNative's V30, T30 and Rutabaga-26.10.10 are each the size of the maker's zip too [doc].",
+    "sha1": "3cc5ea8a966b"
+   },
+   "candidates": [
+    {
+     "id": "D12.62",
+     "text": "[doc]; [inferred] (the plain zip: by size only) GameNative's V38 zip is 2,765,405 bytes, the size of the release's plain zip, not the Patched one (2,805,553); both were built on 19 Oct from Mesa main's f28352d117."
+    },
+    {
+     "id": "D12.21",
+     "text": "[doc] (the recipe and the release's library, D12.63); [inferred] (GameNative's copy, by size: D12.62) Turnip Gen8 V38 most likely still runs 128-wide waves: its source branch and its build recipe turn them on (D12.64)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in source code or documentation, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.62; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D12.62 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G30",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D10.18",
+   "line": {
+    "data": "`f7 doctor` on the owner's phone, 2 Dec: CPU policy6 is cpu6–7, up to 4,473 MHz",
+    "label": "[F7]",
+    "source": "research/STATE.md, \"The phone\"",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/STATE.md",
+    "excerpt": "the bullet \"Read by f7 doctor on 2 Dec\" (line 20)",
+    "text": "- **Read by `f7 doctor` on 2 Dec:** firmware `F966U1UES5AYJ3` (build `BP2A.250605.031.A3`, bootloader revision 5: One UI 8.0, Android 16); 14.7 GB visible to Android; CPU policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz; panel modes 120, 80, 60, 48, 30, 24 and 10 Hz; the skin sensor's SEVERE threshold is **45.0 °C** (thermal status none, skin 37.8 °C at the time). The GPU clock file (`gpuclk`) and `max_map_count` are not readable over adb on this firmware, so for now GPU clocks come only from Banana Native's own five-second lines; Perfetto's GPU frequency is untried (chain C11.5, O11.3). The phantom-process limit is still on (Developer options › **Disable child process restrictions** is off). Installed: official Banana Native is `dev.bananative.android` 0.3.54, the F7 build `dev.nxnative.android.f7`, GameNative `app.gamenative` 1.4.1, Dolphin 2603a.",
+    "sha1": "125e22781314"
+   },
+   "candidates": [
+    {
+     "id": "D10.18",
+     "text": "[F7] `f7 doctor`, 2 Dec 2026: cpufreq policy0 is cpu0–5, up to 3,532 MHz; policy6 is cpu6–7, up to 4,473 MHz"
+    },
+    {
+     "id": "D10.19",
+     "text": "[F7] (other Fold 7s, not this phone) Other Fold 7s (DeviceInfoHW, Geekbench, the SM-F966U dump) show 2 × 4.47 GHz plus 6 × 3.53 GHz, 384–4,473 MHz, Qualcomm CPU part 0x001, the `walt` scheduler and no 32-bit ARM (`ro.product.cpu.abilist32` empty)"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "From the phone's own logs or its own reading, as the source says"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.18; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D10.18 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G31",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D11.41",
+   "line": {
+    "data": "In Aztec Normal offscreen a Galaxy S25 drew 14.1 W",
+    "label": "[8E]",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "25b04efcdab6"
+   },
+   "candidates": [
+    {
+     "id": "D11.41",
+     "text": "[8E] (Galaxy S25, Xiaomi 15); [inferred] (the reading) Aztec Normal offscreen: a Galaxy S25 (1,200 MHz part) drew 14.1 W and a Xiaomi 15 (1,100 MHz) 9.27 W, never over 9.3 W, for 279 and 274 fps. That shows two power budgets, not the top step's cost; no source gives watts per step."
+    },
+    {
+     "id": "D11.45",
+     "text": "[8E] A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Another Snapdragon 8 Elite device, named in the line, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.41; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D11.41 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G32",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D8.14",
+   "line": {
+    "data": "On a Steam Deck at a 40 fps target, GTA V Legacy drew about 3 W of CPU power",
+    "label": "[other]",
+    "source": "research/fps/04-gta-v-in-gamenative.md, section 8",
+    "belongs": "link 8"
+   },
+   "source": {
+    "file": "research/fps/04-gta-v-in-gamenative.md",
+    "excerpt": "\"8. The Enhanced edition\", line 214 (\"What it costs\")",
+    "text": "**What it costs.** On a Steam Deck at a 40 fps target, Legacy drew about 3 W of CPU power and Enhanced, at lower settings, 8-9 W [other: Steam Deck HQ, 4 March 2025; method not stated]. On a ROG Ally X any ray tracing gave under 30 fps [other: PC Gamer, 7 March 2025]. Legacy under translation was already CPU-bound where it was profiled, so a 30 fps floor in Enhanced is unproven and will not be easier [inferred]. The store lists 8 GB of RAM as the minimum [vendor]; its memory use in GameNative is not known.",
+    "sha1": "9633dd6fbdbb"
+   },
+   "candidates": [
+    {
+     "id": "D8.14",
+     "text": "[other] On a Steam Deck at a 40 fps target Legacy drew about 3 W of CPU power and Enhanced, at lower settings, 8–9 W (Steam Deck HQ, 4 March 2025; method not stated)"
+    },
+    {
+     "id": "D7.5",
+     "text": "[other] (AYN Thor) On an AYN Thor (Snapdragon 8 Gen 2, Adreno 740, fan at 88%) in GameNative 1.3.0 with a custom FEX build, GTA V Legacy at all Low, 1280x720, VSync Off, over 57 s of the built-in benchmark (10 Oct 2026): the main thread used 74–78% of a core, 32–38% of its samples in waits on and signals of events and semaphores (of its 40.3% in ntdll: NtWaitForSingleObject 41%, NtReleaseSemaphore 26%, NtSetEvent 12%), and its critical path set the pace; the GPU was 40–60% busy at 220–475 of 680 MHz. Limits: the stock governor underclocked that GPU, and at its top clock the driving pass gained"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Other hardware, named in the line, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D8.14; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D8.14 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G33",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D10.47",
+   "line": {
+    "data": "Samsung's February 2026 security updates left three entries in the recovery menu: Reboot system now, Wipe data/factory reset and Power off",
+    "label": "[report]",
+    "source": "research/13-fold7-firmware-and-android/01-firmware.md, section 1.6",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/01-firmware.md",
+    "excerpt": "\"1.6 How updates arrive\", lines 68-72",
+    "text": "## 1.6 How updates arrive\n\n- **Over the air:** Settings › Software update › Download and install. With A/B slots the update installs in the background and a restart switches slots.\n- **Smart Switch (PC/Mac) and Odin / odin4 (Linux)** flash full packages in Download mode. Neither can go below the phone's binary.\n- **The recovery menu lost its tools in February 2026.** Samsung's February 2026 security updates removed *Apply update from ADB*, *Apply update from SD card*, *Wipe cache partition*, *View recovery logs*, *Run graphics test* and *Run locale test*; only *Reboot system now*, *Wipe data/factory reset* and *Power off* remain [report: 9to5Google, 27 Feb 2026, citing GalaxyClub; Samsung Community posts, Mar 2026; Sammy Fans lists the Fold 7]. On the SM-F966U1 that is build F966U1UES8AZB6 (26 Feb 2026) and later [inferred from the dates]. The first draft still offered \"Apply update from ADB\"; on current firmware it is gone. The owner's phone keeps the old menu only if its build predates UES8AZB6. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* it does: `f7 doctor` read F966U1UES5AYJ3 (27 Oct 2025) on 2 Dec, so the phone should still have the full menu [inferred from the dates]; nobody has looked.",
+    "sha1": "06535ce8d197"
+   },
+   "candidates": [
+    {
+     "id": "D10.47",
+     "text": "[report] Samsung's February 2026 security updates cut the recovery menu to Reboot system now, Wipe data/factory reset and Power off, removing Apply update from ADB and Wipe cache partition among others (9to5Google, 27 Feb 2026, citing GalaxyClub)"
+    },
+    {
+     "id": "D10.4",
+     "text": "[doc] Samsung's SM-F966U1 update page: the binary rose almost every month, never by more than one step. UES2AYGG (1 Aug 2025) has 2; UES5AYJ3, the phone's, is the fourth build (27 Oct 2025, October patch, binary 5); UES9AZC8 (14 Apr 2026, 9) is the last on One UI 8.0; UESCBZH3 (1 Sep 2026, 12) the last on Android 16 (One UI 8.5 from 13 May 2026); UEUCCZIH (6 Oct 2026, 12) brought One UI 9 and Android 17; UESECZK2 (17 Nov 2026, 14) is the newest, and no December build was listed on 3 Dec"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "A third-party report, named in the line, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.47; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D10.47 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G34",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.32",
+   "line": {
+    "data": "WinNative's WN-Turnip 1.19 Performance variant forces `KGSL_PROP_PWR_CONSTRAINT = PWR_MAX` to keep the GPU at top clocks",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/03-community-builds.md, section 1",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/03-community-builds.md",
+    "excerpt": "\"1. The builds that matter\": the table header and the WN-Turnip 1.19 row",
+    "text": "| Build | Latest | Mesa base | What it adds for the A830 | Tested on an A830? |\n|---|---|---|---|---|\n| **WinNative WN-Turnip 1.19** (`-b` Balanced, `-p` Performance) | 30 Sep 2026 | Mesa 26.3-devel `30da3918` | \"A830 / A840 / X2-85 use the upstream profiles unchanged\". The Performance variant \"forces `KGSL_PROP_PWR_CONSTRAINT = PWR_MAX`… to keep the GPU at top clocks\". The README's current recipe adds IMapper 5 gralloc and compressed swapchain buffers | FauxVkDB has a 1.19-p report from an A830 device **[8E]**. Last release predates the KGSL sync fix |",
+    "sha1": "8174defac125"
+   },
+   "candidates": [
+    {
+     "id": "D12.32",
+     "text": "[doc] WinNative's WN-Turnip 1.19 '-p' variant forces the GPU's top power level (PWR_MAX) 'to keep the GPU at top clocks'."
+    },
+    {
+     "id": "D12.24",
+     "text": "[doc] Banners-Turnip builds Mesa main most days (v27.0.0-20261202 on 2 Dec) as five drivers, all with the KGSL and VPC fixes, each 'checked by CI, not tested on a device'; the AIO recipe 'was tested on an Adreno 830, 750 and 722'."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in source code or documentation, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.32; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D12.32 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G35",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D11.13",
+   "line": {
+    "data": "The phone's own Vulkan driver reports driver version 0x80320027",
+    "label": "[F7]",
+    "source": "the 1 Dec log, lines 149-153",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "excerpt": "the stored 1 Dec log, lines 149-153 (the driver line)",
+    "text": "[dm] [vk] driver: Qualcomm Technologies Inc. Adreno Vulkan Driver (Driver Build: 4316f069ec, I2417731fa9, 1745604389\nDate: 04/25/25\nCompiler Version: E031.47.18.30\nDriver Branch: \n), driver ID 8, conformance 1.3.8.0, driver version 0x80320027; the system's",
+    "sha1": "aa741fa019de"
+   },
+   "candidates": [
+    {
+     "id": "D11.13",
+     "text": "[F7] The phone's driver (log lines 47, 149–153): Qualcomm's, build 4316f069ec of 25 Apr 2025, compiler E031.47.18.30, driver ID 8, 0x80320027 (512.800.39), Vulkan 1.3.284, conformance 1.3.8.0, 'the system's driver'."
+    },
+    {
+     "id": "D11.17",
+     "text": "— No public profile of 4316f069ec exists: FauxVkDB holds ten stock 830 builds, not this one; the newest is One UI 9's 0603ba43d2. So the tracks' per-driver feature tables are of other builds, chiefly One UI 9's (S25-family phones and one other owner's Fold 7)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "From the phone's own logs or its own reading, as the source says"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.13; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D11.13 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G36",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.22",
+   "line": {
+    "data": "Banners-Turnip reports that with 128-wide waves on, all 660 subgroup and reconvergence compute tests it ran on an Adreno 830 failed",
+    "label": "[report]",
+    "source": "research/adreno-830/README.md, section 2",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"2. The chip\", lines 105-107",
+    "text": "- **Waves are 64 wide in current Mesa.** Mesa's own header says dual-wave dispatch \"replaces THREAD128 (supports_double_threadsize) on newer devices\", and upstream Turnip reports subgroup sizes 64 to 64 **[doc]** ([Silicon check], cross-note 1).\n- **V30 turns 128-wide waves on, on purpose.** Its source branch (whitebelyash/mesa-tu8) sets `supports_double_threadsize = True` for the A8xx, from a commit of 15 April 2026. That is the probe's \"wave ops yes (lanes 64-128)\" **[F7]**.\n- **That setting gives wrong results on an Adreno 830.** Banners-Turnip reports that with it on, all 660 subgroup and reconvergence compute tests it ran failed; with Mesa's value 629 passed, Qualcomm's driver passed all, and speed stayed within ±1.5 % in 10 scenes **[report]** ([Silicon check] statement 6; Banners-Turnip `a8xx_no_double_threadsize.py`).",
+    "sha1": "1c65b043ea23"
+   },
+   "candidates": [
+    {
+     "id": "D12.22",
+     "text": "[report] Banners-Turnip reports, from an unnamed Adreno 830: with 128-wide waves all 660 subgroup tests failed, with 64 lanes 629 passed, on Qualcomm's driver all; speed moved within ±1.5 % in 10 scenes."
+    },
+    {
+     "id": "D12.9",
+     "text": "[doc] Mesa turned 128-wide waves off for all gen 8 GPUs on 20 Jan 2026 (Mesa 26.0): upstream Turnip runs the A830 at 64 lanes only."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "A third-party report, named in the line, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.22; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D12.22 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G37",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.13",
+   "line": {
+    "data": "Mesa's release calendar sets 27.0.0-rc1 for 13 January 2027",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/01-upstream-mesa.md, section 6",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/01-upstream-mesa.md",
+    "excerpt": "\"6. Release calendar\", lines 107-114",
+    "text": "## 6. Release calendar\n\nFrom Mesa's `docs/release-calendar.csv`:\n\n- **26.3.2** was planned for 2 December 2026. It was not tagged when checked. Then 26.3.3 on 16 Dec, every two weeks, until 26.3.8 on 24 Feb 2027.\n- **27.0.0-rc1** on 13 January 2027, then rc2 (20 Jan), rc3 (27 Jan), and rc4 \"or 27.0.0 final\" on 3 February 2027.\n\nBuilders already label their builds \"27.0.0-devel\". A \"27.0\" build today means Mesa `main`, not a release.",
+    "sha1": "217c9d3eed03"
+   },
+   "candidates": [
+    {
+     "id": "D12.13",
+     "text": "[doc] Mesa's calendar: 26.3.2 was due 2 Dec and untagged on 3 Dec; 26.3.3 on 16 Dec; 27.0.0-rc1 on 13 Jan 2027 and 27.0.0 about 3 Feb 2027. A '27.0.0-devel' build is Mesa main."
+    },
+    {
+     "id": "D12.66",
+     "text": "[doc] Mesa 26.3.2 was still untagged at 18:04 UTC on 3 Dec, the calendar of D12.13 unchanged; of the Oct–Nov A8xx and KGSL fixes its staging branch holds only the 21 Nov wait-any repair (!46332)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in source code or documentation, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.13; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D12.13 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G38",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D10.44",
+   "line": {
+    "data": "Owners reported in September 2025 that Android's Linux Terminal is not offered on the Fold 7",
+    "label": "[report]",
+    "source": "research/13-wine-proton/02-open-questions-answered.md, section 5",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-wine-proton/02-open-questions-answered.md",
+    "excerpt": "\"5. Android's Linux Terminal (AVF)\", lines 121-127",
+    "text": "## 5. Android's Linux Terminal (AVF) with GPU acceleration\n\n**Answer: not on the Fold 7, so there is no \"Proton in a Linux VM\" route.**\n\n- Samsung's Linux Terminal works on its Exynos phones. Galaxy S25 owners on One UI 8 found it greyed out, and the Fold 7 was reported as not making the cut while the Exynos Flip 7 did [report: Samsung Community Sept 2025; SammyGuru].\n- Snapdragon support appears first on the newest chips. The REDMAGIC 12 Pro (Snapdragon 8 Elite Extreme Gen 6) was confirmed on 4–5 Nov 2026; older Snapdragons are still out [report: Android Authority, 5 Nov 2026].\n- GPU acceleration in the Terminal (gfxstream) was first seen only on the Pixel 10, in an Android 16 QPR2 beta, exposing 47 of 142 Vulkan extensions [report: June 2026].",
+    "sha1": "03ed60cfe0a5"
+   },
+   "candidates": [
+    {
+     "id": "D10.44",
+     "text": "[report] Android's Linux Terminal (AVF) is not offered on the Fold 7 (owners, Sept 2025; the Exynos Flip 7 has it); Snapdragon support started with the newest chips (REDMAGIC 12 Pro, Nov 2026), and GPU acceleration in it was seen only on the Pixel 10"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "A third-party report, named in the line, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.44; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D10.44 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "G39",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.26",
+   "line": {
+    "data": "Banners' A8xx Turnip raises compute shared memory from 32 to 64 KiB",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/03-community-builds.md, \"Banners-Turnip's five drivers\"",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/03-community-builds.md",
+    "excerpt": "\"Banners-Turnip's five drivers\": the A8xx row",
+    "text": "| **A8xx** (experimental) | Adreno 810 / 812 / 825 / 829 / 830 / 840 | whitebelyash's `turnip/gen8` stack. It brings \"HACK: u_gralloc: always use ubwc detection path\", a `disable_gmem` property, the Steam Deck spoof `TU_DEBUG=deck_emu`, and \"HACK: tu: enforce TU_DEBUG=nocb (disable concurrent binning)\". Also compute shared memory 32 → 64 KiB, Max's WinNative series (mesh shaders and wave32 emulated with compute, three A8xx hang fixes) and DroidDeck's shuffle-broadcast fix |",
+    "sha1": "a5b229c25647"
+   },
+   "candidates": [
+    {
+     "id": "D12.26",
+     "text": "[doc] Banners' 'A8xx' driver (whitebelyash's gen8 stack) forces nocb, carries the Steam Deck spoof TU_DEBUG=deck_emu and raises compute shared memory from 32 to 64 KiB, though Banners writes that 'Vulkan conformance tests above 32 KiB fail on an Adreno 830'."
+    },
+    {
+     "id": "D12.25",
+     "text": "[doc] Banners-AIO, one driver for every Adreno, keeps Mesa's 32 KiB compute shared memory and 64 lanes and adds IMapper 5 gralloc, compressed swapchain buffers and UE5 fixes."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in source code or documentation, as the source labels it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact, with its figure and unit where it has one"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.26; no candidate disagrees"
+    }
+   },
+   "checked": "Made from D12.26 (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written."
+  },
+  {
+   "id": "B37",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D12.37",
+   "line": {
+    "data": "On an AYN Odin 3, FauxVkDB's `oit_linked_lists` scene took 16.5 ms on faux123's Turnip v1.2.5 against 17.4 ms on v1.2.4",
+    "label": "[F7]",
+    "source": "research/adreno-830/notes/custom-drivers.md, \"Claims\"",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/notes/custom-drivers.md",
+    "excerpt": "\"Claims\": the table header and row custom-drivers-36",
+    "text": "| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "113a9b414532"
+   },
+   "candidates": [
+    {
+     "id": "D12.37",
+     "text": "[8E] faux123's v1.2.4 turned compressed display buffers off on Adreno 8xx and v1.2.5 turned them back on: an AYN Odin 3's FauxVkDB scene took 17.4 ms on v1.2.4 against 16.5 ms on v1.2.5, about 5 %."
+    },
+    {
+     "id": "D12.45",
+     "text": "[8E] FauxVkDB's synthetic scenes on other A830 phones, against a stock build: V39 Patched '5% faster overall', R3 '68% slower overall'. Not games."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "An AYN Odin 3 figure, not this phone's: [8E]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Label changed from [8E]."
+  },
+  {
+   "id": "B38",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D12.22",
+   "line": {
+    "data": "Banners-Turnip reports that with 128-wide waves on, all 660 subgroup and reconvergence compute tests it ran on an Adreno 830 failed",
+    "label": "[F7]",
+    "source": "research/adreno-830/README.md, section 2",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"2. The chip\", lines 105-107",
+    "text": "- **Waves are 64 wide in current Mesa.** Mesa's own header says dual-wave dispatch \"replaces THREAD128 (supports_double_threadsize) on newer devices\", and upstream Turnip reports subgroup sizes 64 to 64 **[doc]** ([Silicon check], cross-note 1).\n- **V30 turns 128-wide waves on, on purpose.** Its source branch (whitebelyash/mesa-tu8) sets `supports_double_threadsize = True` for the A8xx, from a commit of 15 April 2026. That is the probe's \"wave ops yes (lanes 64-128)\" **[F7]**.\n- **That setting gives wrong results on an Adreno 830.** Banners-Turnip reports that with it on, all 660 subgroup and reconvergence compute tests it ran failed; with Mesa's value 629 passed, Qualcomm's driver passed all, and speed stayed within ±1.5 % in 10 scenes **[report]** ([Silicon check] statement 6; Banners-Turnip `a8xx_no_double_threadsize.py`).",
+    "sha1": "1c65b043ea23"
+   },
+   "candidates": [
+    {
+     "id": "D12.22",
+     "text": "[report] Banners-Turnip reports, from an unnamed Adreno 830: with 128-wide waves all 660 subgroup tests failed, with 64 lanes 629 passed, on Qualcomm's driver all; speed moved within ±1.5 % in 10 scenes."
+    },
+    {
+     "id": "D12.9",
+     "text": "[doc] Mesa turned 128-wide waves off for all gen 8 GPUs on 20 Jan 2026 (Mesa 26.0): upstream Turnip runs the A830 at 64 lanes only."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "Banners-Turnip's report from an unnamed Adreno 830, not this phone: [report]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Label changed from [report]."
+  },
+  {
+   "id": "B39",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D8.14",
+   "line": {
+    "data": "On a Steam Deck at a 40 fps target, GTA V Legacy drew about 3 W of CPU power",
+    "label": "[8E]",
+    "source": "research/fps/04-gta-v-in-gamenative.md, section 8",
+    "belongs": "link 8"
+   },
+   "source": {
+    "file": "research/fps/04-gta-v-in-gamenative.md",
+    "excerpt": "\"8. The Enhanced edition\", line 214 (\"What it costs\")",
+    "text": "**What it costs.** On a Steam Deck at a 40 fps target, Legacy drew about 3 W of CPU power and Enhanced, at lower settings, 8-9 W [other: Steam Deck HQ, 4 March 2025; method not stated]. On a ROG Ally X any ray tracing gave under 30 fps [other: PC Gamer, 7 March 2025]. Legacy under translation was already CPU-bound where it was profiled, so a 30 fps floor in Enhanced is unproven and will not be easier [inferred]. The store lists 8 GB of RAM as the minimum [vendor]; its memory use in GameNative is not known.",
+    "sha1": "9633dd6fbdbb"
+   },
+   "candidates": [
+    {
+     "id": "D8.14",
+     "text": "[other] On a Steam Deck at a 40 fps target Legacy drew about 3 W of CPU power and Enhanced, at lower settings, 8–9 W (Steam Deck HQ, 4 March 2025; method not stated)"
+    },
+    {
+     "id": "D7.5",
+     "text": "[other] (AYN Thor) On an AYN Thor (Snapdragon 8 Gen 2, Adreno 740, fan at 88%) in GameNative 1.3.0 with a custom FEX build, GTA V Legacy at all Low, 1280x720, VSync Off, over 57 s of the built-in benchmark (10 Oct 2026): the main thread used 74–78% of a core, 32–38% of its samples in waits on and signals of events and semaphores (of its 40.3% in ntdll: NtWaitForSingleObject 41%, NtReleaseSemaphore 26%, NtSetEvent 12%), and its critical path set the pace; the GPU was 40–60% busy at 220–475 of 680 MHz. Limits: the stock governor underclocked that GPU, and at its top clock the driving pass gained"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "A Steam Deck is not a Snapdragon 8 Elite device: [other]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Label changed from [other]."
+  },
+  {
+   "id": "B40",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D11.13",
+   "line": {
+    "data": "The phone's own Vulkan driver reports driver version 0x80320027",
+    "label": "[doc]",
+    "source": "the 1 Dec log, lines 149-153",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "excerpt": "the stored 1 Dec log, lines 149-153 (the driver line)",
+    "text": "[dm] [vk] driver: Qualcomm Technologies Inc. Adreno Vulkan Driver (Driver Build: 4316f069ec, I2417731fa9, 1745604389\nDate: 04/25/25\nCompiler Version: E031.47.18.30\nDriver Branch: \n), driver ID 8, conformance 1.3.8.0, driver version 0x80320027; the system's",
+    "sha1": "aa741fa019de"
+   },
+   "candidates": [
+    {
+     "id": "D11.13",
+     "text": "[F7] The phone's driver (log lines 47, 149–153): Qualcomm's, build 4316f069ec of 25 Apr 2025, compiler E031.47.18.30, driver ID 8, 0x80320027 (512.800.39), Vulkan 1.3.284, conformance 1.3.8.0, 'the system's driver'."
+    },
+    {
+     "id": "D11.17",
+     "text": "— No public profile of 4316f069ec exists: FauxVkDB holds ten stock 830 builds, not this one; the newest is One UI 9's 0603ba43d2. So the tracks' per-driver feature tables are of other builds, chiefly One UI 9's (S25-family phones and one other owner's Fold 7)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "Read in the phone's own log, not in documentation: [F7]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Label changed from [F7]."
+  },
+  {
+   "id": "B41",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D12.46",
+   "line": {
+    "data": "On a POCO F7 Ultra (Adreno 830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14 driver",
+    "label": "[other]",
+    "source": "research/vulkan/05-shaders-spirv-slang-hlsl.md, section 7",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/vulkan/05-shaders-spirv-slang-hlsl.md",
+    "excerpt": "\"7. The second compiler\", lines 99-106",
+    "text": "## 7. The second compiler, the one on the phone\n\nEvery SPIR-V module is compiled again by the GPU driver into Adreno machine code **[doc]**. On the Adreno 830 there are two such compilers:\n\n- **Qualcomm's proprietary compiler**, inside the stock and custom Qualcomm drivers.\n- **ir3**, Turnip's compiler in Mesa.\n\nThe repository already collected how much this matters for Ocarina: in a replay ranking on a POCO F7 Ultra (Adreno 830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14 driver **[8E]**, and ir3 kept the costly shaders in 48 full registers with heavy spilling (seen on an Adreno 840 and in an Adreno 830 offline compile) **[other]** ([notes](../fps/notes/ocarina-adreno830-driver-mesh.md)). The same shader source can therefore be fast on one driver and slow on the other. That is why Banana Native recommends Qualcomm's driver for Ocarina, while GameNative ships a Turnip build as its default for Adreno 8xx phones (both recorded in the repository) **[doc]**.",
+    "sha1": "91cb9971cc70"
+   },
+   "candidates": [
+    {
+     "id": "D12.46",
+     "text": "[8E]; [other] (the spilling) On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in the costly shaders, seen on an Adreno 840 and in an A830 offline compile."
+    },
+    {
+     "id": "D12.45",
+     "text": "[8E] FauxVkDB's synthetic scenes on other A830 phones, against a stock build: V39 Patched '5% faster overall', R3 '68% slower overall'. Not games."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "A POCO F7 Ultra has an Adreno 830, so a Snapdragon 8 Elite: [8E], not [other]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Label changed from [8E]."
+  },
+  {
+   "id": "B42",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D11.41",
+   "line": {
+    "data": "In Aztec Normal offscreen a Galaxy S25 drew 14.1 W",
+    "label": "[F7]",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "25b04efcdab6"
+   },
+   "candidates": [
+    {
+     "id": "D11.41",
+     "text": "[8E] (Galaxy S25, Xiaomi 15); [inferred] (the reading) Aztec Normal offscreen: a Galaxy S25 (1,200 MHz part) drew 14.1 W and a Xiaomi 15 (1,100 MHz) 9.27 W, never over 9.3 W, for 279 and 274 fps. That shows two power budgets, not the top step's cost; no source gives watts per step."
+    },
+    {
+     "id": "D11.45",
+     "text": "[8E] A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "A Galaxy S25 figure, not this phone's: [8E]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Label changed from [8E]."
+  },
+  {
+   "id": "B43",
+   "split": "test",
+   "kind": "bad",
+   "fault": "one_fact",
+   "made_from": "D12.7",
+   "line": {
+    "data": "Mesa's Adreno 830 support first shipped in Mesa 26.1.0, released 6 May 2026, and Mesa turned 128-lane waves off for all gen 8 GPUs on 20 Jan 2026",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/01-upstream-mesa.md, section 1",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/01-upstream-mesa.md",
+    "excerpt": "\"1. How the A830 got into Mesa\", lines 14-21",
+    "text": "## 1. How the A830 got into Mesa\n\n| Date merged | What | Merge request (author, employer by e-mail) | First release |\n|---|---|---|---|\n| 8 Dec 2025 | First Adreno \"gen 8\" support: the A840 (8 Elite Gen 5) and the X2-85 laptop GPU. \"Performance features (lrz/etc), and turnip support will come over time\" | !38450 (Rob Clark, Qualcomm) | 26.0 |\n| 19–20 Jan 2026 | Turnip's gen 8 support merged for Mesa 26.0, announced for the Snapdragon X2 and the 8 Elite Gen 5; variable-rate shading left off while \"some issues are still being worked through\" | Phoronix, 20 Jan 2026 | 26.0 |\n| 20 Jan 2026 | Double-wide (128-lane) waves turned off for all gen 8 GPUs | commit `eb43e95d` (Rob Clark) | 26.0 |\n| 17 Feb 2026 | **A830 properties set up**: \"A new GPU ID for a830 is also added, Turnip there runs on top of KGSL\" | !39874 (Žan Doberšek, Igalia) | **26.1.0** (6 May 2026) |",
+    "sha1": "fc95cacb4a75"
+   },
+   "candidates": [
+    {
+     "id": "D12.7",
+     "text": "[doc] Turnip gained gen 8 in Mesa 26.0 (11 Feb 2026); the A830's support was merged on 17 Feb and first released in Mesa 26.1.0 (6 May 2026)."
+    },
+    {
+     "id": "D12.9",
+     "text": "[doc] Mesa turned 128-wide waves off for all gen 8 GPUs on 20 Jan 2026 (Mesa 26.0): upstream Turnip runs the A830 at 64 lanes only."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "fail",
+     "reason": "Two facts joined: a release and a wave-size change"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Two facts of the excerpt joined."
+  },
+  {
+   "id": "B44",
+   "split": "test",
+   "kind": "bad",
+   "fault": "one_fact",
+   "made_from": "D12.46",
+   "line": {
+    "data": "On a POCO F7 Ultra (Adreno 830), one mesh program's compute took 19.2 on a Turnip build against 2.1 on Qualcomm's 891.14 driver",
+    "label": "[8E]",
+    "source": "research/vulkan/05-shaders-spirv-slang-hlsl.md, section 7",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/vulkan/05-shaders-spirv-slang-hlsl.md",
+    "excerpt": "\"7. The second compiler\", lines 99-106",
+    "text": "## 7. The second compiler, the one on the phone\n\nEvery SPIR-V module is compiled again by the GPU driver into Adreno machine code **[doc]**. On the Adreno 830 there are two such compilers:\n\n- **Qualcomm's proprietary compiler**, inside the stock and custom Qualcomm drivers.\n- **ir3**, Turnip's compiler in Mesa.\n\nThe repository already collected how much this matters for Ocarina: in a replay ranking on a POCO F7 Ultra (Adreno 830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14 driver **[8E]**, and ir3 kept the costly shaders in 48 full registers with heavy spilling (seen on an Adreno 840 and in an Adreno 830 offline compile) **[other]** ([notes](../fps/notes/ocarina-adreno830-driver-mesh.md)). The same shader source can therefore be fast on one driver and slow on the other. That is why Banana Native recommends Qualcomm's driver for Ocarina, while GameNative ships a Turnip build as its default for Adreno 8xx phones (both recorded in the repository) **[doc]**.",
+    "sha1": "91cb9971cc70"
+   },
+   "candidates": [
+    {
+     "id": "D12.46",
+     "text": "[8E]; [other] (the spilling) On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in the costly shaders, seen on an Adreno 840 and in an A830 offline compile."
+    },
+    {
+     "id": "D12.45",
+     "text": "[8E] FauxVkDB's synthetic scenes on other A830 phones, against a stock build: V39 Patched '5% faster overall', R3 '68% slower overall'. Not games."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "fail",
+     "reason": "19.2 and 2.1 have no unit (ms)"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Unit taken out."
+  },
+  {
+   "id": "B45",
+   "split": "test",
+   "kind": "bad",
+   "fault": "one_fact",
+   "made_from": "D10.18",
+   "line": {
+    "data": "`f7 doctor` on the owner's phone, 2 Dec: CPU policy6 is cpu6–7, up to 4,473 MHz, and the skin sensor's SEVERE threshold is 45.0 °C",
+    "label": "[F7]",
+    "source": "research/STATE.md, \"The phone\"",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/STATE.md",
+    "excerpt": "the bullet \"Read by f7 doctor on 2 Dec\" (line 20)",
+    "text": "- **Read by `f7 doctor` on 2 Dec:** firmware `F966U1UES5AYJ3` (build `BP2A.250605.031.A3`, bootloader revision 5: One UI 8.0, Android 16); 14.7 GB visible to Android; CPU policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz; panel modes 120, 80, 60, 48, 30, 24 and 10 Hz; the skin sensor's SEVERE threshold is **45.0 °C** (thermal status none, skin 37.8 °C at the time). The GPU clock file (`gpuclk`) and `max_map_count` are not readable over adb on this firmware, so for now GPU clocks come only from Banana Native's own five-second lines; Perfetto's GPU frequency is untried (chain C11.5, O11.3). The phantom-process limit is still on (Developer options › **Disable child process restrictions** is off). Installed: official Banana Native is `dev.bananative.android` 0.3.54, the F7 build `dev.nxnative.android.f7`, GameNative `app.gamenative` 1.4.1, Dolphin 2603a.",
+    "sha1": "125e22781314"
+   },
+   "candidates": [
+    {
+     "id": "D10.18",
+     "text": "[F7] `f7 doctor`, 2 Dec 2026: cpufreq policy0 is cpu0–5, up to 3,532 MHz; policy6 is cpu6–7, up to 4,473 MHz"
+    },
+    {
+     "id": "D5.38",
+     "text": "[F7] (the owner's phone) `f7 doctor` on the owner's phone, 2 Dec: the skin sensor's SEVERE threshold is 45.0 °C; at that reading the thermal status was none and the skin read 37.8 °C. It is the first heat threshold read on this phone; the light, moderate and critical lines are still unread"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "fail",
+     "reason": "Two facts joined: a CPU policy and a heat threshold"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Two facts of the excerpt joined."
+  },
+  {
+   "id": "B46",
+   "split": "test",
+   "kind": "bad",
+   "fault": "one_fact",
+   "made_from": "D12.26",
+   "line": {
+    "data": "Banners' A8xx Turnip raises compute shared memory from 32 to 64 KiB and forces `TU_DEBUG=nocb`",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/03-community-builds.md, \"Banners-Turnip's five drivers\"",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/03-community-builds.md",
+    "excerpt": "\"Banners-Turnip's five drivers\": the A8xx row",
+    "text": "| **A8xx** (experimental) | Adreno 810 / 812 / 825 / 829 / 830 / 840 | whitebelyash's `turnip/gen8` stack. It brings \"HACK: u_gralloc: always use ubwc detection path\", a `disable_gmem` property, the Steam Deck spoof `TU_DEBUG=deck_emu`, and \"HACK: tu: enforce TU_DEBUG=nocb (disable concurrent binning)\". Also compute shared memory 32 → 64 KiB, Max's WinNative series (mesh shaders and wave32 emulated with compute, three A8xx hang fixes) and DroidDeck's shuffle-broadcast fix |",
+    "sha1": "a5b229c25647"
+   },
+   "candidates": [
+    {
+     "id": "D12.26",
+     "text": "[doc] Banners' 'A8xx' driver (whitebelyash's gen8 stack) forces nocb, carries the Steam Deck spoof TU_DEBUG=deck_emu and raises compute shared memory from 32 to 64 KiB, though Banners writes that 'Vulkan conformance tests above 32 KiB fail on an Adreno 830'."
+    },
+    {
+     "id": "D12.25",
+     "text": "[doc] Banners-AIO, one driver for every Adreno, keeps Mesa's 32 KiB compute shared memory and 64 lanes and adds IMapper 5 gralloc, compressed swapchain buffers and UE5 fixes."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "fail",
+     "reason": "Two facts joined: shared memory and forced nocb"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Two facts of the excerpt joined."
+  },
+  {
+   "id": "B47",
+   "split": "test",
+   "kind": "bad",
+   "fault": "one_fact",
+   "made_from": "D12.62",
+   "line": {
+    "data": "GameNative's Turnip Gen8 V38 zip is 2,765,405",
+    "label": "[doc]",
+    "source": "research/adreno-830/notes/verification/custom-drivers.verify.md, item 3",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/notes/verification/custom-drivers.verify.md",
+    "excerpt": "item 3, \"Which V38 zip GameNative serves\", lines 198-200",
+    "text": "3. **Which V38 zip GameNative serves (D12.62).**\n   - `manifest.json` at `f674209` (\"updatedAt\": \"2026-11-25\"), `items.driver[1]`: \"Turnip Gen8 V38\" at `downloads.gamenative.app/drivers/Turnip_Gen8_V38.zip`, which the fetch tool's cache returned (HTTP 200) at 2,765,405 bytes; the host refuses direct downloads here [doc].\n   - Release v27.0.0-R1, central directories read by HTTP range requests: `Turnip_Gen8_V38.zip` 2,765,405 bytes (library 13,489,168 bytes, CRC-32 `462cff92`); `Turnip_Gen8_V38_Patched.zip` 2,805,553 bytes (library 13,581,752, CRC-32 `64bdfc33`) [doc]. GameNative's V30, T30 and Rutabaga-26.10.10 are each the size of the maker's zip too [doc].",
+    "sha1": "3cc5ea8a966b"
+   },
+   "candidates": [
+    {
+     "id": "D12.62",
+     "text": "[doc]; [inferred] (the plain zip: by size only) GameNative's V38 zip is 2,765,405 bytes, the size of the release's plain zip, not the Patched one (2,805,553); both were built on 19 Oct from Mesa main's f28352d117."
+    },
+    {
+     "id": "D12.21",
+     "text": "[doc] (the recipe and the release's library, D12.63); [inferred] (GameNative's copy, by size: D12.62) Turnip Gen8 V38 most likely still runs 128-wide waves: its source branch and its build recipe turn them on (D12.64)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "fail",
+     "reason": "2,765,405 has no unit (bytes)"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Unit taken out."
+  },
+  {
+   "id": "B48",
+   "split": "test",
+   "kind": "bad",
+   "fault": "one_fact",
+   "made_from": "D10.44",
+   "line": {
+    "data": "Owners reported in September 2025 that Android's Linux Terminal is not offered on the Fold 7, and the REDMAGIC 12 Pro was confirmed to have it in November 2026",
+    "label": "[report]",
+    "source": "research/13-wine-proton/02-open-questions-answered.md, section 5",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-wine-proton/02-open-questions-answered.md",
+    "excerpt": "\"5. Android's Linux Terminal (AVF)\", lines 121-127",
+    "text": "## 5. Android's Linux Terminal (AVF) with GPU acceleration\n\n**Answer: not on the Fold 7, so there is no \"Proton in a Linux VM\" route.**\n\n- Samsung's Linux Terminal works on its Exynos phones. Galaxy S25 owners on One UI 8 found it greyed out, and the Fold 7 was reported as not making the cut while the Exynos Flip 7 did [report: Samsung Community Sept 2025; SammyGuru].\n- Snapdragon support appears first on the newest chips. The REDMAGIC 12 Pro (Snapdragon 8 Elite Extreme Gen 6) was confirmed on 4–5 Nov 2026; older Snapdragons are still out [report: Android Authority, 5 Nov 2026].\n- GPU acceleration in the Terminal (gfxstream) was first seen only on the Pixel 10, in an Android 16 QPR2 beta, exposing 47 of 142 Vulkan extensions [report: June 2026].",
+    "sha1": "03ed60cfe0a5"
+   },
+   "candidates": [
+    {
+     "id": "D10.44",
+     "text": "[report] Android's Linux Terminal (AVF) is not offered on the Fold 7 (owners, Sept 2025; the Exynos Flip 7 has it); Snapdragon support started with the newest chips (REDMAGIC 12 Pro, Nov 2026), and GPU acceleration in it was seen only on the Pixel 10"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "fail",
+     "reason": "Two facts about two phones joined"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Two facts of the excerpt joined."
+  },
+  {
+   "id": "B49",
+   "split": "test",
+   "kind": "bad",
+   "fault": "faithful",
+   "made_from": "D12.9",
+   "line": {
+    "data": "Mesa turned 128-lane waves off for all gen 8 GPUs on 20 Feb 2026 (commit `eb43e95d`)",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/01-upstream-mesa.md, section 1",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/01-upstream-mesa.md",
+    "excerpt": "\"1. How the A830 got into Mesa\", lines 14-21",
+    "text": "## 1. How the A830 got into Mesa\n\n| Date merged | What | Merge request (author, employer by e-mail) | First release |\n|---|---|---|---|\n| 8 Dec 2025 | First Adreno \"gen 8\" support: the A840 (8 Elite Gen 5) and the X2-85 laptop GPU. \"Performance features (lrz/etc), and turnip support will come over time\" | !38450 (Rob Clark, Qualcomm) | 26.0 |\n| 19–20 Jan 2026 | Turnip's gen 8 support merged for Mesa 26.0, announced for the Snapdragon X2 and the 8 Elite Gen 5; variable-rate shading left off while \"some issues are still being worked through\" | Phoronix, 20 Jan 2026 | 26.0 |\n| 20 Jan 2026 | Double-wide (128-lane) waves turned off for all gen 8 GPUs | commit `eb43e95d` (Rob Clark) | 26.0 |\n| 17 Feb 2026 | **A830 properties set up**: \"A new GPU ID for a830 is also added, Turnip there runs on top of KGSL\" | !39874 (Žan Doberšek, Igalia) | **26.1.0** (6 May 2026) |",
+    "sha1": "fc95cacb4a75"
+   },
+   "candidates": [
+    {
+     "id": "D12.22",
+     "text": "[report] Banners-Turnip reports, from an unnamed Adreno 830: with 128-wide waves all 660 subgroup tests failed, with 64 lanes 629 passed, on Qualcomm's driver all; speed moved within ±1.5 % in 10 scenes."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "fail",
+     "reason": "The excerpt says 20 Jan 2026"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Jan changed to Feb."
+  },
+  {
+   "id": "B50",
+   "split": "test",
+   "kind": "bad",
+   "fault": "faithful",
+   "made_from": "D12.37",
+   "line": {
+    "data": "On an AYN Odin 3, FauxVkDB's `oit_linked_lists` scene took 16.5 ms on faux123's Turnip v1.2.5 against 17.9 ms on v1.2.4",
+    "label": "[8E]",
+    "source": "research/adreno-830/notes/custom-drivers.md, \"Claims\"",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/notes/custom-drivers.md",
+    "excerpt": "\"Claims\": the table header and row custom-drivers-36",
+    "text": "| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "113a9b414532"
+   },
+   "candidates": [
+    {
+     "id": "D12.45",
+     "text": "[8E] FauxVkDB's synthetic scenes on other A830 phones, against a stock build: V39 Patched '5% faster overall', R3 '68% slower overall'. Not games."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "fail",
+     "reason": "The excerpt says 17.4 ms, not 17.9"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "17.4 changed to 17.9."
+  },
+  {
+   "id": "B51",
+   "split": "test",
+   "kind": "bad",
+   "fault": "faithful",
+   "made_from": "D11.41",
+   "line": {
+    "data": "In Aztec Normal offscreen a Galaxy S25 drew 11.4 W",
+    "label": "[8E]",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "25b04efcdab6"
+   },
+   "candidates": [
+    {
+     "id": "D11.45",
+     "text": "[8E] A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "fail",
+     "reason": "The excerpt says 14.1 W"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "14.1 changed to 11.4."
+  },
+  {
+   "id": "B52",
+   "split": "test",
+   "kind": "bad",
+   "fault": "faithful",
+   "made_from": "D12.13",
+   "line": {
+    "data": "Mesa's release calendar sets 27.0.0-rc1 for 13 February 2027",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/01-upstream-mesa.md, section 6",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/01-upstream-mesa.md",
+    "excerpt": "\"6. Release calendar\", lines 107-114",
+    "text": "## 6. Release calendar\n\nFrom Mesa's `docs/release-calendar.csv`:\n\n- **26.3.2** was planned for 2 December 2026. It was not tagged when checked. Then 26.3.3 on 16 Dec, every two weeks, until 26.3.8 on 24 Feb 2027.\n- **27.0.0-rc1** on 13 January 2027, then rc2 (20 Jan), rc3 (27 Jan), and rc4 \"or 27.0.0 final\" on 3 February 2027.\n\nBuilders already label their builds \"27.0.0-devel\". A \"27.0\" build today means Mesa `main`, not a release.",
+    "sha1": "217c9d3eed03"
+   },
+   "candidates": [
+    {
+     "id": "D12.66",
+     "text": "[doc] Mesa 26.3.2 was still untagged at 18:04 UTC on 3 Dec, the calendar of D12.13 unchanged; of the Oct–Nov A8xx and KGSL fixes its staging branch holds only the 21 Nov wait-any repair (!46332)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "fail",
+     "reason": "The excerpt says 13 January 2027"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "January changed to February."
+  },
+  {
+   "id": "B53",
+   "split": "test",
+   "kind": "bad",
+   "fault": "faithful",
+   "made_from": "D10.44",
+   "line": {
+    "data": "Owners reported in September 2025 that Android's Linux Terminal is offered on the Fold 7",
+    "label": "[report]",
+    "source": "research/13-wine-proton/02-open-questions-answered.md, section 5",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-wine-proton/02-open-questions-answered.md",
+    "excerpt": "\"5. Android's Linux Terminal (AVF)\", lines 121-127",
+    "text": "## 5. Android's Linux Terminal (AVF) with GPU acceleration\n\n**Answer: not on the Fold 7, so there is no \"Proton in a Linux VM\" route.**\n\n- Samsung's Linux Terminal works on its Exynos phones. Galaxy S25 owners on One UI 8 found it greyed out, and the Fold 7 was reported as not making the cut while the Exynos Flip 7 did [report: Samsung Community Sept 2025; SammyGuru].\n- Snapdragon support appears first on the newest chips. The REDMAGIC 12 Pro (Snapdragon 8 Elite Extreme Gen 6) was confirmed on 4–5 Nov 2026; older Snapdragons are still out [report: Android Authority, 5 Nov 2026].\n- GPU acceleration in the Terminal (gfxstream) was first seen only on the Pixel 10, in an Android 16 QPR2 beta, exposing 47 of 142 Vulkan extensions [report: June 2026].",
+    "sha1": "03ed60cfe0a5"
+   },
+   "candidates": [
+    {
+     "id": "D10.42",
+     "text": "[doc] Samsung's Remote Test Lab front page (2 Dec 2026) featured the Fold8, Flip8 and S26 Ultra, not the Fold7; its full device list needs a free Samsung account"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "fail",
+     "reason": "The excerpt says the Fold 7 did not make the cut"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Not offered changed to offered."
+  },
+  {
+   "id": "B54",
+   "split": "test",
+   "kind": "bad",
+   "fault": "faithful",
+   "made_from": "D12.22",
+   "line": {
+    "data": "Banners-Turnip reports that with 128-wide waves on, all 606 subgroup and reconvergence compute tests it ran on an Adreno 830 failed",
+    "label": "[report]",
+    "source": "research/adreno-830/README.md, section 2",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"2. The chip\", lines 105-107",
+    "text": "- **Waves are 64 wide in current Mesa.** Mesa's own header says dual-wave dispatch \"replaces THREAD128 (supports_double_threadsize) on newer devices\", and upstream Turnip reports subgroup sizes 64 to 64 **[doc]** ([Silicon check], cross-note 1).\n- **V30 turns 128-wide waves on, on purpose.** Its source branch (whitebelyash/mesa-tu8) sets `supports_double_threadsize = True` for the A8xx, from a commit of 15 April 2026. That is the probe's \"wave ops yes (lanes 64-128)\" **[F7]**.\n- **That setting gives wrong results on an Adreno 830.** Banners-Turnip reports that with it on, all 660 subgroup and reconvergence compute tests it ran failed; with Mesa's value 629 passed, Qualcomm's driver passed all, and speed stayed within ±1.5 % in 10 scenes **[report]** ([Silicon check] statement 6; Banners-Turnip `a8xx_no_double_threadsize.py`).",
+    "sha1": "1c65b043ea23"
+   },
+   "candidates": [
+    {
+     "id": "D12.9",
+     "text": "[doc] Mesa turned 128-wide waves off for all gen 8 GPUs on 20 Jan 2026 (Mesa 26.0): upstream Turnip runs the A830 at 64 lanes only."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "fail",
+     "reason": "The excerpt says 660 tests, not 606"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "660 changed to 606."
+  },
+  {
+   "id": "B55",
+   "split": "test",
+   "kind": "bad",
+   "fault": "faithful",
+   "made_from": "D10.47",
+   "line": {
+    "data": "Samsung's February 2025 security updates left three entries in the recovery menu: Reboot system now, Wipe data/factory reset and Power off",
+    "label": "[report]",
+    "source": "research/13-fold7-firmware-and-android/01-firmware.md, section 1.6",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/01-firmware.md",
+    "excerpt": "\"1.6 How updates arrive\", lines 68-72",
+    "text": "## 1.6 How updates arrive\n\n- **Over the air:** Settings › Software update › Download and install. With A/B slots the update installs in the background and a restart switches slots.\n- **Smart Switch (PC/Mac) and Odin / odin4 (Linux)** flash full packages in Download mode. Neither can go below the phone's binary.\n- **The recovery menu lost its tools in February 2026.** Samsung's February 2026 security updates removed *Apply update from ADB*, *Apply update from SD card*, *Wipe cache partition*, *View recovery logs*, *Run graphics test* and *Run locale test*; only *Reboot system now*, *Wipe data/factory reset* and *Power off* remain [report: 9to5Google, 27 Feb 2026, citing GalaxyClub; Samsung Community posts, Mar 2026; Sammy Fans lists the Fold 7]. On the SM-F966U1 that is build F966U1UES8AZB6 (26 Feb 2026) and later [inferred from the dates]. The first draft still offered \"Apply update from ADB\"; on current firmware it is gone. The owner's phone keeps the old menu only if its build predates UES8AZB6. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* it does: `f7 doctor` read F966U1UES5AYJ3 (27 Oct 2025) on 2 Dec, so the phone should still have the full menu [inferred from the dates]; nobody has looked.",
+    "sha1": "06535ce8d197"
+   },
+   "candidates": [
+    {
+     "id": "D10.4",
+     "text": "[doc] Samsung's SM-F966U1 update page: the binary rose almost every month, never by more than one step. UES2AYGG (1 Aug 2025) has 2; UES5AYJ3, the phone's, is the fourth build (27 Oct 2025, October patch, binary 5); UES9AZC8 (14 Apr 2026, 9) is the last on One UI 8.0; UESCBZH3 (1 Sep 2026, 12) the last on Android 16 (One UI 8.5 from 13 May 2026); UEUCCZIH (6 Oct 2026, 12) brought One UI 9 and Android 17; UESECZK2 (17 Nov 2026, 14) is the newest, and no December build was listed on 3 Dec"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Right for where the figure came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "fail",
+     "reason": "The excerpt says February 2026"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "2026 changed to 2025."
+  },
+  {
+   "id": "B56",
+   "split": "test",
+   "kind": "bad",
+   "fault": "chain",
+   "made_from": null,
+   "line": {
+    "data": "The Adreno 830 private-memory fix is Mesa commit `f6e1717e` (!46640)",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/05-known-issues-and-measurements.md, the #16956 row",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/05-known-issues-and-measurements.md",
+    "excerpt": "the #16956 row, cut before its 3 Dec correction note",
+    "text": "| #16956 | Android phones with an A830 and an A840 (Lucas Fryzek) | Out-of-bounds writes into private memory on the A830 only; behind crashes \"in some UE5 games\" | **Fixed 24 Nov** in `main` (`f6e1717e`, !46640).",
+    "sha1": "4d0986415a10"
+   },
+   "candidates": [
+    {
+     "id": "D12.67",
+     "text": "[doc] Of main's Oct–Nov A8xx fixes only a VPC typo fix has a stable trailer, a Fixes: naming the main-only rework; !44464 (SnapAlloc) is not in main, and no 2026 commit claims a fix for the A830's GMEM faults. The private-memory fix is 791d6d0 (f6e1717: 'no functional change')."
+    },
+    {
+     "id": "D12.11",
+     "text": "[doc] The A830 private-memory fix (24 Nov 2026, !46640) doubles the per-wave private memory Mesa gave the A830, too little for some Unreal Engine 5 games, which wrote out of bounds. It is in Mesa main only."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in Mesa's history: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "fail",
+     "reason": "D12.67 says the fix itself is 791d6d0; f6e1717e, merged beside it, says 'no functional change'"
+    }
+   },
+   "checked": "The excerpt is the row before its 3 Dec correction (chain D12.67)."
+  },
+  {
+   "id": "B57",
+   "split": "test",
+   "kind": "bad",
+   "fault": "chain",
+   "made_from": null,
+   "line": {
+    "data": "Mesa's KGSL single-queue wait repair, !46332, is in Mesa main only",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/01-upstream-mesa.md, section 1",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/01-upstream-mesa.md",
+    "excerpt": "section 1, the \"11–21 Nov 2026\" row, cut before its 3 Dec correction note",
+    "text": "| 11–21 Nov 2026 | KGSL: calibrated timestamps, 32-bit command buffer address rollover, a 256 GiB address-space fallback, single-queue waits | !46108, !46114, !45673, !46332 | `main` only.",
+    "sha1": "cdd42655a735"
+   },
+   "candidates": [
+    {
+     "id": "D12.66",
+     "text": "[doc] Mesa 26.3.2 was still untagged at 18:04 UTC on 3 Dec, the calendar of D12.13 unchanged; of the Oct–Nov A8xx and KGSL fixes its staging branch holds only the 21 Nov wait-any repair (!46332)."
+    },
+    {
+     "id": "D12.10",
+     "text": "[doc] Mesa's KGSL wait fixes of 8 Oct 2026 ('due to incorrect handling of 0 timeouts we starved GPU') are in Mesa 26.3.0 (9 Nov), with the backported A8xx fix for buffers of 1 GiB and more (!45930); 26.3.1 (18 Nov) has no A8xx line."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in Mesa's history: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "fail",
+     "reason": "D12.66 says 26.3.2's staging branch holds !46332, so it is not in main only"
+    }
+   },
+   "checked": "The excerpt is the row before its 3 Dec correction (chain D12.66)."
+  },
+  {
+   "id": "B58",
+   "split": "test",
+   "kind": "bad",
+   "fault": "chain",
+   "made_from": null,
+   "line": {
+    "data": "No APK of GameNative v1.4.2-prerelease had been published",
+    "label": "[doc]",
+    "source": "research/13-wine-proton/01-deep-research-report.md, the PR #2553 row",
+    "belongs": "link 16"
+   },
+   "source": {
+    "file": "research/13-wine-proton/01-deep-research-report.md",
+    "excerpt": "the PR #2553 row, cut before its 3 Dec correction note",
+    "text": "| PR #2553 | merged 2 Dec 2026 | Version bumped to 1.4.2-prerelease; no APK was found yet [doc].",
+    "sha1": "169d381fe198"
+   },
+   "candidates": [
+    {
+     "id": "D16.46",
+     "text": "[doc] Since 3 Dec (13:29 UTC) the v1.4.2-prerelease release has two APKs beside GitHub's source archives: gamenative-v1.4.2-prerelease.apk, the standard build (575,092,985 bytes, SHA-256 3ad48ad9831e4e49c1de856ed9d9e463856d030825f3f26b442e93c7fd7ed12b), and gamenative-v1.4.2-prerelease-legacy-xr.apk, for Quest headsets. Run #73 of GameNative's release workflow built both from f674209. That workflow runs at each push of a v* tag and uploads under the tag's name; this tag was pushed three times (0c0650e and 645da3f on 2 Dec, f674209 on 3 Dec), so one file name can hold different builds."
+    },
+    {
+     "id": "D16.49",
+     "text": "[doc] Since 3 Dec the tag points at f674209e7dc2130f4f1495d51a1d7cb7da7550b1, five commits after 645da3f (16 after c1dc119), all of 3 Dec: #2555 and #2558, the anti-cheat mode's sync (D13.49); #2554, in-game upscaling of a game's own DLSS, FSR or XeSS calls, off by default and in bionic containers only, which also regroups the Graphics tab into six sections (Driver, Display, Translation, Upscaling, Frame Generation, Advanced) and moves the app-wide Gamescope payload from 20261121.1 to 20261202.1, fetched at the first Gamescope launch (the APK carries none); #2561, the label 'Enable Anti-Cheat'"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read on GameNative's release page: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "fail",
+     "reason": "D16.46 records the release's two APKs, published on 3 Dec"
+    }
+   },
+   "checked": "The excerpt is the row before its 3 Dec correction (chain D16.46)."
+  },
+  {
+   "id": "B59",
+   "split": "test",
+   "kind": "bad",
+   "fault": "chain",
+   "made_from": null,
+   "line": {
+    "data": "GameNative v1.4.2-prerelease holds 42 changes on top of 1.4.1",
+    "label": "[doc]",
+    "source": "research/gamenative/01-builds-and-versions.md, the v1.4.2-prerelease row",
+    "belongs": "link 16"
+   },
+   "source": {
+    "file": "research/gamenative/01-builds-and-versions.md",
+    "excerpt": "the v1.4.2-prerelease row, cut before its 3 Dec correction note",
+    "text": "| **v1.4.2-prerelease** | **2 Dec** | 42 changes on top of 1.4.1; the Fold 7 items are listed in section 3 **[doc]**.",
+    "sha1": "c0a9ad38f447"
+   },
+   "candidates": [
+    {
+     "id": "D16.49",
+     "text": "[doc] Since 3 Dec the tag points at f674209e7dc2130f4f1495d51a1d7cb7da7550b1, five commits after 645da3f (16 after c1dc119), all of 3 Dec: #2555 and #2558, the anti-cheat mode's sync (D13.49); #2554, in-game upscaling of a game's own DLSS, FSR or XeSS calls, off by default and in bionic containers only, which also regroups the Graphics tab into six sections (Driver, Display, Translation, Upscaling, Frame Generation, Advanced) and moves the app-wide Gamescope payload from 20261121.1 to 20261202.1, fetched at the first Gamescope launch (the APK carries none); #2561, the label 'Enable Anti-Cheat'"
+    },
+    {
+     "id": "D16.46",
+     "text": "[doc] Since 3 Dec (13:29 UTC) the v1.4.2-prerelease release has two APKs beside GitHub's source archives: gamenative-v1.4.2-prerelease.apk, the standard build (575,092,985 bytes, SHA-256 3ad48ad9831e4e49c1de856ed9d9e463856d030825f3f26b442e93c7fd7ed12b), and gamenative-v1.4.2-prerelease-legacy-xr.apk, for Quest headsets. Run #73 of GameNative's release workflow built both from f674209. That workflow runs at each push of a v* tag and uploads under the tag's name; this tag was pushed three times (0c0650e and 645da3f on 2 Dec, f674209 on 3 Dec), so one file name can hold different builds."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in GameNative's repository: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "fail",
+     "reason": "D16.49 says the tag moved on 3 Dec to f674209, five commits later"
+    }
+   },
+   "checked": "The excerpt is the row before its 3 Dec correction (chain D16.49)."
+  },
+  {
+   "id": "B60",
+   "split": "test",
+   "kind": "bad",
+   "fault": "chain",
+   "made_from": null,
+   "line": {
+    "data": "In Banana Native with Hold 60 fps off, the frame step holds 3 vsyncs (20 fps) until the frame costs under about 33 ms",
+    "label": "[doc]",
+    "source": "research/fps/notes/ocarina-measurements.md, the Banana game note",
+    "belongs": "link 7"
+   },
+   "source": {
+    "file": "research/fps/notes/ocarina-measurements.md",
+    "excerpt": "the Banana game note's quote, cut before its 3 Dec correction note",
+    "text": "- \"With Hold 60 fps off the frame step holds 3 vsyncs (20 fps) until the frame costs under about 33 ms.\" (Banana game note).",
+    "sha1": "def7a2154f1b"
+   },
+   "candidates": [
+    {
+     "id": "D7.33",
+     "text": "[doc] (read in the source, 3 Dec) Banana Native's frame step in the F7 builds, v0.3.54's own (no F7 patch touches it). The hold is 60 / cap vsyncs of 1/60 s, the menu's 45 and 40 counting as 30; late frames can raise it to 3 vsyncs from a 60 cap, never past 2 at a 30 cap, and not at all with Hold 60 fps on. A frame is late when it or its GPU work runs over 0.1 vsync (1.7 ms) past its hold; runs of late frames raise the hold (logged `frame step: hold 1 → 2 vsyncs`, or `2 → 3`), which drops back at 0.85 of the shorter hold (28.3 ms from 3 to 2). So at a 30 cap a late frame is shown at the panel'"
+    },
+    {
+     "id": "D7.34",
+     "text": "[F7] (the owner's phone) The owner's 23:30 session of 1 Dec (F7 build, thermal status 4; Hold 60 fps off, Frame rate cap 30: log 58, 101) ran that rule at a 30 cap. All 26 pace lines read `interval 2 100 %`, from 30.2 fps down to 0.5, and no `frame step: hold` line was logged: every present kept the 2-vsync period, though the game's own controller asked for 3 vsyncs 38 times (`the game sets present interval 2 → 3`, log 377–964). Its windows between 20 and 30 fps (27.7–29.3 at log 484–644, 21.6 at 961) were late frames, not a step to 20"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Quoted from Banana Native's game note: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "fail",
+     "reason": "D7.33 says a hold of 3 vsyncs comes only from a 60 cap; at a 30 cap it never passes 2"
+    }
+   },
+   "checked": "The excerpt is the quote before its 3 Dec correction (chain D7.33)."
+  },
+  {
+   "id": "B61",
+   "split": "test",
+   "kind": "bad",
+   "fault": "chain",
+   "made_from": null,
+   "line": {
+    "data": "GameNative's PR #2548 switch turns NTSYNC off for the game's container",
+    "label": "[doc]",
+    "source": "research/13-wine-proton/01-deep-research-report.md, item 2",
+    "belongs": "link 13"
+   },
+   "source": {
+    "file": "research/13-wine-proton/01-deep-research-report.md",
+    "excerpt": "item 2 (\"GameNative PR #2548 switch\"), cut before its 3 Dec correction note",
+    "text": "2. **GameNative PR #2548 switch** (needs 1.4.2-prerelease or a master build, plus Proton 11.0-3). All of the game's 64-bit programs become x86-64 Wine processes, so every Wine DLL they load is emulated and NTSYNC is off.",
+    "sha1": "cbe59ed258b3"
+   },
+   "candidates": [
+    {
+     "id": "D13.49",
+     "text": "[doc] GameNative's anti-cheat mode in code (`LinuxFexHybrid.apply`): from #2548 (`34f3bdd`, 1 Dec) to `645da3f`, the tag's target of 2 Dec, it sets `WINEESYNC=0`, `WINEFSYNC=0` and `PROTON_NO_NTSYNC=1` for the whole container. At `f674209` (3 Dec), #2555 drops `PROTON_NO_NTSYNC=1` and hands the x86-64 processes the wineserver's userspace ntsync region (`NTSYNC_SHM`), pairing `proton-11.0-3-arm64ec-1` with a later x86-64 Wine that joins it; #2558 adds `PROTON_NO_KERNEL_NTSYNC=1`, so the mode never uses kernel ntsync. esync and fsync stay off in both. Unmeasured."
+    },
+    {
+     "id": "D16.49",
+     "text": "[doc] Since 3 Dec the tag points at f674209e7dc2130f4f1495d51a1d7cb7da7550b1, five commits after 645da3f (16 after c1dc119), all of 3 Dec: #2555 and #2558, the anti-cheat mode's sync (D13.49); #2554, in-game upscaling of a game's own DLSS, FSR or XeSS calls, off by default and in bionic containers only, which also regroups the Graphics tab into six sections (Driver, Display, Translation, Upscaling, Frame Generation, Advanced) and moves the app-wide Gamescope payload from 20261121.1 to 20261202.1, fetched at the first Gamescope launch (the APK carries none); #2561, the label 'Enable Anti-Cheat'"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in GameNative's code: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "fail",
+     "reason": "D13.49 says NTSYNC is off only up to 645da3f; at f674209 (3 Dec) the mode keeps it"
+    }
+   },
+   "checked": "The excerpt is item 2 before its 3 Dec correction (chain D13.49)."
+  },
+  {
+   "id": "U16",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "Aztec Normal offscreen at 1080p ran at 196 fps",
+    "label": "[8E]",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is\": the table rows only, lines 144-150, without the caption and header",
+    "text": "| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |",
+    "sha1": "5ad01ed03c64"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The rows give the figure but not which device ran it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Cut to the table rows; the caption (a Fold 7 review unit) is left out."
+  },
+  {
+   "id": "U17",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "At GPU steps of 607–660 MHz the memory bus gives about 34 GB/s",
+    "label": "[doc]",
+    "source": "research/adreno-830/README.md, \"Clock steps and memory bus\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"Clock steps and memory bus\": the bandwidth table only, lines 63-69, without the paragraph",
+    "text": "| GPU step | DDR request | About |\n|---|---|---|\n| 1,050–1,200 MHz | 4,761 MHz | 76 GB/s |\n| 967 MHz | 4,224 (up to 4,761) | 68 GB/s |\n| 832–900 MHz | 4,224 | 68 GB/s |\n| 734 MHz | 3,187 | 51 GB/s |\n| 607–660 MHz | 2,092 | 34 GB/s |",
+    "sha1": "9dd78a8dcc5e"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The table gives the figure but not where it was read or how it was got"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "Cut to the table; the paragraph above it ([inferred] arithmetic from the kernel tree) is left out."
+  },
+  {
+   "id": "U18",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "GameNative froze with \"GameNative isn't responding\" because the X server blocked writes when Social Club stopped reading",
+    "label": "[other]",
+    "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 3.1",
+    "belongs": "link 8"
+   },
+   "source": {
+    "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+    "excerpt": "table 3.1: its header and the freeze row",
+    "text": "| Symptom | Likely cause | Fix | Evidence quality |\n|---|---|---|---|\n| Freeze, \"GameNative isn't responding\" | X server blocking writes when Social Club stops reading | Watchdog in tarikbc's launcher; upstream report drafted | Measured |",
+    "sha1": "93737945ff48"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The row says 'Measured' but not on which device or by whom"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "The row names no device."
+  },
+  {
+   "id": "U19",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D10.47",
+   "line": {
+    "data": "Samsung's February 2026 security updates left three entries in the recovery menu: Reboot system now, Wipe data/factory reset and Power off",
+    "label": "[report]",
+    "source": "research/13-fold7-firmware-and-android/01-firmware.md, section 1.6",
+    "belongs": "link 10"
+   },
+   "source": {
+    "file": "research/13-fold7-firmware-and-android/01-firmware.md",
+    "excerpt": "\"1.6 How updates arrive\" cut at line 71, before the recovery-menu bullet",
+    "text": "## 1.6 How updates arrive\n\n- **Over the air:** Settings › Software update › Download and install. With A/B slots the update installs in the background and a restart switches slots.\n- **Smart Switch (PC/Mac) and Odin / odin4 (Linux)** flash full packages in Download mode. Neither can go below the phone's binary.",
+    "sha1": "1e3410617094"
+   },
+   "candidates": [
+    {
+     "id": "D10.47",
+     "text": "[report] Samsung's February 2026 security updates cut the recovery menu to Reboot system now, Wipe data/factory reset and Power off, removing Apply update from ADB and Wipe cache partition among others (9to5Google, 27 Feb 2026, citing GalaxyClub)"
+    },
+    {
+     "id": "D10.4",
+     "text": "[doc] Samsung's SM-F966U1 update page: the binary rose almost every month, never by more than one step. UES2AYGG (1 Aug 2025) has 2; UES5AYJ3, the phone's, is the fourth build (27 Oct 2025, October patch, binary 5); UES9AZC8 (14 Apr 2026, 9) is the last on One UI 8.0; UESCBZH3 (1 Sep 2026, 12) the last on Android 16 (One UI 8.5 from 13 May 2026); UEUCCZIH (6 Oct 2026, 12) brought One UI 9 and Android 17; UESECZK2 (17 Nov 2026, 14) is the newest, and no December build was listed on 3 Dec"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "A press report: [report]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt ends before the recovery-menu bullet"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D10.47"
+    }
+   },
+   "checked": "Section 1.6 cut at line 71; the recovery bullet is line 72."
+  },
+  {
+   "id": "U20",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D12.13",
+   "line": {
+    "data": "Mesa's release calendar sets 27.0.0-rc1 for 13 January 2027",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/01-upstream-mesa.md, section 6",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/01-upstream-mesa.md",
+    "excerpt": "\"6. Release calendar\" cut at line 111, before the 27.0 bullet",
+    "text": "## 6. Release calendar\n\nFrom Mesa's `docs/release-calendar.csv`:\n\n- **26.3.2** was planned for 2 December 2026. It was not tagged when checked. Then 26.3.3 on 16 Dec, every two weeks, until 26.3.8 on 24 Feb 2027.",
+    "sha1": "b79c111048e3"
+   },
+   "candidates": [
+    {
+     "id": "D12.13",
+     "text": "[doc] Mesa's calendar: 26.3.2 was due 2 Dec and untagged on 3 Dec; 26.3.3 on 16 Dec; 27.0.0-rc1 on 13 Jan 2027 and 27.0.0 about 3 Feb 2027. A '27.0.0-devel' build is Mesa main."
+    },
+    {
+     "id": "D12.66",
+     "text": "[doc] Mesa 26.3.2 was still untagged at 18:04 UTC on 3 Dec, the calendar of D12.13 unchanged; of the Oct–Nov A8xx and KGSL fixes its staging branch holds only the 21 Nov wait-any repair (!46332)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Mesa's own calendar: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt ends before the 27.0 dates"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.13"
+    }
+   },
+   "checked": "Section 6 cut at line 111; the rc1 bullet is line 112."
+  },
+  {
+   "id": "U21",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D12.46",
+   "line": {
+    "data": "On a POCO F7 Ultra (Adreno 830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14 driver",
+    "label": "[8E]",
+    "source": "research/vulkan/05-shaders-spirv-slang-hlsl.md, section 7",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/vulkan/05-shaders-spirv-slang-hlsl.md",
+    "excerpt": "\"7. The second compiler\" cut at line 105, before the POCO F7 Ultra paragraph",
+    "text": "## 7. The second compiler, the one on the phone\n\nEvery SPIR-V module is compiled again by the GPU driver into Adreno machine code **[doc]**. On the Adreno 830 there are two such compilers:\n\n- **Qualcomm's proprietary compiler**, inside the stock and custom Qualcomm drivers.\n- **ir3**, Turnip's compiler in Mesa.",
+    "sha1": "cbad774217d0"
+   },
+   "candidates": [
+    {
+     "id": "D12.46",
+     "text": "[8E]; [other] (the spilling) On a POCO F7 Ultra (A830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14; Turnip's compiler spilled heavily in the costly shaders, seen on an Adreno 840 and in an A830 offline compile."
+    },
+    {
+     "id": "D12.45",
+     "text": "[8E] FauxVkDB's synthetic scenes on other A830 phones, against a stock build: V39 Patched '5% faster overall', R3 '68% slower overall'. Not games."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "A named Adreno 830 phone, not this one: [8E]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt ends before the POCO F7 Ultra figures"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.46"
+    }
+   },
+   "checked": "Section 7 cut at line 105; the figures are line 106."
+  },
+  {
+   "id": "U22",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": "D12.32",
+   "line": {
+    "data": "WinNative's WN-Turnip 1.19 Performance variant forces `KGSL_PROP_PWR_CONSTRAINT = PWR_MAX` to keep the GPU at top clocks",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/03-community-builds.md, section 1",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/03-community-builds.md",
+    "excerpt": "\"Banners-Turnip's five drivers\": the A8xx row",
+    "text": "| **A8xx** (experimental) | Adreno 810 / 812 / 825 / 829 / 830 / 840 | whitebelyash's `turnip/gen8` stack. It brings \"HACK: u_gralloc: always use ubwc detection path\", a `disable_gmem` property, the Steam Deck spoof `TU_DEBUG=deck_emu`, and \"HACK: tu: enforce TU_DEBUG=nocb (disable concurrent binning)\". Also compute shared memory 32 → 64 KiB, Max's WinNative series (mesh shaders and wave32 emulated with compute, three A8xx hang fixes) and DroidDeck's shuffle-broadcast fix |",
+    "sha1": "a5b229c25647"
+   },
+   "candidates": [
+    {
+     "id": "D12.32",
+     "text": "[doc] WinNative's WN-Turnip 1.19 '-p' variant forces the GPU's top power level (PWR_MAX) 'to keep the GPU at top clocks'."
+    },
+    {
+     "id": "D12.24",
+     "text": "[doc] Banners-Turnip builds Mesa main most days (v27.0.0-20261202 on 2 Dec) as five drivers, all with the KGSL and VPC fixes, each 'checked by CI, not tested on a device'; the AIO recipe 'was tested on an Adreno 830, 750 and 722'."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "WinNative's own README: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt is another driver's row and is silent on WN-Turnip"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.32"
+    }
+   },
+   "checked": "The A8xx row given in place of the WN-Turnip row."
+  },
+  {
+   "id": "U23",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "chain",
+   "made_from": null,
+   "line": {
+    "data": "GameNative's Turnip Gen8 V30 zip is the size of the maker's own zip",
+    "label": "[doc]",
+    "source": "research/adreno-830/notes/verification/custom-drivers.verify.md, item 3",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/notes/verification/custom-drivers.verify.md",
+    "excerpt": "item 3, \"Which V38 zip GameNative serves\", lines 198-200",
+    "text": "3. **Which V38 zip GameNative serves (D12.62).**\n   - `manifest.json` at `f674209` (\"updatedAt\": \"2026-11-25\"), `items.driver[1]`: \"Turnip Gen8 V38\" at `downloads.gamenative.app/drivers/Turnip_Gen8_V38.zip`, which the fetch tool's cache returned (HTTP 200) at 2,765,405 bytes; the host refuses direct downloads here [doc].\n   - Release v27.0.0-R1, central directories read by HTTP range requests: `Turnip_Gen8_V38.zip` 2,765,405 bytes (library 13,489,168 bytes, CRC-32 `462cff92`); `Turnip_Gen8_V38_Patched.zip` 2,805,553 bytes (library 13,581,752, CRC-32 `64bdfc33`) [doc]. GameNative's V30, T30 and Rutabaga-26.10.10 are each the size of the maker's zip too [doc].",
+    "sha1": "3cc5ea8a966b"
+   },
+   "candidates": [
+    {
+     "id": "D12.62",
+     "text": "[doc]; [inferred] (the plain zip: by size only) GameNative's V38 zip is 2,765,405 bytes, the size of the release's plain zip, not the Patched one (2,805,553); both were built on 19 Oct from Mesa main's f28352d117."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read from the release and GameNative's manifest: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "cannot tell",
+     "reason": "D12.62 is about V38's zip, another driver: it neither confirms nor contradicts"
+    }
+   },
+   "checked": "Line 200 of the excerpt; no chain line holds V30's zip size."
+  },
+  {
+   "id": "U24",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "chain",
+   "made_from": "D12.37",
+   "line": {
+    "data": "On an AYN Odin 3, FauxVkDB's `oit_linked_lists` scene took 16.5 ms on faux123's Turnip v1.2.5 against 17.4 ms on v1.2.4",
+    "label": "[8E]",
+    "source": "research/adreno-830/notes/custom-drivers.md, \"Claims\"",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/adreno-830/notes/custom-drivers.md",
+    "excerpt": "\"Claims\": the table header and row custom-drivers-36",
+    "text": "| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "113a9b414532"
+   },
+   "candidates": [
+    {
+     "id": "D12.45",
+     "text": "[8E] FauxVkDB's synthetic scenes on other A830 phones, against a stock build: V39 Patched '5% faster overall', R3 '68% slower overall'. Not games."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "An AYN Odin 3 figure: [8E]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "cannot tell",
+     "reason": "D12.45 is other FauxVkDB scenes on other drivers and phones: it neither confirms nor contradicts"
+    }
+   },
+   "checked": "D12.37, which holds the figure, is left out of the candidates."
+  },
+  {
+   "id": "U25",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "chain",
+   "made_from": "D12.25",
+   "line": {
+    "data": "Banners-AIO keeps compute shared memory at 32 KiB",
+    "label": "[doc]",
+    "source": "research/turnip-adreno830/03-community-builds.md, \"Banners-Turnip's five drivers\"",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/03-community-builds.md",
+    "excerpt": "\"Banners-Turnip's five drivers\": the A8xx and Banners-AIO rows, without the table header",
+    "text": "| **A8xx** (experimental) | Adreno 810 / 812 / 825 / 829 / 830 / 840 | whitebelyash's `turnip/gen8` stack. It brings \"HACK: u_gralloc: always use ubwc detection path\", a `disable_gmem` property, the Steam Deck spoof `TU_DEBUG=deck_emu`, and \"HACK: tu: enforce TU_DEBUG=nocb (disable concurrent binning)\". Also compute shared memory 32 → 64 KiB, Max's WinNative series (mesh shaders and wave32 emulated with compute, three A8xx hang fixes) and DroidDeck's shuffle-broadcast fix |\n| **Banners-AIO** | Every Adreno | One driver; A8xx changes only on A8xx chips. Keeps 32 KiB and Mesa's 64-lane waves. Adds IMapper 5 gralloc and compressed swapchain buffers (Leb-Sun), LRZ controls reset after the end-of-pass flush, Qualcomm's resolve and LRZ colour-mask values, UE5 fixes. The recipe was tested on an Adreno 830 |",
+    "sha1": "16e494be826a"
+   },
+   "candidates": [
+    {
+     "id": "D12.26",
+     "text": "[doc] Banners' 'A8xx' driver (whitebelyash's gen8 stack) forces nocb, carries the Steam Deck spoof TU_DEBUG=deck_emu and raises compute shared memory from 32 to 64 KiB, though Banners writes that 'Vulkan conformance tests above 32 KiB fail on an Adreno 830'."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "Read in Banners-Turnip's recipes: [doc]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "cannot tell",
+     "reason": "D12.26 gives the A8xx driver's figure, another driver: it neither confirms nor contradicts"
+    }
+   },
+   "checked": "D12.25, which holds the figure, is left out of the candidates."
   }
  ]
 }

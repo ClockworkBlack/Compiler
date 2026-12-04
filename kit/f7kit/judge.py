@@ -35,15 +35,18 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
+from . import linechecks
 from .chain import CITATION, FILE_LINK, LABELS, Chain, section_lines, split_cells
 from .chainindex import headings, posix
 
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 ANSWERS = (PASS, FAIL, UNSURE)
-PROMPT_VERSION = "j3"          # j1 (4 Dec): one fact too strict, stale lines passed; j2: label assumed the Fold 7
+PROMPT_VERSION = "j4"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
-GATE = 0.90                      # agreement needed on the test split, per verdict
+GATE = 0.90
+PROCEDURE = "p2"            # p1: one answer; p2: two answers for a pass, then the script checks (4 Dec)
+PASS_PRECISION = 0.95       # of the final passes on the test split, the share that are right (per question)                      # agreement needed on the test split, per verdict
 EXCERPT_CHARS = 3500             # the most source text sent for one line
 CANDIDATE_CHARS = 420            # the most text of one candidate chain line
 MAX_CANDIDATES = 8
@@ -81,7 +84,8 @@ chain - compare with the candidate chain lines (the project's current, checked r
 same quantity under the same conditions, or those that are agree (repeating a chain line is a pass). fail: a \
 candidate about the same thing under the same conditions says otherwise: another figure, another state (measured \
 against untested, known against unknown, read against unread) or another reason; the chain line is the newer \
-record. cannot tell: candidates touch the same quantity but on another device, driver, date or setting, so they \
+record. A line that says something is untested, unchecked, unknown, unread, the only case, or known only by \
+inference or elimination fails when a candidate records it as tested, read, known, settled, or gives a second case. cannot tell: candidates touch the same quantity but on another device, driver, date or setting, so they \
 neither confirm nor contradict.
 
 Reply as: {"items":[{"id":"<id>","label":{"v":"pass","r":"<reason>"},"one_fact":{"v":"...","r":"..."},\
@@ -90,7 +94,7 @@ Reply as: {"items":[{"id":"<id>","label":{"v":"pass","r":"<reason>"},"one_fact":
 Items:
 """
 
-SCHEMA = {   # the reply's shape, as JSON Schema (kit/judge/reply.schema.json is this, written out)
+SCHEMA = {   # the reply's shape, as JSON Schema (kit/judge/schemas/reply.schema.json is this, written out)
     "type": "object", "required": ["items"], "additionalProperties": True,
     "properties": {"items": {"type": "array", "items": {
         "type": "object", "required": ["id", *VERDICTS],
@@ -376,14 +380,17 @@ def parse_events(stdout: str, json_mode: bool = True) -> Reply:
                 call_cache += found.get("cache", 0)
             elif kind != "model.call_finished":
                 end_tokens = end_tokens or found
-            m = data.get("model") or (data.get("usage") or {}).get("model") if isinstance(data, dict) else None
-            if isinstance(m, str) and m and not r.model:
-                r.model = m
+            m = data.get("model") if isinstance(data, dict) else None
+            if isinstance(m, str) and m and m != "auto":
+                r.model = m                  # the model that answered (model.call_final_result)
         elif kind in ("session.model_change", "session.auto_mode_resolved"):
             r.shape.setdefault(kind, _keys(data))
-            for f in ("newModel", "model", "resolvedModel", "selectedModel"):
-                if isinstance(data.get(f), str) and data[f]:
-                    r.model = data[f]
+            for f in ("chosenModel", "newModel", "model"):
+                v = data.get(f)
+                if isinstance(v, str) and v and (v != "auto" or not r.model):
+                    if not (r.model and r.model != "auto" and kind == "session.model_change"):
+                        r.model = v
+                    break
         elif kind == "session.shutdown":
             metrics = data.get("modelMetrics") or {}
             if isinstance(metrics, dict) and metrics and not r.model:
@@ -420,7 +427,7 @@ def parse_events(stdout: str, json_mode: bool = True) -> Reply:
 @dataclass
 class Budget:
     minutes: float = 25.0
-    calls: int = 60
+    calls: int = 400
     tokens: int = 1_500_000
     credits: float = 40.0
     started: float = field(default_factory=time.monotonic)
@@ -522,6 +529,44 @@ def grade(items: List[Item], backend, log: Log, budget: Budget, s: Settings, kin
             results[it.id] = got
             if on_done:
                 on_done(it, got, meta)
+    return results
+
+
+def grade_final(items: List[Item], backend, log: Log, budget: Budget, s: Settings, kind: str,
+                on_done: Optional[Callable[[Item, Dict[str, Tuple[str, str]], Dict], None]] = None,
+                second=None) -> Dict[str, Dict]:
+    """The final verdicts: each item graded once; every item with a pass graded a second time (by `second`, a
+    pinned model if the config names one, in reverse order); then the script checks (linechecks.py). A pass needs
+    two passes and no script doubt. Works in chunks, so a budget stop loses at most one chunk."""
+    second = second or backend
+    results: Dict[str, Dict] = {}
+    step = max(1, s.batch) * 4
+    for start in range(0, len(items), step):
+        part = items[start:start + step]
+        meta1: Dict[str, Dict] = {}
+        meta2: Dict[str, Dict] = {}
+        first = grade(part, backend, log, budget, s, kind, on_done=lambda it, got, m: meta1.__setitem__(it.id, m))
+        need = [it for it in part if any(first[it.id][v][0] == PASS for v in VERDICTS)]
+        sec = grade(list(reversed(need)), second, log, budget, s, kind + " (second opinion)",
+                    on_done=lambda it, got, m: meta2.__setitem__(it.id, m)) if need else {}
+        for it in part:
+            checks = linechecks.check(it.data, it.label, it.source_text, it.candidates)
+            final, detail = {}, {}
+            for v in VERDICTS:
+                a, r, how = linechecks.combine(first[it.id][v], sec.get(it.id, {}).get(v), checks[v])
+                final[v] = (a, r)
+                detail[v] = {"first": first[it.id][v][0], "second": sec.get(it.id, {}).get(v, (None,))[0],
+                             "script": checks[v][0], "script_reason": checks[v][1], "how": how}
+            results[it.id] = final
+            if on_done:
+                m1, m2 = meta1.get(it.id, {}), meta2.get(it.id, {})
+                on_done(it, final, {"model": m1.get("model") or m2.get("model"),
+                                    "second_model": m2.get("model", ""),
+                                    "error": m1.get("error") or m2.get("error") or "",
+                                    "tokens_in": m1.get("tokens_in", 0) + m2.get("tokens_in", 0),
+                                    "tokens_out": m1.get("tokens_out", 0) + m2.get("tokens_out", 0),
+                                    "latency_ms": (m1.get("latency_ms") or 0) + (m2.get("latency_ms") or 0),
+                                    "detail": detail})
     return results
 
 
@@ -634,11 +679,18 @@ def score(golden: List[Item], results: Dict[str, Dict]) -> Dict:
         for v in VERDICTS:
             hits = [results.get(g.id, {}).get(v, (None,))[0] == g.expected[v] for g in chosen]
             unsure = [results.get(g.id, {}).get(v, (None,))[0] == UNSURE for g in chosen if g.expected[v] == UNSURE]
+            passes = [g for g in chosen if results.get(g.id, {}).get(v, (None,))[0] == PASS]
+            false_pass = [g.id for g in passes if g.expected[v] != PASS]
             per[v] = {"agree": round(sum(hits) / len(hits), 4) if hits else None, "n": len(hits),
                       "cannot_tell_agree": round(sum(unsure) / len(unsure), 4) if unsure else None,
-                      "cannot_tell_n": len(unsure)}
+                      "cannot_tell_n": len(unsure),
+                      "pass_precision": round(1 - len(false_pass) / len(passes), 4) if passes else None,
+                      "passes": len(passes), "false_passes": false_pass}
         out[split] = per
-    out["gate"] = all((out["test"][v]["agree"] or 0) >= GATE for v in VERDICTS)
+    # the gate: agreement and, for what reaches the owner as "pass", precision
+    out["gate"] = all((out["test"][v]["agree"] or 0) >= GATE and
+                      (out["test"][v]["pass_precision"] is None or out["test"][v]["pass_precision"] >= PASS_PRECISION)
+                      for v in VERDICTS)
     out["misses"] = [{"id": g.id, "split": g.split, "verdict": v, "expected": g.expected[v],
                       "got": results.get(g.id, {}).get(v, (None, ""))[0],
                       "reason": results.get(g.id, {}).get(v, (None, ""))[1]}
@@ -1025,11 +1077,34 @@ def done_lines(log: Log) -> Dict[str, Dict]:
         if rec.get("run") != d["run"]:
             rec.clear()
             rec.update({"run": d["run"], "digest": d["digest"], "prompt_version": d["prompt_version"],
-                        "model": d.get("model", ""), "at": d.get("at", ""), "where": d.get("where", ""),
-                        "verdicts": {}, "error": False})
-        rec["verdicts"][d["verdict_of"]] = {"v": d["verdict"], "r": d["reason"]}
+                        "procedure": d.get("procedure", "p1"), "checks_version": d.get("checks_version", ""),
+                        "model": d.get("model", ""), "second_model": d.get("second_model", ""),
+                        "at": d.get("at", ""), "where": d.get("where", ""), "verdicts": {}, "error": False})
+        rec["verdicts"][d["verdict_of"]] = {k: x for k, x in (("v", d["verdict"]), ("r", d["reason"]),
+                                                              ("first", d.get("first")), ("second", d.get("second")),
+                                                              ("script", d.get("script")), ("how", d.get("how")))
+                                            if x is not None}
         rec["error"] = rec["error"] or bool(d.get("error"))
     return last
+
+
+def gate_key(root: Path, cfg: Dict, variant: str, model: str) -> str:
+    """What a gate result depends on: the prompt, the checks, the golden set, the variant and the models."""
+    golden = (root / GOLDEN).read_bytes() if (root / GOLDEN).is_file() else b""
+    blob = json.dumps([PROMPT_VERSION, linechecks.CHECKS_VERSION, hashlib.sha1(golden).hexdigest(), variant,
+                       cfg["variants"].get(variant), model, cfg.get("second_model", "")])
+    return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:12]
+
+
+def same_day_gate(log: "Log", key: str) -> Optional[Dict]:
+    """A run of today whose gate passed with the same key: its golden scores are reused (four runs a day would
+    otherwise pay for the same gate four times). Measure and golden runs always grade afresh."""
+    today = now()[:10]
+    for r in reversed(log.runs()):
+        if r.get("at", "")[:10] == today and r.get("gate") and r.get("gate_key") == key and r.get("golden") \
+                and not any(g.get("reused_from") for g in r["golden"].values()):
+            return r
+    return None
 
 
 def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str = "run",
@@ -1043,20 +1118,34 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
                     "prompt_version": PROMPT_VERSION, "golden": {}, "staged": {}, "stopped": ""}
     variants = list(cfg["variants"]) if mode == "measure" else [variant or cfg["variant"]]
     golden = load_golden(root)
+    second = backend
+    if cfg.get("second_model") and isinstance(backend, CopilotCLI):
+        second = CopilotCLI(model=cfg["second_model"])          # the second opinion on a pinned model
+    record["second_model"] = cfg.get("second_model") or "the same as the first"
+    record["checks_version"] = linechecks.CHECKS_VERSION
     gate_ok = False
     try:
         for name in variants:
             s = Settings(batch=int(cfg["variants"][name]["batch"]), variant=name, sleep=sleep)
+            key = gate_key(root, cfg, name, model)
+            reuse = same_day_gate(log, key) if mode == "run" else None
+            if reuse:
+                record["golden"][name] = dict(reuse["golden"][name], reused_from=reuse["run"])
+                record["gate_key"] = key
+                continue
+            record["gate_key"] = key
             before = (budget.used_calls, budget.used_tokens, budget.used_credits, time.monotonic())
             calls_before = log.n_calls
-            res = grade(golden, backend, log, budget, s, "golden",
-                        on_done=lambda it, got, meta: _log_golden(log, it, got, meta))
+            res = grade_final(golden, backend, log, budget, s, "golden",
+                              on_done=lambda it, got, meta: _log_golden(log, it, got, meta), second=second)
             sc = score(golden, res)
             used = {"calls": budget.used_calls - before[0], "tokens": budget.used_tokens - before[1],
                     "credits": round(budget.used_credits - before[2], 4),
                     "minutes": round((time.monotonic() - before[3]) / 60, 2)}
-            used["tokens_per_line"] = round(used["tokens"] / len(golden), 1)
-            used["tokens_per_verdict"] = round(used["tokens"] / (4 * len(golden)), 1)
+            # Copilot CLI (Dec 2026) reports credits but no token counts: then "-", and credits are the measure
+            used["tokens_per_line"] = round(used["tokens"] / len(golden), 1) if used["tokens"] else "-"
+            used["tokens_per_verdict"] = round(used["tokens"] / (4 * len(golden)), 1) if used["tokens"] else "-"
+            used["credits_per_line"] = round(used["credits"] / len(golden), 4)
             used["retries"] = sum(1 for c in log.read("calls")[calls_before:] if c.get("run") == run_id
                                   and c.get("retry"))
             record["golden"][name] = {"batch": s.batch, "scores": {k: sc[k] for k in ("test", "train", "all")},
@@ -1067,7 +1156,7 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
         if mode == "run" and gate_ok:
             record["staged"] = judge_staged(root, chain, backend, log, budget,
                                             Settings(batch=chosen["batch"], variant=variant or cfg["variant"],
-                                                     sleep=sleep))
+                                                     sleep=sleep), second=second)
         elif mode == "run":
             record["stopped"] = "the gate failed: no verdicts on staged lines"
     except Stop as e:
@@ -1077,7 +1166,9 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
     record["models"] = sorted({c.get("model") for c in log.read("calls") if c.get("run") == run_id
                                and c.get("model")})
     log.save_run(record)
-    write_latest(root, log, chain)
+    latest = write_latest(root, log, chain)
+    from . import staged_lines
+    staged_lines.write(root, latest)
     write_report(root, log)
     return record
 
@@ -1090,14 +1181,18 @@ def _log_golden(log: Log, it: Item, got: Dict, meta: Dict) -> None:
             log.append("decisions", {"run": log.run_id, "at": now(), "kind": "golden", "id": it.id,
                                      "split": it.split, "verdict_of": v, "verdict": got[v][0],
                                      "expected": it.expected[v], "reason": got[v][1], "model": meta.get("model"),
+                                     "how": meta.get("detail", {}).get(v, {}).get("how"),
+                                     "first": meta.get("detail", {}).get(v, {}).get("first"),
+                                     "second": meta.get("detail", {}).get(v, {}).get("second"),
                                      "prompt_version": log.prompt_version, "error": meta.get("error", "")})
 
 
-def judge_staged(root: Path, chain: Chain, backend, log: Log, budget: Budget, s: Settings) -> Dict:
+def judge_staged(root: Path, chain: Chain, backend, log: Log, budget: Budget, s: Settings, second=None) -> Dict:
     items = staged_items(root, chain)
     done = done_lines(log)
     todo = [i for i in items if not (i.id in done and done[i.id]["digest"] == i.digest
-                                     and done[i.id]["prompt_version"] == PROMPT_VERSION and not done[i.id]["error"])]
+                                     and done[i.id]["prompt_version"] == PROMPT_VERSION
+                                     and done[i.id].get("procedure") == PROCEDURE and not done[i.id]["error"])]
     stats = {"lines": len(items), "todo_at_start": len(todo), "graded": 0, "errors": 0}
 
     def on_done(it: Item, got: Dict, meta: Dict) -> None:
@@ -1105,9 +1200,14 @@ def judge_staged(root: Path, chain: Chain, backend, log: Log, budget: Budget, s:
         share_in = meta["tokens_in"] / max(1, s.batch) / n
         share_out = meta["tokens_out"] / max(1, s.batch) / n
         for v in VERDICTS:
+            d = meta.get("detail", {}).get(v, {})
             log.append("decisions", {"run": log.run_id, "at": now(), "kind": "staged", "id": it.id,
                                      "where": it.where, "digest": it.digest, "verdict_of": v,
                                      "verdict": got[v][0], "reason": got[v][1], "model": meta.get("model"),
+                                     "second_model": meta.get("second_model", ""),
+                                     "first": d.get("first"), "second": d.get("second"), "script": d.get("script"),
+                                     "how": d.get("how"), "checks_version": linechecks.CHECKS_VERSION,
+                                     "procedure": PROCEDURE,
                                      "prompt_version": log.prompt_version, "variant": s.variant,
                                      "tokens_in": round(share_in), "tokens_out": round(share_out),
                                      "latency_ms": meta.get("latency_ms"), "source": it.source_how,
@@ -1115,7 +1215,7 @@ def judge_staged(root: Path, chain: Chain, backend, log: Log, budget: Budget, s:
         stats["graded"] += 1
         stats["errors"] += bool(meta.get("error"))
     try:
-        grade(todo, backend, log, budget, s, "staged", on_done=on_done)
+        grade_final(todo, backend, log, budget, s, "staged", on_done=on_done, second=second)
     finally:
         stats["left"] = len(todo) - stats["graded"] + stats["errors"]
     return stats
@@ -1142,9 +1242,13 @@ def write_report(root: Path, log: Log) -> str:
            "Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A language model grades "
            "each staged data line in `chain-inbox/` on four questions: is the **label** right for where the figure "
            "came from, is it **one fact**, is it **faithful** to its source section, and does it agree with the "
-           "**chain**. Each answer is pass, fail or cannot tell. Its verdicts count only in a run where it first "
-           "scored 90 % or more on every question of the golden set's test split. It never edits a line; folding "
-           "in stays the owner's step.", ""]
+           "**chain**. Each answer is pass, fail or cannot tell. **A pass is final only when it holds three times:** "
+           "the model passes the line, a second reading (`second_model` in `kit/judge/config.json`, else the same "
+           "service) passes it again, and the script checks (`kit/f7kit/linechecks.py`: figures in the source, "
+           "units kept, stale wording) find nothing; otherwise it becomes 'cannot tell', for a person. Verdicts "
+           "count only in a run where the golden set's test split scored 90 % or more on every question and at "
+           "least 95 % of its final passes were right. It never edits a line; folding in stays the owner's step. "
+           "Every staged line, with its verdicts, is also in `chain-inbox/judge/lines/` as JSON.", ""]
     if not runs:
         out += ["No run yet.", ""]
     else:
@@ -1153,8 +1257,13 @@ def write_report(root: Path, log: Log) -> str:
         test = g.get("scores", {}).get("test", {})
         verdict = "passed" if r.get("gate") else "failed"
         out += ["## Result first", "",
-                f"- **Last run {r['at'][:10]}** ({r['mode']}): the gate **{verdict}**. Test split: " +
-                ", ".join(f"{v.replace('_', ' ')} {pct(test.get(v, {}).get('agree'))}" for v in VERDICTS) + ".",
+                f"- **Last run {r['at'][:10]}** ({r['mode']}): the gate **{verdict}**. Test split, agreement: " +
+                ", ".join(f"{v.replace('_', ' ')} {pct(test.get(v, {}).get('agree'))}" for v in VERDICTS) +
+                ". Passes that were right: " +
+                ", ".join(f"{v.replace('_', ' ')} {pct(test.get(v, {}).get('pass_precision'))}"
+                          f" ({len(test.get(v, {}).get('false_passes', []))} wrong)" for v in VERDICTS) + "." +
+                (f" Golden scores reused from run {g['reused_from']} (same prompt, checks and golden set, today)."
+                 if g.get("reused_from") else ""),
                 ]
         st = r.get("staged") or {}
         if st:
@@ -1182,20 +1291,26 @@ def write_report(root: Path, log: Log) -> str:
                         out.append(f"| {i} | `{d['where']}` | {v.replace('_', ' ')} | {x['r'].replace('|', '/')} |")
             out.append("")
         out += ["## The golden set, run by run", "",
-                "Agreement with the expected answers. *Test* is the 15 items the prompt was never tuned on; the gate "
-                "needs 90 % on each question there. *Cannot tell* is the agreement on the items whose right answer "
-                "is 'cannot tell'.", "",
-                "| Run | Variant | Gate | Test: label · one fact · faithful · chain | Train (same) | Cannot tell "
-                "(all items) | Tokens a line | Calls | Credits |", "|---|---|---|---|---|---|---|---|---|"]
+                "Agreement with the expected answers. *Test* is the items the prompt was never tuned on (15 until "
+                "4 Dec, 65 since); the gate needs 90 % on each question there, and 95 % of the final passes right. "
+                "*Passes right* is that share on the test split. *Cannot tell* is the agreement on the items whose "
+                "right answer is 'cannot tell'.", "",
+                "| Run | Variant | Gate | Test: label · one fact · faithful · chain | Passes right (test) | Train "
+                "(same) | Cannot tell (all items) | Credits a line | Calls | Credits |",
+                "|---|---|---|---|---|---|---|---|---|---|"]
         for r in runs[-12:]:
             for name, g in r.get("golden", {}).items():
+                if g.get("reused_from"):
+                    continue
                 sc = g["scores"]
                 row = lambda sp: " · ".join(pct(sc[sp][v]["agree"]) for v in VERDICTS)
+                prec = " · ".join(pct(sc["test"][v].get("pass_precision")) for v in VERDICTS)
                 unsure_all = [sc["all"][v]["cannot_tell_agree"] for v in VERDICTS
                               if sc["all"][v]["cannot_tell_agree"] is not None]
                 out.append(f"| {r['at'][:16].replace('T', ' ')} | {name} (batch {g['batch']}) | "
-                           f"{'pass' if g['gate'] else 'fail'} | {row('test')} | {row('train')} | "
-                           f"{' · '.join(pct(x) for x in unsure_all)} | {g['used']['tokens_per_line']} | "
+                           f"{'pass' if g['gate'] else 'fail'} | {row('test')} | {prec} | {row('train')} | "
+                           f"{' · '.join(pct(x) for x in unsure_all)} | "
+                           f"{g['used'].get('credits_per_line', '-')} | "
                            f"{g['used']['calls']} | {g['used']['credits']} |")
         out.append("")
         last_g = runs[-1].get("golden", {})
@@ -1210,8 +1325,9 @@ def write_report(root: Path, log: Log) -> str:
             out.append("")
         misses = next(iter(runs[-1].get("golden", {}).values()), {}).get("misses", [])
         if misses:
-            out += ["## Golden items the last run missed", "", "| Item | Split | Question | Expected | Got | Its "
-                    "reason |", "|---|---|---|---|---|---|"]
+            out += ["## Golden items the last run missed", "", "*Got* is the final verdict; a pass the second reading "
+                    "or the script doubted shows as 'cannot tell'.", "",
+                    "| Item | Split | Question | Expected | Got | Its reason |", "|---|---|---|---|---|---|"]
             out += [f"| {m['id']} | {m['split']} | {m['verdict'].replace('_', ' ')} | {m['expected']} | "
                     f"{m['got']} | {str(m['reason']).replace('|', '/')[:160]} |" for m in misses[:40]]
             out.append("")
@@ -1223,7 +1339,11 @@ def write_report(root: Path, log: Log) -> str:
             "- `errors.jsonl`: every failure (timeout, rate limit, quota, bad JSON, schema, HTTP) and what was done.",
             "- `runs.json`: per run, the golden scores per question and split, the budget used and the model.",
             "- `latest.json`: each staged line's last grading; `chain-inbox/AUDIT.md` shows it beside the script "
-            "checks.", ""]
+            "checks.",
+            "- `lines/`: every staged line as JSON, one file per folder plus `index.json` (status, figures and "
+            "units, source, both answers and the script checks); `python3 kit/judge/run.py find WORDS` searches it.",
+            "- Every file is checked against its schema in `kit/judge/schemas/` (`python3 kit/judge/run.py validate`).",
+            ""]
     stager = log.dir / "stager.json"
     if stager.is_file():
         st = json.loads(stager.read_text(encoding="utf-8"))
@@ -1240,7 +1360,10 @@ def step_summary(record: Dict) -> str:
         lines.append(f"- {name} (batch {g['batch']}): test " +
                      ", ".join(f"{v} {pct(sc['test'][v]['agree'])}" for v in VERDICTS) +
                      f"; train " + ", ".join(f"{v} {pct(sc['train'][v]['agree'])}" for v in VERDICTS) +
-                     f"; {g['used']['tokens_per_line']} tokens a line, {g['used']['calls']} calls")
+                     f"; passes right (test) " + ", ".join(f"{v} {pct(sc['test'][v].get('pass_precision'))}"
+                                                           for v in VERDICTS) +
+                     f"; {g['used'].get('credits_per_line', '-')} credits a line, {g['used']['calls']} calls" +
+                     (f" (reused from run {g['reused_from']})" if g.get("reused_from") else ""))
     st = record.get("staged") or {}
     if st:
         lines.append(f"- staged lines graded: {st.get('graded', 0)} of {st.get('todo_at_start', 0)} due; "

@@ -1,0 +1,142 @@
+"""Checks a script can make on a staged line, beside the judge's answers (kit/f7kit/judge.py).
+
+A model's verdict can be wrong in ways a script can see exactly: a figure the source does not hold, a unit the
+source gives and the line drops, a line that calls something untested while a chain line records it. These checks
+never pass a line on their own. Each gives, per question, one of:
+
+    "fail"  the script is sure the line is wrong (only for a unit the source gives and the line drops);
+    "veto"  the script found a reason to doubt a "pass": the judge's pass becomes "cannot tell", for a person;
+    ""      nothing found.
+
+`combine` puts the judge's two answers and these checks together into the final verdict. Version CHECKS_VERSION
+is logged with every verdict, so a change here re-grades nothing by itself but shows in the logs.
+"""
+from __future__ import annotations
+
+import re
+from typing import Dict, List, Optional, Tuple
+
+CHECKS_VERSION = "c1"
+PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
+
+# Units of measure only: a word after a figure ("15 steps", "660 tests") is a count's noun, not a unit, and a line
+# may put it elsewhere ("15 GPU clock steps"), so it is never checked.
+UNITS = ("ms", "µs", "ns", "s", "min", "fps", "Hz", "kHz", "MHz", "GHz", "W", "mW", "mA", "mAh", "V", "°C", "%",
+         "bytes", "KB", "KiB", "MB", "MiB", "GB", "GiB", "TB", "GB/s", "MB/s")
+_UNIT_RE = "|".join(sorted((re.escape(u) for u in UNITS), key=len, reverse=True))
+# A figure: 1,234.5 or 12 or 0.4; not part of an ID such as D12.3, !46640, a hash or a version such as 26.1.0.
+FIG = re.compile(r"(?<![\w.!#/-])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w.]*\d\.\d)(?![\w])")
+VERSIONISH = re.compile(r"\d+\.\d+\.\d+|0x[0-9a-f]+|[0-9a-f]{7,}", re.I)
+LABEL = re.compile(r"\[(F7|8E|other|doc|vendor|report|inferred|lead)\b[^\]]*\]")
+STALE_WORDS = re.compile(r"\b(untested|unchecked|unknown|unread|not (?:yet )?(?:read|tested|measured|checked|known|"
+                         r"published|found|merged|released)|only one|the only|only by|by elimination|no \w+ (?:was|"
+                         r"were|has been) (?:found|published|released)|none (?:is|was) (?:merged|released)|"
+                         r"main only|never (?:run|tested|measured))\b", re.I)
+SETTLED_WORDS = re.compile(r"\b(measured|reads?|read on|records?|recorded|logged|confirmed|merged|released|"
+                           r"published|tested|ran|shows|staged|holds|second|since|answered|now)\b", re.I)
+_STOP = set("""about after against also another because been before being between both does each from have into
+just more most only other over same some such than that their them then there these they this those through under
+very were what when where which while will with would the and for are but not was has had its it's one all""".split())
+
+
+def norm(f: str) -> str:
+    return f.replace(",", "")
+
+
+def figures(text: str) -> List[str]:
+    """The figures in a text that a reader would check against a source: no IDs, versions, hashes or years alone."""
+    out = []
+    masked = VERSIONISH.sub(" ", re.sub(r"\b[A-Z]{1,3}\d+\.\d+\b|[!#]\d+|`[^`]*`", " ", text))
+    # numbers that are part of a name: Adreno 830, Gen 2, Odin 3, Pocket 6, Elite for Galaxy, API 35, r28
+    masked = re.sub(rf"\b[A-Z][A-Za-z]*\s\d+(?!\s?(?:{_UNIT_RE})(?![A-Za-z]))(?:\s(?:Gen|Pro|Ultra|Max)\b)?", " ", masked)
+    for m in FIG.finditer(masked):
+        f = norm(m.group(1))
+        if f.startswith("0") and "." not in f:
+            continue                     # 05, 01: parts of dates or codes
+        if "." not in f and int(f) < 10 and not re.match(rf"\s?(?:{_UNIT_RE})(?![A-Za-z])", masked[m.end():]):
+            continue                     # a lone digit with no unit: a count or part of a name ("8 Gen 2")
+        out.append(f)
+    return out
+
+
+def units_after(text: str, fig: str) -> List[str]:
+    """The units that follow a figure in a text, each time it occurs (empty string where none follows)."""
+    out = []
+    plain = text.replace(",", "")
+    for m in re.finditer(rf"(?<![\d.]){re.escape(fig)}(?![\d.]\d)", plain):
+        after = plain[m.end():m.end() + 12]
+        u = re.match(rf"\s?({_UNIT_RE})(?![A-Za-z])", after)
+        out.append(u.group(1) if u else "")
+    return out
+
+
+def _words(text: str) -> set:
+    return {w for w in re.findall(r"[a-z0-9][a-z0-9.+-]{2,}", text.lower()) if w not in _STOP}
+
+
+def check(line: str, label: str, source: str, candidates: List[Dict[str, str]]) -> Dict[str, Tuple[str, str]]:
+    """{question: (effect, reason)} for one line. `source` is the excerpt the judge was given."""
+    out: Dict[str, Tuple[str, str]] = {q: ("", "") for q in ("label", "one_fact", "faithful", "chain")}
+    figs = figures(line)
+    src = source or ""
+    src_figs = set(figures(src)) | {norm(f) for f in re.findall(r"\d[\d,]*(?:\.\d+)?", src)}
+    # faithful: every figure of the line must be in the excerpt, or the excerpt cannot back the line
+    if src.strip():
+        missing = [f for f in figs if f not in src_figs]
+        if missing:
+            out["faithful"] = ("veto", f"script: {', '.join(missing[:4])} not in the source excerpt")
+    # one fact: a unit the source gives right after a figure, and the line drops
+    dropped = []
+    for f in dict.fromkeys(figs):
+        src_units = {u for u in units_after(src, f) if u}
+        line_units = set(units_after(line, f))
+        if src_units and line_units == {""}:
+            # the line never gives the figure a unit; a range "16.5 and 17.4 ms" counts the unit after the pair
+            pair = re.search(rf"{re.escape(f)}\s*(?:,|and|to|–|-|or|against)\s*[\d.,]+\s*({_UNIT_RE})(?![A-Za-z])",
+                             line.replace(",", ""))
+            if not pair:
+                dropped.append(f"{f} ({'/'.join(sorted(src_units))})")
+    if dropped:
+        out["one_fact"] = ("fail", f"script: the source gives a unit the line drops: {', '.join(dropped[:3])}")
+    # label: a line marked [F7] whose figure sits on a source row with one label, not F7: the source says the
+    # figure is not the owner's phone. (Other mismatches are left to the judge: a row with several clauses often
+    # carries labels that belong to other figures.)
+    want = (LABEL.search(label or "") or [None, None])[1] if label else None
+    if want == "F7" and src.strip() and figs:
+        for row in src.splitlines():
+            if any(f in {norm(x) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", row)} for f in figs):
+                seen = {m.group(1) for m in LABEL.finditer(row)}
+                if len(seen) == 1 and "F7" not in seen and "F7" not in row:
+                    out["label"] = ("veto", f"script: the source marks this figure [{seen.pop()}], not [F7]")
+                    break
+    # chain: a line that calls something untested or unknown, beside a chain line on the same thing that records it
+    m = STALE_WORDS.search(line)
+    if m and candidates:
+        mine = _words(line)
+        for c in candidates:
+            text = c.get("text", "")
+            if len(mine & _words(text)) >= 3 and SETTLED_WORDS.search(text):
+                out["chain"] = ("veto", f"script: the line says '{m.group(0)}' and {c.get('id', 'a candidate')} "
+                                        f"on the same subject reads as settled")
+                break
+    return out
+
+
+def combine(first: Optional[Tuple[str, str]], second: Optional[Tuple[str, str]],
+            script: Tuple[str, str]) -> Tuple[str, str, str]:
+    """The final verdict on one question: (answer, reason, how). A pass needs two passes and no script doubt; a
+    fail or cannot tell from the first answer stands; the script's sure fail overrides a pass."""
+    effect, why = script
+    v1, r1 = first if first else (UNSURE, "no answer")
+    if effect == "fail":
+        return FAIL, why, "script"
+    if v1 != PASS:
+        return v1, r1, "first"
+    if second is None:
+        return UNSURE, "no second opinion: graded again next run", "no second"
+    v2, r2 = second
+    if v2 != PASS:
+        return UNSURE, f"split: first pass, second {v2} ({r2})", "split"
+    if effect == "veto":
+        return UNSURE, why, "script"
+    return PASS, r1, "two passes"

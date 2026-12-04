@@ -194,11 +194,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Bottom line | **not cited yet** |
-| 2. What happened on 1 December | **not cited yet**; staged as research-12-fold7-heat-fix-link5 |
+| 2. What happened on 1 December | **not cited yet**; staged as SAD1, SAD2, SAD3, research-12-fold7-heat-fix-link5 |
 | 3. Where the heat comes from | **not cited yet** |
 | 4. The fix, in order | **not cited yet** |
 | 5. What to expect | **not cited yet** |
-| 6. What not to do | **not cited yet**; staged as XCD1, XCD2 |
+| 6. What not to do | **not cited yet**; staged as SAD4, SAD5, XCD1, XCD2 |
 | 7. Other runners on this phone | **not cited yet** |
 | 8. Open questions | **not cited yet** |
 | 9. Corrections to earlier reports | **not cited yet** |

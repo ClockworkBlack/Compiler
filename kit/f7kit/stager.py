@@ -45,7 +45,7 @@ RUNS_A_DAY = 4             # the workflow's schedule: every six hours
 CLAIM_DAYS = 3             # a Claude session's claim lapses after this many days with no lines
 STATE = "chain-inbox/judge/stager.json"
 GOLDEN = "kit/judge/golden/stager.json"
-PROMPT_VERSION = "s1"
+PROMPT_VERSION = "s2"          # s1 (4 Dec): 36 % of the first slice's lines were lists, failed "one fact"
 
 RULES = """You prepare research notes for a project's chain of evidence about running games on the owner's Galaxy \
 Z Fold 7 phone. Do not use any tool and do not open any file: everything you need is in this message. Reply with \
@@ -54,6 +54,10 @@ one JSON object and nothing else.
 For each section below, write staged data lines for the facts it holds that the "known" lines do not already hold:
 - one fact a line, with its figure and unit, in plain words, at most 40 words; name the device when the figure is \
 not from the owner's phone; no local clock times, no personal details, no file paths outside the repository;
+- one fact means one claim that a reader checks once: never a list ("A, B and C are required", "the folder holds \
+X, Y and Z"), never two findings joined by "and", ";" or a comma. A list in the section is either one line per item \
+that matters for running games on the phone, or left out. A range, a before and after, or a comparison of two \
+figures measured together is one fact;
 - one label each: [F7] measured on the owner's Fold 7 (its own logs or readings); [8E] another Snapdragon 8 Elite \
 device; [other] other hardware; [doc] source code or documentation; [vendor] a maker's claim; [report] someone \
 else's report or test; [inferred] worked out, not measured; [lead] unchecked; "-" for a line that records missing \

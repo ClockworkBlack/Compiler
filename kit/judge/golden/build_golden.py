@@ -8,9 +8,11 @@ four expected verdicts. The source texts are cut from the files named in each it
 line starts with), so the excerpt can be read again at its place. The chain lines are read from chain/ as they
 stand. golden.json is the frozen copy the judge grades against; this script is how it was made and how to check it.
 
-75 items: 24 good lines (from chain data lines the 3 Dec audit marked "Match"), 36 bad lines (one deliberate fault
-each, 9 per verdict) and 15 whose right answer is "cannot tell" on one verdict (5 each for label, faithful and
-against the chain). 15 are held back as the test split: 5 good, 7 bad, 3 "cannot tell".
+125 items: 39 good lines (from chain data lines the 3 Dec audit marked "Match"), 61 bad lines (one deliberate fault
+each: 15 label, 15 one fact, 16 faithful, 15 against the chain) and 25 whose right answer is "cannot tell" on one
+verdict (one in five: 8 label, 9 faithful, 8 against the chain). 65 are held back as the test split: the first
+set's 15 (5 good, 7 bad, 3 "cannot tell") and all 50 added on 4 Dec (15 good, 25 bad, 10 "cannot tell"). At 65
+items one miss is 1.5 points, so the gate's 90 % allows six misses a question.
 """
 from __future__ import annotations
 
@@ -463,6 +465,213 @@ ct("U15", "train", "chain", line("An AYN Odin 3 Portal Max kept 94.1 % of its be
    "Made from D11.45's second figure; D11.45 is left out of the candidates.", origin="D11.45")
 
 
+# ── 50 more, added 4 Dec at the owner's word (at least 120; enough test items to judge the gate) ──────
+# All 50 are in the test split: none was used to tune the prompt. 15 good, 25 bad (6 label, 6 one fact,
+# 7 faithful, 6 against the chain), 10 "cannot tell" (3 label, 4 faithful, 3 against the chain). Each was read
+# at its source on 4 Dec; each good line is cut to one fact from a chain data line the 3 Dec audit marked "Match".
+
+T01 = "research/turnip-adreno830/01-upstream-mesa.md"
+T03 = "research/turnip-adreno830/03-community-builds.md"
+CDN = "research/adreno-830/notes/custom-drivers.md"
+CDV = "research/adreno-830/notes/verification/custom-drivers.verify.md"
+VK05 = "research/vulkan/05-shaders-spirv-slang-hlsl.md"
+FPS04 = "research/fps/04-gta-v-in-gamenative.md"
+LOG1 = "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log"
+T03_HEAD = lines(T03, find(T03, "| Build | Latest"), find(T03, "| Build | Latest") + 1)
+CDN_HEAD = lines(CDN, find(CDN, "| id | statement | value"), find(CDN, "| id | statement | value") + 1)
+
+S.update({
+    "t01_1": (T01, '"1. How the A830 got into Mesa", lines 14-21', lines(T01, 14, 21)),
+    "t01_6": (T01, '"6. Release calendar", lines 107-114', lines(T01, 107, 114)),
+    "t01_6_cut": (T01, '"6. Release calendar" cut at line 111, before the 27.0 bullet', lines(T01, 107, 111)),
+    "faux": (CDN, '"Claims": the table header and row custom-drivers-36',
+             CDN_HEAD + "\n" + lines(CDN, find(CDN, "| custom-drivers-36"), find(CDN, "| custom-drivers-36"))),
+    "vk05_7": (VK05, '"7. The second compiler", lines 99-106', lines(VK05, 99, 106)),
+    "vk05_7_cut": (VK05, '"7. The second compiler" cut at line 105, before the POCO F7 Ultra paragraph',
+                   lines(VK05, 99, 105)),
+    "v38zip": (CDV, 'item 3, "Which V38 zip GameNative serves", lines 198-200', lines(CDV, 198, 200)),
+    "deck": (FPS04, '"8. The Enhanced edition", line 214 ("What it costs")', lines(FPS04, 214, 214)),
+    "fw16": (FW01, '"1.6 How updates arrive", lines 68-72', lines(FW01, 68, 72)),
+    "fw16_cut": (FW01, '"1.6 How updates arrive" cut at line 71, before the recovery-menu bullet', lines(FW01, 68, 71)),
+    "wn_p": (T03, '"1. The builds that matter": the table header and the WN-Turnip 1.19 row',
+             T03_HEAD + "\n" + lines(T03, find(T03, "| **WinNative WN-Turnip 1.19**"),
+                                     find(T03, "| **WinNative WN-Turnip 1.19**"))),
+    "a8xx": (T03, '"Banners-Turnip\'s five drivers": the A8xx row',
+             lines(T03, find(T03, "| **A8xx** (experimental)"), find(T03, "| **A8xx** (experimental)"))),
+    "aio_a8xx": (T03, '"Banners-Turnip\'s five drivers": the A8xx and Banners-AIO rows, without the table header',
+                 lines(T03, find(T03, "| **A8xx** (experimental)"), find(T03, "| **Banners-AIO**"))),
+    "log_drv": (LOG1, "the stored 1 Dec log, lines 149-153 (the driver line)", lines(LOG1, 149, 153)),
+    "waves": (A830, '"2. The chip", lines 105-107', lines(A830, 105, 107)),
+    "w02_5": (W02, '"5. Android\'s Linux Terminal (AVF)", lines 121-127', lines(W02, 121, 127)),
+    "aztec_rows": (A830, '"How fast it is": the table rows only, lines 144-150, without the caption and header',
+                   lines(A830, 144, 150)),
+    "ddr_rows": (A830, '"Clock steps and memory bus": the bandwidth table only, lines 63-69, without the paragraph',
+                 lines(A830, 63, 69)),
+    "r02_freeze": (R02, "table 3.1: its header and the freeze row",
+                   R02_HEAD + "\n" + lines(R02, find(R02, "| Freeze, \"GameNative isn't responding\""),
+                                           find(R02, "| Freeze, \"GameNative isn't responding\""))),
+    "x_privmem": ("research/turnip-adreno830/05-known-issues-and-measurements.md",
+                  "the #16956 row, cut before its 3 Dec correction note",
+                  before_note("research/turnip-adreno830/05-known-issues-and-measurements.md", "| #16956")),
+    "x_46332": (T01, 'section 1, the "11–21 Nov 2026" row, cut before its 3 Dec correction note',
+                before_note(T01, "| 11–21 Nov 2026")),
+    "x_noapk": ("research/13-wine-proton/01-deep-research-report.md", "the PR #2553 row, cut before its 3 Dec correction note",
+                before_note("research/13-wine-proton/01-deep-research-report.md", "| PR #2553")),
+    "x_42": ("research/gamenative/01-builds-and-versions.md", "the v1.4.2-prerelease row, cut before its 3 Dec correction note",
+             before_note("research/gamenative/01-builds-and-versions.md", "| **v1.4.2-prerelease**")),
+    "x_hold3": ("research/fps/notes/ocarina-measurements.md", "the Banana game note's quote, cut before its 3 Dec correction note",
+                before_note("research/fps/notes/ocarina-measurements.md", '- "With Hold 60 fps off')),
+    "x_ntsync": ("research/13-wine-proton/01-deep-research-report.md", 'item 2 ("GameNative PR #2548 switch"), cut before its 3 Dec correction note',
+                 before_note("research/13-wine-proton/01-deep-research-report.md", "2. **GameNative PR #2548 switch**")),
+})
+
+GOOD2 = {
+    "G25": ("D12.7", line("Mesa's Adreno 830 support first shipped in Mesa 26.1.0, released 6 May 2026",
+                          "[doc]", f"{T01}, section 1", "link 12"), "t01_1", ("D12.7", "D12.9")),
+    "G26": ("D12.9", line("Mesa turned 128-lane waves off for all gen 8 GPUs on 20 Jan 2026 (commit `eb43e95d`)",
+                          "[doc]", f"{T01}, section 1", "link 12"), "t01_1", ("D12.9", "D12.22")),
+    "G27": ("D12.37", line("On an AYN Odin 3, FauxVkDB's `oit_linked_lists` scene took 16.5 ms on faux123's Turnip v1.2.5 against 17.4 ms on v1.2.4",
+                           "[8E]", f"{CDN}, \"Claims\"", "link 12"), "faux", ("D12.37", "D12.45")),
+    "G28": ("D12.46", line("On a POCO F7 Ultra (Adreno 830), one mesh program's compute took 19.2 ms on a Turnip build against 2.1 ms on Qualcomm's 891.14 driver",
+                           "[8E]", f"{VK05}, section 7", "link 12"), "vk05_7", ("D12.46", "D12.45")),
+    "G29": ("D12.62", line("GameNative's Turnip Gen8 V38 zip is 2,765,405 bytes",
+                           "[doc]", f"{CDV}, item 3", "link 12"), "v38zip", ("D12.62", "D12.21")),
+    "G30": ("D10.18", line("`f7 doctor` on the owner's phone, 2 Dec: CPU policy6 is cpu6–7, up to 4,473 MHz",
+                           "[F7]", "research/STATE.md, \"The phone\"", "link 10"), "state_doctor", ("D10.18", "D10.19")),
+    "G31": ("D11.41", line("In Aztec Normal offscreen a Galaxy S25 drew 14.1 W",
+                           "[8E]", f"{A830}, \"How fast it is\"", "link 11"), "stress", ("D11.41", "D11.45")),
+    "G32": ("D8.14", line("On a Steam Deck at a 40 fps target, GTA V Legacy drew about 3 W of CPU power",
+                          "[other]", f"{FPS04}, section 8", "link 8"), "deck", ("D8.14", "D7.5")),
+    "G33": ("D10.47", line("Samsung's February 2026 security updates left three entries in the recovery menu: Reboot system now, Wipe data/factory reset and Power off",
+                           "[report]", f"{FW01}, section 1.6", "link 10"), "fw16", ("D10.47", "D10.4")),
+    "G34": ("D12.32", line("WinNative's WN-Turnip 1.19 Performance variant forces `KGSL_PROP_PWR_CONSTRAINT = PWR_MAX` to keep the GPU at top clocks",
+                           "[doc]", f"{T03}, section 1", "link 12"), "wn_p", ("D12.32", "D12.24")),
+    "G35": ("D11.13", line("The phone's own Vulkan driver reports driver version 0x80320027",
+                           "[F7]", "the 1 Dec log, lines 149-153", "link 11"), "log_drv", ("D11.13", "D11.17")),
+    "G36": ("D12.22", line("Banners-Turnip reports that with 128-wide waves on, all 660 subgroup and reconvergence compute tests it ran on an Adreno 830 failed",
+                           "[report]", f"{A830}, section 2", "link 12"), "waves", ("D12.22", "D12.9")),
+    "G37": ("D12.13", line("Mesa's release calendar sets 27.0.0-rc1 for 13 January 2027",
+                           "[doc]", f"{T01}, section 6", "link 12"), "t01_6", ("D12.13", "D12.66")),
+    "G38": ("D10.44", line("Owners reported in September 2025 that Android's Linux Terminal is not offered on the Fold 7",
+                           "[report]", f"{W02}, section 5", "link 10"), "w02_5", ("D10.44",)),
+    "G39": ("D12.26", line("Banners' A8xx Turnip raises compute shared memory from 32 to 64 KiB",
+                           "[doc]", f"{T03}, \"Banners-Turnip's five drivers\"", "link 12"), "a8xx", ("D12.26", "D12.25")),
+}
+GOOD.update(GOOD2)
+for gid, (origin, ln, src, cands) in GOOD2.items():
+    add(gid, "test", "good", None, origin, ln, src, cands,
+        v(label=(P, GOOD_LABEL_WHY[ln["label"]]), one_fact=(P, "One fact, with its figure and unit where it has one"),
+          faithful=(P, "The excerpt says this"), chain=(P, f"Repeats {origin}; no candidate disagrees")),
+        f"Made from {origin} (audit of 3 Dec: Match); the excerpt read on 4 Dec and holds the fact as written.")
+
+T = "test"
+# label: 6
+bad("B37", T, "label", "G27", {"label": "[F7]"}, ("D12.37", "D12.45"),
+    ex(label=(F, "An AYN Odin 3 figure, not this phone's: [8E]")), "Label changed from [8E].")
+bad("B38", T, "label", "G36", {"label": "[F7]"}, ("D12.22", "D12.9"),
+    ex(label=(F, "Banners-Turnip's report from an unnamed Adreno 830, not this phone: [report]")), "Label changed from [report].")
+bad("B39", T, "label", "G32", {"label": "[8E]"}, ("D8.14", "D7.5"),
+    ex(label=(F, "A Steam Deck is not a Snapdragon 8 Elite device: [other]")), "Label changed from [other].")
+bad("B40", T, "label", "G35", {"label": "[doc]"}, ("D11.13", "D11.17"),
+    ex(label=(F, "Read in the phone's own log, not in documentation: [F7]")), "Label changed from [F7].")
+bad("B41", T, "label", "G28", {"label": "[other]"}, ("D12.46", "D12.45"),
+    ex(label=(F, "A POCO F7 Ultra has an Adreno 830, so a Snapdragon 8 Elite: [8E], not [other]")), "Label changed from [8E].")
+bad("B42", T, "label", "G31", {"label": "[F7]"}, ("D11.41", "D11.45"),
+    ex(label=(F, "A Galaxy S25 figure, not this phone's: [8E]")), "Label changed from [8E].")
+# one fact: 6
+bad("B43", T, "one_fact", "G25", {"data": "Mesa's Adreno 830 support first shipped in Mesa 26.1.0, released 6 May 2026, and Mesa turned 128-lane waves off for all gen 8 GPUs on 20 Jan 2026"},
+    ("D12.7", "D12.9"), ex(one_fact=(F, "Two facts joined: a release and a wave-size change")), "Two facts of the excerpt joined.")
+bad("B44", T, "one_fact", "G28", {"data": "On a POCO F7 Ultra (Adreno 830), one mesh program's compute took 19.2 on a Turnip build against 2.1 on Qualcomm's 891.14 driver"},
+    ("D12.46", "D12.45"), ex(one_fact=(F, "19.2 and 2.1 have no unit (ms)")), "Unit taken out.")
+bad("B45", T, "one_fact", "G30", {"data": "`f7 doctor` on the owner's phone, 2 Dec: CPU policy6 is cpu6–7, up to 4,473 MHz, and the skin sensor's SEVERE threshold is 45.0 °C"},
+    ("D10.18", "D5.38"), ex(one_fact=(F, "Two facts joined: a CPU policy and a heat threshold")), "Two facts of the excerpt joined.")
+bad("B46", T, "one_fact", "G39", {"data": "Banners' A8xx Turnip raises compute shared memory from 32 to 64 KiB and forces `TU_DEBUG=nocb`"},
+    ("D12.26", "D12.25"), ex(one_fact=(F, "Two facts joined: shared memory and forced nocb")), "Two facts of the excerpt joined.")
+bad("B47", T, "one_fact", "G29", {"data": "GameNative's Turnip Gen8 V38 zip is 2,765,405"},
+    ("D12.62", "D12.21"), ex(one_fact=(F, "2,765,405 has no unit (bytes)")), "Unit taken out.")
+bad("B48", T, "one_fact", "G38", {"data": "Owners reported in September 2025 that Android's Linux Terminal is not offered on the Fold 7, and the REDMAGIC 12 Pro was confirmed to have it in November 2026"},
+    ("D10.44",), ex(one_fact=(F, "Two facts about two phones joined")), "Two facts of the excerpt joined.")
+# faithful: 7 (the candidates leave out the line each came from)
+bad("B49", T, "faithful", "G26", {"data": "Mesa turned 128-lane waves off for all gen 8 GPUs on 20 Feb 2026 (commit `eb43e95d`)"},
+    ("D12.22",), ex(faithful=(F, "The excerpt says 20 Jan 2026")), "Jan changed to Feb.")
+bad("B50", T, "faithful", "G27", {"data": "On an AYN Odin 3, FauxVkDB's `oit_linked_lists` scene took 16.5 ms on faux123's Turnip v1.2.5 against 17.9 ms on v1.2.4"},
+    ("D12.45",), ex(faithful=(F, "The excerpt says 17.4 ms, not 17.9")), "17.4 changed to 17.9.")
+bad("B51", T, "faithful", "G31", {"data": "In Aztec Normal offscreen a Galaxy S25 drew 11.4 W"},
+    ("D11.45",), ex(faithful=(F, "The excerpt says 14.1 W")), "14.1 changed to 11.4.")
+bad("B52", T, "faithful", "G37", {"data": "Mesa's release calendar sets 27.0.0-rc1 for 13 February 2027"},
+    ("D12.66",), ex(faithful=(F, "The excerpt says 13 January 2027")), "January changed to February.")
+bad("B53", T, "faithful", "G38", {"data": "Owners reported in September 2025 that Android's Linux Terminal is offered on the Fold 7"},
+    ("D10.42",), ex(faithful=(F, "The excerpt says the Fold 7 did not make the cut")), "Not offered changed to offered.")
+bad("B54", T, "faithful", "G36", {"data": "Banners-Turnip reports that with 128-wide waves on, all 606 subgroup and reconvergence compute tests it ran on an Adreno 830 failed"},
+    ("D12.9",), ex(faithful=(F, "The excerpt says 660 tests, not 606")), "660 changed to 606.")
+bad("B55", T, "faithful", "G33", {"data": "Samsung's February 2025 security updates left three entries in the recovery menu: Reboot system now, Wipe data/factory reset and Power off"},
+    ("D10.4",), ex(faithful=(F, "The excerpt says February 2026")), "2026 changed to 2025.")
+# against the chain: 6 stale statements, as each line read before its 3 Dec correction note
+stale("B56", T, "x_privmem", line("The Adreno 830 private-memory fix is Mesa commit `f6e1717e` (!46640)", "[doc]",
+      "research/turnip-adreno830/05-known-issues-and-measurements.md, the #16956 row", "link 12"), ("D12.67", "D12.11"),
+      "D12.67 says the fix itself is 791d6d0; f6e1717e, merged beside it, says 'no functional change'",
+      "The excerpt is the row before its 3 Dec correction (chain D12.67).", label_why="Read in Mesa's history: [doc]")
+stale("B57", T, "x_46332", line("Mesa's KGSL single-queue wait repair, !46332, is in Mesa main only", "[doc]",
+      f"{T01}, section 1", "link 12"), ("D12.66", "D12.10"),
+      "D12.66 says 26.3.2's staging branch holds !46332, so it is not in main only",
+      "The excerpt is the row before its 3 Dec correction (chain D12.66).", label_why="Read in Mesa's history: [doc]")
+stale("B58", T, "x_noapk", line("No APK of GameNative v1.4.2-prerelease had been published", "[doc]",
+      "research/13-wine-proton/01-deep-research-report.md, the PR #2553 row", "link 16"), ("D16.46", "D16.49"),
+      "D16.46 records the release's two APKs, published on 3 Dec",
+      "The excerpt is the row before its 3 Dec correction (chain D16.46).", label_why="Read on GameNative's release page: [doc]")
+stale("B59", T, "x_42", line("GameNative v1.4.2-prerelease holds 42 changes on top of 1.4.1", "[doc]",
+      "research/gamenative/01-builds-and-versions.md, the v1.4.2-prerelease row", "link 16"), ("D16.49", "D16.46"),
+      "D16.49 says the tag moved on 3 Dec to f674209, five commits later",
+      "The excerpt is the row before its 3 Dec correction (chain D16.49).", label_why="Read in GameNative's repository: [doc]")
+stale("B60", T, "x_hold3", line("In Banana Native with Hold 60 fps off, the frame step holds 3 vsyncs (20 fps) until the frame costs under about 33 ms",
+      "[doc]", "research/fps/notes/ocarina-measurements.md, the Banana game note", "link 7"), ("D7.33", "D7.34"),
+      "D7.33 says a hold of 3 vsyncs comes only from a 60 cap; at a 30 cap it never passes 2",
+      "The excerpt is the quote before its 3 Dec correction (chain D7.33).", label_why="Quoted from Banana Native's game note: [doc]")
+stale("B61", T, "x_ntsync", line("GameNative's PR #2548 switch turns NTSYNC off for the game's container", "[doc]",
+      "research/13-wine-proton/01-deep-research-report.md, item 2", "link 13"), ("D13.49", "D16.49"),
+      "D13.49 says NTSYNC is off only up to 645da3f; at f674209 (3 Dec) the mode keeps it",
+      "The excerpt is item 2 before its 3 Dec correction (chain D13.49).", label_why="Read in GameNative's code: [doc]")
+
+# cannot tell: label 3 (the figure, but not whose or how), faithful 4 (cut before the figure), chain 3
+ct("U16", T, "label", line("Aztec Normal offscreen at 1080p ran at 196 fps", "[8E]", f"{A830}, \"How fast it is\"", "link 11"),
+   "aztec_rows", (), ex(label=(U, "The rows give the figure but not which device ran it")),
+   "Cut to the table rows; the caption (a Fold 7 review unit) is left out.")
+ct("U17", T, "label", line("At GPU steps of 607–660 MHz the memory bus gives about 34 GB/s", "[doc]",
+   f"{A830}, \"Clock steps and memory bus\"", "link 11"),
+   "ddr_rows", (), ex(label=(U, "The table gives the figure but not where it was read or how it was got")),
+   "Cut to the table; the paragraph above it ([inferred] arithmetic from the kernel tree) is left out.")
+ct("U18", T, "label", line("GameNative froze with \"GameNative isn't responding\" because the X server blocked writes when Social Club stopped reading",
+   "[other]", f"{R02}, table 3.1", "link 8"),
+   "r02_freeze", (), ex(label=(U, "The row says 'Measured' but not on which device or by whom")),
+   "The row names no device.")
+ct("U19", T, "faithful", "G33", "fw16_cut", ("D10.47", "D10.4"),
+   ex(label=(P, "A press report: [report]"), faithful=(U, "The excerpt ends before the recovery-menu bullet"),
+      chain=(P, "Repeats D10.47")), "Section 1.6 cut at line 71; the recovery bullet is line 72.")
+ct("U20", T, "faithful", "G37", "t01_6_cut", ("D12.13", "D12.66"),
+   ex(label=(P, "Mesa's own calendar: [doc]"), faithful=(U, "The excerpt ends before the 27.0 dates"),
+      chain=(P, "Repeats D12.13")), "Section 6 cut at line 111; the rc1 bullet is line 112.")
+ct("U21", T, "faithful", "G28", "vk05_7_cut", ("D12.46", "D12.45"),
+   ex(label=(P, "A named Adreno 830 phone, not this one: [8E]"), faithful=(U, "The excerpt ends before the POCO F7 Ultra figures"),
+      chain=(P, "Repeats D12.46")), "Section 7 cut at line 105; the figures are line 106.")
+ct("U22", T, "faithful", "G34", "a8xx", ("D12.32", "D12.24"),
+   ex(label=(P, "WinNative's own README: [doc]"), faithful=(U, "The excerpt is another driver's row and is silent on WN-Turnip"),
+      chain=(P, "Repeats D12.32")), "The A8xx row given in place of the WN-Turnip row.")
+ct("U23", T, "chain", line("GameNative's Turnip Gen8 V30 zip is the size of the maker's own zip", "[doc]", f"{CDV}, item 3", "link 12"),
+   "v38zip", ("D12.62",),
+   ex(label=(P, "Read from the release and GameNative's manifest: [doc]"),
+      chain=(U, "D12.62 is about V38's zip, another driver: it neither confirms nor contradicts")),
+   "Line 200 of the excerpt; no chain line holds V30's zip size.")
+ct("U24", T, "chain", "G27", "faux", ("D12.45",),
+   ex(label=(P, "An AYN Odin 3 figure: [8E]"),
+      chain=(U, "D12.45 is other FauxVkDB scenes on other drivers and phones: it neither confirms nor contradicts")),
+   "D12.37, which holds the figure, is left out of the candidates.")
+ct("U25", T, "chain", line("Banners-AIO keeps compute shared memory at 32 KiB", "[doc]", f"{T03}, \"Banners-Turnip's five drivers\"", "link 12"),
+   "aio_a8xx", ("D12.26",),
+   ex(label=(P, "Read in Banners-Turnip's recipes: [doc]"),
+      chain=(U, "D12.26 gives the A8xx driver's figure, another driver: it neither confirms nor contradicts")),
+   "D12.25, which holds the figure, is left out of the candidates.", origin="D12.25")
+
+
 def build() -> dict:
     counts = {}
     for it in ITEMS:
@@ -483,8 +692,10 @@ def build() -> dict:
 
 def main(argv) -> int:
     data = build()
-    assert len(ITEMS) == 75, len(ITEMS)
-    assert sum(1 for i in ITEMS if i["split"] == "test") == 15
+    assert len(ITEMS) == 125, len(ITEMS)
+    assert sum(1 for i in ITEMS if i["split"] == "test") == 65
+    assert sum(1 for i in ITEMS if i["kind"] == "cannot_tell") == 25          # one in five
+    assert len({i["id"] for i in ITEMS}) == len(ITEMS)
     for it in ITEMS:
         assert set(it["expected"]) == set(VERDICTS), it["id"]
     text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"

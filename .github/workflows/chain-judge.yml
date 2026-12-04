@@ -38,7 +38,8 @@ on:
         type: boolean
         default: true
   push:
-    paths: ["kit/f7kit/judge.py", "kit/f7kit/stager.py", "kit/judge/**", ".github/workflows/chain-judge.yml"]
+    paths: ["kit/f7kit/judge.py", "kit/f7kit/stager.py", "kit/f7kit/linechecks.py", "kit/judge/**",
+            ".github/workflows/chain-judge.yml"]
 
 permissions:
   contents: read
@@ -98,19 +99,23 @@ jobs:
         id: stage
         if: steps.due.outputs.go == 'true' && (env.MODE == 'stage' || env.MODE == 'run') && hashFiles('kit/f7kit/stager.py') != ''
         continue-on-error: true
-        run: python3 kit/judge/run.py stage --budget-credits "$(( ${CREDITS%.*} / 2 ))" --budget-minutes 60 --budget-calls 120
+        run: python3 kit/judge/run.py stage --budget-credits "$(( ${CREDITS%.*} / 2 ))" --budget-minutes 60 --budget-calls 400
       - name: Judge
         id: judge
         if: steps.due.outputs.go == 'true'
         run: |
           mode="$MODE"; [ "$mode" = "stage" ] && mode=run
-          python3 kit/judge/run.py "$mode" --budget-credits "$CREDITS" --budget-minutes 60 --budget-calls 120
+          python3 kit/judge/run.py "$mode" --budget-credits "$CREDITS" --budget-minutes 60 --budget-calls 400
       - name: The audit with the judge's verdicts
         if: always() && steps.due.outputs.go == 'true'
         run: |
           python3 kit/f7.py chain prep
           python3 kit/f7.py chain index --write
           cat chain-inbox/judge/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Check every file against its schema
+        id: validate
+        if: always() && steps.due.outputs.go == 'true'
+        run: python3 kit/judge/run.py validate
       - name: Keep the logs
         if: always() && steps.due.outputs.go == 'true'
         uses: actions/upload-artifact@v4
@@ -119,7 +124,8 @@ jobs:
           path: chain-inbox/judge
           if-no-files-found: ignore
       - name: Commit the results
-        if: always() && steps.due.outputs.go == 'true' && (github.event_name != 'workflow_dispatch' || inputs.commit)
+        # never commits a file that breaks its schema (kit/judge/schemas/)
+        if: always() && steps.due.outputs.go == 'true' && steps.validate.outcome == 'success' && (github.event_name != 'workflow_dispatch' || inputs.commit)
         run: |
           git add chain-inbox/judge chain-inbox/AUDIT.md chain-inbox/audit.json
           for d in chain-inbox/*-queue-*; do [ -d "$d" ] && git add "$d"; done

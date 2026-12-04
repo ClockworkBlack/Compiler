@@ -1,6 +1,6 @@
 {
  "note": "The variant every run uses; 'measure' grades the golden set once per variant. Chosen by the measured cost among the variants that pass the gate (chain-inbox/judge/REPORT.md, 'Variants measured').",
- "variant": "b15",
+ "variant": "b5",
  "variants": {
   "b5": {
    "batch": 5
@@ -9,5 +9,5 @@
    "batch": 15
   }
  },
- "chosen": "b15: passed the gate on 4 Dec (test split 93/93/93/100 %) at 1.71 credits, against b5's fail at 2.91"
+ "chosen": "b5: the variant that passed the gate with prompt j4 on 4 Dec (test split 93/93/100/93 %, 2.81 credits); b15 is cheaper (1.88) but failed that run on one fact and label, and passed only with j2"
 }
