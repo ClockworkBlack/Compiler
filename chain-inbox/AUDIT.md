@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 3964; pass: 3964; fail: 0.
-- Lines that touch an existing chain line (compare them first): 1647.
+- Staged lines: 3971; pass: 3971; fail: 0.
+- Lines that touch an existing chain line (compare them first): 1653.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -1500,6 +1500,12 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | TZD11 | `chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:35` | names lines that no longer stand: C1.8; touches C1.8, C7.3: compare before folding in |
 | TZD12 | `chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:36` | touches D7.13: compare before folding in |
 | TZD13 | `chain-inbox/2026-12-04-queue-labels/research-fps-link16-01.md:37` | touches D8.9: compare before folding in |
+| UCD1 | `chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:18` | touches D7.33: compare before folding in |
+| UCD2 | `chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:19` | touches D3.8, D6.9: compare before folding in |
+| UCD3 | `chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:20` | touches D3.8: compare before folding in |
+| UCD4 | `chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:21` | touches D18.22: compare before folding in |
+| UCD5 | `chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:22` | touches D7.8, S17.33: compare before folding in |
+| UCD6 | `chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md:23` | touches D1.12: compare before folding in |
 | TWD1 | `chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:27` | touches S11.4: compare before folding in |
 | TWD2 | `chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:28` | touches D7.11: compare before folding in |
 | TWD3 | `chain-inbox/2026-12-04-queue-labels/research-fps-link18-01.md:29` | touches D7.11: compare before folding in |
@@ -1817,7 +1823,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 | research/13-wine-proton | 0 | 5 | 3 |
 | research/14-gemini-measurement-gaps | 39 | 0 | 7 |
 | research/adreno-830 | 0 | 166 | 46 |
-| research/fps | 0 | 3 | 19 |
+| research/fps | 0 | 0 | 19 |
 | research/gamenative | 0 | 9 | 2 |
 | research/memory-maps | 0 | 9 | 3 |
 | research/objects | 0 | 68 | 9 |
@@ -1839,4 +1845,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-queue-labels | 0 | 0 | 0 |
 | chain-inbox/2026-12-04-queue-mesa-link12 | 0 | 0 | 2 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 42 | 584 | 312 |
+| all | 42 | 581 | 312 |

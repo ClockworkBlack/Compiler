@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**3,722 staged lines** wait, 0 of them failing the audit; 153 name no link. Not counted here: 50 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 57 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**3,725 staged lines** wait, 0 of them failing the audit; 153 name no link. Not counted here: 54 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 57 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -53,22 +53,22 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 |---|---|---|---|---|---|---|
 | 1 | 33 | 25 · 6 · 2 | 2026-12-04-queue-labels (18), 2026-12-04-queue (14), 2026-12-04-gemini-measurement-gaps (1) | 59,985 B | - | D1.4, D1.8, D1.9, D1.10, D1.11, D1.12, D1.14, D1.21 … |
 | 2 | 28 | 22 · 6 · 0 | 2026-12-04-queue (24), 2026-12-04-queue-labels (4) | 17,163 B | - | D2.7, D2.9, D2.16, D2.17, D2.20, D2.22, D2.34, L2.1 … |
-| 3 | 73 | 60 · 11 · 2 | 2026-12-04-queue-labels (48), 2026-12-04-queue (25) | 63,889 B | - | D3.4, D3.5, D3.7, D3.8, D3.9, D3.10, D3.11, D3.12 … |
+| 3 | 74 | 61 · 11 · 2 | 2026-12-04-queue-labels (49), 2026-12-04-queue (25) | 63,889 B | - | D3.4, D3.5, D3.7, D3.8, D3.9, D3.10, D3.11, D3.12 … |
 | 4 | 46 | 35 · 10 · 1 | 2026-12-04-queue (33), 2026-12-04-queue-labels (10), 2026-12-04-gemini-measurement-gaps (3) | 56,566 B | - | D4.4, D4.5, D4.11, D4.13, D4.14, D4.23, D4.27, D4.29 … |
-| 5 | 518 | 401 · 88 · 18 | 2026-12-04-queue-labels (232), 2026-12-04-queue (144), 2026-12-04-gemini-research (67) | 56,517 B | 3 | D5.1, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9, D5.10 … |
-| 6 | 35 | 23 · 9 · 3 | 2026-12-04-queue-labels (18), 2026-12-04-queue (16), 2026-12-04-merged-branches (1) | 11,651 B | 1 | D6.1, D6.5, D6.8, D6.9, D6.10, D6.17, D6.23, D6.29 … |
-| 7 | 344 | 268 · 63 · 10 | 2026-12-04-queue-labels (149), 2026-12-04-queue (129), 2026-12-04-gemini-research (28) | 56,386 B | 2 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
+| 5 | 517 | 401 · 87 · 18 | 2026-12-04-queue-labels (231), 2026-12-04-queue (144), 2026-12-04-gemini-research (67) | 56,517 B | 3 | D5.1, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9, D5.10 … |
+| 6 | 34 | 22 · 9 · 3 | 2026-12-04-queue-labels (17), 2026-12-04-queue (16), 2026-12-04-merged-branches (1) | 11,651 B | 1 | D6.1, D6.5, D6.8, D6.9, D6.10, D6.17, D6.23, D6.29 … |
+| 7 | 347 | 270 · 64 · 10 | 2026-12-04-queue-labels (152), 2026-12-04-queue (129), 2026-12-04-gemini-research (28) | 56,386 B | 2 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
 | 8 | 97 | 71 · 23 · 3 | 2026-12-04-queue (78), 2026-12-04-queue-labels (17), 2026-12-04-merged-branches (2) | 56,757 B | - | D8.1, D8.2, D8.9, D8.10, D8.12, D8.14, D8.15, D8.16 … |
 | 9 | 64 | 45 · 14 · 4 | 2026-12-04-queue (30), 2026-12-04-queue-labels (15), 2026-12-04-gemini-research (8) | 36,700 B | - | O9.1, O9.2, O9.3, O9.4, O9.5, O9.6, O9.8, O9.10 … |
 | 10 | 234 | 201 · 21 · 9 | 2026-12-04-queue (93), 2026-12-04-queue-labels (78), 2026-12-04-gemini-research (35) | 56,331 B | 1 | D10.4, D10.11, D10.12, D10.14, D10.15, D10.16, D10.18, D10.19 … |
-| 11 | 226 | 181 · 39 · 5 | 2026-12-04-queue (160), 2026-12-04-queue-labels (40), 2026-12-04-gemini-research (13) | 56,359 B | 1 | D11.3, D11.6, D11.8, D11.9, D11.10, D11.12, D11.13, D11.14 … |
-| 12 | 745 | 657 · 75 · 13 | 2026-12-04-queue (589), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (24) | 56,355 B | 4 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
+| 11 | 227 | 181 · 40 · 5 | 2026-12-04-queue (160), 2026-12-04-queue-labels (41), 2026-12-04-gemini-research (13) | 56,359 B | 1 | D11.3, D11.5, D11.6, D11.8, D11.9, D11.10, D11.12, D11.13 … |
+| 12 | 744 | 656 · 75 · 13 | 2026-12-04-queue (589), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (23) | 56,355 B | 4 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
 | 13 | 487 | 425 · 56 · 6 | 2026-12-04-queue (470), 2026-12-04-queue-labels (12), pool (3) | 56,333 B | 3 | D13.1, D13.2, D13.9, D13.10, D13.12, D13.14, D13.15, D13.16 … |
 | 14 | 638 | 536 · 76 · 26 | 2026-12-04-queue (635), 2026-12-04-queue-labels (3) | 56,417 B | 4 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 97 | 70 · 23 · 4 | 2026-12-04-queue (92), 2026-12-04-queue-labels (5) | 56,363 B | - | D15.1, D15.2, D15.4, D15.6, D15.7, D15.8, D15.13, D15.15 … |
 | 16 | 67 | 59 · 8 · 0 | 2026-12-04-queue (49), 2026-12-04-queue-labels (15), 2026-12-04-merged-branches (2) | 56,333 B | - | D16.1, D16.4, D16.5, D16.7, D16.8, D16.9, D16.10, D16.12 … |
-| 17 | 147 | 118 · 27 · 2 | 2026-12-04-queue (119), 2026-12-04-queue-labels (28) | 56,333 B | 1 | D17.1, D17.2, D17.3, D17.6, D17.7, D17.8, D17.9, D17.10 … |
-| 18 | 245 | 205 · 34 · 6 | 2026-12-04-queue-labels (114), 2026-12-04-queue (110), 2026-12-04-gemini-research (7) | 56,324 B | 2 | D18.3, D18.4, D18.7, D18.12, D18.13, D18.14, D18.15, D18.16 … |
+| 17 | 148 | 119 · 27 · 2 | 2026-12-04-queue (119), 2026-12-04-queue-labels (29) | 56,333 B | 1 | D17.1, D17.2, D17.3, D17.6, D17.7, D17.8, D17.9, D17.10 … |
+| 18 | 246 | 206 · 34 · 6 | 2026-12-04-queue-labels (115), 2026-12-04-queue (110), 2026-12-04-gemini-research (7) | 56,324 B | 2 | D18.3, D18.4, D18.7, D18.12, D18.13, D18.14, D18.15, D18.16 … |
 | 19 | 508 | 457 · 49 · 2 | 2026-12-04-queue (503), 2026-12-04-queue-labels (4), 2026-12-04-gemini-measurement-gaps (1) | 56,356 B | 3 | D19.1, D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9 … |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
@@ -165,8 +165,8 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | O12.2 | live | QDL2, QEL1, WML2, WNL2, WPO1, WTL1 … (21) | The GTA V driver A/B once a version runs: A, V30 as GameNative sets it; B, a Banners-AIO of 24 Nov or later with TU_DEBUG=noconform,nolrz; B2, B with LRZ on; C, |
 | D13.23 | live | VRD1, VRL1, VRO1, VTD1, VTL1, VTO1 … (21) | The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, atomics, lrcpc, ilrcpc (LRCPC2), usca |
 | D7.23 | live | TKD7, TSD6, TXD1, TXD2, TXD27, UBD5 … (20) | The memory-map crash. Linux allows a process 65,530 memory maps by default, and Qualcomm's driver fills them with host blocks, about 2.6 per pipeline. Without B |
+| C7.1 | live | GML3, QAD22, QAL4, QAL5, QAO1, QAO2 … (20) | Ocarina: only 60, 30 and 20 are real caps; 30 in light scenes, 20 before open areas (airflow or a cooler for 30 minutes outdoors) |
 | D8.16 | live | QDD1, VUD11, VUD12, VUD6, VUD7, VUD8 … (20) | Wine's `services.exe` starts a service with a fresh environment and keeps exactly three FEX variables, `FEX_APP_DATA_LOCATION`, `FEX_APP_CONFIG_LOCATION` and `F |
-| C7.1 | live | GML3, QAD22, QAL4, QAL5, QAO1, QAO2 … (19) | Ocarina: only 60, 30 and 20 are real caps; 30 in light scenes, 20 before open areas (airflow or a cooler for 30 minutes outdoors) |
 | D12.60 | live | QDD15, QEL1, WID27, WIL3, WLD20, WLL4 … (19) | V30 is mesa-tu8 gen8 (still d185f62a24 on 3 Dec) with text edits only: Mesa main of 25 Apr 2026 plus 15 fork commits, none on LRZ or binning. It has the flushal |
 | D14.6 | live | VFD13, VFD14, VFD20, VFD21, VFD24, VGD3 … (18) | In tiler mode DXVK records each render pass into a secondary command buffer, so a later clear, discard or resolve can still change its load and store operations |
 | D14.19 | live | VHD11, VHD12, VHD7, VHL1, VID3, VID4 … (17) | DXVK's state cache was removed in 2.7; GameNative's 2.4.1-gplasync keeps it with DXVK_GPLASYNCCACHE=1, and gplasync dropped that option in v2.7-1. DXVK 3.0 adde |

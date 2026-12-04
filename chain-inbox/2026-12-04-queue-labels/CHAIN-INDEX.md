@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 23; cited by the chain: 0; not cited: 23.
+- Files: 25; cited by the chain: 0; not cited: 25.
 - Sections: 0; in the chain: 0; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -20,9 +20,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-fps-link10-01.md`: research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - `research-fps-link10-02.md`: research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
 - `research-fps-link11-01.md`: research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
+- `research-fps-link12.md`: research/fps, link 12: the Turnip KGSL zero-timeout figures
 - `research-fps-link13-01.md`: research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
 - `research-fps-link13-02.md`: research/fps, link 13: the translation stack's dead ends and the earlier GTA V ledger (time, measurements, settings, FEX, A/B list, raw leads, inconsistencies)
 - `research-fps-link16-01.md`: research/fps, link 16: GameNative's state note, its check, and three open-question lists
+- `research-fps-link17-01.md`: research/fps, link 17: Banana Native's frame-rate settings table and GTA V's in-game settings
 - `research-fps-link18-01.md`: research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
 - `research-fps-link18-02.md`: research/fps, link 18: the prior Ocarina ledger's memory, upscaler and shader rows, and two fact-checks
 - `research-fps-link3.md`: research/fps, link 3: sibling Ocarina runners on the Adreno 830, and the memory check
@@ -112,6 +114,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 10 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
+### research-fps-link12.md
+
+- **Title:** research/fps, link 12: the Turnip KGSL zero-timeout figures
+- **Labels used:** none
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
+
 ### research-fps-link13-01.md
 
 - **Title:** research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
@@ -132,6 +141,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [8E] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 9 sections read; staged 13 data, 2 logic, 0 open items (not in the chain yet)
+
+### research-fps-link17-01.md
+
+- **Title:** research/fps, link 17: Banana Native's frame-rate settings table and GTA V's in-game settings
+- **Labels used:** [other] [doc] [vendor] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 2 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link18-01.md
 

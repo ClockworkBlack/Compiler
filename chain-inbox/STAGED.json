@@ -2,12 +2,12 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 169,
-  "sections": 1837,
-  "data": 2691,
-  "logic": 361,
+  "slices": 171,
+  "sections": 1840,
+  "data": 2697,
+  "logic": 362,
   "open": 173,
-  "checked_src": 1368,
+  "checked_src": 1372,
   "checked_repo": 310,
   "contradictions": 28
  },
@@ -104382,7 +104382,7 @@
       }
      ],
      "source_text": "[adreno-830/notes/horizon](../../research/adreno-830/notes/horizon.md), \"Claims\"",
-     "belongs_to": "link 12; adds to D12.10 (\"26.3.1 has no A8xx line\"): these three are generic Turnip lines",
+     "belongs_to": "link 12; adds to D12.10 (\"26.3.1 has no A8xx line\"): these three are generic Turnip lines; staged again as XPD24",
      "links": [
       12
      ],
@@ -107777,7 +107777,7 @@
       }
      ],
      "source_text": "[fps/notes/verification/cross-android17-platform.verify](../../research/fps/notes/verification/cross-android17-platform.verify.md), \"Verdicts\"",
-     "belongs_to": "link 7; adds to D7.29 (its per-process r1 limiter, now with the example's numbers and the kill rule)",
+     "belongs_to": "link 7; adds to D7.29 (its per-process r1 limiter, now with the example's numbers and the kill rule); overlaps TRD24 (the first release's per-process example: 8,192 MiB plus 4,096 MiB of swap from a MemTotal of 14,336 MiB, a kill 30 s after the sum is passed)",
      "links": [
       7
      ],
@@ -108712,7 +108712,7 @@
       }
      ],
      "source_text": "[fps/notes/gap-gtav-enhanced](../../research/fps/notes/gap-gtav-enhanced.md), \"A. GameNative telemetry for GTA V Enhanced, 180 days to 1 Dec 2026 (uncontrolled)\"",
-     "belongs_to": "link 8; the Enhanced twin of D1.8 (Legacy's figures); beside D8.48 (GameNative's own PR calls Enhanced \"wired but never run\")",
+     "belongs_to": "link 8; the Enhanced twin of D1.8 (Legacy's figures); beside D8.48 (GameNative's own PR calls Enhanced \"wired but never run\"); overlaps XYD9 (the Fold 7 row: 67 sessions, 57 % playable, median 108)",
      "links": [
       8
      ],
@@ -108823,6 +108823,35 @@
      ]
     }
    ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-fps-link12.md",
+   "slice": "research-fps-link12",
+   "prefix": "UD",
+   "title": "research/fps, link 12: the Turnip KGSL zero-timeout figures",
+   "sections": [
+    {
+     "section": "Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026)",
+     "source": [
+      {
+       "file": "research/fps/notes/gtav-translation-stack.md",
+       "section": "",
+       "heading": "Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026)",
+       "found_at_line": 120
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D12.23",
+      "D12.66",
+      "D15.20",
+      "D15.21",
+      "D17.6"
+     ]
+    }
+   ],
+   "lines": []
   },
   {
    "file": "chain-inbox/2026-12-04-queue-labels/research-fps-link13-01.md",
@@ -109782,7 +109811,7 @@
       }
      ],
      "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.38: on one handheld the median moves 34 to 58 between two titles of the same game, so the 30–32 cluster is a setting or a cap, not hardware",
+     "belongs_to": "link 7; adds to D7.38: on one handheld the median moves 34 to 58 between two titles of the same game, so the 30–32 cluster is a setting or a cap, not hardware; overlaps TTD7 (the third GTA V title's AYN Thor and Odin 3 rows)",
      "links": [
       7
      ],
@@ -109810,7 +109839,7 @@
       }
      ],
      "source_text": "[fps/notes/gtav-measurements](../../research/fps/notes/gtav-measurements.md), \"Claims\"",
-     "belongs_to": "link 7; adds to D7.13 and TZD10 (staged): a fourfold spread on one GPU, so the Fold 7's 108 says nothing about gameplay",
+     "belongs_to": "link 7; adds to D7.13 and TZD10 (staged): a fourfold spread on one GPU, so the Fold 7's 108 says nothing about gameplay; overlaps TTD5 (the Enhanced telemetry's nubia NX789J, OnePlus PLQ110, Lenovo TB322FC and HONOR Magic7 Pro rows)",
      "links": [
       7
      ],
@@ -110169,7 +110198,7 @@
       }
      ],
      "source_text": "[fps/notes/gtav-translation-stack](../../research/fps/notes/gtav-translation-stack.md), \"GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026\"",
-     "belongs_to": "link 8; adds to D1.9 and TPD9 (staged): the Rockstar overlay costs GPU time and long frames, not only CPU",
+     "belongs_to": "link 8; adds to D1.9 and TPD9 (staged): the Rockstar overlay costs GPU time and long frames, not only CPU; staged again as TVD1",
      "links": [
       8
      ],
@@ -110742,7 +110771,7 @@
       }
      ],
      "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 14",
-     "belongs_to": "link 13; next to D13.21 (FEX-2611's own Arxan note); the reduced-precision path matters only with x87 reduced precision on (Intermediate sets it, D17.21)",
+     "belongs_to": "link 13; next to D13.21 (FEX-2611's own Arxan note); the reduced-precision path matters only with x87 reduced precision on (Intermediate sets it, D17.21); overlaps WED8 (the reduced-precision x87 inlining of FEX-2604 to FEX-2607)",
      "links": [
       13
      ],
@@ -111315,7 +111344,7 @@
       }
      ],
      "source_text": "[fps/notes/gtav-gamenative-state](../../research/fps/notes/gtav-gamenative-state.md), \"Claims\"",
-     "belongs_to": "link 7; adds to TRD21 (staged; 29 Nov: S25 Ultra 194) and D7.13",
+     "belongs_to": "link 7; adds to TRD21 (staged; 29 Nov: S25 Ultra 194) and D7.13; overlaps TYD2 (the Galaxy S25 Ultra and AYN Odin 3 rows) and TTD4 (the Galaxy S25+ and S25 Edge rows)",
      "links": [
       7
      ],
@@ -111441,6 +111470,268 @@
      "belongs_to": "link 17 (S17.6)",
      "links": [
       17
+     ]
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-fps-link17-01.md",
+   "slice": "research-fps-link17-01",
+   "prefix": "UC",
+   "title": "research/fps, link 17: Banana Native's frame-rate settings table and GTA V's in-game settings",
+   "sections": [
+    {
+     "section": "Every frame-rate or pacing setting (exact names)",
+     "source": [
+      {
+       "file": "research/fps/notes/ocarina-banana-state.md",
+       "section": "",
+       "heading": "Every frame-rate or pacing setting (exact names)",
+       "found_at_line": 159
+      }
+     ],
+     "staged_as": [
+      "TFD3",
+      "TPD2",
+      "TPD4",
+      "TSD7",
+      "UCD1",
+      "UCD2",
+      "UCD3",
+      "UCD4",
+      "YAD20",
+      "YED7"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D18.20",
+      "D18.22",
+      "D18.23",
+      "D18.25",
+      "D3.1",
+      "D3.22",
+      "D3.23",
+      "D3.8",
+      "D6.29",
+      "D6.9",
+      "D7.3",
+      "D7.33"
+     ]
+    },
+    {
+     "section": "8. In-game settings",
+     "source": [
+      {
+       "file": "research/fps/notes/prior-gtav.md",
+       "section": "8",
+       "heading": "",
+       "found_at_line": 139
+      }
+     ],
+     "staged_as": [
+      "UCD5",
+      "UCD6",
+      "YED1",
+      "YED2",
+      "YED3",
+      "YED4",
+      "YFD13"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D1.12",
+      "D1.20",
+      "D1.9",
+      "D8.12",
+      "S17.33"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "UCD1",
+     "kind": "D",
+     "line": 18,
+     "text": "Banana Native's **Full game speed** (frame-rate decoupling, `DM_FPS_DECOUPLE`, default 1) works only in games whose profile opts in with an `fps_decouple` row (`docs/env_switches.tsv` line 74 at v0.3.54, `41b24b42ee`, public mirror Kaoz625/BananaNative, read 4 Dec 2026); Ocarina's profile (`dm/games/0400486024DEC000/game.tsv`, same tag) has no `fps_decouple` row, so the switch does nothing for it.",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/fps/notes/ocarina-banana-state.md",
+       "section": "",
+       "heading": "Every frame-rate or pacing setting (exact names)",
+       "found_at_line": 159
+      }
+     ],
+     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
+     "belongs_to": "link 18; adds to XXL4 (staged: Ocarina's speed follows its frame rate) and D7.33",
+     "links": [
+      18
+     ],
+     "chain_ids": [
+      "D7.33"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UCD2",
+     "kind": "D",
+     "line": 19,
+     "text": "Ocarina's **Full vegetation** off measured 41.0 ms of GPU a frame against 42.7 ms on, at the Kokiri Forest path, Quality, on an Adreno 840 phone with Qualcomm 842.44 (12 Nov 2026, Banana Native's game note at v0.3.54, `dm/games/0400486024DEC000/README.md` lines 46 and 67, read 4 Dec 2026).",
+     "label": "[other]",
+     "labels": [
+      "[other]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/fps/notes/ocarina-banana-state.md",
+       "section": "",
+       "heading": "Every frame-rate or pacing setting (exact names)",
+       "found_at_line": 159
+      }
+     ],
+     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
+     "belongs_to": "link 3; adds to D3.8 and D6.9; staged again as TYD1",
+     "links": [
+      3
+     ],
+     "chain_ids": [
+      "D3.8",
+      "D6.9"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UCD3",
+     "kind": "D",
+     "line": 20,
+     "text": "Banana Native has a fourth resolution level, \"Max performance\", not offered to players: 37.2 ms of GPU a frame (25.6 fps) against Performance 39.0 ms (24.4 fps) and Quality 42.7 ms (22 fps), same spot and phone as UCD2 (game note at v0.3.54, lines 46 and 67, read 4 Dec 2026).",
+     "label": "[other]",
+     "labels": [
+      "[other]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/fps/notes/ocarina-banana-state.md",
+       "section": "",
+       "heading": "Every frame-rate or pacing setting (exact names)",
+       "found_at_line": 159
+      }
+     ],
+     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
+     "belongs_to": "link 3; adds to D3.8 and YAD19 (staged: the resolution presets)",
+     "links": [
+      3
+     ],
+     "chain_ids": [
+      "D3.8"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UCD4",
+     "kind": "D",
+     "line": 21,
+     "text": "Ocarina's **Unlocked frame rate** (Game options, off) \"does not raise fps\", so the profile keeps it off (game note at v0.3.54, line 46, read 4 Dec 2026).",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/fps/notes/ocarina-banana-state.md",
+       "section": "",
+       "heading": "Every frame-rate or pacing setting (exact names)",
+       "found_at_line": 159
+      }
+     ],
+     "source_text": "[fps/notes/ocarina-banana-state](../../research/fps/notes/ocarina-banana-state.md), \"Every frame-rate or pacing setting (exact names)\"",
+     "belongs_to": "link 18; adds to D18.22",
+     "links": [
+      18
+     ],
+     "chain_ids": [
+      "D18.22"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UCD5",
+     "kind": "D",
+     "line": 22,
+     "text": "GTA V's `-frameLimit` start option, with VSync on, caps the frame rate at a fraction of the refresh rate (the 30 fps lock kind), so report 01 took `-frameLimit 2` out of its `commandline.txt`; no source for the option's behaviour is given in report 01 or the ledger: it needs a game-side reference or a test.",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/fps/notes/prior-gtav.md",
+       "section": "8",
+       "heading": "",
+       "found_at_line": 139
+      }
+     ],
+     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 8",
+     "belongs_to": "link 17; adds to S17.33 (the game's VSync off) and D7.8",
+     "links": [
+      17
+     ],
+     "chain_ids": [
+      "D7.8",
+      "S17.33"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UCD6",
+     "kind": "D",
+     "line": 23,
+     "text": "GTA V Enhanced's stated PC minimum includes a 4 GB GPU (GTX 1630 or RX 6400 class), beside 8 GB of RAM and 105 GB on an SSD (system requirements as report 01 read them, Nov 2026, via a third-party requirements page).",
+     "label": "[vendor]",
+     "labels": [
+      "[vendor]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/fps/notes/prior-gtav.md",
+       "section": "8",
+       "heading": "",
+       "found_at_line": 139
+      }
+     ],
+     "source_text": "[fps/notes/prior-gtav](../../research/fps/notes/prior-gtav.md), section 8",
+     "belongs_to": "link 8; adds to D1.12 and YFD13 (staged: the 8 GB RAM minimum)",
+     "links": [
+      8
+     ],
+     "chain_ids": [
+      "D1.12"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "UCL1",
+     "kind": "L",
+     "line": 29,
+     "text": "On the Fold 7 Ocarina has no switch that keeps game speed at low frame rates: where a scene runs under the 20 fps step (the porch at 11–12 fps in the runs of 3–4 Dec), the game itself runs slow, so a floor test there measures slow motion as well as low fps.",
+     "from_chain": [],
+     "from_staged": [
+      "HD44",
+      "UCD1",
+      "XXL4"
+     ],
+     "belongs_to": "link 7 (C7.1)",
+     "links": [
+      7
      ]
     }
    ]
@@ -112261,7 +112552,7 @@
       }
      ],
      "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 4",
-     "belongs_to": "link 18; adds to D18.12 and C6.2 (Full vegetation off is part of Recommended and the frame-rate profile; its gain is small)",
+     "belongs_to": "link 18; adds to D18.12 and C6.2 (Full vegetation off is part of Recommended and the frame-rate profile; its gain is small); staged again as TYD1",
      "links": [
       18
      ],
@@ -112275,9 +112566,9 @@
      "id": "TWL1",
      "kind": "L",
      "line": 51,
-     "text": "On the same-chip handheld the light scenes held 30 at thermal status 3 with 7–9 ms to spare at every third report, but that handheld has a fan; the Fold 7 at status 3 has logged its GPU clock far lower (D5.3), so these readings say the light-scene target is reachable on a cool phone, not that it survives the Fold 7's heat [inferred]",
+     "text": "On the same-chip handheld the light scenes held 30 at thermal status 3 with 7–9 ms to spare at every third report, but that handheld has a fan; the Fold 7 at status 2 has already logged its GPU at 342–607 MHz in play (D11.5), so these readings say the light-scene target is reachable on a cool phone, not that it survives the Fold 7's heat [inferred]",
      "from_chain": [
-      "D5.3",
+      "D11.5",
       "D6.8"
      ],
      "from_staged": [
@@ -112600,7 +112891,7 @@
       }
      ],
      "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 7",
-     "belongs_to": "link 7; adds to D7.23 (what fills the maps) and D3.11 (the 66,085)",
+     "belongs_to": "link 7; adds to D7.23 (what fills the maps) and D3.11 (the 66,085); overlaps YOD1 (issue #357's map counts: 66,085 in all, scudo 14,060, kgsl 9,069, dma-buf 3,360)",
      "links": [
       7
      ],
@@ -112826,7 +113117,7 @@
       }
      ],
      "source_text": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 8",
-     "belongs_to": "link 3; adds to YAD20 (staged: Banana's Native upscaler costs 6 ms on an Adreno 840)",
+     "belongs_to": "link 3; adds to YAD20 (staged: Banana's Native upscaler costs 6 ms on an Adreno 840); overlaps TWD17 (Anka's bilinear stand-in for the upscaler: 127.4 to 92.9 ms of GPU a frame)",
      "links": [
       3
      ],
@@ -113716,7 +114007,7 @@
       }
      ],
      "source_text": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"Verdict table\"",
-     "belongs_to": "link 18; adds to TKD6 (staged: the 50 % map gate) and D7.23",
+     "belongs_to": "link 18; adds to TKD6 (staged: the 50 % map gate) and D7.23; overlaps XZD11 (the Galaxy S25 on Turnip: free memory under 1 GB, up to 2,500 major page faults a frame, 17.7–19.4 ms after the fix), re-read here at the source",
      "links": [
       18
      ],
@@ -113773,7 +114064,7 @@
       }
      ],
      "source_text": "[fps/notes/verification/cross-memory-stability.verify](../../research/fps/notes/verification/cross-memory-stability.verify.md), \"New findings (not in the researcher's notes, or correcting them)\"",
-     "belongs_to": "link 7; adds to D7.29 and TSD18 (staged: Samsung has not said when)",
+     "belongs_to": "link 7; adds to D7.29 and TSD18 (staged: Samsung has not said when); overlaps TTD29 (Google's post of 19 Aug 2026: the limits start on Pixel devices, other makers over the coming year)",
      "links": [
       7
      ],

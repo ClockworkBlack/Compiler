@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 46; cited by the chain: 23; not cited: 23.
 - Sections: 494; in the chain: 146; not cited yet: 348.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 3 need a label first, 326 staged in `chain-inbox/` (read, waiting to be folded in), 19 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 329 staged in `chain-inbox/` (read, waiting to be folded in), 19 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -572,10 +572,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Summary | **not cited yet**; staged as YBD5 |
 | Claims | D13.3, D13.9 |
 | Verbatim quotes (25 words or fewer) | D13.57 |
-| Measurement tables | **not cited yet**; staged as TUD28, TUD29, YBD5 |
+| Measurement tables | **not cited yet**; staged as TUD28, TUD29, YBD5, research-fps-link12 |
 | · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | **not cited yet**; staged as TUD28 |
 | · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | **not cited yet**; staged as YBD5 |
-| · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | **not cited yet** |
+| · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | **not cited yet**; staged as research-fps-link12 |
 | · ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose) | **not cited yet**; staged as TUD29 |
 | Candidate A/B items for GTA V, ranked by evidence | **not cited yet**; staged as VWD2 |
 | Levers | **not cited yet**; staged as TUD30 |
@@ -621,7 +621,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · A. Banana Native, Ocarina, same SoC (Adreno 830), Qualcomm system driver | **not cited yet**; staged as TWD5 |
 | · B. Lever effects | **not cited yet**; staged as TMD4, TYD5 |
 | · C. Sibling runners on Adreno 830 | **not cited yet**; staged as TRD17, UBD1, UBD2, UBD3 … |
-| Every frame-rate or pacing setting (exact names) | **not cited yet** |
+| Every frame-rate or pacing setting (exact names) | **not cited yet**; staged as TFD3, UCD1, UCD2, UCD3 … |
 | Levers | **not cited yet**; staged as TPD1, TPD2, TPD3, TPD4 |
 | Contradictions with the earlier reports | **not cited yet**; staged as XSD1 |
 | Dead ends | **not cited yet**; staged as TWD6, TWD7 |
@@ -697,7 +697,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 5. FEX and CPU translation settings | **not cited yet**; staged as research-fps-link13-02 |
 | · 6. DXVK, VKD3D-Proton and presentation | **not cited yet**; staged as YCD3, YCD4, YCD5 |
 | · 7. Vulkan driver and firmware | **not cited yet**; staged as YAD34, YAD35 |
-| · 8. In-game settings | **not cited yet** |
+| · 8. In-game settings | **not cited yet**; staged as UCD5, UCD6 |
 | · 9. Phone, Android and Samsung settings | **not cited yet**; staged as TTD9 |
 | · 10. Frame cap strategy | **not cited yet**; staged as TRD20 |
 | · 11. A/B list, protocols and pass/fail rules | **not cited yet**; staged as research-fps-link13-02 |
