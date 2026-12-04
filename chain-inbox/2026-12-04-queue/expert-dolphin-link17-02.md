@@ -10,18 +10,18 @@ How Dolphin for Android loads a driver, saves a setting and survives a fold, re-
 |---|---|---|---|
 | How to check | [expert/dolphin/05](../../expert/dolphin/05-videocommon.md), "How to check" | QOD1, QOD2 | QND39–QND42 (slice `expert-dolphin-link17-01`) |
 | 3.1 Loading the library, and a user-supplied driver on Android | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 3.1 | QOD3–QOD6 | D19.10, D19.13 (custom drivers only through Vulkan), D19.35 (libadrenotools 8fae8ce) |
-| 14. Multithreading options and their defaults | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 14 | QOD7, QOD8 | QND28 (ShaderCompilationMode default) |
+| 14. Multithreading options and their defaults | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), section 14 | QOD7, QOD8 | QND28 (ShaderCompilationMode default); QGD4, QGD5, QGD8 (slice `expert-dolphin-link1`: the thread counts, restated here) |
 | How to check | [expert/dolphin/06](../../expert/dolphin/06-vulkan-backend.md), "How to check" | QOD9 | — |
 | 1. The model in one screen | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 1 | QOD10 | — |
 | 2. Map | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 2 | nothing new: a file map of the Android app; the files that matter here are cited in the other lines | — |
-| 7. The emulation screen and its lifecycle | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 7 | QOD11–QOD14 | D19.51 (the screens' rotation, Banana Native) |
+| 7. The emulation screen and its lifecycle | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 7 | QOD11–QOD14 | D19.51 (the screens' rotation, Banana Native); QLD6 (slice `expert-dolphin-link12`: no `configChanges`, restated in QOD11) |
 | 8. Settings: how an item reaches the core | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 8 | QOD15–QOD18 | D19.8 (menu paths), D19.12 (the tester's save report) |
 | 9. The settings screens, with the keys behind the performance-relevant items | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 9 | QOD19 | D19.9, S19.1–S19.8 (paths and keys) |
 | 12. Custom GPU drivers | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), section 12 | QOD20, QOD21 | D19.10, D19.11 (meta.json, minApi) |
 | Invariants | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), "Invariants" | QOD22 | — |
 | Pitfalls | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), "Pitfalls" | QOD23, QOD24 | — |
 | How to change it | [expert/dolphin/07](../../expert/dolphin/07-android-app.md), "How to change it" | nothing new: steps for adding an Android setting or fixing the lifecycle; no setting or figure for the Fold 7 | — |
-| 1. The model in one screen | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 1 | QOD25 | D19.53 (game INI file names) |
+| 1. The model in one screen | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 1 | QOD25 | D19.53 (game INI file names); QHD1, QHD2 (slice `expert-dolphin-link3`: the layer order, restated in QOD25) |
 | 2. Map | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 2 | nothing new: a file map; the 1,887 shipped game INIs are QND1 | — |
 | 5. Reading, setting, and reacting to changes | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 5 | QOD26 | QND7 (boot-time copies) |
 | 6.2 Loading | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 6.2 | QOD27, QOD28 | D19.17 (`GFXBackend` under `[Core]` honoured), D19.37 (the kit's `[Video_Settings]` keys) |

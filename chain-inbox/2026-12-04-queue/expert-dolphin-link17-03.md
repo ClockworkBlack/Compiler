@@ -9,7 +9,7 @@ Dolphin's host-settings table, its frame-time file and its release history, re-r
 | Section | Source | Staged as | Already in the chain |
 |---|---|---|---|
 | 8. How a default for a game gets into the tree | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 8 | QPD1 | D19.53, D19.55 (GN7.ini) |
-| 9. Settings for host performance and host graphics | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 9 | QPD2–QPD5 | D19.9, D19.16 (OpenGL first on Android), QOD7 (slice `expert-dolphin-link17-02`) |
+| 9. Settings for host performance and host graphics | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 9 | QPD2–QPD5 | D19.9, D19.16 (OpenGL first on Android), QOD7 (slice `expert-dolphin-link17-02`); QJD5, QJD7, QJD11 (slice `expert-dolphin-link5`: PrecisionFrameTiming and audio, restated in QPD2, QPD3) |
 | 11. Command line, movies, NetPlay and Android | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), section 11 | QPD6 | — |
 | How to change it | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), "How to change it" | nothing new: the recipe for adding a setting, restated in 11 §3.1 (QPD13) | — |
 | Terms | [expert/dolphin/08](../../expert/dolphin/08-config-and-game-inis.md), "Terms" | nothing new: definitions of layer, location, Info, game INI | — |
