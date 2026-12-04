@@ -4,6 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 9; cited by the chain: 0; not cited: 9.
 - Sections: 37; in the chain: 0; not cited yet: 37.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/memory-maps`): 25 ready to fold in, 9 need a label first, 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites

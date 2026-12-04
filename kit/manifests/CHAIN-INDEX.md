@@ -4,6 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 11; cited by the chain: 5; not cited: 6.
 - Sections: 0; in the chain: 0; not cited yet: 0.
+- The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites

@@ -2,11 +2,18 @@
 
 The research stays in its folders. This module writes, into each of them, a page in one fixed form that says for
 every file what it is, which labels it uses, its sections, and which lines of the chain already cite each section.
-A section that no line cites is marked "not in the chain yet": that is the list of what is left to check and fold in (a fact may still be in the chain through another section or file).
+A section that no line cites is marked "not cited yet": that is the list of what is left to check and fold in (a
+fact may still be in the chain through another section or file).
+
+Beside each index it writes CHAIN-QUEUE.json, the same list for a program or an agent: every section not cited yet,
+with where it starts, how much it holds, the labels in it, the links it most likely belongs to and whether it is
+ready to fold in (it holds facts and they carry labels), needs a label first, or holds nothing to fold in.
 
     python3 kit/f7.py chain index            # which indexes are out of date, and the totals
     python3 kit/f7.py chain index --write    # write them again (after editing a report or a link)
     python3 kit/f7.py chain index FOLDER     # print one folder's index
+    python3 kit/f7.py chain queue            # the queue's totals, by folder and by link
+    python3 kit/f7.py chain queue FOLDER     # one folder's queue (--link N, --status ready)
 """
 from __future__ import annotations
 
@@ -28,11 +35,67 @@ FIXED_FOLDERS: Tuple[Tuple[str, bool], ...] = (
 # Machine-written folders: their top level is indexed (FIXED_FOLDERS), not every generated file.
 GENERATED = (("research", "pool"), ("expert", "tools"))
 SUFFIXES = (".md", ".json", ".txt", ".tsv", ".log")
-SKIP_NAMES = (INDEX_NAME,)
+QUEUE_NAME = "CHAIN-QUEUE.json"
+# DIGEST.md: the source pool rewrites it every day; an index of it would be out of date after every run
+SKIP_NAMES = (INDEX_NAME, QUEUE_NAME, "DIGEST.md")
 SKIP_PARTS = ("patches", "__pycache__", "tests", "node_modules")
 NOT_YET = "not cited yet"
 HEADING = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
 BOLD_OPENER = re.compile(r"(?:[-*] |\d+\. )?\*\*([^*]+)\*\*")
+
+# The queue. A section's status: ready (facts with labels), label (facts, but no label on them yet), none (a
+# heading over its subsections, a list of contents or sources, a few words: nothing to fold in).
+READY, NEEDS_LABEL, NOTHING = "ready", "needs a label", "nothing to fold in"
+NAVIGATION = re.compile(r"^(\d+[.)]?\s*)?(contents|sources?|references|see also|reading order|how to read( it| this)?|"
+                        r"files|what is (here|in this folder)|index|links|glossary|labels)\b", re.I)
+FACT = re.compile(r"\d")
+URL = re.compile(r"https?://|\]\(")
+# Words that point at a link of the chain (lower case; counted in the heading, the file's path and the text).
+LINK_WORDS: Dict[int, Tuple[str, ...]] = {
+    1: ("gta vi", "route", "recompil"),
+    2: ("recomp", "static recompilation", "native port", "arm64 build"),
+    3: ("eden", "emulator", "runner", "yuzu"),
+    4: ("gpl", "licence", "license", "thin shell", "do not build", "one app"),
+    5: ("heat", "thermal", "throttl", "headroom", "skin", "cooler", "temperature", "cool start"),
+    6: ("flicker", "pop-in", "cave wall", "draw loss", "gold", "culling"),
+    7: ("floor", "late frame", "frame pacing", "frame time", "cap ", "limiter", "30 fps"),
+    8: ("activation", "launcher", "rockstar", "cd key", "steam client", "social club", "enhanced"),
+    9: ("prediction", "we expect"),
+    10: ("firmware", "one ui", "bootloader", "kernel", "android 16", "android 17", "zram", "ram plus", "knox",
+         "samsung", "memory map", "max_map_count"),
+    11: ("adreno", "qualcomm", "kgsl", "gpu clock", "512.800", "vulkan 1.", "extension"),
+    12: ("turnip", "mesa", "freedreno", "adrenotools", "lrz", "tu_debug"),
+    13: ("wine", "proton", "fex", "tso", "arm64ec", "ntsync"),
+    14: ("dxvk", "d3d11", "direct3d 11", "dxgi"),
+    15: ("vkd3d", "d3d12", "directx 12", "feature level", "shader model"),
+    16: ("gamenative", "apk", "prerelease", "wrapper archive", "pull request #"),
+    17: ("edit container", "environment variable", "preset", "setting", "menu"),
+    18: ("banana native", "bananative", "pipeline cache", "prewarm", "ocarina", "frame generation"),
+    19: ("dolphin", "nfl street", "harkinian", "gamecube", "efb"),
+}
+# Where a folder's research mostly belongs when the words do not say.
+FOLDER_LINKS: Dict[str, Tuple[int, ...]] = {
+    "research/12-fold7-heat-fix": (5, 6), "research/13-banana-native": (18,),
+    "research/13-fold7-firmware-and-android": (10,), "research/13-measurement-gaps": (9,),
+    "research/13-wine-proton": (13,), "research/adreno-830": (11,), "research/fps": (7,),
+    "research/gamenative": (16, 17), "research/memory-maps": (10,), "research/objects": (6,),
+    "research/turnip-adreno830": (12,), "research/upstream-dxvk": (14,), "research/vulkan": (11,),
+    "expert/dolphin": (19,), "expert/dxvk": (14,), "expert/fex": (13,), "expert/mesa": (12,),
+    "kit/wine": (8, 13), "kit/gamenative": (16,), "chain-inbox/2026-12-04-fold7-runs": (5,),
+}
+
+
+def posix(path) -> str:
+    return str(path).replace("\\", "/")
+
+
+def likely_links(folder: str, path: str, heading: str, body: str) -> List[int]:
+    """The two links whose words a section uses most, else the folder's own."""
+    head, where, text = heading.lower(), path.lower(), body.lower()
+    score = {n: sum(3 * head.count(w) + 2 * where.count(w.strip()) + text.count(w) for w in words)
+             for n, words in LINK_WORDS.items()}
+    best = sorted((n for n in score if score[n] >= 3), key=lambda n: (-score[n], n))[:2]
+    return best or list(FOLDER_LINKS.get(folder, ()))
 
 
 def folders(root: Path) -> List[Tuple[Path, bool]]:
@@ -104,7 +167,7 @@ class Index:
     # ── one file ─────────────────────────────────────────────────────────────
 
     def file_entry(self, path: Path) -> Dict:
-        rel = str(path.relative_to(self.root)).replace("\\", "/")
+        rel = posix(path.relative_to(self.root))
         cites = self.cites.get(rel, [])
         entry: Dict = {"path": rel, "title": "", "labels": [], "whole": [], "sections": [], "lost": []}
         try:
@@ -143,7 +206,10 @@ class Index:
             own = self._ids(by_section.get(i, []))
             above = any(by_section.get(j) for j in self._ancestors(heads, i))
             below = any(by_section.get(j) for j in self._descendants(heads, i))
-            entry["sections"].append({"level": level, "heading": text_, "ids": own,
+            end = heads[i + 1][0] if i + 1 < len(heads) else len(lines)
+            entry["sections"].append({"level": level, "heading": text_, "ids": own, "line": start + 1,
+                                      "body": "\n".join(lines[start + 1:end]),
+                                      "parent": bool(self._descendants(heads, i)),
                                       "covered": bool(own) or above or below or covered,
                                       "how": "" if own else ("by its parent section" if above else
                                                              "inside it" if below else
@@ -195,7 +261,10 @@ class Index:
 
     def render(self, folder: Path, deep: bool) -> str:
         entries = [self.file_entry(p) for p in files_of(folder, deep)]
-        rel = str(folder.relative_to(self.root)).replace("\\", "/")
+        rel = posix(folder.relative_to(self.root))
+        queue = self.queue(folder, deep, entries)
+        count = {k: sum(1 for q in queue if q["status"] == k) for k in (READY, NEEDS_LABEL, NOTHING)}
+        where = (f"`{QUEUE_NAME}` (`python3 kit/f7.py chain queue {rel}`)" if queue else "none here")
         sections = [s for e in entries for s in e["sections"]]
         open_sections = [s for s in sections if not s["covered"]]
         uncited = [e for e in entries if not e["whole"] and not any(s["ids"] for s in e["sections"])]
@@ -208,16 +277,19 @@ class Index:
                f"- Files: {len(entries)}; cited by the chain: {len(entries) - len(uncited)}; not cited: {len(uncited)}.",
                f"- Sections: {len(sections)}; in the chain: {len(sections) - len(open_sections)}; "
                f"{NOT_YET}: {len(open_sections)}.",
+               f"- The same list for a program, {where}: "
+               f"{count[READY]} ready to fold in, {count[NEEDS_LABEL]} need a label first, "
+               f"{count[NOTHING]} hold nothing to fold in.",
                "- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other "
                "hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead]."]
         if not deep:
             out.append("- This index covers the files directly in this folder; each subfolder has its own.")
         if uncited:
             out += ["", "## Files no chain line cites", ""]
-            out += [f"- `{os.path.relpath(e['path'], rel)}`: {e['title']}" for e in uncited]
+            out += [f"- `{posix(os.path.relpath(e['path'], rel))}`: {e['title']}" for e in uncited]
         out += ["", "## Files", ""]
         for e in entries:
-            name = os.path.relpath(e["path"], rel).replace("\\", "/")
+            name = posix(os.path.relpath(e["path"], rel))
             out += [f"### {name}", "", f"- **Title:** {e['title']}",
                     f"- **Labels used:** {' '.join(e['labels']) or 'none'}",
                     f"- **Cited as a whole by:** {', '.join(e['whole']) or 'no line'}"]
@@ -232,22 +304,78 @@ class Index:
             out.append("")
         return "\n".join(out).rstrip() + "\n"
 
-    def stale(self) -> List[str]:
-        """Folders whose index is missing or no longer what `--write` would write."""
-        out = []
+    # ── the queue ────────────────────────────────────────────────────────────
+
+    def queue(self, folder: Path, deep: bool, entries: Optional[List[Dict]] = None) -> List[Dict]:
+        """Every section of the folder that no chain line cites, in the order of the files."""
+        rel = posix(folder.relative_to(self.root))
+        out: List[Dict] = []
+        for e in entries if entries is not None else [self.file_entry(p) for p in files_of(folder, deep)]:
+            for s in e["sections"]:
+                if s["covered"]:
+                    continue
+                body = s["body"]
+                words = len(body.split())
+                labels = {lab: body.count(lab) for lab in LABELS if lab in body}
+                facts = sum(1 for l in body.splitlines() if FACT.search(l))
+                if NAVIGATION.match(s["heading"]) or words < 25 or (s["parent"] and facts < 2):
+                    status = NOTHING
+                elif labels:
+                    status = READY
+                else:
+                    status = NEEDS_LABEL
+                out.append({"file": e["path"], "line": s["line"], "section": s["heading"], "level": s["level"],
+                            "words": words, "lines_with_figures": facts,
+                            "sources": sum(1 for l in body.splitlines() if URL.search(l)),
+                            "labels": labels, "file_labels": e["labels"], "links": likely_links(rel, e["path"], s["heading"], body),
+                            "status": status})
+        return out
+
+    def render_queue(self, folder: Path, deep: bool) -> str:
+        """One entry a line, so a change to a report changes only its own lines."""
+        rel = posix(folder.relative_to(self.root))
+        head = {"folder": rel, "written_by": "python3 kit/f7.py chain index --write",
+                "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; "
+                        "needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); nothing to fold in = a heading "
+                        "over its subsections, contents, sources or a few words. links = the chain links the "
+                        "section most likely belongs to (by its words; a guess to start from). Read a section "
+                        "at file:line; cite it from a chain line and it leaves this list."}
+        rows = [json.dumps(q, ensure_ascii=False, sort_keys=True) for q in self.queue(folder, deep)]
+        return ("{\n" + ",\n".join(f' {json.dumps(k)}: {json.dumps(v)}' for k, v in head.items())
+                + ',\n "sections": [' + ("\n  " + ",\n  ".join(rows) + "\n " if rows else "") + "]\n}\n")
+
+    def pages(self):
         for folder, deep in folders(self.root):
-            page = folder / INDEX_NAME
-            if not page.is_file() or page.read_text(encoding="utf-8") != self.render(folder, deep):
-                out.append(str(folder.relative_to(self.root)).replace("\\", "/"))
+            yield folder / INDEX_NAME, self.render(folder, deep)
+            # no queue file where nothing waits (kit/manifests holds only JSON, and reads every .json as a manifest)
+            yield folder / QUEUE_NAME, self.render_queue(folder, deep) if self.queue(folder, deep) else None
+
+    @staticmethod
+    def _same(page: Path, text: Optional[str]) -> bool:
+        if text is None:
+            return not page.exists()
+        return page.is_file() and page.read_text(encoding="utf-8") == text
+
+    def stale(self) -> List[str]:
+        """Folders whose index or queue is missing or no longer what `--write` would write."""
+        out = []
+        for page, text in self.pages():
+            name = posix(page.parent.relative_to(self.root))
+            if not self._same(page, text) and name not in out:
+                out.append(name)
         return out
 
     def write(self) -> List[str]:
         done = []
-        for folder, deep in folders(self.root):
-            page, text = folder / INDEX_NAME, self.render(folder, deep)
-            if not page.is_file() or page.read_text(encoding="utf-8") != text:
-                page.write_text(text, encoding="utf-8")
-                done.append(str(page.relative_to(self.root)).replace("\\", "/"))
+        for page, text in self.pages():
+            if self._same(page, text):
+                continue
+            if text is None:
+                page.unlink()
+            else:
+                with open(page, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(text)
+            done.append(posix(page.relative_to(self.root)))
         return done
 
     def totals(self) -> List[Tuple[str, int, int, int, int]]:
@@ -256,7 +384,7 @@ class Index:
         for folder, deep in folders(self.root):
             entries = [self.file_entry(p) for p in files_of(folder, deep)]
             sections = [s for e in entries for s in e["sections"]]
-            out.append((str(folder.relative_to(self.root)).replace("\\", "/"), len(entries),
+            out.append((posix(folder.relative_to(self.root)), len(entries),
                         sum(1 for e in entries if not e["whole"] and not any(s["ids"] for s in e["sections"])),
                         len(sections), sum(1 for s in sections if not s["covered"])))
         return out
@@ -264,8 +392,28 @@ class Index:
 
 def render_totals(index: Index) -> str:
     rows = index.totals()
-    out = [f"{'folder':<52}{'files':>6}{'uncited':>9}{'sections':>10}{"uncited":>9}"]
+    out = [f"{'folder':<52}{'files':>6}{'uncited':>9}{'sections':>10}{'uncited':>9}"]
     out += [f"{name:<52}{f:>6}{u:>9}{s:>10}{n:>9}" for name, f, u, s, n in rows]
     out.append(f"{'all':<52}{sum(r[1] for r in rows):>6}{sum(r[2] for r in rows):>9}"
                f"{sum(r[3] for r in rows):>10}{sum(r[4] for r in rows):>9}")
+    return "\n".join(out)
+
+
+def render_queue_totals(index: Index) -> str:
+    """The queue by folder and by likely link: how much is ready, needs a label, or holds nothing."""
+    by_folder, by_link = [], {}
+    for folder, deep in folders(index.root):
+        q = index.queue(folder, deep)
+        by_folder.append((posix(folder.relative_to(index.root)),
+                          *(sum(1 for x in q if x["status"] == k) for k in (READY, NEEDS_LABEL, NOTHING))))
+        for x in q:
+            if x["status"] != NOTHING:
+                for n in x["links"] or [0]:
+                    by_link.setdefault(n, [0, 0])[x["status"] == NEEDS_LABEL] += 1
+    out = [f"{'folder':<52}{'ready':>7}{'label':>7}{'nothing':>9}"]
+    out += [f"{name:<52}{a:>7}{b:>7}{c:>9}" for name, a, b, c in by_folder]
+    out.append(f"{'all':<52}{sum(r[1] for r in by_folder):>7}{sum(r[2] for r in by_folder):>7}"
+               f"{sum(r[3] for r in by_folder):>9}")
+    out += ["", f"{'likely link (a section can count for two)':<52}{'ready':>7}{'label':>7}"]
+    out += [f"{('link ' + str(n)) if n else 'no link found':<52}{a:>7}{b:>7}" for n, (a, b) in sorted(by_link.items())]
     return "\n".join(out)

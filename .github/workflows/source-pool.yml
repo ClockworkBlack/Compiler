@@ -87,7 +87,7 @@ jobs:
       - name: Show what it wrote (what a daily run would commit)
         run: |
           git status --porcelain --untracked-files=all -- research/pool | cut -c4- | grep '\.md$' | while read -r f; do
-            echo "::group::$f"; cat "$f"; echo "::endgroup::"
+            echo "::group::$f"; if [ -f "$f" ]; then cat "$f"; else echo "(removed by this run)"; fi; echo "::endgroup::"
           done
       - name: Keep what it wrote
         if: always()

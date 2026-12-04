@@ -766,6 +766,23 @@ def cmd_chain(args) -> int:
             print("\nOut of date (run: chain index --write): " + ", ".join(stale))
             return 1
         print("\nEvery CHAIN-INDEX.md is current.")
+    elif args.action == "queue":
+        ix = chainindex.Index(c)
+        if not terms:
+            print(chainindex.render_queue_totals(ix))
+            return 0
+        want = terms[0].strip("/")
+        hit = [(f, deep) for f, deep in chainindex.folders(ix.root) if chainindex.posix(f.relative_to(ix.root)) == want]
+        if not hit:
+            raise ManifestError(f"{want} has no chain queue (chain queue lists the folders)")
+        for q in ix.queue(*hit[0]):
+            if args.status and not q["status"].startswith(args.status):
+                continue
+            if args.link and int(args.link) not in q["links"]:
+                continue
+            labels = " ".join(f"{k}x{v}" for k, v in q["labels"].items()) or "no label"
+            print(f"{q['file']}:{q['line']}  {q['section']}\n    {q['status']}; links {q['links'] or '-'}; "
+                  f"{q['words']} words, {q['lines_with_figures']} lines with figures; {labels}")
     elif args.action == "check":
         problems = c.check()
         for line in problems:
@@ -1108,7 +1125,7 @@ def build_parser() -> argparse.ArgumentParser:
                                       "evidence, see what rests on a line, search, check")
     ch.add_argument("action", nargs="?", default="list",
                     choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
-                             "builds", "weak", "gaps", "depth", "check", "next", "export", "index"],
+                             "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue"],
                     help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
                          "read ID: only the report sections its Source cites. trace ID: the line and everything it "
                          "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
@@ -1121,6 +1138,7 @@ def build_parser() -> argparse.ArgumentParser:
                          "as JSON. index [FOLDER]: the CHAIN-INDEX.md of each research folder (every file "
                          "and section against the chain lines that cite it; --write writes them again)")
     ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again")
+    ch.add_argument("--status", help="queue: only this status (ready, needs, nothing)")
     ch.add_argument("terms", nargs="*", help="line IDs (show, read, trace, uses), link numbers (link, next), a file "
                                              "and section (sources) or words to search for (find, settings, builds)")
     ch.add_argument("--kind", default="", help="find: only these kinds of line, e.g. D or CL (D data, L logic, "

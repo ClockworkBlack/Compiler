@@ -14,9 +14,27 @@ class ChainIndexTest(unittest.TestCase):
 
     def test_every_research_folder_has_one(self):
         ix = chainindex.Index()
-        names = [str(f.relative_to(ix.root)) for f, _ in chainindex.folders(ix.root)]
+        names = [chainindex.posix(f.relative_to(ix.root)) for f, _ in chainindex.folders(ix.root)]
         for d in sorted(p for p in (ix.root / "research").iterdir() if p.is_dir()):
             self.assertIn(f"research/{d.name}", names)
+
+    def test_the_queue_lists_only_uncited_sections(self):
+        ix = chainindex.Index()
+        for folder, deep in chainindex.folders(ix.root):
+            queue = ix.queue(folder, deep)
+            self.assertEqual(len(queue), [t for t in ix.totals() if t[0] == chainindex.posix(
+                folder.relative_to(ix.root))][0][4])
+            for q in queue:
+                self.assertIn(q["status"], (chainindex.READY, chainindex.NEEDS_LABEL, chainindex.NOTHING))
+                self.assertTrue((ix.root / q["file"]).is_file())
+                if q["status"] == chainindex.READY:
+                    self.assertTrue(q["labels"])
+            break  # one folder is enough: the totals walk every file
+
+    def test_likely_links(self):
+        self.assertEqual(chainindex.likely_links("research/fps", "research/fps/x.md", "Turnip and LRZ", "mesa mesa"),
+                         [12])
+        self.assertEqual(chainindex.likely_links("research/fps", "research/fps/x.md", "Method", "nothing"), [7])
 
     def test_a_citation_finds_its_section(self):
         lines = ["# Title", "## 2. Two", "text", "## 12. Twelve", "### 2.1 Inside", "**How it was checked.** so"]
