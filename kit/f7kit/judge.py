@@ -41,7 +41,7 @@ from .chainindex import headings, posix
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 ANSWERS = (PASS, FAIL, UNSURE)
-PROMPT_VERSION = "j1"
+PROMPT_VERSION = "j2"          # j1 (4 Dec, first live run): one fact too strict, stale lines passed
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
 GATE = 0.90                      # agreement needed on the test split, per verdict
 EXCERPT_CHARS = 3500             # the most source text sent for one line
@@ -64,20 +64,25 @@ For every item give four verdicts, each "pass", "fail" or "cannot tell", with on
 (under 30 words). Judge each verdict on its own.
 
 label - does the line's label fit where its figure came from? [F7] measured on the owner's Galaxy Z Fold 7 (its \
-own logs); [8E] another Snapdragon 8 Elite device, named in the line; [other] different hardware, named; [doc] \
-source code or documentation; [vendor] a maker's claim; [report] someone else's report or test; [inferred] worked \
-out, not measured; [lead] an unchecked lead; "-" a line that records missing data. fail: the source shows another \
-origin (for example [F7] on another device's figure). cannot tell: the source gives the figure but not the device \
-or how it was got.
-one_fact - from the line alone. pass: one fact, with its unit where it has a figure. fail: two or more separate \
-facts joined, or a figure without its unit. Never "cannot tell".
-faithful - does the line say what the source excerpt says? fail: a figure, unit, device, date or condition differs \
-from the excerpt. cannot tell: the excerpt does not hold the figure (silent, cut off, or it only links elsewhere). \
-Silence is never a fail.
-chain - compare with the candidate chain lines. pass: none is about the same quantity under the same conditions, \
-or those that are agree (repeating a chain line is a pass). fail: a candidate about the same thing under the same \
-conditions says otherwise. cannot tell: candidates touch the same quantity but on another device, date or setting, \
-so they neither confirm nor contradict.
+own logs or readings); [8E] another Snapdragon 8 Elite device; [other] different hardware; [doc] source code or \
+documentation; [vendor] a maker's claim; [report] someone else's report or test; [inferred] worked out, not \
+measured; [lead] an unchecked lead; "-" a line that records missing data. An excerpt from the project's own notes \
+about the phone, its logs or the owner's runs is from the owner's Fold 7 unless it names another device. fail: the \
+source shows another origin (for example [F7] on another device's figure). cannot tell: the source gives the \
+figure but not the device or how it was got.
+one_fact - from the line alone. pass: the line makes one claim: one quantity, finding or state, together with the \
+device, conditions, date, source and the figures that belong to that claim (a range, a pair measured together, a \
+before and after, a comparison). fail: two or more claims that could each stand as a line of their own (different \
+quantities or findings joined together), or a figure without its unit. Never "cannot tell".
+faithful - does the line say what the source excerpt says? fail: a figure, unit, device, date, condition or reason \
+differs from the excerpt. Leaving out detail is not a fail, and a missing unit is judged under one_fact. cannot \
+tell: the excerpt does not hold the figure (silent, cut off, or it only links elsewhere). Silence is never a fail.
+chain - compare with the candidate chain lines (the project's current, checked record). pass: none is about the \
+same quantity under the same conditions, or those that are agree (repeating a chain line is a pass). fail: a \
+candidate about the same thing under the same conditions says otherwise: another figure, another state (measured \
+against untested, known against unknown, read against unread) or another reason; the chain line is the newer \
+record. cannot tell: candidates touch the same quantity but on another device, driver, date or setting, so they \
+neither confirm nor contradict.
 
 Reply as: {"items":[{"id":"<id>","label":{"v":"pass","r":"<reason>"},"one_fact":{"v":"...","r":"..."},\
 "faithful":{"v":"...","r":"..."},"chain":{"v":"...","r":"..."}}]} with one entry per item, in any order.
@@ -217,6 +222,34 @@ class Reply:
     retry_after: Optional[float] = None
     quota: Dict = field(default_factory=dict)
     profile: str = ""
+    shape: Dict = field(default_factory=dict)   # the event stream's types and field names, never its values
+
+
+def _keys(obj, depth: int = 0):
+    """The field names of a nested object (for the call log: what the CLI reports, with no values)."""
+    if not isinstance(obj, dict) or depth > 3:
+        return type(obj).__name__
+    return {k: _keys(v, depth + 1) for k, v in list(obj.items())[:20]}
+
+
+def _token_fields(obj, out: Optional[Dict[str, int]] = None) -> Dict[str, int]:
+    """Sum the token counts anywhere in a nested object: keys like inputTokens, prompt_tokens, outputTokens,
+    completionTokens, cacheReadTokens."""
+    out = out if out is not None else {}
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            low = k.lower().replace("_", "")
+            if isinstance(v, (int, float)) and "token" in low:
+                kind = ("cache" if "cache" in low else "input" if ("input" in low or "prompt" in low)
+                        else "output" if ("output" in low or "completion" in low) else "")
+                if kind and not ("cache" in low and "write" in low):
+                    out[kind] = out.get(kind, 0) + int(v)
+            else:
+                _token_fields(v, out)
+    elif isinstance(obj, list):
+        for v in obj:
+            _token_fields(v, out)
+    return out
 
 
 class FakeBackend:
@@ -312,6 +345,7 @@ def parse_events(stdout: str, json_mode: bool = True) -> Reply:
         r.text = (stdout or "").strip()
         return r
     texts, nano, duration = [], 0, 0
+    r.shape = {"events": sorted({ev["type"] for ev in events})}
     for ev in events:
         kind, data = ev["type"], ev.get("data") or {}
         if kind == "assistant.message" and isinstance(data.get("content"), str) and data["content"].strip():
@@ -333,10 +367,11 @@ def parse_events(stdout: str, json_mode: bool = True) -> Reply:
             if isinstance(metrics, dict) and metrics and not r.model:
                 r.model = next(iter(metrics))
             if not r.input_tokens and isinstance(metrics, dict):
-                for m in metrics.values():
-                    usage = (m or {}).get("usage") or m or {}
-                    r.input_tokens += int(usage.get("inputTokens") or 0)
-                    r.output_tokens += int(usage.get("outputTokens") or 0)
+                found = _token_fields(metrics)
+                r.input_tokens = found.get("input", 0)
+                r.output_tokens = found.get("output", 0)
+                r.cache_read_tokens = r.cache_read_tokens or found.get("cache", 0)
+            r.shape["shutdown"] = _keys(data)
             if data.get("shutdownType") == "error" and not r.error:
                 r.ok, r.error, r.message = False, "cli", scrub(str(data.get("errorReason", "")))[:300]
         elif kind == "session.error":
@@ -513,6 +548,7 @@ def call_batch(batch: List[Item], backend, log: Log, budget: Budget, s: Settings
                              "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
                              "cache_read_tokens": reply.cache_read_tokens, "credits": round(reply.credits, 5),
                              "latency_ms": reply.latency_ms, "profile": reply.profile,
+                             "stream": reply.shape if log.n_calls == 1 else None,
                              "rate_limit": {"retry_after": reply.retry_after, "quota": reply.quota} if
                              (reply.retry_after or reply.quota) else None})
         if status == "ok":

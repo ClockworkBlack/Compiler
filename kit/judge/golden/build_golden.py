@@ -79,6 +79,7 @@ T04 = "research/turnip-adreno830/04-what-to-use-in-each-app.md"
 W02 = "research/13-wine-proton/02-open-questions-answered.md"
 R02 = "research/02-cutting-edge-fixes-build-vs-use-roadmap.md"
 R02_HEAD = lines(R02, find(R02, "| Symptom | Likely cause"), find(R02, "| Symptom | Likely cause") + 1)
+R47_HEAD = lines(R02, find(R02, "| Improvement | Plausible gain"), find(R02, "| Improvement | Plausible gain") + 1)
 
 S = {  # name: (file, how the excerpt was cut, text)
     "odds": (FS, '"Be clear about the odds first", lines 12-16', lines(FS, 12, 16)),
@@ -145,6 +146,10 @@ S = {  # name: (file, how the excerpt was cut, text)
                 R02_HEAD + "\n" + before_note(R02, "| Session killed ~90 s in")),
     "r02_tso": (R02, "table 3.1: its header and the late-crash row",
                 R02_HEAD + "\n" + before_note(R02, "| Random crash late in session")),
+    "r47_floor": (R02, "table 4.7: its header and the GPU clock floor row",
+                  R47_HEAD + "\n" + before_note(R02, "| GPU clock floor | ~+20%")),
+    "r47_tso": (R02, "table 4.7: its header and the TSO off row",
+                R47_HEAD + "\n" + before_note(R02, "| TSO off | ~+2–9%")),
     "setup_sys": ("research/13-banana-native/04-setup-guide.md",
                   "4.4's table: its header and the System row, cut before its 3 Dec correction note",
                   before_note("research/13-banana-native/04-setup-guide.md", "| System (Samsung/Qualcomm stock)",
@@ -354,7 +359,7 @@ stale("B32", "train", "x_flags", line("The Fold 7's own CPU Features line confir
       "The excerpt is the bullet before its 3 Dec correction ('not read yet').",
       label_why="The excerpt says the Fold 7's own line confirms it: [F7] for that claim")
 stale("B33", "train", "x_unfold", line("Folding or unfolding the Fold 7 during an Ocarina session in Banana Native is untested",
-      "—", "research/objects/02-gold-flash.md, \"7. Open questions\"", "link 18"), ("D18.27",),
+      "—", "research/objects/02-gold-flash.md, \"7. Open questions\"", "link 18"), ("D18.27", "D5.7"),
       "D18.27 records the 23:30 session of 1 Dec going on through one unfold",
       "The excerpt is the open question before its 3 Dec correction (chain D18.27).",
       label_why="A dash is right for a line that records missing data")
@@ -395,14 +400,16 @@ ct("U02", "test", "label", line("At 1080p, GTA V's free RAM fell to 3.3 GB", "[o
 ct("U03", "train", "label", line("With `FEX_TSOENABLED=0`, GTA V crashed once in about 10 runs", "[other]", f"{R02}, table 3.1", "link 13"),
    "r02_tso", ("D13.32",), ex(label=(U, "The row says 'Measured' but not on which device")),
    "The row names no device.")
-ct("U04", "train", "label", line("In Ocarina, Qualcomm's system driver runs 1.5–2× faster than Turnip", "[other]",
-   "research/13-banana-native/04-setup-guide.md, section 4.4", "link 3"),
-   "setup_sys", ("C3.1",), ex(label=(U, "The row gives no device or source for 1.5–2×")),
-   "The row (before its correction) names no device; the chain (D3.1) traces it to an Adreno 840 phone.")
-ct("U05", "train", "label", line("Android 12 and later's phantom process killer limits apps to 32 child processes", "[doc]",
-   "research/01-windows-pc-games-on-galaxy-z-fold-7.md, \"Samsung-specific problems and fixes\"", "link 13"),
-   "phantom", ("D13.32",), ex(label=(U, "The bullet names no source for the 32: documentation or a report cannot be told")),
-   "The bullet cites nothing for 32.")
+# U04 and U05 replaced on 4 Dec after the first live run: the setup guide's row says "Use on the Fold 7", so a
+# judge may fairly fail [other] there, and the phantom-process bullet reads as documentation. These rows say only
+# "Measured", like U01-U03.
+ct("U04", "train", "label", line("A GPU clock floor gave a measured gain of about +22 %", "[8E]", f"{R02}, table 4.7", "link 7"),
+   "r47_floor", (), ex(label=(U, "The row says 'Measured (+22%)' but not on which device")),
+   "The row names no device; the report's section 4.5 (not in the excerpt) says an 8 Gen 2 handheld.")
+ct("U05", "train", "label", line("Turning TSO off gave a measured gain of about 2–9 %", "[other]",
+   f"{R02}, table 4.7", "link 13"),
+   "r47_tso", (), ex(label=(U, "The row says 'Measured' but not on which device or by whom")),
+   "The row names no device.")
 
 # faithful: the excerpt is cut before the figure, or is silent on it
 ct("U06", "train", "faithful", "G05", "stress_cut", ("D11.45", "D11.40"),
@@ -442,10 +449,12 @@ ct("U13", "train", "chain", line("A European Fold 7 (SM-F966B, One UI 8.5) repor
    ex(label=(P, "The excerpt gives it as a report of another Fold 7 model: [report]"),
       chain=(U, "O13.1 says the owner's kernel is unread; another model's kernel neither confirms nor contradicts it")),
    "Made from D10.10's figure; D10.9 and D10.10 are left out of the candidates.", origin="D10.10")
-ct("U14", "test", "chain", "G18", "t02_4", ("D12.73",),
-   ex(label=(P, "A reporter's issue on another device: [report]"),
-      chain=(U, "D12.73 is V30 and the probe on the owner's phone; a TriFold on Turnip 26.2.7 neither confirms nor contradicts it")),
-   "D12.17, which holds the figure, is left out of the candidates.")
+# U14 rebuilt on 4 Dec: D12.73 (ray-query availability) is not the same quantity as a lost GPU context, so a judge
+# rightly passed it. Now: the image heap on the phone's own driver against Turnip's heap through DXVK.
+ct("U14", "test", "chain", "G03", "memory", ("D14.15",),
+   ex(label=(P, "Read from the owner's phone's Banana Native log: [F7]"),
+      chain=(U, "D14.15 is the heap Turnip V30 reported through DXVK, another driver: it neither confirms nor contradicts")),
+   "D11.21, which holds the figure, is left out of the candidates.")
 ct("U15", "train", "chain", line("An AYN Odin 3 Portal Max kept 94.1 % of its best loop in a 20-minute stress test, with a fan, plugged in, at 23–26 °C",
                                   "[8E]", f"{A830}, \"How fast it is\"", "link 11"),
    "stress", ("D11.40", "D1.11"),

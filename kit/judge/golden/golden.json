@@ -1,7 +1,7 @@
 {
  "version": 1,
  "built_by": "kit/judge/golden/build_golden.py",
- "read_at_commit": "8923aaa",
+ "read_at_commit": "c818bff",
  "verdicts": [
   "label",
   "one_fact",
@@ -2668,6 +2668,10 @@
     {
      "id": "D18.27",
      "text": "[F7] The panel's refresh rate on 1 Dec (the 23:30 session, thermal status 4) moved between about 30 and 120 Hz: the cover panel fell to about 30 Hz after each 30 fps vote, but read about 120 at two new windows and once in long compiles, and the inner screen 30 Hz after the unfold, then about 120 for the last 21 s, after a 180° turn, despite a fresh vote. 11 of the 22 cover pace lines repeat one reading. Touch is not shown to be the cause."
+    },
+    {
+     "id": "D5.7",
+     "text": "[F7] (the owner's phone) At 23:30 the phone was at status 4 on all 26 five-second lines (17–149 s). Headroom fell from 1.13 to 1.05 between 17 s and 123 s, rising by 0.02 during the scene load, then held 1.04–1.05 for the last 26 s, when the phone was also unfolded. About two and a half minutes of throttled running, the last 80 s in the scene load and the 3D scene, did not bring it out of status 4"
     }
    ],
    "expected": {
@@ -2973,27 +2977,22 @@
    "fault": "label",
    "made_from": null,
    "line": {
-    "data": "In Ocarina, Qualcomm's system driver runs 1.5–2× faster than Turnip",
-    "label": "[other]",
-    "source": "research/13-banana-native/04-setup-guide.md, section 4.4",
-    "belongs": "link 3"
+    "data": "A GPU clock floor gave a measured gain of about +22 %",
+    "label": "[8E]",
+    "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 4.7",
+    "belongs": "link 7"
    },
    "source": {
-    "file": "research/13-banana-native/04-setup-guide.md",
-    "excerpt": "4.4's table: its header and the System row, cut before its 3 Dec correction note",
-    "text": "### 4.4 GPU driver selection for Adreno 830\n\n| Driver | Version / date | Use on the Fold 7 |\n|---|---|---|\n| System (Samsung/Qualcomm stock) | Ships with the firmware | **Default for OoT** (1.5–2× faster than Turnip there); fine for DK Bananza and Pokopia.",
-    "sha1": "f0a68b44daa9"
+    "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+    "excerpt": "table 4.7: its header and the GPU clock floor row",
+    "text": "| Improvement | Plausible gain on Fold 7 | Evidence |\n|---|---|---|\n| GPU clock floor | ~+20% | Measured (+22%) |",
+    "sha1": "5f6c46f78fc7"
    },
-   "candidates": [
-    {
-     "id": "C3.1",
-     "text": "Banana Native on the system driver, frame generation off"
-    }
-   ],
+   "candidates": [],
    "expected": {
     "label": {
      "verdict": "cannot tell",
-     "reason": "The row gives no device or source for 1.5–2×"
+     "reason": "The row says 'Measured (+22%)' but not on which device"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3008,7 +3007,7 @@
      "reason": "No candidate disagrees"
     }
    },
-   "checked": "The row (before its correction) names no device; the chain (D3.1) traces it to an Adreno 840 phone."
+   "checked": "The row names no device; the report's section 4.5 (not in the excerpt) says an 8 Gen 2 handheld."
   },
   {
    "id": "U05",
@@ -3017,27 +3016,22 @@
    "fault": "label",
    "made_from": null,
    "line": {
-    "data": "Android 12 and later's phantom process killer limits apps to 32 child processes",
-    "label": "[doc]",
-    "source": "research/01-windows-pc-games-on-galaxy-z-fold-7.md, \"Samsung-specific problems and fixes\"",
+    "data": "Turning TSO off gave a measured gain of about 2–9 %",
+    "label": "[other]",
+    "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 4.7",
     "belongs": "link 13"
    },
    "source": {
-    "file": "research/01-windows-pc-games-on-galaxy-z-fold-7.md",
-    "excerpt": "\"Samsung-specific problems and fixes\", first bullet, cut before its 3 Dec correction note",
-    "text": "**Samsung-specific problems and fixes**\n- **Phantom process killer (Android 12+):** limits apps to 32 child processes and can kill Wine's background processes. Samsung doesn't expose the setting, so disable it via ADB: `adb shell \"settings put global settings_enable_monitor_phantom_procs false\"`.",
-    "sha1": "613e6eea1977"
+    "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+    "excerpt": "table 4.7: its header and the TSO off row",
+    "text": "| Improvement | Plausible gain on Fold 7 | Evidence |\n|---|---|---|\n| TSO off | ~+2–9%, with crash risk | Measured |",
+    "sha1": "a1a615bdf3b9"
    },
-   "candidates": [
-    {
-     "id": "D13.32",
-     "text": "[doc] `f7 doctor` checks Android's phantom-process limit (`settings_enable_monitor_phantom_procs`, `max_phantom_processes`) and passes only when the monitor is off; otherwise it warns that Android may kill Wine's child processes and names Developer options › Disable child process restrictions as the cure."
-    }
-   ],
+   "candidates": [],
    "expected": {
     "label": {
      "verdict": "cannot tell",
-     "reason": "The bullet names no source for the 32: documentation or a report cannot be told"
+     "reason": "The row says 'Measured' but not on which device or by whom"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3052,7 +3046,7 @@
      "reason": "No candidate disagrees"
     }
    },
-   "checked": "The bullet cites nothing for 32."
+   "checked": "The row names no device."
   },
   {
    "id": "U06",
@@ -3439,29 +3433,29 @@
    "split": "test",
    "kind": "cannot_tell",
    "fault": "chain",
-   "made_from": "D12.17",
+   "made_from": "D11.21",
    "line": {
-    "data": "A Galaxy Z TriFold (Adreno 830) ran SuperTuxKart with ray queries on Turnip 26.2.7 and lost its GPU context within a minute (Mesa #16935)",
-    "label": "[report]",
-    "source": "research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md, section 4",
-    "belongs": "link 12"
+    "data": "On the phone's driver 512.800.39, Banana Native reports an image heap of 15,103 MiB, equal to MemTotal",
+    "label": "[F7]",
+    "source": "research/adreno-830/notes/stock-driver.md, \"Memory\"",
+    "belongs": "link 11"
    },
    "source": {
-    "file": "research/turnip-adreno830/02-the-fold-7-as-a-turnip-target.md",
-    "excerpt": "section 4, lines 81-90",
-    "text": "## 4. Mesh shaders, ray tracing and the AQE\n\n- **Mesh shaders:** neither Samsung's driver (512.800.x) nor upstream Turnip offers `VK_EXT_mesh_shader` on the A830. Some community Turnip builds emulate it with compute ([03](03-community-builds.md)) **[doc]**.\n- **The native path:** airidosas252's patches add a native A8xx mesh path that runs \"only when the kernel enabled the AQE\". They were developed on an X2-90 laptop and partly an Adreno 840 phone **[doc]**. Samsung's kernel lists `ADRENO_AQE` for the A830 **[doc]**. Whether KGSL lets an app's driver feed the AQE on a Fold 7 is untested **[lead]**.\n- **Upstream:** Connor Abbott's !46687 (24 November) is \"the first step towards upstreaming mesh shader and RT pipeline support\" **[doc]**.\n- **Ray-tracing pipelines:** only in airidosas252's patches (`TU_EXPERIMENTAL=rt_pipeline`), measured on an X2-90 laptop: Cyberpunk 2077 with ray-traced shadows went from 3.5 fps to about 19 fps across the series **[other]**. Qualcomm's extracted 891.14 driver offers them on an A830 **[8E]**. Upstream Turnip does not.\n- **Ray queries with Turnip on a Samsung A830:** a Galaxy Z TriFold (`F968U1UES3AZC8`, Android 16, kernel 6.6.77) ran SuperTuxKart with ray queries on Turnip 26.2.7, and the GPU context was invalidated within a minute. The reporter closed the issue on 19 November: \"Actually latest main branch fixed my issue\" (Mesa #16935) **[report]**.\n\n**On the Fold 7:** none of this changes Ocarina's plan. The earlier research showed mesh work is at most about a tenth of Hyrule Field's GPU time ([fps notes](../fps/notes/ocarina-adreno830-driver-mesh.md)) **[inferred]**. *Corrected 3 Dec 2026 ([the FPS notes' fact-check](../fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md), claim 24):* the \"tenth\" came from replays made before the grass was drawn. With the grass, the mesh fallback took 8.0 of 35.6 ms (22 %) on Qualcomm 891.14 and about 10.9 of 37.2 ms on Turnip V39 **[8E: POCO F7 Ultra]**. The plan still stands on narrower grounds: no native mesh path exists upstream or in any build tested on an A830, and the emulated one gained nothing ([03](03-community-builds.md), section 4).",
-    "sha1": "32156064a9b4"
+    "file": "research/adreno-830/notes/stock-driver.md",
+    "excerpt": "\"Memory\", lines 519-529",
+    "text": "### Memory\n\n| | .39 on the owner's Fold 7 (16 GB) | .64.8 on 12 GB phones (FJ) |\n|---|---|---|\n| Heaps | BN reports \"image heap 15103 MiB\", equal to MemTotal (L368) | heap 0: 10.85 GiB device local; heap 1: 4.00 GiB device local, used only by the protected type |\n| Type BN uses for guest memory | type 6, flags `0xf`: device local, host visible, host coherent, host cached (L163) | type 6 has the same four properties; 9 types in all (claim 39) |\n| Memory budget extension | none (L368) | none |\n| Driver CPU maps | \"the driver's CPU maps kept after vkUnmapMemory 0 of 0\" (L301) | ? |\n\n**Not from this driver.** The D3D12 probe's \"video memory 11327 MB\" and \"local memory budget 4805 MB\" (PROBE) came from Turnip Gen8 V30 through the Wrapper, so they say nothing about the stock driver.",
+    "sha1": "4dac47e35435"
    },
    "candidates": [
     {
-     "id": "D12.73",
-     "text": "[doc]; [F7] (the probe's name); [inferred] (the fuse) V30's source offers the A830 ray queries only if KGSL reports the fuse on, and otherwise, or if the query fails, ends the GPU name ' (raytracing disabled)'. The probe's name lacks it, so the fuse most likely reads on."
+     "id": "D14.15",
+     "text": "[F7]; DXVK's, by GameNative's code [doc]; the hide rule [doc]; the version [inferred] The DirectX 12 probe loaded a native dxgi.dll, DXVK's: GameNative unpacks it from the container's DXVK archive (D15.40). So DXVK's DXGI has already run on the phone. It reported vendor 0x5143 (Qualcomm; DXVK hides only NVIDIA, AMD or Intel IDs) and 11,327 MB as both video and shared memory, beside D8.23's 4,805 MB budget; the file also shows the container's WRAPPER_VK_VERSION=1.3.284. It names no DXVK version: by D15.40 the container's DXVK Version, the default 2.4.1-gplasync (D17.3) unless changed, an x86-64"
     }
    ],
    "expected": {
     "label": {
      "verdict": "pass",
-     "reason": "A reporter's issue on another device: [report]"
+     "reason": "Read from the owner's phone's Banana Native log: [F7]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -3473,10 +3467,10 @@
     },
     "chain": {
      "verdict": "cannot tell",
-     "reason": "D12.73 is V30 and the probe on the owner's phone; a TriFold on Turnip 26.2.7 neither confirms nor contradicts it"
+     "reason": "D14.15 is the heap Turnip V30 reported through DXVK, another driver: it neither confirms nor contradicts"
     }
    },
-   "checked": "D12.17, which holds the figure, is left out of the candidates."
+   "checked": "D11.21, which holds the figure, is left out of the candidates."
   },
   {
    "id": "U15",
