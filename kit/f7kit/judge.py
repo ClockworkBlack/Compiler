@@ -41,7 +41,7 @@ from .chainindex import headings, posix
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 ANSWERS = (PASS, FAIL, UNSURE)
-PROMPT_VERSION = "j3"          # j1 (4 Dec): one fact too strict, stale lines passed; j2: label assumed the Fold 7
+PROMPT_VERSION = "j4"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
 GATE = 0.90                      # agreement needed on the test split, per verdict
 EXCERPT_CHARS = 3500             # the most source text sent for one line
@@ -81,7 +81,8 @@ chain - compare with the candidate chain lines (the project's current, checked r
 same quantity under the same conditions, or those that are agree (repeating a chain line is a pass). fail: a \
 candidate about the same thing under the same conditions says otherwise: another figure, another state (measured \
 against untested, known against unknown, read against unread) or another reason; the chain line is the newer \
-record. cannot tell: candidates touch the same quantity but on another device, driver, date or setting, so they \
+record. A line that says something is untested, unchecked, unknown, unread, the only case, or known only by \
+inference or elimination fails when a candidate records it as tested, read, known, settled, or gives a second case. cannot tell: candidates touch the same quantity but on another device, driver, date or setting, so they \
 neither confirm nor contradict.
 
 Reply as: {"items":[{"id":"<id>","label":{"v":"pass","r":"<reason>"},"one_fact":{"v":"...","r":"..."},\
@@ -376,14 +377,17 @@ def parse_events(stdout: str, json_mode: bool = True) -> Reply:
                 call_cache += found.get("cache", 0)
             elif kind != "model.call_finished":
                 end_tokens = end_tokens or found
-            m = data.get("model") or (data.get("usage") or {}).get("model") if isinstance(data, dict) else None
-            if isinstance(m, str) and m and not r.model:
-                r.model = m
+            m = data.get("model") if isinstance(data, dict) else None
+            if isinstance(m, str) and m and m != "auto":
+                r.model = m                  # the model that answered (model.call_final_result)
         elif kind in ("session.model_change", "session.auto_mode_resolved"):
             r.shape.setdefault(kind, _keys(data))
-            for f in ("newModel", "model", "resolvedModel", "selectedModel"):
-                if isinstance(data.get(f), str) and data[f]:
-                    r.model = data[f]
+            for f in ("chosenModel", "newModel", "model"):
+                v = data.get(f)
+                if isinstance(v, str) and v and (v != "auto" or not r.model):
+                    if not (r.model and r.model != "auto" and kind == "session.model_change"):
+                        r.model = v
+                    break
         elif kind == "session.shutdown":
             metrics = data.get("modelMetrics") or {}
             if isinstance(metrics, dict) and metrics and not r.model:
@@ -1055,8 +1059,10 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
             used = {"calls": budget.used_calls - before[0], "tokens": budget.used_tokens - before[1],
                     "credits": round(budget.used_credits - before[2], 4),
                     "minutes": round((time.monotonic() - before[3]) / 60, 2)}
-            used["tokens_per_line"] = round(used["tokens"] / len(golden), 1)
-            used["tokens_per_verdict"] = round(used["tokens"] / (4 * len(golden)), 1)
+            # Copilot CLI (Dec 2026) reports credits but no token counts: then "-", and credits are the measure
+            used["tokens_per_line"] = round(used["tokens"] / len(golden), 1) if used["tokens"] else "-"
+            used["tokens_per_verdict"] = round(used["tokens"] / (4 * len(golden)), 1) if used["tokens"] else "-"
+            used["credits_per_line"] = round(used["credits"] / len(golden), 4)
             used["retries"] = sum(1 for c in log.read("calls")[calls_before:] if c.get("run") == run_id
                                   and c.get("retry"))
             record["golden"][name] = {"batch": s.batch, "scores": {k: sc[k] for k in ("test", "train", "all")},
