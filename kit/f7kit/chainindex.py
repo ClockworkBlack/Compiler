@@ -113,15 +113,17 @@ def folders(root: Path) -> List[Tuple[Path, bool]]:
             out.append((root / name, deep))
     for base in ("research", "expert", "chain-inbox"):
         if (root / base).is_dir():
-            out += [(d, True) for d in sorted((root / base).iterdir())
+            out += [(d, True) for d in sorted((root / base).iterdir(), key=lambda d: d.name)
                     if d.is_dir() and (base, d.name) not in GENERATED]
     return out
 
 
 def files_of(folder: Path, deep: bool) -> List[Path]:
     found = folder.rglob("*") if deep else folder.glob("*")
-    return sorted(p for p in found if p.is_file() and p.suffix in SUFFIXES and p.name not in SKIP_NAMES
-                  and not set(p.relative_to(folder).parts[:-1]) & set(SKIP_PARTS))
+    # sorted by the parts as written: Windows would otherwise order paths without regard to case
+    return sorted((p for p in found if p.is_file() and p.suffix in SUFFIXES and p.name not in SKIP_NAMES
+                   and not set(p.relative_to(folder).parts[:-1]) & set(SKIP_PARTS)),
+                  key=lambda p: p.relative_to(folder).parts)
 
 
 def clean(text: str) -> str:
