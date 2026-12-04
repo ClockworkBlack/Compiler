@@ -1,6 +1,6 @@
 # research, link 13: the Thor's GTA V container, round 4 and the source check
 
-> **Slice:** `research-link13` · **Prefix:** `XA` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 10 data lines
+> **Slice:** `research-link13` · **Prefix:** `XA` · **Sections:** 3 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 3 of 10 data lines
 
 Most of these three sections is already in the chain; what is new is the Thor's full container recipe and its overall-FPS column (the pin's pass-4 gain did not survive into the whole benchmark), the exact thresholds of Banana Native F7 patches 0014 and 0015 (two heat marks, 0.85 in Banana and 0.80 in GameNative, the Banana one compiled in), and Mesa's Adreno 830 entry, which also names a KGSL chip ID 0x44050100 as "Adreno (TM) 831". No report statement was found that its source contradicts; XAD4 refines D6.23's "ends after 30 s below" to "below 0.80".
 

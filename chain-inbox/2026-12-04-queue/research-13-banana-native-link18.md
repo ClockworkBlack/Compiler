@@ -1,6 +1,6 @@
 # research/13-banana-native, link 18: Banana Native's engine patterns read in its source
 
-> **Slice:** `research-13-banana-native-link18` · **Prefix:** `XE` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 9 of 11 data lines
+> **Slice:** `research-13-banana-native-link18` · **Prefix:** `XE` · **Sections:** 8 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 11 data lines
 
 Read against Banana Native v0.3.54 (41b24b42ee), the design-patterns note's leads mostly hold, and the source adds what the chain lacks: the RAM saver's exact limits (a quarter of MemTotal, a sixth with Strong, never under the working set or 512 MiB), the file-backed memory pools that let the kernel drop clean shader pages instead of compressing them into zram, and the shader-request watcher (`LayerWatch.java`) with its timings. P4's "layer_watch.py" does not exist at v0.3.54 or at the android branch head (f0789b3, 28 Nov): the watcher is the Java class, which starts the packer's own process; no report contradicts its source beyond that name.
 
