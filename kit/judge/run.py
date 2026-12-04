@@ -5,6 +5,7 @@
     python3 kit/judge/run.py measure  # the golden set under every variant in kit/judge/config.json
     python3 kit/judge/run.py stage    # the stager: the next queue slice, staged, then graded (see kit/f7kit/stager.py)
     python3 kit/judge/run.py report   # REPORT.md again from the logs
+    python3 kit/judge/run.py claim --claim 3   # reserve the next 3 slices for Claude sessions (no service)
 
 The model: --model, else the repository variable JUDGE_MODEL (the workflow passes it), else "auto".
 --fake answers every item with its expected verdicts (golden) or "cannot tell": a dry run with no service.
@@ -55,7 +56,7 @@ def fake_backend(root: Path) -> judge.FakeBackend:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("run", "golden", "measure", "stage", "report"))
+    ap.add_argument("mode", choices=("run", "golden", "measure", "stage", "report", "claim"))
     ap.add_argument("--model", default=os.environ.get("JUDGE_MODEL") or judge.DEFAULT_MODEL)
     ap.add_argument("--variant", default=None)
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID") or time.strftime("local-%Y%m%dT%H%M%SZ",
@@ -67,9 +68,19 @@ def main(argv=None) -> int:
     ap.add_argument("--timeout", type=float, default=180.0, help="seconds a call may take")
     ap.add_argument("--fake", action="store_true", help="a dry run: no service is called")
     ap.add_argument("--summary", default=os.environ.get("GITHUB_STEP_SUMMARY"), help="append the summary here")
-    ap.add_argument("--slices", type=int, default=1, help="stage: how many queue slices this run")
+    ap.add_argument("--slices", type=int, default=0,
+                    help="stage: how many queue slices this run (0: the ramp, kit/f7kit/stager.py slices_for_run)")
+    ap.add_argument("--claim", type=int, default=0, metavar="N",
+                    help="claim: reserve the next N slices for Claude sessions and print them (no service is called)")
     args = ap.parse_args(argv)
 
+    if args.mode == "claim":
+        from f7kit import stager
+        got = stager.claim(ROOT, count=max(1, args.claim))
+        for g in got:
+            print(f"{g['slice']} (prefix {g['prefix']}, {len(g['sections'])} sections): chain-inbox/{g['slice']}/README.md")
+        print(json.dumps(got, indent=1, ensure_ascii=False) if os.environ.get("CLAIM_JSON") else "")
+        return 0
     if args.mode == "report":
         judge.write_report(ROOT, judge.Log(ROOT, args.run_id, args.model))
         return 0

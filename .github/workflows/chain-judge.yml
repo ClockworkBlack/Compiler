@@ -11,14 +11,15 @@ name: Chain judge
 #
 # The model is one setting: the repository variable JUDGE_MODEL (Settings › Secrets and variables › Actions ›
 # Variables). Empty means "auto", the service's own choice and the only one Copilot Free allows.
-# JUDGE_CREDITS sets the credits a daily run may spend (default 30, about $0.30).
+# JUDGE_CREDITS sets the credits one run may spend (default 30); four runs a day. The stager's pace ramps from 2
+# slices a run (40 sections) up to 12 (240) while the judge passes its slices, and halves after a failed one.
 #
 # It commits only chain-inbox/judge/, chain-inbox/AUDIT.md (and audit.json) and staged folders, never chain/,
 # research/STATE.md or a report. GitHub starts the schedule and workflow_run triggers only from the default branch.
 
 on:
   schedule:
-    - cron: "47 11 * * *"          # after Chain prep's 11:17 UTC run
+    - cron: "47 5,11,17,23 * * *"  # four runs a day; 11:47 follows Chain prep's 11:17 UTC run
   workflow_run:
     workflows: ["Chain prep"]
     types: [completed]
@@ -51,7 +52,7 @@ jobs:
     # After Chain prep: only when it succeeded, and at most once a day (the schedule is the other daily start).
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 150
     permissions:
       contents: write
       copilot-requests: write
@@ -78,13 +79,14 @@ jobs:
           npm install -g @github/copilot --no-audit --no-fund
           copilot --version || true
           echo "::group::copilot --help"; copilot --help || true; echo "::endgroup::"
-      - name: Once a day only
+      - name: At most every five hours
         id: due
         run: |
-          # workflow_run and schedule both start the daily run: the second one that day finds it done and stops.
+          # The schedule (four a day) and Chain prep's workflow_run both start runs: one that finds a run of the
+          # same mode under five hours old stops, so two starts never overlap or double the spend.
           if [ "$MODE" = "run" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ -f chain-inbox/judge/runs.json ] \
-             && python3 -c "import json,sys,time; r=json.load(open('chain-inbox/judge/runs.json'))['runs']; sys.exit(0 if any(x['at'][:10]==time.strftime('%Y-%m-%d',time.gmtime()) and x['mode']=='run' for x in r) else 1)"; then
-            echo "The daily run already ran today."; echo "go=false" >> "$GITHUB_OUTPUT"
+             && python3 -c "import json,sys,datetime as d; r=json.load(open('chain-inbox/judge/runs.json'))['runs']; now=d.datetime.now(d.timezone.utc); sys.exit(0 if any(x['mode'] in ('run','stage') and (now-d.datetime.fromisoformat(x['at'].replace('Z','+00:00'))).total_seconds()<5*3600 for x in r) else 1)"; then
+            echo "A run started under five hours ago."; echo "go=false" >> "$GITHUB_OUTPUT"
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
@@ -96,13 +98,13 @@ jobs:
         id: stage
         if: steps.due.outputs.go == 'true' && (env.MODE == 'stage' || env.MODE == 'run') && hashFiles('kit/f7kit/stager.py') != ''
         continue-on-error: true
-        run: python3 kit/judge/run.py stage --budget-credits "$(( ${CREDITS%.*} / 3 ))" --budget-minutes 12
+        run: python3 kit/judge/run.py stage --budget-credits "$(( ${CREDITS%.*} / 2 ))" --budget-minutes 60 --budget-calls 120
       - name: Judge
         id: judge
         if: steps.due.outputs.go == 'true'
         run: |
           mode="$MODE"; [ "$mode" = "stage" ] && mode=run
-          python3 kit/judge/run.py "$mode" --budget-credits "$CREDITS" --budget-minutes 22
+          python3 kit/judge/run.py "$mode" --budget-credits "$CREDITS" --budget-minutes 60 --budget-calls 120
       - name: The audit with the judge's verdicts
         if: always() && steps.due.outputs.go == 'true'
         run: |

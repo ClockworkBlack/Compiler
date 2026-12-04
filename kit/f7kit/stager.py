@@ -4,8 +4,19 @@ in the same workflow run.
 
     python3 kit/judge/run.py stage           # the stager's gate, then one slice (--slices N for more)
 
-Order: the phone's own runs first (research/12-fold7-heat-fix), then the folders with the most sections that need a
-label; inside a folder, the link most of its waiting sections belong to, at most SLICE sections. A slice is one
+Order (the owner's choice, 4 Dec): the sections marked ready first, the phone's own runs among them first, then
+the folders with the most ready sections; the sections that need a label after all ready ones. Inside a folder, the
+link most of its waiting sections belong to, at most SLICE sections.
+
+Pace: how many slices a run stages ramps with the judge's record (slices_for_run): RAMP_START while no slice is
+judged, doubling after each run whose slices all passed, halving after a failed one, never above RAMP_MAX. Each
+run is held to its budget (minutes, calls, credits) and stops cleanly, so the judge can grade every line it staged
+in the same run.
+
+Claude sessions can take slices too: claim() reserves the next slice for a session and writes its folder with the
+section list; the session fills the table by hand (chain-inbox/README.md is its brief) and never edits this file.
+review_slices() picks the lines up on the next run (status "staged by a Claude session"), so the judge grades them
+like the stager's own; a claim with no lines after CLAIM_DAYS days is released. A slice is one
 folder and one link. The stager passes its own gate first: on the 10 sections of kit/judge/golden/stager.json, whose
 right lines are known, its lines must match on label and figure (STAGER_GATE of the expected lines). A slice the
 judge fails (more than FAIL_SHARE of its graded lines have a fail) is kept, marked failed, and staged once more the
@@ -28,6 +39,10 @@ PER_CALL = 3               # sections a request
 STAGER_GATE = 0.80         # share of the golden sections' expected lines the stager must find (label and figure)
 FAIL_SHARE = 0.20          # a slice fails when more of its graded lines than this have a fail
 FIRST = ("research/12-fold7-heat-fix",)     # the phone's own runs
+RAMP_START = 2             # slices a run while no slice has been judged
+RAMP_MAX = 12              # slices a run at most (240 sections)
+RUNS_A_DAY = 4             # the workflow's schedule: every six hours
+CLAIM_DAYS = 3             # a Claude session's claim lapses after this many days with no lines
 STATE = "chain-inbox/judge/stager.json"
 GOLDEN = "kit/judge/golden/stager.json"
 PROMPT_VERSION = "s1"
@@ -222,7 +237,7 @@ def save_state(root: Path, state: Dict) -> None:
 
 
 def backlog(root: Path, chain: Chain, state: Dict) -> Dict[str, List[Dict]]:
-    """{folder: [queue entries not staged yet]}, needs-a-label first then ready, for every folder."""
+    """{folder: [queue entries not staged or claimed yet]}, ready first then needs a label, for every folder."""
     ix = Index(chain)
     ix.root = root                      # the chain's citations stay; the folders are this root's
     out: Dict[str, List[Dict]] = {}
@@ -233,18 +248,22 @@ def backlog(root: Path, chain: Chain, state: Dict) -> Dict[str, List[Dict]]:
         q = [e for e in ix.queue(folder, deep) if e["status"] in (NEEDS_LABEL, READY)
              and key_of(e["file"], e["section"]) not in state["sections_done"]]
         if q:
-            out[rel] = sorted(q, key=lambda e: (e["status"] != NEEDS_LABEL, e["file"], e["line"]))
+            out[rel] = sorted(q, key=lambda e: (e["status"] != READY, e["file"], e["line"]))
     return out
 
 
-def next_slice(root: Path, chain: Chain, state: Dict) -> Optional[Tuple[str, int, List[Dict]]]:
-    left = backlog(root, chain, state)
+def next_slice(root: Path, chain: Chain, state: Dict, left: Optional[Dict[str, List[Dict]]] = None
+               ) -> Optional[Tuple[str, int, List[Dict]]]:
+    """The next slice: ready sections before those that need a label; the phone's runs first, then the folder with
+    the most waiting sections of that status; inside it, the link most of them belong to."""
+    left = backlog(root, chain, state) if left is None else left
     if not left:
         return None
-    order = sorted(left, key=lambda f: (f not in FIRST, -sum(1 for e in left[f] if e["status"] == NEEDS_LABEL),
-                                        -len(left[f]), f))
-    folder = order[0]
-    entries = left[folder]
+    status = READY if any(e["status"] == READY for v in left.values() for e in v) else NEEDS_LABEL
+    pick = {f: [e for e in v if e["status"] == status] for f, v in left.items()}
+    pick = {f: v for f, v in pick.items() if v}
+    folder = sorted(pick, key=lambda f: (f not in FIRST, -len(pick[f]), f))[0]
+    entries = pick[folder]
     counts: Dict[int, int] = {}
     for e in entries:
         for n in e["links"][:1] or [0]:
@@ -252,6 +271,21 @@ def next_slice(root: Path, chain: Chain, state: Dict) -> Optional[Tuple[str, int
     link = sorted(counts, key=lambda n: (-counts[n], n))[0]
     chosen = [e for e in entries if (e["links"][:1] or [0])[0] == link][:SLICE]
     return folder, link, chosen
+
+
+def slices_for_run(state: Dict, cap: int = RAMP_MAX) -> int:
+    """How many slices this run stages: RAMP_START until a slice is judged; then double the last run's number if
+    every slice judged since passed, halve it if one failed; between 1 and cap."""
+    last = state.get("pace")
+    if not last:
+        return max(1, min(cap, RAMP_START))
+    n = last.get("slices", RAMP_START)
+    judged = [s for s in state["slices"].values() if s.get("judged") and s.get("judged_on", "") >= last.get("at", "")]
+    if not judged:
+        return max(1, min(cap, n))
+    if any(s["status"].startswith("failed") for s in judged):
+        return max(1, min(cap, n // 2))
+    return max(1, min(cap, n * 2))
 
 
 def new_prefix(root: Path, state: Dict) -> str:
@@ -310,8 +344,9 @@ def review_slices(root: Path, state: Dict, today: str) -> Optional[str]:
     """Mark staged slices passed or failed from the judge's verdicts; return a failed slice to stage again today."""
     latest = judge_verdicts(root)
     again = None
+    pick_up_claims(root, state, today)
     for name, sl in state["slices"].items():
-        if sl.get("status") not in ("staged", "staged again"):
+        if sl.get("status") not in ("staged", "staged again", "staged by a Claude session"):
             continue
         ids = sl.get("ids", [])
         graded = [latest[i] for i in ids if i in latest and not latest[i].get("error")]
@@ -320,8 +355,11 @@ def review_slices(root: Path, state: Dict, today: str) -> Optional[str]:
         failed = sum(1 for g in graded if any(v["v"] == judge.FAIL for v in g["verdicts"].values()))
         share = failed / len(graded)
         sl["judged"] = {"lines": len(graded), "with_a_fail": failed}
+        sl["judged_on"] = today
         if share > FAIL_SHARE:
-            if sl.get("attempts", 1) >= 2:
+            if sl.get("by") == "claude":
+                sl["status"] = "failed: back to its Claude session or the owner"
+            elif sl.get("attempts", 1) >= 2:
                 sl["status"] = "failed twice: left for the owner"
             else:
                 sl["status"] = "failed"
@@ -332,6 +370,74 @@ def review_slices(root: Path, state: Dict, today: str) -> Optional[str]:
         if sl.get("status") == "failed" and sl.get("failed_on", today) < today and not again:
             again = name                         # staged once more, the day after it failed
     return again
+
+
+# ── slices for Claude sessions ──────────────────────────────────────────────
+
+CLAIM_NOTE = """**Claimed for a Claude session on {date}; lines not written yet.** The session reads every section below at
+its source and fills the Data table, one line a fact the chain and the staged lines lack, with the IDs {prefix}D1,
+{prefix}D2 and so on, in the form of [chain-inbox/README.md](../README.md) (the brief for preparing agents). It edits
+only this folder: never chain/, research/STATE.md, a report, or chain-inbox/judge/. When the table is filled, delete this
+paragraph; the next judge run grades the lines. A claim with no lines lapses after {days} days."""
+
+
+def claim(root: Path, chain: Optional[Chain] = None, count: int = 1, today: Optional[str] = None) -> List[Dict]:
+    """Reserve the next `count` slices for Claude sessions: each gets its folder, a README with the section list and
+    an ID prefix. Returns [{slice, folder, link, prefix, sections}]."""
+    chain = chain or Chain()
+    root = root.resolve()
+    today = today or time.strftime("%Y-%m-%d", time.gmtime())
+    state = load_state(root)
+    out = []
+    for _ in range(count):
+        nxt = next_slice(root, chain, state)
+        if not nxt:
+            break
+        folder, link, entries = nxt
+        prefix = new_prefix(root, state)
+        name, k = slice_name(today, folder, link), 2
+        while (root / "chain-inbox" / name).exists() or name in state["slices"]:
+            name, k = f"{slice_name(today, folder, link)}-{k}", k + 1
+        sections = [{"ref": f"S{i}", "file": e["file"], "heading": e["section"], "line": e["line"],
+                     "key": key_of(e["file"], e["section"])} for i, e in enumerate(entries, 1)]
+        text = render_slice(folder, link, today, prefix, sections, {}, "", "")
+        text = text.replace(text.split("\n\n")[1], f"Claimed for a Claude session on {today}: {len(sections)} sections "
+                            f"of the queue (status ready or needs a label). Nothing here is in the chain or "
+                            f"`research/STATE.md`; folding in is the owner's step.")
+        text = text.replace("## Data", CLAIM_NOTE.format(date=today, prefix=prefix, days=CLAIM_DAYS) + "\n\n## Data")
+        text = text.replace("not staged: no valid answer this run", "to read")
+        d = root / "chain-inbox" / name
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "README.md").write_text(text, encoding="utf-8")
+        for s in sections:
+            state["sections_done"][s["key"]] = name
+        state["prefixes"] = sorted(set(state.get("prefixes", [])) | {prefix})
+        state["slices"][name] = {"folder": folder, "link": link, "prefix": prefix, "date": today, "by": "claude",
+                                 "sections": [s["key"] for s in sections], "ids": [],
+                                 "status": "claimed by a Claude session", "attempts": 1}
+        out.append({"slice": name, "folder": folder, "link": link, "prefix": prefix,
+                    "sections": [(s["file"], s["line"], s["heading"]) for s in sections]})
+    save_state(root, state)
+    return out
+
+
+def pick_up_claims(root: Path, state: Dict, today: str) -> None:
+    """A claimed slice whose README now holds lines becomes 'staged by a Claude session'; one with none after
+    CLAIM_DAYS days is released (its sections go back to the queue)."""
+    from datetime import date
+    for name, sl in list(state["slices"].items()):
+        if sl.get("status") != "claimed by a Claude session":
+            continue
+        p = root / "chain-inbox" / name / "README.md"
+        text = p.read_text(encoding="utf-8") if p.is_file() else ""
+        ids = re.findall(rf"^\| ({re.escape(sl['prefix'])}D\d+) \|", text, re.M)
+        if ids and "**Claimed for a Claude session" not in text:
+            sl["ids"], sl["status"], sl["staged_on"] = ids, "staged by a Claude session", today
+        elif (date.fromisoformat(today) - date.fromisoformat(sl["date"])).days >= CLAIM_DAYS and not ids:
+            sl["status"] = "claim lapsed"
+            for k in sl["sections"]:
+                if state["sections_done"].get(k) == name:
+                    del state["sections_done"][k]
 
 
 def stage_one(root: Path, chain: Chain, backend, log, budget, timeout, state: Dict, today: str,
@@ -380,8 +486,9 @@ def stage_one(root: Path, chain: Chain, backend, log, budget, timeout, state: Di
     return {"slice": name, "sections": len(sections), "answered": len(answered), "lines": len(ids)}
 
 
-def run(root: Path, backend, model: str, run_id: str, budget: judge.Budget, slices: int = 1, timeout: float = 180.0,
+def run(root: Path, backend, model: str, run_id: str, budget: judge.Budget, slices: int = 0, timeout: float = 180.0,
         chain: Optional[Chain] = None) -> Dict:
+    """slices: how many this run; 0 means the ramp (slices_for_run)."""
     chain = chain or Chain()
     root = root.resolve()
     log = judge.Log(root, run_id, model, PROMPT_VERSION)
@@ -395,6 +502,9 @@ def run(root: Path, backend, model: str, run_id: str, budget: judge.Budget, slic
         record["gate"] = g["gate"]
         if g["gate"]:
             again = review_slices(root, state, today)
+            slices = slices or slices_for_run(state)
+            record["planned_slices"] = slices
+            state["pace"] = {"at": today, "slices": slices}
             for k in range(slices):
                 done = stage_one(root, chain, backend, log, budget, timeout, state, today, again if k == 0 else None)
                 if not done:
@@ -408,7 +518,7 @@ def run(root: Path, backend, model: str, run_id: str, budget: judge.Budget, slic
     record["budget"] = budget.as_dict()
     left = backlog(root, chain, state)
     n_left = sum(len(v) for v in left.values())
-    per_day = SLICE * max(1, slices)
+    per_day = SLICE * max(1, record.get("planned_slices") or slices or RAMP_START) * RUNS_A_DAY
     days = -(-n_left // per_day) if n_left else 0
     state["last_run"] = {k: record.get(k) for k in ("run", "at", "gate", "slices", "stopped")}
     state["last_run"]["gate_share"] = record.get("stager_gate", {}).get("share")
@@ -418,8 +528,9 @@ def run(root: Path, backend, model: str, run_id: str, budget: judge.Budget, slic
                         f"{pct(STAGER_GATE)} needed); slices staged: "
                         f"{', '.join(s['slice'] + ' (' + str(s['lines']) + ' lines)' for s in record['slices']) or 'none'}"
                         f"{'; stopped: ' + record['stopped'] if record['stopped'] else ''}. "
-                        f"Backlog: {n_left} sections still to stage (needs a label and ready, in research/, expert/ "
-                        f"and kit/); at {per_day} sections a day that is about {days} days. Slices so far: "
+                        f"Backlog: {n_left} sections still to stage ({sum(1 for v in left.values() for e in v if e['status'] == READY)} "
+                        f"ready, the rest need a label; in research/, expert/ and kit/); at this run's pace, "
+                        f"{per_day} sections a day, that is about {days} days. Slices so far: "
                         f"{len(state['slices'])}, of which " +
                         ", ".join(f"{sum(1 for s in state['slices'].values() if s['status'] == st)} {st}"
                                   for st in sorted({s['status'] for s in state['slices'].values()})) + ".")

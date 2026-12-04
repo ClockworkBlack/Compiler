@@ -329,14 +329,14 @@ class StagerTest(Sandbox):
         self.assertEqual((sc["found"], sc["expected"], sc["gate"]), (1, 2, False))
 
     def test_a_slice_is_staged_then_reviewed(self):
-        rec = self.stager.run(self.tmp, self.answer(), "fake", "s1", judge.Budget(), chain=CHAIN)
+        rec = self.stager.run(self.tmp, self.answer(), "fake", "s1", judge.Budget(), slices=1, chain=CHAIN)
         self.assertTrue(rec["gate"])
         self.assertEqual(len(rec["slices"]), 1)
         name = rec["slices"][0]["slice"]
         text = (self.tmp / "chain-inbox" / name / "README.md").read_text()
         self.assertIn("| SAD1 |", text)
-        # the phone's own runs come first: the golden sections copied in include research/12-fold7-heat-fix
-        self.assertIn("# Queue slice: research/12-fold7-heat-fix, link 5", text)
+        # ready sections come first (the owner's order, 4 Dec); test_ready_sections_come_first checks the order
+        self.assertRegex(text, r"^# Queue slice: research/[^,]+, link \d+")
         for target in re.findall(r"\]\((\.\./\.\./[^)]+)\)", text):
             self.assertTrue((self.tmp / "chain-inbox" / name / target).resolve().is_file(), target)
         # the judge finds a fail on every line: the slice fails, and the next day's run stages it again
@@ -350,6 +350,55 @@ class StagerTest(Sandbox):
         self.assertIsNone(again)                     # not the same day it failed
         again = self.stager.review_slices(self.tmp, state, "2026-12-06")
         self.assertEqual(again, name)
+
+    def test_ready_sections_come_first(self):
+        state = self.stager.load_state(self.tmp)
+        left = self.stager.backlog(self.tmp, CHAIN, state)
+        folder, link, chosen = self.stager.next_slice(self.tmp, CHAIN, state, left)
+        has_ready = any(e["status"] == self.stager.READY for v in left.values() for e in v)
+        self.assertTrue(all(e["status"] == (self.stager.READY if has_ready else self.stager.NEEDS_LABEL)
+                            for e in chosen))
+        self.assertLessEqual(len(chosen), self.stager.SLICE)
+
+    def test_the_pace_ramps_with_the_judge(self):
+        st = {"slices": {}, "pace": {"at": "2026-12-05", "slices": 2}}
+        self.assertEqual(self.stager.slices_for_run(st), 2)           # nothing judged yet: hold
+        st["slices"]["a"] = {"status": "passed the judge", "judged": {"lines": 9}, "judged_on": "2026-12-05"}
+        self.assertEqual(self.stager.slices_for_run(st), 4)           # all passed: double
+        st["pace"]["slices"] = 8
+        self.assertEqual(self.stager.slices_for_run(st), self.stager.RAMP_MAX)
+        st["slices"]["b"] = {"status": "failed", "judged": {"lines": 9}, "judged_on": "2026-12-05"}
+        self.assertEqual(self.stager.slices_for_run(st), 4)           # one failed: halve
+
+    def test_a_claude_session_claims_a_slice(self):
+        got = self.stager.claim(self.tmp, CHAIN, count=1, today="2026-12-05")
+        self.assertEqual(len(got), 1)
+        name, prefix = got[0]["slice"], got[0]["prefix"]
+        readme = self.tmp / "chain-inbox" / name / "README.md"
+        text = readme.read_text()
+        self.assertIn("**Claimed for a Claude session", text)
+        state = self.stager.load_state(self.tmp)
+        self.assertEqual(state["slices"][name]["status"], "claimed by a Claude session")
+        # the stager does not take the claimed sections
+        left = self.stager.backlog(self.tmp, CHAIN, state)
+        claimed = set(state["slices"][name]["sections"])
+        self.assertFalse(claimed & {self.stager.key_of(e["file"], e["section"]) for v in left.values() for e in v})
+        # still empty after the claim's days: released
+        self.stager.pick_up_claims(self.tmp, state, "2026-12-08")
+        self.assertEqual(state["slices"][name]["status"], "claim lapsed")
+        # a filled claim is picked up for the judge
+        got = self.stager.claim(self.tmp, CHAIN, count=1, today="2026-12-08")
+        name, prefix = got[0]["slice"], got[0]["prefix"]
+        readme = self.tmp / "chain-inbox" / name / "README.md"
+        text = readme.read_text()
+        text = re.sub(r"\*\*Claimed for a Claude session.*?\n\n", "", text, flags=re.S)
+        text = text.replace("|---|---|---|---|---|---|\n", "|---|---|---|---|---|---|\n"
+                            f"| {prefix}D1 | A fact | [F7] | [x](../../x.md) | link 5 | read in the report only |\n", 1)
+        readme.write_text(text)
+        state = self.stager.load_state(self.tmp)
+        self.stager.pick_up_claims(self.tmp, state, "2026-12-09")
+        self.assertEqual(state["slices"][name]["status"], "staged by a Claude session")
+        self.assertEqual(state["slices"][name]["ids"], [f"{prefix}D1"])
 
     def test_a_failed_gate_stages_nothing(self):
         rec = self.stager.run(self.tmp, self.answer(expected_ok=False), "fake", "s2", judge.Budget(), chain=CHAIN)

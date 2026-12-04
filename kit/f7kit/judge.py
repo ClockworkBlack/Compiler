@@ -41,7 +41,7 @@ from .chainindex import headings, posix
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 ANSWERS = (PASS, FAIL, UNSURE)
-PROMPT_VERSION = "j2"          # j1 (4 Dec, first live run): one fact too strict, stale lines passed
+PROMPT_VERSION = "j3"          # j1 (4 Dec): one fact too strict, stale lines passed; j2: label assumed the Fold 7
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
 GATE = 0.90                      # agreement needed on the test split, per verdict
 EXCERPT_CHARS = 3500             # the most source text sent for one line
@@ -66,10 +66,10 @@ For every item give four verdicts, each "pass", "fail" or "cannot tell", with on
 label - does the line's label fit where its figure came from? [F7] measured on the owner's Galaxy Z Fold 7 (its \
 own logs or readings); [8E] another Snapdragon 8 Elite device; [other] different hardware; [doc] source code or \
 documentation; [vendor] a maker's claim; [report] someone else's report or test; [inferred] worked out, not \
-measured; [lead] an unchecked lead; "-" a line that records missing data. An excerpt from the project's own notes \
-about the phone, its logs or the owner's runs is from the owner's Fold 7 unless it names another device. fail: the \
-source shows another origin (for example [F7] on another device's figure). cannot tell: the source gives the \
-figure but not the device or how it was got.
+measured; [lead] an unchecked lead; "-" a line that records missing data. A figure the excerpt ties to the owner's \
+phone, its logs or the owner's runs is [F7]. fail: the excerpt ties the figure to another origin (for example \
+[F7] on another device's figure). cannot tell: the excerpt gives the figure but says neither whose device nor how \
+it was got; never assume the owner's phone for such a figure.
 one_fact - from the line alone. pass: the line makes one claim: one quantity, finding or state, together with the \
 device, conditions, date, source and the figures that belong to that claim (a range, a pair measured together, a \
 before and after, a comparison). fail: two or more claims that could each stand as a line of their own (different \
@@ -345,6 +345,9 @@ def parse_events(stdout: str, json_mode: bool = True) -> Reply:
         r.text = (stdout or "").strip()
         return r
     texts, nano, duration = [], 0, 0
+    call_in = call_out = call_cache = 0
+    end_tokens: Dict[str, int] = {}
+    usage_seen = any(ev["type"] == "assistant.usage" for ev in events)
     r.shape = {"events": sorted({ev["type"] for ev in events})}
     for ev in events:
         kind, data = ev["type"], ev.get("data") or {}
@@ -362,6 +365,25 @@ def parse_events(stdout: str, json_mode: bool = True) -> Reply:
                            for k, s in snaps.items() if isinstance(s, dict)}
         elif kind == "session.usage_checkpoint":
             nano = max(nano, int(data.get("totalNanoAiu") or 0))
+            r.shape.setdefault(kind, _keys(data))
+        elif kind in ("model.call_finished", "model.call_final_result", "result"):
+            # where this CLI version puts its token counts (assistant.usage and session.shutdown are not emitted)
+            r.shape.setdefault(kind, _keys(data))
+            found = _token_fields(data)
+            if kind == "model.call_finished" and not usage_seen:
+                call_in += found.get("input", 0)
+                call_out += found.get("output", 0)
+                call_cache += found.get("cache", 0)
+            elif kind != "model.call_finished":
+                end_tokens = end_tokens or found
+            m = data.get("model") or (data.get("usage") or {}).get("model") if isinstance(data, dict) else None
+            if isinstance(m, str) and m and not r.model:
+                r.model = m
+        elif kind in ("session.model_change", "session.auto_mode_resolved"):
+            r.shape.setdefault(kind, _keys(data))
+            for f in ("newModel", "model", "resolvedModel", "selectedModel"):
+                if isinstance(data.get(f), str) and data[f]:
+                    r.model = data[f]
         elif kind == "session.shutdown":
             metrics = data.get("modelMetrics") or {}
             if isinstance(metrics, dict) and metrics and not r.model:
@@ -383,6 +405,10 @@ def parse_events(stdout: str, json_mode: bool = True) -> Reply:
             m = re.search(r"(?:retry|try again)[^0-9]{0,20}(\d+)\s*(s|sec|second|m|min|minute)", r.message, re.I)
             if m:
                 r.retry_after = float(m.group(1)) * (60 if m.group(2).lower().startswith("m") else 1)
+    if not r.input_tokens and not r.output_tokens:
+        r.input_tokens = call_in or end_tokens.get("input", 0)
+        r.output_tokens = call_out or end_tokens.get("output", 0)
+        r.cache_read_tokens = r.cache_read_tokens or call_cache or end_tokens.get("cache", 0)
     r.text = texts[-1] if texts else ""
     r.credits = nano / 1e9
     r.latency_ms = duration
