@@ -1,0 +1,69 @@
+{
+ "sections_done": {
+  "research/12-fold7-heat-fix/01-log-analysis.md#1. What the log says, in short": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/01-log-analysis.md#3. Every five-second summary": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/01-log-analysis.md#4. Timeline": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/01-log-analysis.md#5. Why 3 to 5 fps": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/01-log-analysis.md#6. What was making heat during the session": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/01-log-analysis.md#7. Headroom in degrees": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/01-log-analysis.md#9. What this log cannot tell": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/01-log-analysis.md#10. What a passing log looks like": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md#Set-up": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md#Times (local)": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md#Read from the log": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md#After": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#Set-up": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#Times (local)": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#Read from the log": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#After": "2026-12-04-queue-12-fold7-heat-fix-link5",
+  "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#Also stored": "2026-12-04-queue-12-fold7-heat-fix-link5"
+ },
+ "prefixes": [
+  "HA"
+ ],
+ "slices": {
+  "2026-12-04-queue-12-fold7-heat-fix-link5": {
+   "folder": "research/12-fold7-heat-fix",
+   "link": 5,
+   "prefix": "HA",
+   "date": "2026-12-04",
+   "sections": [
+    "research/12-fold7-heat-fix/01-log-analysis.md#1. What the log says, in short",
+    "research/12-fold7-heat-fix/01-log-analysis.md#3. Every five-second summary",
+    "research/12-fold7-heat-fix/01-log-analysis.md#4. Timeline",
+    "research/12-fold7-heat-fix/01-log-analysis.md#5. Why 3 to 5 fps",
+    "research/12-fold7-heat-fix/01-log-analysis.md#6. What was making heat during the session",
+    "research/12-fold7-heat-fix/01-log-analysis.md#7. Headroom in degrees",
+    "research/12-fold7-heat-fix/01-log-analysis.md#9. What this log cannot tell",
+    "research/12-fold7-heat-fix/01-log-analysis.md#10. What a passing log looks like",
+    "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md#Set-up",
+    "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md#Times (local)",
+    "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md#Read from the log",
+    "research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md#After",
+    "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#Set-up",
+    "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#Times (local)",
+    "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#Read from the log",
+    "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#After",
+    "research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md#Also stored"
+   ],
+   "answered": 17,
+   "ids": [
+    "HAD1",
+    "HAD2",
+    "HAD3",
+    "HAD4",
+    "HAD5",
+    "HAD6",
+    "HAD7",
+    "HAD8",
+    "HAD9",
+    "HAD10",
+    "HAD11",
+    "HAD12"
+   ],
+   "status": "staged by hand",
+   "attempts": 1,
+   "prompt_version": "by hand"
+  }
+ }
+}

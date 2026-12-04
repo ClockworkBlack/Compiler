@@ -10,6 +10,8 @@ Read `CLAUDE.md`, `chain-inbox/README.md`, `chain-inbox/AUDIT.md`, `kit/f7kit/pr
 
 Build a judge that grades staged lines, and prove it on a golden set before its verdicts count.
 
+**Note of 4 Dec (read before Hosting):** GitHub's documentation says GitHub Models was fully retired on 30 July 2026 (playground, catalogue, inference API and bring-your-own-key); `models.github.ai` now answers a plain "OK". Its documented successor on GitHub's runners is Copilot CLI with the workflow's own token (`permissions: copilot-requests: write`, no secret), billed in AI credits to the owner's Copilot plan (Copilot Free: auto model selection only). Read "Hosting" below with that service in place of GitHub Models.
+
 **Hosting.** A workflow, `.github/workflows/chain-judge.yml`, on `ubuntu-latest`. It calls GitHub Models with the repository's own token (`permissions: models: read`; the inference endpoint and the model catalogue are in GitHub's documentation: read the current pages before writing code, do not work from memory). No other secret. The model's name is one setting (a repository variable `JUDGE_MODEL` with a default in the code), so a later switch is one line. Find the free tier's request and token limits for the chosen model, write them into the code's notes, and size each run to stay under them.
 
 **It runs by itself, like the source pool.** No step is done by hand once it is built:
@@ -25,13 +27,14 @@ Build a judge that grades staged lines, and prove it on a golden set before its 
 4. **Against the chain:** does it contradict, repeat or extend a chain line? Give the judge only the candidate chain lines (`python3 kit/f7.py chain find` on the line's key words, at most 8 lines).
 The judge never edits a line. Its output is strict JSON checked against a schema; anything else is an error, retried once, then recorded as "cannot tell".
 
-**The golden set: 60 items**, in `kit/judge/golden/golden.json`, each with the staged line, its source text, its candidate chain lines and the expected four verdicts with a reason.
+**The golden set: 75 items**, in `kit/judge/golden/golden.json`, each with the staged line, its source text, its candidate chain lines and the expected four verdicts with a reason: the 60 below plus 15 that **teach the judge to say it cannot verify**, so one item in five (15 of 75) has "cannot tell" as its right answer on one verdict, and a judge that guesses pass or fail where the material does not decide it loses agreement.
 - 24 good lines, rewritten into staged form from chain data lines that the audit of 3 December (`audit/2026-12-03/`) confirmed at their sources. Spread them over at least 10 links and all eight labels.
 - 36 bad lines, made from good ones by one deliberate fault each, 9 per verdict: wrong label (for example [F7] on an Odin 3 figure); two facts merged or a missing unit; a figure or condition changed against the source; a line that contradicts a named chain line.
+- 15 "cannot tell" lines, added to the 60, made from good ones by taking away what the verdict needs, never by adding a fault: 5 for **Label** (the source text gives the figure but not the device or how it was got); 5 for **Faithful** (the cited section is silent on the figure, is cut off before it, or only links on to a page that is not given: silence is not a contradiction); 5 for **Against the chain** (the candidate lines touch the topic but neither confirm nor contradict the figure, for example another device, date or setting). **One fact** is decided from the line alone, so it has no "cannot tell" item; the other verdicts of these 15 items keep their real answers. Each reason says what is missing.
 - Check every item by hand against its source before it goes in, and record how in the item. Keep no game material and no personal details in it.
-- Hold 12 of the 60 back as a test split the prompt is never tuned on; report both scores.
+- Hold 15 of the 75 back as a test split the prompt is never tuned on, in the same shares (5 good, 7 bad, 3 "cannot tell"); report both scores.
 
-**The gate.** Every run grades the golden set first. If agreement on the test split is under 90 % on any of the four verdicts, the run fails and writes no verdicts on new lines. Record the score of every run so a drift shows.
+**The gate.** Every run grades the golden set first. If agreement on the test split is under 90 % on any of the four verdicts, the run fails and writes no verdicts on new lines. A "cannot tell" where the expected answer is pass or fail counts as a miss, and so does a pass or fail where the expected answer is "cannot tell"; report the "cannot tell" items' own agreement beside the totals. Record the score of every run so a drift shows.
 
 **Token efficiency, measured per task.** For every call record prompt tokens, completion tokens, latency and the model; report per run: tokens per line, tokens per verdict, calls, retries, and cost in requests against the free tier. Keep the prompt short and fixed (so it can be cached where the service allows), batch several lines into one call where accuracy on the golden set does not fall, send only the cited section, and cap output tokens. Show the measured numbers for at least two prompt or batch variants and keep the cheaper one that still passes the gate.
 

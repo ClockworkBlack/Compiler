@@ -1,0 +1,135 @@
+name: Chain judge
+
+# A language model grades the lines staged in chain-inbox/ (kit/f7kit/judge.py; the owner's page is
+# chain-inbox/judge/REPORT.md). Every run grades the golden set first (kit/judge/golden/golden.json); if it scores
+# under 90 % on any of the four questions of the test split, the run writes no verdicts on staged lines.
+#
+# The model is reached through Copilot CLI with this workflow's own token (permissions: copilot-requests: write);
+# there is no other secret. GitHub Models, which the task first named, was retired on 30 July 2026. On a personal
+# repository the usage is billed in AI credits to the owner's Copilot plan; each run has its own budget
+# (minutes, calls, tokens, credits) and resumes where the last one stopped.
+#
+# The model is one setting: the repository variable JUDGE_MODEL (Settings › Secrets and variables › Actions ›
+# Variables). Empty means "auto", the service's own choice and the only one Copilot Free allows.
+# JUDGE_CREDITS sets the credits one run may spend (default 30); four runs a day. The stager's pace ramps from 2
+# slices a run (40 sections) up to 12 (240) while the judge passes its slices, and halves after a failed one.
+#
+# It commits only chain-inbox/judge/, chain-inbox/AUDIT.md (and audit.json) and staged folders, never chain/,
+# research/STATE.md or a report. GitHub starts the schedule and workflow_run triggers only from the default branch.
+
+on:
+  schedule:
+    - cron: "47 5,11,17,23 * * *"  # four runs a day; 11:47 follows Chain prep's 11:17 UTC run
+  workflow_run:
+    workflows: ["Chain prep"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run (gate, then staged lines), golden (gate only), measure (every variant), stage (the stager, then run)"
+        default: run
+        type: choice
+        options: [run, golden, measure, stage]
+      credits:
+        description: "AI credits this run may spend"
+        default: "30"
+      commit:
+        description: "Commit the results to this branch"
+        type: boolean
+        default: true
+  push:
+    paths: ["kit/f7kit/judge.py", "kit/f7kit/stager.py", "kit/judge/**", ".github/workflows/chain-judge.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chain-judge-${{ github.event.workflow_run.head_branch || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  judge:
+    # After Chain prep: only when it succeeded, and at most once a day (the schedule is the other daily start).
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+      copilot-requests: write
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
+      JUDGE_FETCH: "1"
+      # push: the test run (every variant on the golden set); dispatch: as chosen; otherwise the daily run
+      MODE: ${{ github.event_name == 'push' && 'measure' || inputs.mode || 'run' }}
+      CREDITS: ${{ inputs.credits || vars.JUDGE_CREDITS || '30' }}
+      BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_branch || github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Copilot CLI
+        run: |
+          npm install -g @github/copilot --no-audit --no-fund
+          copilot --version || true
+          echo "::group::copilot --help"; copilot --help || true; echo "::endgroup::"
+      - name: At most every five hours
+        id: due
+        run: |
+          # The schedule (four a day) and Chain prep's workflow_run both start runs: one that finds a run of the
+          # same mode under five hours old stops, so two starts never overlap or double the spend.
+          if [ "$MODE" = "run" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ -f chain-inbox/judge/runs.json ] \
+             && python3 -c "import json,sys,datetime as d; r=json.load(open('chain-inbox/judge/runs.json'))['runs']; now=d.datetime.now(d.timezone.utc); sys.exit(0 if any(x['mode'] in ('run','stage') and (now-d.datetime.fromisoformat(x['at'].replace('Z','+00:00'))).total_seconds()<5*3600 for x in r) else 1)"; then
+            echo "A run started under five hours ago."; echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Offline tests of the judge
+        if: steps.due.outputs.go == 'true'
+        working-directory: kit/tests
+        run: F7_LOG_DIR=/tmp/f7-logs python3 -m unittest test_judge -v
+      - name: Stage the next queue slice (the stager)
+        id: stage
+        if: steps.due.outputs.go == 'true' && (env.MODE == 'stage' || env.MODE == 'run') && hashFiles('kit/f7kit/stager.py') != ''
+        continue-on-error: true
+        run: python3 kit/judge/run.py stage --budget-credits "$(( ${CREDITS%.*} / 2 ))" --budget-minutes 60 --budget-calls 120
+      - name: Judge
+        id: judge
+        if: steps.due.outputs.go == 'true'
+        run: |
+          mode="$MODE"; [ "$mode" = "stage" ] && mode=run
+          python3 kit/judge/run.py "$mode" --budget-credits "$CREDITS" --budget-minutes 60 --budget-calls 120
+      - name: The audit with the judge's verdicts
+        if: always() && steps.due.outputs.go == 'true'
+        run: |
+          python3 kit/f7.py chain prep
+          python3 kit/f7.py chain index --write
+          cat chain-inbox/judge/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Keep the logs
+        if: always() && steps.due.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: chain-judge-${{ github.run_id }}
+          path: chain-inbox/judge
+          if-no-files-found: ignore
+      - name: Commit the results
+        if: always() && steps.due.outputs.go == 'true' && (github.event_name != 'workflow_dispatch' || inputs.commit)
+        run: |
+          git add chain-inbox/judge chain-inbox/AUDIT.md chain-inbox/audit.json
+          for d in chain-inbox/*-queue-*; do [ -d "$d" ] && git add "$d"; done
+          git diff --cached --quiet && { echo "Nothing new."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gate=$(python3 -c "import json; r=json.load(open('chain-inbox/judge/runs.json'))['runs'][-1]; print('gate passed' if r.get('gate') else 'gate failed')" 2>/dev/null || echo "no run record")
+          git commit -q -m "Chain judge: $MODE, $gate ($(date -u +%F))" -m "Written by .github/workflows/chain-judge.yml (kit/f7kit/judge.py). The owner's page: chain-inbox/judge/REPORT.md."
+          for attempt in 1 2 3 4; do
+            git push origin "HEAD:$BRANCH" && exit 0
+            sleep $((attempt * 10)); git pull --rebase -q origin "$BRANCH"
+          done
+          exit 1

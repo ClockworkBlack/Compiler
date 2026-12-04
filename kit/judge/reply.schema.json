@@ -1,0 +1,107 @@
+{
+ "type": "object",
+ "required": [
+  "items"
+ ],
+ "additionalProperties": true,
+ "properties": {
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "label",
+     "one_fact",
+     "faithful",
+     "chain"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "object",
+      "required": [
+       "v",
+       "r"
+      ],
+      "properties": {
+       "v": {
+        "enum": [
+         "pass",
+         "fail",
+         "cannot tell"
+        ]
+       },
+       "r": {
+        "type": "string",
+        "maxLength": 300
+       }
+      }
+     },
+     "one_fact": {
+      "type": "object",
+      "required": [
+       "v",
+       "r"
+      ],
+      "properties": {
+       "v": {
+        "enum": [
+         "pass",
+         "fail",
+         "cannot tell"
+        ]
+       },
+       "r": {
+        "type": "string",
+        "maxLength": 300
+       }
+      }
+     },
+     "faithful": {
+      "type": "object",
+      "required": [
+       "v",
+       "r"
+      ],
+      "properties": {
+       "v": {
+        "enum": [
+         "pass",
+         "fail",
+         "cannot tell"
+        ]
+       },
+       "r": {
+        "type": "string",
+        "maxLength": 300
+       }
+      }
+     },
+     "chain": {
+      "type": "object",
+      "required": [
+       "v",
+       "r"
+      ],
+      "properties": {
+       "v": {
+        "enum": [
+         "pass",
+         "fail",
+         "cannot tell"
+        ]
+       },
+       "r": {
+        "type": "string",
+        "maxLength": 300
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
