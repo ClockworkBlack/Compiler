@@ -2,14 +2,14 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 2 December 2026 (the DirectX 12 probe passed on Wine 7014).
+**Last updated:** 4 December 2026 (report 13: error bars, the CPU's share of the heat, reading the GPU clock; nothing new measured on the phone).
 
 ## The phone (from its own logs)
 
 - Galaxy Z Fold 7, SM-F966U1, **16 GB** (MemTotal 15,103 MiB). Snapdragon 8 Elite for Galaxy, Adreno 830, top GPU step 1,200 MHz. No root, no cooler.
 - **Android 16 (SDK 36)**, Qualcomm driver 512.800.39 (`0x80320027`). Not Android 17: reports 07–11 assumed it wrongly. One UI 9 / Android 17 exists for the model and is not installed. **Do not update** until a cool-start baseline exists: updates are one-way and a new driver empties Banana Native's pipeline cache.
 - The owner plays and reads on the phone and uses a Chromebook (ChromeOS Linux) with wireless adb.
-- **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone.
+- **Not read yet:** the heat thresholds (`adb shell dumpsys thermalservice`, cool and right after a session), the cpufreq core numbering, the refresh rate with each app in front, whether RAM Plus is compressed RAM or storage (`/proc/swaps`), and whether Samsung holds Banana Native's CPU near 2.0 GHz on a cool phone. Also unread (report 13): whether adb can read the GPU clock or its cap at all (never tested; the kit's "not readable" line came from a test fixture), whether Perfetto's `power/gpu_frequency` event exists on this kernel, and whether the phone reports any measured energy (`dumpsys batterystats --measured-energy`).
 
 ## Each game
 
@@ -64,15 +64,16 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 ## Open items, in order
 
-1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right.
+1. **Read the phone once, cool** (5 min): `python3 kit/f7.py doctor` and `adb shell dumpsys thermalservice`. This gives the real headroom thresholds, which show whether GameNative patch 0001's heat step at 0.80 is right. Add report 13's five-minute probe (`research/13-measurement-gaps/README.md`, section 4) and its three CPU readings (section 3) to the same sitting.
 2. **Ocarina run A** on build 4 with Automatic settings off, then the flicker A/B (`banana/README.md`, "Testing the flicker"), which decides whether Keep cave walls stays on by default.
 3. **GTA V:** the Steam Support request for the Legacy key (owner). The DirectX 12 probe passed, so next is the Enhanced download and its first start (`kit/wine/ENHANCED.md` steps 3–5).
 4. **Upstream reports:** two GameNative issues are written and ready in `kit/gamenative/upstream-report-gta5-activation.md` (A: the Rockstar launcher fixes; B: Activation Required). Nothing has been filed: filing is the owner's call. Patch 0001 has not been sent to Wine.
-5. **Kit floor test:** done: the late-frame verdict (`f7kit/stats.py` `floor_test`, 2 Dec). Still open: the remaining gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed.
+5. **Kit floor test:** done: the late-frame verdict (`f7kit/stats.py` `floor_test`, 2 Dec). Still open: the remaining gaps in `research/fps/07-proving-a-30-fps-floor.md` section 3 (a default floor from the manifest's `targets`, power sign and unit, charging check, clamp reads, A/B on late frames). The stale manifest values of its row 10 are fixed. Report 13 adds: a Wilson interval and a late-event count in `floor_test`, no 1 % low in `compare` or `repeatability` under a cap, no winner below four runs per arm.
 6. **Lean F7 Wine build:** the fixes (0001, 0003, 0006, 0008, 0009, 0010) without the diagnostic patches, once 7014 has run the launcher or a game on the phone.
 7. **Not investigated:** Steam Type *Normal* exits about 2 s after updating Steamworks Common Redistributables (`kit/gamenative/upstream-report-gta5-activation.md`, "Related").
 8. **Unmeasured on this phone:** cool-down time, folded against open, a fan or a cooler, the Samsung CPU ceiling, and the GPU work per frame outdoors on a cool phone (report 12, section 8).
 9. **Banana Native's key change:** the next official release installs as a new app under the new team's key. Back up saves and export the pack first.
+10. **Report 13's corrections to reports 12, FPS 02 and FPS 07** are listed, not applied: `research/13-measurement-gaps/MERGE.md`, section 3 (13 edits). The main one: report 12's "about 20 fps at full clock" is a lead (28–64 ms outer bound; 38–47 ms if the log's clock label lags), not a result.
 
 ## Stale statements fixed on 2 December 2026
 
