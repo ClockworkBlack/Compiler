@@ -113,7 +113,7 @@ In short tests the Fold 7 matches the class (1.8 % behind in Wild Life Unlimited
   - the bottom two: DDR index 2 = 547 MHz.
 
   The full table is below. — [DT sun-v2-gpu-pwrlevels.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/main/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi); [DT sun-gpu.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/main/vendor/qcom/opensource/graphics-devicetree/gpu/sun-gpu.dtsi)
-- When the DDR vote is at its top level, KGSL tags it for performance mode: "if (buslevel == pwr->pwrlevels[0].bus_max) icc_set_tag(pwr->icc_path, QCOM_ICC_TAG_ALWAYS | QCOM_ICC_TAG_PERF_MODE);". — [K kgsl_bus.c](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/main/vendor/qcom/opensource/graphics-kernel/kgsl_bus.c) (lines about 100–105)
+- When the DDR vote is at its top level, KGSL tags it for performance mode: "if (buslevel == pwr->pwrlevels[0].bus_max) icc_set_tag(pwr->icc_path, QCOM_ICC_TAG_ALWAYS | QCOM_ICC_TAG_PERF_MODE);". — [K kgsl_bus.c](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/main/vendor/qcom/opensource/graphics-kernel/kgsl_bus.c) (lines about 100–105). Not on this GPU: the Adreno 830 votes through the GMU (`gen8_hwsched_bus_set`), which skips this function; its performance-mode bit is set on every DDR level of 2,736 MHz or more (fact-check statement 25, chain D11.8).
 
 ### Inferences
 - **Frames per watt in Aztec Normal offscreen** (whole phone):
@@ -123,7 +123,7 @@ In short tests the Fold 7 matches the class (1.8 % behind in Wild Life Unlimited
   - Xiaomi 15: 29.6 (33.8 mJ).
 
   The two 1,100 MHz-bin phones use 34–44 mJ per frame, the two 1,200 MHz-bin Samsungs 50–67 mJ. This includes the screen and CPU, and fps and watts are from the same review and test, not necessarily the same run.
-- **The top three steps:** from 1,050 MHz up, the memory bus is pinned at maximum (and tagged perf mode), so its power no longer follows the need. The 1,050 → 1,100 → 1,200 MHz steps add 14 % clock in total, only by raising the GPU voltage corner. Dynamic power grows with voltage squared per unit of work, so energy per frame rises at these steps even when the frame's work does not.
+- **The top three steps:** from 1,050 MHz up, the memory bus is pinned at maximum (the performance-mode bit is set by default from 734 MHz up, not only here: fact-check statement 25), so its power no longer follows the need. The 1,050 → 1,100 → 1,200 MHz steps add 14 % clock in total, only by raising the GPU voltage corner. Dynamic power grows with voltage squared per unit of work, so energy per frame rises at these steps even when the frame's work does not.
 - The source gives corner names, not voltages, so the size of the rise cannot be computed. The S25 against Xiaomi 15 pair (+2 % fps, +52 % W) is the best available hint that it is large.
 - **For capped play** (the repository's targets: GTA V at 30, Ocarina at 20–30):
   - Clock steps between 607 and 900 MHz keep DDR able to reach 3,187 MHz (607/660) or 4,224 MHz (734–900), without pinning it at the top.
@@ -491,7 +491,7 @@ Parsed with `python3 -I` from [DT sun-v2-gpu-pwrlevels.dtsi](https://raw.githubu
 
 | Level | GPU clock | Voltage corner | ACD | DDR vote, default | DDR range allowed |
 |---|---|---|---|---|---|
-| 0 | 1,200 MHz | TURBO_L4 | yes | 4,761 MHz | 4,761 only (perf-mode tag) |
+| 0 | 1,200 MHz | TURBO_L4 | yes | 4,761 MHz | 4,761 only |
 | 1 | 1,100 MHz | TURBO_L3 | yes | 4,761 MHz | 4,761 only |
 | 2 | 1,050 MHz | TURBO_L1 | yes | 4,761 MHz | 4,761 only |
 | 3 | 967 MHz | NOM_L1 | yes | 4,224 MHz | 4,224–4,761 |
@@ -508,7 +508,7 @@ Parsed with `python3 -I` from [DT sun-v2-gpu-pwrlevels.dtsi](https://raw.githubu
 | 14 | 160 MHz | LOW_SVS_D3 | no | 547 MHz | 547 only |
 
 What this means for energy per frame [inferred]:
-- **Top three steps.** From 1,050 MHz up the memory bus sits at its maximum and is tagged performance mode. The extra 14 % of clock up to 1,200 MHz is bought only with GPU voltage, the costliest way to gain speed.
+- **Top three steps.** From 1,050 MHz up the memory bus sits at its maximum. (The GPU performance-mode bit is not special to these steps: the GMU's DDR vote table sets it on every DDR level of 2,736 MHz or more, so by default on every step from 734 MHz up; fact-check statement 25, chain D11.8.) The extra 14 % of clock up to 1,200 MHz is bought only with GPU voltage, the costliest way to gain speed.
 - **Middle steps.** 734–900 MHz leave DDR room to reach 4,224 MHz when a frame needs bandwidth, without pinning it. 607 and 660 MHz cap DDR at 3,187 MHz.
 - **Bottom steps.** 342 MHz caps DDR at 1,353 MHz, and 222 and 160 MHz at 547 MHz. A memory-heavy frame there stalls on the bus before the GPU clock is the limit.
 - **The busy-time burst rule** (over 50 ms busy in one sample) can jump from any of these levels straight to level 0.
@@ -669,11 +669,11 @@ In order of value for effort:
 |---|---|---|---|
 | `research/12-fold7-heat-fix/evidence/W1-the-fold-7-as-hardware.md` (line 156) | "in one cool on-screen Wild Life Extreme run the Fold 7 scored 5575, lowest of five 'for Galaxy' phones at Notebookcheck (average 6651, +19 %)" | Notebookcheck lists 5,575 under **Wild Life Extreme Unlimited** (offscreen): "5575 - 6955, n=5", "6651 Points +19%". The on-screen Wild Life Extreme score is "6126 Points" against "6722 Points +10%" | NBC-F7 (2025-08-21) |
 | `research/12-fold7-heat-fix/evidence/W5-chip-power-and-the-thermal-budget.md`, W5-6 | "At thermal status 4 the phone sat on the bottom two, where the memory-bus vote is also 547 MHz against 4,761 MHz at the top" | Right, and more precise. 547 MHz holds only at 222 and 160 MHz; 342 MHz votes 1,353 MHz (range 547–1,353); 4,761 MHz is fixed at 1,050, 1,100 and 1,200 MHz and allowed at 967 MHz | DT (read 2026-12-03) |
-| Same file, W5-12 | "A pinned top clock makes all GPU work run at the top voltage corner with the memory bus at its top step" | Right. The memory bus is already pinned at its top step, with a perf-mode tag, from 1,050 MHz, so 1,050 → 1,200 MHz changes only the voltage corner | DT; K kgsl_bus.c |
+| Same file, W5-12 | "A pinned top clock makes all GPU work run at the top voltage corner with the memory bus at its top step" | Right. The memory bus is already pinned at its top step from 1,050 MHz, so 1,050 → 1,200 MHz changes only the voltage corner. Its performance-mode bit is set on every DDR level of 2,736 MHz or more, so by default from 734 MHz up (the GMU's vote table, `adreno_gen8_rpmh.c`; KGSL's interconnect tag in `kgsl_bus.c` is not used on this GPU: fact-check statement 25, chain D11.8) | DT; K adreno_gen8_rpmh.c |
 | `banana/research/2026-12-02-build3/dossiers.json` (several entries) | "now == cap via KGSL max_gpuclk … which fits a thermal limit" | A refinement, not a reversal. `max_gpuclk` shows max(thermal_pwrlevel, pmqos_max_pwrlevel), and the PM QoS level carries the "kgsl" cooling device, skin mitigation and Samsung's `gpu_max_clock`. So "now == max_gpuclk" means "held at the heat / PM-QoS cap", and a userspace `max_pwrlevel` cap would not show in that field at all | K kgsl_pwrctrl.c |
 | `kit/f7kit/bench.py` (`sample_s` 5.0, `gpu_busy_percentage`) and `research/fps/02` §3.2 loop | GPU busy sampled every 5 s (bench) or 1 s (fps/02) as if it were a running average | The node holds the last completed 1-s window only, and reading it while the GPU is off zeroes the stored window. The 5-s samples see a fifth of the run; the 1-s loop in fps/02 is the right period | K kgsl_pwrctrl.c |
 | `research/fps/07-proving-a-30-fps-floor.md` | "Android GPU Inspector (needs a debuggable app) [doc]"; FrameTimeline "SurfaceViews are currently not supported" [doc] | Both still true on 3 Dec 2026. In addition, AGI needs a validated device: the 8 Elite is not on its list, and Samsung Qualcomm phones failed without root in 2022 | AGI-dev; AGI-1113; PF-ft |
-| `research/12-fold7-heat-fix/evidence/W5-…`, open question "Can the app or adb shell read gpu_busy_percentage, gpu_clock_stats and thermal_pwrlevel under One UI 8? The runner already reads clock and cap on this phone." | open | Partly answered: the app reads `gpuclk`/`max_gpuclk` (BN logs). `gpu_clock_stats` is busy time per step, not residency. The adb side is still untested (step 1 above) | K; BN dossiers |
+| `research/12-fold7-heat-fix/evidence/W5-…`, open question "Can the app or adb shell read gpu_busy_percentage, gpu_clock_stats and thermal_pwrlevel under One UI 8? The runner already reads clock and cap on this phone." | open | Partly answered: the app reads `gpuclk`/`max_gpuclk` (BN logs). `gpu_clock_stats` is busy time per step, not residency. The adb side: `f7 doctor` found `gpuclk` unreadable on 2 Dec and Permission denied on 3 Dec, with `max_pwrlevel` and `thermal_pwrlevel` readable [F7] (chain D11.12; `chain-inbox/2026-12-04-fold7-runs/data.md`, RD4); `gpu_busy_percentage` and `gpu_clock_stats` still untried (step 1 above) | K; BN dossiers |
 
 No statement in the repository was found that names `/sys/kernel/gpu/gpu_governor` or `gpu_available_governor`. The S25+ source has neither, so the brief's question about governor nodes there has the answer "none".
 

@@ -46,7 +46,7 @@ Also in this log: the GPU clock floor read `KGSL 100 % (0)` in every play window
 
 ## After
 
-`2026-12-04-0342-thermalservice-after-run-e.txt` (its "Cached temperatures" block repeats run A's values and is stale; the "Current" block is this run): status 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C. The cool-down check at 3:43 read READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C.
+`2026-12-04-0342-thermalservice-after-run-e.txt` (its "Cached temperatures" block repeats run A's values except the skin, 37.6 °C at status 0 against run A's 45.0 °C at status 3, and is stale; the "Current" block is this run): status 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C. The cool-down check at 3:43 read READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C.
 
 ## Also stored
 

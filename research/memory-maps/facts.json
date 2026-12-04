@@ -822,7 +822,8 @@
     "maps-arena",
     "ledger:memory-stability-08"
    ],
-   "doc": "01-why-the-maps-fill.md#4-the-fix-the-f7-build-carries-the-driver-arena"
+   "doc": "01-why-the-maps-fill.md#4-the-fix-the-f7-build-carries-the-driver-arena",
+   "note": "Upstream's memory.md says the session was suspended in between, so 25 hours is wall-clock time: 185,000 frames are about 2.7 hours of play at 19 fps [inferred]."
   },
   {
    "id": "maps-arena-fold7",

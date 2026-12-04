@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 7; cited by the chain: 0; not cited: 7.
 - Sections: 13; in the chain: 0; not cited yet: 13.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-fold7-runs`): 6 ready to fold in, 5 need a label first, 2 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-fold7-runs`): 0 ready to fold in, 5 need a label first, 6 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -46,12 +46,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The phone's own heat table and platform | **not cited yet** |
-| The clocks against headroom, at thermal status 0 | **not cited yet** |
-| Warm-up, charging and rest | **not cited yet** |
-| Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20) | **not cited yet** |
-| Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro | **not cited yet** |
-| Other | **not cited yet** |
+| The phone's own heat table and platform | **not cited yet**; staged as QAD1, QAD2, QAD3, QAD4 … |
+| The clocks against headroom, at thermal status 0 | **not cited yet**; staged as QAD10, QAD8, QAD9 |
+| Warm-up, charging and rest | **not cited yet**; staged as QAD11, QAD12, QAD13, QAD14 … |
+| Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20) | **not cited yet**; staged as QAD18, QAD19, QAD20, QAD21 … |
+| Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro | **not cited yet**; staged as QAD27, QAD28, QAD29, QAD30 … |
+| Other | **not cited yet**; staged as QAD36, QAD37, QAD38, QAD39 |
 
 ### logic-and-conclusions.md
 

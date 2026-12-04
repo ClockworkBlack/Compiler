@@ -9,12 +9,15 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | [2026-12-04-fold7-runs](2026-12-04-fold7-runs/README.md) | The phone's runs of 3–4 December: the heat table, run A, run E with the cooler | Staged; fold in first (the phone's own logs win) |
 | [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source |
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
+| [2026-12-04-queue](2026-12-04-queue/README.md) | Every section the queue listed as ready on 4 December (1,542, 1,075 of them from `expert/`), read and staged in 146 slice files | Staged; each data line says whether it was checked at its source |
+| [STAGED.json](STAGED.json) | Every line of every slice file as data: its text, label, whether checked, its source resolved to a file and section, the links and chain lines it belongs to or contradicts | Written by `python3 kit/f7.py chain inbox --write`; do not edit |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 
 | Status | Meaning | What it needs |
 |---|---|---|
 | ready | The section holds facts and they carry a label (its own, or its folder's) | Reading, then staging here |
+| staged | A staged line here cites the section (`staged_as` names the lines) | Folding in |
 | needs a label | Facts, but nothing says where they come from | The source found in the text or its file, then a label |
 | nothing to fold in | A heading over its subsections, contents, sources, a few words | Nothing |
 
@@ -24,19 +27,36 @@ A session that prepares research for the chain does this and no more:
 
 1. Take one slice of the queue: one folder and one link, at most 20 sections.
 2. Read each section at its `file:line`. For each fact the chain does not already hold (`python3 kit/f7.py chain find WORDS`), write one staged line.
-3. Put the lines in a new folder here, `YYYY-MM-DD-queue-FOLDER-linkN/README.md`, in the tables below. Run `python3 kit/f7.py chain index --write` and the tests, then commit and push to the session's branch.
+3. Put the lines in one slice file, `YYYY-MM-DD-queue/FOLDER-linkN[-NN].md` (the folder's slashes as dashes), in the form below; a new batch on another day gets its own dated folder. Run `python3 kit/f7.py chain inbox --check FILE` until it passes, then `python3 kit/f7.py chain inbox --write`, `python3 kit/f7.py chain index --write` and the tests, then commit and push to the session's branch.
 
 It never edits `chain/`, `research/STATE.md` or a report, never renumbers anything, and never opens a pull request. Folding in is a separate step that the owner starts.
 
 ### The form of a staged line
 
-IDs take a prefix of the folder's own (two letters and the kind, such as `QD1`, `QL1`, `QO1`) so they cannot collide with the chain's.
+IDs take a prefix of the slice's own (two capitals, then the kind and a number, such as `QAD1`, `QAL1`, `QAO1`) so they cannot collide with the chain's or another slice's. The older folders use one letter (`MD1`, `RD1`).
+
+A slice file opens with a meta block that the tool reads:
+
+```markdown
+# <source folder>, link <N>: <what the slice covers>
+
+> **Slice:** `<file name without .md>` · **Prefix:** `<PP>` · **Sections:** <n> · **Prepared:** <date> · **Checked at the source:** <k> of <m> data lines (marked `src` or `repo`)
+```
+
+then a few plain sentences (the most important finding first) and these tables, with these column names in this order:
 
 | Table | Columns |
 |---|---|
-| Data | ID · Data (one fact, with its figure and unit) · Label · Source (the file and its section, as a link) · Belongs to (the link, and the chain lines it adds to or contradicts) |
+| Sections read | Section (the heading) · Source (a citation, below) · Staged as (the IDs, or "nothing new: why") · Already in the chain (chain IDs, or —) |
+| Data | ID · Data (one fact, with its figure and unit, standing alone) · Label · Checked (`src`, `repo` or `report`) · Source (a citation) · Belongs to (the link, and the chain lines it adds to or contradicts) |
 | Logic | ID · What follows · From (staged or chain IDs) · Belongs to |
 | Open items | ID · The missing data · How to get it · Needs · It decides |
+
+and last a section "Corrections found": where a report says what its source contradicts (or "None.").
+
+**A citation** is a link from the slice file to the report, then the section, exactly as a chain line cites one: `[expert/mesa/05](../../expert/mesa/05-turnip-architecture.md), section 3` for a numbered heading, `, "Pitfalls"` (the heading's words, in straight quotes) for one without a number. The index then marks the section `staged`, and a chain line can take the same citation when the fact is folded in.
+
+**Checked**: `src` re-read in the pinned upstream source (`expert/pins.json`, fetched with `expert/tools/fetch_sources.sh`) by the session that staged it; `repo` re-read in another file of this repository (a log, a manifest, a patch); `report` only read in the report.
 
 Rules for every line:
 
@@ -51,4 +71,8 @@ Rules for every line:
 
 ## Checking the form
 
-`python3 kit/f7.py chain index` fails when an index or a queue is out of date; `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest` runs it with the other tests. A section leaves the queue when a chain line cites it, so the queue shrinks only when facts are really folded in.
+- `python3 kit/f7.py chain inbox --check [FILE]`: every ID unique and with its slice's prefix, one label and a Checked word on each data line, every citation opening at its section, every chain ID a real line, every "Staged as" ID defined, the meta block's counts right, no clock times.
+- `python3 kit/f7.py chain inbox`: totals by folder, and whether `STAGED.json` is current; `--coverage`: the ready sections no staged line cites yet.
+- `python3 kit/f7.py chain index` fails when an index or a queue is out of date; `cd kit/tests && F7_LOG_DIR=/tmp/f7-logs python3 -m unittest` runs both checks with the other tests.
+
+A section leaves the queue when a chain line cites it, so the queue shrinks only when facts are really folded in; until then a staged section shows as `staged`, not `ready`.

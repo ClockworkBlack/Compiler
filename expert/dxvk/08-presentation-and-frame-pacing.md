@@ -186,7 +186,7 @@ Present timing is new in v3.2: the work of May 2026 (`5913670e`, `4bc70a81`, `36
 
 - **Selection by name.** `src/wsi/wsi_platform.cpp` compiles the back ends Win32, SDL3, SDL2, GLFW, XCB and Wayland. It takes the one whose name equals `DXVK_WSI_DRIVER`. A Windows build falls back to "Win32"; a native build throws "DXVK_WSI_DRIVER environment variable unset". A name with no match throws "Failed to initialize WSI.". The meson options are `native_sdl3`, `native_sdl2`, `native_glfw`, `native_xcb` and `native_wayland`. `aabbf004` [log] (v3.2) split the old external back end into xcb and Wayland and removed xlib.
 - **Under Wine.** DXVK is a Windows DLL, so it uses the Win32 back end. Display modes come from `EnumDisplaySettingsW` with `ENUM_CURRENT_SETTINGS` (`Win32WsiDriver::getCurrentDisplayMode()`). The refresh rate that DXVK divides by is therefore whatever Wine reports for the window's monitor. Turning the Win32 surface into a host surface, and choosing which present modes and present extensions it offers, is Wine's and the host driver's business [inferred].
-- **Native Wayland.** Its `getCurrentDisplayMode()` returns a fixed 1920x1080 at 60 Hz ("TODO dummy"), so on native Wayland a limit derived from the interval always assumes 60 Hz [inferred from `src/wsi/wayland/wsi_platform_wayland.cpp`].
+- **Native Wayland and XCB.** Both back ends' `getCurrentDisplayMode()` return a fixed 1920x1080 at 60 Hz ("TODO dummy"; `getWaylandMode()`, `getXcbMode()`), so on either a limit derived from the interval always assumes 60 Hz [inferred from `src/wsi/wayland/wsi_platform_wayland.cpp` and `src/wsi/xcb/wsi_platform_xcb.cpp`].
 
 ## 12. The HUD
 
@@ -212,7 +212,7 @@ Present timing is new in v3.2: the work of May 2026 (`5913670e`, `4bc70a81`, `36
 
 Facts this section reasons from:
 - The owner's DXVK in GameNative is 2.4.1-gplasync, not the pin [doc: `research/fps/04-gta-v-in-gamenative.md`].
-- The container's DXVK frame-rate field works through `DXVK_FRAME_RATE`, which only 2.x reads [doc: `research/fps/05-frame-pacing-frame-generation-upscaling.md`]; `dae35be7` [log] removed the variable before v3.0.
+- `DXVK_FRAME_RATE` is read only by 2.x; `dae35be7` [log] removed it before v3.0. It does not reach the game in GameNative 1.4.1 either: no screen sets its frame-rate key, and GameNative removes `DXVK_FRAME_RATE` before launch, a typed value included [doc: `research/gamenative/04-features-and-settings.md`, "DXVK's log"; `research/adreno-830/README.md`, section 4.2]. The cap is GameNative's FPS limiter, with `dxgi.maxFrameRate=30` in `DXVK_CONFIG` the fallback ([chain link 14](../../chain/14-dxvk.md), C14.5).
 - A vsync'd DirectX 12 present test (vkd3d-proton, not DXVK) ran at 60 per second, which suggests a 60 Hz path with GameNative in front [F7: `kit/wine/results/2026-12-02-d3d12-probe-1.txt`, read in `kit/wine/ENHANCED.md`].
 - Android 15 and later hold game apps at 60 Hz by default [doc], and the panel moved between about 30 and 120 Hz within one Banana Native session [F7] (both in `research/fps/04-gta-v-in-gamenative.md`).
 - GameNative's own limiter, under Gamescope, gates the swap chain's acquire on the vblank grid [doc: `research/fps/05-frame-pacing-frame-generation-upscaling.md`].

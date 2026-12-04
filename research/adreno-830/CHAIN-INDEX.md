@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 19; cited by the chain: 15; not cited: 4.
 - Sections: 425; in the chain: 153; not cited yet: 272.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 39 ready to fold in, 179 need a label first, 54 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 175 need a label first, 50 staged in `chain-inbox/` (read, waiting to be folded in), 47 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -24,9 +24,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The short answer | **not cited yet** |
-| · Per app | **not cited yet** |
-| · The five things that matter most | **not cited yet** |
+| 1. The short answer | **not cited yet**; staged as research-adreno-830-link11, research-adreno-830-link15 |
+| · Per app | **not cited yet**; staged as research-adreno-830-link15 |
+| · The five things that matter most | **not cited yet**; staged as research-adreno-830-link11 |
 | 2. The chip | M11.1, D12.22, D12.41, D18.14 |
 | · Identity | D11.1, D11.2 |
 | · Clock steps and memory bus | D11.3, D11.6, D11.8 |
@@ -70,13 +70,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 9.2 One short app run each, no measurement | D16.24, M16.10, D17.15 |
 | · 9.3 Measured, one per cool session | (by its parent section) |
 | 10. Corrections for the repository | (inside it) |
-| · 10.1 The DirectX 12 probe and GTA V Enhanced | **not cited yet** |
+| · 10.1 The DirectX 12 probe and GTA V Enhanced | **not cited yet**; staged as XPD1, XPD2 |
 | · 10.2 GameNative, DXVK and Turnip | D14.21, D17.8 |
 | · 10.3 Dolphin and NFL Street | **not cited yet** |
-| · 10.4 Measuring | **not cited yet** |
+| · 10.4 Measuring | **not cited yet**; staged as XMD1 |
 | · 10.5 Platform and driver notes | D7.27 |
 | · 10.6 Reports 01–11 (dated note and corrections log only) | D4.39 |
-| 11. How this was checked | **not cited yet** |
+| 11. How this was checked | **not cited yet**; staged as research-adreno-830-link11 |
 | 12. Files in this folder | **not cited yet** |
 
 ### notes/README.md
@@ -88,7 +88,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Files | **not cited yet** |
-| Grades | **not cited yet** |
+| Grades | **not cited yet**; staged as research-adreno-830-link11 |
 | Claim ids and cross-references | **not cited yet** |
 | How the sources were reached | **not cited yet** |
 
@@ -100,7 +100,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
+| Summary | **not cited yet**; staged as XPD3, XPD4, XPD5, XPD6 |
 | Q1. Upstream Mesa: how Adreno 830 support entered Turnip, what is on, who works on it | D12.7, D12.43 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -121,11 +121,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5. How loading works on Android 16 / One UI 8.0 | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Q5. How loading works on Android 16 / One UI 8.0 | **not cited yet**; staged as XOD16 |
+| · Takeaway | **not cited yet**; staged as XOD16 |
+| · Cited Findings | **not cited yet**; staged as XOD16 |
+| · Inferences | **not cited yet**; staged as XOD16 |
+| · Gaps | **not cited yet**; staged as XOD16 |
 | Q6. The variables that tune Turnip | D12.37 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -133,17 +133,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Gaps | (by its parent section) |
 | Claims | D12.37 |
 | Driver table | M12.11 |
-| Variable table | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| · GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton) | **not cited yet** |
-| · Banana Native: Ocarina | **not cited yet** |
-| · Dolphin: NFL Street Reborn | **not cited yet** |
+| Variable table | **not cited yet**; staged as XPD10, XPD11, XPD7, XPD8 … |
+| What the Fold 7 can use | **not cited yet**; staged as XPD12, XSD1, XSD2, XTD1 … |
+| · GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton) | **not cited yet**; staged as XPD12 |
+| · Banana Native: Ocarina | **not cited yet**; staged as XSD1, XSD2 |
+| · Dolphin: NFL Street Reborn | **not cited yet**; staged as XTD1, XTD2 |
 | · Ship of Harkinian | **not cited yet** |
 | · If a Winlator fork or Eden is ever used | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
-| · Updates to the Ocarina driver note (research/fps/notes/ocarina-adreno830-driver-mesh.md) | **not cited yet** |
+| Contradictions with the repository | **not cited yet**; staged as XPD13, XPD14 |
+| · Updates to the Ocarina driver note (research/fps/notes/ocarina-adreno830-driver-mesh.md) | **not cited yet**; staged as XPD13, XPD14 |
 | Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Open questions | **not cited yet**; staged as XPO1 |
 | Sources | **not cited yet** |
 
 ### notes/emulator-ecosystem.md
@@ -154,7 +154,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
+| Summary | **not cited yet**; staged as XTD3, XTD4, XTD5, XTD6 … |
 | Claims | **not cited yet** |
 | Per-emulator table | D19.49, M19.4 |
 | What the Fold 7 can use | **not cited yet** |
@@ -239,7 +239,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/performance-power-observability.md
 
 - **Title:** Adreno 830 on the Galaxy Z Fold 7: performance, power, the clock governor, and how to watch the GPU without root
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -272,12 +272,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Gaps | **not cited yet** |
 | Claims | **not cited yet** |
 | Benchmark tables | **not cited yet** |
-| Power and efficiency table | **not cited yet** |
-| Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | **not cited yet** |
-| Observability table | **not cited yet** |
+| Power and efficiency table | **not cited yet**; staged as XOD2, XOD3 |
+| Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | **not cited yet**; staged as XND1 |
+| Observability table | **not cited yet**; staged as XOD6 |
 | What the Fold 7 can use | **not cited yet** |
 | What the kit could add | **not cited yet** |
-| Contradictions with the repository | **not cited yet** |
+| Contradictions with the repository | **not cited yet**; staged as XMD1, XMD2, XMD3 |
 | Dead ends | **not cited yet** |
 | Open questions | **not cited yet** |
 | Sources | **not cited yet** |
@@ -361,11 +361,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | **not cited yet** |
 | · Table 5. Waves in flight per SP against registers used (inferred from Mesa's formula) | D11.38 |
 | · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | **not cited yet** |
-| 1. Identity and naming | **not cited yet** |
+| 1. Identity and naming | **not cited yet**; staged as XAD5, XOD15 |
 | · Takeaway | **not cited yet** |
 | · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| · Inferences | **not cited yet**; staged as XAD5 |
+| · Gaps | **not cited yet**; staged as XOD15 |
 | 2. Organization: slices, shader processors, waves, registers, ALUs | **not cited yet** |
 | · Takeaway | **not cited yet** |
 | · Cited Findings | **not cited yet** |
@@ -409,7 +409,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | What the Fold 7 can use | **not cited yet** |
 | Contradictions with the repository | **not cited yet** |
 | Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Open questions | **not cited yet**; staged as XOO1 |
 | Sources | **not cited yet** |
 
 ### notes/stock-driver.md
@@ -454,19 +454,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
+| Summary | **not cited yet**; staged as XPD15, XPD16, XPD17 |
 | Claims | **not cited yet** |
 | Requirements: what each layer needs, and what each driver offers | D14.3 |
-| WRAPPER_ variables | **not cited yet** |
-| What the Fold 7 can use | **not cited yet** |
-| · GTA V Enhanced (DirectX 12) | **not cited yet** |
-| · GTA V Legacy (DirectX 11) | **not cited yet** |
-| · Leave alone, for both | **not cited yet** |
-| · Experiments, one per cool session | **not cited yet** |
-| · OpenGL games (not GTA V) | **not cited yet** |
+| WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD11, XOD8, XOD9 |
+| What the Fold 7 can use | **not cited yet**; staged as XOD12, XOD13, XQD1, XRD1 … |
+| · GTA V Enhanced (DirectX 12) | **not cited yet**; staged as XRD1, XRD2 |
+| · GTA V Legacy (DirectX 11) | **not cited yet**; staged as XQD1 |
+| · Leave alone, for both | **not cited yet**; staged as research-adreno-830-link12 |
+| · Experiments, one per cool session | **not cited yet**; staged as research-adreno-830-link12 |
+| · OpenGL games (not GTA V) | **not cited yet**; staged as XOD12, XOD13 |
 | Contradictions with the repository | **not cited yet** |
 | Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
+| Open questions | **not cited yet**; staged as XOD14 |
 | Sources | **not cited yet** |
 
 ### notes/verification/README.md
@@ -490,11 +490,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | D12.8, D12.10, D12.16, D12.19, D15.14, D15.15, D16.19 |
-| Cross-note questions | **not cited yet** |
-| · 1. "Turnip v27.0.0-R1" (translation-layers.md lines 58 and 328) against "the A6xx/A7xx build of V38's release"; T30 and Rutabaga | **not cited yet** |
-| · 2. UBWC 6 (this note) against UBWC 5.0 (silicon-architecture.md) | **not cited yet** |
-| · 3. Can the adb shell set debug.mesa. on a non-rooted Samsung, and can an app read it? | **not cited yet** |
-| Corrected statements for the final report | **not cited yet** |
+| Cross-note questions | **not cited yet**; staged as XPD18, XPD19, XPD20, XPD21 … |
+| · 1. "Turnip v27.0.0-R1" (translation-layers.md lines 58 and 328) against "the A6xx/A7xx build of V38's release"; T30 and Rutabaga | **not cited yet**; staged as XPD18, XPD19 |
+| · 2. UBWC 6 (this note) against UBWC 5.0 (silicon-architecture.md) | **not cited yet**; staged as research-adreno-830-link11 |
+| · 3. Can the adb shell set debug.mesa. on a non-rooted Samsung, and can an app read it? | **not cited yet**; staged as XPD20, XPD21 |
+| Corrected statements for the final report | **not cited yet**; staged as XPD22, XPD23, XPD24, XPD25 |
 | Further findings the researcher missed | M12.12, D15.20 |
 | · Added 3 Dec 2026: link 12's desk reads | D12.15, D12.16, D12.21, D12.59, D12.60, D12.61, D12.62, D12.63, D12.64, D12.65, D12.66, D12.67, D12.68, D12.69, D12.71, D12.72, D12.73, D12.74, D12.75 |
 | Sources | **not cited yet** |
@@ -541,7 +541,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Cross-note questions | D10.30 |
 | · 1. Can the adb shell read /sys/class/kgsl/kgsl-3d0/ and /sys/kernel/gpu/ on a non-rooted Samsung Snapdragon 8 Elite phone? | (by its parent section) |
 | · 2. Does dumpsys gpu --gpuwork show data on any Samsung phone, and does Qualcomm's driver register Perfetto gpu.counters or gpu.renderstages sources on Samsung firmware? | (by its parent section) |
-| Corrected statements for the final report | **not cited yet** |
+| Corrected statements for the final report | **not cited yet**; staged as XOD1, XOD4, XOD5, XOD7 |
 | Further findings the researcher missed | D11.48, D11.49, D11.50 |
 | Sources | **not cited yet** |
 
@@ -575,7 +575,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Cross-note questions | D15.17, M15.11 |
 | · 1. V30's wave size: does Turnip Gen8 V30 allow 128 on A8xx, and is wave128 a correctness risk? | (by its parent section) |
 | · 2. UBWC 5 against "up to 6" in custom-drivers.md | (by its parent section) |
-| Corrected statements for the final report | **not cited yet** |
+| Corrected statements for the final report | **not cited yet**; staged as XPD26, XPD27 |
 | Further findings the researcher missed | D11.46, D11.48, D12.20, D15.18, D17.15 |
 | Sources | **not cited yet** |
 
@@ -605,9 +605,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | D15.4, D15.7, D15.10, D15.23 |
-| Cross-note questions | **not cited yet** |
-| · 1. "Turnip v27.0.0-R1": an A8xx driver, or the A6xx/A7xx build? | **not cited yet** |
-| · 2. DroidDeck's nodxr + VKD3D_FEATURE_LEVEL=12_1, and GTA V Enhanced at 12_0 | **not cited yet** |
-| Corrected statements for the final report | **not cited yet** |
+| Cross-note questions | **not cited yet**; staged as XPD28, XRD3, XRD4 |
+| · 1. "Turnip v27.0.0-R1": an A8xx driver, or the A6xx/A7xx build? | **not cited yet**; staged as XPD28 |
+| · 2. DroidDeck's nodxr + VKD3D_FEATURE_LEVEL=12_1, and GTA V Enhanced at 12_0 | **not cited yet**; staged as XRD3, XRD4 |
+| Corrected statements for the final report | **not cited yet**; staged as XPD1 |
 | Further findings the researcher missed | D15.27, D17.12 |
 | Sources | **not cited yet** |

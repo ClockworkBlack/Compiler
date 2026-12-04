@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 44; cited by the chain: 14; not cited: 30.
 - Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 2 ready to fold in, 128 need a label first, 16 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 128 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -194,11 +194,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Bottom line | **not cited yet** |
-| 2. What happened on 1 December | **not cited yet** |
+| 2. What happened on 1 December | **not cited yet**; staged as research-12-fold7-heat-fix-link5 |
 | 3. Where the heat comes from | **not cited yet** |
 | 4. The fix, in order | **not cited yet** |
 | 5. What to expect | **not cited yet** |
-| 6. What not to do | **not cited yet** |
+| 6. What not to do | **not cited yet**; staged as XCD1, XCD2 |
 | 7. Other runners on this phone | **not cited yet** |
 | 8. Open questions | **not cited yet** |
 | 9. Corrections to earlier reports | **not cited yet** |

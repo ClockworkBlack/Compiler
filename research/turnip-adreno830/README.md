@@ -69,7 +69,7 @@ The repository's labels, as in the FPS research:
 
 | Earlier statement | Where | Now |
 |---|---|---|
-| GameNative PR #2520 (Android 17 adrenotools fix) "is still not in a release" | `fps/notes/cross-android17-platform.md` | In **v1.4.2-prerelease**, tagged 2 Dec 2026 at `645da3f`, which contains merge `7a79381` **[doc]**. Still not in a stable release |
+| GameNative PR #2520 (Android 17 adrenotools fix) "is still not in a release" | `fps/notes/cross-android17-platform.md` | In **v1.4.2-prerelease** **[doc]**: the 2 Dec release run on `645da3f` (which contains merge `7a79381`) was cancelled, and the published prerelease was built on 3 Dec from `f674209` (chain D12.68, D13.50). Still not in a stable release |
 | Open question: does `FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1` matter with Turnip on the Adreno 830? | `fps/notes/cross-android17-platform.md`, question 9 | No, for builds that use Mesa's A830 profile. On the A8xx that register belongs to the kernel and is not in the driver's list, so the switch changes nothing. The builders ship it for the Adreno 740 only **[doc]** |
 | "Turnip Gen8 V30 (GameNative's default)" | `kit/manifests/gtav-legacy.json`, `kit/wine/ENHANCED.md` | Still true on GameNative `master` of 2 Dec 2026 **[doc]**. The new facts are its age (1 May 2026) and that GameNative adds `TU_DEBUG=nolrz` only to drivers whose name contains "gen8" |
 | Mesa 26.1.0 enabled the A830 | report 03 | Confirmed: the A830 properties commit (17 Feb 2026) is in 26.1.0 and later **[doc]** |

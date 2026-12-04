@@ -7,7 +7,7 @@
 - **What it is:** `VK_EXT_descriptor_heap` (spec 1.4.340, 23 January 2026) throws out descriptor sets, set layouts, pools, pipeline layouts, push descriptors and descriptor buffers, and replaces them with two blocks of ordinary GPU memory: a **sampler heap** and a **resource heap** **[doc]**.
 - **Why it matters:** it matches how GPUs actually read descriptors, it maps almost one-to-one onto Direct3D 12's resource binding (so vkd3d-proton stops emulating), and it removes most of the CPU work of binding **[doc]**.
 - **Old shaders keep working:** a mapping table at pipeline creation points each old `set`/`binding` at heap slots, push data or device addresses; no recompiling is needed to start **[doc]**.
-- **Where it runs today:** NVIDIA's R595 drivers and later, RADV (on by default from Mesa 26.2), and experimentally Intel's ANV. DXVK 3.0 and later use it by default where available; vkd3d-proton 3.1 has it as an opt-in **[doc]**.
+- **Where it runs today:** NVIDIA's R595 drivers and later, RADV and Intel's ANV (both on by default from Mesa 26.2). DXVK 3.0 and later use it by default where available; vkd3d-proton 3.1 has it as an opt-in **[doc]**.
 - **Where it does not:** no Adreno 830 driver, stock or Turnip release, offers it **[doc]**. On the Fold 7 the translation layers use the older binding paths ([section 8](#8-what-it-means-for-the-fold-7)).
 - **It is an EXT on purpose.** Khronos says the EXT will not change, so it can ship, and a KHR version will follow after developer feedback **[vendor]**.
 
@@ -73,7 +73,7 @@ The proposal covers, among others **[doc]**:
 |---|---|---|
 | NVIDIA (Linux and Windows) | First to ship, in the R595 drivers (595.45.04 beta on Linux). DXVK needs **595.84 or newer**, because older drivers regressed | **[doc]** |
 | RADV (AMD, Mesa) | Merged for Mesa 26.1 behind `RADV_EXPERIMENTAL=heap`; **on by default in Mesa 26.2** (August 2026) | **[doc]** |
-| ANV (Intel, Mesa) | Experimental heap support landed in 2026; Mesa 26.3 fixed a Genshin Impact regression on the heap path | **[doc]** |
+| ANV (Intel, Mesa) | Heap support landed in 2026, on by default from Mesa 26.2 (commit `247afa047e`); Mesa 26.3 fixed a Genshin Impact regression on the heap path | **[doc]** |
 | AMD Windows driver | Has it, but DXVK 3.2 turns it off there because of reported problems | **[doc]** |
 | Qualcomm (Adreno 830) | Not in the One UI 9 driver's 171-extension list, which does list `VK_EXT_descriptor_buffer` | **[doc]** |
 | Turnip (Adreno, Mesa) | Not listed in Mesa 26.0–26.3 release notes | **[doc]** |

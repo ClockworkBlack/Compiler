@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 21; cited by the chain: 15; not cited: 6.
 - Sections: 91; in the chain: 59; not cited yet: 32.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 9 ready to fold in, 15 need a label first, 8 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-banana-native`): 0 ready to fold in, 15 need a label first, 9 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -157,16 +157,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | P1. Ahead-of-time code rewrite into a per-game "pack" | D18.7 |
-| P2. Code key + incremental re-prepare | **not cited yet** |
-| P3. Shader translation to SPIR-V with a vendored translator | **not cited yet** |
-| P4. Background pipeline compile + warm-up | **not cited yet** |
-| P5. Per-game, per-version profiles + "Recommended" | **not cited yet** |
+| P2. Code key + incremental re-prepare | **not cited yet**; staged as XED1 |
+| P3. Shader translation to SPIR-V with a vendored translator | **not cited yet**; staged as XED2, XED3, XED4 |
+| P4. Background pipeline compile + warm-up | **not cited yet**; staged as XED5 |
+| P5. Per-game, per-version profiles + "Recommended" | **not cited yet**; staged as XDD1, XDD2, XDD3 |
 | P6. Frame cap that also sets clocks and power hints | D18.23 |
-| P7. Readiness check | **not cited yet** |
-| P8. Log digest and issue bot | **not cited yet** |
-| P9. Pinned upstream + patch files + verified archives | **not cited yet** |
+| P7. Readiness check | **not cited yet**; staged as research-13-banana-native-link18 |
+| P8. Log digest and issue bot | **not cited yet**; staged as XED6 |
+| P9. Pinned upstream + patch files + verified archives | **not cited yet**; staged as XED7, XED8 |
 | P10. Update channels, pack export/import, save backup before update | D18.4 |
-| P11. Memory patterns: placed mapping, fd aliasing, file-backed pools, RAM saver | **not cited yet** |
+| P11. Memory patterns: placed mapping, fd aliasing, file-backed pools, RAM saver | **not cited yet**; staged as XED10, XED11, XED9 |
 | P12. Developer switches through a file | D4.31 |
 | P13. Engine selection per game ("Auto") | D4.32 |
 | P14. AI-written code, hand-tested | D18.1 |
@@ -256,7 +256,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | What changed since report 13 (all checked 2 Dec 2026) | D18.1, D18.10 |
 | What to do next, in order | D4.33, M18.10 |
 | Files | **not cited yet** |
-| Caveats | **not cited yet** |
+| Caveats | **not cited yet**; staged as research-13-banana-native-link18 |
 
 ### design-patterns-and-engines/sources.md
 

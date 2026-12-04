@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 7; cited by the chain: 3; not cited: 4.
 - Sections: 93; in the chain: 15; not cited yet: 78.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 1 ready to fold in, 68 need a label first, 9 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 68 need a label first, 1 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -83,7 +83,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.6 Candidates from other runners, not yet seen on Banana | **not cited yet** |
 | 5. Ruled out | **not cited yet** |
 | 6. What has to happen upstream | **not cited yet** |
-| 7. Open questions | **not cited yet** |
+| 7. Open questions | **not cited yet**; staged as YSO1 |
 | Sources | **not cited yet** |
 
 ### 03-settings-profile.md

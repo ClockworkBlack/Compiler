@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 7; cited by the chain: 0; not cited: 7.
 - Sections: 41; in the chain: 0; not cited yet: 41.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 10 ready to fold in, 29 need a label first, 2 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert`): 0 ready to fold in, 21 need a label first, 18 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -28,15 +28,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet** |
-| Mesa | **not cited yet** |
-| FEX | **not cited yet** |
-| DXVK | **not cited yet** |
-| Dolphin | **not cited yet** |
-| This repository's own rules still apply | **not cited yet** |
-| Writing a patch here without breaking a rule there | **not cited yet** |
-| How to check | **not cited yet** |
-| Not covered | **not cited yet** |
+| 1. The model in one screen | **not cited yet**; staged as QFD1, QFD2, QFD3, QFD4 … |
+| Mesa | **not cited yet**; staged as QFD1, QFD2, QFD3, QFD4 … |
+| FEX | **not cited yet**; staged as QFD1, QFD2, QFD3, QFD4 … |
+| DXVK | **not cited yet**; staged as QFD1, QFD2, QFD3, QFD4 … |
+| Dolphin | **not cited yet**; staged as QFD1, QFD2, QFD3, QFD4 … |
+| This repository's own rules still apply | **not cited yet**; staged as QFD1, QFD2, QFD3, QFD4 … |
+| Writing a patch here without breaking a rule there | **not cited yet**; staged as QFD1, QFD2, QFD3, QFD4 … |
+| How to check | **not cited yet**; staged as QFD1, QFD2, QFD3, QFD4 … |
+| Not covered | **not cited yet**; staged as QFD1, QFD2, QFD3, QFD4 … |
 
 ### 01-stack-on-the-fold7.md
 
@@ -48,14 +48,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet** |
 | 2. Map | **not cited yet** |
-| 3. Who translates what on the Windows path | **not cited yet** |
-| 4. How a setting reaches each layer | **not cited yet** |
-| 5. FEX sets a Turnip option for you | **not cited yet** |
-| 6. The GPU, as each project sees it | **not cited yet** |
-| 7. What DXVK at the pin needs from the driver | **not cited yet** |
-| 8. Turnip's debug flags in the container | **not cited yet** |
+| 3. Who translates what on the Windows path | **not cited yet**; staged as QED1, QED2, QED3, QED4 … |
+| 4. How a setting reaches each layer | **not cited yet**; staged as QDD1, QDD2, QDD3, QDD4 … |
+| 5. FEX sets a Turnip option for you | **not cited yet**; staged as QED10, QED11, QED7, QED8 … |
+| 6. The GPU, as each project sees it | **not cited yet**; staged as QDD10, QDD11, QDD12, QDD13 … |
+| 7. What DXVK at the pin needs from the driver | **not cited yet**; staged as QFD10, QFD11, QFD12, QFD6 … |
+| 8. Turnip's debug flags in the container | **not cited yet**; staged as QDD15, QDD16, QDD17 |
 | 9. Which file to read for a symptom | **not cited yet** |
-| Invariants | **not cited yet** |
+| Invariants | **not cited yet**; staged as QDD1 |
 | Pitfalls | **not cited yet** |
 | How to check | **not cited yet** |
 | In flux at the pin | **not cited yet** |
@@ -65,7 +65,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### CHANGELOG.md
 
 - **Title:** Changes to the expert files
-- **Labels used:** none
+- **Labels used:** [F7] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 ### CONVENTIONS.md
@@ -77,11 +77,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Who reads these files | **not cited yet** |
-| 2. Rules of evidence | **not cited yet** |
+| 2. Rules of evidence | **not cited yet**; staged as QCD1, QCD2, QCD3, QCD4 … |
 | 3. The shape of a file | **not cited yet** |
 | 4. Anchors, and the checker | **not cited yet** |
 | 5. Writing for an AI reader | **not cited yet** |
-| 6. Never in these files | **not cited yet** |
+| 6. Never in these files | **not cited yet**; staged as QCD7, QCD8 |
 | 7. Dolphin: one extra rule | **not cited yet** |
 | 8. Keeping the files current | **not cited yet** |
 

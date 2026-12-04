@@ -10,7 +10,7 @@ Everything GameNative offers for download comes from one list, `manifest.json` i
 |---|---|---|---|
 | GPU driver | **Turnip Gen8 V30** (the default) | Turnip Gen8 V38; "System" (the phone's own 512.800.39); Qualcomm **qcom-800.64**. *Corrected 3 Dec 2026 (chain C12.3, O17.6):* for GTA V the order is fixed: probe V30, V38 and an imported Banners-AIO build of 24 Nov 2026 or later before Enhanced's first start; V30 starts the game; then one A/B, V30 against that AIO; then V38's own game A/B, then qcom-800.64 or an imported zip; System only as Legacy's Direct3D 11 fallback (section 1) | Drivers for Adreno 6xx/7xx, 840 and 85x (section 1) |
 | Wine | **proton-11.0-2-arm64ec-13** (default), or our F7 Wine 7014 for GTA V | proton-11.0-3-arm64ec-1 | The x86-64 builds, except as a last resort |
-| FEX | The container's version; **2611-gn-13** for new containers | — | Older than 2611 |
+| FEX | The container's version; new containers get **2611-gn-7** on the phone's 1.4.1 and **2611-gn-13** on the 1.4.2 prerelease (chain D17.2) | — | Older than 2611 |
 | DXVK (DirectX 8–11) | **2.4.1-gplasync** (default) | DXVK-GPLASYNC 2.7.1-1 | **DXVK 3.x until tested**: it needs Vulkan 1.4, and GameNative tells games 1.3 (section 4). *Corrected 3 Dec 2026 (section 4):* DXVK's code asks for Vulkan 1.3, so 1.3 does not block 3.x; it waits for a GTA V baseline on 2.4.1-gplasync |
 | VKD3D (DirectX 12) | **VKD3D 3.1** | 2.14.1 (default) for a one-launch comparison | Older than 2.13 |
 
