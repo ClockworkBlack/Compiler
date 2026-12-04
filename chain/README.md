@@ -43,7 +43,7 @@ This folder is the project's reasoning in a form that can be followed step by st
 
 [TRACES.md](TRACES.md) follows 24 questions through their IDs (why Ocarina is slow, why GTA V will not start, which driver starts Enhanced, ...); `f7 chain trace ID` does it for any line.
 
-## Growing the chain
+## Growing The Chain
 
 - **A link that outgrows its page** (56 KB; `f7 chain plan` shows the room) continues on a numbered page: `05-heat.md` is link 5's first page, `05-heat.2.md` its second, with the heading `# Link 5, page 2: ...`, its own tables and the same IDs (`D5.n`), and the first page opens each page in a `## Pages` table. The spine opens only the first page. Never move a line between pages: an ID's page is where it was written.
 - **A new topic** gets the next number (20, 21, ...), one row here, its words in `kit/f7kit/chainindex.py` (`LINK_WORDS`, so the queue can place sections) and a test that fails until both are done.
