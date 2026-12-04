@@ -1,0 +1,324 @@
+From 48b2aa78838b48c7ebf748091578b9847f0b4829 Mon Sep 17 00:00:00 2001
+From: ClockworkBlack <ClockworkBlack@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 13:54:51 +0000
+Subject: [PATCH] Keep the CPU awake while a download transfers
+
+Downloads run in a foreground service, but the app held no wake lock
+(the WAKE_LOCK permission was not even declared, although a comment in
+GameDownloadService says the queue holds one). Once the screen turned
+off the CPU slept between network interrupts and a download slowed to a
+crawl, on Wi-Fi and on mobile data alike: the native engine's fetch,
+inflate, decrypt, hash and write work all stopped with the CPU.
+
+DownloadKeepAwake holds a partial wake lock (the CPU only; the screen
+still turns off) from the moment a store reports a download starting
+until no registered download is transferring. Stores report the start
+before they register the download, so a start holds at once and the
+checks that follow decide.
+
+It cannot keep the phone awake for nothing:
+- it checks every 30 s, so a missed "stopped" event costs at most 30 s;
+- each hold expires by itself after 10 minutes unless a check renews it;
+- while a download's bytes, progress and status have not moved for 20
+  minutes it lets go, and holds again as soon as they move.
+
+GameDownloadService.transferringActivity() gives what the active,
+registered downloads have done so far (Steam, Epic, GOG, Amazon and the
+other stores all register there); paused and queued downloads do not
+count.
+---
+ app/src/main/AndroidManifest.xml              |   2 +
+ app/src/main/java/app/gamenative/PluviaApp.kt |   1 +
+ .../service/download/DownloadKeepAwake.kt     | 125 ++++++++++++++++++
+ .../service/download/GameDownloadService.kt   |  16 +++
+ .../service/download/DownloadKeepAwakeTest.kt |  94 +++++++++++++
+ 5 files changed, 238 insertions(+)
+ create mode 100644 app/src/main/java/app/gamenative/service/download/DownloadKeepAwake.kt
+ create mode 100644 app/src/test/java/app/gamenative/service/download/DownloadKeepAwakeTest.kt
+
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index b485e50d0..0155c7867 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -17,6 +17,8 @@
+     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
++    <!-- F7: downloads keep the CPU awake while they transfer (DownloadKeepAwake) -->
++    <uses-permission android:name="android.permission.WAKE_LOCK" />
+     <uses-permission android:name="android.permission.INTERNET" />
+     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+diff --git a/app/src/main/java/app/gamenative/PluviaApp.kt b/app/src/main/java/app/gamenative/PluviaApp.kt
+index 5f0cb3c85..a9d46f227 100644
+--- a/app/src/main/java/app/gamenative/PluviaApp.kt
++++ b/app/src/main/java/app/gamenative/PluviaApp.kt
+@@ -90,6 +90,7 @@ class PluviaApp : SplitCompatApplication() {
+ 
+         NetworkMonitor.init(this)
+         app.gamenative.service.store.StoreGames.attach(this)
++        app.gamenative.service.download.DownloadKeepAwake.attach(this)
+ 
+         // Init our custom crash handler.
+         CrashHandler.initialize(this)
+diff --git a/app/src/main/java/app/gamenative/service/download/DownloadKeepAwake.kt b/app/src/main/java/app/gamenative/service/download/DownloadKeepAwake.kt
+new file mode 100644
+index 000000000..b5dd2781e
+--- /dev/null
++++ b/app/src/main/java/app/gamenative/service/download/DownloadKeepAwake.kt
+@@ -0,0 +1,125 @@
++package app.gamenative.service.download
++
++import android.content.Context
++import android.os.PowerManager
++import android.os.SystemClock
++import app.gamenative.PluviaApp
++import app.gamenative.events.AndroidEvent
++import kotlinx.coroutines.CoroutineScope
++import kotlinx.coroutines.Dispatchers
++import kotlinx.coroutines.Job
++import kotlinx.coroutines.SupervisorJob
++import kotlinx.coroutines.delay
++import kotlinx.coroutines.isActive
++import kotlinx.coroutines.launch
++import timber.log.Timber
++
++/**
++ * F7: keeps the CPU running while a game download transfers, on Wi-Fi or mobile data.
++ *
++ * Downloads run in a foreground service, but nothing held a wake lock, so once the screen went
++ * off the CPU slept between network interrupts and the download crawled: the native engine's
++ * fetch, inflate, decrypt, hash and write work all stopped with it. This holds a partial wake
++ * lock (the CPU only; the screen still turns off) from the moment a store reports a download
++ * starting until no registered download is transferring.
++ *
++ * It cannot keep the phone awake for nothing: it checks every [CHECK_MS]; each hold expires by
++ * itself after [HOLD_MS] unless a check renews it; and while a download's bytes, progress and
++ * status have not moved for [STALL_MS] it lets go, and holds again as soon as they move.
++ */
++object DownloadKeepAwake {
++    internal const val WAKE_LOCK_TAG = "GameNative:download"
++    internal const val CHECK_MS = 30_000L
++    internal const val HOLD_MS = 10 * 60_000L
++    internal const val STALL_MS = 20 * 60_000L
++
++    /** What the transferring downloads have done so far, or null when none is transferring. */
++    internal var activity: () -> String? = { GameDownloadService.transferringActivity() }
++    internal var clock: () -> Long = { SystemClock.elapsedRealtime() }
++    internal var scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
++
++    private val lock = Any()
++    private var appContext: Context? = null
++    private var wakeLock: PowerManager.WakeLock? = null
++    private var watcher: Job? = null
++    private var lastActivity: String? = null
++    private var lastChangeAt = 0L
++    private var attached = false
++
++    fun attach(context: Context) {
++        synchronized(lock) {
++            appContext = context.applicationContext
++            if (attached) return
++            attached = true
++        }
++        PluviaApp.events.on<AndroidEvent.DownloadStatusChanged, Unit> { onStatusChanged(it.isDownloading) }
++    }
++
++    /** A store said a download started (true) or stopped (false). */
++    fun onStatusChanged(started: Boolean) {
++        synchronized(lock) {
++            // Stores report the start before they register the download, so a start holds at
++            // once and restarts the stall clock; the next check lets go if nothing is transferring.
++            if (started) {
++                lastActivity = null
++                hold()
++            } else {
++                check()
++            }
++        }
++    }
++
++    /** Re-reads the downloads: holds while one transfers and moves, lets go otherwise. */
++    internal fun check() {
++        synchronized(lock) {
++            val now = activity()
++            val time = clock()
++            when {
++                now == null -> release("no download running", stopChecking = true)
++                now != lastActivity -> {
++                    lastActivity = now
++                    lastChangeAt = time
++                    hold()
++                }
++                time - lastChangeAt >= STALL_MS ->
++                    release("the download has not moved for ${STALL_MS / 60_000} minutes", stopChecking = false)
++                else -> hold()
++            }
++        }
++    }
++
++    val isHeld: Boolean
++        get() = synchronized(lock) { wakeLock?.isHeld == true }
++
++    private fun hold() {
++        val context = appContext ?: return
++        if (lastActivity == null) lastChangeAt = clock()
++        val wl = wakeLock ?: (context.getSystemService(Context.POWER_SERVICE) as PowerManager)
++            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, WAKE_LOCK_TAG)
++            .apply { setReferenceCounted(false) }
++            .also { wakeLock = it }
++        val wasHeld = wl.isHeld
++        wl.acquire(HOLD_MS) // renews the timeout when already held
++        if (!wasHeld) Timber.i("[DownloadKeepAwake] Download running: keeping the CPU awake")
++        if (watcher?.isActive != true) {
++            watcher = scope.launch {
++                while (isActive) {
++                    delay(CHECK_MS)
++                    check()
++                }
++            }
++        }
++    }
++
++    private fun release(why: String, stopChecking: Boolean) {
++        if (stopChecking) {
++            watcher?.cancel()
++            watcher = null
++            lastActivity = null
++        }
++        wakeLock?.takeIf { it.isHeld }?.let {
++            it.release()
++            Timber.i("[DownloadKeepAwake] Letting the CPU sleep: $why")
++        }
++    }
++}
+diff --git a/app/src/main/java/app/gamenative/service/download/GameDownloadService.kt b/app/src/main/java/app/gamenative/service/download/GameDownloadService.kt
+index a952820b3..84139296c 100644
+--- a/app/src/main/java/app/gamenative/service/download/GameDownloadService.kt
++++ b/app/src/main/java/app/gamenative/service/download/GameDownloadService.kt
+@@ -1020,6 +1020,22 @@ object GameDownloadService {
+         queueScope.launch { resumeNextDownload(context.applicationContext) }
+     }
+ 
++    /**
++     * F7: what the transferring downloads (not paused, not waiting in the queue) have done so far,
++     * as bytes, progress and status, or null when none is transferring. [DownloadKeepAwake] holds
++     * the CPU awake while this is not null and keeps changing.
++     */
++    fun transferringActivity(): String? {
++        val active = registeredDownloads.entries
++            .filter { it.value.downloadInfo?.isActive() == true }
++            .sortedBy { it.key }
++        if (active.isEmpty()) return null
++        return active.joinToString(";") { (key, entry) ->
++            val info = entry.downloadInfo!!
++            "$key:${info.getBytesDownloaded()}:${info.getProgress()}:${info.getCurrentStatusMessage()}"
++        }
++    }
++
+     /** DLC ids and DLC-only flag remembered for a paused or queued download, lost when the app is killed. */
+     fun rememberedDlcSelection(gameSource: GameSource, gameId: String): Pair<List<Int>, Boolean>? =
+         synchronized(queueLock) {
+diff --git a/app/src/test/java/app/gamenative/service/download/DownloadKeepAwakeTest.kt b/app/src/test/java/app/gamenative/service/download/DownloadKeepAwakeTest.kt
+new file mode 100644
+index 000000000..7c35de4a9
+--- /dev/null
++++ b/app/src/test/java/app/gamenative/service/download/DownloadKeepAwakeTest.kt
+@@ -0,0 +1,94 @@
++package app.gamenative.service.download
++
++import android.app.Application
++import kotlinx.coroutines.ExperimentalCoroutinesApi
++import kotlinx.coroutines.test.StandardTestDispatcher
++import kotlinx.coroutines.test.TestScope
++import kotlinx.coroutines.test.advanceTimeBy
++import kotlinx.coroutines.test.runCurrent
++import org.junit.After
++import org.junit.Assert.assertFalse
++import org.junit.Assert.assertTrue
++import org.junit.Before
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.RuntimeEnvironment
++import org.robolectric.annotation.Config
++import org.robolectric.shadows.ShadowPowerManager
++
++/** F7: the CPU stays awake while a download transfers and moves, and only then. */
++@OptIn(ExperimentalCoroutinesApi::class)
++@RunWith(RobolectricTestRunner::class)
++@Config(application = Application::class)
++class DownloadKeepAwakeTest {
++    private val scope = TestScope(StandardTestDispatcher())
++    private var activity: String? = null
++
++    @Before
++    fun setUp() {
++        DownloadKeepAwake.activity = { activity }
++        DownloadKeepAwake.clock = { scope.testScheduler.currentTime }
++        DownloadKeepAwake.scope = scope
++        DownloadKeepAwake.attach(RuntimeEnvironment.getApplication())
++    }
++
++    @After
++    fun tearDown() {
++        activity = null
++        DownloadKeepAwake.onStatusChanged(false)
++        scope.runCurrent()
++    }
++
++    private fun checks(n: Int) {
++        scope.advanceTimeBy(DownloadKeepAwake.CHECK_MS * n + 1)
++        scope.runCurrent()
++    }
++
++    @Test
++    fun `a start holds a partial wake lock at once, before the store registers the download`() {
++        DownloadKeepAwake.onStatusChanged(true)
++        assertTrue(DownloadKeepAwake.isHeld)
++        assertTrue(ShadowPowerManager.getLatestWakeLock().isHeld)
++    }
++
++    @Test
++    fun `it holds while the download moves and lets go when it stops`() {
++        DownloadKeepAwake.onStatusChanged(true)
++        for (i in 1..10) {
++            activity = "STEAM_1:${i * 1000}"
++            checks(1)
++            assertTrue("check $i", DownloadKeepAwake.isHeld)
++        }
++        activity = null
++        DownloadKeepAwake.onStatusChanged(false)
++        assertFalse(DownloadKeepAwake.isHeld)
++    }
++
++    @Test
++    fun `a stop event keeps the lock while another download still transfers`() {
++        activity = "GOG_7:10"
++        DownloadKeepAwake.onStatusChanged(true)
++        DownloadKeepAwake.onStatusChanged(false)
++        assertTrue(DownloadKeepAwake.isHeld)
++    }
++
++    @Test
++    fun `a missed stop event cannot hold it, the next check lets go`() {
++        DownloadKeepAwake.onStatusChanged(true)
++        activity = null
++        checks(1)
++        assertFalse(DownloadKeepAwake.isHeld)
++    }
++
++    @Test
++    fun `a stalled download lets the CPU sleep, and holds again when it moves`() {
++        activity = "EPIC_3:500"
++        DownloadKeepAwake.onStatusChanged(true)
++        checks((DownloadKeepAwake.STALL_MS / DownloadKeepAwake.CHECK_MS).toInt() + 1)
++        assertFalse(DownloadKeepAwake.isHeld)
++        activity = "EPIC_3:900"
++        checks(1)
++        assertTrue(DownloadKeepAwake.isHeld)
++    }
++}
+-- 
+2.43.0
+
