@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**3,320 staged lines** wait, 0 of them failing the audit; 550 name no link. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**3,279 staged lines** wait, 0 of them failing the audit; 507 name no link. 41 more are a second staging of a fact (their Belongs to cell says "staged again as") and are not counted here. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -55,7 +55,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 2 | 24 | 18 · 6 · 0 | 2026-12-04-queue (24) | 17,163 B | - | D2.7, D2.9, D2.16, D2.22, D2.34, L2.1, L2.13 |
 | 3 | 25 | 18 · 6 · 1 | 2026-12-04-queue (25) | 63,889 B | - | D3.7, D3.8, D3.10, D3.11, D3.13, D3.14, D3.19, D3.20 … |
 | 4 | 36 | 26 · 10 · 0 | 2026-12-04-queue (33), 2026-12-04-gemini-measurement-gaps (3) | 56,566 B | - | D4.11, D4.13, D4.14, D4.23, D4.27, D4.29, D4.33, D4.40 … |
-| 5 | 174 | 125 · 40 · 9 | 2026-12-04-queue (144), 2026-12-04-queue-12-fold7-heat-fix-link5 (10), 2026-12-04-gemini-measurement-gaps (6) | 56,517 B | 1 | D5.1, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9, D5.10 … |
+| 5 | 176 | 127 · 40 · 9 | 2026-12-04-queue (144), 2026-12-04-queue-12-fold7-heat-fix-link5 (10), 2026-12-04-gemini-measurement-gaps (6) | 56,517 B | 1 | D5.1, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9, D5.10 … |
 | 6 | 17 | 10 · 4 · 3 | 2026-12-04-queue (16), 2026-12-04-merged-branches (1) | 11,651 B | - | D6.1, D6.5, D6.8, D6.9, D6.17, D6.23, D6.33, C6.2 … |
 | 7 | 141 | 98 · 41 · 2 | 2026-12-04-queue (129), 2026-12-04-gemini-measurement-gaps (9), 2026-12-04-merged-branches (2) | 56,386 B | 1 | D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9, D7.10 … |
 | 8 | 80 | 56 · 21 · 3 | 2026-12-04-queue (78), 2026-12-04-merged-branches (2) | 56,757 B | - | D8.1, D8.10, D8.12, D8.15, D8.16, D8.17, D8.18, D8.24 … |
@@ -75,14 +75,13 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 ## Chain lines a staged line says it contradicts, corrects, updates or answers
 
-52 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
+51 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
 
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
 | D5.5 | live | XGD1, XGD2 | At 23:30, on the five-second lines read at 160 MHz the GPU was busy 285–305 ms a frame and the game ran 3.0–3.5 fps; on those read at 222 MHz, 209–211 ms and 4. |
 | D5.14 | partly replaced | XUD9 | **Partly replaced by D5.38.** Was: "Two third-party notes give a Galaxy S25 Ultra's skin thresholds as light 40, moderate 42, severe 45 and critical 47 °C: head |
 | D5.30 | live | XXL2 | The pass test, on the runner's own log after a cool start: thermal 0 or 1 on every five-second line; headroom levelling off below about 0.90 (where status 2 beg |
-| D5.34 | live | QAD26 | How fast the Fold 7 cools with the game closed is unmeasured. A simple model gives half the excess gone in 8 minutes and nine tenths in 26 folded, 4 and 15 open |
 | D5.37 | live | XFD5 | No setting lifts Samsung's limits without root: the "disable thermal throttling" switch was a leaked screenshot of an internal build; on One UI 8 (a Galaxy Tab  |
 | D5.52 | live | XGD2 | Report 12's readings to replace its estimates: whole-phone watts from `f7 bench`, unplugged, once per scene, against 2.5 W or less in light scenes and 3.5 W or  |
 | L5.25 | live | XUL2 | At status 0 the app's CPU was held at Samsung's ceiling while the GPU cap stayed at 1,200 MHz until the phone heated, so on this phone a cool start gives back G |

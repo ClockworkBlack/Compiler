@@ -2,77 +2,79 @@
 
 Staged for the chain (see [README.md](README.md)). Every line is [F7]: measured on the owner's Galaxy Z Fold 7, SM-F966U1, F7 build `3924821`, Ocarina of Time, Qualcomm system driver 512.800.39. A dash in the Source column marks a line that records missing data. Times are local.
 
+The **Belongs to** column was added on 4 Dec, after the tables were staged: each line's link, the chain lines it adds to, contradicts or answers (from this folder's own table of chain changes in [logic-and-conclusions.md](logic-and-conclusions.md)), and the QA line that stages the same fact again in [the queue's slice](../2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md). Figures in RD8, RD9, RD31 and RD32 were set to what [timeline.tsv](timeline.tsv) holds on the same day ([README.md](README.md), "Staged twice").
+
 Short source names: **A** = `research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log`, **E** = `…/2026-12-04-030731-fold7-oot-run-e-cooler.log`, **W** = `…/2026-12-03-204735-fold7-oot-title-warmup.log`, **T** = [timeline.tsv](timeline.tsv) (one row a five-second pace line of W, A and E), **R** = [readings.tsv](readings.tsv), **C** = [charging-events.tsv](charging-events.tsv), **notes A / E** = the owner's run notes in that logs folder.
 
 ## The phone's own heat table and platform
 
-| ID | Data | Label | Source |
-|---|---|---|---|
-| RD1 | Skin thresholds (`mHotThrottlingThresholds`): 38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0 °C. Headroom thresholds: NaN, 0.8333, 0.90, 1.00, 1.0667, 1.5, 2.5. So light 40 °C, moderate 42, severe 45, critical 47; headroom = (skin − 15) / 30 | [F7] | `logs/2026-12-03-thermalservice.txt` lines 33–35; the same in both later dumps |
-| RD2 | Battery thresholds: emergency 55 °C, shutdown 85 °C; no lower battery steps | [F7] | same file, line 32 |
-| RD3 | The skin sensor reports status 1 from about 38 °C (38.7 °C current, 39.8 cached, `mStatus=1`) | [F7] | same file, lines 18, 27 |
-| RD4 | `f7 doctor`, 3 Dec 20:45: kernel `6.6.57-android15-8-…-4k`, page size 4096; `gpuclk` Permission denied, `max_pwrlevel` 0 and `thermal_pwrlevel` 0 readable; GameNative's game modes `standard, custom`; Samsung's `libperfsdk.performance.samsung.so` present | [F7] | owner's doctor bundle `20261203-204501-doctor` (raw files 0002, 0003, 0015, 0018, 0014; not stored here) |
-| RD5 | `/proc/meminfo`, 3 Dec: MemTotal 15,465,172 kB, MemAvailable 9,021,800 kB, SwapTotal 20,971,516 kB, SwapFree 16,640,764 kB (4.1 GiB in use), a `zram0` line 1,408,068 kB. `/proc/swaps`: Permission denied | [F7] | `logs/2026-12-03-meminfo.txt` |
-| RD6 | Over adb: `/sys/class/power_supply/battery/current_now` Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and per-event `current_avg`, voltage and temperature | [F7] | owner's terminal (chat, 4 Dec 02:4x); C |
-| RD7 | A restart left 4,706 MiB in compressed swap (heat check at 01:28 after a fresh restart) | [F7] | R, RR3 |
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| RD1 | Skin thresholds (`mHotThrottlingThresholds`): 38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0 °C. Headroom thresholds: NaN, 0.8333, 0.90, 1.00, 1.0667, 1.5, 2.5. So light 40 °C, moderate 42, severe 45, critical 47; headroom = (skin − 15) / 30 | [F7] | `logs/2026-12-03-thermalservice.txt` lines 33–35; the same in both later dumps | link 5; answers O9.1 (light 40, moderate 42 and critical 47 °C, beside the severe line D5.38 holds); staged again as QAD1 |
+| RD2 | Battery thresholds: emergency 55 °C, shutdown 85 °C; no lower battery steps | [F7] | same file, line 32 | link 5; adds to D5.38 (the battery's own thresholds); staged again as QAD2 |
+| RD3 | The skin sensor reports status 1 from about 38 °C (38.7 °C current, 39.8 cached, `mStatus=1`) | [F7] | same file, lines 18, 27 | link 5; adds to D5.19 and D5.38 (Samsung's sensor reports status 1 from about 38 °C, under the 40 °C light line); staged again as QAD3 |
+| RD4 | `f7 doctor`, 3 Dec 20:45: kernel `6.6.57-android15-8-…-4k`, page size 4096; `gpuclk` Permission denied, `max_pwrlevel` 0 and `thermal_pwrlevel` 0 readable; GameNative's game modes `standard, custom`; Samsung's `libperfsdk.performance.samsung.so` present | [F7] | owner's doctor bundle `20261203-204501-doctor` (raw files 0002, 0003, 0015, 0018, 0014; not stored here) | link 11, link 10 and link 16; corrects C11.5 in part (only `gpuclk` is refused; `thermal_pwrlevel` and `max_pwrlevel` are readable); adds to D11.12 and D16.33 (the library is on the phone); answers O9.11 in part (kernel, page size); staged again as QAD4 |
+| RD5 | `/proc/meminfo`, 3 Dec: MemTotal 15,465,172 kB, MemAvailable 9,021,800 kB, SwapTotal 20,971,516 kB, SwapFree 16,640,764 kB (4.1 GiB in use), a `zram0` line 1,408,068 kB. `/proc/swaps`: Permission denied | [F7] | `logs/2026-12-03-meminfo.txt` | link 10; answers O9.11 in part (memory and swap; `/proc/swaps` is refused over adb); adds to D10.17; staged again as QAD5 |
+| RD6 | Over adb: `/sys/class/power_supply/battery/current_now` Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and per-event `current_avg`, voltage and temperature | [F7] | owner's terminal (chat, 4 Dec 02:4x); C | link 7 and link 10; adds to D7.37 (where the kit can read battery current: `dumpsys battery`, not the sysfs file); staged again as QAD6 |
+| RD7 | A restart left 4,706 MiB in compressed swap (heat check at 01:28 after a fresh restart) | [F7] | R, RR3 | link 5 and link 10; contradicts C5.12's "restart the phone (it empties the swap)" (the chain line is older); bears on C10.5; staged again as QAD7 |
 
 ## The clocks against headroom, at thermal status 0
 
-| ID | Data | Label | Source |
-|---|---|---|---|
-| RD8 | CPU caps rise as headroom falls, all at status 0: 2,745 / 2,649–3,072 MHz at 0.77–0.78; 3,072 / 3,513–3,840 at 0.75; the top clocks 3,532 / 4,473 at 0.73 and under | [F7] | W overlay lines 244, 845; T (warmup-3dec rows) |
-| RD9 | GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80**, with 832 MHz on 12 of those 147 lines (Link's house, run E, 03:15–03:24) | [F7] | T (run-e rows 03:12–03:24) |
-| RD10 | At the title screen with the floor at 0 the GPU ran 160 of 1,200 MHz (`GPU MHz 160/1200`) | [F7] | T (all three runs' title rows); owner's screen, 01:42 |
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| RD8 | CPU caps rise as headroom falls, all at status 0. At the title screen on 3 Dec (84 lines): 2,400 / 2,438 MHz at 0.77–0.80; 2,745 / 2,649–3,072 at 0.76–0.78; 3,072 / 3,513–3,840 at 0.74–0.76; the top clocks 3,532 / 4,473 at 0.71–0.74. Over all 500 status-0 lines of the three logs the steps overlap: the top pair on 234 lines (headroom 0.55–0.77), a lower pair on 32 lines under 0.73, and 2,227 / 2,246 (29 lines) and 1,996 / 1,958 (25 lines) only in run E's house minutes, at 0.73–0.80 | [F7] | W overlay lines 244, 845; T (warmup-3dec rows; every status-0 row for the second sentence) | link 5; contradicts C5.13's "policy, not heat" (the chain line is older): at status 0 the CPU caps follow headroom; staged again as QAD8 |
+| RD9 | GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80**, with 832 MHz on 12 of the 147 status-0 lines at that headroom in run E (Link's house, 03:12–03:24; 900 on 93, 967 on 21, the rest 1,050–1,200) | [F7] | T (run-e rows 03:12–03:24) | link 5 and link 11; adds to D5.40 and D11.5 (the GPU cap falls to 900–967 MHz inside status 0, from headroom 0.76); bears on D6.23, which counts a GPU cap under 85 % as a warm phone; staged again as QAD9 |
+| RD10 | At the title screen with the floor at 0 the GPU ran 160 of 1,200 MHz (`GPU MHz 160/1200`) | [F7] | T (all three runs' title rows); owner's screen, 01:42 | link 18 and link 11; beside D5.50 (with the floor at 0 the title screen runs at the GPU's lowest step); staged again as QAD10 |
 
 ## Warm-up, charging and rest
 
-| ID | Data | Label | Source |
-|---|---|---|---|
-| RD11 | The pipeline warm-up finished: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` (3 Dec), `in 3.5 s` (run A); no `took … ms (prewarm)` line in either | [F7] | W line 501; A line 460 |
-| RD12 | Charging on the owner's wall charger: `current_avg` 3.9–4.0 A at 4.17–4.20 V (about 16.5 W), battery 33.1–34.1 °C, `hvc:true` | [F7] | C rows 02:42–02:43 |
-| RD13 | Between 02:41:00 and 02:41:38 the charger connection dropped and came back 8 times | [F7] | C |
-| RD14 | Unplugged at 02:43:47, screen off, open: battery 34.1 → 25.2 °C by 02:57 (room 20.6 °C); rest draw 63–90 mA at 3.9 V, about 0.3 W | [F7] | C |
-| RD15 | 03:01, after 15 min unplugged, screen off: thermal 0, skin 29.1 °C, headroom 0.47, battery 26.1 °C | [F7] | R, RR6 |
-| RD16 | 21:18 (3 Dec), on the charger, screen off: skin 34.3 °C, headroom 0.64, battery 31.7 °C, room 21.1 °C | [F7] | R, RR2 |
-| RD17 | A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.72–0.74 at the title screen and took about 8 min to fall back to 0.70 | [F7] | R, RR3; notes A 1:35–1:42; T (run-a rows 01:34–01:43) |
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| RD11 | The pipeline warm-up finished: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` (3 Dec), `in 3.5 s` (run A); no `took … ms (prewarm)` line in either | [F7] | W line 501; A line 460 | link 18 and link 5; contradicts D18.32's "The warm-up is unfinished" (the chain line is older); the end line D18.44 describes, read on the phone; meets the condition C5.8 sets; staged again as QAD11 |
+| RD12 | Charging on the owner's wall charger: `current_avg` 3.9–4.0 A at 4.17–4.20 V (about 16.5 W), battery 33.1–34.1 °C, `hvc:true` | [F7] | C rows 02:42–02:43 | link 5; adds to D5.53 (the owner's charger: about 16.5 W, battery 33–34 °C); staged again as QAD12 |
+| RD13 | Between 02:41:00 and 02:41:38 the charger connection dropped and came back 8 times | [F7] | C | link 5; a condition of the 4 Dec sitting, beside RD12; staged again as QAD13 |
+| RD14 | Unplugged at 02:43:47, screen off, open: battery 34.1 → 25.2 °C by 02:57 (room 20.6 °C); rest draw 63–90 mA at 3.9 V, about 0.3 W | [F7] | C | link 5; answers O9.8 in part (cool-down of the battery reading, open, screen off, unplugged); beside D5.34; staged again as QAD14 |
+| RD15 | 03:01, after 15 min unplugged, screen off: thermal 0, skin 29.1 °C, headroom 0.47, battery 26.1 °C | [F7] | R, RR6 | link 5; adds to D5.34 (the state after 15 min of rest: skin 29.1 °C, headroom 0.47); staged again as QAD15 |
+| RD16 | 21:18 (3 Dec), on the charger, screen off: skin 34.3 °C, headroom 0.64, battery 31.7 °C, room 21.1 °C | [F7] | R, RR2 | link 5; beside RD15 (on the charger, screen off, the skin sits at 34.3 °C); staged again as QAD16 |
+| RD17 | A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.72–0.74 at the title screen and took about 8 min to fall back to 0.70 | [F7] | R, RR3; notes A 1:35–1:42; T (run-a rows 01:34–01:43) | link 5; refines C5.7 and C5.12 (read the start check at the title screen after it settles, not at idle); staged again as QAD17 |
 
 ## Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)
 
-| ID | Data | Label | Source |
-|---|---|---|---|
-| RD18 | Start: headroom 0.70 at 01:43:23 (title screen), after a restart; room 20.6–21.1 °C; phone open on a stand, case off, unplugged | [F7] | T; notes A |
-| RD19 | The save loaded at 01:44:13. Status 1 at +10 s (headroom 0.84), status 2 at +35 s (0.92), status 3 at +2 min 55 s (1.00) | [F7] | T (run-a rows 01:44:13–01:47:08) |
-| RD20 | From 01:47 to 02:14 thermal status 3 held, headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287 of 331 lines), CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 and 1,785 / 1,689 | [F7] | T |
-| RD21 | Link's house, cap 30, about 1,055 draws, at status 3: 21.9 fps median, GPU 36.0 ms a frame at a 660 MHz cap, host CPU 33.0 ms | [F7] | T (run-a rows with 1,000–1,100 draws) |
-| RD22 | Link's porch facing the village, cap 20, about 3,250 draws, at status 3: 12.2 fps, GPU 76.0 ms at a 734 MHz cap, host CPU 40.8 ms | [F7] | T (rows with 3,200–3,400 draws) |
-| RD23 | The GPU clock floor read `KGSL 100 % (0)` in every play window, `0 %` at the title screen | [F7] | T (floor column) |
-| RD24 | MemAvailable fell to 1,090 MiB; 5,190 MiB of the game's own memory in compressed swap; swap in use 3,610 → 6,878 MiB | [F7] | A `[mem] rss` lines (`f7 heat log`) |
-| RD25 | End (02:14): thermal 3, skin 45.0 °C cached / 42.0 now, chip (AP) 50.3 / 43.0, battery 32.7 / 36.4 | [F7] | R, RR4 |
-| RD26 | Cool-down, open, screen off, unplugged: skin 42.0 → 36.0 °C, headroom 0.90 → 0.70, battery 36.4 → 33.1 °C; READY after 3.0 min | [F7] | R, RR5 |
-| RD27 | The owner felt the back near the bottom of the camera "noticeably warm" at 1:57 | [F7] | notes A |
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| RD18 | Start: headroom 0.70 at 01:43:23 (title screen), after a restart; room 20.6–21.1 °C; phone open on a stand, case off, unplugged | [F7] | T; notes A | link 5; the start state of run A, the run O9.2 asks for; staged again as QAD18 |
+| RD19 | The save loaded at 01:44:13. Status 1 at +10 s (headroom 0.84), status 2 at +35 s (0.92), status 3 at +2 min 55 s (1.00) | [F7] | T (run-a rows 01:44:13–01:47:08) | link 5; answers O9.2 (status 2 at 35 s and status 3 at 2 min 55 s, from a 0.70 start); beside D5.33; staged again as QAD19 |
+| RD20 | From 01:47 to 02:14 thermal status 3 held, headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287 of 331 lines), CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 and 1,785 / 1,689 | [F7] | T | link 5 and link 11; adds to D5.40 and D11.5 (the caps while status 3 held for 27 min); staged again as QAD20 |
+| RD21 | Link's house, cap 30, about 1,055 draws, at status 3: 21.9 fps median, GPU 36.0 ms a frame at a 660 MHz cap, host CPU 33.0 ms | [F7] | T (run-a rows with 1,000–1,100 draws) | link 5 and link 7; contradicts C5.4's "30 in light scenes (likely, unproven)" and C7.1's 30 in light scenes, on the bare phone (the chain lines are older); staged again as QAD21 |
+| RD22 | Link's porch facing the village, cap 20, about 3,250 draws, at status 3: 12.2 fps, GPU 76.0 ms at a 734 MHz cap, host CPU 40.8 ms | [F7] | T (rows with 3,200–3,400 draws) | link 7 and link 5; contradicts C7.1's "20 before open areas" and C5.4's 20 outdoors, at Draw distance Auto (the chain lines are older); staged again as QAD22 |
+| RD23 | The GPU clock floor read `KGSL 100 % (0)` in every play window, `0 %` at the title screen | [F7] | T (floor column) | link 18 and link 5; answers O9.5 in part (the floor that follows the frame sits at 100 % in every play window); staged again as QAD23 |
+| RD24 | MemAvailable fell to 1,090 MiB; 5,190 MiB of the game's own memory in compressed swap; swap in use 3,610 → 6,878 MiB | [F7] | A `[mem] rss` lines (`f7 heat log`) | link 5 and link 10; adds to D5.55 and D5.12 (memory in a session: 5.2 GiB of the game in compressed swap); bears on C10.5; staged again as QAD24 |
+| RD25 | End (02:14): thermal 3, skin 45.0 °C cached / 42.0 now, chip (AP) 50.3 / 43.0, battery 32.7 / 36.4 | [F7] | R, RR4 | link 5; the end state of run A; staged again as QAD25 |
+| RD26 | Cool-down, open, screen off, unplugged: skin 42.0 → 36.0 °C, headroom 0.90 → 0.70, battery 36.4 → 33.1 °C; READY after 3.0 min | [F7] | R, RR5 | link 5; answers O9.8 in part (cool-down time, skin only); beside D5.34's model for the open phone (the skin's excess over the room fell 28 % in 3.0 min, where the model gives 40 %); staged again as QAD26 |
+| RD27 | The owner felt the back near the bottom of the camera "noticeably warm" at 1:57 | [F7] | notes A | link 5; the owner's own observation in run A, beside RD25 |
 
 ## Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro
 
-| ID | Data | Label | Source |
-|---|---|---|---|
-| RD28 | Cooler BR62 on its magnetic sheet over the camera-side back, its own 40 W charger, Intelligent mode, lights off, attached after the title-screen check; phone unplugged, open, on a stand | [F7] | notes E; the cooler's manual |
-| RD29 | Start: headroom 0.60 at the overlay's first line (03:0x), battery 27 °C; the phone had rested about 20 min after a charge | [F7] | E line 244 (overlay); RD15 |
-| RD30 | Confounds written down by the owner: the cooler slid and was re-seated at 3:14, 3:15, 3:21, 3:24–3:25, 3:30; the apartment's AC ran about 3:29–3:34 and blew toward the phone | [F7] | notes E |
-| RD31 | Link's house, cap 30, about 1,025 draws, 03:12–03:24: status 0 throughout, headroom 0.75–0.80, GPU cap 1,200 then 900–967, CPU caps 2.0–2.7 GHz; **28.8 fps median, 29–30 fps from 03:16**; GPU 21–27 ms, host CPU 24–33 ms | [F7] | T (run-e rows 03:12–03:24) |
-| RD32 | Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (headroom 0.85–0.94); 03:34 status 1; **03:35–03:41 status 0, headroom 0.69–0.74, GPU cap 1,200 and CPU caps 3,532 / 4,473 (every clock at its top), 11.8–12.3 fps; GPU 48.5 ms, host CPU 42–44 ms a frame** | [F7] | T (run-e rows 03:25–03:41) |
-| RD33 | Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C | [F7] | notes E; E overlay lines |
-| RD34 | End (03:42): thermal 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C; the glass under the cooler dry | [F7] | R, RR7; notes E |
-| RD35 | Cool-down check at 03:43: READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C | [F7] | R, RR8 |
-| RD36 | Battery 51 % at 03:07, 24 % at 03:41: 27 % in 34 min | [F7] | E overlay lines 244 ff.; the 03:41:15 log's overlay line |
-| RD37 | Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB; 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB | [F7] | T; E `[mem] rss` lines |
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| RD28 | Cooler BR62 on its magnetic sheet over the camera-side back, its own 40 W charger, Intelligent mode, lights off, attached after the title-screen check; phone unplugged, open, on a stand | [F7] | notes E; the cooler's manual | link 5; corrects S5.1 (the cooler's modes and its mount); the set-up of run E, the first cooler run O9.8 asks for; staged again as QAD27 |
+| RD29 | Start: headroom 0.60 at the overlay's first line (03:0x), battery 27 °C; the phone had rested about 20 min after a charge | [F7] | E line 244 (overlay); RD15 | link 5; the start state of run E; staged again as QAD28 |
+| RD30 | Confounds written down by the owner: the cooler slid and was re-seated at 3:14, 3:15, 3:21, 3:24–3:25, 3:30; the apartment's AC ran about 3:29–3:34 and blew toward the phone | [F7] | notes E | link 5; confounds of run E (the mount slid, the room's AC ran): read RD31 and RD32 with them; staged again as QAD29 |
+| RD31 | Link's house, cap 30, about 1,025 draws, 03:11–03:24 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 (900 on 92 lines), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms and host CPU 26.1 ms median a frame (GPU 21–29, host CPU 23–37) | [F7] | T (run-e rows 03:12–03:24) | link 5 and link 7; answers O9.8 in part (the cooler); first support for the 30 in light scenes of C7.1 and C5.4, with a cooler, in one confounded run; staged again as QAD30 |
+| RD32 | Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (87 lines in two stretches, headroom 0.83–0.94); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top), 11.95 fps median; GPU 48.6 ms, host CPU 42.9 ms median a frame** | [F7] | T (run-e rows 03:25–03:41) | link 7 and link 11; confirms L11.3 (48.5 ms of GPU at 1,200 MHz in a dense view); contradicts C7.1's "20 before open areas" at Draw distance Auto even at status 0 (the chain line is older); staged again as QAD31 |
+| RD33 | Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C | [F7] | notes E; E overlay lines | link 5; adds to S5.1 and D5.51 (the cooler chilled the battery under it below the room's temperature); staged again as QAD32 |
+| RD34 | End (03:42): thermal 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C; the glass under the cooler dry | [F7] | R, RR7; notes E | link 5; the end state of run E; staged again as QAD33 |
+| RD35 | Cool-down check at 03:43: READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C | [F7] | R, RR8 | link 5; answers O9.8 in part (after the cooled run the start check passed at once); staged again as QAD34 |
+| RD36 | Battery 51 % at 03:07, 24 % at 03:41: 27 % in 34 min | [F7] | E overlay lines 244 ff.; the 03:41:15 log's overlay line | link 5 and link 7; adds to D5.52 (battery drain in play with the cooler, the kit's watts unread); staged again as QAD35 |
+| RD37 | Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB; 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB | [F7] | T; E `[mem] rss` lines | link 18, link 10 and link 5; beside RD23 and RD24, for run E; staged again as QAD35 |
 
 ## Other
 
-| ID | Data | Label | Source |
-|---|---|---|---|
-| RD38 | 2 Dec 16:24: start at thermal 2, headroom 0.89, battery 35 °C; the warm-start notice was shown and the game was started after 8 s; Android closed it in the background for memory after about 85 s | [F7] | `logs/2026-12-02-162444-…log` line 47 and its digest |
-| RD39 | Shark Arsenal (`com.blackshark.flutter_toolbox`, Google Play, developer MYGT): install-time grants include `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `freemme.permission.msa`, `RECEIVE_BOOT_COMPLETED`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; no runtime permission granted when read | [F7] | owner's `dumpsys package` output (chat, 4 Dec) |
-| RD40 | The cooler's manual: modes Overclocking (the default when unconfigured), Intelligent, Silent, Custom; one press cycles, double press switches lighting, long press turns off; needs a charger of 40 W or more; for phones without magnets, stick the included plate on the hot area | [vendor] | the printed manual (owner's photos, 4 Dec) |
-| RD41 | Wireless debugging switched itself off several times during the night; `adb pair` plus `adb connect` lists the phone twice and the kit then refuses to pick | [F7] | owner's terminal (chat) |
-| RD42 | The game page's Share log sends only the newest log; older logs are readable with `adb shell ls` and `adb pull` in `/sdcard/Android/data/dev.nxnative.android.f7/files/logs/` | [F7] | owner's terminal (chat, 4 Dec) |
-| RD43 | — Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play (the kit's bench was not run); the fully rested values after hours | — | — |
+| ID | Data | Label | Source | Belongs to |
+|---|---|---|---|---|
+| RD38 | 2 Dec 16:24: start at thermal 2, headroom 0.89, battery 35 °C; the warm-start notice was shown and the game was started after 8 s; Android closed it in the background for memory after about 85 s | [F7] | `logs/2026-12-02-162444-…log` line 47 and its digest | link 5 and link 18; a hot start, void under C5.1; build 4's warm-start notice shown on the phone; beside D5.55 (closed in the background for memory); staged again as QAD36 |
+| RD39 | Shark Arsenal (`com.blackshark.flutter_toolbox`, Google Play, developer MYGT): install-time grants include `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `freemme.permission.msa`, `RECEIVE_BOOT_COMPLETED`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; no runtime permission granted when read | [F7] | owner's `dumpsys package` output (chat, 4 Dec) | link 5; beside S5.1 (the cooler's companion app, not needed to run the cooler); staged again as QAD37 |
+| RD40 | The cooler's manual: modes Overclocking (the default when unconfigured), Intelligent, Silent, Custom; one press cycles, double press switches lighting, long press turns off; needs a charger of 40 W or more; for phones without magnets, stick the included plate on the hot area | [vendor] | the printed manual (owner's photos, 4 Dec) | link 5; corrects S5.1 (the manual's mode names, its charger and its plate); staged again as QAD38 |
+| RD41 | Wireless debugging switched itself off several times during the night; `adb pair` plus `adb connect` lists the phone twice and the kit then refuses to pick | [F7] | owner's terminal (chat) | link 5; bears on C5.1's "over wireless debugging" and on the kit's device pick; staged again as QAD39 |
+| RD42 | The game page's Share log sends only the newest log; older logs are readable with `adb shell ls` and `adb pull` in `/sdcard/Android/data/dev.nxnative.android.f7/files/logs/` | [F7] | owner's terminal (chat, 4 Dec) | link 18; how logs leave the F7 app (Share log sends only the newest); staged again as QAD39 |
+| RD43 | — Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play (the kit's bench was not run); the fully rested values after hours | — | — | link 5; what the two runs did not measure |

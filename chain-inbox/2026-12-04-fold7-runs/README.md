@@ -20,6 +20,33 @@ The chain (`chain/`) lives on branch `ccr-6bbf6e39-nm2dsy`; this session works o
 
 The logs, the thermal dumps and the owner's notes are in [research/12-fold7-heat-fix/logs/](../../research/12-fold7-heat-fix/logs/) (signer ID and game file path removed).
 
+## Staged twice (checked 4 Dec)
+
+The queue staged this folder's own tables a second time, in the slice form, as the QA lines of [chain-inbox-2026-12-04-fold7-runs-link5.md](../2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md). So 41 of the 43 RD lines stand in the inbox under two IDs. **Fold in one of each pair**: the QA line (it carries its check and the chain lines it touches), with this folder's files as its origin, and take both IDs out together. RD27 and RD43 have no QA line.
+
+| Line | Staged again as |
+|---|---|
+| RD1 to RD26 | the QA line of the same number (QAD1 to QAD26) |
+| RD28, RD29, RD30, RD31, RD32, RD33, RD34, RD35 | QAD27, QAD28, QAD29, QAD30, QAD31, QAD32, QAD33, QAD34 |
+| RD36 and RD37 | QAD35 |
+| RD38, RD39, RD40 | QAD36, QAD37, QAD38 |
+| RD41 and RD42 | QAD39 |
+
+Where the two texts gave different figures, both were set on 4 Dec to what [timeline.tsv](timeline.tsv) holds (recomputed by script from its 976 rows; the stored logs rebuild it with `make_timeline.py`):
+
+| Lines | Was | The timeline holds |
+|---|---|---|
+| RD8, QAD8 | RD8: the top clocks "at 0.73 and under"; QAD8: the top clocks at headroom 0.55–0.73, the 2,400 to 2,745 MHz pairs at 0.76–0.80 | Of 500 status-0 lines, the top pair 3,532 / 4,473 MHz on 234, at headroom 0.55–0.77; a lower pair on 32 lines under 0.73; the 2,400 to 2,745 pairs at 0.68–0.80; 1,996 / 1,958 on 25 lines at 0.73–0.80, in run E's house minutes only. The clean staircase is the title screen's (3 Dec): top clocks at 0.71–0.74, 2,400 / 2,438 at 0.77–0.80 |
+| RD9 | 832 MHz "on 12 of those 147 lines (03:15–03:24)" | 147 is every status-0 line of run E at headroom 0.76–0.80 (900 MHz on 93, 967 on 21, 832 on 12, the rest 1,050–1,200); 03:15–03:24 alone is 120 lines (900 on 89, 967 on 19, 832 on 12), as QAD9 says |
+| QAD20 | Status 3 at headroom 0.95–1.03, GPU cap 525–967 MHz, CPU caps up to 2,745 / 2,841 | 331 lines at headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287); CPU caps up to 2,918 / 3,283, as RD20 says |
+| RD31 | Headroom 0.75–0.80, GPU cap "1,200 then 900–967", GPU 21–27 ms, host CPU 24–33 ms | 162 house lines from 03:11: headroom 0.73–0.80; GPU cap 1,200 then 832–967; medians 27.0 ms of GPU and 26.1 ms of host CPU (ranges 21–29 and 23–37); 28.8 fps median, 29.7 from 03:16 |
+| RD32, QAD31 | RD32: status 2 at headroom 0.85–0.94; status 0 at 0.69–0.74 with "every clock at its top", GPU 48.5 ms; QAD31: the top CPU clocks "on 60 of 72 lines" | Status 2 on 87 lines, headroom 0.83–0.94; the last status-0 stretch is 78 lines (03:34:33 to 03:41:01), headroom 0.68–0.74, GPU cap 1,200 MHz on 76 and the top CPU pair on 64; 11.95 fps, 48.6 ms of GPU and 42.9 ms of host CPU median a frame |
+| QAD26 (its Belongs to cell) | The cool-down was "far faster than D5.34's model" | Not faster: the skin's excess over the 20.6 °C room fell 28 % in 3.0 min (42.0 to 36.0 °C); the model for the open phone, half in 4 min, gives 40 % |
+
+Run A's status times (RD19), its house and porch medians (RD21, RD22) and the 120-line count of QAD9 were recomputed too and stand as written.
+
+At fold-in the chain's Source cells cannot point into this folder, which is emptied as its lines go in: move `timeline.tsv`, `readings.tsv`, `charging-events.tsv` and `make_timeline.py` beside the logs in `research/12-fold7-heat-fix/` first, or cite the stored logs.
+
 ## Labels
 
 [F7] measured on the owner's Fold 7. [vendor] the maker's own material. [inferred] reasoning from other data, named in the line. A dash marks missing data.

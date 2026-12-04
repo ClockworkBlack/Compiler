@@ -4,11 +4,11 @@
    "id": "RD1",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:11",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:13",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.38, O9.1: compare before folding in"
    ],
    "text": "Skin thresholds (`mHotThrottlingThresholds`): 38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0 °C. Headroom thresholds: NaN, 0.8333, 0.90, 1.00, 1.0667, 1.5, 2.5. So light 40 °C, moderate 42, severe 45, critical 47; headroom = (skin − 15) / 30",
    "labels": [
@@ -16,9 +16,15 @@
    ],
    "label": "[F7]",
    "source": "`logs/2026-12-03-thermalservice.txt` lines 33–35; the same in both later dumps",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; answers O9.1 (light 40, moderate 42 and critical 47 °C, beside the severe line D5.38 holds); staged again as QAD1",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "D5.38",
+    "O9.1"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -38,11 +44,11 @@
    "id": "RD2",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:12",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:14",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.38: compare before folding in"
    ],
    "text": "Battery thresholds: emergency 55 °C, shutdown 85 °C; no lower battery steps",
    "labels": [
@@ -50,9 +56,13 @@
    ],
    "label": "[F7]",
    "source": "same file, line 32",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; adds to D5.38 (the battery's own thresholds); staged again as QAD2",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.38"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -69,11 +79,11 @@
    "id": "RD3",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:13",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:15",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.19, D5.38: compare before folding in"
    ],
    "text": "The skin sensor reports status 1 from about 38 °C (38.7 °C current, 39.8 cached, `mStatus=1`)",
    "labels": [
@@ -81,9 +91,14 @@
    ],
    "label": "[F7]",
    "source": "same file, lines 18, 27",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; adds to D5.19 and D5.38 (Samsung's sensor reports status 1 from about 38 °C, under the 40 °C light line); staged again as QAD3",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.19",
+    "D5.38"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -101,12 +116,12 @@
    "id": "RD4",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:14",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:16",
    "ok": true,
    "problems": [],
    "notes": [
     "possible local clock time",
-    "no link named"
+    "touches C11.5, D11.12, D16.33, O9.11: compare before folding in"
    ],
    "text": "`f7 doctor`, 3 Dec 20:45: kernel `6.6.57-android15-8-…-4k`, page size 4096; `gpuclk` Permission denied, `max_pwrlevel` 0 and `thermal_pwrlevel` 0 readable; GameNative's game modes `standard, custom`; Samsung's `libperfsdk.performance.samsung.so` present",
    "labels": [
@@ -114,9 +129,19 @@
    ],
    "label": "[F7]",
    "source": "owner's doctor bundle `20261203-204501-doctor` (raw files 0002, 0003, 0015, 0018, 0014; not stored here)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 11, link 10 and link 16; corrects C11.5 in part (only `gpuclk` is refused; `thermal_pwrlevel` and `max_pwrlevel` are readable); adds to D11.12 and D16.33 (the library is on the phone); answers O9.11 in part (kernel, page size); staged again as QAD4",
+   "links": [
+    9,
+    10,
+    11,
+    16
+   ],
+   "touches": [
+    "C11.5",
+    "D11.12",
+    "D16.33",
+    "O9.11"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -136,11 +161,11 @@
    "id": "RD5",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:15",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:17",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D10.17, O9.11: compare before folding in"
    ],
    "text": "`/proc/meminfo`, 3 Dec: MemTotal 15,465,172 kB, MemAvailable 9,021,800 kB, SwapTotal 20,971,516 kB, SwapFree 16,640,764 kB (4.1 GiB in use), a `zram0` line 1,408,068 kB. `/proc/swaps`: Permission denied",
    "labels": [
@@ -148,9 +173,15 @@
    ],
    "label": "[F7]",
    "source": "`logs/2026-12-03-meminfo.txt`",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 10; answers O9.11 in part (memory and swap; `/proc/swaps` is refused over adb); adds to D10.17; staged again as QAD5",
+   "links": [
+    9,
+    10
+   ],
+   "touches": [
+    "D10.17",
+    "O9.11"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -169,12 +200,12 @@
    "id": "RD6",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:16",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:18",
    "ok": true,
    "problems": [],
    "notes": [
     "possible local clock time",
-    "no link named"
+    "touches D7.37: compare before folding in"
    ],
    "text": "Over adb: `/sys/class/power_supply/battery/current_now` Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and per-event `current_avg`, voltage and temperature",
    "labels": [
@@ -182,9 +213,14 @@
    ],
    "label": "[F7]",
    "source": "owner's terminal (chat, 4 Dec 02:4x); C",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 7 and link 10; adds to D7.37 (where the kit can read battery current: `dumpsys battery`, not the sysfs file); staged again as QAD6",
+   "links": [
+    7,
+    10
+   ],
+   "touches": [
+    "D7.37"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -203,11 +239,11 @@
    "id": "RD7",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:17",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:19",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C10.5, C5.12: compare before folding in"
    ],
    "text": "A restart left 4,706 MiB in compressed swap (heat check at 01:28 after a fresh restart)",
    "labels": [
@@ -215,9 +251,15 @@
    ],
    "label": "[F7]",
    "source": "R, RR3",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5 and link 10; contradicts C5.12's \"restart the phone (it empties the swap)\" (the chain line is older); bears on C10.5; staged again as QAD7",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [
+    "C10.5",
+    "C5.12"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -234,21 +276,25 @@
    "id": "RD8",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:23",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:25",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C5.13: compare before folding in"
    ],
-   "text": "CPU caps rise as headroom falls, all at status 0: 2,745 / 2,649–3,072 MHz at 0.77–0.78; 3,072 / 3,513–3,840 at 0.75; the top clocks 3,532 / 4,473 at 0.73 and under",
+   "text": "CPU caps rise as headroom falls, all at status 0. At the title screen on 3 Dec (84 lines): 2,400 / 2,438 MHz at 0.77–0.80; 2,745 / 2,649–3,072 at 0.76–0.78; 3,072 / 3,513–3,840 at 0.74–0.76; the top clocks 3,532 / 4,473 at 0.71–0.74. Over all 500 status-0 lines of the three logs the steps overlap: the top pair on 234 lines (headroom 0.55–0.77), a lower pair on 32 lines under 0.73, and 2,227 / 2,246 (29 lines) and 1,996 / 1,958 (25 lines) only in run E's house minutes, at 0.73–0.80",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
-   "source": "W overlay lines 244, 845; T (warmup-3dec rows)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "source": "W overlay lines 244, 845; T (warmup-3dec rows; every status-0 row for the second sentence)",
+   "belongs_to": "link 5; contradicts C5.13's \"policy, not heat\" (the chain line is older): at status 0 the CPU caps follow headroom; staged again as QAD8",
+   "links": [
+    5
+   ],
+   "touches": [
+    "C5.13"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -266,21 +312,29 @@
    "id": "RD9",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:24",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:26",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D11.5, D5.40, D6.23: compare before folding in"
    ],
-   "text": "GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80**, with 832 MHz on 12 of those 147 lines (Link's house, run E, 03:15–03:24)",
+   "text": "GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80**, with 832 MHz on 12 of the 147 status-0 lines at that headroom in run E (Link's house, 03:12–03:24; 900 on 93, 967 on 21, the rest 1,050–1,200)",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "T (run-e rows 03:12–03:24)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5 and link 11; adds to D5.40 and D11.5 (the GPU cap falls to 900–967 MHz inside status 0, from headroom 0.76); bears on D6.23, which counts a GPU cap under 85 % as a warm phone; staged again as QAD9",
+   "links": [
+    5,
+    6,
+    11
+   ],
+   "touches": [
+    "D11.5",
+    "D5.40",
+    "D6.23"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -298,11 +352,11 @@
    "id": "RD10",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:25",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:27",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.50: compare before folding in"
    ],
    "text": "At the title screen with the floor at 0 the GPU ran 160 of 1,200 MHz (`GPU MHz 160/1200`)",
    "labels": [
@@ -310,9 +364,15 @@
    ],
    "label": "[F7]",
    "source": "T (all three runs' title rows); owner's screen, 01:42",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 18 and link 11; beside D5.50 (with the floor at 0 the title screen runs at the GPU's lowest step); staged again as QAD10",
+   "links": [
+    5,
+    11,
+    18
+   ],
+   "touches": [
+    "D5.50"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -327,11 +387,11 @@
    "id": "RD11",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:31",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:33",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C5.8, D18.32, D18.44: compare before folding in"
    ],
    "text": "The pipeline warm-up finished: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` (3 Dec), `in 3.5 s` (run A); no `took … ms (prewarm)` line in either",
    "labels": [
@@ -339,9 +399,16 @@
    ],
    "label": "[F7]",
    "source": "W line 501; A line 460",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 18 and link 5; contradicts D18.32's \"The warm-up is unfinished\" (the chain line is older); the end line D18.44 describes, read on the phone; meets the condition C5.8 sets; staged again as QAD11",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "C5.8",
+    "D18.32",
+    "D18.44"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -360,11 +427,11 @@
    "id": "RD12",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:32",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:34",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.53: compare before folding in"
    ],
    "text": "Charging on the owner's wall charger: `current_avg` 3.9–4.0 A at 4.17–4.20 V (about 16.5 W), battery 33.1–34.1 °C, `hvc:true`",
    "labels": [
@@ -372,9 +439,13 @@
    ],
    "label": "[F7]",
    "source": "C rows 02:42–02:43",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; adds to D5.53 (the owner's charger: about 16.5 W, battery 33–34 °C); staged again as QAD12",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.53"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -393,20 +464,20 @@
    "id": "RD13",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:33",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:35",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "Between 02:41:00 and 02:41:38 the charger connection dropped and came back 8 times",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "C",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 5; a condition of the 4 Dec sitting, beside RD12; staged again as QAD13",
+   "links": [
+    5
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -422,11 +493,11 @@
    "id": "RD14",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:34",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:36",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.34, O9.8: compare before folding in"
    ],
    "text": "Unplugged at 02:43:47, screen off, open: battery 34.1 → 25.2 °C by 02:57 (room 20.6 °C); rest draw 63–90 mA at 3.9 V, about 0.3 W",
    "labels": [
@@ -434,9 +505,15 @@
    ],
    "label": "[F7]",
    "source": "C",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; answers O9.8 in part (cool-down of the battery reading, open, screen off, unplugged); beside D5.34; staged again as QAD14",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "D5.34",
+    "O9.8"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -454,11 +531,11 @@
    "id": "RD15",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:35",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:37",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.34: compare before folding in"
    ],
    "text": "03:01, after 15 min unplugged, screen off: thermal 0, skin 29.1 °C, headroom 0.47, battery 26.1 °C",
    "labels": [
@@ -466,9 +543,13 @@
    ],
    "label": "[F7]",
    "source": "R, RR6",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; adds to D5.34 (the state after 15 min of rest: skin 29.1 °C, headroom 0.47); staged again as QAD15",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.34"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -485,20 +566,20 @@
    "id": "RD16",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:36",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:38",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "21:18 (3 Dec), on the charger, screen off: skin 34.3 °C, headroom 0.64, battery 31.7 °C, room 21.1 °C",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "R, RR2",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 5; beside RD15 (on the charger, screen off, the skin sits at 34.3 °C); staged again as QAD16",
+   "links": [
+    5
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -517,11 +598,11 @@
    "id": "RD17",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:37",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:39",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C5.12, C5.7: compare before folding in"
    ],
    "text": "A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.72–0.74 at the title screen and took about 8 min to fall back to 0.70",
    "labels": [
@@ -529,9 +610,14 @@
    ],
    "label": "[F7]",
    "source": "R, RR3; notes A 1:35–1:42; T (run-a rows 01:34–01:43)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; refines C5.7 and C5.12 (read the start check at the title screen after it settles, not at idle); staged again as QAD17",
+   "links": [
+    5
+   ],
+   "touches": [
+    "C5.12",
+    "C5.7"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -548,11 +634,11 @@
    "id": "RD18",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:43",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:45",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches O9.2: compare before folding in"
    ],
    "text": "Start: headroom 0.70 at 01:43:23 (title screen), after a restart; room 20.6–21.1 °C; phone open on a stand, case off, unplugged",
    "labels": [
@@ -560,9 +646,14 @@
    ],
    "label": "[F7]",
    "source": "T; notes A",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; the start state of run A, the run O9.2 asks for; staged again as QAD18",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "O9.2"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -580,11 +671,11 @@
    "id": "RD19",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:44",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:46",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.33, O9.2: compare before folding in"
    ],
    "text": "The save loaded at 01:44:13. Status 1 at +10 s (headroom 0.84), status 2 at +35 s (0.92), status 3 at +2 min 55 s (1.00)",
    "labels": [
@@ -592,9 +683,15 @@
    ],
    "label": "[F7]",
    "source": "T (run-a rows 01:44:13–01:47:08)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; answers O9.2 (status 2 at 35 s and status 3 at 2 min 55 s, from a 0.70 start); beside D5.33; staged again as QAD19",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "D5.33",
+    "O9.2"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -612,11 +709,11 @@
    "id": "RD20",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:45",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:47",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D11.5, D5.40: compare before folding in"
    ],
    "text": "From 01:47 to 02:14 thermal status 3 held, headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287 of 331 lines), CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 and 1,785 / 1,689",
    "labels": [
@@ -624,9 +721,15 @@
    ],
    "label": "[F7]",
    "source": "T",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5 and link 11; adds to D5.40 and D11.5 (the caps while status 3 held for 27 min); staged again as QAD20",
+   "links": [
+    5,
+    11
+   ],
+   "touches": [
+    "D11.5",
+    "D5.40"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -646,11 +749,11 @@
    "id": "RD21",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:46",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:48",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C5.4, C7.1: compare before folding in"
    ],
    "text": "Link's house, cap 30, about 1,055 draws, at status 3: 21.9 fps median, GPU 36.0 ms a frame at a 660 MHz cap, host CPU 33.0 ms",
    "labels": [
@@ -658,9 +761,15 @@
    ],
    "label": "[F7]",
    "source": "T (run-a rows with 1,000–1,100 draws)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5 and link 7; contradicts C5.4's \"30 in light scenes (likely, unproven)\" and C7.1's 30 in light scenes, on the bare phone (the chain lines are older); staged again as QAD21",
+   "links": [
+    5,
+    7
+   ],
+   "touches": [
+    "C5.4",
+    "C7.1"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -680,11 +789,11 @@
    "id": "RD22",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:47",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:49",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C5.4, C7.1: compare before folding in"
    ],
    "text": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3: 12.2 fps, GPU 76.0 ms at a 734 MHz cap, host CPU 40.8 ms",
    "labels": [
@@ -692,9 +801,15 @@
    ],
    "label": "[F7]",
    "source": "T (rows with 3,200–3,400 draws)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 7 and link 5; contradicts C7.1's \"20 before open areas\" and C5.4's 20 outdoors, at Draw distance Auto (the chain lines are older); staged again as QAD22",
+   "links": [
+    5,
+    7
+   ],
+   "touches": [
+    "C5.4",
+    "C7.1"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -713,11 +828,11 @@
    "id": "RD23",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:48",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:50",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches O9.5: compare before folding in"
    ],
    "text": "The GPU clock floor read `KGSL 100 % (0)` in every play window, `0 %` at the title screen",
    "labels": [
@@ -725,9 +840,15 @@
    ],
    "label": "[F7]",
    "source": "T (floor column)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 18 and link 5; answers O9.5 in part (the floor that follows the frame sits at 100 % in every play window); staged again as QAD23",
+   "links": [
+    5,
+    9,
+    18
+   ],
+   "touches": [
+    "O9.5"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -746,11 +867,11 @@
    "id": "RD24",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:49",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:51",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C10.5, D5.12, D5.55: compare before folding in"
    ],
    "text": "MemAvailable fell to 1,090 MiB; 5,190 MiB of the game's own memory in compressed swap; swap in use 3,610 → 6,878 MiB",
    "labels": [
@@ -758,9 +879,16 @@
    ],
    "label": "[F7]",
    "source": "A `[mem] rss` lines (`f7 heat log`)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5 and link 10; adds to D5.55 and D5.12 (memory in a session: 5.2 GiB of the game in compressed swap); bears on C10.5; staged again as QAD24",
+   "links": [
+    5,
+    10
+   ],
+   "touches": [
+    "C10.5",
+    "D5.12",
+    "D5.55"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -780,20 +908,20 @@
    "id": "RD25",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:50",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:52",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "End (02:14): thermal 3, skin 45.0 °C cached / 42.0 now, chip (AP) 50.3 / 43.0, battery 32.7 / 36.4",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "R, RR4",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 5; the end state of run A; staged again as QAD25",
+   "links": [
+    5
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -811,11 +939,11 @@
    "id": "RD26",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:51",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:53",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.34, O9.8: compare before folding in"
    ],
    "text": "Cool-down, open, screen off, unplugged: skin 42.0 → 36.0 °C, headroom 0.90 → 0.70, battery 36.4 → 33.1 °C; READY after 3.0 min",
    "labels": [
@@ -823,9 +951,15 @@
    ],
    "label": "[F7]",
    "source": "R, RR5",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; answers O9.8 in part (cool-down time, skin only); beside D5.34's model for the open phone (the skin's excess over the room fell 28 % in 3.0 min, where the model gives 40 %); staged again as QAD26",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "D5.34",
+    "O9.8"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -840,20 +974,20 @@
    "id": "RD27",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:52",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:54",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "The owner felt the back near the bottom of the camera \"noticeably warm\" at 1:57",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "notes A",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 5; the owner's own observation in run A, beside RD25",
+   "links": [
+    5
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -869,11 +1003,11 @@
    "id": "RD28",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:58",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:60",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches O9.8, S5.1: compare before folding in"
    ],
    "text": "Cooler BR62 on its magnetic sheet over the camera-side back, its own 40 W charger, Intelligent mode, lights off, attached after the title-screen check; phone unplugged, open, on a stand",
    "labels": [
@@ -881,9 +1015,15 @@
    ],
    "label": "[F7]",
    "source": "notes E; the cooler's manual",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; corrects S5.1 (the cooler's modes and its mount); the set-up of run E, the first cooler run O9.8 asks for; staged again as QAD27",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "O9.8",
+    "S5.1"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -898,20 +1038,20 @@
    "id": "RD29",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:59",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:61",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "Start: headroom 0.60 at the overlay's first line (03:0x), battery 27 °C; the phone had rested about 20 min after a charge",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "E line 244 (overlay); RD15",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 5; the start state of run E; staged again as QAD28",
+   "links": [
+    5
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -931,20 +1071,20 @@
    "id": "RD30",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:60",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:62",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "Confounds written down by the owner: the cooler slid and was re-seated at 3:14, 3:15, 3:21, 3:24–3:25, 3:30; the apartment's AC ran about 3:29–3:34 and blew toward the phone",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "notes E",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 5; confounds of run E (the mount slid, the room's AC ran): read RD31 and RD32 with them; staged again as QAD29",
+   "links": [
+    5
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -963,21 +1103,29 @@
    "id": "RD31",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:61",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:63",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C5.4, C7.1, O9.8: compare before folding in"
    ],
-   "text": "Link's house, cap 30, about 1,025 draws, 03:12–03:24: status 0 throughout, headroom 0.75–0.80, GPU cap 1,200 then 900–967, CPU caps 2.0–2.7 GHz; **28.8 fps median, 29–30 fps from 03:16**; GPU 21–27 ms, host CPU 24–33 ms",
+   "text": "Link's house, cap 30, about 1,025 draws, 03:11–03:24 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 (900 on 92 lines), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms and host CPU 26.1 ms median a frame (GPU 21–29, host CPU 23–37)",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "T (run-e rows 03:12–03:24)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5 and link 7; answers O9.8 in part (the cooler); first support for the 30 in light scenes of C7.1 and C5.4, with a cooler, in one confounded run; staged again as QAD30",
+   "links": [
+    5,
+    7,
+    9
+   ],
+   "touches": [
+    "C5.4",
+    "C7.1",
+    "O9.8"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -996,21 +1144,27 @@
    "id": "RD32",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:62",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:64",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C7.1, L11.3: compare before folding in"
    ],
-   "text": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (headroom 0.85–0.94); 03:34 status 1; **03:35–03:41 status 0, headroom 0.69–0.74, GPU cap 1,200 and CPU caps 3,532 / 4,473 (every clock at its top), 11.8–12.3 fps; GPU 48.5 ms, host CPU 42–44 ms a frame**",
+   "text": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (87 lines in two stretches, headroom 0.83–0.94); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top), 11.95 fps median; GPU 48.6 ms, host CPU 42.9 ms median a frame**",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "T (run-e rows 03:25–03:41)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 7 and link 11; confirms L11.3 (48.5 ms of GPU at 1,200 MHz in a dense view); contradicts C7.1's \"20 before open areas\" at Draw distance Auto even at status 0 (the chain line is older); staged again as QAD31",
+   "links": [
+    7,
+    11
+   ],
+   "touches": [
+    "C7.1",
+    "L11.3"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -1028,11 +1182,11 @@
    "id": "RD33",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:63",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:65",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.51, S5.1: compare before folding in"
    ],
    "text": "Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C",
    "labels": [
@@ -1040,9 +1194,14 @@
    ],
    "label": "[F7]",
    "source": "notes E; E overlay lines",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; adds to S5.1 and D5.51 (the cooler chilled the battery under it below the room's temperature); staged again as QAD32",
+   "links": [
+    5
+   ],
+   "touches": [
+    "D5.51",
+    "S5.1"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -1060,20 +1219,20 @@
    "id": "RD34",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:64",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:66",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "End (03:42): thermal 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C; the glass under the cooler dry",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "R, RR7; notes E",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 5; the end state of run E; staged again as QAD33",
+   "links": [
+    5
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -1093,11 +1252,11 @@
    "id": "RD35",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:65",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:67",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches O9.8: compare before folding in"
    ],
    "text": "Cool-down check at 03:43: READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C",
    "labels": [
@@ -1105,9 +1264,14 @@
    ],
    "label": "[F7]",
    "source": "R, RR8",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; answers O9.8 in part (after the cooled run the start check passed at once); staged again as QAD34",
+   "links": [
+    5,
+    9
+   ],
+   "touches": [
+    "O9.8"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -1124,11 +1288,11 @@
    "id": "RD36",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:66",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:68",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches D5.52: compare before folding in"
    ],
    "text": "Battery 51 % at 03:07, 24 % at 03:41: 27 % in 34 min",
    "labels": [
@@ -1136,9 +1300,14 @@
    ],
    "label": "[F7]",
    "source": "E overlay lines 244 ff.; the 03:41:15 log's overlay line",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5 and link 7; adds to D5.52 (battery drain in play with the cooler, the kit's watts unread); staged again as QAD35",
+   "links": [
+    5,
+    7
+   ],
+   "touches": [
+    "D5.52"
+   ],
    "from": "",
    "judge": {
     "label": "pass",
@@ -1155,20 +1324,22 @@
    "id": "RD37",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:67",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:69",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB; 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "T; E `[mem] rss` lines",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 18, link 10 and link 5; beside RD23 and RD24, for run E; staged again as QAD35",
+   "links": [
+    5,
+    10,
+    18
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -1188,12 +1359,12 @@
    "id": "RD38",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:73",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:75",
    "ok": true,
    "problems": [],
    "notes": [
     "possible local clock time",
-    "no link named"
+    "touches C5.1, D5.55: compare before folding in"
    ],
    "text": "2 Dec 16:24: start at thermal 2, headroom 0.89, battery 35 °C; the warm-start notice was shown and the game was started after 8 s; Android closed it in the background for memory after about 85 s",
    "labels": [
@@ -1201,9 +1372,15 @@
    ],
    "label": "[F7]",
    "source": "`logs/2026-12-02-162444-…log` line 47 and its digest",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5 and link 18; a hot start, void under C5.1; build 4's warm-start notice shown on the phone; beside D5.55 (closed in the background for memory); staged again as QAD36",
+   "links": [
+    5,
+    18
+   ],
+   "touches": [
+    "C5.1",
+    "D5.55"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -1223,11 +1400,11 @@
    "id": "RD39",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:74",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:76",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches S5.1: compare before folding in"
    ],
    "text": "Shark Arsenal (`com.blackshark.flutter_toolbox`, Google Play, developer MYGT): install-time grants include `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `freemme.permission.msa`, `RECEIVE_BOOT_COMPLETED`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; no runtime permission granted when read",
    "labels": [
@@ -1235,9 +1412,13 @@
    ],
    "label": "[F7]",
    "source": "owner's `dumpsys package` output (chat, 4 Dec)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; beside S5.1 (the cooler's companion app, not needed to run the cooler); staged again as QAD37",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.1"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -1256,11 +1437,11 @@
    "id": "RD40",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:75",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:77",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches S5.1: compare before folding in"
    ],
    "text": "The cooler's manual: modes Overclocking (the default when unconfigured), Intelligent, Silent, Custom; one press cycles, double press switches lighting, long press turns off; needs a charger of 40 W or more; for phones without magnets, stick the included plate on the hot area",
    "labels": [
@@ -1268,9 +1449,13 @@
    ],
    "label": "[vendor]",
    "source": "the printed manual (owner's photos, 4 Dec)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; corrects S5.1 (the manual's mode names, its charger and its plate); staged again as QAD38",
+   "links": [
+    5
+   ],
+   "touches": [
+    "S5.1"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -1289,11 +1474,11 @@
    "id": "RD41",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:76",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:78",
    "ok": true,
    "problems": [],
    "notes": [
-    "no link named"
+    "touches C5.1: compare before folding in"
    ],
    "text": "Wireless debugging switched itself off several times during the night; `adb pair` plus `adb connect` lists the phone twice and the kit then refuses to pick",
    "labels": [
@@ -1301,9 +1486,13 @@
    ],
    "label": "[F7]",
    "source": "owner's terminal (chat)",
-   "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "belongs_to": "link 5; bears on C5.1's \"over wireless debugging\" and on the kit's device pick; staged again as QAD39",
+   "links": [
+    5
+   ],
+   "touches": [
+    "C5.1"
+   ],
    "from": "",
    "judge": {
     "label": "cannot tell",
@@ -1322,20 +1511,20 @@
    "id": "RD42",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:77",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:79",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "The game page's Share log sends only the newest log; older logs are readable with `adb shell ls` and `adb pull` in `/sdcard/Android/data/dev.nxnative.android.f7/files/logs/`",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "owner's terminal (chat, 4 Dec)",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 18; how logs leave the F7 app (Share log sends only the newest); staged again as QAD39",
+   "links": [
+    18
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -1355,18 +1544,18 @@
    "id": "RD43",
    "kind": "D",
    "folder": "2026-12-04-fold7-runs",
-   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:78",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:80",
    "ok": true,
    "problems": [],
-   "notes": [
-    "no link named"
-   ],
+   "notes": [],
    "text": "— Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play (the kit's bench was not run); the fully rested values after hours",
    "labels": [],
    "label": "",
    "source": "—",
-   "belongs_to": "",
-   "links": [],
+   "belongs_to": "link 5; what the two runs did not measure",
+   "links": [
+    5
+   ],
    "touches": [],
    "from": "",
    "judge": {
@@ -10477,7 +10666,7 @@
    "notes": [
     "touches C5.13, O9.2: compare before folding in"
    ],
-   "text": "Banana Native F7 build 4's overlay on the Fold 7 at thermal status 0 (3–4 Dec): the CPU caps (policy0 / policy6) were the top clocks 3,532 / 4,473 MHz at headroom 0.55–0.73; stepped caps from 0.64 up (3,321 / 4,089, 3,072 / 3,513–3,840); 2,400 / 2,438 to 2,745 / 2,841 at 0.76–0.80; and the 1,996 / 1,958 pair at 0.73–0.80, all still status 0",
+   "text": "Banana Native F7 build 4's overlay on the Fold 7 at thermal status 0 (3–4 Dec): the CPU caps (policy0 / policy6) were the top clocks 3,532 / 4,473 MHz at headroom 0.55–0.77 (234 of 500 status-0 lines); stepped caps from 0.64 up (3,321 / 4,089, 3,072 / 3,513–3,840); 2,400 / 2,438 to 2,745 / 2,841 at 0.68–0.80; and the 1,996 / 1,958 pair at 0.73–0.80 (25 lines, run E's house minutes only), all still status 0",
    "labels": [
     "[F7]"
    ],
@@ -10778,7 +10967,7 @@
    "notes": [
     "touches L5.4: compare before folding in"
    ],
-   "text": "Run A held thermal status 3 for 27 min after that (headroom 0.95–1.03); GPU cap 525–967 MHz, mostly 607–734; CPU caps from 960 / 1,017 up to 2,745 / 2,841 MHz",
+   "text": "Run A held thermal status 3 for 27 min after that (331 lines, headroom 0.94–1.03); GPU cap 525–1,100 MHz, 607–734 on 287 lines; CPU caps from 960 / 1,017 up to 2,918 / 3,283 MHz, most often 1,996 / 1,958 (175 lines) and 1,785 / 1,689 (106)",
    "labels": [
     "[F7]"
    ],
@@ -10927,7 +11116,7 @@
    ],
    "label": "[F7]",
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)\"; `readings.tsv` RR5",
-   "belongs_to": "link 5: answers part of O9.8 (cool-down time): far faster than D5.34's model (half in 4 min open), for the skin only",
+   "belongs_to": "link 5: answers part of O9.8 (cool-down time), for the skin only; no faster than D5.34's model for the open phone: the skin's excess over the 20.6 °C room fell 28 % in 3.0 min, where the model's half in 4 min gives 40 %",
    "links": [
     5,
     9
@@ -11042,7 +11231,7 @@
    "notes": [
     "touches L11.3: compare before folding in"
    ],
-   "text": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz and CPU caps 3,532 / 4,473 MHz on 60 of 72 lines; 11.95 fps median, GPU 48.6 ms and host CPU 42.9 ms a frame at status 0",
+   "text": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz on 76 and CPU caps 3,532 / 4,473 MHz on 64 of its 78 lines; 11.95 fps median, GPU 48.6 ms and host CPU 42.9 ms a frame at status 0",
    "labels": [
     "[F7]"
    ],
@@ -77191,6 +77380,139 @@
    "judge_run": "47420291326"
   },
   {
+   "id": "RD28, RD29, RD30, RD31, RD32, RD33, RD34, RD35",
+   "kind": "ref",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "a reference to lines defined elsewhere, not a definition"
+   ],
+   "text": "",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "RD38, RD39, RD40",
+   "kind": "ref",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "a reference to lines defined elsewhere, not a definition"
+   ],
+   "text": "",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "RD8, QAD8",
+   "kind": "ref",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "a reference to lines defined elsewhere, not a definition"
+   ],
+   "text": "",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "RD9",
+   "kind": "ref",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "a reference to lines defined elsewhere, not a definition"
+   ],
+   "text": "",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "QAD20",
+   "kind": "ref",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/README.md:41",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "a reference to lines defined elsewhere, not a definition"
+   ],
+   "text": "",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "RD31",
+   "kind": "ref",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/README.md:42",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "a reference to lines defined elsewhere, not a definition"
+   ],
+   "text": "",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "RD32, QAD31",
+   "kind": "ref",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/README.md:43",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "a reference to lines defined elsewhere, not a definition"
+   ],
+   "text": "",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": ""
+  },
+  {
    "id": "RD1",
    "kind": "ref",
    "folder": "2026-12-04-gemini-research",
@@ -78093,7 +78415,7 @@
   },
   "chain-inbox/2026-12-04-fold7-runs": {
    "ready": 0,
-   "needs a label": 5,
+   "needs a label": 6,
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-gemini-measurement-gaps": {

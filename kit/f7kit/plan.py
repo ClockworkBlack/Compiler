@@ -34,6 +34,7 @@ _ADDS = re.compile(r"^(adds?|refin\w*|confirm\w*|agree\w*|support\w*|with|beside
                    r"explain\w*|qualif\w*|extend\w*|fits|holds|back\w*|restat\w*|narrow\w*|widen\w*|dates|bears|"
                    r"already|compare|as|for|behind|mechanism|reason|method|basis|figure\w*|relevant|candidate|step|"
                    r"keeps?|same|like|see|under|from|per|by|also)$", re.I)
+_TWIN = re.compile(r"staged again as ([A-Z]{1,3}[DLCO]\d+)")
 _ANSWERED = re.compile(r"^(?:'s)?\W{0,3}(?:is |was |now )?(?:partly |part )?answered", re.I)
 
 
@@ -56,7 +57,11 @@ def contested_ids(belongs_to: str) -> List[str]:
 
 def plan(root: Path, chain: Chain) -> Dict:
     audit = prep.audit(root, chain)
-    staged = [l for l in audit["staged"] if l["kind"] != "ref"]
+    every = [l for l in audit["staged"] if l["kind"] != "ref"]
+    known = {l["id"] for l in every}
+    # a fact staged under two IDs waits once: the line that says "staged again as X" stands back for X
+    twins = [l["id"] for l in every if any(x in known for x in _TWIN.findall(l["belongs_to"]))]
+    staged = [l for l in every if l["id"] not in twins]
     room = chain.room()
     by_link: Dict[int, List[Dict]] = defaultdict(list)
     for l in staged:
@@ -96,7 +101,7 @@ def plan(root: Path, chain: Chain) -> Dict:
         contested.append({"id": i, "state": r.state if r else "missing", "text": r.text[:160] if r else "",
                           "staged": sorted(set(ids)), "count": len(set(ids))})
     return {"room": room, "links": links, "no_link": [l["id"] for l in by_link.get(0, [])],
-            "contested": contested, "moves": moves, "staged": len(staged),
+            "contested": contested, "moves": moves, "staged": len(staged), "twins": twins,
             "folders": dict(Counter(l["folder"] for l in staged)),
             "fails": sum(1 for l in staged if not l["ok"])}
 
@@ -107,7 +112,8 @@ def render_plan(p: Dict, chain: Chain, only: int = 0) -> str:
            "it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain "
            "lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).", "",
            f"**{p['staged']:,} staged lines** wait, {p['fails']} of them failing the audit; "
-           f"{len(p['no_link'])} name no link. The phone's own runs (`2026-12-04-fold7-runs`, "
+           f"{len(p['no_link'])} name no link. {len(p['twins'])} more are a second staging of a fact (their Belongs "
+           f"to cell says \"staged again as\") and are not counted here. The phone's own runs (`2026-12-04-fold7-runs`, "
            f"`2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.", ""]
     out += ["## Room on each page", "", "| Page | Bytes | Budget | Free | |", "|---|---|---|---|---|"]
     for r in p["room"]:

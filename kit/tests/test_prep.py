@@ -82,8 +82,13 @@ class PrepTest(unittest.TestCase):
         moves = {m["id"]: m for m in plan.plan(c.root, c)["moves"]}
         for i in moves:
             self.assertIn(i, c.rows)
-        text = plan.render_plan(plan.plan(c.root, c), c)
+        p = plan.plan(c.root, c)
+        text = plan.render_plan(p, c)
         self.assertIn("## Chain lines a staged line says it contradicts, corrects, updates or answers", text)
+        # a fact staged under two IDs waits once
+        waiting = {i for l in p["links"] for i in l["lines"]} | set(p["no_link"])
+        self.assertFalse(waiting & set(p["twins"]))
+        self.assertIn("staged again as", text)
 
 
 if __name__ == "__main__":
