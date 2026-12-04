@@ -1,6 +1,6 @@
 # research/13-fold7-firmware-and-android, link 10: firmware files, support dates, One UI's layers and Samsung's SDK
 
-> **Slice:** `research-13-fold7-firmware-and-android-link10` · **Prefix:** `XF` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 9 data lines
+> **Slice:** `research-13-fold7-firmware-and-android-link10` · **Prefix:** `XF` · **Sections:** 10 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 9 data lines
 
 The firmware study's chapters are mostly held in link 10 already (vendor API, kernel hardening, seccomp, ANGLE, the build list); what is new is the Odin file layout, the support end date and One UI 9's rollout dates, what of One UI updates outside firmware, and the Galaxy Performance SDK's API. Its section 4.5 names the SDK's native library, `libperfsdk.performance.samsung.so`, which D16.33 says no public source names; the phone's own doctor run of 3 Dec (RD4, fold7-runs inbox) found that library present, so D16.33's "in no public source" is the older line.
 

@@ -1,6 +1,6 @@
 # research/turnip-adreno830, link 12: the A830 in Mesa, Mesa's open A830 issues, Termux, and the probe's driver checks
 
-> **Slice:** `research-turnip-adreno830-link12` · **Prefix:** `YV` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 7 of 16 data lines
+> **Slice:** `research-turnip-adreno830-link12` · **Prefix:** `YV` · **Sections:** 12 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 16 data lines
 
 Link 12 already holds almost all of the Turnip track's driver facts; what these sections add is Mesa's open and newly fixed A830 and A840 issues, the A830's entry in Mesa's device table, the Termux path, and one finding for O12.5: in Mesa's code a runtime option set in `TU_DEBUG` can never be changed through `TU_DEBUG_FILE`, so GameNative's forced `nolrz` cannot be switched off mid-run that way. One correction: the track's README says v1.4.2-prerelease was tagged at `645da3f`, where link 12 and 13 (newer) put the published prerelease at `f674209`.
 

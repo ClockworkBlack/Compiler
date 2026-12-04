@@ -1,6 +1,6 @@
 # expert/dolphin, link 19 (queued under link 17, part 1): Dolphin's threads, JIT settings, fastmem, shader modes, texture cache and metrics
 
-> **Slice:** `expert-dolphin-link17-01` · **Prefix:** `QN` · **Sections:** 17 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 30 of 44 data lines (src; 1 more at repo)
+> **Slice:** `expert-dolphin-link17-01` · **Prefix:** `QN` · **Sections:** 17 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 31 of 44 data lines (src; 1 more at repo)
 
 Dolphin's host-side machinery as it bears on running NFL Street on the Fold 7, re-read at the pinned tree (`44f6a703cbf2`). Every line belongs to link 19 (Dolphin), not to GameNative's settings link 17 that the queue guessed. The findings that matter most: on Android Dolphin runs dual core by default and turns the DSP thread on at every boot on an 8-core phone; changing any of 25 JIT settings mid-game throws away all compiled code; the JIT reserves 14 GiB of address space and up to 256 MiB of code memory; the expert note's open question on the page size is answered by the Fold 7's own reading (4,096 bytes, so the small-page fastmem path); "Prefetch Custom Textures" preloads every custom texture into a cache whose budget is about half the phone's memory, a risk on a phone that already runs short of memory; and `LogRenderTimeToFile` is the frame-time log to collect.
 

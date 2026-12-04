@@ -1,6 +1,6 @@
 # research/vulkan, link 10: present timing, present modes and GL on Vulkan
 
-> **Slice:** `research-vulkan-link10` · **Prefix:** `ZH` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 11 data lines
+> **Slice:** `research-vulkan-link10` · **Prefix:** `ZH` · **Sections:** 5 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 9 of 11 data lines
 
 The chain already holds the verdict (C14.6, C11.9): DXVK's present timing does not reach this phone on Android 16 with VSync off. Read again in the pinned trees, DXVK 3.2 attaches timing only in FIFO modes and prints a "Timing:" line in its swap-chain log, and Turnip offers `VK_EXT_present_timing` only when it has calibrated timestamps; both give a run-time check the chain lacks. Mesa's history confirms the report's dates: six drivers enabled present timing for 26.1, and X11 followed in 26.2.
 

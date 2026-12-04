@@ -1,6 +1,6 @@
 # expert/fex, link 13: the classes of real FEX fixes, the two checklists, and the folder's index
 
-> **Slice:** `expert-fex-link13-13` · **Prefix:** `WG` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 13 data lines
+> **Slice:** `expert-fex-link13-13` · **Prefix:** `WG` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 13 data lines
 
 These sections classify 176 FEX fixes of 2025–2026 and give the checklists for a private FEX patch and for the facts of an upstream report the owner writes. The most useful fact for the phone is in the folder's index and was re-read in FEX's source: FEX converts every boolean option from text with `strtoull`, so a value written as `true` reads as false; any `FEX_*` variable or FEX JSON value in a GameNative container must be `1` or `0`. The taxonomy adds that Wine hides FEX's Windows-module mistakes inside its own handlers, so they tend to look like slowness rather than crashes, and that 14 of 21 Windows-module fixes are from May 2026 or later.
 

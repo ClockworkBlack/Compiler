@@ -85,6 +85,9 @@ class InboxTest(unittest.TestCase):
                                              "found_at_line": 3})
         self.assertEqual(line["links"], [11])
         self.assertIn("a|b", line["text"])
+        self.assertEqual(inbox.cells("| a \\| b | c |"), ["a | b", "c"])
+        self.assertEqual(inbox.staged_in("QAD1–QAD3, QAL2"), ["QAD1", "QAD2", "QAD3", "QAL2"])
+        self.assertEqual(inbox.weakest(["[F7]", "[inferred]", "[8E]"]), "[inferred]")
         self.assertEqual(d["slices"][0]["lines"][2]["from_staged"], ["QQD1", "QQD2"])
 
     def test_staged_citations(self):
@@ -93,13 +96,13 @@ class InboxTest(unittest.TestCase):
         self.assertIn(("QQD2", "", "Pitfalls"), cites["research/x/r.md"])
 
     def test_problems_are_found(self):
-        bad = (SLICE.replace("| [doc] | report |", "| [doc]; [lead] | maybe |")
+        bad = (SLICE.replace("| [doc] | report |", "| none | maybe |")
                .replace('"Pitfalls" | QQD2', '"No such heading" | QQD9')
                .replace("QQL1 | The range", "QQX1 | The range")
                .replace("Two facts.", "Read at 23:30."))
         self.path.write_text(bad, encoding="utf-8")
         found = " / ".join(inbox.Inbox(self.root).problems()["chain-inbox/2026-12-04-queue/x-link11.md"])
-        for words in ("exactly one label", "Checked must be", "no section", "no staged file defines", "not QQ + D, L",
+        for words in ("no label of the project's set", "Checked must be", "no section", "no staged file defines", "not QQ + D, L",
                       "clock time"):
             self.assertIn(words, found)
 

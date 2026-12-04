@@ -1,6 +1,6 @@
 # expert/fex, link 13: FEX's two Windows modules under Wine (ARM64EC and WOW64)
 
-> **Slice:** `expert-fex-link13-09` · **Prefix:** `WC` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 40 of 48 data lines
+> **Slice:** `expert-fex-link13-09` · **Prefix:** `WC` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 41 of 48 data lines
 
 These sections give the chain the mechanism under link 8's launcher story: FEX under Wine reads its settings once per process, from the files named for the executable and from the `FEX_*` variables of the environment block that process was created with, so per-program settings (GameNative's file for the service, patch 0009) work and nothing reaches a running process. The most important finding is a contradiction: in FEX's Windows code at the pin `FEX_SMCCHECKS=full` keeps every self-modifying-code write fault and adds a CRC check per instruction, so the claim in `kit/wine/README.md` (and the reading in D8.40) that Denuvo's `full` "avoids those faults" is wrong; and section 6 of the note still says the service ran on FEX's defaults, which D8.16 and L8.9 overturned on 3 December. New for the phone: FEX sets Turnip's `tu_override_uncached_as_cache_coherent` by itself, hides RDRAND on Oryon, logs nothing unless `FEX_SILENTLOG=0`, and several fixes (WOW64 syscall results, the termination race, WOW64 AVX) are on FEX main only, so a FEX-2611.1-based GameNative build lacks them.
 

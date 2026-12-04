@@ -1,6 +1,6 @@
 # expert/mesa, link 12: Turnip's architecture on KGSL: device set-up, submission, drirc, TU_DEBUG, tracing and command streams
 
-> **Slice:** `expert-mesa-link12-05` · **Prefix:** `WO` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 23 of 24 data lines
+> **Slice:** `expert-mesa-link12-05` · **Prefix:** `WO` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 21 of 24 data lines
 
 These sections describe how Turnip sets itself up and submits on KGSL, and the switches it reads, at Mesa's pin `d6cc2dc2e495` (3 Dec 2026). Three findings matter for the phone. First, the DirectX 12 probe's 11,327 MB heap (D12.56) is exactly Turnip's default heap of 75 % of the 15,103 MiB of RAM, rounded down to a MiB, and any drirc option, `heap_memory_percent` among them, can be set from an environment variable of the same name, which GameNative's Environment field passes. Second, Mesa main has `tu_restrict_subgroup_size_64` (merged 27 May 2026) as a drirc option, so on V38 and later bases an Environment line can force 64-wide subgroups, a cleaner lever than C12.5's `FD_DEV_FEATURES` (V30's base predates it). Third, a firmware bug in "all known" Adreno firmwares can fetch a wrong command buffer after preemption when it straddles 4 GiB; the workaround reached KGSL only on 12 Nov 2026, so V30, V38, V39 and faux123 lack it.
 

@@ -39,7 +39,7 @@ A slice file opens with a meta block that the tool reads:
 ```markdown
 # <source folder>, link <N>: <what the slice covers>
 
-> **Slice:** `<file name without .md>` · **Prefix:** `<PP>` · **Sections:** <n> · **Prepared:** <date> · **Checked at the source:** <k> of <m> data lines
+> **Slice:** `<file name without .md>` · **Prefix:** `<PP>` · **Sections:** <n> · **Prepared:** <date> · **Checked at the source:** <k> of <m> data lines (marked `src` or `repo`)
 ```
 
 then a few plain sentences (the most important finding first) and these tables, with these column names in this order:

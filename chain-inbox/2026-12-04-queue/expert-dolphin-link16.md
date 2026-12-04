@@ -1,6 +1,6 @@
 # expert/dolphin, link 19 (queued under link 16): building Dolphin for Android, its invariants and a dependency update
 
-> **Slice:** `expert-dolphin-link16` · **Prefix:** `QM` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 12 of 13 data lines (src)
+> **Slice:** `expert-dolphin-link16` · **Prefix:** `QM` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 11 of 13 data lines (src)
 
 What a self-built Dolphin APK must respect, re-read at the pinned tree (`44f6a703cbf2`). It belongs to link 19 (and link 4's build rules), not to GameNative's link 16. The fact that matters if the project ever builds Dolphin for the Fold 7: the Android version code is twice the first-parent commit count (plus 1 for a non-release build), so a shallow clone gives an APK that cannot install over the official one; and Dolphin's master now targets SDK 37 with NDK 30 and ships only arm64-v8a and x86_64.
 

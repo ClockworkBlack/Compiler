@@ -1,6 +1,6 @@
 # expert/dolphin, link 19 (queued under link 17, part 3): Dolphin's game defaults, host settings table, frame-time log, release contents and the AI limits
 
-> **Slice:** `expert-dolphin-link17-03` · **Prefix:** `QP` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 12 of 20 data lines (src; 1 more at repo)
+> **Slice:** `expert-dolphin-link17-03` · **Prefix:** `QP` · **Sections:** 15 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 13 of 20 data lines (src; 1 more at repo)
 
 Dolphin's host-settings table, its frame-time file and its release history, re-read at the pinned tree (`44f6a703cbf2`). All lines belong to link 19 (Dolphin), not to link 17. The finding that matters most for NFL Street's floor test: Dolphin's "Log Render Time to File" writes `User/Logs/render_times.txt` (the menu text says `render_time.txt`), overwrites it at the first frame of each run, and is the most direct frame-time source on the phone. Also: on Android `PrecisionFrameTiming` is off by default and not in the menus; the NEON texture decoder and the ARM64 vertex loader were merged on 31 Oct 2026, after 2609, so 2609b most likely lacks them; and Dolphin's `AGENTS.md` (10 Nov 2026) forbids AI changes to emulated behaviour and requires 🤖 in every commit message and pull-request title.
 

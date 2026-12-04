@@ -1,6 +1,6 @@
 # expert/dxvk, link 14: reading DXVK 2.4.1 against the pin, the gplasync fork, and upstream's change recipes
 
-> **Slice:** `expert-dxvk-link14-12` · **Prefix:** `VP` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 11 of 15 data lines
+> **Slice:** `expert-dxvk-link14-12` · **Prefix:** `VP` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 12 of 15 data lines
 
 These sections say what of today's DXVK does not hold for GameNative's 2.4.1-gplasync, what the gplasync fork adds, and how upstream lands options, profiles, feature uses and driver workarounds. The finding that matters most for runs: DXVK 2.4.1 reads none of `dxvk.maxFrameRate`, `dxvk.tilerMode` or `dxvk.maxMemoryBudget`, and an unknown key is ignored silently, so a DXVK_CONFIG must use keys the running version reads (`dxgi.maxFrameRate` works in both). Second: DXVK's shader cache is discarded only when the version string changes, so two different builds of one version (O14.8's ARM64EC and x86-64 3.1.1) share a cache. The section on the owner's notes repeats that GameNative's DXVK frame-rate field sets `DXVK_FRAME_RATE`, which the chain's D17.42 overturned.
 

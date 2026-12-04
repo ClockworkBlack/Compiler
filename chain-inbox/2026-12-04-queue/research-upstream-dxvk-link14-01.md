@@ -1,6 +1,6 @@
 # research/upstream-dxvk, link 14 (part 1): DXVK's project, layers, threads, queues, command stream, render passes, barriers, submission and allocator
 
-> **Slice:** `research-upstream-dxvk-link14-01` · **Prefix:** `ZA` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 11 of 26 data lines
+> **Slice:** `research-upstream-dxvk-link14-01` · **Prefix:** `ZA` · **Sections:** 20 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 12 of 26 data lines
 
 These sections are DXVK's machinery under the chain's link 14: who writes it, how its DLLs layer, every thread it starts, how its command stream, render passes, barriers and submissions work, and the allocator's timing. The fact that matters most for the phone, read in Mesa and DXVK master: Turnip exposes a single queue family (graphics, compute, transfer, and sparse binding when present), so DXVK's "transfer queue" uploads and the sparse binds of tiled resources all land on the one graphics queue, ordered by timeline semaphores; nothing in the chain said so. The track's own 3 Dec correction (the 39 % `dxvk-cs` figure is an AYN Thor's, not the Fold 7's) is already D14.17.
 

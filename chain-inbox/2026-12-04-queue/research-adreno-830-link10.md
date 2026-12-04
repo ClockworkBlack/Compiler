@@ -21,7 +21,7 @@ Re-read in the Galaxy S25+ device tree (`sun-v2-gpu-pwrlevels.dtsi`, the GoRhanH
 | ID | What follows | From | Belongs to |
 |---|---|---|---|
 | XNL1 | From 1,050 MHz up the DDR vote is fixed at its top (D11.8), so 1,050 → 1,200 MHz moves only the voltage corner, TURBO_L1 to TURBO_L4: the last 14 % of clock is bought with voltage alone, the costliest gain in heat per frame; a cap at level 2 (1,050 MHz) loses little speed for a memory-bound frame [inferred]. | XND1, D11.6, D11.8 | link 5 |
-| XNL2 | The 222 and 160 MHz steps the 23:30 session sat on (D5.5) are LOW_SVS_D2 and D3 with a 547 MHz memory vote and no ACD, against 4,761 MHz and ACD at 1,200 MHz, so frame time need not scale with 1/clock between those steps and the top one; that is one more reason the hot log's full-clock projection is only a bound (XGD2 in slice `research-13-measurement-gaps-link5`) [inferred]. | XND1, D11.6, D5.5 | link 5 |
+| XNL2 | The 222 and 160 MHz steps the fourth 1 Dec session sat on (D5.5) are LOW_SVS_D2 and D3 with a 547 MHz memory vote and no ACD, against 4,761 MHz and ACD at 1,200 MHz, so frame time need not scale with 1/clock between those steps and the top one; that is one more reason the hot log's full-clock projection is only a bound (XGD2 in slice `research-13-measurement-gaps-link5`) [inferred]. | XND1, D11.6, D5.5 | link 5 |
 
 ## Open items
 

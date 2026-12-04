@@ -1,6 +1,6 @@
 # research/upstream-dxvk, link 14 (part 6): Windows, debugging and capture, DXVK's own performance costs, its forks and Android packaging, the Fold 7 summary, and the track's ledger
 
-> **Slice:** `research-upstream-dxvk-link14-06` · **Prefix:** `ZF` · **Sections:** 17 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 5 of 19 data lines
+> **Slice:** `research-upstream-dxvk-link14-06` · **Prefix:** `ZF` · **Sections:** 17 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 6 of 19 data lines
 
 These sections close the DXVK track: Windows use, debugging and capture tools, the costs DXVK adds over a native driver, the forks (gplasync, Sarek, D7VK) and how they reach Android, chapter 20's summary and the track's claims ledger. The history claims re-checked in DXVK's clone all hold (8,522 commits, 8,480 without merges, 232 authors; timeline semaphores 27539fc in 2.5; the ARM64X commits of 17 Sep 2026, first in 3.2). One statement is older than the chain: DXVK 19 says D7VK "needs a current, Vulkan-1.4-class driver like DXVK itself", where D14.1 (from DXVK's code) has DXVK gate on Vulkan 1.3 plus 53 features.
 

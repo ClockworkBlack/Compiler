@@ -1,6 +1,6 @@
 # research/upstream-dxvk, link 4 (belongs to link 14): DXVK's pipeline-library path, its lifetime options, the state cache and async
 
-> **Slice:** `research-upstream-dxvk-link4` · **Prefix:** `YX` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 7 of 10 data lines
+> **Slice:** `research-upstream-dxvk-link4` · **Prefix:** `YX` · **Sections:** 4 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 8 of 10 data lines
 
 These four sections of DXVK 07 belong to link 14 (DXVK), not link 4: they hold the step-by-step pipeline-library path, the options that change it, the state cache's history and why only forks do async. The finding that matters most for the phone, read in DXVK master (736e80b): of the 8 compiler workers Wine's 8 processors give, only 2 ever build the optimised pipelines and 3 are reserved for urgent shader work, and a missing optimised pipeline is compiled on the command-stream thread whenever the fast link is refused, as on Qualcomm's driver every time.
 

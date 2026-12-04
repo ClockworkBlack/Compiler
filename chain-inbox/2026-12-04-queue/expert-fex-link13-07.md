@@ -1,6 +1,6 @@
 # expert/fex, link 13: FEX's code caches (disk cache and AOT cache), lookup costs, profiling and accuracy-for-speed options
 
-> **Slice:** `expert-fex-link13-07` · **Prefix:** `WA` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 18 of 29 data lines
+> **Slice:** `expert-fex-link13-07` · **Prefix:** `WA` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 20 of 29 data lines
 
 FEX has two persistent caches that are easily confused, and these sections separate them at the pin `efe2bb7`: the **disk cache** (`DiskCache`, `FEX_DISKCACHE`, off by default; per block, keyed on every code-generation option; it came in FEX-2609) and the **AOT code cache** (`EnableCodeCachingWIP`, work in progress; built offline from code maps, checked only against the FEX commit, never against the configuration). The finding that matters most for the Fold 7 refines D13.53 and L13.15: the code-map capture GameNative 1.4.1 forces on by default (`FEX_ENABLECODECACHINGWIP=1`) also makes FEX start every process with the maximal 128 MiB code buffer instead of 16 MiB (`ContextImpl::InitCore()`, present in FEX-2611.1), so "more recording" has a known memory side, not only an unmeasured cost. The disk cache's format version moves at nearly every FEX step (19 at FEX-2609, 30 at FEX-2610, 42 at FEX-2611, 43 at FEX-2611.1, 52 at the pin), and a bump deletes the old cache at first start.
 

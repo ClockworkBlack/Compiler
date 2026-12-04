@@ -33,9 +33,22 @@ META_CHECKED = re.compile(r"\*\*Checked at the source:\*\*\s*(\d+)\s+of\s+(\d+)"
 # A staged line's ID: a prefix of one or two capitals, the kind, a number (MD1, RL3, QAD12).
 STAGED_ID = re.compile(r"\b([A-Z]{1,2})([DLCO])(\d+)\b")
 LINK_NO = re.compile(r"\blinks? (\d+)")
+NO_LINK = re.compile(r"\bno link\b", re.I)
 CHECKED = ("src", "repo", "report")
 KIND_OF_TABLE = {"data": "D", "what follows": "L", "the missing data": "O", "conclusion": "C"}
 CLOCK = re.compile(r"(?<![\d.:])([01]?\d|2[0-3]):[0-5]\d(?![\d:])")
+
+
+STAGED_RANGE = re.compile(r"\b([A-Z]{1,2})([DLCO])(\d+)\s*[–-]\s*(?:\1\2)?(\d+)\b")
+
+
+def staged_in(cell: str) -> List[str]:
+    """Every staged ID a cell names, a range such as QAD1–QAD7 (or QAD1–7) counted in full."""
+    out = {"".join(m) for m in STAGED_ID.findall(cell)}
+    for pre, kind, a, b in STAGED_RANGE.findall(cell):
+        if int(b) - int(a) < 500:
+            out |= {f"{pre}{kind}{n}" for n in range(int(a), int(b) + 1)}
+    return sorted(out, key=lambda x: (re.sub(r"\d+$", "", x), int(re.search(r"\d+$", x).group())))
 
 
 def posix(path) -> str:
@@ -63,22 +76,33 @@ def tables(lines: List[str]) -> List[Tuple[int, List[str], List[Tuple[int, List[
 
 
 def cells(line: str) -> List[str]:
-    # a "|" inside a code span is part of the cell
-    parts, cur, code = [], "", False
+    # a "|" inside a code span, or written "\\|", is part of the cell
+    parts, cur, code, prev = [], "", False, ""
     for ch in line.strip().strip("|"):
         if ch == "`":
             code = not code
-        if ch == "|" and not code:
+        if ch == "|" and prev == "\\":
+            cur = cur[:-1] + ch
+        elif ch == "|" and not code:
             parts.append(cur.strip())
             cur = ""
         else:
             cur += ch
+        prev = ch
     parts.append(cur.strip())
     return parts
 
 
 def label_of(cell: str) -> List[str]:
     return [lab for lab in LABELS if lab in cell]
+
+
+# From the weakest footing to the firmest: a line that joins facts of several origins stands on its weakest.
+FIRMNESS = ("[lead]", "[inferred]", "[report]", "[vendor]", "[other]", "[8E]", "[doc]", "[F7]")
+
+
+def weakest(labels: List[str]) -> str:
+    return min(labels, key=FIRMNESS.index) if labels else ""
 
 
 class Slice:
@@ -149,8 +173,7 @@ class Slice:
         def chain_ids(cell: str) -> List[str]:
             return sorted({f"{k}{a}.{b}" for k, a, b in CHAIN_ID.findall(cell)})
 
-        def staged_ids(cell: str) -> List[str]:
-            return sorted({"".join(m) for m in STAGED_ID.findall(cell)} - {""})
+        staged_ids = staged_in
 
         lines = []
         for r in self.rows:
@@ -158,12 +181,13 @@ class Slice:
             d = {"id": raw[0], "kind": r["kind"], "line": r["line"]}
             if r["kind"] == "D":
                 belongs = c.get("belongs to", "")
-                d.update({"text": c.get("data", ""), "label": (label_of(c.get("label", "")) or [""])[0],
+                labs = label_of(c.get("label", ""))
+                d.update({"text": c.get("data", ""), "label": weakest(labs), "labels": labs,
                           "checked": c.get("checked", "").strip("` ").lower(), "source": where(c.get("source", "")),
                           "source_text": c.get("source", ""), "belongs_to": belongs,
                           "links": sorted({int(x) for x in LINK_NO.findall(belongs)}),
                           "chain_ids": chain_ids(belongs),
-                          "contradicts": chain_ids(" ".join(re.findall(r"contradicts?[^;.]*", belongs, re.I)))})
+                          "contradicts": chain_ids(" ".join(re.findall(r"contradict\w*[^;]*", belongs, re.I)))})
             elif r["kind"] == "L":
                 d.update({"text": c.get("what follows", ""), "from_chain": chain_ids(c.get("from", "")),
                           "from_staged": staged_ids(c.get("from", "")), "belongs_to": c.get("belongs to", ""),
@@ -218,20 +242,19 @@ class Slice:
             if len(raw) != r["columns"]:
                 p.append(f"{at}: {len(raw)} cells for {r['columns']} columns (a '|' in the text?)")
             if r["kind"] == "D":
-                labs = label_of(c.get("label", ""))
-                if len(labs) != 1:
-                    p.append(f"{at}: the Label cell needs exactly one label, has {labs or 'none'}")
+                if not label_of(c.get("label", "")):
+                    p.append(f"{at}: the Label cell holds no label of the project's set")
                 if c.get("checked", "").strip("` ").lower() not in CHECKED:
                     p.append(f"{at}: Checked must be one of {', '.join(CHECKED)}")
                 cites = self.citations(c.get("source", ""))
                 if not cites:
                     p.append(f"{at}: the Source cites no file")
-                if not LINK_NO.search(c.get("belongs to", "")):
-                    p.append(f"{at}: Belongs to names no link")
+                if not LINK_NO.search(c.get("belongs to", "")) and not NO_LINK.search(c.get("belongs to", "")):
+                    p.append(f"{at}: Belongs to names no link (write 'link N', or 'no link: why')")
                 if not c.get("data", "").strip():
                     p.append(f"{at}: no data")
             if r["kind"] == "L":
-                for sid in {"".join(x) for x in STAGED_ID.findall(c.get("from", ""))}:
+                for sid in staged_in(c.get("from", "")):
                     if sid not in known:
                         p.append(f"{at}: From names {sid}, which no staged file defines")
             for path, number, heading in (self.citations(c.get("source", "")) if r["kind"] == "D" else []):
@@ -251,7 +274,7 @@ class Slice:
                 if not number and not heading:
                     p.append(f"{at}: the Source names no section (add ', section N' or ', \"Heading\"')")
             staged = c.get("staged as", "")
-            ids = {"".join(x) for x in STAGED_ID.findall(staged)}
+            ids = set(staged_in(staged))
             if not ids and not staged.lower().startswith("nothing new"):
                 p.append(f"{at}: 'Staged as' holds no ID and does not say 'nothing new: why'")
             for sid in ids - known:
@@ -261,10 +284,11 @@ class Slice:
                     p.append(f"{at}: {k}{a}.{b} is not a line of the chain")
         data = [r for r in self.rows if r["kind"] == "D"]
         if self.declared_checked:
-            k = sum(1 for r in data if r["cells"].get("checked", "").strip("` ").lower() == "src")
+            # "checked at the source": re-read somewhere other than the report (src or repo)
+            k = sum(1 for r in data if r["cells"].get("checked", "").strip("` ").lower() in ("src", "repo"))
             if self.declared_checked != (k, len(data)):
                 p.append(f"the meta block says {self.declared_checked[0]} of {self.declared_checked[1]} checked at "
-                         f"the source; the table has {k} of {len(data)}")
+                         f"the source; the table has {k} of {len(data)} marked src or repo")
         for n, l in enumerate(self.lines):
             if CLOCK.search(re.sub(r"`[^`]*`", "", l)):
                 p.append(f"line {n + 1}: a clock time (no local times in staged lines; a duration is written "
@@ -316,13 +340,12 @@ class Inbox:
                     if names[0] == "id":
                         sid = c[0]
                     else:
-                        ids = STAGED_ID.findall(c[names.index("staged as")]) if "staged as" in names and \
+                        ids = staged_in(c[names.index("staged as")]) if "staged as" in names and \
                             len(c) > names.index("staged as") else []
-                        sid = "".join(ids[0]) if ids else (s.name or page.stem)
+                        sid = ids[0] if ids else (s.name or page.stem)
                     if page in slice_paths or names[0] == "id":
                         for path, number, heading in s.citations(c[at]):
-                            if not path.startswith(INBOX + "/"):
-                                out.setdefault(path, []).append((sid, number, heading))
+                            out.setdefault(path, []).append((sid, number, heading))
         return out
 
     def problems(self, only: Iterable[Path] = ()) -> Dict[str, List[str]]:
@@ -346,7 +369,8 @@ class Inbox:
         lines = [l for s in slices for l in s["lines"]]
         return {
             "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is "
-                    "in the chain yet. A data line's label is the project's (README labels); checked: src = re-read "
+                    "in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the "
+                    "text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read "
                     "in the pinned upstream source by the session that staged it, repo = in another file of this "
                     "repository, report = only in the report. source: the cited file and section, found_at_line "
                     "where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines "
@@ -357,6 +381,7 @@ class Inbox:
                        "logic": sum(1 for l in lines if l["kind"] == "L"),
                        "open": sum(1 for l in lines if l["kind"] == "O"),
                        "checked_src": sum(1 for l in lines if l.get("checked") == "src"),
+                       "checked_repo": sum(1 for l in lines if l.get("checked") == "repo"),
                        "contradictions": sum(1 for l in lines if l.get("contradicts"))},
             "slices": slices,
         }

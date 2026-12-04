@@ -1,6 +1,6 @@
 # expert, link 13: FEX's two Wine modules, its defaults, and the Turnip option FEX sets by itself
 
-> **Slice:** `expert-link13` · **Prefix:** `QE` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 9 of 11 data lines (src)
+> **Slice:** `expert-link13` · **Prefix:** `QE` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 11 data lines (src)
 
 Two sections of the expert stack note on the Windows path, re-read at the pinned FEX and Mesa trees. The finding that matters: FEX sets `tu_override_uncached_as_cache_coherent=true` on the Unix side under Wine, but the Mesa commit that brought the option (`103887766cb`) was committed on 8 May 2026, after the Mesa main of 25 April that GameNative's default Turnip Gen8 V30 is built from, so on V30 FEX's setting most likely does nothing; the expert note left this as a lead. Also new: FEX under Wine never offers SVE, and the default values of the six options GameNative's presets touch.
 

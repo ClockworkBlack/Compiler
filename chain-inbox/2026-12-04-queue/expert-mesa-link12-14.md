@@ -1,6 +1,6 @@
 # expert/mesa, link 12: how a Turnip package reaches the phone, what its build hides, and the folder's index
 
-> **Slice:** `expert-mesa-link12-14` · **Prefix:** `WX` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 9 of 18 data lines
+> **Slice:** `expert-mesa-link12-14` · **Prefix:** `WX` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 10 of 18 data lines
 
 These sections describe the Android path from GameNative to Turnip: a HAL module loaded by libadrenotools, an Android-only build with no swapchain of its own, logcat tags, a compiled-in drirc, and a build-time extension filter. The most important finding: Mesa's `android-strict` filter (on by default) hides `VK_KHR_maintenance5`, `maintenance6` and `load_store_op_none` from any package built for an SDK level below 35, and DXVK requires all three (D14.3), so a Turnip zip's build level decides whether DXVK games can start on it at all (WXD4, WXL1). The probe's 11,327 MB heap is Mesa's 75 % heuristic, read at the source (WXD17), and the README and file 15 repeat author dates as landing dates (corrections below).
 

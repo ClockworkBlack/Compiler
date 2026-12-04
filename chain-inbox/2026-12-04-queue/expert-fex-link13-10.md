@@ -1,6 +1,6 @@
 # expert/fex, link 13: what FEX's tests prove, and how to corner a FEX fault on the phone
 
-> **Slice:** `expert-fex-link13-10` · **Prefix:** `WD` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 17 of 27 data lines
+> **Slice:** `expert-fex-link13-10` · **Prefix:** `WD` · **Sections:** 19 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 19 of 27 data lines
 
 These sections tell a reasoner what a FEX release has and has not been tested for, and which switches GameNative's Wine leaves to isolate a translator fault on the phone. The most important finding: FEX's CI never runs its Windows modules (the MinGW tests are only built) and runs every assembly test with TSO off, so a FEX release says nothing about ARM64EC or memory-ordering behaviour such as Rockstar's launcher needed; and a Windows program can read the exact FEX build through CPUID leaf 0x40000001, the one way to answer O13.5's "which FEX ran". The pinned tree also shows FEX main at 149 commits past FEX-2611 on 2 Dec, not the 349 that D13.18 states, and disk-cache format 52 at the pin against 42 in FEX-2611 and 43 in FEX-2611.1.
 
