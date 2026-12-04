@@ -12,6 +12,12 @@ Build a judge that grades staged lines, and prove it on a golden set before its 
 
 **Hosting.** A workflow, `.github/workflows/chain-judge.yml`, on `ubuntu-latest`. It calls GitHub Models with the repository's own token (`permissions: models: read`; the inference endpoint and the model catalogue are in GitHub's documentation: read the current pages before writing code, do not work from memory). No other secret. The model's name is one setting (a repository variable `JUDGE_MODEL` with a default in the code), so a later switch is one line. Find the free tier's request and token limits for the chosen model, write them into the code's notes, and size each run to stay under them.
 
+**It runs by itself, like the source pool.** No step is done by hand once it is built:
+- once a day on a schedule (after Chain prep's 11:17 UTC run), and after every Chain prep run that finished (`workflow_run`), from the default branch;
+- it commits its own results (`chain-inbox/judge/`, `chain-inbox/AUDIT.md`, staged folders) to the branch it ran on, the way `source-pool.yml` does, and never anything else;
+- it resumes where the last run stopped, so the daily budget works through the backlog without anyone starting it;
+- **start it at once when it is built:** as soon as the gate passes in a test run, start the first real run yourself (`gh api -X POST repos/OWNER/REPO/actions/workflows/chain-judge.yml/dispatches -f ref=BRANCH`), check its logs, fix what it shows, and leave the schedule on. Ask the owner to add the finished work to the default branch, since GitHub starts schedules only from there; `workflow_dispatch` stays as a spare, not as the way it runs.
+
 **What the judge decides, per staged line.** Four verdicts, each pass, fail or cannot tell, with one sentence of reason:
 1. **Label:** is the label the right one for where the figure came from ([F7], [8E], [other], [doc], [vendor], [report], [inferred], [lead])? A figure not from this phone must name its device.
 2. **One fact:** one fact with its figure and unit, not a paragraph and not two facts joined.
@@ -42,6 +48,8 @@ The judge's verdicts also appear beside the script checks in `chain-inbox/AUDIT.
 **Tests.** Offline unit tests with a fake model (schema, retry, timeout, budget, resume, the gate); they run in the kit's test job. The live run is its own job.
 
 ## Part 2: the 897 sections that need a label, and a documented source for every pending item
+
+**This part is automatic too.** Build it as a second role of the same daily workflow, a *stager*: each run takes the next slice of the queue, reads the sections, writes the staged lines, and the judge then grades them in the same run. The steps below are what the stager does, not hand work; do the first slices in the session only to prove the prompts and to seed the golden set. The stager passes its own gate first: on 10 golden sections whose correct staged lines are known, its lines must match on label and figure. A slice the judge fails is kept, marked failed, and tried once more the next day. Size the daily slice to the free tier's limits and write into `REPORT.md` how many days the backlog needs at that pace.
 
 `python3 kit/f7.py chain queue` lists 2,659 sections no chain line cites: 1,542 ready, 897 that hold facts with no label, 220 with nothing to fold in. `chain-inbox/` holds 113 staged lines.
 
