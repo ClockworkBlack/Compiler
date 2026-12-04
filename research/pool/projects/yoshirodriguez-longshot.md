@@ -4,6 +4,8 @@
 
 [doc] GitHub · https://github.com/YoshiRodriguez/Longshot · checked monthly · followed because the research cites it 1 time
 
-Not read yet: it is read on the next run that has time for it.
+## Code the research quotes
 
-**Code the research quotes from it:** `docs/design.md` on main
+The latest commit that touched each file on its branch.
+
+- [`docs/design.md` on main](https://github.com/YoshiRodriguez/Longshot/blob/main/docs/design.md): 10 Nov 2026 “docs: bring the docs in line with the code, and a reference of the testing switches (#1262)” · quoted in research/05-day-one-system-for-new-recompilations.md
