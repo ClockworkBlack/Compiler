@@ -4,6 +4,8 @@
 
 [doc] GitHub · https://github.com/PeterKnecht93/SamsungSIOPCrypt · checked monthly · followed because the research cites it 2 times
 
-Not read yet: it is read on the next run that has time for it.
+## Code the research quotes
 
-**Code the research quotes from it:** `README.md` on main
+The latest commit that touched each file on its branch.
+
+- [`README.md` on main](https://github.com/PeterKnecht93/SamsungSIOPCrypt/blob/main/README.md): 3 Oct 2026 “requirements.txt: init” · quoted in research/12-fold7-heat-fix/evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md, research/12-fold7-heat-fix/sources.md

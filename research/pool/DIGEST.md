@@ -6,7 +6,7 @@ Newest first. The pool reads every source the research relies on and lists what 
 
 Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a company's own channel · **[report]** an issue, an unmerged pull request or a user page, not checked · **[lead]** press, not opened.
 
-**Last change found:** 4 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1340 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
+**Last change found:** 4 Dec 2026. **What is read:** 281 projects (3 daily, 32 weekly, 246 monthly), 23 pages, 8 news feeds, 1 firmware listing, 2 Steam news, and 1361 other cited pages once a month; 3 projects and 3 pages on sites that refuse automated reading are listed to check by hand. Folders: [projects/](projects/README.md) · [pages/](pages/README.md) · [news/](news/README.md) · [vendor/](vendor/README.md) · [links/](links/README.md) · [data/](data/).
 
 ## Sources that could not be read
 
@@ -16,6 +16,21 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
 
 ### Needs a look
 
+- **Wick3dPhant0m/BananaNativeFork** is gone: https://git.eden-emu.dev/Wick3dPhant0m/BananaNativeFork answers HTTP 404. The research cites it 1 times [doc]
+- **NotRexed/Hookshot** is gone: https://github.com/NotRexed/Hookshot answers HTTP 404. The research cites it 2 times [doc]
+- **ravindu644/-android_kernel_sm_s931b** was archived (read-only): no more releases or fixes will come from it. https://github.com/ravindu644/-android_kernel_sm_s931b [doc]
+- **Rinto02/RE5-Android-Recomp** is gone: https://github.com/Rinto02/RE5-Android-Recomp answers HTTP 404. The research cites it 1 times [doc]
+- **shamonj03/BananaNative** is gone: https://github.com/shamonj03/BananaNative answers HTTP 404. The research cites it 1 times [doc]
+- **slickdaddyy/gamehub-oss** was archived (read-only): no more releases or fixes will come from it. https://github.com/slickdaddyy/gamehub-oss [doc]
+- **Sporif/dxvk-async** was archived (read-only): no more releases or fixes will come from it. https://github.com/Sporif/dxvk-async [doc]
+- **whitebelyash/freedreno_turnip-CI** has moved: https://github.com/whitebelyash/freedreno_turnip-CI now answers as **whitebelyash/AdrenoToolsDrivers**. Update the registry and the citations [doc]
+- **whitebelyash/mesa-tu8** was archived (read-only): no more releases or fixes will come from it. https://github.com/whitebelyash/mesa-tu8 [doc]
+- **wiki/doitsujin** is gone: https://github.com/wiki/doitsujin answers HTTP 404. The research cites it 1 times [doc]
+- **WinNative-Emu/Components** was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/Components [doc]
+- **WinNative-Emu/Drivers** was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/Drivers [doc]
+- **WinNative-Emu/WinNative** was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/WinNative [doc]
+- **xlulx/DroidDeck-Proton** is gone: https://github.com/xlulx/DroidDeck-Proton answers HTTP 404. The research cites it 1 times [doc]
+- **zFitness/nx2androidX** has moved: https://github.com/zFitness/nx2androidX now answers as **zFitness/nx2arm**. Update the registry and the citations [doc]
 - **GameNative** has 1 release newer than the research knows (v1.4.1, 25 Nov 2026): v1.4.2-prerelease (3 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease
   - *Why it matters:* The kit's four GameNative patches apply to master c1dc119: rebase them and rebuild GameNative F7. Read the notes for the FPS limiter, the adaptive cap, power control, the Samsung SDK and anything about Activation Required (STATE open item 3, open item 4).
 - **GameNative proton-wine** has 5 releases newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026): proton-11.0-3-20261203 (3 Dec 2026), proton-11.0-3-20261201 (1 Dec 2026), proton-11.0-3-20261130 (30 Nov 2026), proton-11.0-3-20261127 (27 Nov 2026), proton-11.0-3-20261126 (26 Nov 2026) [doc] https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203

@@ -26,3 +26,7 @@
   - MetalSharp Wine 6.5 brings Proton's Wine changes to the arm64 build: Valve's per-game rules for the games Steam starts. Steam starting again under FEX after Steam's November 2026 update, fourteen fixes found by running Wine's test suite, and Mullion rebased onto upstream. Both builds move to …
 - [**v6.0**](https://github.com/metalsharp/MetalSharp-Wine/releases/tag/v6.0) “MetalSharp Wine 6.0” · 8 Nov 2026 · 4 files
   - MetalSharp Wine 6.0 ships two builds. The arm64 build (MetalSharp-Wine.app) is Wine 11.20 for Apple silicon, native arm64 with x86 code run by FEX. The x86\_64 build (MetalSharp-Wine-x86\_64.app) is new: an x86\_64 Wine 11.17 that runs under Rosetta 2, with the same graphics lanes plus Apple's …
+
+## Pull requests and issues the research follows
+
+- [#112](https://github.com/metalsharp/MetalSharp-Wine/pull/112) pull request: **merged** 26 Nov 2026 · “winemac.conf: show GTA V Enhanced an AMD Radeon RX 6800 XT (startup crash on the RTX 4080)” · cited in research/13-wine-proton/01-deep-research-report.md

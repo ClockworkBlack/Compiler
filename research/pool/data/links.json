@@ -1,5 +1,14 @@
 {
  "links": {
+  "http://www.allaboutcookies.org": {
+   "since": "2026-12-04",
+   "status": "robots"
+  },
+  "http://www.apache.org/licenses/LICENSE-2.0": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
   "https://9to5google.com/2020/12/11/samsung-gamedriver-app-launches-to-boost-gaming-performance-on-select-galaxy-devices/": {
    "http": 200,
    "since": "2026-12-04",
@@ -724,6 +733,26 @@
    "status": "ok"
   },
   "https://bugs.winehq.org/show_bug.cgi?id=47242": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://bugs.winehq.org/show_bug.cgi?id=50430": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://bugs.winehq.org/show_bug.cgi?id=57047": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://bugs.winehq.org/show_bug.cgi?id=59411": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://bugs.winehq.org/show_bug.cgi?id=59624": {
    "http": 200,
    "since": "2026-12-04",
    "status": "ok"
@@ -5868,6 +5897,141 @@
    "status": "ok"
   },
   "https://www.youtube.com/watch?v=2yQh-pIEdsw": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=A6tuC0L0pxc": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=CCk_Dalxh-g": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=GkJCWncZbJc": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=QODrztfOCqA": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=SuG7zRK2gr8": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=TSvswIN-RDs": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=UXlBy3W2MIU": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=Wl3FZZPGKAQ": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=XSx10VDuL4s": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=Yr_5-S1E7Mw": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=YvAWT-zIWhQ": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=ZQbgzUDojt4": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=_FIjxhIudyw": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=__9sJsKHBmI": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=_j7fWDZmdGg": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=cI77Nl1B70s": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=cV3LB4HE82E": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=dkA3u1izWjg": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=drjknzYbB0k": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=g1dnYtkGTp0": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=hTFoLh2CF2I": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=j-XQ-SC1En8": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=m_DeamR0Xs4": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=s73Wbu1ef0A": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=sGIevbtZukU": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=wUtctnLRaqo": {
+   "http": 200,
+   "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.youtube.com/watch?v=yktMIgTwsGg": {
    "http": 200,
    "since": "2026-12-04",
    "status": "ok"

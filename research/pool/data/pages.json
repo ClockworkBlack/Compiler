@@ -38,9 +38,14 @@
   },
   "android-thermal-mitigation": {
    "about": "Android's thermal status levels and headroom (report 12)",
+   "chars": 10517,
+   "hash": "f9eb170c00230c3a",
+   "http": 200,
    "label": "doc",
-   "read": false,
+   "read": true,
+   "status": "ok",
    "tier": "c",
+   "title": "Thermal mitigation | Android OS core topics | Android Open Source Project",
    "url": "https://source.android.com/docs/core/power/thermal-mitigation"
   },
   "fex-wiki-gtav-enhanced": {
@@ -105,9 +110,14 @@
   },
   "lossless-scaling-lsfg3": {
    "about": "Lossless Scaling's frame generation (its stated 30 fps minimum, FPS 05)",
+   "chars": 2220,
+   "hash": "5849a3c6bb6c8a52",
+   "http": 200,
    "label": "vendor",
-   "read": false,
+   "read": true,
+   "status": "ok",
    "tier": "c",
+   "title": "LSFG 3 - Lossless Scaling",
    "url": "https://losslessscaling.com/lsfg-3/"
   },
   "mesa-freedreno-doc": {
@@ -208,9 +218,14 @@
   },
   "pcgw-gtav-enhanced": {
    "about": "PCGamingWiki, GTA V Enhanced (community wiki)",
+   "chars": 25044,
+   "hash": "bea73f9443236751",
+   "http": 200,
    "label": "report",
-   "read": false,
+   "read": true,
+   "status": "ok",
    "tier": "c",
+   "title": "Grand Theft Auto V Enhanced",
    "url": "https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced"
   },
   "recompendium-recomps": {
@@ -239,9 +254,14 @@
   },
   "samsung-perf-sdk-faq": {
    "about": "Samsung's Performance SDK FAQ",
+   "chars": 1167,
+   "hash": "81ec54787ca0c09a",
+   "http": 200,
    "label": "vendor",
-   "read": false,
+   "read": true,
+   "status": "ok",
    "tier": "c",
+   "title": "FAQ | Samsung Developer",
    "url": "https://developer.samsung.com/galaxy-performance/faq.html"
   },
   "samsung-security-bulletin": {

@@ -33,7 +33,7 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - PCGamingWiki, GTA V Legacy (community wiki)
   - https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V
 
-- **pcgw-gtav-enhanced** [report] · checked monthly · not read yet
+- **pcgw-gtav-enhanced** “Grand Theft Auto V Enhanced” [report] · checked monthly · opens, no change seen
   - PCGamingWiki, GTA V Enhanced (community wiki)
   - https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced
 
@@ -72,7 +72,7 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - Samsung's Performance SDK (the SDK GameNative's Samsung driver calls)
   - https://developer.samsung.com/galaxy-performance/overview.html
 
-- **samsung-perf-sdk-faq** [vendor] · checked monthly · not read yet
+- **samsung-perf-sdk-faq** “FAQ \| Samsung Developer” [vendor] · checked monthly · opens, no change seen
   - Samsung's Performance SDK FAQ
   - https://developer.samsung.com/galaxy-performance/faq.html
 
@@ -80,7 +80,7 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - Android 17's memory limiter (only after a firmware update, FPS 06)
   - https://source.android.com/docs/core/perf/memory-limiter
 
-- **android-thermal-mitigation** [doc] · checked monthly · not read yet
+- **android-thermal-mitigation** “Thermal mitigation \| Android OS core topics \| Android Open Source Project” [doc] · checked monthly · opens, no change seen
   - Android's thermal status levels and headroom (report 12)
   - https://source.android.com/docs/core/power/thermal-mitigation
 
@@ -101,7 +101,7 @@ Labels: **[doc]** a project's own release, merge, tag or file · **[vendor]** a 
   - Mesa's Freedreno and Turnip driver page
   - https://docs.mesa3d.org/drivers/freedreno.html
 
-- **lossless-scaling-lsfg3** [vendor] · checked monthly · not read yet
+- **lossless-scaling-lsfg3** “LSFG 3 - Lossless Scaling” [vendor] · checked monthly · opens, no change seen
   - Lossless Scaling's frame generation (its stated 30 fps minimum, FPS 05)
   - https://losslessscaling.com/lsfg-3/
 

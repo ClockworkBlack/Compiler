@@ -25,3 +25,9 @@
 - [**v1.721.1-preview**](https://github.com/microsoft/DirectX-Headers/releases/tag/v1.721.1-preview) · 18 Jun 2026 · pre-release
 - [**v1.721.0-preview**](https://github.com/microsoft/DirectX-Headers/releases/tag/v1.721.0-preview) · 28 May 2026 · pre-release
   - This release matches the content provided in the DirectX12 Agility SDK and the 1.721.0-preview NuGet package.
+
+## Code the research quotes
+
+The latest commit that touched each file on its branch.
+
+- [`include/directx/d3d12.idl` on main](https://github.com/microsoft/DirectX-Headers/blob/main/include/directx/d3d12.idl): 1 Dec 2026 “Update headers” · quoted in research/adreno-830/notes/translation-layers.md
