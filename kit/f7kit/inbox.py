@@ -254,8 +254,8 @@ class Slice:
             ids = {"".join(x) for x in STAGED_ID.findall(staged)}
             if not ids and not staged.lower().startswith("nothing new"):
                 p.append(f"{at}: 'Staged as' holds no ID and does not say 'nothing new: why'")
-            for sid in ids - here:
-                p.append(f"{at}: 'Staged as' names {sid}, which this file does not define")
+            for sid in ids - known:
+                p.append(f"{at}: 'Staged as' names {sid}, which no staged file defines")
             for k, a, b in CHAIN_ID.findall(c.get("already in the chain", "")):
                 if chain is not None and f"{k}{a}.{b}" not in chain_rows:
                     p.append(f"{at}: {k}{a}.{b} is not a line of the chain")

@@ -99,7 +99,7 @@ class InboxTest(unittest.TestCase):
                .replace("Two facts.", "Read at 23:30."))
         self.path.write_text(bad, encoding="utf-8")
         found = " / ".join(inbox.Inbox(self.root).problems()["chain-inbox/2026-12-04-queue/x-link11.md"])
-        for words in ("exactly one label", "Checked must be", "no section", "does not define", "not QQ + D, L",
+        for words in ("exactly one label", "Checked must be", "no section", "no staged file defines", "not QQ + D, L",
                       "clock time"):
             self.assertIn(words, found)
 
