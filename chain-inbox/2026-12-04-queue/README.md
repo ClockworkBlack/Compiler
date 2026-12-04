@@ -76,7 +76,9 @@ The facts that change what the chain or `research/STATE.md` says are listed belo
 | D15.15 | Upstream Turnip reads `TU_AUTOTUNE_ALGO` before drirc (D17.40 already confirms it for V30) | WQL5 |
 | D13.42 | Box64 0.4.4 is an option in GameNative; 0.3.7 stays the default (PR #2178) | XLD9 |
 
-### Reports and notes that need a fix (none was edited)
+### Reports and notes that needed a fix (fixed on 4 Dec)
+
+Each row was read again at its source and the file corrected in place on 4 Dec; the rows are in [STALE-FIXED.md](../../research/STALE-FIXED.md), the expert ones also in [expert/CHANGELOG.md](../../expert/CHANGELOG.md). Where the second reading differed from the staging, the cell below says so. The staged lines still carry the old reading until they are folded in.
 
 | Where | Says | The source says | Staged lines |
 |---|---|---|---|
@@ -93,12 +95,12 @@ The facts that change what the chain or `research/STATE.md` says are listed belo
 | `research/13-measurement-gaps` README §1 and §4 | adb's GPU-clock read was never tried; the kit's message is a test fixture | `f7 doctor` read it on 2 and 3 Dec (Permission denied for `gpuclk`) | XHD1, QBD12 |
 | `research/adreno-830` power note | The perf-mode tag applies from 1,050 MHz | From DDR 2,736 MHz, so every step from 734 MHz up (its own fact-check, D11.8) | XND1; `research-adreno-830-link5`, Corrections found |
 | `research/13-banana-native` design patterns, P5 | The "Turnip before Qualcomm 512.800" rule is in the Orbitals note | It is in another game's `game.tsv` and the `qcom_old` test in `vka_dev.c` | XDD1, XDD2 |
-| `research/fps/06` section 3.4; `memory-maps/01` section 4 | 0.63–1.19 blocks a pipeline; a "25-hour session" | Two phases (0.63–0.68 while prewarming, 1.13–1.19 after an area load); most likely 2.5 hours | YRL2, YPD4 |
+| `research/fps/06` section 3.4; `memory-maps/01` section 4 | 0.63–1.19 blocks a pipeline; a "25-hour session" | Two phases (0.63–0.68 while prewarming, 1.13–1.19 after an area load); 25 h kept: upstream says the session was suspended in between, so it is wall-clock time; the 185,000 frames are about 2.7 h of play [inferred] (YPD4's "2.5 hours" did not hold) | YRL2, YPD4 |
 | `research/fps/06` section 4.1 | `dxgi.maxDeviceMemory` is "the DXVK budget" | It is the memory reported to the game (D14.13) | `research-fps-link14`, Corrections found |
 | `research/gamenative/03` | New containers get FEX 2611-gn-13 | On 1.4.1 they get gn-7; gn-13 is the prerelease default (D17.2) | `research-gamenative-link11`, Corrections found |
-| `chain-inbox/2026-12-04-fold7-runs/data.md` | RD20's caps; RD9's steps | The timeline shows 525–967 MHz and the CPU down to 960 MHz; RD9 omits 832 MHz | QAD9, QAD30; `chain-inbox-2026-12-04-fold7-runs-link5`, Corrections found |
+| `chain-inbox/2026-12-04-fold7-runs/data.md` | RD20's caps; RD9's steps | GPU cap 525–1,100 MHz (607–734 on most lines), CPU down to 960 MHz; RD9 omits 832 MHz (the staging's 525–967 did not hold) | QAD9, QAD30; `chain-inbox-2026-12-04-fold7-runs-link5`, Corrections found |
 | `research/fps` ledgers | prior-device-74, -76, prior-ocarina-60, -66, -69, -106, prior-gtav-61, -64 "current" | Overturned or superseded (D7.33, D6.23, RD19; Android 17 is not installed) | `research-fps-link7-02`, `-link11` and `-link18`, Corrections found |
-| `research/STATE.md`, Banana Native patch 0015's table | Settings › Automatic settings | Settings › Display › Automatic settings (D6.23, D18.21) | XWD2; `research-fps-link7-01`, Corrections found |
+| Banana Native patch 0015's table (`banana/`) | Settings › Automatic settings | Settings › Display › Automatic settings (D6.23, D18.21). STATE.md already had the right path. Not edited: a push under `banana/` starts a full build | XWD2; `research-fps-link7-01`, Corrections found |
 
 ### Upstream slips found on the way (reported nowhere)
 

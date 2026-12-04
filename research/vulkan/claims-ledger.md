@@ -100,7 +100,7 @@
 
 | ID | Lead | Why it is only a lead |
 |---|---|---|
-| L-01 | A Reddit post said Mesa 26.2 turns descriptor heaps on by default | Confirmed only for RADV (26.2 notes); other Mesa drivers are experimental or absent |
+| L-01 | A Reddit post said Mesa 26.2 turns descriptor heaps on by default | Confirmed for RADV and ANV (26.2.0's notes: "VK_EXT_descriptor_heap enabled by default on anv, RADV"; ANV's commit `247afa047e`); other Mesa drivers are experimental or absent |
 | L-02 | DirectX is moving away from work graphs | Only an interviewer's summary; no Microsoft statement found |
 | L-03 | A llama.cpp change tuned KHR cooperative-matrix support for Adreno, implying an Adreno driver exposes it | Read in a mirror of the release notes; which driver was not found |
 | L-04 | The owner's Android 16 driver (512.800.39) has the same extensions as the One UI 9 build | Not read; see file 11, item 1. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.1 and 7):* most likely not: six One UI 9 entries come from Android 17's loader and one (`VK_EXT_rasterization_order_attachment_access`) is newer than this April 2025 build, so it most likely lists 164 **[inferred]**. The phone's own log of 1 Dec already shows display timing, but no sparse aliasing, graphics pipeline library or mesh shaders **[F7]**; the full list is still unread |

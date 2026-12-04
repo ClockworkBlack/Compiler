@@ -15,7 +15,7 @@
 - **The memory-map crash has a measured cause and a fix the F7 build carries.** With prewarm off it took about 220,000 frames on an AYN Odin 3 [8E], about two hours at 30 fps [inferred]. On the owner's phone the official app, without the fix, reached 40,705 lines of its map count (62%) in a 19-minute session [F7]. Watch `memory maps: N of 65530` in the log, or run `python3 kit/f7.py maps log` on it: N counts lines, and at least 631 of them are not maps ([memory-maps](../memory-maps/README.md)).
 - **GTA V: resolution and textures are memory settings.** Keep 1280x720, **Texture Quality** Normal and **Population Variety** low. GameNative's DXVK budget setting does not reach DXVK [doc]. The launcher's helper processes (about 5-5.8 GB) are the 12 GB risk [other].
 - **Keep "Disable child process restrictions" and Developer options on, and stay in the game** [doc].
-- **Firmware: hold any update until a cool-start baseline exists.** The phone runs Android 16 with Qualcomm's driver 512.800.39 (`0x80320027`) [F7], most likely One UI 8.0 [inferred]. An update is one-way, brings a new GPU driver that empties Banana Native's pipeline cache, and on One UI 9 adds the memory limiter (report 12). The custom-driver crash that GameNative PR #2520 fixes needs an even later Android base, and Banana Native's system-driver path never loads that code [doc].
+- **Firmware: hold any update until a cool-start baseline exists.** The phone runs Android 16 with Qualcomm's driver 512.800.39 (`0x80320027`) [F7], One UI 8.0 (F966U1UES5AYJ3, read by `f7 doctor` on 2 Dec) [F7]. An update is one-way, brings a new GPU driver that empties Banana Native's pipeline cache, and on One UI 9 adds the memory limiter (report 12). The custom-driver crash that GameNative PR #2520 fixes needs an even later Android base, and Banana Native's system-driver path never loads that code [doc].
 
 ## 1. Why memory belongs in a frame-rate study
 
@@ -122,7 +122,7 @@ The repository has no build workflow, so both need a build from source; the F7 b
 
 ### 3.4 The memory-map crash
 
-Linux limits a process to 65,530 memory maps by default [doc], and the owner's phone almost certainly keeps that default [inferred] ([memory-maps/02](../memory-maps/02-the-fold-7-limit.md)). With Qualcomm's driver the driver's host blocks fill them: about 2.6 blocks of 64 KiB or more per pipeline on an Odin 3, and without the arena each block costs about two maps [8E]. The arena serves them from one reserved range [8E]. On the owner's phone with the arena, the arena held 0.63–1.19 blocks per pipeline, and Banana Native's own guest memory was the larger part: 58 % of the maps at 95 s [F7] ([memory-maps/03](../memory-maps/03-the-fold-7-map-budget.md)).
+Linux limits a process to 65,530 memory maps by default [doc], and the owner's phone almost certainly keeps that default [inferred] ([memory-maps/02](../memory-maps/02-the-fold-7-limit.md)). With Qualcomm's driver the driver's host blocks fill them: about 2.6 blocks of 64 KiB or more per pipeline on an Odin 3, and without the arena each block costs about two maps [8E]. The arena serves them from one reserved range [8E]. On the owner's phone with the arena, the arena held 0.63–0.68 blocks per pipeline while prewarm made pipelines and 1.13–1.19 after an area load ([memory-maps/01](../memory-maps/01-why-the-maps-fill.md), section 5), and Banana Native's own guest memory was the larger part: 58 % of the maps at 95 s [F7] ([memory-maps/03](../memory-maps/03-the-fold-7-map-budget.md)).
 
 | Device and build | Condition | Maps (share computed) | Outcome |
 |---|---|---|---|
@@ -154,7 +154,7 @@ All memory evidence is for the Legacy edition. Nobody has measured the Enhanced 
 
 ### 4.1 The DXVK memory budget
 
-- **The container setting does not reach DXVK.** GameNative writes its budget value into `DXVK_CONFIG` with a leading quote and line breaks, and DXVK splits that variable on `;` only [doc]; the DXVK side was read in upstream source, not in GameNative's own DXVK builds. The editor's **Max Device Memory** field is taken to be this value [inferred]. *Corrected 3 Dec 2026 (chain D17.16; GameNative's `GraphicsTab.kt`, `DXVKHelper.java` and `XServerScreen.kt` lines 7044–7046 at v1.4.1, `14c5905`, and `GraphicsTab.kt` at `f674209`):* it is not. **Max Device Memory** (the game's menu › **Edit container** › Graphics) is stored in the graphics driver's settings, and above 0 it sets `WRAPPER_VMEM_MAX_SIZE`, which in the public wrapper source sets the reported size of the first memory heap. No screen sets the DXVK value that GameNative writes into `DXVK_CONFIG`, so only the typed line below reaches DXVK's budget [doc]. The fix, PR #2170, has been open since 17 Oct 2026.
+- **The container setting does not reach DXVK.** GameNative writes its budget value into `DXVK_CONFIG` with a leading quote and line breaks, and DXVK splits that variable on `;` only [doc]; the DXVK side was read in upstream source, not in GameNative's own DXVK builds. The editor's **Max Device Memory** field is taken to be this value [inferred]. *Corrected 3 Dec 2026 (chain D17.16; GameNative's `GraphicsTab.kt`, `DXVKHelper.java` and `XServerScreen.kt` lines 7044–7046 at v1.4.1, `14c5905`, and `GraphicsTab.kt` at `f674209`):* it is not. **Max Device Memory** (the game's menu › **Edit container** › Graphics) is stored in the graphics driver's settings, and above 0 it sets `WRAPPER_VMEM_MAX_SIZE`, which in the public wrapper source sets the reported size of the first memory heap. No screen sets the DXVK value that GameNative writes into `DXVK_CONFIG`, so only the typed line below reaches DXVK [doc]. (These two values are the device and shared memory DXVK reports to the game, not DXVK's own budget: its `dxvk.conf` at `736e80be` calls them the "maximum amount of device memory and shared system memory reported to the application"; DXVK's own budget is `dxvk.maxMemoryBudget`, "*only* intended to be a debug option" [doc].) The fix, PR #2170, has been open since 17 Oct 2026.
 - **The working path** is a line under the container's **Environment Variables**:
 
 ```
@@ -162,7 +162,7 @@ DXVK_CONFIG=dxgi.maxDeviceMemory=2048;dxgi.maxSharedMemory=2048
 ```
 
 - **The measured need is a Mali case.** On a Xiaomi 17T Pro (Mali-G1 Ultra; GameNative 1.3.0 own build, about 17 Oct 2026) GPU memory grew to 5.4 GB and the game died after about 8 minutes. With budgets of 1,024 it held about 2.5 GB through two 45-minute soaks; 512 and 2,048 failed [other]. The author ties the growth to textures decoded for Mali, and the budget was one of five changes.
-- **No value is measured for an Adreno 830,** and DXVK calls the budget "not a hard cap" [doc]. The one Adreno set-up on record (AYN Thor, Adreno 740, Turnip) lists a device-memory value of 2,048 [other]. Add the variable only if graphics memory keeps growing; start at 2048, then try 1024 [inferred].
+- **No value is measured for an Adreno 830,** and DXVK calls the reported value "not a hard cap and applications can choose to ignore it" [doc]. The one Adreno set-up on record (AYN Thor, Adreno 740, Turnip) lists a device-memory value of 2,048 [other]. Add the variable only if graphics memory keeps growing; start at 2048, then try 1024 [inferred].
 
 ### 4.2 The launcher's helper processes
 
@@ -193,7 +193,7 @@ None was measured under translation. One user reports that the game rewrites its
 
 ### 6.1 Where the owner's phone stands, and what an update does
 
-The owner's phone logs Android 16 (SDK 36) and Qualcomm's driver `0x80320027` (512.800.39, build 4316f069ec of 25 April 2025), Vulkan 1.3.284 [F7]. Fold 7 logs showed that driver build in December 2025 and January 2026, so the phone is most likely still on One UI 8.0 [inferred] ([report 12](../12-fold7-heat-fix/05-samsung-settings.md); its evidence file W12). Settings → About phone → Software information confirms it, and the kit's `doctor` reads `ro.build.version.oneui`.
+The owner's phone logs Android 16 (SDK 36) and Qualcomm's driver `0x80320027` (512.800.39, build 4316f069ec of 25 April 2025), Vulkan 1.3.284 [F7]. Fold 7 logs showed that driver build in December 2025 and January 2026, so the phone was most likely still on One UI 8.0 [inferred] ([report 12](../12-fold7-heat-fix/05-samsung-settings.md); its evidence file W12). The kit's `doctor` confirmed it on 2 Dec: One UI 8.0, firmware F966U1UES5AYJ3 (build BP2A.250605.031.A3) [F7] (chain D10.1).
 
 | Unlocked build | Samsung's release log (report 12) | Date in the firmware index | Bootloader binary | Carrier twin (Verizon): release, patch level |
 |---|---|---|---|---|
@@ -280,7 +280,7 @@ The kit's [`doctor`](../../kit/f7kit/doctor.py) already reads item 1 except `ro.
 
 | Earlier statement | Where it was made | What holds now | Evidence |
 |---|---|---|---|
-| The phone runs One UI 9 / Android 17 | Earlier reports 08 and 11 | Its own logs say Android 16 (SDK 36) with Qualcomm's driver 512.800.39, most likely One UI 8.0. Android 17's memory limiter and the custom-driver crash apply only after a one-way update | [F7]; [inferred] |
+| The phone runs One UI 9 / Android 17 | Earlier reports 08 and 11 | Its own logs say Android 16 (SDK 36) with Qualcomm's driver 512.800.39, and `f7 doctor` read One UI 8.0 (F966U1UES5AYJ3, 2 Dec). Android 17's memory limiter and the custom-driver crash apply only after a one-way update | [F7]; [inferred] |
 | The owner of the growing memory maps is unproven and upstream has "no fix at the cause yet"; an arena allocator is a design to build | Earlier report 11 (D16c, build item 7); earlier report 07 §3.3 | Measured on an Adreno 830: the Qualcomm driver's pipeline blocks. The arena is merged (PR #776, 1 Dec 2026), on by default for Qualcomm's driver and in no release | [8E]; [doc] |
 | A 12 GB profile (RAM saver Strong, file-backed texture pools and others) saves 1 to 1.5 GB and targets "no kill in a 30-minute session" | Earlier report 07 §1, §2 and §3.3, as estimates | With Strong, a 30 cap, draw distance 40 and a 1,536 MiB reserve, 6 of 7 runs were killed at 15.5-20.5 minutes on a 12 GB handheld. Banana Native's own note: file-backed texture pools "save little visible RAM on 12 GB devices" | [other]; [doc] |
 | The Switch 2 runners hold about 9-10 GB resident | Earlier reports 06, 07 and 08 | That figure is memory in use on the whole phone, from another runner. Ocarina's own process peaked at 7.8-8.2 GB PSS on a 12 GB handheld. On the owner's 16 GB phone it held about 1 GB resident and 4.4-5.0 GB in swap late in two sessions | [other]; [F7] |

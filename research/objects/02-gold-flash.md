@@ -115,7 +115,7 @@ The changes that would settle this are in [05](05-upstream-work.md): ship PR #66
 ## 7. Open questions
 
 - Partly answered: the owner sees fences and wooden things flash, objects sometimes flash golden before returning to their correct colours, and objects pop in and out. Still open: first sight only or every visit with a warm cache, and which test slider stops it.
-- Is the phone on Stable, Preview or an `android` build, and is its pack code-only?
+- Partly answered: is the phone on Stable, Preview or an `android` build? Stable: the official app installed is v0.3.54 (`f7 doctor`, 2 Dec; [STATE](../STATE.md), "The phone"), and F7 builds 3 and 4, which logged the later sessions, are v0.3.54 plus upstream picks and our patches (chain D18.15, D6.25; [banana/README](../../banana/README.md)). Still open: is its pack code-only?
 - Does the owner's `0x80320027` driver have the push-descriptor fault, and do the clothes colour changes go away with PR #661?
 - Do Banana's pipelines read texture array layers as 0 on a `0x8032004x` driver, and is that the game note's open "over-bright picture" item?
 - Does folding or unfolding the Fold 7 cause a burst of new pipelines and skipped draws? (Banana handles the screen change without restarting the game; untested with Ocarina.) *Corrected 3 Dec 2026 ([report 12, 01](../12-fold7-heat-fix/01-log-analysis.md), section 4; chain D18.27):* the F7 build's 23:30 session of 1 Dec went on through one unfold: the picture moved to the main screen and the same scene ran on at 3.5–4.1 fps, at thermal status 4 **[F7]**. Whether the unfold brought a burst of pipelines or skipped draws was not read.

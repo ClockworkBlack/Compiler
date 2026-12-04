@@ -152,6 +152,8 @@ Reading: compiling the wrapper natively gains nothing measurable here, so the x6
 
 ## First-test protocol for the owner
 
+*Superseded 4 Dec 2026 ([`kit/wine/ENHANCED.md`](../../../kit/wine/ENHANCED.md), step 5; [FPS 07](../07-proving-a-30-fps-floor.md)):* follow `ENHANCED.md` step 5 instead. Its DirectX 12 error rule replaces stage 1's VKD3D 2.14.1 and 3.0.1-0 launches (delete GameNative's `VKD3D_SHADER_MODEL=6_0` line and start once more), and stage 3's pass on 5-minute blocks is replaced by FPS 07's per-minute late-frame verdict over 25–30 minutes. Kept below as written.
+
 Goal: answer three questions in order, cheaply: does it activate and start, what is the cold rendered frame rate, does 30 fps hold for 25 minutes.
 
 Setup (one change at a time from the defaults GameNative 1.4.1 gives the Fold 7):

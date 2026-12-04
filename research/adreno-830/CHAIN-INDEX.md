@@ -239,7 +239,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/performance-power-observability.md
 
 - **Title:** Adreno 830 on the Galaxy Z Fold 7: performance, power, the clock governor, and how to watch the GPU without root
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

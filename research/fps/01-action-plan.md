@@ -72,7 +72,7 @@ First turn **Auto Blocker** off (Settings › Security and privacy › Auto Bloc
 
 | # | Read | How | What it decides |
 |---|---|---|---|
-| 1 | Firmware | Settings › About phone › Software information; `adb shell getprop ro.build.id` | Most likely One UI 8.0 **[inferred]**, which sets the Samsung options. Android 17's memory limiter comes only with One UI 9, the custom-driver crash with a later base still; updates are one-way ([report 06](06-memory-and-platform-stability.md)) |
+| 1 | Firmware | Settings › About phone › Software information; `adb shell getprop ro.build.id` | One UI 8.0, firmware F966U1UES5AYJ3 on Android 16, read by `f7 doctor` on 2 Dec **[F7]** (chain D10.1), which sets the Samsung options. Android 17's memory limiter comes only with One UI 9, the custom-driver crash with a later base still; updates are one-way ([report 06](06-memory-and-platform-stability.md)) |
 | 2 | Heat thresholds | `adb shell dumpsys thermalservice`, rested, and again warm right after a session | Headroom in degrees for this phone ([08-proof-plan.md](../12-fold7-heat-fix/08-proof-plan.md), section 2) |
 | 3 | Refresh rate, each app in front | `adb shell dumpsys SurfaceFlinger --latency "<layer>" \| head -n 1` (8,333,333 ns is 120 Hz; layers from `--list`) | A 40 cap paces evenly only at 120 Hz. Android 15 and later hold game apps at 60 Hz unless the app asks for more **[doc]**; untested on Samsung's firmware |
 | 4 | GPU driver | Banana Native › Settings › Help › **Readiness check** › **Copy report** (`driver.version`); the `[vk] driver` log line | `0x80320027`, Vulkan 1.3.284 **[F7]**. A carrier SM-F966U on Android 17 reported `0x80320040` **[F7]**: the driver follows the firmware **[inferred]** |

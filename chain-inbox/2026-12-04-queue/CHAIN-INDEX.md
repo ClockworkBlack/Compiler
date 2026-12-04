@@ -162,7 +162,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** The queue of 4 December, staged for the chain
-- **Labels used:** none
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** the summary of this folder's slice files (not in the chain yet)
 
