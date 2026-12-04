@@ -1,0 +1,54 @@
+{
+  "_comment": "The exact upstream commits this knowledge base was checked against. tools/fetch_sources.sh clones them; tools/check_anchors.py checks every file against them.",
+  "verified_on": "2026-12-03",
+  "projects": {
+    "mesa": {
+      "dir": "mesa",
+      "upstream": "https://gitlab.freedesktop.org/mesa/mesa",
+      "clone_url": "https://github.com/chaotic-cx/mesa-mirror",
+      "clone_note": "A read-only GitHub mirror of Mesa main, used because gitlab.freedesktop.org was not reachable from the compiling session.",
+      "commit": "d6cc2dc2e49568416f1dde8518b951ff4c643d3a",
+      "commit_date": "2026-12-03",
+      "version": "27.0.0-devel (26.3-branchpoint + 3586 commits; newest release tag mesa-26.3.1)",
+      "history_since": "2024-06-01",
+      "submodules": []
+    },
+    "fex": {
+      "dir": "fex",
+      "upstream": "https://github.com/FEX-Emu/FEX",
+      "clone_url": "https://github.com/FEX-Emu/FEX",
+      "commit": "efe2bb7c63733a9b8682913441e592119a0d3863",
+      "commit_date": "2026-12-02",
+      "version": "FEX-2611 + 149 commits",
+      "history_since": "",
+      "submodules": []
+    },
+    "dxvk": {
+      "dir": "dxvk",
+      "upstream": "https://github.com/doitsujin/dxvk",
+      "clone_url": "https://github.com/doitsujin/dxvk",
+      "commit": "736e80bedeb48a74c882fef0f96745eacd694b4e",
+      "commit_date": "2026-12-02",
+      "version": "v3.2 + 16 commits",
+      "history_since": "",
+      "submodules": [
+        "include/native/directx",
+        "include/spirv",
+        "include/vulkan",
+        "subprojects/dxbc-spirv",
+        "subprojects/libdisplay-info"
+      ],
+      "submodule_note": "subprojects/dxbc-spirv (https://github.com/doitsujin/dxbc-spirv) is DXVK's shader compiler; DXVK pins it at ffb2ce3d07acbeebcc0599a6de97c6972a5cea4e (2026-11-29)."
+    },
+    "dolphin": {
+      "dir": "dolphin",
+      "upstream": "https://github.com/dolphin-emu/dolphin",
+      "clone_url": "https://github.com/dolphin-emu/dolphin",
+      "commit": "44f6a703cbf2c49cbb31264126afc28a0debd827",
+      "commit_date": "2026-12-03",
+      "version": "2609 + 336 commits on master (newest release tag 2609b, on a release branch)",
+      "history_since": "2024-01-01",
+      "submodules": []
+    }
+  }
+}
