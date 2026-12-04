@@ -9,6 +9,8 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | [2026-12-04-fold7-runs](2026-12-04-fold7-runs/README.md) | The phone's runs of 3–4 December: the heat table, run A, run E with the cooler | Staged; fold in first (the phone's own logs win) |
 | [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source |
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
+| [2026-12-04-queue-12-fold7-heat-fix-link5](2026-12-04-queue-12-fold7-heat-fix-link5/README.md) | The first queue slice: 17 sections of the phone's own runs, read by hand; 12 new lines (HAD), the rest traced to chain and RD lines | Staged; nine lines checked in the stored log |
+| [judge](judge/REPORT.md) | The AI judge's verdicts on every staged line, its golden-set scores, its logs, and the stager's state | Written by the Chain judge workflow |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 
@@ -48,6 +50,10 @@ Rules for every line:
 ## The audit (no AI)
 
 `.github/workflows/chain-prep.yml` runs on GitHub's runners after each source pool run, on every push of research and daily. It runs `python3 kit/f7.py chain prep`: stages the pool here, rewrites every index and queue, and checks every staged line (unique ID, a label, links that open, chain IDs that exist, no personal details). The result is [AUDIT.md](AUDIT.md) and `audit.json`. It commits only those files, never `chain/` or STATE.md. Read the audit before folding anything in.
+
+## The judge and the stager (AI)
+
+`.github/workflows/chain-judge.yml` runs daily after Chain prep. Its **stager** takes the next queue slice and writes staged lines for it (`YYYY-MM-DD-queue-FOLDER-linkN/`, IDs with an S prefix), after passing its own gate on 10 sections whose right lines are known. Its **judge** then grades every staged data line on four questions (label, one fact, faithful to its source, against the chain), after passing a golden set of 75 lines; its verdicts appear in [AUDIT.md](AUDIT.md) beside the checks above, and its page for the owner is [judge/REPORT.md](judge/REPORT.md). Neither edits a line, the chain or STATE.md. Code: `kit/f7kit/judge.py`, `kit/f7kit/stager.py`; golden sets: `kit/judge/golden/`.
 
 ## Checking the form
 
