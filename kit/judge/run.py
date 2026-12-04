@@ -26,12 +26,31 @@ from f7kit import judge  # noqa: E402
 
 
 def fake_backend(root: Path) -> judge.FakeBackend:
+    """A dry run: golden items get their expected verdicts, other lines 'cannot tell'; the stager's golden sections
+    get their expected lines, other sections one [lead] line."""
+    from f7kit import stager
     golden = {g.id: g.expected for g in judge.load_golden(root)}
+    sg = {s["ref"]: s for s in json.loads((root / stager.GOLDEN).read_text(encoding="utf-8"))["sections"]}
+    fb = judge.FakeBackend(model="dry-run")
 
-    def answer(items):
-        return {"items": [{"id": it["id"], **{v: {"v": golden.get(it["id"], {}).get(v, judge.UNSURE),
-                                                   "r": "dry run"} for v in judge.VERDICTS}} for it in items]}
-    return judge.FakeBackend(answer=answer, model="dry-run")
+    def call(prompt, timeout):
+        if prompt.startswith(stager.RULES):
+            secs = json.loads(prompt[len(stager.RULES):])
+            out = []
+            for s in secs:
+                exp = sg.get(s["ref"], {}).get("expected") if s["heading"] == sg.get(s["ref"], {}).get("heading") \
+                    else None
+                lines = [{"data": " ".join(["dry run"] + e["figures"] + e["words"]), "label": e["label"]}
+                         for e in exp] if exp else [{"data": "dry run: " + s["heading"][:60], "label": "[lead]"}]
+                out.append({"ref": s["ref"], "lines": lines})
+            text = json.dumps({"sections": out})
+        else:
+            items = json.loads(prompt[len(judge.RULES):])
+            text = json.dumps({"items": [{"id": it["id"], **{v: {"v": golden.get(it["id"], {}).get(
+                v, judge.UNSURE), "r": "dry run"} for v in judge.VERDICTS}} for it in items]})
+        return judge.Reply(text=text, model="dry-run", input_tokens=len(prompt) // 4, output_tokens=len(text) // 4)
+    fb.call = call
+    return fb
 
 
 def main(argv=None) -> int:

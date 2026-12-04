@@ -687,6 +687,104 @@
    "notes": []
   },
   {
+   "id": "HAD1",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time",
+    "touches D5.11: compare before folding in"
+   ]
+  },
+  {
+   "id": "HAD2",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.11: compare before folding in"
+   ]
+  },
+  {
+   "id": "HAD3",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "HAD4",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "HAD5",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.11: compare before folding in"
+   ]
+  },
+  {
+   "id": "HAD6",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "HAD7",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.7: compare before folding in"
+   ]
+  },
+  {
+   "id": "HAD8",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "HAD9",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "HAD10",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "HAD11",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "HAD12",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "possible local clock time",
+    "touches D5.25: compare before folding in"
+   ]
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -1019,6 +1117,11 @@
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-merged-branches": {
+   "ready": 1,
+   "needs a label": 1,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5": {
    "ready": 1,
    "needs a label": 1,
    "nothing to fold in": 0

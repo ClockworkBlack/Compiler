@@ -894,10 +894,7 @@ def find_candidates(chain: Chain, text: str, belongs: str) -> List[Dict[str, str
     return out
 
 
-def staged_items(root: Path, chain: Chain) -> List[Item]:
-    """Every staged data line in chain-inbox/, in the order the judge works: the phone's runs first, then the queue
-    slices, then the rest, the pool last."""
-    from .prep import staged_rows
+def staged_files(root: Path) -> List[Path]:
     inbox = root / "chain-inbox"
     files = [p for p in inbox.rglob("*.md") if p.name not in SKIP_FILES and p != inbox / "README.md"
              and "judge" not in p.relative_to(inbox).parts]
@@ -906,8 +903,28 @@ def staged_items(root: Path, chain: Chain) -> List[Item]:
         name = p.relative_to(inbox).parts[0]
         return (0 if "fold7-runs" in name else 3 if name == "pool" else 1 if "-queue-" in name else 2,
                 p.relative_to(inbox).parts)
+    return sorted(files, key=rank)
+
+
+def staged_items_bare(root: Path) -> List[Item]:
+    """The staged data lines with only their ID, text and place (no source or candidates looked up)."""
+    from .prep import staged_rows
     out = []
-    for path in sorted(files, key=rank):
+    for path in staged_files(root):
+        for n, row in staged_rows(path):
+            if STAGED_ID.match(row.get("id", "")):
+                out.append(Item(id=row["id"], data=row.get("data", "") or row.get("fact", ""),
+                                label=row.get("label", ""), source_text="", candidates=[],
+                                where=f"{posix(path.relative_to(root))}:{n}"))
+    return out
+
+
+def staged_items(root: Path, chain: Chain) -> List[Item]:
+    """Every staged data line in chain-inbox/, in the order the judge works: the phone's runs first, then the queue
+    slices, then the rest, the pool last."""
+    from .prep import staged_rows
+    out = []
+    for path in staged_files(root):
         previous = ""
         for n, row in staged_rows(path):
             sid = row.get("id", "")
@@ -1057,7 +1074,7 @@ def pct(x) -> str:
 
 
 def write_report(root: Path, log: Log) -> str:
-    runs = log.runs()
+    runs = [r for r in log.runs() if r.get("mode") != "stage"]
     latest = done_lines(log)
     out = ["# The judge: what it found", "",
            "Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A language model grades "

@@ -1,5 +1,6 @@
 """The chain judge, offline: a fake model stands in for the service (schema, retry, timeout, budget, resume, gate)."""
 import json
+import re
 import os
 import shutil
 import sys
@@ -267,3 +268,92 @@ class RunTest(Sandbox):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StagerTest(Sandbox):
+    """The stager, offline: its reply check, its gate, a slice written and judged, a failed slice staged again."""
+
+    def setUp(self):
+        super().setUp()
+        from f7kit import stager
+        self.stager = stager
+        shutil.copy(ROOT / stager.GOLDEN, self.tmp / stager.GOLDEN)
+        for g in json.loads((ROOT / stager.GOLDEN).read_text(encoding="utf-8"))["sections"]:
+            (self.tmp / g["file"]).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / g["file"], self.tmp / g["file"])
+        # a small research folder for the queue
+        folder = self.tmp / "research/test-folder"
+        folder.mkdir(parents=True)
+        (folder / "01-notes.md").write_text(
+            "# Notes\n\n## A reading on the phone\n\nThe phone read 41.5 °C on its skin sensor after 12 minutes of "
+            "play, and 0.93 headroom; the GPU cap was 734 MHz and the frame rate 18 fps in the open field. "
+            "Thermal status 2 came after 9 minutes.\n\n## Another reading\n\nA second run held 1,050 MHz for "
+            "20 minutes at 23 fps with the cooler on, and the battery stayed at 31 °C over the whole run.\n",
+            encoding="utf-8")
+
+    def answer(self, expected_ok=True):
+        sg = {s["ref"]: s for s in json.loads((ROOT / self.stager.GOLDEN).read_text())["sections"]}
+        rules = self.stager.RULES
+
+        def call(prompt, timeout):
+            secs = json.loads(prompt[len(rules):])
+            out = []
+            for s in secs:
+                g = sg.get(s["ref"]) if sg.get(s["ref"], {}).get("heading") == s["heading"] else None
+                if g:
+                    lines = [{"data": " ".join(["x"] + e["figures"] + e["words"]),
+                              "label": e["label"] if expected_ok else "[lead]"} for e in g["expected"]]
+                else:
+                    lines = [{"data": f"A figure of 41.5 °C from {s['heading']}", "label": "[F7]"}]
+                out.append({"ref": s["ref"], "lines": lines})
+            return judge.Reply(text=json.dumps({"sections": out}), model="fake", input_tokens=10, output_tokens=5)
+        fb = judge.FakeBackend()
+        fb.call = call
+        return fb
+
+    def test_the_reply_check(self):
+        ok = {"sections": [{"ref": "S1", "lines": [{"data": "x 3 MB", "label": "-"}]}]}
+        got = self.stager.check_lines(ok, ["S1"])
+        self.assertEqual(got["S1"][0]["label"], "—")
+        self.assertTrue(got["S1"][0]["data"].startswith("— "))
+        with self.assertRaises(judge.ReplyError):
+            self.stager.check_lines({"sections": [{"ref": "S1", "lines": [{"data": "x", "label": "[F8]"}]}]}, ["S1"])
+        with self.assertRaises(judge.ReplyError):
+            self.stager.check_lines({"sections": []}, ["S1"])
+
+    def test_the_gate_matches_label_and_figure(self):
+        golden = [{"ref": "G1", "expected": [{"label": "[F7]", "figures": ["4421"], "words": []},
+                                            {"label": "[8E]", "figures": ["52.3"], "words": []}]}]
+        got = {"G1": [{"data": "4,421 MiB in swap", "label": "[F7]"}, {"data": "52.3 % kept", "label": "[F7]"}]}
+        sc = self.stager.gate_score(golden, got)
+        self.assertEqual((sc["found"], sc["expected"], sc["gate"]), (1, 2, False))
+
+    def test_a_slice_is_staged_then_reviewed(self):
+        rec = self.stager.run(self.tmp, self.answer(), "fake", "s1", judge.Budget(), chain=CHAIN)
+        self.assertTrue(rec["gate"])
+        self.assertEqual(len(rec["slices"]), 1)
+        name = rec["slices"][0]["slice"]
+        text = (self.tmp / "chain-inbox" / name / "README.md").read_text()
+        self.assertIn("| SAD1 |", text)
+        # the phone's own runs come first: the golden sections copied in include research/12-fold7-heat-fix
+        self.assertIn("# Queue slice: research/12-fold7-heat-fix, link 5", text)
+        for target in re.findall(r"\]\((\.\./\.\./[^)]+)\)", text):
+            self.assertTrue((self.tmp / "chain-inbox" / name / target).resolve().is_file(), target)
+        # the judge finds a fail on every line: the slice fails, and the next day's run stages it again
+        latest = {"lines": {i: {"run": "j", "digest": "x", "prompt_version": "j1", "error": False, "where": "",
+                                "verdicts": {v: {"v": "fail", "r": "no"} for v in judge.VERDICTS}}
+                            for i in re.findall(r"\| (SAD\d+) \|", text)}}
+        (self.tmp / "chain-inbox/judge/latest.json").write_text(json.dumps(latest))
+        state = self.stager.load_state(self.tmp)
+        again = self.stager.review_slices(self.tmp, state, "2026-12-05")
+        self.assertEqual(state["slices"][name]["status"], "failed")
+        self.assertIsNone(again)                     # not the same day it failed
+        again = self.stager.review_slices(self.tmp, state, "2026-12-06")
+        self.assertEqual(again, name)
+
+    def test_a_failed_gate_stages_nothing(self):
+        rec = self.stager.run(self.tmp, self.answer(expected_ok=False), "fake", "s2", judge.Budget(), chain=CHAIN)
+        self.assertFalse(rec["gate"])
+        self.assertEqual(rec["slices"], [])
+        self.assertFalse([p for p in (self.tmp / "chain-inbox").iterdir() if p.name.endswith("link0")
+                          or "-queue-test-folder" in p.name])
