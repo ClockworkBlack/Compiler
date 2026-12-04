@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 0; not cited: 13.
+- Files: 23; cited by the chain: 0; not cited: 23.
 - Sections: 0; in the chain: 0; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -16,12 +16,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-12-fold7-heat-fix-link5-01.md`: research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
 - `research-12-fold7-heat-fix-link5-02.md`: research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
 - `research-12-fold7-heat-fix-link5-05.md`: research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
+- `research-adreno-830-link11-01.md`: research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
 - `research-fps-link10-01.md`: research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
+- `research-fps-link10-02.md`: research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
+- `research-fps-link11-01.md`: research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
+- `research-fps-link13-01.md`: research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
+- `research-fps-link13-02.md`: research/fps, link 13: the translation stack's dead ends and the earlier GTA V ledger (time, measurements, settings, FEX, A/B list, raw leads, inconsistencies)
+- `research-fps-link16-01.md`: research/fps, link 16: GameNative's state note, its check, and three open-question lists
+- `research-fps-link18-01.md`: research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
+- `research-fps-link18-02.md`: research/fps, link 18: the prior Ocarina ledger's memory, upscaler and shader rows, and two fact-checks
+- `research-fps-link3.md`: research/fps, link 3: sibling Ocarina runners on the Adreno 830, and the memory check
 - `research-fps-link5-03.md`: research/fps, link 5: coolers, charging, the reviewers' stress runs and adaptive caps
 - `research-fps-link5-04.md`: research/fps, link 5: the thermal envelope's comparisons and the watt budget's working
 - `research-fps-link5-05.md`: research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
 - `research-fps-link7-03.md`: research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
 - `research-fps-link7-04.md`: research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
+- `research-fps-link8-01.md`: research/fps, link 8: GTA V's earlier ledger, the Enhanced gap note and the 12 GB checklist
 
 ## Files
 
@@ -74,12 +84,75 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 17 sections read; staged 19 data, 4 logic, 2 open items (not in the chain yet)
 
+### research-adreno-830-link11-01.md
+
+- **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
+- **Labels used:** [F7] [8E] [doc] [vendor] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 18 sections read; staged 39 data, 2 logic, 0 open items (not in the chain yet)
+
 ### research-fps-link10-01.md
 
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 20 sections read; staged 58 data, 2 logic, 3 open items (not in the chain yet)
+
+### research-fps-link10-02.md
+
+- **Title:** research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 18 sections read; staged 34 data, 2 logic, 2 open items (not in the chain yet)
+
+### research-fps-link11-01.md
+
+- **Title:** research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
+- **Labels used:** [F7] [8E] [other] [doc] [report]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 10 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+
+### research-fps-link13-01.md
+
+- **Title:** research/fps, link 13: GTA V's stack notes (memory, Enhanced, GameNative's state, measurements, translation stack)
+- **Labels used:** [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 20 sections read; staged 31 data, 2 logic, 0 open items (not in the chain yet)
+
+### research-fps-link13-02.md
+
+- **Title:** research/fps, link 13: the translation stack's dead ends and the earlier GTA V ledger (time, measurements, settings, FEX, A/B list, raw leads, inconsistencies)
+- **Labels used:** [other] [doc] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 8 sections read; staged 10 data, 1 logic, 0 open items (not in the chain yet)
+
+### research-fps-link16-01.md
+
+- **Title:** research/fps, link 16: GameNative's state note, its check, and three open-question lists
+- **Labels used:** [8E] [doc] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 9 sections read; staged 13 data, 2 logic, 0 open items (not in the chain yet)
+
+### research-fps-link18-01.md
+
+- **Title:** research/fps, link 18: frame generation's verdicts, memory kills, pacing contradictions, Banana Native's same-chip table and the earlier Ocarina ledger
+- **Labels used:** [8E] [other] [doc] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 11 sections read; staged 19 data, 2 logic, 1 open items (not in the chain yet)
+
+### research-fps-link18-02.md
+
+- **Title:** research/fps, link 18: the prior Ocarina ledger's memory, upscaler and shader rows, and two fact-checks
+- **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 11 sections read; staged 31 data, 1 logic, 0 open items (not in the chain yet)
+
+### research-fps-link3.md
+
+- **Title:** research/fps, link 3: sibling Ocarina runners on the Adreno 830, and the memory check
+- **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 4 sections read; staged 12 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link5-03.md
 
@@ -115,3 +188,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [F7] [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 20 sections read; staged 24 data, 2 logic, 3 open items (not in the chain yet)
+
+### research-fps-link8-01.md
+
+- **Title:** research/fps, link 8: GTA V's earlier ledger, the Enhanced gap note and the 12 GB checklist
+- **Labels used:** [doc] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 8 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)

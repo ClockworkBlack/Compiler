@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 19; cited by the chain: 15; not cited: 4.
 - Sections: 425; in the chain: 153; not cited yet: 272.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 175 need a label first, 50 staged in `chain-inbox/` (read, waiting to be folded in), 47 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 166 need a label first, 60 staged in `chain-inbox/` (read, waiting to be folded in), 46 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -89,7 +89,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Files | **not cited yet** |
 | Grades | **not cited yet**; staged as research-adreno-830-link11 |
-| Claim ids and cross-references | **not cited yet** |
+| Claim ids and cross-references | **not cited yet**; staged as research-adreno-830-link11-01 |
 | How the sources were reached | **not cited yet** |
 
 ### notes/custom-drivers.md
@@ -155,7 +155,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as XTD3, XTD4, XTD5, XTD6 … |
-| Claims | **not cited yet** |
+| Claims | **not cited yet**; staged as UED1, UED10, UED11, UED12 … |
 | Per-emulator table | D19.49, M19.4 |
 | What the Fold 7 can use | **not cited yet** |
 | Dolphin on the Adreno 830 (NFL Street Reborn) | D14.44, D19.31 |
@@ -196,15 +196,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Claims | **not cited yet** |
-| Timeline, 4 September to 3 December 2026 | **not cited yet** |
+| Summary | **not cited yet**; staged as UED18 |
+| Claims | **not cited yet**; staged as UED18, UED19, UED20, UED21 … |
+| Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
 | Forward look, to about March 2027 | **not cited yet** |
-| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UED25, UED28, UED35 … |
+| · Takeaway | **not cited yet**; staged as UED18, UED25, UED28, UED35 … |
+| · Cited Findings | **not cited yet**; staged as UED18, UED35 |
+| · Inferences | **not cited yet**; staged as UEL2 |
+| · Gaps | **not cited yet**; staged as research-adreno-830-link11-01 |
 | 2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware | **not cited yet** |
 | · Takeaway | **not cited yet** |
 | · Cited Findings | **not cited yet** |
