@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 44; cited by the chain: 14; not cited: 30.
 - Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 54 need a label first, 76 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 52 need a label first, 78 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -88,7 +88,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. First test: two lines | **not cited yet** |
 | 3. In the game: frame cap and distances | D18.20 |
 | 4. A small saving, after the first test is measured | **not cited yet**; staged as TAD13, TAD14, TAD15 |
-| 5. The one-off warm-up | **not cited yet** |
+| 5. The one-off warm-up | **not cited yet**; staged as TKD1, TKD2, TKD3, TKD4 … |
 | 6. Do not use these for cooling | **not cited yet** |
 | 7. Experiments for later, one at a time, on a cool phone | **not cited yet**; staged as TAD16 |
 | 8. Reading the result | **not cited yet**; staged as TAD11, TAD17, TAD18 |
@@ -299,7 +299,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet** |
+| Found by the re-check | **not cited yet**; staged as TKD10, TKD11, TKD12, TKD13 … |
 | Open questions | **not cited yet**; staged as HAD6, TFD3, TFD4 |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md
