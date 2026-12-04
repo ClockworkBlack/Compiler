@@ -1,0 +1,15 @@
+== log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
+-- Settings changed from the defaults: none
+-- verdict
+  out of memory: Android closed it while it was in the background: the phone ran out of memory. Unsaved progress is lost.
+-- [RED] / error lines (9 in 5 groups)
+  ×2 L131–L135: [dm] [RED] NVN address lookup of an unknown name: nvnWindowBuilderSetAcquireTimeout
+  ×2 L132–L136: [dm] [RED] NVN address lookup of an unknown name: nvnWindowBuilderGetAcquireTimeout
+  ×2 L133–L137: [dm] [RED] NVN address lookup of an unknown name: nvnWindowGetAcquireTimeout
+  ×2 L134–L138: [dm] [RED] NVN address lookup of an unknown name: nvnWindowSetAcquireTimeout
+  ×1 L866: [dm] [RED] fs content:/Tex/CmnTex_Map_Soil_FairyFountain_Floor_D_Nrm.bntx.zs is a known damaged file: served as Tex/Dummy_Flat_Normal_CmnTex_Chara_DetailMap_Nrm.bntx.zs (romfs_substitute)
+  expected stubs ("not yet on Android/Vulkan"): 13 lines in 13 groups
+-- rules
+  [dlc-none] info ×1 L202: The game sees no DLC; if you own some, check the dump's dlc folder. (docs/reference/packing.md#dlc-links-in-shared-storage-android)
+  [heat-throttle] perf ×1 L236: The phone was hot and slowed its CPU or GPU down; frame rate drops follow.
+(the launcher's short digest of the log's last 2 MB; python3 scripts/log_digest.py on the log gives the whole digest)
