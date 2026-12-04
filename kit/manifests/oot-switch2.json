@@ -19,8 +19,8 @@
       "app": {
         "name": "Banana Native",
         "min_version": "0.3.54",
-        "home": "https://github.com/moceure/BananaNative/releases (mirror: https://git.eden-emu.dev/moceure/BananaNative/releases)",
-        "signing_note": "Wick3dPhant0m leads the project from 30 Nov 2026; the next release installs once as a new app, so back up saves first. Download only from the two official release pages."
+        "home": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/releases (moved there on 30 Nov 2026; the old git.eden-emu.dev/moceure address redirects; the moceure GitHub account is suspended)",
+        "signing_note": "Wick3dPhant0m leads the project from 30 Nov 2026; the next release installs once as a new app, so back up saves first. Download only from the official release page (git.eden-emu.dev/Wick3dPhant0m/BananaNative)."
       },
       "launch": {
         "package": "<Banana Native's package name: 'f7 doctor' lists it>"
