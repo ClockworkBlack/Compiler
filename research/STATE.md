@@ -2,7 +2,7 @@
 
 The project's working memory. `CLAUDE.md` loads this file into every Claude session, so keep it short and current: change a line when a fact changes, and move detail into the reports. Where this file and an older report disagree, this file wins; where a newer measurement on the phone disagrees with this file, the measurement wins and this file gets fixed.
 
-**Last updated:** 4 December 2026: merged branches' facts, the runs of 3–4 Dec and [the queue's research](../chain-inbox/2026-12-04-queue/README.md) wait in [chain-inbox/](../chain-inbox/), **not yet in this page or the chain**: read it first.
+**Last updated:** 4 December 2026: the runs of 3–4 Dec, the merged branches' facts, the queue's research and Gemini's checked reports wait in [chain-inbox/](../chain-inbox/README.md), **not yet in this page or the chain**; lines below are overturned there, so read [PLAN.md](../chain-inbox/PLAN.md) first.
 
 ## The phone (from its own logs)
 
@@ -58,7 +58,7 @@ The project's working memory. `CLAUDE.md` loads this file into every Claude sess
 
 **Banana Native F7 build 4** adds patch 0015, **Settings › Display › Automatic settings** (off by default): in open areas or while the phone is warm the game holds 20 fps and, in Ocarina, sets Draw distance Medium (Short when warm) with Fog Light, then gives the player's settings back after 30 s calm. Keep it off for run A and the flicker A/B. Its APK is on `refs/builds/banana-f7`, rebuilt by every push under `banana/`. It has run once on the phone, with Automatic settings off: the 2 Dec 14:39 session, a warm start, so no verdict (the Ocarina row).
 
-**Kit** (`kit/`): 208 tests pass. The release watch follows Banners', StevenMXZ's and DroidDeck's Turnips (`kit/watch/projects.json`), not Mesa's tags: read those with `git ls-remote` on a Mesa mirror (chain D12.70). `f7 heat log | check | wait` reads Banana Native logs, the warm-up's end line included, and checks for a cool start. `f7 bench` gives FPS report 07's late-frame floor verdict (strict, practical, fail or void, per minute); other gaps: open item 5. GTA V's kit launches set V30, and an `env` arm's launch swaps the container's typed variables for GameNative's defaults: start driver and `env` arms by hand (chain D8.47, L8.19).
+**Kit** (`kit/`): 239 tests pass. The release watch follows Banners', StevenMXZ's and DroidDeck's Turnips (`kit/watch/projects.json`), not Mesa's tags: read those with `git ls-remote` on a Mesa mirror (chain D12.70). `f7 heat log | check | wait` reads Banana Native logs, the warm-up's end line included, and checks for a cool start. `f7 bench` gives FPS report 07's late-frame floor verdict (strict, practical, fail or void, per minute); other gaps: open item 5. GTA V's kit launches set V30, and an `env` arm's launch swaps the container's typed variables for GameNative's defaults: start driver and `env` arms by hand (chain D8.47, L8.19).
 
 ## Decisions already made (do not reopen without new evidence)
 
@@ -108,8 +108,8 @@ Statements that newer work overturned, and where each was corrected: [STALE-FIXE
 
 ## Housekeeping
 
-- **The chain of thought** (`chain/`, loaded next to this file) shows why; this file stays the authority on what is true now. Every link was checked at its sources on 3 Dec. The exam (`chain/exam/`): 52 questions graded at the sources, 16 correct, 35 partly, none wrong. Link 9 keeps the record of predictions, regraded by the audit; all are desk reads so far.
-- **Branches.** The default branch `claude/fold7-research` was fast-forwarded on 4 Dec and holds everything (the source pool and the chain-prep audit run from it daily); a session branch that goes ahead again needs the owner's word to be added.
+- **The chain of thought** (`chain/`, loaded next to this file) shows why; this file stays the authority on what is true now. Every link was checked at its sources on 3 Dec; the exam's grades are in `CLAUDE.md`. Link 9 keeps the record of predictions, regraded by the audit; all are desk reads so far.
+- **Branches.** The default branch `claude/fold7-research` was fast-forwarded on 4 Dec (the pool, Chain prep and the judge run only from it); the session branch is ahead again and needs the owner's word to be added.
 - **Privacy.** The repository is public. On 2 December evening every branch's history was rewritten and force-pushed to remove the 23:30 Ocarina log's dump file name, signer fingerprint and time zone; older commit hashes changed. Owner, on GitHub (Claude sessions cannot write tags): delete the prerelease `f7-proton-11.0-2-arm64ec-7014-run46` and its tag, which point at an old commit, so a session can publish 7014 again; GitHub Support can purge cached old commits and PR #1's old head. Not covered (found 3 Dec): the local UTC offset in the dates of the commits of 30 November and 1 December, of seven of 2 December (`58fd6ce`, `a0699bb`, `cbb6557`, `98bd5c1`, `7a93032`, `094f5cd`, `dc62082`) and in the `Date:` lines of 16 patch files (in history only: the files read UTC now). New ones read UTC since 3 Dec; changing history takes another rewrite and force-push, the owner's call. Local times written next to public Actions times also narrow the zone down.
 - **Ground rules:**
   - no game binaries, assets, dumps, keys, caches or generated code in the repository;
