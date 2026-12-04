@@ -21,13 +21,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** JSON object: `schema`, `id`, `title`, `category`, `status`, `user_supplied`, `paths`, `ab_tests`, `targets`, `known_issues`, `evidence`, `results`
 - **Labels used:** none
-- **Cited as a whole by:** M1.5, D7.31, D7.36, D17.32
+- **Cited as a whole by:** M1.5, D7.31, D7.36, D8.47, D17.32
 
 ### nfl-street-reborn.json
 
 - **Title:** JSON object: `schema`, `id`, `title`, `category`, `status`, `user_supplied`, `paths`, `ab_tests`, `targets`, `known_issues`, `observability`, `results`
 - **Labels used:** none
-- **Cited as a whole by:** D7.31, D19.41
+- **Cited as a whole by:** D7.31, D19.41, D19.57
 
 ### oot-switch2.json
 
@@ -45,7 +45,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** JSON object: `schema`, `id`, `title`, `template`, `category`, `paths`, `observability`, `ab_tests`, `targets`, `results`
 - **Labels used:** none
-- **Cited as a whole by:** D19.42
+- **Cited as a whole by:** D19.42, D19.57
 
 ### templates/gamenative-arm64.json
 

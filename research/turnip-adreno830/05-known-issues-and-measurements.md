@@ -16,7 +16,7 @@ The A830 problems in Mesa's tracker as of 3 December 2026 (read through GitLab's
 
 | Issue | Device and system | What happens | Status |
 |---|---|---|---|
-| #16956 | Android phones with an A830 and an A840 (Lucas Fryzek) | Out-of-bounds writes into private memory on the A830 only; behind crashes "in some UE5 games" | **Fixed 24 Nov** in `main` (`f6e1717e`, !46640) |
+| #16956 | Android phones with an A830 and an A840 (Lucas Fryzek) | Out-of-bounds writes into private memory on the A830 only; behind crashes "in some UE5 games" | **Fixed 24 Nov** in `main` (`f6e1717e`, !46640). *Corrected 3 Dec 2026 (chain D12.67):* the fix itself is `791d6d0` ("Implement QCTDD10982019 for gen8"); `f6e1717e`, merged beside it, says "no functional change" |
 | #16935 | **Samsung Galaxy Z TriFold**, A830, Android 16, KGSL, Turnip 26.2.7 | SuperTuxKart with Vulkan ray queries: the GPU context was invalidated (`EDEADLK`) within a minute, twice | **Closed 19 Nov** by the reporter: "Actually latest main branch fixed my issue" |
 | #16161 | AYN Odin 3, Linux, Mesa 26.2.0 and `main` | A translated Xbox 360 shader (SDOJ-Recomp, rexglue) fails to compile ("Unhandled ALU op: fmadz"), so the screen stays black | **Fixed 25 Nov** (!46588) |
 | VPC typos | Every A8xx | Two typos in the 19 Nov cache rework; one "reported to hang every app on an Adreno 840" (Banners-Turnip) | **Fixed 20 Nov** (`901c006e`) |
@@ -82,4 +82,4 @@ These explain the gap better than mesh shading does **[8E]**.
 4. LRZ on against off (`nolrz`) on an A830 in any game.
 5. Whether V30's 128-lane waves give wrong results in a real game. Banners' report is from compute tests ([03](03-community-builds.md#4-patches-that-differ-from-mesa-on-purpose)).
 6. Whether SnapAlloc corruption appears in GameNative's own presentation path, or only in apps that hand Turnip Android window buffers directly.
-7. Whether a Fold 7 shows " (raytracing disabled)" in a current Turnip's GPU name. The fuse is unread on this phone.
+7. Whether a Fold 7 shows " (raytracing disabled)" in a current Turnip's GPU name. The fuse is unread on this phone. *Corrected 3 Dec 2026 (chain D12.73):* partly answered. V30's source offers the A830's ray queries only if the kernel reports the fuse on, and otherwise, or if the query fails, ends the GPU name " (raytracing disabled)". The 2 Dec probe's name, `Adreno (TM) 830 ()`, lacks it **[F7]**, so the fuse most likely reads on **[inferred]**; a direct read is still open.

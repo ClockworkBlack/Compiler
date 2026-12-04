@@ -1,17 +1,17 @@
 # Sources
 
-Everything was read on 2 December 2026 unless a date says otherwise. "Read in source" means GameNative's repository at commit `645da3f` (the `v1.4.2-prerelease` tag), cloned read-only; older tags were compared with `git show`.
+Everything was read on 2 December 2026 unless a date says otherwise. "Read in source" means GameNative's repository at commit `645da3f` (the `v1.4.2-prerelease` tag), cloned read-only; older tags were compared with `git show`. *Corrected 3 Dec 2026 (chain D16.46, D16.49):* `645da3f` was the tag's commit on 2 Dec; since 3 Dec the tag points at `f674209`, five commits later, which were read on 3 Dec.
 
 ## Checked by running something
 
-- **Our patches against 1.4.2:** `kit/gamenative/patches/0001`–`0004` applied with plain `git am` (and again with `--3way`) to a branch at `645da3f`: all four apply. Not compiled, no APK built.
+- **Our patches against 1.4.2:** `kit/gamenative/patches/0001`–`0004` applied with plain `git am` (and again with `--3way`) to a branch at `645da3f`: all four apply. Not compiled, no APK built. *Corrected 3 Dec 2026 (chain D16.35):* there are five patches since 3 Dec; all five apply with plain `git am`, in order, at `645da3f` and at `f674209` (3 Dec; not compiled).
 - **Defaults per release:** `ContainerUtils.kt` and `DefaultVersion.java` compared at `44e92bc` (v1.4.0), `14c5905` (v1.4.1) and `645da3f`.
-- **What 1.4.2 adds:** `git log v1.4.1..v1.4.2-prerelease` (42 commits) and `git log c1dc119..645da3f` (11 commits after our F7 build's base).
+- **What 1.4.2 adds:** `git log v1.4.1..v1.4.2-prerelease` (42 commits) and `git log c1dc119..645da3f` (11 commits after our F7 build's base). *Corrected 3 Dec 2026 (chain D16.46, D16.49):* the tag first pointed at `0c0650e`, then at `645da3f` on 2 Dec, and since 3 Dec at `f674209`: 47 commits after v1.4.1 and 16 after `c1dc119`. The release and its APKs date from 3 Dec.
 - **GameNative's nightly worklist:** `data/worklist.json` of GameNative/gamenative-compat, sync of 1 Dec 2026, counted by verdict.
 
 ## Releases and builds
 
-- GameNative repository: <https://github.com/utkarshdalal/GameNative>. Tags: `v1.3.0` (`0be4545`, 14 Oct 2026), `v1.4.0-prerelease` (`a66f7d8`, 22 Oct), `v1.4.0` (`44e92bc`, 5 Nov), `v1.4.1-prerelease` (`4e8fadf`, 19 Nov), `v1.4.1` (`14c5905`, 25 Nov), `v1.4.2-prerelease` (`645da3f`, 2 Dec).
+- GameNative repository: <https://github.com/utkarshdalal/GameNative>. Tags: `v1.3.0` (`0be4545`, 14 Oct 2026), `v1.4.0-prerelease` (`a66f7d8`, 22 Oct), `v1.4.0` (`44e92bc`, 5 Nov), `v1.4.1-prerelease` (`4e8fadf`, 19 Nov), `v1.4.1` (`14c5905`, 25 Nov), `v1.4.2-prerelease` (`645da3f`, 2 Dec; *corrected 3 Dec 2026*, chain D16.46, D16.49: first `0c0650e`, then `645da3f` on 2 Dec, since 3 Dec `f674209`; the release and its two APKs, the standard one and a Quest build, date from 3 Dec).
 - Build flavours and release workflows: `app/build.gradle.kts`, `.github/workflows/tagged-release.yml`, `.github/workflows/app-release-signed.yml`.
 - `ROADMAP.md`, `FAQ.md`, `README.md` and `manifest.json` (the component list) at `645da3f`.
 - Google Play presence: AppBrain, GameNative developer page, <https://www.appbrain.com/dev/GameNative/> (read 2 Dec 2026).
@@ -48,10 +48,11 @@ All at `https://github.com/utkarshdalal/GameNative/pull/<number>`; merge commit 
 | [#2527](https://github.com/utkarshdalal/GameNative/pull/2527), [#2542](https://github.com/utkarshdalal/GameNative/pull/2542) | USB drives without a /storage view: install targets (`72b9236`, 30 Nov); Steam downloads finish (`a405db7`, 2 Dec) |
 | [#2532](https://github.com/utkarshdalal/GameNative/pull/2532), [#2533](https://github.com/utkarshdalal/GameNative/pull/2533) | "Disable libredirect" removed; faster external loading on the legacy build (29 Nov) |
 | [#2537](https://github.com/utkarshdalal/GameNative/pull/2537), [#2538](https://github.com/utkarshdalal/GameNative/pull/2538), [#2540](https://github.com/utkarshdalal/GameNative/pull/2540) | Code-page uploads; FEX maps and caches on every ARM64EC container; program-file list (30 Nov) |
-| [#2548](https://github.com/utkarshdalal/GameNative/pull/2548) | x86-64 Wine processes in an ARM64EC container ("Enable anti-cheat"); Proton 11.0-3 (`34f3bdd`, 1 Dec) |
+| [#2548](https://github.com/utkarshdalal/GameNative/pull/2548) | x86-64 Wine processes in an ARM64EC container ("Enable anti-cheat"); Proton 11.0-3 (`34f3bdd`, 1 Dec). *Corrected 3 Dec 2026 (`strings.xml` at `f674209`, lines 979, 980 and 989; #2561, `764a26b`):* the APK says "Enable Anti-Cheat", "Enables Anti-Cheat for games that have opted in to Proton (Steam Deck) support" and "Play without Anti-Cheat" |
 | [#2549](https://github.com/utkarshdalal/GameNative/pull/2549), [#2550](https://github.com/utkarshdalal/GameNative/pull/2550), [#2552](https://github.com/utkarshdalal/GameNative/pull/2552) | Code maps; FEX 2611-gn-10, -11, -13 (`6eec179`, 2 Dec) |
 | [#2551](https://github.com/utkarshdalal/GameNative/pull/2551), [#2547](https://github.com/utkarshdalal/GameNative/pull/2547) | .NET Framework from a game's installer; soft keyboard letters (2 Dec) |
 | [#2553](https://github.com/utkarshdalal/GameNative/pull/2553) | Version 1.4.2 prerelease (`645da3f`, 2 Dec) |
+| [#2554](https://github.com/utkarshdalal/GameNative/pull/2554), [#2555](https://github.com/utkarshdalal/GameNative/pull/2555), [#2558](https://github.com/utkarshdalal/GameNative/pull/2558), [#2560](https://github.com/utkarshdalal/GameNative/pull/2560), [#2561](https://github.com/utkarshdalal/GameNative/pull/2561) | In-game upscaling through NeuralScale (`3a52835`); the anti-cheat mode keeps in-process sync (`3b608bb`) and always uses userspace ntsync (`5ffc0f4`); a code-map record kind for Mono and .NET games (`f674209`); "Anti-Cheat" capitalised (`764a26b`). All 3 Dec; the tag's commit since then is `f674209`. *Added 3 Dec 2026 (chain D16.49)* |
 
 Unmerged branches read on 2 December: `hybrid-in-process-sync`, `dotnet-framework-install-step`, `xbox-store`, `power-control-gpu-floor`, `proton-12-default`.
 

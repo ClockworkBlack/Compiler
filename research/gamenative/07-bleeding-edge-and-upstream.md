@@ -1,6 +1,6 @@
 # 07. What is about to land
 
-> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 7 statements below were overturned by later work; each is marked where it stands.
 
 GameNative's unmerged branches, its roadmap, the upstream projects it builds on, the driver scene and Qualcomm, as of 2 December 2026. Labels as in the [README](README.md#how-sure-is-this).
 
@@ -17,7 +17,7 @@ Read from GameNative's repository on 2 December 2026 **[doc]**. None is merged. 
 
 | Branch | Last commit | What it does | For a Fold 7 |
 |---|---|---|---|
-| `hybrid-in-process-sync` | 2 Dec | Keeps Wine's in-process sync on in the anti-cheat mode when the x86-64 Wine can join the server's shared region | Would remove part of that mode's slowdown ([05](05-anti-cheat-mode.md)). *Corrected 3 Dec 2026 ([05](05-anti-cheat-mode.md), section 3; chain D17.24, D16.46):* merged on 3 Dec as #2555 and in the prerelease's only APK, built from `f674209`: there the mode keeps userspace ntsync on, with esync and fsync off. What that saves is unmeasured |
+| `hybrid-in-process-sync` | 2 Dec | Keeps Wine's in-process sync on in the anti-cheat mode when the x86-64 Wine can join the server's shared region | Would remove part of that mode's slowdown ([05](05-anti-cheat-mode.md)). *Corrected 3 Dec 2026 ([05](05-anti-cheat-mode.md), section 3; chain D17.24, D16.46):* merged on 3 Dec as #2555 and in the prerelease's APKs, the standard one and a Quest build, both built from `f674209` (*corrected again 3 Dec 2026*, chain D16.46: this said "the prerelease's only APK"): there the mode keeps userspace ntsync on, with esync and fsync off. What that saves is unmeasured |
 | `dotnet-framework-install-step` | 2 Dec | After the new .NET Framework step (#2551), sets WPF games to software rendering | Fewer launchers and tools that fail to draw |
 | `xbox-store` | 26 Nov | Xbox store on the shared store adapter: Xbox Live and Microsoft sign-in, owned games, a Game Pass catalogue, package installs, a launch runtime | PC Game Pass and Microsoft Store PC games; when and how it ships is not stated |
 | `power-control-gpu-floor` | 19 Nov | Keeps Power Control's GPU floor at or above the device's own floor | Power Control on Samsung goes through Samsung's SDK levels, so this may not apply **[inferred]** |

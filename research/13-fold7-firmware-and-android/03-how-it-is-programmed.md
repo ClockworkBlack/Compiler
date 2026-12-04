@@ -1,10 +1,10 @@
 # 03 How it is programmed
 
-> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 The languages, build systems and compilers behind the Fold 7's software, and how Samsung keeps it up to date. Checked text; each claim's check is in [07-verification-ledger.md](07-verification-ledger.md).
 
-**The short version:** the kernel is C built with Clang r510928 through Kleaf; Android is C++, Rust, Java and Kotlin built with Soong (the Bazel move was cancelled); the GPU driver compiles shaders with Qualcomm's own LLVM-based compiler, E031.47.18.30 on the owner's phone; and for our own code, `-mcpu=oryon-1` needs NDK r29 or newer.
+**The short version:** the kernel is C built with Clang r510928 through Kleaf; Android is C++, Rust, Java and Kotlin built with Soong (the Bazel move was cancelled); the GPU driver compiles shaders with Qualcomm's own LLVM-based compiler, E031.47.18.30 on the owner's phone; and for our own code, `-mcpu=oryon-1` needs NDK r29 or newer. *Corrected 3 Dec 2026 (chain D10.53):* r29 has been unsupported since 8 Sep 2026, so build with NDK r30 (`30.0.16248370`).
 
 ## 3.1 Languages and hardening
 
@@ -26,12 +26,12 @@ The languages, build systems and compilers behind the Fold 7's software, and how
 | Kernel (S25+ source, same chip) | Clang r510928 (`CLANG_VERSION` in `build.config.constants`) | [8E] |
 | Android 16 platform (`android16-release`) | clang-r547379 (Clang 20); C defaults to gnu23, C++ to gnu++20 | [doc: AOSP build/soong] |
 | Android 17 platform (`android17-release`) | clang-r584948 | [doc: AOSP build/soong] |
-| NDK r28 (checked in r28b, r28d, r28e) | clang-r530567, built from LLVM commit 3b5e7c83 (the 19.0.0 cycle). **That commit has no Oryon in its AArch64 processor list** | [doc]; [inferred, strong] |
+| NDK r28 (checked in r28b, r28d, r28e) | clang-r530567, built from LLVM commit 3b5e7c83 (the 19.0.0 cycle). **That commit has no Oryon in its AArch64 processor list**. *Corrected 3 Dec 2026 (the NDK wiki's `Changelog-r28.md`; AOSP's Clang prebuilts, branch `ndk-r28-release`; chain D10.52):* there is no NDK r28d or r28e: d and e are Clang suffixes. NDK r28, r28b and r28c (28.2.13676358) ship clang-r530567b, d and e (Clang 19.0.1 in r28c), all from 3b5e7c83 with no CPU cherry-pick, and that LLVM's driver makes an unknown `-mcpu` an error [doc]; that these compilers reject `oryon-1` is [inferred], as none was run | [doc]; [inferred, strong] |
 | NDK r29 | clang-r563880c | [doc: NDK changelog] |
 | NDK r30 | clang-r574158c; raises the newest API level in the NDK's sysroots to 37 | [doc: NDK changelog] |
 
-- **`-mcpu=oryon-1` needs NDK r29 or newer.** LLVM gained the `oryon-1` CPU in commit 6b9753a0, merged on 6 June 2024 (pull request #91022, opened in May) [doc]. NDK r28's Clang was cut from commit 3b5e7c83, whose `AArch64.td` has no Oryon and which predates the separate `AArch64Processors.td` file; so r28 rejects `-mcpu=oryon-1` [inferred from the source at that commit]. The first draft said r28.
-- **NDK r30's date, its "Clang 21" label and the version string `30.0.16248370`** were not confirmed in a primary source [lead]. Read the exact version from Android Studio's SDK Manager instead.
+- **`-mcpu=oryon-1` needs NDK r29 or newer.** LLVM gained the `oryon-1` CPU in commit 6b9753a0, merged on 6 June 2024 (pull request #91022, opened in May) [doc]. NDK r28's Clang was cut from commit 3b5e7c83, whose `AArch64.td` has no Oryon and which predates the separate `AArch64Processors.td` file; so r28 rejects `-mcpu=oryon-1` [inferred from the source at that commit]. The first draft said r28. *Corrected 3 Dec 2026 (the NDK wiki's `Home.md`, `Unsupported-Downloads.md` and its commit `1ffc0f5`; chain D10.52, D10.53):* r29 (29.0.14206865, clang-r563880c, Clang 21.0.0) has `oryon-1`, but since 8 Sep 2026 it is on the NDK's unsupported list, beside r28c and r27d, so build with r30. That r28 lacks the CPU is now read in the source of its shipped Clang builds [doc]; that they reject the flag stays [inferred], as no compiler was run.
+- **NDK r30's date, its "Clang 21" label and the version string `30.0.16248370`** were not confirmed in a primary source [lead]. Read the exact version from Android Studio's SDK Manager instead. *Corrected 3 Dec 2026 (the NDK wiki's `Home.md` and its commit `1ffc0f5`; tag `r30` of github.com/android/ndk; AOSP's Clang prebuilts, tag `ndk-r30`; chain D10.53):* all three hold: r30 is `30.0.16248370`, the 2026 LTS, tagged 8 Sep 2026, and its clang-r574158c is Clang 21.0.0 [doc]. Pin `ndkVersion "30.0.16248370"`.
 - **D8 and R8** turn Java and Kotlin bytecode into DEX, shrinking and optimizing it in the Android Gradle plugin.
 - **ART's dex2oat filters.** The filters Android documents as supported are `verify` (check only), `speed-profile` (compile the methods in the profile) and `speed` (compile everything), plus `quicken` up to Android 11 [doc: source.android.com, Configure ART, updated 9 Oct 2026]. `everything` exists but is not among them; the first draft listed it. The filter per compile reason is set by `pm.dexopt.<reason>`; since Android 14 ART Service reads it.
 - **GPU shader compilers:** Qualcomm's compiler sits inside the driver (`libllvm-qcom.so`, `libllvm-glnext.so`, `libllvm-qgl.so` on a same-chip phone [8E]) and reports **E031.47.18.30 on the owner's driver** [F7: the 1 December log]. Turnip uses Mesa's NIR and its `ir3` back end. Front ends: glslang, DXC, shaderc, SPIRV-Tools. DXVK and VKD3D-Proton turn Direct3D bytecode (DXBC, DXIL) into SPIR-V.

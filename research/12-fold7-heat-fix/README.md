@@ -1,6 +1,6 @@
 # Report 12 (Claude): fixing heat on the Galaxy Z Fold 7 for Banana Native and other game runners
 
-> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 9 statements below were overturned by later work; each is marked where it stands.
 
 Author: Claude (Anthropic), 2 December 2026. The request was a fix for the Fold 7 (SM-F966U1) heating up when gaming, above all with Banana Native running Ocarina of Time (Switch 2), with a session log attached.
 
@@ -26,7 +26,7 @@ Status: nothing in this folder has yet been measured on the Fold 7 from a cool s
 | Session | Start | During play | GPU clock allowed | Frame rate |
 |---|---|---|---|---|
 | 08:05, official v0.3.54 | status 2 | status 1–2 for 4.7 minutes of play, then 3 | 1,200 MHz as play began; 607–967 at status 2; 389–607 at status 3 | light scenes 29.7 fps; open scenes 17.7 |
-| 22:23, F7 build, first save load | status 2, headroom 0.89 | status 2; closed by Android for memory during the save load | 443–660 MHz | menus 29.9 |
+| 22:23, F7 build, first save load | status 2, headroom 0.89 | status 2; closed by Android for memory during the save load. *Corrected 3 Dec 2026 (chain D5.12; [01](01-log-analysis.md), section 8):* Android closed it during that first save load from an empty pipeline cache, after one 35.7 s frame, once the app had gone to the background (1,554 MiB available, 2,324 MiB of the game in swap; no crash or GPU-hang line). That memory was the cause is [inferred] | 443–660 MHz | menus 29.9 |
 | 23:20, F7 build | status 3, headroom 1.00 | status 3 throughout | 443–660 MHz (607 at most in play) | menus 30; light scenes 15.0; open scenes 8.6 |
 | 23:30, F7 build (the attached log) | status 4, headroom 1.16 | status 4 throughout | 160–222 MHz | menus 28–30; 3D scene 3–5 |
 
@@ -89,7 +89,7 @@ All power figures are estimates, right to within about a factor of 1.5. No coole
 | Do not | Why |
 |---|---|
 | Play on to "let it settle" once the phone is hot | On 1 December two and a half minutes of throttled play did not bring the phone out of status 4. Stop the game to cool |
-| Raise Thermal Guardian's threshold to get through a hot start | It can raise 2 °C at most, against about 4 °C of excess, on a phone already past its severe line |
+| Raise Thermal Guardian's threshold to get through a hot start | It can raise 2 °C at most, against about 4 °C of excess, on a phone already past its severe line. *Corrected 3 Dec 2026 (chain L5.19, which replaces L5.7; D5.15; [05](05-samsung-settings.md), section 3):* the 2 °C and the 4 °C sit on different lines. Thermal Guardian moves Samsung's own throttling threshold (48 °C by default on a Galaxy S24 Ultra [other]), not Android's skin line, so the one cannot be set against the other, and nobody has measured what it does to the clocks. Still leave it at 0: no setting is known to lift Samsung's limits without root, so start cool instead |
 | Look for a "disable thermal throttling" switch | It was a 2024 leak from an internal build; no retail phone has it |
 | Disable Samsung's game or device-health services over adb, or rename the app | Tried by others on One UI 8: no effect, and one service re-enables itself |
 | Turn on Keep GPU clock up, or set a GPU clock floor | Hotter. Report 06 said the opposite and is corrected below |
@@ -103,7 +103,7 @@ All power figures are estimates, right to within about a factor of 1.5. No coole
 
 The body and Samsung's policy are the same for every app, so steps A, E, F and H apply unchanged to GameNative, Dolphin and native ports. What differs:
 
-- **GameNative** already reads thermal headroom and has an adaptive frame cap; this repository's patch 0001 makes it step down on heat. Its first step is at headroom 0.85. On an S25 Ultra's thresholds Samsung's light and moderate lines sit at 0.83 and 0.90, so a governor that waits for 0.85 acts after Samsung has started. Until the Fold 7's own thresholds are read, step down from about 0.80.
+- **GameNative** already reads thermal headroom and has an adaptive frame cap; this repository's patch 0001 makes it step down on heat. Its first step is at headroom 0.85. *Corrected 3 Dec 2026 (GameNative F7 patch 0001, its message and `THERMAL_STEP_HEADROOM = 0.80f`; `kit/f7kit/ladder.py` line 30; chain L5.6, C5.3, D16.32):* since 2 Dec its first step is at headroom 0.80 (held for 20 cycles), lowered from 0.85 for the reason that follows, with GameNative's own frame-rate step kept beside it. On an S25 Ultra's thresholds Samsung's light and moderate lines sit at 0.83 and 0.90, so a governor that waits for 0.85 acts after Samsung has started. Until the Fold 7's own thresholds are read, step down from about 0.80.
 - **Windows games** compile shaders and translate code at first run, as Banana Native compiles pipelines. Treat a game's first run as a warm-up and cool down before measuring.
 - **Charging and bypass** depend on Samsung classing the app as a game, which is no more certain for those apps than for the runner.
 

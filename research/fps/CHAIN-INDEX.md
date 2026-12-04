@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 22; not cited: 24.
-- Sections: 493; in the chain: 127; not cited yet: 366.
+- Files: 46; cited by the chain: 23; not cited: 23.
+- Sections: 494; in the chain: 146; not cited yet: 348.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -11,7 +11,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `01-action-plan.md`: FPS research 01: action plan for holding 30 fps
 - `README.md`: FPS research: holding at least 30 fps on a Galaxy Z Fold 7
 - `notes/README.md`: Working notes behind the FPS research
-- `notes/cross-android17-platform.md`: Android 17 / One UI 9 on the Galaxy Z Fold 7 (SM-F966U1): platform facts the 30 fps plan depends on
 - `notes/cross-framegen-upscaling.md`: Frame generation and upscaling on an Adreno 830 phone: what can and cannot help hold 30 fps
 - `notes/cross-memory-stability.md`: Cross-cutting track: memory and process stability
 - `notes/cross-pacing-measurement.md`: Frame pacing and measurement: what "holding 30 fps" means, where to cap, how to prove it without root
@@ -86,7 +85,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Heat or policy: Samsung's clock clamp | (inside it) |
 | · 3.1 What was measured, and what did not lift it | D4.4 |
 | · 3.2 Telling policy from heat on the owner's phone | **not cited yet** |
-| 4. Software switches | D5.47 |
+| 4. Software switches | D5.47, D17.45 |
 | 5. Coolers | D5.51 |
 | 6. Charging | **not cited yet** |
 | 7. Passive measures and posture | **not cited yet** |
@@ -133,7 +132,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Where things stand | D1.14, D16.8 |
 | 2. What limits the frame rate | **not cited yet** |
 | 3. What has been measured | D7.38 |
-| 4. The cap: 30 against 40 | **not cited yet** |
+| 4. The cap: 30 against 40 | D17.27 |
 | 5. Stack settings | **not cited yet** |
 | 6. In-game settings | **not cited yet** |
 | 7. Session survival | D14.43 |
@@ -162,6 +161,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | What changes against the earlier reports | **not cited yet** |
 | Open questions and what would settle them | **not cited yet** |
 | Sources | **not cited yet** |
+| Added 3 Dec 2026 (chain link 7) | D7.33 |
 
 ### 06-memory-and-platform-stability.md
 
@@ -188,7 +188,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Firmware and platform | (inside it) |
 | · 6.1 Where the owner's phone stands, and what an update does | **not cited yet** |
 | · 6.2 The Android base and the driver after an update to One UI 9 | **not cited yet** |
-| · 6.3 What the custom-driver crash depends on | D7.29, D18.18 |
+| · 6.3 What the custom-driver crash depends on | D18.18 |
 | · 6.4 Auto Blocker and sideloading rules | **not cited yet** |
 | · 6.5 What Android 17 would and would not add for performance | **not cited yet** |
 | 7. Checklists | **not cited yet** |
@@ -282,29 +282,29 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Android 17 / One UI 9 on the Galaxy Z Fold 7 (SM-F966U1): platform facts the 30 fps plan depends on
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D16.50
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet** |
-| Firmware timeline (SM-F966U1 and its carrier twin SM-F966U) | **not cited yet** |
-| Claims | **not cited yet** |
-| Verbatim quotes (25 words or fewer) | **not cited yet** |
-| Measurement tables | **not cited yet** |
-| · A. Does the Android 17 fix (PR #2520) cost frames? AYN Odin 3, Adreno 830, Android 15 | **not cited yet** |
-| · B. Does ADPF on Android 17 hold the GPU clock? Honor PNM-N49, Adreno 840, Android 17, Turnip v32 | **not cited yet** |
-| · C. Memory Limiter tiers (AOSP default configuration) | **not cited yet** |
-| Levers | **not cited yet** |
-| Contradictions with the earlier reports | **not cited yet** |
-| Dead ends | **not cited yet** |
-| Open questions | **not cited yet** |
-| Things to re-check after every firmware update | **not cited yet** |
-| Sources | **not cited yet** |
+| Summary | (the file as a whole) |
+| Firmware timeline (SM-F966U1 and its carrier twin SM-F966U) | (the file as a whole) |
+| Claims | (the file as a whole) |
+| Verbatim quotes (25 words or fewer) | (the file as a whole) |
+| Measurement tables | (the file as a whole) |
+| · A. Does the Android 17 fix (PR #2520) cost frames? AYN Odin 3, Adreno 830, Android 15 | (the file as a whole) |
+| · B. Does ADPF on Android 17 hold the GPU clock? Honor PNM-N49, Adreno 840, Android 17, Turnip v32 | (the file as a whole) |
+| · C. Memory Limiter tiers (AOSP default configuration) | (the file as a whole) |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Things to re-check after every firmware update | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/cross-framegen-upscaling.md
 
 - **Title:** Frame generation and upscaling on an Adreno 830 phone: what can and cannot help hold 30 fps
-- **Labels used:** none
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -353,7 +353,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/cross-pacing-measurement.md
 
 - **Title:** Frame pacing and measurement: what "holding 30 fps" means, where to cap, how to prove it without root
-- **Labels used:** none
+- **Labels used:** [F7] [doc]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -570,7 +570,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Summary | **not cited yet** |
 | Claims | D13.3, D13.9 |
-| Verbatim quotes (25 words or fewer) | **not cited yet** |
+| Verbatim quotes (25 words or fewer) | D13.57 |
 | Measurement tables | **not cited yet** |
 | · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | **not cited yet** |
 | · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | **not cited yet** |
@@ -586,7 +586,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/ocarina-adreno830-driver-mesh.md
 
 - **Title:** Adreno 830 drivers on the Fold 7 and the mesh-shader problem: what sets Ocarina's GPU cost and what could change it
-- **Labels used:** [vendor]
+- **Labels used:** [F7] [vendor]
 - **Cited as a whole by:** D18.14
 
 | Section | Chain lines |
@@ -608,7 +608,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/ocarina-banana-state.md
 
 - **Title:** Banana Native and sibling runners: state on 2 December 2026, and every frame-rate setting
-- **Labels used:** none
+- **Labels used:** [F7] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -630,7 +630,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/ocarina-measurements.md
 
 - **Title:** Measured frame rates of the Switch 2 Ocarina of Time remake on Snapdragon 8 Elite (Adreno 830) and neighbouring chips
-- **Labels used:** none
+- **Labels used:** [F7] [doc]
 - **Cited as a whole by:** D7.2
 
 | Section | Chain lines |
@@ -654,7 +654,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/prior-device.md
 
 - **Title:** Device track: what the earlier research already says (ledger)
-- **Labels used:** none
+- **Labels used:** [F7]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -681,7 +681,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/prior-gtav.md
 
 - **Title:** GTA V in GameNative on Snapdragon 8 Elite phones: what this repository's earlier research already says
-- **Labels used:** [F7]
+- **Labels used:** [F7] [doc]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -711,7 +711,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/prior-ocarina.md
 
 - **Title:** Prior-research ledger: the Switch 2 Ocarina of Time remake on Adreno 830 class phones
-- **Labels used:** none
+- **Labels used:** [F7] [doc]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -829,14 +829,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: GTA V Enhanced (DX12, Steam app 3240220) on Snapdragon 8 Elite Android phones
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D8.48
 
 | Section | Chain lines |
 |---|---|
 | Verdicts | D15.35 |
-| Corrected statements for the report | **not cited yet** |
+| Corrected statements for the report | (the file as a whole) |
 | New findings | D7.32 |
-| Dead ends in this check | **not cited yet** |
+| Dead ends in this check | (the file as a whole) |
 
 ### notes/verification/gap-power-budget.verify.md
 

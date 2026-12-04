@@ -374,7 +374,7 @@
       },
       {
         "item": "Frame rate cap 20, or Hold 60 at the 30 cap (SL1, SL18, CL14)",
-        "why": "Refuted in verification. At status 3 no gameplay window reached 20 fps (6.0-17.9), so a 20 cap would neither lock 20 fps nor save heat."
+        "why": "Refuted in verification. At status 3 no gameplay window reached 20 fps (6.0-17.9), so a 20 cap would neither lock 20 fps nor save heat. Corrected 3 Dec 2026 (chain D3.23): Ocarina has no Hold 60 fps switch either; v0.3.54 and the F7 builds offer it only to games whose profile sets fps_steps, and Ocarina's does not."
       },
       {
         "item": "Thermal-adaptive draw distance, or a thermal 20-fps step (HL14, SL9)",

@@ -1,6 +1,6 @@
 # Turnip on the Adreno 830: what the Galaxy Z Fold 7 can use
 
-> *Corrected 3 Dec 2026:* 5 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 Research compiled on 2 December 2026 (sources read up to 3 December 01:40 UTC) for the owner's **Galaxy Z Fold 7, SM-F966U1** (Snapdragon 8 Elite for Galaxy, **Adreno 830**, 16 GB, Android 16, Qualcomm driver 512.800.39, no root). Turnip is Mesa's open-source Vulkan driver for Adreno GPUs. On this phone it runs inside apps, loaded through adrenotools, in place of Samsung's Qualcomm driver.
 
@@ -13,7 +13,7 @@ What is new here, compared with the earlier reports: this folder reads **Mesa's 
 3. **Which driver, app by app:**
    - **GTA V (GameNative):** keep V30 as the baseline. The test arm is a **Banners-Turnip "Banners-AIO"** build dated 24 November or later. The second choice is StevenMXZ's **Turnip v27.0.0-R3**.
    - **Ocarina (Banana Native):** keep the **system driver**. The best Turnip is still about 20% slower on the same chip **[8E]**. *Corrected 3 Dec 2026 ([05](05-known-issues-and-measurements.md), section 2):* the figure is from an AYN Odin 3, a fan-cooled handheld, not a Fold 7: Turnip R3 needed about 46 ms of GPU time at Kokiri against about 38 ms on Qualcomm's driver **[8E: AYN Odin 3]**.
-   - **NFL Street (Dolphin):** **system driver** first. Use Turnip only to clear a glitch **[other]**.
+   - **NFL Street (Dolphin):** **system driver** first. Use Turnip only to clear a glitch **[other]**. *Corrected 3 Dec 2026 (chain C12.2, C19.3, O19.2):* Turnip is also the last arm of NFL Street's driver A/B; keep it only if it clears a glitch or clearly wins.
    - **Ship of Harkinian:** no driver choice to make.
 
    Details and exact menu paths are in [04](04-what-to-use-in-each-app.md).

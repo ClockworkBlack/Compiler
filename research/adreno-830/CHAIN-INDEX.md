@@ -39,10 +39,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.1 The phone's own driver | D11.16, D11.17, D11.32, D11.33, M11.2, D15.8 |
 | · 3.2 Turnip builds that know the Adreno 830 | D1.24, D1.25, D12.19, D12.21, D12.23, D12.34, D15.20, D15.21, D17.6, D17.41 |
 | · 3.3 Qualcomm drivers from other firmware | D12.47, D12.48 |
-| · 3.4 How GameNative picks and loads a driver | D16.13, D16.14, D16.20, M16.9, D17.1, D17.5, D17.7, D17.16, M17.6 |
+| · 3.4 How GameNative picks and loads a driver | D16.13, D16.14, D16.20, D16.23, M16.9, D17.1, D17.5, D17.7, D17.16, M17.6 |
 | · 3.5 Turnip's switches | D12.36, D12.42, D17.9 |
 | 4. Per app | M1.2 |
-| · 4.1 GTA V Enhanced (DirectX 12) in GameNative | D8.27, D11.47, D12.18, D12.56, D12.57, D15.7, M15.3, D16.21, D16.22, D17.12, D17.13, D17.14, D17.16 |
+| · 4.1 GTA V Enhanced (DirectX 12) in GameNative | D8.27, D11.47, D12.18, D12.56, D12.57, D15.7, M15.3, D16.21, D16.22, D17.12, D17.13, D17.14 |
 | · 4.2 GTA V Legacy (DirectX 11) in GameNative | M14.10, D16.15, D16.16, D17.17, D17.19, D17.35 |
 | · 4.3 Ocarina of Time in Banana Native | M3.3, D11.4, D18.24, D18.27, D18.28, D18.30, D18.41, M18.13 |
 | · 4.4 NFL Street Reborn in Dolphin | M1.3, D19.2, D19.4, D19.5, D19.6, D19.8, D19.10, D19.11, D19.13, D19.15, D19.16, D19.17, D19.18, D19.19, D19.20, D19.21, D19.22, D19.27, D19.28, M19.1 |
@@ -61,9 +61,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 8.1 Announced | (by its parent section) |
 | · 8.2 The calendar, to about March 2027 | D10.40, D16.45 |
 | · 8.3 Rumours and absences | (by its parent section) |
-| · 8.4 Translation layers and apps | D13.10, D13.21, D15.26, D15.27, D18.3, D19.7 |
+| · 8.4 Translation layers and apps | D3.6, D13.10, D13.21, D15.26, D15.27, D18.3, D19.7 |
 | · 8.5 Community drivers: the newest | (by its parent section) |
-| · 8.6 The sweep of 2–3 December | D13.44, D16.23 |
+| · 8.6 The sweep of 2–3 December | D13.44 |
 | 9. Tests, cheapest first | M11.5, M12.10, M15.12 |
 | · 9.1 Read only, about 15 minutes in all | D19.23, M19.3 |
 | · 9.2 One short app run each, no measurement | D16.24, M16.10, D17.15 |
@@ -74,7 +74,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 10.3 Dolphin and NFL Street | **not cited yet** |
 | · 10.4 Measuring | **not cited yet** |
 | · 10.5 Platform and driver notes | D7.27 |
-| · 10.6 Reports 01–11 (dated note and corrections log only) | D4.39, D17.35 |
+| · 10.6 Reports 01–11 (dated note and corrections log only) | D4.39 |
 | 11. How this was checked | **not cited yet** |
 | 12. Files in this folder | **not cited yet** |
 
@@ -346,7 +346,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/silicon-architecture.md
 
 - **Title:** Adreno 830: silicon and microarchitecture, for the Galaxy Z Fold 7
-- **Labels used:** none
+- **Labels used:** [F7] [doc] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -495,7 +495,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3. Can the adb shell set debug.mesa. on a non-rooted Samsung, and can an app read it? | **not cited yet** |
 | Corrected statements for the final report | **not cited yet** |
 | Further findings the researcher missed | M12.12, D15.20 |
-| · Added 3 Dec 2026: link 12's desk reads | D12.15, D12.16, D12.21, D12.59, D12.60, D12.61, D12.62, D12.63, D12.64, D12.65, D12.66, D12.67, D12.68, D12.69, D12.71 |
+| · Added 3 Dec 2026: link 12's desk reads | D12.15, D12.16, D12.21, D12.59, D12.60, D12.61, D12.62, D12.63, D12.64, D12.65, D12.66, D12.67, D12.68, D12.69, D12.71, D12.72, D12.73, D12.74, D12.75 |
 | Sources | **not cited yet** |
 
 ### notes/verification/emulator-ecosystem.verify.md
@@ -507,7 +507,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Verdicts | D12.36, D19.4, D19.5, D19.7, D19.9, D19.12, D19.13, D19.14, D19.18, D19.19, D19.26, D19.28, D19.29, D19.30, D19.35, D19.55, M19.6 |
-| Cross-note questions | D16.20, D17.29 |
+| Cross-note questions | D17.29 |
 | · 1. Which driver GameNative uses on a Fold 7 by default | (by its parent section) |
 | · 2. Dolphin for Android's exact menu names, and whether a game INI's backend is honoured | M19.7 |
 | Corrected statements for the final report | D19.2 |
@@ -524,7 +524,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Verdicts | D10.41, D15.26, D16.23 |
 | Sweep: 2–3 December 2026 | (the file as a whole) |
-| Corrected statements for the final report | D16.23 |
+| Corrected statements for the final report | (the file as a whole) |
 | Further findings the researcher missed | (the file as a whole) |
 | Sources | (the file as a whole) |
 
@@ -581,7 +581,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/verification/stock-driver.verify.md
 
 - **Title:** Verification: The Fold 7's own Qualcomm GPU driver
-- **Labels used:** [inferred]
+- **Labels used:** [8E] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -598,7 +598,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/verification/translation-layers.verify.md
 
 - **Title:** Verification: DXVK, VKD3D-Proton and GameNative's wrapper on the Adreno 830
-- **Labels used:** [F7] [8E] [inferred] [lead]
+- **Labels used:** [F7] [8E] [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

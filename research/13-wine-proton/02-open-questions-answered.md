@@ -1,6 +1,6 @@
 # 02 · Every open question, answered
 
-> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 17 statements below were overturned by later work; each is marked where it stands.
 
 > Checked on 2 December 2026 against primary sources: the projects' own git history (tags, commits, pull-request heads and submodule pointers, read with `git`), release pages, and vendor or press pages where no code exists. *Corrected 3 Dec 2026 (questions 8 and 10 below):* the readings span 2–3 December 2026 (UTC); the YurNLator tag and Mesa main at `a41b0ca` are dated 3 Dec. Nothing here was measured on the owner's Fold 7. Where this file and the raw report ([01](01-deep-research-report.md)) disagree, this file wins; where it and [STATE.md](../STATE.md) disagree, STATE.md wins.
 >
@@ -27,9 +27,9 @@
 | 13 | Is the error-433 bug (F7 patch 0001) fixed upstream? | **No.** Wine master of 2 Dec still rejects lowercase drive letters. It has never been reported to WineHQ, and no merge request, wine-staging patch or Valve Proton branch fixes it ([03](03-error-433-upstream-and-default-build.md)) |
 | 14 | What is the state of Wine's own Android driver? | Active again in 2026. The Android front-ends do not use it |
 | 15 | Is lazy AFP upstream? Can FEX use TPIDRRO_EL0 for RDTSCP? | Lazy AFP is still only in K1r0h's `xla` branch. FEX uses TPIDRRO_EL0 only when the kernel fills it, which Android kernels do not |
-| 16 | Which of Valve's ARM64 Proton DLLs are ARM64EC, which ARM64X? | Wine's own DLLs are ARM64X; DXVK, dxvk-nvapi and vkd3d-proton are ARM64EC |
+| 16 | Which of Valve's ARM64 Proton DLLs are ARM64EC, which ARM64X? | Wine's own DLLs are ARM64X; DXVK, dxvk-nvapi and vkd3d-proton are ARM64EC. *Corrected 3 Dec 2026 (question 16 below; chain D15.43):* Wine's own DLLs, DXVK and vkd3d-proton are ARM64X; dxvk-nvapi is ARM64EC |
 | 17 | Is FEX-2612 out? | **No.** 349 commits are waiting on FEX main |
-| 18 | What is in GameNative 1.4.2? | A prerelease tag of 2 Dec with 42 merged changes. No APK found. *Corrected 3 Dec 2026:* the APK was published on 3 Dec (13:29 UTC), built from `f674209`, five commits after the tag's first target (chain O16.2) |
+| 18 | What is in GameNative 1.4.2? | A prerelease tag of 2 Dec with 42 merged changes. No APK found. *Corrected 3 Dec 2026:* the APK was published on 3 Dec (13:29 UTC), built from `f674209`, five commits after the tag's first target (chain O16.2). *Corrected again 3 Dec 2026 (chain D16.46, D16.49):* five commits after `645da3f`, where the tag pointed on 2 Dec; its first target was `0c0650e`, one commit before that. The release has two APKs, the standard one and a Quest build (question 18) |
 | 19 | Kernel version and page size? | A European Fold 7 on One UI 8.5 reports kernel 6.6.98 and 4 KB pages. The owner's phone has not been read |
 | 20 | Samsung DeX with Wine apps? | Works with GameNative on a Galaxy S25 Ultra. One UI 8.0's DeX loses controller sticks when the phone's screen turns off (fixed in 8.5) |
 
@@ -104,7 +104,7 @@
 
 - **GameNative #2520** fixes a start-up crash in adrenotools' linker-namespace bypass under Android 17 [doc]. Its author tested on a Pixel 10 Pro XL beta and says custom drivers on an Adreno phone with Android 17 are unverified (raw report, topic 8). *Corrected 3 Dec 2026 ([the Adreno 830 horizon fact-check](../adreno-830/notes/verification/horizon.verify.md), horizon-21 and finding 10):* read in the PR itself, the crash was seen on a Pixel 10 Pro XL with an Android 17 beta; the fix was tested on an AYN Odin 3 (Android 15, Adreno 830) and, as a small test program, on a Retroid Pocket 6 (Android 13). The PR says "Custom drivers on an Adreno device with Android 17 are unverified."
   - It was merged on 27 Nov 2026 (`7a79381`). It is in the `v1.4.2-prerelease` tag of 2 Dec, not in v1.4.1 [doc].
-  - No APK is attached to that prerelease [doc, see question 18]. *Corrected 3 Dec 2026 (chain O16.2):* true on 2 Dec, when the maintainer cancelled the APK build; since 3 Dec, 13:29 UTC, the release has `gamenative-v1.4.2-prerelease.apk` (and a Quest build), built from `f674209`, where the tag now points.
+  - No APK is attached to that prerelease [doc, see question 18]. *Corrected 3 Dec 2026 (chain O16.2, D16.4):* true on 2 Dec, when the release run on `645da3f` (#72) was cancelled before its release job; since 3 Dec, 13:29 UTC, the release has `gamenative-v1.4.2-prerelease.apk` (and a Quest build), built from `f674209`, where the tag now points.
 - **The shared library is still unfixed upstream** [doc]:
   - bylaws/liblinkernsbypass PR #6, "Resolve linker symbols on first use, not from a constructor", is by Henrik Rydgård (the PPSSPP developer); its commit is dated 9 Nov 2026.
   - It is not merged; the library's master is unchanged since 10 Sep 2024.
@@ -151,7 +151,7 @@
 - **Community packages** [doc]:
   - StevenMXZ's driver repository posts Qualcomm A8xx drivers v891.7 (5 Oct, marked as extracted from Honor firmware), v891.11 (23 Oct, from Xiaomi sources), v891.14 (6 Nov) and v891.17 (24 Nov).
   - These are other phones' proprietary drivers with no clear licence. This repository neither stores nor links them (the same policy as report 02, which lists the 800.51 and 842.6 packages taken from GameHub).
-- **Cost of any driver change.** It also empties Banana Native's pipeline cache (W12-7).
+- **Cost of any driver change.** It also empties Banana Native's pipeline cache (W12-7). *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `dm/gfx/vk_android/vka_pso.c` lines 141–238, read 3 Dec 2026; chain D3.21):* that holds for a new build of the phone's own driver, as a firmware update brings (W12-7): Banana Native's cache for the system driver then starts empty. A custom driver keeps a cache file of its own, so trying one starts that driver's cache empty and leaves the system driver's alone; switching back starts warm [doc].
 
 ## 8. Current versions of the other Android front-ends
 
@@ -197,7 +197,7 @@ None of these changes the choice of GameNative for the Fold 7. DroidDeck remains
 
 ## 10. Mesa's A8xx state and the newest Turnip builds
 
-**Answer: Mesa 26.3.0 has the 8 October KGSL fixes for how Turnip waits on the GPU. Most A8xx fixes since mid-October are only on Mesa main and in community builds. For DirectX 12 on the Fold 7, prefer Turnip Gen8 V38 or newer over V30.**
+**Answer: Mesa 26.3.0 has the 8 October KGSL fixes for how Turnip waits on the GPU. Most A8xx fixes since mid-October are only on Mesa main and in community builds. For DirectX 12 on the Fold 7, prefer Turnip Gen8 V38 or newer over V30.** *Corrected 3 Dec 2026 (chain C12.3):* not "prefer". V38 is probed beside V30 before Enhanced's first start and gets its own game A/B later, but V30 starts the game: a passing probe makes a driver eligible, not better. The whole order is under "What it means for the Fold 7" below.
 
 **Releases.** The 26.3 branch point was 15 Oct; 26.3.0 was tagged on 9 Nov and 26.3.1 on 18 Nov; 26.2.8 on 25 Nov. Main (27.0-devel) was at `a41b0ca` on 3 Dec 00:54 UTC [doc: gitlab.freedesktop.org].
 
@@ -224,7 +224,7 @@ None of these changes the choice of GameNative for the Fold 7. DroidDeck remains
 
 | Build | Date | What it is |
 |---|---|---|
-| StevenMXZ Turnip Gen8 **V38** / v27.0.0-R1 | 19 Oct 2026 | whitebelyash's `turnip/gen8` stack plus Mesa main (27.0.0) and WinNative patches; for A840, A830, A829, A825, A810; Vulkan 1.4.363 |
+| StevenMXZ Turnip Gen8 **V38** / v27.0.0-R1 | 19 Oct 2026 | whitebelyash's `turnip/gen8` stack plus Mesa main (27.0.0) and WinNative patches; for A840, A830, A829, A825, A810; Vulkan 1.4.363. *Corrected 3 Dec 2026 (chain D12.62, D12.63):* the release holds two A8xx zips from two build recipes, both on Mesa main's `f28352d117` (19 Oct). The plain one adds five common KGSL and A8XX fixes (a zero-timeout poll among them), the `turnip/gen8` stack and 64 KiB compute shared memory; the Patched one is the recipe behind the release note's "Winnative patchs/hacks", with gralloc and mesh-shader emulation and no gen8 stack [doc]. GameNative's V38 zip is 2,765,405 bytes, the plain zip's size, not the Patched one's (2,805,553), so it is most likely the plain build [inferred] |
 | StevenMXZ Gen8 **V39** / v27.0.0-R2 | 7 Nov 2026 | Adds unmerged patches for AAA games and speed (the author suggests the unpatched build if it misbehaves); Vulkan 1.4.367 |
 | StevenMXZ **v40** / v27.0.0-R3 | 23 Nov 2026 | One driver for A6xx, A7xx and A8xx with all patches built in; Vulkan 1.4.368 |
 | Banners-Turnip **v27.0.0-20261202**, A8xx zip | 2 Dec 2026 | Mesa main `3d0986d`; the gen8 stack, WinNative's mesh-shader emulation and wave32, and three GPU-hang fixes; CI-checked, not device-tested |
@@ -232,10 +232,10 @@ None of these changes the choice of GameNative for the Fold 7. DroidDeck remains
 StevenMXZ's repository is now called `Adreno-Tools-Drivers`. whitebelyash's own CI tags stop at `tu_v30`–`tu_v32` (commits of 29 Jul 2026); his gen8 stack now lives in `whitebelyash/mesa-unified`.
 
 **What it means for the Fold 7** [inferred]:
-- GameNative's "Turnip Gen8 V38" is StevenMXZ's V38. Built after 8 Oct from Mesa main, it carries the KGSL wait fixes.
+- GameNative's "Turnip Gen8 V38" is StevenMXZ's V38. Built after 8 Oct from Mesa main, it carries the KGSL wait fixes. *Corrected 3 Dec 2026 (chain D12.63, D12.69):* its base, Mesa main `f28352d117` of 19 Oct, has the 8 October KGSL wait-any change, and its build recipe adds a zero-timeout poll; it lacks the 21 Nov repair of that change (`baa85bd`, !46332) and the 24 Nov private-memory fix (`791d6d0`) [doc].
 - "Turnip Gen8 V30", GameNative's default for Adreno 8xx, is a build of about 1 May 2026 (FPS research 04). It predates those fixes and Mesa 26.1's A830 enablement. *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), section 3.2):* V30 is the default for the Adreno 830–839 only, and its source already has the Adreno 830 entry (UBWC 5 and 6, LRZ on). It does lack the 8 October KGSL wait fix, which V38 has.
-- The DirectX 12 probe passed on V30 [F7]. *Corrected 3 Dec 2026 (chain D8.27):* the pass is [F7]; V30 is the set-up as recorded, since the probe's file names no driver, only a "gen8" mark.
-- Before Enhanced's first start, run the probe once on V38 (ENHANCED.md step 5); if it passes, use V38 for Enhanced. *Corrected 3 Dec 2026 ([ENHANCED.md](../../kit/wine/ENHANCED.md), step 2):* that run is item 5 of its step 2, "run the probe"; its step 5 is "play". Keep the A/B for Legacy (DX11) as FPS research 04 describes.
+- The DirectX 12 probe passed on V30 [F7]. *Corrected 3 Dec 2026 (chain D8.27):* the probe passed [F7], on V30 as the set-up was recorded. The file names no driver: its `TU_DEBUG=noconform,nolrz`, which GameNative sets for a "gen8" driver name, is the only mark of one.
+- Before Enhanced's first start, run the probe once on V38 (ENHANCED.md step 5); if it passes, use V38 for Enhanced. *Corrected 3 Dec 2026 ([ENHANCED.md](../../kit/wine/ENHANCED.md), step 2):* that run is item 5 of its step 2, "run the probe"; its step 5 is "play". Keep the A/B for Legacy (DX11) as FPS research 04 describes. *Corrected again 3 Dec 2026 (chain C12.3, O12.1, O12.2, O17.6):* a pass does not make V38 Enhanced's driver. GTA V follows one driver order. Before Enhanced's first start, run the probe on V30, V38 and a Banners-AIO build of 24 Nov 2026 or later (R3 optional; the probe list also has System and V30 with `FD_DEV_FEATURES=supports_double_threadsize=0`); a driver that fails a must line (12_0, tiled buffer and texture lines ok) is out. V30 starts the game, since a pass makes a driver eligible, not better. Then one A/B, V30 against that Banners-AIO with `nolrz` set the same on both; V38's own game A/B follows. System is only Legacy's DirectX 11 fallback. V38's later Mesa (the 8 October KGSL wait fixes) is why it is in the probe list and gets its own game A/B; it does not make it the first driver.
 
 ## 11. FEX against Box64 on a Snapdragon 8 Elite
 
@@ -275,7 +275,7 @@ This is a lead for the future, nothing to act on.
 ## 15. Lazy AFP, and RDTSCP through `TPIDRRO_EL0`
 
 **Lazy AFP is still out of tree** [doc]:
-- `K1r0h/FEX`, tag `FEX-2611.1-xla` (27 Nov 2026), is FEX-2611.1 plus "lazy AFP" for ARM64EC (FPCR writes cut from 7.3 % to 0.75 % of process CPU in FFXIV), two SSE shuffle optimisations and a perf map.
+- `K1r0h/FEX`, tag `FEX-2611.1-xla` (27 Nov 2026), is FEX-2611.1 plus "lazy AFP" for ARM64EC (FPCR writes cut from 7.3 % to 0.75 % of process CPU in FFXIV), two SSE shuffle optimisations and a perf map. *Corrected 3 Dec 2026 (the tag's commit `56435ea`, read with git; chain D13.19, D4.14):* the commit is dated 28 Nov 2026, 03:36 UTC, and the fork's repository is now named FEX-xla [doc].
 - It is built for XIVLauncher-Android and imports there as a zip. It is not a GameNative `.wcp`.
 - Upstream FEX main has no lazy-AFP commit.
 - K1r0h's SHUFPS→PSHUFD lowering *was* merged upstream as FEX PR #6169 on 26 Nov, so it will be in FEX-2612.
@@ -290,10 +290,10 @@ Android kernels do not fill it [inferred], so on the Fold 7 these instructions k
 
 From Valve's Proton 11 `Makefile.in` (branch `proton_11.0`, which is tag `proton-11.0-3`) [doc]:
 - The ARM64 build adds `aarch64-unix`, `aarch64-windows` and `arm64ec-windows`. Wine is configured with `--enable-archs=arm64ec,aarch64,…`, so Wine's own DLLs are ARM64X (ARM64EC and ARM64 code in one file).
-- DXVK, dxvk-nvapi and vkd3d-proton are built for `i386`, `x86_64` and `arm64ec`. On ARM64 they are **ARM64EC, not ARM64X**.
+- DXVK, dxvk-nvapi and vkd3d-proton are built for `i386`, `x86_64` and `arm64ec`. On ARM64 they are **ARM64EC, not ARM64X**. *Corrected 3 Dec 2026 (https://github.com/ValveSoftware/Proton at `e78e123`, tag `proton-11.0-3`: `Makefile.in` lines 736–737, 764–769 and 861–862; commits `784ab1c` and `d5b5b76`; read 3 Dec 2026; chain D15.43):* DXVK (since `784ab1c`, 23 Jul 2026, "makefile: Build DXVK as ARM64X modules on ARM64.") and vkd3d-proton (since `d5b5b76`, 6 Aug 2026) get `-marm64x` in their arm64ec target's CFLAGS and LDFLAGS, so both are ARM64X: ARM64 and ARM64EC code in one file. Only dxvk-nvapi stays plain ARM64EC [doc].
 - Compiler flags: `-march=armv8.2-a -mtune=cortex-x3`.
 
-A pure ARM64 Windows program cannot load ARM64EC graphics DLLs (report 05).
+A pure ARM64 Windows program cannot load ARM64EC graphics DLLs (report 05). *Corrected 3 Dec 2026 (chain L2.12, L15.18, L13.24):* that holds for dxvk-nvapi only. By format such a program could load Valve's DXVK and vkd3d-proton; no run has checked this [inferred]. Valve's Proton reaches the phone only through DroidDeck, and 11.0-3's vkd3d-proton (`b5cecb2`) still lacks the hook fix of question 1, so GTA V Enhanced's hook still crashes in its ARM64X code there [inferred].
 
 ## 17. FEX-2612
 
@@ -309,7 +309,7 @@ GameNative's gn series has to be rebased before the app can offer it [inferred].
 
 ## 18. GameNative 1.4.2
 
-**Answer: a prerelease tag only.**
+**Answer: a prerelease tag only.** *Corrected 3 Dec 2026 (chain D16.4, D16.46, D16.49; the release page, GameNative's release runs #72 and #73, the downloaded APK and `git log 645da3f..f674209`, read 3 Dec 2026):* true of 2 Dec only: the release run on `645da3f` (#72) was cancelled before its release job, so the page was the bare tag. Since 3 Dec the tag points at `f674209`, five commits on (#2554, #2555, #2558, #2560, #2561; 47 after v1.4.1). The release has two APKs, built there by run #73 at 13:29 UTC: `gamenative-v1.4.2-prerelease.apk` (SHA-256 `3ad48ad9831e4e49c1de856ed9d9e463856d030825f3f26b442e93c7fd7ed12b`) and the Quest headsets' `-legacy-xr` build [doc].
 - `v1.4.2-prerelease` is commit `645da3f`, tagged on 2 Dec 2026 at 15:24 UTC [doc].
 - It has 42 merged changes after v1.4.1, counting the version bump [doc], including:
   - #2520 (Android 17);
@@ -334,3 +334,11 @@ GameNative's gn series has to be rebased before the app can offer it [inferred].
 - On a Galaxy S25 Ultra in DeX, GameNative with Turnip ran older and lighter PC games well [8E report: Android Authority, 14 Aug 2026].
 - One UI 8's rebuilt DeX stops a controller's analog sticks as soon as the phone's own screen turns off; keyboard and mouse keep working. Samsung fixed this in One UI 8.5 [8E report].
 - The owner's phone is on One UI 8.0 (W12-4), so expect that bug in DeX [inferred].
+
+## Added 3 Dec 2026 (chain link 15)
+
+Where the desk read behind chain link 15's [D15.38, D15.40 and D15.41](../../chain/15-vkd3d-proton.md) was made: the files, lines, blobs and hashes, moved here so that the link stays within its size. All were read on 3 December 2026; nothing was run.
+
+- **GameNative's manifest and package names (D15.38)** [doc]. `manifest.json` at `7db6dde` (PR #2343's merge, 4 Nov 2026), `645da3f` and `f674209` (git). At `f674209`, under `app/src/main/java/`: `com/winlator/contents/ContentsManager.java` lines 582–584 (an installed package is named type-versionName-versionCode) and 613–641; `app/gamenative/utils/ManifestComponentHelper.kt` lines 81–89; `app/gamenative/ui/screen/xserver/XServerScreen.kt` lines 6244–6248 and 6605–6631. https://github.com/utkarshdalal/GameNative/pull/2343: its title change and an outdated review thread, read through the research fetch tool.
+- **Where the container's DXGI comes from (D15.40)** [doc]. GameNative `f674209`, under `app/src/main/java/app/gamenative/`: `ui/screen/xserver/XServerScreen.kt` lines 6529–6555 and 6605–6631 (the first range is lines 6524–6550 at `14c5905`); `utils/downloader/DXWrapperDownloader.kt` lines 46–66.
+- **The header reads (D15.41)** [doc]. GameNative `f674209` and `14c5905`, `app/src/main/assets/dxwrapper/`: `dxvk-2.4.1-gplasync.tzst` (blob `8dee4f2`), `dxvk-2.6.1-gplasync.tzst` (`f69e96a`) and `vkd3d-2.14.1.tzst` (`c5f61b1`), the same blobs at both commits. From https://github.com/Arihany/WinlatorWCPHub/releases/download/: `DXVK/dxvk-3.1.1.wcp` (sha256 `c6ef2fc8…`), `DXVK-GPLASYNC/dxvk-gplasync-2.7.1-1.wcp` (`e905591a…`) and, as the control, `DXVK-ARM64EC/dxvk-arm64ec-3.1.1.wcp` (`f3765e35…`). Read with a Python PE reader and llvm-readobj 18.1.3. The control, which is not in GameNative's list, also says machine 0x8664, but it has a CHPE metadata pointer and `.hexpthk` and `.a64xrm` sections, and llvm-readobj 18 prints it as ARM64EC (0xA641).

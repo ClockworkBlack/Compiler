@@ -26,7 +26,10 @@
       "backend": "gamenative",
       "status": "fallback",
       "launch": {"custom_game_exe": "<OoT: Recompiled's .exe as GameNative shows it>"},
-      "settings_in_app": ["OoT: Recompiled (N64Recomp) ships Windows x64 only and renders through D3D12 (VKD3D-Proton); untested under FEX"],
+      "settings_in_app": [
+        "OoT: Recompiled (N64Recomp) ships Windows x64 only and renders through D3D12 (VKD3D-Proton); untested under FEX",
+        "If tried, start it as the DirectX 12 probe ran on 2 Dec 2026: the game's menu › Edit container › Graphics: DX Wrapper VKD3D; VKD3D Version 3.1; VKD3D Feature Level 12_0; Graphics Driver Wrapper; Graphics Driver Version Turnip Gen8 V30. That set-up has ray tracing tier 0, so RT64's ray-traced lighting stays off (untested; added 3 Dec 2026, chain L2.16, C12.2, D8.27)"
+      ],
       "frame_pacing": {"refresh_hz": 120, "user_cap": 60}
     }
   ],

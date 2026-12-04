@@ -11,7 +11,7 @@ What Turnip finds when an app loads it on the owner's Fold 7: Samsung's kernel G
   - a KGSL alpha bug on every A8xx phone;
   - a "One UI" switch that only applies to the Adreno 740;
   - two default GameNative switches that behave differently from what their names suggest.
-- Your own DirectX 12 probe shows what GameNative's default Turnip (V30) gives this phone today **[F7]**. *Corrected 3 Dec 2026 (chain D8.27):* the run is [F7]; that it ran on V30 comes from the set-up as recorded, since the probe's file names no driver, only a "gen8" mark.
+- Your own DirectX 12 probe shows what GameNative's default Turnip (V30) gives this phone today **[F7]**. *Corrected 3 Dec 2026 (chain D8.27, D12.56):* the run is [F7]; that it ran on V30 is the set-up as recorded. The probe's file names no driver: its `TU_DEBUG=noconform,nolrz`, which GameNative sets for a driver whose name has "gen8", is the only mark of one (the file holds no "gen8" string). Its numbers, the 11,327 MB heap among them, point to Turnip **[inferred]**.
 
 ## 1. What Turnip finds in Samsung's kernel
 
@@ -97,7 +97,7 @@ From `adreno-gpulist.h`, `adreno.c` and `adreno_gen8.c` of Samsung's SM8750 KGSL
 
 ## 6. What your own probe says about Turnip on this phone
 
-The DirectX 12 probe of 2 December ran in GameNative with the **Wrapper** driver and **Turnip Gen8 V30** **[F7]** (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`). *Corrected 3 Dec 2026 (chain D8.27):* the driver is the set-up as recorded; the file itself names no driver, only a "gen8" mark (its 11,327 MB heap is Turnip's):
+The DirectX 12 probe of 2 December ran in GameNative with the **Wrapper** driver and **Turnip Gen8 V30** **[F7]** (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`). *Corrected 3 Dec 2026 (chain D8.27, D12.56):* [F7] holds for the run; the driver is the set-up as recorded. The file itself names no driver: its `TU_DEBUG=noconform,nolrz`, which GameNative sets for a driver whose name has "gen8", is the only mark of one, and its 11,327 MB heap points to Turnip **[inferred]**:
 
 | Probe line | Reading | What it tells about the driver |
 |---|---|---|
@@ -116,6 +116,6 @@ The 128-lane reading is the one finding here that could matter to GTA V Enhanced
 ## 7. How to tell which driver really ran
 
 - **Banana Native** prints `[RED] custom GPU driver <name> did not take` when a picked driver silently falls back to the system one, and logs the driver ID and version. Driver ID 8 with a version starting `0x8032` is Qualcomm's; Turnip is driver ID 18 ([fps notes](../fps/notes/ocarina-adreno830-driver-mesh.md), [objects 03](../objects/03-settings-profile.md)) **[doc]**.
-- **Turnip builds from 30 November on** call the GPU "Turnip Adreno (TM) 830". A suffix " (raytracing disabled)" means the kernel fuse said no **[doc]**.
+- **Turnip builds from 30 November on** call the GPU "Turnip Adreno (TM) 830". A suffix " (raytracing disabled)" means the kernel fuse said no **[doc]**. *Corrected 3 Dec 2026 (chain D12.72, D12.73):* only builds that carry Mesa's !46694 have the prefix: Banners-Turnip from v27.0.0-20261130-r4 on. Banners' -r3 (also of 30 Nov), R3 (tag `v40`) and V38 print "Adreno (TM) 830", and V30 "Adreno (TM) 830 ()", so for them the name does not prove the driver: read the wave lanes, the heap and GameNative's "Falling back to System driver" log line too ([06](06-test-plan.md), section 1). In V30 the suffix also appears if the kernel query fails; the probe's name lacks it, so the fuse most likely reads on **[inferred]**.
 - **GameNative:** the DirectX 12 probe or a DXVK HUD shows the adapter name. The `vkd3d` log in `Download/F7` also names it.
 - **`adb shell dumpsys SurfaceFlinger | grep -i GLES`** shows the **system** driver only. It never shows an app's Turnip.

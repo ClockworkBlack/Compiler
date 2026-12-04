@@ -8,7 +8,7 @@ For the owner's apps on the SM-F966U1, with the menu paths as the apps name them
 |---|---|---|---|
 | GameNative, GTA V Legacy and Enhanced | **Wrapper + Turnip Gen8 V30** (GameNative's default) | One A/B against a current build, once the game runs | V30 passed the DirectX 12 probe **[F7]** but misses six months of A830 and KGSL fixes ([03](03-community-builds.md)) |
 | Banana Native, Ocarina (Switch 2) | **System** (Qualcomm) | Test arm only | The best Turnip measured on this chip is about 20% slower at Kokiri **[8E]**. *Corrected 3 Dec 2026 (section 2 below):* measured on an AYN Odin 3, a fan-cooled handheld, not a Fold 7 **[8E: AYN Odin 3]** |
-| Dolphin, NFL Street Reborn | **System**, Vulkan backend | Only to clear a glitch | Same advice in this kit's Dolphin template and in a 2026 handheld guide **[other]** |
+| Dolphin, NFL Street Reborn | **System**, Vulkan backend | Only to clear a glitch. *Corrected 3 Dec 2026 (chain C12.2, C19.3, O19.2):* also the last arm of NFL Street's driver A/B; keep Turnip only if it clears a glitch or clearly wins | Same advice in this kit's Dolphin template and in a 2026 handheld guide **[other]** |
 | Ship of Harkinian | The app's default | None | No driver choice is documented |
 | Termux / Linux builds | lfdevs or Termux Mesa | The only driver there | Not adrenotools: a system Mesa inside the container |
 
@@ -56,7 +56,7 @@ Which driver to import, in order: a **Banners-Turnip "Banners-AIO"** zip dated 2
   - On an AYN Odin 3, Turnip v27.0.0-R3 needed 46 ms of GPU time at Kokiri against about 38 ms on Qualcomm's system driver **[8E]**.
   - In Hyrule Field on a POCO F7 Ultra, Qualcomm 891.14 ran 25.6 fps and Turnip Gen8 V39 ran 22.5 **[8E]**.
   - Both are in [fps notes](../fps/notes/ocarina-adreno830-driver-mesh.md).
-- **Where the setting is:** the game page's **Performance** tab › **GPU driver**: **System**, or tap **Recommended**. Banana Native's own docs also list **Settings › GPU driver** and **Game settings › Performance › Speed › GPU driver** ([objects 03](../objects/03-settings-profile.md)) **[doc]**.
+- **Where the setting is:** the game page's **Performance** tab › **GPU driver**: **System**, or tap **Recommended**. Banana Native's own docs also list **Settings › GPU driver** and **Game settings › Performance › Speed › GPU driver** ([objects 03](../objects/03-settings-profile.md)) **[doc]**. *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `android/app/src/main/java/dev/nxnative/android/GameSettings.java` lines 45–48, 353, 427 and 1031–1046 and `MainActivity.java` lines 893–894, read 3 Dec 2026; chain D3.22, D18.12, D18.18):* for one game, tap its tile (the app calls that page Game settings) › **Performance** › **Speed** › **GPU driver**: **Recommended (System)** or **System (the phone's own driver)**; the **Recommended** card at the top of the same tab sets it too. The main screen's **Settings › System › GPU driver** installs drivers and picks for all games, but a game's own pick and the recommended driver come first, so it does not move Ocarina on this phone: there the recommendation is the system driver, as driver 0x80320027 passes its 0x80320000 gate.
 - **If you test Turnip anyway**, use R3, the build Banana Native measured on an A830, with default settings. Expect:
   - **a new pipeline cache** on the first start;
   - **slower warm-up:** Turnip compiles one background pipeline at a time, against up to four on Qualcomm's driver **[doc]**;

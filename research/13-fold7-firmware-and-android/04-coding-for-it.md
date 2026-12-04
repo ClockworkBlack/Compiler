@@ -1,16 +1,16 @@
 # 04 Coding for it
 
-> *Corrected 3 Dec 2026:* 1 statement below was overturned by later work; it is marked where it stands.
+> *Corrected 3 Dec 2026:* 6 statements below were overturned by later work; each is marked where it stands.
 
 How to write, build, install and profile code for the Fold 7 without root: the Chromebook setup, the CPU and GPU, the Android rules that apply to game runners, and Samsung's tools. Checked text; each claim's check is in [07-verification-ledger.md](07-verification-ledger.md).
 
-**The short version:** build with NDK r29 or newer if you use `-mcpu=oryon-1`; design Vulkan for Vulkan 1.3.284 and the Adreno's tile memory; handle fold and unfold by recreating the surface and swapchain; Play now wants target API 36; and `adb install -d` only downgrades debuggable apps.
+**The short version:** build with NDK r29 or newer if you use `-mcpu=oryon-1`; design Vulkan for Vulkan 1.3.284 and the Adreno's tile memory; handle fold and unfold by recreating the surface and swapchain; Play now wants target API 36; and `adb install -d` only downgrades debuggable apps. *Corrected 3 Dec 2026 (chain D10.53):* for `-mcpu=oryon-1` build with NDK r30 (`30.0.16248370`, the 2026 LTS): r29 has the CPU but has been unsupported since 8 Sep 2026.
 
 ## 4.1 The Chromebook
 
 - **Android Studio** is officially supported on ChromeOS through its Linux container; Google recommends an Intel Core i5-class Chromebook or better, and support on ARM Chromebooks is not clear [doc: developer.android.com]. The ChromeOS download is a `.deb` package.
-- **SDK pieces:** Platform-Tools (adb), CMake, and an NDK. Use **NDK r29 or newer** for `-mcpu=oryon-1` (chapter 03); r30 is current. Read the exact version string from the SDK Manager and pin that; the first draft's `30.0.16248370` is unconfirmed.
-- **Gradle:** Android Gradle plugin 9.1.1 needs JDK 17 and Gradle 9.3.1 and defaults to NDK 28.2.13676358, so set `ndkVersion` explicitly when you need r29+; AGP 9.4 needs Gradle 9.6.0 and supports API 37 [doc: AGP release notes].
+- **SDK pieces:** Platform-Tools (adb), CMake, and an NDK. Use **NDK r29 or newer** for `-mcpu=oryon-1` (chapter 03); r30 is current. Read the exact version string from the SDK Manager and pin that; the first draft's `30.0.16248370` is unconfirmed. *Corrected 3 Dec 2026 (the NDK wiki's `Home.md` and `Unsupported-Downloads.md`; chain D10.53):* the first draft was right. Pin `ndkVersion "30.0.16248370"` (r30, the 2026 LTS); r29, r28c and r27d are on the NDK's unsupported list.
+- **Gradle:** Android Gradle plugin 9.1.1 needs JDK 17 and Gradle 9.3.1 and defaults to NDK 28.2.13676358, so set `ndkVersion` explicitly when you need r29+ (*corrected 3 Dec 2026*, chain D10.53: set it to `30.0.16248370`, r30; the default 28.2.13676358 is r28c, itself on the unsupported list); AGP 9.4 needs Gradle 9.6.0 and supports API 37 [doc: AGP release notes].
 - **Wireless debugging, step by step:**
   1. Settings › About phone › Software information › tap **Build number** seven times (this shows Developer options).
   2. Settings › Developer options › **Wireless debugging** › on.
@@ -23,10 +23,10 @@ How to write, build, install and profile code for the Fold 7 without root: the C
 
 - **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].
 - **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7: Geekbench, Jul 2025].
-- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it.
+- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), "The phone"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.
 - **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.
 - **Compiler flags:**
-  - `-mcpu=oryon-1` with NDK r29 or newer;
+  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);
   - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;
   - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].
 - **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7].

@@ -65,7 +65,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 02-gold-flash.md
 
 - **Title:** 02. Objects that turn gold, then back to normal
-- **Labels used:** none
+- **Labels used:** [F7]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

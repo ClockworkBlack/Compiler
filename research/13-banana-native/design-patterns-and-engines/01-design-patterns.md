@@ -63,7 +63,7 @@ How to read this section: **Source** is what the research read on 2 Dec 2026. Wh
 ## P7. Readiness check
 
 - **What:** a checklist of what the phone is missing, with one-tap fixes.
-- **How:** Settings › **Readiness check** [doc].
+- **How:** Settings › **Readiness check** [doc]. *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `MainActivity.java` lines 902–905, read 3 Dec 2026; chain D18.21):* it is under Settings › Help › **Readiness check**.
 - **Prior art:** Steam Deck Verified's per-check results; RetroArch's core info "required BIOS" check.
 - **Shell or engine:** **shell.** Most checks can be read from outside the engine: All files access, free storage, RAM, the driver version through `dumpsys SurfaceFlinger` or `vulkaninfo`, and thermal status. The shell should run one readiness check across all engines before launch [inferred]. (*Repository note:* `f7 doctor` already covers part of this.)
 

@@ -16,6 +16,9 @@
 > - Anka issue #16 is a chip-ID problem that does not apply to the Fold 7 (corrected 3 December 2026: its readiness check passed; the maintainer reads it as the game's own code, like #12 on an Adreno 830)
 > - Android's KGSL kernel driver has no AQE query, so a native mesh path that needs the AQE is not available on a stock Fold 7 (corrected 3 December 2026 by the [Adreno 830 report](adreno-830/README.md), section 2: KGSL has its own AQE query, and the kernel sources enable the AQE on the 830; the one native path was never tested on an 830, so there are still no native mesh shaders to use on this phone)
 > - Samsung RAM Plus is compressed RAM, not storage swap (corrected 3 December 2026 by [report 13, firmware and Android](13-fold7-firmware-and-android/06-open-questions-answered.md), answer 18: it is zram, and the same-chip kernel can also write compressed pages back to storage; which the owner's phone does is unread)
+> - Banana still has to finish a per-driver pipeline cache and a recorded-pipeline prewarm list (corrected 3 December 2026: v0.3.54 already keeps one cache and one prewarm list per driver, and builds the list's pipelines ahead at every start; only the "while charging and idle" timing is not taken up; §3.4, chain D3.21, D18.44)
+> - With Hold 60 fps off, Banana's frame step drops a 30 fps cap to 20 fps (3 vsyncs) when frames run long (corrected 3 December 2026: only from a 60 cap; at a 30 cap the hold stays at 2 vsyncs and late frames show late, an uneven 20–29 fps; chain D7.33, D7.34)
+> - Fold and unfold are untested on either runner (corrected 3 December 2026: Banana's F7 build went on through one unfold in the 23:30 session of 1 December; Anka is untested; report 12, 01, section 4; chain D18.27)
 
 > Research report compiled on November 30, 2026, as a follow-up to [report 01](01-windows-pc-games-on-galaxy-z-fold-7.md), [report 02](02-cutting-edge-fixes-build-vs-use-roadmap.md), [report 03](03-running-recompiled-ports-and-open-questions.md), [report 04](04-native-arm64-builds-vs-avx-translation.md), [report 05](05-day-one-system-for-new-recompilations.md) and [report 06](06-switch-2-games-natively-alongside-windows-stack.md). Lightly edited for this repository: quotations were shortened or paraphrased, first-person phrasing and the names of look-alike forks were removed, and the source list was appended at the end. Game files are out of scope. Nothing derived from a game may ever be published: no packs, shaders, caches or built game packages. General information, not legal advice.
 
@@ -55,8 +58,8 @@ Every number is labelled **[M]** (measured, with its source named), **[E]** (an 
 | 3 | **Draw distance Medium/50** (draws 3,018 → 1,885; GPU 33.4 → 24.7 ms in Castle Town market) **[M, Adreno 840]** | Banana (exists); port to Anka | +4–8 fps in towns and fields **[E]** | also cuts memory |
 | 4 | **Anka on the stock driver**: remove the placed-map dependency (port Banana's exported-alias fallback; design in §3.2) | Anka (new work) | from about 14 fps on Turnip **[M, POCO F8 Pro]** to about 22–28 fps **[E]** | same |
 | 5 | **12 GB profile** (§3.3): RAM saver Strong, partial pool placement at 64 MiB, a cap on the pipeline-compile memory peak, a lower image-cache cap, the map-count gate | both | n/a | fewer low-memory kills; target: no kill in a 30-minute session **[E]** |
-| 6 | **Per-driver pipeline cache + prewarm list + Prepare on a PC** | both | first start drops from minutes of 1–20 fps to under 90 s **[E]** | same |
-| 7 | **Adaptive 30/24 cap from ADPF thermal headroom**; 120 Hz panel with a 30 fps cap and frame pacing | both | steadier 30 → 24 than the 30 → 20 drop that 3-vsync pacing causes **[E]** | same |
+| 6 | **Per-driver pipeline cache + prewarm list + Prepare on a PC** (*Corrected (3 Dec 2026):* Banana v0.3.54 already has all three: the cache and the list in §3.4, Prepare on a PC since v0.2.0) | both | first start drops from minutes of 1–20 fps to under 90 s **[E]** | same |
+| 7 | **Adaptive 30/24 cap from ADPF thermal headroom**; 120 Hz panel with a 30 fps cap and frame pacing | both | steadier 30 → 24 than the 30 → 20 drop that 3-vsync pacing causes **[E]** (*Corrected (3 Dec 2026):* at a 30 cap Banana's frame step never drops to 20: a late frame shows at the panel's next refresh, unevenly under 30; only from a 60 cap does the hold rise to 3 vsyncs; chain D7.33) | same |
 | 8 | Native A8xx mesh shading in Turnip (with AQE) | Turnip | uncertain on an A830 with KGSL; **don't plan around it this quarter** | — |
 
 **Expected outcome:**
@@ -181,7 +184,7 @@ How much dedicated GPU memory the Adreno 830 has is described differently by dif
   - **Does** expose `VK_ANDROID_external_memory_android_hardware_buffer` and `VK_KHR_map_memory2`.
 - The "0800.64.8" of reports 02 (§2.3) and 03 (B1) is consistent with 512.800.64 (Corrected (3 Dec 2026): this line credited it to report 06).
 - **Firmware caveat (new).** SamFW lists an Android 17 / One UI 9 build for the US model (SM-F966U) dated September 2026, and SamMobile lists Android 17 builds for it in October and November 2026. A phone on those builds may carry a different driver.
-- **Check on the device:** Banana's Settings › Readiness check prints `driver.version=0x…`. Confirm it is ≥ `0x80320000`, and note whether "placed maps" reads "no (exported alias)".
+- **Check on the device:** Banana's Settings › Help › Readiness check prints `driver.version=0x…` (*Corrected (3 Dec 2026):* it said Settings › Readiness check; Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `MainActivity.java` lines 902–905, read 3 Dec 2026; chain D18.21). Confirm it is ≥ `0x80320000`, and note whether "placed maps" reads "no (exported alias)".
 
 **How Banana runs without placed maps.** `vka_fd_alias.h`: on a driver without the extension, guest pools are allocated as exportable memory, and the host maps the memory's file descriptor at the guest address. Joins and compaction have dedicated paths (`join_alias`). Known limits: compaction must skip alias segments (fixed after v0.3.1), and alias pieces are never re-merged (open). Banana needed this: on its early versions (v0.2.1–v0.2.3) a Galaxy S25 Edge user reported that the app warned the extension was missing on the stock driver and that the game would show a black screen (issue #34).
 
@@ -280,6 +283,8 @@ How much dedicated GPU memory the Adreno 830 has is described differently by dif
 - Log the (vertex shader, fragment shader, state) tuples actually used during play into `prewarm.tsv` on the device.
 - While charging and idle, a background job builds the missing ones one at a time on Turnip, or two at a time on the system driver.
 
+*Corrected (3 Dec 2026):* for Banana this is done in v0.3.54. It keeps one pipeline cache file per driver (`vk_pipelines[-<driver>]-fp0.bin`, a custom driver named by its folder), and a file whose header names another driver build is dropped; no other driver's file is deleted on a switch. It also keeps a per-driver prewarm list of the pipeline keys earlier runs used (`vk_pipelines-<driver>.keys`, `vk_pipelines-system.keys` for the phone's own driver) and builds those pipelines ahead at every start, on 4 background threads; the default is off only on Qualcomm drivers before 512.800, so this phone's 512.800.39 gets it. Only the "while charging and idle" timing is not taken up (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `dm/gfx/vk_android/vka_pso.c` lines 141–238, 1005–1011 and 1284–1289, `vka_fpenv.h` lines 47–58, read 3 Dec 2026; chain D3.21, D18.44, C3.7).
+
 **Offline SPIR-V optimisation.** Mixed results: Banana's NoContraction and branchless helpers helped Turnip a lot, and Qualcomm's compiler rejects some valid SPIR-V. Don't run `spirv-opt -O` blindly; keep per-driver adaptations.
 
 **Prepare farm (design):**
@@ -303,7 +308,7 @@ How much dedicated GPU memory the Adreno 830 has is described differently by dif
 **Pacing:**
 
 - At 120 Hz, a 30 fps cap gives 4 vsyncs per frame, and 24 or 40 fps give 5 or 3: all are clean divisors.
-- Banana notes that with "Hold 60 fps" off the frame step holds 3 vsyncs (20 fps) until the frame costs under about 33 ms. A 24 fps (5-vsync) step would be a better fallback than 20.
+- Banana notes that with "Hold 60 fps" off the frame step holds 3 vsyncs (20 fps) until the frame costs under about 33 ms. A 24 fps (5-vsync) step would be a better fallback than 20. (*Corrected (3 Dec 2026):* only from a 60 cap: the hold can reach 3 vsyncs (20 fps) and returns to 2 after 30 frames within 28.3 ms, 0.85 of 2 vsyncs, in v0.3.54. At a 30 cap the hold stays at 2 and late frames show late, an uneven 20–29 fps; chain D7.33, D7.34.)
 - **Proposed:** add a 24 fps option and use Android Frame Pacing or `ANativeWindow_setFrameRate` at 120.
 
 **Thermal-adaptive cap (new, S):**
@@ -400,7 +405,7 @@ How much dedicated GPU memory the Adreno 830 has is described differently by dif
 
 - **Software version:** check it first. Firmware trackers list Android 17 / One UI 9 builds for the US model, and everything driver-related in these reports was written against Android 16.
 - **Aspect ratio:** the inner screen is 2184×1968 (about 10:9), so use Banana's Aspect ratio **10:9 or Screen shape**. The HUD stays 16:9 in the centre. The cover screen (2520×1080, about 21:9) suits 21:9.
-- **Fold and unfold:** declare `android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"` so a fold resizes the swapchain without restarting the activity. Test it; it's untested on either runner.
+- **Fold and unfold:** declare `android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"` so a fold resizes the swapchain without restarting the activity. Test it; it's untested on either runner. *Corrected (3 Dec 2026):* Banana's F7 build went on through one unfold in the owner's 23:30 session of 1 Dec, with the picture moved to the main screen ([report 12, 01](12-fold7-heat-fix/01-log-analysis.md), section 4; chain D18.27); Anka is untested, and a fold back to the cover screen has not been logged.
 - **Audio:** Banana fixed audio going silent after a permanent focus loss on a dual-screen device in 0.3.43.
 - **Controllers:** Anka's step 5 filters virtual input devices such as HyperOS's. Check that Samsung's virtual input devices don't take player 1.
 - **First-run checklist:** see §6.

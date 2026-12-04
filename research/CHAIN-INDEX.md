@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 10; not cited: 4.
-- Sections: 240; in the chain: 93; not cited yet: 147.
+- Sections: 244; in the chain: 93; not cited yet: 151.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -47,7 +47,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 02-cutting-edge-fixes-build-vs-use-roadmap.md
 
 - **Title:** Fold 7 PC & Console Gaming — Round 2: Cutting-Edge Fixes, Build-vs-Use Verdict and Roadmap
-- **Labels used:** none
+- **Labels used:** [other] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -323,7 +323,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. Bottom line | **not cited yet** |
 | 2. Scorecard | **not cited yet** |
-| 3. Claim-by-claim table | D2.27, D10.55, D13.54 |
+| 3. Claim-by-claim table | D2.27, D10.55 |
 | 4. The document's errors, and what it got right | **not cited yet** |
 | · Errors | **not cited yet** |
 | · What it got right that our reports missed or got wrong | **not cited yet** |
@@ -356,6 +356,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
+| Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | **not cited yet** |
+| Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | **not cited yet** |
+| Stale statements fixed on 3 December 2026: the kit's tests on Windows | **not cited yet** |
+| Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | **not cited yet** |
 | Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | **not cited yet** |
 | Stale statements fixed on 3 December 2026 by the research-track check | D16.7 |
 | Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | **not cited yet** |
@@ -373,7 +377,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The phone (from its own logs) | D1.1, D1.13, D5.38, D5.39, D5.42, D7.26, D10.1, D10.14, D10.18, D11.12, D16.1, D17.31, D18.5, D19.1 |
 | The GPU and its drivers (report research/adreno-830/, 3 Dec; nothing new measured on the phone) | **not cited yet** |
 | Each game | D6.25 |
-| Fixes, and whether they work | D1.14, D13.44, D16.2, D16.35, D17.36 |
+| Fixes, and whether they work | D13.44, D16.2, D16.35, D17.36 |
 | Decisions already made (do not reopen without new evidence) | **not cited yet** |
 | Open items, in order | **not cited yet** |
 | Stale statements fixed | **not cited yet** |

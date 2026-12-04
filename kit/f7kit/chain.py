@@ -365,10 +365,11 @@ class Chain:
         return out
 
     def shown_path(self, path: str) -> str:
-        """A path from chain/, as the repository names it."""
+        """A path from chain/, as the repository names it (with forward slashes on every system)."""
         full = os.path.normpath(str(self.folder / path))
         base = str(self.root) if self.root else str(self.folder)
-        return os.path.relpath(full, base) if full.startswith(base.rstrip(os.sep) + os.sep) else full
+        shown = os.path.relpath(full, base) if full.startswith(base.rstrip(os.sep) + os.sep) else full
+        return shown.replace(os.sep, "/")
 
     def citing(self, path: str, section: str = "") -> List[Row]:
         """The lines whose Source or Read cell links to a file whose path ends with (or holds) `path`; with a
@@ -414,7 +415,7 @@ class Chain:
                     continue
                 if not ID.search(text):
                     continue
-                name = str(p.relative_to(self.root))
+                name = p.relative_to(self.root).as_posix()
                 for n, line in enumerate(text.splitlines(), 1):
                     for i in ids_in(line):
                         if i in self.rows:
@@ -444,8 +445,12 @@ class Chain:
                                  + "; name the line that stands now, or say what became of it")
         for name, limit in OUTSIDE_BUDGETS.items():
             path = self.root / name
-            if path.is_file() and path.stat().st_size > limit:
-                p.append(f"{name} is {path.stat().st_size:,} bytes; its budget is {limit:,} (it is loaded into every "
+            if not path.is_file():
+                continue
+            # The text as a session reads it, as for the links: a Windows checkout's CR LF line ends do not count.
+            size = len(path.read_text(encoding="utf-8").encode("utf-8"))
+            if size > limit:
+                p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (it is loaded into every "
                          f"session: move detail to a report or a link)")
         return p
 

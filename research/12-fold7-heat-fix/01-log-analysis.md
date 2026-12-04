@@ -1,5 +1,7 @@
 # The session of 1 December 2026, read line by line
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 This is the reading of the log attached to the request, stored as [logs/2026-12-01-233021-fold7-oot-banana-f7.log](logs/2026-12-01-233021-fold7-oot-banana-f7.log): Banana Native F7 (build `775548bf`, v0.3.54 plus fixes) running Ocarina of Time (Switch 2) on the Galaxy Z Fold 7 SM-F966U1, started at 23:30 local time. The same reading can be repeated on any later log with `python3 kit/f7.py heat log <file> --table`.
 
 Line numbers are lines of that log. A skeptic re-checked every number in this file against the log and the runner's source; where the first reading was corrected, the corrected version is given.
@@ -19,7 +21,7 @@ Line numbers are lines of that log. A skeptic re-checked every number in this fi
 | Line | Written by | What the numbers are |
 |---|---|---|
 | `[overlay] throttle red: thermal status 4, headroom 1.16, CPU caps (MHz) 960/3532 1017/4473` | the launcher's overlay, once at start and again whenever the dot changes colour | Android's thermal status (0 none, 1 light, 2 moderate, 3 severe, 4 critical); headroom forecast 10 s ahead; each CPU pair is cap / top clock |
-| `[vk] pace up to frame N (5.0 s): … thermal 4, headroom 1.13; CPU MHz 960/960 1017/1017; GPU MHz 160/160` | the game host, every 5 s | headroom now (no forecast); each CPU pair is clock now / cap; the GPU pair is clock now / thermal cap. The second GPU number equals the top clock when nothing caps it |
+| `[vk] pace up to frame N (5.0 s): … thermal 4, headroom 1.13; CPU MHz 960/960 1017/1017; GPU MHz 160/160` | the game host, every 5 s | headroom now (no forecast); each CPU pair is clock now / cap; the GPU pair is clock now / thermal cap. The second GPU number equals the top clock when nothing caps it. *Corrected 3 Dec 2026 (`kgsl_pwrctrl.c` lines 532–542, `max_gpuclk_show`, in the Galaxy S25+ kernel source, commit `aa4ef59`, read 3 Dec 2026; [L1-9](evidence/L1-the-session-log-of-1-december-2026.md)'s re-check; chain D5.19, D11.10):* the GPU pair is the clock now / KGSL's `max_gpuclk`, which is the stricter of the thermal (cooling-device) and PM QoS caps, and the top clock when neither caps. A user `max_pwrlevel` cap lowers only the first number. That is the S25+ kernel's code; this phone's kernel is unread, so for the Fold 7 it is [inferred] |
 | `GPU clock floor KGSL 100 % (0)` inside the pace line | the game host | the way the floor is applied, the percentage last asked for, and the kernel's answer (0 means accepted) |
 | `[nvn] on-screen … brightness -1.00; thermal -1` | the game host | not a reading: these two hooks exist only for iOS, so on Android they print -1 |
 
@@ -130,7 +132,7 @@ The same phone ran the game at least four times on 1 December, and every start h
 | Session | Start | During play | GPU clock | Frame rate |
 |---|---|---|---|---|
 | 08:05, official v0.3.54, 19 minutes | thermal status 2 five seconds after launch; 8.5 GB already in compressed swap | status 1 to 2 for the first 4.7 minutes of play, then status 3 (headroom 0.97 to 1.03) | 1,200 MHz as play began; 607 to 967 at status 2; 389 to 607 at status 3 | light scenes 29.7 fps median; open scenes 17.7; 26.6 at status 2 and 20.7 at status 3 |
-| 22:23, F7 build `fa69b84`, 83 s, the first save load on an empty pipeline cache | thermal status 2, headroom 0.89 | status 2 throughout; CPU caps down to 1,363 MHz; Android closed the game for memory during the save load (a 35.7 s frame, MemAvailable 1,554 MiB, 2,324 MiB of the game in swap) | 443 to 660 MHz (the running clock equalled the cap) | menus 29.9 median; the save load 10.9, then 1.9 |
+| 22:23, F7 build `fa69b84`, 83 s, the first save load on an empty pipeline cache | thermal status 2, headroom 0.89 | status 2 throughout; CPU caps down to 1,363 MHz; Android closed the game for memory during the save load (a 35.7 s frame, MemAvailable 1,554 MiB, 2,324 MiB of the game in swap). *Corrected 3 Dec 2026 (chain D5.12; the build 3 analysis, step 21):* Android closed it after that 35.7 s frame, during which the app had gone to the background, and the log stops without a crash or GPU-hang line [F7]; that memory was the cause is [inferred] | 443 to 660 MHz (the running clock equalled the cap) | menus 29.9 median; the save load 10.9, then 1.9 |
 | 23:20, F7 build `fa69b84`, 81 s | thermal status 3, headroom 1.00 | status 3 throughout; CPU caps down to 960 / 1,017 MHz during a compile burst | 443 to 660 MHz (607 at most in play) | menus 30.0 median; light scenes (100 to 999 draws) 15.0 median of 2 windows, 12.2 and 17.9; open scenes (1,000 draws or more) 8.6 median, 6.0 to 15.6, GPU-bound |
 | 23:30, F7 build `775548bf`, 2.5 minutes (this file) | thermal status 4, headroom 1.16 | status 4 throughout | 160 to 222 MHz | menus 28 to 30; 3D scene 2.8 to 4.6 |
 

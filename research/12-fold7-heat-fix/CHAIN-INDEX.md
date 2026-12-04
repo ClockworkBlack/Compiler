@@ -33,7 +33,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 01-log-analysis.md
 
 - **Title:** The session of 1 December 2026, read line by line
-- **Labels used:** none
+- **Labels used:** [F7] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -133,7 +133,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 07-power-budget.md
 
 - **Title:** The power budget: what the Fold 7 can shed and what the game needs
-- **Labels used:** none
+- **Labels used:** [8E] [other]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -176,7 +176,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Report 12 (Claude): fixing heat on the Galaxy Z Fold 7 for Banana Native and other game runners
-- **Labels used:** none
+- **Labels used:** [other] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -257,7 +257,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### evidence/L2-the-runners-gpu-clock-floor.md
 
 - **Title:** Evidence L2: The runner's GPU clock floor
-- **Labels used:** none
+- **Labels used:** [inferred]
 - **Cited as a whole by:** D18.23, D18.24, D18.47
 
 | Section | Chain lines |
@@ -305,7 +305,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### evidence/L6-what-this-repository-already-said-and-measured.md
 
 - **Title:** Evidence L6: What this repository already said and measured
-- **Labels used:** none
+- **Labels used:** [F7]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -371,7 +371,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### evidence/W2-samsungs-settings-on-one-ui-8.md
 
 - **Title:** Evidence W2: Samsung's settings on One UI 8
-- **Labels used:** none
+- **Labels used:** [F7] [other]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -407,7 +407,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### evidence/W5-chip-power-and-the-thermal-budget.md
 
 - **Title:** Evidence W5: Chip power and the thermal budget
-- **Labels used:** [F7] [inferred]
+- **Labels used:** [F7] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -456,7 +456,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1599 lines; first: [nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D2.19, D7.34, D10.51, D11.13, D11.18, D11.19, M11.13, D14.8, M14.14, D19.51
+- **Cited as a whole by:** D2.19, D3.23, D7.34, D10.51, D11.13, D11.18, D11.19, M11.13, D14.8, M14.14, D19.51
 
 ### sources.md
 

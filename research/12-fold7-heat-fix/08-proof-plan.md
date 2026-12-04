@@ -1,5 +1,7 @@
 # Proof plan: how to show the heat fix works
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 Nothing in this folder has been measured on the Fold 7 from a cool start. This file lists the runs that settle it, in order, with what to hold fixed, what to read and what counts as a pass.
 
 The readings come from the summary the runner writes to its log every five seconds (a line that starts `[vk] pace up to frame`), called the five-second line below. It ends with `thermal N, headroom H; CPU MHz now/cap now/cap; GPU MHz now/cap`.
@@ -38,7 +40,7 @@ Each target is "for 30 minutes", so the full test is two sessions with the cool 
 | First `[overlay] throttle` line | thermal status 0, headroom 0.70 or less (the colour may be red from Samsung's CPU ceiling alone) |
 | `thermal` on the five-second lines | 0 or 1 on every line |
 | `headroom` | levels off below about 0.90. That is where status 2 begins on the Galaxy S25 Ultra's table; replace it with this phone's own moderate threshold once `dumpsys thermalservice` gives it |
-| `GPU MHz` second number (the thermal cap) | 1200 at the start; during play it stays at 1020 or more (85 % of 1200, the heat tool's rule) |
+| `GPU MHz` second number (the thermal cap). *Corrected 3 Dec 2026 (chain D5.19; [01](01-log-analysis.md), section 2):* the stricter of the thermal and PM QoS caps; a user cap shows only in the first number | 1200 at the start; during play it stays at 1020 or more (85 % of 1200, the heat tool's rule) |
 | `GPU MHz` first number (the clock now) | rises to what the scene needs. Stuck far below the second number while fps is under target would be a system cap that is not thermal |
 | `CPU MHz` caps | stay at 1996 and 1958 or higher (Samsung's ceiling for the app; a lower pair is heat) |
 | fps, light scene, 30 cap | 29 or more |
@@ -55,7 +57,7 @@ Passing in the light scene and failing outdoors is the expected first result of 
 
 | Run | Question | Arms | Read | Decide |
 |---|---|---|---|---|
-| A | Does a cool start alone change the picture? | The 1 December settings, cool start | The first five minutes of five-second lines | If the GPU cap is at the top clock and the opening holds 30 fps, the start state was the main fault |
+| A | Does a cool start alone change the picture? | The 1 December settings, cool start. *Corrected 3 Dec 2026:* those of the 08:05 session, the one full record (Recommended, cap 30, Draw distance 150, Fog Light); at 23:30 Draw distance was left to the game (chain O9.2) | The first five minutes of five-second lines | If the GPU cap is at the top clock and the opening holds 30 fps, the start state was the main fault |
 | B | What does the GPU clock floor cost? | On F7 build 3 or later: `DM_VK_GPU_FLOOR_AUTO=0` (the old fixed floor) against no line (the floor follows the frame); on an older build: `DM_VK_GPU_FLOOR=0` against no line. Same light scene, 10 minutes each | First `GPU MHz` number in menus, headroom slope, fps | Keep 0 if fps is the same and the clock or the slope is lower. Watch for 20 fps sticking after a menu |
 | C | Does the cool profile hold outdoors? | Cap 20, Draw distance Medium, prewarm finished or off | The pass test | If headroom does not level off below about 0.90, or thermal status reaches 2, go to D and E |
 | D | Folded or open? | Folded on a stand against open on a stand, 15 minutes each, order A B B A, same brightness | Headroom at minute 15, GPU cap, fps | Recommend the posture with the lower headroom at the same fps |

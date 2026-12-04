@@ -1,8 +1,8 @@
 # Samsung's side: what throttles the phone, and which settings help
 
-> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+> *Corrected 3 Dec 2026:* 3 statements below were overturned by later work; each is marked where it stands.
 
-The log says the phone runs Android 16, so One UI 8.0 or 8.5. Its GPU driver build points to 8.0 (the 8.5 firmware carries a newer one), so plan with One UI 8.0 menus and confirm in Settings › About phone › Software information. Items marked "One UI 8.5" below will most likely be missing on this phone. One UI 9 (Android 17) reached US Fold 7 units from early October 2026 and is not installed. Menu names differ a little between versions; check them against the phone.
+The log says the phone runs Android 16, so One UI 8.0 or 8.5. Its GPU driver build points to 8.0 (the 8.5 firmware carries a newer one), so plan with One UI 8.0 menus and confirm in Settings › About phone › Software information. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), "Read by `f7 doctor` on 2 Dec"; chain D10.1):* settled: `f7 doctor` read One UI 8.0 on Android 16 on 2 Dec (firmware F966U1UES5AYJ3, build BP2A.250605.031.A3, bootloader revision 5) [F7], so the One UI 8.0 menus are the right ones. Items marked "One UI 8.5" below will most likely be missing on this phone. One UI 9 (Android 17) reached US Fold 7 units from early October 2026 and is not installed. Menu names differ a little between versions; check them against the phone.
 
 ## 1. What is doing the throttling
 

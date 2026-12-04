@@ -1,5 +1,7 @@
 # Banana Native F7: the cool profile for Ocarina of Time on the Fold 7
 
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
+
 These are the settings and text lines that lower the heat the runner itself makes. They exist in the build that made the 1 December log (v0.3.54 plus fixes, `775548bf`); nothing here needs a new build. [04-build-changes.md](04-build-changes.md) covers what a new build should change so most of this becomes automatic.
 
 Two limits to keep in mind:
@@ -86,13 +88,13 @@ The driver builds its pipeline cache on the phone, and a new install starts with
 
 1. Cool phone (it passes the start check), unfolded, on a stand, other apps closed. Memory decides how fast this goes: under 4,608 MiB available the build compiles one pipeline at a time, each further 512 MiB allows one more, and from 5,632 MiB it runs four.
 2. Take the `DM_VK_PREWARM=0` line out. Start the game and stay on the title screen. Open the in-game panel (the phone's Back, or a swipe in from the right edge) and turn on Controls › **Show the log over the game**.
-3. Wait for a line `prewarm: N of N pipeline keys in X s on 4 threads`. Expect to need several starts: the build pauses these compiles once the app holds half of the system's memory-map limit, and the log then says they are waiting for memory maps. When it does, stop the game and start it again.
+3. Wait for a line `prewarm: N of N pipeline keys in X s on 4 threads`. *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `dm/gfx/vk_android/vka_pso.c` lines 1245–1249 and 1275–1289, read 3 Dec 2026; the F7 builds log the same line; chain D18.44):* wait for the end line `prewarm: N of M pipeline keys in X s …; K left out`, which the build writes when the last prewarm thread finishes. N can stay below M: keys whose compile did not finish in an earlier run are left out (K), so the line itself, not N reaching M, marks the end. Expect to need several starts: the build pauses these compiles once the app holds half of the system's memory-map limit, and the log then says they are waiting for memory maps. When it does, stop the game and start it again.
 4. Stop the game and let the phone cool until it passes the start check again ([02-start-cool-checklist.md](02-start-cool-checklist.md)).
 5. Play. If a start now finishes the list in seconds, leave prewarm on. If `took … ms (prewarm)` lines still appear, put `DM_VK_PREWARM=0` back.
 
 The count of `took … ms (prewarm)` lines is not a progress meter: only the first 200 slow ones are logged.
 
-After a GPU driver change or a new install of the app, the cache starts again and so does this warm-up.
+After a GPU driver change or a new install of the app, the cache starts again and so does this warm-up. *Corrected 3 Dec 2026 (Banana Native v0.3.54 (41b24b42ee, public mirror github.com/Kaoz625/BananaNative), `dm/gfx/vk_android/vka_pso.c` lines 141–238, read 3 Dec 2026; chain D3.21, L3.25):* the build keeps one cache per driver. The cache, and this warm-up, start again after the first start on a driver that has no cache of its own yet, a new build of the phone's own driver (a firmware update), updates of the app's shaders that, added up, changed or dropped more than half as many of the cached shaders as stayed the same (`DM_VK_PCACHE_KEEP`, default 50), or a new install of the app. Going back to a driver already warmed keeps its cache.
 
 ## 6. Do not use these for cooling
 

@@ -110,7 +110,7 @@ This removes the CPU, FEX and game randomness from a driver comparison. Captures
 
 From the above, in order of expected value; none has been measured on the Fold 7 **[inferred]**:
 
-1. **Use a Turnip build that has the KGSL wait fix** (after Mesa MR 44838, October 2026) for D3D12 games.
+1. **Use a Turnip build that has the KGSL wait fix** (after Mesa MR 44838, October 2026) for D3D12 games. *Corrected 3 Dec 2026 (chain C12.3, O12.1, O12.2, O17.6):* for GTA V the driver order is settled. Before Enhanced's first start, probe V30, V38 and a Banners-AIO of 24 Nov 2026 or later (R3 optional); a driver that fails a must line (12_0, tiled buffer and texture ok) is out. V30 starts the game, since a pass makes a driver eligible, not better. Then one A/B, V30 against that Banners-AIO with `nolrz` the same on both; V38's own game A/B follows.
 2. **Try the same scene with and without `nolrz`** on a post-26.1 Turnip ([file 07](07-translation-layers.md), section 7). *Corrected 3 Dec 2026 ([the Adreno 830 report](../adreno-830/README.md), sections 3.4 and 9.3, test 14):* GameNative adds `nolrz` itself, after the container's own variables, to every driver whose name contains "gen8" (V30 and V38); run the pair on Turnip T30 or Rutabaga-26.10.10, whose names lack it.
 3. **Expect first-run stutter** and judge pacing from the second run onward, because pipeline and DXVK caches fill on the first.
 4. **Keep VRAM settings in games low** and memory headroom high: the Vulkan side cannot see Android's memory pressure.

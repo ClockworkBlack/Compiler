@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 10; cited by the chain: 9; not cited: 1.
-- Sections: 74; in the chain: 38; not cited yet: 36.
+- Sections: 76; in the chain: 40; not cited yet: 36.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -57,9 +57,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Wine and Proton | D13.35, D13.42, M13.11 |
 | 3. FEX (the x86-64 to ARM translator) | D17.21 |
 | 4. DXVK (DirectX 8–11 to Vulkan) | D14.40, M14.13, D17.4 |
-| 5. VKD3D (DirectX 12 to Vulkan) | D15.35, D17.4 |
+| 5. VKD3D (DirectX 12 to Vulkan) | D15.35 |
 | 6. Box64 and WOWBox64 | D13.42 |
 | 7. Adding something the list does not have | **not cited yet** |
+| Added 3 Dec 2026 (chain link 17) | D17.39, D17.40, D17.41 |
 
 ### 04-features-and-settings.md
 
@@ -80,6 +81,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 8. Games that do not need Wine: the HTML5 runtime | **not cited yet** |
 | 9. What other Fold 7 owners got | D16.28 |
 | 10. Getting help | **not cited yet** |
+| Added 3 Dec 2026 (chain link 17) | D17.42, D17.43, D17.44 |
 
 ### 05-anti-cheat-mode.md
 
@@ -104,7 +106,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The answer first | M16.3, D17.28 |
+| The answer first | M16.3 |
 | 1. Sent with every game session, always | D16.25 |
 | 2. Upload FEX code data (on by default) | D17.28 |
 | 3. Upload shader caches (on by default) | **not cited yet** |

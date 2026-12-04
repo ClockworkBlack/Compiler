@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 5; not cited: 0.
-- Sections: 57; in the chain: 39; not cited yet: 18.
+- Sections: 58; in the chain: 40; not cited yet: 18.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -61,6 +61,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 18. GameNative 1.4.2 | D16.4, M16.11 |
 | 19. Kernel version and page size | M10.13 |
 | 20. Samsung DeX with Wine apps | **not cited yet** |
+| Added 3 Dec 2026 (chain link 15) | D15.38, D15.40, D15.41 |
 
 ### 03-error-433-upstream-and-default-build.md
 

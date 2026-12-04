@@ -15,7 +15,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 01-firmware.md
 
 - **Title:** 01 Firmware
-- **Labels used:** [F7] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [8E] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

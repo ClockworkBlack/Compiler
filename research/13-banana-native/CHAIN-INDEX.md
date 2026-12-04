@@ -65,7 +65,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 04-setup-guide.md
 
 - **Title:** 13.4 Setting Banana Native up on the Fold 7
-- **Labels used:** none
+- **Labels used:** [8E] [other]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

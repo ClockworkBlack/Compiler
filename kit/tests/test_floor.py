@@ -57,16 +57,81 @@ class FloorTest(unittest.TestCase):
     def test_no_target_is_void(self):
         self.assertEqual(stats.floor_test(*run(25), None)["result"], "void")
 
-    def test_first_minute_and_gaps_left_out(self):
+    def test_first_minute_left_out(self):
         t, i = run(25)
-        # a slow first minute and a 3 s load later on do not count
+        # a slow first minute, and a 3 s stall in it, do not count
         for k in range(len(t)):
             if t[k] < 60:
                 i[k] = 50.0
-        i[len(i) // 2] = 3000.0
+        i[100] = 3000.0
+        self.assertLess(t[100], 60)
         r = stats.floor_test(t, i, 30)
         self.assertEqual(r["result"], "strict", r["reasons"])
+        self.assertEqual(r["gaps_over_1s"], 0)
+        self.assertIsNone(r["longest_gap_ms"])
+        self.assertFalse(any("over 1 s" in x for x in r["reasons"]))
+
+    def test_a_freeze_after_the_first_minute_fails(self):
+        t, i = run(25)
+        k = len(i) // 2
+        i[k] = 3000.0
+        minute = int(t[k] // 60) + 1
+        r = stats.floor_test(t, i, 30)
+        # every frame but one is on time, and the freeze alone fails the floor: strict and practical both need none
+        self.assertEqual(r["result"], "fail", r["reasons"])
         self.assertEqual(r["gaps_over_1s"], 1)
+        self.assertEqual(r["longest_gap_ms"], 3000.0)
+        self.assertEqual(r["late_pct"], 0)
+        self.assertTrue(r["reasons"][0].startswith(
+            f"1 interval over 1 s after the first minute (longest 3.0 s, in minute {minute}): a freeze fails the floor"),
+            r["reasons"])
+        self.assertIn("a load or a pause looks the same", r["reasons"][0])
+
+    def test_several_freezes_name_the_longest(self):
+        t, i = run(25)
+        i[len(i) // 4] = 1500.0
+        i[len(i) // 2] = 4000.0
+        r = stats.floor_test(t, i, 30)
+        self.assertEqual(r["result"], "fail")
+        self.assertEqual(r["gaps_over_1s"], 2)
+        self.assertEqual(r["longest_gap_ms"], 4000.0)
+        self.assertTrue(r["reasons"][0].startswith("2 intervals over 1 s after the first minute (longest 4.0 s, in minute "))
+
+    def test_exactly_one_second_is_a_late_frame_not_a_freeze(self):
+        t, i = run(25)
+        i[len(i) // 2] = 1000.0
+        r = stats.floor_test(t, i, 30)
+        self.assertEqual(r["gaps_over_1s"], 0)
+        self.assertEqual(r["result"], "practical", r["reasons"])
+        self.assertTrue(any("over 100 ms" in x for x in r["reasons"]))
+
+    def test_a_freeze_does_not_hide_behind_other_failures(self):
+        t, i = run(31, late_every=2)
+        i[len(i) // 2] = 2000.0
+        r = stats.floor_test(t, i, 30)
+        self.assertEqual(r["result"], "fail")
+        self.assertTrue(r["reasons"][0].startswith("1 interval over 1 s"))
+        self.assertTrue(any("late frames overall" in x for x in r["reasons"]))
+
+    def test_a_freeze_in_a_void_run_stays_void_and_is_named(self):
+        t, i = run(10)
+        i[len(i) // 2] = 2500.0
+        r = stats.floor_test(t, i, 30)
+        self.assertEqual(r["result"], "void")
+        self.assertTrue(any("judged minutes" in x for x in r["reasons"]))
+        self.assertTrue(any("1 interval over 1 s" in x for x in r["reasons"]), r["reasons"])
+        t, i = run(25)
+        i[len(i) // 2] = 2500.0
+        r = stats.floor_test(t, i, 30, charging=True)
+        self.assertEqual(r["result"], "void")
+        self.assertTrue(any("1 interval over 1 s" in x for x in r["reasons"]), r["reasons"])
+
+    def test_only_a_freeze_after_the_first_minute_is_still_named(self):
+        # one interval after minute 1 and nothing else to judge: void for want of frames, with the freeze named
+        r = stats.floor_test([30.0, 75.0], [33.0, 2000.0], 30)
+        self.assertEqual(r["result"], "void")
+        self.assertIn("no frames after the first minute", r["reasons"])
+        self.assertTrue(any("1 interval over 1 s" in x for x in r["reasons"]), r["reasons"])
 
     def test_a_long_frame_breaks_strict_only(self):
         r = stats.floor_test(*run(25, spike_every=5000), 30)

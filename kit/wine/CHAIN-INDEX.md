@@ -3,7 +3,7 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 4; cited by the chain: 4; not cited: 0.
-- Sections: 21; in the chain: 15; not cited yet: 6.
+- Sections: 21; in the chain: 18; not cited yet: 3.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -12,17 +12,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GTA V Enhanced on the Fold 7 (DirectX 12)
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D16.27
 
 | Section | Chain lines |
 |---|---|
 | What is known | D17.13 |
 | What this kit adds for it | D8.41 |
-| Step 1: install Wine 7014 | **not cited yet** |
+| Step 1: install Wine 7014 | (the file as a whole) |
 | Step 2: run the probe (about 10 minutes, no download) | D17.15 |
 | · Device result, 2 December 2026, 15:38 (Fold 7, Wine 7014, first probe run) | D8.27, D13.12, D15.31, D17.11 |
-| Step 3: download Enhanced | **not cited yet** |
-| Step 4: set Enhanced's container | **not cited yet** |
+| Step 3: download Enhanced | (the file as a whole) |
+| Step 4: set Enhanced's container | (the file as a whole) |
 | Step 5: play | M15.6, D17.33 |
 | What to send after a run | D15.42 |
 | Afterwards: Legacy once more | D8.42 |

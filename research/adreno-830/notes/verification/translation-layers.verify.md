@@ -68,12 +68,12 @@ Settled: **it is the release's A6xx/A7xx package.** The custom-drivers note (cla
 - **R1 would probably still recognise the GPU.**
   - R1's GPU name table has 62 entries, among them "Adreno (TM) 830" and "Adreno (TM) 830v1".
   - V38's has 64: the same plus "Adreno (TM) 812" and "Adreno (TM) 825".
-  - R1's name format is "Turnip Adreno (TM) %s%.0s"; V38's is "Turnip Adreno (TM) %s%s".
+  - R1's name format is "Turnip Adreno (TM) %s%.0s"; V38's is "Turnip Adreno (TM) %s%s". *Corrected 3 Dec 2026 ([custom-drivers check](custom-drivers.verify.md), "Added 3 Dec 2026", item 14; chain D12.72):* those are the formats for table names that start with "FD" only; "Adreno (TM) 830" is used as it is, so V38 prints "Adreno (TM) 830" [doc] and V30 "Adreno (TM) 830 ()", as the probe shows [F7]. Only builds with Mesa's rename of 30 Nov (!46694) show a "Turnip" prefix.
   - So R1 may start on an Adreno 830 [inferred, untested]. But the release text gives the A8xx role to V38 ("V38 build from: …/turnip/gen8"), and R1's file says A6xx/A7xx.
   - The first StevenMXZ release to merge them is R3 (tag v40, feed 2026-11-23T13:21:03Z): "Now, a6xx, a7xx, a8xx, and all patches are built into a single driver, making future builds easier to maintain."
 - **GameNative's copy.** GameNative lists both as separate entries ("Turnip v27.0.0-R1" / `Turnip_v27.0.0-R1`, "Turnip Gen8 V38" / `Turnip_Gen8_V38`). Its own copy of the zip was not read: its download host was refused to earlier sessions, so the match rests on identical names.
 - **What it means.** V30 against R1 compares two code bases, not LRZ on against LRZ off.
-  - For the LRZ test, use the custom-drivers note's plan: one driver that states A8xx support and has no "gen8" in its GameNative name, such as "Turnip Adreno Driver T30 (@Mr_Purple_666)" or "Rutabaga-26.10.10".
+  - For the LRZ test, use the custom-drivers note's plan: one driver that states A8xx support and has no "gen8" in its GameNative name, such as "Turnip Adreno Driver T30 (@Mr_Purple_666)" or "Rutabaga-26.10.10". *Corrected 3 Dec 2026 (chain L12.10, D12.72, O12.2, D17.44):* the LRZ arm is the driver A/B's Banners-AIO of 24 Nov 2026 or later (arm B2 of chain O12.2) or R3, not T30 or Rutabaga. GameNative adds `nolrz` only to driver names with "gen8", and the AIO's and R3's names lack it, so they run with LRZ on; they also have Mesa's 4 Nov A8XX LRZ fix, which T30 and Rutabaga, by date, most likely lack, as V30 and V38 do [inferred]. A fair A/B sets `nolrz` the same on both arms: `nolrz` is one of the names in GameNative's `TU_DEBUG` list (**Edit container** › **Environment**, tick it in the `TU_DEBUG` line).
   - Run it once as it is, and once with `nolrz` added to `TU_DEBUG` by hand.
   - GameNative adds `nolrz` only when the selected version's name contains "gen8" (XServerScreen.kt 4770).
 
@@ -132,7 +132,7 @@ Settled: **it is the release's A6xx/A7xx package.** The custom-drivers note (cla
   - The feed's 23 July 2026 times (09:00 to 09:32 UTC) are edits of the 3.0, 3.0.1 and 3.0.2 entries, not release dates. DXVK 2.7 is 5 July 2025.
   - Grade read-in-source-or-docs.
 - **24 (add).** DXVK 3.x keeps its shader cache "inside the `AppData/Local` directory" of the Wine prefix unless `DXVK_SHADER_CACHE_PATH` is set. Its built-in limiter survives as the option `dxvk.maxFrameRate`. Grade read-in-source-or-docs.
-- **30–31, `DXVK_CONFIG`.** A `DXVK_CONFIG` typed under **Environment Variables** does replace GameNative's own, but nothing that works is lost.
+- **30–31, `DXVK_CONFIG`.** A `DXVK_CONFIG` typed under **Environment Variables** does replace GameNative's own, but nothing that works is lost. *Corrected 3 Dec 2026 (GameNative v1.4.1 `14c5905`, `ContainerConfigDialog.kt` line 1423 and `EnvironmentTab.kt` lines 50–96, read 3 Dec 2026):* it is typed in the game's menu › **Edit container** › **Environment** › **+**, then Name and Value; the tab has no Environment Variables heading.
   - GameNative builds its own value only when the **DX Wrapper** is DXVK. It holds only options that the current settings screens never set, and it is wrapped in quotes and line breaks that DXVK cannot read [inferred from source].
   - Nothing is written to dxvk.conf.
   - A typed `DXVK_CONFIG=dxgi.maxDeviceMemory=2048;dxgi.maxSharedMemory=2048` (FPS-04 line 185) is in DXVK's own format, values in MB, and works as intended.
@@ -149,7 +149,7 @@ Settled: **it is the release's A6xx/A7xx package.** The custom-drivers note (cla
   - Whether the phone runs that code is unknown (statement 12). Leaving **BCn Emulation** on **auto** remains the safe choice.
   - Grade read-in-source-or-docs.
 - **Use Adrenotools Turnip (settings, line 323).** Keep the setting the passing probe ran with. That setting is not recorded, so check the switch in the container and write it down. If it changes, run the probe again before Enhanced, because it decides whether the wrapper is in the chain. Grade read-in-source-or-docs.
-- **Summary 7, Experiment 2.** Replace "Turnip v27.0.0-R1" with the custom-drivers note's plan:
+- **Summary 7, Experiment 2.** Replace "Turnip v27.0.0-R1" with the custom-drivers note's plan: *Corrected 3 Dec 2026 (chain L12.10, D12.72, O12.2, D17.44):* not with T30 or Rutabaga (the first item below): the LRZ arm is the driver A/B's Banners-AIO of 24 Nov 2026 or later (arm B2 of chain O12.2) or R3. GameNative adds `nolrz` only to driver names with "gen8", and the AIO's and R3's names lack it, so they run with LRZ on; they also have Mesa's 4 Nov A8XX LRZ fix, which T30 and Rutabaga, by date, most likely lack, as V30 and V38 do [inferred]. A fair A/B sets `nolrz` the same on both arms: `nolrz` is one of the names in GameNative's `TU_DEBUG` list (**Edit container** › **Environment**, tick it in the `TU_DEBUG` line).
   - one A8xx driver without "gen8" in its name (T30 or Rutabaga-26.10.10);
   - run with and without a hand-added `nolrz`.
   - R1's own `meta.json` reads "27.0.0-1 for a6xx/a7xx"; V38's reads "27.0.0-1 for a8xx".
@@ -168,7 +168,7 @@ Settled: **it is the release's A6xx/A7xx package.** The custom-drivers note (cla
    - The probe's name, shader model and wave ops fit both cases (row 12).
    - Experiment 1 settles it in passing. With Graphics Driver Version **System** the wrapper is always loaded. If that run's adapter name reads "Wrapper(…)", or its second pass shows shader model 5.1 and "wave ops no", then the phone's wrapper is the public code, and the Turnip probe ran without it.
 2. **A wrapper built from the public sources would cripple DirectX 12.** Both sources set `subgroupSupportedOperations = 0` and `subgroupSupportedStages = 0` for every driver (GameNative/mesa `wrapper_physical_device.c` 990–996, HEAD of 20 Nov 2026; Pipetto-crypto 481–488). vkd3d-proton reads exactly those fields for shader model 6.0, so such a package gives shader model 5.1 and no wave operations, on Turnip as well. So re-run `f7d3d12probe` before testing Enhanced whenever:
-   - GameNative updates its wrapper packages (now dated 20261127);
+   - GameNative updates its wrapper packages (now dated 20261127); *corrected 3 Dec 2026 (GameNative's `app/src/main/assets/graphics_driver_download.json` at `14c5905`, `c1dc119` and `f674209`, lines 100–129, read 3 Dec 2026):* the 20261127 archives are those of `c1dc119` (the F7 build's base) and the 1.4.2 prerelease; the phone's official v1.4.1, where the probe ran, downloads the undated `wrapper.tzst` for **Wrapper**, with `extra_libs-20261120.tzst` [doc];
    - the container's Graphics Driver changes (Wrapper, Wrapper-v2, Wrapper-gamenative, …);
    - **Use Adrenotools Turnip** changes.
    - "Wrapper-gamenative" is the likeliest to be built from GameNative/mesa (v1.4.1-prerelease: "Updated wrapper-gamenative to work correctly on almost all Mali, PowerVR and Exynos devices") [inferred].
@@ -189,7 +189,7 @@ Settled: **it is the release's A6xx/A7xx package.** The custom-drivers note (cla
 8. **vkd3d-proton master has moved past 3.1** (commit titles only, so these are leads):
    - "vkd3d: Flip the default for descriptor heap" (4 Nov 2026), against 3.1's "not enabled by default";
    - "vkd3d-shader: Validate RayQuery capability against exposed RT tier." (23 Nov 2026);
-   - "vkd3d: Add optimized vtable for descriptor heap copies on Turnip." (26 Oct 2026, two days before 3.1).
+   - "vkd3d: Add optimized vtable for descriptor heap copies on Turnip." (26 Oct 2026, two days before 3.1). *Corrected 3 Dec 2026 (chain D15.44, D12.54; the vkd3d-proton repository read with git on 3 Dec):* this one is in 3.1: `e2bc8fe` is an ancestor of tag v3.1 [doc]. Only the descriptor-heap default (`de580e7`, 4 Nov) and the RayQuery tier check (`166ff4e`, 23 Nov) came after it, on master. Its copy routine runs only on 3.1's `VK_EXT_descriptor_heap` path, which no driver on this phone offers [doc].
    - A later vkd3d-proton may behave differently on Turnip [lead].
 9. **DroidDeck stopped forcing 12_2** in 0.7.11 (#2134), per its contributor on 30 Nov 2026. The Hitman report is from 0.5.0.
 10. **GameNative's default VKD3D level key is dead.** `DEFAULT_DXWRAPPERCONFIG` writes `vkd3dLevel=12_1`, but the launch code and the menu use `vkd3dFeatureLevel`. The effective default, 12_1, comes from `config.get("vkd3dFeatureLevel", "12_1")`. Harmless today.

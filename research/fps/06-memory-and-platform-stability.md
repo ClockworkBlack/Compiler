@@ -1,6 +1,6 @@
 # FPS research 06: Memory and platform stability: what ends a 30-minute session before heat does
 
-> *Corrected 3 Dec 2026:* 1 statement below was overturned by later work; it is marked where it stands.
+> *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
 
 > Research compiled on 2 December 2026 for the Samsung Galaxy Z Fold 7, US unlocked model SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, 12 GB or 16 GB of RAM, no root, bare phone; the owner's phone is the 16 GB model and runs Android 16 by its own logs, not One UI 9 / Android 17). It covers what ends or wrecks a 20-30 minute session of the Switch 2 *Ocarina of Time* in Banana Native or of GTA V in GameNative for reasons other than heat: memory kills, page faults, the memory-map limit, Android 17's memory limiter, process limits, firmware and sideloading rules. Ocarina's memory has been logged on the owner's phone, in sessions that all started hot ([report 12](../12-fold7-heat-fix/README.md)); GTA V's has not. Labels: [F7] measured on a Galaxy Z Fold 7 · [8E] measured on another Snapdragon 8 Elite / Adreno 830 device · [other] measured on other hardware · [doc] source, release notes, wiki or official documentation · [vendor] vendor statement · [report] user report · [inferred] reasoning from sourced facts · [lead] unverified.
 
@@ -220,7 +220,7 @@ The fault is a crash at start (SIGILL in `libdl.so`) in the linker bypass that l
 |---|---|---|
 | Banana Native, **GPU driver**: **System** | No: the library is opened only when a custom driver is named [doc] | None needed |
 | Banana Native, custom driver | Yes [doc] | None in the tracker |
-| GameNative up to v1.4.1 | Yes [inferred] | PR #2520, merged 27 Nov 2026, in no release. Signed builds from master are posted to the project's Discord [doc] |
+| GameNative up to v1.4.1 | Yes [inferred] | PR #2520, merged 27 Nov 2026, in no release. Signed builds from master are posted to the project's Discord [doc]. *Corrected 3 Dec 2026 ([GameNative 01](../gamenative/01-builds-and-versions.md), section 5; [STATE](../STATE.md), "GameNative F7 patches" and open item 12; its merge `7a79381` is in `645da3f` and `f674209`, not in v1.4.1's `14c5905`, read 3 Dec 2026):* it is in GameNative's v1.4.2-prerelease (tagged 2 Dec; the tag moved to `f674209` on 3 Dec, and the release's APK was built from it that day), not yet in a full release [doc] |
 | GameNative, Vortek renderer | Yes; its source is not in the repository [doc] | None: avoid it once the base changes |
 
 The kit's `doctor` warns on API level 37 or higher, so it stays quiet on the owner's API 36 phone. That warning is the safe choice; on this evidence the fix is not known to be required while `ro.build.id` starts with `CP2A` [inferred]. A fork reports that the fix's repacked wrapper archive failed to load its driver on a Samsung tablet with Android 16 (1 Dec 2026) [report].
