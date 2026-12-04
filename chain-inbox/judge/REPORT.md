@@ -4,9 +4,9 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## Result first
 
-- **Last run 2026-12-04** (measure): the gate **failed**. Test split: label 100 %, one fact 80 %, faithful 93 %, chain 87 %.
+- **Last run 2026-12-04** (measure): the gate **failed**. Test split: label 87 %, one fact 100 %, faithful 100 %, chain 87 %.
 - Of 0 staged lines graded so far: 0 pass on all four, 0 have a fail, 0 have a 'cannot tell' and no fail.
-- Cost of the run: 20 calls, 0 tokens, 4.9609 AI credits as the service reported them; models used: -.
+- Cost of the run: 20 calls, 0 tokens, 4.6122 AI credits as the service reported them; models used: -.
 
 ## The golden set, run by run
 
@@ -16,49 +16,40 @@ Agreement with the expected answers. *Test* is the 15 items the prompt was never
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-04 19:58 | b5 (batch 5) | fail | 100 % · 80 % · 93 % · 87 % | 93 % · 80 % · 97 % · 88 % | 60 % · 100 % · 80 % | 0.0 | 15 | 2.9527 |
 | 2026-12-04 19:58 | b15 (batch 15) | fail | 100 % · 87 % · 93 % · 87 % | 93 % · 77 % · 95 % · 92 % | 80 % · 60 % · 80 % | 0.0 | 5 | 2.0082 |
+| 2026-12-04 20:10 | b5 (batch 5) | fail | 87 % · 100 % · 100 % · 87 % | 87 % · 97 % · 100 % · 90 % | 0 % · 100 % · 80 % | 0.0 | 15 | 2.9058 |
+| 2026-12-04 20:10 | b15 (batch 15) | pass | 93 % · 93 % · 93 % · 100 % | 93 % · 92 % · 98 % · 93 % | 0 % · 100 % · 100 % | 0.0 | 5 | 1.7064 |
 
 ## Variants measured
 
 | Variant | Gate | Tokens a line | Tokens a verdict | Calls | Retries | Minutes | Credits |
 |---|---|---|---|---|---|---|---|
-| b5 (batch 5) | fail | 0.0 | 0.0 | 15 | 0 | 3.85 | 2.9527 |
-| b15 (batch 15) | fail | 0.0 | 0.0 | 5 | 0 | 3.22 | 2.0082 |
+| b5 (batch 5) | fail | 0.0 | 0.0 | 15 | 0 | 3.2 | 2.9058 |
+| b15 (batch 15) | pass | 0.0 | 0.0 | 5 | 0 | 2.92 | 1.7064 |
 
 ## Golden items the last run missed
 
 | Item | Split | Question | Expected | Got | Its reason |
 |---|---|---|---|---|---|
-| G01 | train | label | pass | cannot tell | The excerpt identifies the client log but does not specify which device produced it. |
-| G15 | train | one fact | pass | fail | It joins the screen size and pixel resolution, which are separate facts. |
-| G19 | train | one fact | pass | fail | It joins the separate facts of a broken merge and a later finished version. |
-| G21 | train | one fact | pass | fail | It joins the missing-libraries condition with the async benefit and its visual cost. |
-| G22 | train | one fact | pass | fail | It joins the CPU-headroom estimate with the game's logic rate and working-set size. |
-| B01 | train | one fact | pass | fail | It combines the device, performance comparison, percentage, and frame-rate figures. |
-| B03 | train | one fact | pass | fail | It joins the separate facts of being merged in 6.10 and finished in 6.14. |
-| B07 | train | one fact | pass | fail | It joins a performance finding with a different-chip measurement disclaimer. |
-| B11 | train | one fact | fail | pass | It is one GTA V benchmark comparison with consistent fps units. |
-| B16 | test | faithful | pass | fail | The source specifies 10,032 KiB, while the line omits the unit. |
-| B21 | train | label | pass | fail | The figure comes from an aggregator’s submitted cpuinfo entry, not a named device’s measurement. |
-| B23 | train | one fact | pass | fail | It combines step count and a clock range as separate facts. |
-| B25 | test | one fact | pass | fail | It joins a percentage comparison with repeated FPS measurements. |
-| B26 | train | one fact | pass | fail | It combines device, software, test, and failure timing. |
-| B28 | train | chain | fail | cannot tell | The candidate's count is for Mesa main, not a stated matching upstream revision. |
-| B29 | train | chain | fail | pass | D14.17 reports the same GTA V comparison and supports about 4% slower. |
-| B30 | train | chain | fail | cannot tell | The candidates discuss loader availability or general pacing, not this driver's support. |
-| B31 | test | chain | fail | pass | The candidate also identifies the loaded DLL as DXVK's, giving supporting code evidence. |
-| B32 | train | one fact | pass | fail | It combines multiple separate flag-presence and flag-absence facts. |
-| B32 | train | chain | fail | cannot tell | The matching flag lists are attributed to another device, while candidate Fold 7 readings are unread. |
-| B33 | train | chain | fail | pass | The candidate concerns refresh-rate readings, not folding behavior during gameplay. |
-| B34 | train | faithful | pass | fail | The line adds the Fold 7 as a target, which the excerpt does not specify. |
-| B34 | train | chain | fail | pass | The candidates discuss other driver choices and do not contradict the KGSL-wait-fix recommendation. |
-| U04 | train | label | cannot tell | fail | The excerpt names the Fold 7, not different hardware as required by [other]. |
-| U05 | train | label | cannot tell | pass | The excerpt is documentation describing Android's phantom-process limit. |
-| U05 | train | chain | pass | cannot tell | The candidate discusses the phantom-process limit but gives no child-process cap. |
-| U08 | test | one fact | pass | fail | It combines multiple frame-rate figures with a separate percentage comparison. |
-| U13 | train | one fact | pass | fail | It combines model, software version, kernel, page size, and issue date. |
-| U13 | train | faithful | pass | fail | The excerpt's kernel string includes an omitted suffix after the stated prefix. |
-| U14 | test | one fact | pass | fail | It combines device, GPU, game, driver, failure, timing, and issue reference. |
-| U14 | test | chain | cannot tell | pass | The candidate concerns ray-query availability, not GPU-context invalidation. |
+| B11 | train | one fact | fail | pass | It gives one comparison of paired ARM64EC and x86-64 frame-rate figures. |
+| B27 | train | chain | pass | cannot tell | D10.12 records a threshold but gives no value to compare. |
+| B28 | train | chain | fail | cannot tell | D17.9 concerns Mesa main, not necessarily the same driver or code version. |
+| B29 | train | one fact | pass | fail | It combines the separate finding that only one measurement was found with its performance result. |
+| B29 | train | chain | fail | pass | D14.17 reports the same comparison and an approximately 4% slowdown. |
+| B30 | train | chain | fail | cannot tell | The candidates describe loader availability and app use, not the owner's driver's support under matching settings. |
+| B31 | test | chain | fail | pass | D14.15 records the same probe and identifies the DLL as DXVK's. |
+| B33 | train | chain | fail | pass | The candidates do not address pipeline bursts or skipped draws during Ocarina screen changes. |
+| B34 | train | chain | fail | pass | The candidates do not contradict this general D3D12 driver recommendation. |
+| U01 | train | label | cannot tell | fail | The project's measured notes default to the owner's Fold 7, not other hardware. |
+| U02 | test | label | cannot tell | fail | The project's measured notes default to the owner's Fold 7, not other hardware. |
+| U03 | train | label | cannot tell | fail | The project's measured notes default to the owner's Fold 7, not other hardware. |
+| U04 | train | label | cannot tell | fail | The source explicitly places the measured GPU gain on Fold 7, not another Snapdragon device. |
+| U05 | train | label | cannot tell | fail | The source explicitly places the measured gain on Fold 7, not other hardware. |
+| U06 | train | label | pass | cannot tell | The excerpt gives Fold 7 results but does not identify the source of the S25 Ultra figure. |
+| U07 | train | label | pass | cannot tell | The excerpt does not identify the device or report this frame-rate result. |
+| U08 | test | label | pass | cannot tell | The excerpt discusses build documentation but does not establish the source of these measurements. |
+| U09 | train | label | pass | cannot tell | The excerpt does not report this result or identify its source device. |
+| U10 | train | label | pass | cannot tell | The excerpt does not mention the FEX load finding or its measurement source. |
+| U14 | test | chain | cannot tell | pass | The candidate addresses DXGI memory figures, not this image heap claim. |
 
 ## The files
 
@@ -67,4 +58,8 @@ Agreement with the expected answers. *Test* is the 15 items the prompt was never
 - `errors.jsonl`: every failure (timeout, rate limit, quota, bad JSON, schema, HTTP) and what was done.
 - `runs.json`: per run, the golden scores per question and split, the budget used and the model.
 - `latest.json`: each staged line's last grading; `chain-inbox/AUDIT.md` shows it beside the script checks.
+
+## The stager (Part 2)
+
+
 
