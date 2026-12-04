@@ -1,0 +1,29 @@
+# Channels where a vendor says something about its own product, read through their public machine-readable
+# addresses. These are [vendor] sources.
+
+# Samsung's firmware server lists the newest firmware for a model and region (the same public file firmware
+# tools read). Its "latest" entry carries the Android version. The owner's phone runs Android 16 (SDK 36) by
+# its own logs; One UI 9 / Android 17 exists for the model and is not installed (STATE).
+firmware:
+  - id: sm-f966u1
+    model: SM-F966U1
+    regions: [XAA, USC]          # Samsung's region codes for the US unlocked model; any that answers is used
+    tier: a
+    why: >-
+      STATE: do not update until a cool-start baseline exists. Updates are one-way, and a new GPU driver empties
+      Banana Native's pipeline cache. Before any update, read the new build's Android version and driver, and
+      run report 12's run A on the current firmware first.
+
+# Steam's news for a game: the publisher's own announcements (patch notes) are [vendor]; posts Steam relays from
+# press feeds are [lead].
+steam:
+  - id: gtav-legacy
+    appid: 271590
+    name: GTA V Legacy
+    tier: a
+    why: "A Legacy title update can change the launcher or activation path (STATE open item 3)."
+  - id: gtav-enhanced
+    appid: 3240220
+    name: GTA V Enhanced
+    tier: a
+    why: "An Enhanced update can change what the first start needs (kit/wine/ENHANCED.md, STATE open item 3)."

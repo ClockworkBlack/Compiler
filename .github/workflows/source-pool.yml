@@ -1,0 +1,157 @@
+name: Source pool
+
+# Reads every source the research relies on and commits what changed into research/pool/ (kit/pool, built on
+# OpenCrawl). The digest is research/pool/DIGEST.md.
+#
+# The daily run is off until you set the repository variable POOL_ENABLED to true:
+#   Settings › Secrets and variables › Actions › Variables › New repository variable
+# You can also start a run by hand: Actions › Source pool › Run workflow.
+# Optional: a secret POOL_GITHUB_TOKEN (a fine-grained token with read access to public repositories only) lets
+# GitHub answer 5,000 requests an hour instead of 1,000, so the first run reads everything at once.
+#
+# Every push that changes the pool's code or registry runs the offline tests and a small live check that commits
+# nothing (its output is the run's artifact).
+
+on:
+  schedule:
+    - cron: "41 9 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only these sources, comma-separated (e.g. gamenative,feed:xda); empty = all that are due"
+        default: ""
+      force:
+        description: "Read every chosen source now, due or not"
+        type: boolean
+        default: false
+      commit:
+        description: "Commit the result to this branch"
+        type: boolean
+        default: true
+  push:
+    paths: ["kit/pool/**", "research/pool/registry/**", ".github/workflows/source-pool.yml"]
+  pull_request:
+    paths: ["kit/pool/**", "research/pool/registry/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-pool-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Tests (offline)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -r kit/pool/requirements.txt
+      - name: Check the registry
+        working-directory: kit/pool
+        run: python -m sourcepool check
+      - name: Unit and pipeline tests (a local fake web, no network)
+        working-directory: kit/pool/tests
+        run: python -m unittest -v
+
+  smoke:
+    name: Live check (a sample of sources, commits nothing)
+    needs: test
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      POOL_WORK: ${{ github.workspace }}/.pool-work
+      GITHUB_TOKEN: ${{ github.token }}
+      # one project per forge (GitHub, a GitHub mirror, two Forgejo servers), every watched page and feed, the
+      # vendor channels, and the link check on four sites (one with a bot check, one whose robots.txt says no)
+      SMOKE: >-
+        p:banana-native,p:gamenative,p:wine,p:magicbeandev-longshot,page:*,feed:*,fw:*,steam:*,links:docs.mesa3d.org,links:en.wikipedia.org,links:nflstreetreborn.com,links:support.rockstargames.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -r kit/pool/requirements.txt
+      - name: Read the sample
+        working-directory: kit/pool
+        run: |
+          python -m sourcepool run --force --minutes 12 --summary "$GITHUB_STEP_SUMMARY" --only "$SMOKE"
+          python -m sourcepool status
+      - name: Show what it wrote (what a daily run would commit)
+        run: |
+          git status --porcelain --untracked-files=all -- research/pool | cut -c4- | grep '\.md$' | while read -r f; do
+            echo "::group::$f"; cat "$f"; echo "::endgroup::"
+          done
+      - name: Keep what it wrote
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-pool-smoke-${{ github.run_id }}
+          path: research/pool
+          if-no-files-found: ignore
+
+  pool:
+    name: Read the sources and commit research/pool
+    needs: test
+    if: (github.event_name == 'schedule' && vars.POOL_ENABLED == 'true') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      POOL_WORK: ${{ github.workspace }}/.pool-work
+      GITHUB_TOKEN: ${{ secrets.POOL_GITHUB_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -r kit/pool/requirements.txt
+      - name: Restore the work folder (database, progress, HTTP cache, page snapshots)
+        uses: actions/cache/restore@v4
+        with:
+          path: .pool-work
+          key: source-pool-work-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: source-pool-work-${{ github.ref_name }}-
+      - name: Read the due sources and write research/pool
+        working-directory: kit/pool
+        env:
+          ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force && '--force' || '' }}
+        run: |
+          python -m sourcepool run --minutes 30 --summary "$GITHUB_STEP_SUMMARY" $FORCE ${ONLY:+--only "$ONLY"}
+      - name: Save the work folder
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .pool-work
+          key: source-pool-work-${{ github.ref_name }}-${{ github.run_id }}
+      - name: Commit what changed
+        if: github.event_name == 'schedule' || inputs.commit
+        run: |
+          # data/state.json (the run log) changes every run: alone it is committed once a week, on Mondays
+          changed=$(git status --porcelain -- research/pool | grep -v ' research/pool/data/state.json$' || true)
+          if [ -z "$changed" ] && [ "$(date -u +%u)" != "1" ]; then
+            echo "Nothing new in research/pool."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/pool
+          git diff --cached --quiet && { echo "Nothing to commit."; exit 0; }
+          n=$(python -c "import json;print(sum(1 for e in json.load(open('research/pool/data/events.json'))['events'] if e['date']=='$(date -u +%F)'))")
+          git commit -q -m "Source pool: $n changes found on $(date -u +%F)" -m "Written by .github/workflows/source-pool.yml (kit/pool). The digest: research/pool/DIGEST.md."
+          for attempt in 1 2 3 4; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((attempt * 10))
+            git pull --rebase -q origin "${GITHUB_REF_NAME}"
+          done
+          exit 1

@@ -3,6 +3,7 @@
 Research notes on running Windows PC games, recompiled console ports and emulated games on Android, specifically on a Samsung Galaxy Z Fold 7 (Snapdragon 8 Elite for Galaxy, Adreno 830), and on what could be built to make that work better.
 
 **Start here:** [research/STATE.md](research/STATE.md) has what is true now, what each fix does and what is still open; [research/README.md](research/README.md) maps every report. [chain/](chain/README.md) is the same research as a chain of thought: nineteen links, each with its data, its logic and its conclusions, every line checked at its source on 3 December 2026; [chain/exam/](chain/exam/README.md) tests it with 52 graded questions in 13 disciplines. All research lives under [`research/`](research/README.md).
+**Start here:** [research/STATE.md](research/STATE.md) has what is true now, what each fix does and what is still open; [research/README.md](research/README.md) maps every report. All research lives under [`research/`](research/README.md). What changed in the sources since: [research/pool/DIGEST.md](research/pool/DIGEST.md).
 
 ## Research
 
@@ -115,7 +116,8 @@ Every fact is also a record in [facts.json](research/memory-maps/facts.json), ti
 | [`kit/manifests/`](kit/manifests) | GTA V Legacy, Ocarina of Time (Switch 2), NFL Street Reborn, Ship of Harkinian, and one template per path |
 | [`kit/watch/projects.json`](kit/watch/projects.json) | The tracked recompile projects, back ends, runners and drivers |
 | [`kit/gamenative/`](kit/gamenative/README.md) | Patches: frame caps on divisors of 120 Hz that step down on heat, the Samsung Performance SDK fix, FEX code uploads off |
-| [`.github/workflows/`](.github/workflows) | Kit tests (Linux, Windows, macOS), the daily release watch, and the GameNative F7 build |
+| [`kit/pool/`](kit/pool/README.md) | The source pool: reads every source the research cites on a schedule (built on OpenCrawl) and writes what changed to [`research/pool/`](research/pool/README.md) |
+| [`.github/workflows/`](.github/workflows) | Kit tests (Linux, Windows, macOS), the daily release watch, the source pool, and the GameNative F7 build |
 
 ## Banana Native F7
 

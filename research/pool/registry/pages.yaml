@@ -1,0 +1,192 @@
+# Single web pages the research relies on, read on a schedule. When a page's text changes, its page in
+# research/pool/pages/ shows the lines that changed, and tier a and b changes go into the digest.
+#
+# Fields
+#   id      short name, lower case
+#   url     the page
+#   label   doc (a project's or platform's own documentation), vendor (a company about its own product),
+#           report (user reports, community wikis)
+#   tier    a: daily  b: weekly  c: monthly
+#   about   what the page is to us, in a few words
+#   why     what a change could mean (shown in the digest)
+#
+# Every other page the research cites is checked monthly for whether it still opens (research/pool/links/),
+# without keeping its text. Pages behind bot protection are left alone: the crawler never tries to get past it.
+# A page whose site asks crawlers not to read it goes into `by_hand` at the end: never requested, and listed in
+# research/pool/pages/ to check by hand.
+
+pages:
+
+  # ---------------------------------------------------------------- GTA V
+  - id: gn-gtav-legacy-fold7
+    url: https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/
+    label: report
+    tier: a
+    about: GameNative's compatibility reports for GTA V Legacy on the Galaxy Z Fold 7
+    why: "Someone reported GTA V Legacy on the owner's exact phone. Telemetry medians are not gameplay rates (FPS 04)."
+
+  - id: gn-fold7
+    url: https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/
+    label: report
+    tier: a
+    about: GameNative's compatibility reports for every game on the Galaxy Z Fold 7
+
+  - id: gn-gtav-enhanced
+    url: https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/
+    label: report
+    tier: a
+    about: GameNative's compatibility reports for GTA V Enhanced, all devices
+    why: "Nobody had shown Enhanced reaching gameplay in GameNative (FPS 04): a working report changes STATE open item 3."
+
+  - id: gn-gtav-legacy
+    url: https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/
+    label: report
+    tier: b
+    about: GameNative's compatibility reports for GTA V Legacy, all devices
+
+  - id: fex-wiki-gtav-enhanced
+    url: https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced
+    label: doc
+    tier: b
+    about: The FEX wiki's page on GTA V Enhanced (rated Unplayable, last edited 18 May 2026)
+    why: "The blocker it describes was fixed in vkd3d-proton 3.1 (FPS 04). A new rating or note goes into kit/wine/ENHANCED.md."
+
+  # Rockstar's support articles are in by_hand at the end: its robots.txt asks crawlers not to read them.
+
+  - id: pcgw-gtav
+    url: https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V
+    label: report
+    tier: c
+    about: PCGamingWiki, GTA V Legacy (community wiki)
+
+  - id: pcgw-gtav-enhanced
+    url: https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V_Enhanced
+    label: report
+    tier: c
+    about: PCGamingWiki, GTA V Enhanced (community wiki)
+
+  # ---------------------------------------------------------------- Ocarina of Time (Switch 2) and other runners
+  - id: ocarinarecomp-wiki
+    url: https://ocarinarecomp.wiki/
+    label: report
+    tier: b
+    about: Community index of the Switch 2 Ocarina recompile projects (Hookshot, Triforce, NX2navi, Ocarina Retuned)
+    why: "A new project or an Android build listed here is a new route for Ocarina (reports 05, 06)."
+
+  - id: ocarinarecomp-download
+    url: https://ocarinarecomp.wiki/download/
+    label: report
+    tier: b
+    about: Community download list of the Ocarina recompiles
+
+  - id: nxnative-platforms
+    url: https://nxnative.org/platforms/
+    label: report
+    tier: b
+    about: Which platforms each Switch 2 recompile and runner supports
+
+  - id: recompendium-recomps
+    url: https://recompendium.com/en/recomps/
+    label: report
+    tier: c
+    about: Community index of recompiled ports (report 05's day-one list)
+
+  # ---------------------------------------------------------------- NFL Street Reborn
+  - id: nfl-street-reborn
+    url: https://www.nflstreetreborn.com/
+    label: doc
+    tier: b
+    about: NFL Street Reborn's own site
+    why: "STATE: nothing run on the phone yet; `f7 nfl prepare` follows this project's instructions."
+
+  - id: nfl-street-reborn-blog
+    url: https://www.nflstreetreborn.com/blog
+    label: doc
+    tier: b
+    about: NFL Street Reborn's updates and install guides (Windows, macOS, Steam Deck so far)
+    why: "A new post can be a new build or a new platform guide. The old how-to-play-online page answered 404 on 3 Dec 2026 (report 02 cites it)."
+
+  # Dolphin's own site (dolphin-emu.org) refuses automated reading (settings.yaml refused_hosts): its releases
+  # are followed as tags of github.com/dolphin-emu/dolphin (projects.yaml `dolphin`).
+
+  # ---------------------------------------------------------------- The phone, Android and Samsung
+  - id: samsung-security-bulletin
+    url: https://security.samsungmobile.com/securityUpdate.smsb
+    label: vendor
+    tier: b
+    about: Samsung's monthly security bulletins
+
+  - id: samsung-perf-sdk
+    url: https://developer.samsung.com/galaxy-performance/overview.html
+    label: vendor
+    tier: c
+    about: Samsung's Performance SDK (the SDK GameNative's Samsung driver calls)
+
+  - id: samsung-perf-sdk-faq
+    url: https://developer.samsung.com/galaxy-performance/faq.html
+    label: vendor
+    tier: c
+    about: Samsung's Performance SDK FAQ
+
+  - id: android-memory-limiter
+    url: https://source.android.com/docs/core/perf/memory-limiter
+    label: doc
+    tier: c
+    about: Android 17's memory limiter (only after a firmware update, FPS 06)
+
+  - id: android-thermal-mitigation
+    url: https://source.android.com/docs/core/power/thermal-mitigation
+    label: doc
+    tier: c
+    about: Android's thermal status levels and headroom (report 12)
+
+  - id: android-build-numbers
+    url: https://source.android.com/docs/setup/reference/build-numbers
+    label: doc
+    tier: b
+    about: Android build IDs and their bases (which Android 17 base a Samsung firmware is on, FPS 06)
+
+  - id: android-adpf-thermal
+    url: https://developer.android.com/games/optimize/adpf/thermal
+    label: doc
+    tier: c
+    about: Android's thermal API for games (ADPF)
+
+  # ---------------------------------------------------------------- Drivers and frame generation
+  - id: mesa-relnotes
+    url: https://docs.mesa3d.org/relnotes.html
+    label: doc
+    tier: b
+    about: Mesa's release notes, newest first (Turnip is part of Mesa)
+    why: "Mesa's GitLab refuses automated reading, so new Mesa releases are seen here: a new line is a new release. Read its notes for Turnip and the Adreno 830 (A8xx) before any driver A/B (FPS 03)."
+
+  - id: mesa-freedreno-doc
+    url: https://docs.mesa3d.org/drivers/freedreno.html
+    label: doc
+    tier: c
+    about: Mesa's Freedreno and Turnip driver page
+
+  - id: lossless-scaling-lsfg3
+    url: https://losslessscaling.com/lsfg-3/
+    label: vendor
+    tier: c
+    about: Lossless Scaling's frame generation (its stated 30 fps minimum, FPS 05)
+
+# Pages the research relies on whose sites ask crawlers not to read them (robots.txt) or refuse them: the pool
+# never requests them, and research/pool/pages/ lists them under "Check by hand". Same fields, no tier.
+by_hand:
+  - id: rockstar-activation-key
+    url: https://support.rockstargames.com/articles/69BKqBggeGWdkn2MJji34V/how-to-find-the-activation-key-of-a-rockstar-games-title-on-steam-to-verify-ownership
+    label: vendor
+    about: Rockstar Support, finding the activation key of a Steam copy
+    why: "GTA V Legacy is stuck at Activation Required (STATE): Rockstar's own steps for the key."
+
+  - id: rockstar-redeem-codes
+    url: https://support.rockstargames.com/articles/3WgLWoaEHwgWV70L3UJLhS/redeeming-rockstar-activation-codes-in-the-rockstar-games-launcher
+    label: vendor
+    about: Rockstar Support, redeeming activation codes in the Rockstar Games Launcher
+
+  - id: rockstar-gtav-requirements
+    url: https://support.rockstargames.com/articles/lMQXeP2Z1mN3g9oZiBZFR/grand-theft-auto-v-pc-system-requirements
+    label: vendor
+    about: Rockstar Support, GTA V PC system requirements (Legacy and Enhanced)
