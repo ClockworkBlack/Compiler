@@ -642,7 +642,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Measurement tables | (inside it) |
 | · M1. Samsung phones and foldables (the nearest analogs to a Fold 7) | D3.19 |
 | · M2. AYN Odin 3 and OnePlus Pad 3 (Adreno 830, large devices) | (the file as a whole) |
-| · M3. POCO F7 Ultra (Adreno 830, 16 GB), Swap2-Native | (the file as a whole) |
+| · M3. POCO F7 Ultra (Adreno 830, 16 GB), Swap2-Native | D18.13 |
 | · M4. Other devices | (the file as a whole) |
 | · M5. Heat and session length, all devices | (the file as a whole) |
 | Scene ladder for Adreno 830 (rendered frames, no frame generation) | (the file as a whole) |

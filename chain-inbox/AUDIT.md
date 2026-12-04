@@ -24,7 +24,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 7 | 123 | 21 |
+| research | 8 | 122 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -50,4 +50,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-fold7-runs | 6 | 5 | 2 |
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1542 | 897 | 220 |
+| all | 1543 | 896 | 220 |
