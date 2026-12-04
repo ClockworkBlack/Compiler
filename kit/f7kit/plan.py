@@ -13,6 +13,7 @@ plus a row's fixed cells (about 120 bytes); a page that would overflow gets a co
 from __future__ import annotations
 
 import math
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, List
@@ -23,6 +24,34 @@ from .chain import LINK_BUDGET, Chain, id_key, next_page_name
 ROW_OVERHEAD = 120          # bytes a staged line takes in a link beside its own text (ID, label, source, pipes)
 NEAR = 0.05                 # a page with less than this share of its budget free is "full"
 PLAN_NAME = "PLAN.md"
+
+# A staged line's "Belongs to" cell says in words what it does to each chain line it names. These words mean the
+# chain line would change (or must be compared and kept); "adds to", "refines", "confirms" and the like do not.
+_TOKEN = re.compile(r"(?P<id>\b[DLCSBOM]\d+\.\d+\b)|(?P<word>[A-Za-z]+)|(?P<stop>;)")
+_CONTESTS = re.compile(r"^(contradict\w*|correct\w*|replac\w*|overturn\w*|overrul\w*|supersed\w*|answer\w*|updat\w*|"
+                       r"against)$", re.I)
+_ADDS = re.compile(r"^(adds?|refin\w*|confirm\w*|agree\w*|support\w*|with|beside|held|match\w*|context|strengthen\w*|"
+                   r"explain\w*|qualif\w*|extend\w*|fits|holds|back\w*|restat\w*|narrow\w*|widen\w*|dates|bears|"
+                   r"already|compare|as|for|behind|mechanism|reason|method|basis|figure\w*|relevant|candidate|step|"
+                   r"keeps?|same|like|see|under|from|per|by|also)$", re.I)
+_ANSWERED = re.compile(r"^(?:'s)?\W{0,3}(?:is |was |now )?(?:partly |part )?answered", re.I)
+
+
+def contested_ids(belongs_to: str) -> List[str]:
+    """The chain lines a "Belongs to" cell says its staged line contradicts, corrects, replaces, updates or answers.
+    The word before an ID counts until a word of the other kind or a semicolon: "contradicts C5.13 and L5.26;
+    refines L5.25" contests the first two. "O9.2 is answered" counts as well."""
+    out: List[str] = []
+    state = ""
+    for m in _TOKEN.finditer(belongs_to):
+        if m.group("stop"):
+            state = ""
+        elif m.group("word"):
+            word = m.group("word")
+            state = "contests" if _CONTESTS.match(word) else "adds" if _ADDS.match(word) else state
+        elif (state == "contests" or _ANSWERED.match(belongs_to[m.end():])) and m.group("id") not in out:
+            out.append(m.group("id"))
+    return out
 
 
 def plan(root: Path, chain: Chain) -> Dict:
@@ -54,13 +83,21 @@ def plan(root: Path, chain: Chain) -> Dict:
                       "waiting": len(waiting), "kinds": dict(kinds), "folders": dict(folders),
                       "estimated_bytes": est, "pages_needed": math.ceil(over / LINK_BUDGET) if over else 0,
                       "contested": contested, "lines": [l["id"] for l in waiting]})
+    said: Dict[str, List[str]] = defaultdict(list)
+    for l in staged:
+        for i in contested_ids(l["belongs_to"]):
+            if i in chain.rows:
+                said[i].append(l["id"])
+    moves = [{"id": i, "state": chain.rows[i].state, "text": chain.rows[i].text[:160], "staged": sorted(set(ids))}
+             for i, ids in sorted(said.items(), key=lambda kv: id_key(kv[0]))]
     contested = []
     for i, ids in sorted(touches.items(), key=lambda kv: (-len(kv[1]), id_key(kv[0]))):
         r = chain.rows.get(i)
         contested.append({"id": i, "state": r.state if r else "missing", "text": r.text[:160] if r else "",
                           "staged": sorted(set(ids)), "count": len(set(ids))})
     return {"room": room, "links": links, "no_link": [l["id"] for l in by_link.get(0, [])],
-            "contested": contested, "staged": len(staged), "folders": dict(Counter(l["folder"] for l in staged)),
+            "contested": contested, "moves": moves, "staged": len(staged),
+            "folders": dict(Counter(l["folder"] for l in staged)),
             "fails": sum(1 for l in staged if not l["ok"])}
 
 
@@ -93,6 +130,17 @@ def render_plan(p: Dict, chain: Chain, only: int = 0) -> str:
     out += ["", "*Waiting* counts a line once per link it names, so a line bound for two links counts twice. "
             "*Pages to add*: continuation pages the waiting lines would need at about "
             f"{ROW_OVERHEAD} bytes a row beside the text.", ""]
+    out += ["## Chain lines a staged line says it contradicts, corrects, updates or answers", "",
+            f"{len(p['moves'])} chain lines, in link order. These are where the chain moves or must be defended: "
+            "compare each with the staged lines before folding in; the newest evidence wins and the phone's own "
+            "logs win over everything (a staged line can be the older one, and says so). Read from the words of "
+            "each staged line's Belongs to cell, so a contradiction worded another way is not here: "
+            "[2026-12-04-queue/README.md](2026-12-04-queue/README.md), \"What changes\", lists those found by "
+            "reading.", "",
+            "| Chain line | State | Staged lines | Says |", "|---|---|---|---|"]
+    for c in p["moves"]:
+        out.append(f"| {c['id']} | {c['state']} | {', '.join(c['staged'])} | {c['text'].replace('|', '/')} |")
+    out.append("")
     top = [c for c in p["contested"] if c["count"] >= 2][:40]
     out += ["## Chain lines the staged evidence touches most", "",
             "A line named by several staged lines is where the chain most likely moves. Compare each before "

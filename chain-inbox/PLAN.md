@@ -73,6 +73,65 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
 
+## Chain lines a staged line says it contradicts, corrects, updates or answers
+
+52 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
+
+| Chain line | State | Staged lines | Says |
+|---|---|---|---|
+| D5.5 | live | XGD1, XGD2 | At 23:30, on the five-second lines read at 160 MHz the GPU was busy 285–305 ms a frame and the game ran 3.0–3.5 fps; on those read at 222 MHz, 209–211 ms and 4. |
+| D5.14 | partly replaced | XUD9 | **Partly replaced by D5.38.** Was: "Two third-party notes give a Galaxy S25 Ultra's skin thresholds as light 40, moderate 42, severe 45 and critical 47 °C: head |
+| D5.30 | live | XXL2 | The pass test, on the runner's own log after a cool start: thermal 0 or 1 on every five-second line; headroom levelling off below about 0.90 (where status 2 beg |
+| D5.34 | live | QAD26 | How fast the Fold 7 cools with the game closed is unmeasured. A simple model gives half the excess gone in 8 minutes and nine tenths in 26 folded, 4 and 15 open |
+| D5.37 | live | XFD5 | No setting lifts Samsung's limits without root: the "disable thermal throttling" switch was a leaked screenshot of an internal build; on One UI 8 (a Galaxy Tab  |
+| D5.52 | live | XGD2 | Report 12's readings to replace its estimates: whole-phone watts from `f7 bench`, unplugged, once per scene, against 2.5 W or less in light scenes and 3.5 W or  |
+| L5.25 | live | XUL2 | At status 0 the app's CPU was held at Samsung's ceiling while the GPU cap stayed at 1,200 MHz until the phone heated, so on this phone a cool start gives back G |
+| L5.26 | live | QAL2 | The CPU caps follow the temperature, with some load, not the status: they moved within status 4, and one headroom gave three pairs. Every pair is a row of Samsu |
+| C5.4 | live | XVL3, XWL1 | Ocarina targets, each for 30 minutes: 30 in light scenes (likely, unproven); 20 outdoors (borderline on the bare phone; needs moving air or a cooler, or less GP |
+| C5.8 | live | QAD11, QAL7 | Warm up once per install and after any driver change, with `DM_VK_PREWARM=0` until then, and cool again before a measured run |
+| C5.12 | live | QAD7, QAL6, XUL1 | **Status 0 is not a cool start.** Before run A, and after a new install or a driver change: restart the phone (it empties the swap), unplug it and open it; let  |
+| C5.13 | live | QAD8, QAL2, WYL2, XUD5, XUL2, XXL3 | Samsung holds Banana Native's CPU at about 2.0 GHz (1,996 / 1,958 MHz) even at thermal status 0 on this phone: policy, not heat. The start check's CPU rule stan |
+| S5.1 | live | QAD30, QAD38 | The clip-on cooler: a Black Shark Magnetic Cooler 6 Pro, on hand since 2 Dec |
+| D7.15 | live | XYD5 | FPS 07's floor test, its own proposal on Google's method (no source sets the thresholds). Late: a frame over 37.5 ms at a 30 cap; minutes 2–30 judged. **Strict* |
+| C7.1 | live | QAD22, QAL5 | Ocarina: only 60, 30 and 20 are real caps; 30 in light scenes, 20 before open areas (airflow or a cooler for 30 minutes outdoors) |
+| C7.6 | live | XYD5 | The proof: `f7 bench` gives a late-frame verdict per minute (strict, practical, fail or void) |
+| D8.16 | live | WCD15 | Wine's `services.exe` starts a service with a fresh environment and keeps exactly three FEX variables, `FEX_APP_DATA_LOCATION`, `FEX_APP_CONFIG_LOCATION` and `F |
+| D8.40 | live | WCD28, WCL4 | F7 Wine's README and patch table (3 Dec): besides 0009, the working build (7013) held 0001, 0003, 0005, 0006 and 0008, none shown to be needed. Without 0006 the |
+| L8.9 | live | WCD15 | The service did not run on FEX's defaults: Wine keeps the variables that point FEX at its files, and GameNative's file for the service holds Stability's values, |
+| C8.5 | live | WCD15 | What the phone has shown for each F7 Wine patch. Seen doing what it was made for: 0001 (7001), 0003 (7001), 0005 (7006), 0009 (7013). Shown to be needed: only e |
+| C8.6 | live | QBD3 | Valve's full Steam client, as GameNative ships it, cannot start GTA V Legacy on this phone, and waiting does not help. Next is route C (replace `steam.cfg` so t |
+| B8.2 | live | QBD1 | GameNative F7 patch 0004, Show CD key: a Steam game's menu › Show CD key asks Steam for the key it holds and shows it with Copy |
+| O9.1 | live | QAD1, XUD9 | The phone's own light, moderate and critical heat lines, at rest and right after a session. The doctor half is done: the skin's SEVERE line is 45.0 °C (D5.38) |
+| O9.2 | live | QAD8, XXD6, XXL5 | One logged Ocarina session from a cool start (run A), on build 4 with Automatic settings off |
+| O9.5 | live | QAD23 | What the GPU clock floor costs on a cool phone. Answered in part: Samsung holds the app's CPU at 1,996 / 1,958 MHz at thermal status 0 (C5.13, a warm phone on 2 |
+| O9.8 | live | QAD26, QAD30 | Cool-down time, folded against open, a fan or the Black Shark cooler, whether classing Banana Native as a game lifts Samsung's CPU ceiling, and the GPU work per |
+| O9.11 | live | QAD4 | The phone-only platform values, read in one sitting with every game closed: firmware and kernel lines, RAM Plus, the driver's Vulkan profile, what the shell can |
+| D11.20 | live | ZJD6 | Twelve VK_QCOM extensions on .39 (line 142): render-pass store ops, shader resolve and transform, rotated copies, tile properties, cubic filter weights, YCbCr d |
+| D11.21 | live | WID15 | Memory and limits on .39: an image heap of 15,103 MiB, equal to MemTotal (line 368); guest memory type 6 (0xf: device local, host visible, coherent and cached)  |
+| D11.47 | live | WIL4, WZL1 | The DirectX 12 probe on this phone (Turnip, D8.27) printed 'Adreno (TM) 830 (), vendor 0x5143, device 0x0001', unexplained in the Adreno report (that 0x44050001 |
+| C11.5 | live | QAD4 | On this firmware the shell's gpuclk is refused, so for now the GPU clock comes only from apps' own logs; for a GameNative run the kit has none. A clock at its c |
+| D12.55 | live | WUD10 | Turnip has had present timing since Mesa 26.1, but Android documents it only from Android 17, and present wait needs Mesa's own window system, so not in adrenot |
+| D12.68 | live | YVD16 | GameNative's master and v1.4.2-prerelease (both f674209; no stable 1.4.2 yet) give an Adreno 83x Turnip Gen8 V30, its default since 4 Jun 2026 and in all seven  |
+| L12.4 | live | WVL1 | V30 differs from current Mesa in three ways, none of them flushall: 128-wide waves, concurrent binning (even under nolrz, but with DXVK's and VKD3D-Proton's sys |
+| L12.10 | live | XPD18 | GameNative adds nolrz only to driver names with 'gen8', so AIO and R3 run with LRZ on: a fair A/B sets nolrz by hand on that arm, and only such a driver can tes |
+| C12.2 | live | YWD1 | Driver per app. GameNative: Wrapper with Turnip Gen8 V30, the baseline the probe passed on. Banana Native: System. Dolphin: System, where it applies its Qualcom |
+| D13.18 | live | VUD16, WDD21, WED2 | FEX-2612 was not out on 2 Dec 2026: tags stop at `FEX-2611.1` (11 Nov), and main has 349 commits since, among them "WOW64: Enable AVX support" (the FEX side of  |
+| D13.23 | live | WBD23 | The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, atomics, lrcpc, ilrcpc (LRCPC2), usca |
+| D13.50 | live | YVD16 | No 1.4.2 prerelease was published on 2 Dec: the release workflow's run on `645da3f` was cancelled before its release job. The release's two APKs, `gamenative-v1 |
+| L13.17 | live | VVD12, VVL1, VXD15, VXL1 | Android kernels do not fill `TPIDRRO_EL0` [inferred], so on this phone RDTSCP and RDPID keep FEX's slow path. |
+| D14.1 | live | ZFD11 | DXVK's gate is Vulkan 1.3, not 1.4 (DxvkVulkanApiVersion is VK_API_VERSION_1_3). A GPU is refused only if it reports less than 1.3, has no graphics queue, lacks |
+| D14.15 | live | VPD7 | The DirectX 12 probe loaded a native dxgi.dll, DXVK's: GameNative unpacks it from the container's DXVK archive (D15.40). So DXVK's DXGI has already run on the p |
+| D14.26 | live | VMD1, VML2 | DXVK's limiter is dxvk.maxFrameRate or, for Direct3D 10 and 11, dxgi.maxFrameRate (for 12, O14.10); dxvk.maxFrameRate wins. n caps at n, -n only while the game  |
+| D14.31 | live | VED13 | DXVK_LOG_LEVEL takes none, error, warn, info (the default) or debug. Under Wine DXVK writes to Wine's debug output (stderr only without it) and writes <exe>_d3d |
+| D14.41 | live | VGD18, VKD3, VKL1 | DXVK 2.5 also rewrote memory: a new allocator and, in Direct3D 11, a staging throttle: over 48 MiB of staging or discard memory since the last flush forces a su |
+| D16.33 | live | XFD6 | Patch 0002 declares libperfsdk.performance.samsung.so, not required; Samsung's SDK 1.0.0 (2020) is a .jar whose papers name no native library, and that name is  |
+| D16.34 | live | QBD1 | Patch 0003 starts Upload FEX code data off; 0004 adds Show CD key to a Steam game's menu, asking Steam what steam-cdkey asked (Fail, D8.10). At 645da3f and at f |
+| D17.21 | live | WAD18 | FEXCore Preset: Stability, every TSO setting on and Multiblock off; Compatibility, the same with Multiblock on; Intermediate (the default), TSO and half-barrier |
+| D18.44 | live | QAD11 | The prewarm is off by default only on Qualcomm's 512 drivers below 512.800, so here it runs, on 4 threads (log line 365). Its end line, when the last thread fin |
+| O18.4 | live | YFD10 | Why the app stopped after a session |
+| D19.10 | live | QOD5 | The GPU Driver item (Settings › Graphics Settings › GPU Driver, the last item) is global and shown only while no game runs; in 2609b it also needs Android 9 or  |
+| S19.1 | live | QND8 | Dolphin 2609b or newer (2603a is installed) |
+
 ## Chain lines the staged evidence touches most
 
 A line named by several staged lines is where the chain most likely moves. Compare each before folding in; the newest evidence wins and the phone's own logs win over everything.

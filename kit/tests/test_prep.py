@@ -39,6 +39,27 @@ class PrepTest(unittest.TestCase):
         self.assertEqual((root / "chain-inbox" / "PLAN.md").read_text(encoding="utf-8"), text,
                          "a staged line or a chain page changed: run python3 kit/f7.py chain plan --write")
 
+    def test_the_plan_reads_which_chain_lines_a_staged_line_contests(self):
+        """The words of a Belongs to cell say what a staged line does to each chain line it names."""
+        from f7kit.plan import contested_ids
+        self.assertEqual(contested_ids("link 5: contradicts C5.13 and L5.26 (the chain lines are older); refines L5.25"),
+                         ["C5.13", "L5.26"])
+        self.assertEqual(contested_ids("link 13; corrects D13.18's count"), ["D13.18"])
+        self.assertEqual(contested_ids("link 5: answers O9.1, adds to D5.38"), ["O9.1"])
+        self.assertEqual(contested_ids("link 5: O9.2 is answered for Auto, not for the plan's 150 (Medium)"), ["O9.2"])
+        self.assertEqual(contested_ids("link 5: O9.2 (answered for Auto only); link 7: L7.16"), ["O9.2"])
+        self.assertEqual(contested_ids("link 19: updates D19.10 for releases after 2609b"), ["D19.10"])
+        self.assertEqual(contested_ids("link 12; adds to D12.7; confirms L12.4; with C12.3"), [])
+        self.assertEqual(contested_ids("link 7: refines C7.1; link 5: C5.4"), [])
+        self.assertEqual(contested_ids(""), [])
+        c = Chain()
+        from f7kit import plan
+        moves = {m["id"]: m for m in plan.plan(c.root, c)["moves"]}
+        for i in moves:
+            self.assertIn(i, c.rows)
+        text = plan.render_plan(plan.plan(c.root, c), c)
+        self.assertIn("## Chain lines a staged line says it contradicts, corrects, updates or answers", text)
+
 
 if __name__ == "__main__":
     unittest.main()
