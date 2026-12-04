@@ -14,6 +14,13 @@ name: Chain judge
 # JUDGE_CREDITS sets the credits one run may spend (default 30); four runs a day. The stager's pace ramps from 2
 # slices a run (40 sections) up to 12 (240) while the judge passes its slices, and halves after a failed one.
 #
+# Usage alerts (kit/f7kit/observe.py): every AI job (the golden set under a variant, the staged lines of one
+# chain-inbox folder, the stager's gate, one queue slice) gets a projection before it starts. A job that goes over it
+# is stopped at once and set aside, and every other job keeps going. At the end of the run the step "Usage alerts"
+# opens a GitHub issue for it (label usage-alert, assigned to the owner) and fails, so the run shows red and GitHub
+# itself notifies the owner. The job stays held until the issue is closed (or the dispatch input "release" names
+# it). Status, progress and errors of every job, and every event of every run: chain-inbox/judge/log/.
+#
 # It commits only chain-inbox/judge/, chain-inbox/AUDIT.md (and audit.json) and staged folders, never chain/,
 # research/STATE.md or a report. GitHub starts the schedule and workflow_run triggers only from the default branch.
 
@@ -37,9 +44,12 @@ on:
         description: "Commit the results to this branch"
         type: boolean
         default: true
+      release:
+        description: "Release held jobs by hand (their keys, comma-separated, or all); closing their usage-alert issues does the same"
+        default: ""
   push:
-    paths: ["kit/f7kit/judge.py", "kit/f7kit/stager.py", "kit/f7kit/linechecks.py", "kit/judge/**",
-            ".github/workflows/chain-judge.yml"]
+    paths: ["kit/f7kit/judge.py", "kit/f7kit/stager.py", "kit/f7kit/linechecks.py", "kit/f7kit/observe.py",
+            "kit/judge/**", ".github/workflows/chain-judge.yml"]
 
 permissions:
   contents: read
@@ -57,9 +67,11 @@ jobs:
     permissions:
       contents: write
       copilot-requests: write
+      issues: write          # the usage alerts: an issue per job set aside over its projection
     env:
       GITHUB_TOKEN: ${{ github.token }}
       JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
+      JUDGE_RELEASE: ${{ inputs.release }}
       JUDGE_FETCH: "1"
       # push: the test run (every variant on the golden set); dispatch: as chosen; otherwise the daily run
       MODE: ${{ github.event_name == 'push' && 'measure' || inputs.mode || 'run' }}
@@ -92,26 +104,55 @@ jobs:
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Offline tests of the judge
+        id: tests
         if: steps.due.outputs.go == 'true'
         working-directory: kit/tests
-        run: F7_LOG_DIR=/tmp/f7-logs python3 -m unittest test_judge -v
+        run: F7_LOG_DIR=/tmp/f7-logs python3 -m unittest test_judge test_observe -v
+      - name: Read the held jobs (open usage-alert issues)
+        id: holds
+        if: steps.due.outputs.go == 'true'
+        # sets JUDGE_HOLDS for the next steps; if the issues cannot be read, the holds in log/status.json stand
+        run: python3 kit/judge/run.py holds --env-file "$GITHUB_ENV"
       - name: Stage the next queue slice (the stager)
         id: stage
         if: steps.due.outputs.go == 'true' && (env.MODE == 'stage' || env.MODE == 'run') && hashFiles('kit/f7kit/stager.py') != ''
         continue-on-error: true
-        run: python3 kit/judge/run.py stage --budget-credits "$(( ${CREDITS%.*} / 2 ))" --budget-minutes 60 --budget-calls 400
+        run: |
+          code=0
+          python3 kit/judge/run.py stage --budget-credits "$(( ${CREDITS%.*} / 2 ))" --budget-minutes 60 --budget-calls 400 || code=$?
+          # 3: a slice went over its projection and was set aside; the stager went on, and "Usage alerts" raises it
+          [ "$code" -eq 3 ] && exit 0
+          exit "$code"
       - name: Judge
         id: judge
-        if: steps.due.outputs.go == 'true'
+        if: steps.due.outputs.go == 'true' && steps.tests.outcome == 'success'
         run: |
           mode="$MODE"; [ "$mode" = "stage" ] && mode=run
-          python3 kit/judge/run.py "$mode" --budget-credits "$CREDITS" --budget-minutes 60 --budget-calls 400
+          code=0
+          python3 kit/judge/run.py "$mode" --budget-credits "$CREDITS" --budget-minutes 60 --budget-calls 400 || code=$?
+          # 3: a job went over its projection and was set aside; the others ran, and "Usage alerts" raises it
+          [ "$code" -eq 3 ] && exit 0
+          exit "$code"
       - name: The audit with the judge's verdicts
+        id: audit
         if: always() && steps.due.outputs.go == 'true'
         run: |
           python3 kit/f7.py chain prep
           python3 kit/f7.py chain index --write
           cat chain-inbox/judge/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: Usage alerts (GitHub issues)
+        id: alerts
+        # an issue per job set aside over its projection (or a comment on its open one); fails when this run had
+        # one, so the run shows red and GitHub notifies the owner
+        if: always() && steps.due.outputs.go == 'true'
+        env:
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: python3 kit/judge/run.py alert
+      - name: Record the steps in the log
+        if: always() && steps.due.outputs.go == 'true'
+        run: |
+          python3 kit/judge/run.py status --steps "tests=${{ steps.tests.outcome }},holds=${{ steps.holds.outcome }},stage=${{ steps.stage.outcome }},judge=${{ steps.judge.outcome }},audit=${{ steps.audit.outcome }},alerts=${{ steps.alerts.outcome }}"
+          cat chain-inbox/judge/log/STATUS.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Check every file against its schema
         id: validate
         if: always() && steps.due.outputs.go == 'true'

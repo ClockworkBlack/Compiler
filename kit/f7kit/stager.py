@@ -21,6 +21,11 @@ folder and one link. The stager passes its own gate first: on the 10 sections of
 right lines are known, its lines must match on label and figure (STAGER_GATE of the expected lines). A slice the
 judge fails (more than FAIL_SHARE of its graded lines have a fail) is kept, marked failed, and staged once more the
 next day; a second fail leaves it for the owner. State: chain-inbox/judge/stager.json.
+
+Usage (kit/f7kit/observe.py): the gate and every slice are jobs with a projection. A slice that goes over its
+projection keeps the lines it already wrote, is set aside with its other sections reserved, and the stager moves on
+to the next slice; once the owner closes its usage alert, it is the first slice of the next run, from where it
+stopped, with its line IDs kept.
 """
 from __future__ import annotations
 
@@ -30,7 +35,7 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from . import judge
+from . import judge, observe
 from .chain import LABELS, Chain
 from .chainindex import NEEDS_LABEL, READY, Index, folders, posix
 
@@ -134,37 +139,52 @@ def check_lines(obj: Dict, refs: List[str]) -> Dict[str, List[Dict]]:
     return out
 
 
+def section_prompt(batch: List[Dict]) -> str:
+    payload = [{"ref": s["ref"], "file": s["file"], "heading": s["heading"], "text": s["text"][:judge.EXCERPT_CHARS],
+                "known": s["known"]} for s in batch]
+    return RULES + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
+
+def planned_sections(sections: List[Dict]) -> List[Tuple[int, int]]:
+    """(prompt characters, sections) of each request write_lines makes for these sections (retries aside)."""
+    return [(len(section_prompt(sections[k:k + PER_CALL])), len(sections[k:k + PER_CALL]))
+            for k in range(0, len(sections), PER_CALL)]
+
+
 def write_lines(sections: List[Dict], backend, log: judge.Log, budget: judge.Budget, timeout: float,
-                kind: str) -> Dict[str, List[Dict]]:
-    """{section ref: [line]} for the sections; a batch that fails twice gives its sections no lines (recorded)."""
-    out: Dict[str, List[Dict]] = {}
+                kind: str, out: Optional[Dict[str, List[Dict]]] = None) -> Dict[str, List[Dict]]:
+    """{section ref: [line]} for the sections; a batch that fails twice gives its sections no lines (recorded).
+    `out`, when given, fills as the answers come, so a stop keeps every line already paid for."""
+    out = {} if out is None else out
     for start in range(0, len(sections), PER_CALL):
         batch = sections[start:start + PER_CALL]
         refs = [s["ref"] for s in batch]
-        payload = [{"ref": s["ref"], "file": s["file"], "heading": s["heading"], "text": s["text"][:judge.EXCERPT_CHARS],
-                    "known": s["known"]} for s in batch]
-        prompt = RULES + json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        prompt = section_prompt(batch)
         for attempt in (0, 1):
             if budget.left():
                 raise judge.Stop(f"budget: {budget.left()}")
             reply = backend.call(prompt, timeout)
-            budget.spend(reply)
+            est = budget.spend(reply, len(prompt))
             log.n_calls += 1
             status, problem = "ok", ""
+            got: Dict[str, List[Dict]] = {}
             if not reply.ok:
                 status, problem = reply.error, reply.message
             else:
                 try:
-                    out.update(check_lines(judge.extract_json(reply.text), refs))
+                    got = check_lines(judge.extract_json(reply.text), refs)
                 except judge.ReplyError as e:
                     status, problem = e.kind, str(e)
-            log.append("calls", {"run": log.run_id, "call": log.n_calls, "at": judge.now(), "kind": kind,
-                                 "prompt_version": PROMPT_VERSION, "prompt_chars": len(prompt), "items": refs,
-                                 "status": status, "retry": attempt, "model": reply.model,
-                                 "requested_model": log.model, "input_tokens": reply.input_tokens,
-                                 "output_tokens": reply.output_tokens, "cache_read_tokens": reply.cache_read_tokens,
-                                 "credits": round(reply.credits, 5), "latency_ms": reply.latency_ms,
-                                 "profile": reply.profile})
+            rec = {"run": log.run_id, "call": log.n_calls, "at": judge.now(), "kind": kind, "job": budget.job(),
+                   "prompt_version": PROMPT_VERSION, "prompt_chars": len(prompt),
+                   "reply_chars": len(reply.text or ""), "items": refs, "status": status, "retry": attempt,
+                   "model": reply.model, "requested_model": log.model, "input_tokens": reply.input_tokens,
+                   "output_tokens": reply.output_tokens, "est_tokens": est,
+                   "cache_read_tokens": reply.cache_read_tokens, "credits": round(reply.credits, 5),
+                   "latency_ms": reply.latency_ms, "profile": reply.profile}
+            log.append("calls", rec)
+            out.update(got)
+            budget.charged(rec)          # an Overrun here keeps this batch's lines (already in `out`)
             if status == "ok":
                 break
             if status in ("rate limit", "quota"):
@@ -176,6 +196,8 @@ def write_lines(sections: List[Dict], backend, log: judge.Log, budget: judge.Bud
                                   "after one retry: the sections get no lines this run"})
             if status == "timeout":
                 break
+        if budget.meter is not None:
+            budget.meter.advance(len(batch))
     return out
 
 
@@ -211,7 +233,8 @@ def gate_score(golden: List[Dict], got: Dict[str, List[Dict]]) -> Dict:
             "misses": misses}
 
 
-def run_gate(root: Path, chain: Chain, backend, log, budget, timeout) -> Dict:
+def gate_sections(root: Path, chain: Chain) -> Tuple[List[Dict], List[Dict]]:
+    """The stager's golden sections (with their expected lines) and the sections as the model is given them."""
     golden = json.loads((root / GOLDEN).read_text(encoding="utf-8"))["sections"]
     sections = []
     for g in golden:
@@ -221,8 +244,21 @@ def run_gate(root: Path, chain: Chain, backend, log, budget, timeout) -> Dict:
         # only the chain's lines, less those made from this section: the staged inbox holds the answers
         known = [k for k in known_lines(chain, [], text) if k.split(" ", 1)[0] not in g.get("hide", [])]
         sections.append({"ref": g["ref"], "file": g["file"], "heading": g["heading"], "text": text, "known": known})
-    got = write_lines(sections, backend, log, budget, timeout, "stager golden")
-    return gate_score(golden, got)
+    return golden, sections
+
+
+def run_gate(root: Path, chain: Chain, backend, log, budget, timeout) -> Dict:
+    """The stager's gate, as a job with its projection (Held and Overrun go to the caller)."""
+    golden, sections = gate_sections(root, chain)
+    meter = budget.meter
+    if meter is not None:
+        meter.start("stager-gate", "the stager's gate", meter.project(planned_sections(sections), "stager"),
+                    len(sections), "sections")
+    res = gate_score(golden, write_lines(sections, backend, log, budget, timeout, "stager golden"))
+    if meter is not None:
+        meter.finish(f"{res['found']} of {res['expected']} expected lines found: the gate "
+                     f"{'passed' if res['gate'] else 'failed'}")
+    return res
 
 
 # ── slices ──────────────────────────────────────────────────────────────────
@@ -304,7 +340,9 @@ def new_prefix(root: Path, state: Dict) -> str:
 
 
 def render_slice(folder: str, link: int, date: str, prefix: str, sections: List[Dict], lines: Dict[str, List[Dict]],
-                 model: str, status: str = "") -> str:
+                 model: str, status: str = "", pending: str = "not staged: no valid answer this run") -> str:
+    """The slice's README. A line that has an "id" keeps it (a resumed slice); the others are numbered on from the
+    highest, in section order, and get their "id" set here."""
     depth = "../../"
     out = [f"# Queue slice: {folder}, link {link}", "",
            f"Staged by the stager (`kit/f7kit/stager.py`, prompt {PROMPT_VERSION}) on {date}: {len(sections)} "
@@ -314,13 +352,16 @@ def render_slice(folder: str, link: int, date: str, prefix: str, sections: List[
     if status:
         out += [f"**Status: {status}**", ""]
     out += ["## Data", "", "| ID | Data | Label | Source | Belongs to | Checked |", "|---|---|---|---|---|---|"]
-    n = 0
+    n = max((int(m.group(1)) for ls in lines.values() for l in ls
+             for m in [re.match(rf"{re.escape(prefix)}D(\d+)$", l.get("id") or "")] if m), default=0)
     per_section: Dict[str, List[str]] = {}
     for s in sections:
         ids = []
         for l in lines.get(s["ref"], []):
-            n += 1
-            sid = f"{prefix}D{n}"
+            if not l.get("id"):
+                n += 1
+                l["id"] = f"{prefix}D{n}"
+            sid = l["id"]
             ids.append(sid)
             heading = s["heading"].replace('"', "'")
             src = f"[{Path(s['file']).name}]({depth}{s['file']}), \"{heading}\""
@@ -330,7 +371,7 @@ def render_slice(folder: str, link: int, date: str, prefix: str, sections: List[
     for s in sections:
         ids = per_section.get(s["ref"])
         what = ", ".join(ids) if ids else ("nothing new (the model found no fact the known lines lack)"
-                                           if s["ref"] in lines else "not staged: no valid answer this run")
+                                           if s["ref"] in lines else pending)
         out.append(f"| {s['file']}, {s['heading'].replace('|', '/')} | {what} |")
     return "\n".join(out) + "\n"
 
@@ -444,16 +485,40 @@ def pick_up_claims(root: Path, state: Dict, today: str) -> None:
                     del state["sections_done"][k]
 
 
+def slice_lines(root: Path, name: str, sl: Dict, sections: List[Dict]) -> Dict[str, List[Dict]]:
+    """The lines a set-aside slice already holds, {section ref: [line with its "id"]}, for the sections it answered
+    (an answered section with no new fact has an empty list). Lines the owner has since removed stay removed."""
+    from .prep import staged_rows
+    p = root / "chain-inbox" / name / "README.md"
+    rows = {r["id"]: r for _, r in staged_rows(p)} if p.is_file() else {}
+    done = set(sl.get("answered_keys", []))
+    out: Dict[str, List[Dict]] = {}
+    for s in sections:
+        if s["key"] in done:
+            out[s["ref"]] = [{"id": i, "data": rows[i].get("data", ""), "label": rows[i].get("label", ""),
+                              "checked": rows[i].get("checked", "read in the report only")}
+                             for i in sl.get("section_ids", {}).get(s["key"], []) if i in rows]
+    return out
+
+
 def stage_one(root: Path, chain: Chain, backend, log, budget, timeout, state: Dict, today: str,
-              again: Optional[str] = None) -> Optional[Dict]:
-    if again:
-        sl = state["slices"][again]
+              again: Optional[str] = None, resume: Optional[str] = None) -> Optional[Dict]:
+    """Stage one slice: a new one, a failed one again (`again`), or a set-aside one from where it stopped
+    (`resume`). Raises observe.Held for a held slice; on a stop (an overrun or the run's budget) the lines already
+    written are kept, the README and the state are written, then the stop is raised with `.slice` set."""
+    meter = budget.meter
+    if again or resume:
+        name = again or resume
+        sl = state["slices"][name]
         folder, link, prefix = sl["folder"], sl["link"], sl["prefix"]
+        if meter is not None:
+            meter.require(f"slice:{name}", f"staging slice {name}")
         ix = Index(chain)
         ix.root = root
-        entries = [e for f, deep in folders(root) if posix(f.relative_to(root)) == folder for e in ix.queue(f, deep)
-                   if key_of(e["file"], e["section"]) in sl["sections"]]
-        name = again
+        order = {k: n for n, k in enumerate(sl["sections"])}
+        entries = sorted((e for f, deep in folders(root) if posix(f.relative_to(root)) == folder
+                          for e in ix.queue(f, deep) if key_of(e["file"], e["section"]) in order),
+                         key=lambda e: order[key_of(e["file"], e["section"])])
     else:
         nxt = next_slice(root, chain, state)
         if not nxt:
@@ -470,54 +535,129 @@ def stage_one(root: Path, chain: Chain, backend, log, budget, timeout, state: Di
         text = section_text(root, e["file"], e["line"])
         sections.append({"ref": f"S{k}", "file": e["file"], "heading": e["section"], "text": text,
                          "known": known_lines(chain, staged, text), "key": key_of(e["file"], e["section"])})
-    lines = write_lines(sections, backend, log, budget, timeout, "stager slice")
-    attempts = state["slices"].get(name, {}).get("attempts", 0) + 1
-    status = "" if attempts == 1 else f"staged again on {today} after the judge failed it; a second fail leaves it " \
-                                      f"for the owner"
-    text = render_slice(folder, link, today, prefix, sections, lines, log.model, status)
+    lines: Dict[str, List[Dict]] = slice_lines(root, name, state["slices"][name], sections) if resume else {}
+    todo = [s for s in sections if s["ref"] not in lines]
+    if meter is not None:
+        meter.start(f"slice:{name}", f"staging slice {name}", meter.project(planned_sections(todo), "stager"),
+                    len(todo), "sections")
+    stop: Optional[Exception] = None
+    try:
+        write_lines(todo, backend, log, budget, timeout, "stager slice", out=lines)
+    except judge.Stop as e:              # this slice over its projection, or the run's budget or quota
+        stop = e
+    aside = isinstance(stop, observe.Overrun)
+    prev = state["slices"].get(name, {})
+    attempts = prev.get("attempts", 0) + (0 if resume else 1)
+    answered = [s for s in sections if s["ref"] in lines]
+    if aside:
+        status = (f"set aside on {today}: this slice went over its usage projection after {len(answered)} of "
+                  f"{len(sections)} sections. The lines below are kept; the other sections wait for the owner's "
+                  f"review of its usage alert, then the next run stages them first")
+        pending = "waits: set aside over its usage projection"
+    elif stop is not None:
+        status = f"partly staged on {today}: the run stopped ({stop}); the other sections went back to the queue"
+        pending = "not staged: the run stopped first; back in the queue"
+    else:
+        status = ("" if attempts == 1 else f"staged again on {today} after the judge failed it; a second fail leaves "
+                                           f"it for the owner")
+        if resume:
+            status = (f"resumed on {today}, after its usage alert was released" +
+                      (f"; {status[0].lower()}{status[1:]}" if status else ""))
+        pending = "not staged: no valid answer this run"
+    text = render_slice(folder, link, prev.get("date", today) if resume else today, prefix, sections, lines,
+                        log.model, status, pending)
     out_dir = root / "chain-inbox" / name
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "README.md").write_text(text, encoding="utf-8")
     ids = re.findall(rf"^\| ({prefix}D\d+) \|", text, re.M)
-    answered = [s for s in sections if s["ref"] in lines]
-    for s in answered:
-        state["sections_done"][s["key"]] = name
+    for s in sections:
+        if s["ref"] in lines or aside:           # a set-aside slice keeps its other sections reserved
+            state["sections_done"][s["key"]] = name
+        elif state["sections_done"].get(s["key"]) == name:
+            del state["sections_done"][s["key"]]  # back in the queue
     state["prefixes"] = sorted(set(state.get("prefixes", [])) | {prefix})
-    state["slices"][name] = {"folder": folder, "link": link, "prefix": prefix, "date": today,
-                             "sections": [s["key"] for s in sections], "answered": len(answered), "ids": ids,
-                             "status": "staged" if attempts == 1 else "staged again", "attempts": attempts,
-                             "prompt_version": PROMPT_VERSION}
-    return {"slice": name, "sections": len(sections), "answered": len(answered), "lines": len(ids)}
+    state["slices"][name] = {"folder": folder, "link": link, "prefix": prefix,
+                             "date": prev.get("date", today) if resume else today,
+                             "sections": [s["key"] for s in sections], "answered": len(answered),
+                             "answered_keys": [s["key"] for s in answered],
+                             "section_ids": {s["key"]: [l["id"] for l in lines.get(s["ref"], [])] for s in answered},
+                             "ids": ids, "attempts": attempts, "prompt_version": PROMPT_VERSION,
+                             "status": "set aside: over its usage projection" if aside else
+                             "staged" if attempts == 1 else "staged again"}
+    if aside:
+        state["slices"][name]["set_aside"] = {"on": today, "run": log.run_id}
+    if resume:
+        state["slices"][name]["resumed_on"] = today
+    info = {"slice": name, "sections": len(sections), "answered": len(answered), "lines": len(ids)}
+    if stop is not None:
+        info["stopped"] = "set aside: over its usage projection" if aside else str(stop)
+        stop.slice = info                # type: ignore[attr-defined]
+        raise stop
+    if meter is not None:
+        meter.finish(f"{len(ids)} lines from {len(answered)} of {len(sections)} sections")
+    return info
 
 
 def run(root: Path, backend, model: str, run_id: str, budget: judge.Budget, slices: int = 0, timeout: float = 180.0,
-        chain: Optional[Chain] = None) -> Dict:
-    """slices: how many this run; 0 means the ramp (slices_for_run)."""
+        chain: Optional[Chain] = None, env: Optional[Dict[str, str]] = None) -> Dict:
+    """slices: how many this run; 0 means the ramp (slices_for_run). Set-aside slices whose alert the owner has
+    released come first, then a failed slice again, then new ones; a slice that goes over its projection is set
+    aside and the next one goes on."""
     chain = chain or Chain()
     root = root.resolve()
     log = judge.Log(root, run_id, model, PROMPT_VERSION)
+    meter = observe.Meter(root, run_id, "stage", observe.usage_config(judge.config(root)), env)
+    budget.meter = meter
     today = time.strftime("%Y-%m-%d", time.gmtime())
     state = load_state(root)
     record: Dict = {"run": run_id, "at": judge.now(), "mode": "stage", "requested_model": model,
-                    "prompt_version": PROMPT_VERSION, "slices": [], "stopped": ""}
+                    "prompt_version": PROMPT_VERSION, "slices": [], "stopped": "", "held": [], "set_aside": []}
     try:
-        g = run_gate(root, chain, backend, log, budget, timeout)
-        record["stager_gate"] = g
-        record["gate"] = g["gate"]
-        if g["gate"]:
+        try:
+            g: Optional[Dict] = run_gate(root, chain, backend, log, budget, timeout)
+        except observe.Held:
+            g = None
+            record["held"].append("stager-gate")
+            record["stopped"] = "the stager's gate is held until the owner closes its usage alert: nothing staged"
+        except observe.Overrun:
+            g = None
+            record["set_aside"].append("stager-gate")
+            record["stopped"] = "the stager's gate went over its usage projection and was set aside: nothing staged"
+        record["gate"] = bool(g and g["gate"])
+        if g is not None:
+            record["stager_gate"] = g
+        if g is not None and g["gate"]:
             again = review_slices(root, state, today)
             slices = slices or slices_for_run(state)
             record["planned_slices"] = slices
             state["pace"] = {"at": today, "slices": slices}
-            for k in range(slices):
-                done = stage_one(root, chain, backend, log, budget, timeout, state, today, again if k == 0 else None)
+            queue = [("resume", n) for n, sl in state["slices"].items()
+                     if str(sl.get("status", "")).startswith("set aside")] + ([("again", again)] if again else [])
+            staged = 0
+            while staged < slices:
+                how, name = queue.pop(0) if queue else ("new", None)
+                try:
+                    done = stage_one(root, chain, backend, log, budget, timeout, state, today,
+                                     again=name if how == "again" else None, resume=name if how == "resume" else None)
+                except observe.Held as h:
+                    record["held"].append(h.key)
+                    continue
+                except observe.Overrun as o:
+                    record["set_aside"].append(o.job.key)
+                    record["slices"].append(getattr(o, "slice", {"slice": o.job.key, "sections": 0, "answered": 0,
+                                                                 "lines": 0}))
+                    staged += 1
+                    continue
                 if not done:
                     break
                 record["slices"].append(done)
-        else:
+                staged += 1
+        elif g is not None:
             record["stopped"] = "the stager's gate failed: nothing staged"
     except judge.Stop as e:
         record["stopped"] = str(e)
+        if getattr(e, "slice", None):
+            record["slices"].append(e.slice)       # type: ignore[attr-defined]
         record.setdefault("gate", False)
     record["budget"] = budget.as_dict()
     left = backlog(root, chain, state)
@@ -542,6 +682,7 @@ def run(root: Path, backend, model: str, run_id: str, budget: judge.Budget, slic
     record["backlog"] = {"sections": n_left, "per_day": per_day, "days": days}
     log.save_run(record)
     judge.write_report(root, log)
+    meter.close(record["stopped"], step_summary(record))
     return record
 
 
@@ -554,9 +695,18 @@ def step_summary(record: Dict) -> str:
     lines = [f"### Stager: gate {'passed' if record.get('gate') else 'failed'} "
              f"({g.get('found', 0)} of {g.get('expected', 0)} expected lines found)", ""]
     for s in record.get("slices", []):
-        lines.append(f"- {s['slice']}: {s['lines']} lines from {s['answered']} of {s['sections']} sections")
+        lines.append(f"- {s['slice']}: {s['lines']} lines from {s['answered']} of {s['sections']} sections" +
+                     (f" ({s['stopped']})" if s.get("stopped") else ""))
     if record.get("stopped"):
         lines.append(f"- stopped: {record['stopped']}")
+    for k in record.get("set_aside", []):
+        lines.append(f"- **over its projection, set aside:** {k} (a GitHub issue is opened at the end of the run)")
+    for k in record.get("held", []):
+        lines.append(f"- held, skipped: {k} (close its usage-alert issue to release it)")
     b = record.get("backlog", {})
     lines.append(f"- backlog: {b.get('sections')} sections, about {b.get('days')} days at {b.get('per_day')} a day")
+    u = record.get("budget", {})
+    lines.append(f"- budget used: {u.get('used_calls')} calls, {u.get('used_credits')} credits, about "
+                 f"{u.get('est_tokens', 0)} tokens (estimated), {u.get('used_minutes')} min")
+    lines.append("- each job's projection and use: chain-inbox/judge/log/STATUS.md")
     return "\n".join(lines) + "\n"

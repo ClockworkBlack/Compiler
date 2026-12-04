@@ -35,9 +35,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Tuple
 
-from . import linechecks
+from . import linechecks, observe
 from .chain import CITATION, FILE_LINK, LABELS, Chain, section_lines, split_cells
 from .chainindex import headings, posix
+from .observe import Held, Overrun, Stop  # noqa: F401  (Stop is judge.Stop to the stager)
 
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
@@ -453,19 +454,36 @@ class Budget:
     credits: float = 40.0
     started: float = field(default_factory=time.monotonic)
     used_calls: int = 0
-    used_tokens: int = 0
+    used_tokens: int = 0                 # as the service reports them (Copilot CLI reports none)
     used_credits: float = 0.0
+    est_tokens: int = 0                  # reported, else a quarter of the characters sent and received
+    meter: Optional["observe.Meter"] = None   # the running job's projection, checked after every request
 
-    def spend(self, reply: Reply) -> None:
+    def spend(self, reply: Reply, prompt_chars: int = 0) -> int:
+        """Count one request; returns its tokens (reported, else estimated)."""
         self.used_calls += 1
-        self.used_tokens += reply.input_tokens + reply.output_tokens
+        reported = reply.input_tokens + reply.output_tokens
+        self.used_tokens += reported
+        est = reported or (prompt_chars + len(reply.text or "")) // 4
+        self.est_tokens += est
         self.used_credits += reply.credits
+        return est
+
+    def job(self) -> str:
+        return self.meter.job.key if self.meter is not None and self.meter.job is not None else ""
+
+    def charged(self, rec: Dict) -> None:
+        """After a request is logged: count it against its job, and stop the job (Overrun) if it went over its
+        projection."""
+        if self.meter is not None:
+            self.meter.charge(rec)
+            self.meter.check()
 
     def left(self, clock: Callable[[], float] = time.monotonic) -> str:
         """'' while there is budget, else what ran out."""
         if self.used_calls >= self.calls:
             return "calls"
-        if self.used_tokens >= self.tokens:
+        if max(self.used_tokens, self.est_tokens) >= self.tokens:
             return "tokens"
         if self.used_credits >= self.credits:
             return "credits"
@@ -476,11 +494,8 @@ class Budget:
     def as_dict(self) -> Dict:
         return {"minutes": self.minutes, "calls": self.calls, "tokens": self.tokens, "credits": self.credits,
                 "used_minutes": round((time.monotonic() - self.started) / 60, 2), "used_calls": self.used_calls,
-                "used_tokens": self.used_tokens, "used_credits": round(self.used_credits, 4)}
-
-
-class Stop(Exception):
-    """The run stops cleanly: budget spent, or the service's quota reached."""
+                "used_tokens": self.used_tokens, "est_tokens": self.est_tokens,
+                "used_credits": round(self.used_credits, 4)}
 
 
 # ── the log ─────────────────────────────────────────────────────────────────
@@ -490,7 +505,8 @@ class Log:
         self.dir = root / JUDGE_DIR
         self.dir.mkdir(parents=True, exist_ok=True)
         self.run_id, self.model, self.prompt_version = run_id, model, prompt_version
-        self.n_calls = 0
+        # the stager and the judge share a run id: number the requests on from the run's last one
+        self.n_calls = max((c.get("call") or 0 for c in self.read("calls") if c.get("run") == run_id), default=0)
 
     def append(self, name: str, record: Dict) -> None:
         with open(self.dir / LOGS[name], "a", encoding="utf-8") as fh:
@@ -513,7 +529,9 @@ class Log:
         return json.loads(path.read_text(encoding="utf-8"))["runs"] if path.is_file() else []
 
     def save_run(self, record: Dict) -> None:
-        runs = [r for r in self.runs() if r.get("run") != record["run"]] + [record]
+        """One record per run and mode: the stager's and the judge's records of one workflow run both stay."""
+        runs = [r for r in self.runs() if (r.get("run"), r.get("mode")) != (record["run"], record.get("mode"))]
+        runs.append(record)
         (self.dir / LOGS["runs"]).write_text(json.dumps({"runs": runs}, indent=1, ensure_ascii=False) + "\n",
                                              encoding="utf-8")
 
@@ -588,7 +606,24 @@ def grade_final(items: List[Item], backend, log: Log, budget: Budget, s: Setting
                                     "tokens_out": m1.get("tokens_out", 0) + m2.get("tokens_out", 0),
                                     "latency_ms": (m1.get("latency_ms") or 0) + (m2.get("latency_ms") or 0),
                                     "detail": detail})
+        if budget.meter is not None:
+            budget.meter.advance(len(part))
     return results
+
+
+def planned_calls(items: List[Item], batch: int) -> List[Tuple[int, int]]:
+    """(prompt characters, items) of every request grade_final may make for these items, in its order: each chunk
+    graded once, then once more in reverse (the upper bound: every item with a pass gets a second reading, and
+    nearly every item has one)."""
+    out: List[Tuple[int, int]] = []
+    b = max(1, batch)
+    for start in range(0, len(items), b * 4):
+        part = items[start:start + b * 4]
+        for order in (part, list(reversed(part))):
+            for k in range(0, len(order), b):
+                chunk = order[k:k + b]
+                out.append((len(build_prompt(chunk)), len(chunk)))
+    return out
 
 
 def call_batch(batch: List[Item], backend, log: Log, budget: Budget, s: Settings, kind: str) -> Tuple[Dict, Dict]:
@@ -606,7 +641,7 @@ def call_batch(batch: List[Item], backend, log: Log, budget: Budget, s: Settings
         if why:
             raise Stop(f"budget: {why}")
         reply = backend.call(prompt, s.timeout)
-        budget.spend(reply)
+        est = budget.spend(reply, len(prompt))
         log.n_calls += 1
         meta["calls"] += 1
         meta["tokens_in"] += reply.input_tokens
@@ -633,16 +668,18 @@ def call_batch(batch: List[Item], backend, log: Log, budget: Budget, s: Settings
                             pass
                 except ReplyError:
                     pass
-        log.append("calls", {"run": log.run_id, "call": log.n_calls, "at": now(), "kind": kind,
-                             "prompt_version": log.prompt_version, "variant": s.variant, "prompt_sha1": sha,
-                             "prompt_chars": len(prompt), "items": ids, "status": status, "retry": retries,
-                             "model": reply.model or "", "requested_model": log.model,
-                             "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens,
-                             "cache_read_tokens": reply.cache_read_tokens, "credits": round(reply.credits, 5),
-                             "latency_ms": reply.latency_ms, "profile": reply.profile,
-                             "stream": reply.shape if log.n_calls == 1 else None,
-                             "rate_limit": {"retry_after": reply.retry_after, "quota": reply.quota} if
-                             (reply.retry_after or reply.quota) else None})
+        rec = {"run": log.run_id, "call": log.n_calls, "at": now(), "kind": kind, "job": budget.job(),
+               "prompt_version": log.prompt_version, "variant": s.variant, "prompt_sha1": sha,
+               "prompt_chars": len(prompt), "reply_chars": len(reply.text or ""), "items": ids, "status": status,
+               "retry": retries, "model": reply.model or "", "requested_model": log.model,
+               "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens, "est_tokens": est,
+               "cache_read_tokens": reply.cache_read_tokens, "credits": round(reply.credits, 5),
+               "latency_ms": reply.latency_ms, "profile": reply.profile,
+               "stream": reply.shape if log.n_calls == 1 else None,
+               "rate_limit": {"retry_after": reply.retry_after, "quota": reply.quota} if
+               (reply.retry_after or reply.quota) else None}
+        log.append("calls", rec)
+        budget.charged(rec)          # the job's projection: an Overrun here stops the job at once
         if status == "ok":
             return answers, meta
         if status in ("rate limit",) and waits < len(s.backoff):
@@ -1130,14 +1167,19 @@ def same_day_gate(log: "Log", key: str) -> Optional[Dict]:
 
 
 def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str = "run",
-        variant: Optional[str] = None, chain: Optional[Chain] = None, sleep=time.sleep) -> Dict:
+        variant: Optional[str] = None, chain: Optional[Chain] = None, sleep=time.sleep,
+        env: Optional[Dict[str, str]] = None) -> Dict:
     """mode: run (gate, then staged lines), golden (gate only) or measure (the golden set under every variant).
+    Every AI job has a projection (observe.py); one that goes over it is set aside and the next job goes on.
     Returns the run's record (also saved in runs.json)."""
     chain = chain or Chain()
     cfg = config(root)
     log = Log(root, run_id, model)
+    meter = observe.Meter(root, run_id, mode, observe.usage_config(cfg), env)
+    budget.meter = meter
     record: Dict = {"run": run_id, "at": now(), "mode": mode, "requested_model": model, "models": [],
-                    "prompt_version": PROMPT_VERSION, "golden": {}, "staged": {}, "stopped": ""}
+                    "prompt_version": PROMPT_VERSION, "golden": {}, "staged": {}, "stopped": "",
+                    "held": [], "set_aside": []}
     variants = list(cfg["variants"]) if mode == "measure" else [variant or cfg["variant"]]
     golden = load_golden(root)
     second = backend
@@ -1156,10 +1198,21 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
                 record["gate_key"] = key
                 continue
             record["gate_key"] = key
+            job = f"golden:{name}"
+            try:
+                meter.start(job, f"the golden set under variant {name}",
+                            meter.project(planned_calls(golden, s.batch), "judge"), len(golden), "golden items")
+            except Held:
+                record["held"].append(job)
+                continue
             before = (budget.used_calls, budget.used_tokens, budget.used_credits, time.monotonic())
             calls_before = log.n_calls
-            res = grade_final(golden, backend, log, budget, s, "golden",
-                              on_done=lambda it, got, meta: _log_golden(log, it, got, meta), second=second)
+            try:
+                res = grade_final(golden, backend, log, budget, s, "golden",
+                                  on_done=lambda it, got, meta: _log_golden(log, it, got, meta), second=second)
+            except Overrun:
+                record["set_aside"].append(job)
+                continue
             sc = score(golden, res)
             used = {"calls": budget.used_calls - before[0], "tokens": budget.used_tokens - before[1],
                     "credits": round(budget.used_credits - before[2], 4),
@@ -1172,13 +1225,21 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
                                   and c.get("retry"))
             record["golden"][name] = {"batch": s.batch, "scores": {k: sc[k] for k in ("test", "train", "all")},
                                       "gate": sc["gate"], "misses": sc["misses"], "used": used}
-        chosen = record["golden"].get(variant or cfg["variant"]) or next(iter(record["golden"].values()))
-        gate_ok = chosen["gate"]
+            meter.finish(f"the gate {'passed' if sc['gate'] else 'failed'}")
+        chosen = record["golden"].get(variant or cfg["variant"]) or next(iter(record["golden"].values()), None)
+        gate_ok = bool(chosen and chosen["gate"])
         record["gate"] = gate_ok
-        if mode == "run" and gate_ok:
+        if chosen is None:
+            why = ("its job went over its projection and was set aside" if record["set_aside"] else
+                   "its job is held until the owner closes its usage alert")
+            record["stopped"] = f"no golden scores this run: {why}; no verdicts on staged lines"
+        elif mode == "run" and gate_ok:
             record["staged"] = judge_staged(root, chain, backend, log, budget,
                                             Settings(batch=chosen["batch"], variant=variant or cfg["variant"],
                                                      sleep=sleep), second=second)
+            record["held"] += record["staged"].get("held", [])
+            record["set_aside"] += record["staged"].get("set_aside", [])
+            record["stopped"] = record["staged"].get("stopped", "")
         elif mode == "run":
             record["stopped"] = "the gate failed: no verdicts on staged lines"
     except Stop as e:
@@ -1192,6 +1253,7 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
     from . import staged_lines
     staged_lines.write(root, latest)
     write_report(root, log)
+    meter.close(record["stopped"], step_summary(record))
     return record
 
 
@@ -1209,13 +1271,25 @@ def _log_golden(log: Log, it: Item, got: Dict, meta: Dict) -> None:
                                      "prompt_version": log.prompt_version, "error": meta.get("error", "")})
 
 
+def inbox_folder(where: str) -> str:
+    """The chain-inbox folder of a staged line's place ("chain-inbox/FOLDER/README.md:12" gives FOLDER)."""
+    parts = where.split(":")[0].split("/")
+    return parts[1] if len(parts) > 2 else parts[-1]
+
+
 def judge_staged(root: Path, chain: Chain, backend, log: Log, budget: Budget, s: Settings, second=None) -> Dict:
+    """Grade every staged line not graded yet, one job per chain-inbox folder: a folder that goes over its projection
+    is set aside and the next folder goes on; a held folder is skipped."""
     items = staged_items(root, chain)
     done = done_lines(log)
     todo = [i for i in items if not (i.id in done and done[i.id]["digest"] == i.digest
                                      and done[i.id]["prompt_version"] == PROMPT_VERSION
                                      and done[i.id].get("procedure") == PROCEDURE and not done[i.id]["error"])]
-    stats = {"lines": len(items), "todo_at_start": len(todo), "graded": 0, "errors": 0}
+    stats = {"lines": len(items), "todo_at_start": len(todo), "graded": 0, "errors": 0, "held": [],
+             "set_aside": [], "folders": {}}
+    groups: Dict[str, List[Item]] = {}
+    for it in todo:
+        groups.setdefault(inbox_folder(it.where), []).append(it)
 
     def on_done(it: Item, got: Dict, meta: Dict) -> None:
         n = max(1, len(got))
@@ -1236,8 +1310,32 @@ def judge_staged(root: Path, chain: Chain, backend, log: Log, budget: Budget, s:
                                      "error": meta.get("error", "")})
         stats["graded"] += 1
         stats["errors"] += bool(meta.get("error"))
+        f = stats["folders"].setdefault(inbox_folder(it.where), {"todo": 0, "graded": 0, "state": ""})
+        f["graded"] += 1
+    meter = budget.meter
     try:
-        grade_final(todo, backend, log, budget, s, "staged", on_done=on_done, second=second)
+        for folder, part in groups.items():
+            key = f"staged:{folder}"
+            stats["folders"].setdefault(folder, {"todo": 0, "graded": 0, "state": ""})["todo"] = len(part)
+            if meter is not None:
+                try:
+                    meter.start(key, f"grading the staged lines of {folder}",
+                                meter.project(planned_calls(part, s.batch), "judge"), len(part), "lines")
+                except Held:
+                    stats["held"].append(key)
+                    stats["folders"][folder]["state"] = "held"
+                    continue
+            try:
+                grade_final(part, backend, log, budget, s, "staged", on_done=on_done, second=second)
+            except Overrun:
+                stats["set_aside"].append(key)
+                stats["folders"][folder]["state"] = "set aside"
+                continue
+            stats["folders"][folder]["state"] = "done"
+            if meter is not None:
+                meter.finish(f"{stats['folders'][folder]['graded']} lines graded")
+    except Stop as e:                    # the run's budget, the quota, or too many overruns: what is done is kept
+        stats["stopped"] = str(e)
     finally:
         stats["left"] = len(todo) - stats["graded"] + stats["errors"]
     return stats
@@ -1300,9 +1398,14 @@ def write_report(root: Path, log: Log) -> str:
         out.append(f"- Of {len(latest)} staged lines graded so far: {clean} pass on all four, {len(fails)} have a "
                    f"fail, {len(unsure)} have a 'cannot tell' and no fail.")
         b = r.get("budget", {})
-        out.append(f"- Cost of the run: {b.get('used_calls', 0)} calls, {b.get('used_tokens', 0):,} tokens, "
-                   f"{b.get('used_credits', 0)} AI credits as the service reported them; "
-                   f"model{'s' if len(r.get('models', [])) != 1 else ''} used: {', '.join(r.get('models') or ['-'])}.")
+        out.append(f"- Cost of the run: {b.get('used_calls', 0)} calls, {b.get('used_credits', 0)} AI credits as the "
+                   f"service reported them, about {b.get('est_tokens', 0):,} tokens (estimated from the characters; "
+                   f"the service reports none); model{'s' if len(r.get('models', [])) != 1 else ''} used: "
+                   f"{', '.join(r.get('models') or ['-'])}.")
+        if r.get("set_aside") or r.get("held"):
+            out.append(f"- Over its projection and set aside: {', '.join(r.get('set_aside') or ['none'])}; held "
+                       f"from earlier alerts: {', '.join(r.get('held') or ['none'])}.")
+        out.append("- Every job's projection, use, progress and errors: [log/STATUS.md](log/STATUS.md).")
         out.append("")
         if fails:
             out += ["## Lines with a fail (fix or mark each before folding in)", "",
@@ -1354,6 +1457,9 @@ def write_report(root: Path, log: Log) -> str:
                     f"{m['got']} | {str(m['reason']).replace('|', '/')[:160]} |" for m in misses[:40]]
             out.append("")
     out += ["## The files", "",
+            "- `log/`: the AI jobs' status page (`STATUS.md`: the result first, each job's progress and use against "
+            "its projection, errors), `status.json`, the usage alerts (`alerts.jsonl`, `alerts/`) and every event "
+            "of each run (`runs/`); [log/README.md](log/README.md) explains them.",
             "- `decisions.jsonl`: one record per verdict on a staged line (and per golden miss): the line, the "
             "verdict, its reason, the model, the prompt version, the tokens, the run.",
             "- `calls.jsonl`: every request: the prompt version and a hash of the prompt (not its text), the items, "
@@ -1392,8 +1498,13 @@ def step_summary(record: Dict) -> str:
                      f"{st.get('left', 0)} left")
     if record.get("stopped"):
         lines.append(f"- stopped: {record['stopped']}")
+    for k in record.get("set_aside", []):
+        lines.append(f"- **over its projection, set aside:** {k} (a GitHub issue is opened at the end of the run)")
+    for k in record.get("held", []):
+        lines.append(f"- held, skipped: {k} (close its usage-alert issue to release it)")
     b = record.get("budget", {})
-    lines.append(f"- budget used: {b.get('used_calls')} calls, {b.get('used_tokens')} tokens, "
-                 f"{b.get('used_credits')} credits, {b.get('used_minutes')} min; models: "
-                 f"{', '.join(record.get('models') or ['-'])}")
+    lines.append(f"- budget used: {b.get('used_calls')} calls, {b.get('used_tokens')} tokens reported "
+                 f"(about {b.get('est_tokens', 0)} estimated), {b.get('used_credits')} credits, "
+                 f"{b.get('used_minutes')} min; models: {', '.join(record.get('models') or ['-'])}")
+    lines.append("- each job's projection and use: chain-inbox/judge/log/STATUS.md")
     return "\n".join(lines) + "\n"

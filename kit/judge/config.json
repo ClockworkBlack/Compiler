@@ -9,5 +9,19 @@
    "batch": 15
   }
  },
- "chosen": "b5: the variant that passed the gate with prompt j4 on 4 Dec (test split 93/93/100/93 %, 2.81 credits); b15 is cheaper (1.88) but failed that run on one fact and label, and passed only with j2"
+ "chosen": "b5: the variant that passed the gate with prompt j4 on 4 Dec (test split 93/93/100/93 %, 2.81 credits); b15 is cheaper (1.88) but failed that run on one fact and label, and passed only with j2",
+ "usage": {
+  "note": "Each AI job's projection (kit/f7kit/observe.py): its planned requests priced from the last history_calls (credits = a fixed part a request plus a part a prompt character, fitted; price is the fallback while fewer than 8 are logged), plus requests for retries (retry_share, at least min_retries), plus margin. A job over its projection (credits, requests, estimated tokens, or, from the rate_after-th request on, credits a request) is stopped at once, set aside and held until its GitHub issue is closed; after max_overruns_per_run in one workflow run, the run's other AI jobs stop. A request costing costly_call times its price is logged as a warning.",
+  "margin": 0.3,
+  "retry_share": 0.1,
+  "min_retries": 2,
+  "max_overruns_per_run": 2,
+  "history_calls": 300,
+  "price": {
+   "per_call": 0.107,
+   "per_char": 6.76e-06
+  },
+  "rate_after": 5,
+  "costly_call": 3.0
+ }
 }

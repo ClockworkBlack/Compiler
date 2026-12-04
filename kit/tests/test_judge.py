@@ -410,6 +410,12 @@ class SchemaTest(unittest.TestCase):
                     self.assertEqual([e.message for e in errors][:3], [], path)
 
 
+def setUpModule():
+    # the workflow's held jobs and releases must not reach the tests' own sandboxes
+    for k in ("JUDGE_HOLDS", "JUDGE_RELEASE"):
+        os.environ.pop(k, None)
+
+
 if __name__ == "__main__":
     unittest.main()
 

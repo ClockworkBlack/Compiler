@@ -2,6 +2,14 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 4 December 2026: the judge's golden set
+
+The judge's golden set grew from 75 to 125 lines, then to 143 (4 Dec); one page still gave the first size.
+
+| File | Said | Now |
+|---|---|---|
+| `chain-inbox/README.md` (the Chain judge paragraph) | The judge passes "a golden set of 75 lines"; its test split is "65 of its 125 golden lines" | 143 lines, a test split of 83; three in ten teach "cannot tell", at least one in five in each split checked on every run |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

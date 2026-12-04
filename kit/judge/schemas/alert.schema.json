@@ -1,0 +1,254 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/alert.schema.json",
+ "title": "One line of chain-inbox/judge/log/alerts.jsonl",
+ "description": "overrun: a job went over its usage projection, was stopped at once and set aside; filed: its GitHub issue was opened (or commented on); not filed: the issue could not be opened; released: the hold ended (its issue closed, or released by hand).",
+ "type": "object",
+ "oneOf": [
+  {
+   "properties": {
+    "event": {
+     "const": "overrun"
+    },
+    "run": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "mode": {
+     "enum": [
+      "run",
+      "golden",
+      "measure",
+      "stage"
+     ]
+    },
+    "job": {
+     "type": "string",
+     "pattern": "^(golden:[\\w.-]+|staged:[^\\s]+|stager-gate|slice:[^\\s]+)$"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "over": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "enum": [
+       "credits",
+       "requests",
+       "estimated tokens",
+       "credits a request"
+      ]
+     }
+    },
+    "projected": {
+     "type": "object",
+     "properties": {
+      "calls": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "credits": {
+       "type": "number",
+       "minimum": 0
+      },
+      "tokens": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "priced": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "calls",
+      "credits",
+      "tokens"
+     ],
+     "additionalProperties": false
+    },
+    "used": {
+     "type": "object",
+     "properties": {
+      "calls": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "credits": {
+       "type": "number",
+       "minimum": 0
+      },
+      "tokens": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "priced": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "calls",
+      "credits",
+      "tokens"
+     ],
+     "additionalProperties": false
+    },
+    "progress": {
+     "type": "object",
+     "properties": {
+      "done": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "total": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "unit": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "done",
+      "total",
+      "unit"
+     ],
+     "additionalProperties": false
+    },
+    "basis": {
+     "type": "string"
+    },
+    "calls": {
+     "type": "array",
+     "items": {
+      "type": "integer"
+     }
+    },
+    "review": {
+     "type": "string",
+     "pattern": "^chain-inbox/judge/log/alerts/[^/]+\\.md$"
+    },
+    "done": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "event",
+    "run",
+    "at",
+    "mode",
+    "job",
+    "title",
+    "over",
+    "projected",
+    "used",
+    "progress",
+    "review",
+    "done"
+   ],
+   "additionalProperties": false
+  },
+  {
+   "properties": {
+    "event": {
+     "const": "filed"
+    },
+    "run": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "job": {
+     "type": "string",
+     "pattern": "^(golden:[\\w.-]+|staged:[^\\s]+|stager-gate|slice:[^\\s]+)$"
+    },
+    "title": {
+     "type": "string"
+    },
+    "issue": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "how": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "event",
+    "run",
+    "at",
+    "job",
+    "issue"
+   ],
+   "additionalProperties": false
+  },
+  {
+   "properties": {
+    "event": {
+     "const": "not filed"
+    },
+    "run": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "job": {
+     "type": "string",
+     "pattern": "^(golden:[\\w.-]+|staged:[^\\s]+|stager-gate|slice:[^\\s]+)$"
+    },
+    "title": {
+     "type": "string"
+    },
+    "error": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "event",
+    "run",
+    "at",
+    "job",
+    "error"
+   ],
+   "additionalProperties": false
+  },
+  {
+   "properties": {
+    "event": {
+     "const": "released"
+    },
+    "run": {
+     "type": "string"
+    },
+    "at": {
+     "type": "string"
+    },
+    "job": {
+     "type": "string",
+     "pattern": "^(golden:[\\w.-]+|staged:[^\\s]+|stager-gate|slice:[^\\s]+)$"
+    },
+    "title": {
+     "type": "string"
+    },
+    "how": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "event",
+    "run",
+    "at",
+    "job",
+    "how"
+   ],
+   "additionalProperties": false
+  }
+ ]
+}

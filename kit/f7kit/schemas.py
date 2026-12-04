@@ -29,6 +29,8 @@ FILES = {
     "chain-inbox/judge/errors.jsonl": "error.schema.json",
     "chain-inbox/judge/lines/index.json": "lines-index.schema.json",
     "chain-inbox/judge/lines/[!i]*.json": "lines.schema.json",
+    "chain-inbox/judge/log/status.json": "status.schema.json",
+    "chain-inbox/judge/log/alerts.jsonl": "alert.schema.json",
 }
 
 _TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
@@ -116,12 +118,38 @@ def validate_file(root: Path, rel: str, schema_name: str) -> List[str]:
     return [f"{rel}: {p}" for p in check(data, schema)]
 
 
+def golden_rules(root: Path) -> List[str]:
+    """Rules of the golden set a schema cannot state: at least CANNOT_TELL_FLOOR of its items, overall and in each
+    split, are items whose right answer is "cannot tell", each expecting it on the question it tests."""
+    from .judge import CANNOT_TELL_FLOOR, GOLDEN, UNSURE
+    path = root / GOLDEN
+    if not path.is_file():
+        return []
+    items = json.loads(path.read_text(encoding="utf-8")).get("items", [])
+    out = []
+    for split in ("train", "test", None):
+        some = [i for i in items if split is None or i.get("split") == split]
+        if some:
+            share = sum(1 for i in some if i.get("kind") == "cannot_tell") / len(some)
+            if share < CANNOT_TELL_FLOOR:
+                out.append(f"{GOLDEN}: {round(100 * share)} % of the {split or 'whole'} set's items teach 'cannot "
+                           f"tell', under the floor of {round(100 * CANNOT_TELL_FLOOR)} %")
+    for i in items:
+        if i.get("kind") == "cannot_tell" and i.get("expected", {}).get(i.get("fault"), {}).get("verdict") != UNSURE:
+            out.append(f"{GOLDEN}: {i.get('id')} teaches 'cannot tell' but does not expect it on {i.get('fault')!r}")
+    return out
+
+
 def validate_all(root: Path) -> Dict[str, List[str]]:
-    """{file: problems} for every file of FILES that exists (an absent log is not a problem)."""
+    """{file: problems} for every file of FILES that exists (an absent log is not a problem), and the golden set's
+    rules (golden_rules)."""
     out: Dict[str, List[str]] = {}
     for pattern, schema in FILES.items():
         for path in sorted(root.glob(pattern)) if any(c in pattern for c in "*[") else [root / pattern]:
             if path.is_file():
                 rel = path.relative_to(root).as_posix()
                 out[rel] = validate_file(root, rel, schema)
+    from .judge import GOLDEN
+    if GOLDEN in out:
+        out[GOLDEN] += golden_rules(root)
     return out

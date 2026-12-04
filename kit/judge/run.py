@@ -9,10 +9,15 @@
     python3 kit/judge/run.py lines    # chain-inbox/judge/lines/: every staged line as JSON (no service)
     python3 kit/judge/run.py find WORDS   # search those lines
     python3 kit/judge/run.py validate # every judge file against its schema in kit/judge/schemas/
+    python3 kit/judge/run.py holds --env-file "$GITHUB_ENV"   # the held jobs, from the open usage-alert issues
+    python3 kit/judge/run.py alert    # a GitHub issue for every job set aside over its projection (the workflow)
+    python3 kit/judge/run.py status --steps tests=success,judge=failure   # the workflow's steps, into the log
 
 The model: --model, else the repository variable JUDGE_MODEL (the workflow passes it), else "auto".
 --fake answers every item with its expected verdicts (golden) or "cannot tell": a dry run with no service.
-Exit code: 0 done (or stopped cleanly on its budget), 1 the gate failed, 2 a usage error.
+Every AI job has a usage projection (kit/f7kit/observe.py); the status page is chain-inbox/judge/log/STATUS.md.
+Exit code: 0 done (or stopped cleanly on its budget, or skipped as held), 1 the gate failed, 2 a usage error,
+3 a job went over its projection and was set aside (alert: an overrun in this run).
 """
 from __future__ import annotations
 
@@ -60,7 +65,7 @@ def fake_backend(root: Path) -> judge.FakeBackend:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=("run", "golden", "measure", "stage", "report", "claim", "lines", "find",
-                                     "validate"))
+                                     "validate", "holds", "alert", "status"))
     ap.add_argument("words", nargs="*", help="find: the words a staged line must hold")
     ap.add_argument("--model", default=os.environ.get("JUDGE_MODEL") or judge.DEFAULT_MODEL)
     ap.add_argument("--variant", default=None)
@@ -77,7 +82,47 @@ def main(argv=None) -> int:
                     help="stage: how many queue slices this run (0: the ramp, kit/f7kit/stager.py slices_for_run)")
     ap.add_argument("--claim", type=int, default=0, metavar="N",
                     help="claim: reserve the next N slices for Claude sessions and print them (no service is called)")
+    ap.add_argument("--env-file", default=None, help="holds: append JUDGE_HOLDS=... to this file ($GITHUB_ENV)")
+    ap.add_argument("--steps", default="", help="status: the workflow's step outcomes, name=outcome,...")
     args = ap.parse_args(argv)
+    from f7kit import observe
+
+    if args.mode == "holds":
+        http = observe.github(dict(os.environ))
+        got = observe.open_alerts(http) if http else None
+        if got is None:
+            print("The open usage-alert issues could not be read: the holds in chain-inbox/judge/log/status.json "
+                  "stand.")
+            return 0
+        line = ",".join(f"{k}={n}" for k, n in sorted(got.items()))
+        print(f"Held jobs (open usage-alert issues): {line or 'none'}")
+        if args.env_file:
+            with open(args.env_file, "a", encoding="utf-8") as fh:
+                fh.write(f"JUDGE_HOLDS={line}\n")
+        return 0
+    if args.mode == "alert":
+        env = dict(os.environ)
+        result = observe.file_alerts(ROOT, args.run_id, observe.github(env), env)
+        status = observe.read_status(ROOT)
+        notes = observe.annotations(result, status)
+        for n in notes:
+            print(n)
+        text = ("### Usage alerts\n\n" + ("\n".join(f"- **{a['title']}** went over its projection "
+                                                    f"on {observe.over_words(a['over'])}; set aside"
+                                                    + (f", issue #{status['holds'].get(a['job'], {}).get('issue')}"
+                                                       if status['holds'].get(a['job'], {}).get('issue') else "")
+                                                    for a in result["overruns"]) or "- none in this run") +
+                f"\n- held jobs: {len(status['holds'])}; the status page: chain-inbox/judge/log/STATUS.md\n")
+        print(text)
+        if args.summary:
+            with open(args.summary, "a", encoding="utf-8") as fh:
+                fh.write(text + "\n")
+        return 3 if result["overruns"] else 0
+    if args.mode == "status":
+        steps = dict(part.split("=", 1) for part in args.steps.split(",") if "=" in part)
+        st = observe.record_steps(ROOT, args.run_id, steps)
+        print(st["result"])
+        return 0
 
     if args.mode == "claim":
         from f7kit import stager
@@ -107,6 +152,11 @@ def main(argv=None) -> int:
             print(f"{'ok  ' if not p else 'FAIL'} {f}" + (f": {len(p)} problems" if p else ""))
             for x in p[:10]:
                 print("     " + x)
+        if os.environ.get("GITHUB_ACTIONS") == "true":       # the workflow's run: into the run's log too
+            observe.RunLog(ROOT, args.run_id).block(
+                "The schema check", f"{len(res) - len(bad)} files pass their schemas, {len(bad)} do not"
+                + "".join(f"\n- {f}: " + "; ".join(p[:3]) for f, p in bad.items())
+                + ("\n\nNothing is committed while a file fails." if bad else ""))
         return 1 if bad else 0
     if args.mode == "report":
         judge.write_report(ROOT, judge.Log(ROOT, args.run_id, args.model))
@@ -117,6 +167,7 @@ def main(argv=None) -> int:
     if args.mode == "stage":
         from f7kit import stager
         record = stager.run(ROOT, backend, args.model, args.run_id, budget, slices=args.slices, timeout=args.timeout)
+        record["mode"] = "stage"
         text = stager.step_summary(record)
         ok = record.get("gate", False)
     else:
@@ -127,8 +178,20 @@ def main(argv=None) -> int:
     if args.summary:
         with open(args.summary, "a", encoding="utf-8") as fh:
             fh.write(text + "\n")
-    print(json.dumps({k: record.get(k) for k in ("gate", "stopped", "budget", "models")}, indent=1))
-    return 0 if ok else 1
+    print(json.dumps({k: record.get(k) for k in ("gate", "stopped", "budget", "models", "set_aside", "held")},
+                     indent=1))
+    return exit_code(record, ok)
+
+
+def exit_code(record: dict, ok: bool) -> int:
+    """3 when a job went over its projection (it is set aside; the workflow's alert step raises it); 1 when the gate
+    was graded and failed; 0 otherwise, a run whose gate job is held included (the owner's alert is open)."""
+    if record.get("set_aside"):
+        return 3
+    if ok:
+        return 0
+    graded = record.get("golden") if record.get("mode") != "stage" else record.get("stager_gate")
+    return 1 if graded else 0
 
 
 if __name__ == "__main__":
