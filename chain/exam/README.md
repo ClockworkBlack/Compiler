@@ -12,6 +12,8 @@ This folder is a test of the chain, not part of it: `f7 chain` and the chain's o
 | [grading/](grading/) | One grading key per discipline: each question's must-have points, sources and trap; the grade of 3 Dec with what was missed, why, and which link took the fix; the grader's notes on the examiner's points | Graders only |
 | [exam-workflow.js](exam-workflow.js) | The workflow that sits the exam: one answerer and one grader per discipline | The session that runs it |
 
+**Since the sitting (5 Dec):** chain links 20–22 overturned points in six keys (android, heat, gpu, measurement, architecture, gamenative): the CPU pair is a step for a warm skin (C22.1), adb reads the GPU clock (C20.3), the heat table is read (D20.1) and the start mark is 0.55 (C20.1). Each key's grader's notes say which must-have moved. Sit the exam again with `exam-workflow.js` when the owner asks: 26 agents, one answerer and one grader per discipline.
+
 ## Scores on 3 December 2026
 
 | Discipline | Key | Correct | Partly | Wrong | Reference wrong | Causes of the misses |
