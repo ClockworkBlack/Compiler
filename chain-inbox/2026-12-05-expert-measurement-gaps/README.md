@@ -26,7 +26,13 @@ The long form is the [research report](../../research/14-expert-measurement-gaps
 - The encoder: the report expected 45.8 ms at the top cap and proposed raising its clock (its XL6, XC2). Run A against run E shows no fall with clock (XL6 here).
 - RD8's 3,840 MHz: the report called it suspect; the warm-up log prints it, and the Galaxy part's top prime steps are its own (XL16).
 - The cooler's house gain: 7.0 fps, 95 % 5.3–8.1 (the report had 4.9–9.1).
-- Wattson on SM8750 and the BIPM documents are taken from the report and not read again.
+- Outside sources, read again at each source on 5 Dec:
+  - **Corrected:** the per-core watts. The SM8750 patch's values equal the SM8650's Cortex-X4 and A720 entries and are unexplained, and the forum post gives no clock or phone, so no prime-core heat cost stands (XL17, XD31).
+  - **Corrected:** "power rails only on Pixels" was not found in Perfetto's docs; they say the hardware is not on most production phones, and Android Studio says ODPM is Pixel 6 and later (XD22).
+  - **Dropped:** Wattson picking its model from `ro.soc.model`, and the Linux Plumbers 2026 talk; neither was found. SM8750 on the AOSP Wattson page holds (XD23).
+  - **Kept, with a contradiction:** Perfetto's proto calls positive battery current a drain, while its own battery page shows negative current while discharging (XD24).
+  - **Dated:** Tech Advisor's review is 25 Jul 2025; HotHardware's page shows no date (XD26, XD27).
+  - **Confirmed:** schedutil's 1.25 margin, the Android 16 headroom calls, Perfetto v59.1, Samsung's bypass-charging conditions, Ariadne's zram energy, the ISPASS unit spread and the two BIPM documents.
 
 ## Checks
 

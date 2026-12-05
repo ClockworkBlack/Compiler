@@ -7,7 +7,10 @@ Written 4–5 December 2026 by a research agent from a brief built on this repos
 - α is 0.86 (95 % 0.83–0.98) from the windows, not 0.91 (0.77–1.05) as below;
 - the encoder did **not** speed up with more CPU clock (58 ms in run A, 61 ms in run E), so the prediction of 45.8 ms at the top cap and the "raise its clock" fix below are not supported;
 - RD8's 3,840 MHz is real: the phone logs it, and the CQ8725S table cited below lacks this Galaxy part's top prime steps;
-- the cooler's house gain is 7.0 fps, 95 % 5.3–8.1.
+- the cooler's house gain is 7.0 fps, 95 % 5.3–8.1;
+- the per-core watts and the prime core's 2.3× energy cost do not stand: the SM8750 patch's values equal the SM8650's Cortex-X4 and A720 entries and are unexplained, and the forum points give no clock or phone (staged XL17, XD31);
+- "power rails only on Pixels" was not found in Perfetto's docs (they say the hardware is not on most production phones; Android Studio says ODPM is Pixel 6 and later), and Wattson choosing its model from `ro.soc.model` and the Linux Plumbers 2026 talk could not be found: both are dropped (staged XD22, XD23);
+- every outside source was read again on 5 Dec; the staged data lines quote what each says.
 
 The report's own staged tables were rewritten there and are not repeated here.
 
@@ -68,22 +71,22 @@ A 2025 paper on GPU latency under DVFS (arXiv 2502.06295) fits t = a·f^(−b) +
 - Design: ABBA blocks, a cool start by headroom at or under 0.70 at the title screen (rested about 0.47, RD15), order by coin, room temperature logged; stop early only by a rule set in advance.
 
 ### A6. How others report sustained performance
-- HotHardware's Fold 7 review unit kept 45.4 % over 20 loops of Wild Life (unlimited) (Aug 2025); Tech Advisor's kept 52 % in Wild Life Extreme and as low as 22 % in warmer air [8E, Fold 7 review units].
+- HotHardware's Fold 7 review unit kept 45.4 % over 20 loops of Wild Life (unlimited) (Myriam Joire; the page shows no date); Tech Advisor's (Luke Baker, 25 Jul 2025) kept 52 % in Wild Life Extreme and as low as 22 % in warmer air [8E, Fold 7 review units].
 - A 2026 sustained-load study (arXiv 2603.23640) tested one unit per platform; same-model spread is rarely measured, and ISPASS 2019 remains the controlled reference.
 
 ## B. The CPU side of the heat budget
 
 ### B1. Per-core power
-- No measured watts against frequency for Oryon v2 at 1.0–4.47 GHz could be verified. Geekerwan's curves (SPEC against power) are reachable only through forum readings [lead]: prime core at 4.32 GHz about 8.7 SPECint2017 at about 7.5 W; performance core about 5.2 at about 2.5 W (idle and static removed).
+- No measured watts against frequency for Oryon v2 at 1.0–4.47 GHz could be verified. Geekerwan's curves (SPEC against power) are reachable only through one forum post [lead], which lists 8.7+ at 7.5+ W for the Dimensity 9400's X925 and the 8 Elite's Oryon L together, and "Phoenix M maxes at 5.22 at 2.5 W", with no clock and no test phone (checked 5 Dec).
 - The LKML patch "arm64: dts: qcom: sm8750: Add capacity and DPC properties" (Ankit Sharma, 26 Dec 2025) gives prime cores capacity-dmips-mhz 1,894 and dynamic-power-coefficient 588, performance cores 1,792 and 238 [lead]; reviewers asked how the values were obtained and whether SCMI cpufreq already supplies the energy model.
-- Energy per unit of work at equal voltage, prime against performance: (588/238)/(1,894/1,792) = 2.34× [inferred]. SPECint per GHz gives a speed ratio of about 1.40× against the scheduler's 1.057×: keep both until a trace settles it.
+- Energy per unit of work at equal voltage, prime against performance: (588/238)/(1,894/1,792) = 2.34× [inferred]. **Withdrawn on checking (5 Dec):** the same four values are the SM8650's Cortex-X4 and A720 entries, so the ratio says nothing about Oryon.
 - This replaces Report 13's per-core watts, which rested on one unlabelled tuner table, with bounds.
 
 ### B2. Who sets the clocks
 - Aaron Kling's SM8750 OPP patch (5 Jun 2026), from a CQ8725S device's cpufreq tables, lists cpu0–5 from 384 to 3,532.8 MHz in 16 steps (including 1,996.8, 2,227.2, 2,400, 2,745.6, 3,072) and cpu6–7 from 1,017.6 to 4,089.6 MHz [doc]. The phone's prime cluster at 1,017 MHz is at its lowest step.
 - Utilisation-driven governors settle into a low clock with refresh-rounded pacing (schedutil's 1.25 margin) [doc + inferred]. Qualcomm phone kernels use WALT [lead]; either way demand is busy time.
 - The app reports "ADPF present period against 50.0 ms" [F7]; which threads its hint session holds is unknown. Android 16 adds SystemHealthManager.getCpuHeadroom and getGpuHeadroom (API 36), estimates of spare compute.
-- The report then proposed adding the encoder to the hint session and expected the performance cluster to rise to 3,072 MHz or more, with the encoder at about 45.8 ms at the 3,532.8 MHz cap, or 25.8–34.2 ms on a prime core at about 2.3× the energy per unit of work. **The windows do not support a clock-bound encoder** (see the corrections at the top).
+- The report then proposed adding the encoder to the hint session and expected the performance cluster to rise to 3,072 MHz or more, with the encoder at about 45.8 ms at the 3,532.8 MHz cap, or 25.8–34.2 ms on a prime core at about 2.3× the energy per unit of work (that energy ratio is withdrawn: see the corrections at the top). **The windows do not support a clock-bound encoder** (see the corrections at the top).
 
 ### B3. Host CPU time
 `host_cpu_ms` is the recording thread's CPU time, not the encoder's. It rose 5 % at the porch when caps rose. Candidates: spin-waits counted as CPU time, page faults and zram decompression (about 5 GiB of the game in zram, swap at 8.8 GiB; RL7), memory-latency-bound work, migration between cores. Perfetto's thread states (Running, R+, D) and vmstat pswpin/pswpout per window separate them.
@@ -99,9 +102,9 @@ No 2025–2026 measurement of Dolphin's JitArm64 thread or FEX's GTA V main thre
 ### C1. Perfetto, December 2026
 - Newest release v59.1 (23 Oct 2026); main moved TraceBufferV2 to the default on 3 Dec 2026.
 - Without root [doc; untested on the Fold 7]: sched_switch and sched_waking; power/cpu_frequency, cpu_idle, gpu_frequency; thermal_temperature and cdev_update; vmstat and meminfo; android.power battery counters from the Health HAL (charge µAh, capacity %, current, voltage); android.surfaceflinger.frametimeline.
-- Current sign: Perfetto's proto says positive `current_ua` is drain; a 2026 guide says negative usually is. Settle it by plugging and unplugging in a trace.
-- Power rails: the stdlib table "is only populated on Pixels".
-- Wattson models CPU power from cpufreq, cpuidle and scheduler events, and picks its model from `ro.soc.model`. William McVicker's Linux Plumbers 2026 Android MC talk (5 Oct 2026) says SM8750 support is upstream, and the AOSP Wattson page lists SM8750 with the Samsung S25 as example. Whether it covers the Fold 7's top prime steps is untested.
+- Current sign: Perfetto's proto says positive `current_ua` is drain; Perfetto's own battery page shows negative current while discharging and positive when charging, as does a 2026 guide. Settle it by plugging and unplugging in a trace.
+- Power rails: Perfetto's docs say ODPM needs dedicated hardware "not yet available on most production phones"; Android Studio's Power Profiler says ODPM is only on Pixel 6 and later (checked 5 Dec; the report's "only populated on Pixels" quote was not found).
+- Wattson models CPU power from cpufreq, cpuidle and scheduler events. The AOSP Wattson page (last updated 2 Dec 2026) lists SM8750 with the Samsung S25 as example; neither it nor the how-to page says how the SoC is detected. (The report's `ro.soc.model` and Linux Plumbers 2026 talk could not be found on 5 Dec and are dropped.) Whether it covers the Fold 7's top prime steps is untested.
 
 Trace config for a 30-minute run (untested on the Fold 7):
 
@@ -174,9 +177,12 @@ The app's pace lines already give per-thread on-core time, waits and the panel r
 - arXiv 2603.23640, sustained-load study (2026)
 - PUMA, IEEE, https://ieeexplore.ieee.org/document/11664069 (2026)
 - BIPM, JCGM publications and "News from JCGM, December 2025", https://www.bipm.org/documents/20126/58020018/News-from-JCGM-December-2025.pdf
-- Ankit Sharma, SM8750 capacity and DPC patch, https://lkml.org/lkml/2025/12/26/230 (26 Dec 2025; snippet only)
-- HotHardware, Galaxy Z Fold 7 review, https://hothardware.com/reviews/samsung-galaxy-z-fold7-review?page=2 (Aug 2025)
-- Tech Advisor, Galaxy Z Fold 7 review, https://www.techadvisor.com/article/2840708/samsung-galaxy-z-fold-7-review.html (2025)
+- Ankit Sharma, SM8750 capacity and DPC patch, https://lkml.org/lkml/2025/12/26/230 (26 Dec 2025; read on 5 Dec through patchew, as lkml.org refused)
+- Neil Armstrong, SM8650 capacity-dmips-mhz patches, https://lkml.iu.edu/2601.3/05454.html (28 Jan 2026) and v2, v3
+- HotHardware, Galaxy Z Fold 7 review, https://hothardware.com/reviews/samsung-galaxy-z-fold7-review?page=2 (no date shown)
+- Tech Advisor, Galaxy Z Fold 7 review, https://www.techadvisor.com/article/2840708/samsung-galaxy-z-fold-7-review.html (25 Jul 2025)
+- Samsung support, Pause USB PD charging when gaming, https://www.samsung.com/sg/support/apps-services/pause-usb-pd-power-delivery-charging-when-gaming-feature-on-your-galaxy-device/ (current)
+- Android Studio Power Profiler, https://developer.android.com/studio/profile/power-profiler (current)
 - Ariadne (zram), https://arxiv.org/pdf/2502.12826 (Feb 2025)
 - DVFS-aware DNN inference on GPUs, arXiv 2502.06295 (2025)
 - TechPP, Samsung bypass charging, https://techpp.com/2025/01/07/how-to-use-samsung-bypass-charging-feature/ (7 Jan 2025)
