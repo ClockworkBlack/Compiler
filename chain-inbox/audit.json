@@ -702,7 +702,7 @@
   },
   {
    "id": "ZKD1",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:16",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:19",
    "ok": true,
    "problems": [],
    "notes": [
@@ -711,7 +711,7 @@
   },
   {
    "id": "ZKD2",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:17",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:20",
    "ok": true,
    "problems": [],
    "notes": [
@@ -720,14 +720,14 @@
   },
   {
    "id": "ZKD3",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:18",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:21",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "ZKD4",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:19",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -736,7 +736,7 @@
   },
   {
    "id": "ZKD5",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:20",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:23",
    "ok": true,
    "problems": [],
    "notes": [
@@ -745,7 +745,7 @@
   },
   {
    "id": "ZKD6",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:21",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:24",
    "ok": true,
    "problems": [],
    "notes": [
@@ -754,7 +754,7 @@
   },
   {
    "id": "ZKD7",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:22",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:25",
    "ok": true,
    "problems": [],
    "notes": [
@@ -763,7 +763,7 @@
   },
   {
    "id": "ZKD8",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:23",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:26",
    "ok": true,
    "problems": [],
    "notes": [
@@ -772,14 +772,14 @@
   },
   {
    "id": "ZKD9",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:24",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:27",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
    "id": "ZKD10",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:25",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:28",
    "ok": true,
    "problems": [],
    "notes": [
@@ -788,7 +788,7 @@
   },
   {
    "id": "ZKD11",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:26",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:29",
    "ok": true,
    "problems": [],
    "notes": [
@@ -797,7 +797,7 @@
   },
   {
    "id": "ZKD12",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:27",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:30",
    "ok": true,
    "problems": [],
    "notes": [
@@ -806,77 +806,167 @@
   },
   {
    "id": "ZKD13",
-   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:28",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:31",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "ZKL1",
+   "id": "ZKD14",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKD15",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKD16",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:34",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [
+    "touches D11.10: compare before folding in"
+   ]
   },
   {
-   "id": "ZKL2",
+   "id": "ZKD17",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:35",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [
+    "touches D10.30, L10.16, O10.1: compare before folding in"
+   ]
   },
   {
-   "id": "ZKL3",
+   "id": "ZKD18",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:36",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [
+    "touches B10.4, D10.32, D10.33: compare before folding in"
+   ]
   },
   {
-   "id": "ZKL4",
+   "id": "ZKD19",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:37",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "ZKL5",
+   "id": "ZKD20",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:38",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "ZKO1",
+   "id": "ZKL1",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:44",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "ZKO2",
+   "id": "ZKL2",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:45",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "ZKO3",
+   "id": "ZKL3",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:46",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "ZKO4",
+   "id": "ZKL4",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:47",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "ZKO5",
+   "id": "ZKL5",
    "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKL6",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:49",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKL7",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:50",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKL8",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO1",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO2",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO3",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO4",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO5",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:61",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO6",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO7",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:63",
    "ok": true,
    "problems": [],
    "notes": []
