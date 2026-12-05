@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 11; cited by the chain: 9; not cited: 2.
 - Sections: 67; in the chain: 37; not cited yet: 30.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 0 ready to fold in, 12 need a label first, 16 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 0 ready to fold in, 0 need a label first, 28 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -22,12 +22,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| In short | **not cited yet** |
+| In short | **not cited yet**; staged as VND7 |
 | 1. How the A830 got into Mesa | D12.7, D12.9, D12.10, D12.11, D12.12, M12.2, D15.16, D15.22 |
 | 2. The A830's entry in Mesa's device table | D11.47 |
 | 3. What upstream Turnip offers on an A830 through KGSL | D12.14, D12.55, D15.22 |
 | 4. In flight: open merge requests that matter for the Fold 7 | D12.54, D15.25 |
-| 5. Who does the work | **not cited yet** |
+| 5. Who does the work | **not cited yet**; staged as JXD1, JXD2 |
 | 6. Release calendar | D12.13 |
 | 7. What this means for the Fold 7 | D12.40 |
 
@@ -114,7 +114,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 0. Before any run | **not cited yet** |
+| 0. Before any run | **not cited yet**; staged as research-turnip-adreno830-link12-01 |
 | 1. Probe each driver first (2 minutes each, no game needed) | **not cited yet**; staged as YVD13, YVD14 |
 | 2. The game A/B | M12.7 |
 | 3. What would change the default | **not cited yet**; staged as research-turnip-adreno830-link12 |
@@ -130,8 +130,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Dated | M12.8, D16.43, M16.13 |
 | Upstream merge requests to follow | **not cited yet**; staged as YUD4 |
-| Community builders | **not cited yet** |
-| Vendor side | **not cited yet** |
+| Community builders | **not cited yet**; staged as research-turnip-adreno830-link12-01 |
+| Vendor side | **not cited yet**; staged as JXD1 |
 
 ### README.md
 
@@ -166,10 +166,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Mesa (gitlab.freedesktop.org/mesa/mesa) | **not cited yet** |
-| Linux kernel and Samsung's kernel | **not cited yet** |
-| GameNative (github.com/utkarshdalal/GameNative) | **not cited yet** |
-| Turnip builders | **not cited yet** |
-| FauxVkDB (fauxvkdb.canonspike.com) | **not cited yet** |
-| Other pages | **not cited yet** |
-| This repository | **not cited yet** |
+| Mesa (gitlab.freedesktop.org/mesa/mesa) | **not cited yet**; staged as research-turnip-adreno830-link12-01 |
+| Linux kernel and Samsung's kernel | **not cited yet**; staged as JZD1 |
+| GameNative (github.com/utkarshdalal/GameNative) | **not cited yet**; staged as UED33 |
+| Turnip builders | **not cited yet**; staged as research-turnip-adreno830-link12-01 |
+| FauxVkDB (fauxvkdb.canonspike.com) | **not cited yet**; staged as research-turnip-adreno830-link11-01 |
+| Other pages | **not cited yet**; staged as UED4 |
+| This repository | **not cited yet**; staged as research-turnip-adreno830-link11-01 |

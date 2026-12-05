@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 44; cited by the chain: 14; not cited: 30.
 - Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 47 need a label first, 83 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 6 need a label first, 125 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -195,14 +195,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. Bottom line | **not cited yet**; staged as TBD30 |
 | 2. What happened on 1 December | **not cited yet**; staged as SAD1, SAD2, SAD3, research-12-fold7-heat-fix-link5 |
-| 3. Where the heat comes from | **not cited yet** |
-| 4. The fix, in order | **not cited yet** |
+| 3. Where the heat comes from | **not cited yet**; staged as QAD1, TCD1, TCD2, TCD3 … |
+| 4. The fix, in order | **not cited yet**; staged as TAD6, TCD5, TCD6, TCD7 |
 | 5. What to expect | **not cited yet** |
 | 6. What not to do | **not cited yet**; staged as SAD4, SAD5, XCD1, XCD2 |
-| 7. Other runners on this phone | **not cited yet** |
-| 8. Open questions | **not cited yet** |
-| 9. Corrections to earlier reports | **not cited yet** |
-| 10. How this was checked | **not cited yet** |
+| 7. Other runners on this phone | **not cited yet**; staged as QAD1 |
+| 8. Open questions | **not cited yet**; staged as QAD1 |
+| 9. Corrections to earlier reports | **not cited yet**; staged as research-12-fold7-heat-fix-link5-03 |
+| 10. How this was checked | **not cited yet**; staged as TCD8 |
 | 11. Files in this folder | **not cited yet** |
 
 ### banana-f7/README.md
@@ -213,9 +213,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| To use them | **not cited yet** |
-| What the build's tests do not cover | **not cited yet** |
-| First run on the phone | **not cited yet** |
+| To use them | **not cited yet**; staged as TAD23 |
+| What the build's tests do not cover | **not cited yet**; staged as TCD10, TCD9 |
+| First run on the phone | **not cited yet**; staged as TAD23 |
 
 ### banana-f7/picks-line-pr710.tsv
 
@@ -231,28 +231,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 0. Where this stands | **not cited yet** |
-| 1. What the governor has to fix (facts it is built on) | **not cited yet** |
-| 2. The four parts | **not cited yet** |
-| · (a) At start: a notice, never a block | **not cited yet** |
-| · (b) In play: 30 to 20 fps through the frame step | **not cited yet** |
-| · (c) Background compiles | **not cited yet** |
-| · (d) GPU clock floor | **not cited yet** |
-| · The sampler | **not cited yet** |
+| 0. Where this stands | **not cited yet**; staged as TAD23, TCD11 |
+| 1. What the governor has to fix (facts it is built on) | **not cited yet**; staged as TCD12 |
+| 2. The four parts | **not cited yet**; staged as GD7, QAD36, TAD23, TCD13 … |
+| · (a) At start: a notice, never a block | **not cited yet**; staged as QAD36, TAD23, TCD13, TCD14 |
+| · (b) In play: 30 to 20 fps through the frame step | **not cited yet**; staged as TAD23, TCD15 |
+| · (c) Background compiles | **not cited yet**; staged as TAD23, TCD16 |
+| · (d) GPU clock floor | **not cited yet**; staged as TAD23 |
+| · The sampler | **not cited yet**; staged as GD7, TAD23, TCD17 |
 | 3. Files and functions | **not cited yet** |
-| 4. Switches | **not cited yet** |
-| 5. What must not be touched, and what else the build needs | **not cited yet** |
-| 6. Tests | **not cited yet** |
-| 7. Risks | **not cited yet** |
-| · (a) Start notice | **not cited yet** |
-| · (b) Cap | **not cited yet** |
-| · (c) Compiles | **not cited yet** |
-| · (d) Floor | **not cited yet** |
-| · General | **not cited yet** |
-| 8. How to prove it on the phone | **not cited yet** |
+| 4. Switches | **not cited yet**; staged as TAD23, TCD18 |
+| 5. What must not be touched, and what else the build needs | **not cited yet**; staged as TCD19 |
+| 6. Tests | **not cited yet**; staged as TAD23 |
+| 7. Risks | **not cited yet**; staged as QAD23, QAD36, TAD23, TCD20 … |
+| · (a) Start notice | **not cited yet**; staged as QAD36, TCD20 |
+| · (b) Cap | **not cited yet**; staged as TAD23, TDD1, TDD2 |
+| · (c) Compiles | **not cited yet**; staged as TDD3 |
+| · (d) Floor | **not cited yet**; staged as QAD23 |
+| · General | **not cited yet**; staged as TDD4, TDD5 |
+| 8. How to prove it on the phone | **not cited yet**; staged as QAD36, TDD6 |
 | 9. Variant without PR #710's pick | **not cited yet** |
-| 10. What I chose not to do | **not cited yet** |
-| 11. Could not determine from the tree | **not cited yet** |
+| 10. What I chose not to do | **not cited yet**; staged as TAD7, TDD7 |
+| 11. Could not determine from the tree | **not cited yet**; staged as QAD1 |
 
 ### evidence/L1-the-session-log-of-1-december-2026.md
 
@@ -287,8 +287,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet** |
-| Open questions | **not cited yet** |
+| Found by the re-check | **not cited yet**; staged as HAD2, TDD10, TDD8, TDD9 |
+| Open questions | **not cited yet**; staged as QAD1 |
 
 ### evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md
 
@@ -323,8 +323,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet** |
-| Open questions | **not cited yet** |
+| Found by the re-check | **not cited yet**; staged as HD22, TDD11 |
+| Open questions | **not cited yet**; staged as HAD12 |
 
 ### evidence/README.md
 
@@ -341,8 +341,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet** |
-| Open questions | **not cited yet** |
+| Found by the re-check | **not cited yet**; staged as TBD2, TDD12 |
+| Open questions | **not cited yet**; staged as QAD19, TDD13, TDD14 |
 
 ### evidence/W10-folded-against-unfolded-and-display-power.md
 
@@ -353,8 +353,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet** |
-| Open questions | **not cited yet** |
+| Found by the re-check | **not cited yet**; staged as TBD1, TDD15 |
+| Open questions | **not cited yet**; staged as TBD9, TDD16 |
 
 ### evidence/W11-hidden-heat-sources-and-cooling-down.md
 
@@ -389,8 +389,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet** |
-| Open questions | **not cited yet** |
+| Found by the re-check | **not cited yet**; staged as TDD17, TDD18 |
+| Open questions | **not cited yet**; staged as TBO2 |
 
 ### evidence/W3-samsungs-heat-manager-and-what-adb-can-change.md
 
@@ -413,8 +413,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet** |
-| Open questions | **not cited yet** |
+| Found by the re-check | **not cited yet**; staged as QAD1, TDD19, TDD20, TDD21 … |
+| Open questions | **not cited yet**; staged as HD22, TDD23 |
 
 ### evidence/W5-chip-power-and-the-thermal-budget.md
 
@@ -425,7 +425,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet** |
+| Found by the re-check | **not cited yet**; staged as TBD19, TDD24 |
 | Open questions | **not cited yet**; staged as QAD4 |
 
 ### evidence/W6-charging-and-battery-heat.md

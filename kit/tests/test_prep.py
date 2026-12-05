@@ -114,6 +114,32 @@ class PrepTest(unittest.TestCase):
         self.assertTrue(set(p["inherited"]) <= waiting)
         self.assertIn("claims the checkers rejected", plan.render_plan(p, c))
 
+    def test_an_open_item_is_counted_under_a_link(self):
+        """An open item that names no link goes where the staged lines its row names belong, or else where its
+        slice was cut for; one in a file that is no slice of a link keeps none."""
+        import tempfile
+        from pathlib import Path
+        from f7kit import plan
+        root = Path(tempfile.mkdtemp(prefix="f7-plan-"))
+        folder = root / "chain-inbox" / "b"
+        folder.mkdir(parents=True)
+        (folder / "research-x-link7-02.md").write_text(
+            "| ZO1 | missing | read it; expected as ZD1 and ZD2 | phone | decides |\n| ZO2 | missing | ask | adb | decides |\n",
+            encoding="utf-8")
+        (folder / "notes.md").write_text("| ZO3 | missing | ask | adb | decides |\n", encoding="utf-8")
+        lines = [{"id": "ZD1", "kind": "D", "links": [5], "where": "x:1"}, {"id": "ZD2", "kind": "D", "links": [5], "where": "x:1"},
+                 {"id": "ZO1", "kind": "O", "links": [], "where": "chain-inbox/b/research-x-link7-02.md:1"},
+                 {"id": "ZO2", "kind": "O", "links": [], "where": "chain-inbox/b/research-x-link7-02.md:2"},
+                 {"id": "ZO3", "kind": "O", "links": [], "where": "chain-inbox/b/notes.md:1"}]
+        self.assertEqual(plan.place_open_items(lines, root, {5, 7}), ["ZO1", "ZO2"])
+        self.assertEqual([l["links"] for l in lines[2:]], [[5], [7], []])
+        c = Chain()
+        p = plan.plan(c.root, c)
+        waiting = {i for l in p["links"] for i in l["lines"]}
+        self.assertTrue(p["placed"])
+        self.assertTrue(set(p["placed"]) <= waiting | set(p["twins"]))
+        self.assertFalse(set(p["placed"]) & set(p["no_link"]))
+
 
 if __name__ == "__main__":
     unittest.main()

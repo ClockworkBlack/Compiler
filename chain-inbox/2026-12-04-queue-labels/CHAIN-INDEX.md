@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 37; cited by the chain: 0; not cited: 37.
+- Files: 67; cited by the chain: 0; not cited: 67.
 - Sections: 0; in the chain: 0; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -16,6 +16,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-12-fold7-heat-fix-link3.md`: research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
 - `research-12-fold7-heat-fix-link5-01.md`: research/12-fold7-heat-fix, link 5: the 1 December log, the start check, the cool profile, the build changes and Samsung's limits
 - `research-12-fold7-heat-fix-link5-02.md`: research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
+- `research-12-fold7-heat-fix-link5-03.md`: research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
+- `research-12-fold7-heat-fix-link5-04.md`: research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
 - `research-12-fold7-heat-fix-link5-05.md`: research/12-fold7-heat-fix, link 5: re-check findings, open questions, the run notes and four source lists
 - `research-adreno-830-link10-01.md`: research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
 - `research-adreno-830-link10-02.md`: research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
@@ -26,9 +28,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-adreno-830-link11-05.md`: research/adreno-830, link 11: the silicon note's memory, fixed-function, peak-rate and generation sections
 - `research-adreno-830-link11-06.md`: research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
 - `research-adreno-830-link12-01.md`: research/adreno-830, link 12: Turnip's tiles, waves and the A8xx kernel code in the silicon notes; dead ends
+- `research-adreno-830-link13.md`: research/adreno-830, link 13: the horizon note's translation layers and apps (section 5)
+- `research-adreno-830-link14-01.md`: research/adreno-830, link 14: the translation-layers note's claims (DXVK, VKD3D-Proton, GameNative's wrapper)
+- `research-adreno-830-link16.md`: research/adreno-830, link 16: the horizon note on Android 17 QPR3 and the custom-driver crash
+- `research-adreno-830-link17.md`: research/adreno-830, link 17: the settings table and per-app ANGLE on Android 16
 - `research-adreno-830-link19-01.md`: research/adreno-830, link 19: Dolphin's practical notes, the kit fixes and Android's game category
 - `research-adreno-830-link3.md`: research/adreno-830, link 3: Switch emulators on the Adreno 830, and Qualcomm's SGSR upscalers
 - `research-adreno-830-link5-01.md`: research/adreno-830, link 5: the GPU clock machinery, the kit's next reads and the panel's frame-rate vote
+- `research-adreno-830-link7.md`: research/adreno-830, link 7: the power note's inferences on the GPU clock governor
 - `research-fps-link10-01.md`: research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
 - `research-fps-link10-02.md`: research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
 - `research-fps-link11-01.md`: research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
@@ -46,6 +53,29 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-fps-link7-03.md`: research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
 - `research-fps-link7-04.md`: research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
 - `research-fps-link8-01.md`: research/fps, link 8: GTA V's earlier ledger, the Enhanced gap note and the 12 GB checklist
+- `research-link1.md`: research, link 1: reports 05 and 06 on the Switch 2 recompiles, the day-one plan and the legal notes
+- `research-link10.md`: research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
+- `research-link11-01.md`: research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
+- `research-link13-01.md`: research, link 13: reports 02, 04 and 05 on translators, caches and native builds
+- `research-link13-02.md`: research, link 13: raw report 10, report 11's fact-check and STATE.md's open items
+- `research-link16-01.md`: research, link 16: native APK forks, the tool's pipeline and report 11's risk notes
+- `research-link18.md`: research, link 18: the Switch 2 runners as reports 06, 07 and 10 found them (versions, Prepare, Anka, Swap2-Native)
+- `research-link19.md`: research, link 19: NFL Street and GTA V downgrades in reports 01, 02, 10 and 11
+- `research-link2.md`: research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
+- `research-link3.md`: research, link 3: report 06's coexistence checklist, manifest example and measurement plan
+- `research-link4.md`: research, link 4: components and licences, report 06's build list, and the runners' trust and maintenance
+- `research-link5-01.md`: research, link 5: thermal advice in reports 02 and 07, and raw report 10's memory and heat figures
+- `research-link7.md`: research, link 7: the freeze rule's stale fixes and STATE.md's standing decisions
+- `research-link8.md`: research, link 8: report 01's game status and GTA V crowd figures, and report 02's tuning without root
+- `research-nolink.md`: research, no link: caveats, open questions and housekeeping of reports 01, 02, 04, 06, 07, 10 and 11
+- `research-objects-link3-01.md`: research/objects, link 3: pop-in, compiles, memory and fixed faults in Banana Native's history
+- `research-objects-link6-01.md`: research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
+- `research-objects-link6-02.md`: research/objects, link 6: gold-flash ranks 4 and 5, the settings notes, log lines and upstream state
+- `research-objects-link7.md`: research/objects, link 7: the settings profile's trade-offs
+- `research-turnip-adreno830-link10.md`: research/turnip-adreno830, link 10: the Linux and Samsung kernel sources
+- `research-turnip-adreno830-link11-01.md`: research/turnip-adreno830, link 11: the vendor side, FauxVkDB and this repository's own sources
+- `research-turnip-adreno830-link12-01.md`: research/turnip-adreno830, link 12: upstream Mesa's summary, who does the work, the test plan's set-up, the builders and the source list
+- `research-turnip-adreno830-link16.md`: research/turnip-adreno830, link 16: GameNative's sources
 
 ## Files
 
@@ -97,6 +127,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 20 sections read; staged 31 data, 6 logic, 4 open items (not in the chain yet)
+
+### research-12-fold7-heat-fix-link5-03.md
+
+- **Title:** research/12-fold7-heat-fix, link 5: where the heat comes from, the fix in order, and the draft heat governor
+- **Labels used:** [F7] [other] [doc] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 20 sections read; staged 20 data, 7 logic, 2 open items (not in the chain yet)
+
+### research-12-fold7-heat-fix-link5-04.md
+
+- **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
+- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 20 sections read; staged 24 data, 4 logic, 3 open items (not in the chain yet)
 
 ### research-12-fold7-heat-fix-link5-05.md
 
@@ -168,6 +212,34 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 14 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
 
+### research-adreno-830-link13.md
+
+- **Title:** research/adreno-830, link 13: the horizon note's translation layers and apps (section 5)
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link14-01.md
+
+- **Title:** research/adreno-830, link 14: the translation-layers note's claims (DXVK, VKD3D-Proton, GameNative's wrapper)
+- **Labels used:** [8E] [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 2 sections read; staged 16 data, 2 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link16.md
+
+- **Title:** research/adreno-830, link 16: the horizon note on Android 17 QPR3 and the custom-driver crash
+- **Labels used:** [vendor] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 1 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link17.md
+
+- **Title:** research/adreno-830, link 17: the settings table and per-app ANGLE on Android 16
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
+
 ### research-adreno-830-link19-01.md
 
 - **Title:** research/adreno-830, link 19: Dolphin's practical notes, the kit fixes and Android's game category
@@ -188,6 +260,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 3 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-adreno-830-link7.md
+
+- **Title:** research/adreno-830, link 7: the power note's inferences on the GPU clock governor
+- **Labels used:** none
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link10-01.md
 
@@ -307,3 +386,164 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 8 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
+
+### research-link1.md
+
+- **Title:** research, link 1: reports 05 and 06 on the Switch 2 recompiles, the day-one plan and the legal notes
+- **Labels used:** [8E] [doc] [vendor] [report]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 6 sections read; staged 8 data, 1 logic, 1 open items (not in the chain yet)
+
+### research-link10.md
+
+- **Title:** research, link 10: the Fold 7 as a platform in the early reports (specs, Samsung's software, memory, the sandbox)
+- **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 10 sections read; staged 23 data, 2 logic, 1 open items (not in the chain yet)
+
+### research-link11-01.md
+
+- **Title:** research, link 11: drivers, runners' driver paths and upscalers in the early reports (01, 02, 06, 07)
+- **Labels used:** [8E] [other] [doc] [vendor] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 8 sections read; staged 28 data, 1 logic, 1 open items (not in the chain yet)
+
+### research-link13-01.md
+
+- **Title:** research, link 13: reports 02, 04 and 05 on translators, caches and native builds
+- **Labels used:** [8E] [other] [doc] [report] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 13 sections read; staged 12 data, 2 logic, 0 open items (not in the chain yet)
+
+### research-link13-02.md
+
+- **Title:** research, link 13: raw report 10, report 11's fact-check and STATE.md's open items
+- **Labels used:** [doc] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 12 sections read; staged 8 data, 2 logic, 1 open items (not in the chain yet)
+
+### research-link16-01.md
+
+- **Title:** research, link 16: native APK forks, the tool's pipeline and report 11's risk notes
+- **Labels used:** [report]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 5 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-link18.md
+
+- **Title:** research, link 18: the Switch 2 runners as reports 06, 07 and 10 found them (versions, Prepare, Anka, Swap2-Native)
+- **Labels used:** [8E] [other] [doc] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 8 sections read; staged 27 data, 1 logic, 1 open items (not in the chain yet)
+
+### research-link19.md
+
+- **Title:** research, link 19: NFL Street and GTA V downgrades in reports 01, 02, 10 and 11
+- **Labels used:** [doc] [vendor] [report] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 6 sections read; staged 9 data, 1 logic, 0 open items (not in the chain yet)
+
+### research-link2.md
+
+- **Title:** research, link 2: recompiles and ports from reports 01, 02 and 04 to 07 and 10
+- **Labels used:** [other] [doc] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 18 sections read; staged 35 data, 2 logic, 1 open items (not in the chain yet)
+
+### research-link3.md
+
+- **Title:** research, link 3: report 06's coexistence checklist, manifest example and measurement plan
+- **Labels used:** [doc] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+
+### research-link4.md
+
+- **Title:** research, link 4: components and licences, report 06's build list, and the runners' trust and maintenance
+- **Labels used:** [other] [doc] [report]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
+
+### research-link5-01.md
+
+- **Title:** research, link 5: thermal advice in reports 02 and 07, and raw report 10's memory and heat figures
+- **Labels used:** [doc] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-link7.md
+
+- **Title:** research, link 7: the freeze rule's stale fixes and STATE.md's standing decisions
+- **Labels used:** none
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-link8.md
+
+- **Title:** research, link 8: report 01's game status and GTA V crowd figures, and report 02's tuning without root
+- **Labels used:** [other] [vendor] [report]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-nolink.md
+
+- **Title:** research, no link: caveats, open questions and housekeeping of reports 01, 02, 04, 06, 07, 10 and 11
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 15 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-objects-link3-01.md
+
+- **Title:** research/objects, link 3: pop-in, compiles, memory and fixed faults in Banana Native's history
+- **Labels used:** [8E] [other] [doc] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 11 sections read; staged 20 data, 1 logic, 1 open items (not in the chain yet)
+
+### research-objects-link6-01.md
+
+- **Title:** research/objects, link 6: symptom causes in Banana Native, from the release map to the texture pool
+- **Labels used:** [F7] [8E] [other] [doc] [report] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 11 sections read; staged 23 data, 1 logic, 1 open items (not in the chain yet)
+
+### research-objects-link6-02.md
+
+- **Title:** research/objects, link 6: gold-flash ranks 4 and 5, the settings notes, log lines and upstream state
+- **Labels used:** [F7] [8E] [other] [doc] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 11 sections read; staged 16 data, 1 logic, 1 open items (not in the chain yet)
+
+### research-objects-link7.md
+
+- **Title:** research/objects, link 7: the settings profile's trade-offs
+- **Labels used:** [other] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-turnip-adreno830-link10.md
+
+- **Title:** research/turnip-adreno830, link 10: the Linux and Samsung kernel sources
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 1 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-turnip-adreno830-link11-01.md
+
+- **Title:** research/turnip-adreno830, link 11: the vendor side, FauxVkDB and this repository's own sources
+- **Labels used:** none
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-turnip-adreno830-link12-01.md
+
+- **Title:** research/turnip-adreno830, link 12: upstream Mesa's summary, who does the work, the test plan's set-up, the builders and the source list
+- **Labels used:** [doc]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 7 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-turnip-adreno830-link16.md
+
+- **Title:** research/turnip-adreno830, link 16: GameNative's sources
+- **Labels used:** none
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)

@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 19; cited by the chain: 15; not cited: 4.
 - Sections: 425; in the chain: 153; not cited yet: 272.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 104 need a label first, 125 staged in `chain-inbox/` (read, waiting to be folded in), 43 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 101 need a label first, 128 staged in `chain-inbox/` (read, waiting to be folded in), 43 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -49,7 +49,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.4 NFL Street Reborn in Dolphin | M1.3, D19.2, D19.4, D19.5, D19.6, D19.8, D19.10, D19.11, D19.13, D19.15, D19.16, D19.17, D19.18, D19.19, D19.20, D19.21, D19.22, D19.27, D19.28, M19.1 |
 | · 4.5 Ship of Harkinian | D10.37, D19.43, D19.44, D19.48, M19.2 |
 | 5. Settings in one place, and what not to touch | (inside it) |
-| · 5.1 The settings | **not cited yet** |
+| · 5.1 The settings | **not cited yet**; staged as research-adreno-830-link17 |
 | · 5.2 Android's own levers, without root | M5.3, D7.28, D10.35, D10.36, D12.51, D18.29, D19.24 |
 | · 5.3 What not to touch | D5.45 |
 | 6. Measuring the GPU without root | M11.3 |
@@ -200,9 +200,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | **not cited yet**; staged as UED18, UED19, UED20, UED21 … |
 | Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
 | Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1, ULD2, ULD3 |
-| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UED22, UED25, UED28 … |
+| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as QYD4, TTD15, UED18, UED22 … |
 | · Takeaway | **not cited yet**; staged as UED18, UED25, UED28, UED35 … |
-| · Cited Findings | **not cited yet**; staged as UED18, UED22, UED28, UED35 … |
+| · Cited Findings | **not cited yet**; staged as QYD4, TTD15, UED18, UED22 … |
 | · Inferences | **not cited yet**; staged as UED25, UEL2, UFD12, research-adreno-830-link10-01 … |
 | · Gaps | **not cited yet**; staged as UED35, research-adreno-830-link10-01, research-adreno-830-link11-01 |
 | 2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware | **not cited yet** |
@@ -248,7 +248,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Benchmarks: the Fold 7 and the other "for Galaxy" phones against standard 8 Elite phones | **not cited yet**; staged as GD71, HD54, TND9, UFD1 … |
 | · Takeaway | **not cited yet**; staged as XOD2, research-adreno-830-link11-02, research-adreno-830-link5-01 |
 | · Cited Findings | **not cited yet**; staged as GD71, HD54, TND9, UFD10 … |
-| · Inferences | **not cited yet**; staged as UFD1, UFD2, XMD3, research-adreno-830-link11-03 |
+| · Inferences | **not cited yet**; staged as UFD1, UFD2, UFD8, XMD3 … |
 | · Gaps | **not cited yet**; staged as UFD14, UFD15, XOD4, research-adreno-830-link10-01 … |
 | Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | **not cited yet** |
 | · Takeaway | **not cited yet** |
@@ -455,7 +455,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as XPD15, XPD16, XPD17 |
-| Claims | **not cited yet** |
+| Claims | **not cited yet**; staged as UUD1, UUD10, UUD11, UUD12 … |
 | Requirements: what each layer needs, and what each driver offers | D14.3 |
 | WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD11, XOD8, XOD9 |
 | What the Fold 7 can use | **not cited yet**; staged as XOD12, XOD13, XQD1, XRD1 … |
@@ -464,7 +464,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Leave alone, for both | **not cited yet**; staged as research-adreno-830-link12 |
 | · Experiments, one per cool session | **not cited yet**; staged as research-adreno-830-link12 |
 | · OpenGL games (not GTA V) | **not cited yet**; staged as XOD12, XOD13 |
-| Contradictions with the repository | **not cited yet** |
+| Contradictions with the repository | **not cited yet**; staged as ZMD1 |
 | Dead ends | **not cited yet**; staged as XOD8 |
 | Open questions | **not cited yet**; staged as XOD14 |
 | Sources | **not cited yet** |

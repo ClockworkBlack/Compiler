@@ -95,6 +95,44 @@ def contested_ids(belongs_to: str) -> List[str]:
     return out
 
 
+_SLICE_LINK = re.compile(r"-link(\d+)(?:-\d+)?\.md$")
+
+
+def place_open_items(lines: List[Dict], root: Path, valid) -> List[str]:
+    """A staged open item that names no link is counted under the link most of the staged lines its row names
+    belong to (the first-named line wins a tie), or else under the link its slice was cut for (the `-linkN` of
+    the slice file's name). Changes the lines in place and returns the IDs it gave a link."""
+    by_id = {l["id"]: l for l in reversed(lines)}
+    files: Dict[str, List[str]] = {}
+    given: List[str] = []
+    for l in lines:
+        if l["links"] or l["kind"] != "O":
+            continue
+        name, _, n = l.get("where", "").rpartition(":")
+        if name not in files:
+            try:
+                files[name] = (root / name).read_text(encoding="utf-8").split("\n")
+            except OSError:
+                files[name] = []
+        row = files[name][int(n) - 1] if n.isdigit() and 0 < int(n) <= len(files[name]) else ""
+        votes: Counter = Counter()
+        order: List[int] = []
+        for i in named_staged(row):
+            for k in (by_id[i]["links"] if i in by_id and i != l["id"] else []):
+                votes[k] += 1
+                if k not in order:
+                    order.append(k)
+        m = _SLICE_LINK.search(name)
+        if votes:
+            best = max(votes.values())
+            l["links"] = [next(k for k in order if votes[k] == best)]
+        elif m and int(m.group(1)) in valid:
+            l["links"] = [int(m.group(1))]
+        if l["links"]:
+            given.append(l["id"])
+    return given
+
+
 def plan(root: Path, chain: Chain) -> Dict:
     audit = prep.audit(root, chain)
     every = [dict(l) for l in audit["staged"] if l["kind"] != "ref"]
@@ -104,6 +142,7 @@ def plan(root: Path, chain: Chain) -> Dict:
     # a fact staged under two IDs waits once: the line that says "staged again as X" stands back for X
     twins = [l["id"] for l in every if any(x in known for x in _TWIN.findall(l["belongs_to"]))]
     inherited = inherit_links(every)         # before the twins stand back: a logic line may follow from one
+    placed = place_open_items(every, root, set(chain.links))
     staged = [l for l in every if l["id"] not in twins and l["kind"] != "X"]
     room = chain.room()
     by_link: Dict[int, List[Dict]] = defaultdict(list)
@@ -144,7 +183,7 @@ def plan(root: Path, chain: Chain) -> Dict:
         contested.append({"id": i, "state": r.state if r else "missing", "text": r.text[:160] if r else "",
                           "staged": sorted(set(ids)), "count": len(set(ids))})
     return {"room": room, "links": links, "no_link": [l["id"] for l in by_link.get(0, [])],
-            "contested": contested, "moves": moves, "staged": len(staged), "twins": twins,
+            "contested": contested, "moves": moves, "staged": len(staged), "twins": twins, "placed": placed,
             "rejected": rejected, "inherited": inherited,
             "folders": dict(Counter(l["folder"] for l in staged)),
             "fails": sum(1 for l in staged if not l["ok"])}
@@ -160,7 +199,8 @@ def render_plan(p: Dict, chain: Chain, only: int = 0) -> str:
            f"fact (their Belongs to cell says \"staged again as\") and {len(p['rejected'])} claims the checkers "
            f"rejected (X lines: kept so the same claim is not staged again, never folded in). "
            f"{len(p['inherited'])} logic and conclusion lines that name no link are counted under the link most of "
-           f"the staged lines they follow from belong to. The phone's own runs (`2026-12-04-fold7-runs`, "
+           f"the staged lines they follow from belong to, and {len(p['placed'])} open items that name none under "
+           f"the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, "
            f"`2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.", ""]
     out += ["## Room on each page", "", "| Page | Bytes | Budget | Free | |", "|---|---|---|---|---|"]
     for r in p["room"]:
