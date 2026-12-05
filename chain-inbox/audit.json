@@ -1160,6 +1160,62 @@
    "notes": []
   },
   {
+   "id": "WBD1",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches L15.13, O12.1, O12.3, S15.5: compare before folding in"
+   ]
+  },
+  {
+   "id": "WBD2",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches D11.10, D11.49, L5.26: compare before folding in"
+   ]
+  },
+  {
+   "id": "WBD3",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.37: compare before folding in"
+   ]
+  },
+  {
+   "id": "WBL1",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WBL2",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WBO1",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "WBO2",
+   "where": "chain-inbox/2026-12-05-wave-and-battery-tests/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -1372,13 +1428,13 @@
  ],
  "queue": {
   "research": {
-   "ready": 8,
+   "ready": 9,
    "needs a label": 123,
    "nothing to fold in": 21
   },
   "kit/wine": {
    "ready": 0,
-   "needs a label": 3,
+   "needs a label": 4,
    "nothing to fold in": 0
   },
   "kit/gamenative": {
@@ -1505,6 +1561,11 @@
    "ready": 2,
    "needs a label": 2,
    "nothing to fold in": 2
+  },
+  "chain-inbox/2026-12-05-wave-and-battery-tests": {
+   "ready": 2,
+   "needs a label": 1,
+   "nothing to fold in": 0
   },
   "chain-inbox/pool": {
    "ready": 0,
