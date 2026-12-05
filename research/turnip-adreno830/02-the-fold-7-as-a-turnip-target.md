@@ -91,7 +91,7 @@ From `adreno-gpulist.h`, `adreno.c` and `adreno_gen8.c` of Samsung's SM8750 KGSL
 ## 5. Android 16 now, Android 17 later
 
 - **The risk:** upcoming Android 17 builds crash apps whose libadrenotools runs its linker-namespace bypass at load time ([fps notes](../fps/notes/cross-android17-platform.md)).
-- **GameNative's fix:** **v1.4.2-prerelease**, tagged 2 December 2026 at `645da3f`, contains PR #2520 (merge `7a79381`, "Android 17: no crash at app start or game launch from the linker namespace bypass"). It also carries the patched adrenotools sources (`adrenotools-patches/0001`, `0002`) **[doc]**. It is a prerelease; v1.4.1 (25 Nov) is still the latest stable release.
+- **GameNative's fix:** **v1.4.2-prerelease**, tagged 2 December 2026 at `645da3f` and moved on 3 December to `f674209`, from which the published APK was built (chain D12.68, D13.50), contains PR #2520 (merge `7a79381`, "Android 17: no crash at app start or game launch from the linker namespace bypass"). It also carries the patched adrenotools sources (`adrenotools-patches/0001`, `0002`) **[doc]**. It is a prerelease; v1.4.1 (25 Nov) is still the latest stable release.
 - **Banana Native** opens libadrenotools only when a custom driver is chosen. Its system-driver path, the one this repository uses for Ocarina, never loads it **[doc]**.
 - **The phone** is on Android 16 with Qualcomm driver 512.800.39 **[F7]**. The decision in [STATE](../STATE.md) stands: do not update until a cool-start baseline exists.
 

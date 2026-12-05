@@ -40,6 +40,8 @@ Written on 5 December 2026. Each source below was read again on 4 Dec, when the 
 | D22.19 | Mesa fixes `5b2db4b8e3e` (in 26.3.0) and `baa85bd0782` (the KGSL repair) carry `Fixes:` trailers too (WJL2); upstream Turnip reads `TU_AUTOTUNE_ALGO` before drirc (WQL5) | [doc] | [expert/mesa](../expert/mesa/README.md), slices `expert-mesa-link11-02`, `-link12-07` |
 | D22.20 | V30's base predates `9a247643ebd` (13 May 2026), so under DXVK sampled D24S8 depth images on V30 most likely run without UBWC, a cost V38 and later do not pay (WRL1) | [inferred] | slice `expert-mesa-link12-08` |
 | D22.21 | With `android-strict`, a Turnip package built below Android level 35 hides `maintenance5`, `maintenance6` and `load_store_op_none`, and so cannot run current DXVK; Meson's default level is 35 (WXD4, WKL1) | [doc]; [inferred] | [expert/mesa/15](../expert/mesa/15-turnip-on-android.md), "Pitfalls" |
+| D22.22 | `f7 doctor` on 3 Dec found Samsung's `libperfsdk.performance.samsung.so` on the phone (QAD4), and report 13 names it as the Galaxy Performance SDK's native library (XFD6) | [F7]; [doc] | [runs of 3–4 Dec](../chain-inbox/2026-12-04-fold7-runs/data.md), "The phone's own heat table and platform"; [report 13, firmware, 04](../research/13-fold7-firmware-and-android/04-coding-for-it.md), section 4.5 |
+| D22.23 | GameNative offers Box64 0.4.4 (Bionic and WowBox64) as an option; 0.3.7 stays its default (PR #2178) (XLD9) | [doc] | [Wine 01](../research/13-wine-proton/01-deep-research-report.md), section 4 |
 
 ## Logic
 
@@ -83,6 +85,8 @@ Written on 5 December 2026. Each source below was read again on 4 Dec, when the 
 Those links are at their size budget, so the change is recorded here; mark the lines in place when they are next trimmed.
 
 - **Link 5:** C5.13 and L5.26 are replaced by L22.1 and C22.1; C5.12's restart step by L22.2; D5.5's heavy windows by D22.7; D5.30's pass test by L22.4.
+- **Link 5, again:** D5.14's borrowed S25 Ultra table is the Fold 7's own (D20.1). C5.4's "30 in light scenes (likely)" did not hold bare: 21.5–21.9 fps from a 0.70 start, 29–30 only with the cooler (D20.4–D20.6); its "20 outdoors" needs less work a frame, not only air (L20.3). D5.52's GPU-cycles reading rests on D22.7's 28–64 ms range, and run E's 48.5 ms is the cool figure.
+- **Link 7:** C7.1's caps stand; at Draw distance Auto the porch ran 12 fps even cooled, so "20 before open areas" needs run C's draw distance (O20.1).
 - **Link 6:** D6.23 (Automatic settings) by L22.3.
 - **Link 8:** D8.40: `FEX_SMCCHECKS=full` keeps the write faults (D22.15).
 - **Link 9:** O9.2 is answered for Draw distance Auto only (D22.6).
@@ -90,4 +94,6 @@ Those links are at their size budget, so the change is recorded here; mark the l
 - **Link 13:** D13.18's 349 is 149 (D22.13); L13.17 by L22.7; D13.53 and L13.15 gain D22.8.
 - **Link 14:** D14.41 by D22.12; D14.26 and L7.21 by D22.16; D14.13, S14.4 and D14.31 by D22.17.
 - **Link 15:** D15.15's last sentence is answered (D22.19).
+- **Link 13, again:** D13.42's "ships Box64 0.4.4": 0.4.4 is an option, 0.3.7 the default (D22.23).
+- **Link 16:** D16.33's "that name is in no public source": report 13 names it, and the phone has the library (D22.22).
 - **Link 19:** D19.10, D19.12 and D19.21 by D22.18.

@@ -23,7 +23,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1. Upstream Wine | **not cited yet**; staged as XLD4 |
 | · 2. Valve Proton | **not cited yet**; staged as XLD5, XLD6 |
 | · 3. GameNative's Wine/Proton line and the app | **not cited yet**; staged as XLD7, XLD8 |
-| · 4. x86-64 to ARM64 translation | D22.8 |
+| · 4. x86-64 to ARM64 translation | D22.8, D22.23 |
 | · 5. GTA V Enhanced (DX12) and GTA V Legacy on ARM64EC | D15.31, D15.36, M15.8 |
 | · 6. Graphics layers for the Adreno 830 | **not cited yet**; staged as XLD11, XLD3 |
 | · 7. Other Android front-ends | D4.34 |

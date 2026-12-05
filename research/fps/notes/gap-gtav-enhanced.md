@@ -173,6 +173,7 @@ Stage 2, cold rate (first 5 minutes of play, then first 5 minutes of city drivin
 - Then try Frame Scaling "AMD FSR 3" or "AMD FSR 1" at a quality level once and note whether it starts and whether fps moves (if CPU-bound it will not).
 
 Stage 3, floor (only if stage 2 gives about 43 fps or more in city driving):
+*Superseded 5 Dec 2026 (chain D7.15, C7.6; [FPS 07](../07-proving-a-30-fps-floor.md)):* judge the floor per minute by late frames, 21 minutes or more, minute 1 not judged; the 5-minute block rule below is the older test.
 - GameNative FPS limiter at 30 from the first minute, 25 minutes of driving, bare phone, screen brightness fixed.
 - Log fps per 5-minute block, the lowest block, crashes, RAM usage and battery temperature at the end.
 - Pass: no block under 29 fps and no crash.

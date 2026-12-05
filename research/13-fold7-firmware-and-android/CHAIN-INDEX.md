@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 9; cited by the chain: 8; not cited: 1.
-- Sections: 55; in the chain: 34; not cited yet: 21.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-fold7-firmware-and-android`): 0 ready to fold in, 8 need a label first, 10 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 55; in the chain: 35; not cited yet: 20.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-fold7-firmware-and-android`): 0 ready to fold in, 8 need a label first, 9 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -78,7 +78,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4.2 The CPU (Oryon) | D10.20, D13.23, D13.25, M13.14, D17.21, M17.11 |
 | 4.3 The GPU (Adreno 830) | D11.37, M11.10 |
 | 4.4 Android and NDK rules for game runners | D10.27, D10.38, M10.7, D16.30 |
-| 4.5 Samsung's developer resources | **not cited yet**; staged as XFD6 |
+| 4.5 Samsung's developer resources | D22.22 |
 | 4.6 Build, sign, install | D18.33 |
 | 4.7 Debugging and profiling without root | D10.28, D10.34 |
 | 4.8 Trying Qualcomm's pre-release driver package (a lead; nothing tried yet) | D12.58, M12.13 |
