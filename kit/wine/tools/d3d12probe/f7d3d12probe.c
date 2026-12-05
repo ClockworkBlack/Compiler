@@ -14,6 +14,9 @@
  *   feature level, so only the second pass shows what the GPU and driver themselves support;
  * - a present test: a window, a flip-model swap chain on a D3D12 queue, and three seconds
  *   of cleared frames, so a broken swap chain shows up before a game download does;
+ * - a wave check: a compute shader runs WaveActiveSum, WavePrefixSum, WaveActiveBallot and
+ *   WaveReadLaneAt, with the whole wave and in a branch, as the driver picks the wave size and
+ *   again at 64 and 128 lanes, and every thread's results are checked on the CPU;
  * - the CPU features the emulator exposes (AVX, AVX2 and others) and the memory Windows sees.
  *
  * The report goes to d3d12-probe.txt next to the program and to D:\F7\d3d12-probe.txt (the
@@ -36,7 +39,7 @@
 #include <wchar.h>
 #include <intrin.h>
 
-#define PROBE_VERSION "1"
+#define PROBE_VERSION "2"
 #define COUNTOF(a) (sizeof(a) / sizeof((a)[0]))
 
 /* ---- output ---- */
@@ -815,6 +818,404 @@ done:
     if (hwnd) DestroyWindow( hwnd );
 }
 
+/* ---- wave check ----
+ *
+ * Runs wavecheck.hlsl (WaveActiveSum, WavePrefixSum, WaveActiveBallot and WaveReadLaneAt, with
+ * the whole wave active and in a branch two lanes in three take) and checks every thread's
+ * results on the CPU. The workflow compiles the shader with DXC into wavecheck_dxil.h; a build
+ * without that header reports the check as not built in. */
+
+#if defined(__has_include)
+#if __has_include("wavecheck_dxil.h")
+#include "wavecheck_dxil.h"
+#define HAVE_WAVE_DXIL 1
+#endif
+#endif
+#ifndef HAVE_WAVE_DXIL
+#define HAVE_WAVE_DXIL 0
+static const unsigned char wavecheck_sm60[1] = { 0 }, wavecheck_ws64[1] = { 0 }, wavecheck_ws128[1] = { 0 };
+#endif
+
+static const GUID IID_ID3D12RootSignature_ = {0xc54a6b66, 0x72df, 0x4ee8, {0x8b, 0xe5, 0xa9, 0x46, 0xa1, 0x42, 0x92, 0x14}};
+static const GUID IID_ID3D12PipelineState_ = {0x765a30f3, 0xf624, 0x4c6f, {0xa8, 0x28, 0xac, 0xe9, 0x48, 0x62, 0x24, 0x45}};
+
+typedef struct { const void *pShaderBytecode; SIZE_T BytecodeLength; } F7_SHADER_BYTECODE;
+typedef struct
+{
+    void *pRootSignature;
+    F7_SHADER_BYTECODE CS;
+    UINT NodeMask;
+    F7_SHADER_BYTECODE CachedPSO;
+    int Flags;
+} F7_COMPUTE_PIPELINE_STATE_DESC;
+typedef struct { SIZE_T Begin, End; } F7_RANGE;
+
+#define DEV_CreateComputePipelineState(d, desc, out) METHOD(d, 11, HRESULT (WINAPI *)(void *, const F7_COMPUTE_PIPELINE_STATE_DESC *, const GUID *, void **))(d, desc, &IID_ID3D12PipelineState_, out)
+#define DEV_CreateRootSignature(d, code, size, out) METHOD(d, 16, HRESULT (WINAPI *)(void *, UINT, const void *, SIZE_T, const GUID *, void **))(d, 0, code, size, &IID_ID3D12RootSignature_, out)
+
+/* One 20-word record per thread, as wavecheck.hlsl stores it */
+enum
+{
+    W_LANE, W_COUNT, W_GI, W_V, W_SUM, W_PREFIX, W_BALLOT, W_READ = W_BALLOT + 4,
+    W_DSUM, W_DPREFIX, W_DBALLOT, W_DREAD = W_DBALLOT + 4, W_FLAG, W_MAGIC, W_WORDS
+};
+#define WAVE_GROUP 256
+#define WAVE_GROUPS 64
+#define WAVE_THREADS (WAVE_GROUP * WAVE_GROUPS)
+#define WAVE_REPEATS 3
+#define WAVE_MAGIC 0x57415645u
+#define WAVE_NONE 0xffffffffu
+
+enum { OP_SUM, OP_PREFIX, OP_BALLOT, OP_READ, OP_COUNT };
+static const char *const op_names[OP_COUNT] = { "WaveActiveSum", "WavePrefixSum", "WaveActiveBallot", "WaveReadLaneAt" };
+
+struct wave_arm
+{
+    const char *name;
+    int needs_sm;
+    BOOL ran, ok;            /* ok: dispatched and read back */
+    UINT waves[4];           /* waves seen of 32, 64, 128 lanes, and other or broken */
+    UINT bad[2][OP_COUNT];   /* threads wrong: [0] whole wave, [1] in the branch */
+    UINT bad_layout;         /* threads that did not run, or waves not packed as lanes 0..n-1 */
+    char first[200];         /* the first wrong value, for the report */
+    char failed[160];
+};
+
+struct wave
+{
+    BOOL ran, built, wave_ops;
+    UINT lanes_min, lanes_max;
+    int sm;
+    struct wave_arm arm[3];
+};
+
+static UINT wave_bad( const struct wave_arm *a )
+{
+    UINT n = a->bad_layout, i;
+
+    for (i = 0; i < OP_COUNT; i++) n += a->bad[0][i] + a->bad[1][i];
+    return n;
+}
+
+static void wave_note( struct wave_arm *a, int branch, int op, UINT thread, UINT got, UINT want )
+{
+    a->bad[branch][op]++;
+    if (!a->first[0])
+        snprintf( a->first, sizeof(a->first), "thread %u, %s%s: got %u (0x%08x), expected %u (0x%08x)", thread,
+                  op_names[op], branch ? " in the branch" : "", got, got, want, want );
+}
+
+/* Checks one group's 256 records. Waves are taken as runs of consecutive threads, lane 0 first,
+ * as every D3D12 driver packs them; a group that breaks that is counted under bad_layout. */
+static void wave_check_group( struct wave_arm *a, const UINT *rec, UINT group )
+{
+    UINT start = 0, k, word;
+
+    while (start < WAVE_GROUP)
+    {
+        const UINT *r0 = rec + (SIZE_T)start * W_WORDS;
+        UINT n = r0[W_COUNT], sum = 0, dsum = 0, prefix = 0, dprefix = 0, top = WAVE_NONE;
+        UINT ballot[4] = { 0, 0, 0, 0 }, dballot[4] = { 0, 0, 0, 0 };
+        BOOL packed = r0[W_MAGIC] == WAVE_MAGIC && r0[W_LANE] == 0 && n >= 1 && n <= 128 && start + n <= WAVE_GROUP;
+
+        for (k = 0; packed && k < n; k++)
+        {
+            const UINT *r = rec + (SIZE_T)(start + k) * W_WORDS;
+            if (r[W_MAGIC] != WAVE_MAGIC || r[W_LANE] != k || r[W_COUNT] != n || r[W_GI] != start + k ||
+                r[W_V] != (group * WAVE_GROUP + start + k) * 3 + 1)
+                packed = FALSE;
+        }
+        if (!packed)
+        {
+            a->bad_layout += WAVE_GROUP - start;
+            a->waves[3]++;
+            if (!a->first[0])
+                snprintf( a->first, sizeof(a->first), "group %u, thread %u: lane %u of %u, magic 0x%08x: waves not packed as lanes 0..n-1, or the thread did not run",
+                          group, start, r0[W_LANE], n, r0[W_MAGIC] );
+            return;
+        }
+        a->waves[n == 32 ? 0 : n == 64 ? 1 : n == 128 ? 2 : 3]++;
+
+        for (k = 0; k < n; k++)
+        {
+            UINT v = rec[(SIZE_T)(start + k) * W_WORDS + W_V];
+            sum += v;
+            ballot[k / 32] |= 1u << (k % 32);
+            if (k % 3)
+            {
+                dsum += v;
+                dballot[k / 32] |= 1u << (k % 32);
+                top = v;
+            }
+        }
+        for (k = 0; k < n; k++)
+        {
+            const UINT *r = rec + (SIZE_T)(start + k) * W_WORDS;
+            UINT thread = group * WAVE_GROUP + start + k;
+            BOOL active = (k % 3) != 0;
+
+            if (r[W_SUM] != sum) wave_note( a, 0, OP_SUM, thread, r[W_SUM], sum );
+            if (r[W_PREFIX] != prefix) wave_note( a, 0, OP_PREFIX, thread, r[W_PREFIX], prefix );
+            for (word = 0; word < 4; word++)
+                if (r[W_BALLOT + word] != ballot[word])
+                {
+                    wave_note( a, 0, OP_BALLOT, thread, r[W_BALLOT + word], ballot[word] );
+                    break;
+                }
+            if (r[W_READ] != rec[(SIZE_T)(start + n - 1) * W_WORDS + W_V])
+                wave_note( a, 0, OP_READ, thread, r[W_READ], rec[(SIZE_T)(start + n - 1) * W_WORDS + W_V] );
+
+            if (r[W_FLAG] != (active ? 1u : 0u)) wave_note( a, 1, OP_SUM, thread, r[W_FLAG], active );
+            else if (active)
+            {
+                if (r[W_DSUM] != dsum) wave_note( a, 1, OP_SUM, thread, r[W_DSUM], dsum );
+                if (r[W_DPREFIX] != dprefix) wave_note( a, 1, OP_PREFIX, thread, r[W_DPREFIX], dprefix );
+                for (word = 0; word < 4; word++)
+                    if (r[W_DBALLOT + word] != dballot[word])
+                    {
+                        wave_note( a, 1, OP_BALLOT, thread, r[W_DBALLOT + word], dballot[word] );
+                        break;
+                    }
+                if (r[W_DREAD] != top) wave_note( a, 1, OP_READ, thread, r[W_DREAD], top );
+                dprefix += r[W_V];
+            }
+            prefix += r[W_V];
+        }
+        start += n;
+    }
+}
+
+#undef FAIL
+#define FAIL(what, hr) do { snprintf( a->failed, sizeof(a->failed), "%s: 0x%08lx", what, (unsigned long)(hr) ); goto done; } while (0)
+
+static void wave_run_arm( void *device, void *queue, struct wave_arm *a, const void *code, SIZE_T size )
+{
+    void *root = NULL, *pso = NULL, *buffer = NULL, *readback = NULL, *allocator = NULL, *list = NULL, *fence = NULL;
+    const SIZE_T bytes = (SIZE_T)WAVE_THREADS * W_WORDS * 4;
+    F7_COMPUTE_PIPELINE_STATE_DESC desc;
+    F7_HEAP_PROPERTIES heap;
+    F7_RESOURCE_DESC res;
+    F7_RESOURCE_BARRIER barrier;
+    F7_RANGE range;
+    HANDLE event = NULL;
+    UINT64 address;
+    UINT repeat, group;
+    void *data;
+    HRESULT hr;
+
+    a->ran = TRUE;
+    stage = "wave check: root signature";
+    if (FAILED(hr = DEV_CreateRootSignature( device, code, size, &root ))) FAIL( "CreateRootSignature", hr );
+    stage = "wave check: pipeline";
+    memset( &desc, 0, sizeof(desc) );
+    desc.pRootSignature = root;
+    desc.CS.pShaderBytecode = code;
+    desc.CS.BytecodeLength = size;
+    if (FAILED(hr = DEV_CreateComputePipelineState( device, &desc, &pso ))) FAIL( "CreateComputePipelineState", hr );
+
+    stage = "wave check: buffers";
+    memset( &res, 0, sizeof(res) );
+    res.Dimension = 1; /* BUFFER */
+    res.Width = bytes;
+    res.Height = 1;
+    res.DepthOrArraySize = 1;
+    res.MipLevels = 1;
+    res.SampleDesc.Count = 1;
+    res.Layout = 1;    /* ROW_MAJOR */
+    res.Flags = 4;     /* ALLOW_UNORDERED_ACCESS */
+    memset( &heap, 0, sizeof(heap) );
+    heap.Type = 1;     /* DEFAULT */
+    if (FAILED(hr = DEV_CreateCommittedResource( device, &heap, &res, 0x8 /* UNORDERED_ACCESS */, &buffer ))) FAIL( "CreateCommittedResource (UAV)", hr );
+    res.Flags = 0;
+    heap.Type = 3;     /* READBACK */
+    if (FAILED(hr = DEV_CreateCommittedResource( device, &heap, &res, 0x400 /* COPY_DEST */, &readback ))) FAIL( "CreateCommittedResource (readback)", hr );
+    /* ID3D12Resource::GetGPUVirtualAddress is method 11 */
+    address = METHOD( buffer, 11, UINT64 (WINAPI *)(void *) )( buffer );
+
+    if (FAILED(hr = DEV_CreateCommandAllocator( device, 0, &allocator ))) FAIL( "CreateCommandAllocator", hr );
+    if (FAILED(hr = DEV_CreateCommandList( device, allocator, &list ))) FAIL( "CreateCommandList", hr );
+    METHOD( list, 9, HRESULT (WINAPI *)(void *) )( list ); /* Close */
+    if (FAILED(hr = DEV_CreateFence( device, &fence ))) FAIL( "CreateFence", hr );
+    event = CreateEventW( NULL, FALSE, FALSE, NULL );
+
+    for (repeat = 0; repeat < WAVE_REPEATS; repeat++)
+    {
+        stage = "wave check: dispatch";
+        METHOD( allocator, 8, HRESULT (WINAPI *)(void *) )( allocator );                       /* Reset */
+        METHOD( list, 10, HRESULT (WINAPI *)(void *, void *, void *) )( list, allocator, pso ); /* Reset */
+        if (repeat)
+        {
+            memset( &barrier, 0, sizeof(barrier) );
+            barrier.u.Transition.pResource = buffer;
+            barrier.u.Transition.Subresource = 0xffffffff;
+            barrier.u.Transition.StateBefore = 0x800; /* COPY_SOURCE */
+            barrier.u.Transition.StateAfter = 0x8;    /* UNORDERED_ACCESS */
+            METHOD( list, 26, void (WINAPI *)(void *, UINT, const F7_RESOURCE_BARRIER *) )( list, 1, &barrier );
+        }
+        /* ID3D12GraphicsCommandList: SetComputeRootSignature 29, SetPipelineState 25,
+         * SetComputeRootUnorderedAccessView 41, Dispatch 14, CopyBufferRegion 15 */
+        METHOD( list, 29, void (WINAPI *)(void *, void *) )( list, root );
+        METHOD( list, 25, void (WINAPI *)(void *, void *) )( list, pso );
+        METHOD( list, 41, void (WINAPI *)(void *, UINT, UINT64) )( list, 0, address );
+        METHOD( list, 14, void (WINAPI *)(void *, UINT, UINT, UINT) )( list, WAVE_GROUPS, 1, 1 );
+        memset( &barrier, 0, sizeof(barrier) );
+        barrier.u.Transition.pResource = buffer;
+        barrier.u.Transition.Subresource = 0xffffffff;
+        barrier.u.Transition.StateBefore = 0x8;
+        barrier.u.Transition.StateAfter = 0x800;
+        METHOD( list, 26, void (WINAPI *)(void *, UINT, const F7_RESOURCE_BARRIER *) )( list, 1, &barrier );
+        METHOD( list, 15, void (WINAPI *)(void *, void *, UINT64, void *, UINT64, UINT64) )( list, readback, 0, buffer, 0, bytes );
+        if (FAILED(hr = METHOD( list, 9, HRESULT (WINAPI *)(void *) )( list ))) FAIL( "command list Close", hr );
+        METHOD( queue, 10, void (WINAPI *)(void *, UINT, void *const *) )( queue, 1, &list );
+        METHOD( queue, 14, HRESULT (WINAPI *)(void *, void *, UINT64) )( queue, fence, repeat + 1 );
+        if (METHOD( fence, 8, UINT64 (WINAPI *)(void *) )( fence ) < repeat + 1)
+        {
+            METHOD( fence, 9, HRESULT (WINAPI *)(void *, UINT64, HANDLE) )( fence, repeat + 1, event );
+            if (WaitForSingleObject( event, 10000 ) != WAIT_OBJECT_0)
+            {
+                snprintf( a->failed, sizeof(a->failed), "the GPU did not finish dispatch %u within 10 seconds", repeat + 1 );
+                goto done;
+            }
+        }
+        if ((hr = DEV_GetDeviceRemovedReason( device )) != S_OK) FAIL( "device removed", hr );
+
+        stage = "wave check: read back";
+        range.Begin = 0;
+        range.End = bytes;
+        /* ID3D12Resource::Map is method 8, Unmap 9 */
+        if (FAILED(hr = METHOD( readback, 8, HRESULT (WINAPI *)(void *, UINT, const F7_RANGE *, void **) )( readback, 0, &range, &data )))
+            FAIL( "Map", hr );
+        for (group = 0; group < WAVE_GROUPS; group++)
+            wave_check_group( a, (const UINT *)data + (SIZE_T)group * WAVE_GROUP * W_WORDS, group );
+        range.End = 0;
+        METHOD( readback, 9, void (WINAPI *)(void *, UINT, const F7_RANGE *) )( readback, 0, &range );
+    }
+    a->ok = TRUE;
+
+done:
+    stage = "wave check: cleanup";
+    if (fence && event && METHOD( fence, 8, UINT64 (WINAPI *)(void *) )( fence ) < WAVE_REPEATS && !a->ok)
+    {
+        METHOD( fence, 9, HRESULT (WINAPI *)(void *, UINT64, HANDLE) )( fence, WAVE_REPEATS, event );
+        WaitForSingleObject( event, 1000 );
+    }
+    release( fence );
+    release( list );
+    release( allocator );
+    release( readback );
+    release( buffer );
+    release( pso );
+    release( root );
+    if (event) CloseHandle( event );
+}
+
+static void wave_test( struct wave *w )
+{
+    void *device = NULL, *queue = NULL;
+    F7_COMMAND_QUEUE_DESC queue_desc;
+    F7_OPTIONS1 o1;
+    F7_SHADER_MODEL sm;
+    UINT i, k;
+    HRESULT hr;
+
+    memset( w, 0, sizeof(*w) );
+    w->ran = TRUE;
+    w->arm[0].name = "driver's choice (shader model 6.0, as a game)";
+    w->arm[0].needs_sm = 0x60;
+    w->arm[1].name = "WaveSize(64) (shader model 6.6)";
+    w->arm[1].needs_sm = 0x66;
+    w->arm[2].name = "WaveSize(128) (shader model 6.6)";
+    w->arm[2].needs_sm = 0x66;
+    say( "\nWave check (%u threads in groups of %u, %u dispatches per arm)\n", WAVE_THREADS, WAVE_GROUP, WAVE_REPEATS );
+    if (!HAVE_WAVE_DXIL)
+    {
+        say( "  not built in: this build had no wavecheck_dxil.h (the workflow makes it with DXC)\n" );
+        return;
+    }
+    w->built = TRUE;
+    stage = "wave check: device";
+    if (FAILED(hr = create_device( first_adapter, FL_11_0, &IID_ID3D12Device_, &device )))
+    {
+        say( "  no device: 0x%08lx\n", hr );
+        return;
+    }
+    memset( &o1, 0, sizeof(o1) );
+    if (SUCCEEDED(CHECK( device, FEATURE_OPTIONS1, o1 )))
+    {
+        w->wave_ops = o1.WaveOps;
+        w->lanes_min = o1.WaveLaneCountMin;
+        w->lanes_max = o1.WaveLaneCountMax;
+    }
+    sm.HighestShaderModel = 0x66;
+    if (FAILED(CHECK( device, FEATURE_SHADER_MODEL, sm ))) sm.HighestShaderModel = 0x51;
+    w->sm = sm.HighestShaderModel;
+    say( "  wave operations %s, lanes %u-%u, shader model %d.%d\n", yes( w->wave_ops ), w->lanes_min, w->lanes_max,
+         w->sm >> 4, w->sm & 0xf );
+    memset( &queue_desc, 0, sizeof(queue_desc) );
+    if (FAILED(hr = DEV_CreateCommandQueue( device, &queue_desc, &queue )))
+    {
+        say( "  CreateCommandQueue failed: 0x%08lx\n", hr );
+        release( device );
+        return;
+    }
+
+    for (i = 0; i < 3; i++)
+    {
+        static const unsigned char *const code[3] = { wavecheck_sm60, wavecheck_ws64, wavecheck_ws128 };
+        static const SIZE_T size[3] = { sizeof(wavecheck_sm60), sizeof(wavecheck_ws64), sizeof(wavecheck_ws128) };
+        struct wave_arm *a = &w->arm[i];
+
+        if (w->sm < a->needs_sm)
+        {
+            say( "  %s: skipped, the device offers shader model %d.%d\n", a->name, w->sm >> 4, w->sm & 0xf );
+            continue;
+        }
+        wave_run_arm( device, queue, a, code[i], size[i] );
+        if (!a->ok)
+        {
+            say( "  %s: did not run: %s\n", a->name, a->failed );
+            if (i && a->failed[0] && strstr( a->failed, "CreateComputePipelineState" ))
+                say( "    (the driver most likely cannot run waves of that size)\n" );
+            continue;
+        }
+        say( "  %s: waves of 32/64/128/other lanes: %u/%u/%u/%u; threads wrong: %u of %u\n", a->name,
+             a->waves[0], a->waves[1], a->waves[2], a->waves[3], wave_bad( a ), WAVE_THREADS * WAVE_REPEATS );
+        for (k = 0; k < OP_COUNT; k++)
+            if (a->bad[0][k] || a->bad[1][k])
+                say( "    %s: %u wrong with the whole wave, %u in the branch\n", op_names[k], a->bad[0][k], a->bad[1][k] );
+        if (a->bad_layout) say( "    %u threads not checked (not packed, or did not run)\n", a->bad_layout );
+        if (a->first[0]) say( "    first: %s\n", a->first );
+    }
+    if ((hr = DEV_GetDeviceRemovedReason( device )) != S_OK) say( "  device removed: 0x%08lx\n", hr );
+    stage = "wave check: release";
+    release( queue );
+    release( device );
+}
+
+static void wave_summary( const struct wave *w )
+{
+    UINT i;
+
+    if (!w->ran) return;
+    if (!w->built)
+    {
+        sum( "Wave check: not built in\n" );
+        return;
+    }
+    sum( "Wave check (lanes %u-%u):\n", w->lanes_min, w->lanes_max );
+    for (i = 0; i < 3; i++)
+    {
+        const struct wave_arm *a = &w->arm[i];
+        const char *width = a->waves[2] && !a->waves[1] ? "128" : a->waves[1] && !a->waves[2] ? "64" :
+                            a->waves[1] && a->waves[2] ? "64 and 128" : a->waves[0] ? "32" : "?";
+
+        if (!a->ran) sum( "  %s: skipped\n", a->name );
+        else if (!a->ok) sum( "  %s: did not run (%s)\n", a->name, a->failed );
+        else if (!wave_bad( a )) sum( "  %s: all right, %s-lane waves\n", a->name, width );
+        else sum( "  %s: %u of %u threads WRONG, %s-lane waves\n", a->name, wave_bad( a ), WAVE_THREADS * WAVE_REPEATS, width );
+    }
+}
+
 /* ---- main ---- */
 
 static void restore_env( const char *name, const char *value )
@@ -828,6 +1229,7 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
     BOOL fl_set, sm_set, real_pass;
     struct caps configured, real;
     struct present present;
+    struct wave wave;
     PFN_GET_INTERFACE get_interface;
     HMODULE d3d12;
     BOOL ok12, real12;
@@ -882,6 +1284,7 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
         restore_env( "VKD3D_SHADER_MODEL", sm_set ? sm_env : NULL );
     }
 
+    wave_test( &wave );
     if (!quiet) present_test( &present );
     else memset( &present, 0, sizeof(present) );
 
@@ -910,6 +1313,7 @@ int WINAPI wWinMain( HINSTANCE instance, HINSTANCE prev, LPWSTR cmdline, int sho
                              present.seconds > 0 ? present.frames / present.seconds : 0.0 );
         else sum( "Present test FAILED: %s\n", present.failed );
     }
+    wave_summary( &wave );
     sum( "Video memory reported: %llu MB (Enhanced lists 4096 MB)\n", (unsigned long long)first_desc.DedicatedVideoMemory >> 20 );
     sum( "CPU as emulated: AVX %s, AVX2 %s\n", yes( cpu_avx ), yes( cpu_avx2 ) );
 

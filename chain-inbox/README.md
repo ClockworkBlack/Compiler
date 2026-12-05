@@ -10,6 +10,7 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source |
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
 | [2026-12-05-expert-measurement-gaps](2026-12-05-expert-measurement-gaps/README.md) | Error bars, the CPU side of the heat budget and measuring on the phone, from report 14 and the 3–4 Dec windows ([derive.py](2026-12-05-expert-measurement-gaps/derive.py)) | Staged; phone lines checked in the logs, outside lines mostly read in the report only |
+| [2026-12-05-wave-and-battery-tests](2026-12-05-wave-and-battery-tests/README.md) | The probe's wave check (wave operations checked on each driver) and Banana patch 0016 (the battery on the pace line), with `f7 heat log`'s cap sort: desk facts and two open items | Staged; built 5 Dec, nothing run on the phone |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 

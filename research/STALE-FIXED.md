@@ -2,6 +2,13 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 5 December 2026 (evening): the wave check and the battery line
+
+| File | Said | Now |
+|---|---|---|
+| `chain/12-turnip-and-driver-loading.md` (O12.3, "We expect") | The evidence is compute tests on an unnamed A830 [report] | On an AYANEO Pocket FIT Elite [8E], as D12.22 has said since the morning's fix |
+| `research/STATE.md` (Kit) | "183 tests pass (23 check the chain)" | 214 pass, 10 of them new for the battery field and the cap sort of `f7 heat log` |
+
 ## Stale statements fixed on 5 December 2026: five chain lines read again at their sources
 
 Each was read again at its own source on 5 Dec 2026 (Banners-Turnip's A8xx branch, FEX's tags, Mesa's `staging/26.3`, DXVK's tags v2.5 to v3.2, Banana Native v0.3.54).
