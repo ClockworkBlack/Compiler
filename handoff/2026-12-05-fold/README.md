@@ -51,6 +51,8 @@ Named A2 because it repeats run A; the proof plan's run F is the cave-walls test
 
 Before every run: restart the phone (MemAvailable 8,000 MiB or more: the 14:47 check read 7,197); `python3 kit/f7.py heat wait --headroom 0.55`; unplugged, open, out of its case; one run a cool session.
 
+**STATE.md's budget (5 Dec, the owner's question):** kept at 32 KiB. Instead the doctor line, F7 Wine, GameNative F7, Kit and open item 5 were cut to status and next step (29.6 KB, about 3 KB free); the detail is in `kit/wine/README.md`, `kit/gamenative/README.md`, `kit/README.md`, FPS 07 section 3 and chain links 10, 16 and 20. When a fact changes, put the detail there and one line in STATE.md.
+
 ## Left for the owner
 
 - **Privacy.** Four logs named the game file (`… [04004860224DEC000].nup`) in their decompression lines: `2026-12-02-162444-…`, `2026-12-03-204735-…`, `2026-12-04-013335-…run-a.log`, `2026-12-04-030731-…run-e-cooler.log`. Fixed in place on 5 Dec (now `<game file>`); older commits still hold the name, and removing it from history needs a rewrite and force-push, the owner's call.

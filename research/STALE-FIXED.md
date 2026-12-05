@@ -25,6 +25,7 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | `kit/f7kit/stats.py` `compare()`; `cli.py` `ab`, `compare` | Decided on medians; the larger frame-time spread "won" | Lead with the late-frame share; lower wins for late frames and spread (FPS 07, gap 7) |
 | `kit/f7kit/doctor.py`; `research/fps/07` (gap 6) | `doctor` took none of section 4's reads 2, 4–7; game mode for GameNative only | Takes them, game modes for each back end |
 | `kit/f7kit/bench.py`; `research/fps/07` (gap 8) | `MemAvailable` at start and end only; one refresh warning; no exit record; no timestats | Per sample; every refresh change; `exit-info` at the end; timestats every 5 minutes |
+| `research/STATE.md` (doctor line, F7 Wine, GameNative F7, Kit, open item 5) | Patch-by-patch and gap-by-gap detail kept in the page every session loads | Status and next step only; the detail is in `kit/wine/README.md`, `kit/gamenative/README.md`, `kit/README.md`, FPS 07 section 3 and chain links 10, 16, 20 (budget kept at 32 KiB, 5 Dec) |
 | `kit/f7kit/heatlog.py` (`HEAVY_DRAWS`) | Light scenes under 1,000 draws a frame, open from 1,000: Link's house (about 1,025–1,055) counted as open | 2,000 (chain D20.16) |
 | `kit/f7kit/bench.py` (power) | Watts only from sysfs `current_now`, refused over adb on the Fold 7 | Falls back to `dumpsys battery`'s `current now` (µA) and voltage |
 | `kit/f7kit/heat.py` (`heat check`) | The GPU's `thermal_pwrlevel` unread | Read; a level above 0 means wait |
