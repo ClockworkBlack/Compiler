@@ -51188,7 +51188,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/research-link13.md",
    "row": 20,
-   "data": "The same Thor runs' overall-FPS column of GTA V's built-in benchmark (D1.9 holds pass 4): base 38.6, GPU at top clock 47.0, plus core pin and launchers parked on small cores 46.2 (pass 4 56.4), plus `FEX_TSOENABLED=0` 48.9; the same at 1920×1080 50.1 in pass 4 and 46.6 overall.",
+   "data": "The same Thor runs' overall-FPS column of GTA V's built-in benchmark (D1.9 holds pass 4): base 38.6, GPU at top clock 47.0 (TSO off by mistake from here: D1.9), plus core pin and launchers parked on small cores 46.2 (pass 4 56.4), plus `FEX_TSOENABLED=0` 48.9; the same at 1920×1080 50.1 in pass 4 and 46.6 overall.",
    "label": "[other]",
    "figures": [
     {
@@ -51236,7 +51236,7 @@
    },
    "belongs": "link 13 (and link 7); refines D1.9: the pin's pass-4 gain is not in the overall figure",
    "checked": "report",
-   "digest": "583525a3e8cc",
+   "digest": "d434aaab9d4b",
    "status": "not graded",
    "judged": null
   },

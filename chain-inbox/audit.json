@@ -64933,7 +64933,7 @@
    "notes": [
     "touches D1.9: compare before folding in"
    ],
-   "text": "The same Thor runs' overall-FPS column of GTA V's built-in benchmark (D1.9 holds pass 4): base 38.6, GPU at top clock 47.0, plus core pin and launchers parked on small cores 46.2 (pass 4 56.4), plus `FEX_TSOENABLED=0` 48.9; the same at 1920×1080 50.1 in pass 4 and 46.6 overall.",
+   "text": "The same Thor runs' overall-FPS column of GTA V's built-in benchmark (D1.9 holds pass 4): base 38.6, GPU at top clock 47.0 (TSO off by mistake from here: D1.9), plus core pin and launchers parked on small cores 46.2 (pass 4 56.4), plus `FEX_TSOENABLED=0` 48.9; the same at 1920×1080 50.1 in pass 4 and 46.6 overall.",
    "labels": [
     "[other]"
    ],
@@ -80625,7 +80625,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Korea's first stable One UI 9 build for the Galaxy Z Fold 7, F966NKSUCCZIH, was a 534.56 MB download in late September 2026 (report 13, from SamMobile's news pages)",
+   "text": "Korea's first stable One UI 9 build for the Galaxy Z Fold 7, F966NKSUCCZIH, was a 534.56 MB download for beta testers in late September 2026 (report 13; the figure is Android Headlines', and another outlet gives about 550 MB)",
    "labels": [
     "[report]"
    ],
@@ -91740,7 +91740,7 @@
    "ok": true,
    "problems": [],
    "notes": [
-    "touches D15.5, D8.27: compare before folding in"
+    "touches D8.27: compare before folding in"
    ],
    "text": "A search snippet of a Reddit post (r/EmulationOnAndroid, undated, page blocked) says an AYN Odin 3's Adreno 830 \"is granted full 12.0 feature level, there is no fix, until full sparse features are enabled in a new Mesa version\"; the post itself was never opened.",
    "labels": [
@@ -91748,13 +91748,12 @@
    ],
    "label": "[lead]",
    "source": "[adreno-830/notes/emulator-ecosystem](../../research/adreno-830/notes/emulator-ecosystem.md), \"Winlator, GameNative, GameHub and DroidDeck (Windows games, GTA V)\", under Cited Findings",
-   "belongs_to": "link 15; contradicted for the owner's phone by D15.5 and D8.27 (tiled resources tier 2 worked on Turnip V30); needs the post and its driver",
+   "belongs_to": "link 15; its 12_0 agrees with D8.27 (tier 2 reported, no tile mapped in the 2 Dec probe: GRD7); needs the post and its driver",
    "links": [
     8,
     15
    ],
    "touches": [
-    "D15.5",
     "D8.27"
    ],
    "from": ""
@@ -97496,7 +97495,7 @@
    "notes": [
     "touches D2.20: compare before folding in"
    ],
-   "text": "`dumpsys gfxinfo <package> framestats` reports HWUI (View) frames; a Vulkan game drawn into a SurfaceView does not pass through HWUI, so for these games only SurfaceFlinger's per-layer data (`--latency`, which the kit uses) is a frame source (read from Android's \"Inspect GPU rendering\" page, 2 Dec 2026)",
+   "text": "`dumpsys gfxinfo <package> framestats` reports HWUI (View) frames; a Vulkan game drawn into a SurfaceView does not pass through HWUI, so for these games gfxinfo is none; SurfaceFlinger's per-layer data (`--latency`, which the kit uses) is one, beside the apps' own (Banana Native's `fps:` lines, GameNative's run metrics). Android's \"Inspect GPU rendering\" page says only that the tool does not work with apps that use the NDK (read 2 Dec, again 5 Dec 2026)",
    "labels": [
     "[inferred]"
    ],
@@ -98211,20 +98210,21 @@
    "ok": true,
    "problems": [],
    "notes": [
-    "touches D3.12: compare before folding in"
+    "touches D18.34, D3.12: compare before folding in"
    ],
-   "text": "Banana Native's shader library for Ocarina holds 42,766 of the game's 42,852 shaders: 74 vertex and pixel shaders fail validation, 7 compute shaders use unimplemented instructions and 5 mesh programs have no mesh layout (game note line 293, a phone run of 7 Nov 2026 on an Adreno 840).",
+   "text": "Banana Native's shader library for Ocarina held 42,766 of 42,852 shaders on 7 Nov (now 42,848 of 42,848): 74 vertex and pixel shaders fail validation, 7 compute shaders use unimplemented instructions and 5 mesh programs have no mesh layout (game note line 377, a phone run of 7 Nov 2026 on an Adreno 840).",
    "labels": [
     "[doc]"
    ],
    "label": "[doc]",
    "source": "[fps/notes/prior-ocarina](../../research/fps/notes/prior-ocarina.md), section 10",
-   "belongs_to": "link 18; narrows D3.12's \"about 42,300–42,850\"",
+   "belongs_to": "link 18; narrows D3.12 (42,848 now: D18.34)",
    "links": [
     3,
     18
    ],
    "touches": [
+    "D18.34",
     "D3.12"
    ],
    "from": ""
@@ -104650,9 +104650,9 @@
    "ok": true,
    "problems": [],
    "notes": [
-    "touches D3.12: compare before folding in"
+    "touches D18.34, D3.12: compare before folding in"
    ],
-   "text": "Banana Native builds 42,766 of Ocarina's 42,852 shaders",
+   "text": "Banana Native built 42,766 of Ocarina's 42,852 shaders on 7 Nov; the library now holds 42,848 of 42,848 (D18.34)",
    "labels": [
     "[doc]"
    ],
@@ -104664,6 +104664,7 @@
     18
    ],
    "touches": [
+    "D18.34",
     "D3.12"
    ],
    "from": ""
@@ -107947,7 +107948,7 @@
    "notes": [
     "touches C17.7, D1.9: compare before folding in"
    ],
-   "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy, built-in benchmark, all Low, 1280x720), setting GameNative's Power Control GPU power level to 8/8 (the top clock) lifted the overall rate from 38.6 to 47.0 fps (+22 %, \"the single biggest gain measured\") and pass 4 from 42.1 to 48.6 fps (median frame 23.9 to 19.2 ms); runs of one set-up differ by up to 10 % (tarikbc/gtav-android README on main, read 5 Dec 2026).",
+   "text": "On the AYN Thor (Snapdragon 8 Gen 2, GameNative 1.3.0, GTA V Legacy, built-in benchmark, all Low, 1280x720), setting GameNative's Power Control GPU power level to 8/8 (the top clock), with TSO left off by mistake (D1.9), lifted the overall rate from 38.6 to 47.0 fps (+22 %, \"the single biggest gain measured\") and pass 4 from 42.1 to 48.6 fps (median frame 23.9 to 19.2 ms); runs of one set-up differ by up to 10 %; with TSO on, the top clock, a pin and parking together gave 40.4 overall (run 18) (tarikbc/gtav-android README on main and its TESTING and PERFORMANCE pages, read 5 Dec 2026).",
    "labels": [
     "[other]"
    ],
@@ -108269,7 +108270,7 @@
    "notes": [
     "touches D18.26: compare before folding in"
    ],
-   "text": "The Fold 7's cover screen is 2520×1080 (21:9) and pillarboxes Banana's 16:9 picture, as the inner screen's 2184×1968 letterboxes it; whether folding mid-run causes glitches is untested (per the folder)",
+   "text": "The Fold 7's cover screen is 2520×1080 (21:9) and pillarboxes Banana's 16:9 picture, as the inner screen's 2184×1968 letterboxes it; whether folding mid-run causes glitches is untested (one unfold in the 1 Dec log re-made the swapchain with no error line: TDD22; the picture is unrecorded)",
    "labels": [
     "[doc]"
    ],
@@ -109733,7 +109734,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Banana's Vulkan replay makes a compute pipeline it lacks in the background and the dispatch waits up to 150 ms for it (`DM_VK_CS_WAIT_MS`, live; one such wait at a time), then is skipped until it is made; Ocarina's library holds 3,587 effect compute programs (`cs_effect.bin`), too many to make ahead, so an effect seen for the first time compiles when it appears (`rendering.md`, compute pipeline entries)",
+   "text": "Banana's Vulkan replay (v0.3.54; on `android` since 4 Dec only with `DM_VK_CS_ASYNC=1`) makes a compute pipeline it lacks in the background and the dispatch waits up to 150 ms for it (`DM_VK_CS_WAIT_MS`, live; one such wait at a time), then is skipped until it is made; Ocarina's library holds 3,587 effect compute programs (`cs_effect.bin`), too many to make ahead, so an effect seen for the first time compiles when it appears (`rendering.md`, compute pipeline entries)",
    "labels": [
     "[doc]"
    ],
