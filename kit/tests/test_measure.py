@@ -236,6 +236,9 @@ class CeilingTest(unittest.TestCase):
                 "gpu 1200 1200 1100 1050 967 900 832 734 660 607 525 443 389 342 222 160 \n@@PS\n")
         smp = bench.parse_sample(text, 45.0, None)
         self.assertEqual(smp["caps_mhz"], {"policy0": [1996, 3532], "policy6": [4473, 4473], "gpu": [1200, 1200]})
+        self.assertIsNone(smp["siop_level"])
+        self.assertEqual(bench.parse_sample(text.replace("@@PS", "@@SIOP\n2\n@@PS"), 45.0, None)["siop_level"], 2)
+        self.assertEqual([n for n, _ in bench.CLAMP_SNAPSHOTS], ["perfservice-60s", "power-60s", "performance-hint-60s"])
         refused = text.replace("gpu 1200 1200", "gpu /system/bin/sh: Permission denied")
         self.assertNotIn("gpu", bench.parse_sample(refused, 45.0, None)["caps_mhz"])
         top = {"policy0": [3532, 3532], "gpu": [1200, 1200]}

@@ -52,6 +52,10 @@ _LOGCAT_PID = re.compile(r"^\d\d-\d\d\s+\d\d:\d\d:\d\d\.\d+\s+(\d+)\s+(\d+)\s+([
 # (a GameNative HUD, Samsung services, this kit), and a read while the GPU sleeps zeroes it for all of them.
 # At the default 5-s sample it shows one second in five: fine for a trend, not for short spikes
 # (research/adreno-830, sections 6 and 10.4).
+CLAMP_SNAPSHOT_S = 60   # FPS 07, section 3, gap 6
+CLAMP_SNAPSHOTS = (("perfservice-60s", "dumpsys vendor.perfservice 2>&1 | head -n 200"),
+                   ("power-60s", "dumpsys power 2>&1 | grep -i -E 'lock|sustained|perf|boost|mode' | head -n 120"),
+                   ("performance-hint-60s", "dumpsys performance_hint 2>&1 | head -n 120"))
 CAP_FREE = 0.85   # a cap under 85 % of its top clock is a ceiling drop (as heatlog.CAP_FREE)
 
 SAMPLE_SCRIPT = (
@@ -65,6 +69,7 @@ SAMPLE_SCRIPT = (
     "echo @@CEIL; for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p $(cat $p/scaling_max_freq 2>&1) "
     "$(cat $p/cpuinfo_max_freq 2>&1)\"; done; "
     "echo \"gpu $(cat /sys/class/kgsl/kgsl-3d0/max_clock_mhz 2>&1) $(cat /sys/class/kgsl/kgsl-3d0/freq_table_mhz 2>&1)\"; "
+    "echo @@SIOP; getprop sys.siop.level 2>&1; "
     "echo @@PS; ps -A -o PID,UID,NAME 2>&1"
 )
 
@@ -157,6 +162,8 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
                 caps["gpu"] = [int(parts[1]), max(int(x) for x in parts[2:])]
             elif len(parts) == 3:
                 caps[name] = [int(parts[1]) // 1000, int(parts[2]) // 1000]
+    siop = [ln.strip() for ln in sec.get("SIOP", "").splitlines() if ln.strip()]
+    siop_level = int(siop[0]) if siop and siop[0].lstrip("-").isdigit() else None
     pw = [ln for ln in sec.get("POWER", "").splitlines() if ln.strip()]
     cur = _int(pw[0]) if pw else None
     volt = _int(pw[1]) if len(pw) > 1 else None
@@ -182,7 +189,7 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
         "gpu_busy_pct": gpu_busy, "battery_level": bat.get("level"), "charging": bat.get("charging"),
         # any source on, even with the battery full or not charging: a cable heats the phone and spoils the watts
         "external_power": any(bat.get(f"{src}_powered") for src in ("ac", "usb", "wireless")),
-        "power_w": thermal.power_watts(cur, volt), "caps_mhz": caps or None, "_pids": sorted(pids),
+        "power_w": thermal.power_watts(cur, volt), "caps_mhz": caps or None, "siop_level": siop_level, "_pids": sorted(pids),
         "_gpu_readable": gpu_hz is not None, "_power_readable": cur is not None,
     }
 
@@ -440,8 +447,12 @@ class Bench:
         stopped_by_user = False
         try:
             next_progress = time.time() + self.progress_s
+            clamp_at = self.start_wall + CLAMP_SNAPSHOT_S
             while time.time() < end:
                 time.sleep(0.5)
+                if clamp_at and time.time() >= clamp_at:
+                    clamp_at = 0
+                    self._clamp_snapshots()
                 frames_fh.flush()
                 if time.time() >= next_progress:
                     next_progress += self.progress_s
@@ -470,6 +481,14 @@ class Bench:
                                                  "stopped_by_user": stopped_by_user})
         s.artifact("bench summary", os.path.join(self.out, "summary.md"))
         return summary
+
+    def _clamp_snapshots(self) -> None:
+        """FPS 07, section 3, gap 6: who holds the clocks a minute in (a policy clamp shows here, not in heat)."""
+        for name, cmd in CLAMP_SNAPSHOTS:
+            try:
+                self.snapshot(name, cmd)
+            except AdbError as e:
+                self.s.warn(f"snapshot {name} failed: {e}")
 
     def _progress(self) -> None:
         recent = [iv for t, iv in self.frames[-int(self.progress_s * 130):]]
@@ -506,7 +525,7 @@ def _read_jsonl(path: str) -> List[Dict]:
     return out
 
 
-SAMPLE_COLUMNS = ("t", "skin_c", "cpu_c", "gpu_c", "soc_c", "battery_c", "thermal_status", "headroom_approx",
+SAMPLE_COLUMNS = ("t", "skin_c", "cpu_c", "gpu_c", "soc_c", "battery_c", "thermal_status", "siop_level", "headroom_approx",
                   "gpu_mhz", "gpu_busy_pct", "battery_level", "charging", "external_power", "power_w")
 
 
