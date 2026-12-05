@@ -279,7 +279,7 @@ Driver Branch:
 [dm] MapMemory 0x421dd56000 <- 0x429ee96000 +0x8000
 [dm] audio #0 AAudio stream: 48000 Hz, 2 channels, burst 96 frames, buffer 480 frames (asked 480), low latency, shared, device 3
 [dm] audio #0 Start (call site host)
-[dm] fs NUP: 256 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 256 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x42108a2000 <- 0x429f56c000 +0x1000
 [dm] fs mount save: → /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/saves/0400486024DEC000.work (transactional save: work directory, swapped in atomically on Commit)
 [dm] MapMemory 0x421d1ee000 <- 0x429f56e000 +0x8000
@@ -308,7 +308,7 @@ Driver Branch:
 [dm] MapMemory 0x421bdd7000 <- 0x439b565000 +0x80000
 [dm] MapMemory 0x421e063000 <- 0x439b6b3000 +0x80000
 [dm] [mem] alias region mapped 0.50 GB (application pool 9.00 GB)
-[dm] fs NUP: 512 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 512 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x42134d2000 <- 0x439d0c5000 +0x20000
 [dm] MapMemory 0x42125ca000 <- 0x42274b9000 +0x96000
 [dm] MapMemory 0x4211fa8000 <- 0x4227550000 +0x96000
@@ -378,7 +378,7 @@ Driver Branch:
 [dm] MapMemory 0x421391d000 <- 0x427a5df000 +0x40000
 [dm] MapMemory 0x4219167000 <- 0x427a620000 +0x40000
 [dm] MapMemory 0x4210f11000 <- 0x427a661000 +0x40000
-[dm] fs NUP: 768 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 768 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] [vk] pipeline cache: 132183275 bytes written to /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/temp/0400486024DEC000/vk_pipelines-fp0.bin (9 pipelines made this run), prewarm list 0 keys, 95 ms (on the saver thread)
 [dm] [vk] texture pool reads: 1 modules report the pool IDs they read (9 reads given the code, 0 pixel modules with early depth tests and a twin without, 0 refused; DM_VK_POOL_FB=0 off)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
@@ -1110,7 +1110,7 @@ Driver Branch:
 [dm] [mem] alias region mapped up to +2.75 GB (alias region 8.00 GB)
 [dm] [mem] alias region mapped 2.00 GB (application pool 9.00 GB)
 [dm] [vk] file-backed pools: pool 0x407a2d9000+0.0 MiB (shader code): 0.0 MiB of data moved to the file (0.2 ms); 183 pieces, 338.5 MiB file-backed; moved 340.8 MiB in 192 pools, read back 0.6 MiB, 2.1 MiB cut by placements or releases; file blocks 338.8 MiB (reserved at each move, written or not); process write_bytes 635.4 MiB since the first; 0 failures
-[dm] fs NUP: 1024 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 1024 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] [vk] placed memory: 900.9 MiB faulted in so far, 5.9 ms
 [dm] [vk] placed memory: 3072 placements: allocation 313 ms, protections read 880 ms (86 lines of /proc/self/maps a read), copy 114 ms, maps 40 ms, prefault 6 ms, protections back 2 ms; 18333 memory maps of 65530 at the last count
 [dm] audio #0 device callbacks 102000: 96–96 frames each, 8.0 blocks queued on average at callback; in these 2000, 0 underruns, 0.0 ms zero-padded

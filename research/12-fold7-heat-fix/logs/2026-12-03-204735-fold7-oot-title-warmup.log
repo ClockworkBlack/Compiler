@@ -284,7 +284,7 @@ Driver Branch:
 [dm] audren: command headers in the SDK 21 layout (no magic: +0 enabled, +1 command ID, +2 size), DeviceSink 0x140 bytes
 [dm] audren: first-frame commands 9, by command ID:  7×6 15×1 20×1 25×1
 [dm] audren: DeviceSink inputs 6 (0 1 …) rate 48000 samples per frame 240 mix buffer 0x429c677000 upsample buffer 0x429c677000
-[dm] fs NUP: 256 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 256 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x4213892000 <- 0x429f56c000 +0x1000
 [dm] fs mount save: → /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/saves/0400486024DEC000.work (transactional save: work directory, swapped in atomically on Commit)
 [dm] MapMemory 0x421d8ac000 <- 0x429f56e000 +0x8000
@@ -309,7 +309,7 @@ Driver Branch:
 [dm] MapMemory 0x4216e09000 <- 0x439b565000 +0x80000
 [dm] MapMemory 0x4213fad000 <- 0x439b6b3000 +0x80000
 [dm] [mem] alias region mapped 0.50 GB (application pool 9.00 GB)
-[dm] fs NUP: 512 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 512 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x4215aa8000 <- 0x439d0c5000 +0x20000
 [dm] MapMemory 0x42155f7000 <- 0x42274b9000 +0x96000
 [dm] MapMemory 0x4218dd6000 <- 0x4227550000 +0x96000
@@ -379,7 +379,7 @@ Driver Branch:
 [dm] [vk] ADPF: frames report their GPU time (0.07 ms)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
-[dm] fs NUP: 768 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 768 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
 [dm] nfp::Initialize: the host has one NFC device and finds no amiibo tag
 [dm] MapMemory 0x4210675000 <- 0x427a5df000 +0x40000

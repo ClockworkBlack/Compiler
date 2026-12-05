@@ -290,7 +290,7 @@ Driver Branch:
 [dm] fs mount save: → /storage/emulated/0/Android/data/dev.nxnative.android.f7/files/saves/0400486024DEC000.work (transactional save: work directory, swapped in atomically on Commit)
 [dm] MapMemory 0x4219c76000 <- 0x429f56e000 +0x8000
 [dm] MapMemory 0x421f3be000 <- 0x429f579000 +0x20000
-[dm] fs NUP: 256 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 256 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x4210613000 <- 0x429fc49000 +0x8000
 [dm] MapMemory 0x421e668000 <- 0x42aeda0000 +0x8000
 [dm] MapMemory 0x4215dde000 <- 0x42af6d5000 +0x20000
@@ -311,7 +311,7 @@ Driver Branch:
 [dm] MapMemory 0x4212ee9000 <- 0x439b565000 +0x80000
 [dm] MapMemory 0x4212fc4000 <- 0x439b6b3000 +0x80000
 [dm] [mem] alias region mapped 0.50 GB (application pool 9.00 GB)
-[dm] fs NUP: 512 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 512 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] MapMemory 0x421f526000 <- 0x439d0c5000 +0x20000
 [dm] MapMemory 0x421d086000 <- 0x42274b9000 +0x96000
 [dm] MapMemory 0x421736f000 <- 0x4227550000 +0x96000
@@ -383,7 +383,7 @@ Driver Branch:
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
 [dm] oot far: projection near 0.100 far 1000.0 (draw distance 0)
-[dm] fs NUP: 768 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 768 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] nfp::Initialize: the host has one NFC device and finds no amiibo tag
 [dm] MapMemory 0x421cac5000 <- 0x427a5df000 +0x40000
 [dm] MapMemory 0x42181ba000 <- 0x427a620000 +0x40000
@@ -661,7 +661,7 @@ Driver Branch:
 [dm] [vk] graphics pipeline (vertex a7f538d42e3d9903 fragment ba89ae468b78101c) took 65 ms (prewarm) (pipeline cache miss; vertex 7 ms, fragment 8 ms)
 [dm] [vk] graphics pipeline (vertex 60d3af335b6a6266 fragment ba89ae468b78101c) took 56 ms (prewarm) (pipeline cache miss; vertex 8 ms, fragment 0 ms (cached))
 [dm] [vk] graphics pipeline (vertex a1ca2903e99dbfc3 fragment ba89ae468b78101c) took 56 ms (prewarm) (pipeline cache miss; vertex 7 ms, fragment 0 ms (cached))
-[dm] fs NUP: 1024 decompressions of the 40588 compressed files of The Legend of Zelda Ocarina of TIme [04004860224DEC000].nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
+[dm] fs NUP: 1024 decompressions of the 40588 compressed files of <game file>.nup package update/131072 so far (a file the cache gave up is decompressed again at its next open)
 [dm] [vk] graphics pipeline (vertex 623ae4523b32c4ca fragment cd9c06985f0bd036) took 60 ms (prewarm) (pipeline cache miss; vertex 0 ms (cached), fragment 8 ms)
 [dm] [vk] graphics pipeline (vertex 5d9acab3b386abf8 fragment 47dc686f9f08564d) took 62 ms (prewarm) (pipeline cache miss; vertex 0 ms (cached), fragment 9 ms)
 [dm] [nvn] timing up to frame 600: frame time p50 33.34 / p95 36.07 / max 91.25 ms (300 frames); frame work p50 33.12 / p95 35.94 / max 91.15 ms (300 frames); NVN submit+present p50 0.06 / p95 0.62 / max 4.46 ms (300 frames); GPU p50 1.07 / p95 8.19 / max 13.47 ms (300 frames);

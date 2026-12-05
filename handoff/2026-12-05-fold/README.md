@@ -42,7 +42,7 @@ Named A2 because it repeats run A; the proof plan's run F is the cave-walls test
 ## Next, in order
 
 1. **Fold in** `chain-inbox/2026-12-04-fold7-runs/` and `2026-12-05-fold7-reads/` (the phone's own data wins), then the queue's "What changes". STATE.md is at its 32,768-byte budget: trim while folding. Lines to move first: D11.12, C11.5, O9.1, O10.1, D12.49, D10.17, C10.5, and STATE's "Read by `f7 doctor`", "Not read yet" and open items 1, 8, 10 and 13.
-2. **The kit** (EO7, the owner has not yet said yes): `doctor`, `bench` and `heat` read `clock_mhz`, `max_clock_mhz`, `gpu_busy_percentage`, `temp` and `gpu_clock_stats` besides `gpuclk`; a run's time per step is the difference of two `gpu_clock_stats` reads. Then `heat check` stops saying the cap is unreadable.
+2. **The kit** (EO7; the owner asked on 5 Dec to carry out this page, so go ahead): `doctor`, `bench` and `heat` read `clock_mhz`, `max_clock_mhz`, `gpu_busy_percentage`, `temp` and `gpu_clock_stats` besides `gpuclk`; a run's time per step is the difference of two `gpu_clock_stats` reads. Then `heat check` stops saying the cap is unreadable.
 3. **On the phone, read-only:** EO6 (the units: two reads 60 s apart with a game running), EO8 (`gpuclk` again in the same session), the driver's Vulkan version (`cmd gpu vkjson` past its first 400 bytes, without identifiers).
 4. **Run C with the cooler** (proof plan, section 4): the porch route at cap 20, Draw distance Medium, then Short, one change a session. The cooler holds status 0, so a change in fps is work per frame. Run E showed the porch at about 12 fps even at status 0 with every clock at its top (GPU 48.5 ms, host CPU about 43 ms a frame): outdoors needs less work, not only less heat.
 5. **Then** Automatic settings on, no cooler, same route; then runs J (cool-down, from `heat wait`), D, G, K, H; then the flicker A/B.
@@ -51,7 +51,7 @@ Before every run: restart the phone (MemAvailable 8,000 MiB or more: the 14:47 c
 
 ## Left for the owner
 
-- **Privacy.** Four logs already committed still name the game file (`… [04004860224DEC000].nup`) in their decompression lines: `2026-12-02-162444-…`, `2026-12-03-204735-…`, `2026-12-04-013335-…run-a.log`, `2026-12-04-030731-…run-e-cooler.log`. The current files can be fixed in place; history needs a rewrite and force-push, the owner's call. Run A2's log was cleaned before its first commit.
+- **Privacy.** Four logs named the game file (`… [04004860224DEC000].nup`) in their decompression lines: `2026-12-02-162444-…`, `2026-12-03-204735-…`, `2026-12-04-013335-…run-a.log`, `2026-12-04-030731-…run-e-cooler.log`. Fixed in place on 5 Dec (now `<game file>`); older commits still hold the name, and removing it from history needs a rewrite and force-push, the owner's call.
 - **`banana/`:** patch 0015's table still gives Settings › Automatic settings (the app's path is Settings › Display › Automatic settings), and patch 0003's text says "lmkd closed the game". Not edited: a push under `banana/` starts a full build.
 - `research/13-measurement-gaps/notes/verification/gap-cpu-heat-budget.verify.md` says six samples; the log has seven. Left: it is that check's own record.
 - The Chromebook's git has no name set, and the owner cannot push from it: send logs and reads through the chat, as on 5 Dec.
