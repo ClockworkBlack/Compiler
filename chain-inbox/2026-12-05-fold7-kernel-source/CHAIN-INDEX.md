@@ -17,7 +17,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** 5 Dec: the Fold 7's own kernel source (a mirror of Samsung's SM-F966U North America release)
-- **Labels used:** [F7] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
