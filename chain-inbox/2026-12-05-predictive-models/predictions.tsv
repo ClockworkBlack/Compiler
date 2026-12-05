@@ -1,0 +1,53 @@
+id	made	source	kind	quantity	unit	lo	hi	level	p	condition	status	observed	observed_source	note
+KP1	2026-12-02	O10.10	desk	NDK r28's Clang rejects -mcpu=oryon-1	yes/no						held	yes	D10.52	desk read of the NDK
+KP2	2026-12-02	O15.2	desk	GameNative's DXVK and VKD3D 3.1 are x64 builds	yes/no						held	yes	chain link 15	desk read of the archives
+KP3	2026-12-02	FPS 07	desk	Kit gaps 2, 4, 5 and 7 are as FPS 07 describes	yes/no						held	yes	D7.36, D7.37	desk read of the kit's code
+KP4	2026-12-03	O13.10	desk	Wine 12.0-rc1 is tagged on Friday 4 Dec	yes/no						undecided		D13.46	the schedule names it; the tag was not out when link 9 was graded
+KP5	2026-12-03	O12.11	desk	V30 is still GameNative's default driver in the stable 1.4.2	yes/no						undecided			the stable 1.4.2 is not out
+KP6	2026-12-03	O10.9	desk	The Fold 7's own kernel package has the S25's limiter table	yes/no						undecided			the Fold 7's package is unread
+KP7	2026-12-03	O11.10	desk	The Fold 7's own kernel package has the S25's GPU steps and files	yes/no						undecided			the Fold 7's package is unread
+KP8	2026-12-02	B8.2	desk	Show CD key gets no key	yes/no						partly	no key, but Steam's Fail in its own words	D8.46	
+KP9	2026-12-02	O18.6	desk	Banana Native runs on through an unfold	yes/no						partly	ran on; the shape it kept is unread	D18.27	
+KP10	2026-12-02	O16.2	desk	No GameNative 1.4.2 APK appears	yes/no						failed	two came on 3 Dec	chain link 16	
+KP11	2026-12-02	O17.3	desk	GameNative's VKD3D 3.1 needs a hook fix	yes/no						failed	no: it is the x64 build	chain link 17	failed in part
+KP12	2026-12-02	O18.7	desk	Banana Native documents no launch extras	yes/no						failed	it documents two	D18.50	
+KP13	2026-12-03	O9.1	phone	Skin line for thermal status 1 (light)	C	39	41			this phone's thermalservice table	held	40.0	RD1	'about 40 C, within 1 C'
+KP14	2026-12-03	O9.1	phone	Skin line for thermal status 2 (moderate)	C	41	43				held	42.0	RD1	
+KP15	2026-12-03	O9.1	phone	Skin line for thermal status 4 (critical)	C	46	48				held	47.0	RD1	
+KP16	2026-12-03	O9.2	phone	Light scene at a 30 cap, median fps	fps	29	30			cool start, GPU cap at 1,200	partly	28.9	XD5 (run E, cooler; 21.9 in run A at status 3)	the bare run never met the condition; with the cooler the median was 0.1 under, 29-30 from minute 4
+KP17	2026-12-03	O9.2, O9.8, L11.3	phone	GPU time a frame in a dense view at 1,200 MHz	ms	38	45			cool phone	failed	48.6	XD2	3.6 ms (8 %) above the range
+KP18	2026-12-03	O9.2, O9.5, C5.13	phone	CPU caps at headroom 0.70 or less stay 1,996 / 1,958 MHz	yes/no						failed	3,532 / 4,473	RD8	the pair was the step of a warm skin (RL2)
+KP19	2026-12-03	O9.2	phone	Outdoors at a 20 cap, fps at first	fps	19.5	20			cool start	failed	12.2	XD4 (11.9 at status 0 with the cooler)	the CPU chain, not heat, holds it (KL3)
+KP20	2026-12-03	O9.2	phone	Bare phone reaches thermal status 2 within 20 minutes of play	yes/no						held	yes: after 35 s	RD19	the prediction was for outdoors; it came indoors
+KP21	2026-12-03	O9.5	phone	Floor reads KGSL 0 % in menus and 100 % in play	yes/no					build 3 or later	held	yes	RD23, RD10	
+KP22	2026-12-03	O9.8	phone	The cooler holds 20 fps outdoors for 30 minutes	yes/no					run E, cooler in a low mode	failed	12 fps at status 0	RD32	cooling was enough; the work was not (RC3)
+KP23	2026-12-03	O9.11	phone	Kernel 6.6.57-android15-8 with 4 KB pages	yes/no						held	yes	RD4	
+KP24	2026-12-03	O9.11	phone	One zram device of about 20 GB	GB	18	22				held	20.0	RD5	SwapTotal 20,971,516 kB
+KP25	2026-12-03	O9.11	phone	The shell gets Permission denied on the GPU clock files	yes/no						partly	gpuclk denied; max_pwrlevel and thermal_pwrlevel readable	RD4	
+KP26	2026-12-03	O9.11	phone	GameNative is listed as a game	yes/no						held	yes: game modes standard, custom	RD4	
+KP27	2026-12-04	RL5 (staged)	phone	Run A's porch GPU time scaled by 1/clock to 1,200 MHz	ms	44.3	48.0	0.95		alpha = 1	failed	48.6	XD2, XL3	0.6 ms above the interval; the point, 45.1, was 7 % low
+KP28	2026-12-05	report 14 (its XL6)	phone	Encoder on-core time at the top CPU cap	ms	45.8	45.8			clock-bound encoder	failed	61.0	XD9	33 % above: the threads ran on another cluster at a lower clock (KL6)
+KP29	2026-12-05	frame_model.py	hindcast	Frame period on the walks between the fitted views, 57 windows	ms					fitted on the house and porch windows only	partly	mean abs error 11.2 %	frame-validation.tsv	median error -2.0 ms; inside the 17 % the forecast carries
+KP30	2026-12-05	frame_model.py	hindcast	GPU time in run E from a fit on run A alone, 359 windows	ms					alpha 0.87 from run A	held	mean abs error 2.6 %	frame-validation.tsv	
+KP31	2026-12-05	frame_model.py	hindcast	GPU time in run A from a fit on run E alone, 357 windows	ms					alpha 1.00 from run E	partly	mean abs error 12.4 %	frame-validation.tsv	run E's clock moved little, so its exponent is loose
+KP32	2026-12-05	frame_model.py	hindcast	GPU time on the 1-2 Dec hot starts at 160-443 MHz, 10 windows	ms					older builds, other views	failed	mean abs error 99 %	frame-validation.tsv	the GPU fit holds from 525 to 1,200 MHz only
+KP33	2026-12-05	the request's form	hindcast	Frame period as max(recording CPU, encoder, GPU), 716 windows	ms					measured stage times	failed	mean abs error 14.3 %; 23 ms short at the cooled porch	frame-validation.tsv	the chain form's error is 2.0 %
+KP34	2026-12-05	thermal_model.py	hindcast	Seconds to status 2 in run A, its first 190 s of play left out of the fit	s	289	620			gamma 1 to 3	failed	40	thermal-validation.tsv	7 to 15 times late: no heating transient, no forecast
+KP35	2026-12-05	thermal_model.py	hindcast	Headroom rise in run E's first 15 s of play	headroom	0.054	0.105			fitted on the bare phone	failed	0.13	thermal-validation.tsv	the model's fast part is 20-60 % too small
+KP36	2026-12-05	thermal_model.py	hindcast	Headroom change over the 2 Dec hot start's 67 s	headroom	-0.036	0.063			outside the model's range	failed	0.08	thermal-validation.tsv	a hot-soaked body heats faster than the model allows
+KP37	2026-12-05	thermal_model.py	hindcast	Headroom at the end of the 3 Dec title screen (410 s), fitted on run A alone	headroom	0.731	0.786				partly	0.71	thermal-validation.tsv	0.02 to 0.08 high
+KP38	2026-12-05	thermal_model.py	hindcast	Seconds to status 2 from run A's start, closed loop, parameters fitted on run A	s	50	56			in sample	partly	40	thermal-validation.tsv	25-40 % late even in sample; the anchored table corrects by this
+KP39	2026-12-05	KL4 -> RO1 (run C)	forecast	Frame period at the cooled porch, status 0, with D draws a frame: 6.0 + 0.0253 D	ms	0.72 x	1.28 x	0.90		cooler seated, CPU caps at the top, GPU 1,200 MHz, uncapped part of the frame; read the median period (1000 / fps) while fps is under the cap	open			score at the measured D; frame-forecast.tsv holds the grid
+KP40	2026-12-05	KL4 -> RO1 (run C)	forecast	Median fps at a 20 cap holds 19.5 or more when the view has 1,500 draws or fewer	yes/no				0.83	as KP39	open			
+KP41	2026-12-05	KL4 -> RO1 (run C)	forecast	Median fps at a 20 cap holds 19.5 or more when the view has 2,000 draws or more	yes/no				0.28	as KP39	open			
+KP42	2026-12-05	KL2 -> RO1 (run C)	forecast	GPU busy p50 at 1,200 MHz with D draws: 7.96 + 0.01306 D	ms	0.88 x	1.12 x	0.90		porch view, shorter draw distance	open			
+KP43	2026-12-05	KL5 -> XO2	forecast	Encoder on-core time falls by 21.5 us for each draw removed	us a draw	17	26	0.90		cooled porch, two draw distances, same spot	open			
+KP44	2026-12-05	KL4 -> RO2	forecast	Median fps in Link's house at a 30 cap, cooler on, once cpu0-5's cap is 2,745 MHz or more	fps	27.0	30.0	0.90		about 1,020 draws, GPU cap 900 MHz or more	open			model: 31.3 ms; run E's last 4 minutes read 29.8-30.4
+KP45	2026-12-05	KL7 -> RO2	forecast	Bare phone, house view from a title-screen headroom of 0.70: seconds to thermal status 2	s	29	76	0.80		room 20-21 C, open on a stand, unplugged; counted from the last quiet window	open			one measured case behind it: 40 s from 0.71
+KP46	2026-12-05	KL7 -> RO2	forecast	Bare phone, house view from a headroom of 0.60: seconds to status 2	s	86	157	0.80		as KP45	open			
+KP47	2026-12-05	KL7 -> RO2	forecast	Bare phone, house view from a headroom of 0.50: seconds to status 2	s	137	825	0.80		as KP45; play must start at once, the title screen warms the phone	open			
+KP48	2026-12-05	KL9 -> RO2, RO3	forecast	Bare phone left at the title screen for 10 minutes: headroom	headroom	0.66	0.73	0.90		room 20-21 C, open on a stand, unplugged	open			RO2's 'about 0.50 after it settles' is expected to fail
+KP49	2026-12-05	KL8	forecast	Headroom rise over the first 15 s of play from a title screen	headroom	0.10	0.18	0.90		any start under 0.75, cooler on or off	open			two cases: 0.13 bare, 0.16 cooled
+KP50	2026-12-05	KL6 -> XO1	forecast	At the cooled porch the encoder and replay threads run mostly on cpu0-5 while cpu6-7 idle	yes/no				0.70	Perfetto sched trace, status 0	open			
+KP51	2026-12-05	KL3	forecast	In a window with the GPU cap at 607 MHz or less at the porch, the wait for the GPU is 5 ms a frame or more	yes/no				0.80	bare phone, hot	open			
+KP52	2026-12-05	KL4	forecast	No view over 1,100 draws holds 29.3 fps at a 30 cap in the cool regime	yes/no				0.75	cooler on, status 0	open			the chain's 30 fps line is 1,081 draws (1,051-1,117), before the 17 % model error
