@@ -2,7 +2,7 @@
 
 <!-- Written by kit/pool (python -m sourcepool). Edits here are overwritten; change research/pool/registry/ instead. -->
 
-[doc] GitHub · https://github.com/WinNative-Emu/WinNative · checked monthly · followed because the research cites it 3 times
+[doc] GitHub · https://github.com/WinNative-Emu/WinNative · checked monthly · followed because the research cites it 4 times
 
 **Archived:** read-only; nothing new will come from it.
 

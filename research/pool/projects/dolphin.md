@@ -40,14 +40,14 @@
 - [#15051](https://github.com/dolphin-emu/dolphin/pull/15051) “Android: Fix online system update after disc system update” · 25 Nov 2026 · matches "Android"
 - [#15011](https://github.com/dolphin-emu/dolphin/pull/15011) “DolphinQt: Fix use-after-free of FilesystemWidget context menu” · 13 Nov 2026 · matches gtav-activation
 - [#14976](https://github.com/dolphin-emu/dolphin/pull/14976) “WiimoteDevice: Don't send output reports to a null HID source” · 13 Nov 2026 · matches "Snapdragon", "Android"
-- [#14794](https://github.com/dolphin-emu/dolphin/pull/14794) “Android: Use TitleDatabase for game list” · 4 Nov 2026 · matches "Android"
 
 ## Issues and pull requests that match our questions
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#15089](https://github.com/dolphin-emu/dolphin/pull/15089) “AudioCommon: Remove OpenSLESStream in favor of just using Cubeb on Android.” · open 5 Dec 2026 · matches "Android"
+- [#15062](https://github.com/dolphin-emu/dolphin/pull/15062) “Replace mbedTLS with wolfSSL” · open 5 Dec 2026 · matches "Android"
 - [#15078](https://github.com/dolphin-emu/dolphin/pull/15078) “DSP: ARAM cleanups.” · open 2 Dec 2026 · matches memory
-- [#15062](https://github.com/dolphin-emu/dolphin/pull/15062) “Replace mbedTLS with wolfSSL” · open 29 Nov 2026 · matches "Android"
 - [#15069](https://github.com/dolphin-emu/dolphin/pull/15069) “InputCommon/GCAdapter: Majorly overhauled to separate libUSB and Android code.” · open 27 Nov 2026 · matches "Android"
 - [#15030](https://github.com/dolphin-emu/dolphin/pull/15030) “Externals: Update liblzma to 5.8.4 and make it use FetchContent” · open 27 Nov 2026 · matches "Android"
 - [#14671](https://github.com/dolphin-emu/dolphin/pull/14671) “Android: Add RetroAchievements host override receiver” · open 23 Nov 2026 · matches "Android"

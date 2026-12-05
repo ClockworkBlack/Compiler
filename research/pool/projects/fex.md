@@ -13,6 +13,8 @@
 
 ## Releases
 
+- [**FEX-2612**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2612) “FEX Release FEX-2612” · 4 Dec 2026
+  - Read the blog post at FEX-Emu's Site! It's the end of the year and we have a new release to gift you. A lot of random bug hunting this month so let's see what changed! Bunches of random JIT stuff Big news on the JIT front this month. This month we added support for the AVX-IFMA, AVX-VNNI-INT8, and …
 - [**FEX-2611.1**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611.1) “FEX Release FEX-2611.1” · 11 Nov 2026
   - This is just a minor stable release bump. Raw changes 5e18ae0dd FEXRootFSFetcher: Fixes Config setting 0ec72ac1a ImageTracker: Actually wire up config option for Volatile Metadata 16233b3b6 Windows: Fixes forced assert 01bcd23c8 CPUID: Fixes crash in CPUID 8f8c19f00 InstcountCI: Update 6c0dcff0c …
 - [**FEX-2611**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611) “FEX Release FEX-2611” · 5 Nov 2026
@@ -31,8 +33,6 @@
   - Read the blog post at FEX-Emu's Site! We were a little bit late this month for this release. Turns out getting distracted trying to hunt bugs for a week does that. Let's jump in to what has changed! More memory savings This month we have had some memory saving changes land, which is vitally …
 - [**FEX-2603**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2603) “FEX Release FEX-2603” · 4 Mar 2026
   - Read the blog post at FEX-Emu's Site! Welcome back, take off your shoes and relax, it's been a while since our last release. With all of the regression hunting sorted out, we now have around two months worth of changes to go over. Let's jump in to some of the changes that happened! Steamwebhelper …
-- [**FEX-2601**](https://github.com/FEX-Emu/FEX/releases/tag/FEX-2601) “FEX Release FEX-2601” · 7 Jan 2026
-  - Read the blog post at FEX-Emu's Site! As the developers awaken from their holiday induced hiberation, another release is upon us in the new year! Let's see what we managed to implement before hibernation snuck up on us. Update thunks for Vulkan 1.4.337 This update is fairly important as Proton and …
 
 ## Pull requests and issues the research follows
 
@@ -76,8 +76,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#6132](https://github.com/FEX-Emu/FEX/pull/6132) “Arm64EC: Process cross-process work inside a syscall callback” · closed 15 Nov 2026 · matches windows-arm, "arm64ec"
 - [#6127](https://github.com/FEX-Emu/FEX/issues/6127) “ARM64EC: MonoHacks breaks Harmony/MonoMod-modded Unity Mono games, stale code runs after detours are (re)written (wrong call targets / …” · closed 13 Nov 2026 · matches windows-arm, "arm64ec"
 - [#6107](https://github.com/FEX-Emu/FEX/issues/6107) “Dark Souls II: Scholar of the First Sin: stutter from code invalidation on VirtualProtect of unchanged code (ARM64EC)” · open 7 Nov 2026 · matches "arm64ec"
-- [#6099](https://github.com/FEX-Emu/FEX/issues/6099) “\[Overwatch\] Loader fails on ARM64EC and x86-64 under FEX” · closed 4 Nov 2026 · matches windows-arm, "arm64ec"
-- [#6098](https://github.com/FEX-Emu/FEX/issues/6098) “\[PGA TOUR 2K25\]: ARM64EC: access violation on an invalid managed pointer, or hang at course load (FEX-2607)” · open 4 Nov 2026 · matches windows-arm, "arm64ec"
 
 ## Code the research quotes
 

@@ -63,6 +63,7 @@
 
 Reports, not facts: what users or developers say, unchecked.
 
+- [#160](https://github.com/GameNative/proton-wine/pull/160) “ntdll: Ignore attempts to set reserved CPSR bits.” · open 5 Dec 2026 · matches adreno-830, "FEX", "SSBS"
 - [#159](https://github.com/GameNative/proton-wine/pull/159) “ci: Proton packages are version 2” · closed 3 Dec 2026 · matches windows-arm, "arm64ec"
 - [#154](https://github.com/GameNative/proton-wine/pull/154) “mfreadwrite: use system-memory video samples for Mokoko X” · open 29 Nov 2026 · matches "arm64ec"
 - [#150](https://github.com/GameNative/proton-wine/pull/150) “winegstreamer: use copied H.264 output for ReBlade Demo” · open 26 Nov 2026 · matches windows-arm, "arm64ec"
@@ -82,8 +83,6 @@ Reports, not facts: what users or developers say, unchecked.
 - [#120](https://github.com/GameNative/proton-wine/pull/120) “server: place hot threads by core capacity on big.LITTLE hosts” · closed 8 Nov 2026 · matches heat
 - [#118](https://github.com/GameNative/proton-wine/pull/118) “ntdll: Stop non-progressing ARM64EC leaf exception walks” · open 7 Nov 2026 · matches windows-arm, "arm64ec"
 - [#117](https://github.com/GameNative/proton-wine/pull/117) “ntdll: Use unique temporary files for registry flushes” · open 6 Nov 2026 · matches windows-arm, "arm64ec", "launcher"
-- [#116](https://github.com/GameNative/proton-wine/pull/116) “winex11: bracket Life is Strange Remastered startup abort” · open 5 Nov 2026 · matches windows-arm, "arm64ec"
-- [#115](https://github.com/GameNative/proton-wine/pull/115) “ntdll: capture bounded ARM64EC exception diagnostics for Midnight Suns” · open 4 Nov 2026 · matches windows-arm, "arm64ec"
 - [#47](https://github.com/GameNative/proton-wine/pull/47) “ntdll, sechost: ARM64EC fixes for Blizzard games (Diablo II: Resurrected, Overwatch 2)” · closed 13 Oct 2026 · matches windows-arm, "arm64ec"
 
 ## Commits that match our words (11 commits in the window)

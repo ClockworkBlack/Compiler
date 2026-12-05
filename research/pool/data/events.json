@@ -1,6 +1,498 @@
 {
  "events": [
   {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#816",
+   "section": "look",
+   "title": "**Banana Native** merged #816 “Keep the game's own black screen on a two-screen phone's other display” (4 Dec 2026) [doc] · matches memory https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/816",
+   "why": "Rule memory: Memory can end a session before heat does (FPS 06). Banana Native PR #776 is the memory-map fix in the F7 build."
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#818",
+   "section": "merged",
+   "title": "**Banana Native** merged #818 “Move small file-backed pools without waiting for flash on the game's thread” (4 Dec 2026) [doc] · matches \"RAM saver\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/818"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#830",
+   "section": "merged",
+   "title": "**Banana Native** merged #830 “Record Yoshi Android coverage and preserve alignment fault reports” (4 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/830"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#831",
+   "section": "merged",
+   "title": "**Banana Native** merged #831 “Select complete Switch 2 updates and fix Unreal shader discovery” (4 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/831"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#832",
+   "section": "merged",
+   "title": "**Banana Native** merged #832 “Port exclusive exchange, jump-table and sideways Joy-Con fixes” (4 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/832"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#833",
+   "section": "merged",
+   "title": "**Banana Native** merged #833 “Pad vertex inputs for split single-stage BNSH shaders” (4 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/833"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#834",
+   "section": "merged",
+   "title": "**Banana Native** merged #834 “Track writes across overlapping NVN pool pages” (4 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/834"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#835",
+   "section": "merged",
+   "title": "**Banana Native** merged #835 “Preserve direct triangle-list restart on Android Vulkan” (4 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/835"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#836",
+   "section": "look",
+   "title": "**Banana Native** merged #836 “Preserve encoded sRGB colors in Android frame generation” (4 Dec 2026) [doc] · matches qualcomm-driver, frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/836",
+   "why": "Rule qualcomm-driver: The phone has Qualcomm driver 512.800.39 (0x80320027). A driver change is a separate A/B arm. Rule frame-generation: Frame generation adds displayed frames, not rendered ones: keep it off while proving a floor (FPS 05)."
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#837",
+   "section": "merged",
+   "title": "**Banana Native** merged #837 “Resolve automatic IDs for Android local-wireless scans” (4 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/837"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#838",
+   "section": "merged",
+   "title": "**Banana Native** merged #838 “Report Horizon upgrade and application error codes on Android” (4 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/838"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:banana-native:#839",
+   "section": "merged",
+   "title": "**Banana Native** merged #839 “Update the vendored Ryujinx translator with five Ampere fixes” (4 Dec 2026) [doc] https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/839"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "match:banana-native:#843",
+   "section": "issue",
+   "title": "**Banana Native** #843 “Vulkan replay: evicted images' pool slots get a zero placeholder, and their destroy waits for pending reads” (open, 5 Dec 2026) [report] · matches qualcomm-driver, \"RAM saver\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/843"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "match:banana-native:#845",
+   "section": "issue",
+   "title": "**Banana Native** #845 “Docs: Ocarina of Time follow-up to #701: Turnip R3 against Banners-AIO, driver lines name the AYN Odin 3 Ultra, #267's …” (open, 5 Dec 2026) [report] · matches \"Kokiri\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/845"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "match:banana-native:#846",
+   "section": "issue",
+   "title": "**Banana Native** #846 “vk\\_android: Keep GPU clock up is the floor only on host-DCVS KGSL” (open, 5 Dec 2026) [report] · matches heat, \"GPU clock\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/846"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "commit:banana-native:57b47eb5946e",
+   "section": "commit",
+   "title": "**Banana Native** commit 57b47eb5946e “Preserve encoded sRGB colors in Android frame generation” (4 Dec 2026) [doc] · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/57b47eb5946e55df0c1b1d648bc2e18e0b2f9dbb"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "commit:banana-native:429d03826a3f",
+   "section": "commit",
+   "title": "**Banana Native** commit 429d03826a3f “Merge pull request 'Preserve encoded sRGB colors in Android frame generation' (#836) from …” (4 Dec 2026) [doc] · matches frame-generation, \"frame generation\" https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/429d03826a3f6e2ec5669ced14575ba672efbe38"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:android:21de6138c9b3",
+   "section": "file",
+   "title": "**Banana Native** `android` (android) changed: “Merge pull request 'Keep the game's own black screen on a two-screen phone's other display' (#816) …” (4 Dec 2026) [doc]. Quoted in research/13-banana-native/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:android/app/src/main/AndroidManifest.xml:db9182998ad4",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/AndroidManifest.xml` (android) changed: “Keep the game's own black screen on a two-screen phone's other display” (4 Dec 2026) [doc]. Quoted in research/fps/02-fold-7-heat-power-and-samsung-limits.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/verification/cross-pacing-measurement.verify.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/AndroidManifest.xml"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:android/app/src/main/java/dev/nxnative/android/GameActivity.java:21de6138c9b3",
+   "section": "file",
+   "title": "**Banana Native** `android/app/src/main/java/dev/nxnative/android/GameActivity.java` (android) changed: “Merge pull request 'Keep the game's own black screen on a two-screen phone's other display' (#816) …” (4 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/GameActivity.java"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:dm/gfx/vk_android/vka_draw.c:404f41ad318e",
+   "section": "file",
+   "title": "**Banana Native** `dm/gfx/vk_android/vka_draw.c` (android) changed: “Preserve direct triangle-list restart on Android Vulkan” (4 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:dm/host/hle_fs.c:1631b1f3d154",
+   "section": "file",
+   "title": "**Banana Native** `dm/host/hle_fs.c` (android) changed: “Report Horizon upgrade and application error codes on Android” (4 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/advanced_settings.tsv:22baee9a07bd",
+   "section": "file",
+   "title": "**Banana Native** `docs/advanced_settings.tsv` (android) changed: “Make the second screen opt-in” (4 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/08-claims-ledger.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/agents/symptoms.md:1631b1f3d154",
+   "section": "file",
+   "title": "**Banana Native** `docs/agents/symptoms.md` (android) changed: “Report Horizon upgrade and application error codes on Android” (4 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/env_switches.tsv:21de6138c9b3",
+   "section": "file",
+   "title": "**Banana Native** `docs/env_switches.tsv` (android) changed: “Merge pull request 'Keep the game's own black screen on a two-screen phone's other display' (#816) …” (4 Dec 2026) [doc]. Quoted in research/fps/06-memory-and-platform-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/reference/frame-rate.md:57b47eb5946e",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/frame-rate.md` (android) changed: “Preserve encoded sRGB colors in Android frame generation” (4 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-pacing-measurement.md, research/fps/notes/verification/cross-framegen-upscaling.verify.md, research/fps/notes/verification/cross-pacing-measurement.verify.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/frame-rate.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/reference/memory.md:6e202811371d",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/memory.md` (android) changed: “Merge current Android base into the NVN dirty-page port” (4 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/04-gta-v-in-gamenative.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/cross-memory-stability.md, research/fps/notes/verification/cross-memory-stability.verify.md, research/memory-maps/facts.json, research/memory-maps/sources.md, research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/reference/nvn-objects.md:404f41ad318e",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/nvn-objects.md` (android) changed: “Preserve direct triangle-list restart on Android Vulkan” (4 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/reference/packing.md:0e001d334c4f",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/packing.md` (android) changed: “Select complete Switch 2 updates and fix Unreal shader discovery” (4 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/reference/services.md:1631b1f3d154",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/services.md` (android) changed: “Report Horizon upgrade and application error codes on Android” (4 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/reference/shaders.md:c04f0dc09486",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/shaders.md` (android) changed: “Update the vendored Ryujinx translator with five Ampere fixes” (4 Dec 2026) [doc]. Quoted in research/objects/01-symptoms-causes-fixes.md, research/objects/03-settings-profile.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:banana-native:android:docs/reference/threads.md:032fae106d1d",
+   "section": "file",
+   "title": "**Banana Native** `docs/reference/threads.md` (android) changed: “Port exclusive exchange, jump-table and sideways Joy-Con fixes” (4 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/threads.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:gamenative:#2567",
+   "section": "merged",
+   "title": "**GameNative** merged #2567 “neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 backends, and reach the NPU …” (5 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2567"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:gamenative:#2569",
+   "section": "merged",
+   "title": "**GameNative** merged #2569 “Membership: keep the paid sign-in code when the plans dialog closes” (5 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2569"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "merged:gamenative:#2570",
+   "section": "merged",
+   "title": "**GameNative** merged #2570 “Quick menu suspends the game again under headless Steam” (5 Dec 2026) [doc] https://github.com/utkarshdalal/GameNative/pull/2570"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:gamenative:master:app/src/main/java/app/gamenative/PrefManager.kt:7230fa92a6d2",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/app/gamenative/PrefManager.kt` (master) changed: “Membership: keep the paid sign-in code when the plans dialog closes (#2569)” (5 Dec 2026) [doc]. Quoted in research/fps/04-gta-v-in-gamenative.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:gamenative:master:app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java:41de9fdb3200",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java` (master) changed: “neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 …” (5 Dec 2026) [doc]. Quoted in research/fps/notes/gtav-translation-stack.md, research/fps/notes/verification/gtav-translation-stack.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:gamenative:master:app/src/main/res/values/strings.xml:41de9fdb3200",
+   "section": "file",
+   "title": "**GameNative** `app/src/main/res/values/strings.xml` (master) changed: “neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 …” (5 Dec 2026) [doc]. Quoted in research/adreno-830/notes/custom-drivers.md, research/fps/04-gta-v-in-gamenative.md, research/fps/05-frame-pacing-frame-generation-upscaling.md, research/fps/notes/gtav-gamenative-state.md, research/fps/notes/verification/gtav-gamenative-state.verify.md. https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "match:proton-wine:#160",
+   "section": "issue",
+   "title": "**GameNative proton-wine** #160 “ntdll: Ignore attempts to set reserved CPSR bits.” (open, 5 Dec 2026) [report] · matches adreno-830, \"FEX\", \"SSBS\" https://github.com/GameNative/proton-wine/pull/160"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:fex:FEX-2612",
+   "section": "look",
+   "title": "**FEX** released **FEX-2612** “FEX Release FEX-2612” (4 Dec 2026) · newer than the research knows (FEX-2611) [doc] https://github.com/FEX-Emu/FEX/releases/tag/FEX-2612",
+   "why": "GameNative bundles its own FEX builds: a FEX release reaches the phone through a GameNative release. A/B items for GTA V (kit manifest gtav-legacy)."
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:vkd3d-proton:v3.2",
+   "section": "look",
+   "title": "**vkd3d-proton** released **v3.2** “Version 3.2” (4 Dec 2026) · newer than the research knows (v3.1) [doc] https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.2",
+   "why": "GTA V Enhanced is DirectX 12: ENHANCED.md step 4 names VKD3D 3.1. A newer release is a candidate once Enhanced starts."
+  },
+  {
+   "date": "2026-12-05",
+   "id": "tag:wine:wine-12.0-rc1",
+   "section": "look",
+   "title": "**Wine** tagged **wine-12.0-rc1** (4 Dec 2026) [doc] https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc1",
+   "why": "Patch 0001 (the lowercase drive letter) is a real Wine bug not yet sent upstream (STATE open item 4). Watch for the same fix landing."
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:banners-turnip:v27.0.0-20261204-r2",
+   "section": "look",
+   "title": "**Banners-Turnip** released **v27.0.0-20261204-r2** “Turnip v27.0.0-20261204-r2” (4 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261204-r2",
+   "why": "A driver A/B arm: ignore unless a fix for the Adreno 830 is listed."
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:banners-turnip:v27.0.0-20261205",
+   "section": "look",
+   "title": "**Banners-Turnip** released **v27.0.0-20261205** “Turnip v27.0.0-20261205” (5 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205",
+   "why": "A driver A/B arm: ignore unless a fix for the Adreno 830 is listed."
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:banners-turnip:v27.0.0-20261205-r2",
+   "section": "look",
+   "title": "**Banners-Turnip** released **v27.0.0-20261205-r2** “Turnip v27.0.0-20261205-r2” (5 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r2",
+   "why": "A driver A/B arm: ignore unless a fix for the Adreno 830 is listed."
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:banners-turnip:v27.0.0-20261205-r3",
+   "section": "look",
+   "title": "**Banners-Turnip** released **v27.0.0-20261205-r3** “Turnip v27.0.0-20261205-r3” (5 Dec 2026) [doc] https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r3",
+   "why": "A driver A/B arm: ignore unless a fix for the Adreno 830 is listed. Rule adreno-830: Same chip and GPU as the Fold 7: a measurement here is [8E] at best, never [F7]."
+  },
+  {
+   "date": "2026-12-05",
+   "id": "match:dolphin:#15089",
+   "section": "issue",
+   "title": "**Dolphin** #15089 “AudioCommon: Remove OpenSLESStream in favor of just using Cubeb on Android.” (open, 5 Dec 2026) [report] · matches \"Android\" https://github.com/dolphin-emu/dolphin/pull/15089"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:swap2-native:v0.2.2-beta",
+   "section": "look",
+   "title": "**swap2-native** released **v0.2.2-beta** (pre-release) “Swap2-Native 0.2.2-beta” (5 Dec 2026) [doc] https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.2-beta",
+   "why": "read in source for report 11's fact-check (commit 7325c22)"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:swap2-native:main:dm/games/0400486024DEC000/README.md:fb87554c763b",
+   "section": "file",
+   "title": "**swap2-native** `dm/games/0400486024DEC000/README.md` (main) changed: “Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended …” (5 Dec 2026) [doc]. Quoted in research/fps/03-ocarina-of-time-in-banana-native.md, research/fps/06-memory-and-platform-stability.md, research/fps/07-proving-a-30-fps-floor.md, research/fps/08-claims-ledger.md, research/fps/notes/ocarina-adreno830-driver-mesh.md, research/fps/notes/ocarina-measurements.md, research/fps/notes/verification/ocarina-adreno830-driver-mesh.verify.md, research/fps/notes/verification/ocarina-measurements.verify.md, research/objects/01-symptoms-causes-fixes.md, research/objects/04-test-and-diagnosis.md, research/objects/sources.md. https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:swap2-native:main:docs/reference/memory.md:fb87554c763b",
+   "section": "file",
+   "title": "**swap2-native** `docs/reference/memory.md` (main) changed: “Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended …” (5 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:swap2-native:main:docs/reference/nvn-objects.md:fb87554c763b",
+   "section": "file",
+   "title": "**swap2-native** `docs/reference/nvn-objects.md` (main) changed: “Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended …” (5 Dec 2026) [doc]. Quoted in research/objects/sources.md. https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:hokkaido:android-0.8.1",
+   "section": "look",
+   "title": "**hokkaido** released **android-0.8.1** “Hokkaido 0.8.1” (4 Dec 2026) [doc] https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.8.1"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:hokkaido:nx2:README.md:6802ad46d5dd",
+   "section": "file",
+   "title": "**hokkaido** `README.md` (nx2) changed: “docs: Hokkaido 0.8.1 release notes; README links to Banana Native's new address” (4 Dec 2026) [doc]. Quoted in research/13-banana-native/design-patterns-and-engines/sources.md. https://github.com/pavelgajdo/Hokkaido/blob/nx2/README.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:recompia:v0.23.0",
+   "section": "look",
+   "title": "**recompia** released **v0.23.0** “Recompia 0.23.0 (build A: Amarok)” (4 Dec 2026) [doc] https://github.com/Dittobyte/Recompia/releases/tag/v0.23.0"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:recompia:sources",
+   "section": "look",
+   "title": "**recompia** released **sources** “Sources of the GPL and LGPL components” (5 Dec 2026) [doc] https://github.com/Dittobyte/Recompia/releases/tag/sources"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:recompia:v0.23.1",
+   "section": "look",
+   "title": "**recompia** released **v0.23.1** “Recompia 0.23.1 (build A: Amarok Hotfix a1)” (5 Dec 2026) [doc] https://github.com/Dittobyte/Recompia/releases/tag/v0.23.1"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "match:recompia:#1188",
+   "section": "issue",
+   "title": "**recompia** #1188 “Game crash after reaching below hyrule castle in the beginning and crash just looped.” (open, 5 Dec 2026) [report] · matches heat https://github.com/Dittobyte/Recompia/issues/1188"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "file:heylisten:main:docs/SWITCHES.md:87fbefcd0d28",
+   "section": "file",
+   "title": "**heylisten** `docs/SWITCHES.md` (main) changed: “perf(vk): small render-target images wait longer in the pool (64 MB), the collection skips …” (5 Dec 2026) [doc]. Quoted in research/objects/02-gold-flash.md, research/objects/05-upstream-work.md, research/objects/sources.md. https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:roadrash64:v1.5.1",
+   "section": "look",
+   "title": "**roadrash64** released **v1.5.1** “Road Rash 64 Recompiled v1.5.1” (5 Dec 2026) [doc] https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.1"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:rexglue-sdk:v0.13.0",
+   "section": "look",
+   "title": "**rexglue-sdk** released **v0.13.0** (4 Dec 2026) [doc] https://github.com/rexglue/rexglue-sdk/releases/tag/v0.13.0",
+   "why": "SDK update: games built on its template inherit its release matrix (Linux ARM64, no Android)"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:rexglue-sdk:nightly-20261205-e912788a",
+   "section": "look",
+   "title": "**rexglue-sdk** released **nightly-20261205-e912788a** (pre-release) “Nightly 0.13.0.2-dev.ge912788a” (5 Dec 2026) [doc] https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261205-e912788a",
+   "why": "SDK update: games built on its template inherit its release matrix (Linux ARM64, no Android)"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1103-5dffd615",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1103-5dffd615** (pre-release) “Longshot nightly-1103-5dffd615” (4 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1103-5dffd615"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1109-a66fa5fc",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1109-a66fa5fc** (pre-release) “Longshot nightly-1109-a66fa5fc” (4 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1109-a66fa5fc"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1112-f7d6d3bf",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1112-f7d6d3bf** (pre-release) “Longshot nightly-1112-f7d6d3bf” (4 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1112-f7d6d3bf"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1115-f8b54338",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1115-f8b54338** (pre-release) “Longshot nightly-1115-f8b54338” (4 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1115-f8b54338"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1116-67fda193",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1116-67fda193** (pre-release) “Longshot nightly-1116-67fda193” (4 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1116-67fda193"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1117-f359e262",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1117-f359e262** (pre-release) “Longshot nightly-1117-f359e262” (4 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1117-f359e262"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1118-3a0f7d8f",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1118-3a0f7d8f** (pre-release) “Longshot nightly-1118-3a0f7d8f” (5 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1118-3a0f7d8f"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1119-7bc53f84",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1119-7bc53f84** (pre-release) “Longshot nightly-1119-7bc53f84” (5 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1119-7bc53f84"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1123-2500534d",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1123-2500534d** (pre-release) “Longshot nightly-1123-2500534d” (5 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1123-2500534d"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "release:magicbeandev-longshot:nightly-1158-9af476a5",
+   "section": "release",
+   "title": "**MagicBeanDev/Longshot** released **nightly-1158-9af476a5** (pre-release) “Longshot nightly-1158-9af476a5” (5 Dec 2026) [doc] https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1158-9af476a5"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "page:gn-gtav-legacy-fold7:ce53c89fb09a2014",
+   "section": "page",
+   "title": "**Will Grand Theft Auto V Legacy run on the Samsung Galaxy Z Fold7? Rated Unreliable with GameNative** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/samsung-galaxy-z-fold7/"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "page:gn-fold7:6278cfaa06d21191",
+   "section": "page",
+   "title": "**Will GameNative run on the Samsung Galaxy Z Fold7? 1,262 games tested** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/samsung-galaxy-z-fold7/"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "page:gn-gtav-enhanced:7ced61d3703006b2",
+   "section": "page",
+   "title": "**Will Grand Theft Auto V Enhanced run on my phone with GameNative? Results on 168 devices** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-enhanced/"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "page:gn-gtav-legacy:5f28a378dc0ff6c1",
+   "section": "page",
+   "title": "**Will Grand Theft Auto V Legacy run on my phone with GameNative? Results on 170 devices** changed (the earlier text was not kept, so no line comparison) [report] https://gamenative.app/will-it-run/game/grand-theft-auto-v-legacy/"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "page:fex-wiki-gtav-enhanced:6d71fa381a205a4d",
+   "section": "page",
+   "title": "**Grand Theft Auto V Enhanced - FEX-Emu Wiki** changed (the earlier text was not kept, so no line comparison) [doc] https://wiki.fex-emu.com/index.php/Grand_Theft_Auto_V_Enhanced"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "page:pcgw-gtav:0ef1121d40a9980a",
+   "section": "page",
+   "title": "**Grand Theft Auto V** changed (the earlier text was not kept, so no line comparison) [report] https://www.pcgamingwiki.com/wiki/Grand_Theft_Auto_V"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "page:recompendium-recomps:0617ebb958f80da4",
+   "section": "page",
+   "title": "**Recomps — Recompendium** changed (the earlier text was not kept, so no line comparison) [report] https://recompendium.com/en/recomps/"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "news:gamingonlinux|https://www.gamingonlinux.com/2026/12/epic-games-launcher-preview-for-linux-adds-in-ge-proton-11-14/",
+   "section": "news",
+   "title": "GamingOnLinux: “Epic Games Launcher Preview for Linux adds in GE-Proton 11-14” (5 Dec 2026) [lead] · translation https://www.gamingonlinux.com/2026/12/epic-games-launcher-preview-for-linux-adds-in-ge-proton-11-14/"
+  },
+  {
+   "date": "2026-12-05",
+   "id": "news:gamingonlinux|https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/",
+   "section": "news",
+   "title": "GamingOnLinux: “VKD3D-Proton version 3.2 out now, should enable more new games to \"just work\"” (4 Dec 2026) [lead] · translation https://www.gamingonlinux.com/2026/12/vkd3d-proton-version-3-2-out-now-should-enable-more-new-games-to-just-work/"
+  },
+  {
    "date": "2026-12-04",
    "id": "gone:wick3dphant0m-banananativefork:2026-12-04",
    "section": "look",

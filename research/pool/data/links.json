@@ -1,14 +1,5 @@
 {
  "links": {
-  "http://www.allaboutcookies.org": {
-   "since": "2026-12-04",
-   "status": "robots"
-  },
-  "http://www.apache.org/licenses/LICENSE-2.0": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
-  },
   "https://9to5google.com/2020/12/11/samsung-gamedriver-app-launches-to-boost-gaming-performance-on-select-galaxy-devices/": {
    "http": 200,
    "since": "2026-12-04",
@@ -80,9 +71,9 @@
    "status": "ok"
   },
   "https://android-developers.googleblog.com/2025/06/android-16-is-here.html": {
-   "http": 429,
-   "since": "2026-12-04",
-   "status": "refused"
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
   },
   "https://android-developers.googleblog.com/2026/06/Android-17.html": {
    "http": 200,
@@ -146,6 +137,11 @@
   "https://android.googlesource.com/platform/build/soong/+/refs/heads/android16-release/cc/config/global.go": {
    "http": 200,
    "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://android.googlesource.com/platform/external/perfetto/+/55fac0c2d4020a4dbef64c90617ddac1d4e8e23d/protos/perfetto/trace/perfetto_trace.proto": {
+   "http": 200,
+   "since": "2026-12-05",
    "status": "ok"
   },
   "https://android.googlesource.com/platform/external/perfetto/+/refs/heads/android16-release/protos/perfetto/config/sys_stats/sys_stats_config.proto": {
@@ -462,6 +458,11 @@
    "since": "2026-12-04",
    "status": "blocked"
   },
+  "https://androidperformance.com/en/2026/05/04/Android-Perfetto-16-GPU-Power-Counters/": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
   "https://aop3d.com/blogs/aopd-tech-reviews/the-foldable-championship-oneplus-open-vs-samsung-galaxy-z-fold-7-a-definitive-head-to-head-analysis": {
    "http": 200,
    "since": "2026-12-04",
@@ -535,6 +536,11 @@
   "https://arxiv.org/pdf/1701.05308": {
    "http": 200,
    "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://arxiv.org/pdf/2502.12826": {
+   "http": 200,
+   "since": "2026-12-05",
    "status": "ok"
   },
   "https://asawicki.info/news_1801_directx_12_news_from_gdc_2026_-_my_comments": {
@@ -700,6 +706,11 @@
   "https://box86.org/feeds/": {
    "http": 200,
    "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://bpb-us-e1.wpmucdn.com/sites.tufts.edu/dist/7/3034/files/2019/12/ispass19-processvariations.pdf": {
+   "http": 200,
+   "since": "2026-12-05",
    "status": "ok"
   },
   "https://brandons-journal.com/post/nfl-street-reborn": {
@@ -1527,6 +1538,11 @@
    "since": "2026-12-04",
    "status": "ok"
   },
+  "https://docs.qualcomm.com/doc/80-70022-3/topic/scheduler.html": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
   "https://docs.qualcomm.com/doc/80-78185-2/topic/mobile_best_practices.html": {
    "http": 200,
    "since": "2026-12-04",
@@ -1989,13 +2005,13 @@
    "status": "gone"
   },
   "https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41314134": {
-   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41314134&sig=e01f3f7b4e451c645ea3692fc823b01f2c8db2f3a3a51b6d7e59358273aef032&aud=forums.anandtech.com&aid=c3f5dd5ceda22637ee2eb5bd3f9fb64c",
+   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41314134&sig=a7fe2442b8bdfe930cb9ff3f4fd3fb0abfc71637e7d60b2d3afba9761148436a&aud=forums.anandtech.com&aid=b2812a72a83b7a44d5a449aa5f32744b",
    "http": 200,
    "since": "2026-12-04",
    "status": "moved"
   },
   "https://forums.anandtech.com/threads/qualcomm-snapdragon-thread.2616013/post-41321442": {
-   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41321442&sig=3cbf0ae93d11380fa2469878ac2d61fc2ea387b164aaa9ad03159e1644359afe&aud=forums.anandtech.com&aid=a891d51b465884ae97d2157746c04b34",
+   "final_url": "https://forums.anandtech.com/.stile/challenge?rung=nojs&band=watch&return=%2Fthreads%2Fqualcomm-snapdragon-thread.2616013%2Fpost-41321442&sig=d6adab2afce3a5c53f51fd4087171420c422f0143eb79c71537bd25aa90d1d69&aud=forums.anandtech.com&aid=0389c60a774ef9fec627046d9fe344ef",
    "http": 200,
    "since": "2026-12-04",
    "status": "moved"
@@ -2402,6 +2418,11 @@
    "since": "2026-12-04",
    "status": "ok"
   },
+  "https://ieeexplore.ieee.org/document/11664069": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
   "https://igalia.com/2025/11/helpingvalve.html": {
    "http": 200,
    "since": "2026-12-04",
@@ -2558,9 +2579,28 @@
    "since": "2026-12-04",
    "status": "ok"
   },
+  "https://lkml.iu.edu/2601.3/05454.html": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
   "https://lkml.iu.edu/2603.2/16270.html": {
    "http": 200,
    "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://lkml.iu.edu/2604.2/06081.html": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
+  "https://lkml.org/lkml/2025/12/26/230": {
+   "since": "2026-12-05",
+   "status": "robots"
+  },
+  "https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2606.1/15370.html": {
+   "http": 200,
+   "since": "2026-12-05",
    "status": "ok"
   },
   "https://lore.kernel.org/linux-doc/20201210082134.36957-1-xi.fengfei@h3c.com/": {
@@ -2894,8 +2934,9 @@
    "status": "ok"
   },
   "https://nostr.com/npub1cppa6rw8av0n2zjc6yarum7k0nmtkka4d7qas3ndy0sqpjfz9u0sx9e7uy": {
-   "since": "2026-12-04",
-   "status": "error"
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
   },
   "https://nxnative.org/": {
    "http": 200,
@@ -2992,12 +3033,24 @@
    "status": "ok"
   },
   "https://patchew.org/linux/20251211-sm8750-cpufreq-v1-0-394609e8d624@oss.qualcomm.com/20251211-sm8750-cpufreq-v1-2-394609e8d624@oss.qualcomm.com/": {
-   "since": "2026-12-04",
-   "status": "error"
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
+  "https://patchew.org/linux/20251226123258.1444419-1-ankit.sharma%40oss.qualcomm.com": {
+   "final_url": "https://patchew.org/linux/20251226123258.1444419-1-ankit.sharma@oss.qualcomm.com/",
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "moved"
   },
   "https://peanutsnative.com/": {
    "http": 200,
    "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://perfetto.dev/docs/": {
+   "http": 200,
+   "since": "2026-12-05",
    "status": "ok"
   },
   "https://perfetto.dev/docs/concepts/config": {
@@ -3197,6 +3250,11 @@
    "since": "2026-12-04",
    "status": "moved"
   },
+  "https://ratatoskr.run/b4-sent/2026/06/17096217": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
   "https://raw.githubusercontent.com/LineageOS/android_system_sepolicy/lineage-23.0/": {
    "http": 404,
    "since": "2026-12-04",
@@ -3231,6 +3289,11 @@
    "http": 404,
    "since": "2026-12-04",
    "status": "gone"
+  },
+  "https://realworldtech.com/forum/?curpostid=221177&threadid=221177": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
   },
   "https://recomp.gg/p/ship-of-harkinian-android": {
    "http": 200,
@@ -3552,6 +3615,16 @@
    "since": "2026-12-04",
    "status": "ok"
   },
+  "https://source.android.com/docs/core/power/wattson/how-to-wattson": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
+  "https://source.android.com/docs/core/power/wattson/wattson": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
   "https://source.android.com/docs/core/runtime/configure": {
    "http": 200,
    "since": "2026-12-04",
@@ -3713,6 +3786,11 @@
    "http": 404,
    "since": "2026-12-04",
    "status": "gone"
+  },
+  "https://techpp.com/2025/01/07/how-to-use-samsung-bypass-charging-feature/": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
   },
   "https://techspot.com/news/113337-valve-publicly-releases-lepton-fex-compatibility-tools-power.html": {
    "http": 200,
@@ -4177,6 +4255,16 @@
   "https://www.bipm.org/documents/20126/2071204/JCGM_101_2008_E.pdf": {
    "http": 200,
    "since": "2026-12-04",
+   "status": "ok"
+  },
+  "https://www.bipm.org/documents/20126/58020018/News-from-JCGM-December-2025.pdf": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
+  "https://www.bipm.org/en/committees/jc/jcgm/publications": {
+   "http": 200,
+   "since": "2026-12-05",
    "status": "ok"
   },
   "https://www.capframex.com/blog/post/Explanation%20of%20different%20performance%20metrics": {
@@ -4679,6 +4767,11 @@
    "since": "2026-12-04",
    "status": "ok"
   },
+  "https://www.kernel.org/doc/html/v6.6/scheduler/schedutil.html": {
+   "http": 200,
+   "since": "2026-12-05",
+   "status": "ok"
+  },
   "https://www.khronos.org/blog/from-portability-to-conformance-a-new-chapter-for-layered-vulkan-on-apple": {
    "http": 200,
    "since": "2026-12-04",
@@ -4875,9 +4968,8 @@
    "status": "ok"
   },
   "https://www.mi.com/global/support/faq/details/KA-257004/": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-05",
+   "status": "blocked"
   },
   "https://www.mjdousti.com/papers/thermal/therminator-islped14.pdf": {
    "http": 200,
@@ -5661,19 +5753,19 @@
    "status": "blocked"
   },
   "https://www.techpowerup.com/346810/microsoft-intros-directx-12-shader-model-6-9-and-new-direct3d-12-improvements": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "http": 403,
+   "since": "2026-12-05",
+   "status": "refused"
   },
   "https://www.techpowerup.com/354704/nintendo-dmca-notice-takes-down-144-switch-modchip-firmware-repos-on-github": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "http": 403,
+   "since": "2026-12-05",
+   "status": "refused"
   },
   "https://www.techpowerup.com/download/qualcomm-snapdragon-x-graphics-drivers": {
-   "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "http": 403,
+   "since": "2026-12-05",
+   "status": "refused"
   },
   "https://www.techradar.com/phones/samsung-galaxy-phones/samsung-galaxy-z-fold-7-specs": {
    "http": 200,
@@ -5822,14 +5914,16 @@
    "status": "ok"
   },
   "https://www.xbox.com/en-us/play/games/bpj686w6s0nh": {
+   "final_url": "https://play.xbox.com/products/BPJ686W6S0NH/grand-theft-auto-v-xbox-one",
    "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-05",
+   "status": "moved"
   },
   "https://www.xbox.com/en-us/play/games/grand-theft-auto-v-xbox-series-x%7Cs/9nxmbtb02zsf": {
+   "final_url": "https://play.xbox.com/products/9NXMBTB02ZSF/grand-theft-auto-v-xbox-series-xs",
    "http": 200,
-   "since": "2026-12-04",
-   "status": "ok"
+   "since": "2026-12-05",
+   "status": "moved"
   },
   "https://www.xda-developers.com/qualcomm-could-be-planning-to-supercharge-pc-game-emulation-on-android/": {
    "http": 200,

@@ -1244,19 +1244,6 @@
      "status": "ok",
      "title": "Add SDK support for thermal headroom callback API",
      "url": "https://github.com/aosp-mirror/platform_frameworks_base/blob/main/services/core/java/com/android/server/power/ThermalManagerService.java"
-    },
-    "master:services/core/java/com/android/server/power/ThermalManagerService.java": {
-     "cited_in": [
-      "research/12-fold7-heat-fix/evidence/L1-the-session-log-of-1-december-2026.md",
-      "research/12-fold7-heat-fix/sources.md"
-     ],
-     "commit": "2b05463efca3",
-     "date": "2024-11-01",
-     "path": "services/core/java/com/android/server/power/ThermalManagerService.java",
-     "ref": "master",
-     "status": "ok",
-     "title": "Add SDK support for thermal headroom callback API",
-     "url": "https://github.com/aosp-mirror/platform_frameworks_base/blob/master/services/core/java/com/android/server/power/ThermalManagerService.java"
     }
    },
    "forge": "github",
@@ -1270,9 +1257,6 @@
    "read": true,
    "releases": [],
    "repo": {
-    "archived": true,
-    "default_branch": "main",
-    "pushed": "2025-11-12",
     "status": "ok"
    },
    "tags": [
@@ -1624,7 +1608,7 @@
     },
     {
      "date": "2026-08-24",
-     "files": 5,
+     "files": 6,
      "name": "FEXCore-unixlib",
      "notes": "Personal testing. Not intended for distribution. It works, but without an app/wine specifically built to use it, unixlib is effectively a no-op.",
      "tag": "FEXCore-unixlib",
@@ -1664,9 +1648,9 @@
     },
     {
      "date": "2025-09-15",
-     "files": 5,
+     "files": 6,
      "name": "FEXCore",
-     "notes": "Common: Uses Valve-style build flags. Compatibility may be reduced. · Current version: 2611",
+     "notes": "Common: Uses Valve-style build flags. Compatibility may be reduced. · Current version: 2612",
      "tag": "FEXCore",
      "url": "https://github.com/Arihany/WinlatorWCPHub/releases/tag/FEXCore"
     },
@@ -1697,7 +1681,7 @@
    ],
    "repo": {
     "default_branch": "main",
-    "pushed": "2026-11-27",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -2167,7 +2151,28 @@
   "banana-native": {
    "commits": {
     "count": 30,
-    "matches": []
+    "matches": [
+     {
+      "date": "2026-12-04",
+      "sha": "429d03826a3f",
+      "title": "Merge pull request 'Preserve encoded sRGB colors in Android frame generation' (#836) from android-fixes/upstream-framegen-srgb-dec04 into android",
+      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/429d03826a3f6e2ec5669ced14575ba672efbe38",
+      "why": [
+       "frame-generation",
+       "\"frame generation\""
+      ]
+     },
+     {
+      "date": "2026-12-04",
+      "sha": "57b47eb5946e",
+      "title": "Preserve encoded sRGB colors in Android frame generation",
+      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/commit/57b47eb5946e55df0c1b1d648bc2e18e0b2f9dbb",
+      "why": [
+       "frame-generation",
+       "\"frame generation\""
+      ]
+     }
+    ]
    },
    "files": {
     "android:.github/ISSUE_TEMPLATE/android_bug.yml": {
@@ -2210,12 +2215,12 @@
      "cited_in": [
       "research/13-banana-native/sources.md"
      ],
-     "commit": "f14fa7758ad4",
+     "commit": "21de6138c9b3",
      "date": "2026-12-04",
      "path": "android",
      "ref": "android",
      "status": "ok",
-     "title": "Recover interrupted Android shader-layer publication",
+     "title": "Merge pull request 'Keep the game's own black screen on a two-screen phone's other display' (#816) from mleo2003/BananaNative:pr/second-screen into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android"
     },
     "android:android/GUI.md": {
@@ -2299,24 +2304,24 @@
       "research/fps/05-frame-pacing-frame-generation-upscaling.md",
       "research/fps/notes/verification/cross-pacing-measurement.verify.md"
      ],
-     "commit": "4b9618737f87",
-     "date": "2026-12-03",
+     "commit": "db9182998ad4",
+     "date": "2026-12-04",
      "path": "android/app/src/main/AndroidManifest.xml",
      "ref": "android",
      "status": "ok",
-     "title": "Android: a foreground service keeps a suspended game from being the first one the low-memory killer ends",
+     "title": "Keep the game's own black screen on a two-screen phone's other display",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/AndroidManifest.xml"
     },
     "android:android/app/src/main/java/dev/nxnative/android/GameActivity.java": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "dfbe300a3cba",
+     "commit": "21de6138c9b3",
      "date": "2026-12-04",
      "path": "android/app/src/main/java/dev/nxnative/android/GameActivity.java",
      "ref": "android",
      "status": "ok",
-     "title": "Fix Android shader publishing and Vulkan replay",
+     "title": "Merge pull request 'Keep the game's own black screen on a two-screen phone's other display' (#816) from mleo2003/BananaNative:pr/second-screen into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/android/app/src/main/java/dev/nxnative/android/GameActivity.java"
     },
     "android:android/app/src/main/java/dev/nxnative/android/Prefs.java": {
@@ -2486,12 +2491,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "dfbe300a3cba",
+     "commit": "404f41ad318e",
      "date": "2026-12-04",
      "path": "dm/gfx/vk_android/vka_draw.c",
      "ref": "android",
      "status": "ok",
-     "title": "Fix Android shader publishing and Vulkan replay",
+     "title": "Preserve direct triangle-list restart on Android Vulkan",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/gfx/vk_android/vka_draw.c"
     },
     "android:dm/gfx/vk_android/vka_exec.c": {
@@ -2618,12 +2623,12 @@
      "cited_in": [
       "research/objects/01-symptoms-causes-fixes.md"
      ],
-     "commit": "d14a37bca1d3",
-     "date": "2026-12-02",
+     "commit": "1631b1f3d154",
+     "date": "2026-12-04",
      "path": "dm/host/hle_fs.c",
      "ref": "android",
      "status": "ok",
-     "title": "Log the first RomFS image read",
+     "title": "Report Horizon upgrade and application error codes on Android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/dm/host/hle_fs.c"
     },
     "android:dm/third_party/ryujinx/src/Ryujinx.Graphics.Shader/CodeGen/Spirv/CodeGenContext.cs": {
@@ -2711,12 +2716,12 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "3924e74c714f",
-     "date": "2026-12-02",
+     "commit": "22baee9a07bd",
+     "date": "2026-12-04",
      "path": "docs/advanced_settings.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Fix cross-platform build and test regressions",
+     "title": "Make the second screen opt-in",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/advanced_settings.tsv"
     },
     "android:docs/agents/04-graphics.md": {
@@ -2761,12 +2766,12 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "commit": "f14fa7758ad4",
+     "commit": "1631b1f3d154",
      "date": "2026-12-04",
      "path": "docs/agents/symptoms.md",
      "ref": "android",
      "status": "ok",
-     "title": "Recover interrupted Android shader-layer publication",
+     "title": "Report Horizon upgrade and application error codes on Android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/agents/symptoms.md"
     },
     "android:docs/env_switches.tsv": {
@@ -2780,12 +2785,12 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "dfbe300a3cba",
+     "commit": "21de6138c9b3",
      "date": "2026-12-04",
      "path": "docs/env_switches.tsv",
      "ref": "android",
      "status": "ok",
-     "title": "Fix Android shader publishing and Vulkan replay",
+     "title": "Merge pull request 'Keep the game's own black screen on a two-screen phone's other display' (#816) from mleo2003/BananaNative:pr/second-screen into android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/env_switches.tsv"
     },
     "android:docs/guides/pc-mac-packing.md": {
@@ -2850,12 +2855,12 @@
       "research/fps/notes/verification/cross-pacing-measurement.verify.md",
       "research/objects/sources.md"
      ],
-     "commit": "f3a66ceeda86",
-     "date": "2026-12-02",
+     "commit": "57b47eb5946e",
+     "date": "2026-12-04",
      "path": "docs/reference/frame-rate.md",
      "ref": "android",
      "status": "ok",
-     "title": "Keep the game frame fence on generated Vulkan presents",
+     "title": "Preserve encoded sRGB colors in Android frame generation",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/frame-rate.md"
     },
     "android:docs/reference/memory.md": {
@@ -2873,12 +2878,12 @@
       "research/objects/03-settings-profile.md",
       "research/objects/sources.md"
      ],
-     "commit": "4b9618737f87",
-     "date": "2026-12-03",
+     "commit": "6e202811371d",
+     "date": "2026-12-04",
      "path": "docs/reference/memory.md",
      "ref": "android",
      "status": "ok",
-     "title": "Android: a foreground service keeps a suspended game from being the first one the low-memory killer ends",
+     "title": "Merge current Android base into the NVN dirty-page port",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/memory.md"
     },
     "android:docs/reference/movies.md": {
@@ -2900,12 +2905,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "a8609b4440ec",
-     "date": "2026-12-02",
+     "commit": "404f41ad318e",
+     "date": "2026-12-04",
      "path": "docs/reference/nvn-objects.md",
      "ref": "android",
      "status": "ok",
-     "title": "NVN: restore command-memory reclaim bookkeeping",
+     "title": "Preserve direct triangle-list restart on Android Vulkan",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/nvn-objects.md"
     },
     "android:docs/reference/packing.md": {
@@ -2913,12 +2918,12 @@
       "research/objects/01-symptoms-causes-fixes.md",
       "research/objects/sources.md"
      ],
-     "commit": "4a04b54e61ff",
-     "date": "2026-12-02",
+     "commit": "0e001d334c4f",
+     "date": "2026-12-04",
      "path": "docs/reference/packing.md",
      "ref": "android",
      "status": "ok",
-     "title": "Clean up partial RomFS files when packing fails",
+     "title": "Select complete Switch 2 updates and fix Unreal shader discovery",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/packing.md"
     },
     "android:docs/reference/rendering.md": {
@@ -2944,12 +2949,12 @@
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "dfbe300a3cba",
+     "commit": "1631b1f3d154",
      "date": "2026-12-04",
      "path": "docs/reference/services.md",
      "ref": "android",
      "status": "ok",
-     "title": "Fix Android shader publishing and Vulkan replay",
+     "title": "Report Horizon upgrade and application error codes on Android",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/services.md"
     },
     "android:docs/reference/shaders.md": {
@@ -2959,24 +2964,24 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "f14fa7758ad4",
+     "commit": "c04f0dc09486",
      "date": "2026-12-04",
      "path": "docs/reference/shaders.md",
      "ref": "android",
      "status": "ok",
-     "title": "Recover interrupted Android shader-layer publication",
+     "title": "Update the vendored Ryujinx translator with five Ampere fixes",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/shaders.md"
     },
     "android:docs/reference/threads.md": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "f20a6df4d45b",
-     "date": "2026-12-01",
+     "commit": "032fae106d1d",
+     "date": "2026-12-04",
      "path": "docs/reference/threads.md",
      "ref": "android",
      "status": "ok",
-     "title": "runtime: complete Peanuts font, audio, allocation, and pool ports",
+     "title": "Port exclusive exchange, jump-table and sideways Joy-Con fixes",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/src/branch/android/docs/reference/threads.md"
     }
    },
@@ -3159,7 +3164,7 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "date": "2026-11-30",
+     "date": "2026-12-05",
      "kind": "issue",
      "state": "open",
      "title": "Ocarina of Time: NPCs and market awnings in Castle Town render untextured — 3D texture sampled as a 2D array has no view",
@@ -3727,7 +3732,7 @@
       "research/fps/06-memory-and-platform-stability.md",
       "research/fps/notes/verification/cross-memory-stability.verify.md"
      ],
-     "date": "2026-11-27",
+     "date": "2026-12-05",
      "kind": "issue",
      "state": "open",
      "title": "low_ram_place_part_mb 256 raises save-load success from 3/10 to 13/13 on an 8 GB device。",
@@ -3880,6 +3885,41 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-05",
+     "key": "#846",
+     "kind": "pull",
+     "state": "open",
+     "title": "vk_android: Keep GPU clock up is the floor only on host-DCVS KGSL",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/846",
+     "why": [
+      "heat",
+      "\"GPU clock\""
+     ]
+    },
+    {
+     "date": "2026-12-05",
+     "key": "#845",
+     "kind": "pull",
+     "state": "open",
+     "title": "Docs: Ocarina of Time follow-up to #701: Turnip R3 against Banners-AIO, driver lines name the AYN Odin 3 Ultra, #267's reproducing scenes",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/845",
+     "why": [
+      "\"Kokiri\""
+     ]
+    },
+    {
+     "date": "2026-12-05",
+     "key": "#843",
+     "kind": "pull",
+     "state": "open",
+     "title": "Vulkan replay: evicted images' pool slots get a zero placeholder, and their destroy waits for pending reads",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/843",
+     "why": [
+      "qualcomm-driver",
+      "\"RAM saver\""
+     ]
+    },
+    {
      "date": "2026-12-04",
      "key": "#821",
      "kind": "issue",
@@ -3900,28 +3940,6 @@
      "why": [
       "adreno-830",
       "\"8 Elite\""
-     ]
-    },
-    {
-     "date": "2026-12-04",
-     "key": "#818",
-     "kind": "pull",
-     "state": "open",
-     "title": "Move small file-backed pools without waiting for flash on the game's thread",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/818",
-     "why": [
-      "\"RAM saver\""
-     ]
-    },
-    {
-     "date": "2026-12-04",
-     "key": "#816",
-     "kind": "pull",
-     "state": "open",
-     "title": "Keep the game's own black screen on a two-screen phone's other display",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/816",
-     "why": [
-      "memory"
      ]
     },
     {
@@ -3950,12 +3968,95 @@
    "merged": [
     {
      "date": "2026-12-04",
+     "key": "#839",
+     "title": "Update the vendored Ryujinx translator with five Ampere fixes",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/839"
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#838",
+     "title": "Report Horizon upgrade and application error codes on Android",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/838"
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#837",
+     "title": "Resolve automatic IDs for Android local-wireless scans",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/837"
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#836",
+     "title": "Preserve encoded sRGB colors in Android frame generation",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/836",
+     "why": [
+      "qualcomm-driver",
+      "frame-generation",
+      "\"frame generation\""
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#835",
+     "title": "Preserve direct triangle-list restart on Android Vulkan",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/835"
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#834",
+     "title": "Track writes across overlapping NVN pool pages",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/834"
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#833",
+     "title": "Pad vertex inputs for split single-stage BNSH shaders",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/833"
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#832",
+     "title": "Port exclusive exchange, jump-table and sideways Joy-Con fixes",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/832"
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#831",
+     "title": "Select complete Switch 2 updates and fix Unreal shader discovery",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/831"
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#830",
+     "title": "Record Yoshi Android coverage and preserve alignment fault reports",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/830"
+    },
+    {
+     "date": "2026-12-04",
      "key": "#828",
      "title": "Fix Android shader publishing and Vulkan replay",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/828",
      "why": [
       "\"occlusion\"",
       "\"pipeline cache\""
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#818",
+     "title": "Move small file-backed pools without waiting for flash on the game's thread",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/818",
+     "why": [
+      "\"RAM saver\""
+     ]
+    },
+    {
+     "date": "2026-12-04",
+     "key": "#816",
+     "title": "Keep the game's own black screen on a two-screen phone's other display",
+     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/816",
+     "why": [
+      "memory"
      ]
     },
     {
@@ -4062,84 +4163,6 @@
      "key": "#802",
      "title": "Enable Vulkan primitive restart only on supported topologies",
      "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/802"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#801",
-     "title": "Preserve the NVN window origin through Android presentation",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/801"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#800",
-     "title": "Follow display rotation for phone motion while playing",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/800"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#799",
-     "title": "Keep the game frame fence on generated Vulkan presents",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/799"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#798",
-     "title": "Clean up partial RomFS files when packing fails",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/798"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#797",
-     "title": "Fix NVN command-memory exhaustion in Pokémon Legends: Arceus",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/797"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#796",
-     "title": "Fix Mario Kart 8 Deluxe flicker and missing Arceus characters on Android",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/796",
-     "why": [
-      "\"flicker\""
-     ]
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#788",
-     "title": "Port the Metroid Prime 4 profile to Android",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/788"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#671",
-     "title": "Fire Emblem Fortune's Weave: 21:9 and wider, World Map roads at every shape (builds on #587)",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/671"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#651",
-     "title": "DRAGON BALL FighterZ (0100A250097F0000): playable on Android, at any picture shape",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/651"
-    },
-    {
-     "date": "2026-12-02",
-     "key": "#570",
-     "title": "Game profiles: fg_* rows for frame generation, and the engine choice",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/570",
-     "why": [
-      "\"frame generation\""
-     ]
-    },
-    {
-     "date": "2026-12-01",
-     "key": "#789",
-     "title": "Add qualified games to the Android experimental roster",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/789"
-    },
-    {
-     "date": "2026-12-01",
-     "key": "#787",
-     "title": "Bundle Duskbloods local online settings and regulation data on Android",
-     "url": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/787"
     }
    ],
    "name": "Banana Native",
@@ -4292,6 +4315,38 @@
    "read": true,
    "releases": [
     {
+     "date": "2026-12-05",
+     "files": 20,
+     "name": "Turnip v27.0.0-20261205-r3",
+     "notes": "⚠️ Automated build from Mesa main: checked by CI, not tested on a device. | Mesa | | | :--- | :--- | | Commit | d2ae4da | | Commit title | nv50/ci: add results for nv96 | | Vulkan version | Vulkan 1.4.368 | | Date | 2026-12-05 | Downloads | Driver | GPUs | X11 / AdrenoTools | Bannerlator Wayland | …",
+     "tag": "v27.0.0-20261205-r3",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r3"
+    },
+    {
+     "date": "2026-12-05",
+     "files": 20,
+     "name": "Turnip v27.0.0-20261205-r2",
+     "notes": "⚠️ Automated build from Mesa main: checked by CI, not tested on a device. | Mesa | | | :--- | :--- | | Commit | a3951e6 | | Commit title | jay: Get rid of the jay_emit_barrier helper | | Vulkan version | Vulkan 1.4.368 | | Date | 2026-12-05 | Downloads | Driver | GPUs | X11 / AdrenoTools | …",
+     "tag": "v27.0.0-20261205-r2",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205-r2"
+    },
+    {
+     "date": "2026-12-05",
+     "files": 20,
+     "name": "Turnip v27.0.0-20261205",
+     "notes": "⚠️ Automated build from Mesa main: checked by CI, not tested on a device. | Mesa | | | :--- | :--- | | Commit | 8d2f221 | | Commit title | anv: dispatch DPAS shaders in Y order on Xe3+ | | Vulkan version | Vulkan 1.4.368 | | Date | 2026-12-04 | Downloads | Driver | GPUs | X11 / AdrenoTools | …",
+     "tag": "v27.0.0-20261205",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261205"
+    },
+    {
+     "date": "2026-12-04",
+     "files": 20,
+     "name": "Turnip v27.0.0-20261204-r2",
+     "notes": "⚠️ Automated build from Mesa main: checked by CI, not tested on a device. | Mesa | | | :--- | :--- | | Commit | 3cab375 | | Commit title | vulkan/runtime: Mark BVH build pipelines as internal | | Vulkan version | Vulkan 1.4.368 | | Date | 2026-12-04 | Downloads | Driver | GPUs | X11 / AdrenoTools | …",
+     "tag": "v27.0.0-20261204-r2",
+     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261204-r2"
+    },
+    {
      "date": "2026-12-04",
      "files": 20,
      "name": "Turnip v27.0.0-20261204",
@@ -4338,43 +4393,11 @@
      "notes": "⚠️ Automated build from Mesa main: checked by CI, not tested on a device. | Mesa | | | :--- | :--- | | Commit | ea263ee | | Commit title | llvmpipe: align format cache, vertex buffer, and context to cache line size | | Vulkan version | Vulkan 1.4.368 | | Date | 2026-11-29 | Downloads | Driver | …",
      "tag": "v27.0.0-20261130-r2",
      "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261130-r2"
-    },
-    {
-     "date": "2026-11-30",
-     "files": 16,
-     "name": "Turnip v27.0.0-20261130",
-     "notes": "⚠️ Automated build from Mesa main: checked by CI, not tested on a device. ❌ The Wayland build of A8xx didn't build this run. Its X11 zip is fine. ❌ The Wayland build of Banners-AIO didn't build this run. Its X11 zip is fine. ❌ The Linux build of A8xx didn't build this run. Its X11 zip is fine. ❌ …",
-     "tag": "v27.0.0-20261130",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261130"
-    },
-    {
-     "date": "2026-11-29",
-     "files": 16,
-     "name": "Turnip v27.0.0-20261129-r3",
-     "notes": "⚠️ Automated build from Mesa main: checked by CI, not tested on a device. ❌ The Wayland build of A8xx didn't build this run. Its X11 zip is fine. ❌ The Wayland build of Banners-AIO didn't build this run. Its X11 zip is fine. ❌ The Linux build of A8xx didn't build this run. Its X11 zip is fine. ❌ …",
-     "tag": "v27.0.0-20261129-r3",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261129-r3"
-    },
-    {
-     "date": "2026-11-29",
-     "files": 16,
-     "name": "Turnip v27.0.0-20261129-r2",
-     "notes": "⚠️ Automated build from Mesa main: checked by CI, not tested on a device. ❌ The Wayland build of A8xx didn't build this run. Its X11 zip is fine. ❌ The Wayland build of Banners-AIO didn't build this run. Its X11 zip is fine. ❌ The Linux build of A8xx didn't build this run. Its X11 zip is fine. ❌ …",
-     "tag": "v27.0.0-20261129-r2",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261129-r2"
-    },
-    {
-     "date": "2026-11-29",
-     "files": 16,
-     "name": "Turnip v27.0.0-20261129",
-     "notes": "⚠️ Automated build from Mesa main: checked by CI, not tested on a device. ❌ The Wayland build of A8xx didn't build this run. Its X11 zip is fine. ❌ The Wayland build of Banners-AIO didn't build this run. Its X11 zip is fine. ❌ The Linux build of A8xx didn't build this run. Its X11 zip is fine. ❌ …",
-     "tag": "v27.0.0-20261129",
-     "url": "https://github.com/The412Banner/Banners-Turnip/releases/tag/v27.0.0-20261129"
     }
    ],
    "repo": {
     "default_branch": "A8xx",
-    "pushed": "2026-12-04",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -7034,6 +7057,28 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-05",
+     "key": "#15089",
+     "kind": "pull",
+     "state": "open",
+     "title": "AudioCommon: Remove OpenSLESStream in favor of just using Cubeb on Android.",
+     "url": "https://github.com/dolphin-emu/dolphin/pull/15089",
+     "why": [
+      "\"Android\""
+     ]
+    },
+    {
+     "date": "2026-12-05",
+     "key": "#15062",
+     "kind": "pull",
+     "state": "open",
+     "title": "Replace mbedTLS with wolfSSL",
+     "url": "https://github.com/dolphin-emu/dolphin/pull/15062",
+     "why": [
+      "\"Android\""
+     ]
+    },
+    {
      "date": "2026-12-02",
      "key": "#15078",
      "kind": "pull",
@@ -7042,17 +7087,6 @@
      "url": "https://github.com/dolphin-emu/dolphin/pull/15078",
      "why": [
       "memory"
-     ]
-    },
-    {
-     "date": "2026-11-29",
-     "key": "#15062",
-     "kind": "pull",
-     "state": "open",
-     "title": "Replace mbedTLS with wolfSSL",
-     "url": "https://github.com/dolphin-emu/dolphin/pull/15062",
-     "why": [
-      "\"Android\""
      ]
     },
     {
@@ -7203,15 +7237,6 @@
       "\"Snapdragon\"",
       "\"Android\""
      ]
-    },
-    {
-     "date": "2026-11-04",
-     "key": "#14794",
-     "title": "Android: Use TitleDatabase for game list",
-     "url": "https://github.com/dolphin-emu/dolphin/pull/14794",
-     "why": [
-      "\"Android\""
-     ]
     }
    ],
    "name": "Dolphin",
@@ -7221,7 +7246,7 @@
    "releases": [],
    "repo": {
     "default_branch": "master",
-    "pushed": "2026-12-04",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [
@@ -8562,15 +8587,6 @@
      "why": [
       "memory"
      ]
-    },
-    {
-     "date": "2026-11-11",
-     "key": "#284",
-     "title": "bench_android.py counts a death only when a second check confirms it, so a run no longer force-stops a live game on a device out of memory",
-     "url": "https://github.com/enjoyerofslop/droidplay-core/pull/284",
-     "why": [
-      "memory"
-     ]
     }
    ],
    "name": "droidplay-core",
@@ -9170,7 +9186,7 @@
    ],
    "repo": {
     "default_branch": "master",
-    "pushed": "2026-12-03",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -9362,46 +9378,7 @@
   },
   "eden-emu-eden": {
    "commits": {},
-   "files": {
-    "master:docs/user/Architectures.md": {
-     "cited_in": [
-      "research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md",
-      "research/12-fold7-heat-fix/sources.md"
-     ],
-     "commit": "e9661b2a017c",
-     "date": "2026-11-12",
-     "path": "docs/user/Architectures.md",
-     "ref": "master",
-     "status": "ok",
-     "title": "[docs]: intel macs are not supported (#4691)",
-     "url": "https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Architectures.md"
-    },
-    "master:docs/user/Graphics.md": {
-     "cited_in": [
-      "research/adreno-830/notes/emulator-ecosystem.md"
-     ],
-     "commit": "8b4416b256f9",
-     "date": "2026-11-13",
-     "path": "docs/user/Graphics.md",
-     "ref": "master",
-     "status": "ok",
-     "title": "[docs] miscellaneous typo fixes (#4681)",
-     "url": "https://git.eden-emu.dev/eden-emu/eden/src/branch/master/docs/user/Graphics.md"
-    },
-    "master:src/common/settings.h": {
-     "cited_in": [
-      "research/12-fold7-heat-fix/evidence/W8-what-the-emulation-community-does-about-heat.md",
-      "research/12-fold7-heat-fix/sources.md"
-     ],
-     "commit": "5274828c9c9c",
-     "date": "2026-11-16",
-     "path": "src/common/settings.h",
-     "ref": "master",
-     "status": "ok",
-     "title": "[network] Remove old multiplayer JWT/auth/token code and fix a few bugs (#4731)",
-     "url": "https://git.eden-emu.dev/eden-emu/eden/src/branch/master/src/common/settings.h"
-    }
-   },
+   "files": {},
    "forge": "forgejo",
    "items": {
     "#4587": {
@@ -9423,26 +9400,6 @@
      "state": "open",
      "title": "[video_core] preserve occlusion query publication order",
      "url": "https://git.eden-emu.dev/eden-emu/eden/pulls/4736"
-    },
-    "#4759": {
-     "cited_in": [
-      "research/objects/sources.md"
-     ],
-     "date": "2026-11-30",
-     "kind": "pull",
-     "state": "open",
-     "title": "[video_core] Fence counter reports left over at the end of a command list",
-     "url": "https://git.eden-emu.dev/eden-emu/eden/pulls/4759"
-    },
-    "#4807": {
-     "cited_in": [
-      "research/objects/sources.md"
-     ],
-     "date": "2026-12-03",
-     "kind": "pull",
-     "state": "open",
-     "title": "[texture_cache] async ASTC-decode writes to an image already removed",
-     "url": "https://git.eden-emu.dev/eden-emu/eden/pulls/4807"
     }
    },
    "label": "doc",
@@ -9535,8 +9492,6 @@
     }
    ],
    "repo": {
-    "default_branch": "master",
-    "pushed": "2026-12-04",
     "status": "ok"
    },
    "tags": [],
@@ -10119,30 +10074,6 @@
      "why": [
       "\"arm64ec\""
      ]
-    },
-    {
-     "date": "2026-11-04",
-     "key": "#6099",
-     "kind": "issue",
-     "state": "closed",
-     "title": "[Overwatch] Loader fails on ARM64EC and x86-64 under FEX",
-     "url": "https://github.com/FEX-Emu/FEX/issues/6099",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-11-04",
-     "key": "#6098",
-     "kind": "issue",
-     "state": "open",
-     "title": "[PGA TOUR 2K25]: ARM64EC: access violation on an invalid managed pointer, or hang at course load (FEX-2607)",
-     "url": "https://github.com/FEX-Emu/FEX/issues/6098",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
     }
    ],
    "merged": [
@@ -10287,6 +10218,13 @@
    "read": true,
    "releases": [
     {
+     "date": "2026-12-04",
+     "name": "FEX Release FEX-2612",
+     "notes": "Read the blog post at FEX-Emu's Site! It's the end of the year and we have a new release to gift you. A lot of random bug hunting this month so let's see what changed! Bunches of random JIT stuff Big news on the JIT front this month. This month we added support for the AVX-IFMA, AVX-VNNI-INT8, and …",
+     "tag": "FEX-2612",
+     "url": "https://github.com/FEX-Emu/FEX/releases/tag/FEX-2612"
+    },
+    {
      "date": "2026-11-11",
      "name": "FEX Release FEX-2611.1",
      "notes": "This is just a minor stable release bump. Raw changes 5e18ae0dd FEXRootFSFetcher: Fixes Config setting 0ec72ac1a ImageTracker: Actually wire up config option for Volatile Metadata 16233b3b6 Windows: Fixes forced assert 01bcd23c8 CPUID: Fixes crash in CPUID 8f8c19f00 InstcountCI: Update 6c0dcff0c …",
@@ -10348,18 +10286,11 @@
      "notes": "Read the blog post at FEX-Emu's Site! Welcome back, take off your shoes and relax, it's been a while since our last release. With all of the regression hunting sorted out, we now have around two months worth of changes to go over. Let's jump in to some of the changes that happened! Steamwebhelper …",
      "tag": "FEX-2603",
      "url": "https://github.com/FEX-Emu/FEX/releases/tag/FEX-2603"
-    },
-    {
-     "date": "2026-01-07",
-     "name": "FEX Release FEX-2601",
-     "notes": "Read the blog post at FEX-Emu's Site! As the developers awaken from their holiday induced hiberation, another release is upon us in the new year! Let's see what we managed to implement before hibernation snuck up on us. Update thunks for Vulkan 1.4.337 This update is fairly important as Proton and …",
-     "tag": "FEX-2601",
-     "url": "https://github.com/FEX-Emu/FEX/releases/tag/FEX-2601"
     }
    ],
    "repo": {
     "default_branch": "main",
-    "pushed": "2026-12-03",
+    "pushed": "2026-12-04",
     "status": "ok"
    },
    "tags": [],
@@ -10986,12 +10917,12 @@
       "research/fps/notes/gtav-gamenative-state.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "3a528351fdf4",
-     "date": "2026-12-03",
+     "commit": "7230fa92a6d2",
+     "date": "2026-12-05",
      "path": "app/src/main/java/app/gamenative/PrefManager.kt",
      "ref": "master",
      "status": "ok",
-     "title": "feat: In-Game Upscaling Support (FSR 4.1 Lite, SGSR 2, XeSS 3.0, FSR 3.1), thanks NeuralScale (#2554)",
+     "title": "Membership: keep the paid sign-in code when the plans dialog closes (#2569)",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/app/gamenative/PrefManager.kt"
     },
     "master:app/src/main/java/app/gamenative/display/GameNativeDrm.kt": {
@@ -11351,12 +11282,12 @@
       "research/fps/notes/gtav-translation-stack.md",
       "research/fps/notes/verification/gtav-translation-stack.verify.md"
      ],
-     "commit": "f674209e7dc2",
-     "date": "2026-12-03",
+     "commit": "41de9fdb3200",
+     "date": "2026-12-05",
      "path": "app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java",
      "ref": "master",
      "status": "ok",
-     "title": "Code maps: one more record kind for Mono and .NET games (#2560)",
+     "title": "neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 backends, and reach the NPU with FSR 4.1.1 on supported devices …",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/java/com/winlator/xenvironment/components/BionicProgramLauncherComponent.java"
     },
     "master:app/src/main/java/com/winlator/xserver/extensions/PresentExtension.java": {
@@ -11392,12 +11323,12 @@
       "research/fps/notes/gtav-gamenative-state.md",
       "research/fps/notes/verification/gtav-gamenative-state.verify.md"
      ],
-     "commit": "764a26b94b99",
-     "date": "2026-12-03",
+     "commit": "41de9fdb3200",
+     "date": "2026-12-05",
      "path": "app/src/main/res/values/strings.xml",
      "ref": "master",
      "status": "ok",
-     "title": "Capitalize Anti-Cheat as a feature name (#2561)",
+     "title": "neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 backends, and reach the NPU with FSR 4.1.1 on supported devices …",
      "url": "https://github.com/utkarshdalal/GameNative/blob/master/app/src/main/res/values/strings.xml"
     },
     "master:manifest.json": {
@@ -12420,6 +12351,24 @@
    ],
    "merged": [
     {
+     "date": "2026-12-05",
+     "key": "#2570",
+     "title": "Quick menu suspends the game again under headless Steam",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2570"
+    },
+    {
+     "date": "2026-12-05",
+     "key": "#2569",
+     "title": "Membership: keep the paid sign-in code when the plans dialog closes",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2569"
+    },
+    {
+     "date": "2026-12-05",
+     "key": "#2567",
+     "title": "neuralscale: fix titles behind a launcher, add Automatic mode, retire the XeSS and FSR 4.0 backends, and reach the NPU with FSR 4.1.1 on supported devices",
+     "url": "https://github.com/utkarshdalal/GameNative/pull/2567"
+    },
+    {
      "date": "2026-12-04",
      "key": "#2564",
      "title": "Ubisoft sign-in: a failed helper download can be retried",
@@ -12589,24 +12538,6 @@
      "key": "#2504",
      "title": "Optimize: a session too short to judge gives no verdict",
      "url": "https://github.com/utkarshdalal/GameNative/pull/2504"
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#2500",
-     "title": "Optimize: a declined fps hold moves on to the next step",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2500"
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#2494",
-     "title": "HTML5: tilemap seams on Mali, more Get AI help diagnostics",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2494"
-    },
-    {
-     "date": "2026-11-25",
-     "key": "#2492",
-     "title": "HTML5: Wendy Quest no longer hangs on the load screen",
-     "url": "https://github.com/utkarshdalal/GameNative/pull/2492"
     }
    ],
    "name": "GameNative",
@@ -12702,7 +12633,7 @@
    ],
    "repo": {
     "default_branch": "master",
-    "pushed": "2026-12-04",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -14368,12 +14299,12 @@
       "research/objects/05-upstream-work.md",
       "research/objects/sources.md"
      ],
-     "commit": "513ab8efe3ba",
-     "date": "2026-12-04",
+     "commit": "87fbefcd0d28",
+     "date": "2026-12-05",
      "path": "docs/SWITCHES.md",
      "ref": "main",
      "status": "ok",
-     "title": "feat(perf): HL_SCHED_DETACH and HOS_FPS_CLOTH_60 on by default",
+     "title": "perf(vk): small render-target images wait longer in the pool (64 MB), the collection skips collect_mu when nothing is marked",
      "url": "https://github.com/Sacrappy/HeyListen/blob/main/docs/SWITCHES.md"
     }
    },
@@ -14529,7 +14460,7 @@
    ],
    "repo": {
     "default_branch": "main",
-    "pushed": "2026-12-04",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -14543,12 +14474,12 @@
      "cited_in": [
       "research/13-banana-native/design-patterns-and-engines/sources.md"
      ],
-     "commit": "aee5f5deb535",
-     "date": "2026-11-28",
+     "commit": "6802ad46d5dd",
+     "date": "2026-12-04",
      "path": "README.md",
      "ref": "nx2",
      "status": "ok",
-     "title": "docs: Hokkaido 0.8.0 release notes and README",
+     "title": "docs: Hokkaido 0.8.1 release notes; README links to Banana Native's new address",
      "url": "https://github.com/pavelgajdo/Hokkaido/blob/nx2/README.md"
     }
    },
@@ -14643,6 +14574,14 @@
    "read": true,
    "releases": [
     {
+     "date": "2026-12-04",
+     "files": 1,
+     "name": "Hokkaido 0.8.1",
+     "notes": "Hokkaido 0.8.1 A fix update to 0.8.0: smoother Pokémon Pokopia shadows on the Hokkaido engine, frontends such as ES-DE start Banana Native games on Banana Native, community fixes for the driver picker and the window filter, and more emulation fixes from Lichii. Tested on a Samsung Galaxy S26 …",
+     "tag": "android-0.8.1",
+     "url": "https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.8.1"
+    },
+    {
      "date": "2026-11-28",
      "files": 1,
      "name": "Hokkaido 0.8.0",
@@ -14714,19 +14653,11 @@
      "notes": "Hokkaido 0.6.2 Tested on a Samsung Galaxy S26 (Exynos 2600, Xclipse 960, 12 GB) and a Galaxy S24 (Exynos 2400, Xclipse 940, 8 GB), both on Android 17. Highlights · Fire Emblem: Fortune's Weave is playable. · The game's DLSS is replaced again on its current update. The replacement had stopped …",
      "tag": "android-0.6.2",
      "url": "https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.6.2"
-    },
-    {
-     "date": "2026-11-10",
-     "files": 1,
-     "name": "Hokkaido 0.6.1",
-     "notes": "Hokkaido 0.6.1 The first release under the new name: Lichii for Android is now Hokkaido - Switch 2 Emulator for Android. Your games, saves and settings carry over (the app ID is unchanged). Tested on a Samsung Galaxy S26 (Exynos 2600, Xclipse 960, 12 GB) and a Galaxy S24 (Exynos 2400, Xclipse 940, …",
-     "tag": "android-0.6.1",
-     "url": "https://github.com/pavelgajdo/Hokkaido/releases/tag/android-0.6.1"
     }
    ],
    "repo": {
     "default_branch": "nx2",
-    "pushed": "2026-11-28",
+    "pushed": "2026-12-04",
     "status": "ok"
    },
    "tags": [],
@@ -15703,7 +15634,7 @@
    ],
    "repo": {
     "default_branch": "main",
-    "pushed": "2026-11-03",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -18055,27 +17986,6 @@
      "title": "Game: Lavender plants fade out as Link approaches in Hyrule Field",
      "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/issues/2042"
     },
-    "#2736": {
-     "cited_in": [
-      "research/objects/sources.md"
-     ],
-     "date": "2026-11-28",
-     "kind": "pull",
-     "state": "merged",
-     "title": "fix(game): blend foliage impostor views on the performance path",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/pulls/2736"
-    },
-    "#2929": {
-     "cited_in": [
-      "research/objects/01-symptoms-causes-fixes.md",
-      "research/objects/sources.md"
-     ],
-     "date": "2026-12-01",
-     "kind": "pull",
-     "state": "merged",
-     "title": "fix(vk): Grass distance reaches the short grass in Zora's Domain too, so its patches no longer pop in at 30 m",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/pulls/2929"
-    },
     "#584": {
      "cited_in": [
       "research/objects/sources.md"
@@ -18096,99 +18006,97 @@
    "read": true,
    "releases": [
     {
-     "date": "2026-12-04",
+     "date": "2026-12-05",
      "files": 17,
-     "name": "Longshot nightly-1089-d6e819e0",
+     "name": "Longshot nightly-1158-9af476a5",
      "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
      "prerelease": true,
-     "tag": "nightly-1089-d6e819e0",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1089-d6e819e0"
+     "tag": "nightly-1158-9af476a5",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1158-9af476a5"
+    },
+    {
+     "date": "2026-12-05",
+     "files": 17,
+     "name": "Longshot nightly-1123-2500534d",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "prerelease": true,
+     "tag": "nightly-1123-2500534d",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1123-2500534d"
+    },
+    {
+     "date": "2026-12-05",
+     "files": 17,
+     "name": "Longshot nightly-1119-7bc53f84",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "prerelease": true,
+     "tag": "nightly-1119-7bc53f84",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1119-7bc53f84"
+    },
+    {
+     "date": "2026-12-05",
+     "files": 17,
+     "name": "Longshot nightly-1118-3a0f7d8f",
+     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
+     "prerelease": true,
+     "tag": "nightly-1118-3a0f7d8f",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1118-3a0f7d8f"
     },
     {
      "date": "2026-12-04",
      "files": 17,
-     "name": "Longshot nightly-1080-ca830e89",
+     "name": "Longshot nightly-1117-f359e262",
      "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
      "prerelease": true,
-     "tag": "nightly-1080-ca830e89",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1080-ca830e89"
+     "tag": "nightly-1117-f359e262",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1117-f359e262"
     },
     {
      "date": "2026-12-04",
      "files": 17,
-     "name": "Longshot nightly-1077-f577a1ae",
+     "name": "Longshot nightly-1116-67fda193",
      "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
      "prerelease": true,
-     "tag": "nightly-1077-f577a1ae",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1077-f577a1ae"
+     "tag": "nightly-1116-67fda193",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1116-67fda193"
     },
     {
      "date": "2026-12-04",
      "files": 17,
-     "name": "Longshot nightly-1076-08a57248",
+     "name": "Longshot nightly-1115-f8b54338",
      "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
      "prerelease": true,
-     "tag": "nightly-1076-08a57248",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1076-08a57248"
+     "tag": "nightly-1115-f8b54338",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1115-f8b54338"
     },
     {
      "date": "2026-12-04",
      "files": 17,
-     "name": "Longshot nightly-1075-13da6f41",
+     "name": "Longshot nightly-1112-f7d6d3bf",
      "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
      "prerelease": true,
-     "tag": "nightly-1075-13da6f41",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1075-13da6f41"
+     "tag": "nightly-1112-f7d6d3bf",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1112-f7d6d3bf"
     },
     {
      "date": "2026-12-04",
      "files": 17,
-     "name": "Longshot nightly-1070-299ed5b7",
+     "name": "Longshot nightly-1109-a66fa5fc",
      "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
      "prerelease": true,
-     "tag": "nightly-1070-299ed5b7",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1070-299ed5b7"
+     "tag": "nightly-1109-a66fa5fc",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1109-a66fa5fc"
     },
     {
      "date": "2026-12-04",
      "files": 17,
-     "name": "Longshot nightly-1069-7c3c16f0",
+     "name": "Longshot nightly-1103-5dffd615",
      "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
      "prerelease": true,
-     "tag": "nightly-1069-7c3c16f0",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1069-7c3c16f0"
-    },
-    {
-     "date": "2026-12-04",
-     "files": 17,
-     "name": "Longshot nightly-1065-45d1863b",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
-     "prerelease": true,
-     "tag": "nightly-1065-45d1863b",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1065-45d1863b"
-    },
-    {
-     "date": "2026-12-03",
-     "files": 17,
-     "name": "Longshot nightly-1047-76092c5e",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
-     "prerelease": true,
-     "tag": "nightly-1047-76092c5e",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1047-76092c5e"
-    },
-    {
-     "date": "2026-12-03",
-     "files": 15,
-     "name": "Longshot nightly-1046-0aeb6858",
-     "notes": "🎮 To play, get the Longshot Launcher 🪟 Download the launcher for Windows 🐧 Download the launcher for Linux (AppImage) Windows without installing: portable zip · the launcher's newest nightly release Don't download the files below: they're the builder the launcher installs for you. --- …",
-     "prerelease": true,
-     "tag": "nightly-1046-0aeb6858",
-     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1046-0aeb6858"
+     "tag": "nightly-1103-5dffd615",
+     "url": "https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1103-5dffd615"
     }
    ],
    "repo": {
-    "default_branch": "main",
-    "pushed": "2026-12-04",
     "status": "ok"
    },
    "tags": [],
@@ -20053,7 +19961,9 @@
    "merged": [],
    "name": "oot-recompiled",
    "origin": "kit",
-   "problems": [],
+   "problems": [
+    "merged pull requests: HTTP 404"
+   ],
    "read": true,
    "releases": [],
    "repo": {
@@ -21609,6 +21519,19 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-05",
+     "key": "#160",
+     "kind": "pull",
+     "state": "open",
+     "title": "ntdll: Ignore attempts to set reserved CPSR bits.",
+     "url": "https://github.com/GameNative/proton-wine/pull/160",
+     "why": [
+      "adreno-830",
+      "\"FEX\"",
+      "\"SSBS\""
+     ]
+    },
+    {
      "date": "2026-12-03",
      "key": "#159",
      "kind": "pull",
@@ -21833,30 +21756,6 @@
      ]
     },
     {
-     "date": "2026-11-05",
-     "key": "#116",
-     "kind": "pull",
-     "state": "open",
-     "title": "winex11: bracket Life is Strange Remastered startup abort",
-     "url": "https://github.com/GameNative/proton-wine/pull/116",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
-     "date": "2026-11-04",
-     "key": "#115",
-     "kind": "pull",
-     "state": "open",
-     "title": "ntdll: capture bounded ARM64EC exception diagnostics for Midnight Suns",
-     "url": "https://github.com/GameNative/proton-wine/pull/115",
-     "why": [
-      "windows-arm",
-      "\"arm64ec\""
-     ]
-    },
-    {
      "date": "2026-10-13",
      "key": "#47",
      "kind": "pull",
@@ -22051,7 +21950,7 @@
    ],
    "repo": {
     "default_branch": "proton_11.0-3",
-    "pushed": "2026-12-03",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [
@@ -22756,6 +22655,17 @@
    "label": "doc",
    "matches": [
     {
+     "date": "2026-12-05",
+     "key": "#1188",
+     "kind": "issue",
+     "state": "open",
+     "title": "Game crash after reaching below hyrule castle in the beginning and crash just looped.",
+     "url": "https://github.com/Dittobyte/Recompia/issues/1188",
+     "why": [
+      "heat"
+     ]
+    },
+    {
      "date": "2026-11-28",
      "key": "#965",
      "kind": "issue",
@@ -22785,15 +22695,6 @@
      "why": [
       "frame-cap"
      ]
-    },
-    {
-     "date": "2026-11-24",
-     "key": "#915",
-     "title": "Fix FSR 3 missing from Linux releases",
-     "url": "https://github.com/Dittobyte/Recompia/pull/915",
-     "why": [
-      "frame-generation"
-     ]
     }
    ],
    "name": "recompia",
@@ -22801,6 +22702,30 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-05",
+     "files": 6,
+     "name": "Recompia 0.23.1 (build A: Amarok Hotfix a1)",
+     "notes": "Update: press Update in the launcher. No Set up again needed. Fixed · Zonith keeps its Play button after a Zonith or launcher update: the update is offered beside it instead of replacing it · Zonith's built game is still found after a setup run on another folder was cancelled, and its status no …",
+     "tag": "v0.23.1",
+     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.23.1"
+    },
+    {
+     "date": "2026-12-05",
+     "files": 2,
+     "name": "Sources of the GPL and LGPL components",
+     "notes": "The source code of the GPL and LGPL components the Recompia packages ship. Each version's release notes name the archives that version was built from.",
+     "tag": "sources",
+     "url": "https://github.com/Dittobyte/Recompia/releases/tag/sources"
+    },
+    {
+     "date": "2026-12-04",
+     "files": 12,
+     "name": "Recompia 0.23.0 (build A: Amarok)",
+     "notes": "Update: press Update in the launcher. No Set up again needed. Added · Mods page: rate community mods with thumbs up or down, without installing them. Counts update within a few minutes · Mods page: every community mod shows what the hub found about it (code that runs on your PC, game files it …",
+     "tag": "v0.23.0",
+     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.23.0"
+    },
     {
      "date": "2026-12-03",
      "files": 12,
@@ -22856,35 +22781,11 @@
      "notes": "Update: press Update in the launcher, then Set up again once (new hook sites; saves and shaders are kept, no shader is rebuilt). Everyone in a co-op session needs this version: an older build cannot join a newer one. Co-op saves from earlier versions keep working; story steps they lost are repaired …",
      "tag": "v0.21.0",
      "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.21.0"
-    },
-    {
-     "date": "2026-11-30",
-     "files": 12,
-     "name": "Recompia 0.20.1 (build X: Xerus Hotfix a1)",
-     "notes": "Update: press Update in the launcher, then Set up again once (the runtime is relinked; saves and shaders are kept, no shader is rebuilt). Everyone in a co-op group should update: the fix works best when every player has it. Fixed · Fixed co-op sessions getting stuck dropping and rejoining players …",
-     "tag": "v0.20.1",
-     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.20.1"
-    },
-    {
-     "date": "2026-11-30",
-     "files": 12,
-     "name": "Recompia 0.20.0 (build X: Xerus)",
-     "notes": "Update: press Update in the launcher, then Set up again once (new hook sites; saves and shaders are kept, no shader is rebuilt). Everyone in a co-op session needs this version: an older build cannot join a newer one. Highlights · Co-op story rebuilt: the host is the one source of the story for the …",
-     "tag": "v0.20.0",
-     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.20.0"
-    },
-    {
-     "date": "2026-11-30",
-     "files": 12,
-     "name": "Recompia 0.19.0 (build W: Wombat)",
-     "notes": "Update: press Update in the launcher, then Set up again once (the runtime is relinked; saves and shaders are kept, no shader is rebuilt). On Android, the app updates from inside it. Everyone in a co-op session needs this version: an older build cannot join a newer one. Highlights · No more black …",
-     "tag": "v0.19.0",
-     "url": "https://github.com/Dittobyte/Recompia/releases/tag/v0.19.0"
     }
    ],
    "repo": {
     "default_branch": "main",
-    "pushed": "2026-12-04",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -23047,6 +22948,23 @@
    "read": true,
    "releases": [
     {
+     "date": "2026-12-05",
+     "files": 3,
+     "name": "Nightly 0.13.0.2-dev.ge912788a",
+     "notes": "Changes since previous nightly (890687a8): · cicd: add workflow dispatch to all builds (e912788a) · build: update ccache to 1.2.27 (895e6dfd) · test: catch a settings reset failure in the title and console test destructors (c6a2915b) · fix(build): disable Tracy crash handler on non-Windows …",
+     "prerelease": true,
+     "tag": "nightly-20261205-e912788a",
+     "url": "https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261205-e912788a"
+    },
+    {
+     "date": "2026-12-04",
+     "files": 4,
+     "name": "v0.13.0",
+     "notes": "Summary This release fixes many kernel, XAM, GPU and macOS issues and adds new settings, input, and filesystem features. [!CAUTION] This release has breaking changes. Migration steps are at the bottom. Settings · A syntax error or invalid value in a setting file now logs a warning and keeps the …",
+     "tag": "v0.13.0",
+     "url": "https://github.com/rexglue/rexglue-sdk/releases/tag/v0.13.0"
+    },
+    {
      "date": "2026-12-04",
      "files": 3,
      "name": "Nightly 0.13.0-dev.g890687a8",
@@ -23116,29 +23034,11 @@
      "prerelease": true,
      "tag": "nightly-20261127-dd16b5f4",
      "url": "https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261127-dd16b5f4"
-    },
-    {
-     "date": "2026-11-26",
-     "files": 3,
-     "name": "Nightly 0.12.0-dev.gd0f5fccd",
-     "notes": "Changes since previous nightly (44b7fdc5): · fix(gpu): estimate the extent of unclipped draws on the CPU by default (d0f5fccd) · fix(kernel): find a recompiled module named through the game partition path (4dd9c9c1) · fix(xam): remap a bind to a privileged port to the port 10000 above it (e0add812) …",
-     "prerelease": true,
-     "tag": "nightly-20261126-d0f5fccd",
-     "url": "https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261126-d0f5fccd"
-    },
-    {
-     "date": "2026-11-22",
-     "files": 3,
-     "name": "Nightly 0.12.0-dev.g44b7fdc5",
-     "notes": "Changes since previous nightly (115171b4): · ci: install LLVM 22.1.8 for the Windows build (44b7fdc5) · fix(ui): apply numeric settings when editing ends in the settings overlay (5ac3d9f1) · fix(gpu): wait for Vulkan submission fences in chunks (0ea9f3b8) · fix(gpu): keep a texture outdated when …",
-     "prerelease": true,
-     "tag": "nightly-20261122-44b7fdc5",
-     "url": "https://github.com/rexglue/rexglue-sdk/releases/tag/nightly-20261122-44b7fdc5"
     }
    ],
    "repo": {
     "default_branch": "main",
-    "pushed": "2026-12-04",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -23190,6 +23090,14 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-05",
+     "files": 4,
+     "name": "Road Rash 64 Recompiled v1.5.1",
+     "notes": "Road Rash 64 Recompiled 1.5.1 · Extreme Traffic: up to 64 cars with denser, spaced encounters in solo Thrash, local multiplayer and online race setup. Big Game and Big Game Co-op retain their existing traffic rules. Ordinary traffic settings remain unchanged. · Traffic flow: crowded spawn locations …",
+     "tag": "v1.5.1",
+     "url": "https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.1"
+    },
     {
      "date": "2026-11-14",
      "files": 4,
@@ -23261,19 +23169,11 @@
      "notes": "What’s new in 1.4.2 · MK64 items — experimental: shells, bananas, mushrooms, Lightning, Star, Boo and more on imported tracks. A saved race option enables them; item cycling shares the weapon HUD. These items are still being tested, including the latest cycling, collision and Lightning visuals. · …",
      "tag": "v1.4.2",
      "url": "https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.4.2"
-    },
-    {
-     "date": "2026-09-26",
-     "files": 5,
-     "name": "Road Rash 64 Recompiled 1.4.1 Hotfix",
-     "notes": "A small follow-up to 1.4.0: · Player 1 profile names now carry into solo Thrash and new Big Game profiles. · Fixed keyboard control when entering Multiplayer without assigned controllers. · Fixed the 16:9 cap affecting ultrawide output and AI standings after crash recovery on imported tracks. · …",
-     "tag": "v1.4.1",
-     "url": "https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.4.1"
     }
    ],
    "repo": {
     "default_branch": "main",
-    "pushed": "2026-11-14",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -25391,36 +25291,36 @@
       "research/objects/04-test-and-diagnosis.md",
       "research/objects/sources.md"
      ],
-     "commit": "55bc8187c032",
-     "date": "2026-12-02",
+     "commit": "fb87554c763b",
+     "date": "2026-12-05",
      "path": "dm/games/0400486024DEC000/README.md",
      "ref": "main",
      "status": "ok",
-     "title": "Swap2-Native 0.2.1-beta: ports from Banana Native, nxnative and peanuts-native, Mario Kart World on Qualcomm 891.x, Yoshi's movie colours, profiles and shader …",
+     "title": "Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended games, the thermal cap on Android, and ports from Banana Native, …",
      "url": "https://github.com/mamcjr/Swap2-Native/blob/main/dm/games/0400486024DEC000/README.md"
     },
     "main:docs/reference/memory.md": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "55bc8187c032",
-     "date": "2026-12-02",
+     "commit": "fb87554c763b",
+     "date": "2026-12-05",
      "path": "docs/reference/memory.md",
      "ref": "main",
      "status": "ok",
-     "title": "Swap2-Native 0.2.1-beta: ports from Banana Native, nxnative and peanuts-native, Mario Kart World on Qualcomm 891.x, Yoshi's movie colours, profiles and shader …",
+     "title": "Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended games, the thermal cap on Android, and ports from Banana Native, …",
      "url": "https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/memory.md"
     },
     "main:docs/reference/nvn-objects.md": {
      "cited_in": [
       "research/objects/sources.md"
      ],
-     "commit": "55bc8187c032",
-     "date": "2026-12-02",
+     "commit": "fb87554c763b",
+     "date": "2026-12-05",
      "path": "docs/reference/nvn-objects.md",
      "ref": "main",
      "status": "ok",
-     "title": "Swap2-Native 0.2.1-beta: ports from Banana Native, nxnative and peanuts-native, Mario Kart World on Qualcomm 891.x, Yoshi's movie colours, profiles and shader …",
+     "title": "Swap2-Native 0.2.2-beta: a game file check for .nup games, a keep-alive service for suspended games, the thermal cap on Android, and ports from Banana Native, …",
      "url": "https://github.com/mamcjr/Swap2-Native/blob/main/docs/reference/nvn-objects.md"
     }
    },
@@ -25457,6 +25357,15 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-05",
+     "files": 3,
+     "name": "Swap2-Native 0.2.2-beta",
+     "notes": "Swap2-Native 0.2.2-beta A game file check for .nup games, a keep-alive service so a game in the background is not the first one Android closes, the thermal cap on Android, and another round of fixes from Banana Native, nxnative, peanuts-native, TOTKRecompAndroid and BOTWRecomp. Install over …",
+     "prerelease": true,
+     "tag": "v0.2.2-beta",
+     "url": "https://github.com/mamcjr/Swap2-Native/releases/tag/v0.2.2-beta"
+    },
     {
      "date": "2026-12-02",
      "files": 3,
@@ -25537,20 +25446,11 @@
      "prerelease": true,
      "tag": "v0.1.8.7-beta",
      "url": "https://github.com/mamcjr/Swap2-Native/releases/tag/v0.1.8.7-beta"
-    },
-    {
-     "date": "2026-11-15",
-     "files": 3,
-     "name": "Swap2-Native 0.1.8.6-beta",
-     "notes": "Swap2-Native 0.1.8.6-beta A fix for memory the game gives back, from Banana Native 0.3.24. Nothing changes on the screen. Install over 0.1.8.5-beta (or any 0.1.5-beta and later). Games, packs, mods and saves are kept. Nothing is prepared again. Fixed · Memory map entries that piled up while a game …",
-     "prerelease": true,
-     "tag": "v0.1.8.6-beta",
-     "url": "https://github.com/mamcjr/Swap2-Native/releases/tag/v0.1.8.6-beta"
     }
    ],
    "repo": {
     "default_branch": "main",
-    "pushed": "2026-12-02",
+    "pushed": "2026-12-05",
     "status": "ok"
    },
    "tags": [],
@@ -26751,19 +26651,7 @@
     }
    },
    "label": "doc",
-   "matches": [
-    {
-     "date": "2026-07-15",
-     "key": "#98",
-     "kind": "issue",
-     "state": "closed",
-     "title": "Graphical artifacts and image tearing on Snapdragon 8 Elite (Adreno 8xx) / One UI",
-     "url": "https://github.com/SansNope/UnleashedRecomp-Android/issues/98",
-     "why": [
-      "adreno-830"
-     ]
-    }
-   ],
+   "matches": [],
    "merged": [],
    "name": "unleashed-recomp-android",
    "origin": "kit",
@@ -27682,15 +27570,6 @@
      "why": [
       "\"sparse\""
      ]
-    },
-    {
-     "date": "2026-11-05",
-     "key": "#3453",
-     "title": "vkd3d-common: Fall back to numeric Unreal Engine product versions.",
-     "url": "https://github.com/HansKristian-Work/vkd3d-proton/pull/3453",
-     "why": [
-      "\"Turnip\""
-     ]
     }
    ],
    "name": "vkd3d-proton",
@@ -27698,6 +27577,14 @@
    "problems": [],
    "read": true,
    "releases": [
+    {
+     "date": "2026-12-04",
+     "files": 1,
+     "name": "Version 3.2",
+     "notes": "This version marks some major changes to the backend and is light on features and performance changes. Descriptor heap now default This is now default across the board. The older descriptor buffer path is still well supported, and will be supported for the foreseeable future behind a …",
+     "tag": "v3.2",
+     "url": "https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v3.2"
+    },
     {
      "date": "2026-10-28",
      "files": 1,
@@ -27769,14 +27656,6 @@
      "notes": "Features · Implement support for NVIDIA Reflex through VK_NV_low_latency2. Thanks to NVIDIA for contributing implementation · Implement D3D12 render pass API (tier 0) · Implement ID3D12DeviceRemovedExtendedDataSettings stubs. Fixes some games that rely on this existing · Implement …",
      "tag": "v2.12",
      "url": "https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v2.12"
-    },
-    {
-     "date": "2023-12-15",
-     "files": 1,
-     "name": "Version 2.11.1",
-     "notes": "This release is a minor bug-fix release before the holidays. · Implement COLOR -> STENCIL fallback copy on NVIDIA · Implement SM 6.6 ResourceDescriptorHeap[] + UAV counters correctly on RADV · Fix bugged implementation of DXBC resinfo instruction, affecting Avatar: Frontiers of Pandora · Fix memory …",
-     "tag": "v2.11.1",
-     "url": "https://github.com/HansKristian-Work/vkd3d-proton/releases/tag/v2.11.1"
     }
    ],
    "repo": {
@@ -28623,10 +28502,15 @@
    "releases": [],
    "repo": {
     "default_branch": "master",
-    "pushed": "2026-12-03",
+    "pushed": "2026-12-04",
     "status": "ok"
    },
    "tags": [
+    {
+     "date": "2026-12-04",
+     "tag": "wine-12.0-rc1",
+     "url": "https://github.com/wine-mirror/wine/releases/tag/wine-12.0-rc1"
+    },
     {
      "date": "2026-11-27",
      "tag": "wine-11.23",
@@ -28638,7 +28522,6 @@
      "url": "https://github.com/wine-mirror/wine/releases/tag/wine-11.22"
     },
     {
-     "date": "2026-10-30",
      "tag": "wine-11.21",
      "url": "https://github.com/wine-mirror/wine/releases/tag/wine-11.21"
     },
@@ -28665,10 +28548,6 @@
     {
      "tag": "wine-11.15",
      "url": "https://github.com/wine-mirror/wine/releases/tag/wine-11.15"
-    },
-    {
-     "tag": "wine-11.14",
-     "url": "https://github.com/wine-mirror/wine/releases/tag/wine-11.14"
     }
    ],
    "tier": "b",

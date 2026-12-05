@@ -6,6 +6,8 @@
 
 ## Releases
 
+- [**v1.5.1**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.1) “Road Rash 64 Recompiled v1.5.1” · 5 Dec 2026 · 4 files
+  - Road Rash 64 Recompiled 1.5.1 · Extreme Traffic: up to 64 cars with denser, spaced encounters in solo Thrash, local multiplayer and online race setup. Big Game and Big Game Co-op retain their existing traffic rules. Ordinary traffic settings remain unchanged. · Traffic flow: crowded spawn locations …
 - [**v1.5.0**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.5.0) “Road Rash 64 Recompiled 1.5.0” · 14 Nov 2026 · 4 files
   - Road Rash 64 Recompiled 1.5.0 SDL3, renderer SIMD improvements, traffic lifecycle fixes, and fixes for imported-course startup recovery, music menus and co-op cameras. What's changed · SDL3: SDL 3.4.16 now handles windowing, audio, controllers and menus. · Renderer SIMD: AVX2 kernels are selected …
 - [**v1.4.9**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.4.9) “Road Rash 64 Recompiled 1.4.9” · 5 Nov 2026 · 4 files
@@ -24,8 +26,6 @@
   - What's new in 1.4.3 · Big Game progress: Insanity bonus-level progress and save labels now persist across restarts. The original ending plays once while completed races remain available for earning bike money. · Rival motorcycle audio: stronger nearby engines, greater audible range, improved …
 - [**v1.4.2**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.4.2) “Road Rash 64 Recompiled 1.4.2” · 29 Sep 2026 · 5 files
   - What’s new in 1.4.2 · MK64 items — experimental: shells, bananas, mushrooms, Lightning, Star, Boo and more on imported tracks. A saved race option enables them; item cycling shares the weapon HUD. These items are still being tested, including the latest cycling, collision and Lightning visuals. · …
-- [**v1.4.1**](https://github.com/linkssy2/RoadRash64Recompiled/releases/tag/v1.4.1) “Road Rash 64 Recompiled 1.4.1 Hotfix” · 26 Sep 2026 · 5 files
-  - A small follow-up to 1.4.0: · Player 1 profile names now carry into solo Thrash and new Big Game profiles. · Fixed keyboard control when entering Multiplayer without assigned controllers. · Fixed the 16:9 cap affecting ultrawide output and AI standings after crash recovery on imported tracks. · …
 
 ## Pull requests and issues the research follows
 
