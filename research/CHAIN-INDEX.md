@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 12; not cited: 4.
-- Sections: 263; in the chain: 102; not cited yet: 161.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 5 ready to fold in, 12 need a label first, 135 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- Sections: 263; in the chain: 151; not cited yet: 112.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 2 need a label first, 103 staged in `chain-inbox/` (read, waiting to be folded in), 7 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -49,55 +49,55 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Fold 7 PC & Console Gaming — Round 2: Cutting-Edge Fixes, Build-vs-Use Verdict and Roadmap
 - **Labels used:** [other] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D1.29
 
 | Section | Chain lines |
 |---|---|
 | TL;DR | D1.22 |
-| 1. Bottom line: the best current stack | **not cited yet**; staged as research-link13-01 |
+| 1. Bottom line: the best current stack | (the file as a whole) |
 | 2. Adreno 830 driver: state of the art | (inside it) |
 | · 2.1 Upstream Mesa (Turnip) | D12.310 |
 | · 2.2 Community Turnip builds (A8xx), November 2026 | D12.311 |
 | · 2.3 Qualcomm's proprietary driver | D1.26 |
-| · 2.4 Wrappers and architectures | **not cited yet**; staged as KCD7, KCD8 |
-| · 2.5 OEM differences (Samsung) | **not cited yet**; staged as KBD6, KBD7, KBD8 |
-| · 2.6 Recommended driver order for the Fold 7 | **not cited yet**; staged as KCD9 |
+| · 2.4 Wrappers and architectures | (the file as a whole) |
+| · 2.5 OEM differences (Samsung) | (the file as a whole) |
+| · 2.6 Recommended driver order for the Fold 7 | (the file as a whole) |
 | · 2.7 What you could build or contribute (drivers) | D12.311 |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |
 | · 3.1 Failure modes → causes → fixes | D1.24 |
-| · 3.2 Best-known GTA V configuration (adapt to Fold 7) | **not cited yet**; staged as XAD1, XAD2 |
-| · 3.3 Why do the Magic V5 (83%) and S25 Edge (90%) beat the Fold 7 (67%) and S25 Ultra (62%)? | **not cited yet**; staged as KBL1 |
-| · 3.4 Thermal management | **not cited yet**; staged as research-link5-01 |
-| · 3.5 Test matrix to work through | **not cited yet**; staged as research-link13-01 |
-| 4. CPU translation ("translation of the simulation") | **not cited yet**; staged as KMD5, TVD6, UXD1, UXD2 … |
-| · 4.1 State of the art (late 2026) | **not cited yet**; staged as TVD6, UXD1, UXD8 |
-| · 4.2 ARM64EC | **not cited yet**; staged as YBD7 |
-| · 4.3 Memory ordering (TSO) | **not cited yet**; staged as VUD12 |
-| · 4.4 Persistent caches / ahead-of-time translation | **not cited yet**; staged as UXD2, UXD3 |
-| · 4.5 Android-side tuning without root | **not cited yet**; staged as KMD5 |
-| · 4.6 Game-side CPU load | **not cited yet**; staged as research-nolink |
-| · 4.7 Realistic ceiling | **not cited yet**; staged as research-link13-01 |
+| · 3.2 Best-known GTA V configuration (adapt to Fold 7) | (the file as a whole) |
+| · 3.3 Why do the Magic V5 (83%) and S25 Edge (90%) beat the Fold 7 (67%) and S25 Ultra (62%)? | (the file as a whole) |
+| · 3.4 Thermal management | (the file as a whole) |
+| · 3.5 Test matrix to work through | (the file as a whole) |
+| 4. CPU translation ("translation of the simulation") | (the file as a whole) |
+| · 4.1 State of the art (late 2026) | (the file as a whole) |
+| · 4.2 ARM64EC | (the file as a whole) |
+| · 4.3 Memory ordering (TSO) | (the file as a whole) |
+| · 4.4 Persistent caches / ahead-of-time translation | (the file as a whole) |
+| · 4.5 Android-side tuning without root | (the file as a whole) |
+| · 4.6 Game-side CPU load | (the file as a whole) |
+| · 4.7 Realistic ceiling | (the file as a whole) |
 | 5. NFL Street Reborn on the Fold 7 | (inside it) |
 | · 5.1 What Reborn v3.0 is (official sources) | D1.27 |
 | · 5.2 Android status | D1.27 |
-| · 5.3 Step-by-step (✅ verified by a source · ⚠️ unverified) | **not cited yet**; staged as KGD5, KGD6, KGD7 |
+| · 5.3 Step-by-step (✅ verified by a source · ⚠️ unverified) | (the file as a whole) |
 | · 5.4 Fallbacks | D1.27 |
 | 6. Build vs. use: the verdict | (inside it) |
-| · 6.1 Survey of the cutting edge | **not cited yet**; staged as UZD4, UZD5, UZD6 |
+| · 6.1 Survey of the cutting edge | (the file as a whole) |
 | · 6.2 The hybrid idea: profile-guided ahead-of-time translation on top of FEX | D1.22 |
 | · 6.3 Comparison | D1.22 |
 | 7. Ranked build roadmap | D1.23 |
 | · Harness sketch (Rank 1) | (by its parent section) |
 | 8. Risks, legal notes and open questions | (inside it) |
 | · 8.1 Legal landscape (general information, not legal advice) | D1.26 |
-| · 8.2 Open questions (could not be verified) | **not cited yet**; staged as research-link10 |
-| Sources | **not cited yet** |
+| · 8.2 Open questions (could not be verified) | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### 03-running-recompiled-ports-and-open-questions.md
 
 - **Title:** Report 03: Running Recompiled PC Ports on the Galaxy Z Fold 7, and Closing the Open Questions
 - **Labels used:** none
-- **Cited as a whole by:** D1.5, D1.15, D4.41
+- **Cited as a whole by:** D1.5, D1.15, D4.41, D12.317
 
 | Section | Chain lines |
 |---|---|
@@ -353,36 +353,36 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Stale statements fixed: what newer work overturned, and where it was corrected
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D13.263
 
 | Section | Chain lines |
 |---|---|
-| Stale statements fixed on 5 December 2026 (late): the fact-check of the merged tree | **not cited yet** |
-| Stale statements fixed on 5 December 2026 (evening): the wave check and the battery line | **not cited yet** |
-| Stale statements fixed on 5 December 2026: the merge of the session branches | **not cited yet** |
-| Stale statements fixed on 5 December 2026: the owner's Fold 7 and other people's Fold 7s | **not cited yet** |
+| Stale statements fixed on 5 December 2026 (late): the fact-check of the merged tree | (the file as a whole) |
+| Stale statements fixed on 5 December 2026 (evening): the wave check and the battery line | (the file as a whole) |
+| Stale statements fixed on 5 December 2026: the merge of the session branches | (the file as a whole) |
+| Stale statements fixed on 5 December 2026: the owner's Fold 7 and other people's Fold 7s | (the file as a whole) |
 | Stale statements fixed on 4 December 2026: corrections found by the queue's staging | D12.316 |
-| Stale statements fixed on 4 December 2026: the judge's golden set | **not cited yet**; staged as research-stale-fixed-ready |
-| Stale statements fixed on 4 December 2026: swap after a restart, the host's frame, the GPU cap over adb | **not cited yet** |
-| Stale statements fixed on 5 December 2026: the Banana Native hand-over ref | **not cited yet** |
-| Stale statements fixed on 5 December 2026: the probe's tiled line | **not cited yet** |
-| Stale statements fixed on 5 December 2026: the kit's CPU pass mark | **not cited yet** |
-| Stale statements fixed on 5 December 2026 by the exam's second sitting | **not cited yet** |
-| Stale statements fixed on 5 December 2026 by chain verify | **not cited yet** |
-| Stale statements fixed on 4 December 2026 by the grading of 4 Dec | **not cited yet** |
-| Stale statements fixed on 4 December 2026: the upstream check, build 5 and three kit fixes | **not cited yet** |
-| Stale statements fixed on 4 December 2026: the staged lines that touch L11.3 and D10.51 | **not cited yet** |
-| Stale statements fixed on 5 December 2026: five chain lines read again at their sources | **not cited yet** |
-| Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | **not cited yet**; staged as research-link7 |
-| Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | **not cited yet**; staged as WYD1, WYD2, WYD3, WYD4 … |
-| Stale statements fixed on 3 December 2026: the kit's tests on Windows | **not cited yet**; staged as research-nolink |
-| Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | **not cited yet**; staged as XAD3, XAD4, XAD6, XAD7 … |
-| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | **not cited yet**; staged as research-link16 |
+| Stale statements fixed on 4 December 2026: the judge's golden set | (the file as a whole) |
+| Stale statements fixed on 4 December 2026: swap after a restart, the host's frame, the GPU cap over adb | (the file as a whole) |
+| Stale statements fixed on 5 December 2026: the Banana Native hand-over ref | (the file as a whole) |
+| Stale statements fixed on 5 December 2026: the probe's tiled line | (the file as a whole) |
+| Stale statements fixed on 5 December 2026: the kit's CPU pass mark | (the file as a whole) |
+| Stale statements fixed on 5 December 2026 by the exam's second sitting | (the file as a whole) |
+| Stale statements fixed on 5 December 2026 by chain verify | (the file as a whole) |
+| Stale statements fixed on 4 December 2026 by the grading of 4 Dec | (the file as a whole) |
+| Stale statements fixed on 4 December 2026: the upstream check, build 5 and three kit fixes | (the file as a whole) |
+| Stale statements fixed on 4 December 2026: the staged lines that touch L11.3 and D10.51 | (the file as a whole) |
+| Stale statements fixed on 5 December 2026: five chain lines read again at their sources | (the file as a whole) |
+| Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | (the file as a whole) |
+| Stale statements fixed on 3 December 2026: the kit's tests on Windows | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | (the file as a whole) |
 | Stale statements fixed on 3 December 2026 by the research-track check | D16.7 |
-| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | **not cited yet**; staged as XBD1 |
-| Stale statements fixed on 3 December 2026 by the chain's source check | **not cited yet**; staged as XAD10, XAD5 |
-| Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December | **not cited yet**; staged as NND5 |
-| Stale statements fixed on 5 December 2026 (night): the fold-in | **not cited yet** |
+| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 by the chain's source check | (the file as a whole) |
+| Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December | (the file as a whole) |
+| Stale statements fixed on 5 December 2026 (night): the fold-in | (the file as a whole) |
 
 ### STATE.fixes.md
 
@@ -398,18 +398,18 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Current state: what is true now, what is done, what is open
 - **Labels used:** [F7] [F7-other] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D10.116, D18.84
 
 | Section | Chain lines |
 |---|---|
 | The phone (from its own logs) | D1.1, D1.13, D5.38, D5.39, D5.42, D7.26, D10.1, D10.14, D10.18, D11.12, D16.1, D17.31, D18.5, D19.1 |
-| The GPU and its drivers (report research/adreno-830/, 3 Dec; nothing new measured on the phone) | **not cited yet**; staged as WZD1, WZD2, WZD3, WZD4 |
+| The GPU and its drivers (report research/adreno-830/, 3 Dec; nothing new measured on the phone) | (the file as a whole) |
 | Each game | D6.25 |
 | Fixes, and whether they work | D13.44, D16.2, D16.35, D17.36 |
-| Decisions already made (do not reopen without new evidence) | **not cited yet**; staged as research-link7 |
-| Open items, in order | **not cited yet**; staged as research-link13-02 |
-| Stale statements fixed | **not cited yet** |
-| Housekeeping | **not cited yet**; staged as research-nolink |
+| Decisions already made (do not reopen without new evidence) | (the file as a whole) |
+| Open items, in order | (the file as a whole) |
+| Stale statements fixed | (the file as a whole) |
+| Housekeeping | (the file as a whole) |
 
 ### STATE.open-items.md
 

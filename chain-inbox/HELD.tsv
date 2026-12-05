@@ -1,4 +1,24 @@
 staged_id	date	reason
+BGD12	2026-12-05	A fact about what this session could reach (no Android 17 tag on aosp-mirror; googlesource blocked), not about the phone or its software; BGO3 keeps the open question
+BGO4	2026-12-05	Only upgrades BGD10 and BGD11's label from the LineageOS stand-in to the AOSP tag; decides nothing
+BTO1	2026-12-05	Decides nothing for V30, whose commit is fixed; whether mesa-tu8 is archived matters only for later V-numbers
+BXO4	2026-12-05	Decides nothing: it only re-pins D14.42 and a release-note quote
+FKL7	2026-12-05	Withdrawn by its own folder's audit of 5 Dec: the 900 MHz map is the low-battery one and run E's battery read 51-24 %; it also rests on a misreading of APC1
+FKO6	2026-12-05	Answered no by its own folder's audit of 5 Dec (the 900 MHz map is the low-battery one; run E's battery was 51-24 %); it tested FKL7, which is withdrawn
+GD106	2026-12-05	Too weak to fold: a cooler seller's blog caution resting on one YouTube comparison of two RedMagic runs on different dates; no figure or method the chain can use
+GD15	2026-12-05	Out of scope: the sec-thermistor driver on a Galaxy Note10, A71 and S25 says nothing the chain uses; the Fold 7's own board thermistors are staged as FKD9 (p1-sources)
+GD16	2026-12-05	Superseded: pa2q's thermistor nodes stood in for the Fold 7's, which are now read in the Fold 7's own board file (staged FKD9: sec-wf, -lp, -ap, -pa, -cp, -cf); its 'not known' is stale
+GD18	2026-12-05	Out of scope: a 2019 Galaxy S9+ log format (SDHMS 'ATC' lines); nothing rests on it and no Fold 7 line of the kind is known (GD17 covers the SIOP question)
+GD21	2026-12-05	Out of scope: older Samsung phones' HIDL thermal extension (Tab A7, S23); the Fold 7's AIDL HAL is GD8, and the extension bears on nothing the chain decides
+GD23	2026-12-05	Out of scope: Qualcomm's virtual-sensor driver on an SM8250 tree; the line itself says nothing links the Fold 7's SKIN to it
+GD30	2026-12-05	Out of scope: cpufreq_limit built on a Galaxy A71 and a Tab S9 Ultra adds nothing once the driver is read in the Fold 7's own source (staged FKD10) and in the S25's (chain D5.49)
+GD80	2026-12-05	Out of scope: the Galaxy Z Fold 6's vapour chamber size; the Fold 7 has none (chain D5.8, GD77), and nothing rests on the older model's
+GD82	2026-12-05	Out of scope: Panasonic's PGS sheet figures; which graphite grade the Fold 7 uses is unknown, so nothing on this phone follows from them
+GD87	2026-12-05	Assumed values only: the layer stack (0.55 mm glass at 1.05 W/(m·K), 0.15 mm adhesive, 0.30 mm steel) and the uniform air gap are assumptions with no Fold 7 value measured; the arithmetic is right (verify-T5), but nothing on this phone follows from it
+GD89	2026-12-05	Out of scope: a correction of Gemini's citation of a PinePhone battery model (its specific heat and electrochemical time constants); nothing about the Fold 7 follows
+GD95	2026-12-05	Repeats staged RD7 (4,706 MiB at 01:28 after the restart) and RD24 (3,610 MiB at run A's first frame), both p1-phone; only MemAvailable 2,732 MiB at the first frame (run A log line 412) is new, too little for a line
+GD99	2026-12-05	Out of scope: a leaked One UI 8 build's 12 GB RAM Plus option on a Galaxy Z Flip 6; the Fold 7's options are read in its own Settings, and nothing rests on it
+HC5	2026-12-05	answered by KL9: a thermal model is now fitted to the logs (p1-models), so 'until one is fitted' no longer holds
 JXD1	2026-12-05	out of scope: who writes freedreno decides nothing for the phone; and the counts depend on the cut-off (909 commits 1 Jun to 3 Dec by commit date here, gmail.com 134, against the staged 900 and 122), though Qualcomm's 274 (about 30 %) holds either way
 JXD2	2026-12-05	out of scope as a fact of its own: the commits are held (39ab13b615 and 5b2db4b8e3 in D15.22 and D12.132, 901c006e67 in D12.170, 2a1934e29b's prefix in D12.72); who wrote them decides nothing, and 'builders who also ship their own Turnips' is not shown in the source. Commits read and true at the pin
 KED2	2026-12-05	out of scope: a stale sentence in Mesa's docs ('a Vulkan 1.3 driver for Adreno 6xx GPUs', last changed 29 May 2024 by git log -L, not 9 Oct 2025 as staged, which is an author date of a later commit to the file) decides nothing; D12.108 holds what Turnip reports, read in the code
@@ -11,10 +31,15 @@ LDD3	2026-12-05	out of scope: the ir3 shader bisect tool is for driver developer
 LDD4	2026-12-05	out of scope: crashdec's gen8 support reads drm/msm crash dumps, not KGSL's (WJD6), so the phone gains nothing either way. Read and true at the pin (f0db87c0a4 cd 2026-11-20; not in 26.3-branchpoint or mesa-26.3.1; neither relnotes file names crashdec)
 LDD5	2026-12-05	out of scope: a NIR metadata fix whose commit names no symptom, game or GPU; nothing on the phone can be traced to it. Read and true at the pin (36c632c530 ad 2026-09-01, cd 2026-11-17, not in 26.3-branchpoint)
 LDD6	2026-12-05	out of scope: four common Vulkan runtime commits with no observed effect on this phone (Turnip on Android takes its swapchain from Android's loader, D12.137). Read and true at the pin (cd 11 Nov, 29 Nov, 30 Nov, 1 Dec 2026; none in 26.3-branchpoint or mesa-26.3.1)
+MD13	2026-12-05	A pointer to a folder (expert/), not one fact; its sections are staged one by one in the queue slices
+MD9	2026-12-05	A repository workflow fact (the source pool's schedule and its POOL_ENABLED switch): no link's reasoning rests on it, and CLAUDE.md and research/pool/README.md already hold it. STATE's Housekeeping is its place, if anywhere
 NED1	2026-12-05	source not readable: the Banners-Turnip README readings at tags v26.2.0-20260611-r7 and v26.3.0-20260916 are not in the cited section (gamenative/sources, 'Drivers', which names the tags only) and no clone of Banners-Turnip is here; D12.26 already holds that Banners' A8xx driver is whitebelyash's stack
 NED2	2026-12-05	source not readable: the release notes are cited only through newreleases.io mirrors the report never quotes; the staged line itself doubts the September date (NED1); D12.35 holds the A830 sysmem tip
 NED3	2026-12-05	source not readable: StevenMXZ's v40 README (NDK r29, KGSL) is not quoted in the cited section, which names the README only, and cannot be read here; D12.29 holds tag v40
 QLD7	2026-12-05	a reading guide to the expert notes' files, not a fact: no figure, setting or behaviour to fold (an M line is the session's to add if wanted)
+RD39	2026-12-05	unverifiable and out of scope: the owner's dumpsys package output for the cooler's companion app is not stored, and the app is not needed to run the cooler or the games
+RD40	2026-12-05	unverifiable: the cooler's printed manual is known only from the owner's photos, which are not stored; S5.1's edit uses run E's notes instead (mode, charger, sheet)
+RD43	2026-12-05	a missing-data line ('—' label) the tool does not take; its gaps are carried by RO3 (rested values), RO8 (humidity) and GRO2 (watts)
 SBD101	2026-12-05	out of scope: bears on no package on the phone or chain line: Meson's default drivers on an arm64 Linux host (WKD11 held back for the same reason; judge: one_fact fail)
 SBD105	2026-12-05	out of scope: bears on no package on the phone or chain line: an include rule for Mesa developers
 SBD106	2026-12-05	out of scope: bears on no package on the phone or chain line: CI's warning flags and compilers (left out of WKD7 for the same reason; judge: one_fact fail)
@@ -112,6 +137,8 @@ SBD96	2026-12-05	out of scope: bears on no package on the phone or chain line: X
 SBD97	2026-12-05	out of scope: bears on no package on the phone or chain line: the Linux export list; the Android half (only HMI) is WJD26 in expert-mesa-link11-02
 SBD98	2026-12-05	out of scope: bears on no package on the phone or chain line: the CI baseline (WKD17 held back for the same reason)
 SBD99	2026-12-05	out of scope: bears on no package on the phone or chain line: Marge tests only a series' tip (the hand slice: I5 bears on no phone fact)
+SC4	2026-12-05	Rests on SL4, overruled by KL6; its advice to read the thread's own clock first is KO1
+SL4	2026-12-05	Overruled by KL6 (newer, same logs): the porch's encoder does follow its cluster's clock inside each run; the cross-run 'ceilings left it unchanged' reflects the threads moving from cpu6-7 to cpu0-5
 UND1	2026-12-05	a search snippet of a Reddit post that was never opened (no date, device driver unknown); the phone's own probe (D8.27) already settles 12_0 on Turnip V30, so the lead adds nothing a line can rest on
 UND6	2026-12-05	out of scope: a third-party patch set (airidosas252's README, patch 0003, 32-wide subgroups) that no build for this phone carries; D12.15 holds that author's set and why it is not used; the README itself cannot be read here
 UNL1	2026-12-05	rests on held UND1, and overstates the probe: 'working tiled buffers and textures' is more than the 2 Dec probe showed, which created reserved resources but mapped no tile (grading of 4 Dec, error 6; GRD7)
@@ -236,6 +263,15 @@ WWD10	2026-12-05	report only and [inferred]: a reading of Mesa's fix counts; L12
 WWD2	2026-12-05	out of scope and report only: a classification of Mesa fix classes
 WWD9	2026-12-05	out of scope: further detail of Mesa's stable tooling beyond WVD2
 WXD15	2026-12-05	not a fact: the expert README's symptom table restates WXD4 and the TU_DEBUG parser as advice
+XC2	2026-12-05	Rests on XL5, XL6 and XL7, all overruled by KL1, KL3 and KL6; KC2 and KC3 replace it
+XD13	2026-12-05	Misread at its source: the '4 % steps' (50 to 46, 43 to 39) are gaps between sparse overlay readings, not the gauge's resolution. In the run E log the 50 % reading at line 1602 is followed by 46 % at line 5322 and 43 % at 8167 by 39 % at 9891, minutes apart with no reading between (timed by the pace lines: 50 % last near minute 4, 46 % at 7.5; 43 % at 12.0, 39 % at 15.8); GRD6 times the 30 readings at 0.83 points a minute
+XD30	2026-12-05	Out of scope as a chain fact: a list of BIPM/JCGM publications; no staged or chain line reasons from it, and the method it bears on (bootstrap intervals for non-linear derived numbers) is carried by XL10 and XC5
+XL17	2026-12-05	Contested, for the session: it says the DPC values 1,894/588 and 1,792/238 are 'unexplained and unmerged' and so say nothing about Oryon, but p1-gemini2's GMD7 reads the same values in Qualcomm's own SM8750 device tree (sun.dtsi, LineageOS's copy). Its main point (no per-core watt figure for Oryon survives) still stands, and GMD7 says the coefficients are ratios, not watts; the data XD17, XD18, XD31 are folded beside GMD7 in link 10
+XL4	2026-12-05	Contradicted at its source data by KL8 and KD12 (newer, same logs): the porch windows hold 57-72 frames and long frames lie no nearer to refresh multiples than chance, so '12 fps = 5 refreshes' is not a rule; its surviving advice is KC8
+XL5	2026-12-05	Overruled by KL1, KL3 and KD4 (newer, same logs): the frame is replay plus the encoder's drain, not the slowest stage, and run A's porch was held by the CPU chain and the GPU together, not GPU-bound
+XL6	2026-12-05	Overruled by KL6 (newer, same logs): inside each run the encoder follows its cluster's clock (exponent 0.5-0.7); across runs the threads ran on different clusters, so 'more clock did not shorten it' is a cross-run artefact
+XL7	2026-12-05	Overruled by KL6 as a cross-run reading (the threads moved clusters between runs A and E); C5.13's caps are handled by the p1-phone lines (GRL3, RL2)
+XL8	2026-12-05	Superseded by KL2 and KL4 (fitted on 716 windows, with the CPU chain): the two-point fit's 7.5 + 0.0133 ms a draw and RO1's '1,300-1,700 draws for 25-30 ms of GPU' are replaced by 7.96 + 0.01306 and 1,740 draws for 20 fps on the CPU chain
 XPD16	2026-12-05	out of scope: OpenGL games in GameNative (Zink, VirGL); none of the project's games uses that path
 YVD2	2026-12-05	report only, 'as the track reads it', with no file or line named; the virtual buffers and preemption it adds feed no chain step
 YVD3	2026-12-05	out of scope: the Termux and Linux-container route (lfdevs), used by none of the project's games

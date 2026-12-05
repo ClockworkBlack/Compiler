@@ -21,7 +21,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** 5 Dec: Gemini reports B and C, checked at their real sources
-- **Labels used:** [F7] [8E] [doc] [report] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

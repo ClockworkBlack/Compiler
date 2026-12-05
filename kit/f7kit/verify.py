@@ -6,8 +6,8 @@
 The audit of 3 Dec 2026 compared each chain line with the report or log it cites: text against text. These checks
 read the evidence itself and recompute what a line says: the phone's stored logs and thermal dumps through the kit's
 own parser, the DirectX 12 probe's result file, the kit's code (run on made-up inputs where a line says what the code
-does), the patch folders and the build refs. Each check names the lines it guards: chain IDs, staged inbox IDs (GRD4,
-RD43) and the STATE.md paragraphs that restate them.
+does), the patch folders and the build refs. Each check names the lines it guards: chain IDs, staged inbox IDs while they wait (RD43,
+and the STATE.md paragraphs that restate them.
 
 A failure means the evidence no longer says what the guarded lines say. Either a line is stale (fix it, STATE.md and
 research/STALE-FIXED.md in one commit) or the evidence changed on purpose (a kit fix, a new patch: change the claim
@@ -169,7 +169,7 @@ def _ref_tree(ctx: Ctx, ref: str) -> List[str]:
 
 # ── the phone's own logs ─────────────────────────────────────────────────────
 
-@check("V1", ["GRD5", "GRL3"],
+@check("V1", ["D5.105", "D5.106", "L5.37"],
        "Run E by thermal status (medians of the five-second lines): status 2, headroom 0.89, GPU cap 1,200 MHz, CPU "
        "caps 3,532 / 4,473 MHz, 11.9 fps at a 20 cap; status 0 at the 30 cap (208 lines), headroom 0.77, GPU cap "
        "900-967 (median 933.5), CPU caps 2,400 / 2,438, 29.25 fps; status 0 at the 20 cap (80 lines), headroom 0.70, "
@@ -192,7 +192,7 @@ def _v1(ctx: Ctx):
     return not bad, "; ".join(bad) or "medians as stated"
 
 
-@check("V2", ["GRD4", "GRL4", "RD32", "RL5", "grading of 4 Dec: README item 1"],
+@check("V2", ["D11.60", "L11.29", "D5.94", "D5.95", "D5.96", "L11.27", "grading of 4 Dec: README item 1"],
        "Run E, the village view, with every clock cap at its top (GPU 1,200, CPU 3,532 / 4,473 MHz) at thermal "
        "status 1 (headroom 0.78): replay recording 88.8 ms a frame (its CPU 43.4 ms), GPU busy p50 48.5 ms, 11.2 fps, "
        "3,086 draws; and the view held 11.9 fps at status 0, 1 and 2 alike, about 84 ms of recording against 48.6 ms "
@@ -221,7 +221,7 @@ def _v2(ctx: Ctx):
                                        f"status 0, 1 and 2, recording {rec} ms against {gpu} ms of GPU")
 
 
-@check("V3", ["GRD6", "GRL2", "grading of 4 Dec: README items 3 and 4; file 03, H1"],
+@check("V3", ["D5.107", "D5.108", "L5.36", "grading of 4 Dec: README items 3 and 4; file 03, H1"],
        "Battery on the overlay, in whole percents (a drop of d points is d-1 to d+1), on the rated 17.1 Wh, by "
        "minutes of the log. Run A: 51 % last read at 0.7 and 48 % first read at 10.6, the title screen (status 0, "
        "under 100 draws), about 2.1-4.1 W; 45 % first read at 14.0, then status 3 to the end at 41.2 (status 2 from "
@@ -273,7 +273,7 @@ def _v3(ctx: Ctx):
                                        + f"; run E {-slope:.2f} points a minute, {-slope * BATTERY_WH * 0.6:.1f} W")
 
 
-@check("V4", ["GRD12", "GRL6"],
+@check("V4", ["D5.84", "L5.38"],
        "The thermal dump after run A: status 3; the skin sensor reads 42.0 °C now against the chip's (AP) 43.0, "
        "cached 45.0 against 50.3: SKIN follows the chip, it is no surface sensor",
        DUMPS[1], "log")
@@ -362,7 +362,7 @@ def _v8(ctx: Ctx):
 
 # ── the kit's code ───────────────────────────────────────────────────────────
 
-@check("V10", ["L5.9", "S18.12", "CPD1", "CPC1", "STATE: Open items (1: headroom 0.70, battery 35 °C)"],
+@check("V10", ["L5.9", "S18.12", "D5.115", "C5.14", "STATE: Open items (1: headroom 0.70, battery 35 °C)"],
        "The start check (`f7 heat check`): ready only at thermal status 0, headroom 0.70 or less, the battery at "
        "35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830 (where adb gives no max_gpuclk, "
        "thermal_pwrlevel at 0, the top level), and every CPU cluster at 85 % of its top clock or more; no pair is "
@@ -426,7 +426,7 @@ def _v11(ctx: Ctx):
     return not bad, "; ".join(bad) or ", ".join(f"{k} {v}" for k, v in got.items())
 
 
-@check("V12", ["GRD8"],
+@check("V12", ["D7.42"],
        "stats.compare says 'B wins' whenever B's median is higher, whatever the metric: for frame-time spread, "
        "where lower is better, it names the worse arm (a bug, not yet fixed)",
        "kit/f7kit/stats.py compare, run on made-up runs (each run's summary 'frames' block)", "code")
@@ -437,7 +437,7 @@ def _v12(ctx: Ctx):
     return d.startswith("B wins"), f"B's spread twice A's: '{d}'"
 
 
-@check("V13", ["GRD9"],
+@check("V13", ["D7.43"],
        "f7 report recomputes summary.json through summarise_dir without the capture's overrun count, so a verdict "
        "voided by overruns is recomputed as if none were lost (a bug, not yet fixed)",
        "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir", "code")
@@ -451,7 +451,7 @@ def _v13(ctx: Ctx):
     return ok, f"cmd_report calls summarise_dir({'; '.join(calls)}); summarise_dir reads overruns only from extra"
 
 
-@check("V14", ["GRD10"],
+@check("V14", ["D7.44"],
        "The kit writes each log record's time with the local UTC offset (log.py _now)",
        "kit/f7kit/log.py _now, run in a made-up zone 14 hours ahead of UTC", "code")
 def _v14(ctx: Ctx):
@@ -471,7 +471,7 @@ def _v14(ctx: Ctx):
     return stamp.endswith("+14:00"), f"_now() wrote the offset {stamp[-6:]} in a zone 14 hours ahead"
 
 
-@check("V15", ["GRD7", "GRL5", "GRO3", "TD1", "STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped)"],
+@check("V15", ["D15.49", "L15.23", "O12.1", "D15.50", "STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped)"],
        "The DirectX 12 probe's run of 2 Dec created a reserved buffer and a reserved texture and mapped no tile: its "
        "output has no tile test, so 'tiled texture: ok' meant created. From 5 Dec the probe maps a tile of each "
        "(UpdateTileMappings), writes and reads it back, reads an unmapped tile beside it, and prints a 'Tile "
@@ -595,7 +595,7 @@ def _v30(ctx: Ctx):
 
 # ── the build refs (network) ─────────────────────────────────────────────────
 
-@check("V40", ["GRD1", "GRL1", "MD3", "STATE: GameNative F7 patches (the hand-over ref)"],
+@check("V40", ["D16.38", "L16.22", "D16.54", "STATE: GameNative F7 patches (the hand-over ref)"],
        "refs/builds/gamenative-f7 holds GameNative-F7-c0115b2 (patches 0001–0004 and 0006, not 0005), not 51f07a6",
        "git ls-remote and ls-tree of origin's refs/builds/gamenative-f7", "ref", network=True)
 def _v40(ctx: Ctx):
@@ -605,7 +605,7 @@ def _v40(ctx: Ctx):
     return c0115 and not old, f"{len(names)} files; c0115b2 {'there' if c0115 else 'missing'}"
 
 
-@check("V41", ["GRD2", "C18.6", "STATE: Licence of the Banana Native F7 builds"],
+@check("V41", ["D18.63", "C18.6", "STATE: Licence of the Banana Native F7 builds"],
        "Neither build ref holds a licence, notice or source file beside its APKs",
        "git ls-tree of origin's refs/builds/banana-f7 and refs/builds/gamenative-f7", "ref", network=True)
 def _v41(ctx: Ctx):
@@ -670,8 +670,21 @@ def _unheld_build_steps(root: Path, info: str) -> List[str]:
 
 # ── running them ─────────────────────────────────────────────────────────────
 
+def _standing(root: Path) -> Optional[set]:
+    """The chain's standing line IDs, or None when the chain cannot be read: a contradicted line that a fold
+    has already marked (replaced, partly replaced, answered, withdrawn) carries its correction: only a live
+    line (unmarked, or only refined) is still wrong as written."""
+    try:
+        from . import chain as chainmod
+        ch = chainmod.Chain(root / "chain", root=root)
+        return {i for i, r in ch.rows.items() if r.state == "live"} or None
+    except Exception:
+        return None
+
+
 def run(root: Path = REPO, network: bool = False, only: Optional[Sequence[str]] = None) -> List[Dict]:
     ctx = Ctx(root)
+    standing = _standing(root)
     out = []
     for c in CHECKS:
         if only and c.id not in only:
@@ -687,7 +700,8 @@ def run(root: Path = REPO, network: bool = False, only: Optional[Sequence[str]] 
             except Exception as e:                      # a broken check fails loudly, never silently
                 status, detail = "fail", f"the check itself broke: {type(e).__name__}: {e}"
         out.append({"id": c.id, "status": status, "kind": c.kind, "guards": list(c.guards),
-                    "against": list(c.against), "claim": c.claim, "evidence": c.evidence, "detail": detail})
+                    "against": [a for a in c.against if standing is None or a in standing],
+                    "marked": [a for a in c.against if standing is not None and a not in standing], "claim": c.claim, "evidence": c.evidence, "detail": detail})
     return out
 
 
@@ -698,6 +712,8 @@ def render(results: List[Dict]) -> str:
         if r["against"]:
             out.append(f"     contradicts {', '.join(r['against'])}"
                        + ("" if r["status"] == "pass" else " (not shown while the check fails)"))
+        if r.get("marked"):
+            out.append(f"     contradicted and already marked in the chain: {', '.join(r['marked'])}")
         out.append(f"     {r['detail']}")
         if r["status"] == "fail":
             out.append(f"     The line says: {r['claim']}")
@@ -724,9 +740,10 @@ def render_markdown(results: List[Dict]) -> str:
            f"{len(results)} checks: {counts['pass']} pass, {counts['fail']} fail, {counts['skip']} skipped "
            "(the build refs need `chain verify --refs`).", "",
            "Guards: the lines the evidence must keep true. Contradicts: the lines it shows wrong as written, "
-           "while the check passes.", "",
+           "while the check passes; those a fold has already marked (replaced, partly replaced, answered, "
+           "withdrawn) are named apart.", "",
            "| Check | Result | Guards | Contradicts | What it found |", "|---|---|---|---|---|"]
     for r in results:
-        out.append(f"| {r['id']} | {r['status']} | {', '.join(r['guards'])} | {', '.join(r['against']) or '-'} | "
+        out.append(f"| {r['id']} | {r['status']} | {', '.join(r['guards'])} | {(', '.join(r['against']) or '-') + (f" (marked in the chain: {', '.join(r['marked'])})" if r.get('marked') else '')} | "
                    f"{r['detail'].replace('|', '/')} |")
     return "\n".join(out) + "\n"

@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** The kit's clock caps after the grading of 4 December 2026, staged for the chain
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

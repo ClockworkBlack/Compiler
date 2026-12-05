@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Sonnet max research: what limits Ocarina's village on the Fold 7, staged for the chain
-- **Labels used:** [F7] [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

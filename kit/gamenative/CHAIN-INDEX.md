@@ -33,7 +33,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GameNative patches (F7 build)
 - **Labels used:** none
-- **Cited as a whole by:** D4.17, D4.36
+- **Cited as a whole by:** D4.17, D4.36, D8.50
 
 | Section | Chain lines |
 |---|---|

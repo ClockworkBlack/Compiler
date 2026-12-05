@@ -201,7 +201,7 @@ class RealChainTest(unittest.TestCase):
         for words, line in ((["flickering"], "L6.3"), (["vapor", "chamber"], "D5.8"), (["wave64"], "S15.5")):
             self.assertIn(line, ids(self.c.search(words))[:10], words)
         dew = self.c.search(["dew", "point"])
-        self.assertIn("RL9", [s.id for s in dew.staged])
+        self.assertIn("L5.35", ids(dew)[:10])   # staged as RL9 on 4 Dec, folded on 5 Dec
         self.assertTrue(self.c.search(["which", "dxvk"]).rows[0].stands)
 
     def test_every_synonym_group_names_something_the_chain_or_inbox_says(self):

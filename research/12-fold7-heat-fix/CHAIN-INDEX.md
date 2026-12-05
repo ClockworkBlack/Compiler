@@ -2,42 +2,28 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 44; cited by the chain: 14; not cited: 30.
-- Sections: 175; in the chain: 29; not cited yet: 146.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 131 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
+- Files: 44; cited by the chain: 28; not cited: 16.
+- Sections: 175; in the chain: 63; not cited yet: 112.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 0 need a label first, 101 staged in `chain-inbox/` (read, waiting to be folded in), 11 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `04-build-changes.md`: Changes for the Banana Native F7 build
 - `HANDOFF.md`: Handoff: report 12, fixing heat on the Fold 7
-- `README.md`: Report 12 (Claude): fixing heat on the Galaxy Z Fold 7 for Banana Native and other game runners
 - `banana-f7/README.md`: For the Banana Native F7 build
 - `banana-f7/picks-line-pr710.tsv`: Table (tab-separated), 7 lines; first: # PR #710 (merged 30 Nov 2026, two days after v0.3.54; closes #683): the GPU clock floor i
 - `banana-f7/thermal-governor-design.md`: A thermal governor for Banana Native F7: design notes
 - `evidence/L3-what-the-runner-does-about-heat-on-android-and-a-heat-governor-for-our-build.md`: Evidence L3: What the runner does about heat on Android, and a heat governor for our build
-- `evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md`: Evidence L4: Where the runner uses the CPU, and the cool profile
 - `evidence/L6-what-this-repository-already-said-and-measured.md`: Evidence L6: What this repository already said and measured
 - `evidence/README.md`: Evidence
-- `evidence/W1-the-fold-7-as-hardware.md`: Evidence W1: The Fold 7 as hardware
 - `evidence/W10-folded-against-unfolded-and-display-power.md`: Evidence W10: Folded against unfolded, and display power
 - `evidence/W2-samsungs-settings-on-one-ui-8.md`: Evidence W2: Samsung's settings on One UI 8
 - `evidence/W4-android-thermal-and-performance-apis.md`: Evidence W4: Android thermal and performance APIs
-- `evidence/W5-chip-power-and-the-thermal-budget.md`: Evidence W5: Chip power and the thermal budget
 - `evidence/W6-charging-and-battery-heat.md`: Evidence W6: Charging and battery heat
 - `evidence/W7-coolers-fans-cases.md`: Evidence W7: Coolers, fans, cases
 - `evidence/W8-what-the-emulation-community-does-about-heat.md`: Evidence W8: What the emulation community does about heat
 - `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt`: Text, 15 lines; first: == log digest: 0400486024DEC000-20261202-162444.log (1302 lines, 0.3 MB)
-- `logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.log`: Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-03-204735-fold7-oot-title-warmup.log`: Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-03-meminfo.txt`: Text, 56 lines; first: MemTotal:       15465172 kB
-- `logs/2026-12-03-thermalservice.txt`: Text, 35 lines; first: IsStatusOverride: false
-- `logs/2026-12-04-013335-fold7-oot-run-a.log`: Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-04-0214-thermalservice-after-run-a.txt`: Text, 35 lines; first: IsStatusOverride: false
-- `logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`: Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
-- `logs/2026-12-04-0342-thermalservice-after-run-e.txt`: Text, 35 lines; first: IsStatusOverride: false
-- `logs/2026-12-04-run-a-notes.md`: Run A, 4 December 2026: the baseline (bare phone, no cooler)
-- `logs/2026-12-04-run-e-notes.md`: Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
 - `sources.md`: Sources
 
 ## Files
@@ -46,20 +32,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** The session of 1 December 2026, read line by line
 - **Labels used:** [F7] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D10.114
 
 | Section | Chain lines |
 |---|---|
-| 1. What the log says, in short | **not cited yet**; staged as HAD8, TAD1 |
-| 2. How to read the runner's heat lines | **not cited yet** |
-| 3. Every five-second summary | **not cited yet**; staged as HAD8 |
-| 4. Timeline | **not cited yet**; staged as HAD1, TAD2, TAD3, TAD4 |
-| 5. Why 3 to 5 fps | **not cited yet**; staged as TGD1 |
-| 6. What was making heat during the session | **not cited yet**; staged as HAD2, TAD5 |
-| 7. Headroom in degrees | **not cited yet**; staged as QAD1 |
+| 1. What the log says, in short | (the file as a whole) |
+| 2. How to read the runner's heat lines | (the file as a whole) |
+| 3. Every five-second summary | (the file as a whole) |
+| 4. Timeline | (the file as a whole) |
+| 5. Why 3 to 5 fps | (the file as a whole) |
+| 6. What was making heat during the session | (the file as a whole) |
+| 7. Headroom in degrees | (the file as a whole) |
 | 8. The day's sessions side by side | D11.4 |
-| 9. What this log cannot tell | **not cited yet**; staged as HAD12 |
-| 10. What a passing log looks like | **not cited yet**; staged as TAD29 |
+| 9. What this log cannot tell | D5.111 |
+| 10. What a passing log looks like | (the file as a whole) |
 
 ### 02-start-cool-checklist.md
 
@@ -146,16 +132,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** The power budget: what the Fold 7 can shed and what the game needs
 - **Labels used:** [8E] [other]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.179
 
 | Section | Chain lines |
 |---|---|
 | 1. What the phone can shed | D5.9 |
-| 2. What the chip can produce | **not cited yet**; staged as GD75, TBD17, TBD18 |
-| 3. What the game needs | **not cited yet**; staged as TBD19 |
-| 4. The estimate | **not cited yet**; staged as TGD10, TGD7, TGD8, TGD9 |
-| 5. How fast the phone heats and cools | **not cited yet**; staged as QAD14, TBD20, TBD21, TBD22 … |
-| 6. Readings that replace the estimate | **not cited yet**; staged as QAD10, TBD24 |
+| 2. What the chip can produce | (the file as a whole) |
+| 3. What the game needs | (the file as a whole) |
+| 4. The estimate | (the file as a whole) |
+| 5. How fast the phone heats and cools | (the file as a whole) |
+| 6. Readings that replace the estimate | (the file as a whole) |
 
 ### 08-proof-plan.md
 
@@ -194,11 +180,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Bottom line | **not cited yet**; staged as TBD30 |
-| 2. What happened on 1 December | **not cited yet**; staged as SAD1, SAD2, SAD3, research-12-fold7-heat-fix-link5 |
+| 2. What happened on 1 December | D5.112 |
 | 3. Where the heat comes from | **not cited yet**; staged as QAD1, TCD1, TCD2, TCD3 … |
 | 4. The fix, in order | **not cited yet**; staged as TAD6, TCD5, TCD6, TCD7 |
 | 5. What to expect | **not cited yet**; staged as QAD19 |
-| 6. What not to do | **not cited yet**; staged as SAD4, SAD5, XCD1, XCD2 |
+| 6. What not to do | D5.113, D5.114 |
 | 7. Other runners on this phone | **not cited yet**; staged as QAD1 |
 | 8. Open questions | **not cited yet**; staged as QAD1 |
 | 9. Corrections to earlier reports | **not cited yet**; staged as research-12-fold7-heat-fix-link5-03 |
@@ -294,13 +280,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence L4: Where the runner uses the CPU, and the cool profile
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D11.78, D18.72, D18.76
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet**; staged as TKD10, TKD11, TKD12, TKD13 … |
-| Open questions | **not cited yet**; staged as HAD6, TFD3, TFD4 |
+| Sources and re-check notes | (the file as a whole) |
+| Found by the re-check | (the file as a whole) |
+| Open questions | (the file as a whole) |
 
 ### evidence/L5-the-runner-projects-own-guidance-and-device-reports.md
 
@@ -336,13 +322,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W1: The Fold 7 as hardware
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.140
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet**; staged as TBD2, TDD12 |
-| Open questions | **not cited yet**; staged as QAD19, TDD13, TDD14 |
+| Sources and re-check notes | (the file as a whole) |
+| Found by the re-check | (the file as a whole) |
+| Open questions | (the file as a whole) |
 
 ### evidence/W10-folded-against-unfolded-and-display-power.md
 
@@ -420,13 +406,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Evidence W5: Chip power and the thermal budget
 - **Labels used:** [F7] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.136
 
 | Section | Chain lines |
 |---|---|
-| Sources and re-check notes | **not cited yet** |
-| Found by the re-check | **not cited yet**; staged as TBD19, TDD24 |
-| Open questions | **not cited yet**; staged as QAD4 |
+| Sources and re-check notes | (the file as a whole) |
+| Found by the re-check | (the file as a whole) |
+| Open questions | (the file as a whole) |
 
 ### evidence/W6-charging-and-battery-heat.md
 
@@ -468,7 +454,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1599 lines; first: [nxlaunch] build Banana Native test · HEAD@775548b · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** D2.19, D3.23, D7.34, D10.51, D11.13, D11.18, D11.19, M11.13, D14.8, M14.14, D19.51
+- **Cited as a whole by:** D2.19, D3.23, D5.109, D5.110, D7.34, D10.51, D11.13, D11.18, D11.19, D11.80, M11.13, D14.8, M14.14, D18.56, D18.57, D18.58, D18.59, D18.60, D18.72, D18.75, D19.51
 
 ### logs/2026-12-02-162444-fold7-oot-hot-start-closed-for-memory.digest.txt
 
@@ -480,76 +466,76 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Log, 1302 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.103, D5.104
 
 ### logs/2026-12-03-204735-fold7-oot-title-warmup.log
 
 - **Title:** Log, 1732 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.61, D18.52, D18.53, D18.72
 
 ### logs/2026-12-03-meminfo.txt
 
 - **Title:** Text, 56 lines; first: MemTotal:       15465172 kB
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D10.61, D10.62, D10.77
 
 ### logs/2026-12-03-thermalservice.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.56, D5.57, D5.58, D5.59, D5.117, D5.118, D5.167
 
 ### logs/2026-12-04-013335-fold7-oot-run-a.log
 
 - **Title:** Log, 17387 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.59, D5.82, D5.83, D5.181, D5.186, D10.66, D11.79, D18.52, D18.53, D18.64, D18.71, D18.73, D18.76, D20.53, D20.67
 
 ### logs/2026-12-04-0214-thermalservice-after-run-a.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.84, D5.117, D5.118, D5.119, D5.155, D5.156, D5.166, D20.6
 
 ### logs/2026-12-04-030731-fold7-oot-run-e-cooler.log
 
 - **Title:** Log, 14564 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.88, D5.97, D5.101, D5.102, D5.179, D5.181, D5.182, D5.183, D5.184, D5.186, D6.35, D6.37, D7.47, D10.77, D10.114, D11.60, D11.62, D11.63, D11.78, D11.79, D11.81, D18.53, D18.66, D18.71, D18.73, D18.76, D18.77, D20.45, D20.52, D20.53, D20.56, D20.73
 
 ### logs/2026-12-04-0342-thermalservice-after-run-e.txt
 
 - **Title:** Text, 35 lines; first: IsStatusOverride: false
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.98, D5.117, D5.143, D5.155, D5.156, D20.6, D20.41
 
 ### logs/2026-12-04-run-a-notes.md
 
 - **Title:** Run A, 4 December 2026: the baseline (bare phone, no cooler)
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.60, D5.71, D5.72, D5.73, D5.86
 
 | Section | Chain lines |
 |---|---|
-| Set-up | **not cited yet**; staged as HAD9 |
-| Times (local) | **not cited yet**; staged as HAD10 |
-| Read from the log | **not cited yet**; staged as HAD11 |
-| After | **not cited yet**; staged as QAD25 |
+| Set-up | (the file as a whole) |
+| Times (local) | D18.61 |
+| Read from the log | D11.61 |
+| After | (the file as a whole) |
 
 ### logs/2026-12-04-run-e-notes.md
 
 - **Title:** Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D5.87, D5.88, D5.89, D5.90, D5.97, D5.99, D5.107, D5.173, D5.183, D5.185
 
 | Section | Chain lines |
 |---|---|
-| Set-up | **not cited yet**; staged as QAD12 |
-| Times (local) | **not cited yet**; staged as QAD28 |
-| Read from the log | **not cited yet**; staged as QAD20 |
-| After | **not cited yet**; staged as HD69 |
-| Also stored | **not cited yet**; staged as QAD36 |
+| Set-up | (the file as a whole) |
+| Times (local) | (the file as a whole) |
+| Read from the log | (the file as a whole) |
+| After | (the file as a whole) |
+| Also stored | (the file as a whole) |
 
 ### sources.md
 

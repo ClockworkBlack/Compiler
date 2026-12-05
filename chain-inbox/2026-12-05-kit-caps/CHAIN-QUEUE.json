@@ -3,7 +3,7 @@
  "written_by": "python3 kit/f7.py chain index --write",
  "what": "Sections of this folder that no chain line cites yet. status: ready = facts with labels; staged = read, and its facts staged in chain-inbox/ (staged_as: the staged IDs; chain-inbox/STAGED.json holds them as data), waiting to be folded in; needs a label = facts whose source is not labelled in the section (file_labels: the labels the rest of the file uses); folder_label = the one label every statement of the folder carries, where its README says so; nothing to fold in = a heading over its subsections, contents, sources or a few words. links = the chain links the section most likely belongs to (by its words; a guess to start from). Read a section at file:line; cite it from a chain line and it leaves this list.",
  "sections": [
-  {"file": "chain-inbox/2026-12-05-kit-caps/README.md", "file_labels": ["[doc]"], "folder_label": "", "labels": {"[doc]": 1}, "level": 2, "line": 7, "lines_with_figures": 1, "links": [5, 7], "section": "Data", "sources": 1, "status": "nothing to fold in", "words": 190},
-  {"file": "chain-inbox/2026-12-05-kit-caps/README.md", "file_labels": ["[doc]"], "folder_label": "", "labels": {}, "level": 2, "line": 13, "lines_with_figures": 1, "links": [5, 7], "section": "Logic and conclusions", "sources": 0, "status": "nothing to fold in", "words": 165}
+  {"file": "chain-inbox/2026-12-05-kit-caps/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 7, "lines_with_figures": 0, "links": [], "section": "Data", "sources": 0, "status": "nothing to fold in", "words": 13},
+  {"file": "chain-inbox/2026-12-05-kit-caps/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 12, "lines_with_figures": 0, "links": [], "section": "Logic and conclusions", "sources": 0, "status": "nothing to fold in", "words": 12}
  ]
 }

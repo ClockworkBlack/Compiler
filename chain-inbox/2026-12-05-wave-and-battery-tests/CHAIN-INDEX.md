@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Staged: the probe's wave check and the battery on the pace line (5 Dec 2026)
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

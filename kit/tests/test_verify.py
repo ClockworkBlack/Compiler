@@ -90,12 +90,20 @@ class EvidenceTest(unittest.TestCase):
         self.assertEqual(result["status"], "skip")
         self.assertIn("--refs", result["detail"])
 
+    def test_a_marked_line_is_no_longer_wrong_as_written(self):
+        standing = verify._standing(verify.REPO)
+        self.assertIn("C5.14", standing)            # live
+        self.assertNotIn("C5.13", standing)         # replaced by C5.14
+        self.assertNotIn("L7.22", standing)         # partly replaced: it carries its correction
+        self.assertIsNone(verify._standing(Path("/nonexistent")))   # no chain: every contradicted line is named
+
     def test_the_audit_section(self):
         results = verify.run(only=["V1", "V40"])
         text = verify.render_markdown(results)
         self.assertIn("| Check | Result | Guards | Contradicts | What it found |", text)
-        self.assertIn("RL1", text)
-        self.assertIn("Wrong as written", verify.render(results))
+        self.assertIn("marked in the chain: C5.13, L7.22", text)
+        self.assertIn("already marked in the chain: C5.13, L7.22", verify.render(results))
+        self.assertNotIn("Wrong as written", verify.render(results))
 
 
 if __name__ == "__main__":

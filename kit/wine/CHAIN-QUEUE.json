@@ -5,7 +5,6 @@
  "sections": [
   {"file": "kit/wine/tools/d3d12probe/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 17, "lines_with_figures": 1, "links": [13, 15], "section": "Get it", "sources": 0, "staged_as": ["NXD1"], "status": "staged", "words": 34},
   {"file": "kit/wine/tools/d3d12probe/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 21, "lines_with_figures": 6, "links": [15, 13], "section": "Run it in GameNative", "sources": 0, "staged_as": ["NYD1", "NYD2", "NYD3", "NYD4"], "status": "staged", "words": 154},
-  {"file": "kit/wine/tools/d3d12probe/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 47, "lines_with_figures": 5, "links": [15, 13], "section": "The wave check", "sources": 0, "staged_as": ["BWD1"], "status": "staged", "words": 285},
   {"file": "kit/wine/tools/d3d12probe/README.md", "file_labels": [], "folder_label": "", "labels": {}, "level": 2, "line": 60, "lines_with_figures": 1, "links": [13, 15], "section": "How it is built", "sources": 0, "staged_as": ["NXD2", "NXD3"], "status": "staged", "words": 127}
  ]
 }

@@ -40,7 +40,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | In short | D12.168 |
-| 1. What Turnip finds in Samsung's kernel | D12.16, D12.33, D15.14 |
+| 1. What Turnip finds in Samsung's kernel | D12.16, D12.33, D12.317, D15.14 |
 | 2. How Turnip gets onto the phone without root | D12.2, D12.3 |
 | 3. Samsung and Android problems, one by one | M12.3 |
 | · 3.1 SnapAlloc: the buffer allocator Mesa cannot read yet | D12.38, D12.39 |

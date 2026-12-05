@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Fixes from the exam of 5 December 2026, staged for the chain
-- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

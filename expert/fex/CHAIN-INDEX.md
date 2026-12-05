@@ -2,15 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 9; not cited: 4.
-- Sections: 255; in the chain: 99; not cited yet: 156.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 156 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 13; cited by the chain: 11; not cited: 2.
+- Sections: 255; in the chain: 150; not cited yet: 105.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 105 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-tree-build-config.md`: FEX: the source tree, the build and the configuration system
-- `11-bleeding-edge-2026.md`: FEX in 2026: what landed, what is open, and what a FEX-2611 build lacks
 - `12-recipes-and-pitfalls.md`: How FEX's developers make changes, and the bugs they fix
 - `README.md`: FEX: index
 
@@ -20,36 +18,36 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** FEX: the source tree, the build and the configuration system
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D13.261
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as VUD1 |
-| 2. Map | **not cited yet**; staged as expert-fex-link13-01 |
-| · External code (.gitmodules and vendored) | **not cited yet**; staged as expert-fex-link13-01 |
-| · The documentation, and what each file gives you | **not cited yet**; staged as expert-fex-link13-01 |
-| 3. The build | **not cited yet**; staged as VUD2, VUD3, VUD4 |
-| · 3.1 Requirements (CMakeLists.txt) | **not cited yet**; staged as VUD2 |
-| · 3.2 Every option() and cache variable at the pin | **not cited yet**; staged as VUD2 |
-| · 3.3 Windows modules (ARM64EC and WOW64) | **not cited yet**; staged as VUD3 |
-| · 3.4 What is generated at build time | **not cited yet**; staged as VUD4 |
-| 4. Memory allocation rules | **not cited yet**; staged as expert-fex-link13-01 |
-| 5. The configuration system | **not cited yet**; staged as VUD10, VUD11, VUD12, VUD5 … |
-| · 5.1 Declaring an option | **not cited yet**; staged as VUD5 |
-| · 5.2 Layers and precedence | **not cited yet**; staged as VUD6, VUD7 |
-| · 5.3 Where the files live | **not cited yet**; staged as VUD8, VUD9 |
-| · 5.4 How values are parsed | **not cited yet**; staged as VUD10, VUD11 |
-| · 5.5 Every option at the pin | **not cited yet**; staged as VUD12 |
-| 6. Host feature detection | **not cited yet**; staged as VUD13, VUD14 |
-| 7. The core's public interface | **not cited yet**; staged as expert-fex-link13-01 |
-| 8. Releases and versions | **not cited yet**; staged as VUD15, VUD16 |
-| Invariants | **not cited yet**; staged as VUD6 |
-| Pitfalls | **not cited yet**; staged as VUD7 |
-| How to change it | **not cited yet**; staged as expert-fex-link13-02 |
-| How to check | **not cited yet**; staged as expert-fex-link13-02 |
-| In flux at the pin | **not cited yet**; staged as VVD1 |
-| Terms | **not cited yet**; staged as expert-fex-link13-02 |
-| Not covered | **not cited yet**; staged as expert-fex-link13-02 |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
+| · External code (.gitmodules and vendored) | (the file as a whole) |
+| · The documentation, and what each file gives you | (the file as a whole) |
+| 3. The build | (the file as a whole) |
+| · 3.1 Requirements (CMakeLists.txt) | (the file as a whole) |
+| · 3.2 Every option() and cache variable at the pin | (the file as a whole) |
+| · 3.3 Windows modules (ARM64EC and WOW64) | (the file as a whole) |
+| · 3.4 What is generated at build time | (the file as a whole) |
+| 4. Memory allocation rules | (the file as a whole) |
+| 5. The configuration system | (the file as a whole) |
+| · 5.1 Declaring an option | (the file as a whole) |
+| · 5.2 Layers and precedence | (the file as a whole) |
+| · 5.3 Where the files live | (the file as a whole) |
+| · 5.4 How values are parsed | (the file as a whole) |
+| · 5.5 Every option at the pin | (the file as a whole) |
+| 6. Host feature detection | (the file as a whole) |
+| 7. The core's public interface | (the file as a whole) |
+| 8. Releases and versions | (the file as a whole) |
+| Invariants | (the file as a whole) |
+| Pitfalls | (the file as a whole) |
+| How to change it | (the file as a whole) |
+| How to check | (the file as a whole) |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 02-frontend-and-opcode-dispatcher.md
 
@@ -142,12 +140,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** FEX flags, x87 and vectors: EFLAGS on NZCV, the two x87 engines, SSE to AVX2, and what CPUID tells the guest
 - **Labels used:** [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D13.261
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as VYD4 |
-| 2. Map | **not cited yet**; staged as expert-fex-link13-05 |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
 | 3. The carry inversion | D13.216 |
 | 4. Parity, auxiliary carry and the flag extensions | D13.217, D13.218 |
 | 5. x87: two engines, chosen at decode time | D13.219, D13.220, D13.221 |
@@ -155,50 +153,50 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. MXCSR, FPCR, NaN and denormals | D13.225, D13.226 |
 | 8. Crypto, bit manipulation and other extensions | D13.227, D13.228, D13.229 |
 | 9. What CPUID tells the guest | D13.230, D13.231, D13.232, D13.233, D13.234 |
-| Invariants | **not cited yet**; staged as VYD27 |
+| Invariants | (the file as a whole) |
 | Pitfalls | D13.235 |
-| How to change it | **not cited yet**; staged as VYD8 |
-| How to check | **not cited yet**; staged as VYD30 |
-| In flux at the pin | **not cited yet**; staged as VYD31 |
-| Terms | **not cited yet**; staged as expert-fex-link13-06 |
-| Not covered | **not cited yet**; staged as expert-fex-link13-06 |
+| How to change it | (the file as a whole) |
+| How to check | (the file as a whole) |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 06-memory-model-tso-smc-signals.md
 
 - **Title:** FEX memory model, self-modifying code and signals: TSO, atomics, invalidation, faults, threads
 - **Labels used:** [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D13.260, D13.261
 
 | Section | Chain lines |
 |---|---|
 | 1. The model in one screen | D13.236 |
-| 2. Map | **not cited yet**; staged as expert-fex-link13-06 |
+| 2. Map | (the file as a whole) |
 | 3. TSO: the options and what each controls | D13.237, D13.238, D13.239, D13.240, D13.241 |
 | 4. TSO: the generated code | D13.242, D13.243 |
 | 5. Unaligned atomics: fault and back-patch | D13.244, D13.245, D13.246, D13.247 |
 | 6. LOCK-prefixed instructions and other atomics | D13.248 |
 | 7. Self-modifying code | D13.249, D13.250, D13.251 |
-| 8. Faults and signals in generated code | **not cited yet**; staged as VZD17, VZD18, VZD19 |
+| 8. Faults and signals in generated code | (the file as a whole) |
 | 9. Threads | D13.252 |
-| 10. 32-bit guests: the address space | **not cited yet**; staged as VZD21, VZD22 |
-| Invariants | **not cited yet**; staged as VZD23 |
+| 10. 32-bit guests: the address space | (the file as a whole) |
+| Invariants | (the file as a whole) |
 | Pitfalls | D13.253, D13.254 |
-| How to change it | **not cited yet**; staged as VZD2 |
+| How to change it | (the file as a whole) |
 | How to check | D13.255 |
-| In flux at the pin | **not cited yet**; staged as VZD11 |
-| Terms | **not cited yet**; staged as VZD1 |
-| Not covered | **not cited yet**; staged as expert-fex-link13-06 |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 07-code-cache-and-performance.md
 
 - **Title:** FEX code caches and performance: what is cached, what it costs, how to measure
 - **Labels used:** [F7] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D13.261
 
 | Section | Chain lines |
 |---|---|
 | 1. The model in one screen | D13.59, D13.60 |
-| 2. Map | **not cited yet**; staged as expert-fex-link13-07 |
+| 2. Map | (the file as a whole) |
 | 3. The compile path and where the caches sit | D13.61 |
 | 4. The disk cache | (inside it) |
 | · 4.1 Buckets: what invalidates everything at once | D13.62, D13.63, D13.64 |
@@ -207,7 +205,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.4 Stores: what is not cached | D13.67 |
 | · 4.5 Memory, mapping and Wine | D13.68 |
 | 5. The AOT code cache and code maps | D13.69, D13.70, D13.71 |
-| 6. Lookup, linking and indirect branches | **not cited yet**; staged as VXD17 |
+| 6. Lookup, linking and indirect branches | (the file as a whole) |
 | 7. Other costs the code makes visible | D13.72 |
 | 8. Profiling facilities | D13.73, D13.74 |
 | 9. Options that trade accuracy for speed | D13.75 |
@@ -218,8 +216,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | How to change it | D13.84 |
 | How to check | D13.85, D13.86 |
 | In flux at the pin | D13.87 |
-| Terms | **not cited yet**; staged as expert-fex-link13-08 |
-| Not covered | **not cited yet**; staged as WBO2 |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 08-linux-usermode.md
 
@@ -253,17 +251,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** FEX under Wine: the ARM64EC and WOW64 modules
 - **Labels used:** [F7] [other] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D8.49
 
 | Section | Chain lines |
 |---|---|
 | 1. The model in one screen | D13.111, D13.112 |
-| 2. Map | **not cited yet**; staged as expert-fex-link13-09 |
+| 2. Map | (the file as a whole) |
 | 3. ARM64EC: one process, two instruction sets | D13.113, D13.114 |
 | 4. The translator interface: every export | D13.115, D13.116 |
 | 5. WOW64: running 32-bit threads | D13.117, D13.118 |
 | 6. Configuration under Wine | D13.119, D13.120, D13.121, D13.122, D13.123, D13.124, D13.125 |
-| 7. TSO on Windows | D13.126, D13.127, D13.128, D13.129, D13.130, D13.131 |
+| 7. TSO on Windows | D13.126, D13.127, D13.128, D13.129, D13.130, D13.131, D13.262 |
 | 8. Exceptions, contexts, suspension | D13.132, D13.133, D13.134, D13.135 |
 | 9. Self-modifying code and image tracking | D13.136, D13.137, D13.138, D13.139 |
 | 10. Memory | D13.140, D13.141 |
@@ -274,9 +272,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Pitfalls | D13.151, D13.152, D13.153 |
 | How to change it | D13.154 |
 | How to check | D13.155 |
-| In flux at the pin | **not cited yet**; staged as WCD8 |
-| Terms | **not cited yet**; staged as expert-fex-link13-10 |
-| Not covered | **not cited yet**; staged as WDO1 |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 10-testing-and-debugging.md
 
@@ -334,7 +332,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. The launcher's own build of FEX-2611 | **not cited yet**; staged as WED23, WED24, WED25 |
 | 7. Open at the pin | **not cited yet**; staged as WED26, WED27, WED28, WED29 |
 | 8. Who works on what | **not cited yet**; staged as WED30 |
-| 9. What to watch on the phone's path | **not cited yet**; staged as ED21, WFD1, WFD2 |
+| 9. What to watch on the phone's path | D13.262 |
 | Invariants | **not cited yet**; staged as WFD3 |
 | Pitfalls | **not cited yet**; staged as WFD4 |
 | How to change it | **not cited yet**; staged as expert-fex-link13-12 |

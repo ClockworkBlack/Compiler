@@ -43,7 +43,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Answers at a glance | M13.3 |
 | 1. The hybrid_patchable fix for GTA V Enhanced | D15.28, D15.29, M15.7 |
-| 2. What changed in FEX 2611-gn-13 | D13.17, M13.5, D16.7, D17.22 |
+| 2. What changed in FEX 2611-gn-13 | D13.17, D13.262, M13.5, D16.7, D17.22 |
 | 3. /dev/ntsync on the Fold 7's kernel | D10.10, D13.33, M13.6, D17.23, M17.10 |
 | 4. Android 17 / One UI 9 with custom Adreno drivers | D12.5, D12.6, D16.5 |
 | 5. Android's Linux Terminal (AVF) with GPU acceleration | D10.44 |

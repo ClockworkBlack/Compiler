@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 35; cited by the chain: 23; not cited: 12.
-- Sections: 228; in the chain: 70; not cited yet: 158.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 154 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
+- Sections: 228; in the chain: 91; not cited yet: 137.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/upstream-dxvk`): 0 ready to fold in, 0 need a label first, 133 staged in `chain-inbox/` (read, waiting to be folded in), 4 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -87,44 +87,44 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** DXVK 04: from a D3D call to a GPU submission (CS thread, context, command buffers, flushing)
 - **Labels used:** [other] [doc] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D15.52
 
 | Section | Chain lines |
 |---|---|
 | The short version | D14.16 |
-| 1. The front end records closures, not Vulkan calls | **not cited yet**; staged as ZAD12, ZAD13 |
-| 2. The CS thread | **not cited yet**; staged as ZAD14 |
-| 3. DxvkContext: the state machine that records Vulkan | **not cited yet**; staged as VGD11, ZAD15, ZAD16, ZAD17 … |
-| · 3.1 State tracking and commit | **not cited yet**; staged as ZAD15 |
-| · 3.2 Render passes without render-pass objects | **not cited yet**; staged as ZAD16, ZAD17 |
-| · 3.3 Barriers and hazard tracking | **not cited yet**; staged as ZAD18 |
-| · 3.4 Hoisting: the init and transfer command buffers | **not cited yet**; staged as ZAD19 |
-| · 3.5 Other context duties | **not cited yet**; staged as VGD11 |
-| 4. Submitting a command list | **not cited yet**; staged as ZAD20 |
+| 1. The front end records closures, not Vulkan calls | (the file as a whole) |
+| 2. The CS thread | (the file as a whole) |
+| 3. DxvkContext: the state machine that records Vulkan | (the file as a whole) |
+| · 3.1 State tracking and commit | (the file as a whole) |
+| · 3.2 Render passes without render-pass objects | (the file as a whole) |
+| · 3.3 Barriers and hazard tracking | (the file as a whole) |
+| · 3.4 Hoisting: the init and transfer command buffers | (the file as a whole) |
+| · 3.5 Other context duties | (the file as a whole) |
+| 4. Submitting a command list | (the file as a whole) |
 | 5. When DXVK decides to submit | D14.41 |
-| 6. The submission and completion threads | **not cited yet**; staged as ZAD21, ZAD22 |
-| 7. Every thread DXVK starts | **not cited yet**; staged as ZAD23, ZAD6 |
-| 8. Synchronisation primitives used across the stack | **not cited yet**; staged as ZAD24 |
+| 6. The submission and completion threads | (the file as a whole) |
+| 7. Every thread DXVK starts | (the file as a whole) |
+| 8. Synchronisation primitives used across the stack | (the file as a whole) |
 | 9. What this means in practice | D14.16 |
 
 ### 05-memory-resources-and-synchronization.md
 
 - **Title:** DXVK 05: memory, resources, renaming, defragmentation and eviction
 - **Labels used:** [doc]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D15.52
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as ZAD25, ZAD26 |
-| 1. The allocator's building blocks | **not cited yet**; staged as ZBD1, ZBD2 |
-| 2. Picking memory types | **not cited yet**; staged as ZBD3 |
-| 3. Renaming, relocation and stable addresses | **not cited yet**; staged as ZBD4 |
+| The short version | (the file as a whole) |
+| 1. The allocator's building blocks | (the file as a whole) |
+| 2. Picking memory types | (the file as a whole) |
+| 3. Renaming, relocation and stable addresses | (the file as a whole) |
 | 4. Budget, defragmentation and eviction | D14.14 |
-| 5. Images: layouts, views and usage | **not cited yet**; staged as ZBD5, ZBD6 |
-| 6. Sparse (tiled) resources | **not cited yet**; staged as ZBD7 |
-| 7. Staging and uploads | **not cited yet**; staged as ZBD8 |
-| 8. Shared resources and interop | **not cited yet**; staged as ZBD9 |
-| 9. Reading the HUD's memory items | **not cited yet**; staged as ZBD10 |
+| 5. Images: layouts, views and usage | (the file as a whole) |
+| 6. Sparse (tiled) resources | (the file as a whole) |
+| 7. Staging and uploads | (the file as a whole) |
+| 8. Shared resources and interop | (the file as a whole) |
+| 9. Reading the HUD's memory items | (the file as a whole) |
 
 ### 06-shader-compilation-dxbc-spirv.md
 
@@ -416,7 +416,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Shader compilation and stutter on the phone | D14.12, D14.18, D14.19, D14.20, D14.36 |
 | 6. Memory on the phone | D14.14, D17.18 |
 | 7. Which DXVK for GTA V on the Fold 7 | D14.20, D14.22, D14.23, D14.24, D14.25, M14.4 |
-| 8. ARM64EC and ARM64X builds | D14.17 |
+| 8. ARM64EC and ARM64X builds | D14.17, D14.54 |
 | 9. Seeing what DXVK decided | D14.32, M14.5, D17.20 |
 | 10. What upstream will and will not do | D14.34 |
 

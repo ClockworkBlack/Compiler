@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 16; cited by the chain: 16; not cited: 0.
-- Sections: 296; in the chain: 114; not cited yet: 182.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 182 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Sections: 296; in the chain: 129; not cited yet: 167.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 167 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -132,30 +132,30 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Turnip's architecture: objects, kernel back ends, memory, submission, options and tracing
 - **Labels used:** [F7] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D12.318, D15.52
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WOD1 |
-| 2. Map | **not cited yet**; staged as WLD12 |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
 | 3. Objects, and creating them | D12.194 |
-| 4. The kernel back ends | **not cited yet**; staged as WID2, WID3, WID4, WID5 … |
-| · KGSL in depth | **not cited yet**; staged as WID2, WID3, WID4, WID5 … |
-| · msm and virtio, briefly | **not cited yet**; staged as WID2, WID3, WOD1 |
-| 5. Buffer objects and memory | **not cited yet**; staged as WID10, WID11, WID12, WID9 |
+| 4. The kernel back ends | (the file as a whole) |
+| · KGSL in depth | (the file as a whole) |
+| · msm and virtio, briefly | (the file as a whole) |
+| 5. Buffer objects and memory | (the file as a whole) |
 | 6. Queue submission, end to end | D12.195 |
-| 7. Features and properties | **not cited yet**; staged as WID14, WID15, WID16 |
+| 7. Features and properties | (the file as a whole) |
 | 8. drirc: per-application options | D12.196, D12.197, D12.198, D12.199 |
-| 9. TU_DEBUG and the other variables | **not cited yet**; staged as WOD15 |
-| 10. Tracing: u_trace, perfetto and RMV | **not cited yet**; staged as WOD17 |
-| 11. One source, three generations | **not cited yet**; staged as WOD18 |
-| Invariants | **not cited yet**; staged as WID17 |
-| Pitfalls | **not cited yet**; staged as WID13, WID18, WID19 |
-| How to change it | **not cited yet**; staged as WOD9 |
+| 9. TU_DEBUG and the other variables | (the file as a whole) |
+| 10. Tracing: u_trace, perfetto and RMV | (the file as a whole) |
+| 11. One source, three generations | (the file as a whole) |
+| Invariants | (the file as a whole) |
+| Pitfalls | (the file as a whole) |
+| How to change it | (the file as a whole) |
 | How to check | D12.200 |
 | In flux at the pin | D12.201 |
-| Terms | **not cited yet**; staged as expert-mesa-link11-01 |
-| Not covered | **not cited yet**; staged as WOO1 |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 06-turnip-command-stream-and-state.md
 

@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Queue slice: research/12-fold7-heat-fix, link 5 (the phone's own runs)
-- **Labels used:** [F7] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

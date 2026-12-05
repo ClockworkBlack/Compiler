@@ -222,7 +222,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** 06 · Licensing and legal
 - **Labels used:** [doc] [vendor] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D18.83
 
 | Section | Chain lines |
 |---|---|

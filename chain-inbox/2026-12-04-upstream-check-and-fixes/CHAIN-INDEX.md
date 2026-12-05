@@ -16,7 +16,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Upstream checks of 4 December, and the fixes made from them, staged for the chain
-- **Labels used:** [F7] [8E] [other] [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

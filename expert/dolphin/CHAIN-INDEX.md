@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 12; cited by the chain: 2; not cited: 10.
-- Sections: 267; in the chain: 5; not cited yet: 262.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 261 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Files: 12; cited by the chain: 4; not cited: 8.
+- Sections: 267; in the chain: 89; not cited yet: 178.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 177 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -13,9 +13,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `02-core-threads-timing-state.md`: The core as software: the system object, threads, the scheduler, save states
 - `03-jit-infrastructure.md`: The CPU cores and the JIT's shared machinery
 - `04-jitarm64.md`: JitArm64: the ARM64 JIT's host-side machinery
-- `05-videocommon.md`: VideoCommon: the video code as software
 - `07-android-app.md`: The Android app: Kotlin front end, JNI bridge, settings, storage, input, drivers
-- `08-config-and-game-inis.md`: Configuration: the layered settings system and game INI files
 - `09-testing-debugging-tools.md`: Testing, debugging and tools: unit tests, logs, recorders, profilers, and finding a host-side fault on a phone
 - `10-bleeding-edge-2026.md`: Dolphin in 2026: what moved, what shipped, what is open
 - `11-recipes-and-pitfalls.md`: Dolphin recipes and pitfalls: host-side changes, one exemplar each
@@ -148,85 +146,85 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** VideoCommon: the video code as software
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.62, D19.63, D19.64, D19.66
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as QTD11, QTD12 |
-| 2. Map | **not cited yet**; staged as QTD13 |
-| 3. Back-end selection and start-up | **not cited yet**; staged as QTD14, QTD15, QTD16 |
-| 4. Threads, queues and where the CPU waits | **not cited yet**; staged as QTD17, QTD18, QTD19, QTD20 … |
-| · 4.1 Threading modes | **not cited yet**; staged as QTD17, QTD18, QTD19, QTD20 |
-| · 4.2 AsyncRequests: the CPU thread's way in | **not cited yet**; staged as QTD21, QTD22 |
-| · 4.3 Where the CPU or the video thread waits | **not cited yet**; staged as QTD23, QTD24, QTD25, QTD26 … |
-| 5. The abstract graphics interface | **not cited yet**; staged as QTD28, QTD29, QTD30, QTD31 … |
-| · 5.1 AbstractGfx | **not cited yet**; staged as QTD28, QTD29, QTD30 |
-| · 5.2 The resource objects | **not cited yet**; staged as QTD31, QTD32 |
-| · 5.3 The vertex manager contract | **not cited yet**; staged as QTD33 |
-| · 5.4 Capability flags and how features are gated | **not cited yet**; staged as QUD1, QUD2 |
-| 6. Configuration: latching and change bits | **not cited yet**; staged as QUD3, QUD4, QUD5 |
-| 7. Batching and draw submission | **not cited yet**; staged as QUD6, QUD7, QUD8 |
-| 8. Shaders and pipelines | **not cited yet**; staged as QGD1, QGD2, QGD3, QGD4 … |
-| · 8.1 Unique IDs | **not cited yet**; staged as QUD9 |
-| · 8.2 Compilation modes | **not cited yet**; staged as QND28, QND29 |
-| · 8.3 The asynchronous compiler | **not cited yet**; staged as QGD1, QGD2, QGD3, QGD4 … |
-| · 8.4 Start-up, reload and waiting | **not cited yet**; staged as QUD10, QUD11 |
-| · 8.5 What causes a compile stall, and what trades it | **not cited yet**; staged as QUD12, QUD13 |
-| 9. On-disk shader caches | **not cited yet**; staged as QUD14, QUD15, QUD16 |
-| 10. The texture cache as a cache | **not cited yet**; staged as QND30, QND31, QND32, QND33 |
-| 11. Framebuffer copies as data paths | **not cited yet**; staged as QUD17, QUD18, QUD19 |
-| 12. CPU access to the frame (EFB peeks and pokes) | **not cited yet**; staged as QUD20, QUD21, QUD22, QUD23 |
-| 13. Custom textures, assets and graphics mods | **not cited yet**; staged as QND34, QND35, QND36, QND37 |
-| 14. Presentation | **not cited yet**; staged as QUD24, QUD25, QUD26 |
-| 15. Performance metrics and statistics | **not cited yet**; staged as QND38, QND39, QND40, QND41 … |
-| 16. History, January 2025 to the pin | **not cited yet**; staged as QUD27 |
-| Invariants | **not cited yet**; staged as QUD28 |
-| Pitfalls | **not cited yet**; staged as QUD29, QUD30 |
-| How to change it | **not cited yet**; staged as QND43, QND44 |
-| How to check | **not cited yet**; staged as QOD1, QOD2 |
-| In flux at the pin | **not cited yet**; staged as QUD31 |
-| Terms | **not cited yet**; staged as expert-dolphin-link19-05 |
-| Not covered | **not cited yet**; staged as QUD32 |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
+| 3. Back-end selection and start-up | (the file as a whole) |
+| 4. Threads, queues and where the CPU waits | (the file as a whole) |
+| · 4.1 Threading modes | (the file as a whole) |
+| · 4.2 AsyncRequests: the CPU thread's way in | (the file as a whole) |
+| · 4.3 Where the CPU or the video thread waits | (the file as a whole) |
+| 5. The abstract graphics interface | (the file as a whole) |
+| · 5.1 AbstractGfx | (the file as a whole) |
+| · 5.2 The resource objects | (the file as a whole) |
+| · 5.3 The vertex manager contract | (the file as a whole) |
+| · 5.4 Capability flags and how features are gated | (the file as a whole) |
+| 6. Configuration: latching and change bits | (the file as a whole) |
+| 7. Batching and draw submission | (the file as a whole) |
+| 8. Shaders and pipelines | (the file as a whole) |
+| · 8.1 Unique IDs | (the file as a whole) |
+| · 8.2 Compilation modes | (the file as a whole) |
+| · 8.3 The asynchronous compiler | (the file as a whole) |
+| · 8.4 Start-up, reload and waiting | (the file as a whole) |
+| · 8.5 What causes a compile stall, and what trades it | (the file as a whole) |
+| 9. On-disk shader caches | (the file as a whole) |
+| 10. The texture cache as a cache | (the file as a whole) |
+| 11. Framebuffer copies as data paths | (the file as a whole) |
+| 12. CPU access to the frame (EFB peeks and pokes) | (the file as a whole) |
+| 13. Custom textures, assets and graphics mods | (the file as a whole) |
+| 14. Presentation | (the file as a whole) |
+| 15. Performance metrics and statistics | (the file as a whole) |
+| 16. History, January 2025 to the pin | (the file as a whole) |
+| Invariants | (the file as a whole) |
+| Pitfalls | (the file as a whole) |
+| How to change it | (the file as a whole) |
+| How to check | (the file as a whole) |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 06-vulkan-backend.md
 
 - **Title:** The Vulkan back end
 - **Labels used:** [F7] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.62, D19.63, D19.66
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as QUD33, QUD34, QUD35 |
-| 2. Map | **not cited yet**; staged as QUD36 |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
 | 3. Start-up: library, instance, device, capabilities | (inside it) |
-| · 3.1 Loading the library, and a user-supplied driver on Android | **not cited yet**; staged as QOD3, QOD4, QOD5, QOD6 |
-| · 3.2 Instance and device | **not cited yet**; staged as QKD1, QKD2, QKD3, QKD4 … |
-| · 3.3 The capability struct | **not cited yet**; staged as QUD37, QUD38, QUD39 |
+| · 3.1 Loading the library, and a user-supplied driver on Android | (the file as a whole) |
+| · 3.2 Instance and device | (the file as a whole) |
+| · 3.3 The capability struct | (the file as a whole) |
 | · 3.4 Identifying the driver | D19.58 |
 | 4. Driver workarounds (DriverDetails) | (inside it) |
-| · 4.1 How matching works | **not cited yet**; staged as QVD1, QVD2 |
-| · 4.2 Every Vulkan entry that can match on the Fold 7 | **not cited yet**; staged as QKD6, QKD7, QKD8, QKD9 |
+| · 4.1 How matching works | (the file as a whole) |
+| · 4.2 Every Vulkan entry that can match on the Fold 7 | (the file as a whole) |
 | · 4.3 Qualcomm's driver against Turnip, on the Fold 7 | D19.59 |
-| · 4.4 Adding an entry | **not cited yet**; staged as QKD10 |
-| 5. Command buffers and submission | **not cited yet**; staged as QVD3, QVD4, QVD5 |
-| 6. When the back end submits, and why | **not cited yet**; staged as QVD6, QVD7 |
-| 7. State tracking and binding | **not cited yet**; staged as QVD8 |
-| 8. Render passes, and what a tiled GPU pays | **not cited yet**; staged as QVD10, QVD11, QVD9 |
-| 9. Memory: rings, staging, uploads, readbacks | **not cited yet**; staged as QVD12, QVD13 |
-| 10. Textures, framebuffers, pipelines | **not cited yet**; staged as QVD14 |
-| 11. Shaders: GLSL to SPIR-V | **not cited yet**; staged as QVD15 |
-| 12. Swap chain and presentation on Android | **not cited yet**; staged as QVD16, QVD17, QVD18, QVD19 |
-| 13. On-disk caches | **not cited yet**; staged as QVD20, QVD21, QVD22 |
-| 14. Multithreading options and their defaults | **not cited yet**; staged as QOD7, QOD8 |
-| 15. Bounding box and perf queries | **not cited yet**; staged as QVD23 |
-| 16. History, January 2025 to the pin | **not cited yet**; staged as QVD24, QVD25 |
-| Invariants | **not cited yet**; staged as QVD26 |
-| Pitfalls | **not cited yet**; staged as QVD27 |
-| How to change it | **not cited yet**; staged as QVD28 |
-| How to check | **not cited yet**; staged as QOD9 |
-| In flux at the pin | **not cited yet**; staged as QTD33 |
-| Terms | **not cited yet**; staged as expert-dolphin-link19-06 |
-| Not covered | **not cited yet**; staged as QVD29 |
+| · 4.4 Adding an entry | (the file as a whole) |
+| 5. Command buffers and submission | (the file as a whole) |
+| 6. When the back end submits, and why | (the file as a whole) |
+| 7. State tracking and binding | (the file as a whole) |
+| 8. Render passes, and what a tiled GPU pays | (the file as a whole) |
+| 9. Memory: rings, staging, uploads, readbacks | (the file as a whole) |
+| 10. Textures, framebuffers, pipelines | (the file as a whole) |
+| 11. Shaders: GLSL to SPIR-V | (the file as a whole) |
+| 12. Swap chain and presentation on Android | (the file as a whole) |
+| 13. On-disk caches | (the file as a whole) |
+| 14. Multithreading options and their defaults | (the file as a whole) |
+| 15. Bounding box and perf queries | (the file as a whole) |
+| 16. History, January 2025 to the pin | (the file as a whole) |
+| Invariants | (the file as a whole) |
+| Pitfalls | (the file as a whole) |
+| How to change it | (the file as a whole) |
+| How to check | (the file as a whole) |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 07-android-app.md
 
@@ -263,32 +261,32 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Configuration: the layered settings system and game INI files
 - **Labels used:** [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D19.64, D19.65
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as QOD25 |
-| 2. Map | **not cited yet**; staged as QND1 |
-| 3. Where the files live | **not cited yet**; staged as QWD22 |
-| 4. Layers and their precedence | **not cited yet**; staged as QHD1, QHD2, QHD3, QHD4 … |
-| 5. Reading, setting, and reacting to changes | **not cited yet**; staged as QOD26 |
-| 6. How game INI files reach the config system | **not cited yet**; staged as QOD27, QOD28, QWD23, QWD24 … |
-| · 6.1 Matching a game | **not cited yet**; staged as QWD23 |
-| · 6.2 Loading | **not cited yet**; staged as QOD27, QOD28 |
-| · 6.3 Saving | **not cited yet**; staged as QWD24 |
-| · 6.4 When the layers are loaded | **not cited yet**; staged as QWD25 |
-| 7. What the tree ships for one game family: NFL Street | **not cited yet**; staged as QWD26 |
-| 8. How a default for a game gets into the tree | **not cited yet**; staged as QPD1 |
-| 9. Settings for host performance and host graphics | **not cited yet**; staged as QPD2, QPD3, QPD4, QPD5 |
-| 10. Settings whose effect is on emulated behaviour | **not cited yet**; staged as QWD27, QWD28 |
-| 11. Command line, movies, NetPlay and Android | **not cited yet**; staged as QPD6 |
-| Invariants | **not cited yet**; staged as QWD29 |
-| Pitfalls | **not cited yet**; staged as QXD1, QXD2 |
-| How to change it | **not cited yet**; staged as QPD13 |
-| How to check | **not cited yet**; staged as QXD3 |
-| In flux at the pin | **not cited yet**; staged as QXD4 |
-| Terms | **not cited yet**; staged as expert-dolphin-link17-03 |
-| Not covered | **not cited yet**; staged as QPD7 |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
+| 3. Where the files live | (the file as a whole) |
+| 4. Layers and their precedence | (the file as a whole) |
+| 5. Reading, setting, and reacting to changes | (the file as a whole) |
+| 6. How game INI files reach the config system | (the file as a whole) |
+| · 6.1 Matching a game | (the file as a whole) |
+| · 6.2 Loading | (the file as a whole) |
+| · 6.3 Saving | (the file as a whole) |
+| · 6.4 When the layers are loaded | (the file as a whole) |
+| 7. What the tree ships for one game family: NFL Street | (the file as a whole) |
+| 8. How a default for a game gets into the tree | (the file as a whole) |
+| 9. Settings for host performance and host graphics | (the file as a whole) |
+| 10. Settings whose effect is on emulated behaviour | (the file as a whole) |
+| 11. Command line, movies, NetPlay and Android | (the file as a whole) |
+| Invariants | (the file as a whole) |
+| Pitfalls | (the file as a whole) |
+| How to change it | (the file as a whole) |
+| How to check | (the file as a whole) |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 09-testing-debugging-tools.md
 

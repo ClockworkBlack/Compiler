@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 23; not cited: 23.
-- Sections: 494; in the chain: 146; not cited yet: 348.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 329 staged in `chain-inbox/` (read, waiting to be folded in), 19 hold nothing to fold in.
+- Files: 46; cited by the chain: 25; not cited: 21.
+- Sections: 494; in the chain: 196; not cited yet: 298.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 0 need a label first, 283 staged in `chain-inbox/` (read, waiting to be folded in), 15 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -18,9 +18,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `notes/device-cooling-charging.md`: External levers on a Galaxy Z Fold 7: coolers, charging and passive measures
 - `notes/device-fold7-thermal-envelope.md`: Galaxy Z Fold 7 sustained performance: the thermal envelope in numbers
 - `notes/device-samsung-software-levers.md`: Device track: One UI 9 / Android 17 software switches (no root) and a 30 fps floor
-- `notes/gap-power-budget.md`: Galaxy Z Fold 7: the sustained power budget in watts, and what frame-capped games draw
 - `notes/gtav-gamenative-state.md`: GameNative: current state and every performance-relevant feature and setting (GTA V track)
-- `notes/gtav-measurements.md`: GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
 - `notes/prior-device.md`: Device track: what the earlier research already says (ledger)
 - `notes/prior-gtav.md`: GTA V in GameNative on Snapdragon 8 Elite phones: what this repository's earlier research already says
 - `notes/prior-ocarina.md`: Prior-research ledger: the Switch 2 Ocarina of Time remake on Adreno 830 class phones
@@ -134,7 +132,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. What limits the frame rate | **not cited yet**; staged as YBD2, YBD3 |
 | 3. What has been measured | D7.38 |
 | 4. The cap: 30 against 40 | D17.27 |
-| 5. Stack settings | **not cited yet**; staged as ED35, YBD10, YBD4, YBD5 … |
+| 5. Stack settings | **not cited yet**; staged as YBD10, YBD4, YBD5, YBD6 … |
 | 6. In-game settings | **not cited yet**; staged as YED1, YED2, YED3, YED4 … |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
@@ -153,7 +151,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Bottom line | **not cited yet**; staged as research-fps-link7-01 |
 | 1. What a capped 30 looks like on this phone | **not cited yet**; staged as research-fps-link7-01 |
-| 2. Refresh rate: which mode the panel is really in | D7.27, M7.1 |
+| 2. Refresh rate: which mode the panel is really in | D7.27, M7.1, D20.68 |
 | 3. Where to cap, per stack | D7.32 |
 | 4. Adaptive caps | **not cited yet**; staged as XWD2 |
 | 5. Frame generation | **not cited yet**; staged as XWD6 |
@@ -204,21 +202,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** FPS research 07: Proving a 30 fps floor: definition, tools, protocol and the order of experiments
 - **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.70, D20.74
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet**; staged as XXL2 |
-| 1. The definition | **not cited yet**; staged as ED17, XXD4 |
-| 2. Tools without root | **not cited yet**; staged as XVD10, XVD11, XVD12, XVD13 |
+| Bottom line | (the file as a whole) |
+| 1. The definition | D20.64 |
+| 2. Tools without root | (the file as a whole) |
 | 3. The kit today | D7.35, D7.36, D7.37 |
-| 4. Day-one reads | **not cited yet**; staged as XZD2 |
-| 5. The run protocol | **not cited yet**; staged as XVD14, XVD15 |
-| 6. The order of experiments | **not cited yet**; staged as XXD6 |
+| 4. Day-one reads | (the file as a whole) |
+| 5. The run protocol | (the file as a whole) |
+| 6. The order of experiments | (the file as a whole) |
 | 7. Reading a failed run | D5.54 |
-| What changes against the earlier reports | **not cited yet**; staged as research-fps-link7-02 |
-| Open questions and what would settle them | **not cited yet**; staged as XVL2 |
-| Sources | **not cited yet** |
+| What changes against the earlier reports | (the file as a whole) |
+| Open questions and what would settle them | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### 08-claims-ledger.md
 
@@ -471,26 +469,26 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Galaxy Z Fold 7: the sustained power budget in watts, and what frame-capped games draw
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D20.66
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as research-fps-link5-04 |
-| Claims | **not cited yet**; staged as GD73, TND10, TND11, TND12 … |
-| Verbatim quotes | **not cited yet**; staged as research-fps-link5-04 |
-| Measurement tables | **not cited yet**; staged as GD73, HD48, TBD2, TND25 … |
-| · A. Measured watts (and watts derived from measured runtimes) | **not cited yet**; staged as GD73, TND25 |
-| · B. Heat balance from Notebookcheck's surface grids (inferred) | **not cited yet**; staged as TBD2, TND26, TND27 |
-| · C. Energy per frame (inferred) | **not cited yet**; staged as TRD1, TRD2 |
-| · D. Display share (measured and derived) | **not cited yet**; staged as TRD3, TRD4, TRD5, TRD6 … |
-| · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | **not cited yet**; staged as HD48 |
-| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | **not cited yet**; staged as TND28 |
-| Rule for the first five minutes of a capped run (inferred) | **not cited yet**; staged as TND29 |
-| Levers | **not cited yet**; staged as TRD10, TRD11, TRD8, TRD9 |
-| Contradictions with the earlier reports | **not cited yet**; staged as TND30 |
-| Dead ends | **not cited yet**; staged as QAD6, TTD1, TTD2 |
-| Open questions | **not cited yet**; staged as TRO1 |
-| Sources | **not cited yet** |
+| Summary | (the file as a whole) |
+| Claims | (the file as a whole) |
+| Verbatim quotes | (the file as a whole) |
+| Measurement tables | (the file as a whole) |
+| · A. Measured watts (and watts derived from measured runtimes) | (the file as a whole) |
+| · B. Heat balance from Notebookcheck's surface grids (inferred) | (the file as a whole) |
+| · C. Energy per frame (inferred) | (the file as a whole) |
+| · D. Display share (measured and derived) | (the file as a whole) |
+| · E. Battery percentage as a watt meter on the Fold 7 (inferred, 17.1 Wh) | (the file as a whole) |
+| Estimated steady-state budget for a bare Fold 7 at 22 °C (inferred) | (the file as a whole) |
+| Rule for the first five minutes of a capped run (inferred) | (the file as a whole) |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/gtav-gamenative-state.md
 
@@ -518,29 +516,29 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D1.29, D7.46
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as TUD14 |
-| Claims | **not cited yet**; staged as TPD9, TUD14, TUD15, TUD16 … |
-| Verbatim quotes | **not cited yet**; staged as TRD16 |
-| Measurement tables | **not cited yet**; staged as TRD13, TRD14, TRD15, TRD16 … |
-| · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | **not cited yet**; staged as TTD3, TTD6, TTD7 |
-| · B. Runs with stated settings | **not cited yet**; staged as TUD20 |
-| · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | **not cited yet**; staged as research-fps-link7-04 |
-| · D. Ratios | **not cited yet**; staged as TRD13, TRD14, TRD15, TRD16 |
-| Levers | **not cited yet**; staged as TUD22 |
-| Contradictions with the earlier reports | **not cited yet**; staged as TPD9 |
-| Dead ends | **not cited yet**; staged as TZD11, TZD12 |
-| Open questions | **not cited yet**; staged as research-fps-link8-01 |
-| Sources | **not cited yet** |
+| Summary | (the file as a whole) |
+| Claims | (the file as a whole) |
+| Verbatim quotes | (the file as a whole) |
+| Measurement tables | (the file as a whole) |
+| · A. GameNative telemetry, Adreno 830 devices (180 days to 1 Dec 2026) | (the file as a whole) |
+| · B. Runs with stated settings | (the file as a whole) |
+| · C. Video titles confirmed through YouTube oEmbed (no readable numbers) | (the file as a whole) |
+| · D. Ratios | (the file as a whole) |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/gtav-settings.md
 
 - **Title:** GTA V settings, files and launch options ranked by the CPU and GPU work they remove
 - **Labels used:** none
-- **Cited as a whole by:** D7.22
+- **Cited as a whole by:** D7.22, D14.53
 
 | Section | Chain lines |
 |---|---|
@@ -565,30 +563,30 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** GTA V track: the translation stack (FEX, Box64, Proton ARM64EC, DXVK / VKD3D-Proton, Turnip)
 - **Labels used:** [doc] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D1.29, D13.263, D13.264, D14.53, D14.54
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as YBD5 |
+| Summary | (the file as a whole) |
 | Claims | D13.3, D13.9 |
 | Verbatim quotes (25 words or fewer) | D13.57 |
-| Measurement tables | **not cited yet**; staged as TUD28, TUD29, YBD5, research-fps-link12 |
-| · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | **not cited yet**; staged as TUD28 |
-| · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | **not cited yet**; staged as YBD5 |
-| · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | **not cited yet**; staged as research-fps-link12 |
-| · ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose) | **not cited yet**; staged as TUD29 |
-| Candidate A/B items for GTA V, ranked by evidence | **not cited yet**; staged as VWD2 |
-| Levers | **not cited yet**; staged as TUD30 |
-| Contradictions with the earlier reports | **not cited yet**; staged as TUD31 |
-| Dead ends | **not cited yet**; staged as research-fps-link13-02 |
-| Open questions | **not cited yet**; staged as YBD14, YBD15, YBD16, YBD17 … |
-| Sources | **not cited yet** |
+| Measurement tables | (the file as a whole) |
+| · GTA V Legacy, AYN Thor (Snapdragon 8 Gen 2, Adreno 740), 10 Oct 2026 | (the file as a whole) |
+| · Wine-side changes on an 8 Elite (AYN Odin 3), November 2026 | (the file as a whole) |
+| · Turnip KGSL zero-timeout fix (Mesa MR 44838, 8 Oct 2026) | (the file as a whole) |
+| · ntsync-android wait-deadline overshoot (not a 30 fps lever; shown so nobody re-tests it for that purpose) | (the file as a whole) |
+| Candidate A/B items for GTA V, ranked by evidence | (the file as a whole) |
+| Levers | (the file as a whole) |
+| Contradictions with the earlier reports | (the file as a whole) |
+| Dead ends | (the file as a whole) |
+| Open questions | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### notes/ocarina-adreno830-driver-mesh.md
 
 - **Title:** Adreno 830 drivers on the Fold 7 and the mesh-shader problem: what sets Ocarina's GPU cost and what could change it
 - **Labels used:** [F7] [vendor]
-- **Cited as a whole by:** D18.14
+- **Cited as a whole by:** D18.14, D18.79
 
 | Section | Chain lines |
 |---|---|
@@ -868,7 +866,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: GTA V frame rates measured on Snapdragon 8 Elite devices under Windows-game translation layers
 - **Labels used:** none
-- **Cited as a whole by:** D7.5, D7.6, D7.7, D7.13, D7.25, D7.38, D14.43
+- **Cited as a whole by:** D7.5, D7.6, D7.7, D7.13, D7.25, D7.38, D7.46, D14.43
 
 | Section | Chain lines |
 |---|---|
@@ -893,7 +891,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Verification: GTA V track, the translation stack (FEX, Box64, Proton ARM64EC, DXVK / VKD3D-Proton, Turnip)
 - **Labels used:** none
-- **Cited as a whole by:** D1.10, D7.5, D15.20
+- **Cited as a whole by:** D1.10, D1.29, D7.5, D13.264, D14.53, D14.54, D15.20
 
 | Section | Chain lines |
 |---|---|

@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 9; cited by the chain: 8; not cited: 1.
-- Sections: 55; in the chain: 34; not cited yet: 21.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-fold7-firmware-and-android`): 0 ready to fold in, 0 need a label first, 18 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 55; in the chain: 37; not cited yet: 18.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-fold7-firmware-and-android`): 0 ready to fold in, 0 need a label first, 15 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -38,19 +38,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** 02 Android architecture on the Fold 7
 - **Labels used:** [F7] [8E] [doc] [vendor] [report] [inferred]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D10.114
 
 | Section | Chain lines |
 |---|---|
 | 2.1 Hardware | D10.24, D13.30, D15.33 |
 | 2.2 The Linux kernel | D10.9, D10.16, D10.17, M10.4, D13.28, D13.29, M13.13 |
-| 2.3 Treble: the vendor interface | **not cited yet**; staged as research-13-fold7-firmware-and-android-link10 |
+| 2.3 Treble: the vendor interface | (the file as a whole) |
 | 2.4 Native user space | D10.37, M10.5, D12.49, D12.50, D19.47 |
 | 2.5 ART and the framework | D10.39 |
 | 2.6 The foldable parts | D10.25, D10.26, D16.30 |
-| 2.7 One UI's layers | **not cited yet**; staged as XFD5 |
+| 2.7 One UI's layers | (the file as a whole) |
 | 2.8 The app sandbox, and what it means for emulators and translators | D13.30, D13.31, D16.29, M16.12 |
-| 2.9 Stack map | **not cited yet**; staged as NND1, NND2 |
+| 2.9 Stack map | (the file as a whole) |
 
 ### 03-how-it-is-programmed.md
 
@@ -109,7 +109,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** 07 Verification ledger
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** M10.10
+- **Cited as a whole by:** D10.114, M10.10
 
 | Section | Chain lines |
 |---|---|
