@@ -5,10 +5,122 @@
  "folder": "2026-12-04-fold7-runs",
  "lines": [
   {
+   "id": "RD9",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/README.md",
+   "row": 40,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source identifies run E's Fold 7 timeline."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It reports GPU cap ranges across headroom conditions, with MHz units."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt records an 832 MHz cap at headroom 0.78, outside the stated 900–967 MHz range."
+     },
+     "chain": {
+      "v": "cannot tell",
+      "r": "The related GPU-cap candidate is from a different run, date, and thermal condition."
+     }
+    }
+   }
+  },
+  {
+   "id": "QAD20",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/README.md",
+   "row": 41,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "not graded",
+   "judged": null
+  },
+  {
+   "id": "RD31",
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/2026-12-04-fold7-runs/README.md",
+   "row": 42,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "cannot tell",
+      "r": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It joins multiple independent findings: status, headroom, clocks, frame rate and frame times."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt includes an 832 MHz cap and host CPU readings above 33 ms in this interval."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts the house run's measured frame rate under the same conditions."
+     }
+    }
+   }
+  },
+  {
    "id": "RD1",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 11,
+   "row": 13,
    "data": "Skin thresholds (`mHotThrottlingThresholds`): 38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0 °C. Headroom thresholds: NaN, 0.8333, 0.90, 1.00, 1.0667, 1.5, 2.5. So light 40 °C, moderate 42, severe 45, critical 47; headroom = (skin − 15) / 30",
    "label": "[F7]",
    "figures": [
@@ -95,7 +207,7 @@
     "heading": null,
     "lines": "33–35"
    },
-   "belongs": "",
+   "belongs": "link 5; answers O9.1 (light 40, moderate 42 and critical 47 °C, beside the severe line D5.38 holds); staged again as QAD1",
    "checked": "",
    "digest": "c5c653f889d5",
    "status": "has a fail",
@@ -103,10 +215,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:01Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -131,7 +243,7 @@
    "id": "RD2",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 12,
+   "row": 14,
    "data": "Battery thresholds: emergency 55 °C, shutdown 85 °C; no lower battery steps",
    "label": "[F7]",
    "figures": [
@@ -150,7 +262,7 @@
     "heading": null,
     "lines": "32"
    },
-   "belongs": "",
+   "belongs": "link 5; adds to D5.38 (the battery's own thresholds); staged again as QAD2",
    "checked": "",
    "digest": "ed91fe65bad6",
    "status": "needs a person",
@@ -158,10 +270,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:01Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -186,7 +298,7 @@
    "id": "RD3",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 13,
+   "row": 15,
    "data": "The skin sensor reports status 1 from about 38 °C (38.7 °C current, 39.8 cached, `mStatus=1`)",
    "label": "[F7]",
    "figures": [
@@ -209,7 +321,7 @@
     "heading": null,
     "lines": "18, 27"
    },
-   "belongs": "",
+   "belongs": "link 5; adds to D5.19 and D5.38 (Samsung's sensor reports status 1 from about 38 °C, under the 40 °C light line); staged again as QAD3",
    "checked": "",
    "digest": "31e419c8902e",
    "status": "needs a person",
@@ -217,10 +329,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:01Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -245,7 +357,7 @@
    "id": "RD4",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 14,
+   "row": 16,
    "data": "`f7 doctor`, 3 Dec 20:45: kernel `6.6.57-android15-8-…-4k`, page size 4096; `gpuclk` Permission denied, `max_pwrlevel` 0 and `thermal_pwrlevel` 0 readable; GameNative's game modes `standard, custom`; Samsung's `libperfsdk.performance.samsung.so` present",
    "label": "[F7]",
    "figures": [
@@ -264,7 +376,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 11, link 10 and link 16; corrects C11.5 in part (only `gpuclk` is refused; `thermal_pwrlevel` and `max_pwrlevel` are readable); adds to D11.12 and D16.33 (the library is on the phone); answers O9.11 in part (kernel, page size); staged again as QAD4",
    "checked": "",
    "digest": "d7b1b956959c",
    "status": "has a fail",
@@ -272,10 +384,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:01Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -300,7 +412,7 @@
    "id": "RD5",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 15,
+   "row": 17,
    "data": "`/proc/meminfo`, 3 Dec: MemTotal 15,465,172 kB, MemAvailable 9,021,800 kB, SwapTotal 20,971,516 kB, SwapFree 16,640,764 kB (4.1 GiB in use), a `zram0` line 1,408,068 kB. `/proc/swaps`: Permission denied",
    "label": "[F7]",
    "figures": [
@@ -331,7 +443,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10; answers O9.11 in part (memory and swap; `/proc/swaps` is refused over adb); adds to D10.17; staged again as QAD5",
    "checked": "",
    "digest": "93a49c8b222c",
    "status": "has a fail",
@@ -339,10 +451,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:01Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -367,7 +479,7 @@
    "id": "RD6",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 16,
+   "row": 18,
    "data": "Over adb: `/sys/class/power_supply/battery/current_now` Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and per-event `current_avg`, voltage and temperature",
    "label": "[F7]",
    "figures": [
@@ -382,7 +494,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7 and link 10; adds to D7.37 (where the kit can read battery current: `dumpsys battery`, not the sysfs file); staged again as QAD6",
    "checked": "",
    "digest": "691556789abf",
    "status": "has a fail",
@@ -390,10 +502,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:32Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -418,7 +530,7 @@
    "id": "RD7",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 17,
+   "row": 19,
    "data": "A restart left 4,706 MiB in compressed swap (heat check at 01:28 after a fresh restart)",
    "label": "[F7]",
    "figures": [
@@ -437,7 +549,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5 and link 10; contradicts C5.12's \"restart the phone (it empties the swap)\" (the chain line is older); bears on C10.5; staged again as QAD7",
    "checked": "",
    "digest": "680d288d05f8",
    "status": "has a fail",
@@ -445,10 +557,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:32Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -473,10 +585,30 @@
    "id": "RD8",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 23,
-   "data": "CPU caps rise as headroom falls, all at status 0: 2,745 / 2,649–3,072 MHz at 0.77–0.78; 3,072 / 3,513–3,840 at 0.75; the top clocks 3,532 / 4,473 at 0.73 and under",
+   "row": 25,
+   "data": "CPU caps rise as headroom falls, all at status 0. At the title screen on 3 Dec (84 lines): 2,400 / 2,438 MHz at 0.77–0.80; 2,745 / 2,649–3,072 at 0.76–0.78; 3,072 / 3,513–3,840 at 0.74–0.76; the top clocks 3,532 / 4,473 at 0.71–0.74. Over all 500 status-0 lines of the three logs the steps overlap: the top pair on 234 lines (headroom 0.55–0.77), a lower pair on 32 lines under 0.73, and 2,227 / 2,246 (29 lines) and 1,996 / 1,958 (25 lines) only in run E's house minutes, at 0.73–0.80",
    "label": "[F7]",
    "figures": [
+    {
+     "value": "84",
+     "unit": ""
+    },
+    {
+     "value": "2400",
+     "unit": ""
+    },
+    {
+     "value": "2438",
+     "unit": "MHz"
+    },
+    {
+     "value": "0.77",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
     {
      "value": "2745",
      "unit": ""
@@ -487,10 +619,10 @@
     },
     {
      "value": "3072",
-     "unit": "MHz"
+     "unit": ""
     },
     {
-     "value": "0.77",
+     "value": "0.76",
      "unit": ""
     },
     {
@@ -506,7 +638,7 @@
      "unit": ""
     },
     {
-     "value": "0.75",
+     "value": "0.74",
      "unit": ""
     },
     {
@@ -518,28 +650,72 @@
      "unit": ""
     },
     {
+     "value": "0.71",
+     "unit": ""
+    },
+    {
+     "value": "500",
+     "unit": ""
+    },
+    {
+     "value": "234",
+     "unit": ""
+    },
+    {
+     "value": "0.55",
+     "unit": ""
+    },
+    {
+     "value": "32",
+     "unit": ""
+    },
+    {
      "value": "0.73",
+     "unit": ""
+    },
+    {
+     "value": "2227",
+     "unit": ""
+    },
+    {
+     "value": "2246",
+     "unit": ""
+    },
+    {
+     "value": "29",
+     "unit": ""
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "25",
      "unit": ""
     }
    ],
    "source": {
-    "cell": "W overlay lines 244, 845; T (warmup-3dec rows)",
+    "cell": "W overlay lines 244, 845; T (warmup-3dec rows; every status-0 row for the second sentence)",
     "file": null,
     "heading": null,
     "lines": "244, 845"
    },
-   "belongs": "",
+   "belongs": "link 5; contradicts C5.13's \"policy, not heat\" (the chain line is older): at status 0 the CPU caps follow headroom; staged again as QAD8",
    "checked": "",
-   "digest": "de193b861848",
+   "digest": "f57d50ae79ab",
    "status": "needs a person",
    "judged": {
     "run": "47420291326",
     "at": "2026-12-04T20:46:32Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -564,8 +740,8 @@
    "id": "RD9",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 24,
-   "data": "GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80**, with 832 MHz on 12 of those 147 lines (Link's house, run E, 03:15–03:24)",
+   "row": 26,
+   "data": "GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80**, with 832 MHz on 12 of the 147 status-0 lines at that headroom in run E (Link's house, 03:12–03:24; 900 on 93, 967 on 21, the rest 1,050–1,200)",
    "label": "[F7]",
    "figures": [
     {
@@ -613,11 +789,15 @@
      "unit": ""
     },
     {
-     "value": "15",
+     "value": "24",
      "unit": ""
     },
     {
-     "value": "24",
+     "value": "93",
+     "unit": ""
+    },
+    {
+     "value": "21",
      "unit": ""
     }
    ],
@@ -627,18 +807,18 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5 and link 11; adds to D5.40 and D11.5 (the GPU cap falls to 900–967 MHz inside status 0, from headroom 0.76); bears on D6.23, which counts a GPU cap under 85 % as a warm phone; staged again as QAD9",
    "checked": "",
-   "digest": "5631d47b79f3",
+   "digest": "e9220140395a",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
     "at": "2026-12-04T20:46:32Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -663,7 +843,7 @@
    "id": "RD10",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 25,
+   "row": 27,
    "data": "At the title screen with the floor at 0 the GPU ran 160 of 1,200 MHz (`GPU MHz 160/1200`)",
    "label": "[F7]",
    "figures": [
@@ -682,7 +862,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 18 and link 11; beside D5.50 (with the floor at 0 the title screen runs at the GPU's lowest step); staged again as QAD10",
    "checked": "",
    "digest": "5fc2e963c903",
    "status": "passed once",
@@ -690,10 +870,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:32Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -718,7 +898,7 @@
    "id": "RD11",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 31,
+   "row": 33,
    "data": "The pipeline warm-up finished: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` (3 Dec), `in 3.5 s` (run A); no `took … ms (prewarm)` line in either",
    "label": "[F7]",
    "figures": [],
@@ -728,7 +908,7 @@
     "heading": null,
     "lines": "501"
    },
-   "belongs": "",
+   "belongs": "link 18 and link 5; contradicts D18.32's \"The warm-up is unfinished\" (the chain line is older); the end line D18.44 describes, read on the phone; meets the condition C5.8 sets; staged again as QAD11",
    "checked": "",
    "digest": "1b4dfe9da1ab",
    "status": "has a fail",
@@ -736,10 +916,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:57Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -764,7 +944,7 @@
    "id": "RD12",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 32,
+   "row": 34,
    "data": "Charging on the owner's wall charger: `current_avg` 3.9–4.0 A at 4.17–4.20 V (about 16.5 W), battery 33.1–34.1 °C, `hvc:true`",
    "label": "[F7]",
    "figures": [
@@ -803,7 +983,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; adds to D5.53 (the owner's charger: about 16.5 W, battery 33–34 °C); staged again as QAD12",
    "checked": "",
    "digest": "9348bf992019",
    "status": "has a fail",
@@ -811,10 +991,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:57Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -839,7 +1019,7 @@
    "id": "RD13",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 33,
+   "row": 35,
    "data": "Between 02:41:00 and 02:41:38 the charger connection dropped and came back 8 times",
    "label": "[F7]",
    "figures": [
@@ -858,7 +1038,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; a condition of the 4 Dec sitting, beside RD12; staged again as QAD13",
    "checked": "",
    "digest": "8f958bf9c2b5",
    "status": "passed once",
@@ -866,10 +1046,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:57Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -894,7 +1074,7 @@
    "id": "RD14",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 34,
+   "row": 36,
    "data": "Unplugged at 02:43:47, screen off, open: battery 34.1 → 25.2 °C by 02:57 (room 20.6 °C); rest draw 63–90 mA at 3.9 V, about 0.3 W",
    "label": "[F7]",
    "figures": [
@@ -945,7 +1125,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; answers O9.8 in part (cool-down of the battery reading, open, screen off, unplugged); beside D5.34; staged again as QAD14",
    "checked": "",
    "digest": "6364443bb3fc",
    "status": "has a fail",
@@ -953,10 +1133,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:57Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -981,7 +1161,7 @@
    "id": "RD15",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 35,
+   "row": 37,
    "data": "03:01, after 15 min unplugged, screen off: thermal 0, skin 29.1 °C, headroom 0.47, battery 26.1 °C",
    "label": "[F7]",
    "figures": [
@@ -1008,7 +1188,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; adds to D5.34 (the state after 15 min of rest: skin 29.1 °C, headroom 0.47); staged again as QAD15",
    "checked": "",
    "digest": "41d7b05a4bbf",
    "status": "needs a person",
@@ -1016,10 +1196,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:57Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1044,7 +1224,7 @@
    "id": "RD16",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 36,
+   "row": 38,
    "data": "21:18 (3 Dec), on the charger, screen off: skin 34.3 °C, headroom 0.64, battery 31.7 °C, room 21.1 °C",
    "label": "[F7]",
    "figures": [
@@ -1079,7 +1259,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; beside RD15 (on the charger, screen off, the skin sits at 34.3 °C); staged again as QAD16",
    "checked": "",
    "digest": "3fa28007ad3d",
    "status": "has a fail",
@@ -1087,10 +1267,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:27Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1115,7 +1295,7 @@
    "id": "RD17",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 37,
+   "row": 39,
    "data": "A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.72–0.74 at the title screen and took about 8 min to fall back to 0.70",
    "label": "[F7]",
    "figures": [
@@ -1150,7 +1330,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; refines C5.7 and C5.12 (read the start check at the title screen after it settles, not at idle); staged again as QAD17",
    "checked": "",
    "digest": "000d762afcd2",
    "status": "needs a person",
@@ -1158,10 +1338,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:27Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1186,7 +1366,7 @@
    "id": "RD18",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 43,
+   "row": 45,
    "data": "Start: headroom 0.70 at 01:43:23 (title screen), after a restart; room 20.6–21.1 °C; phone open on a stand, case off, unplugged",
    "label": "[F7]",
    "figures": [
@@ -1217,7 +1397,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; the start state of run A, the run O9.2 asks for; staged again as QAD18",
    "checked": "",
    "digest": "2b9e94a8be5f",
    "status": "needs a person",
@@ -1225,10 +1405,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:27Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1253,7 +1433,7 @@
    "id": "RD19",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 44,
+   "row": 46,
    "data": "The save loaded at 01:44:13. Status 1 at +10 s (headroom 0.84), status 2 at +35 s (0.92), status 3 at +2 min 55 s (1.00)",
    "label": "[F7]",
    "figures": [
@@ -1300,7 +1480,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; answers O9.2 (status 2 at 35 s and status 3 at 2 min 55 s, from a 0.70 start); beside D5.33; staged again as QAD19",
    "checked": "",
    "digest": "9cc32177c0b2",
    "status": "needs a person",
@@ -1308,10 +1488,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:27Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -1336,7 +1516,7 @@
    "id": "RD20",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 45,
+   "row": 47,
    "data": "From 01:47 to 02:14 thermal status 3 held, headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287 of 331 lines), CPU caps 960–2,918 MHz (policy 0) and 1,017–3,283 MHz (policy 6), most often 1,996 / 1,958 and 1,785 / 1,689",
    "label": "[F7]",
    "figures": [
@@ -1419,7 +1599,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5 and link 11; adds to D5.40 and D11.5 (the caps while status 3 held for 27 min); staged again as QAD20",
    "checked": "",
    "digest": "0486e02c2998",
    "status": "has a fail",
@@ -1427,10 +1607,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:27Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -1455,7 +1635,7 @@
    "id": "RD21",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 46,
+   "row": 48,
    "data": "Link's house, cap 30, about 1,055 draws, at status 3: 21.9 fps median, GPU 36.0 ms a frame at a 660 MHz cap, host CPU 33.0 ms",
    "label": "[F7]",
    "figures": [
@@ -1482,7 +1662,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5 and link 7; contradicts C5.4's \"30 in light scenes (likely, unproven)\" and C7.1's 30 in light scenes, on the bare phone (the chain lines are older); staged again as QAD21",
    "checked": "",
    "digest": "a3098bb9b372",
    "status": "has a fail",
@@ -1490,10 +1670,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:56Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -1518,7 +1698,7 @@
    "id": "RD22",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 47,
+   "row": 49,
    "data": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3: 12.2 fps, GPU 76.0 ms at a 734 MHz cap, host CPU 40.8 ms",
    "label": "[F7]",
    "figures": [
@@ -1545,7 +1725,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7 and link 5; contradicts C7.1's \"20 before open areas\" and C5.4's 20 outdoors, at Draw distance Auto (the chain lines are older); staged again as QAD22",
    "checked": "",
    "digest": "47e622fa2840",
    "status": "has a fail",
@@ -1553,10 +1733,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:56Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -1581,7 +1761,7 @@
    "id": "RD23",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 48,
+   "row": 50,
    "data": "The GPU clock floor read `KGSL 100 % (0)` in every play window, `0 %` at the title screen",
    "label": "[F7]",
    "figures": [],
@@ -1591,7 +1771,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 18 and link 5; answers O9.5 in part (the floor that follows the frame sits at 100 % in every play window); staged again as QAD23",
    "checked": "",
    "digest": "33d74a467a57",
    "status": "has a fail",
@@ -1599,10 +1779,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:56Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -1627,7 +1807,7 @@
    "id": "RD24",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 49,
+   "row": 51,
    "data": "MemAvailable fell to 1,090 MiB; 5,190 MiB of the game's own memory in compressed swap; swap in use 3,610 → 6,878 MiB",
    "label": "[F7]",
    "figures": [
@@ -1654,7 +1834,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5 and link 10; adds to D5.55 and D5.12 (memory in a session: 5.2 GiB of the game in compressed swap); bears on C10.5; staged again as QAD24",
    "checked": "",
    "digest": "4e9912817523",
    "status": "has a fail",
@@ -1662,10 +1842,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:56Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -1690,7 +1870,7 @@
    "id": "RD25",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 50,
+   "row": 52,
    "data": "End (02:14): thermal 3, skin 45.0 °C cached / 42.0 now, chip (AP) 50.3 / 43.0, battery 32.7 / 36.4",
    "label": "[F7]",
    "figures": [
@@ -1729,7 +1909,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; the end state of run A; staged again as QAD25",
    "checked": "",
    "digest": "9adf64210bf7",
    "status": "has a fail",
@@ -1737,10 +1917,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:56Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1765,7 +1945,7 @@
    "id": "RD26",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 51,
+   "row": 53,
    "data": "Cool-down, open, screen off, unplugged: skin 42.0 → 36.0 °C, headroom 0.90 → 0.70, battery 36.4 → 33.1 °C; READY after 3.0 min",
    "label": "[F7]",
    "figures": [
@@ -1804,7 +1984,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; answers O9.8 in part (cool-down time, skin only); beside D5.34's model for the open phone (the skin's excess over the room fell 28 % in 3.0 min, where the model gives 40 %); staged again as QAD26",
    "checked": "",
    "digest": "2a55a0feeeb3",
    "status": "passed once",
@@ -1812,10 +1992,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:48:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1840,7 +2020,7 @@
    "id": "RD27",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 52,
+   "row": 54,
    "data": "The owner felt the back near the bottom of the camera \"noticeably warm\" at 1:57",
    "label": "[F7]",
    "figures": [
@@ -1855,7 +2035,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; the owner's own observation in run A, beside RD25",
    "checked": "",
    "digest": "4e94e9c22c6d",
    "status": "passed once",
@@ -1863,10 +2043,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:48:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1891,7 +2071,7 @@
    "id": "RD28",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 58,
+   "row": 60,
    "data": "Cooler BR62 on its magnetic sheet over the camera-side back, its own 40 W charger, Intelligent mode, lights off, attached after the title-screen check; phone unplugged, open, on a stand",
    "label": "[F7]",
    "figures": [
@@ -1906,7 +2086,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; corrects S5.1 (the cooler's modes and its mount); the set-up of run E, the first cooler run O9.8 asks for; staged again as QAD27",
    "checked": "",
    "digest": "00b6c4f85d34",
    "status": "passed once",
@@ -1914,10 +2094,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:48:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1942,7 +2122,7 @@
    "id": "RD29",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 59,
+   "row": 61,
    "data": "Start: headroom 0.60 at the overlay's first line (03:0x), battery 27 °C; the phone had rested about 20 min after a charge",
    "label": "[F7]",
    "figures": [
@@ -1965,7 +2145,7 @@
     "heading": null,
     "lines": "244"
    },
-   "belongs": "",
+   "belongs": "link 5; the start state of run E; staged again as QAD28",
    "checked": "",
    "digest": "56a5ed5ecca9",
    "status": "has a fail",
@@ -1973,10 +2153,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:48:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -2001,7 +2181,7 @@
    "id": "RD30",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 60,
+   "row": 62,
    "data": "Confounds written down by the owner: the cooler slid and was re-seated at 3:14, 3:15, 3:21, 3:24–3:25, 3:30; the apartment's AC ran about 3:29–3:34 and blew toward the phone",
    "label": "[F7]",
    "figures": [
@@ -2044,7 +2224,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; confounds of run E (the mount slid, the room's AC ran): read RD31 and RD32 with them; staged again as QAD29",
    "checked": "",
    "digest": "a898e4f1849d",
    "status": "has a fail",
@@ -2052,10 +2232,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:48:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -2080,20 +2260,20 @@
    "id": "RD31",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 61,
-   "data": "Link's house, cap 30, about 1,025 draws, 03:12–03:24: status 0 throughout, headroom 0.75–0.80, GPU cap 1,200 then 900–967, CPU caps 2.0–2.7 GHz; **28.8 fps median, 29–30 fps from 03:16**; GPU 21–27 ms, host CPU 24–33 ms",
+   "row": 63,
+   "data": "Link's house, cap 30, about 1,025 draws, 03:11–03:24 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 (900 on 92 lines), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms and host CPU 26.1 ms median a frame (GPU 21–29, host CPU 23–37)",
    "label": "[F7]",
    "figures": [
     {
      "value": "30",
-     "unit": "fps"
+     "unit": ""
     },
     {
      "value": "1025",
      "unit": ""
     },
     {
-     "value": "12",
+     "value": "11",
      "unit": ""
     },
     {
@@ -2101,7 +2281,11 @@
      "unit": ""
     },
     {
-     "value": "0.75",
+     "value": "162",
+     "unit": ""
+    },
+    {
+     "value": "0.73",
      "unit": ""
     },
     {
@@ -2113,11 +2297,19 @@
      "unit": ""
     },
     {
-     "value": "900",
+     "value": "832",
      "unit": ""
     },
     {
      "value": "967",
+     "unit": ""
+    },
+    {
+     "value": "900",
+     "unit": ""
+    },
+    {
+     "value": "92",
      "unit": ""
     },
     {
@@ -2133,7 +2325,7 @@
      "unit": "fps"
     },
     {
-     "value": "29",
+     "value": "29.7",
      "unit": ""
     },
     {
@@ -2141,12 +2333,12 @@
      "unit": ""
     },
     {
-     "value": "27",
-     "unit": "ms"
+     "value": "29",
+     "unit": ""
     },
     {
-     "value": "33",
-     "unit": "ms"
+     "value": "37",
+     "unit": ""
     }
    ],
    "source": {
@@ -2155,18 +2347,18 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5 and link 7; answers O9.8 in part (the cooler); first support for the 30 in light scenes of C7.1 and C5.4, with a cooler, in one confounded run; staged again as QAD30",
    "checked": "",
-   "digest": "6f584217b36c",
+   "digest": "98e69368d2fb",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
     "at": "2026-12-04T20:48:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -2191,8 +2383,8 @@
    "id": "RD32",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 62,
-   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (headroom 0.85–0.94); 03:34 status 1; **03:35–03:41 status 0, headroom 0.69–0.74, GPU cap 1,200 and CPU caps 3,532 / 4,473 (every clock at its top), 11.8–12.3 fps; GPU 48.5 ms, host CPU 42–44 ms a frame**",
+   "row": 64,
+   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (87 lines in two stretches, headroom 0.83–0.94); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top), 11.95 fps median; GPU 48.6 ms, host CPU 42.9 ms median a frame**",
    "label": "[F7]",
    "figures": [
     {
@@ -2212,7 +2404,11 @@
      "unit": ""
     },
     {
-     "value": "0.85",
+     "value": "87",
+     "unit": ""
+    },
+    {
+     "value": "0.83",
      "unit": ""
     },
     {
@@ -2224,15 +2420,15 @@
      "unit": ""
     },
     {
-     "value": "35",
-     "unit": ""
-    },
-    {
      "value": "41",
      "unit": ""
     },
     {
-     "value": "0.69",
+     "value": "78",
+     "unit": ""
+    },
+    {
+     "value": "0.68",
      "unit": ""
     },
     {
@@ -2244,6 +2440,10 @@
      "unit": ""
     },
     {
+     "value": "76",
+     "unit": ""
+    },
+    {
      "value": "3532",
      "unit": ""
     },
@@ -2252,16 +2452,12 @@
      "unit": ""
     },
     {
-     "value": "11.8",
+     "value": "64",
      "unit": ""
     },
     {
-     "value": "12.3",
+     "value": "11.95",
      "unit": "fps"
-    },
-    {
-     "value": "44",
-     "unit": "ms"
     }
    ],
    "source": {
@@ -2270,18 +2466,18 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7 and link 11; confirms L11.3 (48.5 ms of GPU at 1,200 MHz in a dense view); contradicts C7.1's \"20 before open areas\" at Draw distance Auto even at status 0 (the chain line is older); staged again as QAD31",
    "checked": "",
-   "digest": "69c1fbb24d5f",
+   "digest": "6780926c54fa",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
     "at": "2026-12-04T20:48:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -2306,7 +2502,7 @@
    "id": "RD33",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 63,
+   "row": 65,
    "data": "Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C",
    "label": "[F7]",
    "figures": [
@@ -2357,7 +2553,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; adds to S5.1 and D5.51 (the cooler chilled the battery under it below the room's temperature); staged again as QAD32",
    "checked": "",
    "digest": "254c62a7bd5b",
    "status": "needs a person",
@@ -2365,10 +2561,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:48:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -2393,7 +2589,7 @@
    "id": "RD34",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 64,
+   "row": 66,
    "data": "End (03:42): thermal 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C; the glass under the cooler dry",
    "label": "[F7]",
    "figures": [
@@ -2424,7 +2620,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; the end state of run E; staged again as QAD33",
    "checked": "",
    "digest": "eaf3ff8897e3",
    "status": "has a fail",
@@ -2432,10 +2628,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:48:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -2460,7 +2656,7 @@
    "id": "RD35",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 65,
+   "row": 67,
    "data": "Cool-down check at 03:43: READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C",
    "label": "[F7]",
    "figures": [
@@ -2487,7 +2683,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; answers O9.8 in part (after the cooled run the start check passed at once); staged again as QAD34",
    "checked": "",
    "digest": "d5dddf65631e",
    "status": "needs a person",
@@ -2495,10 +2691,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:48:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -2523,7 +2719,7 @@
    "id": "RD36",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 66,
+   "row": 68,
    "data": "Battery 51 % at 03:07, 24 % at 03:41: 27 % in 34 min",
    "label": "[F7]",
    "figures": [
@@ -2554,7 +2750,7 @@
     "heading": null,
     "lines": "244"
    },
-   "belongs": "",
+   "belongs": "link 5 and link 7; adds to D5.52 (battery drain in play with the cooler, the kit's watts unread); staged again as QAD35",
    "checked": "",
    "digest": "e3e5e89ff682",
    "status": "needs a person",
@@ -2562,10 +2758,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:49:10Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -2590,7 +2786,7 @@
    "id": "RD37",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 67,
+   "row": 69,
    "data": "Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB; 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB",
    "label": "[F7]",
    "figures": [
@@ -2617,7 +2813,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 18, link 10 and link 5; beside RD23 and RD24, for run E; staged again as QAD35",
    "checked": "",
    "digest": "23a6a480c971",
    "status": "has a fail",
@@ -2625,10 +2821,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:49:10Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -2653,7 +2849,7 @@
    "id": "RD38",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 73,
+   "row": 75,
    "data": "2 Dec 16:24: start at thermal 2, headroom 0.89, battery 35 °C; the warm-start notice was shown and the game was started after 8 s; Android closed it in the background for memory after about 85 s",
    "label": "[F7]",
    "figures": [
@@ -2684,7 +2880,7 @@
     "heading": null,
     "lines": "47"
    },
-   "belongs": "",
+   "belongs": "link 5 and link 18; a hot start, void under C5.1; build 4's warm-start notice shown on the phone; beside D5.55 (closed in the background for memory); staged again as QAD36",
    "checked": "",
    "digest": "082a32da612f",
    "status": "has a fail",
@@ -2692,10 +2888,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:49:10Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -2720,7 +2916,7 @@
    "id": "RD39",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 74,
+   "row": 76,
    "data": "Shark Arsenal (`com.blackshark.flutter_toolbox`, Google Play, developer MYGT): install-time grants include `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `freemme.permission.msa`, `RECEIVE_BOOT_COMPLETED`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; no runtime permission granted when read",
    "label": "[F7]",
    "figures": [],
@@ -2730,7 +2926,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; beside S5.1 (the cooler's companion app, not needed to run the cooler); staged again as QAD37",
    "checked": "",
    "digest": "ed49420b0615",
    "status": "has a fail",
@@ -2738,10 +2934,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:49:10Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -2766,7 +2962,7 @@
    "id": "RD40",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 75,
+   "row": 77,
    "data": "The cooler's manual: modes Overclocking (the default when unconfigured), Intelligent, Silent, Custom; one press cycles, double press switches lighting, long press turns off; needs a charger of 40 W or more; for phones without magnets, stick the included plate on the hot area",
    "label": "[vendor]",
    "figures": [
@@ -2781,7 +2977,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; corrects S5.1 (the manual's mode names, its charger and its plate); staged again as QAD38",
    "checked": "",
    "digest": "bc0320138eb2",
    "status": "has a fail",
@@ -2789,10 +2985,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:49:10Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -2817,7 +3013,7 @@
    "id": "RD41",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 76,
+   "row": 78,
    "data": "Wireless debugging switched itself off several times during the night; `adb pair` plus `adb connect` lists the phone twice and the kit then refuses to pick",
    "label": "[F7]",
    "figures": [],
@@ -2827,7 +3023,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; bears on C5.1's \"over wireless debugging\" and on the kit's device pick; staged again as QAD39",
    "checked": "",
    "digest": "ab70aa4b80cd",
    "status": "has a fail",
@@ -2835,10 +3031,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:49:25Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -2863,7 +3059,7 @@
    "id": "RD42",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 77,
+   "row": 79,
    "data": "The game page's Share log sends only the newest log; older logs are readable with `adb shell ls` and `adb pull` in `/sdcard/Android/data/dev.nxnative.android.f7/files/logs/`",
    "label": "[F7]",
    "figures": [],
@@ -2873,7 +3069,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 18; how logs leave the F7 app (Share log sends only the newest); staged again as QAD39",
    "checked": "",
    "digest": "d4e823d9f001",
    "status": "has a fail",
@@ -2881,10 +3077,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:49:25Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -2909,7 +3105,7 @@
    "id": "RD43",
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
-   "row": 78,
+   "row": 80,
    "data": "— Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play (the kit's bench was not run); the fully rested values after hours",
    "label": "—",
    "figures": [],
@@ -2919,7 +3115,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; what the two runs did not measure",
    "checked": "",
    "digest": "c13896d094e6",
    "status": "has a fail",
@@ -2927,10 +3123,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:49:25Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",

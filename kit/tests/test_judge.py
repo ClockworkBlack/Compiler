@@ -125,21 +125,36 @@ class GoldenTest(unittest.TestCase):
     def test_the_golden_set_has_its_shape(self):
         golden = judge.load_golden(ROOT)
         self.assertGreaterEqual(len(golden), 120)          # the owner's floor, 4 Dec
-        self.assertEqual(len(golden), 125)
+        self.assertEqual(len(golden), 143)
         test = [g for g in golden if g.split == "test"]
         self.assertEqual(sorted(g.kind for g in test).count("good"), 20)
         self.assertEqual(sorted(g.kind for g in test).count("bad"), 32)
-        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 13)
+        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 31)
         # enough test items for the gate: each question has at least 13 items whose right answer is not "pass"
         for v in judge.VERDICTS:
             self.assertGreaterEqual(sum(1 for g in test if g.expected[v] != judge.PASS), 7 if v == "one_fact" else 9, v)
         unsure = [g for g in golden if any(v == judge.UNSURE for v in g.expected.values())]
-        self.assertEqual(len(unsure) * 5, len(golden))     # one item in five teaches "cannot tell"
+        self.assertEqual(sorted(g.id for g in unsure), sorted(g.id for g in golden if g.kind == "cannot_tell"))
         self.assertTrue(all(g.expected["one_fact"] != judge.UNSURE for g in golden))
         for g in golden:
             self.assertTrue(g.source_text.strip(), g.id)
             for c in g.candidates:
                 self.assertIn(c["id"], CHAIN.rows, g.id)
+
+    def test_at_least_one_item_in_five_teaches_cannot_tell(self):
+        # the owner's floor (4 Dec): at least 20 % of the set, and of each split, has "cannot tell" as its right
+        # answer on one question; the set holds 30 %
+        golden = judge.load_golden(ROOT)
+        for split in ("train", "test", None):
+            some = [g for g in golden if split is None or g.split == split]
+            share = sum(1 for g in some if g.kind == "cannot_tell") / len(some)
+            self.assertGreaterEqual(share, judge.CANNOT_TELL_FLOOR, split)
+        self.assertGreaterEqual(sum(1 for g in golden if g.kind == "cannot_tell") / len(golden), 0.30)
+        for g in golden:                                    # each one on its own question, the others answerable
+            if g.kind == "cannot_tell":
+                self.assertEqual(g.expected[g.fault], judge.UNSURE, g.id)
+        counts = {v: sum(1 for g in golden if g.kind == "cannot_tell" and g.fault == v) for v in judge.VERDICTS}
+        self.assertEqual(counts, {"label": 14, "one_fact": 0, "faithful": 15, "chain": 14})
 
     def test_scores_count_cannot_tell_both_ways(self):
         golden = judge.load_golden(ROOT)
@@ -159,21 +174,21 @@ class RunTest(Sandbox):
         rec = self.run_judge(judge.FakeBackend(answer=expected_answers(self.golden)))
         self.assertTrue(rec["gate"])
         self.assertEqual(rec["staged"]["graded"], 3)
-        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text())["lines"]
+        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text(encoding="utf-8"))["lines"]
         self.assertEqual(sorted(latest), ["ZD1", "ZD2", "ZD3"])
-        report = (self.tmp / "chain-inbox/judge/REPORT.md").read_text()
+        report = (self.tmp / "chain-inbox/judge/REPORT.md").read_text(encoding="utf-8")
         self.assertIn("the gate **passed**", report)
 
     def test_a_failed_gate_writes_no_verdicts(self):
         test_ids = [g.id for g in self.golden if g.split == "test"]
-        wrong = {(i, "label") for i in test_ids[:7]}            # 58 of 65: under 90 %
+        wrong = {(i, "label") for i in test_ids[:9]}            # 74 of 83: under 90 %
         rec = self.run_judge(judge.FakeBackend(answer=expected_answers(self.golden, wrong)))
         self.assertFalse(rec["gate"])
         self.assertIn("gate failed", rec["stopped"])
         decisions = judge.Log(self.tmp, "x", "fake").read("decisions")
         self.assertFalse([d for d in decisions if d["kind"] == "staged"])
         self.assertTrue([d for d in decisions if d["kind"] == "golden"])   # the misses are logged
-        runs = json.loads((self.tmp / "chain-inbox/judge/runs.json").read_text())["runs"]
+        runs = json.loads((self.tmp / "chain-inbox/judge/runs.json").read_text(encoding="utf-8"))["runs"]
         self.assertEqual(len(runs), 1)
 
     def test_a_bad_reply_is_retried_once_then_cannot_tell(self):
@@ -213,13 +228,13 @@ class RunTest(Sandbox):
         fb.call = backend_call
         self.n = 1
         rec = self.run_judge(fb)
-        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text())["lines"]
+        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text(encoding="utf-8"))["lines"]
         self.assertTrue(latest["ZD1"]["error"])
         self.assertEqual(latest["ZD1"]["verdicts"]["label"]["v"], judge.UNSURE)
         self.n = 2
         rec = self.run_judge(fb)
         self.assertEqual(rec["staged"]["todo_at_start"], 3)       # the timed-out batch is due again
-        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text())["lines"]
+        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text(encoding="utf-8"))["lines"]
         self.assertFalse(latest["ZD1"]["error"])
 
     def test_resume_skips_lines_already_graded(self):
@@ -230,7 +245,7 @@ class RunTest(Sandbox):
         rec = self.run_judge(fb)
         self.assertEqual(rec["staged"]["todo_at_start"], 0)
         p = self.tmp / "chain-inbox/2026-12-04-queue-test-link7/README.md"
-        p.write_text(p.read_text().replace("42 frames", "43 frames"))
+        p.write_text(p.read_text(encoding="utf-8").replace("42 frames", "43 frames"), encoding="utf-8")
         self.n = 3
         rec = self.run_judge(fb)
         self.assertEqual(rec["staged"]["todo_at_start"], 1)       # only the changed line
@@ -260,7 +275,7 @@ class RunTest(Sandbox):
         rec = self.run_judge(fb, mode="measure")
         self.assertEqual(sorted(rec["golden"]), ["b15", "b5"])
         self.assertLess(rec["golden"]["b15"]["used"]["calls"], rec["golden"]["b5"]["used"]["calls"])
-        self.assertIn("Variants measured", (self.tmp / "chain-inbox/judge/REPORT.md").read_text())
+        self.assertIn("Variants measured", (self.tmp / "chain-inbox/judge/REPORT.md").read_text(encoding="utf-8"))
 
     def test_sources_are_cut_to_the_cited_section(self):
         items = judge.staged_items(self.tmp, CHAIN)
@@ -323,7 +338,7 @@ class PrecisionTest(Sandbox):
         self.assertTrue(all(n == 2 for n in seen.values()))
 
     def test_false_passes_fail_the_gate(self):
-        # four stale lines of the test split passed on chain: agreement 61 of 65 (94 %), but 4 wrong passes
+        # four stale lines of the test split passed on chain: agreement 79 of 83 (95 %), but 4 wrong passes
         stale = [g.id for g in self.golden if g.split == "test" and g.expected["chain"] == judge.FAIL][:4]
         res = {g.id: {v: (g.expected[v], "") for v in judge.VERDICTS} for g in self.golden}
         for i in stale:
@@ -351,7 +366,7 @@ class PrecisionTest(Sandbox):
         from f7kit import schemas, staged_lines
         self.run_judge(judge.FakeBackend(answer=expected_answers(self.golden)))
         shutil.copytree(ROOT / schemas.SCHEMAS, self.tmp / schemas.SCHEMAS)
-        lines = json.loads((self.tmp / staged_lines.OUT / "2026-12-04-queue-test-link7.json").read_text())
+        lines = json.loads((self.tmp / staged_lines.OUT / "2026-12-04-queue-test-link7.json").read_text(encoding="utf-8"))
         self.assertEqual([r["id"] for r in lines["lines"]], ["ZD1", "ZD2", "ZD3"])
         self.assertEqual(lines["lines"][0]["figures"][0]["value"], "42")
         self.assertIn(lines["lines"][0]["status"], ("passed", "needs a person", "has a fail"))
@@ -361,10 +376,10 @@ class PrecisionTest(Sandbox):
         self.assertEqual({f: p for f, p in problems.items() if p}, {})
         # a broken file is caught
         bad = self.tmp / staged_lines.OUT / "2026-12-04-queue-test-link7.json"
-        doc = json.loads(bad.read_text())
+        doc = json.loads(bad.read_text(encoding="utf-8"))
         doc["lines"][0]["status"] = "fine"
         del doc["lines"][1]["digest"]
-        bad.write_text(json.dumps(doc))
+        bad.write_text(json.dumps(doc), encoding="utf-8")
         problems = schemas.validate_all(self.tmp)["chain-inbox/judge/lines/2026-12-04-queue-test-link7.json"]
         self.assertTrue(any("status" in p for p in problems) and any("digest" in p for p in problems), problems)
 
@@ -395,6 +410,22 @@ class SchemaTest(unittest.TestCase):
                     self.assertEqual([e.message for e in errors][:3], [], path)
 
 
+_SAVED: dict = {}
+
+
+def setUpModule():
+    # the workflow's held jobs and releases must not reach the tests' own sandboxes, and no test may reach GitHub:
+    # on 4 Dec a test that ran with the workflow's token opened a real usage-alert issue (#2)
+    for k in ("JUDGE_HOLDS", "JUDGE_RELEASE", "GITHUB_TOKEN", "GH_TOKEN"):
+        if k in os.environ:
+            _SAVED[k] = os.environ.pop(k)
+
+
+def tearDownModule():
+    os.environ.update(_SAVED)
+    _SAVED.clear()
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -421,7 +452,7 @@ class StagerTest(Sandbox):
             encoding="utf-8")
 
     def answer(self, expected_ok=True):
-        sg = {s["ref"]: s for s in json.loads((ROOT / self.stager.GOLDEN).read_text())["sections"]}
+        sg = {s["ref"]: s for s in json.loads((ROOT / self.stager.GOLDEN).read_text(encoding="utf-8"))["sections"]}
         rules = self.stager.RULES
 
         def call(prompt, timeout):
@@ -462,7 +493,7 @@ class StagerTest(Sandbox):
         self.assertTrue(rec["gate"])
         self.assertEqual(len(rec["slices"]), 1)
         name = rec["slices"][0]["slice"]
-        text = (self.tmp / "chain-inbox" / name / "README.md").read_text()
+        text = (self.tmp / "chain-inbox" / name / "README.md").read_text(encoding="utf-8")
         self.assertIn("| SAD1 |", text)
         # ready sections come first (the owner's order, 4 Dec); test_ready_sections_come_first checks the order
         self.assertRegex(text, r"^# Queue slice: research/[^,]+, link \d+")
@@ -472,7 +503,7 @@ class StagerTest(Sandbox):
         latest = {"lines": {i: {"run": "j", "digest": "x", "prompt_version": "j1", "error": False, "where": "",
                                 "verdicts": {v: {"v": "fail", "r": "no"} for v in judge.VERDICTS}}
                             for i in re.findall(r"\| (SAD\d+) \|", text)}}
-        (self.tmp / "chain-inbox/judge/latest.json").write_text(json.dumps(latest))
+        (self.tmp / "chain-inbox/judge/latest.json").write_text(json.dumps(latest), encoding="utf-8")
         state = self.stager.load_state(self.tmp)
         again = self.stager.review_slices(self.tmp, state, "2026-12-05")
         self.assertEqual(state["slices"][name]["status"], "failed")
@@ -504,7 +535,7 @@ class StagerTest(Sandbox):
         self.assertEqual(len(got), 1)
         name, prefix = got[0]["slice"], got[0]["prefix"]
         readme = self.tmp / "chain-inbox" / name / "README.md"
-        text = readme.read_text()
+        text = readme.read_text(encoding="utf-8")
         self.assertIn("**Claimed for a Claude session", text)
         state = self.stager.load_state(self.tmp)
         self.assertEqual(state["slices"][name]["status"], "claimed by a Claude session")
@@ -519,11 +550,11 @@ class StagerTest(Sandbox):
         got = self.stager.claim(self.tmp, CHAIN, count=1, today="2026-12-08")
         name, prefix = got[0]["slice"], got[0]["prefix"]
         readme = self.tmp / "chain-inbox" / name / "README.md"
-        text = readme.read_text()
+        text = readme.read_text(encoding="utf-8")
         text = re.sub(r"\*\*Claimed for a Claude session.*?\n\n", "", text, flags=re.S)
         text = text.replace("|---|---|---|---|---|---|\n", "|---|---|---|---|---|---|\n"
                             f"| {prefix}D1 | A fact | [F7] | [x](../../x.md) | link 5 | read in the report only |\n", 1)
-        readme.write_text(text)
+        readme.write_text(text, encoding="utf-8")
         state = self.stager.load_state(self.tmp)
         self.stager.pick_up_claims(self.tmp, state, "2026-12-09")
         self.assertEqual(state["slices"][name]["status"], "staged by a Claude session")

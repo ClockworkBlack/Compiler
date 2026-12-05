@@ -39,7 +39,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "Repeats GD19; GO10 (add `thermal_core` to the grep)",
+   "belongs": "link 5; Repeats GD19; GO10 (add `thermal_core` to the grep)",
    "checked": "",
    "digest": "0c519ecb92ea",
    "status": "not graded",
@@ -64,7 +64,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "Adds a third phone to GD17; GO10",
+   "belongs": "link 5; Adds a third phone to GD17; GO10",
    "checked": "",
    "digest": "cfab2193dd53",
    "status": "not graded",
@@ -97,7 +97,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GD17; RD34",
+   "belongs": "link 5; GD17; RD34",
    "checked": "",
    "digest": "b19c0ec0e296",
    "status": "not graded",
@@ -146,7 +146,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO10 (do not read SIOP values as raw sensors)",
+   "belongs": "link 5; GO10 (do not read SIOP values as raw sensors)",
    "checked": "",
    "digest": "c9aa782a8a99",
    "status": "not graded",
@@ -179,7 +179,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO10",
+   "belongs": "link 5; GO10",
    "checked": "",
    "digest": "4e3576895c98",
    "status": "not graded",
@@ -204,7 +204,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO10",
+   "belongs": "link 5; GO10",
    "checked": "",
    "digest": "893cf02f58f5",
    "status": "not graded",
@@ -233,7 +233,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GD24, GX7",
+   "belongs": "link 5; GD24, GX7",
    "checked": "",
    "digest": "2a048c7c0296",
    "status": "not graded",
@@ -258,7 +258,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "Repeats T1 S-T1-04",
+   "belongs": "link 5; Repeats T1 S-T1-04",
    "checked": "",
    "digest": "06fe7cfb24e4",
    "status": "not graded",
@@ -278,7 +278,7 @@
     "heading": "ThermalHAL AIDL 3  connected: yes",
     "lines": null
    },
-   "belongs": "GD8",
+   "belongs": "link 5; GD8",
    "checked": "",
    "digest": "bb4bc5c5064e",
    "status": "not graded",
@@ -298,7 +298,7 @@
     "heading": "Cooler on its own magnetic sheet on the camera-side back",
     "lines": null
    },
-   "belongs": "RD28, S5.1",
+   "belongs": "link 5; corrects S5.1 (the cooler sat over the chip half); RD28",
    "checked": "",
    "digest": "f3d7ad017ca2",
    "status": "not graded",
@@ -327,7 +327,7 @@
     "heading": "Current temperatures from HAL",
     "lines": null
    },
-   "belongs": "RD34, GD85",
+   "belongs": "link 5; with HD10, corrects S5.1; RD34, GD85",
    "checked": "",
    "digest": "75b0592202be",
    "status": "not graded",
@@ -356,7 +356,7 @@
     "heading": null,
     "lines": "22–29"
    },
-   "belongs": "GD10, RD34, RL9",
+   "belongs": "link 5; GD10, RD34, RL9",
    "checked": "",
    "digest": "57427bd7dc3b",
    "status": "not graded",
@@ -376,7 +376,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "S5.1; HL1",
+   "belongs": "link 5; adds to S5.1; HL1",
    "checked": "",
    "digest": "d5fb93d3925e",
    "status": "not graded",
@@ -433,7 +433,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "RD19, RL3",
+   "belongs": "link 5; RD19, RL3",
    "checked": "",
    "digest": "d53ffa49707d",
    "status": "not graded",
@@ -526,7 +526,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "RD26, RL3, GD11",
+   "belongs": "link 5; RD26, RL3, GD11",
    "checked": "",
    "digest": "94086c20a74c",
    "status": "not graded",
@@ -583,7 +583,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "RD14, RC1",
+   "belongs": "link 5; RD14, RC1",
    "checked": "",
    "digest": "e209d6ad4ee1",
    "status": "not graded",
@@ -664,7 +664,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "RD8, RL2, GD40",
+   "belongs": "link 5; refines C5.13; RD8, RL2, GD40",
    "checked": "",
    "digest": "6c2240728ecb",
    "status": "not graded",
@@ -725,7 +725,7 @@
     "heading": "Rated capacity is 4272 mAh for Galaxy Z Fold7",
     "lines": null
    },
-   "belongs": "RL3",
+   "belongs": "link 5; RL3",
    "checked": "",
    "digest": "5925d1687a07",
    "status": "not graded",
@@ -745,7 +745,7 @@
     "heading": null,
     "lines": "356"
    },
-   "belongs": "Repeats GD42; O9.1",
+   "belongs": "link 5; Repeats GD42; adds to O9.1",
    "checked": "",
    "digest": "a60eba23d3d9",
    "status": "not graded",
@@ -765,7 +765,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "RD1, GD39",
+   "belongs": "link 5; RD1, GD39",
    "checked": "",
    "digest": "770bc3fb4274",
    "status": "not graded",
@@ -830,7 +830,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "RD1, RD3, RD19, GD9",
+   "belongs": "link 5; adds to O9.1; RD1, RD3, RD19, GD9",
    "checked": "",
    "digest": "62bf4b4ddc06",
    "status": "not graded",
@@ -919,7 +919,7 @@
     "heading": null,
     "lines": "27"
    },
-   "belongs": "O9.1, RD3, GD9, GO7",
+   "belongs": "link 5; adds to O9.1; RD3, GD9, GO7",
    "checked": "",
    "digest": "f8e0679d6ed6",
    "status": "not graded",
@@ -956,7 +956,7 @@
     "heading": null,
     "lines": "18, 27"
    },
-   "belongs": "RD3 (answers its open question), GD9",
+   "belongs": "link 5; RD3 (answers its open question), GD9",
    "checked": "",
    "digest": "83f79c6ffdc3",
    "status": "not graded",
@@ -985,7 +985,7 @@
     "heading": null,
     "lines": "7–22, 55, 58"
    },
-   "belongs": "Repeats and completes GD20; GO5",
+   "belongs": "link 5; Repeats and completes GD20; GO5",
    "checked": "",
    "digest": "c4a0101bc0fa",
    "status": "not graded",
@@ -1005,7 +1005,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO5",
+   "belongs": "link 5; GO5",
    "checked": "",
    "digest": "22767f46c56a",
    "status": "not graded",
@@ -1025,7 +1025,7 @@
     "heading": null,
     "lines": "44, 53–54"
    },
-   "belongs": "GO5",
+   "belongs": "link 5; GO5",
    "checked": "",
    "digest": "81057ab3894d",
    "status": "not graded",
@@ -1045,7 +1045,7 @@
     "heading": null,
     "lines": "345"
    },
-   "belongs": "GO5",
+   "belongs": "link 10; GO5",
    "checked": "",
    "digest": "077a12ef3b39",
    "status": "not graded",
@@ -1065,7 +1065,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO5",
+   "belongs": "link 10; GO5",
    "checked": "",
    "digest": "c30dc48fc31b",
    "status": "not graded",
@@ -1085,7 +1085,7 @@
     "heading": null,
     "lines": "276"
    },
-   "belongs": "GD15, GD16",
+   "belongs": "link 10; GD15, GD16",
    "checked": "",
    "digest": "e2b43e082044",
    "status": "not graded",
@@ -1105,7 +1105,7 @@
     "heading": null,
     "lines": "490, 504"
    },
-   "belongs": "GD16, GD27 (wording); T1 N6",
+   "belongs": "link 10; GD16, GD27 (wording); T1 N6",
    "checked": "",
    "digest": "332042dd67db",
    "status": "not graded",
@@ -1125,7 +1125,7 @@
     "heading": null,
     "lines": "894, 900"
    },
-   "belongs": "Repeats GD12",
+   "belongs": "link 10; Repeats GD12",
    "checked": "",
    "digest": "056576108142",
    "status": "not graded",
@@ -1157,7 +1157,7 @@
     },
     {
      "value": "60",
-     "unit": ""
+     "unit": "s"
     },
     {
      "value": "5",
@@ -1178,7 +1178,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GD116, GD113; GO14",
+   "belongs": "link 7; GD116, GD113; GO14",
    "checked": "",
    "digest": "8cb64f077393",
    "status": "not graded",
@@ -1194,7 +1194,7 @@
    "figures": [
     {
      "value": "20",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "100",
@@ -1211,7 +1211,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "Repeats T7 P-T7-01",
+   "belongs": "link 7; Repeats T7 P-T7-01",
    "checked": "",
    "digest": "86eb30772936",
    "status": "not graded",
@@ -1256,7 +1256,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "Report 12 (sustained-load context)",
+   "belongs": "link 7; Report 12 (sustained-load context)",
    "checked": "",
    "digest": "f76ac696a2b0",
    "status": "not graded",
@@ -1289,7 +1289,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO14",
+   "belongs": "link 7; GO14",
    "checked": "",
    "digest": "ccc41a8e48fa",
    "status": "not graded",
@@ -1334,7 +1334,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GD116",
+   "belongs": "link 7; GD116",
    "checked": "",
    "digest": "0926be44d270",
    "status": "not graded",
@@ -1363,7 +1363,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GD115, GO14",
+   "belongs": "link 7; GD115, GO14",
    "checked": "",
    "digest": "b61768bce0f1",
    "status": "not graded",
@@ -1404,7 +1404,7 @@
     "heading": "smallest n",
     "lines": null
    },
-   "belongs": "GD113, GD114, GO14",
+   "belongs": "link 7; GD113, GD114, GO14",
    "checked": "",
    "digest": "f0d488020fb0",
    "status": "not graded",
@@ -1473,7 +1473,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GD113, GL15",
+   "belongs": "link 7; GD113, GL15",
    "checked": "",
    "digest": "8e62f96c113e",
    "status": "not graded",
@@ -1514,7 +1514,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO14",
+   "belongs": "link 7; GO14",
    "checked": "",
    "digest": "39340186c922",
    "status": "not graded",
@@ -1567,7 +1567,7 @@
     "heading": "Fieller's theorem",
     "lines": null
    },
-   "belongs": "GO14",
+   "belongs": "link 7; GO14",
    "checked": "",
    "digest": "90b2d26dee21",
    "status": "not graded",
@@ -1592,7 +1592,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO14",
+   "belongs": "link 7; GO14",
    "checked": "",
    "digest": "4be9159c7acd",
    "status": "not graded",
@@ -1629,7 +1629,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "RD31; GL16",
+   "belongs": "link 7; RD31; GL16",
    "checked": "",
    "digest": "f93382197836",
    "status": "not graded",
@@ -1678,7 +1678,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "C5.4, GL16",
+   "belongs": "link 7; refines C5.4; GL16",
    "checked": "",
    "digest": "064f0a46e0df",
    "status": "not graded",
@@ -1727,7 +1727,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "RO2, GO14",
+   "belongs": "link 7; RO2, GO14",
    "checked": "",
    "digest": "745e0a1d84d6",
    "status": "not graded",
@@ -1780,7 +1780,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO14",
+   "belongs": "link 7; GO14",
    "checked": "",
    "digest": "2c94ac69cc43",
    "status": "not graded",
@@ -1833,7 +1833,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO14, GL16",
+   "belongs": "link 7; GO14, GL16",
    "checked": "",
    "digest": "48289f0fe567",
    "status": "not graded",
@@ -1906,7 +1906,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GD68",
+   "belongs": "link 7; GD68",
    "checked": "",
    "digest": "18fcb100ab03",
    "status": "not graded",
@@ -1926,7 +1926,7 @@
     "heading": null,
     "lines": "37, 51, 64–66"
    },
-   "belongs": "GO4",
+   "belongs": "link 10; GO4",
    "checked": "",
    "digest": "4383579828b5",
    "status": "not graded",
@@ -1946,7 +1946,7 @@
     "heading": null,
     "lines": "195, 260–262, 296–297"
    },
-   "belongs": "GO4",
+   "belongs": "link 11; GO4",
    "checked": "",
    "digest": "a8bc49b0b6f4",
    "status": "not graded",
@@ -1966,7 +1966,7 @@
     "heading": null,
     "lines": "26–30"
    },
-   "belongs": "GO4, GO9",
+   "belongs": "link 11; GO4, GO9",
    "checked": "",
    "digest": "40016bc35f44",
    "status": "not graded",
@@ -1986,7 +1986,7 @@
     "heading": null,
     "lines": "61–79"
    },
-   "belongs": "Upgrades GD58 from [lead] to [doc]; GO4",
+   "belongs": "link 11; Upgrades GD58 from [lead] to [doc]; GO4",
    "checked": "",
    "digest": "d601c19782b2",
    "status": "not graded",
@@ -2006,7 +2006,7 @@
     "heading": null,
     "lines": "1071–1080"
    },
-   "belongs": "GO4, GO16",
+   "belongs": "link 11; GO4, GO16",
    "checked": "",
    "digest": "f1afdc6877b1",
    "status": "not graded",
@@ -2026,7 +2026,7 @@
     "heading": null,
     "lines": "947–954, 1255–1273"
    },
-   "belongs": "C11.5, GD34, GO9",
+   "belongs": "link 11; adds to C11.5; GD34, GO9",
    "checked": "",
    "digest": "59d6c24a5419",
    "status": "not graded",
@@ -2046,7 +2046,7 @@
     "heading": null,
     "lines": "1197–1206"
    },
-   "belongs": "C11.5",
+   "belongs": "link 11; adds to C11.5",
    "checked": "",
    "digest": "f833a5dcb5ce",
    "status": "not graded",
@@ -2066,7 +2066,7 @@
     "heading": null,
     "lines": "41, 87, 144"
    },
-   "belongs": "GD93, O9.11",
+   "belongs": "link 10; GD93; adds to O9.11",
    "checked": "",
    "digest": "cb34f21eec04",
    "status": "not graded",
@@ -2091,7 +2091,7 @@
     "heading": null,
     "lines": "106"
    },
-   "belongs": "RD5, GD93",
+   "belongs": "link 10; RD5, GD93",
    "checked": "",
    "digest": "a37e8998493e",
    "status": "not graded",
@@ -2111,7 +2111,7 @@
     "heading": null,
     "lines": "445"
    },
-   "belongs": "GO1, GO4, GO9",
+   "belongs": "link 10; GO1, GO4, GO9",
    "checked": "",
    "digest": "bb83d3269212",
    "status": "not graded",
@@ -2131,7 +2131,7 @@
     "heading": null,
     "lines": "428–430, 486"
    },
-   "belongs": "GO1, GO4, GO9",
+   "belongs": "link 10; GO1, GO4, GO9",
    "checked": "",
    "digest": "bee22460d4ba",
    "status": "not graded",
@@ -2151,7 +2151,7 @@
     "heading": null,
     "lines": "404"
    },
-   "belongs": "RO6, GO3",
+   "belongs": "link 10; adds to O9.11; RO6, GO3",
    "checked": "",
    "digest": "832bdd746e85",
    "status": "not graded",
@@ -2176,7 +2176,7 @@
     "heading": null,
     "lines": "126"
    },
-   "belongs": "GD29, GO1",
+   "belongs": "link 10; GD29, GO1",
    "checked": "",
    "digest": "bfab5099cdcb",
    "status": "not graded",
@@ -2213,7 +2213,7 @@
     "heading": null,
     "lines": "113–114, 1668, 1674"
    },
-   "belongs": "Repeats GD59–GD63, GD67",
+   "belongs": "link 7; Repeats GD59–GD63, GD67",
    "checked": "",
    "digest": "0afc74df17d8",
    "status": "not graded",
@@ -2233,7 +2233,7 @@
     "heading": null,
     "lines": "3056–3060, 3332–3352, 3379–3381"
    },
-   "belongs": "GO1, GO16",
+   "belongs": "link 7; GO1, GO16",
    "checked": "",
    "digest": "cdc6cd07ba97",
    "status": "not graded",
@@ -2258,7 +2258,7 @@
     "heading": null,
     "lines": "241–274"
    },
-   "belongs": "GO2, GO16",
+   "belongs": "link 7; GO2, GO16",
    "checked": "",
    "digest": "6f1eefc7abc1",
    "status": "not graded",
@@ -2278,7 +2278,7 @@
     "heading": null,
     "lines": "358–380"
    },
-   "belongs": "GO2",
+   "belongs": "link 7; GO2",
    "checked": "",
    "digest": "a5394a9bedac",
    "status": "not graded",
@@ -2303,7 +2303,7 @@
     "heading": null,
     "lines": "644, 1850–1853, 2501–2511"
    },
-   "belongs": "GO1",
+   "belongs": "link 18; GO1",
    "checked": "",
    "digest": "f654ec660080",
    "status": "not graded",
@@ -2323,7 +2323,7 @@
     "heading": null,
     "lines": "78, 87–88, 775–777, 809–813"
    },
-   "belongs": "GD48, GX3, GX64 (narrows the worry)",
+   "belongs": "link 11; GD48, GX3, GX64 (narrows the worry)",
    "checked": "",
    "digest": "559212f17df5",
    "status": "not graded",
@@ -2352,7 +2352,7 @@
     "heading": null,
     "lines": "98–101, 754–766, 866, 1030–1053"
    },
-   "belongs": "GO8",
+   "belongs": "link 5; GO8",
    "checked": "",
    "digest": "3a8d0b9ec6b9",
    "status": "not graded",
@@ -2377,7 +2377,7 @@
     "heading": null,
     "lines": "825–834"
    },
-   "belongs": "GD11; kit",
+   "belongs": "link 5; GD11; kit",
    "checked": "",
    "digest": "fab515599040",
    "status": "not graded",
@@ -2397,7 +2397,7 @@
     "heading": null,
     "lines": "10958–10959"
    },
-   "belongs": "GD94, O9.11, GO3",
+   "belongs": "link 10; GD94; adds to O9.11; GO3",
    "checked": "",
    "digest": "144ef79c7cad",
    "status": "not graded",
@@ -2417,7 +2417,7 @@
     "heading": null,
     "lines": "178–207"
    },
-   "belongs": "GD57",
+   "belongs": "link 11; GD57",
    "checked": "",
    "digest": "487ce69726c3",
    "status": "not graded",
@@ -2437,7 +2437,7 @@
     "heading": null,
     "lines": "100–121"
    },
-   "belongs": "RD4, GO1",
+   "belongs": "link 10; RD4, GO1",
    "checked": "",
    "digest": "4ee0f8ed6612",
    "status": "not graded",
@@ -2462,7 +2462,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "GO1",
+   "belongs": "link 10; GO1",
    "checked": "",
    "digest": "f0ef306f79b5",
    "status": "not graded",
@@ -2491,7 +2491,7 @@
     "heading": null,
     "lines": "526–528"
    },
-   "belongs": "Report 12 (any Wine/ntsync plan)",
+   "belongs": "link 13; adds to D13.33; bears on O13.1; Report 12 (any Wine/ntsync plan)",
    "checked": "",
    "digest": "de9208f00e99",
    "status": "not graded",
@@ -2519,10 +2519,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:01Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -2565,10 +2565,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:47:27Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",

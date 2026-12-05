@@ -8,7 +8,7 @@
    "id": "GD1",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 22,
+   "row": 24,
    "data": "Android's headroom on this Fold 7 is AOSP's (SKIN − 15) / 30, with SEVERE at 45 °C. The phone's own list proves it: SKIN thresholds 38, 40, 42, 45, 47, 60, 90 °C give headroom thresholds NaN, 0.833, 0.90, 1.00, 1.067, 1.5, 2.5, which is (T − 15) / 30 for each level from LIGHT up. Index 0 is NaN because AOSP starts its loop at LIGHT",
    "label": "[F7] [doc]",
    "figures": [
@@ -79,7 +79,7 @@
     "heading": null,
     "lines": "33–35"
    },
-   "belongs": "",
+   "belongs": "link 5; adds to O9.1 (the phone's own list gives the headroom formula); confirms RD1",
    "checked": "",
    "digest": "0f806e253aba",
    "status": "not graded",
@@ -89,7 +89,7 @@
    "id": "GD2",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 23,
+   "row": 25,
    "data": "AOSP sets the SEVERE headroom threshold to exactly 1.0, and 0.1 headroom = 3 °C. Headroom is 0 at SEVERE − 30 °C, clamped at 0 below that, and not clamped above 1",
    "label": "[doc]",
    "figures": [
@@ -116,7 +116,7 @@
     "heading": "headroom to temperature conversion: 3C every 0.1 headroom difference",
     "lines": "1954–1956"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "68655b32518b",
    "status": "not graded",
@@ -126,7 +126,7 @@
    "id": "GD3",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 24,
+   "row": 26,
    "data": "Forecasts of 0–60 s are accepted (default 10 s). Android 16 headroom callbacks carry the 0 s and 10 s values. They are sent when headroom or the forecast moves by 0.03 (0.9 °C) or more, or thresholds change, and otherwise at most once per 5,000 ms. The slope is fitted only after 3 one-second samples",
    "label": "[doc]",
    "figures": [
@@ -157,7 +157,7 @@
     "heading": null,
     "lines": "99–106"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "582eef22018a",
    "status": "not graded",
@@ -167,7 +167,7 @@
    "id": "GD4",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 25,
+   "row": 27,
    "data": "With forecast 0 the slope term is skipped and the current sample is used. With fewer than 3 samples the current value is returned whatever forecast was asked. The service samples once a second while an app polls",
    "label": "[doc]",
    "figures": [],
@@ -177,7 +177,7 @@
     "heading": "during this time, no forecasting will occur, and the current headroom will be returned regardless of the value of forecastSeconds",
     "lines": "2153–2177"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "15e8d6e61d3f",
    "status": "not graded",
@@ -187,7 +187,7 @@
    "id": "GD5",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 26,
+   "row": 28,
    "data": "Android 16 takes the forecast from the thermal HAL's own `forecastSkinTemperature` instead of its own slope when the flag `allow_thermal_hal_skin_forecast` is on, the HAL returns a number, and only one SKIN threshold exists. The Fold 7 reports one SKIN threshold. Whether its HAL answers is not known",
    "label": "[doc]",
    "figures": [],
@@ -197,7 +197,7 @@
     "heading": "we only do forecast if a single SKIN sensor threshold is reported",
     "lines": "2062–2091"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "65101a8f0f13",
    "status": "not graded",
@@ -207,7 +207,7 @@
    "id": "GD6",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 27,
+   "row": 29,
    "data": "The headroom service stops sampling and clears its samples after 10 s without a call. A caller that polls less often than every 10 s gets no forecast, only the current value",
    "label": "[doc]",
    "figures": [
@@ -222,7 +222,7 @@
     "heading": null,
     "lines": "1881"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "28756336df58",
    "status": "not graded",
@@ -232,7 +232,7 @@
    "id": "GD7",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 28,
+   "row": 30,
    "data": "The runner's five-second pace lines (the headroom column of TL) use the 0 s value. The on-screen overlay asks for the 10 s forecast every 2 s. LayerWatch (the build's heat guard) asks for the 10 s forecast at most every 10 s",
    "label": "[doc] (runner source)",
    "figures": [
@@ -251,7 +251,7 @@
     "heading": ");`; `Overlay.java` line 157: `power.getThermalHeadroom(10);   // … every 2 s`; `LayerWatch.java` lines 154–161: ",
     "lines": "181"
    },
-   "belongs": "",
+   "belongs": "link 18; with link 5 (which headroom value each of the runner's readers asks for)",
    "checked": "",
    "digest": "de68863ed17f",
    "status": "not graded",
@@ -261,7 +261,7 @@
    "id": "GD8",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 29,
+   "row": 31,
    "data": "The Fold 7's thermal HAL is \"ThermalHAL AIDL 3\". It reports seven sensors with these Android types: AP 0 (CPU), BAT 2, SUBBAT 2, SKIN 3, USB 4, PA 5, CP 12 (modem). Its list of cooling devices is empty in all three dumps, so Samsung's clock limits are not visible through Android's thermal API",
    "label": "[F7]",
    "figures": [],
@@ -271,7 +271,7 @@
     "heading": null,
     "lines": "21–30"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "17124dbae444",
    "status": "not graded",
@@ -281,7 +281,7 @@
    "id": "GD9",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 30,
+   "row": 32,
    "data": "Samsung's HAL keeps a high status after SKIN falls below its trip. At the end of run A the live reading was SKIN 42.0 °C with `mStatus=3`, 3.0 °C under SEVERE (45 °C); every other sensor read `mStatus=0` in both lists. On 3 Dec the live reading was SKIN 38.7 °C with `mStatus=1`, 1.3 °C under LIGHT (40 °C). The 42.0 °C case is the clean one: T1 reads the 38.7 °C case as a hold too, but it also fits a status-1 step at the 38.0 °C value Samsung puts in the NONE slot (RD3)",
    "label": "[F7]",
    "figures": [
@@ -316,7 +316,7 @@
     "heading": null,
     "lines": "27"
    },
-   "belongs": "",
+   "belongs": "link 5; adds to O9.1; refines RD3",
    "checked": "",
    "digest": "5b3428f89775",
    "status": "not graded",
@@ -326,7 +326,7 @@
    "id": "GD10",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 31,
+   "row": 33,
    "data": "SKIN is not a plain average of the sensors Android shows. After run E, SKIN read 31.7 °C, above AP 29.8, PA 28.8, CP 28.6, SUBBAT 25.6, USB 21.3 and BAT 16.1 °C. At the end of run A, SKIN 42.0 °C sat just below AP 43.0, CP 42.3 and PA 42.2 °C. So Samsung's estimate has memory (a filter or a hold) or inputs Android does not show",
    "label": "[F7]",
    "figures": [
@@ -341,7 +341,7 @@
     "heading": null,
     "lines": "23–29"
    },
-   "belongs": "",
+   "belongs": "link 5; adds to RD34 and RL9",
    "checked": "",
    "digest": "7d26c5f8d032",
    "status": "not graded",
@@ -351,7 +351,7 @@
    "id": "GD11",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 32,
+   "row": 34,
    "data": "SKIN follows load within seconds. Headroom went 0.71 → 0.77 → 0.84 at 01:44:13, :18 and :23 as the save loaded (about +3.9 °C in 10 s). After run A stopped, live SKIN fell 42.0 → 36.0 °C in 3.0 min (about 6 °C), from about 44.7 °C at the last pace line (headroom 0.99, 02:14:46). The \"45\" of run A's end is the dump's cached value, not the live one",
    "label": "[F7]",
    "figures": [
@@ -434,7 +434,7 @@
     "heading": "42.0/40.2/39.9/38.3/37.4/36.7/36.0 C every 30 s",
     "lines": "18"
    },
-   "belongs": "",
+   "belongs": "link 5; corrects RD25 and RL3 (the 45 °C was the dump's cached value)",
    "checked": "",
    "digest": "28955118a234",
    "status": "not graded",
@@ -444,7 +444,7 @@
    "id": "GD12",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 33,
+   "row": 35,
    "data": "The US Unlocked Galaxy Z Fold7 SM-F966U1 has the device codename q7q",
    "label": "[report] (community model list)",
    "figures": [],
@@ -454,7 +454,7 @@
     "heading": "`SM-F966U1`: Galaxy Z Fold7 US Unlocked",
     "lines": "894, 900"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "b86c4e558803",
    "status": "not graded",
@@ -464,7 +464,7 @@
    "id": "GD13",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 34,
+   "row": 36,
    "data": "A Fold 7 SM-F966B (q7q, firmware F966BXXS5AYJ3) reports GKI kernel 6.6.57-android15-8-…-4k, the same kernel line as our SM-F966U1 (RD4). \"android15-8\" is the GKI branch, not the Android version",
    "label": "[report] (Galaxy Z Fold 7 SM-F966B); [F7]",
    "figures": [],
@@ -474,7 +474,7 @@
     "heading": "Device: Samsung Galaxy Z Fold 7 (SM-F966B / q7q)",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10; with RD4",
    "checked": "",
    "digest": "423fc5a1cc35",
    "status": "not graded",
@@ -484,7 +484,7 @@
    "id": "GD14",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 35,
+   "row": 37,
    "data": "The Fold 7 uses the Qualcomm SM8750, which Qualcomm's code and tools call \"sun\"",
    "label": "[report] (Galaxy Z Fold 7 SM-F966U props dump); [doc]",
    "figures": [],
@@ -494,7 +494,7 @@
     "heading": "[ro.product.model]: [SM-F966U]",
     "lines": "76"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "98491217fd34",
    "status": "not graded",
@@ -504,7 +504,7 @@
    "id": "GD15",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 36,
+   "row": 38,
    "data": "Samsung kernels have a `samsung,sec-thermistor` driver (drivers/hwmon/sec_thermistor.c). It turns ADC readings into temperature through device-tree `adc_array`/`temp_array` tables in tenths of °C, for board sensors such as `sec-ap-thermistor`. Seen on the Galaxy Note10 (d2 tree), the Galaxy A71 (built in, not a .ko) and pa2q",
    "label": "[doc] (Note10, A71 and pa2q source; A71 build and boot logs)",
    "figures": [],
@@ -514,7 +514,7 @@
     "heading": "samsung,sec-thermistor",
     "lines": "768–779"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "e6d9785417e1",
    "status": "not graded",
@@ -524,7 +524,7 @@
    "id": "GD16",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 37,
+   "row": 39,
    "data": "pa2q's device tree defines thermistor nodes sec-ap, sec-lp, sec-pa, sec-cf and sec-wf. It is the closest public stand-in for the missing Fold 7 (q7q) kernel. Whether the Fold 7 has the same nodes is not known",
    "label": "[doc] (pa2q source)",
    "figures": [],
@@ -534,7 +534,7 @@
     "heading": null,
     "lines": "418–483"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "a6c0cb348aa6",
    "status": "not graded",
@@ -544,7 +544,7 @@
    "id": "GD17",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 38,
+   "row": 40,
    "data": "On Samsung phones from 2019 to 2024, the Device Health Manager (`com.sec.android.sdhms`) logs `SIOP::` lines in 0.1 °C units: physical sensors (AP, BAT, USB, CHG, PA, WIFI, CF, BLK, SUBBAT; MMW on mmWave models) plus SKIN, SKINF, SKINB and LRP/LRF/LRB. In both lines the checker could open, SKIN = max(SKINF, SKINB) exactly, LRP = SKIN and LRF = SKINF. No such line from One UI 8 or a Fold 7 was found",
    "label": "[report] (Galaxy SM-S9010, Jan 2024; an unnamed phone, Nov 2024)",
    "figures": [
@@ -567,7 +567,7 @@
     "heading": "SIOP:: AP:483 BAT:391 … SKIN:411 SKINF:397 SKINB:411",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "2eb8137e86f4",
    "status": "not graded",
@@ -577,7 +577,7 @@
    "id": "GD18",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 39,
+   "row": 41,
    "data": "A Galaxy S9+ log (2019) has SDHMS \"ATC\" lines with an ambient-temperature estimate and front and back skin sub-models per source (F_AP, F_RF, B_AP, B_RF …)",
    "label": "[report] (Galaxy S9+)",
    "figures": [
@@ -592,7 +592,7 @@
     "heading": "Unlock s9plus",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "9cbd63e6b5e2",
    "status": "not graded",
@@ -602,7 +602,7 @@
    "id": "GD19",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 40,
+   "row": 42,
    "data": "On a Galaxy S26 the vendor thermal HAL process itself logs a skin value with AP as \"pivot\", under the tag `thermal_core`",
    "label": "[report] (Galaxy S26, SM-S942Q)",
    "figures": [],
@@ -612,7 +612,7 @@
     "heading": "I vendor.samsung.hardware.thermal-service: index = -7.000000",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "f45b301faa89",
    "status": "not graded",
@@ -622,7 +622,7 @@
    "id": "GD20",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 41,
+   "row": 43,
    "data": "Since One UI 8, Samsung's SIOP policy XML files are AES-256-CBC encrypted. The key is the SHA-256 of the policy name, which comes from `SEC_FLOATING_FEATURE_SYSTEM_CONFIG_SIOP_POLICY_FILENAME` in floating_feature.xml; the IV is the file's first 16 bytes. SDHMS decrypts them. Where the encrypted files are stored is not documented",
    "label": "[report] (community tool)",
    "figures": [
@@ -637,7 +637,7 @@
     "heading": "Starting with One UI 8, Samsung began encrypting their SIOP policies using AES-256-CBC encryption, with a SHA-256 hash of the policy name serving as the encryption key.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "616a2e4bdeaf",
    "status": "not graded",
@@ -647,7 +647,7 @@
    "id": "GD21",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 42,
+   "row": 44,
    "data": "Older Samsung Qualcomm phones carry a HIDL thermal extension `vendor.samsung.hardware.thermal@1.0` (Galaxy Tab A7 framework matrix; Galaxy S23 tree next to Qualcomm's thermal-engine-v2). The Fold 7 talks to an AIDL v3 thermal HAL instead (GD8)",
    "label": "[doc] (LineageOS device trees for Tab A7 and S23)",
    "figures": [],
@@ -657,7 +657,7 @@
     "heading": "# Thermal engine",
     "lines": "26–33"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "8e29813177dd",
    "status": "not graded",
@@ -667,7 +667,7 @@
    "id": "GD22",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 43,
+   "row": 45,
    "data": "Qualcomm's reference thermal HAL sets SM8750's (\"sun\") SKIN sensor to LIGHT 48, MODERATE 49, SEVERE 50, CRITICAL 60 °C. The Fold 7 does not use these values: its SKIN table is 38/40/42/45/47/60/90 °C from Samsung's own HAL",
    "label": "[doc]; [F7]",
    "figures": [
@@ -682,7 +682,7 @@
     "heading": "thermal-hal: Update hal thresholds for skin type for sun",
     "lines": "33"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "33d0b2d5e4cc",
    "status": "not graded",
@@ -692,7 +692,7 @@
    "id": "GD23",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 44,
+   "row": 46,
    "data": "Qualcomm kernels define virtual thermal zones as the maximum or a weighted average of named sensors (qti_virtual_sensor.c). Nothing links the Fold 7's SKIN to this driver",
    "label": "[doc]",
    "figures": [],
@@ -702,7 +702,7 @@
     "heading": "gpu-skin-avg-step",
     "lines": "167–171"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "23661977bc63",
    "status": "not graded",
@@ -712,7 +712,7 @@
    "id": "GD24",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 45,
+   "row": 47,
    "data": "Not found by Gemini or the checker: a public q7q (Fold 7) kernel, the Fold 7's SIOP table, any definition of LRP/LRF/LRB/LRPTHM",
    "label": "—",
    "figures": [],
@@ -722,7 +722,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "4750a26c8855",
    "status": "not graded",
@@ -732,7 +732,7 @@
    "id": "GD25",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 51,
+   "row": 53,
    "data": "The SM8750 has two CPU clock policies: policy0 = cpu0–5 (top step 3,532,800 kHz) and policy6 = cpu6–7 (the two prime cores). The prime top step is 4,320,000 kHz on the AYN Odin 3, 4,089,600 kHz in a mobile SM8750 listing, and 4,473,600 kHz on Galaxy parts, as our log shows",
    "label": "[8E] (AYN Odin 3); [doc]; [F7]",
    "figures": [
@@ -759,7 +759,7 @@
     "heading": "It is a **2-cluster** part (`policy0` = 6 cores, `policy6` = 2 prime cores)",
     "lines": "244"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "83504b47ff6c",
    "status": "not graded",
@@ -769,7 +769,7 @@
    "id": "GD26",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 52,
+   "row": 54,
    "data": "Our logs hold 17 distinct CPU cap pairs (policy0 / policy6, MHz): 960/1017, 1152/1401, 1363/1401, 1555/1689, 1785/1689, 1996/1958, 2227/2246, 2400/2438, 2745/2649, 2745/2841, 2745/3072, 2918/3283, 3072/3513, 3072/3840, 3321/4089, 3532/4281, 3532/4473. Every value is the truncation of exactly one multiple of 19.2 MHz (from 50 × 19.2 = 960.0 to 233 × 19.2 = 4473.6)",
    "label": "[F7]",
    "figures": [
@@ -856,7 +856,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; refines C5.13; refines RD8 and RL2",
    "checked": "",
    "digest": "da87946be6b8",
    "status": "not graded",
@@ -866,7 +866,7 @@
    "id": "GD27",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 53,
+   "row": 55,
    "data": "All 17 pairs are rows of the 23-row `limit,max_table` in pa2q's device tree (same SM8750 chip), so the table is public. Samsung's `cpufreq_limit` driver turns one number written by user space into per-cluster maximums through freq_qos, on top of the governors. Our lowest row was 960/1017 (row 17); six lower rows (policy0 748 MHz) exist",
    "label": "[doc] (pa2q source)",
    "figures": [
@@ -893,7 +893,7 @@
     "heading": null,
     "lines": "762"
    },
-   "belongs": "",
+   "belongs": "link 10; refines C5.13; refines RD8 and RL2",
    "checked": "",
    "digest": "fe638fd993ed",
    "status": "not graded",
@@ -903,7 +903,7 @@
    "id": "GD28",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 54,
+   "row": 56,
    "data": "Every policy0 cap and every policy6 cap up to 4,089.6 MHz is a real SM8750 clock step; 4,281.6 and 4,473.6 MHz are Galaxy-only prime steps",
    "label": "[doc]",
    "figures": [
@@ -926,7 +926,7 @@
     "heading": "384000 … 3321600 3532800",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "d480b994b0c2",
    "status": "not graded",
@@ -936,7 +936,7 @@
    "id": "GD29",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 55,
+   "row": 57,
    "data": "On SM8750 Samsung's limit node is `/sys/devices/system/cpu/cpufreq_limit/`, with `cpufreq_max_limit` (mode 0644), `info` (0444), `vtable`, `limit_stat` and `cpufreq_table`. `/sys/power/cpufreq_max_limit` is the older path. Whether the shell user may read `info` or `limit_stat` on the Fold 7 is untested",
    "label": "[doc] (pa2q source)",
    "figures": [],
@@ -946,7 +946,7 @@
     "heading": "cpufreq_limit",
     "lines": "880–900"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "c78cdd21b75b",
    "status": "not graded",
@@ -956,7 +956,7 @@
    "id": "GD30",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 56,
+   "row": 58,
    "data": "Samsung kernels build `cpufreq_limit`: built in on the Galaxy A71, loaded as `cpufreq_limit.ko` on the Galaxy Tab S9 Ultra (SM8550)",
    "label": "[doc] (A71 build log; Tab S9 Ultra device tree)",
    "figures": [],
@@ -966,7 +966,7 @@
     "heading": "CC drivers/cpufreq/cpufreq_limit.o",
     "lines": "155–156"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "206862592aaf",
    "status": "not graded",
@@ -976,7 +976,7 @@
    "id": "GD31",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 57,
+   "row": 59,
    "data": "One Galaxy S25 (SM-S931B) user on Android 17 saw in-session ceilings of 0.96–1.36 GHz (policy0), 1.40 GHz (policy6) and a 222 MHz GPU, at thermal status MODERATE and about 42 °C SKIN, with every kgsl and CPU cooling_device cur_state at 0. These policy0/policy6 values are rows of the same table (1152/1401 and 1363/1401)",
    "label": "[8E] (Galaxy S25 SM-S931B, user report)",
    "figures": [
@@ -1015,7 +1015,7 @@
     "heading": "every /sys/class/thermal/cooling_device*/cur_state at 0 for kgsl and the cpu policies",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "c4830e412bc8",
    "status": "not graded",
@@ -1025,7 +1025,7 @@
    "id": "GD32",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 58,
+   "row": 60,
    "data": "On a Galaxy Tab S8 Ultra (SM-X900, SM8450, One UI 8, X900XXSBEZH3), SSRM (`com.sec.android.sdhms`) held Qualcomm perf-HAL locks 0x40ce0000 and 0x40ce0200. The ceilings opened for about 14 s after an app launch, then dropped back. `pm disable-user` on SDHMS was accepted, but the package was enabled again within about a minute. That tablet reported \"Hint Session Support: false\", and disabling GOS did not move the clamp. None of this is shown on the Fold 7",
    "label": "[report] (Galaxy Tab S8 Ultra)",
    "figures": [
@@ -1040,7 +1040,7 @@
     "heading": "holding Qualcomm perf-HAL locks: 0x40ce0000 4259890 and 0x40ce0200 5570635.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "5b560aa21d78",
    "status": "not graded",
@@ -1050,7 +1050,7 @@
    "id": "GD33",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 59,
+   "row": 61,
    "data": "On our Fold 7 the runner's ADPF performance hint session is accepted",
    "label": "[F7]",
    "figures": [],
@@ -1060,7 +1060,7 @@
     "heading": "present thread: ADPF performance hint session and display priority in place of the time-constraint policy",
     "lines": "171"
    },
-   "belongs": "",
+   "belongs": "link 18",
    "checked": "",
    "digest": "dca98697fa06",
    "status": "not graded",
@@ -1070,7 +1070,7 @@
    "id": "GD34",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 60,
+   "row": 62,
    "data": "In KGSL, power level 0 is the fastest; `thermal_pwrlevel` is a ceiling, so a larger index means a lower top clock. In pa2q's KGSL the sysfs `thermal_pwrlevel` shows the larger of the kernel cooling state and the PM QoS maximum-frequency level, and Samsung's `/sys/kernel/gpu/gpu_max_clock` writes that PM QoS request. The kgsl cooling device's cur_state shows only the kernel part",
    "label": "[doc] (pa2q source)",
    "figures": [],
@@ -1080,7 +1080,7 @@
     "heading": "@thermal_pwrlevel - maximum powerlevel constraint from thermal",
     "lines": "374–383"
    },
-   "belongs": "",
+   "belongs": "link 11; adds to C11.5",
    "checked": "",
    "digest": "7f1a90c398d4",
    "status": "not graded",
@@ -1090,7 +1090,7 @@
    "id": "GD35",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 61,
+   "row": 63,
    "data": "Samsung's Game Optimizing Service describes itself as adjusting the current CPU/GPU maximum clock during games, using indexes of each installed game (resolution, FPS, CPU/GPU clock, heat)",
    "label": "[vendor]",
    "figures": [],
@@ -1100,7 +1100,7 @@
     "heading": "The app will optimise performance by adjusting the current CPU/GPU max clock.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "66760f860f00",
    "status": "not graded",
@@ -1110,7 +1110,7 @@
    "id": "GD36",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 62,
+   "row": 64,
    "data": "Thermal Guardian (Good Guardians, Galaxy Store) \"adjusts thermal threshold level\". Its slider of ±1–2 °C is described in a 2021 SamMobile article. Which threshold it moves (SIOP, Android status, or both) is not documented, and its One UI 8 version is unconfirmed",
    "label": "[vendor]; [report] (press, 2021)",
    "figures": [
@@ -1129,7 +1129,7 @@
     "heading": "adjusts thermal threshold level to adjust performance and adapt to your personal uses.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "956bf9752e7c",
    "status": "not graded",
@@ -1139,7 +1139,7 @@
    "id": "GD37",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 63,
+   "row": 65,
    "data": "A props dump from a Fold 7 SM-F966U (Verizon, F966USQS8AZB6, Android 16) shows `sys.siop.level` = 2 and `dev.sdhms.ltb` / `dev.sdhms.ss` strings. Their meaning is undocumented",
    "label": "[report] (Galaxy Z Fold 7 SM-F966U)",
    "figures": [],
@@ -1149,7 +1149,7 @@
     "heading": "[sys.siop.level]: [2]",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "48adb9f00b6c",
    "status": "not graded",
@@ -1159,7 +1159,7 @@
    "id": "GD38",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 64,
+   "row": 66,
    "data": "Thermal thresholds are a 7-slot array (NONE, LIGHT, MODERATE, SEVERE, CRITICAL, EMERGENCY, SHUTDOWN). Samsung tunes them per model: a Galaxy S24 dump has SKIN 36/38/40/42/45 °C, the Fold 7 38/40/42/45/47/60/90 °C. Android warns that one headroom value can map to different statuses on different models",
    "label": "[doc]; [other] (Galaxy S24 test fixture)",
    "figures": [
@@ -1174,7 +1174,7 @@
     "heading": "# Real ",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; adds to D5.38",
    "checked": "",
    "digest": "a4a3e1d15da5",
    "status": "not graded",
@@ -1184,7 +1184,7 @@
    "id": "GD39",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 65,
+   "row": 67,
    "data": "On our Fold 7, LIGHT = 40 °C (headroom 0.833), MODERATE = 42 °C (0.900), SEVERE = 45 °C (1.000). The 38.0 °C value sits in the NONE slot, whose headroom threshold is NaN",
    "label": "[F7]",
    "figures": [
@@ -1219,7 +1219,7 @@
     "heading": null,
     "lines": "33–35"
    },
-   "belongs": "",
+   "belongs": "link 5; adds to O9.1; confirms RD1",
    "checked": "",
    "digest": "55251b71017f",
    "status": "not graded",
@@ -1229,7 +1229,7 @@
    "id": "GD40",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 66,
+   "row": 68,
    "data": "Samsung lowers the CPU caps while Android's status is still 0, but not at one fixed headroom. In TL's 500 status-0 rows, caps below the top pair occur at headroom 0.64–0.80 (248 rows, most at 0.74–0.78), and the top pair 3,532 / 4,473 MHz occurs at 0.55–0.77 (252 rows). The lowest-headroom cuts are in run E's first two minutes, at the title screen with 2–19 draws. The checkers differ here: T1 says the cuts start near 0.75 (37.5 °C), T2 near 0.64 (34 °C); both readings are in the data, so no single start point is given",
    "label": "[F7]",
    "figures": [
@@ -1300,7 +1300,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; refines C5.13; refines RD8 and RL2",
    "checked": "",
    "digest": "6f97488133ea",
    "status": "not graded",
@@ -1310,7 +1310,7 @@
    "id": "GD41",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 67,
+   "row": 69,
    "data": "In TL, status 0 spans headroom 0.55–0.80, status 1 0.78–0.89, status 2 0.83–1.00, status 3 0.94–1.03. The ranges overlap, so status is not a function of the headroom the runner logs",
    "label": "[F7]",
    "figures": [
@@ -1353,7 +1353,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "dee2c641fd0a",
    "status": "not graded",
@@ -1363,7 +1363,7 @@
    "id": "GD42",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 68,
+   "row": 70,
    "data": "In AOSP, the phone's thermal status is the highest status among SKIN-type sensors only, from the cached map. BAT, AP, PA and the other types never set it. The cache updates when the HAL calls back. The dump's \"Current temperatures from HAL\" block is a fresh read and does not touch the cache",
    "label": "[doc]",
    "figures": [],
@@ -1373,7 +1373,7 @@
     "heading": null,
     "lines": "351–363"
    },
-   "belongs": "",
+   "belongs": "link 5; adds to O9.1",
    "checked": "",
    "digest": "f0db208fb9bd",
    "status": "not graded",
@@ -1383,7 +1383,7 @@
    "id": "GD43",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 69,
+   "row": 71,
    "data": "The step-down rule Gemini quoted (hotHysteresis) is Google Pixel's thermal HAL, not Samsung's. Qualcomm's reference HAL clears severity at threshold − 2 °C for SKIN (− 5 °C otherwise) and re-estimates on every read, so it would have said MODERATE at 42.0 °C. The Fold 7 said SEVERE (GD9) and uses Samsung's sensor names, so its HAL logic is Samsung's own",
    "label": "[doc]; [F7]",
    "figures": [
@@ -1406,7 +1406,7 @@
     "heading": "#define DEFAULT_HYSTERESIS 5",
     "lines": "49–50"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "14e9a751c201",
    "status": "not graded",
@@ -1416,7 +1416,7 @@
    "id": "GD44",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 70,
+   "row": 72,
    "data": "In dump E (03:42), the \"Cached temperatures\" block repeats run A's values for every sensor except SKIN, which reads 37.6 °C with `mStatus=0`. Only the \"Current temperatures from HAL\" block is a fresh reading",
    "label": "[F7]",
    "figures": [
@@ -1435,7 +1435,7 @@
     "heading": null,
     "lines": "11–18"
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "4a2ed0f21536",
    "status": "not graded",
@@ -1445,7 +1445,7 @@
    "id": "GD45",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 76,
+   "row": 78,
    "data": "Run E, village view, status 0, every clock at its top (pace window ending at frame 38011): 11.5 fps; GPU busy 48.7 ms median; recording 86.6 ms a frame, of which \"encoder drain\" 41.8 ms (the replay thread waiting for its encoder thread). The replay thread was on a core 45.0 ms. The encoder thread was on a core 62.4 ms, with 34.51 ms in 1,818 render-pass calls (\"passes\") and 12.57 ms in 46 part submits. Query calls cost 0.45 ms (4,952 calls). The occlusion split closed 797.8 passes a frame",
    "label": "[F7]",
    "figures": [
@@ -1512,7 +1512,7 @@
     "heading": "11.5 fps; GPU busy p50/p90 48.7/61.0 ms … replay recording 86.6 ms a frame (its CPU 44.9), 3088 draws",
     "lines": "13344"
    },
-   "belongs": "",
+   "belongs": "link 11; adds to L11.3; link 18 (where the frame's CPU time goes)",
    "checked": "",
    "digest": "0e78ecb12327",
    "status": "not graded",
@@ -1522,7 +1522,7 @@
    "id": "GD46",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 77,
+   "row": 79,
    "data": "The same holds across the whole status-0 village stretch: in 76 pace windows (E lines 12994–14549, GPU cap 1,200 MHz, over 3,000 draws), encoder drain 34.1–44.0 ms (median 41.3), \"passes\" 27.0–35.3 ms (median 33.2) in 1,814–1,832 calls, encoder on a core 49.9–63.8 ms (median 61.1), GPU busy 48.3–52.1 ms, query calls 0.32–0.97 ms",
    "label": "[F7]",
    "figures": [
@@ -1613,7 +1613,7 @@
     "heading": null,
     "lines": "12994–14549"
    },
-   "belongs": "",
+   "belongs": "link 11; adds to L11.3; refines RD32; link 18",
    "checked": "",
    "digest": "480bfcb5c7b0",
    "status": "not graded",
@@ -1623,7 +1623,7 @@
    "id": "GD47",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 78,
+   "row": 80,
    "data": "The \"host CPU\" of TL and RD32 is the replay thread's own CPU time only. The encoder thread is not in it",
    "label": "[F7]",
    "figures": [],
@@ -1633,7 +1633,7 @@
     "heading": "host_cpu_ms (the replay recording's own CPU time a frame)",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 18; refines RD32",
    "checked": "",
    "digest": "99141d20da5e",
    "status": "not graded",
@@ -1643,7 +1643,7 @@
    "id": "GD48",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 79,
+   "row": 81,
    "data": "`com.android.graphics.developerdriver.enable` opts an app into a pre-release GPU driver. It grants no profiling access, and AGI asks for it only with beta drivers",
    "label": "[doc]",
    "figures": [],
@@ -1653,7 +1653,7 @@
     "heading": "If you are using beta GPU drivers, include the following metadata … com.android.graphics.developerdriver.enable",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 11",
    "checked": "",
    "digest": "e9e01c3b2957",
    "status": "not graded",
@@ -1663,7 +1663,7 @@
    "id": "GD49",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 80,
+   "row": 82,
    "data": "AGI 3.3.3 needs a USB cable, Android 11 or later and a debuggable app. For native Vulkan apps it also needs a run free of validation warnings. Its device list stops at Adreno 660; Adreno 830 is not listed. Android now recommends Android Performance Analyzer (APA) for system profiling",
    "label": "[doc]",
    "figures": [],
@@ -1673,7 +1673,7 @@
     "heading": "Your Android app must be debuggable",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 11",
    "checked": "",
    "digest": "53e5957730c9",
    "status": "not graded",
@@ -1683,7 +1683,7 @@
    "id": "GD50",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 81,
+   "row": 83,
    "data": "Perfetto defines gpu.counters, gpu.renderstages, vulkan.memory_tracker and the ftrace events power/gpu_frequency and gpu_mem/gpu_mem_total. GPU vendors register names with a suffix that must match exactly. Whether driver 512.800.39 registers a producer on the Fold 7 is unknown",
    "label": "[doc]",
    "figures": [],
@@ -1693,7 +1693,7 @@
     "heading": "GPU producers commonly register data sources with a hardware-specific suffix, e.g. gpu.counters.adreno … exact name matching",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 11",
    "checked": "",
    "digest": "f7e8b0c8379a",
    "status": "not graded",
@@ -1703,7 +1703,7 @@
    "id": "GD51",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 82,
+   "row": 84,
    "data": "RenderDoc needs a debuggable app. GFXReconstruct also needs a debuggable app when its layer is loaded from outside the app; a release app needs the layer packed in its APK or the `injectLayers` meta-data",
    "label": "[doc]",
    "figures": [],
@@ -1713,7 +1713,7 @@
     "heading": "1. Make sure the target application is debuggable",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "1627c36c5936",
    "status": "not graded",
@@ -1723,7 +1723,7 @@
    "id": "GD52",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 83,
+   "row": 85,
    "data": "On a Galaxy A54 5G (Exynos, Mali GPU) with Android 16, RenderDoc 1.43 failed with VK_ERROR_INITIALIZATION_FAILED; the maintainer blamed Android loader bug 422817344, worked around by asking for Vulkan 1.1 or later. Banana Native already asks for Vulkan 1.3",
    "label": "[report] (Galaxy A54 5G); [doc] (runner source)",
    "figures": [],
@@ -1733,7 +1733,7 @@
     "heading": "The workaround is to request a Vulkan 1.1 API version when creating the instance.",
     "lines": "135"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "cd24199f567a",
    "status": "not graded",
@@ -1743,7 +1743,7 @@
    "id": "GD53",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 84,
+   "row": 86,
    "data": "Outside Vulkan layers load if the app is debuggable, or the OS is a userdebug build, or the app targets API 30+ and declares the meta-data `com.android.graphics.injectLayers.enable`. The per-app `settings put global` keys survive a restart; `setprop debug.vulkan.layers` does not",
    "label": "[doc]",
    "figures": [],
@@ -1753,7 +1753,7 @@
     "heading": "Apps targeting Android 11 (API level 30) or higher only: … com.android.graphics.injectLayers.enable",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "647ff9756fc5",
    "status": "not graded",
@@ -1763,7 +1763,7 @@
    "id": "GD54",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 85,
+   "row": 87,
    "data": "On Android 10 and later, the on-device simpleperf profiles release apps that declare `<profileable android:shell=\"true\"/>`. It records DWARF call graphs (`-g`) and off-CPU time (`--trace-offcpu`, only with cpu-clock or task-clock), and sets `security.perf_harden` itself",
    "label": "[doc]",
    "figures": [],
@@ -1773,7 +1773,7 @@
     "heading": "On Android >= Q, we can used simpleperf shipped on device to profile released Android apps",
     "lines": "115"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "8eea7da2b0b6",
    "status": "not graded",
@@ -1783,7 +1783,7 @@
    "id": "GD55",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 86,
+   "row": 88,
    "data": "The F7 test app is debuggable in its bring-up release builds, so RenderDoc, outside layers and run-as work today",
    "label": "[doc] (runner source)",
    "figures": [],
@@ -1793,7 +1793,7 @@
     "heading": null,
     "lines": "310"
    },
-   "belongs": "",
+   "belongs": "link 18",
    "checked": "",
    "digest": "6d98a2bbfe63",
    "status": "not graded",
@@ -1803,7 +1803,7 @@
    "id": "GD56",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 87,
+   "row": 89,
    "data": "The runner already has the switches needed for a split-pass test and GPU timings: `DM_VK_OQ_SPLIT_PASS` (in-game: Keep cave walls (Qualcomm)), `DM_VK_OQ_SPLIT_EVERY=<n>`, `DM_VK_GPUPROF=<n>`, `DM_VK_VALIDATE=1` (turns on the Khronos validation layer if installed). Runs A and E had `DM_VK_OQ_SPLIT_PASS=1`. It has no debug-utils labels",
    "label": "[doc] (runner source); [F7]",
    "figures": [],
@@ -1813,7 +1813,7 @@
     "heading": "env DM_VK_OQ_SPLIT_PASS=1",
     "lines": "18"
    },
-   "belongs": "",
+   "belongs": "link 18",
    "checked": "",
    "digest": "73d860a15b82",
    "status": "not graded",
@@ -1823,7 +1823,7 @@
    "id": "GD57",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 88,
+   "row": 90,
    "data": "The Vulkan driver in our logs is \"Adreno (TM) 830, Vulkan 1.3.284 … Date: 04/25/25 … version 0x80320027\". 0x80320027 decodes as 512.800.39",
    "label": "[F7]",
    "figures": [
@@ -1838,7 +1838,7 @@
     "heading": null,
     "lines": "46"
    },
-   "belongs": "",
+   "belongs": "link 11",
    "checked": "",
    "digest": "fd41cc938c53",
    "status": "not graded",
@@ -1848,7 +1848,7 @@
    "id": "GD58",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 89,
+   "row": 91,
    "data": "Since Android 11 the CDD may require a phone to report `graphics.gpu.profiler.support`; if true, the phone must supply Perfetto GPU counters and render stages",
    "label": "[lead]",
    "figures": [],
@@ -1858,7 +1858,7 @@
     "heading": "CDD: Handheld: Require the report for GPU profiling",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 11",
    "checked": "",
    "digest": "dabb649e972b",
    "status": "not graded",
@@ -1868,7 +1868,7 @@
    "id": "GD59",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 95,
+   "row": 97,
    "data": "On the Fold 7, `dumpsys battery` reports battery current in microamps with AOSP's sign (positive while charging). While charging, `current_avg` ran 2,030,312–4,002,812 µA (2.0–4.0 A) at 4,071–4,196 mV. At rest it ran −63,437 to −116,563 µA (63–117 mA). Read as mA these would be 4,000 A",
    "label": "[F7]",
    "figures": [
@@ -1923,7 +1923,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7; confirms RD6",
    "checked": "",
    "digest": "f7ebc78366ea",
    "status": "not graded",
@@ -1933,7 +1933,7 @@
    "id": "GD60",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 96,
+   "row": 98,
    "data": "Every current value in CE is a whole multiple of 312.5 µA, to within the 1 µA of rounding (17 of 17 rows; for example −70,625 = −226 × 312.5 and 4,032,812 ≈ 12,905 × 312.5). Some readings sit 1 µA off a step (3,468,124; 3,244,999), so the steps are approximate after averaging. Either way the unit is µA: 4.0 A at 4.18 V is about 16.5 W, which matches a fast charge",
    "label": "[F7]",
    "figures": [
@@ -1988,7 +1988,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7; confirms RD6",
    "checked": "",
    "digest": "b66d3959f815",
    "status": "not graded",
@@ -1998,7 +1998,7 @@
    "id": "GD61",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 97,
+   "row": 99,
    "data": "Samsung's SM8750 kernel reads both CURRENT_NOW and CURRENT_AVG in µA. The 2019 Note10+ kernel read them in mA, and some other Samsung phones print mA",
    "label": "[doc] (pa2q and Note10+ d2s source); [report] (unnamed Samsung phone)",
    "figures": [],
@@ -2008,7 +2008,7 @@
     "heading": "current now: 307",
     "lines": "7285–7295"
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "d114336b8e6e",
    "status": "not graded",
@@ -2018,7 +2018,7 @@
    "id": "GD62",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 98,
+   "row": 100,
    "data": "Android documents CURRENT_NOW and CURRENT_AVERAGE in µA (positive into the battery), CHARGE_COUNTER in µAh and ENERGY_COUNTER in nWh. ENERGY_COUNTER must be read with getLongProperty, and many phones do not support it",
    "label": "[doc]",
    "figures": [],
@@ -2028,7 +2028,7 @@
     "heading": "Average battery current in microamperes, as an integer. Positive values indicate net current entering the battery from a charge source",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "0926fc046ced",
    "status": "not graded",
@@ -2038,7 +2038,7 @@
    "id": "GD63",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 99,
+   "row": 101,
    "data": "AOSP's `dumpsys battery` prints no \"current now\" line. The \"current now\" line and the per-event `current_avg` are Samsung additions, with undocumented units (µA on this phone, GD59)",
    "label": "[doc]",
    "figures": [],
@@ -2048,7 +2048,7 @@
     "heading": null,
     "lines": "1653–1678"
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "ec03daca1f08",
    "status": "not graded",
@@ -2058,7 +2058,7 @@
    "id": "GD64",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 100,
+   "row": 102,
    "data": "The current covers the whole two-cell pack. From 02:39:28 to 02:43:47, `current_avg` integrates to 240 mAh while the level rose 47 → 53 %: 6 % of about 4,400 mAh is 264 mAh (220–308 mAh with 1 % steps), against 110–155 mAh if one 2.2 Ah cell were counted",
    "label": "[F7]",
    "figures": [
@@ -2129,7 +2129,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7; confirms RD6",
    "checked": "",
    "digest": "2d7282741545",
    "status": "not graded",
@@ -2139,7 +2139,7 @@
    "id": "GD65",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 101,
+   "row": 103,
    "data": "The Fold 7 has two cells. A repair shop's teardown gives 2,210 mAh (main) and 2,226 mAh. The certification values reported before launch are 2,126 + 2,146 = 4,272 mAh; Samsung markets 4,400 mAh",
    "label": "[report] (Fold 7 teardown; press)",
    "figures": [
@@ -2174,7 +2174,7 @@
     "heading": "Main battery: 2,210 mAh (long and slim) Secondary battery: 2,226 mAh",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "a8d2c77f3fcd",
    "status": "not graded",
@@ -2184,7 +2184,7 @@
    "id": "GD66",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 102,
+   "row": 104,
    "data": "In pa2q's device tree, Samsung's battery monitor runs every 10 s (basic), 30 s (charging, discharging, not charging) and 3,600 s (asleep). So `dumpsys battery` and the battery broadcast are a cached sample about every 30 s in play, not a live reading. The Fold 7's own tree is not public",
    "label": "[doc] (pa2q source)",
    "figures": [
@@ -2207,7 +2207,7 @@
     "heading": "max77775-fuelgauge",
     "lines": "82"
    },
-   "belongs": "",
+   "belongs": "link 7; adds to RO3",
    "checked": "",
    "digest": "b2b94a240d66",
    "status": "not graded",
@@ -2217,7 +2217,7 @@
    "id": "GD67",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 103,
+   "row": 105,
    "data": "Unplugged, power out of the battery terminals is P = \\|I_µA\\| × V_mV × 10⁻⁹ W. It covers every load in the phone and excludes the cell's own internal loss, which grows as the cell gets colder. Gemini's factor 10⁻⁶ on our µA values gives watts 1,000 times too high",
    "label": "[inferred] from GD59, GD61",
    "figures": [
@@ -2236,7 +2236,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "6b2607697cf6",
    "status": "not graded",
@@ -2246,7 +2246,7 @@
    "id": "GD68",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 104,
+   "row": 106,
    "data": "Run E drew about 8 W on average, unplugged, unfolded, the cooler on its own charger. The overlay read 51 % in its first line (between the log's start at 03:07:31 and the first pace line at 03:07:39) and 28 % at 03:36:43 (23 % in about 29 min), and the end reading was 24 % at 03:42 (27 % in about 34 min). Both give about 2.1 A of a 4,400 mAh pack, about 8.0 W at 3.85 V; with 4,272 mAh and 1 % steps, 7.5–8.5 W. Voltage was not logged during play, so 3.85 V is assumed",
    "label": "[inferred] from [F7] readings",
    "figures": [
@@ -2341,7 +2341,7 @@
     "heading": "battery 27 C, 51 %, on battery",
     "lines": "244"
    },
-   "belongs": "",
+   "belongs": "link 5; adds to RD36 and RD43 (about 8 W in run E, an estimate)",
    "checked": "",
    "digest": "e8288d8d84b8",
    "status": "not graded",
@@ -2351,7 +2351,7 @@
    "id": "GD69",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 105,
+   "row": 107,
    "data": "At rest (screen off, unplugged, open) the phone drew 63–117 mA at 3.9 V, about 0.3 W",
    "label": "[F7]",
    "figures": [
@@ -2378,7 +2378,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; refines RD14",
    "checked": "",
    "digest": "65c10be6ced3",
    "status": "not graded",
@@ -2388,7 +2388,7 @@
    "id": "GD70",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 106,
+   "row": 108,
    "data": "Geekerwan's single-core curves put the Snapdragon 8 Elite at 8.31 points at 8.34 W peak (prime core, float) and 2.16 at 1 W, as board power with a dummy battery and the screen off. The test phone is not named and probably has the standard 8 Elite, not the Galaxy part's 4.47 GHz prime core",
    "label": "[8E] (phone not named)",
    "figures": [
@@ -2419,7 +2419,7 @@
     "heading": "Snapdragon 8 Elite Qualcomm 8.31 8.34 W 1.00",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "49bdd6962623",
    "status": "not graded",
@@ -2429,7 +2429,7 @@
    "id": "GD71",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 107,
+   "row": 109,
    "data": "Geekerwan's multi-core curves: 8 Elite 15.26 W peak in Geekbench 6 multi-core (10,148 points) and 6,077 points at 4 W; Snapdragon 8 Gen 3 7,522 points at 9.19 W. The \"17 W\" for the 8 Elite that Notebookcheck prints is Geekerwan's measurement, relayed",
    "label": "[8E] (phone not named)",
    "figures": [
@@ -2464,7 +2464,7 @@
     "heading": "Snapdragon 8 Elite 10148.11 15.26 W",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "d0ed202fe4fc",
    "status": "not graded",
@@ -2474,7 +2474,7 @@
    "id": "GD72",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 108,
+   "row": 110,
    "data": "Notebookcheck measured a Galaxy S25 at the charger input: 0.02 / 0.14 W off/standby, 0.697 W idle at 150 cd/m², 7.3 W in Geekbench 5.5, 14.1 W in Aztec Ruins Normal Offscreen, 13.33 / 16.38 W load",
    "label": "[8E] (Galaxy S25)",
    "figures": [
@@ -2517,7 +2517,7 @@
     "heading": "Aztec Ruins Normal Offscreen: 14.1 Watt*",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "9aaccc807bfb",
    "status": "not graded",
@@ -2527,7 +2527,7 @@
    "id": "GD73",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 109,
+   "row": 111,
    "data": "Dame Tech, reported by Notebookcheck, measured a Galaxy S25 Ultra at 7.2 W in Wuthering Waves at about 59 fps and 5.9 W in Genshin Impact at a 60 fps cap. The method is not stated",
    "label": "[8E] (Galaxy S25 Ultra)",
    "figures": [
@@ -2554,7 +2554,7 @@
     "heading": "drawing only 5.4 watts compared to the S25 Ultra's 7.2 watts",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "ee8d67142a1b",
    "status": "not graded",
@@ -2564,7 +2564,7 @@
    "id": "GD74",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 110,
+   "row": 112,
    "data": "Game Booster's \"Pause USB PD Charging When Gaming\" needs a PPS charger of 25 W or more, a running game and at least 20 % battery. It does not disconnect the battery: the driver steers the charger so battery current stays within about 0.5 A of zero, and the status keeps reading \"charging\". Whether Samsung treats the runner as a game, and whether the Fold 7 has the same code, is not confirmed",
    "label": "[doc] (Samsung SM8750 kernel source, read by report 12 W6-6); [report] (Samsung Members user post)",
    "figures": [
@@ -2587,7 +2587,7 @@
     "heading": "It sends power directly to the motherboard, bypassing the battery.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "0a9befc8ddde",
    "status": "not graded",
@@ -2597,7 +2597,7 @@
    "id": "GD75",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 111,
+   "row": 113,
    "data": "No per-step power table for the Adreno 830 is published. For the CPU, a tuner's whole-device table per clock step exists (six cores 3.7 W at 1.9968 GHz, 10 W+ at 3.3216 GHz; prime pair 3.5 W at 2.4384 GHz, 10 W at 4.0896 GHz; method not stated)",
    "label": "[report] (tuner's table for \"8GEN4\" / sun)",
    "figures": [
@@ -2636,7 +2636,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "adcc3dc98286",
    "status": "not graded",
@@ -2646,7 +2646,7 @@
    "id": "GD76",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 112,
+   "row": 114,
    "data": "The kit's `bench` cannot record battery power on this phone: its sample script reads `/sys/class/power_supply/battery/current_now`, which the Fold 7 denies (RD6), so `power_w` stays empty. The kit's `power_watts` also treats any current below 20,000 as mA, which on this µA phone would read a current under 20 mA as up to 20 A",
    "label": "[doc] (our kit source)",
    "figures": [
@@ -2665,7 +2665,7 @@
     "heading": "values below 20,000 are taken as mA",
     "lines": "56"
    },
-   "belongs": "",
+   "belongs": "link 7; adds to RO7",
    "checked": "",
    "digest": "bf1418838883",
    "status": "not graded",
@@ -2675,7 +2675,7 @@
    "id": "GD77",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 118,
+   "row": 120,
    "data": "The Fold 7 has no vapor chamber. A first-hand teardown found only graphite film and a small thermal pad. JerryRigEverything's teardown, as reported by Gizmochina, showed thermal paste and an air gap between the aluminium mid-frame and the graphite pad over the processor (second-hand; the video was not watched)",
    "label": "[report] (Fold 7 teardowns)",
    "figures": [],
@@ -2685,7 +2685,7 @@
     "heading": "Samsung removed the vapor chamber cooling system. There's only graphite film and a small thermal pad.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "57f553aed324",
    "status": "not graded",
@@ -2695,7 +2695,7 @@
    "id": "GD78",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 119,
+   "row": 121,
    "data": "Fold 7: Gorilla Glass Ceramic 2 on the cover screen, Gorilla Glass Victus 2 on the back, 8.9 mm folded and 4.2 mm unfolded, 215 g. The 4.2 mm excludes the main screen's frame and the camera bump",
    "label": "[vendor]; [report]",
    "figures": [
@@ -2718,7 +2718,7 @@
     "heading": "Corning® Gorilla® Glass Victus® 2 is applied to the rear.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "2b9b80006c26",
    "status": "not graded",
@@ -2728,7 +2728,7 @@
    "id": "GD79",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 120,
+   "row": 122,
    "data": "The Fold 7 replaces the carbon-fibre support used from Fold 3 to Fold 6 with a thinner titanium plate under the inner screen",
    "label": "[vendor]; [report]",
    "figures": [],
@@ -2738,7 +2738,7 @@
     "heading": "implementing the Titanium plate layer",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "a2a85907181c",
    "status": "not graded",
@@ -2748,7 +2748,7 @@
    "id": "GD80",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 121,
+   "row": 123,
    "data": "The Fold 6 had a vapor chamber about 1.6 times the Fold 5's and a single-layer main board",
    "label": "[vendor] (Galaxy Z Fold 6)",
    "figures": [
@@ -2763,7 +2763,7 @@
     "heading": "approximately 1.6 times the size of the Galaxy Z Fold5's",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "f0e137eeaa0f",
    "status": "not graded",
@@ -2773,7 +2773,7 @@
    "id": "GD81",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 122,
+   "row": 124,
    "data": "The Fold 7's main board is near the camera (iFixit removed the motherboard to reach the camera), and battery cell 1 shares that half. No teardown gives the chip's exact position, and none says \"pyrolytic\" graphite",
    "label": "[report] (iFixit write-up)",
    "figures": [],
@@ -2783,7 +2783,7 @@
     "heading": "After popping out the motherboard ... iFixit gets to the camera",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "df329ff62873",
    "status": "not graded",
@@ -2793,7 +2793,7 @@
    "id": "GD82",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 123,
+   "row": 125,
    "data": "Panasonic's PGS graphite sheet is 10–100 µm thick with in-plane conductivity 700 W/(m·K) at 100 µm to 1,950 W/(m·K) at 10 µm, and keeps it \"if sharp folds are avoided\". Which grade the Fold 7 uses is unknown",
    "label": "[vendor]",
    "figures": [
@@ -2820,7 +2820,7 @@
     "heading": "700 to 1950W/m.K which is two to five times higher than copper",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "08487dcbdf1d",
    "status": "not graded",
@@ -2830,7 +2830,7 @@
    "id": "GD83",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 124,
+   "row": 126,
    "data": "The Black Shark Magnetic Cooler 6 Pro (BR62) measures Ø60.5 × 34.2 mm and weighs 104 g. It is marketed with a 40 × 40 mm (16 cm²) thermoelectric chip, \"35W cooling power\", a 50 °C maximum drop, and \"dual temperature sensors and AI controls\" against overcooling and condensation. Nobody states whether 35 W is input power or heat pumped",
    "label": "[vendor]",
    "figures": [
@@ -2865,7 +2865,7 @@
     "heading": "Poids 104 g / Dimensions 60,5 × 34,2 mm",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; adds to S5.1",
    "checked": "",
    "digest": "ade8f87d7fab",
    "status": "not graded",
@@ -2875,7 +2875,7 @@
    "id": "GD84",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 125,
+   "row": 127,
    "data": "A thermoelectric module's heat pumped falls linearly to zero as the temperature difference rises to its maximum, typically about 70 °C for one stage",
    "label": "[vendor] (Analog Devices)",
    "figures": [
@@ -2890,7 +2890,7 @@
     "heading": "it will decrease linearly as the Delta T increases until, at some point, Qc = zero ... a typical value for a single-stage module might be around 70°C.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "9b24d8c2b1ac",
    "status": "not graded",
@@ -2900,7 +2900,7 @@
    "id": "GD85",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 126,
+   "row": 128,
    "data": "The cooler cooled the chip area, not only the cell under it. At the end of run E: BAT 16.1, SUBBAT 25.6, AP 29.8, SKIN 31.7 °C; the phone held status 0 with every clock at its top for the last 6 minutes. AP against BAT was 13.7 K apart one minute after the run, the only paired reading. Where the cooler sat relative to the board was not recorded",
    "label": "[F7]",
    "figures": [
@@ -2915,7 +2915,7 @@
     "heading": "on the camera-side back",
     "lines": "23–29"
    },
-   "belongs": "",
+   "belongs": "link 5; adds to S5.1; adds to RD34 and RL9",
    "checked": "",
    "digest": "0d5e8eb663cd",
    "status": "not graded",
@@ -2925,7 +2925,7 @@
    "id": "GD86",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 127,
+   "row": 129,
    "data": "After run A (open, screen off, unplugged, room 20.6 °C), live SKIN fell 42.0 → 36.0 °C in 180 s. A single exponential toward the room fits a time constant of about 9.2 min (553 s by least squares on the seven readings; 9.1 min from the end points)",
    "label": "[inferred] from [F7] readings",
    "figures": [
@@ -2964,7 +2964,7 @@
     "heading": "42.0/40.2/39.9/38.3/37.4/36.7/36.0 C every 30 s",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "4e0c88c5eeeb",
    "status": "not graded",
@@ -2974,7 +2974,7 @@
    "id": "GD87",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 128,
+   "row": 130,
    "data": "With assumed layers (0.55 mm glass at 1.05 W/(m·K), 0.15 mm adhesive at 0.20, 0.30 mm steel) over 16 cm², the stack is 0.81 K/W. A uniform 0.10 mm air gap adds 2.40 K/W, 3.21 K/W in all, which cuts that path's conductance by about 75 %. Corning gives Victus 2 a thickness of 0.4–1.2 mm and no conductivity; the Fold 7's back-glass thickness is unknown",
    "label": "[inferred] (assumed values)",
    "figures": [
@@ -3037,7 +3037,7 @@
     "heading": "Thickness ... 0.4 mm – 1.2 mm",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "37385138265a",
    "status": "not graded",
@@ -3047,7 +3047,7 @@
    "id": "GD88",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 129,
+   "row": 131,
    "data": "Dew points at 20.6 °C (Magnus, 17.625 / 243.04 °C): 2.4 °C at 30 % RH, 6.5 at 40 %, 9.8 at 50 %, 12.6 at 60 %, 14.9 at 70 %; a 16.0 °C surface stays dry up to about 74.8 % RH. The surface that matters is the glass under the plate, which is colder than the cell's sensor. The warning that \"overdriven\" coolers cause condensation inside is a blog's caution, not a measurement",
    "label": "[inferred]; [report] (blog)",
    "figures": [
@@ -3118,7 +3118,7 @@
     "heading": "The correct value for coefficient A1 is 17.625.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5; adds to S5.1; adds to RO8",
    "checked": "",
    "digest": "c4a8ab8cdc05",
    "status": "not graded",
@@ -3128,7 +3128,7 @@
    "id": "GD89",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 130,
+   "row": 132,
    "data": "The PinePhone battery model Gemini cited uses a specific heat of 1,100 J/(kg·K) and one convection coefficient of 15 W/(m²·K). Its 10 s and 100 s time constants are electrochemical, not thermal",
    "label": "[other] (PinePhone, computational model)",
    "figures": [
@@ -3151,7 +3151,7 @@
     "heading": "cpr 1100 J/(kg·K) Specific heat",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 5",
    "checked": "",
    "digest": "9ff9b34ab105",
    "status": "not graded",
@@ -3161,7 +3161,7 @@
    "id": "GD90",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 136,
+   "row": 138,
    "data": "Nothing in swap survives a restart because zram is a compressed area of RAM. `/data/per_boot` matters only if a zram writeback file on flash is set up: AOSP creates `/data/per_boot/zram_swap` only when the fstab sets `zram_backingdev_size`. Whether the Fold 7 has one is not known",
    "label": "[doc]",
    "figures": [],
@@ -3171,7 +3171,7 @@
     "heading": "Pages written to these disks are compressed and stored in memory itself.",
     "lines": "1977"
    },
-   "belongs": "",
+   "belongs": "link 10; confirms C5.12 as corrected by the runs (a restart empties swap)",
    "checked": "",
    "digest": "8f4cac9252fa",
    "status": "not graded",
@@ -3181,7 +3181,7 @@
    "id": "GD91",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 137,
+   "row": 139,
    "data": "AOSP's init deletes and recreates `/data/per_boot`, encrypted with the per-boot key `per_boot_ref`, once `sys.boot_completed=1`",
    "label": "[doc]",
    "figures": [],
@@ -3191,7 +3191,7 @@
     "heading": "mkdir /data/per_boot 0700 system system encryption=Require key=per_boot_ref",
     "lines": "1227–1231"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "5d164d11521c",
    "status": "not graded",
@@ -3201,7 +3201,7 @@
    "id": "GD92",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 138,
+   "row": 140,
    "data": "App compaction is on by default in Android 14, 15 and 16 (off in 12 and 13). A cached process is frozen after a 10 s debounce and then its anonymous memory is pushed to swap. It skips processes under 12 MB anonymous memory and processes outside the cached range (oom_adj 900 and up), is throttled, stops when free swap is under 20 %, and can be turned off by the device_config flag `activity_manager/use_compaction`. Nothing in it is tied to boot. Whether One UI 8 keeps it on is unknown",
    "label": "[doc]",
    "figures": [
@@ -3240,7 +3240,7 @@
     "heading": "static final boolean DEFAULT_USE_COMPACTION = true;",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10; adds to O9.11",
    "checked": "",
    "digest": "43a0d9da1489",
    "status": "not graded",
@@ -3250,7 +3250,7 @@
    "id": "GD93",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 139,
+   "row": 141,
    "data": "The Fold 7 has 20 GiB of swap, which the runner logs as zram and Samsung's /proc/meminfo shows as a `zram0` line; `/proc/swaps` is denied. That it is zram only, with no swap on flash, is likely but not proven",
    "label": "[F7]",
    "figures": [
@@ -3265,7 +3265,7 @@
     "heading": "swap in use 625 of 20480 MiB (zram)",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10; adds to O9.11",
    "checked": "",
    "digest": "03502e5fa18b",
    "status": "not graded",
@@ -3275,7 +3275,7 @@
    "id": "GD94",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 140,
+   "row": 142,
    "data": "The 3 Dec meminfo implies about 3.1 : 1 compression: 4,330,752 kB of swap in use against 1,408,068 kB in the `zram0` line, if that line is the physical size. At our highest swap use (8,995 MiB, run E) that would be about 2.9 GiB of real RAM",
    "label": "[inferred] from [F7]",
    "figures": [
@@ -3306,7 +3306,7 @@
     "heading": "swap in use 8995 of 20480 MiB (zram)",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10; adds to O9.11",
    "checked": "",
    "digest": "66ebe61c6564",
    "status": "not graded",
@@ -3316,7 +3316,7 @@
    "id": "GD95",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 141,
+   "row": 143,
    "data": "Swap use after the 4 Dec restart was not a fixed footprint: 4,706 MiB at 01:28, then 3,610 MiB at run A's first frame with 2,732 MiB available, so memory pressure was present at the start too",
    "label": "[F7]",
    "figures": [
@@ -3343,7 +3343,7 @@
     "heading": "MemAvailable 2732 of 15103 MiB, swap in use 3610 of 20480 MiB (zram) … (first frame, DM_MEM_RSSLOG)",
     "lines": "412"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "f67a3f270605",
    "status": "not graded",
@@ -3353,7 +3353,7 @@
    "id": "GD96",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 142,
+   "row": 144,
    "data": "On a Google Pixel 7 with a 3 GB zram, zram raised whole-phone energy over 60 s of app switching by 12.2 % (light) and 19.5 % (heavy) against no swap. The paper's ratios of 1.7–3.9 are LZO/LZ4 runs at chunk sizes of 128 B to 128 KB, not what standard zram gets page by page",
    "label": "[other] (Google Pixel 7)",
    "figures": [
@@ -3392,7 +3392,7 @@
     "heading": "The results show that ZRAM increases energy consumption by 12.2% under light workloads and 19.5% under heavy workloads, compared to DRAM.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "3cda2d769c59",
    "status": "not graded",
@@ -3402,7 +3402,7 @@
    "id": "GD97",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 143,
+   "row": 145,
    "data": "With CONFIG_ZRAM_WRITEBACK and a backing device, zram can write idle or incompressible pages to flash on request. `mm_stat` gives compression totals and `bd_stat` the backing-device counts in 4 KB units",
    "label": "[doc] (upstream Linux)",
    "figures": [
@@ -3417,7 +3417,7 @@
     "heading": "With CONFIG_ZRAM_WRITEBACK, zram can write idle/incompressible page to backing storage rather than keeping it in memory.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "a404d5aef6a7",
    "status": "not graded",
@@ -3427,7 +3427,7 @@
    "id": "GD98",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 144,
+   "row": 146,
    "data": "A 2022 dump from a Galaxy Z Fold 3 (SM-F926N) shows Samsung's RAM Plus setting up zram0 (2 GiB, flag `auto_configure`, which AOSP does not have) from init.ramplus.rc at `sys.boot_completed=1`. No Fold 7 configuration has been published",
    "label": "[report] (Galaxy Z Fold 3 SM-F926N)",
    "figures": [
@@ -3442,7 +3442,7 @@
     "heading": "/dev/block/zram0 none swap defaults zramsize=2147483648,auto_configure",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "4bece1d2d015",
    "status": "not graded",
@@ -3452,7 +3452,7 @@
    "id": "GD99",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 145,
+   "row": 147,
    "data": "A leaked early One UI 8 build for the Galaxy Z Flip 6 showed a 12 GB RAM Plus option besides 2, 4, 6 and 8 GB",
    "label": "[report] (press; Galaxy Z Flip 6 leaked build)",
    "figures": [
@@ -3471,7 +3471,7 @@
     "heading": "a leaked One UI 8 build for the Galaxy Z Flip 6 includes a new 12GB option.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "2d4fd9bc7c45",
    "status": "not graded",
@@ -3481,7 +3481,7 @@
    "id": "GD100",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 146,
+   "row": 148,
    "data": "Press readings on a Galaxy S25 Ultra (One UI 7) say RAM Plus only moves a zram target size, with a 3 GB floor even when switched off; Samsung's own pages (Canada, updated 3 Nov 2026) still say it uses internal storage. For the Fold 7 this is unresolved",
    "label": "[8E] (Galaxy S25 Ultra, press); [vendor]",
    "figures": [
@@ -3496,7 +3496,7 @@
     "heading": "This strongly indicates RAM Plus only affects the zRAM target size, not on-storage swap.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10; adds to RO6",
    "checked": "",
    "digest": "f1f93bc06065",
    "status": "not graded",
@@ -3506,7 +3506,7 @@
    "id": "GD101",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 147,
+   "row": 149,
    "data": "Without root: `dumpsys meminfo` prints \"ZRAM: … physical used for … in swap (… total swap)\", and `dumpsys activity` lists \"Apps frozen:\". RAM Plus is set in Settings › Device care › Memory › RAM Plus and needs a restart. `ram_expand_size` is an undocumented Samsung global setting known only from community posts",
    "label": "[doc]; [vendor]",
    "figures": [],
@@ -3516,7 +3516,7 @@
     "heading": "Tap Settings ... Device care ... Memory ... RAM Plus ... Tap Restart. This is required",
     "lines": "12911–12920"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "f10301c2c665",
    "status": "not graded",
@@ -3526,7 +3526,7 @@
    "id": "GD102",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 148,
+   "row": 150,
    "data": "Where AOSP's zram writeback exists, it marks pages idle after `ro.zram.mark_idle_delay_mins` (default 20), first writes back after `ro.zram.first_wb_delay_mins` (default 180), then every `ro.zram.periodic_wb_delay_hours` (default 24). So almost nothing reaches flash in the first hours after boot",
    "label": "[doc]",
    "figures": [
@@ -3549,7 +3549,7 @@
     "heading": null,
     "lines": "60–62, 125, 170–171"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "3fb36b173b14",
    "status": "not graded",
@@ -3559,7 +3559,7 @@
    "id": "GD103",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 149,
+   "row": 151,
    "data": "Android 16 adds mmd, a memory daemon that can set up zram in place of `swapon_all`. Whether One UI 8 uses it is unknown",
    "label": "[doc]",
    "figures": [],
@@ -3569,7 +3569,7 @@
     "heading": "swapon_all is deprecated to setup zram after mmd is launched",
     "lines": "2036–2100"
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "ef6d61a04709",
    "status": "not graded",
@@ -3579,7 +3579,7 @@
    "id": "GD104",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 150,
+   "row": 152,
    "data": "Not found: the Fold 7's zram size with RAM Plus off, its compressor and its swappiness",
    "label": "—",
    "figures": [],
@@ -3589,7 +3589,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 10",
    "checked": "",
    "digest": "f4289d34fa84",
    "status": "not graded",
@@ -3599,7 +3599,7 @@
    "id": "GD105",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 156,
+   "row": 158,
    "data": "UL's 3DMark Technical Guide (iOS edition, updated 14 Jan 2021) recommends waiting 15 minutes before and after runs. Its Wild Life Stress Test loops the scene for 20 minutes and reports Stability = 100 × S_min / S_max",
    "label": "[doc]",
    "figures": [
@@ -3609,11 +3609,11 @@
     },
     {
      "value": "15",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "20",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "100",
@@ -3626,7 +3626,7 @@
     "heading": "we recommended waiting 15 minutes before and after 3DMark runs to allow the device to cool down.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "75dd9c0cbc85",
    "status": "not graded",
@@ -3636,7 +3636,7 @@
    "id": "GD106",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 157,
+   "row": 159,
    "data": "A cooler seller warns that higher stability can go with lower absolute scores; it rests on one YouTube comparison of two RedMagic runs on different dates",
    "label": "[vendor] (KryoZon)",
    "figures": [],
@@ -3646,7 +3646,7 @@
     "heading": "Higher stability can accompany **lower absolute scores** in a comparison.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "a8bde4067077",
    "status": "not graded",
@@ -3656,7 +3656,7 @@
    "id": "GD107",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 158,
+   "row": 160,
    "data": "GameBench's method: stop background apps, set a moderate brightness (\"60 % on an iPhone 8\"), play 15 minutes of warm-up, then profile the next 8 minutes; score median frame rate and variability on gameplay only, without menus or loading screens",
    "label": "[vendor] (GameBench)",
    "figures": [
@@ -3666,7 +3666,7 @@
     },
     {
      "value": "15",
-     "unit": ""
+     "unit": "min"
     }
    ],
    "source": {
@@ -3675,7 +3675,7 @@
     "heading": "Play for 15 minutes of warm-up time, then profile the next 8 minutes with GameBench",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "f8b2a29a96d3",
    "status": "not graded",
@@ -3685,13 +3685,13 @@
    "id": "GD108",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 159,
+   "row": 161,
    "data": "MLPerf Mobile has an optional 0–5 minute cool-down between tests; its paper recommends a 10-minute break between repeated suites, a room at 20–25 °C and battery power. Android's Macrobenchmark reports frame timing as P50/P90/P95/P99; its advice to fix brightness, keep the device temperature stable and close background apps sits in the power-rails section",
    "label": "[doc]",
    "figures": [
     {
      "value": "10",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "20",
@@ -3708,7 +3708,7 @@
     "heading": "we require room-temperature between 20 and 25 °C",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "2eb947f255b8",
    "status": "not graded",
@@ -3718,7 +3718,7 @@
    "id": "GD109",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 160,
+   "row": 162,
    "data": "Only one cited study held the room at 25 ± 0.2 °C: Prakash et al. (DAC 2016) on an Exynos 5250 development board, where uncoordinated CPU and GPU throttling cycled the chip between about 68 and 79 °C. The Ariadne zram study repeats each test five times",
    "label": "[other] (Exynos 5250 board; Google Pixel 7)",
    "figures": [
@@ -3745,7 +3745,7 @@
     "heading": "approximately at 25 ± 0.2◦C during experimentation",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "48a465802583",
    "status": "not graded",
@@ -3755,7 +3755,7 @@
    "id": "GD110",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 161,
+   "row": 163,
    "data": "A developer's notes (October 2026) for a Galaxy S25 Ultra gate a cool-start run on thermal status 0, SKIN ≤ 33 °C, battery ≤ 30.0 °C and `thermal_pwrlevel` 0, and compare warm runs as GPU megacycles per frame = capped clock × busy / fps. They report noise of about 10 %",
    "label": "[8E] (Galaxy S25 Ultra, developer's notes)",
    "figures": [
@@ -3778,7 +3778,7 @@
     "heading": "Gate: thermal status 0, SKIN at 33 C or less, battery temperature 300 (30.0 C) or less, `thermal_pwrlevel` 0",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "58ba5128de86",
    "status": "not graded",
@@ -3788,7 +3788,7 @@
    "id": "GD111",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 162,
+   "row": 164,
    "data": "Kalibera and Jones recommend reporting a performance change as a confidence interval of the effect (\"5.5% ± 2.5%, with 95% confidence\"), built for the ratio of arithmetic means with Fieller's theorem or a hierarchical bootstrap. A paired t interval on log ratios is a sound alternative but not their method",
    "label": "[doc] (ISMM 2013; Kent TR 4-12)",
    "figures": [
@@ -3811,7 +3811,7 @@
     "heading": "We also show how to present results with an effect size confidence interval.",
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "924ea8b4ffa9",
    "status": "not graded",
@@ -3821,7 +3821,7 @@
    "id": "GD112",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 163,
+   "row": 165,
    "data": "Gemini's run-count table is right for a two-sided 5 % test of a 5 % difference: unpaired 3, 4, 6, 7, 12, 17 runs per group (80 % power) at SD 1.5, 2, 2.5, 3, 4, 5 %; paired 4 pairs at σ_d 2 %, 6 pairs at 3 %. The per-run SD of the unpaired rows and the pair-difference SD σ_d of the paired rows are different quantities, so the table cannot show savings from pairing. It says nothing about our phone's noise",
    "label": "[inferred]",
    "figures": [
@@ -3860,7 +3860,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "1dd1c2633f21",
    "status": "not graded",
@@ -3870,7 +3870,7 @@
    "id": "GD113",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 164,
+   "row": 166,
    "data": "σ_d = σ × √(2(1 − ρ)), where ρ is the correlation between the two runs of a pair. Pairing saves runs only if ρ > 0. With ρ = 0 and a per-run SD of 2 %, a paired design needs 5 pairs (10 runs) against 8 unpaired runs for 80 % power",
    "label": "[inferred]",
    "figures": [
@@ -3893,7 +3893,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "65d5b020016a",
    "status": "not graded",
@@ -3903,7 +3903,7 @@
    "id": "GD114",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 165,
+   "row": 167,
    "data": "Smallest difference a paired t test finds with 80 % power (two-sided 5 %) at σ_d = 1 / 2 / 3 / 4 / 6 %: 3 nights 3.3 / 6.6 / 9.8 / 13.1 / 19.6 %; 4 nights 2.2 / 4.3 / 6.4 / 8.6 / 12.8 %; 5 nights 1.7 / 3.4 / 5.0 / 6.8 / 10.1 %; 6 nights 1.5 / 2.9 / 4.4 / 5.8 / 8.6 %; 8 nights 1.2 / 2.4 / 3.5 / 4.6 / 7.0 %; 10 nights 1.0 / 2.0 / 3.0 / 4.0 / 6.0 %. The 95 % CI half-width is σ_d × 8.98 for 2 nights, 2.48 for 3, 1.59 for 4, 1.24 for 5, 1.05 for 6",
    "label": "[inferred]",
    "figures": [
@@ -4066,7 +4066,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "2db91cc5d4f4",
    "status": "not graded",
@@ -4076,7 +4076,7 @@
    "id": "GD115",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 166,
+   "row": 168,
    "data": "Within one run, the spread (coefficient of variation) of 60 s medians depends on the thermal state: 0.1–1.2 % at status 0 with every clock at its top (run E porch 03:35–03:41), 2–5 % at status 0 with the GPU cap moving between 900 and 1,200 MHz (run E house 03:16–03:24), 5–8 % at status 3 (run A porch 01:50–02:14), across GPU ms, host CPU ms and fps. The spread between separate runs is not measured",
    "label": "[F7]",
    "figures": [
@@ -4139,7 +4139,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "ff91d76320e8",
    "status": "not graded",
@@ -4149,7 +4149,7 @@
    "id": "GD116",
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
-   "row": 167,
+   "row": 169,
    "data": "Not found: any published run-to-run variation for a Vulkan console emulator on a Snapdragon 8 Elite foldable",
    "label": "—",
    "figures": [],
@@ -4159,7 +4159,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "",
+   "belongs": "link 7",
    "checked": "",
    "digest": "435a0653d7ab",
    "status": "not graded",
@@ -4187,10 +4187,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:01Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -4233,10 +4233,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:01Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -4279,10 +4279,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:32Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",
@@ -4325,10 +4325,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:46:57Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -4371,10 +4371,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:48:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "cannot tell",

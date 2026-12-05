@@ -304,7 +304,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 29,
-   "data": "Banana Native F7 build 4's overlay on the Fold 7 at thermal status 0 (3–4 Dec): the CPU caps (policy0 / policy6) were the top clocks 3,532 / 4,473 MHz at headroom 0.55–0.73; stepped caps from 0.64 up (3,321 / 4,089, 3,072 / 3,513–3,840); 2,400 / 2,438 to 2,745 / 2,841 at 0.76–0.80; and the 1,996 / 1,958 pair at 0.73–0.80, all still status 0",
+   "data": "Banana Native F7 build 4's overlay on the Fold 7 at thermal status 0 (3–4 Dec): the CPU caps (policy0 / policy6) were the top clocks 3,532 / 4,473 MHz at headroom 0.55–0.77 (234 of 500 status-0 lines); stepped caps from 0.64 up (3,321 / 4,089, 3,072 / 3,513–3,840); 2,400 / 2,438 to 2,745 / 2,841 at 0.68–0.80; and the 1,996 / 1,958 pair at 0.73–0.80 (25 lines, run E's house minutes only), all still status 0",
    "label": "[F7]",
    "figures": [
     {
@@ -320,7 +320,15 @@
      "unit": ""
     },
     {
-     "value": "0.73",
+     "value": "0.77",
+     "unit": ""
+    },
+    {
+     "value": "234",
+     "unit": ""
+    },
+    {
+     "value": "500",
      "unit": ""
     },
     {
@@ -364,7 +372,7 @@
      "unit": ""
     },
     {
-     "value": "0.76",
+     "value": "0.68",
      "unit": ""
     },
     {
@@ -378,6 +386,14 @@
     {
      "value": "1958",
      "unit": ""
+    },
+    {
+     "value": "0.73",
+     "unit": ""
+    },
+    {
+     "value": "25",
+     "unit": ""
     }
    ],
    "source": {
@@ -388,7 +404,7 @@
    },
    "belongs": "link 5: contradicts C5.13 (the chain line is older): the 1,996 / 1,958 pair is a warm-skin step near 0.8, not a ceiling for the app; answers the test O9.2 set for C5.13",
    "checked": "repo",
-   "digest": "50c35b0655fc",
+   "digest": "f0c6112d4855",
    "status": "not graded",
    "judged": null
   },
@@ -868,7 +884,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 41,
-   "data": "Run A held thermal status 3 for 27 min after that (headroom 0.95–1.03); GPU cap 525–967 MHz, mostly 607–734; CPU caps from 960 / 1,017 up to 2,745 / 2,841 MHz",
+   "data": "Run A held thermal status 3 for 27 min after that (331 lines, headroom 0.94–1.03); GPU cap 525–1,100 MHz, 607–734 on 287 lines; CPU caps from 960 / 1,017 up to 2,918 / 3,283 MHz, most often 1,996 / 1,958 (175 lines) and 1,785 / 1,689 (106)",
    "label": "[F7]",
    "figures": [
     {
@@ -876,7 +892,11 @@
      "unit": "min"
     },
     {
-     "value": "0.95",
+     "value": "331",
+     "unit": ""
+    },
+    {
+     "value": "0.94",
      "unit": ""
     },
     {
@@ -888,7 +908,7 @@
      "unit": ""
     },
     {
-     "value": "967",
+     "value": "1100",
      "unit": "MHz"
     },
     {
@@ -900,6 +920,10 @@
      "unit": ""
     },
     {
+     "value": "287",
+     "unit": ""
+    },
+    {
      "value": "960",
      "unit": ""
     },
@@ -908,12 +932,36 @@
      "unit": ""
     },
     {
-     "value": "2745",
+     "value": "2918",
      "unit": ""
     },
     {
-     "value": "2841",
+     "value": "3283",
      "unit": "MHz"
+    },
+    {
+     "value": "1996",
+     "unit": ""
+    },
+    {
+     "value": "1958",
+     "unit": ""
+    },
+    {
+     "value": "175",
+     "unit": ""
+    },
+    {
+     "value": "1785",
+     "unit": ""
+    },
+    {
+     "value": "1689",
+     "unit": ""
+    },
+    {
+     "value": "106",
+     "unit": ""
     }
    ],
    "source": {
@@ -924,7 +972,7 @@
    },
    "belongs": "link 5: the bare phone settles at the severe line under this game; confirms L5.4's budget concern",
    "checked": "repo",
-   "digest": "05d2612ec6ae",
+   "digest": "d1744c1e95e7",
    "status": "not graded",
    "judged": null
   },
@@ -1175,7 +1223,7 @@
     "heading": "Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20)",
     "lines": null
    },
-   "belongs": "link 5: answers part of O9.8 (cool-down time): far faster than D5.34's model (half in 4 min open), for the skin only",
+   "belongs": "link 5: answers part of O9.8 (cool-down time), for the skin only; no faster than D5.34's model for the open phone: the skin's excess over the 20.6 °C room fell 28 % in 3.0 min, where the model's half in 4 min gives 40 %",
    "checked": "repo",
    "digest": "fd94238ed213",
    "status": "not graded",
@@ -1342,7 +1390,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 52,
-   "data": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz and CPU caps 3,532 / 4,473 MHz on 60 of 72 lines; 11.95 fps median, GPU 48.6 ms and host CPU 42.9 ms a frame at status 0",
+   "data": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz on 76 and CPU caps 3,532 / 4,473 MHz on 64 of its 78 lines; 11.95 fps median, GPU 48.6 ms and host CPU 42.9 ms a frame at status 0",
    "label": "[F7]",
    "figures": [
     {
@@ -1382,6 +1430,10 @@
      "unit": "MHz"
     },
     {
+     "value": "76",
+     "unit": ""
+    },
+    {
      "value": "3532",
      "unit": ""
     },
@@ -1390,11 +1442,11 @@
      "unit": "MHz"
     },
     {
-     "value": "60",
+     "value": "64",
      "unit": ""
     },
     {
-     "value": "72",
+     "value": "78",
      "unit": ""
     },
     {
@@ -1410,7 +1462,7 @@
    },
    "belongs": "link 7: the village view is work-bound, not heat-bound; confirms L11.3's 38–45 ms prediction for dense views (48.5 measured)",
    "checked": "repo",
-   "digest": "d6d7bcdacdf8",
+   "digest": "3591d32befb5",
    "status": "not graded",
    "judged": null
   },
@@ -41020,7 +41072,7 @@
     },
     {
      "value": "20",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "3.6",
@@ -41056,7 +41108,7 @@
     },
     {
      "value": "30",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "9",
@@ -42138,7 +42190,7 @@
     },
     {
      "value": "30",
-     "unit": "fps"
+     "unit": "min"
     },
     {
      "value": "60",
@@ -44088,7 +44140,7 @@
     },
     {
      "value": "30",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "12",
@@ -44146,7 +44198,7 @@
    "figures": [
     {
      "value": "30",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "25",
@@ -45018,7 +45070,7 @@
     },
     {
      "value": "122",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "30",
@@ -45320,7 +45372,7 @@
     },
     {
      "value": "15",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "4.6",
@@ -45381,7 +45433,7 @@
     },
     {
      "value": "74",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "22.44",
@@ -45507,7 +45559,7 @@
     },
     {
      "value": "3.5",
-     "unit": ""
+     "unit": "min"
     }
    ],
    "source": {
@@ -47682,7 +47734,7 @@
     },
     {
      "value": "19",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "11",
@@ -48343,7 +48395,7 @@
     },
     {
      "value": "20",
-     "unit": ""
+     "unit": "min"
     }
    ],
    "source": {
@@ -48421,7 +48473,7 @@
     },
     {
      "value": "15",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "42.5",
@@ -48527,7 +48579,7 @@
     },
     {
      "value": "15",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "54",
@@ -48715,7 +48767,7 @@
     },
     {
      "value": "30",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "5",
@@ -48739,7 +48791,7 @@
     },
     {
      "value": "34",
-     "unit": ""
+     "unit": "min"
     }
    ],
    "source": {
@@ -49017,7 +49069,7 @@
     },
     {
      "value": "10",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "33",
@@ -49046,7 +49098,7 @@
    "figures": [
     {
      "value": "30",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "25",
@@ -49132,11 +49184,11 @@
    "figures": [
     {
      "value": "20",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "15",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "28.5",
@@ -49834,7 +49886,7 @@
     },
     {
      "value": "19",
-     "unit": ""
+     "unit": "min"
     }
    ],
    "source": {
@@ -50177,7 +50229,7 @@
     },
     {
      "value": "25",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "29",
@@ -52179,7 +52231,7 @@
     },
     {
      "value": "19",
-     "unit": ""
+     "unit": "min"
     },
     {
      "value": "95",

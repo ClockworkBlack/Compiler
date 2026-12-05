@@ -2,7 +2,7 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "kit/judge/schemas/config.schema.json",
  "title": "The judge's settings (kit/judge/config.json)",
- "description": "variant: the batch size the daily run uses; second_model: an optional pinned model for the second opinion on a pass.",
+ "description": "variant: the batch size the daily run uses; second_model: an optional pinned model for the second opinion on a pass; usage: how each AI job's projection is made and when a job is set aside (kit/f7kit/observe.py).",
  "type": "object",
  "properties": {
   "variant": {
@@ -33,6 +33,85 @@
   },
   "note": {
    "type": "string"
+  },
+  "usage": {
+   "type": "object",
+   "properties": {
+    "note": {
+     "type": "string"
+    },
+    "margin": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3
+    },
+    "retry_share": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "min_retries": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 20
+    },
+    "max_overruns_per_run": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 20
+    },
+    "history_calls": {
+     "type": "integer",
+     "minimum": 8,
+     "maximum": 5000
+    },
+    "price": {
+     "type": "object",
+     "properties": {
+      "per_call": {
+       "type": "number",
+       "minimum": 0
+      },
+      "per_char": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "per_call",
+      "per_char"
+     ],
+     "additionalProperties": false
+    },
+    "reply_chars_per_item": {
+     "type": "object",
+     "properties": {
+      "judge": {
+       "type": "number",
+       "minimum": 0
+      },
+      "stager": {
+       "type": "number",
+       "minimum": 0
+      }
+     },
+     "additionalProperties": false
+    },
+    "costly_call": {
+     "type": "number",
+     "minimum": 1
+    },
+    "rate_after": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100
+    },
+    "rate_limit": {
+     "type": "number",
+     "minimum": 1.1
+    }
+   },
+   "additionalProperties": false
   }
  },
  "required": [

@@ -117294,7 +117294,7 @@
  "queue": {
   "research": {
    "ready": 2,
-   "needs a label": 0,
+   "needs a label": 1,
    "nothing to fold in": 9
   },
   "kit/wine": {

@@ -7,10 +7,11 @@
   {
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/judge/lines/2026-12-04-fold7-runs.json",
-   "lines": 43,
+   "lines": 46,
    "status": {
-    "has a fail": 28,
+    "has a fail": 30,
     "needs a person": 10,
+    "not graded": 1,
     "passed once": 5
    }
   },
@@ -80,6 +81,14 @@
    }
   },
   {
+   "folder": "2026-12-04-queue-labels",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue-labels.json",
+   "lines": 1334,
+   "status": {
+    "not graded": 1334
+   }
+  },
+  {
    "folder": "2026-12-04-queue-mesa-link12",
    "file": "chain-inbox/judge/lines/2026-12-04-queue-mesa-link12.json",
    "lines": 130,
@@ -92,11 +101,11 @@
   {
    "folder": "pool",
    "file": "chain-inbox/judge/lines/pool.json",
-   "lines": 30,
+   "lines": 46,
    "status": {
-    "has a fail": 11,
-    "needs a person": 10,
-    "passed once": 9
+    "has a fail": 17,
+    "needs a person": 16,
+    "passed once": 13
    }
   }
  ]

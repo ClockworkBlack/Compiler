@@ -7,6 +7,742 @@
   {
    "id": "PD1",
    "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 13,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:42Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The source is repository metadata documenting its archived status."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one claim about the repository’s archived state and its consequence."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt confirms archived status but does not state that releases or fixes will cease."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Neither candidate concerns this repository’s archived status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD6",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 15,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:53Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The archival status comes from repository metadata."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state and its consequence."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The excerpt marks the repository archived, consistent with the read-only status."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository's archival status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD8",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 17,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub repository metadata supports the documentation label."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state with its URL and date."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source marks the repository archived, consistent with the read-only status stated."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates make no claim about this repository’s archive status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD10",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 18,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub repository metadata supports the documentation label."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state with its URL and date."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source marks the repository archived, consistent with the read-only status stated."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates make no claim about this repository’s archive status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD11",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 19,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "passed once",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:03Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub repository metadata supports the documentation label."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository state with its URL and date."
+     },
+     "faithful": {
+      "v": "pass",
+      "r": "The source marks the repository archived, consistent with the read-only status stated."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "The candidates discuss other findings, not this repository’s archive status."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD17",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 22,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line cites a GitHub API response as documentary evidence."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines the repository’s 404 status with a separate citation count."
+     },
+     "faithful": {
+      "v": "fail",
+      "r": "The excerpt reports 404 for the API endpoint, not the GitHub page URL in the line."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate addresses this repository’s availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD18",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 23,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines repository disappearance, HTTP status, and research citation count."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The 404 matches, but the citation count and date are absent."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate states or contradicts this repository's HTTP availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD21",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 25,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines repository disappearance, HTTP status, and research citation count."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The 404 matches, but the citation count and date are absent."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidates were found for repository availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD22",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 26,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub API 404 is repository availability evidence, fitting source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It combines repository disappearance, HTTP status, and research citation count."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The 404 matches, but the citation count and date are absent."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidates were found for repository availability."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD23",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 27,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line concerns repository identity and URL metadata from a documentation source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository move, with its date and related update instruction."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same repository move."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD24",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 28,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line concerns repository identity and URL metadata from a documentation source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository move, with its date and related update instruction."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "A candidate records the same rename to K1r0h/FEX-xla."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD26",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 29,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line concerns repository identity and URL metadata from a documentation source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository move, with its date and related update instruction."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same repository move."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD27",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 30,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "gpt-6-luna",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The line concerns repository identity and URL metadata from a documentation source."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It records one repository move, with its date and related update instruction."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate records the same repository move."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD28",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 31,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "needs a person",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub release page is source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It makes one comparative finding and includes its release name and date."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt confirms FEX-2611.1 and 11 November, but not the comparative count."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "No candidate contradicts FEX-2611.1 as the 11 November release."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD29",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 32,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub release page is source documentation."
+     },
+     "one_fact": {
+      "v": "pass",
+      "r": "It gives one comparative finding with the release name and date."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt confirms v1.4.2-prerelease and 3 December, but not the comparative count."
+     },
+     "chain": {
+      "v": "fail",
+      "r": "Candidate D16.2 gives 2 December, while the line and source give 3 December."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD30",
+   "folder": "pool",
+   "file": "chain-inbox/pool/DATES.md",
+   "row": 33,
+   "data": "",
+   "label": "-",
+   "figures": [],
+   "source": {
+    "cell": "",
+    "file": null,
+    "heading": null,
+    "lines": null
+   },
+   "belongs": "",
+   "checked": "",
+   "digest": "03209a3e5a7d",
+   "status": "has a fail",
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "prompt_version": "j4",
+    "procedure": "p1",
+    "checks_version": "",
+    "model": "mai-code-2-flash",
+    "second_model": "",
+    "verdicts": {
+     "label": {
+      "v": "pass",
+      "r": "The GitHub release page is source documentation."
+     },
+     "one_fact": {
+      "v": "fail",
+      "r": "It reports a count and five separate release tags and dates."
+     },
+     "faithful": {
+      "v": "cannot tell",
+      "r": "The excerpt confirms only the 3 December release, not the other four releases."
+     },
+     "chain": {
+      "v": "pass",
+      "r": "Candidates agree on the 11.0-3 release line and include overlapping tags."
+     }
+    }
+   }
+  },
+  {
+   "id": "PD1",
+   "folder": "pool",
    "file": "chain-inbox/pool/README.md",
    "row": 7,
    "data": "android/adpf-unreal-plugin was archived (read-only): no more releases or fixes will come from it. https://github.com/android/adpf-unreal-plugin (2026-12-04)",
@@ -31,10 +767,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:42Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -82,10 +818,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:42Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -133,10 +869,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -184,10 +920,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -235,10 +971,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -286,10 +1022,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -337,10 +1073,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:55:53Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -388,10 +1124,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -439,10 +1175,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -490,10 +1226,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -541,10 +1277,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -592,10 +1328,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:03Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -643,10 +1379,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -694,10 +1430,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -745,10 +1481,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -796,10 +1532,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -847,10 +1583,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:20Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -898,10 +1634,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -949,10 +1685,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1000,10 +1736,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1051,10 +1787,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1102,10 +1838,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:50Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1153,10 +1889,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1204,10 +1940,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1255,10 +1991,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1306,10 +2042,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1357,10 +2093,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:56:58Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "gpt-6-luna",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1412,10 +2148,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:57:36Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1467,10 +2203,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:57:36Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",
@@ -1534,10 +2270,10 @@
     "run": "47420291326",
     "at": "2026-12-04T20:57:36Z",
     "prompt_version": "j4",
-    "procedure": null,
-    "checks_version": null,
+    "procedure": "p1",
+    "checks_version": "",
     "model": "mai-code-2-flash",
-    "second_model": null,
+    "second_model": "",
     "verdicts": {
      "label": {
       "v": "pass",

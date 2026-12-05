@@ -4,9 +4,10 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## Result first
 
-- **Last run 2026-12-04** (measure): the gate **failed**. Test split, agreement: label 93 %, one fact 93 %, faithful 100 %, chain 93 %. Passes that were right: label - (0 wrong), one fact - (0 wrong), faithful - (0 wrong), chain - (0 wrong).
+- **Last run 2026-12-04** (measure): the gate **passed**. Test split, agreement: label 99 %, one fact 98 %, faithful 100 %, chain 94 %. Passes that were right: label 98 % (1 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 100 % (0 wrong).
 - Of 233 staged lines graded so far: 103 pass on all four, 100 have a fail, 30 have a 'cannot tell' and no fail.
-- Cost of the run: 20 calls, 0 tokens, 4.741 AI credits as the service reported them; model used: auto.
+- Cost of the run: 78 calls, 17.6963 AI credits as the service reported them, about 399,965 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
+- Every job's projection, use, progress and errors: [log/STATUS.md](log/STATUS.md).
 
 ## Lines with a fail (fix or mark each before folding in)
 
@@ -128,7 +129,7 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## The golden set, run by run
 
-Agreement with the expected answers. *Test* is the items the prompt was never tuned on (15 until 4 Dec, 65 since); the gate needs 90 % on each question there, and 95 % of the final passes right. *Passes right* is that share on the test split. *Cannot tell* is the agreement on the items whose right answer is 'cannot tell'.
+Agreement with the expected answers. *Test* is the items the prompt was never tuned on (83 of the golden set's 143 items now; 15 before the set grew on 4 Dec); the gate needs 90 % on each question there, and 95 % of the final passes right. *Passes right* is that share on the test split. *Cannot tell* is the agreement on the items whose right answer is 'cannot tell'.
 
 | Run | Variant | Gate | Test: label · one fact · faithful · chain | Passes right (test) | Train (same) | Cannot tell (all items) | Credits a line | Calls | Credits |
 |---|---|---|---|---|---|---|---|---|---|
@@ -143,13 +144,19 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 | 2026-12-04 20:41 | b5 (batch 5) | pass | 93 % · 100 % · 100 % · 93 % | - · - · - · - | 88 % · 95 % · 97 % · 93 % | 100 % · 100 % · 80 % | 0.0367 | 15 | 2.7495 |
 | 2026-12-04 20:58 | b5 (batch 5) | pass | 93 % · 93 % · 100 % · 93 % | - · - · - · - | 85 % · 95 % · 98 % · 93 % | 80 % · 100 % · 80 % | - | 15 | 2.7627 |
 | 2026-12-04 20:58 | b15 (batch 15) | fail | 93 % · 93 % · 100 % · 80 % | - · - · - · - | 92 % · 93 % · 100 % · 95 % | 100 % · 100 % · 80 % | - | 5 | 1.9782 |
+| 2026-12-04 21:00 | b5 (batch 5) | fail | 91 % · 100 % · 95 % · 89 % | 98 % · 100 % · 100 % · 96 % | 88 % · 90 % · 92 % · 92 % | 88 % · 100 % · 88 % | 0.0734 | 50 | 9.1758 |
+| 2026-12-04 21:00 | b15 (batch 15) | fail | 88 % · 98 % · 95 % · 91 % | 98 % · 100 % · 100 % · 96 % | 88 % · 92 % · 97 % · 93 % | 88 % · 100 % · 62 % | 0.0467 | 18 | 5.8406 |
+| 2026-12-04 22:40 | b5 (batch 5) | pass | 98 % · 99 % · 100 % · 95 % | 98 % · 100 % · 100 % · 100 % | 97 % · 98 % · 100 % · 100 % | 93 % · 100 % · 100 % | 0.0747 | 59 | 10.6793 |
+| 2026-12-04 22:40 | b15 (batch 15) | pass | 98 % · 98 % · 100 % · 98 % | 98 % · 100 % · 100 % · 100 % | 98 % · 100 % · 100 % · 98 % | 97 % · 100 % · 100 % | 0.0495 | 20 | 7.082 |
+| 2026-12-04 22:59 | b5 (batch 5) | pass | 99 % · 98 % · 100 % · 94 % | 98 % · 100 % · 100 % · 100 % | 98 % · 98 % · 98 % · 100 % | 97 % · 100 % · 93 % | 0.0739 | 58 | 10.565 |
+| 2026-12-04 22:59 | b15 (batch 15) | pass | 96 % · 98 % · 100 % · 95 % | 98 % · 100 % · 100 % · 100 % | 95 % · 100 % · 100 % · 97 % | 97 % · 100 % · 100 % | 0.0499 | 20 | 7.1313 |
 
 ## Variants measured
 
 | Variant | Gate | Tokens a line | Tokens a verdict | Calls | Retries | Minutes | Credits |
 |---|---|---|---|---|---|---|---|
-| b5 (batch 5) | pass | 0.0 | 0.0 | 15 | 0 | 3.12 | 2.7627 |
-| b15 (batch 15) | fail | 0.0 | 0.0 | 5 | 0 | 2.75 | 1.9782 |
+| b5 (batch 5) | pass | - | - | 58 | 0 | 11.36 | 10.565 |
+| b15 (batch 15) | pass | - | - | 20 | 0 | 7.36 | 7.1313 |
 
 ## Golden items the last run missed
 
@@ -157,29 +164,21 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 
 | Item | Split | Question | Expected | Got | Its reason |
 |---|---|---|---|---|---|
-| G01 | train | label | pass | cannot tell | The excerpt gives the log entry but does not identify which device produced it. |
-| B03 | train | one fact | pass | fail | It combines the driver's initial merge status with its later completion version and date. |
-| B11 | train | one fact | fail | pass | The fps pair and its comparison form one tied performance finding. |
-| B14 | train | one fact | fail | pass | It gives one display specification, with the diagonal and dimensions belonging together. |
-| B16 | test | one fact | fail | pass | It makes one claim about Turnip's tile-memory allocation. |
-| B21 | train | faithful | fail | pass | The excerpt's flag list includes lrcpc. |
-| B24 | train | label | pass | fail | The excerpt attributes hardware ray tracing to Qualcomm, not software-only ray tracing. |
-| B29 | train | chain | fail | pass | The candidate reports about 4% slower on an 8 Gen 2 in GTA V. |
-| B30 | train | chain | fail | cannot tell | The candidates discuss loader properties and app use, not this driver's support on the owner's build. |
-| B33 | train | chain | fail | pass | The candidates cover refresh rate and thermal behavior, not pipeline bursts during folding. |
-| B34 | train | label | pass | fail | The excerpt directly gives this recommendation, rather than a worked-out inference. |
-| B34 | train | chain | fail | pass | Neither candidate contradicts the KGSL wait-fix recommendation. |
-| B35 | train | label | pass | fail | The excerpt directly states this recommendation, rather than a worked-out inference. |
-| B36 | train | label | pass | fail | The excerpt directly states the substitution, rather than a worked-out inference. |
-| U04 | train | label | cannot tell | fail | The excerpt attributes the gain to Fold 7, not another Snapdragon 8 Elite device. |
-| U06 | train | label | pass | cannot tell | The excerpt does not identify the source or device for 52.3%. |
-| U07 | train | label | pass | cannot tell | The excerpt does not identify the device or source of the frame-rate figures. |
-| U08 | test | label | pass | cannot tell | The excerpt does not identify the source or device for the performance figures. |
-| U09 | train | label | pass | cannot tell | The excerpt does not identify the device or source of the glitch finding. |
-| U14 | test | chain | cannot tell | pass | The candidate does not record the same image-heap quantity or a conflicting finding. |
+| G09 | test | one fact | pass | cannot tell | split: first pass, second fail (It combines the frame-rate comparison with a separate dxvk-cs workload finding.) |
+| B14 | train | one fact | fail | cannot tell | split: first pass, second fail (The 8.0 figure has no unit.) |
+| B24 | train | label | pass | cannot tell | The excerpt says ray tracing is in hardware, not that Qualcomm says it is software-only. |
+| B24 | train | faithful | fail | cannot tell | The excerpt does not support the stated software-only finding. |
+| B49 | test | chain | pass | cannot tell | The candidate tests 128-wide waves under a different report and setting. |
+| B51 | test | one fact | pass | fail | The figure lacks its unit; the excerpt states watts. |
+| B57 | test | chain | fail | cannot tell | split: first pass, second fail (The candidate says !46332 is also in the 26.3.2 staging branch.) |
+| B61 | test | chain | fail | cannot tell | split: first pass, second fail (The candidate records a later state where userspace NTSYNC is enabled for those processes.) |
+| U17 | test | label | cannot tell | pass | The excerpt documents the GPU-step-to-memory-bandwidth mapping. |
+| U36 | test | chain | pass | fail | D12.9 says 128-wide waves are turned off and A830 runs 64 lanes, contrary to this present run. |
+| U39 | test | chain | cannot tell | fail | D12.21 says V38 likely still runs 128-wide waves, contrary to this turnip setting being off. |
 
 ## The files
 
+- `log/`: the AI jobs' status page (`STATUS.md`: the result first, each job's progress and use against its projection, errors), `status.json`, the usage alerts (`alerts.jsonl`, `alerts/`) and every event of each run (`runs/`); [log/README.md](log/README.md) explains them.
 - `decisions.jsonl`: one record per verdict on a staged line (and per golden miss): the line, the verdict, its reason, the model, the prompt version, the tokens, the run.
 - `calls.jsonl`: every request: the prompt version and a hash of the prompt (not its text), the items, status, retry, tokens, latency, credits and the quota the service reported.
 - `errors.jsonl`: every failure (timeout, rate limit, quota, bad JSON, schema, HTTP) and what was done.

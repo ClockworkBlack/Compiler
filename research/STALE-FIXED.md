@@ -81,6 +81,15 @@ Staging the 1,542 queued sections ([chain-inbox/2026-12-04-queue](../chain-inbox
 | `chain-inbox/2026-12-04-fold7-runs/readings.tsv` RR7; `research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md` | Run E's cached thermal block read as its own | The cached block repeats run A's values except the skin (37.6 °C, status 0, against 45.0 °C, status 3) |
 | `chain-inbox/2026-12-04-merged-branches/README.md` MD6 | One headroom range for the session | 0.63–0.68 while prewarm made pipelines, 1.13–1.19 after an area load |
 
+## Stale statements fixed on 4 December 2026: the judge's golden set
+
+The judge's golden set grew from 75 to 125 lines, then to 143 (4 Dec); two pages still gave an earlier size.
+
+| File | Said | Now |
+|---|---|---|
+| `chain-inbox/README.md` (the Chain judge paragraph) | The judge passes "a golden set of 75 lines"; its test split is "65 of its 125 golden lines" | 143 lines, a test split of 83; three in ten teach "cannot tell", at least one in five in each split checked on every run |
+| `chain-inbox/judge/REPORT.md` ("The golden set, run by run"; its text is in `kit/f7kit/judge.py`, `write_report`) | The test split is "15 until 4 Dec, 65 since" | Counted from the golden set at each writing: 83 of 143 now, 15 before the set grew |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

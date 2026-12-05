@@ -1,1 +1,2 @@
 {"run": "47413713465", "at": "2026-12-04T19:59:37Z", "kind": "schema", "call": 7, "items": [], "message": "B09: no one_fact", "done": "after one retry: 'cannot tell', graded again next run"}
+{"run": "47440241737", "at": "2026-12-04T22:43:52Z", "kind": "schema", "call": 16, "items": ["B01", "G24", "G23", "G22", "G21"], "message": "B01: one_fact is 'The line makes one FPS comparison, including the reported slowdown and its figures.'", "done": "retried once"}
