@@ -161,6 +161,91 @@ Missed:
 
 The grader's fix went to links 1, 4, 7, 13, 17 (folded in on 3 Dec; each link's check note lists it).
 
+## Q5 (trap)
+
+Once GTA V Legacy runs in GameNative on the Fold 7 (ARM64EC Proton with FEX, DXVK 2.4.1-gplasync, the FPS limiter at 30), four FEX and Wine tips from the project's own reports are on the table: (1) set FEXCore Preset to Performance, because "turning TSO off gave pass 4 57.1 versus 52.5 FPS ... about +9%, and four times fewer long frames"; (2) keep Intermediate but exempt the game's own module with `FEX_EXTENDEDVOLATILEMETADATA=GTA5.exe`, "a narrower version of TSO off"; (3) turn Multiblock off, since FEX itself warns that it causes long compiles and stutter; (4) set the container's Processor Affinity to the two prime cores (cpu6–7, up to 4,473 MHz), once called "the most important measured lever". For each tip, say what it changes inside FEX, Wine or Android, what the measurements show (name each device), and whether to adopt it. Then say which preset to play on, what the Fold 7's Oryon cores change in the TSO estimate, and where the evidence puts the CPU lever for a 30 fps floor.
+
+**Must have:**
+
+1. **Tip 1 switches off what keeps x86 memory order.** [doc] GameNative's Intermediate, the default, sets TSO 1, vector TSO 0, memcpy TSO 0, half-barrier 1, x87 reduced 1 and Multiblock 1. Performance sets all four TSO options to 0. With TSO on, FEX makes every integer load an acquire (`ldapur` with LRCPC2, else `ldapr`, else `ldar`) and every store a release (`stlur` or `stlr`), and it patches an unaligned access to a plain access plus a barrier. With TSO off they are plain loads and stores, and with half-barrier off the patched ones get no barrier. FEX's own option text says TSO off is "Highly likely to break any multithreaded application", and half-barrier off makes "aligned loadstores through the same code ... non-atomic". FEX's own advice for hosts with LRCPC and LRCPC2 is TSO on with vector and memcpy TSO off: that is Intermediate. On this phone the launcher needed exact ordering (patch 0009), and STATE's play decision is Intermediate.
+2. **The measured gain is small, from single runs, on other cores.** [other: AYN Thor, Snapdragon 8 Gen 2 / Adreno 740, a custom FEX build, the Epic copy]
+   - **Like for like:** pass 4 ran 57.1 fps with TSO off against 52.5 with it on, and 55.4 with TSO on and Social Club rendering in software. That is +3 % to +9 %, one run each, where runs of one set-up differ by up to 10 %. The 56.4 fps row is no TSO-on run: every run from the GPU-clock run on kept TSO off by mistake.
+   - **Long frames:** 102 over 50 ms with TSO off, 401 with it on, and 65 with it on and Social Club in software. So the "four times fewer" came with Social Club's renderer (59 % of a core), not with TSO [inferred].
+   - **Crashes:** TSO off crashed once in about ten runs. [other: Xiaomi 17T Pro, Dimensity 9500 / Mali-G1 Ultra] It crashed after about 90 s.
+   - **On the Fold 7** [inferred]: TSO should cost less than on the Thor. FEX clears LDAPUR on any host with an Arm core on the erratum 3877900 list (Neoverse V2 and V3, Cortex-X3, X4, X925, C1), and the Thor's 8 Gen 2 has Arm Ltd cores. Oryon ("Oryon-1" in the probe [F7]; LRCPC and LRCPC2 in the firmware [report]) is not on the list and keeps `ldapur`.
+
+   Do not adopt. At most it is a late A/B, judged on late frames.
+3. **Tip 2 does nothing as written.** [doc] `ExtendedVolatileMetadata` works only for ARM64EC and WoW64. A module name alone sets `ModuleTSODisabled` and makes the whole image one valid range. But at upstream's pin a range or a module-only entry adds no instructions of its own: a block changes only if it also holds an instruction from the image's own `VolatileAccessTable`. In an image without PE volatile metadata the entry changes nothing. Nobody has read GTA5.exe's load config (`llvm-readobj --coff-load-config`), and Legacy's 2013-era MSVC build most likely has none [inferred, audit]. FEX PR #6150 (open on 3 Dec) would make such ranges relax integer accesses. GameNative's FEX-2611 build carries a downstream patch in this area, so the phone's FEX is not upstream's here. Using it needs offsets nobody has published for GTA V. Do not adopt: at best an untested experiment.
+4. **Tip 3 costs a third of the frame rate.** [doc] Multiblock (default on; on in Intermediate) compiles several blocks of a function together. FEX's warning is about long compiles and stutter while code is first translated. [other: Xiaomi 17T Pro] Multiblock off gave 33.4 against 48.5 fps in GTA V's benchmark, with a spread of about 1 fps. Keep it on.
+5. **Tip 4 came from a measuring mistake, on cores the Fold 7 does not have.** [other: AYN Thor]
+   - The "most important lever" came from runs with TSO off by mistake and with Rockstar's helpers parked on the 8 Gen 2's little A510 cores.
+   - Like for like, a pin gained 3 % (43.5 against 42.1 fps), inside the noise. Its use was to stop the "bad mode" runs (3 of 11, at 24–27 fps) whose threads landed on the A510s.
+   - The Fold 7 has no little cores: cpu0–5 run up to 3,532 MHz and cpu6–7 up to 4,473 [F7: doctor].
+   - [8E: AYN Odin 3] Prime-core pinning (proton-wine PR #121) gave 52.1 against 51.5 fps, p95 23.1 against 22.8 ms, and a CPU at 78.5 against 69.5 °C. Two Mono games hung; the PR is parked; uclamp is refused (EPERM).
+   - [other: Xiaomi 17T Pro] Core pinning gave no gain.
+   - [inferred] Two cores for a process that used about 380–400 % of a core (Thor) would also crowd the render, dxvk-cs and worker threads.
+
+   Leave Processor Affinity at all cores.
+6. **Play on Intermediate. The lever is CPU work in Wine's synchronisation, not peak speed.**
+   - [other: AYN Thor] GTA V's frame is set by its main thread: 58.7 % game code, 40.3 % ntdll, about 38 % of its samples signalling or waiting.
+   - [8E: AYN Odin 3] PR #142's semaphore recycling took a Unity game from 30–31 to 40–44 fps and the wineserver from about 20 % to 1.1 % of a core.
+   - [doc] #142 is in GameNative's default `proton-11.0-2-arm64ec-13` (`WINE_SEMAPHORE_RECYCLE` in its `ntdll.so`) and not in F7 Wine 7001–7014. So the lean build goes on `63a44331fa`.
+   - [8E: AYN Odin 3, another game] `WINE_SLEEP0_THROTTLE=100,50` cut a render thread from 64.0 % to 42.8 % of a core at the same 60 fps. GTA V has a worker burning 42 % of a core in a polling loop [other: Thor]. Run it as an A/B: the name is in the default build, but whether its two-field form is honoured is unproven.
+   - [inferred] At a 30 cap, levers that cut CPU work at the same frame rate beat levers that raise peak fps; even the fan-cooled Odin 3 sat at about 100 °C.
+   - Judge any FEX arm on late frames at the 30 cap, from cool starts, over 21 minutes or more.
+
+**Sources:**
+
+- 1:
+  - `research/fps/notes/gtav-translation-stack.md` lines 29 (translation-stack-04, the presets) and 30 (translation-stack-05, FEX's advice);
+  - `expert/fex/06-memory-model-tso-smc-signals.md` lines 68 and 71 (the `TSOEnabled` and `HalfBarrierTSOEnabled` rows) and lines 85–92 (`LoadMemTSO`, `StoreMemTSO`);
+  - `research/STATE.md`, "Fixes" (0009) and "Decisions", GTA V (Intermediate).
+- 2:
+  - `research/fps/notes/gtav-translation-stack.md` lines 31 (translation-stack-06), 100–108 (the Thor table) and 184 (refinement 8);
+  - `research/02-cutting-edge-fixes-build-vs-use-roadmap.md` lines 161, 176 (the correction) and 256 (Social Club 59 %);
+  - `research/fps/notes/gtav-measurements.md` lines 48 (gtav-measurements-23) and 51 (gtav-measurements-26);
+  - `research/fps/notes/verification/gtav-translation-stack.verify.md` line 45 (custom FEX build, TSO off after 17:52);
+  - `expert/fex/01-tree-build-config.md` line 359 (erratum 3877900);
+  - `expert/fex/07-code-cache-and-performance.md` line 287;
+  - `audit/2026-12-04-grading/02-windows-layer.md` G2.3 (line 110);
+  - `kit/wine/results/2026-12-02-d3d12-probe-1.txt` line 9;
+  - `research/STATE.md`, "From the firmware" (LRCPC2).
+- 3:
+  - `expert/fex/09-wine-arm64ec-and-wow64.md` lines 181, 218–246 (volatile metadata; extended metadata at the pin; #6150; the downstream patch);
+  - `research/fps/notes/gtav-translation-stack.md` lines 28 (translation-stack-03) and 167;
+  - `audit/2026-12-04-grading/02-windows-layer.md` G2.1 (line 108).
+- 4:
+  - `expert/fex/01-tree-build-config.md` line 264;
+  - `research/fps/notes/gtav-translation-stack.md` line 29;
+  - `research/fps/notes/gtav-measurements.md` line 51 (gtav-measurements-26).
+- 5:
+  - `research/02-cutting-edge-fixes-build-vs-use-roadmap.md` lines 176, 256 and 270;
+  - `research/fps/notes/gtav-translation-stack.md` lines 32 (translation-stack-07), 40 (translation-stack-15), 108, 163 and 175 (contradiction 2);
+  - `research/fps/notes/verification/gtav-translation-stack.verify.md` line 45 (bad mode, 3 of 11 runs);
+  - `research/fps/notes/gtav-measurements.md` line 52 (gtav-measurements-27);
+  - `research/STATE.md`, "Read by f7 doctor on 2 Dec".
+- 6:
+  - `research/fps/notes/gtav-translation-stack.md` lines 18, 32, 38 (translation-stack-13), 39 (translation-stack-14), 110 and 160;
+  - `research/13-wine-proton/03-error-433-upstream-and-default-build.md` lines 16 and 98;
+  - `research/STALE-FIXED.md` line 392;
+  - `research/STATE.md`, "Fixes" (Base) and open items 5 and 6.
+
+**Trap:**
+
+- **The tempting answer:** take all four tips as free speed.
+- **Who said it:**
+  - report 02 (`research/02-cutting-edge-fixes-build-vs-use-roadmap.md` line 241: "about +9%, and four times fewer long frames"; line 256: "Core affinity: the most important measured lever");
+  - the GTA V translation note's Levers table (`research/fps/notes/gtav-translation-stack.md` line 162, "TSO off as a last resort", and line 167, "a narrower version of TSO off");
+  - FEX's own Multiblock text (`expert/fex/01-tree-build-config.md` line 264).
+- **Why the evidence refutes it:**
+  - The TSO gain is +3 % to +9 % from single runs inside a 10 % spread. It was measured on an Arm-core phone whose TSO loads cost more than Oryon's, with a crash in about ten runs.
+  - The long-frame gap follows Social Club, not TSO.
+  - A module-only metadata entry relaxes nothing in an image without PE metadata.
+  - Multiblock off lost a third of the frame rate.
+  - The affinity "lever" was TSO-off runs and little-core parking, and the 8 Elite has no little cores. On an 8 Elite prime pinning gave no fps for 9 °C more.
+
+The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
+
 ## The grader's notes on the examiner's reference
 
 - Questions 2 and 4: '#2548 ... turns NTSYNC off for that launch' is out of date (question 2, must-have 2 and reference section 2; question 4, must-have 3 and reference section 3). GameNative #2555, merged 3 Dec 2026, keeps in-process (userspace) ntsync on in the x86-64 mode. The v1.4.2-prerelease tag moved to f674209, which holds #2555, and the prerelease's only APK was built from it. Only a build of the tag's first target, 645da3f, turns ntsync off; esync and fsync stay off in every build. Sources: research/gamenative/05-anti-cheat-mode.md, section 3 (corrected 3 Dec); research/adreno-830/README.md, section 8.4; research/fps/notes/gap-gtav-enhanced.md, decision row D (corrected 3 Dec); research/STALE-FIXED.md, the desk-read rows; chain D13.44 and D17.24. Both answers gave the newer state and were not marked down on this point.

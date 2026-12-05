@@ -150,6 +150,70 @@ Missed:
 
 The grader's fix went to links 3, 4, 12, 18 (folded in on 3 Dec; each link's check note lists it).
 
+## Q5 (cross-discipline)
+
+In run E (4 December; Banana Native F7 build 4 on the phone's own Qualcomm driver 512.800.39, Keep cave walls on, cap 20, the cooler on), Ocarina's view from Link's porch over Kokiri village ran about 18 fps in its first pace lines (03:25:19–03:25:44), at thermal status 2 with the clocks held below their tops (GPU 1,100 MHz, CPU caps 2,745 / 2,841 MHz). From 03:25:49 the same view slowed, and from 03:26:14 to the end of the session (03:41) it ran 11–12 fps with the caps at or near their tops (1,200 MHz; 3,532 / 4,473 MHz), from 03:34:33 at thermal status 0. Using the runner's pace, cost, replay, encoder and occlusion lines, say what the two phases share and what differs, down to the encoder's driver calls, the replay thread's own steps and the clock each CPU cluster actually ran at. What does the order of events say about what moves the clock caps, and about the kit's rule that a CPU pair below 1,996 / 1,958 MHz means heat? What most likely made the same work cost about 1.5 times as much CPU time at higher caps, what is ruled out, and what is still unproven? Then say how run C (the village with less work a frame, and an arm with Keep cave walls off) must be run and read so that this swing is not taken for a setting's effect, and what to record to settle the cause.
+
+**Must have:**
+
+1. **Same work and the same GPU work; half again the CPU time.** [F7] Both phases record the same frame: 3,075–3,086 draws, 907–908 render passes, 10.0 submissions (14.0 parts), about 20,433 encoder calls, about 2,466 occlusion reports and 788–789 passes closed by Keep cave walls' split a frame. GPU busy time follows the clock: 51.9–52.5 ms with the GPU mostly at 1,100 MHz, 48.5 ms at 1,200. The CPU side does not. The replay's own CPU rose from 25.7–27.3 ms to about 43 ms a frame. The encoder was busy 39.73 ms against 59.84 ms for the same 20,433 calls: 1.94 against 2.93 µs a call, ×1.51. Every busy call class rose by ×1.3–1.7: passes 12.0–12.4 µs a call (22.11 ms over 1,821) against 18.6 µs (33.81 ms over 1,820); push descriptors 1.07 against 1.76 µs; draws 0.58 against 0.97 µs; part submits 0.23–0.26 against 0.32 ms. Barriers stayed at 0.18 ms a frame. The replay thread's own draw path rose alike, from 2.24–3.21 to 5.92 µs a draw, with each timed step ×1.6–2 (resolve 0.09 to 0.15 µs, images+pass+key 0.67 to 1.11, pipeline 0.12 to 0.20). In both phases the frame interval equals the replay's recording time (54.8 ms at 18.2 fps; 88.8 ms at 11.2 fps). In the fast phase the GPU's 52 ms nearly matched it; in the slow one the GPU idled about 40 ms a frame.
+2. **The caps rose after the slowdown and did not cause it.** [F7] The replay's CPU time reached 33.9 ms at 03:25:49 and 40.8 ms at 03:25:54, with the CPU caps still at 2,745 / 2,841 MHz and headroom flat at 0.94. The caps rose only afterwards: the prime cap to 3,072 at 03:25:59, 3,072 / 3,840 at 03:26:14, and 3,532 / 4,473 by 03:26:29. At the same 2,745 / 2,841 pair the view ran 17.6–18.2 fps at 03:25:24–44, while at 03:29:56, 03:30:21 and 03:30:26 the replay needed 40.1–45.6 ms a frame (12.6–15.3 fps). [doc] The runner holds one ADPF hint session (1 thread), with a 50 ms target at the 20 cap, and reports its work with GPU time. [inferred] A governor that lifts limits when the reported work misses its target fits this order (the staged GL3), and a skin-step table does not. So a CPU pair is not a heat reading here: the top caps came with the struggling app, at status 0. The kit's heatlog reads it the other way ("Below this pair is heat"; "A cooler phone gets higher caps"), as do heat.py's start rule (no cluster below 1,996 / 1,958 MHz) and the proof plan's "a lower pair is heat". That CPU rule waits on GO1.
+3. **Ruled out: heat, memory, compiles, waiting for a core.** [F7] The fast phase ran at status 2 (headroom 0.92–0.94). The slow one held 11.3–14.7 fps (median 12.0) over 78 pace lines at status 0 (headroom 0.68–0.74), after the cooler was re-seated at 3:30 and the AC went off at 3:34. The process's memory was the same on both sides: 920 against 908 MiB resident, 5,052 against 5,058 MiB in swap. No pipeline was being made at the onset. Waiting for a core rose only from 0.0 ms to 1.4 ms (replay) and 2.9 ms (encoder), against +17 ms and +20 ms of time on a core. Preempted switches went from 0 to 6 and 11.
+4. **Most likely: the busy threads ran on slower cores.** The clocks are [F7]; the placement is [inferred]. Each pace line gives each cluster's clock now and its cap. In the fast lines the prime pair (cpu6–7) ran at its cap (2,649–2,841 MHz) in 6 of 6, and the performance cluster (cpu0–5) read 1,152 MHz in 4 of 6. In the slow phase the prime pair read 1,017 MHz in 100 of 177 lines (43 of 78 at status 0), although its cap had risen to 4,473. That is the lowest clock it shows in any of the phone's logs. The performance cluster read mostly 2,745 MHz (77 lines), under its 3,532 cap. With two busy threads, an idle prime pair means the work ran on the performance cores, so the cap rise reached cores the threads no longer used. The even rise across the runner's own code and every driver call fits a slower core better than a change inside Qualcomm's driver: about ×1.5 at nearly the same clock (2,841 against 2,745 MHz). The two clusters have separate 12 MB L2 caches [report]. Still unproven:
+   - the log names no CPU;
+   - the onset (03:25:49–03:26:09) began while the prime pair still ran at its cap, so the move was not one clean step;
+   - what moved the threads is unknown: the scheduler, Samsung's policy or the hint session;
+   - ×1.5 is more than the 6–30 % the project assumes a performance core costs.
+5. **Run C must hold this state fixed, or measure it.** [inferred] The swing, 18 against 12 fps and 26 against 43 ms of replay CPU with nothing changed, is as large as the effects run C is meant to show. RO1 expects host CPU to fall from 43 ms to 25–30 ms, which the fast lines already read (25.7–27.3). The Keep cave walls-off forecast is 18–20 fps, which the fast lines reached with it on (17.6–18.4). In the fast state the GPU (52 of 55 ms) nearly bounds the frame; in the slow state the CPU does. So a setting that saves only GPU time or only CPU time shows a different effect in each state. Run C should:
+   - stay at one spot and run A-B-A, with the baseline repeated, each arm a minute or more after it settles;
+   - report each arm's per-call cost (encoder busy over calls; passes ms over pass calls; replay CPU over draws) and the prime pair's clock now, beside fps;
+   - show from the counts of passes, split passes and draws that the setting changed the work;
+   - credit no arm whose per-call cost moved with its fps.
+
+   Proof-plan item K (`DM_VK_AFF_ALL=63`, threads off the prime cores) may cost this view a third of its frame rate, not 6–30 %.
+6. **What to record.** [doc] GO1's trace during play: Perfetto with `sched/sched_switch` (which CPU 'vk-enc' and 'vk-replay' run on), `power/cpu_frequency`, `power/cpu_frequency_limits` and `power/gpu_frequency`, plus `dumpsys performance_hint`. The build's live affinity switches give a direct A/B at the porch: `DM_VK_AFF_ALL=<mask>` for every thread, `DM_VK_AFF_REPLAY=<mask>` for the replay worker; 192 is the prime pair and 63 the performance cores. If placement is the cause, the per-call cost should follow the mask: about 12 µs a pass call on the prime pair, about 18.6 µs on the performance cores [inferred]. One arm with `DM_VK_ADPF=0` (no hint session; needs a restart) shows whether the caps stop following the frame (audit 01's gap 2).
+
+**Sources:**
+
+- 1: `research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log`:
+  - lines 10759–10760, 10769–10770 and 10816–10817 (fast pace and cost lines);
+  - lines 12958–12959 (slow);
+  - lines 10780–10781 and 11057–11058 (replay and encoder per 300 frames);
+  - lines 10785 and 11062 (occlusion: reports and split passes);
+  - `chain-inbox/2026-12-04-fold7-runs/timeline.tsv`, run-e rows 03:25:19–03:25:44 (GPU ms and clocks).
+- 2:
+  - `chain-inbox/2026-12-04-fold7-runs/timeline.tsv`, run-e rows 03:25:24–03:26:29 and 03:29:56–03:30:26 (log lines 10746–11024 and 11855–12003);
+  - the run E log, lines 172 ("report with GPU time yes"), 178 ("ADPF session ... 1 threads") and 10579 ("ADPF target 50.00 ms");
+  - `chain-inbox/2026-12-04-grading/README.md` GD5, GL3 and GO1 (lines 15, 30, 39);
+  - `audit/2026-12-04-grading/01-gpu-stack.md` errors, item 2 (lines 119–128);
+  - `kit/f7kit/heatlog.py` lines 48–52, 451 and 457;
+  - `kit/f7kit/heat.py` lines 1–5;
+  - `research/12-fold7-heat-fix/08-proof-plan.md` line 45.
+- 3:
+  - `research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md` lines 9 and 22–25 (cooler, AC) and 36;
+  - the run E log, lines 10796 and 11040 (`[mem] rss`), 10849 ("being made now: no pipeline"), 10770 and 12959 (waits and preemptions);
+  - my count of the run E log's pace lines 12994–14549 (status 0).
+- 4:
+  - the run E log's pace lines 10737–10816 (fast) and 10940–14549 (slow): the `CPU MHz now/cap now/cap` field, counted;
+  - `research/12-fold7-heat-fix/01-log-analysis.md` line 24 ("each CPU pair is clock now / cap");
+  - the prime pair's lowest clock: my count over every `research/12-fold7-heat-fix/logs/*.log`;
+  - `research/13-fold7-firmware-and-android/02-android-architecture.md` line 15 (cpu0–5 and cpu6–7 on separate L2s);
+  - `research/13-fold7-firmware-and-android/07-verification-ledger.md` line 73 (arch-02: 12 MB L2 per cluster);
+  - `research/13-measurement-gaps/README.md` line 81 (6 % to about 30 %).
+- 5:
+  - `chain-inbox/2026-12-04-fold7-runs/open.md` RO1 (line 7);
+  - `audit/2026-12-04-grading/01-gpu-stack.md` gap 1 (lines 141–146: the 18–20 fps forecast);
+  - `chain-inbox/2026-12-04-grading/README.md` GL4 (line 31);
+  - `research/12-fold7-heat-fix/08-proof-plan.md` line 70 (item K).
+- 6:
+  - `chain-inbox/2026-12-04-grading/README.md` GO1 (line 39);
+  - `audit/2026-12-04-grading/01-gpu-stack.md` gap 2 (lines 147–150);
+  - `banana/patches/0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch` lines 166–167 (`DM_VK_AFF_ALL`, `DM_VK_AFF_REPLAY`: live);
+  - `research/12-fold7-heat-fix/evidence/L4-where-the-runner-uses-the-cpu-and-the-cool-profile.md` line 16 (masks 63 and 192);
+  - `banana/patches/0015-Banana-Native-F7-automatic-settings-Settings-Automat.patch` line 435 (`DM_VK_ADPF=0`: "the replay reports no work durations").
+
+The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
+
 ## The grader's notes on the examiner's reference
 
 - Q3, Conditions: 'Stop at a red overlay dot' is out of date. It comes from banana/research/2026-12-02-build3/README.md, User actions 9, line 981. research/12-fold7-heat-fix/02-start-cool-checklist.md says 'Do not go by the dot': the 2.0 GHz CPU ceiling is 57 % of the top clock, so the dot is red on this phone even when it is cool. STATE.md and kit/manifests/oot-switch2.json record 1,996 / 1,958 MHz at thermal status 0 on 2 Dec, and chain D5.24, L5.20 and C5.7 agree. The start rule is f7 heat check plus the five-second line. Not a must-have; the answer handled it correctly.
