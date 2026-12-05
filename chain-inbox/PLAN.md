@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**5,142 staged lines** wait, 0 of them failing the audit; 61 name no link. Not counted here: 79 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 76 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 176 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**5,142 staged lines** wait, 0 of them failing the audit; 60 name no link. Not counted here: 79 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 76 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 174 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -36,8 +36,8 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `14-dxvk.2.md` | 1,005 | 57,344 | 56,339 |  |
 | `15-vkd3d-proton.md` | 57,334 | 57,344 | 10 | **full** |
 | `15-vkd3d-proton.2.md` | 1,004 | 57,344 | 56,340 |  |
-| `16-gamenative-app.md` | 57,323 | 57,344 | 21 | **full** |
-| `16-gamenative-app.2.md` | 1,021 | 57,344 | 56,323 |  |
+| `16-gamenative-app.md` | 57,217 | 57,344 | 127 | **full** |
+| `16-gamenative-app.2.md` | 1,956 | 57,344 | 55,388 |  |
 | `17-gamenative-settings.md` | 57,327 | 57,344 | 17 | **full** |
 | `17-gamenative-settings.2.md` | 1,028 | 57,344 | 56,316 |  |
 | `18-banana-native.md` | 57,329 | 57,344 | 15 | **full** |
@@ -60,13 +60,13 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 7 | 537 | 379 · 109 · 38 | 2026-12-04-queue-labels (255), 2026-12-04-queue (135), 2026-12-04-gemini-research (32) | 56,381 B | 4 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.6, D7.7, D7.8 … |
 | 8 | 135 | 91 · 34 · 10 | 2026-12-04-queue (78), 2026-12-04-queue-labels (32), 2026-12-05-exam (13) | 56,694 B | 1 | D8.1, D8.2, D8.4, D8.5, D8.9, D8.10, D8.12, D8.14 … |
 | 9 | 109 | 64 · 30 · 10 | 2026-12-04-queue-labels (32), 2026-12-04-queue (30), 2026-12-05-expert-measurement-gaps (11) | 36,700 B | 1 | O9.1, O9.2, O9.3, O9.4, O9.5, O9.6, O9.7, O9.8 … |
-| 10 | 440 | 357 · 45 · 34 | 2026-12-04-queue-labels (225), 2026-12-04-queue (94), 2026-12-04-gemini-research (37) | 56,364 B | 3 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.10, D10.11, D10.12 … |
+| 10 | 439 | 357 · 45 · 33 | 2026-12-04-queue-labels (225), 2026-12-04-queue (94), 2026-12-04-gemini-research (37) | 56,364 B | 3 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.10, D10.11, D10.12 … |
 | 11 | 479 | 361 · 79 · 37 | 2026-12-04-queue-labels (235), 2026-12-04-queue (163), 2026-12-04-gemini-research (17) | 56,360 B | 3 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
-| 12 | 869 | 745 · 90 · 33 | 2026-12-04-queue (601), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (94) | 56,333 B | 5 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
-| 13 | 566 | 471 · 69 · 26 | 2026-12-04-queue (486), 2026-12-04-queue-labels (50), 2026-12-05-exam (11) | 56,337 B | 4 | D13.1, D13.2, D13.3, D13.5, D13.9, D13.10, D13.12, D13.14 … |
+| 12 | 870 | 745 · 90 · 34 | 2026-12-04-queue (601), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (94) | 56,333 B | 5 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
+| 13 | 567 | 471 · 69 · 27 | 2026-12-04-queue (486), 2026-12-04-queue-labels (50), 2026-12-05-gemini-b-c-checked (12) | 56,337 B | 4 | D13.1, D13.2, D13.3, D13.5, D13.9, D13.10, D13.12, D13.14 … |
 | 14 | 696 | 572 · 89 · 33 | 2026-12-04-queue (638), 2026-12-04-queue-labels (24), 2026-12-05-gemini-b-c-checked (19) | 56,347 B | 5 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 145 | 100 · 38 · 6 | 2026-12-04-queue (92), 2026-12-04-queue-labels (30), 2026-12-05-exam (12) | 56,350 B | 1 | D15.1, D15.2, D15.3, D15.4, D15.5, D15.6, D15.7, D15.8 … |
-| 16 | 105 | 85 · 18 · 1 | 2026-12-04-queue (50), 2026-12-04-queue-labels (36), 2026-12-05-exam (7) | 56,344 B | - | D16.1, D16.2, D16.3, D16.4, D16.5, D16.7, D16.8, D16.9 … |
+| 16 | 105 | 85 · 18 · 1 | 2026-12-04-queue (50), 2026-12-04-queue-labels (36), 2026-12-05-exam (7) | 55,515 B | - | D16.1, D16.2, D16.3, D16.4, D16.5, D16.7, D16.8, D16.9 … |
 | 17 | 172 | 136 · 30 · 4 | 2026-12-04-queue (120), 2026-12-04-queue-labels (40), 2026-12-05-exam (8) | 56,333 B | 1 | D17.1, D17.2, D17.3, D17.5, D17.6, D17.7, D17.8, D17.9 … |
 | 18 | 466 | 380 · 66 · 18 | 2026-12-04-queue-labels (287), 2026-12-04-queue (114), 2026-12-05-exam (18) | 56,338 B | 4 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.9, D18.10, D18.11 … |
 | 19 | 568 | 490 · 55 · 22 | 2026-12-04-queue (521), 2026-12-04-queue-labels (37), 2026-12-05-exam (8) | 56,359 B | 3 | D19.1, D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9 … |
@@ -145,7 +145,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | L12.4 | live | WVL1 | V30 differs from current Mesa in three ways, none of them flushall: 128-wide waves, concurrent binning (even under nolrz, but with DXVK's and VKD3D-Proton's sys |
 | L12.10 | live | XPD18 | GameNative adds nolrz only to driver names with 'gen8', so AIO and R3 run with LRZ on: a fair A/B sets nolrz by hand on that arm, and only such a driver can tes |
 | C12.2 | live | YWD1 | Driver per app. GameNative: Wrapper with Turnip Gen8 V30, the baseline the probe passed on. Banana Native: System. Dolphin: System, where it applies its Qualcom |
-| D13.18 | live | BFD7, VUD16, WDD21, WED2 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 349 commits since, among them "WOW64: Enable AVX support" |
+| D13.18 | live | BFD7, VUD16, WDD21, WED2 | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
 | D13.23 | live | WBD23 | The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, atomics, lrcpc, ilrcpc (LRCPC2), usca |
 | D13.50 | live | YVD16 | No 1.4.2 prerelease was published on 2 Dec: the release workflow's run on `645da3f` was cancelled before its release job. The release's two APKs, `gamenative-v1 |
 | L13.10 | live | GRD3 | Patch 0001 can go to WineHQ as it is, a merge request with its test; as nobody upstream knows of the bug (L13.7), sending it is the likeliest way it gets fixed  |
@@ -191,7 +191,7 @@ A line named by several staged lines is where the chain most likely moves. Compa
 | C14.4 | live | JHL1, JMD1, JML1, JMO1, QED6, QEO2 … (32) | Keep DXVK 2.4.1-gplasync for GTA V's first runs; then test one version per session from cool starts: gplasync 2.7.1-1, then 3.1.1, then 3.2 only if 3.1.1 is at  |
 | D5.31 | live | EL25, EL4, EO1, EO11, JAL4, KZD19 … (31) | The proof plan's runs, each changing one thing from a cool start: A, a cool start alone, with the 1 December settings; B, the GPU clock floor; C, the cool profi |
 | D7.33 | live | BBD10, BBD2, BBD4, BBL1, BBO1, EL34 … (28) | Banana Native's frame step in the F7 builds, v0.3.54's own (no F7 patch touches it). The hold is 60 / cap vsyncs of 1/60 s, the menu's 45 and 40 counting as 30; |
-| D13.18 | live | BFD7, BFD8, BFO4, UXD6, UXD8, UYL2 … (28) | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 349 commits since, among them "WOW64: Enable AVX support" |
+| D13.18 | live | BFD7, BFD8, BFO4, UXD6, UXD8, UYL2 … (28) | FEX-2612 was not out on 2 Dec 2026 (tagged 4 Dec): tags stopped at `FEX-2611.1` (11 Nov), and main had 149 commits since, among them "WOW64: Enable AVX support" |
 | D5.53 | live | KBD2, TBD13, TED1, TED10, TED3, TED5 … (27) | Pause USB PD charging when gaming (bypass charging; Gaming Hub › More › Game Booster) needs a PPS charger of 25 W or more, the battery at 20% or more, an app Sa |
 | D13.23 | live | BFD6, BFL1, ED20, EL12, UYD2, VRD1 … (26) | The Snapdragon 8 Elite's (SM8750) CPU flags in hrw's `arm-socs-table`, built from submitted `/proc/cpuinfo`, include sha2, atomics, lrcpc, ilrcpc (LRCPC2), usca |
 | D7.23 | live | KCD14, KCD18, NFD1, THO1, TKD7, TSD6 … (24) | The memory-map crash. Linux allows a process 65,530 memory maps by default, and Qualcomm's driver fills them with host blocks, about 2.6 per pipeline. Without B |

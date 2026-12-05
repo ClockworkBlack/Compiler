@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 14; cited by the chain: 10; not cited: 4.
 - Sections: 260; in the chain: 93; not cited yet: 167.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 4 ready to fold in, 10 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 5 ready to fold in, 9 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -386,7 +386,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### STATE.md
 
 - **Title:** Current state: what is true now, what is done, what is open
-- **Labels used:** [F7] [F7-other] [report] [inferred]
+- **Labels used:** [F7] [F7-other] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

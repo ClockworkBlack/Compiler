@@ -62,7 +62,7 @@ Line numbers below are counted by me in the fetched files. Blocked: `gh api` ref
   - **TU_DEBUG table:** main tu_util.cc L21–60 (39 names, startup…gmem_warmup). V30 tu_util.cc L57–58 has nocb/forcecb.
   - **GameNative's gen8 nolrz:** v1.4.1 `app/src/main/java/app/gamenative/ui/screen/xserver/XServerScreen.kt` L4734–4737, in `setupXEnvironment` (L4510): `if (graphicsDriverConfig.get("version").lowercase(Locale.getDefault()).contains("gen8")) {` … `+ "nolrz"`. Gemini searched `BionicProgramLauncherComponent.java`, the wrong file.
 - **Label:** [doc].
-- **Chain:** agrees with D12.20, D12.59 and the gen8-only nolrz behind D8.27 and L12.10. Adds: commit 5529f15f / !41394, first in 26.2.0, after V30's base. That gives D12.59 its upstream reason.
+- **Chain:** agrees with D12.20, D12.59 and the gen8-only nolrz behind D8.27 and L12.10. Adds: commit 5529f15f / !41394, first released in 26.1.3 (a backport; 26.2.0 on main), after V30's base. That gives D12.59 its upstream reason.
 
 ### TU4: LRZ commits
 

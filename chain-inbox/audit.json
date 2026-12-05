@@ -122602,7 +122602,7 @@
    "id": "BXD1",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:51",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:48",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122628,7 +122628,7 @@
    "id": "BXD2",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:52",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:49",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122654,7 +122654,7 @@
    "id": "BXD3",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:53",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:50",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122679,7 +122679,7 @@
    "id": "BXD4",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:54",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:51",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122704,13 +122704,13 @@
    "id": "BXD5",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:55",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:52",
    "ok": true,
    "problems": [],
    "notes": [
     "touches C14.2, D14.5: compare before folding in"
    ],
-   "text": "Auto tiler mode switches on for 11 driver IDs, Turnip and Qualcomm's proprietary driver among them, and sets preferRenderPassOps and preferCachedMemory. It is first in 2.6 (absent in 2.5)",
+   "text": "Auto tiler mode switches on for 11 driver IDs, Turnip and Qualcomm's proprietary driver among them, and sets preferRenderPassOps and preferCachedMemory. Tiler mode is first in 2.6 (absent in 2.5); cached memory from 3.0 (`e3d3f69`)",
    "labels": [
     "[doc]"
    ],
@@ -122730,7 +122730,7 @@
    "id": "BXD6",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:56",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:53",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122755,7 +122755,7 @@
    "id": "BXD7",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:57",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:54",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122781,7 +122781,7 @@
    "id": "BXD8",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:58",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:55",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122793,7 +122793,7 @@
    ],
    "label": "[doc]",
    "source": "doitsujin/dxvk at 56b7c8c (v2.5), src/d3d11/d3d11_initializer.h L29, L33; src/d3d11/d3d11_context_imm.cpp L1034–1060; read 5 Dec 2026 at the source",
-   "belongs_to": "link 14: refines D14.41 (\"four times\" is 3 × 48 MiB plus the unflushed amount)",
+   "belongs_to": "link 14: agrees with D14.41 (3 × 48 MiB to 3.1.1, 4 × from 3.2, `97a20610`)",
    "links": [
     14
    ],
@@ -122806,7 +122806,7 @@
    "id": "BXD9",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:59",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:56",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122832,7 +122832,7 @@
    "id": "BXD10",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:60",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:57",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122859,7 +122859,7 @@
    "id": "BXD11",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:61",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:58",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122884,7 +122884,7 @@
    "id": "BXD12",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:62",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:59",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122910,7 +122910,7 @@
    "id": "BXD13",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:63",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:60",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122938,7 +122938,7 @@
    "id": "BTD1",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:64",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:61",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122965,7 +122965,7 @@
    "id": "BTD2",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:65",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:62",
    "ok": true,
    "problems": [],
    "notes": [
@@ -122992,7 +122992,7 @@
    "id": "BTD3",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:66",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:63",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123017,13 +123017,13 @@
    "id": "BTD4",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:67",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:64",
    "ok": true,
    "problems": [],
    "notes": [
     "touches C12.5, D12.22: compare before folding in"
    ],
-   "text": "Mesa main disables 128-wide subgroups for No Man's Sky by drirc (`4c03db9ec832`, 18 May 2026, first in 26.2.0): \"a lighting compute shader that assumes either 32 or 64 … produces vertical banding if the compiler opts for 128\"",
+   "text": "Mesa main disables 128-wide subgroups for No Man's Sky by drirc (`4c03db9ec832`, 18 May 2026, first released in 26.1.2): \"a lighting compute shader that assumes either 32 or 64 … produces vertical banding if the compiler opts for 128\"",
    "labels": [
     "[doc]"
    ],
@@ -123043,7 +123043,7 @@
    "id": "BTD5",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:68",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:65",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123070,7 +123070,7 @@
    "id": "BTD6",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:69",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:66",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123097,7 +123097,7 @@
    "id": "BTD7",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:70",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:67",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123123,13 +123123,13 @@
    "id": "BTD8",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:71",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:68",
    "ok": true,
    "problems": [],
    "notes": [
     "touches D12.20, D12.59: compare before folding in"
    ],
-   "text": "Mesa made concurrent binning opt-in in `5529f15f31b0` (committed 14 May 2026, MR !41394, first in mesa-26.2.0), after V30's 25 Apr base. V30 disables binning only for disable_cb, \"LRZ fast clear disabled\" with an LRZ view, or TU_DEBUG nocb",
+   "text": "Mesa made concurrent binning opt-in in `5529f15f31b0` (committed 14 May 2026, MR !41394, first released in 26.1.3), after V30's 25 Apr base. V30 disables binning only for disable_cb, \"LRZ fast clear disabled\" with an LRZ view, or TU_DEBUG nocb",
    "labels": [
     "[doc]"
    ],
@@ -123149,7 +123149,7 @@
    "id": "BTD9",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:72",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:69",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123174,7 +123174,7 @@
    "id": "BTD10",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:73",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:70",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -123195,7 +123195,7 @@
    "id": "BTD11",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:74",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:71",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123220,7 +123220,7 @@
    "id": "BTD12",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:75",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:72",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123246,13 +123246,13 @@
    "id": "BFD1",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:76",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:73",
    "ok": true,
    "problems": [],
    "notes": [
     "touches D16.35, D16.49: compare before folding in"
    ],
-   "text": "GameNative master moved past `v1.4.2-prerelease` (`f674209`, still the tag's commit) by four squash commits: #2563 `0cbeb24`, #2562 `27468b6` (4 Dec 2026, 09:10 UTC), #2564 `4e1ccf5`, #2569 `7230fa9` (5 Dec, master). #2358's commit `bfc724a` is of 7 Nov 2026 and already in v1.4.1.",
+   "text": "GameNative master moved past `v1.4.2-prerelease` (`f674209`, still the tag's commit) by six squash commits: #2563 `0cbeb24`, #2562 `27468b6` (4 Dec 2026, 09:10 UTC), #2564 `4e1ccf5`, #2569 `7230fa9`, #2570 `da25a41`, #2567 `41de9fd` (5 Dec, master). #2358's commit `bfc724a` is of 7 Nov 2026 and already in v1.4.1.",
    "labels": [
     "[doc]"
    ],
@@ -123272,11 +123272,11 @@
    "id": "BFD2",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:77",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:74",
    "ok": true,
    "problems": [],
    "notes": [
-    "touches D16.10, D16.3, D16.50: compare before folding in"
+    "touches D16.10, D16.3, D16.50, D16.51: compare before folding in"
    ],
    "text": "#2562 (`27468b6`) rebuilds the five wrapper archives and `graphics_driver_download.json` because \"The libraries rebuilt for Android 17 listed libandroid.so as a dependency. A game process cannot load it on Samsung and Xiaomi devices, so the wrapper failed to create a Vulkan instance with a custom driver.\"; it adds a link-time check allowing only libc, libdl, liblog and libm. 10 files, +144 −12.",
    "labels": [
@@ -123284,14 +123284,15 @@
    ],
    "label": "[doc]",
    "source": "utkarshdalal/GameNative at 27468b6, commit message and `--stat`; read 5 Dec 2026 at the source",
-   "belongs_to": "link 16: adds to D16.3, D16.10, D16.50 (names the cause of the Samsung wrapper failure)",
+   "belongs_to": "link 16: adds to D16.3, D16.10, D16.50 (names the cause of the Samsung wrapper failure); agrees with D16.51 (git, 5 Dec)",
    "links": [
     16
    ],
    "touches": [
     "D16.10",
     "D16.3",
-    "D16.50"
+    "D16.50",
+    "D16.51"
    ],
    "from": ""
   },
@@ -123299,7 +123300,7 @@
    "id": "BFD3",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:78",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:75",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123324,7 +123325,7 @@
    "id": "BFD4",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:79",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:76",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123351,7 +123352,7 @@
    "id": "BFD5",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:80",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:77",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123377,7 +123378,7 @@
    "id": "BFD6",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:81",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:78",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123404,7 +123405,7 @@
    "id": "BFD7",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:82",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:79",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123429,7 +123430,7 @@
    "id": "BFD8",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:83",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:80",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123454,7 +123455,7 @@
    "id": "BFD9",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:84",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:81",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123480,7 +123481,7 @@
    "id": "BFD10",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:85",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:82",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -123501,7 +123502,7 @@
    "id": "BFD11",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:86",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:83",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123526,7 +123527,7 @@
    "id": "BBD1",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:87",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:84",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123551,7 +123552,7 @@
    "id": "BBD2",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:88",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:85",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123576,7 +123577,7 @@
    "id": "BBD3",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:89",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:86",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123601,7 +123602,7 @@
    "id": "BBD4",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:90",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:87",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123626,7 +123627,7 @@
    "id": "BBD5",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:91",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:88",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -123648,11 +123649,11 @@
    "id": "BBD6",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:92",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:89",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "At v0.3.54 the automatic per-driver switches for Qualcomm's driver (ID 8) are `DM_VK_GS_FILL=1` and `DM_VK_MESH=0` where the driver has mesh shaders. `DM_VK_HOSTMEM_ARENA` and `DM_VK_PUSH_AFTER_SET` are absent from v0.3.54's `dm/gfx/vk_android` top-level files. `android` @f906fa0 adds `DM_VK_HOSTMEM_ARENA=1` for ID 8",
+   "text": "At v0.3.54 the automatic per-driver switches for Qualcomm's driver (ID 8) are `DM_VK_GS_FILL=1`, `DM_VK_MESH=0` where the driver has mesh shaders, and three that a game's profile sets (`DM_VK_ONE_LANE`, `DM_VK_MESH_PREPASS_SKIP`, `DM_VK_OQ_SPLIT_PASS`; `vka_auto.h` L43, L45, L46). `DM_VK_HOSTMEM_ARENA` and `DM_VK_PUSH_AFTER_SET` are absent from v0.3.54's `dm/gfx/vk_android` top-level files. `android` @f906fa0 adds `DM_VK_HOSTMEM_ARENA=1` for ID 8",
    "labels": [
     "[doc]"
    ],
@@ -123669,7 +123670,7 @@
    "id": "BBD7",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:93",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:90",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123694,7 +123695,7 @@
    "id": "BBD8",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:94",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:91",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123719,7 +123720,7 @@
    "id": "BBD9",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:95",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:92",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123744,13 +123745,13 @@
    "id": "BBD10",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:96",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:93",
    "ok": true,
    "problems": [],
    "notes": [
     "touches D7.33: compare before folding in"
    ],
-   "text": "On Android `dm_thermal_now()` is the weak default that returns -1 (\"Default (Mac); overridden by iOS front_ios.m\"); no Android file defines it. In the five Fold 7 logs of 1–4 Dec every one of the app's 358 `[nvn]` power and on-screen lines reads `thermal -1`, while the same logs record Android thermal status 2 (131 lines), 3 (331) and 4 (26). So BBD5's thermal cap never engages on this phone, and a 30 fps hold in these logs is the player's cap, not heat",
+   "text": "On Android `dm_thermal_now()` is the weak default that returns -1 (\"Default (Mac); overridden by iOS front_ios.m\"); no Android file defines it. In the five Fold 7 logs of 1–4 Dec every one of the app's 358 `[nvn]` on-screen lines reads `thermal -1`, while the same logs record Android thermal status 2 (131 lines), 3 (331) and 4 (26). So BBD5's thermal cap never engages on this phone, and a 30 fps hold in these logs is the player's cap, not heat",
    "labels": [
     "[F7]",
     "[doc]"
@@ -123770,7 +123771,7 @@
    "id": "BGD1",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:97",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:94",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123796,7 +123797,7 @@
    "id": "BGD2",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:98",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:95",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123821,7 +123822,7 @@
    "id": "BGD3",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:99",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:96",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123846,7 +123847,7 @@
    "id": "BGD4",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:100",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:97",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123872,7 +123873,7 @@
    "id": "BGD5",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:101",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:98",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123897,7 +123898,7 @@
    "id": "BGD6",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:102",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:99",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123922,7 +123923,7 @@
    "id": "BGD7",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:103",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:100",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123947,7 +123948,7 @@
    "id": "BGD8",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:104",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:101",
    "ok": true,
    "problems": [],
    "notes": [
@@ -123972,13 +123973,13 @@
    "id": "BGD9",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:105",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:102",
    "ok": true,
    "problems": [],
    "notes": [
     "touches O10.3: compare before folding in"
    ],
-   "text": "`dumpsys package` prints codePath, legacyNativeLibraryDir, extractNativeLibs, primaryCpuAbi, secondaryCpuAbi, versionCode with minSdk and targetSdk, versionName and flags (SYSTEM, DEBUGGABLE, UPDATED_SYSTEM_APP, PRIVILEGED), but no meta-data",
+   "text": "`dumpsys package` prints codePath, legacyNativeLibraryDir, extractNativeLibs, primaryCpuAbi, secondaryCpuAbi, versionCode with minSdk and targetSdk, versionName and flags (SYSTEM, DEBUGGABLE, UPDATED_SYSTEM_APP; privateFlags PRIVILEGED), but no meta-data",
    "labels": [
     "[doc]"
    ],
@@ -123997,7 +123998,7 @@
    "id": "BGD10",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:106",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:103",
    "ok": true,
    "problems": [],
    "notes": [
@@ -124024,7 +124025,7 @@
    "id": "BGD11",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:107",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:104",
    "ok": true,
    "problems": [],
    "notes": [
@@ -124049,7 +124050,7 @@
    "id": "BGD12",
    "kind": "D",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:108",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:105",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124070,7 +124071,7 @@
    "id": "BXL1",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:114",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:111",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124094,7 +124095,7 @@
    "id": "BXL2",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:115",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:112",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124116,11 +124117,11 @@
    "id": "BXL3",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:116",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:113",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "The default 2.4.1-gplasync gets neither the UMA budget fix (3.2 only) nor DXVK-side constant-array lowering (3.0+). On a phone whose heaps are all device-local, a game asking DXGI for its NON_LOCAL budget sees 0 before 3.2 [inferred; heaps unread]",
+   "text": "The default 2.4.1-gplasync gets neither the UMA budget fix (3.2 only) nor DXVK-side constant-array lowering (3.0+). On a phone whose heaps are all device-local, a game asking DXGI for its NON_LOCAL budget sees 0 before 3.2 [F7 on V30: the probe's DXGI reported shared = video = 11,327 MB, DXVK's one-heap fallback (D14.15); System's heaps unread]",
    "labels": [],
    "label": "",
    "source": "",
@@ -124137,7 +124138,7 @@
    "id": "BXL4",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:117",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:114",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124160,7 +124161,7 @@
    "id": "BTL1",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:118",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:115",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124184,7 +124185,7 @@
    "id": "BTL2",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:119",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:116",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124205,11 +124206,11 @@
    "id": "BTL3",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:120",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:117",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "V30's concurrent binning is on because its base predates Mesa's 14 May opt-in switch, so any Turnip built from main after 14 May (V38, Banners-AIO) bins only with forcecb or the drirc",
+   "text": "V30's concurrent binning is on because its base predates Mesa's 14 May opt-in switch, so any Turnip built from main after 14 May or from release 26.1.3 on (V38, Banners-AIO) bins only with forcecb or the drirc",
    "labels": [],
    "label": "",
    "source": "",
@@ -124227,7 +124228,7 @@
    "id": "BFL1",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:121",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:118",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124249,11 +124250,11 @@
    "id": "BFL2",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:122",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:119",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "#2562's cause (a libandroid.so dependency in the Android-17 rebuilt adrenotools libraries) fits STATE's risk note that a 20261127 wrapper archive failed on a Samsung tablet; a 1.4.2 build with these archives (the prerelease at f674209, the F7 base c1dc119) carries the risk; a build from master at or after `27468b6` should not [inferred: archive contents not unpacked].",
+   "text": "#2562's cause (a libandroid.so dependency in the Android-17 rebuilt adrenotools libraries) fits STATE's risk note that a 20261127 wrapper archive failed on a Samsung tablet; a 1.4.2 build with these archives (the prerelease at f674209, the F7 base c1dc119) most likely fails with a custom driver on this Samsung phone; a build from master at or after `27468b6` should not [inferred: the Adreno archive's libraries list libandroid.so (chain D16.51); not run on the phone].",
    "labels": [],
    "label": "",
    "source": "",
@@ -124262,7 +124263,8 @@
     16
    ],
    "touches": [
-    "D16.10"
+    "D16.10",
+    "D16.51"
    ],
    "from": "BFD1, BFD2, D16.10"
   },
@@ -124270,7 +124272,7 @@
    "id": "BFL3",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:123",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:120",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124291,7 +124293,7 @@
    "id": "BBL1",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:124",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:121",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124313,7 +124315,7 @@
    "id": "BBL2",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:125",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:122",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124334,11 +124336,11 @@
    "id": "BBL3",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:126",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:123",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Banana Native has no heat response of its own on Android at v0.3.54: the system's GPU and CPU caps (link 5) are the only heat limits on Ocarina's frame rate, and F7 build 4's Automatic settings is the only app-side one",
+   "text": "Banana Native has no frame-rate response to heat on Android at v0.3.54 (its pack builds do wait: `LayerGuard.java` L33, L109): the system's GPU and CPU caps (link 5) are the only heat limits on Ocarina's frame rate, and F7 build 4's Automatic settings is the only app-side one",
    "labels": [],
    "label": "",
    "source": "",
@@ -124355,11 +124357,11 @@
    "id": "BGL1",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:127",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:124",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "An ordinary installed F7 build, set with the manifest meta-data and opted in on its own over adb, reaches the pre-release package on a user build. It actually gets the package only if the package passes the system, targetSdk ≥ 26 and arm64 ABI checks, and carries meta-data: so check 4's `primaryCpuAbi` decides O10.3 without pulling the APK",
+   "text": "An ordinary installed F7 build, set with the manifest meta-data and opted in on its own over adb, reaches the pre-release package on a user build. It actually gets the package only if the package passes the system, targetSdk ≥ 26 and arm64 ABI checks, and carries meta-data: so a null `primaryCpuAbi` in check 4 settles O10.3 (a placeholder) without pulling the APK, while arm64-v8a shows native libraries, not a driver that links (BGD11)",
    "labels": [],
    "label": "",
    "source": "",
@@ -124372,17 +124374,17 @@
     "B12.1",
     "O10.3"
    ],
-   "from": "BGD3, BGD5, BGD6, BGD9"
+   "from": "BGD3, BGD5, BGD6, BGD9, BGD11"
   },
   {
    "id": "BGL2",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:128",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:125",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Pulling base.apk (P4, O10.3's step) is unnecessary: the platform's own test is the ABI field that `dumpsys package` prints",
+   "text": "Pulling base.apk (P4, O10.3's step) is unnecessary if `primaryCpuAbi` is null, which settles O10.3 (a placeholder); arm64-v8a shows native libraries, not a working driver (BGD11). The platform's own test is the ABI field that `dumpsys package` prints",
    "labels": [],
    "label": "",
    "source": "",
@@ -124393,13 +124395,13 @@
    "touches": [
     "O10.3"
    ],
-   "from": "BGD5, BGD9"
+   "from": "BGD5, BGD9, BGD11"
   },
   {
    "id": "BGL3",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:129",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:126",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124421,11 +124423,11 @@
    "id": "BGL4",
    "kind": "L",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:130",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:127",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "gpustats, not logcat, proves which driver an app got: a non-zero driverVersionCode in its app block. Logcat shows the decision only after a non-persistent `log.tag` change",
+   "text": "gpustats shows which driver package an app was given (a non-zero driverVersionCode in its app block), not that it loaded: the block keeps the package's code when the namespace fails and the built-in driver runs (BGD11); the driver's own version line shows that. Logcat shows the `Log.v` decision lines unless a `log.tag` property filters them (liblog's default writes them)",
    "labels": [],
    "label": "",
    "source": "",
@@ -124442,11 +124444,11 @@
    "id": "BXO1",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:136",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:133",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Whether driver 512.800.39 on this phone lists VK_KHR_pipeline_library. Expect: no, as both Samsung stock builds on FauxVkDB lack it",
+   "text": "Whether driver 512.800.39 on this phone lists VK_KHR_pipeline_library. Expect: no, as both Samsung stock builds on FauxVkDB lack it; the 1 Dec log's \"graphics pipeline libraries: not on this device\" (L154) says one of the two pipeline-library extensions is missing, not which",
    "labels": [],
    "label": "",
    "source": "",
@@ -124459,24 +124461,28 @@
    "id": "BXO2",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:137",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:134",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Whether all of the phone's Vulkan memory heaps are DEVICE_LOCAL (DXVK's UMA test). Expect: yes, on a phone",
+   "text": "**Answered for Turnip V30 (5 Dec): yes.** The probe's DXGI gave shared = video memory = 11,327 MB, which DXVK reports only when no heap is non-device-local (v2.4.1 `dxgi_adapter.cpp` L346–350; D14.15). Open for the System driver: whether all its Vulkan memory heaps are DEVICE_LOCAL (DXVK's UMA test). Expect: yes, on a phone",
    "labels": [],
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "links": [
+    14
+   ],
+   "touches": [
+    "D14.15"
+   ],
    "from": "owner"
   },
   {
    "id": "BXO3",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:138",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:135",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124493,7 +124499,7 @@
    "id": "BXO4",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:139",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:136",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124514,7 +124520,7 @@
    "id": "BTO1",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:140",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:137",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124531,7 +124537,7 @@
    "id": "BTO2",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:141",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:138",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124553,11 +124559,11 @@
    "id": "BFO1",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:142",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:139",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "#2562's PR state, merge time and whether a release carries it",
+   "text": "**Answered (5 Dec, git): merged 4 Dec as `27468b6` (09:10 UTC), in no tag on 5 Dec** (master `41de9fd`; tags end at v1.4.2-prerelease = `f674209`). Was: #2562's PR state, merge time and whether a release carries it",
    "labels": [],
    "label": "",
    "source": "",
@@ -124570,7 +124576,7 @@
    "id": "BFO2",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:143",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:140",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124579,15 +124585,19 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "links": [
+    13
+   ],
+   "touches": [
+    "L13.17"
+   ],
    "from": "phone"
   },
   {
    "id": "BFO3",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:144",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:141",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124604,11 +124614,11 @@
    "id": "BFO4",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:145",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:142",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "D13.18's \"349 commits since FEX-2611.1\"",
+   "text": "**Answered (5 Dec): an error.** `git rev-list --count FEX-2611.1..efe2bb7` is 149 (96 without merges; FEX-2611.1 is on a side branch), and no range gives 349; D13.18 and Wine 02 now read 149. Was: D13.18's \"349 commits since FEX-2611.1\"",
    "labels": [],
    "label": "",
    "source": "",
@@ -124625,7 +124635,7 @@
    "id": "BBO1",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:146",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:143",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124646,11 +124656,11 @@
    "id": "BGO1",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:147",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:144",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "`primaryCpuAbi`, `targetSdk`, `flags` and `versionName` of com.qualcomm.qti.gpudrivers.sun.api35 on this phone",
+   "text": "`primaryCpuAbi`, `targetSdk`, `flags` and `versionName` of com.qualcomm.qti.gpudrivers.sun.api35 on this phone (the package question of O10.3 and O12.8)",
    "labels": [],
    "label": "",
    "source": "",
@@ -124661,7 +124671,9 @@
    ],
    "touches": [
     "D12.49",
-    "O10.4"
+    "O10.3",
+    "O10.4",
+    "O12.8"
    ],
    "from": "phone, adb"
   },
@@ -124669,7 +124681,7 @@
    "id": "BGO2",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:148",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:145",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -124678,19 +124690,23 @@
    "label": "",
    "source": "",
    "belongs_to": "",
-   "links": [],
-   "touches": [],
+   "links": [
+    12
+   ],
+   "touches": [
+    "D12.51"
+   ],
    "from": "phone"
   },
   {
    "id": "BGO3",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:149",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:146",
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Whether Android 17 (android-17.0.0_r1) changes GraphicsEnvironment's rules",
+   "text": "**Partly answered (5 Dec, a stand-in):** LineageOS `lineage-24.0` (on android-17.0.0_r1) has GraphicsEnvironment's `chooseDriverInternal` to `getSphalLibraries` line for line as 99b01a6, so BGD1–BGD6 hold there [doc; not the AOSP tag]. New in it: ANGLE for game-category GLES apps when the device's `config_angleForGamesEnabled` is true, and a manifest opt-in skipped below `ro.vendor.api_level` 202604; both log only under `DEBUG`. BGD7–BGD8 at 17 unread. Was: whether Android 17 (android-17.0.0_r1) changes GraphicsEnvironment's rules",
    "labels": [],
    "label": "",
    "source": "",
@@ -124703,7 +124719,7 @@
    "id": "BGO4",
    "kind": "O",
    "folder": "2026-12-05-gemini-b-c-checked",
-   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:150",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:147",
    "ok": true,
    "problems": [],
    "notes": [],
@@ -128177,8 +128193,8 @@
  ],
  "queue": {
   "research": {
-   "ready": 4,
-   "needs a label": 10,
+   "ready": 5,
+   "needs a label": 9,
    "nothing to fold in": 9
   },
   "kit/wine": {

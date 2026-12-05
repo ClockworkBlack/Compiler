@@ -2417,59 +2417,59 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | FKD17 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:38` | touches D10.30, L10.16, O10.1: compare before folding in |
 | FKD18 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:39` | touches B10.4, D10.32, D10.33: compare before folding in |
 | FKD21 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:42` | touches D11.10, D11.49: compare before folding in |
-| BXD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:51` | touches D14.1, D14.2: compare before folding in |
-| BXD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:52` | touches D14.2, D14.21: compare before folding in |
-| BXD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:53` | touches D14.2: compare before folding in |
-| BXD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:54` | touches D14.2: compare before folding in |
-| BXD5 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:55` | touches C14.2, D14.5: compare before folding in |
-| BXD6 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:56` | touches D14.4: compare before folding in |
-| BXD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:57` | touches C14.5, D14.21: compare before folding in |
-| BXD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:58` | touches D14.41: compare before folding in |
-| BXD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:59` | touches D14.10, L14.18: compare before folding in |
-| BXD10 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:60` | touches D14.15, D8.23: compare before folding in |
-| BXD11 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:61` | touches D14.30: compare before folding in |
-| BXD12 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:62` | touches D14.21, D14.22: compare before folding in |
-| BXD13 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:63` | touches D14.29, D14.42, D2.34: compare before folding in |
-| BTD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:64` | touches D15.16, L12.4: compare before folding in |
-| BTD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:65` | touches D8.27, L12.4: compare before folding in |
-| BTD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:66` | touches D12.9: compare before folding in |
-| BTD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:67` | touches C12.5, D12.22: compare before folding in |
-| BTD5 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:68` | touches D12.22, D15.17: compare before folding in |
-| BTD6 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:69` | touches D12.19, D15.20: compare before folding in |
-| BTD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:70` | touches D12.66, D12.69: compare before folding in |
-| BTD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:71` | touches D12.20, D12.59: compare before folding in |
-| BTD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:72` | touches D12.60: compare before folding in |
-| BTD11 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:74` | touches D17.44: compare before folding in |
-| BTD12 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:75` | touches L12.10: compare before folding in |
-| BFD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:76` | touches D16.35, D16.49: compare before folding in |
-| BFD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:77` | touches D16.10, D16.3, D16.50: compare before folding in |
-| BFD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:78` | touches D17.21: compare before folding in |
-| BFD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:79` | touches D16.12, D17.21: compare before folding in |
-| BFD5 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:80` | touches D13.57, L13.14: compare before folding in |
-| BFD6 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:81` | touches D13.23, L13.13, L13.14: compare before folding in |
-| BFD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:82` | touches D13.18: compare before folding in |
-| BFD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:83` | touches D13.18: compare before folding in |
-| BFD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:84` | touches D13.17, M13.5: compare before folding in |
-| BFD11 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:86` | touches D13.53: compare before folding in |
-| BBD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:87` | touches D18.3: compare before folding in |
-| BBD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:88` | touches D7.33: compare before folding in |
-| BBD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:89` | touches D18.41: compare before folding in |
-| BBD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:90` | touches D7.33: compare before folding in |
-| BBD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:93` | touches D18.37: compare before folding in |
-| BBD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:94` | touches D18.3: compare before folding in |
-| BBD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:95` | touches D18.44: compare before folding in |
-| BBD10 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:96` | touches D7.33: compare before folding in |
-| BGD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:97` | touches D12.49, D12.50: compare before folding in |
-| BGD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:98` | touches D12.50: compare before folding in |
-| BGD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:99` | touches D12.50: compare before folding in |
-| BGD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:100` | touches D12.50, S12.14: compare before folding in |
-| BGD5 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:101` | touches D12.58: compare before folding in |
-| BGD6 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:102` | touches D12.58: compare before folding in |
-| BGD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:103` | touches S12.14: compare before folding in |
-| BGD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:104` | touches D12.51: compare before folding in |
-| BGD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:105` | touches O10.3: compare before folding in |
-| BGD10 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:106` | touches M12.13, O10.3: compare before folding in |
-| BGD11 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:107` | touches B12.1: compare before folding in |
+| BXD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:48` | touches D14.1, D14.2: compare before folding in |
+| BXD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:49` | touches D14.2, D14.21: compare before folding in |
+| BXD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:50` | touches D14.2: compare before folding in |
+| BXD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:51` | touches D14.2: compare before folding in |
+| BXD5 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:52` | touches C14.2, D14.5: compare before folding in |
+| BXD6 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:53` | touches D14.4: compare before folding in |
+| BXD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:54` | touches C14.5, D14.21: compare before folding in |
+| BXD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:55` | touches D14.41: compare before folding in |
+| BXD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:56` | touches D14.10, L14.18: compare before folding in |
+| BXD10 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:57` | touches D14.15, D8.23: compare before folding in |
+| BXD11 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:58` | touches D14.30: compare before folding in |
+| BXD12 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:59` | touches D14.21, D14.22: compare before folding in |
+| BXD13 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:60` | touches D14.29, D14.42, D2.34: compare before folding in |
+| BTD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:61` | touches D15.16, L12.4: compare before folding in |
+| BTD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:62` | touches D8.27, L12.4: compare before folding in |
+| BTD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:63` | touches D12.9: compare before folding in |
+| BTD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:64` | touches C12.5, D12.22: compare before folding in |
+| BTD5 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:65` | touches D12.22, D15.17: compare before folding in |
+| BTD6 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:66` | touches D12.19, D15.20: compare before folding in |
+| BTD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:67` | touches D12.66, D12.69: compare before folding in |
+| BTD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:68` | touches D12.20, D12.59: compare before folding in |
+| BTD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:69` | touches D12.60: compare before folding in |
+| BTD11 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:71` | touches D17.44: compare before folding in |
+| BTD12 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:72` | touches L12.10: compare before folding in |
+| BFD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:73` | touches D16.35, D16.49: compare before folding in |
+| BFD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:74` | touches D16.10, D16.3, D16.50, D16.51: compare before folding in |
+| BFD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:75` | touches D17.21: compare before folding in |
+| BFD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:76` | touches D16.12, D17.21: compare before folding in |
+| BFD5 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:77` | touches D13.57, L13.14: compare before folding in |
+| BFD6 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:78` | touches D13.23, L13.13, L13.14: compare before folding in |
+| BFD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:79` | touches D13.18: compare before folding in |
+| BFD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:80` | touches D13.18: compare before folding in |
+| BFD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:81` | touches D13.17, M13.5: compare before folding in |
+| BFD11 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:83` | touches D13.53: compare before folding in |
+| BBD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:84` | touches D18.3: compare before folding in |
+| BBD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:85` | touches D7.33: compare before folding in |
+| BBD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:86` | touches D18.41: compare before folding in |
+| BBD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:87` | touches D7.33: compare before folding in |
+| BBD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:90` | touches D18.37: compare before folding in |
+| BBD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:91` | touches D18.3: compare before folding in |
+| BBD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:92` | touches D18.44: compare before folding in |
+| BBD10 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:93` | touches D7.33: compare before folding in |
+| BGD1 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:94` | touches D12.49, D12.50: compare before folding in |
+| BGD2 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:95` | touches D12.50: compare before folding in |
+| BGD3 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:96` | touches D12.50: compare before folding in |
+| BGD4 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:97` | touches D12.50, S12.14: compare before folding in |
+| BGD5 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:98` | touches D12.58: compare before folding in |
+| BGD6 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:99` | touches D12.58: compare before folding in |
+| BGD7 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:100` | touches S12.14: compare before folding in |
+| BGD8 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:101` | touches D12.51: compare before folding in |
+| BGD9 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:102` | touches O10.3: compare before folding in |
+| BGD10 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:103` | touches M12.13, O10.3: compare before folding in |
+| BGD11 | `chain-inbox/2026-12-05-gemini-b-c-checked/README.md:104` | touches B12.1: compare before folding in |
 | CPD1 | `chain-inbox/2026-12-05-kit-caps/README.md:11` | touches D5.43: compare before folding in |
 | KD6 | `chain-inbox/2026-12-05-predictive-models/data.md:16` | touches L11.3: compare before folding in |
 | TD1 | `chain-inbox/2026-12-05-probe-tiles/README.md:11` | no link named; touches C15.1, C15.5, L14.18, O12.1: compare before folding in |
@@ -2659,7 +2659,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 4 | 10 | 9 |
+| research | 5 | 9 | 9 |
 | kit/wine | 0 | 0 | 0 |
 | kit/gamenative | 0 | 0 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -2706,4 +2706,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-05-probe-tiles | 0 | 0 | 1 |
 | chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 3 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 13 | 21 | 359 |
+| all | 14 | 20 | 359 |

@@ -24,7 +24,7 @@ Read on 2 December 2026. *Corrected 3 Dec 2026 ([02](02-open-questions-answered.
 | [FEX-Emu/FEX](https://github.com/FEX-Emu/FEX) | tags `FEX-2611` and `FEX-2611.1` (newest) | — | 5 and 11 Nov 2026 |
 | same | "Wire up support for using TPIDRRO as CPU core index on Linux" | `2d4f40b` | 2 Nov 2026 |
 | same | PR #6169, K1r0h's SHUFPS lowering, merged | `2498816` | 26 Nov 2026 |
-| same | main head (349 commits after FEX-2611.1) | `efe2bb7` | 2 Dec 2026 |
+| same | main head (149 commits after FEX-2611.1; corrected 5 Dec 2026 from 349) | `efe2bb7` | 2 Dec 2026 |
 | [K1r0h/FEX](https://github.com/K1r0h/FEX) | tag `FEX-2611.1-xla`, `README-XLA.md` (lazy AFP). *Corrected 3 Dec 2026 (chain D13.19, D4.14):* the fork's repository is now named FEX-xla | `56435ea` | 27 Nov 2026 (*corrected 3 Dec 2026:* 28 Nov 2026, 03:36 UTC) |
 | [utkarshdalal/GameNative](https://github.com/utkarshdalal/GameNative) | tag `v1.4.2-prerelease`; the 42 changes after `v1.4.1`; #2489 (gn-8 to the manifest), #2518, #2549, #2550, #2552. *Corrected 3 Dec 2026 (chain D16.46, D16.49):* the tag first pointed at `0c0650e`, then at `645da3f` on 2 Dec, and since 3 Dec at `f674209` (47 changes after `v1.4.1`); the release and its APKs date from 3 Dec | `645da3f` | 2 Dec 2026 |
 | [bylaws/liblinkernsbypass](https://github.com/bylaws/liblinkernsbypass) | PR #6 head (open); master head | `6b34518`; `aa39758` | 9 Nov 2026; 10 Sep 2024 |

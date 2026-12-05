@@ -9,7 +9,7 @@ The finding that matters most is one the note missed although the repository alr
 The three Samsung builds the note compares are all newer (July 2025, March 2026 and June 2026, which their reports decode to 512.800.1, 512.800.64 and 512.800.64), so "One UI 9 adds six presentation extensions and nothing else" describes two Galaxy S25 builds, not this phone's update.
 For this phone the comparison with the July 2025 build (+7) is the closer guide, and its seventh extension, `VK_EXT_rasterization_order_attachment_access`, is not about presenting frames (inferred).
 The One UI 9 build itself has run on a US-carrier Fold 7 (SM-F966U, report #2484 of 15 November); in that report the six presentation extensions sit in the window-system block at the top of the list, which fits the sibling check of `stock-driver.md`: Android 17's own Vulkan loader adds them, not Qualcomm's driver.
-The most urgent practical point is new: in a fork's test on 1 December, GameNative's 20261127 wrapper archives, which the F7 APK's base c1dc119 uses, failed to load the GPU driver on a Samsung Galaxy Tab S12+ (Android 16, Mali GPU); the archive an Adreno phone uses is a different file and nobody has tested it, so check the F7 APK's first log for "Found no drivers".
+The most urgent practical point is new: in a fork's test on 1 December, GameNative's 20261127 wrapper archives, which the F7 APK's base c1dc119 uses, failed to load the GPU driver on a Samsung Galaxy Tab S12+ (Android 16, Mali GPU); the archive an Adreno phone uses is a different file and nobody has tested it, so check the F7 APK's first log for "Found no drivers". *Corrected 5 Dec 2026 (chain D16.51):* the Adreno archive carries the same dependency (git's bundled copy in c1dc119 and f674209), and GameNative's #2562 (4 Dec, `27468b6`) removes it from all five archives because game processes on Samsung and Xiaomi devices cannot load it.
 The sweep of 2–3 December found no December firmware for the Fold 7, no Mesa 26.3.2 and no word from Qualcomm.
 
 ## Verdicts
@@ -150,7 +150,7 @@ Nothing new on 2–3 December (feeds and searches read between about 02:30 and 0
   - On Android 16 the Fold 7 does not need GameNative's Android 17 fix (#2520). That fix came with new wrapper archives dated 20261127, which both the F7 APK's base c1dc119 and v1.4.2-prerelease use.
   - On 1 Dec 2026 a fork found that the 20261127 wrapper-gamenative archive failed to load the driver on a Samsung Galaxy Tab S12+ (Android 16, Mali GPU), with "Found no drivers". The cause was an unneeded `libandroid.so` dependency in two of its libraries, and the fork rewrote it.
   - The official v1.4.1, which uses the 20261120 archives, worked on that tablet.
-  - The Adreno archive (`wrapper-20261127.tzst`, id "wrapper") has not been tested, and whether it has the same dependency was not checked.
+  - The Adreno archive (`wrapper-20261127.tzst`, id "wrapper") has not been tested, and whether it has the same dependency was not checked. *Corrected 5 Dec 2026 (chain D16.51):* it has: in GameNative's bundled copy (the same file in c1dc119 and f674209) both libraries list `libandroid.so`; #2562 (4 Dec) removes it for Samsung and Xiaomi devices.
   - On the first run of the F7 APK, check the log for "Found no drivers" and "loader_icd_scan: Failed loading library ... libvulkan_wrapper.so". If they appear, keep playing GTA V in the official app, which stays installed beside the F7 APK.
 
   Grade community-report on another device, plus inferred.
@@ -201,7 +201,7 @@ Nothing new on 2–3 December (feeds and searches read between about 02:30 and 0
 7. **GameNative's 20261127 wrapper archives have one failure report from a Samsung Android 16 device.** See the corrected statement for item 2.
    - The failing archive was wrapper-gamenative on a Mali GPU.
    - The repo's measured GTA V setup uses "Wrapper / turnip_v26.0.0_R6" (`research/02-cutting-edge-fixes-build-vs-use-roadmap.md`, line 84). Going by the JSON's id "wrapper", that container would load `wrapper-20261127.tzst` at c1dc119 (inferred).
-   - The two libraries the fork patched, `libadrenotools.so` and `libhook_impl.so`, are the adrenotools loader that #2520 rebuilt. Whether the Adreno archive's copies also carry the unneeded `libandroid.so` entry was not checked.
+   - The two libraries the fork patched, `libadrenotools.so` and `libhook_impl.so`, are the adrenotools loader that #2520 rebuilt. Whether the Adreno archive's copies also carry the unneeded `libandroid.so` entry was not checked. *Corrected 5 Dec 2026 (chain D16.51):* they do (git's bundled copy); GameNative's #2562 removes it.
 
    Grade community-report on another device, plus inferred.
 8. **USB drives on Samsung phones.**

@@ -28,7 +28,7 @@
 | 14 | What is the state of Wine's own Android driver? | Active again in 2026. The Android front-ends do not use it |
 | 15 | Is lazy AFP upstream? Can FEX use TPIDRRO_EL0 for RDTSCP? | Lazy AFP is still only in K1r0h's `xla` branch. FEX uses TPIDRRO_EL0 only when the kernel fills it, which Android kernels do not |
 | 16 | Which of Valve's ARM64 Proton DLLs are ARM64EC, which ARM64X? | Wine's own DLLs are ARM64X; DXVK, dxvk-nvapi and vkd3d-proton are ARM64EC. *Corrected 3 Dec 2026 (question 16 below; chain D15.43):* Wine's own DLLs, DXVK and vkd3d-proton are ARM64X; dxvk-nvapi is ARM64EC |
-| 17 | Is FEX-2612 out? | **No.** 349 commits are waiting on FEX main. *Corrected 5 Dec 2026 (chain D13.18):* true of 2 Dec only; FEX-2612 was tagged on 4 Dec |
+| 17 | Is FEX-2612 out? | **No.** 149 commits are waiting on FEX main. *Corrected 5 Dec 2026 (chain D13.18):* true of 2 Dec only; FEX-2612 was tagged on 4 Dec; the count was 349, which no range reproduces |
 | 18 | What is in GameNative 1.4.2? | A prerelease tag of 2 Dec with 42 merged changes. No APK found. *Corrected 3 Dec 2026:* the APK was published on 3 Dec (13:29 UTC), built from `f674209`, five commits after the tag's first target (chain O16.2). *Corrected again 3 Dec 2026 (chain D16.46, D16.49):* five commits after `645da3f`, where the tag pointed on 2 Dec; its first target was `0c0650e`, one commit before that. The release has two APKs, the standard one and a Quest build (question 18) |
 | 19 | Kernel version and page size? | A European Fold 7 on One UI 8.5 reports kernel 6.6.98 and 4 KB pages. The owner's phone has not been read |
 | 20 | Samsung DeX with Wine apps? | Works with GameNative on a Galaxy S25 Ultra. One UI 8.0's DeX loses controller sticks when the phone's screen turns off (fixed in 8.5) |
@@ -297,7 +297,7 @@ A pure ARM64 Windows program cannot load ARM64EC graphics DLLs (report 05). *Cor
 
 ## 17. FEX-2612
 
-**Answer: not out on 2 Dec 2026.** Upstream tags stop at `FEX-2611.1` (11 Nov) [doc]. Main has 349 commits since then [doc], including:
+**Answer: not out on 2 Dec 2026.** Upstream tags stop at `FEX-2611.1` (11 Nov) [doc]. Main has 149 commits since then (96 without merges; `git rev-list --count FEX-2611.1..efe2bb7`; *corrected 5 Dec 2026:* this said 349, which no range reproduces) [doc], including:
 - AVX-IFMA and AVX-VNNI-INT8/16 support;
 - "WOW64: Enable AVX support" (Jacek Caban, 21 Nov), the FEX side of Wine 11.23's 32-bit AVX change;
 - `int 0x81` and fault-free synchronous signals on WOW64;
