@@ -2,6 +2,18 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 5 December 2026 by `chain verify`
+
+`python3 kit/f7.py chain verify` ([kit/f7kit/verify.py](../kit/f7kit/verify.py)) reads the evidence itself (the run logs and thermal dumps, the probe's result, the kit's code, the patch folders, the build refs) and recomputes what the lines it guards say. Its first run found these.
+
+| File | Said | Now |
+|---|---|---|
+| `research/STATE.md` (Fixes, GameNative F7 patches) | The patches are 0001–0005, and "all five" apply to the v1.4.2 tag | The folder holds 0001–0006; 0006 keeps the CPU awake during downloads (built in `GameNative-F7-c0115b2`, inbox MD3). The v1.4.2 check covered 0001–0005 (check V20) |
+| `research/STATE.md` (Fixes, Kit) | 204 tests pass (23 check the chain) | 228 pass, 47 of them in `test_chain`, `test_search` and `test_verify` (check V30) |
+| `chain-inbox/2026-12-04-grading/README.md` (GD4); `audit/2026-12-04-grading/README.md` (item 1) | The village view's 88.8 ms of recording against 48.5 ms of GPU came "at thermal status 0" | At status 1, headroom 0.78 (run E log line 12958); the view held 11.9 fps at status 0, 1 and 2 alike, about 84 ms of recording against 48.6 ms of GPU over its 188 lines (check V2) |
+| `chain-inbox/2026-12-04-grading/README.md` (GD6, GL2); `audit/2026-12-04-grading/README.md` (the heat-and-power note, items 3 and 4) | Run A drew 4.0–5.4 W "hot at status 3" over 13.2 minutes, run E 8.1–8.8 W; the cooler drew 1.5 to 2 times the power; the budget is low by 1.2–1.5 times | Run A's 51 % to 45 % window was status 0 title screen for its first 11 minutes (about 2–4 W); run A's play, at status 3 throughout, drew about 5.5–7 W, run E about 8.5 W (8.1–8.9); the cooler about 1.2 to 1.6 times; the reviewer's 1.7 times stands (check V3) |
+| `audit/2026-12-04-grading/03-platform-heat-measurement.md` (H1, run E) | 50 % at line 1365 to 28 %: 8.1–9.7 W; the house 8–9.6 W | From the first reading at 50 % (line 904): about 8.5 W (8.1–8.9 W); the house about 8.6 W (7.4–9.9 W); the method is whole-percent steps, not a point at each end (check V3) |
+
 ## Stale statements fixed on 4 December 2026 by the grading of 4 Dec
 
 The grading ([audit/2026-12-04-grading/](../audit/2026-12-04-grading/README.md)) read each statement below at its source. Only STATE.md was changed; the chain lines that say the same are full links, so the facts are staged in [chain-inbox/2026-12-04-grading/](../chain-inbox/2026-12-04-grading/README.md) for the session that folds the 3–4 Dec runs in.

@@ -17,7 +17,9 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Set, Tuple
+from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
+
+from . import search as wordsearch
 
 REPO_DIR = Path(__file__).resolve().parents[2]
 CHAIN_DIR = REPO_DIR / "chain"
@@ -71,6 +73,14 @@ BUDGETS = {"README.md": 14 * 1024}
 LINK_BUDGET = 56 * 1024
 # STATE.md is loaded into every session as well; its history tables live in research/STALE-FIXED.md.
 OUTSIDE_BUDGETS: Dict[str, int] = {"research/STATE.md": 32 * 1024}
+# How much a word counts in each cell when `find` ranks lines: a line's own text most, the cells that say where it
+# comes from least. Its own ID counts most of all, so `find D5.3` puts D5.3 first.
+SEARCH_MAIN = {"M": ("topic", "what is there"), "O": ("the missing data", "it decides")}
+SEARCH_WHERE = ("label", "source", "from", "rests on", "read")
+SEARCH_WEIGHTS = {"id": 3.0, "main": 1.0, "other": 0.6, "where": 0.3}
+INBOX = "chain-inbox"
+STAGED_MAIN = ("data", "fact", "what follows", "logic", "therefore", "conclusion", "the missing data", "setting",
+               "build", "topic")
 
 
 def split_cells(line: str) -> List[str]:
@@ -172,6 +182,15 @@ class Row:
         head = re.split(r"\*\*|\. ", self.state_cell.lstrip("* "), maxsplit=1)[0]
         return [i for i in ids_in(head) if i != self.id]
 
+    def search_fields(self) -> List[Tuple[str, float]]:
+        """The row's cells as (text, weight) for the word search."""
+        main = SEARCH_MAIN.get(self.kind, ()) + (TEXT_COLUMN[self.kind],)
+        out = [(self.id, SEARCH_WEIGHTS["id"])]
+        for col in self.columns[1:]:
+            part = "main" if col in main else "where" if col in SEARCH_WHERE else "other"
+            out.append((self.cells.get(col, ""), SEARCH_WEIGHTS[part]))
+        return out
+
     def as_dict(self) -> Dict:
         return {"id": self.id, "kind": KINDS[self.kind], "link": self.link, "file": self.file, "line": self.line,
                 "state": self.state, "replaced_by": self.replaced_by, "grounds": self.grounds,
@@ -188,6 +207,57 @@ class Link:
     counts: Dict[str, int] = field(default_factory=dict)
 
 
+@dataclass
+class Staged:
+    """A line staged in chain-inbox/ for the chain: not part of it until it is read at its source and folded in."""
+    id: str
+    file: str          # relative to the repository
+    line: int
+    cells: Dict[str, str]
+
+    @property
+    def main(self) -> str:
+        """The column that says what the line says: by its name where the inbox's tables use one of the usual
+        names, else the longest cell."""
+        cols = [k for k in self.cells if k != "id"]
+        named = [k for k in STAGED_MAIN if k in self.cells]
+        return named[0] if named else max(cols, key=lambda k: len(self.cells[k]), default="")
+
+    @property
+    def text(self) -> str:
+        return self.cells.get(self.main, "")
+
+    def search_fields(self) -> List[Tuple[str, float]]:
+        out = [(self.id, SEARCH_WEIGHTS["id"])]
+        main = self.main
+        for col, cell in self.cells.items():
+            if col != "id":
+                part = "main" if col == main else "where" if col in SEARCH_WHERE + ("belongs to",) else "other"
+                out.append((cell, SEARCH_WEIGHTS[part]))
+        return out
+
+    def as_dict(self) -> Dict:
+        return {"id": self.id, "staged": True, "file": self.file, "line": self.line,
+                "cells": {k: v for k, v in self.cells.items() if k != "id"}}
+
+
+@dataclass
+class Found:
+    """What a search found. rows: the chain's lines, best first: those that hold every word, standing lines before
+    the lines that no longer stand, then those that miss one word; or, when no line holds every word, the closest.
+    every_word: whether the first rows hold every word. held: how many of the words each row holds. units: the words
+    as searched, with their forms. staged: inbox lines that hold every word, best first."""
+    rows: List[Row]
+    every_word: bool = True
+    scores: Dict[str, float] = field(default_factory=dict)
+    held: Dict[str, int] = field(default_factory=dict)
+    units: List[wordsearch.Unit] = field(default_factory=list)
+    staged: List[Staged] = field(default_factory=list)
+
+    def notes(self) -> List[str]:
+        return [n for n in (u.note() for u in self.units) if n]
+
+
 class Chain:
     def __init__(self, folder: Optional[Path] = None, root: Optional[Path] = None):
         """folder: the chain's Markdown (default: the repository's chain/). root: the tree whose other pages may
@@ -200,6 +270,9 @@ class Chain:
         self.parse_problems: List[str] = []
         self._users: Optional[Dict[str, List[str]]] = None
         self._outside: Optional[Dict[str, List[Tuple[str, int]]]] = None
+        self._index: Optional[wordsearch.Index] = None
+        self._staged: Optional[List[Staged]] = None
+        self._staged_index: Optional[wordsearch.Index] = None
         self._read()
 
     # ── reading ──────────────────────────────────────────────────────────────
@@ -301,9 +374,7 @@ class Chain:
         return {"data": len(data), "by_label": dict(by), "gone": gone,
                 "undefined": [g for g in self.below(i) if g not in self.rows]}
 
-    def find(self, words: List[str], kinds: str = "", link: Optional[int] = None, label: str = "",
-             standing: bool = False) -> List[Row]:
-        want = [w.lower() for w in words]
+    def _pool(self, kinds: str = "", link: Optional[int] = None, label: str = "", standing: bool = False) -> List[Row]:
         out = []
         for r in self.rows.values():
             if kinds and r.kind not in kinds.upper():
@@ -314,10 +385,62 @@ class Chain:
                 continue
             if standing and not r.stands:
                 continue
-            hay = (r.id + " " + " ".join(r.cells.values())).lower()
-            if all(w in hay for w in want):
-                out.append(r)
-        return sorted(out, key=lambda r: id_key(r.id))
+            out.append(r)
+        return out
+
+    def search(self, words: Sequence[str], kinds: str = "", link: Optional[int] = None, label: str = "",
+               standing: bool = False, exact: bool = False, inbox: bool = True) -> Found:
+        """The lines that hold every word, best first, standing lines before the rest (f7kit/search.py says how a word
+        matches); then the lines that miss one word. When none holds every word, the lines that hold the most words
+        first. exact: the search until 5 Dec 2026, every word as written, in ID order. inbox: also the staged lines
+        of chain-inbox/ that hold every word."""
+        pool = self._pool(kinds, link, label, standing)
+        if exact or not any(wordsearch.words(w) for w in words):
+            rows = [r for r in pool if wordsearch.substring_match(r.id + " " + " ".join(r.cells.values()), words)]
+            return Found(sorted(rows, key=lambda r: id_key(r.id)))
+        units = wordsearch.parse(list(words))
+        if self._index is None:
+            self._index = wordsearch.Index((r.id, r.search_fields()) for r in self.rows.values())
+        hits = self._index.search(units, (r.id for r in pool))
+        full = [h for h in hits if h.matched == h.units]
+        # With lines that hold every word, the lines that miss one word follow them (a line can say 'fault' where the
+        # reader typed 'bug'); with none, every line that holds any word, those that hold the most first.
+        chosen = [h for h in hits if h.matched >= len(units) - 1] if full else hits
+        chosen.sort(key=lambda h: (-h.matched, 0 if self.rows[h.key].stands else 1, -h.score, id_key(h.key)))
+        found = Found([self.rows[h.key] for h in chosen], bool(full) or not hits,
+                      {h.key: h.score for h in chosen}, {h.key: h.matched for h in chosen}, units)
+        if inbox and not (kinds or link is not None or label):
+            found.staged = self.search_staged(units)
+        return found
+
+    def find(self, words: List[str], kinds: str = "", link: Optional[int] = None, label: str = "",
+             standing: bool = False, exact: bool = False) -> List[Row]:
+        """The rows of search(), without the staged lines."""
+        return self.search(words, kinds, link, label, standing, exact, inbox=False).rows
+
+    def staged(self) -> List[Staged]:
+        """Every line staged in chain-inbox/ (the files chain audit checks); none for a chain outside a repository."""
+        if self._staged is None:
+            self._staged = []
+            folder = (self.root / INBOX) if self.root else None
+            if folder is not None and folder.is_dir():
+                from .prep import staged_rows          # prep reads this module: import it only when it is needed
+                for path in sorted(folder.rglob("*.md"), key=lambda p: p.parts):
+                    if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == folder / "README.md":
+                        continue
+                    rel = path.relative_to(self.root).as_posix()
+                    self._staged += [Staged(cells.get("id", ""), rel, n, cells) for n, cells in staged_rows(path)]
+        return self._staged
+
+    def search_staged(self, units: List[wordsearch.Unit]) -> List[Staged]:
+        lines = {s.id + "@" + s.file: s for s in self.staged()}
+        if not lines:
+            return []
+        if self._staged_index is None:
+            self._staged_index = wordsearch.Index((k, s.search_fields()) for k, s in lines.items())
+        hits = [h for h in self._staged_index.search(units) if h.matched == h.units]
+        hits.sort(key=lambda h: (-h.score, h.key))
+        return [lines[h.key] for h in hits]
 
     def next_free(self, link: int) -> Dict[str, str]:
         """The next unused ID of each kind in a link."""
@@ -753,13 +876,50 @@ def render_rows(rows: List[Row], width: int = 170) -> str:
     return "\n".join(one_line(r, width) for r in rows) or "Nothing matches."
 
 
+def render_found(found: Found, width: int = 170, limit: int = 25, staged_limit: int = 5) -> str:
+    """A search's result for the command line: how the words were widened, the lines, the staged lines."""
+    out = []
+    notes = found.notes()
+    if notes:
+        out.append("Searched for " + "; ".join(notes) + ".")
+    n = len(found.units)
+    rows = found.rows if limit <= 0 else found.rows[:limit]
+    if found.rows and not found.every_word:
+        out.append(f"No line holds every word; the closest, by how many of the {n} words each holds:")
+    last = None
+    for r in rows:
+        held = found.held.get(r.id, n)
+        if found.every_word and n and held < n and last == n:
+            out.append(f"Missing one of the {n} words:")
+        tag = f"({held}/{n}) " if not found.every_word and n else ""
+        out.append(tag + one_line(r, width))
+        last = held
+    if not found.rows:
+        out.append("No line of the chain matches.")
+    whole = sum(1 for r in found.rows if found.held.get(r.id, n) == n) if n else len(found.rows)
+    out.append("")
+    count = (f"{whole} line(s) hold every word" + (f", {len(found.rows) - whole} miss one"
+                                                    if len(found.rows) > whole else "")
+             if found.every_word else f"{len(found.rows)} line(s) hold some of the words")
+    if len(found.rows) > len(rows):
+        count += f"; the best {len(rows)} shown (--limit 0 shows all)"
+    out.append(count + ". Read one in full with: chain show <ID>; its evidence with: chain trace <ID>")
+    if found.staged:
+        shown = found.staged if staged_limit <= 0 else found.staged[:staged_limit]
+        out.append("")
+        out.append(f"Staged in chain-inbox/, not in the chain yet ({len(found.staged)}; read one at its source, and "
+                   f"chain-inbox/README.md, before relying on it):")
+        out += [f"{s.id} {s.file}:{s.line}  {shorten(s.text, width)}" for s in shown]
+    return "\n".join(out)
+
+
 def render_open(chain: Chain, width: int = 170, needs: str = "", by_impact: bool = False) -> str:
     """The standing open items: how to get each, what it needs, what we expect, what it decides. With needs, only
     those whose Needs (or, without that column, How) holds the word; with by_impact, the ones that could move the
     most standing lines first."""
     rows = [r for r in chain.rows.values() if r.kind == "O" and r.stands]
     if needs:
-        rows = [r for r in rows if needs.lower() in r.cells.get("needs", r.cells.get("how to get it", "")).lower()]
+        rows = [r for r in rows if wordsearch.holds(r.cells.get("needs", r.cells.get("how to get it", "")), [needs])]
     rows.sort(key=lambda r: (-chain.impact(r), id_key(r.id)) if by_impact else id_key(r.id))
     out = []
     for r in rows:

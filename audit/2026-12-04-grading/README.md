@@ -52,7 +52,7 @@ Columns: accuracy, mechanism depth, breadth, measured on this phone, quantitativ
 
 Two changes from the reviewers' own figures:
 - **Measurement: 65 lowered to 63**, for the verdict bugs in the kit (file 05), which the measurement reviewer counted only in part.
-- **Heat and power: the 57 stands, though the grading session put the heat-budget error lower** (1.2–1.5 times, against the reviewer's 1.7; error 4). The cap model is wrong as well.
+- **Heat and power: the 57 stands, and so does the reviewer's heat-budget error of about 1.7 times** (error 4). The grading session first put it at 1.2–1.5 times, from a battery window that was mostly title screen (corrected 5 Dec by `chain verify`, check V3). The cap model is wrong as well.
 
 ### Engineering
 
@@ -73,7 +73,7 @@ The audit of 3 Dec rated depth 4 of 5 and accuracy 4 of 5 almost everywhere; the
 The 3–4 Dec runs (run A on the bare phone, run E with the cooler) are the project's first real test of its models. Read closely, they say more than the staged reading in `chain-inbox/2026-12-04-fold7-runs/`, and some of it the other way.
 
 1. **The village view is held back by the CPU side of Qualcomm's driver, not by the GPU or by heat.** [checked at source: run E log, lines 12958–12966]
-   - At thermal status 0, with every cap at its top, a frame took 88.8 ms to record against 48.5 ms of GPU work: 11.2 fps, which matches the recording time exactly.
+   - At thermal status 1 (headroom 0.78), with every cap at its top, a frame took 88.8 ms to record against 48.5 ms of GPU work: 11.2 fps, which matches the recording time. The view held 11.9 fps at status 0, 1 and 2 alike, with about 84 ms of recording against 48.6 ms of GPU (medians of its 188 five-second lines over 3,000 draws). Corrected 5 Dec: the line read "status 0" (`chain verify`, V2).
    - About 1,800 render-pass begins and ends a frame cost the driver about 33 ms on one core. Most of the roughly 900 passes come from Keep cave walls' occlusion split [file 01].
    - So:
      - C11.6's "20 fps in dense views" fails.
@@ -94,10 +94,10 @@ The 3–4 Dec runs (run A on the bare phone, run E with the cooler) are the proj
      - The 1,996 / 1,958 check in `heat.py` and `heatlog.py` rests on a model the phone's own data reject.
    - The likeliest reading: Samsung's game governor reacting to the app's performance hints. One Perfetto trace would settle it [file 03; expertise, medium].
 3. **The heat budget is too low.** [the grading session's arithmetic from the overlay's battery percentages and the 17.1 Wh battery]
-   - Run A, hot at status 3, drew 4.0–5.4 W over 13 minutes. Run E with the cooler drew 8.1–8.8 W.
+   - Run A's play, at status 3 throughout, drew about 5.5–7 W (45 % to 28 % over about 27 minutes); its title screen about 2–4 W. Run E with the cooler drew about 8.5 W (8.1–8.9). Corrected 5 Dec: this said run A drew 4.0–5.4 W hot at status 3, a window that was mostly title screen (`chain verify`, V3).
    - The plans use 3–4 W (D5.9) and set targets of 2.5 and 3.5 W, which no setting can reach.
    - The inbox says "watts not measured", but the percentages were in the logs all along.
-4. **With the cooler the phone drew about 1.5 to 2 times the power at a lower thermal status.** It drew 8.1–8.8 W against 4.0–5.4 W, and Link's house held 29–30 fps at status 0, against 22 fps at status 3 without it. The run was confounded by the air conditioning and a slipping mount, as the inbox says.
+4. **With the cooler the phone drew about 1.2 to 1.6 times the power at a lower thermal status.** It drew about 8.5 W against run A's 5.5–7 W in play (corrected 5 Dec from "1.5 to 2 times", 8.1–8.8 W against 4.0–5.4 W), and Link's house held 29–30 fps at status 0, against 22 fps at status 3 without it. The run was confounded by the air conditioning and a slipping mount, as the inbox says.
 5. **"Status 1 from 38 °C" is where status 1 clears as the phone cools, not where it starts.** Rising edges fall on the table: 40, 42 and 45 °C [file 03].
 6. **The memory-map fix works.** Maps held at about 33,300 of 65,530 (51 %) through the second half of run E. This is the first on-phone confirmation of upstream #776 [file 01].
 7. **The panel itself drops to 30 Hz at a 30 cap,** so a late frame costs 33.3 ms more, not 8.3 or 16.7. The floor test does not record the panel's rate [file 01].

@@ -186,15 +186,16 @@ Markers:
   - D5.9 (`chain/05-heat.md:23`) and 12/07 (`research/12-fold7-heat-fix/07-power-budget.md:17`): "3 to 4 W for the whole phone, best estimate 3.5 W".
   - 12/07 `:22`: unfolding gives "3 to 4 W unfolded against 3.3 W folded".
   - The proof plan's targets of 2.5 W for light scenes and 3.5 W outdoors (`08-proof-plan.md:84`) rest on these.
-- **What the logs show.** The overlay lines in the run logs carry the battery percentage, and the Fold 7's battery is 17.1 Wh (12/07 `:13`). From them [inferred; the gauge is ±1 % at each end]:
+- **What the logs show.** The overlay lines in the run logs carry the battery percentage, and the Fold 7's battery is 17.1 Wh (12/07 `:13`). From them [inferred; the readings are whole percents, so a drop of d points is d−1 to d+1; the gauge's own error and the battery's real capacity are unknown]:
   - **Run A, throttled play** (status 3 from 01:47; open, on a stand, room 20.6–21.1 °C):
     - 45 % at 01:47:33 (log line 4636) to about 28 % at the end of the run (the 28 % is the owner's figure before the next charge, in the run E notes);
     - about 2.8 Wh in about 26 min, **about 5.5–7 W**.
     - Samsung's controller held SKIN near its set point (headroom 0.98–1.00) all that time, so this is the sustainable dissipation of the open, bare phone. About 0.4 W of it went into warming the battery and body (battery 33 → 36.4 °C, about 200–250 J/K), which leaves **about 5.5–6 W shed**.
   - **Run A, title screen:** 51 % (line 244, 01:33:43) to 48 % (line 2636, 01:44:13), **about 2–4 W**, against D5.10's 1.6–2.1 W for menus.
   - **Run E, with the cooler** (the cooler runs from its own charger):
-    - 50 % at 03:11:04 (line 1365) to 28 % at 03:36:28 (line 13462), **8.1–9.7 W**;
-    - the house alone, 46 % at 03:15 to 39 % at 03:23: about 8–9.6 W.
+    - 50 % from line 904 (the first reading at 50 %, 2.4 minutes into the log) to 28 % at line 13462 (29.0 minutes): 22 points in 26.6 minutes, **about 8.5 W (8.1–8.9 W)**; its 30 readings fall 0.83 points a minute, also 8.5 W;
+    - the house alone, 46 % at 7.6 minutes to 39 % at 15.9: about 8.6 W (7.4–9.9 W).
+    - Corrected 5 Dec (`chain verify`, V3): this started from a later reading at 50 % (line 1365, 03:11:04), allowed a point at each end and gave 8.1–9.7 W, and the house 8–9.6 W.
 - **What follows:**
   - The bare, open phone sheds about 6 W at Samsung's regulated skin, not 3.5 W.
   - The house in Ocarina costs about 0.29–0.31 J a frame for the whole phone (at 900 MHz GPU). A bare phone's 6 W therefore holds about 20–23 fps there, which is what run A measured (21.9 fps at status 3).

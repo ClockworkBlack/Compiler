@@ -22,7 +22,7 @@ Build a judge that grades staged lines, and prove it on a golden set before its 
 1. **Label:** is the label the right one for where the figure came from ([F7], [8E], [other], [doc], [vendor], [report], [inferred], [lead])? A figure not from this phone must name its device.
 2. **One fact:** one fact with its figure and unit, not a paragraph and not two facts joined.
 3. **Faithful:** does the line say what its cited source section says? The judge is given the section's text (`chainindex.cited_line` finds it), not the whole file.
-4. **Against the chain:** does it contradict, repeat or extend a chain line? Give the judge only the candidate chain lines (`python3 kit/f7.py chain find` on the line's key words, at most 8 lines).
+4. **Against the chain:** does it contradict, repeat or extend a chain line? Give the judge only the candidate chain lines (`python3 kit/f7.py chain find --limit 8 --json` on the line's key words: best first, in any word form, standing lines first; its `staged` list shows the lines already waiting in the inbox).
 The judge never edits a line. Its output is strict JSON checked against a schema; anything else is an error, retried once, then recorded as "cannot tell".
 
 **The golden set: 60 items**, in `kit/judge/golden/golden.json`, each with the staged line, its source text, its candidate chain lines and the expected four verdicts with a reason.

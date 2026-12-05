@@ -6,7 +6,9 @@
 The pool's own data stays in research/pool/ (written by kit/pool). `prep` turns each event into a staged data
 line in chain-inbox/pool/, in the inbox's form, with stable IDs (PD + a number kept in pool.json). The audit
 checks every staged line in chain-inbox/ before anything is folded in, and writes chain-inbox/AUDIT.md and
-audit.json. Neither touches chain/, research/STATE.md or a report.
+audit.json, with the checks of `chain verify` that need no network (kit/f7kit/verify.py): each staged line a check
+reads is marked with what the evidence says of it (it holds, or it is wrong as written). Neither touches chain/,
+research/STATE.md or a report.
 """
 from __future__ import annotations
 
@@ -104,7 +106,8 @@ def staged_rows(path: Path):
             yield n, dict(zip(header, cells))
 
 
-def audit(root: Path, chain: Chain) -> Dict:
+def audit(root: Path, chain: Chain, checks: bool = False) -> Dict:
+    """Every staged line's form; with checks, also the evidence checks of `chain verify` (no network)."""
     seen: Dict[str, str] = {}
     lines = []
     for path in sorted((root / INBOX).rglob("*.md"), key=lambda p: p.parts):
@@ -155,7 +158,22 @@ def audit(root: Path, chain: Chain) -> Dict:
         q = ix.queue(folder, deep)
         queue[posix(folder.relative_to(root))] = {k: sum(1 for x in q if x["status"] == k)
                                                   for k in (READY, NEEDS_LABEL, NOTHING)}
-    return {"staged": lines, "queue": queue}
+    result: Dict = {"staged": lines, "queue": queue}
+    if checks and (root / "kit" / "f7kit" / "verify.py").is_file():      # the repository's own evidence
+        from . import verify
+        found = verify.run(root)
+        read: Dict[str, List[Dict]] = {}
+        for r in found:
+            for sid, says in [(g, "holds") for g in r["guards"]] + [(a, "wrong") for a in r["against"]]:
+                if STAGED_ID.match(sid):
+                    # a failing check proves nothing either way about the lines it reads
+                    read.setdefault(sid, []).append({"check": r["id"], "status": r["status"],
+                                                     "says": says if r["status"] == "pass" else "unproven"})
+        for line in lines:
+            if line["id"] in read:
+                line["checks"] = read[line["id"]]
+        result["checks"] = found
+    return result
 
 
 def render_audit(result: Dict) -> str:
@@ -179,6 +197,15 @@ def render_audit(result: Dict) -> str:
         out += ["## Touches the chain", "", "| ID | Where | Notes |", "|---|---|---|"]
         out += [f"| {l['id']} | `{l['where']}` | {'; '.join(l['notes']).replace('|', '/')} |" for l in touch]
         out.append("")
+    if result.get("checks"):
+        from .verify import render_markdown
+        by = {k: [l["id"] for l in staged if any(c["says"] == k for c in l.get("checks", []))]
+              for k in ("holds", "wrong", "unproven")}
+        out.append(render_markdown(result["checks"]).rstrip("\n"))
+        out += ["", "Staged lines, by what the evidence says of them:",
+                f"- wrong as written (fold in the correction, not the line): {', '.join(by['wrong']) or 'none'};",
+                f"- held: {', '.join(by['holds']) or 'none'};",
+                f"- unproven while their check fails or cannot run: {', '.join(by['unproven']) or 'none'}.", ""]
     if clock:
         out += ["## Local clock times (allowed alone; never beside a public CI time)", "",
                 ", ".join(f"{l['id']} (`{l['where']}`)" for l in clock), ""]
@@ -192,7 +219,7 @@ def render_audit(result: Dict) -> str:
 
 
 def write_audit(root: Path, chain: Chain) -> Dict:
-    result = audit(root, chain)
+    result = audit(root, chain, checks=True)
     (root / INBOX / "AUDIT.md").write_text(render_audit(result), encoding="utf-8")
     (root / INBOX / "audit.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n",
                                              encoding="utf-8")

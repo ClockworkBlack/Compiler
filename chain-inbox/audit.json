@@ -288,6 +288,13 @@
    "problems": [],
    "notes": [
     "no link named"
+   ],
+   "checks": [
+    {
+     "check": "V2",
+     "status": "pass",
+     "says": "holds"
+    }
    ]
   },
   {
@@ -388,6 +395,13 @@
    "problems": [],
    "notes": [
     "no link named"
+   ],
+   "checks": [
+    {
+     "check": "V3",
+     "status": "pass",
+     "says": "wrong"
+    }
    ]
   },
   {
@@ -395,14 +409,28 @@
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:9",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V1",
+     "status": "pass",
+     "says": "wrong"
+    }
+   ]
   },
   {
    "id": "RL2",
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:10",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V1",
+     "status": "pass",
+     "says": "wrong"
+    }
+   ]
   },
   {
    "id": "RL3",
@@ -423,7 +451,14 @@
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:13",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V2",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
   },
   {
    "id": "RL6",
@@ -486,7 +521,14 @@
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:27",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V1",
+     "status": "pass",
+     "says": "wrong"
+    }
+   ]
   },
   {
    "id": "RC5",
@@ -558,6 +600,13 @@
    "problems": [],
    "notes": [
     "touches B16.3, D16.38, O16.1: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V40",
+     "status": "skip",
+     "says": "unproven"
+    }
    ]
   },
   {
@@ -567,6 +616,13 @@
    "problems": [],
    "notes": [
     "touches C18.6: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V41",
+     "status": "skip",
+     "says": "unproven"
+    }
    ]
   },
   {
@@ -585,6 +641,13 @@
    "problems": [],
    "notes": [
     "touches C11.6, L11.3: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V2",
+     "status": "pass",
+     "says": "holds"
+    }
    ]
   },
   {
@@ -594,6 +657,13 @@
    "problems": [],
    "notes": [
     "touches C5.13: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V1",
+     "status": "pass",
+     "says": "holds"
+    }
    ]
   },
   {
@@ -603,6 +673,13 @@
    "problems": [],
    "notes": [
     "touches D5.10, D5.9: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V3",
+     "status": "pass",
+     "says": "holds"
+    }
    ]
   },
   {
@@ -612,6 +689,13 @@
    "problems": [],
    "notes": [
     "touches C15.1: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V15",
+     "status": "pass",
+     "says": "holds"
+    }
    ]
   },
   {
@@ -621,6 +705,13 @@
    "problems": [],
    "notes": [
     "touches C7.8: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V12",
+     "status": "pass",
+     "says": "holds"
+    }
    ]
   },
   {
@@ -630,6 +721,13 @@
    "problems": [],
    "notes": [
     "touches C7.6: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V13",
+     "status": "pass",
+     "says": "holds"
+    }
    ]
   },
   {
@@ -637,7 +735,14 @@
    "where": "chain-inbox/2026-12-04-grading/README.md:20",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V14",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
   },
   {
    "id": "GD11",
@@ -655,6 +760,13 @@
    "problems": [],
    "notes": [
     "touches D5.18: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V4",
+     "status": "pass",
+     "says": "holds"
+    }
    ]
   },
   {
@@ -662,42 +774,84 @@
    "where": "chain-inbox/2026-12-04-grading/README.md:28",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V40",
+     "status": "skip",
+     "says": "unproven"
+    }
+   ]
   },
   {
    "id": "GL2",
    "where": "chain-inbox/2026-12-04-grading/README.md:29",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V3",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
   },
   {
    "id": "GL3",
    "where": "chain-inbox/2026-12-04-grading/README.md:30",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V1",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
   },
   {
    "id": "GL4",
    "where": "chain-inbox/2026-12-04-grading/README.md:31",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V2",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
   },
   {
    "id": "GL5",
    "where": "chain-inbox/2026-12-04-grading/README.md:32",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V15",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
   },
   {
    "id": "GL6",
    "where": "chain-inbox/2026-12-04-grading/README.md:33",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V4",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
   },
   {
    "id": "GO1",
@@ -718,7 +872,14 @@
    "where": "chain-inbox/2026-12-04-grading/README.md:41",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V15",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
   },
   {
    "id": "MD1",
@@ -743,7 +904,14 @@
    "where": "chain-inbox/2026-12-04-merged-branches/README.md:13",
    "ok": true,
    "problems": [],
-   "notes": []
+   "notes": [],
+   "checks": [
+    {
+     "check": "V40",
+     "status": "skip",
+     "says": "unproven"
+    }
+   ]
   },
   {
    "id": "MD4",
@@ -1069,7 +1237,7 @@
  "queue": {
   "research": {
    "ready": 7,
-   "needs a label": 124,
+   "needs a label": 125,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -1202,5 +1370,335 @@
    "needs a label": 0,
    "nothing to fold in": 0
   }
- }
+ },
+ "checks": [
+  {
+   "id": "V1",
+   "status": "pass",
+   "kind": "log",
+   "guards": [
+    "GD5",
+    "GL3"
+   ],
+   "against": [
+    "C5.13",
+    "RL1",
+    "RL2",
+    "RC4"
+   ],
+   "claim": "Run E by thermal status (medians of the five-second lines): status 2, headroom 0.89, GPU cap 1,200 MHz, CPU caps 3,532 / 4,473 MHz, 11.9 fps at a 20 cap; status 0, headroom 0.76, GPU cap 1,100, CPU caps 2,745 / 2,649, 28.1 fps at a 30 cap. Run A at status 3: headroom 0.98, GPU cap 660, CPU caps 1,996 / 1,958, 12.7 fps",
+   "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log, research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log: every pace line, through f7kit.heatlog",
+   "detail": "medians as stated"
+  },
+  {
+   "id": "V2",
+   "status": "pass",
+   "kind": "log",
+   "guards": [
+    "GD4",
+    "GL4",
+    "RD32",
+    "RL5",
+    "grading of 4 Dec: README item 1"
+   ],
+   "against": [
+    "C11.6",
+    "L11.3"
+   ],
+   "claim": "Run E, the village view, with every clock cap at its top (GPU 1,200, CPU 3,532 / 4,473 MHz) at thermal status 1 (headroom 0.78): replay recording 88.8 ms a frame (its CPU 43.4 ms), GPU busy p50 48.5 ms, 11.2 fps, 3,086 draws; and the view held 11.9 fps at status 0, 1 and 2 alike, about 84 ms of recording against 48.6 ms of GPU (medians of its 188 five-second lines over 3,000 draws): the recording, not the GPU or heat, sets the frame",
+   "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log: the pace line at log line 12958, and every pace line over 3,000 draws",
+   "detail": "as stated: line 12958 at status 1; 188 dense lines, 11.9 fps at status 0, 1 and 2, recording 83.85 ms against 48.6 ms of GPU"
+  },
+  {
+   "id": "V3",
+   "status": "pass",
+   "kind": "log",
+   "guards": [
+    "GD6",
+    "GL2",
+    "grading of 4 Dec: README items 3 and 4; file 03, H1"
+   ],
+   "against": [
+    "D5.9",
+    "RD43"
+   ],
+   "claim": "Battery on the overlay, in whole percents (a drop of d points is d-1 to d+1), on the rated 17.1 Wh, by minutes of the log. Run A: 51 % last read at 0.7 and 48 % first read at 10.6, the title screen (status 0, under 100 draws), about 2.1-4.1 W; 45 % first read at 14.0, then status 3 to the end at 41.2 (status 2 from 11.2, 3 from 13.6), and the owner read 28 % as the charge began: about 6.0-6.8 W in play, less the unlogged drain before the charge, so about 5.5-7 W. Run E: 50 % from 2.4 to 28 % at 29.0, about 8.1-8.9 W, its readings falling 0.83 points a minute (8.5 W)",
+   "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log, research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log: the overlay lines, timed by the pace line before each; run E's notes (the 28 %)",
+   "detail": "A title 2.1-4.1 W; A play 6.0-6.8 W; E 8.1-8.9 W; run E 0.83 points a minute, 8.5 W"
+  },
+  {
+   "id": "V4",
+   "status": "pass",
+   "kind": "log",
+   "guards": [
+    "GD12",
+    "GL6"
+   ],
+   "against": [],
+   "claim": "The thermal dump after run A: status 3; the skin sensor reads 42.0 °C now against the chip's (AP) 43.0, cached 45.0 against 50.3: SKIN follows the chip, it is no surface sensor",
+   "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-0214-thermalservice-after-run-a.txt",
+   "detail": "as stated"
+  },
+  {
+   "id": "V5",
+   "status": "pass",
+   "kind": "log",
+   "guards": [
+    "L5.6",
+    "L5.9",
+    "C5.3",
+    "D5.18",
+    "STATE: The phone (SEVERE 45.0 °C)"
+   ],
+   "against": [
+    "D5.38",
+    "O9.1",
+    "STATE: The phone (Not read yet: the full heat table)"
+   ],
+   "claim": "This phone's skin sensor thresholds: light 40.0, moderate 42.0, severe 45.0, critical 47.0 °C; as headroom, light 0.83, moderate 0.90, severe 1.0. So SEVERE is 45.0 °C as the doctor read, the light and moderate lines sit where L5.6 placed them from the Galaxy S25 Ultra's table, and the table is read: D5.38's 'still unread' and O9.1's thresholds are answered (its rested values are not)",
+   "evidence": "research/12-fold7-heat-fix/logs/2026-12-03-thermalservice.txt, research/12-fold7-heat-fix/logs/2026-12-04-0214-thermalservice-after-run-a.txt, research/12-fold7-heat-fix/logs/2026-12-04-0342-thermalservice-after-run-e.txt",
+   "detail": "the same table in all three dumps"
+  },
+  {
+   "id": "V6",
+   "status": "pass",
+   "kind": "log",
+   "guards": [
+    "D5.16",
+    "D5.3",
+    "STATE: The phone (CPU cap 1,996 / 1,958)"
+   ],
+   "against": [],
+   "claim": "In the 1 Dec 23:30 session, at thermal status 4, the GPU cap was 160 or 222 MHz (the two lowest steps), and the CPU cap pair 1,996 / 1,958 MHz appeared",
+   "evidence": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log: every pace line at status 4",
+   "detail": "26 lines at status 4; GPU caps [160, 222]"
+  },
+  {
+   "id": "V7",
+   "status": "pass",
+   "kind": "log",
+   "guards": [
+    "D18.44",
+    "C6.6",
+    "STATE: Ocarina (its row: the warm-up's end line)"
+   ],
+   "against": [],
+   "claim": "The warm-up's end line reads 'prewarm: N of M pipeline keys in X s', and N can stay below M: 3,286 of 3,476 in 4.7 s on 3 Dec",
+   "evidence": "research/12-fold7-heat-fix/logs/2026-12-03-204735-fold7-oot-title-warmup.log: the prewarm end line",
+   "detail": "prewarm: 3286 of 3476 in 4.7 s"
+  },
+  {
+   "id": "V8",
+   "status": "pass",
+   "kind": "probe",
+   "guards": [
+    "D8.27",
+    "D14.15",
+    "C15.1",
+    "STATE: GTA V Enhanced (its row: 12_0, shader model 6.6)",
+    "STATE: DXVK on this phone"
+   ],
+   "against": [],
+   "claim": "The probe of 2 Dec: with GameNative's feature-level and shader-model settings removed, highest feature level 12_0 and shader model 6.6 (6.0 with them); a tiled buffer and a tiled texture created; 180 frames in 3.0 s; ray tracing tier 0, mesh shaders tier 0, no rasterizer-ordered views; Adreno 830, vendor 0x5143, 11,327 MB of video and shared memory, a 4,805 MB budget; TU_DEBUG=noconform,nolrz the only mark of a driver",
+   "evidence": "kit/wine/results/2026-12-02-d3d12-probe-1.txt",
+   "detail": "as stated"
+  },
+  {
+   "id": "V10",
+   "status": "pass",
+   "kind": "code",
+   "guards": [
+    "C5.7",
+    "L5.9",
+    "S18.12",
+    "STATE: Open items (1: headroom 0.70, battery 35 °C)"
+   ],
+   "against": [],
+   "claim": "The start check (`f7 heat check`): ready only at thermal status 0, headroom 0.70 or less, the battery at 35 °C or less and the GPU cap at its top, 1,200 MHz on the Adreno 830; CPU caps at Samsung's ceiling for the app, 1,996 / 1,958 MHz, are not heat, and a cap under it is",
+   "evidence": "kit/f7kit/heat.py judge, run on made-up readings; heatlog's GPU_TOP_MHZ",
+   "detail": "7 readings judged as stated"
+  },
+  {
+   "id": "V11",
+   "status": "pass",
+   "kind": "code",
+   "guards": [
+    "C7.6",
+    "L7.11",
+    "D7.14",
+    "L7.19",
+    "STATE: Decisions (an interval over 1 s fails a floor verdict)",
+    "STATE: Open items (5: `--minutes` still 10; a verdict needs 21 or more)"
+   ],
+   "against": [],
+   "claim": "The floor verdict: an interval over 1 s after minute 1 fails the run (a freeze), one in minute 1 does not; minute 1 is not judged and a verdict needs 20 judged minutes, so 21 minutes of play; `f7 bench` still defaults to 10 minutes, which is void",
+   "evidence": "kit/f7kit/stats.py floor_test, run on made-up frame times; the --minutes default in kit/f7kit/cli.py",
+   "detail": "freeze in minute 2 fail, freeze in minute 1 strict, 21 minutes strict, 20 minutes void, the default void"
+  },
+  {
+   "id": "V12",
+   "status": "pass",
+   "kind": "code",
+   "guards": [
+    "GD8"
+   ],
+   "against": [],
+   "claim": "stats.compare says 'B wins' whenever B's median is higher, whatever the metric: for frame-time spread, where lower is better, it names the worse arm (a bug, not yet fixed)",
+   "evidence": "kit/f7kit/stats.py compare, run on made-up runs (each run's summary 'frames' block)",
+   "detail": "B's spread twice A's: 'B wins'"
+  },
+  {
+   "id": "V13",
+   "status": "pass",
+   "kind": "code",
+   "guards": [
+    "GD9"
+   ],
+   "against": [],
+   "claim": "f7 report recomputes summary.json through summarise_dir without the capture's overrun count, so a verdict voided by overruns is recomputed as if none were lost (a bug, not yet fixed)",
+   "evidence": "kit/f7kit/cli.py cmd_report and kit/f7kit/bench.py summarise_dir",
+   "detail": "cmd_report calls summarise_dir(args.run_dir); summarise_dir reads overruns only from extra"
+  },
+  {
+   "id": "V14",
+   "status": "pass",
+   "kind": "code",
+   "guards": [
+    "GD10"
+   ],
+   "against": [],
+   "claim": "The kit writes each log record's time with the local UTC offset (log.py _now)",
+   "evidence": "kit/f7kit/log.py _now, run in a made-up zone 14 hours ahead of UTC",
+   "detail": "_now() wrote the offset +14:00 in a zone 14 hours ahead"
+  },
+  {
+   "id": "V15",
+   "status": "pass",
+   "kind": "code",
+   "guards": [
+    "GD7",
+    "GL5",
+    "GO3"
+   ],
+   "against": [
+    "C15.1",
+    "STATE: GTA V Enhanced (its row: 'tiled resources')"
+   ],
+   "claim": "The DirectX 12 probe creates a reserved buffer and a reserved texture and never maps a tile: no UpdateTileMappings, CopyTileMappings or GetResourceTiling, so 'tiled texture: ok' means created",
+   "evidence": "kit/wine/tools/d3d12probe/f7d3d12probe.c",
+   "detail": "2 reserved resources created; tile calls: none"
+  },
+  {
+   "id": "V16",
+   "status": "pass",
+   "kind": "code",
+   "guards": [
+    "C5.3",
+    "D16.32",
+    "STATE: GameNative F7 patches (0001's heat step at 0.80, 13 Kotlin tests)"
+   ],
+   "against": [],
+   "claim": "GameNative F7 patch 0001 steps the frame cap down at a thermal headroom of 0.80 and adds 13 Kotlin tests",
+   "evidence": "kit/gamenative/patches/0001-*.patch",
+   "detail": "THERMAL_STEP_HEADROOM 0.80; 13 tests"
+  },
+  {
+   "id": "V17",
+   "status": "pass",
+   "kind": "code",
+   "guards": [
+    "C6.4",
+    "L5.11",
+    "D6.23",
+    "STATE: Banana Native F7 build 4 (0.85; Automatic settings off by default)"
+   ],
+   "against": [],
+   "claim": "Banana Native F7: the warm-start notice (patch 0014) and Automatic settings (patch 0015) treat a headroom of 0.85 as warm, and Automatic settings is off by default",
+   "evidence": "banana/patches/0014-*.patch, banana/patches/0015-*.patch",
+   "detail": "as stated"
+  },
+  {
+   "id": "V20",
+   "status": "pass",
+   "kind": "files",
+   "guards": [
+    "STATE: GameNative F7 patches (the range)"
+   ],
+   "against": [],
+   "claim": "STATE.md names the GameNative F7 patches in kit/gamenative/patches/ by their range",
+   "evidence": "kit/gamenative/patches/ against the range STATE.md gives",
+   "detail": "the folder holds 0001–0006; STATE.md says 0001–0006"
+  },
+  {
+   "id": "V21",
+   "status": "pass",
+   "kind": "files",
+   "guards": [
+    "D13.7",
+    "STATE: F7 Wine (12 patches)"
+   ],
+   "against": [],
+   "claim": "F7 Wine carries 12 patches, 0001–0012",
+   "evidence": "kit/wine/patches/",
+   "detail": "12 patches, 0001–0012"
+  },
+  {
+   "id": "V22",
+   "status": "pass",
+   "kind": "files",
+   "guards": [
+    "C6.1",
+    "C6.4",
+    "STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015)"
+   ],
+   "against": [],
+   "claim": "Banana Native F7 build 3 carries patches 0001–0014 and build 4 adds 0015, Automatic settings",
+   "evidence": "banana/patches/",
+   "detail": "15 patches, 0001–0015"
+  },
+  {
+   "id": "V30",
+   "status": "pass",
+   "kind": "count",
+   "guards": [
+    "STATE: Kit (the number of tests)"
+   ],
+   "against": [],
+   "claim": "STATE.md gives the number of the kit's tests, and how many check the chain (test_chain, test_search, test_verify)",
+   "evidence": "kit/tests/ as unittest discovers it",
+   "detail": "228 tests, 47 in test_chain, test_search and test_verify; STATE.md says 228 and 47"
+  },
+  {
+   "id": "V40",
+   "status": "skip",
+   "kind": "ref",
+   "guards": [
+    "GD1",
+    "GL1",
+    "MD3",
+    "STATE: GameNative F7 patches (the hand-over ref)"
+   ],
+   "against": [
+    "D16.38",
+    "B16.3"
+   ],
+   "claim": "refs/builds/gamenative-f7 holds GameNative-F7-c0115b2 (patches 0001–0004 and 0006, not 0005), not 51f07a6",
+   "evidence": "git ls-remote and ls-tree of origin's refs/builds/gamenative-f7",
+   "detail": "needs the network (--refs)"
+  },
+  {
+   "id": "V41",
+   "status": "skip",
+   "kind": "ref",
+   "guards": [
+    "GD2",
+    "C18.6",
+    "STATE: Licence of the Banana Native F7 builds"
+   ],
+   "against": [],
+   "claim": "Neither build ref holds a licence, notice or source file beside its APKs",
+   "evidence": "git ls-tree of origin's refs/builds/banana-f7 and refs/builds/gamenative-f7",
+   "detail": "needs the network (--refs)"
+  }
+ ]
 }

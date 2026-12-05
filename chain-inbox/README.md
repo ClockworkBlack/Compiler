@@ -24,7 +24,7 @@ The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.j
 A session that prepares research for the chain does this and no more:
 
 1. Take one slice of the queue: one folder and one link, at most 20 sections.
-2. Read each section at its `file:line`. For each fact the chain does not already hold (`python3 kit/f7.py chain find WORDS`), write one staged line.
+2. Read each section at its `file:line`. For each fact the chain does not already hold (`python3 kit/f7.py chain find WORDS`: it matches word forms and synonyms, and lists the lines already staged here after the chain's), write one staged line.
 3. Put the lines in a new folder here, `YYYY-MM-DD-queue-FOLDER-linkN/README.md`, in the tables below. Run `python3 kit/f7.py chain index --write` and the tests, then commit and push to the session's branch.
 
 It never edits `chain/`, `research/STATE.md` or a report, never renumbers anything, and never opens a pull request. Folding in is a separate step that the owner starts.
@@ -48,7 +48,7 @@ Rules for every line:
 
 ## The audit (no AI)
 
-`.github/workflows/chain-prep.yml` runs on GitHub's runners after each source pool run, on every push of research and daily. It runs `python3 kit/f7.py chain prep`: stages the pool here, rewrites every index and queue, and checks every staged line (unique ID, a label, links that open, chain IDs that exist, no personal details). The result is [AUDIT.md](AUDIT.md) and `audit.json`. It commits only those files, never `chain/` or STATE.md. Read the audit before folding anything in.
+`.github/workflows/chain-prep.yml` runs on GitHub's runners after each source pool run, on every push of research and daily. It runs `python3 kit/f7.py chain prep`: stages the pool here, rewrites every index and queue, and checks every staged line (unique ID, a label, links that open, chain IDs that exist, no personal details); the evidence checks of `chain verify` (the run logs, the probe, the kit's code, the patch folders) then mark each staged line they read as held or wrong as written. The result is [AUDIT.md](AUDIT.md) and `audit.json`. After its commit the run reads the build refs too (`chain verify --refs`); a failure there marks the run. It commits only those files, never `chain/` or STATE.md. Read the audit before folding anything in.
 
 ## Checking the form
 
