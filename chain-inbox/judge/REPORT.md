@@ -4,9 +4,9 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## Result first
 
-- **Last run 2026-12-05** (golden): the gate **failed**. Test split, agreement: label 26 %, one fact 3 %, faithful 12 %, chain 12 %. Passes that were right: label - (0 wrong), one fact - (0 wrong), faithful - (0 wrong), chain - (0 wrong).
+- **Last run 2026-12-05** (golden): the gate **passed**. Test split, agreement: label 96 %, one fact 99 %, faithful 99 %, chain 92 %. Passes that were right: label 96 % (2 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 97 % (2 wrong).
 - Of 233 staged lines graded so far: 103 pass on all four, 100 have a fail, 30 have a 'cannot tell' and no fail.
-- Cost of the run: 24 calls, 0.0 AI credits as the service reported them, about 186,904 tokens (estimated from the characters; the service reports none); models used: -.
+- Cost of the run: 24 calls, 8.474 AI credits as the service reported them, about 221,401 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
 - Every job's projection, use, progress and errors: [log/STATUS.md](log/STATUS.md).
 
 ## Lines with a fail (fix or mark each before folding in)
@@ -153,6 +153,7 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 | 2026-12-05 03:44 | b5 (batch 5) | fail | 91 % · 100 % · 99 % · 95 % | 93 % · 100 % · 100 % · 100 % | 91 % · 99 % · 100 % · 99 % | 84 % · 94 % · 94 % | 0.0731 | 69 | 12.2789 |
 | 2026-12-05 03:44 | b15 (batch 15) | pass | 98 % · 99 % · 100 % · 93 % | 100 % · 100 % · 100 % · 100 % | 92 % · 100 % · 99 % · 95 % | 92 % · 100 % · 88 % | 0.054 | 24 | 9.0675 |
 | 2026-12-05 04:13 | b15 (batch 15) | fail | 26 % · 3 % · 12 % · 12 % | - · - · - · - | 17 % · 1 % · 7 % · 8 % | 100 % · 100 % · 100 % | 0.0 | 24 | 0.0 |
+| 2026-12-05 04:21 | b15 (batch 15) | pass | 96 % · 99 % · 99 % · 92 % | 96 % · 100 % · 100 % · 97 % | 93 % · 99 % · 99 % · 97 % | 92 % · 100 % · 76 % | 0.0504 | 24 | 8.474 |
 
 ## Golden items the last run missed
 
@@ -160,46 +161,28 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 
 | Item | Split | Question | Expected | Got | Its reason |
 |---|---|---|---|---|---|
-| G01 | train | label | pass | cannot tell | not graded: query |
-| G01 | train | one fact | pass | cannot tell | not graded: query |
-| G01 | train | faithful | pass | cannot tell | not graded: query |
-| G01 | train | chain | pass | cannot tell | not graded: query |
-| G02 | train | label | pass | cannot tell | not graded: query |
-| G02 | train | one fact | pass | cannot tell | not graded: query |
-| G02 | train | faithful | pass | cannot tell | not graded: query |
-| G02 | train | chain | pass | cannot tell | not graded: query |
-| G03 | test | label | pass | cannot tell | not graded: query |
-| G03 | test | one fact | pass | cannot tell | not graded: query |
-| G03 | test | faithful | pass | cannot tell | not graded: query |
-| G03 | test | chain | pass | cannot tell | not graded: query |
-| G04 | train | label | pass | cannot tell | not graded: query |
-| G04 | train | one fact | pass | cannot tell | not graded: query |
-| G04 | train | faithful | pass | cannot tell | not graded: query |
-| G04 | train | chain | pass | cannot tell | not graded: query |
-| G05 | train | label | pass | cannot tell | not graded: query |
-| G05 | train | one fact | pass | cannot tell | not graded: query |
-| G05 | train | faithful | pass | cannot tell | not graded: query |
-| G05 | train | chain | pass | cannot tell | not graded: query |
-| G06 | train | label | pass | cannot tell | not graded: query |
-| G06 | train | one fact | pass | cannot tell | not graded: query |
-| G06 | train | faithful | pass | cannot tell | not graded: query |
-| G06 | train | chain | pass | cannot tell | not graded: query |
-| G07 | train | label | pass | cannot tell | not graded: query |
-| G07 | train | one fact | pass | cannot tell | not graded: query |
-| G07 | train | faithful | pass | cannot tell | not graded: query |
-| G07 | train | chain | pass | cannot tell | not graded: query |
-| G08 | train | label | pass | cannot tell | not graded: query |
-| G08 | train | one fact | pass | cannot tell | not graded: query |
-| G08 | train | faithful | pass | cannot tell | not graded: query |
-| G08 | train | chain | pass | cannot tell | not graded: query |
-| G09 | test | label | pass | cannot tell | not graded: query |
-| G09 | test | one fact | pass | cannot tell | not graded: query |
-| G09 | test | faithful | pass | cannot tell | not graded: query |
-| G09 | test | chain | pass | cannot tell | not graded: query |
-| G10 | train | label | pass | cannot tell | not graded: query |
-| G10 | train | one fact | pass | cannot tell | not graded: query |
-| G10 | train | faithful | pass | cannot tell | not graded: query |
-| G10 | train | chain | pass | cannot tell | not graded: query |
+| G14 | train | label | pass | cannot tell | split: first pass, second fail (The excerpt presents clean patch application as a check result, not a claim sourced from documentation.) |
+| B14 | train | one fact | fail | cannot tell | split: first pass, second fail (The 8.0 figure is presented without a unit.) |
+| B23 | train | chain | pass | cannot tell | split: first pass, second fail (D11.6 includes a 1,200 MHz GPU step, contradicting the line's stated 1,100 MHz maximum.) |
+| B24 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt does not hold the line's software-only finding; it attributes hardware ray tracing to Qualcomm.) |
+| B28 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt gives the count but does not show that it was read from code or documentation.) |
+| U04 | train | label | cannot tell | fail | The excerpt attributes the measured gain to a Fold 7, not an 8 Elite device. |
+| U12 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt does not include the measurement or identify its device.) |
+| U12 | train | faithful | pass | cannot tell | split: first pass, second cannot tell (The provided excerpt does not contain the measured result.) |
+| U13 | train | chain | cannot tell | pass | No candidate gives a contrary page-size result for this model. |
+| B37 | test | faithful | pass | fail | The source gives 17.4 ms for v1.2.4, not 17.9 ms. |
+| B37 | test | chain | pass | fail | D12.37 gives the same reversed pair with 17.4 ms, contradicting 17.9 ms. |
+| B49 | test | chain | pass | cannot tell | split: first pass, second fail (D12.9 records the same Mesa action on 20 January.) |
+| B50 | test | one fact | pass | fail | The two timings lack units in the line. |
+| B54 | test | chain | pass | cannot tell | split: first pass, second cannot tell (The candidate covers upstream Mesa 64 lanes, not Banners-Turnip's 128-on test setting.) |
+| B58 | test | label | pass | cannot tell | The excerpt reports that no APK was found but does not identify a documentation source. |
+| B60 | test | label | pass | cannot tell | The excerpt quotes a game note but does not establish a documentation origin. |
+| B61 | test | chain | fail | pass | A candidate confirms the switch disables NTSYNC at the referenced PR. |
+| U25 | test | chain | cannot tell | fail | A candidate says the Banners A8xx stack raises it to 64 KiB. |
+| U26 | test | label | cannot tell | pass | The DXGI probe is a project run on the owner's phone. |
+| U27 | test | label | cannot tell | pass | The Present test is a project probe run on the owner's phone. |
+| U39 | test | chain | cannot tell | fail | A candidate says V38 may still run 128-wide waves, contrary to the commit state. |
+| U42 | test | chain | cannot tell | pass | The matching candidate repeats the owner's status-0 cap pair. |
 
 ## The files
 

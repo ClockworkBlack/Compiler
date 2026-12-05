@@ -10735,6 +10735,362 @@
     "est_tokens": 186904,
     "used_credits": 0.0
    }
+  },
+  {
+   "run": "47478145031",
+   "at": "2026-12-05T04:21:03Z",
+   "mode": "golden",
+   "requested_model": "auto",
+   "models": [
+    "gpt-6-luna",
+    "mai-code-2-flash"
+   ],
+   "prompt_version": "j8",
+   "golden": {
+    "b15": {
+     "batch": 15,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9565,
+        "n": 92,
+        "cannot_tell_agree": 0.9167,
+        "cannot_tell_n": 24,
+        "pass_precision": 0.9643,
+        "passes": 56,
+        "false_passes": [
+         "U26",
+         "U27"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9891,
+        "n": 92,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 83,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9891,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 71,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9239,
+        "n": 92,
+        "cannot_tell_agree": 0.7273,
+        "cannot_tell_n": 11,
+        "pass_precision": 0.9726,
+        "passes": 73,
+        "false_passes": [
+         "B61",
+         "U42"
+        ]
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9342,
+        "n": 76,
+        "cannot_tell_agree": 0.9231,
+        "cannot_tell_n": 13,
+        "pass_precision": 1.0,
+        "passes": 45,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 69,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5,
+        "pass_precision": 1.0,
+        "passes": 63,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9737,
+        "n": 76,
+        "cannot_tell_agree": 0.8333,
+        "cannot_tell_n": 6,
+        "pass_precision": 0.9839,
+        "passes": 62,
+        "false_passes": [
+         "U13"
+        ]
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.9464,
+        "n": 168,
+        "cannot_tell_agree": 0.9189,
+        "cannot_tell_n": 37,
+        "pass_precision": 0.9802,
+        "passes": 101,
+        "false_passes": [
+         "U26",
+         "U27"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9881,
+        "n": 168,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 152,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9881,
+        "n": 168,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 16,
+        "pass_precision": 1.0,
+        "passes": 134,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9464,
+        "n": 168,
+        "cannot_tell_agree": 0.7647,
+        "cannot_tell_n": 17,
+        "pass_precision": 0.9778,
+        "passes": 135,
+        "false_passes": [
+         "U13",
+         "B61",
+         "U42"
+        ]
+       }
+      }
+     },
+     "gate": true,
+     "misses": [
+      {
+       "id": "G14",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt presents clean patch application as a check result, not a claim sourced from documentation.)"
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The 8.0 figure is presented without a unit.)"
+      },
+      {
+       "id": "B23",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D11.6 includes a 1,200 MHz GPU step, contradicting the line's stated 1,100 MHz maximum.)"
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt does not hold the line's software-only finding; it attributes hardware ray tracing to Qualcomm.)"
+      },
+      {
+       "id": "B28",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt gives the count but does not show that it was read from code or documentation.)"
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt attributes the measured gain to a Fold 7, not an 8 Elite device."
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt does not include the measurement or identify its device.)"
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The provided excerpt does not contain the measured result.)"
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "No candidate gives a contrary page-size result for this model."
+      },
+      {
+       "id": "B37",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The source gives 17.4 ms for v1.2.4, not 17.9 ms."
+      },
+      {
+       "id": "B37",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "D12.37 gives the same reversed pair with 17.4 ms, contradicting 17.9 ms."
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D12.9 records the same Mesa action on 20 January.)"
+      },
+      {
+       "id": "B50",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The two timings lack units in the line."
+      },
+      {
+       "id": "B54",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The candidate covers upstream Mesa 64 lanes, not Banners-Turnip's 128-on test setting.)"
+      },
+      {
+       "id": "B58",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt reports that no APK was found but does not identify a documentation source."
+      },
+      {
+       "id": "B60",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt quotes a game note but does not establish a documentation origin."
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "A candidate confirms the switch disables NTSYNC at the referenced PR."
+      },
+      {
+       "id": "U25",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "A candidate says the Banners A8xx stack raises it to 64 KiB."
+      },
+      {
+       "id": "U26",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The DXGI probe is a project run on the owner's phone."
+      },
+      {
+       "id": "U27",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The Present test is a project probe run on the owner's phone."
+      },
+      {
+       "id": "U39",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "A candidate says V38 may still run 128-wide waves, contrary to the commit state."
+      },
+      {
+       "id": "U42",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The matching candidate repeats the owner's status-0 cap pair."
+      }
+     ],
+     "used": {
+      "calls": 24,
+      "tokens": 0,
+      "credits": 8.474,
+      "minutes": 13.49,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0504,
+      "retries": 0
+     }
+    }
+   },
+   "staged": {},
+   "stopped": "",
+   "held": [],
+   "set_aside": [],
+   "second_model": "the same as the first",
+   "effort": "the service's default",
+   "checks_version": "c6",
+   "gate_key": "cd4c3549ce8c",
+   "gate": true,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 400,
+    "tokens": 1500000,
+    "credits": 20.0,
+    "used_minutes": 13.49,
+    "used_calls": 24,
+    "used_tokens": 0,
+    "est_tokens": 221401,
+    "used_credits": 8.474
+   }
   }
  ]
 }
