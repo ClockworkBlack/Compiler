@@ -10,7 +10,7 @@
 
 | Page | Holds |
 |---|---|
-| [2](18-banana-native.2.md) | no lines yet |
+| [2](18-banana-native.2.md) | D18.51 |
 
 ## How it works
 

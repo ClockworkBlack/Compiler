@@ -6,6 +6,7 @@ Page 2 of [link 18](18-banana-native.md), whose first page holds the question, w
 
 | ID | Fact | Label | Source |
 |---|---|---|---|
+| D18.51 | Banana Native's own wiki (Updates, 'What is new in 0.3.50', read at tag v0.3.54) lists as known issues: 'Ocarina of Time is slow on Turnip drivers; Mario Kart World: play on Turnip.' | [doc] | [07-closing-open-challenges-banana-anka](../research/07-closing-open-challenges-banana-anka.md), section 2 |
 
 ## Logic
 

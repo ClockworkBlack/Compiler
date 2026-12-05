@@ -2,18 +2,16 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 16; cited by the chain: 10; not cited: 6.
-- Sections: 263; in the chain: 93; not cited yet: 170.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 5 ready to fold in, 12 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- Files: 16; cited by the chain: 12; not cited: 4.
+- Sections: 263; in the chain: 102; not cited yet: 161.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 5 ready to fold in, 12 need a label first, 135 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
 ## Files no chain line cites
 
 - `04-native-arm64-builds-vs-avx-translation.md`: Report 04: Getting past AVX-to-NEON translation for recompiled ports on the Galaxy Z Fold 7
-- `06-switch-2-games-natively-alongside-windows-stack.md`: Report 06: Running Switch 2 Games Natively on the Galaxy Z Fold 7 Alongside the Windows Stack
 - `09-gemini-fact-check-of-report-08.md`: Report 09 (Gemini): Fact-check of report 08
-- `10-gemini-fact-check-of-research-archive.md`: Report 10 (Gemini): Fact-check of the Compiler research archive
 - `STATE.fixes.md`: Current state, continued: the fixes, and whether they work
 - `STATE.open-items.md`: Current state, continued: the open items, in detail
 
@@ -58,13 +56,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | TL;DR | D1.22 |
 | 1. Bottom line: the best current stack | **not cited yet**; staged as research-link13-01 |
 | 2. Adreno 830 driver: state of the art | (inside it) |
-| · 2.1 Upstream Mesa (Turnip) | **not cited yet**; staged as KED1, KED2, KED3 |
-| · 2.2 Community Turnip builds (A8xx), November 2026 | **not cited yet**; staged as KED4, KED5 |
+| · 2.1 Upstream Mesa (Turnip) | D12.310 |
+| · 2.2 Community Turnip builds (A8xx), November 2026 | D12.311 |
 | · 2.3 Qualcomm's proprietary driver | D1.26 |
 | · 2.4 Wrappers and architectures | **not cited yet**; staged as KCD7, KCD8 |
 | · 2.5 OEM differences (Samsung) | **not cited yet**; staged as KBD6, KBD7, KBD8 |
 | · 2.6 Recommended driver order for the Fold 7 | **not cited yet**; staged as KCD9 |
-| · 2.7 What you could build or contribute (drivers) | **not cited yet**; staged as KED4 |
+| · 2.7 What you could build or contribute (drivers) | D12.311 |
 | 3. Reliability playbook (the one-in-three failure rate) | (inside it) |
 | · 3.1 Failure modes → causes → fixes | D1.24 |
 | · 3.2 Best-known GTA V configuration (adapt to Fold 7) | **not cited yet**; staged as XAD1, XAD2 |
@@ -205,9 +203,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | TL;DR | **not cited yet**; staged as research-link2 |
 | 1. Bottom line | **not cited yet**; staged as KCD27, KDD1, KDD2, KDD3 … |
-| 2. The Android routes in depth | **not cited yet**; staged as KDD10, KDD11, KDD12, KDD13 … |
+| 2. The Android routes in depth | (inside it) |
 | · 2.1 Comparison table | **not cited yet**; staged as KDD10, KDD11, KDD8, KDD9 |
-| · 2.2 Notes per route | **not cited yet**; staged as KDD12, KDD13, KDD14, KDD15 … |
+| · 2.2 Notes per route | D3.26 |
 | · 2.3 Ranking for the Fold 7 | **not cited yet**; staged as YED7 |
 | 3. Why it is slow and what fixes it | **not cited yet**; staged as KBD11, KBD9, KCD10, KCD11 … |
 | · 3.1 Bottlenecks (Ocarina remake on Adreno 830) | **not cited yet**; staged as KCD10, KCD11 |
@@ -236,7 +234,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Bottom line | **not cited yet**; staged as KCD13, KCD14 |
-| 2. Status board | **not cited yet**; staged as KCD12, KED10, KED11, KED12 … |
+| 2. Status board | D3.24, D3.25, D3.26, D18.51 |
 | 3. Deep dives | (inside it) |
 | · 3.1 Geometry and mesh shaders | D6.2 |
 | · 3.2 Driver path | **not cited yet**; staged as KCD15, KCD16, KCD17, KCD18 … |
@@ -306,10 +304,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000) | **not cited yet**; staged as KDD22, KDD23, KDD24, KDD25 … |
 | · 2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod) | **not cited yet**; staged as KGD8 |
 | · 3. Grand Theft Auto V (Legacy DX11 vs. Enhanced DX12) | **not cited yet**; staged as TUD17, UYD6, UYD7 |
-| Engineering the Bleeding-Edge Windows and Graphics Stack on SM-F966U1 | **not cited yet**; staged as KED14, KED15, KED16, TVD9 … |
+| Engineering the Bleeding-Edge Windows and Graphics Stack on SM-F966U1 | (inside it) |
 | · 1. Bionic Proton 11 ARM64X and FEXCore 2611 vs. Legacy PRoot/glibc | **not cited yet**; staged as TVD9, UYD3, UYD5 |
 | · 2. Rootless Synchronization and Fastpath PRoot for Linux Binaries | **not cited yet**; staged as UYD1, UYD4 |
-| · 3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools | **not cited yet**; staged as KED14, KED15, KED16 |
+| · 3. Custom Adreno 830 Mesa Turnip Driver via libadrenotools | D12.312, D12.313, D12.314 |
 | · 4. Zero-Copy Foldable Display Pipeline and Hinge Continuity | **not cited yet**; staged as research-nolink |
 | Day-One System for Console Static Recompilations: RecompForge-ARM64 | **not cited yet**; staged as UZD33, UZD34, UZD35 |
 | Master Build vs. Patch vs. Use Matrix and Implementation Roadmap | **not cited yet**; staged as UYD8, XZD16 |
@@ -363,7 +361,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Stale statements fixed on 5 December 2026 (evening): the wave check and the battery line | **not cited yet** |
 | Stale statements fixed on 5 December 2026: the merge of the session branches | **not cited yet** |
 | Stale statements fixed on 5 December 2026: the owner's Fold 7 and other people's Fold 7s | **not cited yet** |
-| Stale statements fixed on 4 December 2026: corrections found by the queue's staging | **not cited yet**; staged as GD44, LDD1, LDD2, LDD3 … |
+| Stale statements fixed on 4 December 2026: corrections found by the queue's staging | D12.316 |
 | Stale statements fixed on 4 December 2026: the judge's golden set | **not cited yet**; staged as research-stale-fixed-ready |
 | Stale statements fixed on 4 December 2026: swap after a restart, the host's frame, the GPU cap over adb | **not cited yet** |
 | Stale statements fixed on 5 December 2026: the Banana Native hand-over ref | **not cited yet** |

@@ -2,18 +2,10 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 16; cited by the chain: 11; not cited: 5.
-- Sections: 296; in the chain: 56; not cited yet: 240.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 240 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 16; cited by the chain: 16; not cited: 0.
+- Sections: 296; in the chain: 114; not cited yet: 182.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 182 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
-
-## Files no chain line cites
-
-- `06-turnip-command-stream-and-state.md`: Turnip's command streams and state: tu_cs, draw states, dirty bits, pipelines, shaders and descriptors
-- `07-turnip-tiled-rendering.md`: Turnip's tiled rendering: render passes, GMEM against sysmem, binning, LRZ
-- `08-turnip-images-formats-blits.md`: Turnip's images, formats, clears and blits
-- `09-ir3-compiler.md`: The ir3 shader compiler: NIR lowering, the IR, register allocation, scheduling, legalisation
-- `10-adreno-hardware-generations.md`: Adreno hardware generations: the device table, the register database, packets and tools
 
 ## Files
 
@@ -177,19 +169,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-05 |
 | 3. tu_cs: streams, reserving, sub-streams | **not cited yet**; staged as WOD23 |
 | 4. Register packing | **not cited yet**; staged as WOD24 |
-| 5. Draw-state groups | **not cited yet**; staged as WPD1 |
+| 5. Draw-state groups | D12.202 |
 | 6. Dirty tracking and tu6_draw_common | **not cited yet**; staged as WND6 |
-| 7. What a pipeline bakes, and binding it | **not cited yet**; staged as WPD2 |
-| 8. Pipelines, libraries and the cache | **not cited yet**; staged as WPD3, WPD4 |
-| 9. Shaders from the driver side | **not cited yet**; staged as WPD5 |
-| 10. Descriptor sets | **not cited yet**; staged as WPD6, WPD7 |
-| 11. Draws: buffers, parameters, indirect, tessellation, feedback | **not cited yet**; staged as WPD8, WPD9 |
+| 7. What a pipeline bakes, and binding it | D12.203 |
+| 8. Pipelines, libraries and the cache | D12.204, D12.205, D12.206 |
+| 9. Shaders from the driver side | D12.207 |
+| 10. Descriptor sets | D12.208, D12.209 |
+| 11. Draws: buffers, parameters, indirect, tessellation, feedback | D12.210, D12.211 |
 | 12. Compute dispatch | **not cited yet**; staged as expert-mesa-link12-06 |
-| 13. Secondaries and stale state | **not cited yet**; staged as WPD10, WPD11 |
+| 13. Secondaries and stale state | D12.212, D12.213 |
 | Invariants | **not cited yet**; staged as WOD24 |
-| Pitfalls | **not cited yet**; staged as WPD12, WPD9 |
+| Pitfalls | **not cited yet**; staged as WPD9 |
 | How to change it | **not cited yet**; staged as WPD1 |
-| How to check | **not cited yet**; staged as WPD13 |
+| How to check | D12.214 |
 | In flux at the pin | **not cited yet**; staged as WPD3 |
 | Terms | **not cited yet**; staged as expert-mesa-link12-06 |
 | Not covered | **not cited yet**; staged as expert-mesa-link12-06 |
@@ -202,23 +194,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WPD14, WPD15 |
+| 1. The model in one screen | D12.215, D12.216 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-06 |
-| 3. Recording a render pass | **not cited yet**; staged as WPD16, WPD17, WPD18 |
-| 4. Choosing GMEM or sysmem | **not cited yet**; staged as WQD1, WQD2, WQD3 |
-| 5. The autotuner | **not cited yet**; staged as WQD4, WQD5, WQD6, WQD7 |
-| 6. GMEM allocation and tile layout | **not cited yet**; staged as WQD10, WQD8, WQD9 |
-| 7. Binning, the visibility stream and concurrent binning | **not cited yet**; staged as WQD11, WQD12, WQD13 |
-| 8. Loads, stores, clears and resolves | **not cited yet**; staged as WQD14, WQD15, WQD16, WQD17 |
-| 9. LRZ | **not cited yet**; staged as WQD18, WQD19, WQD20 |
-| 10. Secondaries, suspend/resume and DXVK's render passes | **not cited yet**; staged as WQD21, WQD22 |
+| 3. Recording a render pass | D12.217, D12.218, D12.219 |
+| 4. Choosing GMEM or sysmem | D12.220, D12.221 |
+| 5. The autotuner | D12.222, D12.223, D12.224, D12.225 |
+| 6. GMEM allocation and tile layout | D11.53, D11.54, D12.226 |
+| 7. Binning, the visibility stream and concurrent binning | D12.227, D12.228 |
+| 8. Loads, stores, clears and resolves | D12.229, D12.230, D12.231, D14.51 |
+| 9. LRZ | D12.232, D12.233 |
+| 10. Secondaries, suspend/resume and DXVK's render passes | D12.234 |
 | 11. Queries across tiles | **not cited yet**; staged as WQD23 |
 | 12. Fragment density maps, multiview and input attachments | **not cited yet**; staged as WQD4 |
 | Invariants | **not cited yet**; staged as WQD21 |
 | Pitfalls | **not cited yet**; staged as WQD12 |
 | How to change it | **not cited yet**; staged as expert-mesa-link12-07 |
-| How to check | **not cited yet**; staged as WQD24, WQD25 |
-| In flux at the pin | **not cited yet**; staged as WQD26 |
+| How to check | D12.235 |
+| In flux at the pin | D12.236 |
 | Terms | **not cited yet**; staged as expert-mesa-link12-07 |
 | Not covered | **not cited yet**; staged as expert-mesa-link12-07 |
 
@@ -230,22 +222,22 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WQD27, WQD28 |
+| 1. The model in one screen | D12.237, D12.238 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-07 |
-| 3. Tile modes and the layout | **not cited yet**; staged as WQD29 |
-| 4. UBWC: when it is on and what turns it off | **not cited yet**; staged as WRD1, WRD2, WRD3, WRD4 … |
-| 5. Forced linear, and the other per-image decisions | **not cited yet**; staged as WRD6 |
+| 3. Tile modes and the layout | D12.239 |
+| 4. UBWC: when it is on and what turns it off | D12.240, D12.241, D12.242, D12.243, D14.52 |
+| 5. Forced linear, and the other per-image decisions | D12.244 |
 | 6. Image views and the per-view state | **not cited yet**; staged as expert-mesa-link12-08 |
-| 7. Formats and their feature bits | **not cited yet**; staged as WRD7, WRD8, WRD9 |
-| 8. Copies, blits, resolves and clears | **not cited yet**; staged as WRD10, WRD11 |
-| 9. Buffers, buffer views, sparse and external memory | **not cited yet**; staged as WRD12, WRD13, WRD14 |
+| 7. Formats and their feature bits | D12.245, D12.246, D12.247 |
+| 8. Copies, blits, resolves and clears | D12.248, D12.249 |
+| 9. Buffers, buffer views, sparse and external memory | D12.250, D12.251 |
 | 10. Samplers and border colours | **not cited yet**; staged as WRD15 |
 | 11. Sample locations and MSAA outside the tiles | **not cited yet**; staged as WRD7 |
 | Invariants | **not cited yet**; staged as expert-mesa-link12-08 |
 | Pitfalls | **not cited yet**; staged as WRD4 |
 | How to change it | **not cited yet**; staged as expert-mesa-link12-08 |
-| How to check | **not cited yet**; staged as WRD16 |
-| In flux at the pin | **not cited yet**; staged as WRD17 |
+| How to check | D12.252 |
+| In flux at the pin | D12.253 |
 | Terms | **not cited yet**; staged as expert-mesa-link12-08 |
 | Not covered | **not cited yet**; staged as expert-mesa-link12-08 |
 
@@ -257,23 +249,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WRD18 |
+| 1. The model in one screen | D12.254 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-08 |
-| 3. The pipeline, in the order it runs | **not cited yet**; staged as WRD19, WRD20, WRD21, WRD22 … |
+| 3. The pipeline, in the order it runs | D12.255, D12.256, D12.257, D12.258 |
 | 4. The IR | **not cited yet**; staged as WRD24 |
-| 5. The instruction set and isaspec | **not cited yet**; staged as WSD1, WSD2 |
-| 6. Register allocation | **not cited yet**; staged as WSD3, WSD4, WSD5 |
-| 7. Scheduling, delay slots and legalisation | **not cited yet**; staged as WSD6, WSD8 |
-| 8. Constants, UBOs and the preamble | **not cited yet**; staged as WSD10, WSD11, WSD12, WSD13 … |
-| 9. Variants, keys and caches | **not cited yet**; staged as WSD14 |
-| 10. Wave size, the register file and occupancy | **not cited yet**; staged as WSD15, WSD16, WSD17, WSD18 |
-| 11. Stage specifics | **not cited yet**; staged as WSD19 |
-| 12. What changes with the generation | **not cited yet**; staged as WSD20, WSD21, WSD22 |
-| 13. Debugging switches | **not cited yet**; staged as WSD23, WSD24 |
-| Invariants | **not cited yet**; staged as WSD25 |
-| Pitfalls | **not cited yet**; staged as WSD26, WSD7 |
+| 5. The instruction set and isaspec | D12.259, D12.260 |
+| 6. Register allocation | D12.261, D12.262 |
+| 7. Scheduling, delay slots and legalisation | D12.263, D12.265 |
+| 8. Constants, UBOs and the preamble | D12.266, D12.267, D12.268, D12.269, D12.270 |
+| 9. Variants, keys and caches | D12.271 |
+| 10. Wave size, the register file and occupancy | D12.272, D12.273, D12.274, D12.275 |
+| 11. Stage specifics | D12.276 |
+| 12. What changes with the generation | D12.277, D12.278, D12.279 |
+| 13. Debugging switches | D12.280, D12.281 |
+| Invariants | D12.282 |
+| Pitfalls | D12.264, D12.283 |
 | How to change it | **not cited yet**; staged as expert-mesa-link12-09 |
-| How to check | **not cited yet**; staged as WSD27, WSD28 |
+| How to check | D12.284 |
 | In flux at the pin | **not cited yet**; staged as WSD7 |
 | Terms | **not cited yet**; staged as expert-mesa-link12-09 |
 | Not covered | **not cited yet**; staged as expert-mesa-link12-09 |
@@ -286,19 +278,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WSD29 |
+| 1. The model in one screen | D12.285 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-09 |
 | 3. Identifying the GPU | **not cited yet**; staged as WID20, WID21 |
-| 4. The device table | **not cited yet**; staged as WSD30, WSD31, WSD32, WSD33 |
+| 4. The device table | D12.286, D12.287 |
 | 5. The generations as the code sees them | **not cited yet**; staged as WID22 |
 | 6. The Adreno 830's entry, and who reads it | **not cited yet**; staged as WID23, WID24, WID25 |
 | 7. Quirks | **not cited yet**; staged as WID26 |
-| 8. The register database | **not cited yet**; staged as WTD1 |
-| 9. Packets | **not cited yet**; staged as WTD2 |
-| 10. Concepts the driver code assumes | **not cited yet**; staged as WTD3, WTD4, WTD5, WTD6 |
-| 11. Tools around the driver | **not cited yet**; staged as WTD7 |
-| 12. The A8xx bring-up, by date | **not cited yet**; staged as WTD8, WTD9 |
-| Invariants | **not cited yet**; staged as WTD10 |
+| 8. The register database | D12.288 |
+| 9. Packets | D12.289 |
+| 10. Concepts the driver code assumes | D12.290, D12.291 |
+| 11. Tools around the driver | D12.292 |
+| 12. The A8xx bring-up, by date | D12.293 |
+| Invariants | D12.294 |
 | Pitfalls | **not cited yet**; staged as WID27 |
 | How to change it | **not cited yet**; staged as expert-mesa-link12-10 |
 | How to check | **not cited yet**; staged as WTD11 |
@@ -314,17 +306,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WTD12, WTD13 |
+| 1. The model in one screen | **not cited yet**; staged as WTD12 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-10 |
-| 3. How options are read, and when | **not cited yet**; staged as WTD14, WTD15, WTD16, WTD17 |
-| 4. Where messages go, and what a release build hides | **not cited yet**; staged as WTD18, WTD19 |
-| 5. Mesa-wide and runtime switches that matter for a Vulkan driver | **not cited yet**; staged as WTD20, WTD21, WTD22, WTD23 |
-| 6. TU_DEBUG as an isolation tool | **not cited yet**; staged as WTD24, WTD25 |
-| 7. Locating a bug, layer by layer | **not cited yet**; staged as WTD26 |
-| 8. Shaders: dump, replace, bisect, and the caches in the way | **not cited yet**; staged as WTD27 |
-| 9. Command-stream capture: rd files and the decode tools | **not cited yet**; staged as WTD28, WTD29 |
+| 3. How options are read, and when | D12.295, D12.296, D12.297 |
+| 4. Where messages go, and what a release build hides | D12.298 |
+| 5. Mesa-wide and runtime switches that matter for a Vulkan driver | D12.299, D12.300, D12.301 |
+| 6. TU_DEBUG as an isolation tool | D12.302 |
+| 7. Locating a bug, layer by layer | D12.303 |
+| 8. Shaders: dump, replace, bisect, and the caches in the way | D12.304 |
+| 9. Command-stream capture: rd files and the decode tools | D12.305, D12.306 |
 | 10. Faults, hangs and device loss | **not cited yet**; staged as WJD3, WJD4, WJD5, WJD6 |
-| 11. Performance: u_trace, Perfetto, counters and autotune | **not cited yet**; staged as WTD30, WTD31, WTD32 |
+| 11. Performance: u_trace, Perfetto, counters and autotune | D12.307, D12.308 |
 | 12. Tests | D12.99, D12.100 |
 | 13. Bisecting a driver package on a phone | D12.101 |
 | 14. RenderDoc, validation and capture replay | D12.102 |

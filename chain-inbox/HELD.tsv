@@ -1,4 +1,19 @@
 staged_id	date	reason
+JXD1	2026-12-05	out of scope: who writes freedreno decides nothing for the phone; and the counts depend on the cut-off (909 commits 1 Jun to 3 Dec by commit date here, gmail.com 134, against the staged 900 and 122), though Qualcomm's 274 (about 30 %) holds either way
+JXD2	2026-12-05	out of scope as a fact of its own: the commits are held (39ab13b615 and 5b2db4b8e3 in D15.22 and D12.132, 901c006e67 in D12.170, 2a1934e29b's prefix in D12.72); who wrote them decides nothing, and 'builders who also ship their own Turnips' is not shown in the source. Commits read and true at the pin
+KED2	2026-12-05	out of scope: a stale sentence in Mesa's docs ('a Vulkan 1.3 driver for Adreno 6xx GPUs', last changed 29 May 2024 by git log -L, not 9 Oct 2025 as staged, which is an author date of a later commit to the file) decides nothing; D12.108 holds what Turnip reports, read in the code
+KED3	2026-12-05	out of scope: the drm/msm A8xx kernel series is for Linux devices, not the Fold 7's KGSL, as the staged line itself says
+KED5	2026-12-05	report only and undated: XDA's recommendation of StevenMXZ's v33 ('v26.2.0 R6') cannot be checked here and no chain line considers that build; C12.6's rule decides which Turnip to import
+KED8	2026-12-05	a lead with no runner, device or build named (report 07 labels it measured; the branch's notes are not public, TWD7): a figure not from this phone must name its device
+KEO1	2026-12-05	decides nothing: D12.23 already carries the sourced figure (378 to 1,422 fps, Banners-Turnip's notes via Turnip 05), and report 10's 588 to 3,449 is raw Gemini output, which enters the chain only as a lead; KED14 records that neither is in the commit
+LDD1	2026-12-05	out of scope: when Turnip's packet builders (`1b93a4b7787`) landed matters only to someone reading V30's source; the project builds no Turnip (B12.5). Read and true at the pin (cd 2025-12-11; ancestor of 26.0-branchpoint and of 642bed9eba)
+LDD3	2026-12-05	out of scope: the ir3 shader bisect tool is for driver developers on a debug build; the project builds no Turnip (B12.5). Read and true at the pin (b101aecb03 cd 2025-08-03, ancestor of 642bed9eba)
+LDD4	2026-12-05	out of scope: crashdec's gen8 support reads drm/msm crash dumps, not KGSL's (WJD6), so the phone gains nothing either way. Read and true at the pin (f0db87c0a4 cd 2026-11-20; not in 26.3-branchpoint or mesa-26.3.1; neither relnotes file names crashdec)
+LDD5	2026-12-05	out of scope: a NIR metadata fix whose commit names no symptom, game or GPU; nothing on the phone can be traced to it. Read and true at the pin (36c632c530 ad 2026-09-01, cd 2026-11-17, not in 26.3-branchpoint)
+LDD6	2026-12-05	out of scope: four common Vulkan runtime commits with no observed effect on this phone (Turnip on Android takes its swapchain from Android's loader, D12.137). Read and true at the pin (cd 11 Nov, 29 Nov, 30 Nov, 1 Dec 2026; none in 26.3-branchpoint or mesa-26.3.1)
+NED1	2026-12-05	source not readable: the Banners-Turnip README readings at tags v26.2.0-20260611-r7 and v26.3.0-20260916 are not in the cited section (gamenative/sources, 'Drivers', which names the tags only) and no clone of Banners-Turnip is here; D12.26 already holds that Banners' A8xx driver is whitebelyash's stack
+NED2	2026-12-05	source not readable: the release notes are cited only through newreleases.io mirrors the report never quotes; the staged line itself doubts the September date (NED1); D12.35 holds the A830 sysmem tip
+NED3	2026-12-05	source not readable: StevenMXZ's v40 README (NDK r29, KGSL) is not quoted in the cited section, which names the README only, and cannot be read here; D12.29 holds tag v40
 QLD7	2026-12-05	a reading guide to the expert notes' files, not a fact: no figure, setting or behaviour to fold (an M line is the session's to add if wanted)
 SBD101	2026-12-05	out of scope: bears on no package on the phone or chain line: Meson's default drivers on an arm64 Linux host (WKD11 held back for the same reason; judge: one_fact fail)
 SBD105	2026-12-05	out of scope: bears on no package on the phone or chain line: an include rule for Mesa developers
@@ -97,6 +112,9 @@ SBD96	2026-12-05	out of scope: bears on no package on the phone or chain line: X
 SBD97	2026-12-05	out of scope: bears on no package on the phone or chain line: the Linux export list; the Android half (only HMI) is WJD26 in expert-mesa-link11-02
 SBD98	2026-12-05	out of scope: bears on no package on the phone or chain line: the CI baseline (WKD17 held back for the same reason)
 SBD99	2026-12-05	out of scope: bears on no package on the phone or chain line: Marge tests only a series' tip (the hand slice: I5 bears on no phone fact)
+UND1	2026-12-05	a search snippet of a Reddit post that was never opened (no date, device driver unknown); the phone's own probe (D8.27) already settles 12_0 on Turnip V30, so the lead adds nothing a line can rest on
+UND6	2026-12-05	out of scope: a third-party patch set (airidosas252's README, patch 0003, 32-wide subgroups) that no build for this phone carries; D12.15 holds that author's set and why it is not used; the README itself cannot be read here
+UNL1	2026-12-05	rests on held UND1, and overstates the probe: 'working tiled buffers and textures' is more than the 2 Dec probe showed, which created reserved resources but mapped no tile (grading of 4 Dec, error 6; GRD7)
 VCD10	2026-12-05	too thin to fold: only the titles of DXVK issues #5899 and #6022 were read (report only, expert/dxvk/11 section 9); no driver version, device or fault is named
 VCD12	2026-12-05	out of scope: DXVK's Direct3D 9 vendor masking; no game of this project runs on Direct3D 9. Verified: d121ec5d first in v2.7
 VCD4	2026-12-05	out of scope: DXVK's Direct3D 9 float emulation; no game of this project runs on Direct3D 9 (GTA V uses Direct3D 11 and 12, NFL Street runs in Dolphin). Verified correct at dxvk@736e80bedeb4 src/d3d9/d3d9_options.cpp lines 90-104 and at v2.4.1

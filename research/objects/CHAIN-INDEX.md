@@ -2,14 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 7; cited by the chain: 3; not cited: 4.
-- Sections: 93; in the chain: 15; not cited yet: 78.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 73 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
+- Files: 7; cited by the chain: 4; not cited: 3.
+- Sections: 93; in the chain: 18; not cited yet: 75.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/objects`): 0 ready to fold in, 0 need a label first, 70 staged in `chain-inbox/` (read, waiting to be folded in), 5 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-symptoms-causes-fixes.md`: 01. Symptoms, causes and fixes
 - `04-test-and-diagnosis.md`: 04. Test and diagnosis on the phone
 - `05-upstream-work.md`: 05. Upstream work: what has to change in Banana Native
 - `sources.md`: Sources
@@ -41,14 +40,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 2.7 Distance sliders, Full vegetation and the game's own detail levels | **not cited yet**; staged as KUD5, KVD1, KVD2, KVD3 … |
 | · 2.8 Downloaded Qualcomm 891.x drivers skip foliage | **not cited yet**; staged as KXD4 |
 | · 2.9 Items and effects | **not cited yet**; staged as KVD6, KVD7 |
-| 3. Objects turn gold, white, green or another wrong colour | **not cited yet**; staged as KPD12, KPD13, KPD14, KPD15 … |
+| 3. Objects turn gold, white, green or another wrong colour | (inside it) |
 | · 3.1 Sky-coloured shards in place of objects (Qualcomm push descriptors, PR #661) | **not cited yet**; staged as KQD10, KTD11, KTD12, KTD13 … |
 | · 3.2 Clothes change colour with distance (Qualcomm) | **not cited yet**; staged as KTD15, KTD16 |
 | · 3.3 NPCs and awnings untextured or flat-coloured (a 3D texture read as a 2D array, #267) | **not cited yet**; staged as KRD9 |
 | · 3.4 The whole frame white and gold (lightmap layer carried as float bits) | **not cited yet**; staged as KPD12, KPD13, KPD14 |
 | · 3.5 White cloud at the Kokiri Forest exit (mist NaN, PR #662) | **not cited yet**; staged as KQD13, KTD17 |
 | · 3.6 Glowing objects with "Hidden layers off" (the Speedhack) | **not cited yet**; staged as KPD15, KPD16 |
-| · 3.7 Turnip only: white screen and green glow (V39), gold surfaces (#285) | **not cited yet**; staged as KXD1, KXD2, KXD3 |
+| · 3.7 Turnip only: white screen and green glow (V39), gold surfaces (#285) | D6.34 |
 | · 3.8 Castle Town red column and orange glow | **not cited yet**; staged as KTD18 |
 | · 3.9 Black pond and wrong reflections (cube faces in the wrong layers) | **not cited yet**; staged as KPD17, KPD18 |
 | · 3.10 Candidates found by other runners of the same game | **not cited yet**; staged as KRD10, KRD11 |
@@ -98,7 +97,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Which build to run | D18.4 |
 | 3. Notes on the main settings | **not cited yet**; staged as KQD6, KQD7, KQD8 |
 | 4. Leave these alone | D18.17 |
-| 5. Driver: System first, Turnip only as a test | **not cited yet**; staged as KPD12, KXD4 |
+| 5. Driver: System first, Turnip only as a test | D12.315 |
 | 6. First run and warm-up | M18.6 |
 | 7. Trade-offs | **not cited yet**; staged as KYD1, KYD2 |
 | 8. Fold 7 specifics | **not cited yet**; staged as KUD3, KWD1, KWD2, KWD4 … |

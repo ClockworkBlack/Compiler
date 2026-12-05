@@ -146,9 +146,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-link12-01.md
 
 - **Title:** expert, link 12: the stack note's symptom map and pitfalls, and the conventions on anchors and writing
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 4 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 4 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-link13-01.md
 
@@ -496,9 +496,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link12-01.md
 
 - **Title:** research/adreno-830, link 12: Turnip's tiles, waves and the A8xx kernel code in the silicon notes; dead ends
-- **Labels used:** [doc] [vendor] [inferred] [lead]
+- **Labels used:** [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 14 sections read; staged 8 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 14 sections read; staged 2 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link13.md
 
@@ -727,9 +727,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-link12.md
 
 - **Title:** research, link 12: Turnip upstream and community builds, the runners' status board and report 10's driver plan
-- **Labels used:** [8E] [doc] [report] [lead]
+- **Labels used:** [doc] [report] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 7 sections read; staged 16 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 7 sections read; staged 4 data, 0 logic, 1 open items (not in the chain yet)
 
 ### research-link13-01.md
 
@@ -846,9 +846,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link12.md
 
 - **Title:** research/objects, link 12: Turnip's own faults in Ocarina, and loading a custom driver in Banana Native
-- **Labels used:** [8E] [other] [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 2 sections read; staged 4 data, 1 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 2 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-objects-link17.md
 
@@ -923,9 +923,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-stale-fixed-ready.md
 
 - **Title:** research/STALE-FIXED.md, link 12: the corrections logged on 2–4 December, against the chain and the staged lines
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-turnip-adreno830-link10.md
 

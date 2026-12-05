@@ -631,37 +631,37 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-mesa-link12-06.md
 
 - **Title:** expert/mesa, link 12: Turnip's draw state, pipelines, shaders, descriptors and draws, and how a render pass is recorded
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 18 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-07.md
 
 - **Title:** expert/mesa, link 12: Turnip's GMEM and sysmem choice, the autotuner, binning, LRZ and DXVK's render passes
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 29 data, 5 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-08.md
 
 - **Title:** expert/mesa, link 12: Turnip's UBWC, image layout, formats, copies and sampling, and the ir3 compiler's front half
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 24 data, 4 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-09.md
 
 - **Title:** expert/mesa, link 12: ir3 on the Adreno 830, and the device table that feeds it
-- **Labels used:** [doc] [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 33 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-10.md
 
 - **Title:** expert/mesa, link 12: the A8xx register and packet layer, and how Turnip's switches and logs behave on a phone
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 32 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-11.md
 

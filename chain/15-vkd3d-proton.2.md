@@ -15,6 +15,9 @@ Page 2 of [link 15](15-vkd3d-proton.md), whose first page holds the question, wh
 
 | ID | From | Therefore |
 |---|---|---|
+| L15.20 | D12.229, D12.231, D14.6, D12.234, S15.11 | If `TU_AUTOTUNE_ALGO=prefer_gmem` is tried for a DXVK game (S15.11), the A830 loads and stores every attachment in every tile (no conditional loads), its in-pass clears become draws, and trimmed render areas can force slow stores; with DXVK 3.1 or later, which records each pass as a secondary in tiler mode (D14.6), every pass also starts at `LOAD_OP_LOAD` until a clear or discard changes it. The experiment is expected to cost bandwidth, not save it [inferred]. |
+| L15.21 | D12.155, D15.15, D17.40 | D15.15's 'whether V30 does is unchecked' is answered: upstream reads `TU_AUTOTUNE_ALGO` before drirc at the source (D12.155), and D17.40, from V30's own source, says a typed value replaces the built-in profile. Refines D15.15: its last sentence is answered: V30 also reads TU_AUTOTUNE_ALGO first (D17.40). |
+| L15.22 | D12.117, D12.118 | In Mesa main from 10 Jun 2026 (`652864e385f`), Turnip's vkd3d texel-buffer and SSBO range emulation is gated off on every A8XX, so the drirc entries that turn it on (UE5 and named games) are inert on the A830 and GTA V Enhanced on VKD3D-Proton neither needs nor gets them; builds older than 10 Jun 2026, V30 among them, have neither the raised A8XX ranges nor the emulation option (`9b32234726`, same day) [inferred]. |
 
 ## Conclusions
 

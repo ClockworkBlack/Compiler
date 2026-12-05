@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 15; not cited: 4.
-- Sections: 426; in the chain: 166; not cited yet: 260.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 1 ready to fold in, 1 need a label first, 240 staged in `chain-inbox/` (read, waiting to be folded in), 18 hold nothing to fold in.
+- Sections: 426; in the chain: 177; not cited yet: 249.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 1 ready to fold in, 1 need a label first, 229 staged in `chain-inbox/` (read, waiting to be folded in), 18 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -358,7 +358,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Table 1. The 830 against its neighbours (from the drivers unless marked) | **not cited yet**; staged as UHD13 |
 | · Table 2. GPU clock tables in Samsung's SM8750 tree ([sun-v2-gpu-pwrlevels.dtsi](https://raw.githubusercontent.com/GoRhanHee/android_kernel_samsung_sm8750_pa2q/72b1dfe/vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi), 20 Sep 2026) | D11.3 |
 | · Table 3. The for-Galaxy table: each GPU step, its DRAM request and its peak rates | D11.6, D11.7 |
-| · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | **not cited yet**; staged as UND2, UND3, UND4 |
+| · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | D11.55, D11.56, D11.57 |
 | · Table 5. Waves in flight per SP against registers used (inferred from Mesa's formula) | D11.38 |
 | · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | **not cited yet**; staged as UHD14 |
 | 1. Identity and naming | **not cited yet**; staged as UHD15, UHD16, UHD17, XAD5 … |
@@ -366,21 +366,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | **not cited yet**; staged as UHD15, UHD16, UHD17 |
 | · Inferences | **not cited yet**; staged as XAD5 |
 | · Gaps | **not cited yet**; staged as XOD15 |
-| 2. Organization: slices, shader processors, waves, registers, ALUs | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
-| · Takeaway | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
-| · Cited Findings | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
-| · Inferences | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
-| · Gaps | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
+| 2. Organization: slices, shader processors, waves, registers, ALUs | D11.58 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | 3. Command processor, AQE, GMU and power features | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
 | · Takeaway | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
 | · Cited Findings | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
 | · Inferences | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
 | · Gaps | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
-| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
-| · Takeaway | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
-| · Cited Findings | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
-| · Inferences | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
-| · Gaps | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
+| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | D11.59 |
+| · Takeaway | (by its parent section) |
+| · Cited Findings | (by its parent section) |
+| · Inferences | (by its parent section) |
+| · Gaps | (by its parent section) |
 | 5. Memory system: UBWC, system cache, DRAM, addresses | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
 | · Takeaway | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
 | · Cited Findings | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
