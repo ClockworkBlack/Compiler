@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 60; cited by the chain: 14; not cited: 46.
+- Files: 65; cited by the chain: 14; not cited: 51.
 - Sections: 175; in the chain: 29; not cited yet: 146.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 128 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -54,6 +54,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `logs/2026-12-05-1447-swap.txt`: Text, 2 lines; first: cat: /proc/swaps: Permission denied
 - `logs/2026-12-05-1447-thermalservice.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-05-1447-vulkan.txt`: Text, 0 lines; first: 
+- `logs/2026-12-05-1458-kgsl-reads.txt`: Text, 13 lines; first: clock_mhz: 222
+- `logs/2026-12-05-1458-qualcomm-driver-package.txt`: Text, 7 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
+- `logs/2026-12-05-1458-samsung-driver-package.txt`: Text, 7 lines; first: package:/system/priv-app/GameDriver-SM8750/GameDriver-SM8750.apk
+- `logs/2026-12-05-1458-vkjson-head.txt`: Text, 24 lines; first: {
+- `logs/2026-12-05-1458-zram.txt`: Text, 5 lines; first: bd_stat:        0    17728  2207232  2307328    43266    15556   124736   121402        0 
 - `sources.md`: Sources
 
 ## Files
@@ -660,6 +665,36 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### logs/2026-12-05-1447-vulkan.txt
 
 - **Title:** Text, 0 lines; first: 
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1458-kgsl-reads.txt
+
+- **Title:** Text, 13 lines; first: clock_mhz: 222
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1458-qualcomm-driver-package.txt
+
+- **Title:** Text, 7 lines; first: package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1458-samsung-driver-package.txt
+
+- **Title:** Text, 7 lines; first: package:/system/priv-app/GameDriver-SM8750/GameDriver-SM8750.apk
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1458-vkjson-head.txt
+
+- **Title:** Text, 24 lines; first: {
+- **Labels used:** none
+- **Cited as a whole by:** no line
+
+### logs/2026-12-05-1458-zram.txt
+
+- **Title:** Text, 5 lines; first: bd_stat:        0    17728  2207232  2307328    43266    15556   124736   121402        0 
 - **Labels used:** none
 - **Cited as a whole by:** no line
 

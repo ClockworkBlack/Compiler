@@ -1,0 +1,7 @@
+package:/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/com.qualcomm.qti.gpudrivers.sun.api35.apk
+total 4
+-rw-r--r-- 1 root root 8503 2021-12-31 19:00 com.qualcomm.qti.gpudrivers.sun.api35.apk
+    legacyNativeLibraryDir=/vendor/app/com.qualcomm.qti.gpudrivers.sun.api35/lib
+    primaryCpuAbi=null
+    versionCode=4096 minSdk=35 targetSdk=35
+    versionName=0.1.0

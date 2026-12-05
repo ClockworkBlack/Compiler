@@ -24,7 +24,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### data.md
 
 - **Title:** Data: the Fold 7 reads of 5 December 2026
-- **Labels used:** [F7]
+- **Labels used:** [F7] [inferred]
 - **Cited as a whole by:** no line
 
 ### logic-and-open.md
