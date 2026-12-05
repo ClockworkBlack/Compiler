@@ -1415,9 +1415,15 @@ def write_report(root: Path, log: Log) -> str:
                     if x["v"] == FAIL:
                         out.append(f"| {i} | `{d['where']}` | {v.replace('_', ' ')} | {x['r'].replace('|', '/')} |")
             out.append("")
+        try:
+            gold = load_golden(root)
+            n_test = f"{sum(1 for g in gold if g.split == 'test')} of the golden set's {len(gold)} items now"
+        except (OSError, ValueError, KeyError):
+            n_test = "the golden set's test split"
         out += ["## The golden set, run by run", "",
-                "Agreement with the expected answers. *Test* is the items the prompt was never tuned on (15 until "
-                "4 Dec, 65 since); the gate needs 90 % on each question there, and 95 % of the final passes right. "
+                f"Agreement with the expected answers. *Test* is the items the prompt was never tuned on ({n_test}; "
+                "15 before the set grew on 4 Dec); the gate needs 90 % on each question there, and 95 % of the final "
+                "passes right. "
                 "*Passes right* is that share on the test split. *Cannot tell* is the agreement on the items whose "
                 "right answer is 'cannot tell'.", "",
                 "| Run | Variant | Gate | Test: label · one fact · faithful · chain | Passes right (test) | Train "

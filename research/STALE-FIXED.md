@@ -4,11 +4,12 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 
 ## Stale statements fixed on 4 December 2026: the judge's golden set
 
-The judge's golden set grew from 75 to 125 lines, then to 143 (4 Dec); one page still gave the first size.
+The judge's golden set grew from 75 to 125 lines, then to 143 (4 Dec); two pages still gave an earlier size.
 
 | File | Said | Now |
 |---|---|---|
 | `chain-inbox/README.md` (the Chain judge paragraph) | The judge passes "a golden set of 75 lines"; its test split is "65 of its 125 golden lines" | 143 lines, a test split of 83; three in ten teach "cannot tell", at least one in five in each split checked on every run |
+| `chain-inbox/judge/REPORT.md` ("The golden set, run by run"; its text is in `kit/f7kit/judge.py`, `write_report`) | The test split is "15 until 4 Dec, 65 since" | Counted from the golden set at each writing: 83 of 143 now, 15 before the set grew |
 
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
