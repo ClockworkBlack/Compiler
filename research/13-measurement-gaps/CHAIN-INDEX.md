@@ -2,15 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 11; cited by the chain: 0; not cited: 11.
-- Sections: 75; in the chain: 0; not cited yet: 75.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 1 ready to fold in, 54 need a label first, 11 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- Files: 11; cited by the chain: 2; not cited: 9.
+- Sections: 75; in the chain: 8; not cited yet: 67.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 53 need a label first, 6 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `MERGE.md`: Merging report 13: how the chain works, what is already wired in, what is left
-- `README.md`: Report 13 (Claude): three measurement gaps: error bars, the CPU's share of the heat, and reading the GPU clock
 - `claims-ledger.md`: Report 13: claims ledger
 - `notes/README.md`: Working notes behind report 13
 - `notes/gap-cpu-heat-budget.md`: The CPU side of the heat budget: what the processor cores cost in watts, and how to read it without root
@@ -33,7 +31,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The chain this repository uses | **not cited yet**; staged as research-13-measurement-gaps-link9 |
 | 2. Already wired in by this branch | **not cited yet** |
-| 3. Not applied: edits to the older reports | **not cited yet**; staged as MD11 |
+| 3. Not applied: edits to the older reports | D21.11, M21.2 |
 | 4. The STATE.md lines, for a conflicted merge | **not cited yet** |
 | 5. Check before merging | **not cited yet** |
 
@@ -41,17 +39,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Report 13 (Claude): three measurement gaps: error bars, the CPU's share of the heat, and reading the GPU clock
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D21.10, D21.12
 
 | Section | Chain lines |
 |---|---|
-| 1. Bottom line | **not cited yet**; staged as XGD1, XHD1, XHD2, XHD3 |
-| 2. Error bars: what to change in how numbers are stated | **not cited yet**; staged as XGD1, XGD10, XGD11, XGD2 … |
-| 3. The CPU side of the heat budget | **not cited yet**; staged as XGD12, XGD17 |
-| 4. Reading the GPU clock | **not cited yet**; staged as XJD1, XJD10, XJD5 |
-| 5. What this changes | **not cited yet** |
-| 6. Limits | **not cited yet** |
-| 7. Files in this folder | **not cited yet** |
+| 1. Bottom line | (the file as a whole) |
+| 2. Error bars: what to change in how numbers are stated | (the file as a whole) |
+| 3. The CPU side of the heat budget | (the file as a whole) |
+| 4. Reading the GPU clock | (the file as a whole) |
+| 5. What this changes | (the file as a whole) |
+| 6. Limits | (the file as a whole) |
+| 7. Files in this folder | (the file as a whole) |
 
 ### claims-ledger.md
 

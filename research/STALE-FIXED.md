@@ -10,6 +10,8 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | `research/STATE.md` (The phone: the cooler) | "no logged session has used it yet" | Run E (4 Dec) used it |
 | `research/STATE.md` (The phone: firmware) | Kernel, locks, driver packages "not yet read on this phone"; Qualcomm's package unread | Read on 5 Dec; both driver packages are empty shells (8.5 and 13 KB) |
 | `research/STATE.md` (The phone: `f7 doctor`) | "The GPU clock file (`gpuclk`) and `max_map_count` are not readable over adb … GPU clocks come only from Banana Native's own five-second lines" | Only `gpuclk` and `max_map_count` are refused; `clock_mhz`, `max_clock_mhz`, `temp`, `gpu_busy_percentage`, `gpu_clock_stats` read, and the kit uses them |
+| `research/STATE.md` (GameNative F7 patches) | "0004 (Show CD key) has never run"; patches 0001–0005, "none has run" | 0004 ran on 3 Dec and timed out; 0006 exists, built in `c0115b2` (chain D21.1, D21.3) |
+| `research/STATE.md` (Legacy row; open item 7) | "route C next" | Route C ran on 3 Dec and hung at the web helper; next with GPU acceleration off (chain D21.2, C21.2) |
 | `research/STATE.md` (Not read yet) | The heat table, RAM Plus, report 13's checks and the kernel unread | Read on 3 and 5 Dec; RAM Plus has a storage backing device |
 | `research/STATE.md` (Ocarina row; open items 1, 2, 10) | No cool-start result; run A next; open item 10 a lead | Runs A, A2 and E recorded; run C next; open item 10 closed |
 | `research/STATE.md` (Kit) | "208 tests pass" | 210: tests of `heat check`'s fallback to `clock_mhz` and of its GPU time per step |

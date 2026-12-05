@@ -4,7 +4,7 @@ This folder is the project's reasoning in a form that can be followed step by st
 
 ## How to read it
 
-- Twenty links: 1–9 the reasoning as it ran; 10–19 the research tracks of 2–3 December, one layer each (the phone, GPU and driver, Turnip, Wine and FEX, DXVK, VKD3D-Proton, GameNative's app and settings, Banana Native, Dolphin and the ports); 20 the phone's own runs and reads of 3–5 December. Each link names at its top the links it rests on and leads to.
+- Twenty-one links: 1–9 the reasoning as it ran; 10–19 the research tracks of 2–3 December, one layer each (the phone, GPU and driver, Turnip, Wine and FEX, DXVK, VKD3D-Proton, GameNative, Banana Native, Dolphin and the ports); 20 the phone's runs and reads of 3–5 Dec; 21 the branches merged on 4 Dec. Each link names at its top the links it rests on and leads to.
 - Every line has an ID: **D** data, **L** logic, **C** conclusion, **O** open item; many links also have **S** settings (where each is in the app, and its state: in use, untested, unknown, ruled out, not available), **B** builds (idea, specified, built, run, proven, rejected) and **M** pointers to the detail. `D5.3` is the third data line of link 5. Logic, conclusions, settings and builds name the IDs they follow from, so any of them can be traced back to its evidence.
 - Data carries the research labels: [F7] measured on a Fold 7 (the line says whose when it is not the owner's), [8E] another Snapdragon 8 Elite device, [other] different hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead]. A dash marks a line that records missing data.
 - **Later links overrule earlier ones, and the phone's own logs overrule everything.** An overturned line stays, marked "Replaced by", "Withdrawn" or "Answered by"; each of links 1–8 ends with what later links changed.
@@ -38,7 +38,8 @@ This folder is the project's reasoning in a form that can be followed step by st
 | [17. GameNative's settings](17-gamenative-settings.md) | Which settings matter, where are they, and what are they set to? | No variable or field caps a game, only the FPS limiter (L17.3); five settings were never written down (D17.12, D17.25, D17.28, D17.29) | Both containers start from GameNative's defaults; Target FPS 30; read the five before the next run (C17.1, C17.2, C17.5) |
 | [18. Banana Native](18-banana-native.md) | Which Banana Native, set how, and what does the project's hand-over change? | Recommended picks the system driver on this phone's 0x80320027 (D18.12), and 891.14 is not shown faster (D18.17); no warm-up has finished (D18.32); the next release installs as a new app under a new key (D18.3); the app is GPL-3.0-or-later as a whole (D18.37) | System driver, Recommended then C6.2's profile; a new cache's first session is a warm-up, never a test; back up saves and export the pack before the key change; publish each F7 APK with its source (C18.1–C18.3, C18.5, C18.6) |
 | [19. Dolphin and ports](19-dolphin-and-native-ports.md) | How should NFL Street and Ship of Harkinian run? | Dolphin 2609b is the first with the colour work-around, whose gate covers this driver; whether this driver shows the bug is unknown (D19.2, L19.1); no Dolphin figure comes from a bare 8 Elite phone (L19.9) | Dolphin 2609b or newer on the system driver, Turnip last; 60 fps has no basis yet (C19.1, C19.3, C19.6) |
-| [20. The phone's runs and reads](20-phone-runs-and-reads.md) | What did the phone show on 3–5 Dec? | 0.70 is 36 °C; bare runs hit severe in 3 min (D20.1, D20.4); cooled, the porch still ran 12 fps (D20.5); adb reads the GPU clock (D20.11) | Start at 0.55; run C; GPU clock over adb (C20.1–C20.3) |
+| [20. The phone's runs and reads](20-phone-runs-and-reads.md) | What did the phone show on 3–5 Dec? | 0.70 is 36 °C; bare runs hit severe in 3 min (D20.1, D20.4); cooled, the porch ran 12 fps (D20.5) | Start at 0.55; run C; GPU clock over adb (C20.1–C20.3) |
+| [21. Merged branches](21-merged-branches-4-dec.md) | What did the 4 Dec branches find? | Show CD key timed out (D21.1); route C hung at the web helper (D21.2); maps have room (D21.5) | Tap again with logcat; GPU acceleration off; hold the firmware (C21.1–C21.4) |
 
 ## Tracing one question
 
@@ -55,14 +56,11 @@ This folder is the project's reasoning in a form that can be followed step by st
 | Why keep the firmware? | D10.1, D10.4, D10.5 → L10.2 → C10.1; D5.16 → L10.3; D10.54 → C10.1; L11.14 → C11.2 |
 | What caps GTA V's frame rate? | D16.15, D17.8 → L14.13 → C14.5; L17.3 → C17.2 |
 | Why not build our own translator or one big app? | D1.6 → L1.4 → C1.4; D4.2, D4.23 → L4.12 → C4.1; D4.4, D4.5 → L4.4 → C4.2 |
-| Why is a run from a warm start worthless? | D5.6, D5.7 → L5.3 → C5.1 |
 | What must a start look like? | D5.14, D5.18, D5.22 → L5.9; D5.16, D5.22–D5.24 → L5.20 → C5.7 → O9.1 |
 | How is a 30 fps floor proven? | D7.9, D7.16, D7.33 → L7.6 → D7.14, D7.15, D7.35 → L7.11 → C7.6 → O9.6 |
 | Why cap GTA V at 30 and not 40? | D5.8 → L7.2 → L7.13; D7.25 → L7.15; D7.5, D7.6 → L7.20 → C7.3; D7.36 → L7.28 |
-| Does a 30 cap drop Ocarina to 20? | D7.33, D7.34 → L7.1 → C7.1 |
 | Why 2.0 GHz on a cool phone? | D5.42, D5.48, D5.49 → L5.26 → L5.20 → C5.13 |
 | Why does the heat step sit at 0.80? | D5.14, D5.18, D5.3 → L5.6; D5.38, D5.40, D5.42 → L5.22 → C5.3 → O9.1 |
-| Why did the GPU sit at its cap in menus? | D5.13, D5.50 → L5.5 → C5.2; D11.50 → L11.11; D18.24 → S18.7 |
 | What does run A decide? | D5.30, D5.54 → L5.28 → O9.2 |
 | How is 30 fps paced on Android 16? | D11.28, D18.30 → L11.13 → C11.9; D18.41, D7.33 → B18.9 |
 | Why not A/B Enhanced on Valve's 11.0-3? | D15.28, D15.29, D15.43 → L15.18 → S15.14, C4.9 |
