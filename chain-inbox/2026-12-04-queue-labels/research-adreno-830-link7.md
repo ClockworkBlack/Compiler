@@ -8,7 +8,7 @@ Every fact in this section is already in the chain or staged: the 50 ms busy bur
 
 | Section | Source | Staged as | Already in the chain |
 |---|---|---|---|
-| Inferences | [adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), "Inferences" | nothing new: the burst rule is D11.9, the two ceilings D11.10 and D5.19 (a user `max_pwrlevel` cap lowers only the clock now), `mod_percent` staged as XOD6, the GMU profile's units as UFD8 and UFO2 | D11.9, D11.10, D5.19, D11.50 |
+| Inferences | [adreno-830/notes/performance-power-observability](../../research/adreno-830/notes/performance-power-observability.md), "DCVS and the power machinery that sets the clock", under Inferences | nothing new: the burst rule is D11.9, the two ceilings D11.10 and D5.19 (a user `max_pwrlevel` cap lowers only the clock now), `mod_percent` staged as XOD6, the GMU profile's units as UFD8 and UFO2 | D11.9, D11.10, D5.19, D11.50 |
 
 ## Data
 

@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 5; cited by the chain: 5; not cited: 0.
 - Sections: 58; in the chain: 40; not cited yet: 18.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 5 need a label first, 10 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 0 need a label first, 15 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -95,7 +95,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Corrections to the deep-research report | D16.3, D17.22 |
 | 4. Newest versions on 2 December 2026 | D13.11, D13.14, M13.2 |
 | 5. Files in this folder | **not cited yet** |
-| 6. How this was checked | **not cited yet** |
+| 6. How this was checked | **not cited yet**; staged as research-13-wine-proton-link13-01 |
 
 ### sources.md
 
@@ -106,8 +106,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Read directly from git | D13.9, M13.10 |
-| Release pages, documentation and vendor pages | **not cited yet** |
-| News and user reports | **not cited yet** |
-| Repository sources relied on | **not cited yet** |
-| Added for 03 (read 3 December 2026, 02:00–03:00 UTC) | **not cited yet** |
+| Release pages, documentation and vendor pages | **not cited yet**; staged as HD74, NPD3 |
+| News and user reports | **not cited yet**; staged as KCD1, NQD1, NQD2 |
+| Repository sources relied on | **not cited yet**; staged as research-13-wine-proton-link13-01 |
+| Added for 03 (read 3 December 2026, 02:00–03:00 UTC) | **not cited yet**; staged as NPD1, NPD2 |
 | Could not be read | D13.22 |

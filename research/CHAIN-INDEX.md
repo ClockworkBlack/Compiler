@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 14; cited by the chain: 10; not cited: 4.
 - Sections: 245; in the chain: 93; not cited yet: 152.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 2 ready to fold in, 1 need a label first, 140 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 2 ready to fold in, 0 need a label first, 141 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -176,12 +176,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.3 Day-one expectation for a recompile released next month (estimate) | **not cited yet**; staged as research-link1 |
 | 4. Option-by-option evaluation | (inside it) |
 | · 4a. Windows ARM64 / ARM64EC builds in ARM64EC Wine (deepest analysis) | D2.22, M2.1 |
-| · 4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue) | **not cited yet**; staged as KFD5, KFD6, KFD7, KHD1 … |
-| · 4c. Installing existing native APKs | **not cited yet**; staged as KFD5, KFD6, KFD7, KHD1 … |
+| · 4b. Porting upstream to Android yourself (NDK + SDL + RT64 Vulkan / ReXGlue) | **not cited yet**; staged as UZD24, UZD25 |
+| · 4c. Installing existing native APKs | **not cited yet**; staged as KHD1, KHD2, KHD3 |
 | · 4d. Linux ARM64 builds in Termux:X11 + Turnip | D2.25 |
 | · 4e. Baseline: the Windows x64 build in GameNative (FEX/Box64) | D2.30 |
-| · 4f. Anything newer or better | **not cited yet**; staged as KFD5, KFD6, KFD7, KHD1 … |
-| · 4g. Summary comparison | **not cited yet**; staged as KFD5, KFD6, KFD7, KHD1 … |
+| · 4f. Anything newer or better | **not cited yet**; staged as KFD5, KFD6, KFD7 |
+| · 4g. Summary comparison | **not cited yet**; staged as research-link2 |
 | 5. Graphics compatibility across paths | D2.31 |
 | 6. The tool: architecture, components and roadmap | (inside it) |
 | · 6.1 Pipeline | **not cited yet**; staged as research-link16-01 |
@@ -296,13 +296,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Hardware, Silicon, and OS Constraints Audit on SM-F966U1 | **not cited yet**; staged as HD18, KBD22, KBD23, KGD8 … |
+| Hardware, Silicon, and OS Constraints Audit on SM-F966U1 | **not cited yet**; staged as HD18, KBD22, KBD23, KLD3 … |
 | · 1. Oryon V2 CPU Microarchitecture: ARMv8.7-A Without SVE or SVE2 | **not cited yet**; staged as UYD2 |
-| · 2. Permanent Non-Root Lockdown and Android 16 Userspace Rules | **not cited yet**; staged as KBD22, KBD23, KGD8 |
+| · 2. Permanent Non-Root Lockdown and Android 16 Userspace Rules | **not cited yet**; staged as KBD22, KBD23 |
 | · 3. Unified Memory Split (12 GB vs. 16 GB SKUs) and the 4.2 mm Thermal Envelope | **not cited yet**; staged as HD18, KLD3 |
 | Workload-Specific Execution Blueprints for the Three Flagship Titles | **not cited yet**; staged as KDD22, KDD23, KDD24, KDD25 … |
 | · 1. Ocarina of Time (Switch 2 Remake — Title ID 0400486024DEC000) | **not cited yet**; staged as KDD22, KDD23, KDD24, KDD25 … |
-| · 2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod) | **not cited yet** |
+| · 2. NFL Street Reborn (GameCube GN7E69 Overhaul Mod) | **not cited yet**; staged as KGD8 |
 | · 3. Grand Theft Auto V (Legacy DX11 vs. Enhanced DX12) | **not cited yet**; staged as TUD17, UYD6, UYD7 |
 | Engineering the Bleeding-Edge Windows and Graphics Stack on SM-F966U1 | **not cited yet**; staged as KED14, KED15, KED16, TVD9 … |
 | · 1. Bionic Proton 11 ARM64X and FEXCore 2611 vs. Legacy PRoot/glibc | **not cited yet**; staged as TVD9, UYD3, UYD5 |

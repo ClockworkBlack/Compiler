@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 9; cited by the chain: 0; not cited: 9.
 - Sections: 37; in the chain: 0; not cited yet: 37.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/memory-maps`): 0 ready to fold in, 9 need a label first, 25 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/memory-maps`): 0 ready to fold in, 0 need a label first, 34 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -52,7 +52,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Lines that are not maps | **not cited yet**; staged as YPD11, YPD12 |
 | 5. What happens at the limit | **not cited yet**; staged as YPD13 |
 | 6. How to measure it: f7-maplimit | **not cited yet**; staged as YPD14 |
-| 7. What could change it | **not cited yet** |
+| 7. What could change it | **not cited yet**; staged as YPD7 |
 
 ### 03-the-fold-7-map-budget.md
 
@@ -62,8 +62,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The six readings | **not cited yet** |
-| 2. What the 31,694 lines were at the end | **not cited yet** |
+| 1. The six readings | **not cited yet**; staged as NFD2 |
+| 2. What the 31,694 lines were at the end | **not cited yet**; staged as NFD1 |
 | 3. What each new thing costs, on this phone | **not cited yet**; staged as YQD3, YQD4 |
 | 4. The other Fold 7 sessions of 1 December | **not cited yet**; staged as YPD15 |
 | 5. The same game on other phones | **not cited yet**; staged as YRD9 |
@@ -91,7 +91,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The answer | **not cited yet**; staged as YPD7 |
-| What to do | **not cited yet** |
+| What to do | **not cited yet**; staged as YPD14 |
 | Files | **not cited yet** |
 | How this folder fits the repository | **not cited yet**; staged as YPD16 |
 
@@ -121,11 +121,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The owner's phone [F7] | **not cited yet** |
-| Test machines [other] | **not cited yet** |
-| Linux and Android's kernel [doc] | **not cited yet** |
-| Android's policy and startup [doc] | **not cited yet** |
-| Android's allocator, Scudo [doc] | **not cited yet** |
+| The owner's phone [F7] | **not cited yet**; staged as YPD3 |
+| Test machines [other] | **not cited yet**; staged as NGD1, NGD2 |
+| Linux and Android's kernel [doc] | **not cited yet**; staged as NFD3 |
+| Android's policy and startup [doc] | **not cited yet**; staged as YPD9 |
+| Android's allocator, Scudo [doc] | **not cited yet**; staged as NFD4 |
 | Vulkan [doc] | **not cited yet** |
 | Banana Native upstream [doc], [8E], [report] | **not cited yet**; staged as YOD1, YOD2 |
 | This repository's earlier work | **not cited yet** |

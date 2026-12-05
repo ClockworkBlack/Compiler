@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 19; cited by the chain: 15; not cited: 4.
 - Sections: 425; in the chain: 153; not cited yet: 272.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 101 need a label first, 128 staged in `chain-inbox/` (read, waiting to be folded in), 43 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 0 need a label first, 254 staged in `chain-inbox/` (read, waiting to be folded in), 18 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -163,16 +163,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Switch emulators, and what carries over to Banana Native | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Winlator, GameNative, GameHub and DroidDeck (Windows games, GTA V) | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Switch emulators, and what carries over to Banana Native | **not cited yet**; staged as UED3, UQD2, UQL1, XTD4 … |
+| · Takeaway | **not cited yet**; staged as UED3, UQD2, UQL1, XTD4 … |
+| · Cited Findings | **not cited yet**; staged as UED3, UQD2, UQL1, XTD4 … |
+| · Inferences | **not cited yet**; staged as UED3, UQD2, UQL1, XTD4 … |
+| · Gaps | **not cited yet**; staged as UED3, UQD2, UQL1, XTD4 … |
+| Winlator, GameNative, GameHub and DroidDeck (Windows games, GTA V) | **not cited yet**; staged as UED6, UED9, UND1, UNL1 |
+| · Takeaway | **not cited yet**; staged as UED6, UED9, UND1, UNL1 |
+| · Cited Findings | **not cited yet**; staged as UED6, UED9, UND1, UNL1 |
+| · Inferences | **not cited yet**; staged as UED6, UED9, UND1, UNL1 |
+| · Gaps | **not cited yet**; staged as UED6, UED9, UND1, UNL1 |
 | Other emulators that show driver behaviour, and Ship of Harkinian | D19.33, D19.50 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
@@ -200,36 +200,36 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | **not cited yet**; staged as UED18, UED19, UED20, UED21 … |
 | Timeline, 4 September to 3 December 2026 | **not cited yet**; staged as UED5 |
 | Forward look, to about March 2027 | **not cited yet**; staged as UED5, ULD1, ULD2, ULD3 |
-| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as QYD4, TTD15, UED18, UED22 … |
-| · Takeaway | **not cited yet**; staged as UED18, UED25, UED28, UED35 … |
-| · Cited Findings | **not cited yet**; staged as QYD4, TTD15, UED18, UED22 … |
-| · Inferences | **not cited yet**; staged as UED25, UEL2, UFD12, research-adreno-830-link10-01 … |
-| · Gaps | **not cited yet**; staged as UED35, research-adreno-830-link10-01, research-adreno-830-link11-01 |
-| 2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 4. Mesa and Turnip | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 5. Translation layers and the apps | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 6. The bleeding edge: driver families, extractions, extensions, profiling tools | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| 1. Qualcomm: the Summit, official drivers, upstream work, and what newer chips have | **not cited yet**; staged as UED18, UEL2, research-adreno-830-link11-01 |
+| · Takeaway | **not cited yet**; staged as UED18 |
+| · Cited Findings | **not cited yet**; staged as UED18 |
+| · Inferences | **not cited yet**; staged as UEL2 |
+| · Gaps | **not cited yet**; staged as research-adreno-830-link11-01 |
+| 2. Samsung: One UI 9, One UI 9.5 and the newest Fold 7 firmware | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| · Takeaway | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| · Cited Findings | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| · Inferences | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| · Gaps | **not cited yet**; staged as UED22, ULD4, ULD5, ULD6 … |
+| 3. Google and Android 17: graphics changes, QPR3 and the custom-driver crash | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| · Takeaway | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| · Cited Findings | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| · Inferences | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| · Gaps | **not cited yet**; staged as TTD15, UED25, UWD1, UWD2 … |
+| 4. Mesa and Turnip | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| · Takeaway | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| · Cited Findings | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| · Inferences | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| · Gaps | **not cited yet**; staged as UED28, research-adreno-830-link11-01, research-adreno-830-link12-01 |
+| 5. Translation layers and the apps | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| · Takeaway | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| · Cited Findings | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| · Inferences | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| · Gaps | **not cited yet**; staged as QYD4, USD1, USD2, USD3 … |
+| 6. The bleeding edge: driver families, extractions, extensions, profiling tools | **not cited yet**; staged as UED35, UFD12 |
+| · Takeaway | **not cited yet**; staged as UED35, UFD12 |
+| · Cited Findings | **not cited yet**; staged as UED35, UFD12 |
+| · Inferences | **not cited yet**; staged as UED35, UFD12 |
+| · Gaps | **not cited yet**; staged as UED35, UFD12 |
 | What the Fold 7 can use | **not cited yet**; staged as UED23, UFD13 |
 | Contradictions with the repository | **not cited yet**; staged as UED5 |
 | Dead ends | **not cited yet**; staged as research-adreno-830-link11-02 |
@@ -245,31 +245,31 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary | **not cited yet**; staged as UFD3 |
-| Benchmarks: the Fold 7 and the other "for Galaxy" phones against standard 8 Elite phones | **not cited yet**; staged as GD71, HD54, TND9, UFD1 … |
-| · Takeaway | **not cited yet**; staged as XOD2, research-adreno-830-link11-02, research-adreno-830-link5-01 |
-| · Cited Findings | **not cited yet**; staged as GD71, HD54, TND9, UFD10 … |
-| · Inferences | **not cited yet**; staged as UFD1, UFD2, UFD8, XMD3 … |
-| · Gaps | **not cited yet**; staged as UFD14, UFD15, XOD4, research-adreno-830-link10-01 … |
-| Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| DCVS and the power machinery that sets the clock | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Reading the GPU without root over adb | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| The kit: what it reads now and what it could add | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Benchmarks: the Fold 7 and the other "for Galaxy" phones against standard 8 Elite phones | **not cited yet**; staged as TND9, UFD1, ULD10, ULD7 … |
+| · Takeaway | **not cited yet**; staged as research-adreno-830-link11-02 |
+| · Cited Findings | **not cited yet**; staged as TND9, ULD10, ULD7, ULD8 … |
+| · Inferences | **not cited yet**; staged as UFD1 |
+| · Gaps | **not cited yet**; staged as XOD4 |
+| Power and efficiency: watts, per-step energy, and the Adreno 750 and 840 | **not cited yet**; staged as GD71, UFD14, UFD2, ULD11 … |
+| · Takeaway | **not cited yet**; staged as GD71, UFD14, UFD2, ULD11 … |
+| · Cited Findings | **not cited yet**; staged as GD71, UFD14, UFD2, ULD11 … |
+| · Inferences | **not cited yet**; staged as GD71, UFD14, UFD2, ULD11 … |
+| · Gaps | **not cited yet**; staged as GD71, UFD14, UFD2, ULD11 … |
+| DCVS and the power machinery that sets the clock | **not cited yet**; staged as UFD3, UFD4, UFD5, UFD6 … |
+| · Takeaway | **not cited yet**; staged as UFD3, UFD4, UFD5, UFD6 … |
+| · Cited Findings | **not cited yet**; staged as UFD3, UFD4, UFD5, UFD6 … |
+| · Inferences | **not cited yet**; staged as UFD3, UFD4, UFD5, UFD6 … |
+| · Gaps | **not cited yet**; staged as UFD3, UFD4, UFD5, UFD6 … |
+| Reading the GPU without root over adb | **not cited yet**; staged as HD54, UFD10, UFD11, UFD15 … |
+| · Takeaway | **not cited yet**; staged as HD54, UFD10, UFD11, UFD15 … |
+| · Cited Findings | **not cited yet**; staged as HD54, UFD10, UFD11, UFD15 … |
+| · Inferences | **not cited yet**; staged as HD54, UFD10, UFD11, UFD15 … |
+| · Gaps | **not cited yet**; staged as HD54, UFD10, UFD11, UFD15 … |
+| The kit: what it reads now and what it could add | **not cited yet**; staged as research-adreno-830-link11-02, research-adreno-830-link11-03 |
+| · Takeaway | **not cited yet**; staged as research-adreno-830-link11-02, research-adreno-830-link11-03 |
+| · Cited Findings | **not cited yet**; staged as research-adreno-830-link11-02, research-adreno-830-link11-03 |
+| · Inferences | **not cited yet**; staged as research-adreno-830-link11-02, research-adreno-830-link11-03 |
+| · Gaps | **not cited yet**; staged as research-adreno-830-link11-02, research-adreno-830-link11-03 |
 | Claims | **not cited yet**; staged as UGD1, UGD10, UGD11, UGD12 … |
 | Benchmark tables | **not cited yet**; staged as UGD21, UGD22, UGD23 |
 | Power and efficiency table | **not cited yet**; staged as XOD2, XOD3 |
@@ -291,51 +291,51 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Summary (most useful first) | **not cited yet**; staged as ULD13, ULD14, ULD15 |
-| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | **not cited yet**; staged as HAD7, QYD9, TAD26, TXD8 … |
-| · Takeaway | **not cited yet**; staged as TAD26, UEL2, UGD25, UGD28 … |
-| · Cited Findings | **not cited yet**; staged as HAD7, QYD9, TAD26, TXD8 … |
-| · Inferences | **not cited yet**; staged as UGD26, UGD27, UGD35, UGD36 … |
-| · Gaps | **not cited yet**; staged as UGD38, UGO4, UHD3, UMO3 … |
-| Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Q1. SGSR 1 and SGSR 2: what they are, licence, cost on Adreno, who integrates them | **not cited yet**; staged as TXD8, UGD25, UGD26, UGD27 … |
+| · Takeaway | **not cited yet**; staged as UGD25, UGD28 |
+| · Cited Findings | **not cited yet**; staged as TXD8, UQD3, UQD4, UQD5 … |
+| · Inferences | **not cited yet**; staged as UGD26, UGD27 |
+| · Gaps | **not cited yet**; staged as UGO4 |
+| Q2. AFME on the 8 Elite: version, who can turn it on, does Samsung use it | **not cited yet**; staged as UGD29, UGD30, UGD31, UMD1 … |
+| · Takeaway | **not cited yet**; staged as UGD29, UGD30, UGD31, UMD1 … |
+| · Cited Findings | **not cited yet**; staged as UGD29, UGD30, UGD31, UMD1 … |
+| · Inferences | **not cited yet**; staged as UGD29, UGD30, UGD31, UMD1 … |
+| · Gaps | **not cited yet**; staged as UGD29, UGD30, UGD31, UMD1 … |
+| Q3. Other Snapdragon Elite Gaming features: real APIs against OEM-only | **not cited yet**; staged as UEL2, UGD32, UGD33, UGD34 … |
+| · Takeaway | **not cited yet**; staged as UEL2, UGD32, UGD33, UGD34 … |
+| · Cited Findings | **not cited yet**; staged as UEL2, UGD32, UGD33, UGD34 … |
+| · Inferences | **not cited yet**; staged as UEL2, UGD32, UGD33, UGD34 … |
+| · Gaps | **not cited yet**; staged as UEL2, UGD32, UGD33, UGD34 … |
 | Q4. Samsung, One UI 8.0 against 8.5: Game Booster, Game Booster+, GOS, Developer options, refresh rate | D5.45 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Q5b. The Game Mode API and adb shell cmd game | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Q5a. ADPF: hint sessions, GPU work duration, CPU and GPU headroom | **not cited yet**; staged as TAD26, UGD36, UGD37, UGD38 … |
+| · Takeaway | **not cited yet**; staged as TAD26, UGD36, UGD37, UGD38 … |
+| · Cited Findings | **not cited yet**; staged as TAD26, UGD36, UGD37, UGD38 … |
+| · Inferences | **not cited yet**; staged as TAD26, UGD36, UGD37, UGD38 … |
+| · Gaps | **not cited yet**; staged as TAD26, UGD36, UGD37, UGD38 … |
+| Q5b. The Game Mode API and adb shell cmd game | **not cited yet**; staged as QYD9, UMO3, UPD3, UPD4 … |
+| · Takeaway | **not cited yet**; staged as QYD9, UMO3, UPD3, UPD4 … |
+| · Cited Findings | **not cited yet**; staged as QYD9, UMO3, UPD3, UPD4 … |
+| · Inferences | **not cited yet**; staged as QYD9, UMO3, UPD3, UPD4 … |
+| · Gaps | **not cited yet**; staged as QYD9, UMO3, UPD3, UPD4 … |
+| Q5c. Frame rate and refresh: setFrameRate, adaptive refresh rate, Swappy, display timing, present timing | **not cited yet**; staged as HAD7, UHD1, UHD2, UHD3 … |
+| · Takeaway | **not cited yet**; staged as HAD7, UHD1, UHD2, UHD3 … |
+| · Cited Findings | **not cited yet**; staged as HAD7, UHD1, UHD2, UHD3 … |
+| · Inferences | **not cited yet**; staged as HAD7, UHD1, UHD2, UHD3 … |
+| · Gaps | **not cited yet**; staged as HAD7, UHD1, UHD2, UHD3 … |
 | Q5d. The swapchain: present modes, pre-rotation, panel orientation, overlays, 10-bit and HDR | D19.25, D19.51 |
 | · Takeaway | (by its parent section) |
 | · Cited Findings | (by its parent section) |
 | · Inferences | (by its parent section) |
 | · Gaps | (by its parent section) |
-| Q6. ANGLE on Samsung: can the owner switch an app to it, and would it help? | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| Q6. ANGLE on Samsung: can the owner switch an app to it, and would it help? | **not cited yet**; staged as UPD6, UTD1, UTD2, UTD3 … |
+| · Takeaway | **not cited yet**; staged as UPD6, UTD1, UTD2, UTD3 … |
+| · Cited Findings | **not cited yet**; staged as UPD6, UTD1, UTD2, UTD3 … |
+| · Inferences | **not cited yet**; staged as UPD6, UTD1, UTD2, UTD3 … |
+| · Gaps | **not cited yet**; staged as UPD6, UTD1, UTD2, UTD3 … |
 | Claims table | **not cited yet**; staged as ULD13, ULD18, ULD19, ULD20 … |
 | Inventory table | **not cited yet**; staged as ULD13 |
 | What the Fold 7 can use | **not cited yet**; staged as research-adreno-830-link19-01 |
@@ -361,51 +361,51 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values) | **not cited yet**; staged as UND2, UND3, UND4 |
 | · Table 5. Waves in flight per SP against registers used (inferred from Mesa's formula) | D11.38 |
 | · Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated) | **not cited yet**; staged as UHD14 |
-| 1. Identity and naming | **not cited yet**; staged as TXD16, UHD15, UHD16, UHD17 … |
-| · Takeaway | **not cited yet**; staged as UHD18, UHD36, UHD37, UHD4 … |
-| · Cited Findings | **not cited yet**; staged as UHD15, UHD16, UHD17, UHD18 … |
-| · Inferences | **not cited yet**; staged as TXD16, UHD34, UHD35, UJD17 … |
-| · Gaps | **not cited yet**; staged as UJD11, UJD7, WID23, WQD12 … |
-| 2. Organization: slices, shader processors, waves, registers, ALUs | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 3. Command processor, AQE, GMU and power features | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 5. Memory system: UBWC, system cache, DRAM, addresses | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 7. Peak rates at 1.2 GHz | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85 | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
-| 9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size | **not cited yet** |
-| · Takeaway | **not cited yet** |
-| · Cited Findings | **not cited yet** |
-| · Inferences | **not cited yet** |
-| · Gaps | **not cited yet** |
+| 1. Identity and naming | **not cited yet**; staged as UHD15, UHD16, UHD17, XAD5 … |
+| · Takeaway | **not cited yet**; staged as research-adreno-830-link11-04 |
+| · Cited Findings | **not cited yet**; staged as UHD15, UHD16, UHD17 |
+| · Inferences | **not cited yet**; staged as XAD5 |
+| · Gaps | **not cited yet**; staged as XOD15 |
+| 2. Organization: slices, shader processors, waves, registers, ALUs | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
+| · Takeaway | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
+| · Cited Findings | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
+| · Inferences | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
+| · Gaps | **not cited yet**; staged as TXD16, UHD18, UHD19, UHD20 … |
+| 3. Command processor, AQE, GMU and power features | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| · Takeaway | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| · Cited Findings | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| · Inferences | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| · Gaps | **not cited yet**; staged as UHD25, UHD26, UHD27, UHD28 … |
+| 4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
+| · Takeaway | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
+| · Cited Findings | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
+| · Inferences | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
+| · Gaps | **not cited yet**; staged as UHD32, UHD34, UHD35, UHD4 … |
+| 5. Memory system: UBWC, system cache, DRAM, addresses | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| · Takeaway | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| · Cited Findings | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| · Inferences | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| · Gaps | **not cited yet**; staged as UHD36, UHD37, UJD1, UJD2 … |
+| 6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| · Takeaway | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| · Cited Findings | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| · Inferences | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| · Gaps | **not cited yet**; staged as UJD10, UJD11, UJD12, UJD13 … |
+| 7. Peak rates at 1.2 GHz | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| · Takeaway | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| · Cited Findings | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| · Inferences | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| · Gaps | **not cited yet**; staged as UJD14, UJD15, UJD16, UJD17 … |
+| 8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85 | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| · Takeaway | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| · Cited Findings | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| · Inferences | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| · Gaps | **not cited yet**; staged as UJD18, UJD19, UJD20, UJD21 … |
+| 9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
+| · Takeaway | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
+| · Cited Findings | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
+| · Inferences | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
+| · Gaps | **not cited yet**; staged as UND2, UND3, WQD10, research-adreno-830-link11-05 |
 | What the Fold 7 can use | **not cited yet**; staged as XOD11 |
 | Contradictions with the repository | **not cited yet**; staged as UJD25, UJD26 |
 | Dead ends | **not cited yet**; staged as UKD1, UKD2, UKD3 |
@@ -432,14 +432,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · Ray tracing, presentation and vendor | (by its parent section) |
 | · Textures | (by its parent section) |
 | Other tables | (inside it) |
-| · Stock driver builds on Adreno 830 phones, oldest first | **not cited yet**; staged as UKD4, UKD5, UKD6 |
+| · Stock driver builds on Adreno 830 phones, oldest first | **not cited yet**; staged as UKD4, UKD5, UKD6, UKD7 … |
 | · Limits | D11.21, D11.22 |
-| · Memory | **not cited yet** |
-| · Formats (.64.8; .39 inferred the same, claim 17) | **not cited yet**; staged as UKD9 |
+| · Memory | **not cited yet**; staged as UKD7, UKD8 |
+| · Formats (.64.8; .39 inferred the same, claim 17) | **not cited yet**; staged as UKD7, UKD8, UKD9 |
 | · The VK_QCOM extensions | D11.20 |
 | · What each project does about Qualcomm's driver, and whether it applies to .39 | D11.43 |
-| · Driver defects reported in 2026 on Samsung's newer builds | **not cited yet**; staged as UKD10, UKD11 |
-| · The update path | **not cited yet**; staged as research-adreno-830-link10-02 |
+| · Driver defects reported in 2026 on Samsung's newer builds | **not cited yet**; staged as UKD10, UKD11, UKD7, UKD8 |
+| · The update path | **not cited yet**; staged as UKD7, UKD8, research-adreno-830-link10-02 |
 | What the Fold 7 can use | **not cited yet**; staged as QVD2 |
 | Contradictions with the repository | **not cited yet**; staged as research-adreno-830-link11-06 |
 | Dead ends | **not cited yet**; staged as ZID12 |

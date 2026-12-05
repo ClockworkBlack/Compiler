@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 14; cited by the chain: 11; not cited: 3.
 - Sections: 111; in the chain: 20; not cited yet: 91.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 9 need a label first, 80 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 89 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -205,7 +205,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Per game, through the Vulkan lens | **not cited yet**; staged as research-vulkan-link11-03 |
 | 4. New A/B tests worth adding | M17.9 |
 | 5. What not to do | **not cited yet**; staged as research-vulkan-link11-03 |
-| 6. Watch list | **not cited yet** |
+| 6. Watch list | **not cited yet**; staged as NHD1, NHD2 |
 
 ### README.md
 
@@ -218,7 +218,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | The findings that matter most | **not cited yet**; staged as ZKD2 |
 | Files | **not cited yet** |
 | Labels | **not cited yet** |
-| How this was done | **not cited yet** |
+| How this was done | **not cited yet**; staged as research-vulkan-link11-04 |
 
 ### claims-ledger.md
 
@@ -244,10 +244,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Primary sources read locally (cloned from GitHub on 2 December 2026) | **not cited yet** |
-| Khronos and LunarG | **not cited yet** |
-| Drivers | **not cited yet** |
-| Translation layers and Valve | **not cited yet** |
-| Android and Qualcomm | **not cited yet** |
-| Shaders, ML and tools | **not cited yet** |
-| The repository's own evidence | **not cited yet** |
+| Primary sources read locally (cloned from GitHub on 2 December 2026) | **not cited yet**; staged as NMD1 |
+| Khronos and LunarG | **not cited yet**; staged as NHD2 |
+| Drivers | **not cited yet**; staged as ZID5 |
+| Translation layers and Valve | **not cited yet**; staged as NLD1 |
+| Android and Qualcomm | **not cited yet**; staged as research-vulkan-link11-04 |
+| Shaders, ML and tools | **not cited yet**; staged as NHD2 |
+| The repository's own evidence | **not cited yet**; staged as research-vulkan-link11-04 |

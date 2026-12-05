@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 9; cited by the chain: 8; not cited: 1.
 - Sections: 55; in the chain: 34; not cited yet: 21.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-fold7-firmware-and-android`): 0 ready to fold in, 8 need a label first, 10 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-fold7-firmware-and-android`): 0 ready to fold in, 0 need a label first, 18 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -50,7 +50,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2.6 The foldable parts | D10.25, D10.26, D16.30 |
 | 2.7 One UI's layers | **not cited yet**; staged as XFD5 |
 | 2.8 The app sandbox, and what it means for emulators and translators | D13.30, D13.31, D16.29, M16.12 |
-| 2.9 Stack map | **not cited yet** |
+| 2.9 Stack map | **not cited yet**; staged as NND1, NND2 |
 
 ### 03-how-it-is-programmed.md
 
@@ -63,7 +63,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3.1 Languages and hardening | **not cited yet**; staged as research-13-fold7-firmware-and-android-link10 |
 | 3.2 Build systems | **not cited yet**; staged as XFD8 |
 | 3.3 Toolchains and compilers | D10.21, D10.22, M10.6 |
-| 3.4 How Samsung maintains the firmware | **not cited yet** |
+| 3.4 How Samsung maintains the firmware | **not cited yet**; staged as NND3 |
 | 3.5 Kernel programming on this phone (study only) | **not cited yet**; staged as research-13-fold7-firmware-and-android-link10 |
 
 ### 04-coding-for-it.md
@@ -131,7 +131,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Bottom line | M10.1 |
 | 2. Other corrections and findings that matter | **not cited yet**; staged as XFD7, XFD9 |
 | 3. Files | **not cited yet** |
-| 4. What the owner can do with this | **not cited yet** |
+| 4. What the owner can do with this | **not cited yet**; staged as research-13-fold7-firmware-and-android-link10-01 |
 | 5. Labels | **not cited yet** |
 
 ### sources.md
@@ -142,9 +142,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The phone's own data, in this repository | **not cited yet** |
-| Samsung | **not cited yet** |
-| Firmware trackers and device databases | **not cited yet** |
-| News and community reports | **not cited yet** |
+| The phone's own data, in this repository | **not cited yet**; staged as research-13-fold7-firmware-and-android-link10-01 |
+| Samsung | **not cited yet**; staged as NND4, NND5, NND6, NND7 … |
+| Firmware trackers and device databases | **not cited yet**; staged as NND10, NND9 |
+| News and community reports | **not cited yet**; staged as NND11, NND12, NND13, NND14 … |
 | Source code | **not cited yet** |
-| Documentation | **not cited yet** |
+| Documentation | **not cited yet**; staged as research-13-fold7-firmware-and-android-link10-01 |

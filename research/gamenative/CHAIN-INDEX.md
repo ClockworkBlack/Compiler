@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 10; cited by the chain: 9; not cited: 1.
 - Sections: 76; in the chain: 40; not cited yet: 36.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 0 ready to fold in, 9 need a label first, 25 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 0 ready to fold in, 0 need a label first, 34 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -156,10 +156,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short answer | **not cited yet**; staged as YMD8 |
-| Reports | **not cited yet** |
+| Reports | **not cited yet**; staged as research-gamenative-link16-01 |
 | How sure is this | **not cited yet**; staged as research-gamenative-link16 |
-| What this changes in the earlier reports | **not cited yet** |
-| Next steps | **not cited yet** |
+| What this changes in the earlier reports | **not cited yet**; staged as NBD1 |
+| Next steps | **not cited yet**; staged as research-gamenative-link16-01 |
 
 ### sources.md
 
@@ -169,12 +169,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Checked by running something | **not cited yet** |
+| Checked by running something | **not cited yet**; staged as research-gamenative-link16-01 |
 | Releases and builds | D16.2 |
 | GameNative pull requests cited | D16.26, M16.5 |
 | Source files read (GameNative, 645da3f) | **not cited yet** |
-| GameNative's other repositories and site | **not cited yet** |
-| Upstream components | **not cited yet** |
-| Drivers | **not cited yet** |
-| Qualcomm, the developer, the phone | **not cited yet** |
-| This repository | **not cited yet** |
+| GameNative's other repositories and site | **not cited yet**; staged as YMD8 |
+| Upstream components | **not cited yet**; staged as XLD5 |
+| Drivers | **not cited yet**; staged as KED5, NED1, NED2, NED3 |
+| Qualcomm, the developer, the phone | **not cited yet**; staged as YMD7 |
+| This repository | **not cited yet**; staged as research-gamenative-link13-01 |
