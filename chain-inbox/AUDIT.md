@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 138; pass: 138; fail: 0.
-- Lines that touch an existing chain line (compare them first): 15.
+- Staged lines: 150; pass: 150; fail: 0.
+- Lines that touch an existing chain line (compare them first): 18.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -15,16 +15,19 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | MD10 | `chain-inbox/2026-12-04-merged-branches/README.md:20` | touches C11.5: compare before folding in |
 | MD11 | `chain-inbox/2026-12-04-merged-branches/README.md:21` | touches D5.5, D7.2: compare before folding in |
 | MD12 | `chain-inbox/2026-12-04-merged-branches/README.md:22` | touches C7.6: compare before folding in |
-| ZKD1 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:16` | touches O10.9: compare before folding in |
-| ZKD2 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:17` | touches D10.9: compare before folding in |
-| ZKD4 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:19` | touches D10.51, O10.9: compare before folding in |
-| ZKD5 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:20` | touches C5.13, D10.51, L5.26: compare before folding in |
-| ZKD6 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:21` | touches D11.48, O11.10: compare before folding in |
-| ZKD7 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:22` | touches D11.48, D5.3: compare before folding in |
-| ZKD8 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:23` | touches D11.48, D11.49, L5.26: compare before folding in |
-| ZKD10 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:25` | touches L5.26: compare before folding in |
-| ZKD11 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:26` | touches C11.5, O11.3: compare before folding in |
-| ZKD12 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:27` | touches D10.16, D10.17: compare before folding in |
+| ZKD1 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:21` | touches O10.9: compare before folding in |
+| ZKD2 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:22` | touches D10.9, O10.1: compare before folding in |
+| ZKD4 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:24` | touches D10.51, O10.9: compare before folding in |
+| ZKD5 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:25` | touches C5.13, D10.51, L5.26: compare before folding in |
+| ZKD6 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:26` | touches D11.48, O11.10: compare before folding in |
+| ZKD7 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:27` | touches D11.48, D5.3: compare before folding in |
+| ZKD8 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:28` | touches D11.48, D11.49, L5.26: compare before folding in |
+| ZKD10 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:30` | touches L5.26: compare before folding in |
+| ZKD11 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:31` | touches C11.5, O11.3: compare before folding in |
+| ZKD12 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:32` | touches D10.16, D10.17: compare before folding in |
+| ZKD16 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:36` | touches D11.10: compare before folding in |
+| ZKD17 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:37` | touches D10.30, L10.16, O10.1: compare before folding in |
+| ZKD18 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:38` | touches B10.4, D10.32, D10.33: compare before folding in |
 
 ## Local clock times (allowed alone; never beside a public CI time)
 
