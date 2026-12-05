@@ -1,0 +1,169 @@
+staged_id	date	reason
+SBD101	2026-12-05	out of scope: bears on no package on the phone or chain line: Meson's default drivers on an arm64 Linux host (WKD11 held back for the same reason; judge: one_fact fail)
+SBD105	2026-12-05	out of scope: bears on no package on the phone or chain line: an include rule for Mesa developers
+SBD106	2026-12-05	out of scope: bears on no package on the phone or chain line: CI's warning flags and compilers (left out of WKD7 for the same reason; judge: one_fact fail)
+SBD107	2026-12-05	out of scope: bears on no package on the phone or chain line: a compiler warning setting
+SBD108	2026-12-05	out of scope: bears on no package on the phone or chain line: CI expectation files (WKD17 held back for the same reason)
+SBD109	2026-12-05	out of scope: bears on no package on the phone or chain line: a CI suite variable
+SBD11	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD111	2026-12-05	wrong as written: 'Backport-to: is not read by resolve_nomination()' is false, the pinned bin/pick/core.py 321-332 reads it whenever the message has no Fixes:; WKD22 has the rule right (judge: one_fact fail)
+SBD113	2026-12-05	out of scope: bears on no package on the phone or chain line: register XML validation
+SBD114	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's commit-prefix habit
+SBD115	2026-12-05	records no fact (the report's 'How to check' holds commands only; judge: faithful cannot tell)
+SBD116	2026-12-05	out of scope: bears on no package on the phone or chain line: a generator rework for Mesa developers (judge: one_fact fail)
+SBD117	2026-12-05	out of scope: bears on no package on the phone or chain line: CI job history
+SBD118	2026-12-05	out of scope: bears on no package on the phone or chain line: CI flake reporting
+SBD119	2026-12-05	out of scope: bears on no package on the phone or chain line: CI concurrency
+SBD12	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD120	2026-12-05	out of scope: bears on no package on the phone or chain line: AMD build options
+SBD121	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD122	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry; WKD19 holds the Part-of trailer)
+SBD123	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry; WLD1 in expert-mesa-link12-02 holds it)
+SBD124	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry; WLD1)
+SBD125	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry; WLD1)
+SBD126	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD127	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD128	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD13	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD130	2026-12-05	out of scope: bears on no package on the phone or chain line (a glossary entry)
+SBD14	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD15	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD18	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree; WXD2 in expert-mesa-link12-14 holds what -Dandroid-stub=true changes)
+SBD19	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD2	2026-12-05	out of scope: build-host Python modules (judge: one_fact fail)
+SBD20	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD21	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD22	2026-12-05	out of scope: bears on no package on the phone or chain line: the AOSP build is not how any candidate package is made (judge: one_fact fail)
+SBD23	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree; judge: one_fact and faithful fail)
+SBD24	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD25	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's CI farm switch (left out of WKD19 for the same reason)
+SBD26	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree; judge: one_fact fail)
+SBD27	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of Mesa's tree)
+SBD28	2026-12-05	out of scope: bears on no package on the phone or chain line: build order inside src/freedreno (judge: one_fact fail)
+SBD29	2026-12-05	out of scope: bears on no package on the phone or chain line: build conditions of tool directories (judge: one_fact fail)
+SBD3	2026-12-05	out of scope: build-host tools; its 'no LLVM' half is WKD1 (judge: one_fact fail)
+SBD30	2026-12-05	out of scope: bears on no package on the phone or chain line: where register XML lives (judge: one_fact fail)
+SBD31	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD32	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD33	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD34	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD35	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD36	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD37	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno; judge: one_fact fail)
+SBD38	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno)
+SBD39	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno)
+SBD40	2026-12-05	out of scope: bears on no package on the phone or chain line (a map of src/freedreno)
+SBD41	2026-12-05	out of scope: bears on no package on the phone or chain line: what Turnip links
+SBD47	2026-12-05	out of scope: bears on no package on the phone or chain line: the mirror build layout
+SBD48	2026-12-05	out of scope: bears on no package on the phone or chain line: Meson's default driver list on an aarch64 Linux host (WKD11 held back for the same reason)
+SBD49	2026-12-05	out of scope: bears on no package on the phone or chain line: an empty Gallium list (judge: chain cannot tell)
+SBD51	2026-12-05	out of scope: bears on no package on the phone or chain line: the default window-system platforms (judge: one_fact fail)
+SBD52	2026-12-05	out of scope: bears on no package on the phone or chain line: sanitizer builds (judge: one_fact fail)
+SBD53	2026-12-05	out of scope: bears on no package on the phone or chain line: the shader-cache build feature; the run-time default on Android is WTD21's (expert-mesa-link12-10) (judge: one_fact fail)
+SBD59	2026-12-05	out of scope: bears on no package on the phone or chain line: the ICD manifest's API version; the phone's packages are loaded by adrenotools, not through a manifest (judge: one_fact fail)
+SBD6	2026-12-05	out of scope: how Mesa's CI includes jobs and merges (WKD13 held back for the same reason; judge: one_fact fail)
+SBD63	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's CI stage order
+SBD64	2026-12-05	out of scope: bears on no package on the phone or chain line: a CI run limit
+SBD65	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's pipeline kinds (WKD13 held back for the same reason; judge: one_fact fail)
+SBD66	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's pipeline kinds (judge: one_fact fail)
+SBD67	2026-12-05	out of scope: bears on no package on the phone or chain line: the nightly CI time
+SBD68	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's pipeline kinds
+SBD69	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's pipeline kinds
+SBD70	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14 held back for the same reason)
+SBD71	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14)
+SBD72	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14)
+SBD73	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14)
+SBD74	2026-12-05	out of scope: bears on no package on the phone or chain line: CI trigger paths (WKD14)
+SBD75	2026-12-05	wrong as written: it calls 2b0901be020, the commit that added hw_jobs (authored 10 Mar, committed 30 Jun 2026), 'the pin'; Mesa's pin is d6cc2dc2e4 (chain-inbox/README.md says so too); and CI trigger inputs bear on no phone fact (judge: one_fact fail)
+SBD76	2026-12-05	out of scope: bears on no package on the phone or chain line: a CI pipeline input
+SBD77	2026-12-05	out of scope: bears on no package on the phone or chain line: CI board parallelism (judge: one_fact fail)
+SBD78	2026-12-05	out of scope: bears on no package on the phone or chain line: CI timeouts (judge: one_fact fail)
+SBD79	2026-12-05	out of scope: bears on no package on the phone or chain line: CI board parallelism
+SBD8	2026-12-05	out of scope: expectation-file practice (WKD17, WKD24 held back for the same reason)
+SBD80	2026-12-05	out of scope: bears on no package on the phone or chain line: CI board parallelism (judge: one_fact fail)
+SBD81	2026-12-05	out of scope: bears on no package on the phone or chain line: the A702 board's farm; WKD15 lists a702-vk
+SBD82	2026-12-05	out of scope: bears on no package on the phone or chain line: a CI driver-name variable
+SBD85	2026-12-05	records no fact: the report's Linux build command was never configured (the hand slice: 'nothing new')
+SBD88	2026-12-05	wrong at its source: the calendar's 3 Feb 2027 row is '27.0.0-rc4 ... Or 27.0.0 final' (docs/release-calendar.csv at d6cc2dc2e4), not a fourth candidate for certain; D12.13 has the final about 3 Feb (judge: faithful and chain fail)
+SBD89	2026-12-05	out of scope: bears on no package on the phone or chain line: Mesa's general release cadence (judge: one_fact fail)
+SBD9	2026-12-05	out of scope: Mesa's general release cadence; WKD20 holds the calendar the chain uses
+SBD90	2026-12-05	out of scope: bears on no package on the phone or chain line: the general bug-fix rule; WKD20 has the calendar the chain uses
+SBD91	2026-12-05	out of scope: bears on no package on the phone or chain line: who pushes to release branches (judge: one_fact fail)
+SBD93	2026-12-05	out of scope: bears on no package on the phone or chain line: the version scope of Backport-to (bin/pick/core.py 321-332, read and true) is used by no chain line; WKD22 holds the rule L12.3 needs (judge: one_fact fail)
+SBD94	2026-12-05	out of scope: bears on no package on the phone or chain line: the stable branch's acceptance criteria (judge: one_fact fail)
+SBD95	2026-12-05	out of scope: bears on no package on the phone or chain line: build-order invariant (judge: one_fact fail)
+SBD96	2026-12-05	out of scope: bears on no package on the phone or chain line: XML include rule
+SBD97	2026-12-05	out of scope: bears on no package on the phone or chain line: the Linux export list; the Android half (only HMI) is WJD26 in expert-mesa-link11-02
+SBD98	2026-12-05	out of scope: bears on no package on the phone or chain line: the CI baseline (WKD17 held back for the same reason)
+SBD99	2026-12-05	out of scope: bears on no package on the phone or chain line: Marge tests only a series' tip (the hand slice: I5 bears on no phone fact)
+VWD10	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the dispatcher's 64-slot register cache and its carry convention, a reading aid for IR dumps)
+VWD12	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the IR is SSA local to a block; its validation pass)
+VWD13	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (IR.json's size: 445 ops in 14 classes and 28 IR types at efe2bb7, counted again; correct, but no bearing on running a game)
+VWD15	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the IR emitter's per-block constant pool of 32 and no common-subexpression elimination)
+VWD16	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (IR.json's rule for named destinations; 43 x87 op definitions, counted again and used in VXD1)
+VWD20	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the bit layout of IR node references and PhysicalRegister, a reading aid for IR dumps)
+VWD24	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the dead-flag pass as FEX's only dead-code pass)
+VWD26	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the register allocator's design and spill heuristic; note: the staged 'adds 100000 to the next-use distance' reads backwards, as the code counts positions from the block's end and spills the smallest, RegisterAllocationPass.cpp lines 285-312)
+VWD27	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the peephole merges after register allocation)
+VWD3	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (how to add an x86 instruction to FEX's tables and tests; C4.2 and C13.5 already rule out translator work of ours)
+VWD30	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the history of passes FEX removed from 2022 to 2025)
+VWD4	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the names of FEX's CMake test targets)
+VWD9	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (a register-cache flush heuristic in GenerateIR(); also the staged 'after each guest instruction' is 'before every instruction' at the source, Core.cpp lines 626-638)
+VWO2	2026-12-05	already answered at the source: GameNative 1.4.1's FEXCorePresetManager.java (14c5905, read now) sets FEX_X87REDUCEDPRECISION=1 in Intermediate, Performance, Extreme and Denuvo and 0 in Stability and Compatibility; the answer is staged as TUD12 (and BFD3), which should be folded instead of this question
+VXD11	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (spill slots of 32 bytes)
+VXD16	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the dispatcher's code size and its ARM64EC loop top)
+VXD2	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (TiedSource as a preference; per-block constant pooling; report only)
+VXD23	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (FEX's assembler checks no host features; report only; SVE is off under Wine anyway, VYD12)
+VXD24	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (a constant-padding fix; its cache consequence is an inference)
+VXD25	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the relocation kinds of FEX's code)
+VXD28	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (when FEX checks the trap flag; thunk calls by SHA-256 name; report only)
+VXD3	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (how to add an op to the flag pass; FEX's example commits for IR changes)
+VXD30	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (an SVE-width override; the staged line itself says it is irrelevant on the Fold 7, whose FEX has SVE off)
+VXD31	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (exit compares and a stale comment, reading aids; report only)
+VXD32	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (a range-check fix and a function rename)
+VXD4	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the names of InstructionCountCI's multi-instruction test files)
+VXD5	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (a clean-up series of the x87 pass with no change in behaviour; the tag-word fixes are VWD23)
+VXD7	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the per-thread temporary emit buffer and its retry)
+VXD8	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the count of back-end op handlers, 327, counted again; the RIP table layout)
+VYD11	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (x87 FIP emulation off by default; the five open x87 pull requests were read on the web only)
+VYD14	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (VZEROUPPER and VEX.128 zeroing rules; report only)
+VYD18	2026-12-05	a lead the report itself leaves open (whether ARM's default NaN matches x86's), with no consequence for the phone named; FEX never setting FPCR.DN was not contradicted by a grep at efe2bb7, but the line's point is unsettled
+VYD27	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (invariants of the x87 engines and the AVX upper halves for FEX's own code; report only)
+VYD28	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the diagnosis order for FEX's 64-bit x87 mode, with web-only pull requests)
+VYD30	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (FEX's x87 test folders and game-derived test blocks)
+VYD31	2026-12-05	restates VYD26 (CPUID still changing at the pin) and VYD11 (FIP emulation, held)
+VYD4	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (how FEX keeps x86 flags in NZCV and pinned registers)
+VZD17	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (fault exactness at x86-instruction granularity; the gap it names needs 256-bit SVE, off under Wine)
+VZD18	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (deferred signals in FEX's Linux mode; report only)
+VZD19	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (signal 63 reserved in FEX's Linux mode; SA_RESETHAND support)
+VZD21	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the address-space split of FEX's Linux mode for 32-bit guests; report only)
+VZD22	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (the 32-bit guest allocator of FEX's Linux mode)
+VZD23	2026-12-05	out of scope: FEX source internals for a private FEX build or for reading FEX's code, no setting, behaviour or version fact for running the games on this phone (an invariant of FEX's back-patching for FEX's own code)
+WBD16	2026-12-05	Out of scope: FEX's Linux mode for 32-bit guests only, which the staged line itself says is not the phone's path; GameNative's anti-cheat mode runs x86-64 Wine (D13.43, D13.51).
+WCD15	2026-12-05	A stale statement of expert/fex/09 section 6 (the service 'ran at FEX defaults', 0006 'Needed'), which the chain already overturns (D8.7 replaced by D8.15; D8.16, L8.9, C8.5); it belongs as a fix to that report and a STALE-FIXED row, not as a chain line.
+WDD27	2026-12-05	Out of scope: FEX's developer procedure for changing code generation (ninja targets), for a private FEX build that the project has not specified (no build line rests on it); the rule behind it is WAD19.
+WKD11	2026-12-05	out of scope: Meson's default driver list on an aarch64 Linux host (meson.build 274-282, read and true) bears on no package on the phone; the project builds no Turnip of its own (B12.5)
+WKD13	2026-12-05	out of scope: how code lands on Mesa's main (Marge, manual pre-merge jobs, nightlies) bears on no phone fact; WKD19 keeps the one part the project uses (Part-of names the MR)
+WKD14	2026-12-05	out of scope: which paths trigger Mesa's Turnip CI jobs and the hw_jobs input (gitlab-ci-inc.yml 6-9, 68-75, read and true) bear on no package on the phone; WKD15 holds what CI does not cover
+WKD17	2026-12-05	out of scope: the semantics of Mesa CI's expectation files bear on no phone fact (twin WLD1 in expert-mesa-link12-02 says the same)
+WKD24	2026-12-05	out of scope: Mesa's exemplar for updating expectation files in a fix bears on no phone fact
+WKL1	2026-12-05	names staged lines that are not folded in: WJD20, WJD21
+WKL4	2026-12-05	names staged lines that are not folded in: WJD10, WJD12
+WUD17	2026-12-05	out of scope: a NIR API change that matters only to someone rebasing Turnip patches; the project builds no Turnip (B12.5)
+WUD19	2026-12-05	out of scope: Mesa's AI-disclosure trailer rule; no Turnip patch is planned (B12.5)
+WUD20	2026-12-05	out of scope and report only: who writes Turnip's KGSL code and review-trailer counts
+WUD3	2026-12-05	an inference the source does not carry: Mesa's runner pushes to /data/deqp, which itself needs root, and a shell binary could bring its own loader; whether dEQP can run a Turnip package on this unrooted phone is not shown
+WUO1	2026-12-05	decides nothing: present timing gives nothing on Android 16 (L12.23, WUL1), and VK_EXT_shader_subgroup_ballot is not shown to matter to DXVK or VKD3D-Proton; the probe's lanes (D12.56) already show V30's 128
+WVD8	2026-12-05	out of scope: the naming change is for drm/msm's fuse-less id; under KGSL the name was always 'Adreno (TM) 830' (D12.18, D12.72)
+WWD1	2026-12-05	out of scope: counts of Mesa fix trailers by hand classification, with no consequence for this phone beyond L12.8
+WWD10	2026-12-05	report only and [inferred]: a reading of Mesa's fix counts; L12.8 already makes every import a first test
+WWD2	2026-12-05	out of scope and report only: a classification of Mesa fix classes
+WWD9	2026-12-05	out of scope: further detail of Mesa's stable tooling beyond WVD2
+WXD15	2026-12-05	not a fact: the expert README's symptom table restates WXD4 and the TU_DEBUG parser as advice
+XPD16	2026-12-05	out of scope: OpenGL games in GameNative (Zink, VirGL); none of the project's games uses that path
+YVD2	2026-12-05	report only, 'as the track reads it', with no file or line named; the virtual buffers and preemption it adds feed no chain step
+YVD3	2026-12-05	out of scope: the Termux and Linux-container route (lfdevs), used by none of the project's games
+YVD4	2026-12-05	out of scope: an lfdevs Termux/X11 present-wait patch, absent from every adrenotools Turnip
+YVD5	2026-12-05	out of scope: a Termux-X11 artefact report and PRoot benchmarks on a REDMI K80 Pro
+YVD6	2026-12-05	out of scope: Eden and Winlator forks, apps the project does not use
+ZLD2	2026-12-05	out of scope: Intel ANV's descriptor heaps on desktop; no effect on the phone (D12.54)

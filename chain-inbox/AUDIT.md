@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 5413; pass: 5413; fail: 0.
-- Lines that touch an existing chain line (compare them first): 2464.
+- Staged lines: 4997; pass: 4997; fail: 0.
+- Lines that touch an existing chain line (compare them first): 2303.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -479,105 +479,18 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | VVD2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:36` | touches D2.9: compare before folding in |
 | VVD4 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:38` | touches C7.3: compare before folding in |
 | VVD6 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:40` | touches D8.17: compare before folding in |
-| VVD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:46` | touches L13.17: compare before folding in |
+| VVD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:46` | names lines that no longer stand: L13.17; touches L13.17: compare before folding in |
 | VVD13 | `chain-inbox/2026-12-04-queue/expert-fex-link13-02.md:47` | touches D8.16: compare before folding in |
-| VWD1 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:35` | touches D17.21, D7.7: compare before folding in |
-| VWD2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:36` | touches D17.21: compare before folding in |
-| VWD3 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:37` | touches C13.5, C4.2: compare before folding in |
-| VWD6 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:40` | touches D13.18: compare before folding in |
-| VWD7 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:41` | touches D13.18: compare before folding in |
-| VWD8 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:42` | touches D13.53, D17.28: compare before folding in |
-| VWD11 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:45` | touches D13.17, S13.5: compare before folding in |
-| VWD19 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:53` | touches D13.18: compare before folding in |
-| VXD4 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:38` | touches D13.57: compare before folding in |
-| VXD5 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:39` | touches D13.18: compare before folding in |
-| VXD9 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:43` | touches D13.16: compare before folding in |
-| VXD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:46` | touches D13.19, D4.14: compare before folding in |
-| VXD13 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:47` | touches D13.18: compare before folding in |
-| VXD14 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:48` | touches D13.20: compare before folding in |
-| VXD15 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:49` | touches L13.17: compare before folding in |
-| VXD21 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:55` | touches D16.7: compare before folding in |
-| VXD22 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:56` | touches L13.22: compare before folding in |
-| VXD23 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:57` | touches D13.23, D2.9: compare before folding in |
-| VXD26 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:60` | touches D13.18: compare before folding in |
-| VXD28 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:62` | touches D13.17: compare before folding in |
-| VXD30 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:64` | touches D13.23: compare before folding in |
-| VYD1 | `chain-inbox/2026-12-04-queue/expert-fex-link13-05.md:35` | touches D13.18: compare before folding in |
-| VYD5 | `chain-inbox/2026-12-04-queue/expert-fex-link13-05.md:39` | touches D13.23: compare before folding in |
-| VYD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-05.md:46` | touches D2.9: compare before folding in |
-| VYD13 | `chain-inbox/2026-12-04-queue/expert-fex-link13-05.md:47` | touches D13.12, D2.9: compare before folding in |
-| VYD17 | `chain-inbox/2026-12-04-queue/expert-fex-link13-05.md:51` | touches D13.19, D13.23, D4.14: compare before folding in |
-| VYD19 | `chain-inbox/2026-12-04-queue/expert-fex-link13-05.md:53` | touches D13.23: compare before folding in |
-| VYD20 | `chain-inbox/2026-12-04-queue/expert-fex-link13-05.md:54` | touches D13.12: compare before folding in |
-| VYD22 | `chain-inbox/2026-12-04-queue/expert-fex-link13-05.md:56` | touches D13.12: compare before folding in |
-| VYD24 | `chain-inbox/2026-12-04-queue/expert-fex-link13-05.md:58` | touches D13.12: compare before folding in |
-| VZD1 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:35` | touches D13.57, L13.13: compare before folding in |
-| VZD2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:36` | touches D17.21: compare before folding in |
-| VZD5 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:39` | names lines that no longer stand: B13.10; touches B13.10, D13.27: compare before folding in |
-| VZD6 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:40` | touches D13.17, S13.5: compare before folding in |
-| VZD7 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:41` | touches D13.23: compare before folding in |
-| VZD8 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:42` | touches L13.13: compare before folding in |
-| VZD9 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:43` | touches D13.25: compare before folding in |
-| VZD11 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:45` | touches D17.21: compare before folding in |
-| VZD13 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:47` | touches D13.23: compare before folding in |
-| VZD14 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:48` | touches D8.17: compare before folding in |
-| VZD18 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:52` | touches D13.51: compare before folding in |
-| VZD19 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:53` | touches D13.51: compare before folding in |
-| VZD21 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:55` | touches D13.29: compare before folding in |
-| VZD24 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:58` | touches C7.3, D13.57, D7.7: compare before folding in |
-| WAD2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:36` | touches D13.18: compare before folding in |
-| WAD4 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:38` | touches D17.21: compare before folding in |
-| WAD5 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:39` | touches D8.16: compare before folding in |
-| WAD6 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:40` | touches D16.7: compare before folding in |
-| WAD10 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:44` | touches D13.29: compare before folding in |
-| WAD11 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:45` | touches D13.53: compare before folding in |
-| WAD13 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:47` | touches D13.53, L13.15: compare before folding in |
-| WAD14 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:48` | touches D17.32, O17.5: compare before folding in |
-| WAD17 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:51` | touches C10.3: compare before folding in |
-| WAD18 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:52` | touches D17.21: compare before folding in |
-| WAD22 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:56` | touches D13.12, O17.5: compare before folding in |
-| WAD27 | `chain-inbox/2026-12-04-queue/expert-fex-link13-07.md:61` | touches D17.32, O17.5: compare before folding in |
-| WBD2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-08.md:36` | touches D13.16, D13.43, D13.51: compare before folding in |
-| WBD3 | `chain-inbox/2026-12-04-queue/expert-fex-link13-08.md:37` | touches D13.51: compare before folding in |
-| WBD5 | `chain-inbox/2026-12-04-queue/expert-fex-link13-08.md:39` | touches D13.33: compare before folding in |
-| WBD7 | `chain-inbox/2026-12-04-queue/expert-fex-link13-08.md:41` | touches D13.29: compare before folding in |
-| WBD11 | `chain-inbox/2026-12-04-queue/expert-fex-link13-08.md:45` | touches D13.33: compare before folding in |
-| WBD15 | `chain-inbox/2026-12-04-queue/expert-fex-link13-08.md:49` | touches D13.29, L13.22: compare before folding in |
-| WBD21 | `chain-inbox/2026-12-04-queue/expert-fex-link13-08.md:55` | touches D13.51: compare before folding in |
-| WBD23 | `chain-inbox/2026-12-04-queue/expert-fex-link13-08.md:57` | touches D13.23: compare before folding in |
-| WCD1 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:35` | touches D13.16: compare before folding in |
-| WCD2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:36` | touches D8.16, S13.6: compare before folding in |
-| WCD3 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:37` | touches D13.19: compare before folding in |
-| WCD6 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:40` | touches D8.17: compare before folding in |
-| WCD7 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:41` | touches D13.30: compare before folding in |
-| WCD8 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:42` | touches D13.18: compare before folding in |
-| WCD9 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:43` | touches D8.16: compare before folding in |
-| WCD11 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:45` | touches D8.16: compare before folding in |
-| WCD12 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:46` | touches D17.21, S13.6: compare before folding in |
-| WCD13 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:47` | touches D8.40: compare before folding in |
-| WCD14 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:48` | touches D8.18: compare before folding in |
-| WCD15 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:49` | touches C8.5, D8.16, L8.9: compare before folding in |
-| WCD16 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:50` | touches B8.3, D8.16: compare before folding in |
-| WCD17 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:51` | touches D13.27, L13.13: compare before folding in |
-| WCD18 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:52` | names lines that no longer stand: B13.10; touches B13.10, D13.27: compare before folding in |
-| WCD22 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:56` | touches D13.17: compare before folding in |
-| WCD26 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:60` | touches D13.17: compare before folding in |
-| WCD28 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:62` | touches D8.40: compare before folding in |
-| WCD29 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:63` | touches D13.51: compare before folding in |
-| WCD31 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:65` | touches D8.15: compare before folding in |
-| WCD32 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:66` | touches D13.29: compare before folding in |
-| WCD34 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:68` | touches L13.17: compare before folding in |
-| WCD35 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:69` | touches D13.12: compare before folding in |
-| WCD36 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:70` | touches D13.12, D13.18: compare before folding in |
-| WCD37 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:71` | touches O13.5: compare before folding in |
-| WCD43 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:77` | touches D13.23: compare before folding in |
-| WDD4 | `chain-inbox/2026-12-04-queue/expert-fex-link13-10.md:38` | touches D8.17: compare before folding in |
-| WDD11 | `chain-inbox/2026-12-04-queue/expert-fex-link13-10.md:45` | touches D17.21: compare before folding in |
-| WDD14 | `chain-inbox/2026-12-04-queue/expert-fex-link13-10.md:48` | touches O13.5: compare before folding in |
-| WDD17 | `chain-inbox/2026-12-04-queue/expert-fex-link13-10.md:51` | touches D8.17: compare before folding in |
-| WDD19 | `chain-inbox/2026-12-04-queue/expert-fex-link13-10.md:53` | touches D16.7, D17.22: compare before folding in |
-| WDD21 | `chain-inbox/2026-12-04-queue/expert-fex-link13-10.md:55` | touches D13.18: compare before folding in |
-| WDD23 | `chain-inbox/2026-12-04-queue/expert-fex-link13-10.md:57` | touches B13.5: compare before folding in |
+| VWD3 | `chain-inbox/2026-12-04-queue/expert-fex-link13-03.md:35` | touches C13.5, C4.2: compare before folding in |
+| VXD4 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:37` | touches D13.57: compare before folding in |
+| VXD5 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:38` | touches D13.18: compare before folding in |
+| VXD23 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:43` | touches D13.23, D2.9: compare before folding in |
+| VXD28 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:46` | touches D13.17: compare before folding in |
+| VXD30 | `chain-inbox/2026-12-04-queue/expert-fex-link13-04.md:47` | touches D13.23: compare before folding in |
+| VZD18 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:36` | touches D13.51: compare before folding in |
+| VZD19 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:37` | touches D13.51: compare before folding in |
+| VZD21 | `chain-inbox/2026-12-04-queue/expert-fex-link13-06.md:38` | touches D13.29: compare before folding in |
+| WCD15 | `chain-inbox/2026-12-04-queue/expert-fex-link13-09.md:35` | touches C8.5, D8.16, L8.9: compare before folding in |
 | WED2 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:36` | touches D13.18: compare before folding in |
 | WED4 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:38` | touches D13.53: compare before folding in |
 | WED8 | `chain-inbox/2026-12-04-queue/expert-fex-link13-11.md:42` | touches D8.17: compare before folding in |
@@ -653,13 +566,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | WJD21 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:49` | touches D14.2, D14.3: compare before folding in |
 | WJD23 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:51` | touches D11.46: compare before folding in |
 | WJD25 | `chain-inbox/2026-12-04-queue/expert-mesa-link11-02.md:53` | touches D12.41: compare before folding in |
-| WKD9 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-01.md:45` | touches L15.17: compare before folding in |
-| WKD10 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-01.md:46` | touches S17.20: compare before folding in |
-| WKD15 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-01.md:51` | touches D12.24: compare before folding in |
-| WKD16 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-01.md:52` | touches C12.7, D17.9: compare before folding in |
-| WKD20 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-01.md:56` | touches D12.13: compare before folding in |
-| WKD21 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-01.md:57` | touches D12.10: compare before folding in |
-| WKD22 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-01.md:58` | touches L12.3: compare before folding in |
 | WLD2 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:36` | touches D12.43, D12.52: compare before folding in |
 | WLD3 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:37` | touches C3.5: compare before folding in |
 | WLD9 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-02.md:43` | names lines that no longer stand: B12.5; touches B12.5: compare before folding in |
@@ -751,41 +657,12 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | WTD29 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-10.md:63` | touches D10.28: compare before folding in |
 | WTD31 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-10.md:65` | touches L10.17: compare before folding in |
 | WTD32 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-10.md:66` | touches S12.9, S15.11: compare before folding in |
-| WUD1 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:35` | touches D12.43, D12.52: compare before folding in |
-| WUD3 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:37` | touches D12.3: compare before folding in |
-| WUD4 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:38` | touches O12.2: compare before folding in |
-| WUD6 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:40` | touches O12.11: compare before folding in |
-| WUD10 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:44` | touches D12.55, L12.23: compare before folding in |
-| WUD11 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:45` | touches D12.44: compare before folding in |
-| WUD12 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:46` | touches D12.14, D12.54: compare before folding in |
-| WUD13 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:47` | touches D15.16: compare before folding in |
-| WUD14 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:48` | touches D12.19, D12.20: compare before folding in |
-| WUD15 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:49` | touches D12.60, L12.10: compare before folding in |
-| WUD17 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:51` | touches D12.63: compare before folding in |
-| WUD18 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:52` | touches D12.56: compare before folding in |
-| WUD21 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:55` | touches D15.15: compare before folding in |
-| WUD22 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:56` | touches D12.8: compare before folding in |
-| WVD1 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-12.md:35` | touches D12.7, D15.26: compare before folding in |
-| WVD2 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-12.md:36` | touches L12.3: compare before folding in |
-| WVD8 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-12.md:42` | touches D12.18, D12.72: compare before folding in |
-| WVD9 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-12.md:43` | touches O12.3: compare before folding in |
-| WVD12 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-12.md:46` | touches L12.4: compare before folding in |
-| WVD13 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-12.md:47` | touches D12.12, L12.10: compare before folding in |
+| WUD3 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:35` | touches D12.3: compare before folding in |
+| WUD17 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-11.md:36` | touches D12.63: compare before folding in |
+| WVD8 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-12.md:35` | touches D12.18, D12.72: compare before folding in |
 | WWD2 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:36` | touches L12.8: compare before folding in |
-| WWD6 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:40` | touches D12.60: compare before folding in |
-| WWD8 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:42` | touches D12.10: compare before folding in |
-| WWD9 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:43` | touches L12.3: compare before folding in |
-| WWD10 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:44` | touches L12.8: compare before folding in |
-| WXD1 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:35` | touches D12.2: compare before folding in |
-| WXD4 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:38` | touches D14.3: compare before folding in |
-| WXD5 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:39` | touches D12.38: compare before folding in |
-| WXD7 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:41` | touches D12.1, O12.2: compare before folding in |
-| WXD10 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:44` | touches D11.47: compare before folding in |
-| WXD11 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:45` | touches D12.60, D12.75: compare before folding in |
-| WXD13 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:47` | touches B12.2, L12.22: compare before folding in |
-| WXD14 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:48` | touches B12.2, O12.1: compare before folding in |
-| WXD16 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:50` | touches D12.10: compare before folding in |
-| WXD17 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-14.md:51` | touches D12.56: compare before folding in |
+| WWD9 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:37` | touches L12.3: compare before folding in |
+| WWD10 | `chain-inbox/2026-12-04-queue/expert-mesa-link12-13.md:38` | touches L12.8: compare before folding in |
 | XCD1 | `chain-inbox/2026-12-04-queue/research-12-fold7-heat-fix-link5.md:18` | touches C5.7: compare before folding in |
 | XCD2 | `chain-inbox/2026-12-04-queue/research-12-fold7-heat-fix-link5.md:19` | touches S5.1: compare before folding in |
 | XDD1 | `chain-inbox/2026-12-04-queue/research-13-banana-native-link11.md:17` | touches D3.7: compare before folding in |
@@ -850,32 +727,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XOD14 | `chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:44` | touches D14.19, D16.16: compare before folding in |
 | XOD15 | `chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:45` | touches D11.46: compare before folding in |
 | XOD16 | `chain-inbox/2026-12-04-queue/research-adreno-830-link11.md:46` | touches O12.2: compare before folding in |
-| XPD1 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:31` | touches D15.34, L15.19, O12.1: compare before folding in |
-| XPD2 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:32` | touches B12.3, D15.4, O12.1: compare before folding in |
-| XPD3 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:33` | touches D12.42, O12.6, S12.9: compare before folding in |
-| XPD4 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:34` | touches D12.20, D17.6: compare before folding in |
-| XPD5 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:35` | touches O12.5: compare before folding in |
-| XPD6 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:36` | touches D12.32, D17.14, S12.10: compare before folding in |
-| XPD7 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:37` | touches D12.42, O12.5: compare before folding in |
-| XPD8 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:38` | touches D15.15, S12.9: compare before folding in |
-| XPD10 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:40` | touches D15.6, S12.11: compare before folding in |
-| XPD11 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:41` | touches D16.16, S17.20: compare before folding in |
-| XPD12 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:42` | touches D12.7, L12.9, S12.10: compare before folding in |
-| XPD13 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:43` | touches D12.43, D12.44: compare before folding in |
-| XPD14 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:44` | touches D12.41, L12.14: compare before folding in |
-| XPD15 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:45` | touches D11.39, L12.22, S17.5: compare before folding in |
-| XPD17 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:47` | touches D14.19, D16.16: compare before folding in |
-| XPD18 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:48` | touches L12.10, L12.9: compare before folding in |
-| XPD19 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:49` | touches D12.65, S12.6: compare before folding in |
-| XPD20 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:50` | touches D12.42, O12.6: compare before folding in |
-| XPD21 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:51` | touches D12.42, S12.9: compare before folding in |
-| XPD22 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:52` | touches D12.19, D17.16, D17.6: compare before folding in |
-| XPD23 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:53` | touches D17.10, S17.22: compare before folding in |
-| XPD24 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:54` | touches D12.10: compare before folding in |
-| XPD25 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:55` | touches D12.33, D12.41: compare before folding in |
-| XPD26 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:56` | touches D11.47: compare before folding in |
-| XPD27 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:57` | touches D15.6: compare before folding in |
-| XPD28 | `chain-inbox/2026-12-04-queue/research-adreno-830-link12.md:58` | touches D12.29: compare before folding in |
 | XQD1 | `chain-inbox/2026-12-04-queue/research-adreno-830-link14.md:17` | touches D14.40, D14.6: compare before folding in |
 | XRD1 | `chain-inbox/2026-12-04-queue/research-adreno-830-link15.md:19` | touches C15.4, L15.12: compare before folding in |
 | XRD2 | `chain-inbox/2026-12-04-queue/research-adreno-830-link15.md:20` | touches C15.7: compare before folding in |
@@ -1033,8 +884,6 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | YJD1 | `chain-inbox/2026-12-04-queue/research-gamenative-link11.md:18` | touches S12.7, S17.15: compare before folding in |
 | YJD2 | `chain-inbox/2026-12-04-queue/research-gamenative-link11.md:19` | touches D12.19, D12.20: compare before folding in |
 | YJD3 | `chain-inbox/2026-12-04-queue/research-gamenative-link11.md:20` | touches C12.3: compare before folding in |
-| YKD1 | `chain-inbox/2026-12-04-queue/research-gamenative-link12.md:17` | touches D12.41, D17.29: compare before folding in |
-| YKD2 | `chain-inbox/2026-12-04-queue/research-gamenative-link12.md:18` | touches D12.41: compare before folding in |
 | YLD1 | `chain-inbox/2026-12-04-queue/research-gamenative-link13.md:21` | touches D17.44: compare before folding in |
 | YLD3 | `chain-inbox/2026-12-04-queue/research-gamenative-link13.md:23` | touches L13.23: compare before folding in |
 | YLD5 | `chain-inbox/2026-12-04-queue/research-gamenative-link13.md:25` | touches D13.15: compare before folding in |
@@ -1075,18 +924,10 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | YOD1 | `chain-inbox/2026-12-04-queue/research-memory-maps-link3.md:17` | touches D3.11, D4.40: compare before folding in |
 | YOD2 | `chain-inbox/2026-12-04-queue/research-memory-maps-link3.md:18` | touches D18.15, D7.23: compare before folding in |
 | YUD1 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link11.md:19` | touches D16.13: compare before folding in |
-| YVD1 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:28` | touches D11.37, D11.52, D12.26: compare before folding in |
-| YVD2 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:29` | touches D11.36, D12.16, D15.8, D8.27: compare before folding in |
-| YVD3 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:30` | touches D12.30: compare before folding in |
-| YVD4 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:31` | touches D12.30: compare before folding in |
-| YVD6 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:33` | touches D12.2: compare before folding in |
-| YVD8 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:35` | touches D12.67: compare before folding in |
-| YVD9 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:36` | touches D12.11, D12.67: compare before folding in |
-| YVD12 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:39` | touches C12.2: compare before folding in |
-| YVD13 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:40` | touches D12.18, D12.72, D12.73: compare before folding in |
-| YVD14 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:41` | touches D8.27, O12.1: compare before folding in |
-| YVD15 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:42` | touches D12.42, O12.5, S12.9: compare before folding in |
-| YVD16 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:43` | touches D12.68, D13.50: compare before folding in |
+| YVD2 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:28` | touches D11.36, D12.16, D15.8, D8.27: compare before folding in |
+| YVD3 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:29` | touches D12.30: compare before folding in |
+| YVD4 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:30` | touches D12.30: compare before folding in |
+| YVD6 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link12.md:32` | touches D12.2: compare before folding in |
 | YWD1 | `chain-inbox/2026-12-04-queue/research-turnip-adreno830-link19.md:17` | touches C12.2, D19.43: compare before folding in |
 | YYD1 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:17` | touches D14.1, O14.1: compare before folding in |
 | YYD2 | `chain-inbox/2026-12-04-queue/research-upstream-dxvk-link11.md:18` | touches D14.32: compare before folding in |
@@ -1216,9 +1057,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | ZJD5 | `chain-inbox/2026-12-04-queue/research-vulkan-link11-02.md:40` | touches D5.1: compare before folding in |
 | ZJD6 | `chain-inbox/2026-12-04-queue/research-vulkan-link11-02.md:41` | touches D11.20, L19.7: compare before folding in |
 | ZKD1 | `chain-inbox/2026-12-04-queue/research-vulkan-link11-03.md:35` | touches D11.24, L12.15: compare before folding in |
-| ZLD1 | `chain-inbox/2026-12-04-queue/research-vulkan-link12.md:19` | touches D12.7: compare before folding in |
-| ZLD2 | `chain-inbox/2026-12-04-queue/research-vulkan-link12.md:20` | touches D12.54: compare before folding in |
-| ZLD5 | `chain-inbox/2026-12-04-queue/research-vulkan-link12.md:23` | touches D12.7, D12.8: compare before folding in |
+| ZLD2 | `chain-inbox/2026-12-04-queue/research-vulkan-link12.md:19` | touches D12.54: compare before folding in |
 | ZMD1 | `chain-inbox/2026-12-04-queue/research-vulkan-link13.md:18` | touches D14.21: compare before folding in |
 | ZMD2 | `chain-inbox/2026-12-04-queue/research-vulkan-link13.md:19` | touches D13.15: compare before folding in |
 | ZND2 | `chain-inbox/2026-12-04-queue/research-vulkan-link14.md:20` | touches D11.19, D15.13: compare before folding in |
@@ -2478,7 +2317,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 
 ## The judge's verdicts (AI, beside the checks above)
 
-A language model graded 233 staged data lines on four questions (label, one fact, faithful to its source, against the chain), in runs where it first passed its golden set ([judge/REPORT.md](judge/REPORT.md)). 103 pass on all four; the 130 below have a fail or a 'cannot tell'. A verdict is advice for the owner's reading, not a check that blocks.
+A language model graded 200 staged data lines on four questions (label, one fact, faithful to its source, against the chain), in runs where it first passed its golden set ([judge/REPORT.md](judge/REPORT.md)). 82 pass on all four; the 118 below have a fail or a 'cannot tell'. A verdict is advice for the owner's reading, not a check that blocks.
 
 | ID | Where | Label | One fact | Faithful | Chain | Why (fails first) |
 |---|---|---|---|---|---|---|
@@ -2523,54 +2362,42 @@ A language model graded 233 staged data lines on four questions (label, one fact
 | SAD2 | `chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:10` | fail | pass | pass | pass | label: The full-clock figures are scaled estimates, so they are inferred rather than measured. |
 | HAD3 | `chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:15` | pass | pass | fail | pass | faithful: The excerpt identifies a movie but does not establish that it was the opening movie. |
 | HAD12 | `chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:24` | pass | fail | pass | pass | one fact: It lists several independent missing measurements that could each stand alone. |
-| SBD2 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:10` | pass | fail | pass | pass | one fact: The Mako, PyYAML, and packaging requirements could each stand alone. |
-| SBD93 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:101` | pass | fail | pass | pass | one fact: The YY.N scope and wildcard or Cc scope are distinct claims that could stand alone. |
-| SBD94 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:102` | pass | fail | pass | pass | one fact: The line combines multiple independent acceptance criteria. |
-| SBD95 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:103` | pass | fail | pass | pass | one fact: The build condition and subdirectory ordering are separate claims. |
-| SBD101 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:109` | pass | fail | pass | pass | one fact: It combines driver selection and their LLVM/compiler requirements as separate claims. |
-| SBD3 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:11` | pass | fail | pass | pass | one fact: The dependency list and the LLVM and CL compiler exclusions are distinct findings. |
-| SBD106 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:114` | pass | fail | pass | pass | one fact: It combines warning settings with a separate claim about which compilers CI uses. |
-| SBD110 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:118` | pass | fail | pass | cannot tell | one fact: It combines separate claims about Adreno 830 coverage and KGSL coverage.; chain: A candidate mentions a different recipe tested on Adreno 830, not whether the A750 job covers it. |
-| SBD111 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:119` | pass | fail | pass | pass | one fact: It combines two independently reportable claims: Fixes nomination and Backport-to handling. |
-| SBD4 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:12` | pass | fail | pass | pass | one fact: Build type, language standards, assertion state, and MESA_DEBUG are separate findings. |
-| SBD112 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:120` | pass | fail | pass | pass | one fact: It combines build refusal with separate guidance about bug reports. |
-| SBD116 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:124` | pass | fail | pass | pass | one fact: It combines the options rework and the new form of the generator option. |
-| SBD5 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:13` | pass | fail | pass | pass | one fact: The different generated artifact types could each stand as separate findings. |
-| SBD6 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:14` | pass | fail | pass | pass | one fact: It combines two independent claims: CI file inclusion and the merge pipeline. |
-| SBD16 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:24` | pass | fail | pass | pass | one fact: It combines the directory contents with a separate claim about the header version. |
-| SBD22 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:30` | pass | fail | pass | pass | one fact: It combines two separately stateable claims: the build wraps Meson and is not the NDK route. |
-| SBD23 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:31` | pass | fail | fail | pass | one fact: It combines multiple separately stateable descriptions of scripts and their functions.; faithful: The excerpt names pick-ui.sh but does not identify it as a release-selection script. |
-| SBD26 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:34` | pass | fail | pass | pass | one fact: It lists several distinct kinds of documentation that could each stand as separate claims. |
-| SBD28 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:36` | pass | fail | pass | pass | one fact: It combines the directory order with a separate claim about generated-header dependencies. |
-| SBD29 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:37` | pass | fail | pass | pass | one fact: It combines inclusion conditions for several distinct subdirectories and tools. |
-| SBD30 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:38` | pass | fail | pass | pass | one fact: It combines register locations with the separate claim about generation-specific XML files. |
-| SBD31 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:39` | pass | fail | pass | pass | one fact: It combines distinct directory contents that could each stand as separate claims. |
-| SBD32 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:40` | pass | fail | pass | pass | one fact: It combines the instruction-set description with separate encoder and disassembler contents. |
-| SBD33 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:41` | pass | fail | pass | pass | one fact: It combines multiple compiler functions that could stand as separate claims. |
-| SBD34 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:42` | pass | fail | pass | pass | one fact: It makes separate claims about the disassembler and Turnip usage. |
-| SBD35 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:43` | pass | fail | pass | pass | one fact: It combines several directory contents with a separate claim about Turnip usage. |
-| SBD36 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:44` | pass | fail | pass | pass | one fact: It makes separate claims about Gallium's DRM layer and Turnip's kernel backends. |
-| SBD37 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:45` | pass | fail | pass | pass | one fact: It separately claims the directory has counter tables and provides the fdperf tool. |
-| SBD42 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:50` | pass | fail | pass | pass | one fact: It combines the Meson minimum version with separate build-type defaults. |
-| SBD50 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:58` | pass | fail | pass | pass | one fact: It combines the default list with separate consequences when msm is absent. |
-| SBD51 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:59` | pass | fail | pass | pass | one fact: It combines the default platform selection with a separate Android compatibility constraint. |
-| SBD52 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:60` | pass | fail | pass | pass | one fact: It combines address-sanitizer behavior with separate thread-sanitizer behavior. |
-| SBD53 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:61` | pass | fail | pass | pass | one fact: It combines default enablement, compression requirements, and a Windows restriction. |
-| SBD57 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:65` | pass | fail | pass | pass | one fact: It combines which generation tables are generated with how they are layered. |
-| SBD58 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:66` | pass | fail | pass | pass | one fact: It joins several independently describable generated code categories in one claim. |
-| SBD59 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:67` | pass | fail | pass | pass | one fact: It combines the manifest API version with development-manifest environment setup. |
-| SBD60 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:68` | pass | fail | pass | pass | one fact: It combines register-header generation and pack-structure-header generation. |
-| SBD65 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:73` | pass | fail | pass | pass | one fact: It combines job execution behavior with the separate claim that manual jobs are not created. |
-| SBD66 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:74` | pass | fail | pass | pass | one fact: It combines separate pre-merge and fork-push job behaviors. |
-| SBD75 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:83` | pass | fail | pass | pass | one fact: It combines the input's pin with a separate claim about when hardware jobs run. |
-| SBD77 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:85` | pass | fail | pass | pass | one fact: It combines the parallel-job count and merge-blocking status, which could be separate claims. |
-| SBD78 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:86` | pass | fail | pass | pass | one fact: It combines two independently stated configuration facts: timeout and concurrency. |
-| SBD80 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:88` | pass | fail | pass | pass | one fact: It combines the parallel setting and DEQP_FRACTION, which could be separate claims. |
-| SBD1 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:9` | pass | fail | pass | pass | one fact: Meson and Python are separate requirements that could each stand alone. |
-| SBD84 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:92` | pass | fail | pass | pass | one fact: It combines separate claims about A8xx GPUs and KGSL. |
-| SBD88 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:96` | pass | pass | fail | fail | faithful: The excerpt says 3 February is rc4 or the 27.0.0 final, not definitively a candidate.; chain: D12.13 records the 27.0.0 final around 3 February, rather than confirming an rc4 then. |
-| SBD89 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:97` | pass | fail | pass | pass | one fact: It combines release cadence, branch timing, and candidate count, each independently stateable. |
-| SBD91 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:99` | pass | fail | pass | pass | one fact: Who pushes and how picks are staged are separate claims that could each stand alone. |
+| SBD3 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:10` | pass | fail | pass | pass | one fact: The dependency list and the LLVM and CL compiler exclusions are distinct findings. |
+| SBD6 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:11` | pass | fail | pass | pass | one fact: It combines two independent claims: CI file inclusion and the merge pipeline. |
+| SBD22 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:23` | pass | fail | pass | pass | one fact: It combines two separately stateable claims: the build wraps Meson and is not the NDK route. |
+| SBD23 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:24` | pass | fail | fail | pass | one fact: It combines multiple separately stateable descriptions of scripts and their functions.; faithful: The excerpt names pick-ui.sh but does not identify it as a release-selection script. |
+| SBD26 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:27` | pass | fail | pass | pass | one fact: It lists several distinct kinds of documentation that could each stand as separate claims. |
+| SBD28 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:29` | pass | fail | pass | pass | one fact: It combines the directory order with a separate claim about generated-header dependencies. |
+| SBD29 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:30` | pass | fail | pass | pass | one fact: It combines inclusion conditions for several distinct subdirectories and tools. |
+| SBD30 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:31` | pass | fail | pass | pass | one fact: It combines register locations with the separate claim about generation-specific XML files. |
+| SBD31 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:32` | pass | fail | pass | pass | one fact: It combines distinct directory contents that could each stand as separate claims. |
+| SBD32 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:33` | pass | fail | pass | pass | one fact: It combines the instruction-set description with separate encoder and disassembler contents. |
+| SBD33 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:34` | pass | fail | pass | pass | one fact: It combines multiple compiler functions that could stand as separate claims. |
+| SBD34 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:35` | pass | fail | pass | pass | one fact: It makes separate claims about the disassembler and Turnip usage. |
+| SBD35 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:36` | pass | fail | pass | pass | one fact: It combines several directory contents with a separate claim about Turnip usage. |
+| SBD36 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:37` | pass | fail | pass | pass | one fact: It makes separate claims about Gallium's DRM layer and Turnip's kernel backends. |
+| SBD37 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:38` | pass | fail | pass | pass | one fact: It separately claims the directory has counter tables and provides the fdperf tool. |
+| SBD51 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:46` | pass | fail | pass | pass | one fact: It combines the default platform selection with a separate Android compatibility constraint. |
+| SBD52 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:47` | pass | fail | pass | pass | one fact: It combines address-sanitizer behavior with separate thread-sanitizer behavior. |
+| SBD53 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:48` | pass | fail | pass | pass | one fact: It combines default enablement, compression requirements, and a Windows restriction. |
+| SBD59 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:49` | pass | fail | pass | pass | one fact: It combines the manifest API version with development-manifest environment setup. |
+| SBD65 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:52` | pass | fail | pass | pass | one fact: It combines job execution behavior with the separate claim that manual jobs are not created. |
+| SBD66 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:53` | pass | fail | pass | pass | one fact: It combines separate pre-merge and fork-push job behaviors. |
+| SBD75 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:62` | pass | fail | pass | pass | one fact: It combines the input's pin with a separate claim about when hardware jobs run. |
+| SBD77 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:64` | pass | fail | pass | pass | one fact: It combines the parallel-job count and merge-blocking status, which could be separate claims. |
+| SBD78 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:65` | pass | fail | pass | pass | one fact: It combines two independently stated configuration facts: timeout and concurrency. |
+| SBD80 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:67` | pass | fail | pass | pass | one fact: It combines the parallel setting and DEQP_FRACTION, which could be separate claims. |
+| SBD88 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:71` | pass | pass | fail | fail | faithful: The excerpt says 3 February is rc4 or the 27.0.0 final, not definitively a candidate.; chain: D12.13 records the 27.0.0 final around 3 February, rather than confirming an rc4 then. |
+| SBD89 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:72` | pass | fail | pass | pass | one fact: It combines release cadence, branch timing, and candidate count, each independently stateable. |
+| SBD91 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:74` | pass | fail | pass | pass | one fact: Who pushes and how picks are staged are separate claims that could each stand alone. |
+| SBD93 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:75` | pass | fail | pass | pass | one fact: The YY.N scope and wildcard or Cc scope are distinct claims that could stand alone. |
+| SBD94 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:76` | pass | fail | pass | pass | one fact: The line combines multiple independent acceptance criteria. |
+| SBD95 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:77` | pass | fail | pass | pass | one fact: The build condition and subdirectory ordering are separate claims. |
+| SBD101 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:82` | pass | fail | pass | pass | one fact: It combines driver selection and their LLVM/compiler requirements as separate claims. |
+| SBD106 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:84` | pass | fail | pass | pass | one fact: It combines warning settings with a separate claim about which compilers CI uses. |
+| SBD111 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:88` | pass | fail | pass | pass | one fact: It combines two independently reportable claims: Fixes nomination and Backport-to handling. |
+| SBD2 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:9` | pass | fail | pass | pass | one fact: The Mako, PyYAML, and packaging requirements could each stand alone. |
+| SBD116 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:92` | pass | fail | pass | pass | one fact: It combines the options rework and the new form of the generator option. |
 | PD7 | `chain-inbox/pool/README.md:13` | pass | pass | fail | pass | faithful: The excerpt identifies slickdaddyy as the owner, not gamehublite. |
 | PD13 | `chain-inbox/pool/README.md:19` | pass | pass | fail | pass | faithful: The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come. |
 | PD14 | `chain-inbox/pool/README.md:20` | pass | pass | fail | pass | faithful: The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come. |
@@ -2600,8 +2427,8 @@ A language model graded 233 staged data lines on four questions (label, one fact
 | HAD7 | `chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:19` | pass | pass | cannot tell | pass | faithful: The excerpt reports the swapchain values but does not establish the unfold or session context. |
 | HAD8 | `chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:20` | pass | pass | cannot tell | pass | faithful: The table contains the figures but does not identify them as boot screens, movie, or menus. |
 | HAD11 | `chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:23` | pass | pass | pass | cannot tell | chain: Other candidates discuss scaled GPU costs, but their matching scenes and conditions are unclear. |
-| SBD115 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:123` | pass | pass | cannot tell | pass | faithful: The excerpt ends at an open shell fence, so later content is unknown. |
-| SBD49 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:57` | pass | pass | pass | cannot tell | chain: A candidate discusses GLES on another device, not this build setting. |
+| SBD49 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:45` | pass | pass | pass | cannot tell | chain: A candidate discusses GLES on another device, not this build setting. |
+| SBD115 | `chain-inbox/2026-12-04-queue-mesa-link12/README.md:91` | pass | pass | cannot tell | pass | faithful: The excerpt ends at an open shell fence, so later content is unknown. |
 | PD15 | `chain-inbox/pool/README.md:21` | pass | pass | cannot tell | pass | faithful: No source text is available to verify the listing. |
 | PD16 | `chain-inbox/pool/README.md:22` | pass | pass | cannot tell | pass | faithful: No source text is available to verify the listing. |
 | PD23 | `chain-inbox/pool/README.md:29` | pass | pass | cannot tell | pass | faithful: The excerpt identifies the new repository but does not establish that the old URL moved there. |
@@ -2640,7 +2467,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V20 | pass | STATE: GameNative F7 patches (the range) | - | the folder holds 0001–0006; STATE.md says 0001–0006 |
 | V21 | pass | D13.7, STATE: F7 Wine (12 patches) | - | 12 patches, 0001–0012 |
 | V22 | pass | C6.1, C6.4, STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015), STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked) | - | 15 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016); withdrawn: 0005; PR #710 in picks.tsv: yes |
-| V30 | pass | STATE: Kit (the number of tests) | - | 349 tests, 53 in test_chain, test_search and test_verify; STATE.md says 349 and 53 |
+| V30 | pass | STATE: Kit (the number of tests) | - | 361 tests, 56 in test_chain, test_search and test_verify; STATE.md says 361 and 56 |
 | V40 | skip | GRD1, GRL1, MD3, STATE: GameNative F7 patches (the hand-over ref) | - | needs the network (--refs) |
 | V41 | skip | GRD2, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
 | V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 4 plus patch 0016, not build 5) | - | needs the network (--refs) |
@@ -2658,7 +2485,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Staged | Nothing |
 |---|---|---|---|---|
-| research | 5 | 9 | 144 | 9 |
+| research | 5 | 12 | 144 | 9 |
 | kit/wine | 0 | 0 | 4 | 0 |
 | kit/gamenative | 0 | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 | 0 |
@@ -2671,18 +2498,18 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 | research/13-wine-proton | 0 | 0 | 15 | 3 |
 | research/14-expert-measurement-gaps | 8 | 10 | 0 | 4 |
 | research/14-gemini-measurement-gaps | 0 | 0 | 44 | 2 |
-| research/adreno-830 | 1 | 1 | 254 | 18 |
+| research/adreno-830 | 1 | 1 | 240 | 18 |
 | research/fps | 0 | 0 | 329 | 19 |
-| research/gamenative | 0 | 0 | 34 | 2 |
+| research/gamenative | 0 | 0 | 33 | 2 |
 | research/memory-maps | 0 | 0 | 34 | 3 |
 | research/objects | 0 | 0 | 73 | 5 |
-| research/turnip-adreno830 | 0 | 0 | 28 | 2 |
+| research/turnip-adreno830 | 0 | 0 | 24 | 2 |
 | research/upstream-dxvk | 0 | 0 | 154 | 4 |
-| research/vulkan | 0 | 0 | 89 | 2 |
+| research/vulkan | 0 | 0 | 87 | 2 |
 | expert/dolphin | 0 | 0 | 266 | 1 |
 | expert/dxvk | 0 | 0 | 280 | 0 |
-| expert/fex | 0 | 0 | 255 | 0 |
-| expert/mesa | 0 | 0 | 296 | 0 |
+| expert/fex | 0 | 0 | 156 | 0 |
+| expert/mesa | 0 | 0 | 254 | 0 |
 | chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 6 | 8 |
 | chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 0 | 3 |
 | chain-inbox/2026-12-04-gemini-research | 0 | 0 | 0 | 55 |
@@ -2705,4 +2532,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-05-probe-tiles | 0 | 0 | 0 | 1 |
 | chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 0 | 3 |
 | chain-inbox/pool | 0 | 0 | 0 | 0 |
-| all | 14 | 20 | 2596 | 359 |
+| all | 14 | 23 | 2434 | 359 |

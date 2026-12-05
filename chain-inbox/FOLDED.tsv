@@ -1,1 +1,417 @@
 staged_id	chain_id	date	how_checked
+WKD1	D12.76	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): meson.build lines 4-14 (meson_version '>= 1.7.0', buildtype=debugoptimized, b_ndebug=if-release); no llvm in src/freedreno/meson.build or src/freedreno/vulkan/meson.build, and freedreno is not in with_driver_using_cl (meson.build 1031-1038). Staged text as is.
+WKD2	D12.77, D12.78	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): src/freedreno/vulkan/msm_kgsl.h exists, no msm_kgsl* under include/; include/vulkan/vulkan_core.h line 64 '#define VK_HEADER_VERSION 368'. Split in two: the two facts stand apart.
+WKD3	D12.79, D12.80	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): src/freedreno/vulkan/meson.build lines 130-143 (kgsl: -DTU_HAS_KGSL, tu_knl_kgsl.cc; msm: -DTU_HAS_MSM, tu_knl_drm_msm.cc, tu_knl_drm.cc, dep_libdrm); meson.options 208-214 (freedreno-kmds default ['msm']); freedreno_common.h line 20 '__FD_GPU_GENS A6XX, A7XX, A8XX'. Staged as 'report'; now read at the source. Split in two; the msm default added from meson.options (it is what makes kgsl a must for a phone package, the slice's Belongs-to).
+WKD4	D12.81, D12.82	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): meson.build line 64 (with_mesa_ndebug), 61 (with_mesa_debug), 1253-1255 (MESA_DEBUG define and comment); docs/meson.rst 455-459 ('false (the default) ... setting the latter to release will not turn off assertions'). Split in two.
+WKD5	D12.83, D12.84	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): nir.h 68-71 (NIR_DEBUG(flag) false under NDEBUG), 5384-5420 (#ifndef NDEBUG block holding should_skip_nir's NIR_SKIP read; the #else stub returns false); ir3_validate.c 643 and ir3_ra_validate.c 705 (#ifdef NDEBUG -> VALIDATE 0); util/log.h 79-83 (#if MESA_DEBUG mesa_logd). Staged as 'report'; now read at the source. Split in two. Twin outside this list: WHD3 (expert-mesa-link2) holds NIR's debug-only checks.
+WKD6	D12.85	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): meson.build 47-54 (project_version += '-lto'; error unless allow-broken-lto); git log cb571550cc6: author 3 Feb, commit 4 Feb 2026, 'mesa: Prevent building with LTO'.
+WKD7	D12.86	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): .gitlab-ci/build/gitlab-ci.yml 446-453 (.meson-arm BUILDTYPE debugoptimized), 512-516 (debian-arm64 extends .meson-arm); .gitlab-ci/lava/gitlab-ci.yml 41 and ci-tron/gitlab-ci.yml 184 (mesa-arm64-default-debugoptimized); src/freedreno/ci/gitlab-ci-inc.yml 206-223 (performance: release artifact); .gitlab-ci/lava/gitlab-ci.yml 204-218 (.lava-arm64-test-android needs debian-android for the guest; added: the staged line said only 'the debian-arm64 build'). Folded the hardware-job half only: the staged line's second fact (every CI build adds -D werror=true, -Wl,--fatal-warnings and fails on 'Missing dep:', .gitlab-ci/meson/build.sh 220-252, read and true) is about Mesa's own build checks and bears on no package on the phone.
+WKD8	D12.87	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): meson.options 607-614 (min 25, value 35); docs/android.rst line 89 '-Dplatform-sdk-version=34'; meson.build 1144 (-DANDROID_API_LEVEL from it). The staged line's 'android-strict defaults to true' (meson.options 38-45, true) is left out here: staged twins outside this list hold it (WJD22, WXD2), and WJD22 also holds the docs' 34; the session removes the duplicate.
+WKD9	D12.88	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): meson.build 1961-1967 (use_xmlconfig .require(not android or windows)); meson.options 822-830 ('If disabled, the default driconf file is hardcoded into Mesa'); 00-turnip-defaults.conf line 21 (engine 'DXVK|vkd3d') and 44-48 (prefer_sysmem, 'DX games almost always tend to prefer SYSMEM over GMEM'); src/freedreno/vulkan/meson.build 20-28 (tu_drirc generated from it). The prefer_sysmem rule itself is chain D15.15; the new fact is that no file can change it on Android. Twins outside this list: WQD3, WTD32 (the autotune order).
+WKD10	D12.89	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): meson.options 271-283 (value '', description ends 'if unset, a maximum size of 1GB will be used'). Twin outside this list: XPD11 (the variable's parsing and 1 GiB default, disk_cache.c).
+WKD12	D12.90	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): src/freedreno/vulkan/meson.build 4-13 (tu_entrypoints custom_target, --tmpl-variants), 20-28 (tu_drirc from 00-turnip-defaults.conf); tu_device.cc 2922 uses tu_device_entrypoints_a8xx (no definition in the tree); src/util/meson.build 295 (shader_stats.xml input). Staged as 'report'; now read at the source.
+WKD15	D12.91, D12.92	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): src/freedreno/ci/gitlab-ci.yml (every job read: the turnip-rules jobs are the twelve named; no a8xx anywhere); .gitlab-ci/build/gitlab-ci.yml 599-608 (debian-no-libdrm extends .meson-build-only, freedreno, release, kgsl) and 362-396 (debian-android: BUILDTYPE debug, freedreno-kmds=msm,virtio). The staged list left out the three ANGLE-on-Turnip jobs (a618-angle, a660-angle, a750-angle, all .*-turnip-manual-rules); the source's full list is folded. Split in two. Twins outside this list: WJD14 (no A8xx board, no KGSL job) and WLD2 (no A8xx expectation files); D12.24's 'checked by CI' is Banners' own CI, not Mesa's.
+WKD16	D12.93	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): src/freedreno/ci/deqp-freedreno-a750-vk.toml lines 14-105 (prefixes gmem-, gmem-unaligned-, gmem-cb-, bypass-, dynamic-, multiq-; [[vkd3d]] prefix vkd3d-). The staged line left out the dynamic variant and the multiq run; the source's full list is folded. forcecb is a CI switch (D17.9; C12.7 keeps it off the phone).
+WKD18	D12.94	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): grep 'fossil' in src/freedreno/ci/: no hit (only src/amd/ci/gitlab-ci.yml has one); the authors' own numbers: report only (expert/mesa/01 section 7.5). Staged as 'report'; the fossil half now read at the source. The staged line's second fact (performance jobs never block a merge, .gitlab-ci/test-source-dep.yml 115-124 allow_failure: true, read and true) bears on no package on the phone and is left out.
+WKD19	D12.95	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): docs/submittingpatches.rst 420-447 (Marge, 'Part-of: which contains the URL back to the MR that merged the commit'); git log -n 200 at the pin: 200 of 200 messages have a Part-of line. Folded the Part-of half only: the staged line's farm switch (.ci-farms/ to .ci-farms-disabled/) is Mesa's CI housekeeping and bears on no phone fact.
+WKD20	D12.96	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): VERSION '27.0.0-devel'; docs/release-calendar.csv (all 11 rows; unchanged in the 5 Dec clone a3951e61ed). Agrees with D12.13 and adds 26.3.8 as the last planned 26.3 release.
+WKD22	D12.97	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): bin/pick/core.py 51-55 (IS_FIX, IS_CC, IS_BACKPORT regexes), 292-337 (resolve_nomination: Fixes branch returns before Backport-to and Cc are read, nominated only if is_commit_in_branch). Staged text as is.
+SBD46	D12.98	2026-12-05	src: Mesa pin d6cc2dc2e4 (expert-src/mesa, clean): src/compiler/nir/nir.h 5384-5426 (#ifndef NDEBUG; the #else stub of nir_validate_shader does nothing), 5499-5525 (NIR_PASS calls nir_validate_shader after a pass that returns progress); nir_validate.c 2535-2538 (returns at once under NIR_DEBUG(NOVALIDATE)). The hand slice lacks it (WKD4 and WKD5 say what NDEBUG drops, not that debugoptimized validates every pass, which bears on a package built at Mesa's default). Judge: pass. Rewritten to stand alone (pin, the release side).
+WKL2	L12.24	2026-12-05	follows from WKD9 (xmlconfig refused on Android) and D15.15 (the rule, its order upstream, V30 unchecked). Staged text kept, with D15.15's caveat on V30 added.
+WKL3	L17.15	2026-12-05	follows from WKD10 (1 GB when unset), S17.20 and D16.16 (GameNative caps Mesa's cache at 512 MB; Container.java DEFAULT_ENV_VARS 'MESA_SHADER_CACHE_MAX_SIZE=512MB' in the 5 Dec GameNative clone). The staged cell cited research/adreno-830/notes/custom-drivers.md; D16.16 is the chain line for it.
+WKL5	L12.25	2026-12-05	follows from WKD15 and D12.24. Rewritten from the staged text: it named WKD23 (held as WKD15), and 'a package's CI passed' conflated Mesa's CI with Banners' own; 'the first real test' became 'the first test on this phone', as D12.24 says AIO was tested on another Adreno 830.
+WUD1	D12.99	2026-12-05	src: mesa pin d6cc2dc src/freedreno/ci/gitlab-ci.yml (a618-android: CUTTLEFISH_GPU_MODE; jobs a618, a660, a702, a750 only), .gitlab-ci/build/gitlab-ci.yml lines 598-610 (debian-no-libdrm, build only, freedreno-kmds=kgsl)
+WUD2	D12.100	2026-12-05	src: mesa pin d6cc2dc src/freedreno/ci/deqp-freedreno-a750-vk.toml lines 11-67
+WUD4	D12.101	2026-12-05	src: mesa pin d6cc2dc tu_device.cc lines 85-137 (compiler options from TU_DEBUG nomultipos, compute_round_robin; cache UUID); meson.options 'tu-build-id' (5943d01e86, committed 4 Jun 2026). The staged 'since June 2026' made exact
+WUD5	D12.102	2026-12-05	src: mesa pin d6cc2dc src/vulkan/runtime/vk_log.c lines 114-150 (release builds return early unless enable_debug_logging or a callback is set; only anv/hasvk set it); grep: vk_instance_start_renderdoc_capture defined, never called
+WUD6	D12.103	2026-12-05	report only for features.txt (expert/mesa/12, section 2); the merge-base test used throughout this fold at the mesa pin
+WUD7	D12.104	2026-12-05	src: mesa pin d6cc2dc git log -1 of tags 25.3/26.0-26.3-branchpoint and mesa-26.0.0, 26.1.0, 26.2.0, 26.3.0, 26.3.1. The staged '(the release tags were not in the clone read)' dropped: they are in the pinned clone and match
+WUD8	D12.105	2026-12-05	src: mesa pin d6cc2dc git log and git merge-base --is-ancestor against each branch point for every named commit; 82b868960e0's message 'drop the now redundant noconform TU_DEBUG option'
+WUD9	D12.106	2026-12-05	src: mesa pin d6cc2dc docs/relnotes/26.0.0, 26.1.0, 26.2.0, 26.3.0.rst 'New features'; the 'over thirty' count report only
+WUD10	D12.107	2026-12-05	src: mesa pin d6cc2dc tu_device.cc lines 222, 230, 385; tu_knl_kgsl.cc line 2186; the file before e4415d24616 has no has_gpu_timestamp; e4415d24616 committed 2026-11-11, in no branch point, not in mesa-26.3.1; 846390f259 committed 2026-01-27, in 26.1
+WUD11	D12.108	2026-12-05	src: mesa pin d6cc2dc tu_device.cc lines 139, 381, 1331-1333
+WUD12	D12.109	2026-12-05	src: mesa pin d6cc2dc tu_device.cc: none of the eleven names occurs in the file; lines 284 (KHR_ray_query = has_raytracing), 299, 349, 356, 375. Ray query's condition added to the staged text
+WUD13	D12.110	2026-12-05	src: mesa pin d6cc2dc tu_device.cc lines 203-207, 405-406; freedreno_devices.py a8xx_base (supports_double_threadsize = False)
+WUD14	D12.111	2026-12-05	src: mesa pin d6cc2dc git show 5529f15f31b (committed 2026-05-14, first in 26.2); tu_util.cc line 57 (forcecb)
+WUD15	D12.112	2026-12-05	src: mesa pin d6cc2dc git show of each (commit dates 2026-12-01, 11-04, 11-04); none in a branch point, mesa-26.3.1 or origin/staging/26.3
+WUD16	D12.113	2026-12-05	src: mesa pin d6cc2dc git log (3fcec4762f, 40ffc052aff committed 2026-04-06; 18437c7a65 diff gates PREEMPT_OPTIMIZE on is_perf_cntr_selectable); docs/relnotes/26.3.1.rst lines 158-160 and mesa-26.3.1 log hold the three autotune fixes. The staged 'main only' is wrong: corrected from the tree
+WUD18	D12.114	2026-12-05	src: mesa pin d6cc2dc git show 515a6b045b3; a5b7ecdf79 committed 2026-11-25; both picked onto origin/staging/26.3 (6158990c0a, 414f1de8e6). The staged 'main only' corrected
+WUD21	D12.115	2026-12-05	src: mesa pin d6cc2dc src/freedreno/vulkan/00-turnip-defaults.conf lines 20-50. The staged conclusion ('says nothing about GMEM') moved to logic WUL2
+WVD2	D12.116	2026-12-05	src: mesa pin d6cc2dc bin/pick/core.py (IS_CC, IS_BACKPORT, Fixes handling); git show of both: no such trailer; neither on origin/staging/26.3 or a branch point
+WVD3	D12.117	2026-12-05	src: mesa pin d6cc2dc tu_device.cc lines 95-98, 1213-1216; tu_common.h line 113; git show 652864e385f (- 1 << 27, + (1 << 31) - 1), first in 26.2
+WVD4	D12.118	2026-12-05	src: mesa pin d6cc2dc git log (9b322347264 and a799b0baca9 commit dates); 00-turnip-defaults.conf lines 60-63, 133-142
+WVD5	D12.119	2026-12-05	src: mesa pin d6cc2dc tu_device.cc lines 3096-3106; tu_util.cc line 59; f5f841333e committed 2026-08-28, first in 26.3
+WVD6	D12.120	2026-12-05	src: mesa pin d6cc2dc 00-turnip-defaults.conf (no GTA5 match); aa26be6ea9 committed 2026-06-02
+WVD7	D12.121	2026-12-05	src: mesa pin d6cc2dc f66e3d74cb committed 2026-07-14, first in 26.2; tu_device.cc lists it
+WVD9	D12.122	2026-12-05	src: mesa pin d6cc2dc git show 7ea5e51c8a3 (committed 2026-09-02, first in 26.3)
+WVD10	D12.123	2026-12-05	src: mesa pin d6cc2dc git show e1fd5a4a573 (comment quoted); 00-turnip-defaults.conf lines 33-42
+WVD11	D12.124	2026-12-05	src: mesa pin d6cc2dc git show 24d7df7bc96; in mesa-26.3.1 as b7843d49db and in docs/relnotes/26.3.1.rst. The staged '(main)' corrected
+WVD12	D12.125	2026-12-05	src: mesa pin d6cc2dc tu_tracepoints.py line 176; 6b0df4b01a committed 2025-11-07
+WVD13	D12.126	2026-12-05	src: mesa pin d6cc2dc git show 2ce86eedc5d (commit message)
+WWD3	D12.127	2026-12-05	src: mesa pin d6cc2dc git show 5de9701e081 (committed 2026-12-02); not on origin/staging/26.3
+WWD4	D12.128	2026-12-05	src: mesa pin d6cc2dc git show 62c89fff00a; both committed 2026-11-26; neither on origin/staging/26.3
+WWD5	D12.129	2026-12-05	src: mesa pin d6cc2dc 175382d00f4 committed 2026-11-26; on origin/staging/26.3 as 02331500d5. The staged 'main only' corrected
+WWD6	D12.130	2026-12-05	src: mesa pin d6cc2dc c2e78f1b22 committed 2026-04-29, first in 26.2; in mesa-26.1.3 as 6f24da74e1
+WWD7	D12.131	2026-12-05	src: mesa pin d6cc2dc ea8de0742b committed 2026-05-13, first in 26.2; in mesa-26.1.3 as 9d6d07a7fe. Field names report only
+WWD8	D12.132	2026-12-05	src: mesa pin d6cc2dc git show 5b2db4b8e3e; in mesa-26.3.0 (25248e6de6) and mesa-26.2.7 (2d2b3a986e). The fix D12.10 names
+WXD1	D12.133	2026-12-05	src: mesa pin d6cc2dc src/vulkan/vulkan-android.sym; tu_knl.cc line 390 ('Found compatible device')
+WXD2	D12.134	2026-12-05	src: mesa pin d6cc2dc meson.options lines 32-43, 608-612; meson.build lines 1144-1146. The staged 'leaves out the IMapper 4/5 gralloc back end' not checked: left out
+WXD3	D12.135	2026-12-05	src: mesa pin d6cc2dc .gitlab-ci/build/gitlab-ci.yml debian-android (freedreno-kmds=msm,virtio); .gitlab-ci/container/debian/gitlab-ci.yml lines 178-179 (r29, SDK 35)
+WXD4	D12.136	2026-12-05	src: mesa pin d6cc2dc vk_extensions.py lines 111-115, 357-359; vk_extensions_gen.py ANDROID_STRICT tables; vk_device.c lines 201-205; vk_physical_device.c line 97
+WXD5	D12.137	2026-12-05	src: mesa pin d6cc2dc tu_wsi.h lines 14-20; tu_device.cc lines 213, 309-310, 425. The staged 'fallback gralloc always succeeds' left out (report only)
+WXD6	D12.138	2026-12-05	repo: kit/wine/results/2026-12-02-d3d12-probe-1.txt lines 17-33; the inference unchanged
+WXD7	D12.139	2026-12-05	src: libadrenotools clone 8fae8ce (10 Sep 2024): src/hook/hook_impl.cpp lines 15, 39-40, 128-132; include/adrenotools/driver.h line 25
+WXD8	D12.140	2026-12-05	src: mesa pin d6cc2dc meson.build lines 1962-1963 (xmlconfig requires not Android); xmlconfig.c parseStaticConfig; the DXVK part report only
+WXD9	D12.141	2026-12-05	src: mesa pin d6cc2dc src/util/disk_cache_os.c lines 985-1025, 1080-1110
+WXD10	D12.142	2026-12-05	src: mesa pin tu_device.cc lines 1335-1337; dxvk clone v2.4.1 and v3.2 src/dxgi/dxgi_adapter.cpp (DeviceId copied; customDeviceId); repo: kit/wine/tools/d3d12probe/f7d3d12probe.c line 466; kit/wine/results/2026-12-02-d3d12-probe-1.txt line 37. The staged 'the id and the name were changed' narrowed: V30's name is its own naming (D12.18)
+WXD11	D12.143	2026-12-05	report only: expert/mesa/15, section 10 (web pages it quotes)
+WXD12	D12.144	2026-12-05	report only: expert/mesa/15, section 10
+WXD13	D12.145	2026-12-05	src: mesa pin d6cc2dc git show df911094d36 (committed 2026-11-12); not in mesa-26.3.1 or origin/staging/26.3. The staged second sentence (the adapter name is no proof) is advice and goes to WXL2
+WXD14	D12.146	2026-12-05	src: mesa pin d6cc2dc tu_knl.cc lines 390, 513; libadrenotools 8fae8ce hook_impl.cpp line 131; the log tags and debug.mesa.log.level report only
+WXD16	D12.147	2026-12-05	src: mesa pin d6cc2dc tu_knl_kgsl.cc line 2190. The staged 'always submits through the deferred path' not confirmed (the runtime picks the mode) and left out
+WXD17	D12.148	2026-12-05	src: mesa pin d6cc2dc src/util/os_misc.h lines 170-188; tu_device.cc lines 2160-2171; repo: probe file line 37
+WXD18	D12.149	2026-12-05	src: mesa pin d6cc2dc aa09887c54 committed 2026-06-01; driconf.h line 512; tu_device.cc line 2163
+XPD1	D15.46	2026-12-05	repo: kit/wine/results/2026-12-02-d3d12-probe-1.txt lines 50, 66, 82; kit/wine/tools/d3d12probe/README.md line 36 (the reading table)
+XPD2	D15.47	2026-12-05	repo: kit/wine/tools/d3d12probe/README.md lines 10-11 and 36
+XPD3	D12.150	2026-12-05	src: mesa pin d6cc2dc src/util/os_misc.c lines 160-180 (comment and code)
+XPD4	D12.151	2026-12-05	src: mesa pin d6cc2dc docs/relnotes/26.1.3.rst line 82, 26.2.0.rst line 1308, 26.0.0.rst line 788; mesa-26.1.3 tag dated 2026-06-18
+XPD5	D12.152	2026-12-05	src: mesa pin d6cc2dc docs/relnotes/26.1.0.rst line 1019; git show 18437c7a65 (diff and message). The staged 'which autotune parts it covers was not read' answered: preempt_optimize
+XPD6	D12.153	2026-12-05	report only: research/adreno-830/notes/custom-drivers.md, 'Summary'
+XPD7	D12.154	2026-12-05	src: mesa pin d6cc2dc tu_util.cc lines 69-76
+XPD8	D12.155	2026-12-05	src: mesa pin d6cc2dc tu_autotune.cc lines 96-104, 268-300
+XPD9	D12.156	2026-12-05	src: mesa pin d6cc2dc tu_autotune.cc lines 303-322; 18437c7a65. The staged quote of Mesa's notes not re-read and left out
+XPD10	D12.157	2026-12-05	src: mesa pin d6cc2dc tu_knl_kgsl.cc line 2180; freedreno_devices.py A830 entry (gmem_size 12 MiB)
+XPD11	D16.52	2026-12-05	src: mesa pin d6cc2dc disk_cache.c lines 258-288; GameNative clone 7230fa92a uses MESA_SHADER_CACHE_MAX_SIZE=512MB in its known configs
+XPD12	D12.158	2026-12-05	report only: research/adreno-830/notes/custom-drivers.md, GameNative section
+XPD14	D12.159	2026-12-05	report only: research/adreno-830/notes/custom-drivers.md, 'Contradictions with the repository'
+XPD15	D17.46	2026-12-05	report only: research/adreno-830/notes/translation-layers.md, 'Summary' (no local clone of the wrapper)
+XPD17	D15.48	2026-12-05	src: vkd3d-proton clone 16ff748b (4 Dec) libs/vkd3d/cache.c lines 3230-3275; GameNative clone 7230fa92a: VKD3D_SHADER_CACHE_PATH only in test data. The staged 'no source found for Qualcomm's own pipeline cache' left out
+XPD18	D12.160	2026-12-05	report only: research/adreno-830/notes/verification/custom-drivers.verify.md, section 1
+XPD19	D12.161	2026-12-05	report only: research/adreno-830/notes/verification/custom-drivers.verify.md, section 1
+XPD20	D12.162	2026-12-05	report only: research/adreno-830/notes/verification/custom-drivers.verify.md, section 3
+XPD21	D12.163	2026-12-05	report only: research/adreno-830/notes/verification/custom-drivers.verify.md, section 3
+XPD22	D12.164	2026-12-05	report only: custom-drivers.verify.md, 'Corrected statements for the final report'; the build date, Mesa 26.2.0-devel and base already in D12.19, D12.60 and D17.6, so only the meta.json version is folded
+XPD23	D17.47	2026-12-05	src: mesa pin d6cc2dc grep vk_get_version_override (callers in asahi, imagination, panfrost, virtio, kosmickrisp; none in freedreno); GameNative clone 7230fa92a XServerScreen.kt line 4594. The staged 'has no caller in Mesa main' is wrong and corrected; 'none of the five packages holds the name' left out (report only)
+XPD24	D12.165	2026-12-05	src: mesa pin d6cc2dc docs/relnotes/26.3.1.rst lines 158-160, 414-419; 26.3-branchpoint..mesa-26.3.1 log
+XPD25	D12.166	2026-12-05	src: mesa pin d6cc2dc tu_knl_kgsl.cc lines 2157, 2238-2261
+XPD28	D12.167	2026-12-05	report only: research/adreno-830/notes/verification/translation-layers.verify.md, section 1
+YKD1	D17.48	2026-12-05	src: GameNative clone 7230fa92a (5 Dec 2026) ContainerUtils.kt lines 1404-1409, BestConfigService.kt lines 1068-1076
+YVD1	D12.168	2026-12-05	src: mesa pin d6cc2dc freedreno_devices.py lines 1569-1588
+YVD7	D12.169	2026-12-05	src: mesa pin d6cc2dc 3fb7bed416 committed 2026-11-25; on origin/staging/26.3 as 680fc63f05; the issue report only
+YVD8	D12.170	2026-12-05	src: mesa pin d6cc2dc d600762233 author date 2026-11-12, commit date 2026-11-19; 901c006e67 2026-11-20; neither on origin/staging/26.3. The staged '12 Nov' is the author date: landing corrected to 19 Nov
+YVD10	D12.171	2026-12-05	report only: research/turnip-adreno830/05, section 1
+YVD11	D12.172	2026-12-05	report only: research/turnip-adreno830/05, section 1
+YVD12	D12.173	2026-12-05	report only: research/turnip-adreno830/05, section 1
+YVD15	D12.174	2026-12-05	src: mesa pin d6cc2dc tu_util.cc lines 102-114, 144-148. The flag list is folded as XPD7
+ZLD3	D12.175	2026-12-05	src: mesa pin d6cc2dc 3dc789215d committed 2026-06-05, first in 26.2; tu_device.cc line 109; tu_util.cc lines 58, 69-76. The staged belongs-to's 'like nolrz' is wrong: nolrz is a runtime flag
+ZLD4	D12.176	2026-12-05	src: mesa pin d6cc2dc 40f9c3bdb0 committed 2026-08-12, first in 26.3; tu_device.cc lines 361, 363
+ZLD5	D12.177	2026-12-05	report only: research/vulkan/06-drivers-2026.md, section 1; 82b868960e0 (Vulkan 1.3 and multiview on all a6xx, 26.3) seen at the mesa pin
+WUL1	L12.26	2026-12-05	follows from WUD10 and the build dates of D12.28, D12.29, D12.60; the staged 'no Turnip in link 12 offers present timing' contradicted its own 'R3 and AIO unread' and was narrowed
+WUL2	L12.27	2026-12-05	follows from WUD21 and D12.61; the staged LRZ part dropped: Turnip runs LRZ in sysmem passes too (tu_lrz_sysmem_begin, tu_cmd_buffer.cc, mesa pin), so the LRZ arm of O12.2 is not reduced to GMEM passes
+WUL3	L12.28	2026-12-05	follows from WUD4
+WVL1	L12.29	2026-12-05	follows from WVD3, WVD4 and D12.60's base date; rests on WVD3 for the 128 MiB instead of the staged WSD32 (another slice); V30's own limit unread
+WWL1	L12.30	2026-12-05	follows from WWD3, WWD4 (landing dates) and D12.11; the staged parts resting on WSD7 and WSD8 (another slice) and on WWD5 (picked for 26.3.2) left out
+WWL2	L12.31	2026-12-05	follows from the landing dates of WWD6, WWD7, WVD3 against D12.60; WVD3 replaces the staged WSD32
+WXL1	L12.32	2026-12-05	follows from WXD4 and D14.2; checked in the dxvk clone: maintenance5 required from v2.7, maintenance6 and load-store-op-none from v3.0; DXVK 2.4.1, GameNative's default, needs none of the three (optional maintenance5), so the staged 'cannot run any DXVK game' narrowed. Assumes the wrapper does not re-add filtered extensions (WXO2)
+WXL2	L12.33	2026-12-05	follows from WXD7 and WXD14
+XPL1	L12.34	2026-12-05	follows from XPD18 and XPD28
+XPL2	L12.35	2026-12-05	follows from XPD3, XPD20 and XPD21 (Samsung's own policy additions unread)
+XPL3	L12.36	2026-12-05	follows from WXD10 (which holds XPD26's fact) and D11.47; DXVK option added as a possibility
+YVL1	L12.37	2026-12-05	follows from YVD15 and XPD7
+WVO1	O12.12	2026-12-05	an open item from WVL1; WSO1 (another slice) replaced by reading the range directly
+WXO1	O12.13	2026-12-05	an open item from WXL1
+WXO2	O12.14	2026-12-05	an open item from WXD6 and WXD10
+XPO1	O12.15	2026-12-05	an open item from report adreno-830's custom-drivers note
+YVO1	O12.16	2026-12-05	an open item from YVD7 and YVD8; the expectation worked out from their landing dates
+WAD1	D13.59	2026-12-05	report only: expert/fex/07 section 1 (line 11), read; consistent with Core.cpp CompileBlock() at FEX pin efe2bb7
+WAD2	D13.60	2026-12-05	FEX pin efe2bb7: DiskCache.h FormatVersion read at each tag (FEX-2609 include/FEXCore/Core/DiskCache.h:226 = 19; FEX-2610 30; FEX-2611 42; FEX-2611.1 43; HEAD 52); 561c32b45 dated 9 Aug 2026, first tag FEX-2609; Config.json.in DiskCache and EnableCodeCachingWIP default false
+WAD3	D13.61	2026-12-05	FEX pin efe2bb7: FEXCore/Source/Interface/Core/Core.cpp:857-1000 (CompileBlock: AccumulatedJITTime scope, shared CodeInvalidationMutex, FindBlock, DiskCache.Lookup under AccumulatedDiskCacheLookupTime, AccumulatedJITCount, store); report section 3
+WAD4	D13.62	2026-12-05	FEX pin efe2bb7: DiskCache.cpp Init() lines 397-449 (MachineBucketData = FormatVersion + HostFeaturesHash; ProcessBucketHash over ProcessFeaturesHash + SerializeForCache()); HostFeatures.h ProcessFeaturesHash (HostType, Is64BitMode, SVE128, SVE256); Config.cpp:527 SerializeForCache. Corrected from the source: plain string options marked AffectsCodeGen are serialised too (OPT_STR), only OPT_STRENUM and OPT_STRARRAY are skipped, so 'every boolean or integer option' became 'every option'
+WAD5	D13.63	2026-12-05	FEX pin efe2bb7: Source/Common/Config.cpp GetCacheDirectory() lines 720-740, read
+WAD6	D13.64	2026-12-05	FEX pin efe2bb7: DiskCache.cpp PruneStaleEntries() lines 363-393 and its call at 439; Config.json.in DiskCachePruneStaleEntries default true; 47557a618 dated 24 Sep 2026 (first tag FEX-2610)
+WAD7	D13.65	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/ImageTracker.cpp:38-40 ComputeCodeMapId (XXH3_64 of the lower-cased name XOR SizeOfImage<<32 | TimeDateStamp); DiskCache.h:248 AnonPrefixGuestBytes = 64; Config.json.in DiskCacheAnonCaching default true; DiskCache.cpp:706-710 XXH3_128bits over live guest extents
+WAD8	D13.66	2026-12-05	report only: expert/fex/07 section 4.3 (line 125), read
+WAD9	D13.67	2026-12-05	"FEX pin efe2bb7: Config.json.in DiskCacheMaxFileSize default 1073741824; DiskCache.h:177 STORE_LOCK_TIMEOUT_MS 1000, :254 LOOKUP_KEY_MAX_BUCKET_DEPTH 500; DiskCache.cpp:483 thread name ""FEX:DiskCache"""
+WAD10	D13.68	2026-12-05	FEX pin efe2bb7: DiskCache.h:178 BIG_MAPPING_SIZE = 1ULL << 33; Config.json.in DiskCacheFileMapping true, DiskCacheMemorySize 0, DiskCacheRODBNames empty; Source/Windows/Common/FEXUnixLib.cpp:28-48 wine_server_handle_to_fd
+WAD11	D13.69	2026-12-05	report only: expert/fex/07 section 5; the FEXOfflineCompiler output name `<name>-<id>-<config id>` read at Source/Tools/FEXOfflineCompiler/Main.cpp:527 and ImageTracker.cpp:241 (FEX pin efe2bb7)
+WAD12	D13.70	2026-12-05	FEX pin efe2bb7: CodeCache.cpp:276-291 (magic FXCC, FormatVersion 2, FEXVersion[20]) and LoadCache() 653-680 (rejects bad magic, a different GIT_HASH, NumBlocks 0; FormatVersion not checked); CodeCacheConfigId = 0 // TODO in ImageTracker.cpp:240, LinuxSyscalls/Syscalls.h:328 and FEXOfflineCompiler/Main.cpp:792
+WAD13	D13.71	2026-12-05	FEX pin efe2bb7: Core.cpp:355-359 InitCore() calls StartMaximalCodeBuffer() when IsGeneratingCache or ENABLECODECACHINGWIP; SharedCodeBufferManager.cpp:15-17 INITIAL_CODE_SIZE 16 MiB, MAX_CODE_SIZE 128 MiB; the same InitCore() in `git show FEX-2611.1:FEXCore/Source/Interface/Core/Core.cpp` line 356
+WAD15	D13.72	2026-12-05	report only: expert/fex/07 section 7 (table at lines 211-220), read; counter names match Core.cpp (AccumulatedJITTime, AccumulatedDiskCacheLookupTime, AccumulatedDiskCacheHitCount/MissCount) at FEX pin efe2bb7
+WAD16	D13.73	2026-12-05	"FEX pin efe2bb7: Config.json.in ProfileStats default false, desc 'Requires a supported version of Mangohud to see the results'; Source/Windows/UnixLib/FEXUnixLib.cpp:86-87 shm_open(""fex-<pid>-stats"")"
+WAD17	D13.74	2026-12-05	FEX pin efe2bb7: FEXCore/Source/Common/JitSymbols.cpp:20; `git show 69a3da4f3` (removes the __ANDROID__ /data/local/tmp branch), dated 18 Sep 2026, first tag FEX-2610 (the staged 'in FEX-2611' corrected to its first release); CMakeLists.txt:44 ENABLE_FEXCORE_PROFILER FALSE; FEXCore/Source/Utils/Profiler.cpp:103
+WAD18	D13.75	2026-12-05	FEX pin efe2bb7: FEXCore/Source/Interface/Config/Config.json.in, each Default read; Core.cpp:95-101 and Context.h:67 (TSC_SCALE_MAXIMUM 1 GHz, shifted until reached)
+WAD19	D13.76	2026-12-05	FEX pin efe2bb7: DiskCache.h comment beside FormatVersion; git log of f5935b400 and a5de9ccab, `git tag --contains` (FEX-2612, tagged 4 Dec, is in the fetched tags)
+WAD20	D13.77	2026-12-05	report only: expert/fex/07 section 10 (lines 276-280), read
+WAD21	D13.78	2026-12-05	FEX pin efe2bb7: Source/Common/HostFeatures.cpp:513-519 (PreferZVAForVZero set from SupportsCLZERO only for Implementer_Ampere; the Oryon comment quoted)
+WAD22	D13.79	2026-12-05	"FEX pin efe2bb7: Source/Windows/Common/CPUFeatures.cpp:18 (CentralProcessor key), :87 and :93 (ReadRegU64 ""CP 4000"" into CPUMIDRs); no sched_setaffinity outside the Linux syscall tables; DiskCache.cpp's machine bucket holds FormatVersion and HostFeaturesHash only"
+WAD23	D13.80	2026-12-05	report only: expert/fex/07 'Invariants', I4 (line 302); the check itself read at CodeCache.cpp:670 (header.FEXVersion against GIT_HASH), FEX pin efe2bb7
+WAD24	D13.81	2026-12-05	report only: expert/fex/07 'Pitfalls' P1; SerializeForCache() skips OPT_STRENUM, read at Config.cpp:550 (FEX pin efe2bb7)
+WAD25	D13.82	2026-12-05	FEX pin efe2bb7: SharedCodeBufferManager.cpp:105-110 (resize doubles up to MAX_CODE_SIZE); expert/fex/07 'Pitfalls' P9 [inferred]; twin VXD20 (slice expert-fex-link13-04)
+WAD26	D13.83	2026-12-05	FEX pin efe2bb7: Config.json.in DiskCacheValidation and EnableCodeCacheValidation default false; expert/fex/07 'Pitfalls' P7, P8
+WAD27	D13.84	2026-12-05	repo: expert/fex/07 'How to change it' item 1, and kit/manifests/gtav-legacy.json, the fex-cache arm (FEX_DISKCACHE=1; 'Launch each arm once to warm it'), read
+WAD28	D13.85	2026-12-05	"FEX pin efe2bb7: DiskCache.cpp Init() lines 413-415 (IFmt ""Disk Cache features:"", ""HostFeatures Hash: 0x…"", ""ProcessFeaturesHash: 0x…""); CodeCache.cpp:671 ('Cache generated from old FEX version'); report 'How to check'"
+WAD29	D13.86	2026-12-05	expert/fex/07 'How to check'; DiskCache::Validate path in Core.cpp (DiskCache.IsValidating) at FEX pin efe2bb7
+WAL1	L13.25	2026-12-05	follows from WAD13 (128 MiB start, read at the pin and in FEX-2611.1) and D13.53 (1.4.1 sets the capture by default)
+WAL2	L13.26	2026-12-05	follows; WAD14 (held, same as D17.28) replaced by D17.28 in From
+WAL3	L13.27	2026-12-05	follows from WAD12 (the AOT check is the commit alone; config id 0) and D17.28; WAD14 (held) replaced by D17.28; that GameNative's caches are FEX's AOT caches is the report's inference, kept [inferred]
+WAO1	O13.11	2026-12-05	GameNative clone (5 Dec) and tag v1.4.1: `git grep FEX_APP_CACHE_LOCATION` finds nothing in app/src/main; the expectation rests on that read and WAD5
+WBD1	D13.87	2026-12-05	FEX pin efe2bb7: `git log FEX-2611..efe2bb7 -- FEXCore/Source/Interface/Core/DiskCache.h` = 10; merge-base: 36aec0d54 and 834c97656 not in FEX-2611.1; `git tag --contains` (b37aae728 first FEX-2610, cbcb00342 FEX-2611, 6c0dcff0c FEX-2611.1, 36aec0d54 and 834c97656 FEX-2612). Corrected: b37aae728 is older than FEX-2611; FEX-2612 now contains the main-only commits
+WBD2	D13.88	2026-12-05	FEX pin efe2bb7: Source/Tools/CMakeLists.txt:3 `if (NOT MINGW)`. The staged line's claim that none of this runs on the phone is the report's scope; GameNative's anti-cheat mode runs x86-64 Wine under FEX's Linux mode (D13.43, D13.51), so the fold states the build fact only
+WBD3	D13.89	2026-12-05	report only: expert/fex/08 section 1, read
+WBD4	D13.90	2026-12-05	FEX pin efe2bb7: `git show 523bbef03` (removes Source/Tools/FEXInterpreter/CMakeLists.txt's install copy), dated 9 Jul 2026, first tag FEX-2608 (staged 'in FEX-2611' corrected to its first release); its merge 37265b109 is twin WED15's hash
+WBD5	D13.91	2026-12-05	FEX pin efe2bb7: Source/Tools/FEXInterpreter/FEXInterpreter.cpp:318-329 (PR_GET_SHADOW_STACK_STATUS, ERROR_AND_DIE) and :490 (kernel 5.15 message)
+WBD6	D13.92	2026-12-05	FEX pin efe2bb7: Config.json.in SilentLog default true, OutputLog default server; expert/fex/08 'Pitfalls' P2
+WBD7	D13.93	2026-12-05	FEX pin efe2bb7: Source/Tools/FEXInterpreter/ELFCodeLoader.h:1045-1047 (BRK_SIZE 8 MiB, STACK_SIZE 8 MiB, FULL_STACK_SIZE 128 MiB) and 440-470 (stack hint (1<<VABits)-128 MiB with VABits capped at 47; the wine-preloader comment)
+WBD8	D13.94	2026-12-05	report only: expert/fex/08 section 4 (sockets, squashfuse/erofsfuse, 1 s timeout, -p), read
+WBD9	D13.95	2026-12-05	report only: expert/fex/08 section 5, 'The lookup rule' and 'Writes go to the host', read
+WBD10	D13.96	2026-12-05	FEX pin efe2bb7: Source/Tools/LinuxEmulation/LinuxSyscalls/EmulatedFiles/EmulatedFiles.cpp:487 ('cache size : 512 KB'), :510 ('40 bits physical, 48 bits virtual'), :568-569 (the Horizon Zero Dawn comment and current_clocksource)
+WBD11	D13.97	2026-12-05	FEX pin efe2bb7: LinuxSyscalls/Syscalls.cpp CalculateGuestKernelVersion() (max(5.15, min(6.11, host)))
+WBD12	D13.98	2026-12-05	FEX pin efe2bb7: LinuxSyscalls/Syscalls.cpp:861, 888 (-ENOSYS) and :943 ('Unhandled system call: {}'); expert/fex/08 section 6 (UnimplementedSyscallSafe); git log and `git tag --contains` for 91bbce5a9 (FEX-2610; staged 'in FEX-2611' corrected) and f1f81f9de (FEX-2511). Takes in twin WBD25's first half
+WBD13	D13.99	2026-12-05	report only: expert/fex/08 section 6, 'ioctl', read
+WBD14	D13.100	2026-12-05	report only: expert/fex/08 section 6, 'Guest memory access', and 'Pitfalls' P13, read
+WBD15	D13.101	2026-12-05	FEX pin efe2bb7: FEXCore/Source/Utils/Allocator.cpp:368-375 (Setup48BitAllocatorIfExists: `if (Bits < 48) return {};`, Begin48BitVA 0x0'8000'0000'0000)
+WBD17	D13.102	2026-12-05	FEX pin efe2bb7: `git log -1 ad132267e` ('Linux/SMCTracking: Fixes nasty race condition…', 15 May 2025), first tag FEX-2506 (staged 'in FEX-2611' corrected to its first release); the Steam-download symptom is the report's
+WBD18	D13.103	2026-12-05	report only: expert/fex/08 section 8 (vfork comment, CLONE_CLEAR_SIGHAND, FEX_EXECVEFD/FEX_SECCOMPFD/FEX_EXECVEFD_PATH), read
+WBD19	D13.104	2026-12-05	FEX pin efe2bb7: Config.json.in NeedsSeccomp default false; Seccomp/SeccompEmulator.cpp:125, :143; `git tag --contains` for the three commits gives FEX-2612 first
+WBD20	D13.105	2026-12-05	report only: expert/fex/08 section 9, 'Masks', read
+WBD21	D13.106	2026-12-05	FEX pin efe2bb7: Data/ThunksDB.json keys (GL, Vulkan, drm, asound, fex_thunk_test, WaylandClient, cuda); expert/fex/08 section 10 for the 0F 3F stub and the ThunksDB config form
+WBD22	D13.107	2026-12-05	FEX pin efe2bb7: git log and `git tag --contains` for both commits
+WBD23	D13.108	2026-12-05	FEX pin efe2bb7: Source/Tools/FEXGetConfig/Main.cpp:488-490 (the three options and their help strings)
+WBD24	D13.109	2026-12-05	FEX pin efe2bb7: `git log -1 86c492da1` (16 Apr 2025, 'LinuxSyscalls: Fixes a major stack memory leak', first tag FEX-2505); expert/fex/08 'Pitfalls' P9 for the 720 threads a second
+WBD26	D13.110	2026-12-05	report only: expert/fex/08 'How to check' (DEBUG_STRACE define in Syscalls.h; FEXServer -f), read
+WBL1	L13.28	2026-12-05	follows; D10.9 (kernel 6.6 on the Fold 7's firmware) added to From for 'reads as 6.6', which the staged From lacked
+WBL2	L13.29	2026-12-05	follows; WCD1 (the Windows DLLs) and WCD37 (FEX's log under Wine) added to From for the step to 'Wine's side'
+WBO1	O13.12	2026-12-05	GameNative clone (5 Dec): `grep FEX_NEEDSSECCOMP` in app/src/main/java finds nothing
+WBO2	O13.13	2026-12-05	desk item; the expectation rests on WAD12
+WCD1	D13.111	2026-12-05	FEX pin efe2bb7: Source/Windows/ARM64EC/libarm64ecfex.def and Source/Windows/WOW64/libwow64fex.def, read
+WCD2	D13.112	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/CRT/Misc.cpp:19-51 InitEnv() copies the PEB environment once (a .CRT$FEXB initialiser); LoadConfig() call in ProcessInit (ARM64EC Module.cpp); twins QDD1, VUD7
+WCD3	D13.113	2026-12-05	FEX pin efe2bb7: Source/Windows/ARM64EC/Module.S:60 `and x17, x17, #~6 // NEP + AH`
+WCD4	D13.114	2026-12-05	FEX pin efe2bb7: Source/Windows/ARM64EC/Module.cpp:89-97 (the four syscall ids), :225-227 (CheckCall), :326 (GetProcAddress __wine_syscall_dispatcher), :742 STATUS_NOT_SUPPORTED; aad2c969b 28 Sep 2026, first tag FEX-2610
+WCD5	D13.115	2026-12-05	FEX pin efe2bb7: libarm64ecfex.def 20 exports, libwow64fex.def 23 exports (counted); dd63548cb 25 Sep 2026, first tag FEX-2610
+WCD6	D13.116	2026-12-05	FEX pin efe2bb7: Source/Windows/ARM64EC/Module.cpp:1240 EmulatorStackSize 0x40000, :1284-1287 (EFlags 0x202, MxCsr 0x1f80, ControlWord 0x27f)
+WCD7	D13.117	2026-12-05	FEX pin efe2bb7: Source/Windows/WOW64/Module.cpp:668-682 (NtAllocateVirtualMemory with zero bits (1U<<31)-1, 0x2ecd2ecd, WOW64_CPUFLAGS_SOFTWARE)
+WCD8	D13.118	2026-12-05	FEX pin efe2bb7: git log and `git tag --contains` (07a51e7f6 first FEX-2612; af0494046 first FEX-2610)
+WCD9	D13.119	2026-12-05	FEX pin efe2bb7: Source/Common/Config.cpp:487-533 (AddLayer calls) and :55-70 (AppOverrides, first match then break); FEXCore/Source/Interface/Config/Config.cpp:136-141 LoadOrder (GLOBAL_MAIN, MAIN, GLOBAL_STEAM_APP, GLOBAL_APP, LOCAL_STEAM_APP, LOCAL_APP, ARGUMENTS, USER_OVERRIDE, ENVIRONMENT). Corrected from the source: the staged line ranked the Steam files above `<exe>.json`; LoadOrder puts each Steam file below the plain per-program file of the same scope
+WCD10	D13.120	2026-12-05	"FEX pin efe2bb7: Source/Common/Config.cpp:45 ERROR_AND_DIE_FMT on invalid JSON; options under ""Config"" keyed by Config.json.in names"
+WCD11	D13.121	2026-12-05	"FEX pin efe2bb7: Source/Common/Config.cpp:613-629 (Windows GetHomeDirectory: WINEHOMEDIR+4, LOCALAPPDATA, "".""), 672-718 (GetConfigDirectory), 720-740 (GetCacheDirectory); twin VUD8"
+WCD12	D13.122	2026-12-05	FEX pin efe2bb7: FEXCore/Source/Interface/Context/Context.h:467-478 UpdateAtomicTSOEmulationConfig(); twin VZD3
+WCD13	D13.123	2026-12-05	FEX pin efe2bb7: Config.json.in defaults (SmallTSCScale true, VolatileMetadata true, SMCChecks CONFIG_SMC_MTRACK, HideHypervisorBit false, HalfBarrierTSOEnabled true, StrictInProcessSplitLocks false, KernelUnalignedAtomicBackpatching true, MonoHacks true); repo: kit/wine/patches/0008 line 62 removes FEX_SMALLTSCSCALE, FEX_VOLATILEMETADATA, FEX_SMCCHECKS, FEX_HIDEHYPERVISORBIT
+WCD14	D13.124	2026-12-05	FEX pin efe2bb7: Config.json.in SilentLog true; Source/Windows/ARM64EC/Module.cpp:763 (IsWine from wine_get_version), :804-813 (StartupSleep, StartupSleepProcName); no OutputLog use under Source/Windows
+WCD16	D13.125	2026-12-05	report only for the proposal: expert/fex/09 section 6; the mechanism read at FEX pin efe2bb7 (LAYER_LOCAL_APP from the executable's base name, Config.cpp:507) and D8.16 for GameNative's RockstarService.exe file
+WCD17	D13.126	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/TSOHandlerConfig.h:14-42 (HalfBarrier handler, hardware TSO request, IFmt 'FEX: Kernel unaligned atomics enabled!')
+WCD18	D13.127	2026-12-05	FEX pin efe2bb7: Source/Windows/UnixLib/FEXUnixLib.cpp:29-68 (PR_SET_MEM_MODEL 0x4d4d444c, PR_ARM64_SET_UNALIGN_ATOMIC 0x46455849; STATUS_NOT_SUPPORTED on failure); twin VZD5
+WCD19	D13.128	2026-12-05	FEX pin efe2bb7: Config.json.in VolatileMetadata default true; report section 7 for GenerateIR's forced TSO per listed instruction
+WCD20	D13.129	2026-12-05	report only: expert/fex/09 section 7; 852e93aa7 (1 Jun 2026, first tag FEX-2608) read with git log
+WCD21	D13.130	2026-12-05	report only: expert/fex/09 section 7 (line 242), read. Label changed from [other] to [8E]: the AYN Odin 3 is a Snapdragon 8 Elite device, not a Fold 7
+WCD23	D13.131	2026-12-05	FEX pin efe2bb7: git log and `git tag --contains` (feee41a76 first FEX-2612; 0ec72ac1a in FEX-2611.1); GameNative v1.4.1 FEXCorePresetManager.java lines 64 and 76 put FEX_VOLATILEMETADATA=1 in Extreme and Denuvo (GameNative clone, `git show v1.4.1:`)
+WCD24	D13.132	2026-12-05	FEX pin efe2bb7: Source/Windows/ARM64EC/Module.cpp:941-944 (ForcedAssert → NtTerminateProcess(…, 0x42))
+WCD25	D13.133	2026-12-05	FEX pin efe2bb7: Source/Windows/ARM64EC/Module.cpp:897, :953 (SuspendTrapMagic 0xD4395FC0), :819 and :866 (the 'another process calling NtTerminateProcess' comment); `git tag --contains 71444c94b` first FEX-2612
+WCD26	D13.134	2026-12-05	report section 8; the anti-debug comment read at Source/Windows/Common/Exception.h:89 (FEX pin efe2bb7); `git tag --contains 5b5ac681f` first FEX-2612
+WCD27	D13.135	2026-12-05	FEX pin efe2bb7: Source/Windows/ARM64EC/Module.cpp:457, 539, 611, 1003 ('TODO: These are super incorrect for debug registers.'); 18cc74cae 20 Oct 2026, first tag FEX-2611
+WCD28	D13.136	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/InvalidationTracker.cpp:18 (SMCDetectionDisabled = SMCChecks == CONFIG_SMC_NONE) and :345; FEXCore Core.cpp:652 (_ValidateCode CRC32 per instruction under full); twins VVD6, VZD14
+WCD29	D13.137	2026-12-05	FEX pin efe2bb7: Source/Tools/LinuxEmulation/LinuxSyscalls/SyscallsSMCTracking.cpp:137-143 (returns unless CONFIG_SMC_MTRACK)
+WCD30	D13.138	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/InvalidationTracker.cpp:155-160 (MonoHacks, mono-2.0-bdwgc.dll or mono.dll, Multiblock and MaxInst >= 500), :285-297 (DisableSMCDetection); Source/Windows/ARM64EC/Module.cpp:1206 (P5R.exe); 179b4423a 4 Sep 2026, first tag FEX-2609
+WCD31	D13.139	2026-12-05	FEX pin efe2bb7: Config.json.in SMCChecks default CONFIG_SMC_MTRACK; e97b18e24 5 Jan 2026, first tag FEX-2601
+WCD32	D13.140	2026-12-05	FEX pin efe2bb7: 154ff43d7 (29 May 2026, first tag FEX-2607, 'arm64ec: Fixes some FEX allocations that were missing TOP_DOWN'); CALLRET_STACK_SIZE used in Core.cpp and JIT.cpp; size and guard pages per report section 10
+WCD33	D13.141	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/CallRetStack.h:47 ('Call-ret stack inbalance', DFmt); report section 10 for the reset point and overcommit
+WCD34	D13.142	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/CPUFeatures.cpp:99-103 (SVE128/256 forced off with the quoted comment; SupportsCPUIndexInTPIDRRO = !IsWine || SupportsTPIDRRO_CPU()); FEXUnixLib.cpp:48-49, 191 (PR_GET_TPIDRRO_CPU 0x7F1DBB0). Only the data is folded: the staged Belongs-to's 'keeps RDPID slow' is contested by twins VVD12, VXD14 (no slow path under Wine: #UD and hidden from CPUID)
+WCD35	D13.143	2026-12-05	FEX pin efe2bb7: Source/Common/HostFeatures.cpp:455-480 (PartNum_Oryon1 0x001, Oryon3 0x002, SupportsRAND = false); CPUID.cpp:106, 205 (ARM_ORYON_1 'Oryon-1'); Config.json.in SoftwareRNG default false; twins VUD14, VYD20, YBD14
+WCD36	D13.144	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/CPUFeatures.cpp:116-125; `git tag --contains 5009290f7` first FEX-2612
+WCD37	D13.145	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/Logging.cpp:48-50 (__wine_dbg_output, else %LOCALAPPDATA%\fex-<pid>.log); FEXUnixLib.cpp:86 (fex-<pid>-stats)
+WCD38	D13.146	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/EnvironmentVariablesHandling.cpp:9-29 (the comment and the getenv guard); b7bfbc3fc 8 May 2026, first tag FEX-2605; Mesa pin d6cc2dc: src/freedreno/vulkan/tu_drirc_gen.py:99 (default False), tu_device.cc:1809-1811, tu_knl.cc:62-68. Twins QED7, QED8, YBD15, WOD14, WID9; whether V30 has the option is QEL1's question, not this line's
+WCD39	D13.147	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/FEXUnixLib.cpp:61-91 (both comments quoted, 'FEX: Loaded FEXUnixLib'); 6c58fef22 first tag FEX-2607, 84e127a63 FEX-2608
+WCD40	D13.148	2026-12-05	FEX pin efe2bb7: Source/Windows/CMakeLists.txt:16-17 (dd bs=32 count=1 seek=2 of wine_builtin.bin); twin VUD3
+WCD41	D13.149	2026-12-05	FEX pin efe2bb7: CMakeLists.txt:102-104 (FATAL_ERROR for GCC and MSVC); .github/workflows/wine_build/action.yml:25-41 (flags and install dirs)
+WCD42	D13.150	2026-12-05	FEX pin efe2bb7: Source/Windows/Common/CRT/Misc.cpp InitEnv() runs once as a CRT initialiser; expert/fex/09 'Invariants' I7
+WCD44	D13.151	2026-12-05	FEX pin efe2bb7: Source/Common/Config.cpp:45 (invalid JSON → ERROR_AND_DIE) and SilentLog default true; expert/fex/09 'Pitfalls' P1
+WCD45	D13.152	2026-12-05	FEX pin efe2bb7: the comment at Source/Windows/ARM64EC/Module.cpp:866 and WOW64/Module.cpp:746 (SIGQUIT without warning); expert/fex/09 'Pitfalls' P8
+WCD46	D13.153	2026-12-05	report only: expert/fex/09 'Pitfalls' P13, read
+WCD47	D13.154	2026-12-05	FEX pin efe2bb7: CONTRIBUTING.md line 1, read. Only this part is folded: the AppConfig recipe is WCD16, and the unix-library call pattern (`2d4f40bf7`) is for FEX developers
+WCD48	D13.155	2026-12-05	report only: expert/fex/09 'How to check' (line 450) and section 6's start order (LoadConfig before Logging::Init, line 172), read
+WCL1	L13.30	2026-12-05	follows from WCD2, WCD9 (corrected order: variables still rank above every file) and D8.16
+WCL2	L13.31	2026-12-05	follows: LAYER_LOCAL_APP ranks above LAYER_MAIN (Config.json) in LoadOrder, read at the pin
+WCL3	L13.32	2026-12-05	follows; B13.10 (rejected) dropped from From, D13.27 (the Asahi interface) put in its place
+WCL4	L13.33	2026-12-05	follows from WCD28 (read at the pin); the caveat on GameNative's fork added (WDO1)
+WCL5	L13.34	2026-12-05	follows; the base is D13.15's (the staged text cited D13.18 for it); FEX-2612 now carries the four fixes (`git tag --contains`)
+WCO1	O13.14	2026-12-05	the staged How cell's own expectation, moved to We expect
+WCO2	O13.15	2026-12-05	owner and desk item; no repository file bears on it
+WDD1	D13.156	2026-12-05	FEX pin efe2bb7: `git ls-files unittests/ASM/*.asm unittests/32Bit_ASM/*.asm` = 2,552; unittests/InstructionCountCI JSON files = 112
+WDD2	D13.157	2026-12-05	FEX pin efe2bb7: 31564354b (21 Sep 2023, 'FEXCore: Removes vestigial Interpreter code', first tag FEX-2310); report section 1 for the Windows-side switches
+WDD3	D13.158	2026-12-05	FEX pin efe2bb7: Source/Tools/TestHarnessRunner/TestHarnessRunner.cpp:118-127 (SynchronousExceptionHandler, HLT 0xF4); 853ed068d 23 Nov 2026, first tag FEX-2612
+WDD4	D13.159	2026-12-05	FEX pin efe2bb7: unittests/ASM/CMakeLists.txt:55-60 (TEST_ARGS jit_1, jit_500, jit_500_m, all FEX_TSOENABLED=0); FEXCore Config.cpp:136-141 LoadOrder (LOCAL_APP below ENVIRONMENT)
+WDD5	D13.160	2026-12-05	report only: expert/fex/10 section 4 (lines 110-111), read
+WDD6	D13.161	2026-12-05	FEX pin efe2bb7: f5935b400 (30 Aug 2026, 'InstCountCI: Enforce DiskCache version matching', first tag FEX-2609); report section 5
+WDD8	D13.162	2026-12-05	FEX pin efe2bb7: `git show 68af18a41` (message quoted), 25d91355f (3 Nov 2026); both first in FEX-2611
+WDD9	D13.163	2026-12-05	FEX pin efe2bb7: .github/workflows (ccpp.yml, mingw_build.yml, wine_dll_artifacts.yml with retention-days: 60); ca202400f 28 Nov 2026 'github: Set up new ARMv9.0 runner'
+WDD10	D13.164	2026-12-05	FEX pin efe2bb7: Scripts/ClassifyCPU.py:31 ('We don't care beyond 8.4 right now'); twin VRD1
+WDD11	D13.165	2026-12-05	FEX pin efe2bb7: Config.json.in MaxInst 5000, Multiblock true, SingleStep false, O0 false
+WDD12	D13.166	2026-12-05	FEX pin efe2bb7: CMakeLists.txt:39-40 (ENABLE_VIXL_DISASSEMBLER and ENABLE_ZYDIS default FALSE); wine_build action.yml sets neither
+WDD13	D13.167	2026-12-05	report only: expert/fex/10 section 9 (HostFeatures row, line 207), read; SVE forced off under Wine read at CPUFeatures.cpp:99-101 (FEX pin efe2bb7)
+WDD14	D13.168	2026-12-05	FEX pin efe2bb7: CPUID.cpp:1018 (HypervisorID), 1023-1075 (sub-leaves up to 10); `git show FEX-2611.1:FEXCore/Source/Interface/Core/CPUID.cpp` lines 1022-1048 (MaximumSubLeafNumber 2, the git string in 1 and 2); 505d2502e 'CPUID: Expose ARM identification registers', first tag FEX-2612. Added from the source: what FEX-2611.1, the base of GameNative's builds, has; twin VYD25
+WDD15	D13.169	2026-12-05	report only: expert/fex/10 section 9 (telemetry row, line 219; GDB symbols), read
+WDD16	D13.170	2026-12-05	report only: expert/fex/10 section 9 (line 204) and 'Pitfalls' P7, read
+WDD17	D13.171	2026-12-05	report only: expert/fex/10 section 10 (lines 225-244), read
+WDD18	D13.172	2026-12-05	repo: GameNative clone (5 Dec) XServerScreen.kt:4636-4642 sets WINEDEBUG=-all when Wine debug is off; FEX logs through __wine_dbg_output (Logging.cpp:48, FEX pin efe2bb7); whether it reaches logcat stays unverified, as the line says
+WDD19	D13.173	2026-12-05	repo: chain D16.7, D17.22 (2611-gn builds per container); report section 11; [inferred] as staged
+WDD20	D13.174	2026-12-05	FEX pin efe2bb7: `git tag`, tag dates, `git merge-base --is-ancestor` (2609.1 and 2611.1 not ancestors of efe2bb7), `git rev-list --count FEX-2611..FEX-2611.1` = 7; FEX-2612 (76adaa0f6, 4 Dec) contains the pin. Twins WFD3, VUD16
+WDD22	D13.175	2026-12-05	FEX pin efe2bb7: feee41a76 (FEX-2612) and 0ec72ac1a (FEX-2611.1); FormatVersion 30, 42, 52 read at the tags (as WAD2)
+WDD23	D13.176	2026-12-05	FEX pin efe2bb7: .github/ISSUE_TEMPLATE/fex-issue.yml:30 and potential-game-bug.yml:52 (the checkbox text), config.yml blank_issues_enabled: false
+WDD24	D13.177	2026-12-05	FEX pin efe2bb7: unittests/ASM/FEX_bugs/, unittests/FEXLinuxTests/tests/, unittests/FEXMingwTests/tests/ exist; 059a623b4 (11 Nov 2026, 'FEXCore: Ensure BSF/BSR works with repne prefix')
+WDD26	D13.178	2026-12-05	expert/fex/10 'Pitfalls'; the other pitfalls the staged line lists are WDD4, WDD5 and WDD8, so only this one is folded
+WDL1	L13.35	2026-12-05	follows
+WDL2	L13.36	2026-12-05	follows; WDD7 and WDD21 (held, same as WAD2 and D13.18) replaced by them in From; D13.15 added for the 2611.1 base
+WDL3	L13.37	2026-12-05	follows; the note that 2611.1 already has the version sub-leaves added from WDD14
+WDO1	O13.16	2026-12-05	desk item
+WDO2	O13.17	2026-12-05	desk then phone item; expectation from WDD18
+WKD21	D12.10	2026-12-05	already in the chain: src: the release tags ARE in the pinned clone (mesa-26.3.0 0a6fa60abb 9 Nov, mesa-26.3.1 fec8830e9c 18 Nov, mesa-26.2.8 36cc09f44f 25 Nov 2026), so the staged parenthetical 'the release tags are not in the pinned clone' is wrong. D12.10 holds 26.3.0 (9 Nov) and 26.3.1 (18 Nov); 26.2.8 is an older series no package or chain line uses.
+WKD23	D12.91, D12.92	2026-12-05	already in the chain: the same fact as WKD15's two parts (no A8xx board, KGSL never executed); 'Mesa's own pitfall' is the report's pitfall P9, not Mesa's, and its advice to say how a change was tested adds no phone fact
+SBD1	D12.76	2026-12-05	already in the chain: report and pinned tree: its Meson 1.7.0 is WKD1; Python 3.10 is a build-host prerequisite no phone fact uses (judge: one_fact fail)
+SBD4	D12.76	2026-12-05	already in the chain: report and pinned tree: the defaults are WKD1, the assertion and MESA_DEBUG part WKD4's two parts; C11 and C++17 bear on nothing here (judge: one_fact fail)
+SBD5	D12.90	2026-12-05	already in the chain: report and pinned tree: the code generated at build time; WKD12 read at the source (judge: one_fact fail)
+SBD7	D12.91, D12.92	2026-12-05	already in the chain: report and pinned tree: the CI boards and no A8xx: WKD15, read at the source with the full job list
+SBD10	D12.97	2026-12-05	already in the chain: report and pinned tree: the stable trailers; WKD22 has the exact rule read in bin/pick/core.py
+SBD16	D12.77, D12.78	2026-12-05	already in the chain: report and pinned tree: VK_HEADER_VERSION 368 is WKD2's second part; the include/ map adds no phone fact (judge: one_fact fail)
+SBD17	D12.77, D12.78	2026-12-05	already in the chain: report and pinned tree: msm_kgsl.h, WKD2's first part
+SBD42	D12.76	2026-12-05	already in the chain: report and pinned tree: Meson 1.7.0 and debugoptimized: WKD1 (-O2 -g adds nothing used here)
+SBD43	D12.81, D12.82	2026-12-05	already in the chain: report and pinned tree: b_ndebug=if-release and release builds without assertions: WKD4's first part
+SBD44	D12.81, D12.82	2026-12-05	already in the chain: report and pinned tree: MESA_DEBUG only for debug builds: WKD4's second part
+SBD45	D12.85	2026-12-05	already in the chain: report and pinned tree: LTO refused unless allow-broken-lto: WKD6
+SBD50	D12.79, D12.80	2026-12-05	already in the chain: report and pinned tree: freedreno-kmds defaults to msm: WKD3's first part, read in meson.options; the no-msm consequences bear on no package here (judge: one_fact fail)
+SBD54	D12.88	2026-12-05	already in the chain: report and pinned tree: xmlconfig refused on Android, defaults compiled in: WKD9
+SBD55	D12.89	2026-12-05	already in the chain: report and pinned tree: 1 GB default: WKD10
+SBD56	D12.87	2026-12-05	already in the chain: report and pinned tree: platform-sdk-version default 35: WKD8
+SBD57	D12.90	2026-12-05	already in the chain: report and pinned tree: the per-generation entry-point tables: WKD12 (judge: one_fact fail)
+SBD58	D12.90	2026-12-05	already in the chain: report and pinned tree: code generated from vk.xml: WKD12's generated code (judge: one_fact fail)
+SBD60	D12.90	2026-12-05	already in the chain: report and pinned tree: the register packers: WKD12 (judge: one_fact fail)
+SBD61	D12.90	2026-12-05	already in the chain: report and pinned tree: a generated header: WKD12's generated code
+SBD62	D12.90	2026-12-05	already in the chain: report and pinned tree: the generated ISA encoder and disassembler: WKD12's generated code
+SBD83	D12.91, D12.92	2026-12-05	already in the chain: report and pinned tree: the only Turnip GPUs in CI: WKD15's first part
+SBD84	D12.91, D12.92	2026-12-05	already in the chain: report and pinned tree: no A8xx job and no KGSL run: WKD15's two parts (judge: one_fact fail)
+SBD86	D12.96	2026-12-05	already in the chain: report and pinned tree: 27.0.0-devel: WKD20 (and D12.13)
+SBD87	D12.96	2026-12-05	already in the chain: report and pinned tree: 26.3.2 to 26.3.8: WKD20
+SBD92	D12.97	2026-12-05	already in the chain: report and pinned tree: Fixes: needs the fixed commit in the branch, then other trailers are ignored: WKD22
+SBD100	D12.97	2026-12-05	already in the chain: report and pinned tree: the Fixes: dependency on the branch: WKD22
+SBD102	D12.81, D12.82	2026-12-05	already in the chain: report and pinned tree: release sets NDEBUG through b_ndebug=if-release: WKD4
+SBD103	D12.83, D12.84	2026-12-05	already in the chain: report and pinned tree: NIR_DEBUG, NIR_SKIP and ir3 validators compiled out under NDEBUG: WKD5's first part
+SBD104	D12.90	2026-12-05	already in the chain: report and pinned tree: generated names a grep does not find defined: WKD12
+SBD110	D12.91, D12.92	2026-12-05	already in the chain: report and pinned tree: no A750 coverage of the A830 and no KGSL job: WKD15 (judge: one_fact fail, chain cannot tell; WKD15 settles it at the source)
+SBD112	D12.85	2026-12-05	already in the chain: report and pinned tree: LTO refused since cb571550cc6: WKD6; the 'bug reports not acted on' half is a code comment, meson.build 49-50
+SBD129	D12.97	2026-12-05	already in the chain: report and pinned tree: what a nomination is: WKD22's rule
+WUD22	D12.8	2026-12-05	already in the chain: src: mesa pin docs/relnotes/26.1.0.rst line 4776 and mesa-26.1.0 log (188d248654): 26.1.0 has no forced flushall, as D12.8 says; the pick detail adds nothing for the phone
+WVD1	D12.7	2026-12-05	already in the chain: report only (Phoronix headline): Turnip gen8 merged for Mesa 26.0, as D12.7 holds; the Steam Frame item is out of scope
+WVL2	L12.3	2026-12-05	already in the chain: the same step: fixes without a trailer reach a release only with Mesa 27.0 (L12.3, L12.21)
+XPD13	D12.108	2026-12-05	already in the chain: the apiVersion rule is WUD11's (folded here); the outdated docs page adds nothing
+XPD26	D12.142	2026-12-05	already in the chain: the same source facts (deviceID = chip id; DXVK copies it unless customDeviceId), folded as WXD10
+XPD27	D15.6	2026-12-05	already in the chain: D15.6 holds the 40-bit constant and KGSL's 48-bit device; the 256 GiB window detail is report only and decides nothing
+YKD2	D12.41	2026-12-05	already in the chain: src: mesa pin freedreno_devices.py lines 828, 841, 1192, 1338, 1569-1588 (A830 entry does not set the hint): D12.41's 'does nothing with Mesa's A830 profile' holds
+YVD9	D12.67	2026-12-05	already in the chain: src: mesa pin 791d6d0faf and f6e1717e24 committed 24 Nov 2026: as D12.67 says
+YVD13	D12.72	2026-12-05	already in the chain: src: mesa pin tu_device.cc lines 1737-1742; 2a1934e29b committed 30 Nov 2026 (!46694): as D12.18, D12.72 and D12.73 say
+YVD14	O12.1	2026-12-05	already in the chain: the probe's must lines and V30 baseline are O12.1's and D8.27's
+YVD16	D13.50	2026-12-05	already in the chain: the prerelease built on 3 Dec from f674209 (run on 645da3f cancelled) is D13.50 and D12.68
+ZLD1	D12.104	2026-12-05	already in the chain: the release dates are WUD7's (folded here); depth_clamp_control in 26.1 decides nothing
+WAD14	D17.28	2026-12-05	already in the chain: Same facts: the upload switch gating Use FEX code caches is D17.28 (and patch 0003, D16.34); the 8 fps Xiaomi figure being read with Use FEX code caches, not FEX_DISKCACHE, is the corrected manifest note behind D17.32 and O17.5 (kit/manifests/gtav-legacy.json, fex-cache note, read). Left out: FEX PR #6072's open state on 3 Dec (web, report only, dated).
+WBD25	D13.98	2026-12-05	already in the chain: UnimplementedSyscall() against UnimplementedSyscallSafe() is folded into WBD12 from the same report (section 6 and P10); the 32-bit TLS slots (37b143251) are left out: 32-bit Linux-mode guests are not on the phone's path (as WBD16)
+WCD22	D13.17	2026-12-05	already in the chain: Same fact: D13.17 holds GameNative's downstream load fence next to volatile metadata (gn-8's patch series); that upstream lacks it is what 'downstream' means. Report only: expert/fex/09 section 7
+WCD43	D13.142	2026-12-05	already in the chain: Same fact: SVE forced off in FEX's Windows modules because Wine and Windows do not save SVE context (CPUFeatures.cpp:99-101, read); the 8 Elite's lack of SVE is D13.23
+WDD7	D13.60	2026-12-05	already in the chain: Same fact: FormatVersion 30, 42, 43 and 52 at FEX-2610, FEX-2611, FEX-2611.1 and the pin are in WAD2 (which adds 19 at FEX-2609), read at each tag
+WDD21	D13.18	2026-12-05	already in the chain: Same fact: D13.18 already says main had 149 commits past FEX-2611.1 at the pin (corrected 5 Dec); `git rev-list --count FEX-2611..efe2bb7` and `FEX-2611.1..efe2bb7` both 149, read. FEX-2610..FEX-2611 = 176 left out. Twins VUD15, VUD16, WED2
+WDD25	D13.161	2026-12-05	already in the chain: Same fact: the instruction-count JSON's BinaryCacheVersion equals FormatVersion and counts are taken at MaxInst 1 with TSO off (WDD6, read in f5935b400 and the report)
+VWD1	D13.179	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), FEXCore/Source/Interface/Core/Frontend.cpp lines 1162 and 1216-1225 (the function, the constant, the arm64ec clause); FEX_PAGE_SIZE 4096 in FEXCore/include/FEXCore/Utils/TypeDefines.h line 9. Matches the staged text; 'At FEX main efe2bb7' added so the line names its version
+VWD2	D13.180	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in lines 4-20 (both options, defaults, AffectsCodeGen, the description); Config.cpp lines 427-430 (SingleStep sets MAXINST to 1)
+VWD5	D13.181	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Core.cpp lines 698 and 715 (both strings); Config.json.in X86Disassemble (Debug section, default false, AffectsCodeGen false, 'Requires FEX to be built with -DENABLE_ZYDIS=TRUE'); CMakeLists.txt line 40 (option ENABLE_ZYDIS ... FALSE, added)
+VWD6	D13.182	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in UndefinedFlagAcidTest (Emulation section); OpcodeDispatcher.h lines 2006-2010 (AcidTestFlags: 'Sets the desired flags to zero when acid test is enabled'); git log 651b94f43 (2026-10-19, 'OpcodeDispatcher: Add undefined flags acid test'); merge-base --is-ancestor against FEX-2611 and FEX-2611.1: both yes. Twin in this list: VYD7's first clause (folded only for its other part)
+VWD7	D13.183	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log of the three commits (dates and subjects as written) and merge-base --is-ancestor against FEX-2611 and FEX-2611.1: all yes. The staged Belongs-to's page-fault inference is left to VWL2
+VWD8	D13.184	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log 3157685f0 (2026-09-01, subject as written); merge-base against FEX-2611 and FEX-2611.1: both yes; the paused decode path is the report's (expert/fex/02, 'In flux at the pin')
+VWD11	D13.185	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Core.cpp lines 680-691 (ForceEnabled for listed instructions, ForceDisabled for the rest of a valid range, ForceEnabled for FLAG_FORCE_TSO); Frontend.cpp lines 1143-1156 (the Mono hack sets FLAG_FORCE_TSO). Staged as report only; read at the source now and written as the code has it
+VWD14	D13.186	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), PassManager.cpp lines 70-85; RegisterAllocationPass.cpp line 60 (class ConstrainedRAPass); Core.cpp line 404 (the PassManager made in thread setup); Config.json.in O0 (Debug, default false, AffectsCodeGen true)
+VWD17	D13.187	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), JIT.cpp lines 91-97 (the fallback lookup, the message only under ASSERTIONS_ENABLED) and line 1001 (default: Op_Unhandled)
+VWD18	D13.188	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), IREmitter.h line 23 (8 MiB) and line 255 (Constant(..., ConstPad Pad = NoPad)); IntrusiveIRList.h lines 118-122 (DualIntrusiveAllocatorThreadPool claims Size * 2); git log 217bbf423 (2025-12-29, 'Switch constant emission to default to NoPad'). Node 0 and the disk-cache reason for padding left out (not read at the source)
+VWD19	D13.189	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), IREmitter.cpp lines 20-37 (IsFragmentExit, IsBlockExit); git log 229151f87 and 4b418a81a (2026-09-21, 'Have the Syscall IR op jump to the dispatcher', 'Have ThreadRemoveCodeEntry IR op jump to dispatcher'); merge-base: both in FEX-2611 and FEX-2611.1; the invalidation reason is the report's
+VWD21	D13.190	2026-12-05	"src: FEX tree at the pin `efe2bb7` (expert-src/fex): IR.json, 43 op definitions with ""X87"": true (counted with json); json_ir_generator.py lines 268-273 ('X87 implies !JITDispatch'); InterpreterFallbacks.cpp has no fallback for any stack op (grep); the slow-path behaviour is the report's (expert/fex/03, section 6.1)"
+VWD22	D13.191	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in X87ReducedPrecision (Hacks, default false, AffectsCodeGen true, 'Emulates X87 floating point using 64-bit precision. This reduces emulation accuracy and may result in rendering bugs.'). Note for the session: GameNative 1.4.1's Intermediate preset sets it to 1 (FEXCorePresetManager.java at 14c5905; staged TUD12, BFD3)
+VWD23	D13.192	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log of the three commits (2026-09-02, 09-03, 09-04; x87 tag word subjects); merge-base: all in FEX-2611 and FEX-2611.1. The loop cost is the report's inference, labelled so
+VWD25	D13.193	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log 4e1ad46b1 (2026-10-29, subject as written); merge-base: in FEX-2611 and FEX-2611.1; the deleted-load account is the report's (expert/fex/03, section 6.2)
+VWD28	D13.194	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), PassManager.cpp lines 82-84 (added only under ASSERTIONS_ENABLED, after RA); IRValidation.cpp lines 239-240. The staged 'warnings are reset, so only errors print' left out (not read)
+VWD29	D13.195	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.cpp lines 418-425; Config.json.in DumpIR (Debug, default 'no') and PassManagerDumpIR (Debug, default OFF, the four enums). Per-function file names left out (not read). Twin outside this list: WDD16 (FEX_DUMPIR's targets and file names)
+VXD1	D13.196	2026-12-05	"src: FEX tree at the pin `efe2bb7` (expert-src/fex), PassManager.cpp lines 75-78; IR.json (43 ops with ""X87"": true); JIT.cpp lines 91-97; InterpreterFallbacks.cpp (no stack-op fallback, grep). The inference is the report's and holds on these facts"
+VXD6	D13.197	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), SharedCodeBufferManager.cpp lines 15-17 (16 and 128 MiB) and 105 (doubling, capped); Arm64Emitter.h line 33 (STATE = x28). Twin outside this list: WAD13 (with code caching FEX starts at the 128 MiB buffer, StartMaximalCodeBuffer, line 110)
+VXD9	D13.198	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Arm64Emitter.cpp lines 43-63 and 93-97 (non-arm64ec SRA, SRAFPR) and 118-157 (arm64ec SRA ending REG_PF, REG_AF; SRAFPR v0-v15)
+VXD10	D13.199	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Arm64Emitter.cpp lines 76-79 (x64 RA, 7), 105-111 (RAFPR v2-v15), the arm64ec RA (6) and RAFPR (v18-v31), and x32 RA (14 entries, line 248). Written 'for 64-bit guests' for the 14 vector registers: x32 has 22 (line 284)
+VXD12	D13.200	2026-12-05	report: expert/fex/04, section 5; partly at FEX tree at the pin `efe2bb7` (expert-src/fex): HostFeatures.cpp line 590 (SupportsPreserveAllABI = FEX_HAS_PRESERVE_ALL_ATTR) and the PreserveAll_SRA tables in Arm64Emitter.cpp; Config.json.in HostFeatures has disablepreserveallabi. The spill-on-every-call and the AFP toggling are read in the report only
+VXD13	D13.201	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log 502a1900e (2026-10-23, 'Dispatcher: Optimize syscall return with L1 lookup'), 26d8ec55f (2026-11-09, subject as written); merge-base: 502a1900e in both tags, 26d8ec55f in neither
+VXD14	D13.202	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), MiscOps.cpp lines 222-252; OpcodeDispatcher.cpp lines 5198-5201 and 5212-5215 (UnimplementedOp on non-Linux hosts without SupportsCPUIndexInTPIDRRO, added so the line says what a game meets); FEXUnixLib.cpp lines 48-49 and 191; Source/Windows/Common/FEXUnixLib.cpp lines 213-218 ('1 means supports'). Twin outside this list: VVD12
+VXD15	D13.203	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), CPUFeatures.cpp lines 97-103 (FEX::FetchHostFeatures, which runs HandleErrata and OverrideFeatures, comes first; then SupportsCPUIndexInTPIDRRO = !IsWine || SupportsTPIDRRO_CPU()); CPUID.cpp lines 689-692, 767, 1109-1112, 1178. The note on the override added from the call order. At tags FEX-2611 and FEX-2611.1 (git show): CPUFeatures.cpp line 85 and CPUID.cpp lines 688 and 1076, the same
+VXD17	D13.204	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in DisableL2Cache (Emulation, default true, AffectsCodeGen false, the description). The miss path is the report's (expert/fex/04, section 6)
+VXD18	D13.205	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), LookupCache.h lines 164-167 (16-byte entry), 465-466 (8 Ki, 1 Mi), LookupCache.cpp lines 66 and 69 (min when dynamic, max otherwise); Config.json.in DynamicL1Cache and the two heuristics (defaults 250 and 50, descriptions)
+VXD19	D13.206	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), InternalThreadState.h line 112 (0x400000); Source/Windows/Common/CallRetStack.h lines 23-33 (guard pages, 'FEXMem_CallRetStacks'); JIT.cpp line 835 and Core.cpp line 506 (VirtualDontNeed of the stack). The branch-range linking is the report's
+VXD20	D13.207	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), SharedCodeBufferManager.cpp lines 18-41 (VirtualAlloc, last page protected, VirtualName FEXMemJIT, THP enable with the quoted comment, a new GuestToHostMap per buffer) and 98-106 (StartLargerCodeBuffer doubles, capped). 'Every hot block recompiled' and the other threads' move are the report's
+VXD21	D13.208	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log db3817a26 (2026-08-22, subject as written); merge-base: in both tags. The quoted effect is the report's
+VXD22	D13.209	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), SharedCodeBufferManager.cpp lines 61-75 (the MDWE comment: Linux 6.3, prohibits RWX mappings, cannot be turned off once set, PR_GET_MDWE)
+VXD26	D13.210	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git show 065ea01e1 (CoreState.h and DiskCache.h changed; FormatVersion 46 -> 47; 'Requires bumping the DiskCache version') and 27cfd41bf (DiskCache.h FormatVersion 30 -> 31; 'Changes the code generation on arm64ec so the version needs to bump'); merge-base for both. Version numbers added from the diffs
+VXD27	D13.211	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log of the four commits (dates and subjects: 'Wire up the fault free synchronous fault handling', 'Wow64: Implement fault-free synchronous signals', 'Linux: Move synchronous fault handler to frontend', 'Removes vestigial synchronous fault handling'); merge-base as written; Dispatcher.cpp line 403 (the quote)
+VXD29	D13.212	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log dbbda7b2b (2026-11-10, subject as written); merge-base: in neither tag; the leak per execution is the report's
+VYD1	D13.213	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log fcd1998ef (author date 2026-10-18, subject as written); merge-base: in neither tag
+VYD2	D13.214	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in Disassemble, GlobalJITNaming, LibraryJITNaming, BlockJITNaming; CMakeLists.txt line 39 (ENABLE_VIXL_DISASSEMBLER FALSE); SharedCodeBufferManager.cpp lines 49-56 and 82 (no naming when JIT naming is on); git log a0ba36eb1 (2026-09-18)
+VYD3	D13.215	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in ProfileStats (Logging, default false, the Mangohud sentence, added); SHMStats.h lines 64-72 (the counters; SIGBUS and SMC added from the same struct)
+VYD5	D13.216	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): OpcodeDispatcher.h lines 1454-1455 (CFInvertedABI true); the two JSON files read with json (ExpectedInstructionCount 8 and 6). The stale comment and the mrs/msr detail left out
+VYD6	D13.217	2026-12-05	report only: expert/fex/05, section 4; FEX reads all three as host features (HostFeatures.cpp lines 541-544 at efe2bb7)
+VYD7	D13.218	2026-12-05	report: expert/fex/05, section 4; the option read at the source (VWD6). Folded only for this part: the option's own fact is VWD6 (same commit), and the two flag fixes (6646a5cc7, 7f0bdf8d6; both checked, in FEX-2611) are left out as trivia
+VYD8	D13.219	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Frontend.cpp lines 75-76; Config.json.in X87ReducedPrecision (Hacks). 'Or the environment' added (FEX reads FEX_* variables; GameNative's presets set it that way). Twin outside this list: VVD13
+VYD9	D13.220	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), F80Fallbacks.h lines 72-87 (FEXCORE_PROFILE_INSTANT_INCREMENT of AccumulatedFloatFallbackCount); git log 11a5229f3 (2026-02-11, 'Inline softfloat i16/i32/f32/f64 to extF80 conversions in dispatcher'); merge-base: in FEX-2611. The library names are the report's
+VYD10	D13.221	2026-12-05	report only: expert/fex/05, section 5
+VYD12	D13.222	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), CPUFeatures.cpp lines 99-101; the same comment and lines at FEX-2611 and FEX-2611.1 (git show, line 81)
+VYD13	D13.223	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), HostFeatures.cpp lines 587-588 (Supports3DNow and SupportsAVXInst set true); Config.json.in HostFeatures (disableavx); the table choice and avx_high are the report's (expert/fex/05, section 6), consistent with the AVX_128.cpp file in the tree
+VYD15	D13.224	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), VectorOps.cpp lines 1553-1564 (frecpe with RPRES, else fmov 1.0 and fdiv); git log 8d7071e54 (2026-04-29); merge-base: in FEX-2611
+VYD16	D13.225	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Vector.cpp lines 3178-3184 (GetMXCSR) and 3313-3316 (RestoreMXCSRState); CoreState.h line 280 (0x1F80)
+VYD17	D13.226	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), MiscOps.cpp DEF_OP(SetRoundingMode): rbit (line 116) and 'if (Op->SetDAZ && HostSupportsAFP)' (line 132); NEP/AH and the non-AFP behaviour are the report's (expert/fex/05, section 7)
+VYD19	D13.227	2026-12-05	report: expert/fex/05, section 8; the PDEP choice read at FEX tree at the pin `efe2bb7` (expert-src/fex), ALUOps.cpp line 746 (if SupportsSVEBitPerm); SupportsSVEBitPerm needs the SVE BitPerm feature (HostFeatures.cpp line 547)
+VYD20	D13.228	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), HostFeatures.cpp lines 454-482; CMakeLists.txt line 137; Config.json.in SoftwareRNG (CPU, default false, 'Emulates RDRAND and RDSEED in software when the host does not implement FEAT_RNG'). HandleErrata also runs on the Wine path (CPUFeatures.cpp line 97 calls FEX::FetchHostFeatures, which calls it)
+VYD21	D13.229	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), HostFeatures.cpp line 587; OverrideFeatures lines 371-420 (ENABLE_DISABLE_OPTION list); Config.json.in HostFeatures enums
+VYD22	D13.230	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), CPUID.cpp lines 106-107 (names), 203-204 (Qualcomm MIDR rows), 462-465 (0x16, Intel vendor; the AMD branch only under CPUID_AMD)
+VYD23	D13.231	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in HideHybrid (CPU, true) and HideHypervisorBit (Hacks, false); CPUID.cpp lines 170-187, 421 and 476 (Hypervisor = HideHypervisorBit() ? 0 : 1); git log 8bfa6b817 (2026-02-01, 'CPUID: Add option for hiding hybrid Big.Little CPUs'), in FEX-2611
+VYD24	D13.232	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), CPUID.cpp lines 499-516 (FMA3, XSAVE, OSXSAVE, AVX, F16C) and 715-717 (BMI1, AVX2); BMI2 and the AVX-512 zeros are the report's (expert/fex/05, section 9)
+VYD25	D13.233	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), CPUID.cpp lines 1009-1027 (the hypervisor ID 'FEXIFEXIEMU', Function_4000_0001h); git log 505d2502e (2026-11-30, 'CPUID: Expose ARM identification registers'); merge-base: in neither tag
+VYD26	D13.234	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex): git log --since=2026-11-01 -- FEXCore/Source/Interface/Core/CPUID.cpp lists nine commits, eight authored in November (2ba64baef, 505d2502e, f00813de7, 65da98d64, eb7a9f233, 9e860a852, b9fc587ac, 36aec0d54) plus fcd1998ef authored 18 Oct; merge-base: none in FEX-2611
+VYD29	D13.235	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), CPUID.cpp lines 499-516 and 715-717 (one SupportsAVX() for all); OverrideFeatures clears SupportsAVXInst with disableavx. The games' behaviour is the report's inference, labelled so
+VZD1	D13.236	2026-12-05	report: expert/fex/06, section 1; each part read at the source in VZD3, VZD4, VZD7, VZD11 (FEX main efe2bb7)
+VZD2	D13.237	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in (each option's section and default read with json; ExtendedVolatileMetadata is in Misc, not Hacks, corrected). Twins outside this list: VUD12, WAD18, WCD13 (FEX defaults); note that VUD12's Belongs-to ('FEX's own default is Stability-like on TSO') is wrong: it is Intermediate-like
+VZD3	D13.238	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Context.h lines 467-476
+VZD4	D13.239	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), OpcodeDispatcher.h lines 1671-1673 (IsNonTSOReg: DEFAULT access through REG_RSP); the NONTSO and STREAM access types are the report's
+VZD5	D13.240	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), PrctlUtils.h lines 16-26; FEXInterpreter.cpp lines 274-291 and 358; Source/Windows/UnixLib/FEXUnixLib.cpp lines 26-37 (the same defines)
+VZD6	D13.241	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Frontend.cpp lines 1143-1156; Context.h lines 247-248 and 460-461; Source/Windows/Common/InvalidationTracker.cpp line 161 (the only MarkMonoDetected); Core.cpp lines 680-688 ('for the rest of their block' written as 'the rest of the range', as the code has it)
+VZD7	D13.242	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), MemoryOps.cpp lines 779-831 (LoadMemTSO: ldapur, ldapr, ldar, each with nop 'Half-barrier once back-patched') and 1803-1834 (StoreMemTSO: nop then stlur or stlr). Twins outside this list: BFD6, ED19
+VZD8	D13.243	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), HostFeatures.cpp lines 444-452 (part numbers) and 484-509 (the erratum comment, the loop over every core's MIDR). Twin outside this list: ED20
+VZD9	D13.244	2026-12-05	report: expert/fex/06, section 5; the comment read at FEX tree at the pin `efe2bb7` (expert-src/fex), FEXCore/Source/Utils/ArchHelpers/Arm64.cpp lines 358 and 1306; git log 856fb1e63 (2026-04-19, 'Snapdragon X2 Elite fixes'). The X2 Elite granularity is another chip's, labelled so
+VZD10	D13.245	2026-12-05	report: expert/fex/06, section 5; the 'Unhandled JIT SIGBUS' messages read at FEX tree at the pin `efe2bb7` (expert-src/fex), Arm64.cpp lines 1425-1971; StrictInProcessSplitLocks' description ('required to ensure a split-lock doesn't tear inside the process') in Config.json.in
+VZD11	D13.246	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Arm64.cpp lines 2114-2172 (NonAtomic skips the barrier); Config.json.in HalfBarrierTSOEnabled (quote given in full)
+VZD12	D13.247	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), ARM64EC/Module.cpp lines 377-381 and 936-937, WOW64/Module.cpp line 959; FEXUnixLib.cpp lines 38-39 and 66-68; git log 14580c467 (2026-04-14, 'ArchHelpers: Allow atomic memory operations in non-JIT handler'), in FEX-2611. 'After a game used unaligned critical sections' left out (not in the subject); the downstream-kernel point is the report's
+VZD13	D13.248	2026-12-05	report: expert/fex/06, section 6; the warning read at FEX tree at the pin `efe2bb7` (expert-src/fex), Source/Common/HostFeatures.cpp line 601 (quoted in full)
+VZD14	D13.249	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in SMCChecks (Hacks, default CONFIG_SMC_MTRACK, TextDefault mtrack, the three descriptions). The staged 'not even on mmap, munmap or mprotect' and 'CRC32' are the report's and left out. Twin outside this list: WCD31 (mtrack default)
+VZD15	D13.250	2026-12-05	report: expert/fex/06, section 7; the shared lock in compilation read at FEX tree at the pin `efe2bb7` (expert-src/fex), Core.cpp lines 876 and 1039 (shared_lock of CodeInvalidationMutex) and the unique-lock assertions at 1057-1151
+VZD16	D13.251	2026-12-05	report only: expert/fex/06, section 7; AccumulatedSMCCount read in SHMStats.h line 65 at efe2bb7
+VZD20	D13.252	2026-12-05	report: expert/fex/06, section 9; the call-return stack read at FEX tree at the pin `efe2bb7` (expert-src/fex), Source/Windows/Common/CallRetStack.h lines 23-33 (guard pages, the name, THPControl::Disable). The back-patch spin lock in a SIGBUS handler left out (not read)
+VZD24	D13.253	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Config.json.in TSOEnabled (quote given in full); the advice is the report's (expert/fex/06, 'Pitfalls'). D13.57 holds the same quote; this line adds the advice
+VZD25	D13.254	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), Arm64.cpp (the 'Unhandled JIT SIGBUS' messages); git log 538a9624e (2026-06-20, 'ArchHelpers/Arm64: Fixes zero register usage'), in FEX-2611; Config.json.in StrictInProcessSplitLocks
+VZD26	D13.255	2026-12-05	src: FEX tree at the pin `efe2bb7` (expert-src/fex), SHMStats.h lines 64-65; git log bb4e81aa1 (2024-06-15) and 886d40ccf (2024-08-18), subjects as written
+VWL1	L13.38	2026-12-05	follows from VWD1, VWD2 (read at the source) and D17.21, D7.7
+VWL2	L13.39	2026-12-05	follows from the four data lines (ancestry checked against both tags); worded so it does not depend on which tag the gn series starts from (staged BFD9 reads FEX-2611.1 for gn-13; WEO2 asks for gn-7 to gn-13). C13.5 left out of From: it is what this supports, not a premise
+VWL3	L13.40	2026-12-05	follows from VWD17, VWD28, VWD29; VWO1 moved from From into the text (an open item is not a premise)
+VXL1	L13.41	2026-12-05	follows from VXD14, VXD15 (read at the source, with the dispatcher's UnimplementedOp) and D13.20, D13.51; L13.17's step ('keep FEX's slow path') is wrong for the Wine build at efe2bb7, FEX-2611 and 2611.1. Twin outside this list: VVL1
+VXL2	L13.42	2026-12-05	follows from VXD13, VXD27, VXD29 (ancestry against both tags) and D13.17, D13.18; worded for either base tag
+VXL3	L13.43	2026-12-05	follows from VXD6, VXD17, VXD18, VXD20
+VXL4	L13.44	2026-12-05	follows from VXD9, VXD10, VXD12; D13.12 added for the probe's x86-64 code run by FEX inside ARM64 Wine
+VYL1	L13.45	2026-12-05	follows from VYD12, VYD13 (read at the source) and D2.9, D13.12
+VYL2	L13.46	2026-12-05	follows from VYD13, VYD24, VYD29
+VYL3	L13.47	2026-12-05	follows from the five data lines (read at the source) and D13.12 (the probe's own CPUID on the phone); VXL1 added to From for the RDTSCP clause
+VYL4	L13.48	2026-12-05	follows from VYD17 and D13.23, D13.19, D4.14; 'SM8750' written as 'Snapdragon 8 Elite' (the fold tool reads SM8750 as a staged ID)
+VZL1	L13.49	2026-12-05	follows from VZD2, VZD3, VZD11 and D17.21; narrowed to memory ordering, since Intermediate is not FEX's default in x87 (GameNative 1.4.1's FEXCorePresetManager.java at 14c5905 sets FEX_X87REDUCEDPRECISION=1 there, FEX's default is false: staged TUD12). C13.8 moved from From into the text
+VZL2	L13.50	2026-12-05	follows from VZD3, VZD7 and S13.6, D8.18
+VZL3	L13.51	2026-12-05	follows from VZD14 and D8.17
+VZL4	L13.52	2026-12-05	follows from VZD7, VZD8 (read at the source) and D13.23, D13.25, L13.13
+VWO1	O13.18	2026-12-05	we expect from FEX tree at the pin `efe2bb7` (expert-src/fex), CMakeLists.txt line 23 (option ENABLE_ASSERTIONS ... FALSE) and lines 208-215 (Release by default; Debug forces assertions)
+VXO1	O13.19	2026-12-05	the question as staged; we expect from D13.17 and VXD13, VXD27, VXD29
+VXO2	O13.20	2026-12-05	the question as staged; bit positions read in CPUID.cpp lines 767 and 1178 at efe2bb7. Twin outside this list: VVO1
+VYO1	O13.21	2026-12-05	the question as staged (from the report's 'Not covered'); VXO2's CPUID bits named as the easier route
+VYO2	O13.22	2026-12-05	we expect from VYD3 (Config.json.in) and grep of the GameNative clone at 7230fa92a (5 Dec 2026), app/src: no FEX_PROFILESTATS
+VYO3	O13.23	2026-12-05	the question as staged; we expect from D13.23 and D10.20 (general Arm architecture levels, inferred)
+VZO1	O13.24	2026-12-05	the question as staged; we expect from VYD3 and VYO2's search

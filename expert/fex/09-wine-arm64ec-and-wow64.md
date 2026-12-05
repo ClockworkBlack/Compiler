@@ -304,7 +304,7 @@ The whole of steps 3–9 runs inside `ScopedCallbackDisable`, which sets `InSysc
 - The constructor disables page tracking only for `CONFIG_SMC_NONE`. `mtrack` (the default) and `full` both write-protect.
 - `full` adds, in `GenerateIR()`, a CRC32 check of each instruction's bytes before it runs (`_ValidateCode`).
 - So under FEX's code at the pin, `FEX_SMCCHECKS=full` does not remove the write faults; it adds checks on top of them.
-- This contradicts `kit/wine/README.md`, which says the Denuvo preset's `full` "avoids those faults". In the 7011 run [F7] the Denuvo preset did not make the service answer either [inferred; whether GameNative's 2611-gn build differs is a lead: read its `InvalidationTracker.cpp`].
+- `kit/wine/README.md` once said the Denuvo preset's `full` "avoids those faults"; it now says `full` keeps them (5 Dec 2026; chain D13.136, L13.33). In the 7011 run [F7] the Denuvo preset did not make the service answer either [inferred; whether GameNative's 2611-gn build differs is a lead: read its `InvalidationTracker.cpp`, chain O13.16].
 - On Linux, `SyscallsSMCTracking.cpp` `MarkGuestExecutableRange()` returns unless the mode is mtrack, so `full` there means checks without faults. The two frontends differ.
 
 **Mono.**

@@ -81,6 +81,11 @@ OUTSIDE_GLOBS = ("*.md", "research/**/*.md", "kit/**/*.md", "kit/**/*.json", "ki
 # whole page still fits in one read (raised from 48 KB on 3 Dec 2026, when the source check and the desk reads filled
 # the links).
 LINK_BUDGET = 56 * 1024
+# A page's lines are marked and re-grounded after the page is full ("Replaced by", "Refined by", a ground that changes),
+# and a line never moves to another page, so each link page keeps a reserve above its budget for those marks and edits
+# alone. New rows and new prose stay inside the budget: `chain fold` writes rows only up to the budget less its margin,
+# and `chain plan` shows a page past its budget as using its reserve. `chain check` fails a page past both.
+LINK_RESERVE = 4 * 1024
 # The spine is loaded into every session, and it grows only when a link is added: its budget is a base for its prose
 # plus an allowance a link, so each new link brings its own room, and no row of the spine's table may pass
 # SPINE_ROW_MAX (a row says the thought, because and therefore in short; the link's page says the rest). At 19 links
@@ -880,7 +885,7 @@ class Chain:
         for name, text in sorted(self.texts.items()):
             size = counted_bytes(name, text)
             limit = self.budget(name)
-            if limit and size > limit:
+            if limit and size > limit + (LINK_RESERVE if page_of(name)[0] is not None else 0):
                 last = self.links[page_of(name)[0]].pages[-1] if page_of(name)[0] in self.links else name
                 p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (move detail to a report, or continue the "
                          f"link on a new page: {next_page_name(last)})")

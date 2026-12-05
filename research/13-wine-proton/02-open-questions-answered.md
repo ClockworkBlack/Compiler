@@ -286,6 +286,8 @@ This is a lead for the future, nothing to act on.
 
 Android kernels do not fill it [inferred], so on the Fold 7 these instructions keep the slow path.
 
+*Corrected 5 Dec 2026 (chain L13.41, replacing L13.17):* under Wine there is no slow path. FEX's Windows build, without the kernel's CPU index, hides RDTSCP and RDPID in CPUID and treats both as unimplemented instructions; the system-call path exists only in FEX's Linux build (FEX `efe2bb7`).
+
 ## 16. Which of Valve's ARM64 Proton DLLs are ARM64EC or ARM64X
 
 From Valve's Proton 11 `Makefile.in` (branch `proton_11.0`, which is tag `proton-11.0-3`) [doc]:

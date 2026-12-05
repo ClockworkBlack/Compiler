@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 11; not cited: 3.
-- Sections: 111; in the chain: 20; not cited yet: 91.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 89 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 111; in the chain: 22; not cited yet: 89.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 0 need a label first, 87 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -116,7 +116,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | **not cited yet**; staged as ZJD4 |
-| 1. Mesa release by release (Vulkan highlights) | **not cited yet**; staged as ZLD1, ZLD2, ZLD3, ZLD4 … |
+| 1. Mesa release by release (Vulkan highlights) | D12.175, D12.176, D12.177 |
 | 2. Turnip, the open driver for Adreno | D12.43, M12.15 |
 | 3. The other Mesa drivers | **not cited yet**; staged as research-vulkan-link11-02 |
 | 4. Vendor drivers | **not cited yet**; staged as research-vulkan-link11-02 |
@@ -165,7 +165,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The short version | **not cited yet**; staged as research-vulkan-link11-03 |
-| 1. Render passes and bandwidth | **not cited yet**; staged as ZLD4 |
+| 1. Render passes and bandwidth | D12.176 |
 | 2. Synchronization | **not cited yet**; staged as research-vulkan-link11-03 |
 | 3. Pipelines and shader compilation | D11.51 |
 | 4. Descriptors | **not cited yet**; staged as research-vulkan-link11-03 |

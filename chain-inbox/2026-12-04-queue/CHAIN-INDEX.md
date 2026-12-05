@@ -470,58 +470,58 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### expert-fex-link13-03.md
 
 - **Title:** expert/fex, link 13: FEX's decoder tail, its IR, the emitter and the pass pipeline
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 30 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 13 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-fex-link13-04.md
 
 - **Title:** expert/fex, link 13: FEX's IR pitfalls and its ARM64 back end (registers, calls, block caches, code buffers)
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 32 data, 4 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 15 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-05.md
 
 - **Title:** expert/fex, link 13: checking FEX's back end, and FEX's flags, x87, vectors, MXCSR and CPUID
 - **Labels used:** [doc] [inferred] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 31 data, 4 logic, 3 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 8 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-06.md
 
 - **Title:** expert/fex, link 13: FEX's memory model: TSO options and code, unaligned atomics, SMC, signals, threads, 32-bit space
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 26 data, 4 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-07.md
 
 - **Title:** expert/fex, link 13: FEX's code caches (disk cache and AOT cache), lookup costs, profiling and accuracy-for-speed options
-- **Labels used:** [other] [doc] [inferred] [lead]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 29 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-08.md
 
 - **Title:** expert/fex, link 13: the code caches still in flux, and FEX's Linux user mode (loader, server, system calls, memory, threads, seccomp, thunks)
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 26 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-09.md
 
 - **Title:** expert/fex, link 13: FEX's two Windows modules under Wine (ARM64EC and WOW64)
-- **Labels used:** [other] [doc] [report] [inferred]
+- **Labels used:** [report]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 48 data, 5 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-10.md
 
 - **Title:** expert/fex, link 13: what FEX's tests prove, and how to corner a FEX fault on the phone
-- **Labels used:** [doc] [inferred] [lead]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 27 data, 3 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-fex-link13-11.md
 
@@ -598,7 +598,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 12: Mesa's tree, build options, CI and stable releases, as they bear on a Turnip package for the phone
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 24 data, 5 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 5 data, 2 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-02.md
 
@@ -668,28 +668,28 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** expert/mesa, link 12: Turnip's tests and bisecting, and what each 2026 Mesa release brought the A830
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 22 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 4 data, 0 logic, 1 open items (not in the chain yet)
 
 ### expert-mesa-link12-12.md
 
 - **Title:** expert/mesa, link 12: Mesa outside the tree, and the routine Turnip changes that decide what a build has
-- **Labels used:** [doc] [report] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 13 data, 2 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-13.md
 
 - **Title:** expert/mesa, link 12: Turnip and ir3 bugs counted, and the late-2026 fixes no driver in use carries
 - **Labels used:** [doc] [inferred]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 10 data, 2 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link12-14.md
 
 - **Title:** expert/mesa, link 12: how a Turnip package reaches the phone, what its build hides, and the folder's index
-- **Labels used:** [doc] [inferred]
+- **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 19 sections read; staged 18 data, 2 logic, 2 open items (not in the chain yet)
+- **Staging for the chain:** 19 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### expert-mesa-link2.md
 
@@ -785,9 +785,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link12.md
 
 - **Title:** research/adreno-830, link 12: custom drivers, Turnip's switches and the probe's reading
-- **Labels used:** [F7] [doc] [vendor] [inferred] [lead]
+- **Labels used:** [doc] [vendor]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 15 sections read; staged 28 data, 3 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 15 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link14.md
 
@@ -925,9 +925,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-gamenative-link12.md
 
 - **Title:** research/gamenative, link 12: Samsung-only driver rules that do not reach the Fold 7
-- **Labels used:** [doc]
+- **Labels used:** none
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 1 sections read; staged 2 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 1 sections read; staged 0 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-gamenative-link13.md
 
@@ -1044,9 +1044,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-turnip-adreno830-link12.md
 
 - **Title:** research/turnip-adreno830, link 12: the A830 in Mesa, Mesa's open A830 issues, Termux, and the probe's driver checks
-- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [8E] [doc] [lead]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 12 sections read; staged 16 data, 1 logic, 1 open items (not in the chain yet)
+- **Staging for the chain:** 12 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-turnip-adreno830-link19.md
 
@@ -1151,7 +1151,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Title:** research/vulkan, link 12: Mesa release by release, tiler rules, and the short list for translated games
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
-- **Staging for the chain:** 3 sections read; staged 5 data, 0 logic, 0 open items (not in the chain yet)
+- **Staging for the chain:** 3 sections read; staged 1 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-vulkan-link13.md
 

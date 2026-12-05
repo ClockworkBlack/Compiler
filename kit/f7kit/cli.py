@@ -845,7 +845,9 @@ def cmd_chain(args) -> int:
             print(f"link {n}: {link.title.split(':', 1)[-1].strip()}")
             for name in link.pages:
                 r = room[name]
-                print(f"  page {r['page']}  chain/{name}  {r['bytes']:,} of {r['budget']:,} bytes, {r['free']:,} free  "
+                room_left = (f"{r['free']:,} free" if r["free"] >= 0 else
+                             f"full, {-r['free']:,} of its {chain.LINK_RESERVE:,}-byte reserve used by marks and edits")
+                print(f"  page {r['page']}  chain/{name}  {r['bytes']:,} of {r['budget']:,} bytes, {room_left}  "
                       f"{c.holds(name)}")
             last = link.pages[-1]
             if len(link.pages) > 1 and not c.page_rows(last):

@@ -42,13 +42,20 @@ FOLDED = f"{INBOX}/FOLDED.tsv"
 HELD = f"{INBOX}/HELD.tsv"
 FOLDED_COLUMNS = ["staged_id", "chain_id", "date", "how_checked"]
 HELD_COLUMNS = ["staged_id", "date", "reason"]
-STAGED_REF = re.compile(r"\b[A-Z]{1,3}[A-Z]\d+\b")          # RD1, QAD12, SBD130: never the chain's D5.3 form
+# A staged ID: a prefix, its kind and a number (RD1, QAD12, SBD130; never the chain's D5.3 form). A word of this
+# shape counts only if it is a staged or folded line's ID, so names like CRC32 or ARM64 are never read as one.
+STAGED_REF = re.compile(r"\b[A-Z]{1,3}[DLCOSB]\d+\b")
 KIND_OF_SECTION = (("## Data", "D"), ("## Logic", "L"), ("## Conclusions", "C"), ("## Settings", "S"),
                    ("## Builds", "B"), ("## Open items", "O"), ("## Where the detail is", "M"))
 MARKS = {"replaced": "Replaced by", "partly replaced": "Partly replaced by", "answered": "Answered by",
          "withdrawn": "Withdrawn by", "refined": "Refined by"}
+# The new line says what it does to the line it marks, with the mark's note: the note is written there, on a page
+# with room, and the marked line (often on a full page) takes only the short mark.
+MARKING = {"replaced": "Replaces", "partly replaced": "Partly replaces", "answered": "Answers",
+           "withdrawn": "Withdraws", "refined": "Refines"}
 MD_LINK = re.compile(r"\]\(([^)\s]+)\)")
-# Room kept free on a page, so a later edit (a mark, a longer status) still fits.
+# Room kept free on the page new rows go to, so a later edit (a mark, a longer status) still fits. A full page's
+# own marks and edits use its reserve (chain.LINK_RESERVE).
 MARGIN = 1024
 
 
@@ -172,6 +179,13 @@ class Folder:
         self.staged = staged_locations(self.root)
         self.known = folded_map(self.root)
 
+    def is_staged_id(self, word: str) -> bool:
+        return word in self.staged or word in self.known
+
+    def refs(self, text: str) -> List[str]:
+        """The staged lines a text names: words of a staged ID's shape that are staged or folded lines."""
+        return [w for w in STAGED_REF.findall(text) if self.is_staged_id(w)]
+
     # ── links in cells ──────────────────────────────────────────────────────
 
     def rebase(self, text: str, base: Path) -> Tuple[str, List[str]]:
@@ -241,9 +255,9 @@ class Folder:
             for d in folds:
                 if d["staged"] in demoted:
                     continue
-                named = {x for part in parts(d) for v in part["cells"].values() for x in STAGED_REF.findall(str(v))} - {d["staged"]}
+                named = {x for part in parts(d) for v in part["cells"].values() for x in self.refs(str(v))} - {d["staged"]}
                 for m in d.get("marks", []):
-                    named |= set(STAGED_REF.findall(m.get("note", "")))
+                    named |= set(self.refs(m.get("note", "")))
                 lost = sorted(x for x in named if x not in going and x not in mapped
                               and not (x in twins and twins[x] in going))
                 if lost:
@@ -274,7 +288,8 @@ class Folder:
                 twin_holds.append((sid, f"held as the same fact as {twin}, which is held back: {why}"))
 
         def resolve(text: str) -> str:
-            return STAGED_REF.sub(lambda m: mapped.get(m.group(0), m.group(0)), text)
+            return STAGED_REF.sub(lambda m: mapped.get(m.group(0), m.group(0)) if self.is_staged_id(m.group(0))
+                                  else m.group(0), text)
 
         # rows
         rows: Dict[int, List[Tuple[str, str, str]]] = defaultdict(list)     # link -> (kind, row text, staged)
@@ -284,11 +299,17 @@ class Folder:
                 continue
             base = self.staged[sid].path.parent
             made, problems = [], []
-            for part, cid in zip(parts(d), alloc[sid]):
+            notes = " ".join(f"{MARKING[m['how']]} {m['id']}" + (f": {resolve(m['note']).rstrip('.')}." if m.get("note")
+                             else ".") for m in d.get("marks", []))
+            for n, (part, cid) in enumerate(zip(parts(d), alloc[sid])):
                 cols = heads[(int(d["link"]), part["kind"])]
+                text_col = chainmod.TEXT_COLUMN[part["kind"]]
                 cells = []
                 for c in cols[1:]:
-                    text, bad = self.rebase(resolve(str(part["cells"][c])), base)
+                    value = str(part["cells"][c])
+                    if n == 0 and c == text_col and notes:
+                        value = value.rstrip() + " " + notes
+                    text, bad = self.rebase(resolve(value), base)
                     problems += bad
                     cells.append(cell_text(text))
                 made.append((part["kind"], "| " + " | ".join([cid] + cells) + " |", sid))
@@ -312,6 +333,30 @@ class Folder:
         if not write:
             res.edits = [d["edit"] for d in edits]
             return res
+        # all or nothing: every file the write may touch is kept, and put back if anything fails
+        kept = {p: p.read_bytes() for p in self.chain_dir.glob("*.md")}
+        for p in {self.staged[s].path for s in self.staged} | {self.root / FOLDED, self.root / HELD}:
+            if p.is_file():
+                kept[p] = p.read_bytes()
+        try:
+            self.write(res, decisions, folds, edits, rows, alloc, demoted, resolve)
+        except Exception as e:                                     # put the tree back, then say why
+            res.problems.append(f"the write failed: {e}")
+        if res.problems:
+            for p in set(self.chain_dir.glob("*.md")) - set(kept):
+                p.unlink()
+            for p, data in kept.items():
+                p.write_bytes(data)
+            for p in (self.root / FOLDED, self.root / HELD):
+                if p not in kept and p.exists():
+                    p.unlink()
+            self.chain = Chain(self.chain_dir, root=self.root)
+            res.problems.append("nothing was written")
+            res.edits, res.pages = [], []
+        return res
+
+    def write(self, res, decisions, folds, edits, rows, alloc, demoted, resolve) -> None:
+        before = set(self.chain.check())
         for link, items in sorted(rows.items()):
             res.pages += self.write_rows(link, items)
         self.chain = Chain(self.chain_dir, root=self.root)
@@ -319,7 +364,7 @@ class Folder:
             if d["staged"] in demoted:
                 continue
             for m in d.get("marks", []):
-                err = self.mark(m["id"], m["how"], ", ".join(alloc[d["staged"]]), resolve(m.get("note", "")))
+                err = self.mark(m["id"], m["how"], ", ".join(alloc[d["staged"]]))
                 if err:
                     res.problems.append(f"{d['_where']}: {err}")
         for e in edits:
@@ -328,9 +373,19 @@ class Folder:
                 res.problems.append(f"{e['_where']}: {err}")
             else:
                 res.edits.append(e["edit"])
+        if res.problems:
+            return
         self.chain.sync_pages()
+        self.chain = Chain(self.chain_dir, root=self.root)
+        for r in self.chain.room():
+            if r["link"] is not None and r["bytes"] > r["budget"] + chainmod.LINK_RESERVE:
+                res.problems.append(f"{r['file']} would be {r['bytes']:,} bytes, past its budget and reserve "
+                                    f"({r['budget'] + chainmod.LINK_RESERVE:,}): its marks and edits do not fit")
+        # the chain must hold after the write as it did before: a cycle, a line left resting on a replaced one
+        res.problems += [f"chain check: {q}" for q in sorted(set(self.chain.check()) - before)]
+        if res.problems:
+            return
         self.record(res, decisions)
-        return res
 
     def form_problem(self, d: Dict, heads: Dict) -> str:
         link = d.get("link")
@@ -363,8 +418,8 @@ class Folder:
         extra = [c for c in cells if c not in want]
         if missing or extra:
             return f"cells must be {want}: missing {missing}, not columns {extra}"
-        if kind == "D" and not any(l in cells["label"] for l in LABELS):
-            return f"label {cells['label']!r} is none of {', '.join(LABELS)}"
+        if kind == "D" and cells["label"].strip() != "—" and not any(l in cells["label"] for l in LABELS):
+            return f"label {cells['label']!r} is none of {', '.join(LABELS)}, nor — (a line that records missing data)"
         return ""
 
     def write_rows(self, link: int, items: List[Tuple[str, str, str]]) -> List[str]:
@@ -416,7 +471,7 @@ class Folder:
         self.chain = Chain(self.chain_dir, root=self.root)
         return ""
 
-    def mark(self, cid: str, how: str, new: str, note: str) -> str:
+    def mark(self, cid: str, how: str, new: str) -> str:
         r = self.chain.rows.get(cid)
         if r is None:
             return f"mark: {cid} is not a chain line"
@@ -424,7 +479,12 @@ class Folder:
         if how == "refined":
             from .chain import TEXT_COLUMN
             column = TEXT_COLUMN[r.kind]
-            return self.set_cell(cid, column, lambda old: f"{old} {words} {new}" + (f": {note}" if note else "") + ".")
+            def refine(old: str):
+                head = re.search(r" Refined by ([^.]+)\.$", old)
+                if head:
+                    return old[:head.start()] + f" Refined by {head.group(1)}, {new}."
+                return f"{old} Refined by {new}."
+            return self.set_cell(cid, column, refine)
         from .chain import STATE_COLUMN
         column = STATE_COLUMN[r.kind]
 
@@ -435,8 +495,8 @@ class Folder:
                     return (None, f"mark: {cid} is already '{head.group(1)}'; it cannot also be '{words}'")
                 ids = head.group(2).rstrip(".") + f", {new}"
                 rest = old[head.end():]
-                return f"**{words} {ids}.**{rest}" + (f" {note}" if note else "")
-            return f"**{words} {new}.** Was: \"{old}\"" + (f" {note}" if note else "")
+                return f"**{words} {ids}.**{rest}"
+            return f"**{words} {new}.** Was: \"{old}\""
         return self.set_cell(cid, column, change)
 
     def edit(self, cid: str, column: str, old: str, new: str) -> str:
@@ -468,6 +528,25 @@ class Folder:
             for n in sorted(numbers, reverse=True):
                 del lines[n - 1]
             path.write_text("\n".join(lines), encoding="utf-8", newline="\n")
+            recount(path, self.root)
+
+
+def recount(path: Path, root: Path) -> None:
+    """A slice's meta block counts its data lines checked at the source; once lines leave for the chain it counts
+    those that stay, and keeps the count as staged: "3 of 8 data lines (as staged: 20 of 29)"."""
+    from .inbox import META_CHECKED, Slice
+    text = path.read_text(encoding="utf-8")
+    m = META_CHECKED.search(text)
+    if not m:
+        return
+    data = [r for r in Slice(path, root).rows if r["kind"] == "D"]
+    k = sum(1 for r in data if r["cells"].get("checked", "").strip("` ").lower() in ("src", "repo"))
+    rest = text[m.end():]
+    staged = re.match(r" data lines \(as staged: [^)]*\)", rest)
+    was = staged.group(0)[len(" data lines "):] if staged else f"(as staged: {m.group(1)} of {m.group(2)})"
+    tail = rest[staged.end():] if staged else (rest[len(" data lines"):] if rest.startswith(" data lines") else rest)
+    new = text[:m.start()] + f"**Checked at the source:** {k} of {len(data)} data lines {was}" + tail
+    path.write_text(new, encoding="utf-8", newline="\n")
 
 
 def fold(root: Path, files: List[Path], date: str, write: bool = False) -> Result:

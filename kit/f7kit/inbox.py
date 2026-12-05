@@ -315,10 +315,15 @@ class Inbox:
         self.pages = [p for p in files if p.name not in ("CHAIN-INDEX.md",)]
 
     def known_ids(self) -> set:
+        """Every staged ID a page defines, and every one folded into the chain or held as a chain line
+        (chain-inbox/FOLDED.tsv): a slice's 'Sections read' and From cells keep naming lines that left it."""
+        from .fold import folded_map
         out = set()
         for p in self.pages:
             for m in re.finditer(r"^\| ([A-Z]{1,2}[DLCO]\d+) \|", p.read_text(encoding="utf-8"), re.M):
                 out.add(m.group(1))
+        if self.root is not None:
+            out |= set(folded_map(self.root))
         return out
 
     def staged_citations(self) -> Dict[str, List[Tuple[str, str, str]]]:

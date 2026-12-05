@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 10; cited by the chain: 9; not cited: 1.
-- Sections: 76; in the chain: 40; not cited yet: 36.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 0 ready to fold in, 0 need a label first, 34 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 76; in the chain: 41; not cited yet: 35.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 0 ready to fold in, 0 need a label first, 33 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -42,7 +42,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. The defaults, one by one | M1.1, D16.14, M16.2, D17.1, D17.2, D17.3, M17.1 |
 | 3. The screen size depends on how the phone was held | D17.25 |
 | 4. Power and heat start switched off | D17.27 |
-| 5. Samsung-only rules that do not reach the Fold 7 | **not cited yet**; staged as YKD1, YKD2 |
+| 5. Samsung-only rules that do not reach the Fold 7 | D17.48 |
 | 6. What was seen on the owner's phone | **not cited yet**; staged as research-gamenative-link16 |
 
 ### 03-components-for-the-adreno-830.md

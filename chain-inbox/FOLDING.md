@@ -42,6 +42,14 @@ The cells use the link's own column names, lower case (`chain check` reads them)
 
 A mark of "replaced", "partly replaced", "answered" or "withdrawn" leaves the lines that rest on it pointing at a line that no longer stands, and `chain check` names each. For each of them (`python3 kit/f7.py chain uses ID`), add an **edit**: re-ground it on the new line when it still holds with the new evidence, write the old ID as `ID (replaced)` when the step is about the old line, or change its own text or status when the new evidence moves it, saying why in the edit's `why`.
 
+### Where a mark's words go
+
+The marked line is often on a full page, and lines never move between pages, so it takes only the short mark: "**Replaced by D5.70.** Was: \"...\"" in its state cell (its Status for a conclusion, its missing data for an open item), or "Refined by D5.70." at the end of its text. The note goes on the new line, at the end of its text: "Replaces D5.3: the second day's reading is newer.", likewise "Partly replaces", "Answers", "Withdraws" and "Refines". A full page's marks and edits use its 4 KB reserve (`LINK_RESERVE` in `kit/f7kit/chain.py`); new rows never do, as the tool writes them only on a link's last page, up to its budget less 1 KB.
+
+### What counts as a staged ID
+
+A word shaped like a staged ID (a prefix, the kind D, L, C, O, S or B, a number: `RD1`, `WKD15`) counts as one only if it is a staged or folded line's ID, so names such as CRC32 or ARM64 are left alone and need no rewording.
+
 ## The decision file
 
 JSON Lines, one decision a line, data lines first, then logic, conclusions and open items:
@@ -55,4 +63,4 @@ JSON Lines, one decision a line, data lines first, then logic, conclusions and o
 {"edit": "L5.9", "column": "from", "old": "D5.38", "new": "D5.38, RD1", "why": "the full table refines the severe line"}
 ```
 
-`python3 kit/f7.py chain fold FILES` checks every decision and says what it would write; `--write` writes: the rows on each link's last page (the next page opens when one is full), the marks, the edits, `FOLDED.tsv` (staged ID, chain ID, date, how checked), `HELD.tsv`, and the folded lines taken out of their slice files. Then `chain check`, `chain index --write`, `chain prep`, `chain inbox --write`, `chain plan --write` and the tests, all green, before the commit.
+`python3 kit/f7.py chain fold FILES` checks every decision and says what it would write; `--write` writes, all or nothing (if any mark, edit or page budget fails, every file is put back): the rows on each link's last page (the next page opens when one is full), the marks, the edits, `FOLDED.tsv` (staged ID, chain ID, date, how checked), `HELD.tsv`, and the folded lines taken out of their slice files. Then `chain check`, `chain index --write`, `chain prep`, `chain inbox --write`, `chain plan --write` and the tests, all green, before the commit.

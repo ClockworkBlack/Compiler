@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 11; cited by the chain: 9; not cited: 2.
-- Sections: 67; in the chain: 37; not cited yet: 30.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 0 ready to fold in, 0 need a label first, 28 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 67; in the chain: 41; not cited yet: 26.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 0 ready to fold in, 0 need a label first, 24 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -39,7 +39,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| In short | **not cited yet**; staged as YVD1, YVD2 |
+| In short | D12.168 |
 | 1. What Turnip finds in Samsung's kernel | D12.16, D12.33, D15.14 |
 | 2. How Turnip gets onto the phone without root | D12.2, D12.3 |
 | 3. Samsung and Android problems, one by one | M12.3 |
@@ -98,8 +98,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | In short | **not cited yet**; staged as research-turnip-adreno830-link12 |
-| 1. A830 issues in Mesa's tracker | **not cited yet**; staged as YUD3, YVD10, YVD11, YVD12 … |
-| · Issues in community trackers that touch the A830 | **not cited yet**; staged as YUD3, YVD10, YVD11, YVD12 … |
+| 1. A830 issues in Mesa's tracker | D12.169, D12.170, D12.171, D12.172, D12.173 |
+| · Issues in community trackers that touch the A830 | (by its parent section) |
 | 2. Measurements on the same chip | M3.1, D12.23, D18.13, D18.14 |
 | · Ocarina of Time (Switch 2), from the FPS research | (by its parent section) |
 | · Synthetic and other workloads | (by its parent section) |
@@ -115,10 +115,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 0. Before any run | **not cited yet**; staged as research-turnip-adreno830-link12-01 |
-| 1. Probe each driver first (2 minutes each, no game needed) | **not cited yet**; staged as YVD13, YVD14 |
+| 1. Probe each driver first (2 minutes each, no game needed) | **not cited yet**; staged as YVD13 |
 | 2. The game A/B | M12.7 |
 | 3. What would change the default | **not cited yet**; staged as research-turnip-adreno830-link12 |
-| 4. Smaller checks worth one run each | **not cited yet**; staged as YVD15 |
+| 4. Smaller checks worth one run each | D12.174 |
 
 ### 07-watch-list.md
 

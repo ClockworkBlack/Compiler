@@ -2,14 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 16; cited by the chain: 0; not cited: 16.
-- Sections: 296; in the chain: 0; not cited yet: 296.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 296 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 16; cited by the chain: 7; not cited: 9.
+- Sections: 296; in the chain: 42; not cited yet: 254.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 254 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-tree-build-ci.md`: Mesa's tree, its build, its CI and its releases, seen from Turnip
 - `02-contributing-and-style.md`: Contributing to Mesa: style, commit messages, review and merging, for Turnip, ir3, NIR and the Vulkan runtime
 - `03-nir.md`: NIR: the shared shader IR, its passes and how Turnip drives it
 - `04-vulkan-runtime.md`: The common Vulkan runtime under Turnip: objects, dispatch, state, queues, caches and WSI
@@ -19,12 +18,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `08-turnip-images-formats-blits.md`: Turnip's images, formats, clears and blits
 - `09-ir3-compiler.md`: The ir3 shader compiler: NIR lowering, the IR, register allocation, scheduling, legalisation
 - `10-adreno-hardware-generations.md`: Adreno hardware generations: the device table, the register database, packets and tools
-- `11-debugging-and-testing.md`: Debugging and testing Turnip and its compilers
-- `12-bleeding-edge-2026.md`: Mesa in 2026: what changed, what is moving, what is missing
-- `13-recipes.md`: Recipes: the common Turnip and ir3 changes, step by step
-- `14-pitfalls-and-review-checklist.md`: Turnip and ir3 bugs, counted: a taxonomy and two checklists
-- `15-turnip-on-android.md`: Turnip on Android: the build, the two ways in, KGSL, buffers, options and packages
-- `README.md`: Mesa: index
 
 ## Files
 
@@ -36,23 +29,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as SBD1, SBD10, SBD2, SBD3 … |
-| 2. Map | **not cited yet**; staged as SBD11, SBD12, SBD13, SBD14 … |
-| 3. src/freedreno/, directory by directory | **not cited yet**; staged as SBD28, SBD29, SBD30, SBD31 … |
-| 4. The top-level build: defaults and what a build type turns on | **not cited yet**; staged as SBD42, SBD43, SBD44, SBD45 … |
-| 5. The options that change a Turnip build | **not cited yet**; staged as SBD48, SBD49, SBD50, SBD51 … |
-| 6. Code generated at build time | **not cited yet**; staged as SBD57, SBD58, SBD59, SBD60 … |
-| 7. CI | **not cited yet**; staged as SBD63, SBD64, SBD65, SBD66 … |
+| 1. The model in one screen | D12.76 |
+| 2. Map | D12.77, D12.78 |
+| 3. src/freedreno/, directory by directory | D12.79, D12.80 |
+| 4. The top-level build: defaults and what a build type turns on | D12.81, D12.82, D12.83, D12.84, D12.85, D12.86, D12.98 |
+| 5. The options that change a Turnip build | D12.87, D12.88, D12.89 |
+| 6. Code generated at build time | D12.90 |
+| 7. CI | (inside it) |
 | · 7.1 How the files fit together | **not cited yet**; staged as SBD63, SBD64, SBD65, SBD66 … |
 | · 7.2 Which changes trigger Turnip jobs | **not cited yet**; staged as SBD70, SBD71, SBD72, SBD73 … |
-| · 7.3 The Turnip jobs at the pin | **not cited yet**; staged as SBD77, SBD78, SBD79, SBD80 … |
-| · 7.4 Suites and expectation files | **not cited yet**; staged as WKD16, WKD17 |
-| · 7.5 Traces, fossils and performance | **not cited yet**; staged as WKD18 |
-| · 7.6 The merge bot and farm switches | **not cited yet**; staged as WKD19 |
+| · 7.3 The Turnip jobs at the pin | D12.91, D12.92 |
+| · 7.4 Suites and expectation files | D12.93 |
+| · 7.5 Traces, fossils and performance | D12.94 |
+| · 7.6 The merge bot and farm switches | D12.95 |
 | 8. Building for Turnip | **not cited yet**; staged as SBD85, WKD15 |
-| 9. Releases and stable branches | **not cited yet**; staged as SBD86, SBD87, SBD88, SBD89 … |
-| Invariants | **not cited yet**; staged as SBD100, SBD95, SBD96, SBD97 … |
-| Pitfalls | **not cited yet**; staged as SBD101, SBD102, SBD103, SBD104 … |
+| 9. Releases and stable branches | D12.96, D12.97 |
+| Invariants | **not cited yet**; staged as SBD95, SBD96, SBD97, SBD98 … |
+| Pitfalls | **not cited yet**; staged as SBD101, SBD105, SBD106, SBD107 … |
 | How to change it | **not cited yet**; staged as SBD113, SBD114, WKD24 |
 | How to check | **not cited yet**; staged as SBD115, expert-mesa-link12-01 |
 | In flux at the pin | **not cited yet**; staged as SBD116, SBD117, SBD118, SBD119 … |
@@ -336,11 +329,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 9. Command-stream capture: rd files and the decode tools | **not cited yet**; staged as WTD28, WTD29 |
 | 10. Faults, hangs and device loss | **not cited yet**; staged as WJD3, WJD4, WJD5, WJD6 |
 | 11. Performance: u_trace, Perfetto, counters and autotune | **not cited yet**; staged as WTD30, WTD31, WTD32 |
-| 12. Tests | **not cited yet**; staged as WUD1, WUD2, WUD3 |
-| 13. Bisecting a driver package on a phone | **not cited yet**; staged as WUD4 |
-| 14. RenderDoc, validation and capture replay | **not cited yet**; staged as WUD5 |
+| 12. Tests | D12.99, D12.100 |
+| 13. Bisecting a driver package on a phone | D12.101 |
+| 14. RenderDoc, validation and capture replay | D12.102 |
 | Invariants | **not cited yet**; staged as WSD14 |
-| Pitfalls | **not cited yet**; staged as WUD21, WUL2 |
+| Pitfalls | D12.115 |
 | How to change it | **not cited yet**; staged as expert-mesa-link12-11 |
 | How to check | **not cited yet**; staged as WTD14 |
 | In flux at the pin | **not cited yet**; staged as expert-mesa-link12-11 |
@@ -356,19 +349,19 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as WJD7, WJD8 |
-| 2. Map | **not cited yet**; staged as WUD6 |
-| 3. The release train, and what each release brought Turnip | **not cited yet**; staged as WUD22, WUD7, WUD8, WUD9 |
+| 2. Map | D12.103 |
+| 3. The release train, and what each release brought Turnip | D12.104, D12.105, D12.106 |
 | 4. Adreno 8xx at the pin | **not cited yet**; staged as WJD10, WJD11, WJD12, WJD13 … |
-| 5. Features: what Turnip has, and what it lacks | **not cited yet**; staged as WUD10, WUD11, WUD12, WUD13 |
-| 6. Tiling, the autotuner and LRZ in 2026 | **not cited yet**; staged as WUD14, WUD15, WUD16 |
+| 5. Features: what Turnip has, and what it lacks | D12.107, D12.108, D12.109, D12.110 |
+| 6. Tiling, the autotuner and LRZ in 2026 | D12.111, D12.112, D12.113 |
 | 7. The KGSL back end in 2026 | **not cited yet**; staged as WJD15, WJD16 |
 | 8. ir3 in 2026 | **not cited yet**; staged as WSD7 |
 | 9. NIR's core API: what an older patch has to change | **not cited yet**; staged as WUD17 |
-| 10. The Vulkan runtime and its generators | **not cited yet**; staged as WUD18 |
+| 10. The Vulkan runtime and its generators | D12.114 |
 | 11. The AI policy, as the log shows it | **not cited yet**; staged as WUD19 |
 | 12. Who works on what (2026, from the log) | **not cited yet**; staged as WUD20 |
 | 13. Outside the tree | **not cited yet**; staged as WVD1 |
-| Pitfalls | **not cited yet**; staged as WVD2 |
+| Pitfalls | D12.116 |
 | How to check | **not cited yet**; staged as WUD6 |
 | In flux at the pin | **not cited yet**; staged as expert-mesa-link12-12 |
 | Terms | **not cited yet**; staged as expert-mesa-link12-12 |
@@ -384,16 +377,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as WSD14 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-12 |
-| 3. A TU_DEBUG flag | **not cited yet**; staged as WVD5 |
-| 4. A drirc option and a per-application workaround | **not cited yet**; staged as WVD3, WVD4, WVD6 |
+| 3. A TU_DEBUG flag | D12.119 |
+| 4. A drirc option and a per-application workaround | D12.117, D12.118, D12.120 |
 | 5. Exposing an extension or feature | **not cited yet**; staged as WJD17, WJD18 |
-| 6. A dynamic state | **not cited yet**; staged as WVD7 |
+| 6. A dynamic state | D12.121 |
 | 7. A device id or a hardware quirk | **not cited yet**; staged as WVD8 |
-| 8. A register definition fix | **not cited yet**; staged as WVD9 |
-| 9. A NIR lowering pass in the Turnip/ir3 path | **not cited yet**; staged as WVD10, WVD11 |
+| 8. A register definition fix | D12.122 |
+| 9. A NIR lowering pass in the Turnip/ir3 path | D12.123, D12.124 |
 | 10. An ir3 optimisation, with statistics | **not cited yet**; staged as WJD19 |
-| 11. A tracepoint | **not cited yet**; staged as WVD12 |
-| 12. A tiling or LRZ bug fix | **not cited yet**; staged as WVD13 |
+| 11. A tracepoint | D12.125 |
+| 12. A tiling or LRZ bug fix | D12.126 |
 | 13. A CI expectation or flake | **not cited yet**; staged as WUD1 |
 | 14. A stable backport | **not cited yet**; staged as expert-mesa-link12-12 |
 | Invariants | **not cited yet**; staged as expert-mesa-link12-12 |
@@ -415,9 +408,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. The model in one screen | **not cited yet**; staged as WWD1 |
 | 2. Map | **not cited yet**; staged as WWD1 |
 | 3. The taxonomy, counted | **not cited yet**; staged as WWD2 |
-| 4. Turnip's classes, with lessons | **not cited yet**; staged as WWD3, WWD4, WWD6, WWD7 |
-| 5. ir3's classes, with lessons | **not cited yet**; staged as WWD5 |
-| 6. The common, register and layout classes | **not cited yet**; staged as WWD8 |
+| 4. Turnip's classes, with lessons | D12.127, D12.128, D12.130, D12.131 |
+| 5. ir3's classes, with lessons | D12.129 |
+| 6. The common, register and layout classes | D12.132 |
 | 7. What the trailers themselves get wrong | **not cited yet**; staged as WWD9 |
 | 8. Before you hand over a patch | **not cited yet**; staged as WUD1 |
 | 9. Reviewing someone else's Turnip or ir3 patch | **not cited yet**; staged as expert-mesa-link12-13 |
@@ -437,20 +430,20 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WXD1 |
+| 1. The model in one screen | D12.133 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-14 |
-| 3. Building for Android with the NDK | **not cited yet**; staged as WXD2, WXD3 |
+| 3. Building for Android with the NDK | D12.134, D12.135 |
 | 4. The Android allow list: why a package can hide KHR extensions | **not cited yet**; staged as WJD20, WJD21, WJD22 |
 | 5. The KGSL back end, from the Android side | **not cited yet**; staged as WJD23, WJD24, WJD25 |
-| 6. Window-system integration and buffers on Android | **not cited yet**; staged as WXD5, WXD6 |
-| 7. libadrenotools: how a package is loaded without root [web] | **not cited yet**; staged as WXD7 |
-| 8. Options, logs and caches on a phone | **not cited yet**; staged as WXD8, WXD9 |
-| 9. The Adreno 830 at the pin, and this phone | **not cited yet**; staged as WXD10 |
-| 10. Who builds packages, and what cannot be verified [web] | **not cited yet**; staged as WXD11, WXD12 |
+| 6. Window-system integration and buffers on Android | D12.137, D12.138 |
+| 7. libadrenotools: how a package is loaded without root [web] | D12.139 |
+| 8. Options, logs and caches on a phone | D12.140, D12.141 |
+| 9. The Adreno 830 at the pin, and this phone | D12.142 |
+| 10. Who builds packages, and what cannot be verified [web] | D12.143, D12.144 |
 | Invariants | **not cited yet**; staged as WID3, WJD26 |
-| Pitfalls | **not cited yet**; staged as WXD13, WXD4 |
+| Pitfalls | D12.136, D12.145 |
 | How to change it | **not cited yet**; staged as WJD27 |
-| How to check | **not cited yet**; staged as WXD14 |
+| How to check | D12.146 |
 | In flux at the pin | **not cited yet**; staged as WJD28, WJD29 |
 | Terms | **not cited yet**; staged as expert-mesa-link12-14 |
 | Not covered | **not cited yet**; staged as WXO2 |
@@ -465,5 +458,5 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | The files | **not cited yet**; staged as expert-mesa-link12-14 |
 | By symptom on the phone | **not cited yet**; staged as WXD15 |
-| Facts that hold across the folder | **not cited yet**; staged as WXD16, WXD17, WXD18 |
+| Facts that hold across the folder | D12.147, D12.148, D12.149 |
 | How these files were checked | **not cited yet**; staged as expert-mesa-link12-14 |

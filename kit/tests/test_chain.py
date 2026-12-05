@@ -320,9 +320,9 @@ class ChainReaderTest(unittest.TestCase):
         """The Pages table only opens the other pages, so it is not counted against the first page's budget: a
         page with no byte left still gets its second page. The new page carries the first page's tables with no
         lines, and a page that is still empty is used before another is opened."""
-        old = chain.LINK_BUDGET
+        old, reserve = chain.LINK_BUDGET, chain.LINK_RESERVE
         try:
-            chain.LINK_BUDGET = 2000
+            chain.LINK_BUDGET, chain.LINK_RESERVE = 2000, 0
             pad = chain.LINK_BUDGET - len(FIXTURE["02-two.md"].encode("utf-8"))
             rests = "**Rests on:** C1.1.\n"
             c = fixture({"02-two.md": (rests, rests + "\n" + "x" * (pad - 2) + "\n")})      # exactly full
@@ -369,7 +369,7 @@ class ChainReaderTest(unittest.TestCase):
             (c.folder / "02-two.md").write_text(c.texts["02-two.md"] + "\nOne more sentence.\n", encoding="utf-8")
             self.assertIn("continue the link on a new page: 02-two.4.md", "\n".join(chain.Chain(c.folder).check()))
         finally:
-            chain.LINK_BUDGET = old
+            chain.LINK_BUDGET, chain.LINK_RESERVE = old, reserve
 
     def test_a_link_grows_to_any_number_of_pages(self):
         """A link is never full: page after page opens, each with its own budget; the Pages table's budget grows a
@@ -427,12 +427,18 @@ class ChainReaderTest(unittest.TestCase):
         self.assertEqual(chain.counted_bytes("README.md", "# x\n" + pages), len(("# x\n" + pages).encode("utf-8")))
 
     def test_budgets(self):
-        old = chain.LINK_BUDGET
+        old, reserve = chain.LINK_BUDGET, chain.LINK_RESERVE
         try:
-            chain.LINK_BUDGET = 200
+            chain.LINK_BUDGET, chain.LINK_RESERVE = 200, 0
+            self.assertIn("02-two.md is ", "\n".join(fixture().check()))
+            # a page past its budget but inside its reserve (its marks and edits) still holds; past both, it fails
+            size = chain.counted_bytes("02-two.md", fixture().texts["02-two.md"])
+            chain.LINK_BUDGET, chain.LINK_RESERVE = size - 10, 10
+            self.assertNotIn("02-two.md is ", "\n".join(fixture().check()))
+            chain.LINK_RESERVE = 9
             self.assertIn("02-two.md is ", "\n".join(fixture().check()))
         finally:
-            chain.LINK_BUDGET = old
+            chain.LINK_BUDGET, chain.LINK_RESERVE = old, reserve
         self.assertEqual(fixture().check(), [])
 
     def test_the_spine_grows_a_row_a_link(self):
