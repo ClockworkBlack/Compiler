@@ -7,7 +7,8 @@ back ends' own log lines. Everything is written as it arrives, so a crash or Ctr
 
   frames.csv      present time (ns), interval (ms), seconds from start
   samples.jsonl   one line per sample: skin/CPU/GPU/battery temperature, approximate thermal
-                  headroom, thermal status, CPU and GPU clocks, GPU busy, battery power
+                  headroom, thermal status, CPU and GPU clocks, GPU busy, the GPU's heat and user cap
+                  levels (thermal_pwrlevel, max_pwrlevel; 0 is the top clock), battery power
   events.jsonl    highlighted log lines with their kind and whether they concern the game
   logcat.txt      the full log of the run (main, system, crash and events buffers)
   snapshots/      dumpsys and getprop outputs at the start and the end
@@ -25,7 +26,7 @@ import threading
 import time
 from typing import Dict, List, Optional, Tuple
 
-from . import log, stats, thermal
+from . import heatlog, log, stats, thermal
 from .adb import Adb, AdbError, quote
 
 INVALID_TS = {0, 9223372036854775807}
@@ -57,6 +58,10 @@ SAMPLE_SCRIPT = (
     "echo @@BATTERY; dumpsys battery 2>&1; "
     "echo @@CPU; for p in /sys/devices/system/cpu/cpufreq/policy*; do echo \"$p $(cat $p/scaling_cur_freq 2>&1)\"; done; "
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage 2>&1; "
+    # The GPU's cap as a level (0 is the top clock): thermal_pwrlevel, the stricter heat cap in Samsung's S25+ source,
+    # and max_pwrlevel, the user cap. adb read both on the Fold 7 on 3 Dec 2026, where it refused gpuclk; that
+    # thermal_pwrlevel rises as the cap falls is not yet seen there. It works for any app: GameNative and Dolphin too.
+    "echo @@GPULEVEL; cat /sys/class/kgsl/kgsl-3d0/thermal_pwrlevel 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_pwrlevel 2>&1; "
     "echo @@POWER; cat /sys/class/power_supply/battery/current_now 2>&1; cat /sys/class/power_supply/battery/voltage_now 2>&1; "
     "echo @@PS; ps -A -o PID,UID,NAME 2>&1"
 )
@@ -123,7 +128,7 @@ def _int(s: str) -> Optional[int]:
 
 
 def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
-                 start_thresholds: Optional[Dict] = None) -> Dict:
+                 start_thresholds: Optional[Dict] = None, gpu_steps=None) -> Dict:
     sec = _sections(text)
     th = thermal.parse_thermalservice(sec.get("THERMAL", ""))
     bat = thermal.parse_battery(sec.get("BATTERY", ""))
@@ -135,6 +140,7 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
     gpu_lines = [ln for ln in sec.get("GPU", "").splitlines() if ln.strip()]
     gpu_hz = _int(gpu_lines[0]) if gpu_lines else None
     gpu_busy = _int(gpu_lines[1].replace("%", "")) if len(gpu_lines) > 1 else None
+    levels = thermal.parse_sysfs_values(sec.get("GPULEVEL", ""), ("thermal_pwrlevel", "max_pwrlevel"))
     pw = [ln for ln in sec.get("POWER", "").splitlines() if ln.strip()]
     cur = _int(pw[0]) if pw else None
     volt = _int(pw[1]) if len(pw) > 1 else None
@@ -157,9 +163,14 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
         "battery_c": bat.get("temp_c") or th.get("battery_max"), "thermal_status": th.get("status"),
         "headroom_approx": stats._r(headroom, 3),
         "cpu_mhz": cpu, "gpu_mhz": round(gpu_hz / 1e6) if gpu_hz and gpu_hz > 1e5 else gpu_hz,
-        "gpu_busy_pct": gpu_busy, "battery_level": bat.get("level"), "charging": bat.get("charging"),
+        "gpu_busy_pct": gpu_busy,
+        "gpu_heat_level": levels["thermal_pwrlevel"],
+        "gpu_heat_cap_mhz": heatlog.gpu_level_mhz(levels["thermal_pwrlevel"], gpu_steps),
+        "gpu_user_level": levels["max_pwrlevel"],
+        "battery_level": bat.get("level"), "charging": bat.get("charging"),
         "power_w": thermal.power_watts(cur, volt), "_pids": sorted(pids),
-        "_gpu_readable": gpu_hz is not None, "_power_readable": cur is not None,
+        "_gpu_readable": gpu_hz is not None, "_gpu_level_readable": levels["thermal_pwrlevel"] is not None,
+        "_power_readable": cur is not None,
     }
 
 
@@ -185,6 +196,7 @@ class Bench:
         self.uid: Optional[int] = None
         self.severe_c: Optional[float] = None
         self.thresholds0: Optional[Dict] = None       # each skin sensor's thresholds at the start
+        self.gpu_steps = None                         # the GPU's clock steps, for a phone the kit knows (the Fold 7)
         self.warnings: List[str] = []
         self.overruns = 0
         self.screen: List[Tuple[float, float]] = []  # (monotonic s, whole-screen flips per second)
@@ -312,12 +324,15 @@ class Bench:
         while not self.stop.is_set():
             try:
                 text = self.adb.shell(SAMPLE_SCRIPT, timeout=30, label="sample")
-                smp = parse_sample(text, self.severe_c, self.uid, self.thresholds0)
+                smp = parse_sample(text, self.severe_c, self.uid, self.thresholds0, self.gpu_steps)
                 smp["t"] = round(time.time() - self.start_wall, 1)
                 self.pids.update(smp.pop("_pids"))
+                level_readable = smp.pop("_gpu_level_readable")
                 if not smp.pop("_gpu_readable"):
-                    self.warn_once("gpu", "GPU clock is not readable on this firmware (kgsl sysfs denied): "
-                                          "GPU columns stay empty")
+                    self.warn_once("gpu", "GPU clock is not readable on this firmware (kgsl gpuclk denied): the GPU "
+                                          "clock column stays empty"
+                                   + ("; the GPU's heat cap level (thermal_pwrlevel) is logged instead"
+                                      if level_readable else ", and so do the GPU cap level columns"))
                 if not smp.pop("_power_readable"):
                     self.warn_once("power", "battery current is not readable: power columns stay empty")
                 self.samples.append(smp)
@@ -381,8 +396,10 @@ class Bench:
         s = self.s
         s.info(f"Bench '{self.label}' on {self.package}: {self.minutes:g} min"
                + (f", target {self.target:g} fps" if self.target else ""))
-        self.snapshot("getprop", "getprop | grep -E 'ro.build.display.id|ro.build.version|ro.product.model|"
-                                 "ro.hardware|ro.soc|ro.board'")
+        props = self.snapshot("getprop", "getprop | grep -E 'ro.build.display.id|ro.build.version|ro.product.model|"
+                                         "ro.hardware|ro.soc|ro.board'")
+        model = re.search(r"\[ro\.product\.model\]: \[([^\]]*)\]", props)
+        self.gpu_steps = heatlog.gpu_steps_for_model(model.group(1) if model else None)
         th0 = self.snapshot("thermal-start", "dumpsys thermalservice")
         start_th = thermal.parse_thermalservice(th0)
         self.severe_c = thermal.skin_severe_threshold(start_th)
@@ -457,12 +474,15 @@ class Bench:
         def v(key):                          # a value not read prints "?", never "None"
             x = smp.get(key)
             return "?" if x is None else x
+        lvl, lvl_mhz = smp.get("gpu_heat_level"), smp.get("gpu_heat_cap_mhz")
+        gpu_cap = ("" if lvl is None else
+                   f" (heat cap level {lvl}" + (f", {lvl_mhz} MHz" if lvl_mhz else "") + ")")
         elapsed = (time.time() - self.start_wall) / 60
         self.s.info(
             f"t={elapsed:5.1f} min | fps med {f.get('median_fps', '-')} | 1% low {f.get('low1_fps', '-')} | "
             f"stutters {f.get('stutters', '-')} | skin {v('skin_c')} C | headroom {v('headroom_approx')}"
             + (f" | screen fps {self.screen_fps(self.progress_s)}" if self.screen else "")
-            + f" | CPU {cpu_s} GHz | GPU {v('gpu_mhz')} MHz | {v('power_w')} W"
+            + f" | CPU {cpu_s} GHz | GPU {v('gpu_mhz')} MHz{gpu_cap} | {v('power_w')} W"
             + (f" | events {dict(self.relevant)}" if self.relevant else ""))
         self.s.record("bench.progress", minute=round(elapsed, 2), frames=f, sample=smp, events=dict(self.relevant),
                       screen_fps=self.screen_fps(self.progress_s))
@@ -483,7 +503,8 @@ def _read_jsonl(path: str) -> List[Dict]:
 
 
 SAMPLE_COLUMNS = ("t", "skin_c", "cpu_c", "gpu_c", "soc_c", "battery_c", "thermal_status", "headroom_approx",
-                  "gpu_mhz", "gpu_busy_pct", "battery_level", "charging", "power_w")
+                  "gpu_mhz", "gpu_busy_pct", "gpu_heat_level", "gpu_heat_cap_mhz", "gpu_user_level",
+                  "battery_level", "charging", "power_w")
 
 
 def write_samples_csv(samples: List[Dict], path: str) -> None:
@@ -525,6 +546,9 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     m20 = [v for t, v in gpu if 19 * 60 <= t <= 21 * 60]
     if m1 and m20:
         gpu_fail = (sum(m20) / len(m20)) < 0.5 * (sum(m1) / len(m1))
+    # The GPU's heat cap as a level (0 is the top clock), where adb reads thermal_pwrlevel and not the clock
+    levels = [(s["t"], s["gpu_heat_level"]) for s in samples if s.get("gpu_heat_level") is not None]
+    level_caps = [s["gpu_heat_cap_mhz"] for s in samples if s.get("gpu_heat_cap_mhz")]
     th = {
         "skin_start_c": series("skin_c")[0] if series("skin_c") else None,
         "skin_end_c": series("skin_c")[-1] if series("skin_c") else None,
@@ -534,6 +558,10 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
         "gpu_mhz_first_min": round(sum(m1) / len(m1)) if m1 else None,
         "gpu_mhz_min20": round(sum(m20) / len(m20)) if m20 else None,
         "gpu_fail": gpu_fail,
+        "gpu_heat_level_max": max(v for _, v in levels) if levels else None,
+        "gpu_heat_capped_pct": round(100.0 * sum(1 for _, v in levels if v > 0) / len(levels)) if levels else None,
+        "gpu_heat_level_first_min": max((v for t, v in levels if t <= 60), default=None),
+        "gpu_heat_cap_mhz_min": min(level_caps) if level_caps else None,
         "power_w_avg": stats._r(sum(series("power_w")) / len(series("power_w")), 2) if series("power_w") else None,
     }
     if th["power_w_avg"] and frames.get("avg_fps"):

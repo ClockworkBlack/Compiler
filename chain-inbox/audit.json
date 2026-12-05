@@ -7,20 +7,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "fail",
-    "chain": "fail"
-   },
-   "judge_reasons": {
-    "label": "The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained.",
-    "one_fact": "It combines skin thresholds, headroom thresholds, severity mappings, and a formula as separate claims.",
-    "faithful": "The headroom values are rounded differently from the excerpt’s figures.",
-    "chain": "The newer record says the light, moderate, and critical thresholds remain unread."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD2",
@@ -29,17 +16,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD3",
@@ -48,18 +25,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The excerpt gives readings but does not identify the device or how they were obtained.",
-    "faithful": "The excerpt gives both readings but does not identify either as current or cached."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD4",
@@ -69,20 +35,7 @@
    "notes": [
     "possible local clock time",
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "label": "No source excerpt identifies the device or origin of these figures.",
-    "one_fact": "It combines kernel, page-size, permission, game-mode, and library-presence findings.",
-    "faithful": "No source excerpt is available to verify the claims.",
-    "chain": "Candidates mention related GPU readings, but for another date or device."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD5",
@@ -91,19 +44,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The excerpt contains memory readings but does not identify the device or how they were obtained.",
-    "one_fact": "It combines several memory quantities, a derived swap amount, and a permission result.",
-    "faithful": "The excerpt omits the claimed `/proc/swaps` permission result."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD6",
@@ -113,19 +54,7 @@
    "notes": [
     "possible local clock time",
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The excerpt gives battery readings but does not identify whose device they came from.",
-    "one_fact": "It combines an access error, a current reading, and several other battery measurements.",
-    "faithful": "The current reading is present, but the excerpt is silent about the permission error."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD7",
@@ -134,17 +63,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "fail"
-   },
-   "judge_reasons": {
-    "chain": "C5.12 says a restart empties swap, contradicting the recorded 4,706 MiB."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD8",
@@ -153,18 +72,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt supports some caps, but does not show the stated 0.73-and-under condition.",
-    "chain": "Candidates discuss CPU caps at different headroom readings or on another date."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD9",
@@ -173,18 +81,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "fail",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt records an 832 MHz cap at headroom 0.78, outside the stated 900–967 MHz range.",
-    "chain": "The related GPU-cap candidate is from a different run, date, and thermal condition."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD10",
@@ -193,15 +90,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD11",
@@ -210,19 +99,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines warm-up counts and times with a separate claim about missing log lines.",
-    "faithful": "The excerpts show both prewarm times but do not establish whether the specified lines are absent from either full log.",
-    "chain": "The conflicting unfinished-warm-up candidate refers to earlier dates, so it does not settle these runs."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD12",
@@ -231,19 +108,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "fail",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines current, voltage, power, temperature, and charger state.",
-    "faithful": "The excerpt does not identify the charger as the owner's wall charger.",
-    "chain": "A candidate reports a battery temperature on another phone during charging."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD13",
@@ -252,15 +117,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD14",
@@ -269,18 +126,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines cooling, room temperature, current draw, and power.",
-    "chain": "A candidate gives a charging temperature on another phone, not a comparable post-unplug reading."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD15",
@@ -289,17 +135,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "chain": "Candidates report similar readings on other dates or under different conditions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD16",
@@ -308,18 +144,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines separate skin, headroom, battery, and room measurements.",
-    "chain": "Candidates touch headroom or battery readings under different dates or conditions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD17",
@@ -328,17 +153,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "chain": "A candidate discusses title-screen heat on a different date."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD18",
@@ -347,18 +162,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt does not show the claimed 01:43:23 reading.",
-    "chain": "A candidate gives a related start headroom reading from another date."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD19",
@@ -367,18 +171,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "label": "The excerpt identifies a run log but not whose device produced it.",
-    "chain": "Candidates mention status readings from different dates or session conditions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD20",
@@ -387,20 +180,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "fail",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "label": "The excerpt identifies a run log but not whose device produced it.",
-    "one_fact": "It combines status, headroom, GPU cap, and CPU cap claims.",
-    "faithful": "The excerpt records a 1,100 MHz GPU cap, exceeding the claimed 1,050 MHz maximum.",
-    "chain": "Candidates discuss CPU or GPU caps from other dates or conditions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD21",
@@ -409,20 +189,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "label": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone.",
-    "one_fact": "FPS, GPU time, and host CPU time are separate quantities that could each stand as a line.",
-    "faithful": "The excerpt does not identify Link's house or substantiate the stated median.",
-    "chain": "The closest house comparison is on another device, so it neither confirms nor contradicts this result."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD22",
@@ -431,19 +198,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "fail",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone.",
-    "one_fact": "FPS, draw count, GPU time, and host CPU time are separate quantities that could each stand as a line.",
-    "faithful": "The excerpt gives 76.0 ms at 660 MHz, not 734 MHz; it also does not identify the porch setting."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD23",
@@ -452,19 +207,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone.",
-    "one_fact": "The play-window state and title-screen state are two separate findings.",
-    "faithful": "The excerpt shows 100% readings but does not identify a title-screen reading."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD24",
@@ -473,20 +216,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "label": "The excerpt identifies a Banana Native test log but does not say whose device produced it.",
-    "one_fact": "Available memory, game memory in swap, and total swap use are separate findings.",
-    "faithful": "The excerpt does not contain the stated 1,090 MiB, 5,190 MiB, or 6,878 MiB figures.",
-    "chain": "Candidates report swap and memory readings from other dates or sessions, not these conditions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD25",
@@ -495,17 +225,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "Thermal status, skin temperature, AP temperature, and battery temperature are separate findings."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD26",
@@ -514,15 +234,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD27",
@@ -531,15 +243,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD28",
@@ -548,15 +252,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD29",
@@ -565,19 +261,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "pass",
-    "faithful": "fail",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "label": "The excerpt shows a runtime log reading but does not identify whose device produced it.",
-    "faithful": "The excerpt supports the overlay values, but not the first-line timing or roughly 20-minute post-charge rest.",
-    "chain": "Candidates discuss headroom in other sessions or settings, so they neither confirm nor contradict this reading."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD30",
@@ -586,18 +270,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "fail",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "Cooler reseating and apartment airflow are separate findings that could each stand alone.",
-    "faithful": "The excerpt does not establish that the cooler slid before every listed reseating."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD31",
@@ -606,19 +279,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "fail",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7.",
-    "one_fact": "It joins multiple independent findings: status, headroom, clocks, frame rate and frame times.",
-    "faithful": "The excerpt includes an 832 MHz cap and host CPU readings above 33 ms in this interval."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD32",
@@ -627,18 +288,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7.",
-    "one_fact": "It combines the status timeline with several independent performance measurements."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD33",
@@ -647,18 +297,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt shows 19 °C in a log line but does not establish the full 18–20 °C range.",
-    "chain": "Candidates mention battery temperatures under different dates or conditions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD34",
@@ -667,19 +306,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "fail",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines thermal status, several temperatures and the glass condition.",
-    "faithful": "The glass being dry is recorded at 03:43, not at the 03:42 dump.",
-    "chain": "Candidates touch skin temperature or thermal status under different dates or conditions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD35",
@@ -688,17 +315,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "chain": "Candidates touch these quantities under different dates or conditions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD36",
@@ -707,17 +324,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt shows 51%, but not 24% at 03:41 or the stated interval."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD37",
@@ -726,19 +333,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines GPU floor, available memory, game swap, and total swap as separate findings.",
-    "faithful": "The excerpt supports the GPU floor, but does not show the memory or swap figures.",
-    "chain": "The candidates' memory and swap figures concern other dated sessions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD38",
@@ -748,20 +343,7 @@
    "notes": [
     "possible local clock time",
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "label": "No source text identifies where these observations came from.",
-    "one_fact": "It combines start conditions, a notice and launch timing, and a later background closure.",
-    "faithful": "No source text was available to verify the claims.",
-    "chain": "Candidates discuss other starts or sessions, not this 16:24 run."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD39",
@@ -770,19 +352,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "No source text identifies where the permission findings came from.",
-    "one_fact": "It combines install-time permission grants with the separate finding about runtime grants.",
-    "faithful": "No source text was available to verify the permissions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD40",
@@ -791,19 +361,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "No source text is available to establish that these are the maker's claims.",
-    "one_fact": "It combines operating modes, button functions, a charger requirement, and mounting instructions.",
-    "faithful": "No source text was available to verify the manual's details."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD41",
@@ -812,19 +370,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "No source excerpt identifies where these observations came from.",
-    "one_fact": "It joins the debugging shutdown, duplicate listing, and kit refusal as separate findings.",
-    "faithful": "No source text is available to verify the claims."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD42",
@@ -833,19 +379,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "No source excerpt identifies where these claims came from.",
-    "one_fact": "It makes separate claims about Share log and reading older logs with adb.",
-    "faithful": "No source text is available to verify the claims."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RD43",
@@ -854,18 +388,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It lists several distinct missing measurements.",
-    "faithful": "No source text is available to verify the missing-data statement."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "RL1",
@@ -938,36 +461,43 @@
    "notes": []
   },
   {
-   "id": "RC1",
-   "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:24",
+   "id": "RL11",
+   "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:19",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "RC2",
+   "id": "RC1",
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:25",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "RC3",
+   "id": "RC2",
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:26",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "RC4",
+   "id": "RC3",
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:27",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "RC5",
+   "id": "RC4",
    "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RC5",
+   "where": "chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md:29",
    "ok": true,
    "problems": [],
    "notes": []
@@ -1022,8 +552,15 @@
    "notes": []
   },
   {
-   "id": "RO8",
+   "id": "RO9",
    "where": "chain-inbox/2026-12-04-fold7-runs/open.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "RO8",
+   "where": "chain-inbox/2026-12-04-fold7-runs/open.md:15",
    "ok": true,
    "problems": [],
    "notes": []
@@ -1035,18 +572,7 @@
    "problems": [],
    "notes": [
     "touches B8.2, D16.34, D8.46: compare before folding in"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "fail"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt supports the timeout but does not mention the proposed reasons for it.",
-    "chain": "C16.9 says no patch had run on the phone, contrary to this reported run."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "MD2",
@@ -1055,90 +581,35 @@
    "problems": [],
    "notes": [
     "touches C8.6: compare before folding in"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "fail"
-   },
-   "judge_reasons": {
-    "label": "The excerpt identifies a Fold 7 run on 2 December, not the claimed 3 December route C run.",
-    "one_fact": "It combines the client update and running state with the web-helper failure and launch outcome.",
-    "faithful": "The excerpt does not contain the claimed 3 December update or web-helper result.",
-    "chain": "Candidates say route C is still next or its outcome is unknown, contrary to this completed run."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "MD3",
    "where": "chain-inbox/2026-12-04-merged-branches/README.md:13",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "MD4",
    "where": "chain-inbox/2026-12-04-merged-branches/README.md:14",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the limit, access refusals, page-size compatibility, map-line count, and percentage effect."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "MD5",
    "where": "chain-inbox/2026-12-04-merged-branches/README.md:15",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "label": "The excerpt discusses Fold 7 readings but does not tie these claimed figures to that phone.",
-    "one_fact": "It combines arena blocks, refusals, maps saved, total maps, and guest-memory share.",
-    "faithful": "The excerpt does not contain the claimed 23:30 test figures.",
-    "chain": "A candidate discusses arena map outcomes, but its conditions do not establish whether they agree."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "MD6",
    "where": "chain-inbox/2026-12-04-merged-branches/README.md:16",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines pipeline block rates, a map count, and an unresolved ownership finding.",
-    "faithful": "The excerpt supports the block rates and open ownership, but does not give 3,613 at 95 seconds."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "MD7",
@@ -1147,36 +618,14 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "No source text is available to establish whether these commands are documented.",
-    "one_fact": "It combines two command functions with the separate state that the probe has not run.",
-    "faithful": "No source excerpt is available to verify the command descriptions."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "MD8",
    "where": "chain-inbox/2026-12-04-merged-branches/README.md:18",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt describes the firmware-listing source but does not show this build or its regions."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "MD9",
@@ -1185,17 +634,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines pool coverage and commit behavior with separate activation requirements."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "MD10",
@@ -1204,19 +643,7 @@
    "problems": [],
    "notes": [
     "touches C11.5: compare before folding in"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "fail"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines separate questions about adb access, Perfetto event availability, and energy reporting.",
-    "faithful": "The excerpt supports the untested cap access, but cuts off before covering all listed gaps.",
-    "chain": "C11.5 says shell GPU-clock access is refused, contradicting the line's claim that it was untested."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "MD11",
@@ -1225,17 +652,7 @@
    "problems": [],
    "notes": [
     "touches D5.5, D7.2: compare before folding in"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the frame-time lead with a separate claim about 13 unapplied edits."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "MD12",
@@ -1244,17 +661,7 @@
    "problems": [],
    "notes": [
     "touches C7.6: compare before folding in"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines separate recommendations about floor testing, comparison outputs, and run counts."
-   },
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "MD13",
@@ -1263,15 +670,7 @@
    "problems": [],
    "notes": [
     "no link named"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   ]
   },
   {
    "id": "MO1",
@@ -1302,2852 +701,1257 @@
    "notes": []
   },
   {
-   "id": "HAD1",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:13",
+   "id": "ZKD1",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:22",
    "ok": true,
    "problems": [],
    "notes": [
-    "possible local clock time",
-    "touches D5.11: compare before folding in"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+    "touches O10.9: compare before folding in"
+   ]
   },
   {
-   "id": "HAD2",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:14",
+   "id": "ZKD2",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:23",
    "ok": true,
    "problems": [],
    "notes": [
-    "touches D5.11: compare before folding in"
-   ],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The log reports measurements but does not identify whose device produced them."
-   },
-   "judge_run": "47420291326"
+    "touches D10.9, O10.1: compare before folding in"
+   ]
   },
   {
-   "id": "HAD3",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:15",
+   "id": "ZKD3",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:24",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "fail",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt identifies a movie but does not establish that it was the opening movie."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "HAD4",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:16",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "HAD5",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:17",
+   "id": "ZKD4",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:25",
    "ok": true,
    "problems": [],
    "notes": [
-    "touches D5.11: compare before folding in"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "chain": "A candidate gives a different reading later in the same session."
-   },
-   "judge_run": "47420291326"
+    "touches D10.51, O10.9: compare before folding in"
+   ]
   },
   {
-   "id": "HAD6",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt contains the memory figures but not the claimed elapsed time."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "HAD7",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:19",
+   "id": "ZKD5",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:26",
    "ok": true,
    "problems": [],
    "notes": [
-    "touches D5.7: compare before folding in"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt reports the swapchain values but does not establish the unfold or session context."
-   },
-   "judge_run": "47420291326"
+    "touches C5.13, D10.51, L5.26: compare before folding in"
+   ]
   },
   {
-   "id": "HAD8",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:20",
+   "id": "ZKD6",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:27",
    "ok": true,
    "problems": [],
    "notes": [
-    "touches D5.21: compare before folding in"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The table contains the figures but does not identify them as boot screens, movie, or menus."
-   },
-   "judge_run": "47420291326"
+    "touches D11.48, O11.10: compare before folding in"
+   ]
   },
   {
-   "id": "HAD9",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:21",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "HAD10",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:22",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "HAD11",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:23",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "chain": "Other candidates discuss scaled GPU costs, but their matching scenes and conditions are unclear."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "HAD12",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:24",
+   "id": "ZKD7",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:28",
    "ok": true,
    "problems": [],
    "notes": [
-    "possible local clock time",
-    "touches D5.25: compare before folding in"
-   ],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It lists several independent missing measurements that could each stand alone."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SAD1",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:9",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SAD2",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:10",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "fail",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The full-clock figures are scaled estimates, so they are inferred rather than measured."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SAD3",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:11",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SAD4",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:12",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "cannot tell",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "label": "The excerpt gives the temperature range but does not identify its source or how it was obtained."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SAD5",
-   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:13",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD1",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:9",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "Meson and Python are separate requirements that could each stand alone."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD2",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:10",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "The Mako, PyYAML, and packaging requirements could each stand alone."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD3",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:11",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "The dependency list and the LLVM and CL compiler exclusions are distinct findings."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD4",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:12",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "Build type, language standards, assertion state, and MESA_DEBUG are separate findings."
-   },
-   "judge_run": "47420291326"
+    "touches D11.48, D5.3: compare before folding in"
+   ]
   },
-  {
-   "id": "SBD5",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:13",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "The different generated artifact types could each stand as separate findings."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD6",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:14",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines two independent claims: CI file inclusion and the merge pipeline."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD7",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:15",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD8",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:16",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+  {
+   "id": "ZKD8",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.48, D11.49, L5.26: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD9",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKD10",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches L5.26: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD11",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C11.5, O11.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD12",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.16, D10.17: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD13",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKD14",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": []
   },
-  {
-   "id": "SBD9",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:17",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+  {
+   "id": "ZKD15",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKD16",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.10: compare before folding in"
+   ]
   },
   {
-   "id": "SBD10",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:18",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "id": "ZKD17",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.30, L10.16, O10.1: compare before folding in"
+   ]
   },
   {
-   "id": "SBD11",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:19",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "id": "ZKD18",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B10.4, D10.32, D10.33: compare before folding in"
+   ]
   },
   {
-   "id": "SBD12",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:20",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "id": "ZKD19",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:40",
+   "ok": true,
+   "problems": [],
+   "notes": []
   },
   {
-   "id": "SBD13",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:21",
+   "id": "ZKD20",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:41",
    "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "problems": [],
+   "notes": []
   },
   {
-   "id": "SBD14",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:22",
+   "id": "ZKD21",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:42",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D11.10, D11.49: compare before folding in"
+   ]
   },
   {
-   "id": "SBD15",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:23",
+   "id": "ZKD22",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:43",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD16",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:24",
+   "id": "ZKL1",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:49",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the directory contents with a separate claim about the header version."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD17",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:25",
+   "id": "ZKL2",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:50",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD18",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:26",
+   "id": "ZKL3",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:51",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD19",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:27",
+   "id": "ZKL4",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:52",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD20",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:28",
+   "id": "ZKL5",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:53",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD21",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:29",
+   "id": "ZKL6",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:54",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD22",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:30",
+   "id": "ZKL7",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:55",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines two separately stateable claims: the build wraps Meson and is not the NDK route."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD23",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:31",
+   "id": "ZKL8",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:56",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "fail",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines multiple separately stateable descriptions of scripts and their functions.",
-    "faithful": "The excerpt names pick-ui.sh but does not identify it as a release-selection script."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD24",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:32",
+   "id": "ZKL9",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:57",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD25",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:33",
+   "id": "ZKO1",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:63",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD26",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:34",
-   "ok": true,
+   "notes": []
+  },
+  {
+   "id": "ZKO2",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:64",
+   "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It lists several distinct kinds of documentation that could each stand as separate claims."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD27",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:35",
-   "ok": true,
+   "notes": []
+  },
+  {
+   "id": "ZKO3",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:65",
+   "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD28",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:36",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the directory order with a separate claim about generated-header dependencies."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD29",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:37",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines inclusion conditions for several distinct subdirectories and tools."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD30",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:38",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines register locations with the separate claim about generation-specific XML files."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD31",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:39",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines distinct directory contents that could each stand as separate claims."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD32",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:40",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the instruction-set description with separate encoder and disassembler contents."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD33",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines multiple compiler functions that could stand as separate claims."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD34",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:42",
+   "notes": []
+  },
+  {
+   "id": "ZKO4",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:66",
    "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It makes separate claims about the disassembler and Turnip usage."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD35",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines several directory contents with a separate claim about Turnip usage."
-   },
-   "judge_run": "47420291326"
+   "problems": [],
+   "notes": []
   },
   {
-   "id": "SBD36",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It makes separate claims about Gallium's DRM layer and Turnip's kernel backends."
-   },
-   "judge_run": "47420291326"
+   "id": "ZKO5",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:67",
+   "ok": true,
+   "problems": [],
+   "notes": []
   },
   {
-   "id": "SBD37",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:45",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It separately claims the directory has counter tables and provides the fdperf tool."
-   },
-   "judge_run": "47420291326"
+   "id": "ZKO6",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:68",
+   "ok": true,
+   "problems": [],
+   "notes": []
   },
-  {
-   "id": "SBD38",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:46",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+  {
+   "id": "ZKO7",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:69",
+   "ok": true,
+   "problems": [],
+   "notes": []
   },
   {
-   "id": "SBD39",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:47",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "id": "ZKO8",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:70",
+   "ok": true,
+   "problems": [],
+   "notes": []
   },
   {
-   "id": "SBD40",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:48",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "id": "VXD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.1, D14.2: compare before folding in"
+   ]
   },
   {
-   "id": "SBD41",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:49",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "id": "VXD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.2, D14.21: compare before folding in"
+   ]
   },
   {
-   "id": "SBD42",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:50",
+   "id": "VXD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:53",
    "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the Meson minimum version with separate build-type defaults."
-   },
-   "judge_run": "47420291326"
+   "problems": [],
+   "notes": [
+    "touches D14.2: compare before folding in"
+   ]
   },
   {
-   "id": "SBD43",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:51",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "id": "VXD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.2: compare before folding in"
+   ]
   },
   {
-   "id": "SBD44",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:52",
+   "id": "VXD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:55",
    "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "problems": [],
+   "notes": [
+    "touches C14.2, D14.5: compare before folding in"
+   ]
   },
   {
-   "id": "SBD45",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:53",
+   "id": "VXD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:56",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
+   "notes": [
+    "touches D14.4: compare before folding in"
+   ]
+  },
   {
-   "id": "SBD46",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:54",
+   "id": "VXD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:57",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD47",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:55",
+   "notes": [
+    "touches C14.5, D14.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:58",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD48",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:56",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD49",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:57",
-   "ok": true,
+   "notes": [
+    "touches D14.41: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:59",
+   "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "chain": "A candidate discusses GLES on another device, not this build setting."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D14.10, L14.18: compare before folding in"
+   ]
   },
-  {
-   "id": "SBD50",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:58",
+  {
+   "id": "VXD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:60",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the default list with separate consequences when msm is absent."
-   },
-   "judge_run": "47420291326"
-  },
+   "notes": [
+    "touches D14.15, D8.23: compare before folding in"
+   ]
+  },
   {
-   "id": "SBD51",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:59",
+   "id": "VXD11",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:61",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the default platform selection with a separate Android compatibility constraint."
-   },
-   "judge_run": "47420291326"
-  },
+   "notes": [
+    "touches D14.30: compare before folding in"
+   ]
+  },
   {
-   "id": "SBD52",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:60",
+   "id": "VXD12",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:62",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines address-sanitizer behavior with separate thread-sanitizer behavior."
-   },
-   "judge_run": "47420291326"
-  },
+   "notes": [
+    "touches D14.21, D14.22: compare before folding in"
+   ]
+  },
   {
-   "id": "SBD53",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:61",
+   "id": "VXD13",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:63",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines default enablement, compression requirements, and a Windows restriction."
-   },
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD54",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:62",
+   "notes": [
+    "touches D14.29, D14.42, D2.34: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:64",
    "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD55",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:63",
+   "problems": [],
+   "notes": [
+    "touches D15.16, L12.4: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:65",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD56",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:64",
+   "notes": [
+    "touches D8.27, L12.4: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:66",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
-  },
-  {
-   "id": "SBD57",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:65",
+   "notes": [
+    "touches D12.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:67",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines which generation tables are generated with how they are layered."
-   },
-   "judge_run": "47420291326"
-  },
+   "notes": [
+    "touches C12.5, D12.22: compare before folding in"
+   ]
+  },
   {
-   "id": "SBD58",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:66",
+   "id": "VTD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:68",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It joins several independently describable generated code categories in one claim."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D12.22, D15.17: compare before folding in"
+   ]
   },
   {
-   "id": "SBD59",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:67",
+   "id": "VTD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:69",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the manifest API version with development-manifest environment setup."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D12.19, D15.20: compare before folding in"
+   ]
   },
   {
-   "id": "SBD60",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:68",
+   "id": "VTD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:70",
    "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines register-header generation and pack-structure-header generation."
-   },
-   "judge_run": "47420291326"
+   "problems": [],
+   "notes": [
+    "touches D12.66, D12.69: compare before folding in"
+   ]
   },
   {
-   "id": "SBD61",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:69",
-   "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "id": "VTD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:71",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.20, D12.59: compare before folding in"
+   ]
   },
   {
-   "id": "SBD62",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:70",
+   "id": "VTD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:72",
    "ok": true,
-   "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "problems": [],
+   "notes": [
+    "touches D12.60: compare before folding in"
+   ]
   },
   {
-   "id": "SBD63",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:71",
+   "id": "VTD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:73",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD64",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:72",
+   "id": "VTD11",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:74",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D17.44: compare before folding in"
+   ]
   },
   {
-   "id": "SBD65",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:73",
+   "id": "VTD12",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:75",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines job execution behavior with the separate claim that manual jobs are not created."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches L12.10: compare before folding in"
+   ]
   },
   {
-   "id": "SBD66",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:74",
+   "id": "VFD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:76",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines separate pre-merge and fork-push job behaviors."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D16.35, D16.49: compare before folding in"
+   ]
   },
   {
-   "id": "SBD67",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:75",
+   "id": "VFD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:77",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D16.10, D16.3, D16.50: compare before folding in"
+   ]
   },
   {
-   "id": "SBD68",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:76",
+   "id": "VFD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:78",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D17.21: compare before folding in"
+   ]
   },
   {
-   "id": "SBD69",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:77",
+   "id": "VFD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:79",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D16.12, D17.21: compare before folding in"
+   ]
   },
   {
-   "id": "SBD70",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:78",
+   "id": "VFD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:80",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D13.57, L13.14: compare before folding in"
+   ]
   },
   {
-   "id": "SBD71",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:79",
+   "id": "VFD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:81",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D13.23, L13.13, L13.14: compare before folding in"
+   ]
   },
   {
-   "id": "SBD72",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:80",
+   "id": "VFD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:82",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D13.18: compare before folding in"
+   ]
   },
   {
-   "id": "SBD73",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:81",
+   "id": "VFD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:83",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D13.18: compare before folding in"
+   ]
   },
   {
-   "id": "SBD74",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:82",
+   "id": "VFD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:84",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D13.17, M13.5: compare before folding in"
+   ]
   },
   {
-   "id": "SBD75",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:83",
+   "id": "VFD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:85",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the input's pin with a separate claim about when hardware jobs run."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD76",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:84",
+   "id": "VFD11",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:86",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D13.53: compare before folding in"
+   ]
   },
   {
-   "id": "SBD77",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:85",
+   "id": "VBD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:87",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the parallel-job count and merge-blocking status, which could be separate claims."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D18.3: compare before folding in"
+   ]
   },
   {
-   "id": "SBD78",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:86",
+   "id": "VBD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:88",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines two independently stated configuration facts: timeout and concurrency."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
   },
   {
-   "id": "SBD79",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:87",
+   "id": "VBD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:89",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D18.41: compare before folding in"
+   ]
   },
   {
-   "id": "SBD80",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:88",
+   "id": "VBD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:90",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the parallel setting and DEQP_FRACTION, which could be separate claims."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
   },
   {
-   "id": "SBD81",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:89",
+   "id": "VBD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:91",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD82",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:90",
+   "id": "VBD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:92",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD83",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:91",
+   "id": "VBD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:93",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D18.37: compare before folding in"
+   ]
   },
   {
-   "id": "SBD84",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:92",
+   "id": "VBD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:94",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines separate claims about A8xx GPUs and KGSL."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D18.3: compare before folding in"
+   ]
   },
   {
-   "id": "SBD85",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:93",
+   "id": "VBD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:95",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D18.44: compare before folding in"
+   ]
   },
   {
-   "id": "SBD86",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:94",
+   "id": "VBD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:96",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
   },
   {
-   "id": "SBD87",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:95",
+   "id": "VGD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:97",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D12.49, D12.50: compare before folding in"
+   ]
   },
   {
-   "id": "SBD88",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:96",
+   "id": "VGD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:98",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "fail",
-    "chain": "fail"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt says 3 February is rc4 or the 27.0.0 final, not definitively a candidate.",
-    "chain": "D12.13 records the 27.0.0 final around 3 February, rather than confirming an rc4 then."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D12.50: compare before folding in"
+   ]
   },
   {
-   "id": "SBD89",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:97",
+   "id": "VGD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:99",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines release cadence, branch timing, and candidate count, each independently stateable."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D12.50: compare before folding in"
+   ]
   },
   {
-   "id": "SBD90",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:98",
+   "id": "VGD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:100",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D12.50, S12.14: compare before folding in"
+   ]
   },
   {
-   "id": "SBD91",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:99",
+   "id": "VGD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:101",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "Who pushes and how picks are staged are separate claims that could each stand alone."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D12.58: compare before folding in"
+   ]
   },
   {
-   "id": "SBD92",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:100",
+   "id": "VGD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:102",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D12.58: compare before folding in"
+   ]
   },
   {
-   "id": "SBD93",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:101",
+   "id": "VGD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:103",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "The YY.N scope and wildcard or Cc scope are distinct claims that could stand alone."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches S12.14: compare before folding in"
+   ]
   },
   {
-   "id": "SBD94",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:102",
+   "id": "VGD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:104",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "The line combines multiple independent acceptance criteria."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches D12.51: compare before folding in"
+   ]
   },
   {
-   "id": "SBD95",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:103",
+   "id": "VGD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:105",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "The build condition and subdirectory ordering are separate claims."
-   },
-   "judge_run": "47420291326"
+   "notes": [
+    "touches O10.3: compare before folding in"
+   ]
   },
   {
-   "id": "SBD96",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:104",
+   "id": "VGD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:106",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches M12.13, O10.3: compare before folding in"
+   ]
   },
   {
-   "id": "SBD97",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:105",
+   "id": "VGD11",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:107",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": [
+    "touches B12.1: compare before folding in"
+   ]
   },
   {
-   "id": "SBD98",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:106",
+   "id": "VGD12",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:108",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD99",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:107",
+   "id": "VXL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:114",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD100",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:108",
+   "id": "VXL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:115",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD101",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:109",
+   "id": "VXL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:116",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines driver selection and their LLVM/compiler requirements as separate claims."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD102",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:110",
+   "id": "VXL4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:117",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD103",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:111",
+   "id": "VTL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:118",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD104",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:112",
+   "id": "VTL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:119",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD105",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:113",
+   "id": "VTL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:120",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD106",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:114",
+   "id": "VFL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:121",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines warning settings with a separate claim about which compilers CI uses."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD107",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:115",
+   "id": "VFL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:122",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD108",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:116",
+   "id": "VFL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:123",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD109",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:117",
+   "id": "VBL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:124",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD110",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:118",
+   "id": "VBL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:125",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "cannot tell"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines separate claims about Adreno 830 coverage and KGSL coverage.",
-    "chain": "A candidate mentions a different recipe tested on Adreno 830, not whether the A750 job covers it."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD111",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:119",
+   "id": "VBL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:126",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines two independently reportable claims: Fixes nomination and Backport-to handling."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD112",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:120",
+   "id": "VGL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:127",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines build refusal with separate guidance about bug reports."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD113",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:121",
+   "id": "VGL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:128",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD114",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:122",
+   "id": "VGL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:129",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD115",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:123",
+   "id": "VGL4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:130",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt ends at an open shell fence, so later content is unknown."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD116",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:124",
+   "id": "VXO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:136",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the options rework and the new form of the generator option."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD117",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:125",
+   "id": "VXO2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:137",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD118",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:126",
+   "id": "VXO3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:138",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD119",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:127",
+   "id": "VXO4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:139",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD120",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:128",
+   "id": "VTO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:140",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD121",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:129",
+   "id": "VTO2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:141",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD122",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:130",
+   "id": "VFO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:142",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD123",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:131",
+   "id": "VFO2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:143",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD124",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:132",
+   "id": "VFO3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:144",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD125",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:133",
+   "id": "VFO4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:145",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD126",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:134",
+   "id": "VBO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:146",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD127",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:135",
+   "id": "VGO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:147",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD128",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:136",
+   "id": "VGO2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:148",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD129",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:137",
+   "id": "VGO3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:149",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
-   "id": "SBD130",
-   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:138",
+   "id": "VGO4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:150",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt confirms archived status but does not state that releases or fixes will cease."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD2",
    "where": "chain-inbox/pool/README.md:8",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt confirms archived status but does not state that releases or fixes will cease."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD3",
    "where": "chain-inbox/pool/README.md:9",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD4",
    "where": "chain-inbox/pool/README.md:10",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD5",
    "where": "chain-inbox/pool/README.md:11",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD6",
    "where": "chain-inbox/pool/README.md:12",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD7",
    "where": "chain-inbox/pool/README.md:13",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "fail",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt identifies slickdaddyy as the owner, not gamehublite."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD8",
    "where": "chain-inbox/pool/README.md:14",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD9",
    "where": "chain-inbox/pool/README.md:15",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD10",
    "where": "chain-inbox/pool/README.md:16",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD11",
    "where": "chain-inbox/pool/README.md:17",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD12",
    "where": "chain-inbox/pool/README.md:18",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "pass",
-    "chain": "pass"
-   },
-   "judge_reasons": {},
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD13",
    "where": "chain-inbox/pool/README.md:19",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "fail",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD14",
    "where": "chain-inbox/pool/README.md:20",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "fail",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD15",
    "where": "chain-inbox/pool/README.md:21",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "No source text is available to verify the listing."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD16",
    "where": "chain-inbox/pool/README.md:22",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "No source text is available to verify the listing."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD17",
    "where": "chain-inbox/pool/README.md:23",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "fail",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines the repository’s 404 status with a separate citation count.",
-    "faithful": "The excerpt reports 404 for the API endpoint, not the GitHub page URL in the line."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD18",
    "where": "chain-inbox/pool/README.md:24",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines repository disappearance, HTTP status, and research citation count.",
-    "faithful": "The 404 matches, but the citation count and date are absent."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD19",
    "where": "chain-inbox/pool/README.md:25",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines repository disappearance, HTTP status, and research citation count.",
-    "faithful": "The 404 matches, but the citation count and date are absent."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD20",
    "where": "chain-inbox/pool/README.md:26",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines repository disappearance, HTTP status, and research citation count.",
-    "faithful": "The 404 matches, but the citation count and date are absent."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD21",
    "where": "chain-inbox/pool/README.md:27",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines repository disappearance, HTTP status, and research citation count.",
-    "faithful": "The 404 matches, but the citation count and date are absent."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD22",
    "where": "chain-inbox/pool/README.md:28",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It combines repository disappearance, HTTP status, and research citation count.",
-    "faithful": "The 404 matches, but the citation count and date are absent."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD23",
    "where": "chain-inbox/pool/README.md:29",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt identifies the new repository but does not establish that the old URL moved there."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD24",
    "where": "chain-inbox/pool/README.md:30",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt identifies the new repository but does not establish that the old URL moved there."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD25",
    "where": "chain-inbox/pool/README.md:31",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt identifies the new repository but does not establish that the old URL moved there."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD26",
    "where": "chain-inbox/pool/README.md:32",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt identifies the new repository but does not establish that the old URL moved there."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD27",
    "where": "chain-inbox/pool/README.md:33",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt identifies the new repository but does not establish that the old URL moved there."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD28",
    "where": "chain-inbox/pool/README.md:34",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt confirms FEX-2611.1 and 11 November, but not the comparative count."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD29",
    "where": "chain-inbox/pool/README.md:35",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "pass",
-    "faithful": "cannot tell",
-    "chain": "fail"
-   },
-   "judge_reasons": {
-    "faithful": "The excerpt confirms v1.4.2-prerelease and 3 December, but not the comparative count.",
-    "chain": "Candidate D16.2 gives 2 December, while the line and source give 3 December."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   },
   {
    "id": "PD30",
    "where": "chain-inbox/pool/README.md:36",
    "ok": true,
    "problems": [],
-   "notes": [],
-   "judge": {
-    "label": "pass",
-    "one_fact": "fail",
-    "faithful": "cannot tell",
-    "chain": "pass"
-   },
-   "judge_reasons": {
-    "one_fact": "It reports a count and five separate release tags and dates.",
-    "faithful": "The excerpt confirms only the 3 December release, not the other four releases."
-   },
-   "judge_run": "47420291326"
+   "notes": []
   }
  ],
  "queue": {
   "research": {
-   "ready": 9,
-   "needs a label": 123,
+   "ready": 7,
+   "needs a label": 124,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -4261,8 +2065,8 @@
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-fold7-runs": {
-   "ready": 6,
-   "needs a label": 5,
+   "ready": 7,
+   "needs a label": 4,
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-merged-branches": {
@@ -4270,20 +2074,15 @@
    "needs a label": 1,
    "nothing to fold in": 0
   },
-  "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5": {
-   "ready": 1,
-   "needs a label": 1,
+  "chain-inbox/2026-12-05-fold7-kernel-source": {
+   "ready": 3,
+   "needs a label": 0,
    "nothing to fold in": 0
   },
-  "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2": {
-   "ready": 1,
+  "chain-inbox/2026-12-05-gemini-b-c-checked": {
+   "ready": 44,
    "needs a label": 1,
-   "nothing to fold in": 0
-  },
-  "chain-inbox/2026-12-04-queue-mesa-link12": {
-   "ready": 1,
-   "needs a label": 1,
-   "nothing to fold in": 0
+   "nothing to fold in": 7
   },
   "chain-inbox/pool": {
    "ready": 0,

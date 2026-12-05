@@ -147,8 +147,17 @@ class DoctorTest(unittest.TestCase):
         self.assertEqual(rep["cpu_policies"][1]["cpus"], ["6", "7"])
         self.assertEqual(rep["qualcomm_driver"], "0800.64")
         self.assertFalse(rep["gpu_sysfs_readable"])
+        self.assertEqual((rep["gpu_heat_level"], rep["gpu_user_level"]), (None, None))
+        self.assertIn(("gpu_levels", "info"), levels)
         self.assertIn("app.gamenative", rep["backends"])
         self.assertIn("WARN android", doctor.render(rep))
+        # as the Fold 7 answered on 3 Dec 2026: gpuclk refused, both cap levels readable; each answer is kept
+        kgsl = "/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied\n0\n0\n"
+        rep = doctor.run(FakeAdb([(k, kgsl if k == "kgsl" else v) for k, v in table]))
+        self.assertFalse(rep["gpu_sysfs_readable"])
+        self.assertEqual((rep["gpu_heat_level"], rep["gpu_user_level"]), (0, 0))
+        self.assertIn("OK   gpu_levels: GPU cap levels readable over adb: thermal_pwrlevel 0, max_pwrlevel 0",
+                      doctor.render(rep))
 
 
 class CliTest(unittest.TestCase):

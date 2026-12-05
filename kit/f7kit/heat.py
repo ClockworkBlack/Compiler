@@ -9,6 +9,11 @@ of 1 Dec 2026 began at thermal status 4 with the GPU capped at 160 of 1,200 MHz.
 
 "Cool" needs a reading: the thermal status and at least one of headroom or battery temperature.
 A reading with nothing in it (adb dropped out) is not cool.
+
+The GPU cap: KGSL's max_gpuclk when adb gives it. Where it does not, the cap's level from thermal_pwrlevel (0 is
+the top clock), which adb read on the Fold 7 on 3 Dec 2026, where it refused gpuclk (max_gpuclk is unrecorded). In Samsung's Galaxy S25+ kernel
+source both files show the stricter of the two heat caps, the clock and its level (chain D11.10); that the level
+rises as the cap falls is not yet seen on this phone. max_pwrlevel, the user cap, is read beside it.
 """
 
 from __future__ import annotations
@@ -20,7 +25,7 @@ from typing import Callable, Dict, List, Optional
 from . import log, thermal
 from .adb import AdbError
 from .heatlog import (CAP_FREE, GPU_STEPS_MHZ, GPU_TOP_MHZ, SAMSUNG_APP_CEILING_MHZ, START_OK_BATTERY_C,
-                      START_OK_HEADROOM, START_OK_STATUS)
+                      START_OK_HEADROOM, START_OK_STATUS, gpu_level_mhz, gpu_steps_for_model)
 
 BATTERY_OK_C = START_OK_BATTERY_C   # the kit's cool-down target since report 06; not yet tuned on a rested Fold 7
 MEM_OK_MIB = 8000            # the game adds about 6 GiB after its first frame; under 4.6 GiB free it compiles one at a time
@@ -37,6 +42,8 @@ CHECK_SCRIPT = (
     "echo \"$p $(cat $p/scaling_max_freq 2>&1) $(cat $p/cpuinfo_max_freq 2>&1)\"; done; "
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_gpuclk 2>&1; "
     "echo @@GPUSTEPS; cat /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies 2>&1; "
+    "echo @@GPULEVEL; cat /sys/class/kgsl/kgsl-3d0/thermal_pwrlevel 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_pwrlevel 2>&1; "
+    "echo @@MODEL; getprop ro.product.model; "
     "echo @@MEM; grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo 2>&1; "
     "echo @@END"
 )
@@ -79,16 +86,22 @@ def _gpu_clocks(text: str):
     return slots["now"], slots["cap"]
 
 
-def _gpu_top_mhz(steps_text: str, cap_mhz: Optional[int]) -> Optional[int]:
+def _kernel_steps(steps_text: str):
+    """The GPU's clock steps (MHz, low to high) from the kernel's own list, when adb may read it."""
+    return tuple(sorted({int(x) // 1_000_000 for x in re.findall(r"\b(\d{8,})\b", steps_text or "")}))
+
+
+def _gpu_top_mhz(steps_text: str, cap_mhz: Optional[int], model: Optional[str] = None) -> Optional[int]:
     """The GPU's top clock: from the kernel's own list when adb may read it, else from the Adreno 830's
-    step table when the cap is one of its steps (the Fold 7's GPU)."""
-    steps = [int(x) // 1_000_000 for x in re.findall(r"\b(\d{8,})\b", steps_text or "")]
+    step table when the cap is one of its steps, or when the phone is a model the kit knows (the Fold 7)."""
+    steps = _kernel_steps(steps_text)
     if steps:
         return max(steps)
     for name, table in GPU_STEPS_MHZ.items():
         if cap_mhz in table:
             return GPU_TOP_MHZ[name]
-    return None
+    known = gpu_steps_for_model(model)
+    return max(known) if known else None
 
 
 def parse(text: str) -> Dict:
@@ -114,6 +127,10 @@ def parse(text: str) -> Dict:
             caps.append({"policy": m.group(1), "cap_mhz": cap_v, "top_mhz": top_v})
     gpu_now, gpu_cap_hz = _gpu_clocks(sec.get("GPU", ""))
     gpu_cap = gpu_cap_hz // 1_000_000 if gpu_cap_hz else None
+    # KGSL's cap levels (0 is the top clock), named in MHz from the kernel's step list or a known phone's table
+    levels = thermal.parse_sysfs_values(sec.get("GPULEVEL", ""), ("thermal_pwrlevel", "max_pwrlevel"))
+    model = sec.get("MODEL", "").strip() or None
+    steps = _kernel_steps(sec.get("GPUSTEPS", "")) or gpu_steps_for_model(model)
     mem = {k: int(v) // 1024 for k, v in re.findall(r"(MemAvailable|SwapTotal|SwapFree):\s+(\d+) kB", sec.get("MEM", ""))}
     wall = bool(bat.get("ac_powered"))
     wireless = bool(bat.get("wireless_powered"))
@@ -133,7 +150,10 @@ def parse(text: str) -> Dict:
         "charging": bool(bat.get("charging")), "charge_status": bat.get("status"),
         "cpu_caps": caps,
         "gpu_mhz": gpu_now // 1_000_000 if gpu_now else None, "gpu_cap_mhz": gpu_cap,
-        "gpu_top_mhz": _gpu_top_mhz(sec.get("GPUSTEPS", ""), gpu_cap),
+        "gpu_top_mhz": _gpu_top_mhz(sec.get("GPUSTEPS", ""), gpu_cap, model),
+        "gpu_heat_level": levels["thermal_pwrlevel"], "gpu_heat_cap_mhz": gpu_level_mhz(levels["thermal_pwrlevel"], steps),
+        "gpu_user_level": levels["max_pwrlevel"], "gpu_user_cap_mhz": gpu_level_mhz(levels["max_pwrlevel"], steps),
+        "model": model,
         "mem_available_mib": mem.get("MemAvailable"),
         "swap_used_mib": (mem["SwapTotal"] - mem["SwapFree"]) if "SwapTotal" in mem and "SwapFree" in mem else None,
     }
@@ -233,8 +253,25 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
     elif cap:
         note.append(f"The GPU clock cap reads {cap} MHz, but this GPU's top clock is not known over adb (not one of the "
                     "known clock steps, and the kernel's list is not readable), so it is not judged.")
+    elif r.get("gpu_heat_level") is not None:
+        # adb gave no max_gpuclk, but thermal_pwrlevel: the same heat cap as a level (Samsung's S25+ source)
+        lvl, mhz = r["gpu_heat_level"], r.get("gpu_heat_cap_mhz")
+        if lvl > 0:
+            clocks.append(f"The GPU's heat cap is at level {lvl}" + (f" ({mhz} MHz)" if mhz else "")
+                          + " (thermal_pwrlevel; 0 is the top clock): wait for 0.")
+        else:
+            ok.append("GPU heat cap at level 0, the top clock" + (f" ({top} MHz)" if top else "")
+                      + " (thermal_pwrlevel).")
+        note.append("The GPU cap is read from thermal_pwrlevel, as adb gave no max_gpuclk here. In Samsung's "
+                    "S25+ source it names the same heat cap as the runner's second GPU MHz number; that it rises as "
+                    "that cap falls is not yet seen on this phone.")
     else:
         note.append("The GPU clock cap is not readable over adb on this firmware; the runner's own pace line shows it.")
+    ulvl = r.get("gpu_user_level")
+    if ulvl:
+        umhz = r.get("gpu_user_cap_mhz")
+        note.append(f"A user cap holds the GPU at level {ulvl}" + (f" ({umhz} MHz)" if umhz else "")
+                    + " (max_pwrlevel): not heat, and cooling does not lift it; the GPU's ceiling is the lower of the two caps.")
     power, status = r.get("power"), r.get("charge_status")
     if power is None:
         note.append("The charger state was not read (no battery section in the reading).")
@@ -259,7 +296,12 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
         fix.append(f"Only {m} MiB of memory is available: restart the phone or close other apps (aim for {MEM_OK_MIB} or more).")
     s = r.get("swap_used_mib")
     if s is not None and s > SWAP_BUSY_MIB:
-        fix.append(f"{s} MiB is already in compressed swap: other apps hold memory. Restart the phone before a long session.")
+        # A restart is no fix: on 4 Dec 2026 the Fold 7 still had 4,706 MiB in swap right after one; closing the other
+        # apps, then about five minutes, brought it to 3,610 (run A's notes and its first [mem] line).
+        fix.append(f"{s} MiB is already in compressed swap: other apps hold memory. A restart does not clear it "
+                   "(4,706 MiB stayed after one on 4 Dec). Close the other apps (Recents › Close all), wait a few "
+                   "minutes and check again: on 4 Dec that brought it to 3,610 MiB. Leave RAM Plus at its default: "
+                   "turning it off is a test of its own, one change per run.")
     # Cool needs a whole reading: the thermal status (not a tester's override) and at least one of headroom or
     # battery temperature.
     was_read = st is not None and not override and (h is not None or b is not None) and r.get("complete", True)
@@ -320,7 +362,8 @@ def wait(adb, max_min: float, every_s: float = 30.0, headroom_ok: float = START_
             r = {"empty": True}
         v = judge(r, headroom_ok, battery_ok_c)
         point = {"min": round((clock() - start) / 60.0, 2), "status": r.get("thermal_status"),
-                 "headroom": r.get("headroom"), "skin_c": r.get("skin_c"), "battery_c": r.get("battery_c")}
+                 "headroom": r.get("headroom"), "skin_c": r.get("skin_c"), "battery_c": r.get("battery_c"),
+                 "gpu_heat_level": r.get("gpu_heat_level")}
         curve.append(point)
         s.record("heat.wait", cool=v["cool"], read=v["read"], **point)
         unread = 0 if v["read"] else unread + 1

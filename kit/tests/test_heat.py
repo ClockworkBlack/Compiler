@@ -86,7 +86,7 @@ def phone(status=0, skin=30.0, battery=29.0, level=70, charge_status=3, ac="fals
           caps=((3532800, 3532800), (4473600, 4473600)), gpu=(160000000, 1200000000), gpu_steps="",
           headroom="cmd: Can't find service: thermalservice", mem_kb=9000000, swap_total_kb=20971520,
           swap_free_kb=20000000, override="false", skin_thresholds="NaN, 39.0, 41.0, 43.0, 45.0, 47.0, 55.0",
-          more_temps="", more_thresholds="", battery_section=True):
+          more_temps="", more_thresholds="", battery_section=True, gpu_levels=None, model=None):
     cpu = "".join(f"/sys/devices/system/cpu/cpufreq/policy{i * 6} {cap} {top}\n" for i, (cap, top) in enumerate(caps))
     bat = (f"  AC powered: {ac}\n  USB powered: {usb}\n  Wireless powered: {wireless}\n"
            f"  status: {charge_status}\n  level: {level}\n  temperature: {int(battery * 10)}\n") if battery_section else ""
@@ -98,6 +98,8 @@ def phone(status=0, skin=30.0, battery=29.0, level=70, charge_status=3, ac="fals
             + "@@CPU\n" + cpu
             + "@@GPU\n" + "".join(f"{x}\n" for x in gpu)
             + f"@@GPUSTEPS\n{gpu_steps}\n"
+            + ("" if gpu_levels is None else "@@GPULEVEL\n" + "".join(f"{x}\n" for x in gpu_levels))
+            + ("" if model is None else f"@@MODEL\n{model}\n")
             + f"@@MEM\nMemAvailable:   {mem_kb} kB\nSwapTotal:      {swap_total_kb} kB\nSwapFree:       {swap_free_kb} kB\n"
             + "@@END\n")
 
@@ -129,7 +131,41 @@ def wait(outs, max_min=10.0):
     return heat.wait(adb, max_min=max_min, every_s=30, sleep=sleep, clock=lambda: now[0]), adb, slept
 
 
+# The pace cost line that follows a pace line: the village view of run E, 4 Dec 2026, status 0 (log line 13111)
+COST = ("[dm] [vk] pace cost up to frame {frame}, a frame: recording 84.1 ms = draws 15.5 + texture prepare 0.7 + submission "
+        "start 10.6 (waiting for a command buffer slot's GPU work 0.1, segment joins 0.1 (queue idle 0.0), the rest 10.4) + "
+        "commit 43.1 (encoder drain 41.1, uploads 0.1, queue submit 0.2) + other records 14.2; all queue submits 14.0 a "
+        "frame: their lock 0.0 ms, the driver 0.5 ms; the lock held by the present 0.4 ms (its submit 0.1, vkQueuePresentKHR "
+        "0.3) and the GPU clock floor 0.0; replay thread on a core 43.5 ms, waited for a core 0.2 ms, 8 blocked / 2 "
+        "preempted switches; encoder on a core 61.1 ms, waited for a core 0.2 ms, 8 blocked / 6 preempted switches; "
+        "encoder calls ms (count): push descriptors 5.12 (3024), draws 2.89 (3077), pipelines 0.04 (772), passes 34.09 "
+        "(1827), barriers 0.16 (1241), part submits 14.06 (46); draw path 5.03 us a draw\n")
+# A log's first cost line has no thread times yet
+COST_FIRST = ("[dm] [vk] pace cost up to frame {frame}, a frame: recording 0.7 ms = draws 0.0 + texture prepare 0.9 + "
+              "submission start 0.3 (waiting for a command buffer slot's GPU work 0.0, segment joins 0.0 (queue idle 0.0), "
+              "the rest 0.3) + commit 0.5 (encoder drain 0.3, uploads 0.0, queue submit 0.1) + other records -1.0; replay "
+              "thread from the next line; encoder from the next line; encoder calls ms (count): passes 0.09 (3)\n")
+
+
 class RunnerLogTest(unittest.TestCase):
+    def test_pace_cost_is_read_into_its_window(self):
+        # the host's frame is the replay's recording: its own CPU plus its waits (encoder drain, GPU slot), and the
+        # encoder thread runs beside it; "host CPU" alone (its CPU) left out 41 ms of wait and the encoder's 61 ms
+        body = (pace(150) + COST_FIRST.format(frame=150) + pace(300) + COST.format(frame=300)
+                + pace(450) + COST.format(frame=449))                       # a cost line for another frame: ignored
+        p = heatlog.parse(runner(body))
+        first, second, third = p["pace"]
+        self.assertEqual((first["drain_ms"], first["slot_wait_ms"], first["passes_ms"], first["passes"]), (0.3, 0.0, 0.09, 3))
+        self.assertEqual((first["replay_core_ms"], first["encoder_core_ms"]), (None, None))
+        self.assertEqual((second["recording_ms"], second["recording_cpu_ms"]), (9.0, 5.4))     # from the pace line
+        self.assertEqual((second["drain_ms"], second["slot_wait_ms"], second["replay_core_ms"], second["encoder_core_ms"],
+                          second["passes_ms"], second["passes"]), (41.1, 0.1, 43.5, 61.1, 34.09, 1827))
+        self.assertEqual((third["drain_ms"], third["encoder_core_ms"], third["passes"]), (None, None, None))
+        # a cost line cut off at the end of the log is not read (it may hold half a number)
+        p = heatlog.parse(runner(pace(150) + COST.format(frame=150).rstrip("\n")[:-500]))
+        self.assertEqual(p["pace"][0]["drain_ms"], None)
+        self.assertTrue(p["facts"].get("cut_line"))
+
     def test_hot_session_is_read(self):
         p = heatlog.parse(_log("runner-hot.log"))
         self.assertEqual(len(p["pace"]), 28)
@@ -708,6 +744,61 @@ class PhoneCheckTest(unittest.TestCase):
         res, adb, _ = wait([phone(status=3, override="true")])
         self.assertEqual((res["timed_out"], res["verdict"]["cool"], len(adb.calls)), (False, False, 1))
 
+    def test_gpu_heat_level_stands_in_for_a_refused_clock(self):
+        # the Fold 7 (2 and 3 Dec 2026): adb may not read gpuclk or max_gpuclk, but reads thermal_pwrlevel and
+        # max_pwrlevel; level 0 is the top clock, and the Fold 7's table names each level's clock
+        denied = "/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/{}: Permission denied"
+        refused = (denied.format("gpuclk"), denied.format("max_gpuclk"))
+        r = heat.parse(phone(gpu=refused, gpu_levels=("0", "0"), model="SM-F966U1"))
+        self.assertEqual((r["gpu_cap_mhz"], r["gpu_top_mhz"], r["gpu_heat_level"], r["gpu_heat_cap_mhz"],
+                          r["gpu_user_level"]), (None, 1200, 0, 1200, 0))
+        v = heat.judge(r)
+        self.assertTrue(v["ready"])
+        self.assertIn("GPU heat cap at level 0, the top clock (1200 MHz) (thermal_pwrlevel).", v["ok"])
+        self.assertIn("not yet seen on this phone", " ".join(v["note"]))
+        # a cap below the top waits, as max_gpuclk's would
+        v = heat.judge(heat.parse(phone(gpu=refused, gpu_levels=("8", "0"), model="SM-F966U1")))
+        self.assertEqual((v["cool"], v["clocks_only"]), (False, True))
+        self.assertIn("The GPU's heat cap is at level 8 (607 MHz) (thermal_pwrlevel; 0 is the top clock): wait for 0.",
+                      v["wait"])
+        # a phone whose table the kit does not know: the level alone
+        v = heat.judge(heat.parse(phone(gpu=refused, gpu_levels=("3", "0"), model="SM-S937U")))
+        self.assertIn("The GPU's heat cap is at level 3 (thermal_pwrlevel; 0 is the top clock): wait for 0.", v["wait"])
+        # a user cap is noted, never waited on: cooling does not lift it
+        v = heat.judge(heat.parse(phone(gpu=refused, gpu_levels=("0", "5"), model="SM-F966U1")))
+        self.assertTrue(v["ready"])
+        self.assertIn("A user cap holds the GPU at level 5 (832 MHz) (max_pwrlevel)", " ".join(v["note"]))
+        # neither level readable: as before
+        r = heat.parse(phone(gpu=refused, gpu_levels=(denied.format("thermal_pwrlevel"), denied.format("max_pwrlevel")),
+                             model="SM-F966U1"))
+        self.assertEqual((r["gpu_heat_level"], r["gpu_user_level"]), (None, None))
+        self.assertIn("The GPU clock cap is not readable over adb on this firmware; the runner's own pace line shows it.",
+                      heat.judge(r)["note"])
+        # max_gpuclk, where adb reads it, is still the cap that is judged
+        v = heat.judge(heat.parse(phone(gpu_levels=("0", "0"), model="SM-F966U1")))
+        self.assertIn("GPU clock cap 1200 MHz, the top clock.", v["ok"])
+        # heat wait's cooling curve carries the level
+        res, _, _ = wait([phone(status=1, skin=38.0, battery=36.0, gpu=refused, gpu_levels=("6", "0"), model="SM-F966U1"),
+                          phone(gpu=refused, gpu_levels=("0", "0"), model="SM-F966U1")])
+        self.assertEqual([p["gpu_heat_level"] for p in res["curve"]], [6, 0])
+
+    def test_sysfs_values_by_file(self):
+        # values come in the order of the cat commands; a refused file is named in its error line
+        text = "/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied\n0\n3\n"
+        self.assertEqual(thermal.parse_sysfs_values(text, ("gpuclk", "max_pwrlevel", "thermal_pwrlevel")),
+                         {"gpuclk": None, "max_pwrlevel": 0, "thermal_pwrlevel": 3})
+        text = "cat: /sys/class/kgsl/kgsl-3d0/thermal_pwrlevel: No such file or directory\n2\n"
+        self.assertEqual(thermal.parse_sysfs_values(text, ("thermal_pwrlevel", "max_pwrlevel")),
+                         {"thermal_pwrlevel": None, "max_pwrlevel": 2})
+        # a line that is neither a number nor names a file is the next file's value, unreadable
+        self.assertEqual(thermal.parse_sysfs_values("N/A\n4\n", ("thermal_pwrlevel", "max_pwrlevel")),
+                         {"thermal_pwrlevel": None, "max_pwrlevel": 4})
+        self.assertEqual(thermal.parse_sysfs_values("", ("thermal_pwrlevel",)), {"thermal_pwrlevel": None})
+        # KGSL counts levels from the top clock down
+        steps = heatlog.gpu_steps_for_model("SM-F966U1")
+        self.assertEqual([heatlog.gpu_level_mhz(n, steps) for n in (0, 6, 8, 14, 15)], [1200, 734, 607, 160, None])
+        self.assertIsNone(heatlog.gpu_steps_for_model("SM-S937U"))
+
     def test_usb_cable_is_a_note_not_a_blocker(self):
         r = heat.parse(phone(charge_status=2, usb="true"))                   # adb over USB always charges a little
         v = heat.judge(r)
@@ -726,6 +817,11 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertFalse(v["ready"])
         self.assertEqual(len(v["fix"]), 3)                                   # charging, memory, swap
         self.assertIn("COOL, but fix this first", heat.render(r, v))
+        # a restart left 4,706 MiB in swap on 4 Dec 2026: the swap line must not send the owner to restart
+        swap = next(x for x in v["fix"] if "compressed swap" in x)
+        self.assertIn("A restart does not clear it", swap)
+        self.assertIn("Close the other apps (Recents › Close all)", swap)
+        self.assertNotIn("Restart the phone", swap)
         self.assertFalse(heat.judge(heat.parse(phone(wireless="true", charge_status=2)))["ready"])
 
     def test_an_empty_reading_is_not_cool(self):

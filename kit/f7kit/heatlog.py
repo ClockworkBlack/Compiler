@@ -43,6 +43,26 @@ CAP_HARD = 0.65              # below 65 %: heavily throttled (overlay: red)
 # 1 Dec 2026 read 1200 MHz as play began, so 1200 is this phone's top step.
 GPU_STEPS_MHZ = {"Adreno (TM) 830": (160, 222, 342, 389, 443, 525, 607, 660, 734, 832, 900, 967, 1050, 1100, 1200)}
 GPU_TOP_MHZ = {"Adreno (TM) 830": 1200}
+# Phones whose GPU step table the kit knows, by ro.product.model prefix. Every cap the Fold 7 has logged is a step
+# of the table above (chain L11.26) [inferred]. Another phone with this chip can have another table (a Galaxy S25
+# Edge reported a 461 MHz step at thermal_pwrlevel 11 [report]), so there a KGSL level stays a level, not MHz.
+GPU_BY_MODEL = (("SM-F966", "Adreno (TM) 830"),)
+
+
+def gpu_steps_for_model(model: Optional[str]):
+    """The GPU's clock steps (MHz, low to high) for a phone the kit knows by its model, else None."""
+    for prefix, gpu in GPU_BY_MODEL:
+        if model and model.startswith(prefix):
+            return GPU_STEPS_MHZ[gpu]
+    return None
+
+
+def gpu_level_mhz(level: Optional[int], steps) -> Optional[int]:
+    """The clock of a KGSL power level (thermal_pwrlevel, max_pwrlevel). KGSL counts its levels from the top clock
+    down: level 0 is the highest step, the last the lowest."""
+    if level is None or not steps or not 0 <= level < len(steps):
+        return None
+    return sorted(steps, reverse=True)[level]
 # Kinds of scene by draws a frame, as the first Fold 7 session was read: under 100 is a menu or a movie,
 # under 1,000 a light scene (target 30 fps), 1,000 or more an open scene (target 20 fps).
 MENU_DRAWS, HEAVY_DRAWS = 100, 1000
@@ -71,8 +91,15 @@ FOLD7_SCREENS = {"1080x2520": "cover screen (folded)", "2520x1080": "cover scree
                  "1968x2184": "main screen (unfolded)", "2184x1968": "main screen (unfolded)"}
 
 _PACE_MARK = "[vk] pace up to frame"
+_PACE_COST_MARK = "[vk] pace cost up to frame"
 _OVERLAY_MARK = "[overlay] throttle"
 _PACE = re.compile(r"\[vk\] pace up to frame (\d+) \((\d+(?:\.\d+)?) s\):(.*)")
+# The line after each pace line, for the same frame: where the replay thread's recording time went, and each
+# thread's time on a core (from /proc schedstat). "recording 84.1 ms = draws 15.5 + ... + submission start 10.6
+# (waiting for a command buffer slot's GPU work 0.1, ...) + commit 43.1 (encoder drain 41.1, ...) + ...;
+# replay thread on a core 43.5 ms, ...; encoder on a core 61.1 ms, ...; encoder calls ms (count): ...,
+# passes 34.09 (1827), ...". A log's first one reads "replay thread from the next line; encoder from the next line".
+_PACE_COST = re.compile(r"\[vk\] pace cost up to frame (\d+), a frame: (.*)")
 # The runner prints the headroom with two decimals (%.2f), or nan.
 _HEADROOM = r"(-?\d+\.\d\d(?!\d)|-?nan|NaN)"
 # From F7 build 3 the line ends "; battery 38 C, 81 %, on battery" ("?" for a temperature not read)
@@ -144,7 +171,7 @@ def parse(text: str) -> Dict:
         if "[nxlaunch]" in line or "[dm]" in line:
             out["runner_log"] = True
         # (a line cut in its last number looks whole, "GPU MHz 660/12" for 660/1200, so no such line is read)
-        if cut and n == len(lines) and (_PACE_MARK in line or _OVERLAY_MARK in line):
+        if cut and n == len(lines) and (_PACE_MARK in line or _PACE_COST_MARK in line or _OVERLAY_MARK in line):
             facts["cut_line"] = n
             continue
         m = _LONGFRAME.search(line)
@@ -177,8 +204,29 @@ def parse(text: str) -> Dict:
                 "cpu_mhz": [p for p in _pairs(_find(r"CPU MHz ([\d/ ]+)", rest)) if p[1] > 0],
                 # [now, cap]; the cap is None when the runner printed 0 for it
                 "gpu_mhz": [int(gpu.group(1)), int(gpu.group(2)) or None] if gpu else None,
+                # From the pace cost line that follows (None where the log has none). The replay's recording
+                # (recording_ms) is the host's frame: its own work (recording_cpu_ms) plus its waits, of which
+                # drain_ms is the wait for the encoder thread and slot_wait_ms the wait for the GPU. The encoder
+                # runs on its own thread: encoder_core_ms, of which passes_ms went to render passes.
+                "slot_wait_ms": None, "drain_ms": None, "replay_core_ms": None, "encoder_core_ms": None,
+                "passes_ms": None, "passes": None,
             }
             out["pace"].append(row)
+            continue
+        m = _PACE_COST.search(line)
+        if m:
+            row = out["pace"][-1] if out["pace"] else None
+            if row is not None and row["frame"] == int(m.group(1)):     # the cost of that same pace window
+                rest = m.group(2)
+                passes = re.search(r"\bpasses " + _NUM + r" \((\d+)\)", rest)
+                row.update({
+                    "slot_wait_ms": _f(_find(r"waiting for a command buffer slot's GPU work " + _NUM, rest)),
+                    "drain_ms": _f(_find(r"encoder drain " + _NUM, rest)),
+                    "replay_core_ms": _f(_find(r"replay thread on a core " + _NUM + r" ms", rest)),
+                    "encoder_core_ms": _f(_find(r"encoder on a core " + _NUM + r" ms", rest)),
+                    "passes_ms": _f(passes.group(1)) if passes else None,
+                    "passes": int(passes.group(2)) if passes else None,
+                })
             continue
         m = _OVERLAY.search(line)
         if m:

@@ -110,6 +110,18 @@ The judge's golden set grew from 75 to 125 lines, then to 143 (4 Dec); two pages
 | `chain-inbox/README.md` (the Chain judge paragraph) | The judge passes "a golden set of 75 lines"; its test split is "65 of its 125 golden lines" | 143 lines, a test split of 83; three in ten teach "cannot tell", at least one in five in each split checked on every run |
 | `chain-inbox/judge/REPORT.md` ("The golden set, run by run"; its text is in `kit/f7kit/judge.py`, `write_report`) | The test split is "15 until 4 Dec, 65 since" | Counted from the golden set at each writing: 83 of 143 now, 15 before the set grew |
 
+## Stale statements fixed on 4 December 2026: swap after a restart, the host's frame, the GPU cap over adb
+
+The runs of 3–4 Dec (staged in [chain-inbox/2026-12-04-fold7-runs](../chain-inbox/2026-12-04-fold7-runs/README.md), not yet folded into the chain) showed that a restart does not empty the swap (RD7), that "host CPU" in the staged timeline was only the replay thread's own CPU time, and that adb reads the GPU's cap levels where it cannot read its clock (RD4). Chain C5.12 and S10.8 still say a restart empties the swap: their fix waits for the fold (that folder's "What this changes" table).
+
+| File | Said | Now |
+|---|---|---|
+| `kit/f7kit/heat.py` (`heat check`, the swap line) | Over 4,000 MiB in swap: "Restart the phone before a long session" | A restart does not clear it (4,706 MiB stayed after one on 4 Dec); close the other apps (Recents › Close all), wait a few minutes and check again (that brought it to 3,610 MiB); RAM Plus off is a test of its own |
+| `chain-inbox/2026-12-04-fold7-runs/` (`timeline.tsv` column `host_cpu_ms`; RD21, RD22, RD31, RD32, RL5, RC3, RO1, RO6; the README) | "Host CPU" 33–44 ms a frame, the host's cost | The replay thread's own CPU only (`replay_cpu_ms`). The host's frame is the replay's recording: 84 ms on the cool porch, 43 working and 41 waiting for the encoder thread, which runs 61 ms a frame; new columns from the pace cost line; RL11 added |
+| `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`, `2026-12-04-run-e-notes.md` | "Host CPU ms" 33.0 and 40.8; "host CPU about 43 ms a frame" | The replay thread's CPU; the host's frame (recording, its encoder wait, the encoder thread) added in dated notes |
+| `research/STATE.md` (Kit) | "183 tests pass" | 208 (204 before this change). The Housekeeping line's exam figures were taken out to stay within the page's budget; CLAUDE.md and `chain/README.md` give them |
+| `kit/README.md` (`bench` output, "GPU columns empty"); `kit/f7kit/doctor.py` | On this firmware the bench's GPU columns stay empty | The clock column stays empty; the GPU's heat cap level (`thermal_pwrlevel`) and the user cap (`max_pwrlevel`) are logged, and `heat check` judges the cap by the level when adb gives no `max_gpuclk`. That the level rises as the cap falls is untested here (staged RO9) |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

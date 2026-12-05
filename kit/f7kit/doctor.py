@@ -195,10 +195,21 @@ def run(adb: Adb) -> Dict:
            "Samsung Performance SDK library present: GameNative's power control can use it if the app declares it "
            "(kit patch 0002)" if rep["samsung_perf_sdk"] else "Samsung Performance SDK library not found")
     gs = raw["gpu_sysfs"]
-    rep["gpu_sysfs_readable"] = bool(re.search(r"^\d+\s*$", gs, re.M)) and "denied" not in gs.splitlines()[0]
+    kgsl = thermal.parse_sysfs_values(gs, ("gpuclk", "max_pwrlevel", "thermal_pwrlevel"))
+    rep["gpu_sysfs_readable"] = kgsl["gpuclk"] is not None
+    # Each answer is kept: the doctor run of 2 Dec 2026 recorded only that gpuclk was refused (chain D11.12)
+    rep["gpu_heat_level"], rep["gpu_user_level"] = kgsl["thermal_pwrlevel"], kgsl["max_pwrlevel"]
     _check(checks, "ok" if rep["gpu_sysfs_readable"] else "info", "gpu_sysfs",
            "GPU clock readable over adb" if rep["gpu_sysfs_readable"] else
-           "GPU clock not readable over adb on this firmware: bench GPU columns stay empty")
+           "GPU clock not readable over adb on this firmware: bench's GPU clock column stays empty")
+    if rep["gpu_heat_level"] is not None:
+        _check(checks, "ok", "gpu_levels",
+               f"GPU cap levels readable over adb: thermal_pwrlevel {rep['gpu_heat_level']}, max_pwrlevel "
+               + ("not readable" if rep["gpu_user_level"] is None else str(rep["gpu_user_level"]))
+               + " (0 is the top clock): heat check and bench log the GPU's heat cap as a level")
+    else:
+        _check(checks, "info", "gpu_levels", "GPU cap level (thermal_pwrlevel) not readable over adb: heat check and "
+               "bench cannot see the GPU's heat cap; the runner's own pace line shows it")
     pkgs = sorted(ln.split(":", 1)[1].strip() for ln in raw["packages"].splitlines() if ln.startswith("package:"))
     found = {}
     for pkg in pkgs:
