@@ -4,9 +4,17 @@
 
 | Prompt | Topic | Gemini fills this folder | What it closes |
 |---|---|---|---|
-| [A](PROMPT-A-fold7-kernel-and-firmware.md) | The Fold 7's own kernel and firmware source | `P1-fold7-kernel-and-firmware-source/` | Open items O10.9 and O11.10: the GPU steps, the CPU limiter and the cooling maps now come from S25 and S25+ trees |
-| [B](PROMPT-B-runner-source-lines.md) | The runners' source, line by line: Banana Native, FEX, Turnip, DXVK | `P2-runner-source-lines/` (one sub-folder per runner) | The audit's gap: about a quarter of data lines rest on a report's summary, not on the code |
-| [C](PROMPT-C-qualcomm-gpu-driver-package.md) | Qualcomm's pre-release GPU driver package | `P3-qualcomm-gpu-driver-package/` | Open item 10, a lead since 3 Dec: what the package is and how Android lets an app use it |
+| [A](PROMPT-A-fold7-kernel-and-firmware.md) | The Fold 7's own kernel and firmware source | `results/P1-fold7-kernel-and-firmware/` | Open items O10.9 and O11.10: the GPU steps, the CPU limiter and the cooling maps now come from S25 and S25+ trees |
+| [B](PROMPT-B-runner-source-lines.md) | The runners' source, line by line: Banana Native, FEX, Turnip, DXVK | `results/P2-runner-source-lines/` | The audit's gap: about a quarter of data lines rest on a report's summary, not on the code |
+| [C](PROMPT-C-qualcomm-gpu-driver-package.md) | Qualcomm's pre-release GPU driver package | `results/P3-qualcomm-gpu-driver-package/` | Open item 10, a lead since 3 Dec: what the package is and how Android lets an app use it |
+
+## Reports received (5 December 2026)
+
+| Folder | Holds | State |
+|---|---|---|
+| [results/P1-fold7-kernel-and-firmware](results/P1-fold7-kernel-and-firmware/) | `raw-report.md` as received; [checked-against-real-source.md](results/P1-fold7-kernel-and-firmware/checked-against-real-source.md), the claim-by-claim check against Samsung's real package | Checked; facts staged as ZK lines in `chain-inbox/2026-12-05-fold7-kernel-source` |
+| [results/P2-runner-source-lines](results/P2-runner-source-lines/) | `raw-report.md` (text of the PDF) and `original.pdf` | Unchecked; read the four findings in its header first |
+| [results/P3-qualcomm-gpu-driver-package](results/P3-qualcomm-gpu-driver-package/) | `raw-report.md` (text of the PDF) and `original.pdf` | Unchecked; the Android code was not read at the tag |
 
 **Why three runs and not one.** A research agent spreads its effort over everything in the prompt. One prompt that asks for a kernel tree, 34 code-line checks and an Android mechanism would make each shallower. If you want one prompt anyway, say so and I will make it.
 
