@@ -701,6 +701,187 @@
    "notes": []
   },
   {
+   "id": "ZKD1",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O10.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD2",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD3",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKD4",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.51, O10.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD5",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.13, D10.51, L5.26: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD6",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.48, O11.10: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD7",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.48, D5.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD8",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D11.48, D11.49, L5.26: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD9",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKD10",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches L5.26: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD11",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C11.5, O11.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD12",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.16, D10.17: compare before folding in"
+   ]
+  },
+  {
+   "id": "ZKD13",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKL1",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKL2",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKL3",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKL4",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKL5",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO1",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:44",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO2",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:45",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO3",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:46",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO4",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:47",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "ZKO5",
+   "where": "chain-inbox/2026-12-05-fold7-kernel-source/README.md:48",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -1035,6 +1216,11 @@
   "chain-inbox/2026-12-04-merged-branches": {
    "ready": 1,
    "needs a label": 1,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-05-fold7-kernel-source": {
+   "ready": 3,
+   "needs a label": 0,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {
