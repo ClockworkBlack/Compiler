@@ -30,7 +30,8 @@ Written on 5 December 2026. The last section lists each change it makes in earli
 | D21.9 | The source pool (`kit/pool`) reads every cited project, pull request, page and feed and commits what changed. Its daily run is off until the repository variable `POOL_ENABLED` is `true`, and GitHub runs scheduled workflows only from the default branch | [doc] | [pool/README](../research/pool/README.md) |
 | D21.10 | Report 13: whether adb can read the GPU clock had never been tested (the kit's "not readable" line came from a test fixture); Perfetto's `power/gpu_frequency` and measured energy on this kernel were unread | [doc] | [13-measurement-gaps/README](../research/13-measurement-gaps/README.md) |
 | D21.11 | Report 13: report 12's "about 20 fps at full clock" is a lead (28–64 ms a frame as the outer bound; 38–47 ms if the log's clock label lags), not a result. Its 13 proposed edits to reports 12, FPS 02 and FPS 07 are listed, not applied | [inferred] | [13-measurement-gaps/MERGE.md](../research/13-measurement-gaps/MERGE.md), section 3 |
-| D21.12 | Report 13 for the kit: a Wilson interval and a late-event count in `floor_test`; no 1 % low in `compare` or `repeatability` under a cap; no winner below four runs per arm | [doc] | [13-measurement-gaps/README](../research/13-measurement-gaps/README.md) |
+| D21.12 | Report 13 for the kit: a Wilson interval and a late-event count in `floor_test`; no 1 % low in `compare` or `repeatability` under a cap; no winner below four runs per arm. Done 5 Dec: D21.13 | [doc] | [13-measurement-gaps/README](../research/13-measurement-gaps/README.md) |
+| D21.13 | Kit, 5 Dec: `floor_test` gives the late share's 95 % Wilson interval and late events (runs of late frames), overall and per minute; `compare` names no winner below four runs per arm (`MIN_RUNS_FOR_WINNER`; `ab` runs four by default) and, like `repeatability`, leaves out the 1 % low when the runs had a cap | [doc] | `kit/f7kit/stats.py` (`wilson`, `late_events`, `compare`, `repeatability`) |
 
 ## Logic
 
@@ -73,7 +74,7 @@ Written on 5 December 2026. The last section lists each change it makes in earli
 
 Each line named below was also marked in place on 5 Dec (long quotes of old text were shortened to make room; the full text is in git history).
 
-- **Link 5 and 7:** D5.5 and D7.2's "about 20 fps at full clock" is a lead (D21.11), and outdoors it is 12 (L21.6). C7.6's floor test lacks report 13's interval and late-event count (D21.12).
+- **Link 5 and 7:** D5.5 and D7.2's "about 20 fps at full clock" is a lead (D21.11), and outdoors it is 12 (L21.6). C7.6's floor test lacked report 13's interval and late-event count (D21.12); it has them since 5 Dec (D21.13).
 - **Link 8:** B8.2 has run (D21.1, C21.1); C8.6's route C has run to the web helper (D21.2, C21.2).
 - **Link 10:** D21.8 is the Android 17 build; C10.1 stands (C21.4). The map limit is inferred (D21.4).
 - **Link 11:** D21.10's question is answered by D20.11 (L21.5).

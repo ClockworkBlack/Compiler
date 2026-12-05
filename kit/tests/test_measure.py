@@ -38,17 +38,33 @@ class StatsTest(unittest.TestCase):
     def test_compare_rule(self):
         def run(m):
             return {"frames": {"median_fps": m}}
-        win = stats.compare([run(30), run(30.5), run(29.8)], [run(36), run(35.5), run(36.2)])
+        win = stats.compare([run(30), run(30.5), run(29.8), run(30.1)], [run(36), run(35.5), run(36.2), run(36)])
         self.assertEqual(win["decision"], "B wins")
+        # three runs per arm name no winner (report 13, finding 6)
+        three = stats.compare([run(30), run(30.5), run(29.8)], [run(36), run(35.5), run(36.2)])
+        self.assertTrue(three["decision"].startswith("B ahead, no winner"))
         # lower is better for late frames and spread (FPS 07, gap 7): B's fewer late frames win
         late = lambda p: {"floor": {"late_pct": p}, "frames": {}}
-        self.assertEqual(stats.compare([late(12), late(11), late(13)], [late(2), late(1.5), late(2.5)], "late_pct")["decision"],
-                         "B wins")
+        self.assertEqual(stats.compare([late(12), late(11), late(13), late(12)], [late(2), late(1.5), late(2.5), late(2)],
+                                       "late_pct")["decision"], "B wins")
         spread = lambda v: {"frames": {"frametime_stdev_ms": v}}
-        self.assertEqual(stats.compare([spread(9), spread(10), spread(11)], [spread(3), spread(3.5), spread(2.5)],
-                                       "frametime_stdev_ms")["decision"], "B wins")
+        self.assertEqual(stats.compare([spread(9), spread(10), spread(11), spread(10)],
+                                       [spread(3), spread(3.5), spread(2.5), spread(3)], "frametime_stdev_ms")["decision"],
+                         "B wins")
+        # under a cap the 1% low is not judged
+        capped = lambda v: {"run": {"target_fps": 30}, "frames": {"low1_fps": v}}
+        self.assertTrue(stats.compare([capped(20)] * 4, [capped(30)] * 4, "low1_fps")["decision"].startswith("not judged"))
+        self.assertNotIn("low1_fps", stats.repeatability([capped(20), capped(30)])["metrics"])
         tie = stats.compare([run(30), run(31), run(29)], [run(30.5), run(31), run(29.5)])
         self.assertTrue(tie["decision"].startswith("no clear difference"))
+
+    def test_wilson_and_late_events(self):
+        # report 13, finding 5
+        lo, hi = stats.wilson(6, 1000)
+        self.assertTrue(lo < 0.6 < hi)
+        self.assertAlmostEqual(hi, 1.30, delta=0.05)
+        self.assertEqual(stats.wilson(0, 0), (None, None))
+        self.assertEqual(stats.late_events([33, 50, 50, 50, 33, 33, 50, 33], 37.5), 2)
 
     def test_verdict(self):
         sm = {"frames": {"frames": 100, "median_fps": 30, "low1_fps": 12}, "events": {"kill": 1}, "thermal": {}}

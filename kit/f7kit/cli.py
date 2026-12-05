@@ -1102,7 +1102,8 @@ def build_parser() -> argparse.ArgumentParser:
     ab = sub.add_parser("ab", help="run a manifest's A/B test: alternating runs, then a decision")
     ab.add_argument("manifest")
     ab.add_argument("test")
-    ab.add_argument("--runs", type=int, default=3, help="runs per arm")
+    ab.add_argument("--runs", type=int, default=stats.MIN_RUNS_FOR_WINNER,
+                    help="runs per arm (default %(default)s: fewer names no winner, report 13)")
     ab.add_argument("--shuffle", action="store_true", help="random order instead of ABAB")
     ab.add_argument("--cool-to", type=float, default=31.5, help="wait until skin/battery is at or below this (C; default %(default)s, headroom 0.55 on the Fold 7: chain C20.1); 0 = no wait")
     ab.add_argument("--cool-max-min", type=float, default=15.0)

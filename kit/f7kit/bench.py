@@ -800,8 +800,15 @@ def render_md(sm: Dict) -> str:
         lines.append(f"Warnings: {', '.join(sm['warnings'])}")
     if sm.get("per_minute"):
         late = {m["minute"]: m for m in (sm.get("floor") or {}).get("minutes", [])}
-        lines += ["", "| Minute | Median fps | 1% low | Late frames | Over 66.7 ms |", "|---|---|---|---|---|"]
+        fl = sm.get("floor") or {}
+        if fl.get("late_pct_95") and fl["late_pct_95"][0] is not None:
+            lo, hi = fl["late_pct_95"]
+            lines += ["", f"Late frames {fl.get('late_pct')}% (95% interval {lo}–{hi}%) in {fl.get('late_events')} "
+                          "late event(s): runs of late frames, as one step-up fails a strict minute on its own."]
+        lines += ["", "| Minute | Median fps | 1% low | Late frames | Late events | Over 66.7 ms |",
+                  "|---|---|---|---|---|---|"]
         lines += [f"| {m['minute']} | {m['median_fps']} | {m['low1_fps']} | "
                   f"{str(late[m['minute']]['late_pct']) + '%' if m['minute'] in late else '(left out)'} | "
+                  f"{late[m['minute']].get('late_events', '') if m['minute'] in late else ''} | "
                   f"{late[m['minute']]['over_66_7'] if m['minute'] in late else ''} |" for m in sm["per_minute"]]
     return "\n".join(lines) + "\n"
