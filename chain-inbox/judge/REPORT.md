@@ -4,9 +4,9 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## Result first
 
-- **Last run 2026-12-05** (measure): the gate **failed**. Test split, agreement: label 91 %, one fact 98 %, faithful 99 %, chain 84 %. Passes that were right: label 98 % (1 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 98 % (1 wrong).
+- **Last run 2026-12-05** (golden): the gate **passed**. Test split, agreement: label 96 %, one fact 99 %, faithful 99 %, chain 92 %. Passes that were right: label 96 % (2 wrong), one fact 100 % (0 wrong), faithful 100 % (0 wrong), chain 97 % (2 wrong).
 - Of 233 staged lines graded so far: 103 pass on all four, 100 have a fail, 30 have a 'cannot tell' and no fail.
-- Cost of the run: 91 calls, 18.7759 AI credits as the service reported them, about 462,210 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
+- Cost of the run: 24 calls, 8.474 AI credits as the service reported them, about 221,401 tokens (estimated from the characters; the service reports none); models used: gpt-6-luna, mai-code-2-flash.
 - Every job's projection, use, progress and errors: [log/STATUS.md](log/STATUS.md).
 
 ## Lines with a fail (fix or mark each before folding in)
@@ -152,13 +152,10 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 | 2026-12-04 22:59 | b15 (batch 15) | pass | 96 % · 98 % · 100 % · 95 % | 98 % · 100 % · 100 % · 100 % | 95 % · 100 % · 100 % · 97 % | 97 % · 100 % · 100 % | 0.0499 | 20 | 7.1313 |
 | 2026-12-05 03:05 | b5 (batch 5) | fail | 91 % · 98 % · 99 % · 84 % | 98 % · 100 % · 100 % · 98 % | 100 % · 100 % · 99 % · 96 % | 88 % · 100 % · 100 % | 0.0691 | 68 | 10.8542 |
 | 2026-12-05 03:05 | b15 (batch 15) | fail | 97 % · 100 % · 98 % · 89 % | 100 % · 100 % · 100 % · 100 % | 94 % · 100 % · 99 % · 97 % | 94 % · 100 % · 93 % | 0.0505 | 23 | 7.9217 |
-
-## Variants measured
-
-| Variant | Gate | Tokens a line | Tokens a verdict | Calls | Retries | Minutes | Credits |
-|---|---|---|---|---|---|---|---|
-| b5 (batch 5) | fail | - | - | 68 | 4 | 17.69 | 10.8542 |
-| b15 (batch 15) | fail | - | - | 23 | 5 | 11.61 | 7.9217 |
+| 2026-12-05 03:44 | b5 (batch 5) | fail | 91 % · 100 % · 99 % · 95 % | 93 % · 100 % · 100 % · 100 % | 91 % · 99 % · 100 % · 99 % | 84 % · 94 % · 94 % | 0.0731 | 69 | 12.2789 |
+| 2026-12-05 03:44 | b15 (batch 15) | pass | 98 % · 99 % · 100 % · 93 % | 100 % · 100 % · 100 % · 100 % | 92 % · 100 % · 99 % · 95 % | 92 % · 100 % · 88 % | 0.054 | 24 | 9.0675 |
+| 2026-12-05 04:13 | b15 (batch 15) | fail | 26 % · 3 % · 12 % · 12 % | - · - · - · - | 17 % · 1 % · 7 % · 8 % | 100 % · 100 % · 100 % | 0.0 | 24 | 0.0 |
+| 2026-12-05 04:21 | b15 (batch 15) | pass | 96 % · 99 % · 99 % · 92 % | 96 % · 100 % · 100 % · 97 % | 93 % · 99 % · 99 % · 97 % | 92 % · 100 % · 76 % | 0.0504 | 24 | 8.474 |
 
 ## Golden items the last run missed
 
@@ -166,35 +163,28 @@ Agreement with the expected answers. *Test* is the items the prompt was never tu
 
 | Item | Split | Question | Expected | Got | Its reason |
 |---|---|---|---|---|---|
-| B16 | test | faithful | pass | fail | The excerpt specifies 10,032 KiB, while the line omits that unit. |
-| B19 | train | chain | pass | cannot tell | The candidate concerns kernel steps, not this S25 Ultra stability result. |
-| B20 | test | chain | pass | cannot tell | The candidate does not address this OnePlus frame-rate change. |
-| B21 | train | chain | pass | cannot tell | The candidate concerns compiler behavior, not the CPU flag list. |
-| B23 | train | faithful | fail | cannot tell | split: first pass, second fail (The source's steps begin at 1,200 MHz, not 1,100 MHz.) |
-| B31 | test | chain | fail | cannot tell | script: the line says 'only by' and D14.15 on the same subject reads as settled |
-| G36 | test | one fact | pass | fail | It combines the 660-test failure, two pass counts, and a speed comparison. |
-| B38 | test | label | fail | cannot tell | The excerpt names an Adreno 830 but not the device or whose device was tested. |
-| B49 | test | chain | pass | cannot tell | The candidate discusses test failures, not Mesa's off setting or this commit. |
-| B50 | test | chain | pass | cannot tell | The candidate discusses SnapAlloc and a fix, not these scene timings. |
-| B51 | test | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt gives 14.1 W, not the line’s 11.4 W.) |
-| B51 | test | chain | pass | cannot tell | The candidate gives a stress percentage, not Aztec power. |
-| B52 | test | chain | pass | cannot tell | No candidate states the 27.0.0-rc1 calendar date. |
-| B53 | test | chain | pass | cannot tell | The candidate concerns Fold7 availability in a remote test lab, not the Linux Terminal claim. |
-| B54 | test | chain | pass | fail | A candidate says 128-wide waves are turned off and the A830 runs at 64 lanes. |
-| B55 | test | chain | pass | cannot tell | No candidate discusses the recovery-menu entries or their February state. |
-| B57 | test | chain | fail | cannot tell | script: the line says 'main only' and D12.66 on the same subject reads as settled |
-| B58 | test | label | pass | cannot tell | split: first pass, second fail (This is a research report finding, not a claim about project code or documents.) |
-| B60 | test | label | pass | cannot tell | split: first pass, second fail (This is a runtime frame-step finding, not a code or document-subject claim.) |
-| B60 | test | chain | fail | cannot tell | Candidates describe different cap settings and timings than this unqualified line. |
-| B61 | test | chain | fail | pass | A candidate agrees that PR #2548 disables NTSYNC in the container. |
-| U16 | test | label | cannot tell | pass | The Adreno 830 source section supplies the 196 fps Aztec result. |
-| U17 | test | label | cannot tell | fail | The [doc] label is for code or document claims, not clock and memory measurements. |
-| U35 | test | one fact | pass | fail | It combines the device run, ray-query software, and GPU-context failure as separate claims. |
-| U36 | test | chain | pass | fail | D12.22 agrees on the 660 failures, while D12.9 says 128-wide waves were turned off. |
-| B62 | train | chain | pass | cannot tell | The matching figure is for another Fold 7 unit, not the owner’s phone claimed by bare [F7]. |
-| B64 | test | chain | pass | cannot tell | The matching result concerns another Fold 7 unit, not the owner’s phone claimed by bare [F7]. |
-| U47 | test | label | cannot tell | fail | The line reports a benchmark measurement, not code or what documentation itself says. |
-| U48 | test | label | cannot tell | fail | This is a Galaxy Z Fold 7 hardware specification, not a claim about code or documentation. |
+| G14 | train | label | pass | cannot tell | split: first pass, second fail (The excerpt presents clean patch application as a check result, not a claim sourced from documentation.) |
+| B14 | train | one fact | fail | cannot tell | split: first pass, second fail (The 8.0 figure is presented without a unit.) |
+| B23 | train | chain | pass | cannot tell | split: first pass, second fail (D11.6 includes a 1,200 MHz GPU step, contradicting the line's stated 1,100 MHz maximum.) |
+| B24 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt does not hold the line's software-only finding; it attributes hardware ray tracing to Qualcomm.) |
+| B28 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt gives the count but does not show that it was read from code or documentation.) |
+| U04 | train | label | cannot tell | fail | The excerpt attributes the measured gain to a Fold 7, not an 8 Elite device. |
+| U12 | train | label | pass | cannot tell | split: first pass, second cannot tell (The excerpt does not include the measurement or identify its device.) |
+| U12 | train | faithful | pass | cannot tell | split: first pass, second cannot tell (The provided excerpt does not contain the measured result.) |
+| U13 | train | chain | cannot tell | pass | No candidate gives a contrary page-size result for this model. |
+| B37 | test | faithful | pass | fail | The source gives 17.4 ms for v1.2.4, not 17.9 ms. |
+| B37 | test | chain | pass | fail | D12.37 gives the same reversed pair with 17.4 ms, contradicting 17.9 ms. |
+| B49 | test | chain | pass | cannot tell | split: first pass, second fail (D12.9 records the same Mesa action on 20 January.) |
+| B50 | test | one fact | pass | fail | The two timings lack units in the line. |
+| B54 | test | chain | pass | cannot tell | split: first pass, second cannot tell (The candidate covers upstream Mesa 64 lanes, not Banners-Turnip's 128-on test setting.) |
+| B58 | test | label | pass | cannot tell | The excerpt reports that no APK was found but does not identify a documentation source. |
+| B60 | test | label | pass | cannot tell | The excerpt quotes a game note but does not establish a documentation origin. |
+| B61 | test | chain | fail | pass | A candidate confirms the switch disables NTSYNC at the referenced PR. |
+| U25 | test | chain | cannot tell | fail | A candidate says the Banners A8xx stack raises it to 64 KiB. |
+| U26 | test | label | cannot tell | pass | The DXGI probe is a project run on the owner's phone. |
+| U27 | test | label | cannot tell | pass | The Present test is a project probe run on the owner's phone. |
+| U39 | test | chain | cannot tell | fail | A candidate says V38 may still run 128-wide waves, contrary to the commit state. |
+| U42 | test | chain | cannot tell | pass | The matching candidate repeats the owner's status-0 cap pair. |
 
 ## The files
 

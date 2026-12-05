@@ -282,6 +282,24 @@ class ModelPriceTest(unittest.TestCase):
         self.assertIn("price of the model m-x set from its first 5 requests: 3.00 times", log)
         m.finish("ok")
 
+    def test_a_new_model_over_the_limit_is_not_refitted_and_is_set_aside(self):
+        m = observe.Meter(self.tmp, "r1", "golden", self.usage, {}, "m-z")
+        base = m.price.of(10000)
+        planned = round(40 * base * 1.3, 4)                # room for the credits: only the rate can stop it
+        m.start("golden:b15", "golden b15", observe.Projection(calls=40, credits=planned, tokens=10 ** 9), 20, "items")
+        stopped = None
+        for n in range(1, 21):
+            m.charge(dict(calls_rec(n, 10000, 6 * base), requested_model="m-z"))
+            try:
+                m.check()
+            except observe.Overrun:
+                stopped = n
+                break
+        self.assertEqual(stopped, self.usage["rate_after"])     # at the refit, six times is over the limit of four
+        self.assertAlmostEqual(m.prices["m-z"].of(10000), base, places=6)
+        log = m.log.path.read_text(encoding="utf-8")
+        self.assertIn("price of the model m-z not re-fitted: its first 5 requests cost 6.00 times", log)
+
     def test_a_second_reading_on_another_model_is_priced_by_that_model(self):
         m = observe.Meter(self.tmp, "r1", "golden", self.usage, {}, "auto")
         base = m.price.of(10000)
@@ -308,6 +326,9 @@ class ModelPriceTest(unittest.TestCase):
         with self.assertRaises(observe.Overrun) as cm:
             m.check()
         self.assertEqual(cm.exception.over, ["credits a request"])
+
+
+VARIANT = judge.config(ROOT)["variant"]     # the run mode grades the golden set under the config's variant
 
 
 class JudgeUsageTest(Sandbox):
@@ -368,7 +389,7 @@ class JudgeUsageTest(Sandbox):
         self.judge(lambda p: 5.0 if '"id":"ZD' in p else 0.01)
         observe.record_steps(self.tmp, "r1", {"tests": "success", "judge": "success", "alerts": "failure"}, {})
         text = next((self.tmp / observe.RUNS).glob("*-runr1.md")).read_text(encoding="utf-8")
-        for words in ("held jobs", "price of a request", "**the golden set under variant b5** (golden:b5) started",
+        for words in ("held jobs", "price of a request", f"**the golden set under variant {VARIANT}** (golden:{VARIANT}) started",
                       "projected", "request 1 (golden", "**ALERT** grading the staged lines of "
                       "2026-12-04-queue-test-link7", "the next jobs go on", "The judge: summary",
                       "### The workflow's steps", "the usage alerts (GitHub issues): failure"):
@@ -379,7 +400,7 @@ class JudgeUsageTest(Sandbox):
 
     def test_a_golden_overrun_stops_staged_grading_only(self):
         rec = self.judge(lambda p: 5.0)
-        self.assertEqual(rec["set_aside"], ["golden:b5"])
+        self.assertEqual(rec["set_aside"], [f"golden:{VARIANT}"])
         self.assertFalse(rec["gate"])
         self.assertIn("went over its projection", rec["stopped"])
         self.assertEqual(rec["staged"], {})
@@ -590,10 +611,12 @@ class GoldenFloorTest(unittest.TestCase):
             (tmp / "kit/judge/golden").mkdir(parents=True)
             g = json.loads((ROOT / judge.GOLDEN).read_text(encoding="utf-8"))
             self.assertEqual(schemas.golden_rules(ROOT), [])
-            n = 0
-            for it in g["items"]:
-                if it["kind"] == "cannot_tell" and it["split"] == "train" and n < 3:
-                    it["kind"], n = "bad", n + 1
+            train = [it for it in g["items"] if it["split"] == "train"]
+            ct = [it for it in train if it["kind"] == "cannot_tell"]
+            for it in ct:                                    # just under the floor, however large the split
+                if len([x for x in train if x["kind"] == "cannot_tell"]) / len(train) < judge.CANNOT_TELL_FLOOR:
+                    break
+                it["kind"] = "bad"
             (tmp / judge.GOLDEN).write_text(json.dumps(g), encoding="utf-8")
             problems = schemas.golden_rules(tmp)
             self.assertTrue(any("train set's items teach 'cannot tell', under the floor of 20 %" in p

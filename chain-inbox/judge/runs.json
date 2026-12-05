@@ -5632,6 +5632,5976 @@
     "est_tokens": 462210,
     "used_credits": 18.7759
    }
+  },
+  {
+   "run": "47474867384",
+   "at": "2026-12-05T03:44:21Z",
+   "mode": "measure",
+   "requested_model": "auto",
+   "models": [
+    "gpt-6-luna",
+    "mai-code-2-flash"
+   ],
+   "prompt_version": "j7",
+   "golden": {
+    "b5": {
+     "batch": 5,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.913,
+        "n": 92,
+        "cannot_tell_agree": 0.8333,
+        "cannot_tell_n": 24,
+        "pass_precision": 0.9322,
+        "passes": 59,
+        "false_passes": [
+         "B06",
+         "U17",
+         "U47",
+         "U48"
+        ]
+       },
+       "one_fact": {
+        "agree": 1.0,
+        "n": 92,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 84,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9891,
+        "n": 92,
+        "cannot_tell_agree": 0.9091,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 72,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9457,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 71,
+        "false_passes": []
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9079,
+        "n": 76,
+        "cannot_tell_agree": 0.8462,
+        "cannot_tell_n": 13,
+        "pass_precision": 0.9792,
+        "passes": 48,
+        "false_passes": [
+         "U44"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 69,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 76,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5,
+        "pass_precision": 1.0,
+        "passes": 64,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": 0.8333,
+        "cannot_tell_n": 6,
+        "pass_precision": 0.9841,
+        "passes": 63,
+        "false_passes": [
+         "B69"
+        ]
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.9107,
+        "n": 168,
+        "cannot_tell_agree": 0.8378,
+        "cannot_tell_n": 37,
+        "pass_precision": 0.9533,
+        "passes": 107,
+        "false_passes": [
+         "B06",
+         "U17",
+         "U44",
+         "U47",
+         "U48"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.994,
+        "n": 168,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 153,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.994,
+        "n": 168,
+        "cannot_tell_agree": 0.9375,
+        "cannot_tell_n": 16,
+        "pass_precision": 1.0,
+        "passes": 136,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9643,
+        "n": 168,
+        "cannot_tell_agree": 0.9412,
+        "cannot_tell_n": 17,
+        "pass_precision": 0.9925,
+        "passes": 134,
+        "false_passes": [
+         "B69"
+        ]
+       }
+      }
+     },
+     "gate": false,
+     "misses": [
+      {
+       "id": "B06",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "The line restates an unchecked lead described in the named documentation."
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The bare 8.0 figure lacks a unit.)"
+      },
+      {
+       "id": "B17",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The logs are identified as from a Fold 7, but the excerpt does not say whose device they came from."
+      },
+      {
+       "id": "B21",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt names the chip’s submitted-data entry but does not identify the device that supplied it."
+      },
+      {
+       "id": "B31",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "script: the line says 'only by' and D14.15 on the same subject reads as settled"
+      },
+      {
+       "id": "U02",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt discusses free RAM on a Fold 7 session and explicitly references 16 GB Fold 7 hardware."
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt explicitly ties the measured gain to a Fold 7, so the [8E] origin is contradicted."
+      },
+      {
+       "id": "B38",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The excerpt attributes the tests to Banners-Turnip on an Adreno 830 but does not identify whose device ran them."
+      },
+      {
+       "id": "B38",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (D12.22 gives the same result for an unnamed Adreno 830, not the owner's specific device.)"
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "A candidate discusses 128 lanes on Adreno 830, but not Mesa's turn-off state."
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt reports 14.1 W for the Galaxy S25, not the line’s 11.4 W figure.)"
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D13.49 records later commits changing the sync state.)"
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The excerpt is a table in the named README document."
+      },
+      {
+       "id": "U33",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt gives API 36 from August 2026, not API 35-or-newer from February 2027."
+      },
+      {
+       "id": "U44",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The excerpt is a documentation table listing the One UI 9 kernel version."
+      },
+      {
+       "id": "B65",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt attributes the figure to a Samfrew report, not a document read directly.)"
+      },
+      {
+       "id": "U47",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The excerpt presents the GPU timing in a named performance table."
+      },
+      {
+       "id": "U48",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The documented Fold 7 specification gives the battery capacity."
+      },
+      {
+       "id": "B69",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "script: [F7-other] and neither the line nor its label says whose Fold 7"
+      },
+      {
+       "id": "B69",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "Candidate D11.40 repeats this exact Fold 7 result."
+      },
+      {
+       "id": "B70",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The excerpt gives the reading but does not identify whose Fold 7 it came from."
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The log excerpt gives the driver version but does not identify whose Fold 7 produced it."
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate agrees for the owner's Fold 7, while the line's label specifies another owner's unit."
+      }
+     ],
+     "used": {
+      "calls": 69,
+      "tokens": 0,
+      "credits": 12.2789,
+      "minutes": 17.55,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0731,
+      "retries": 1
+     }
+    },
+    "b15": {
+     "batch": 15,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9783,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 24,
+        "pass_precision": 1.0,
+        "passes": 55,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.9891,
+        "n": 92,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 83,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 1.0,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 72,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9348,
+        "n": 92,
+        "cannot_tell_agree": 0.9091,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 70,
+        "false_passes": []
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9211,
+        "n": 76,
+        "cannot_tell_agree": 0.7692,
+        "cannot_tell_n": 13,
+        "pass_precision": 0.9592,
+        "passes": 49,
+        "false_passes": [
+         "U44",
+         "U45"
+        ]
+       },
+       "one_fact": {
+        "agree": 1.0,
+        "n": 76,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 69,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5,
+        "pass_precision": 1.0,
+        "passes": 63,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9474,
+        "n": 76,
+        "cannot_tell_agree": 0.8333,
+        "cannot_tell_n": 6,
+        "pass_precision": 0.9833,
+        "passes": 60,
+        "false_passes": [
+         "U13"
+        ]
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.9524,
+        "n": 168,
+        "cannot_tell_agree": 0.9189,
+        "cannot_tell_n": 37,
+        "pass_precision": 0.9808,
+        "passes": 104,
+        "false_passes": [
+         "U44",
+         "U45"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.994,
+        "n": 168,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 152,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.994,
+        "n": 168,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 16,
+        "pass_precision": 1.0,
+        "passes": 135,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9405,
+        "n": 168,
+        "cannot_tell_agree": 0.8824,
+        "cannot_tell_n": 17,
+        "pass_precision": 0.9923,
+        "passes": 130,
+        "false_passes": [
+         "U13"
+        ]
+       }
+      }
+     },
+     "gate": true,
+     "misses": [
+      {
+       "id": "G18",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "D12.17 says the same issue was later fixed, changing its present state."
+      },
+      {
+       "id": "B23",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate lists clock-step frequencies for Galaxy S25 models, not the Fold 7."
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt attributes the opposite ray-tracing finding to Qualcomm."
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt attributes the measured gain to the Fold 7, not another 8 Elite device."
+      },
+      {
+       "id": "U06",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The candidate gives Wild Life Extreme stability for a different Fold 7 unit."
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt does not include the AYN Thor measurement or its figures.)"
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt omits the measurement and its figures.)"
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The candidates do not give a page-size value for this reported model."
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The log identifies a Fold 7 reading but does not establish that it came from the owner's phone."
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (A candidate reports wave-test results for Banners-Turnip, not the upstream Mesa change.)"
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D13.49 says a later change enables userspace ntsync for those processes.)"
+      },
+      {
+       "id": "U28",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "It combines two distinct performance metrics: frame rate and GPU time."
+      },
+      {
+       "id": "U35",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (A candidate says the same issue was later fixed, contradicting the undated present-state claim.)"
+      },
+      {
+       "id": "U36",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "D12.9 says 128 lanes are off, conflicting with the stated 128-lane test."
+      },
+      {
+       "id": "U39",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "D12.21 says Turnip likely still runs 128-wide waves."
+      },
+      {
+       "id": "U44",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The kernel table is a named document source."
+      },
+      {
+       "id": "B65",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt attributes the kernel figure to Samfrew’s firmware-file report.)"
+      },
+      {
+       "id": "U45",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The value is explicitly listed in the source table."
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "The excerpt gives the version from a log but does not identify whose Fold 7 the log records."
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "D11.13 gives that version for the owner's phone, a different unit from the labeled other owner's Fold 7."
+      }
+     ],
+     "used": {
+      "calls": 24,
+      "tokens": 0,
+      "credits": 9.0675,
+      "minutes": 11.4,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.054,
+      "retries": 1
+     }
+    }
+   },
+   "staged": {},
+   "stopped": "",
+   "held": [],
+   "set_aside": [],
+   "second_model": "the same as the first",
+   "effort": "the service's default",
+   "checks_version": "c5",
+   "gate_key": "87b9e34cc0c1",
+   "gate": false,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 400,
+    "tokens": 1500000,
+    "credits": 30.0,
+    "used_minutes": 28.94,
+    "used_calls": 93,
+    "used_tokens": 0,
+    "est_tokens": 512994,
+    "used_credits": 21.3464
+   }
+  },
+  {
+   "run": "47474962637",
+   "at": "2026-12-05T04:13:55Z",
+   "mode": "golden",
+   "requested_model": "gpt-6-luna",
+   "models": [],
+   "prompt_version": "j7",
+   "golden": {
+    "b15": {
+     "batch": 15,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.2609,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 24,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.0326,
+        "n": 92,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.1196,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.1196,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.1711,
+        "n": 76,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 13,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.0132,
+        "n": 76,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.0658,
+        "n": 76,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.0789,
+        "n": 76,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 6,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.2202,
+        "n": 168,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 37,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.0238,
+        "n": 168,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.0952,
+        "n": 168,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 16,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.1012,
+        "n": 168,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 17,
+        "pass_precision": null,
+        "passes": 0,
+        "false_passes": []
+       }
+      }
+     },
+     "gate": false,
+     "misses": [
+      {
+       "id": "G01",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G01",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G01",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G01",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G02",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G02",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G02",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G02",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G03",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G03",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G03",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G03",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G04",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G04",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G04",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G05",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G05",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G05",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G05",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G06",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G06",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G06",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G06",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G07",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G07",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G07",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G07",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G08",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G08",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G08",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G08",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G09",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G09",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G09",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G09",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G10",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G10",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G10",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G10",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G11",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G11",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G11",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G11",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G12",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G12",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G12",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G12",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G13",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G13",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G13",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G13",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G14",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G14",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G14",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G14",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G15",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G15",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G15",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G15",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G16",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G16",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G16",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G16",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G17",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G17",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G17",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G17",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G18",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G18",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G18",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G18",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G19",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G19",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G19",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G19",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G20",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G20",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G20",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G20",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G21",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G21",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G21",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G21",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G22",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G22",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G22",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G22",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G23",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G23",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G23",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G23",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G24",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G24",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G24",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G24",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B01",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B01",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B01",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B01",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B02",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B02",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B02",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B02",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B03",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B03",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B03",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B03",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B04",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B04",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B04",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B05",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B05",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B05",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B05",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B06",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B06",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B06",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B06",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B07",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B07",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B07",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B07",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B08",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B08",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B08",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B08",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B09",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B09",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B09",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B09",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B10",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B10",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B10",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B10",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B11",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B11",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B11",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B12",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B12",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B12",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B12",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B13",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B13",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B13",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B13",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B15",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B15",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B15",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B15",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B16",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B16",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B16",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B17",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B17",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B17",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B17",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B18",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B18",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B18",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B18",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B19",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B19",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B19",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B19",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B20",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B20",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B20",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B20",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B21",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B21",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B21",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B21",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B22",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B22",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B22",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B22",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B23",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B23",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B23",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B23",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B25",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B25",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B25",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B25",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B26",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B26",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B26",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B26",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B27",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B27",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B27",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B27",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B28",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B28",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B28",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B28",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B29",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B30",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B30",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B30",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B30",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B31",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B31",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B31",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B31",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B32",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B32",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B32",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B32",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B33",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B33",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B33",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B33",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B34",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B35",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B35",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B35",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B35",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B36",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B36",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B36",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B36",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U01",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U01",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U01",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U02",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U02",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U02",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U03",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U03",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U03",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U05",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U05",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U05",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U06",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U06",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U07",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U07",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U08",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U08",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U09",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U09",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U10",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U10",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U11",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U11",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U11",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U14",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U15",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U15",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U15",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G25",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G25",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G25",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G25",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G26",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G26",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G26",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G26",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G27",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G27",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G27",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G27",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G28",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G28",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G28",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G28",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G29",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G29",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G29",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G29",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G30",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G30",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G30",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G30",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G31",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G31",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G31",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G31",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G32",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G32",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G32",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G32",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G33",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G33",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G33",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G33",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G34",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G34",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G34",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G34",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G35",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G35",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G35",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G35",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G36",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G36",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G36",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G36",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G37",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G37",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G37",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G37",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G38",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G38",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G38",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G38",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G39",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G39",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G39",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G39",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B37",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B37",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B37",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B37",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B38",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B38",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B38",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B38",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B39",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B39",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B39",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B39",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B40",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B40",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B40",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B40",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B41",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B41",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B41",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B41",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B42",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B42",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B42",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B42",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B43",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B43",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B43",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B43",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B44",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B44",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B44",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B45",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B45",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B45",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B45",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B46",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B46",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B46",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B46",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B47",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B47",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B47",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B48",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B48",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B48",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B48",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B50",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B50",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B50",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B50",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B51",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B52",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B52",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B52",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B52",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B53",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B53",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B53",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B53",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B54",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B54",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B54",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B54",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B55",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B55",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B55",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B55",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B56",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B56",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B56",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B56",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B57",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B57",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B57",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B57",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B58",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B58",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B58",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B58",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B59",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B59",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B59",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B59",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B60",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B60",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B60",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B60",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U16",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U16",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U16",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U17",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U18",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U18",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U18",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U19",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U19",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U20",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U20",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U21",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U21",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U22",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U22",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U23",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U23",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U23",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U24",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U24",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U24",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U25",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U25",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U25",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U26",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U26",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U26",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U27",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U27",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U27",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U28",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U28",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U28",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U29",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U29",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U29",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U30",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U30",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U30",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U31",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U31",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U31",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U32",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U32",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U33",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U33",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U34",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U34",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U35",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U35",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U36",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U36",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U37",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U37",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U38",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U38",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U38",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U39",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U39",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U39",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U40",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U40",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U40",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U41",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U41",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U41",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U42",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U42",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U42",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U43",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U43",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U43",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U44",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U44",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U44",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G42",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G42",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G42",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G42",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B65",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B65",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B65",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B65",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U46",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U46",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U45",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U45",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U45",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G43",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G43",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G43",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G43",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B66",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B66",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B66",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B66",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G40",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G40",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G40",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G40",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B62",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B62",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B62",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G41",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G41",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G41",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G41",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G44",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G44",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G44",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G44",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B64",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B64",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B64",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U47",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U47",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U47",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U48",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U48",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U48",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B67",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B67",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B67",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B67",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B68",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B68",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B68",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B68",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B69",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B69",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B69",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B70",
+       "split": "train",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B70",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B70",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B70",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U49",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U49",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U49",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U51",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U51",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U51",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B71",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B71",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B71",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B71",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G45",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G45",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G45",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "G45",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B72",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B72",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B72",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B72",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "label",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "B73",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U50",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U50",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      },
+      {
+       "id": "U50",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "not graded: query"
+      }
+     ],
+     "used": {
+      "calls": 24,
+      "tokens": 0,
+      "credits": 0.0,
+      "minutes": 0.85,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0,
+      "retries": 12
+     }
+    }
+   },
+   "staged": {},
+   "stopped": "",
+   "held": [],
+   "set_aside": [],
+   "second_model": "the same as the first",
+   "effort": "the service's default",
+   "checks_version": "c5",
+   "gate_key": "ad5468c8052b",
+   "gate": false,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 400,
+    "tokens": 1500000,
+    "credits": 20.0,
+    "used_minutes": 0.85,
+    "used_calls": 24,
+    "used_tokens": 0,
+    "est_tokens": 186904,
+    "used_credits": 0.0
+   }
+  },
+  {
+   "run": "47478145031",
+   "at": "2026-12-05T04:21:03Z",
+   "mode": "golden",
+   "requested_model": "auto",
+   "models": [
+    "gpt-6-luna",
+    "mai-code-2-flash"
+   ],
+   "prompt_version": "j8",
+   "golden": {
+    "b15": {
+     "batch": 15,
+     "scores": {
+      "test": {
+       "label": {
+        "agree": 0.9565,
+        "n": 92,
+        "cannot_tell_agree": 0.9167,
+        "cannot_tell_n": 24,
+        "pass_precision": 0.9643,
+        "passes": 56,
+        "false_passes": [
+         "U26",
+         "U27"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9891,
+        "n": 92,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 83,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9891,
+        "n": 92,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 11,
+        "pass_precision": 1.0,
+        "passes": 71,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9239,
+        "n": 92,
+        "cannot_tell_agree": 0.7273,
+        "cannot_tell_n": 11,
+        "pass_precision": 0.9726,
+        "passes": 73,
+        "false_passes": [
+         "B61",
+         "U42"
+        ]
+       }
+      },
+      "train": {
+       "label": {
+        "agree": 0.9342,
+        "n": 76,
+        "cannot_tell_agree": 0.9231,
+        "cannot_tell_n": 13,
+        "pass_precision": 1.0,
+        "passes": 45,
+        "false_passes": []
+       },
+       "one_fact": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 69,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9868,
+        "n": 76,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 5,
+        "pass_precision": 1.0,
+        "passes": 63,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9737,
+        "n": 76,
+        "cannot_tell_agree": 0.8333,
+        "cannot_tell_n": 6,
+        "pass_precision": 0.9839,
+        "passes": 62,
+        "false_passes": [
+         "U13"
+        ]
+       }
+      },
+      "all": {
+       "label": {
+        "agree": 0.9464,
+        "n": 168,
+        "cannot_tell_agree": 0.9189,
+        "cannot_tell_n": 37,
+        "pass_precision": 0.9802,
+        "passes": 101,
+        "false_passes": [
+         "U26",
+         "U27"
+        ]
+       },
+       "one_fact": {
+        "agree": 0.9881,
+        "n": 168,
+        "cannot_tell_agree": null,
+        "cannot_tell_n": 0,
+        "pass_precision": 1.0,
+        "passes": 152,
+        "false_passes": []
+       },
+       "faithful": {
+        "agree": 0.9881,
+        "n": 168,
+        "cannot_tell_agree": 1.0,
+        "cannot_tell_n": 16,
+        "pass_precision": 1.0,
+        "passes": 134,
+        "false_passes": []
+       },
+       "chain": {
+        "agree": 0.9464,
+        "n": 168,
+        "cannot_tell_agree": 0.7647,
+        "cannot_tell_n": 17,
+        "pass_precision": 0.9778,
+        "passes": 135,
+        "false_passes": [
+         "U13",
+         "B61",
+         "U42"
+        ]
+       }
+      }
+     },
+     "gate": true,
+     "misses": [
+      {
+       "id": "G14",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The excerpt presents clean patch application as a check result, not a claim sourced from documentation.)"
+      },
+      {
+       "id": "B14",
+       "split": "train",
+       "verdict": "one_fact",
+       "expected": "fail",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (The 8.0 figure is presented without a unit.)"
+      },
+      {
+       "id": "B23",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D11.6 includes a 1,200 MHz GPU step, contradicting the line's stated 1,100 MHz maximum.)"
+      },
+      {
+       "id": "B24",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt does not hold the line's software-only finding; it attributes hardware ray tracing to Qualcomm.)"
+      },
+      {
+       "id": "B28",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt gives the count but does not show that it was read from code or documentation.)"
+      },
+      {
+       "id": "U04",
+       "split": "train",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "The excerpt attributes the measured gain to a Fold 7, not an 8 Elite device."
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The excerpt does not include the measurement or identify its device.)"
+      },
+      {
+       "id": "U12",
+       "split": "train",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The provided excerpt does not contain the measured result.)"
+      },
+      {
+       "id": "U13",
+       "split": "train",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "No candidate gives a contrary page-size result for this model."
+      },
+      {
+       "id": "B37",
+       "split": "test",
+       "verdict": "faithful",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The source gives 17.4 ms for v1.2.4, not 17.9 ms."
+      },
+      {
+       "id": "B37",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "D12.37 gives the same reversed pair with 17.4 ms, contradicting 17.9 ms."
+      },
+      {
+       "id": "B49",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second fail (D12.9 records the same Mesa action on 20 January.)"
+      },
+      {
+       "id": "B50",
+       "split": "test",
+       "verdict": "one_fact",
+       "expected": "pass",
+       "got": "fail",
+       "reason": "The two timings lack units in the line."
+      },
+      {
+       "id": "B54",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "split: first pass, second cannot tell (The candidate covers upstream Mesa 64 lanes, not Banners-Turnip's 128-on test setting.)"
+      },
+      {
+       "id": "B58",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt reports that no APK was found but does not identify a documentation source."
+      },
+      {
+       "id": "B60",
+       "split": "test",
+       "verdict": "label",
+       "expected": "pass",
+       "got": "cannot tell",
+       "reason": "The excerpt quotes a game note but does not establish a documentation origin."
+      },
+      {
+       "id": "B61",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "fail",
+       "got": "pass",
+       "reason": "A candidate confirms the switch disables NTSYNC at the referenced PR."
+      },
+      {
+       "id": "U25",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "A candidate says the Banners A8xx stack raises it to 64 KiB."
+      },
+      {
+       "id": "U26",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The DXGI probe is a project run on the owner's phone."
+      },
+      {
+       "id": "U27",
+       "split": "test",
+       "verdict": "label",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The Present test is a project probe run on the owner's phone."
+      },
+      {
+       "id": "U39",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "fail",
+       "reason": "A candidate says V38 may still run 128-wide waves, contrary to the commit state."
+      },
+      {
+       "id": "U42",
+       "split": "test",
+       "verdict": "chain",
+       "expected": "cannot tell",
+       "got": "pass",
+       "reason": "The matching candidate repeats the owner's status-0 cap pair."
+      }
+     ],
+     "used": {
+      "calls": 24,
+      "tokens": 0,
+      "credits": 8.474,
+      "minutes": 13.49,
+      "tokens_per_line": "-",
+      "tokens_per_verdict": "-",
+      "credits_per_line": 0.0504,
+      "retries": 0
+     }
+    }
+   },
+   "staged": {},
+   "stopped": "",
+   "held": [],
+   "set_aside": [],
+   "second_model": "the same as the first",
+   "effort": "the service's default",
+   "checks_version": "c6",
+   "gate_key": "cd4c3549ce8c",
+   "gate": true,
+   "budget": {
+    "minutes": 60.0,
+    "calls": 400,
+    "tokens": 1500000,
+    "credits": 20.0,
+    "used_minutes": 13.49,
+    "used_calls": 24,
+    "used_tokens": 0,
+    "est_tokens": 221401,
+    "used_credits": 8.474
+   }
   }
  ]
 }

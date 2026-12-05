@@ -34,7 +34,8 @@ FIXED_FOLDERS: Tuple[Tuple[str, bool], ...] = (
 )
 # Not banana/: any pushed file under it starts a full Banana Native build, and an index changes with the chain.
 # Machine-written folders: their top level is indexed (FIXED_FOLDERS), not every generated file.
-GENERATED = (("research", "pool"), ("expert", "tools"), ("chain-inbox", "judge"))
+GENERATED = (("research", "pool"), ("expert", "tools"), ("chain-inbox", "judge"),
+             ("chain-inbox", "rejected-data"))
 SUFFIXES = (".md", ".json", ".txt", ".tsv", ".log")
 QUEUE_NAME = "CHAIN-QUEUE.json"
 # DIGEST.md: the source pool rewrites it every day; an index of it would be out of date after every run
@@ -323,8 +324,9 @@ class Index:
                f"{count[READY]} ready to fold in, {count[NEEDS_LABEL]} need a label first, "
                f"{count[STAGED]} staged in `chain-inbox/` (read, waiting to be folded in), "
                f"{count[NOTHING]} hold nothing to fold in.",
-               "- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other "
-               "hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead]."]
+               "- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] "
+               "another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or "
+               "documentation, [vendor], [report], [inferred], [lead]."]
         if not deep:
             out.append("- This index covers the files directly in this folder; each subfolder has its own.")
         if uncited:

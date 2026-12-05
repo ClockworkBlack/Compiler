@@ -16,9 +16,10 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Optional, Tuple
 
-CHECKS_VERSION = "c5"    # c2: the label check reads the best-matching row; c3: units written out in words;
+CHECKS_VERSION = "c6"    # c2: the label check reads the best-matching row; c3: units written out in words;
                          # c4 (5 Dec): [F7] on another person's Fold 7 needs the line to say whose;
-                         # c5 (5 Dec): [F7] the owner's phone only, [F7-other] another Fold 7, [8E] not a Fold 7
+                         # c5 (5 Dec): [F7] the owner's phone only, [F7-other] another Fold 7, [8E] not a Fold 7;
+                         # c6 (5 Dec): [doc] on a hardware figure from a bare table that names no document
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 
 # Units of measure only: a word after a figure ("15 steps", "660 tests") is a count's noun, not a unit, and a line
@@ -45,6 +46,13 @@ F7_LABEL = re.compile(r"\[F7\b[^\]]*\]")
 F7_OWN = re.compile(r"\[F7(?!-other)\b[^\]]*\]")
 OWN_WORDS = re.compile(r"the owner's|this phone|the phone's own|its own log|\bf7 doctor\b|the 1 Dec(?:ember)? log|"
                        r"the 2 Dec(?:ember)? log|the DirectX 12 probe", re.I)
+# A figure about hardware: a number with a unit of clock, rate, size, power, time, frame rate or temperature.
+HW_FIGURE = re.compile(r"\d[\d,.]*\s*(?:(?:–|-|to)\s*[\d,.]+\s*)?(?:MHz|GHz|GB/s|GB|MB|GiB|MiB|KiB|mW|W|mAh|ms|fps|°C|"
+                       r"nJ|V)(?![A-Za-z])")
+# Words that name a document or code a figure was read in.
+DOC_WORDS = re.compile(r"kernel|source|datasheet|spec(?:ification)?s?\b|page|release|notes?\b|commit|\bcode\b|header|"
+                       r"manifest|documentation|document|says|wiki|calendar|readme|changelog|`[^`]+`|"
+                       r"\.(?:c|h|py|kt|xml|json|ini|cfg|dtsi?)\b", re.I)
 STALE_WORDS = re.compile(r"\b(untested|unchecked|unknown|unread|not (?:yet )?(?:read|tested|measured|checked|known|"
                          r"published|found|merged|released)|only one|the only|only by|by elimination|no \w+ (?:was|"
                          r"were|has been) (?:found|published|released)|none (?:is|was) (?:merged|released)|"
@@ -176,6 +184,11 @@ def check(line: str, label: str, source: str, candidates: List[Dict[str, str]]) 
         elif want == "8E" and "F7-other" not in labels_here and theirs and not (seen - {"F7-other", "F7"}):
             out["label"] = ("veto", f"script: the source gives this figure as another Fold 7's ({f7[0]}): "
                                     f"[F7-other], not [8E]")
+    # label: [doc] on a hardware figure whose excerpt is a bare table naming no document or code: a table in a report
+    # does not say where its figures came from (the judge's rule), so the label is unshown, not passed
+    if want == "doc" and HW_FIGURE.search(line) and src.strip() and not DOC_WORDS.search(src) \
+            and all(r.strip().startswith("|") for r in src.splitlines() if r.strip()):
+        out["label"] = ("veto", "script: [doc] on a hardware figure from a table that names no document it was read in")
     # chain: a line that calls something untested or unknown, beside a chain line on the same thing that records it
     m = STALE_WORDS.search(line)
     if m and candidates:

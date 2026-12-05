@@ -4,8 +4,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 4; cited by the chain: 4; not cited: 0.
 - Sections: 21; in the chain: 18; not cited yet: 3.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 0 ready to fold in, 0 need a label first, 3 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue kit/wine`): 0 ready to fold in, 3 need a label first, 0 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
 
@@ -58,7 +58,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Get it | **not cited yet**; staged as NXD1 |
-| Run it in GameNative | **not cited yet**; staged as NYD1, NYD2, NYD3, NYD4 |
+| Get it | **not cited yet** |
+| Run it in GameNative | **not cited yet** |
 | Reading the summary | D15.4, M15.4 |
-| How it is built | **not cited yet**; staged as NXD2, NXD3 |
+| How it is built | **not cited yet** |

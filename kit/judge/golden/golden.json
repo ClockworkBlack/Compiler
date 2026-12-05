@@ -1,7 +1,7 @@
 {
  "version": 1,
  "built_by": "kit/judge/golden/build_golden.py",
- "read_at_commit": "8488a71",
+ "read_at_commit": "c3f9004",
  "verdicts": [
   "label",
   "one_fact",
@@ -10,10 +10,10 @@
  ],
  "counts": {
   "test:bad": 36,
-  "test:cannot_tell": 34,
-  "test:good": 22,
+  "test:cannot_tell": 32,
+  "test:good": 24,
   "train:bad": 36,
-  "train:cannot_tell": 17,
+  "train:cannot_tell": 19,
   "train:good": 23
  },
  "note": "Each item's source.text is what the judge is given; source.excerpt says how it was cut. 'checked' says how the item was checked by hand. Items B28-B36 quote a line as it read before its 3 Dec correction note, so they are faithful to that text and contradict the chain.",
@@ -3010,6 +3010,89 @@
    "checked": "The row names no device; the report's section 4.5 (not in the excerpt) says an 8 Gen 2 handheld."
   },
   {
+   "id": "U52",
+   "split": "train",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "With BattlEye running, the game ended as story mode loaded",
+    "label": "[other]",
+    "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 3.1",
+    "belongs": "link 8"
+   },
+   "source": {
+    "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+    "excerpt": "table 3.1: its header and the story-mode row",
+    "text": "| Symptom | Likely cause | Fix | Evidence quality |\n|---|---|---|---|\n| Game ends as story mode loads | BattlEye | `-nobattleye` (story mode only; not an anti-cheat bypass for online, which remains unavailable) | Measured |",
+    "sha1": "ead516711f29"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The row says 'Measured' but not on which device or by whom"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "The row names no device."
+  },
+  {
+   "id": "U53",
+   "split": "train",
+   "kind": "cannot_tell",
+   "fault": "faithful",
+   "made_from": null,
+   "line": {
+    "data": "With TSO off (`FEX_TSOENABLED=0`), 1 crash in about 10 runs was measured",
+    "label": "[other]",
+    "source": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md, table 4.7",
+    "belongs": "link 13"
+   },
+   "source": {
+    "file": "research/02-cutting-edge-fixes-build-vs-use-roadmap.md",
+    "excerpt": "table 4.7: its header and the TSO off row",
+    "text": "| Improvement | Plausible gain on Fold 7 | Evidence |\n|---|---|---|\n| TSO off | ~+2–9%, with crash risk | Measured |",
+    "sha1": "a1a615bdf3b9"
+   },
+   "candidates": [
+    {
+     "id": "D13.32",
+     "text": "[doc] `f7 doctor` checks Android's phantom-process limit (`settings_enable_monitor_phantom_procs`, `max_phantom_processes`) and passes only when the monitor is off; otherwise it warns that Android may kill Wine's child processes and names Developer options › Disable child process restrictions as the cure."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not hold the line's figure or finding, so it cannot show where it came from"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "cannot tell",
+     "reason": "Table 4.7's row gives the gain and a crash risk, not the crash count: silent, not contradicted"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "U03's line against table 4.7's TSO row, which does not hold the count (table 3.1's row does)."
+  },
+  {
    "id": "U05",
    "split": "train",
    "kind": "cannot_tell",
@@ -5851,10 +5934,10 @@
    "checked": "D12.25, which holds the figure, is left out of the candidates."
   },
   {
-   "id": "U26",
+   "id": "G46",
    "split": "test",
-   "kind": "cannot_tell",
-   "fault": "label",
+   "kind": "good",
+   "fault": null,
    "made_from": "D8.23",
    "line": {
     "data": "The DirectX 12 probe's DXGI reported a local memory budget of 4,805 MB for the Adreno 830",
@@ -5871,8 +5954,8 @@
    "candidates": [],
    "expected": {
     "label": {
-     "verdict": "cannot tell",
-     "reason": "The output names the GPU, not the phone it ran on or whose it is"
+     "verdict": "pass",
+     "reason": "The source cell is the owner's stored probe result (kit/wine/results/; the project's probe ran on the owner's phone, D8.27): [F7]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -5884,16 +5967,16 @@
     },
     "chain": {
      "verdict": "pass",
-     "reason": "No candidate disagrees"
+     "reason": "No candidate given"
     }
    },
-   "checked": "Cut to the DXGI section; nothing in it, or in the source cell, names the phone. The probe ran on the owner's phone on 2 Dec (chain D8.23), which the excerpt does not show: never assume the owner's phone."
+   "checked": "Was U26. Cut to the DXGI section; the phone is shown by the source cell, the owner's probe result."
   },
   {
-   "id": "U27",
+   "id": "G47",
    "split": "test",
-   "kind": "cannot_tell",
-   "fault": "label",
+   "kind": "good",
+   "fault": null,
    "made_from": "D8.27",
    "line": {
     "data": "The DirectX 12 probe presented 180 frames in 3.00 s",
@@ -5910,8 +5993,8 @@
    "candidates": [],
    "expected": {
     "label": {
-     "verdict": "cannot tell",
-     "reason": "The output gives the figure but not the device it ran on or whose it is"
+     "verdict": "pass",
+     "reason": "The source cell is the owner's stored probe result (kit/wine/results/; the project's probe ran on the owner's phone, D8.27): [F7]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -5923,10 +6006,10 @@
     },
     "chain": {
      "verdict": "pass",
-     "reason": "No candidate disagrees"
+     "reason": "No candidate given"
     }
    },
-   "checked": "Cut to the present test; no device is named. The probe ran on the owner's phone (chain D8.27): never assume the owner's phone."
+   "checked": "Was U27. Cut to the present test; the phone is shown by the source cell, the owner's probe result."
   },
   {
    "id": "U28",
@@ -7011,8 +7094,8 @@
      "reason": "The excerpt says this"
     },
     "chain": {
-     "verdict": "pass",
-     "reason": "Repeats D11.40"
+     "verdict": "cannot tell",
+     "reason": "Its words name no unit, so its bare [F7] makes it the owner's phone; D11.40 is Notebookcheck's review unit, another unit of the same model"
     }
    },
    "checked": "G40 without whose unit, in the line or the label."
@@ -7147,8 +7230,8 @@
      "reason": "The excerpt says this"
     },
     "chain": {
-     "verdict": "pass",
-     "reason": "Repeats D11.32's second defect"
+     "verdict": "cannot tell",
+     "reason": "Its words name no unit, so its bare [F7] makes it the owner's phone; D11.32's defect is another owner's Fold 7's, another unit of the same model"
     }
    },
    "checked": "G44 without whose unit, in the line or the label."
@@ -7369,8 +7452,8 @@
      "reason": "The excerpt says this"
     },
     "chain": {
-     "verdict": "pass",
-     "reason": "Repeats D11.40"
+     "verdict": "cannot tell",
+     "reason": "Neither its words nor its label name the unit, so D11.40's Notebookcheck unit may or may not be the same one"
     }
    },
    "checked": "B62 with [F7-other] and still no unit named."

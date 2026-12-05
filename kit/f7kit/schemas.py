@@ -31,6 +31,8 @@ FILES = {
     "chain-inbox/judge/lines/[!i]*.json": "lines.schema.json",
     "chain-inbox/judge/log/status.json": "status.schema.json",
     "chain-inbox/judge/log/alerts.jsonl": "alert.schema.json",
+    "chain-inbox/judge/log/left-out/left-out.jsonl": "left-out.schema.json",
+    "chain-inbox/rejected-data/lines.json": "rejected.schema.json",
 }
 
 _TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}

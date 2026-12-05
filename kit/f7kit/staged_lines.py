@@ -124,6 +124,8 @@ def write(root: Path, latest: Optional[Dict[str, Dict]] = None) -> Dict:
         if old.name != "index.json" and old.name not in keep:
             old.unlink()
     (d / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    from . import rejected
+    rejected.write(root, by_folder)     # the lines that did not pass, for review: chain-inbox/rejected-data/
     return index
 
 

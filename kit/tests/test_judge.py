@@ -164,16 +164,23 @@ class GoldenTest(unittest.TestCase):
     def test_the_golden_set_has_its_shape(self):
         golden = judge.load_golden(ROOT)
         self.assertGreaterEqual(len(golden), 120)          # the owner's floor, 4 Dec
-        self.assertEqual(len(golden), 168)                  # 143 on 4 Dec; 25 added 5 Dec (U17, the Fold 7 labels)
+        self.assertEqual(len(golden), 170)                  # 143 on 4 Dec; 27 added 5 Dec (U17, the Fold 7 labels)
         test = [g for g in golden if g.split == "test"]
-        self.assertEqual(sorted(g.kind for g in test).count("good"), 22)
+        self.assertEqual(sorted(g.kind for g in test).count("good"), 24)
         self.assertEqual(sorted(g.kind for g in test).count("bad"), 36)
-        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 34)
+        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 32)
         # enough test items for the gate: each question has at least 13 items whose right answer is not "pass"
         for v in judge.VERDICTS:
             self.assertGreaterEqual(sum(1 for g in test if g.expected[v] != judge.PASS), 7 if v == "one_fact" else 9, v)
         unsure = [g for g in golden if any(v == judge.UNSURE for v in g.expected.values())]
-        self.assertEqual(sorted(g.id for g in unsure), sorted(g.id for g in golden if g.kind == "cannot_tell"))
+        # three label faults also teach the chain question: their words name no unit, so their wrong label names it,
+        # and the chain's line is another unit of the same model (cannot tell); no other bad item has a cannot tell
+        mixed = {"B62", "B64", "B69"}
+        self.assertEqual(sorted(g.id for g in unsure if g.kind != "cannot_tell"), sorted(mixed))
+        for g in golden:
+            if g.id in mixed:
+                self.assertEqual((g.kind, g.fault, g.expected["label"], g.expected["chain"]),
+                                 ("bad", "label", judge.FAIL, judge.UNSURE), g.id)
         self.assertTrue(all(g.expected["one_fact"] != judge.UNSURE for g in golden))
         for g in golden:
             self.assertTrue(g.source_text.strip(), g.id)
@@ -193,7 +200,7 @@ class GoldenTest(unittest.TestCase):
             if g.kind == "cannot_tell":
                 self.assertEqual(g.expected[g.fault], judge.UNSURE, g.id)
         counts = {v: sum(1 for g in golden if g.kind == "cannot_tell" and g.fault == v) for v in judge.VERDICTS}
-        self.assertEqual(counts, {"label": 21, "one_fact": 0, "faithful": 16, "chain": 14})
+        self.assertEqual(counts, {"label": 20, "one_fact": 0, "faithful": 17, "chain": 14})
 
     def test_scores_count_cannot_tell_both_ways(self):
         golden = judge.load_golden(ROOT)
@@ -231,6 +238,14 @@ class RunTest(Sandbox):
         self.assertTrue([d for d in decisions if d["kind"] == "golden"])   # the misses are logged
         runs = json.loads((self.tmp / "chain-inbox/judge/runs.json").read_text(encoding="utf-8"))["runs"]
         self.assertEqual(len(runs), 1)
+
+    def test_a_model_the_service_does_not_offer_stops_the_run_at_once(self):
+        gone = judge.Reply(ok=False, error="cli", message='Execution failed: Model "gpt-6-luna" is not available.')
+        fb = judge.FakeBackend(replies=[gone] * 50)
+        rec = self.run_judge(fb)
+        self.assertEqual(len(fb.prompts), 1)
+        self.assertIn("the model gpt-6-luna is not available", rec["stopped"])
+        self.assertFalse(rec["gate"])
 
     def test_a_bad_reply_is_retried_once_then_cannot_tell(self):
         items = [judge.Item(id="X1", data="d", label="[doc]", source_text="s", candidates=[])]
@@ -407,7 +422,29 @@ class PrecisionTest(Sandbox):
         self.assertIn("that is not a Fold 7", rules)
         self.assertIn("(even when the line says whose: that is [F7-other])", rules)
         self.assertIn("says nothing by itself about where it came from", rules)
-        self.assertEqual(judge.PROMPT_VERSION, "j7")
+        self.assertIn("never pass and never fail, whatever the label", rules)
+        self.assertIn("its own tables, lists, plans and findings are not documentation", rules)
+        self.assertIn("research/12-fold7-heat-fix/logs/", rules)
+        self.assertIn("a line the chain does not cover yet passes", rules)
+        self.assertIn("never another item's", rules)
+        self.assertEqual(judge.PROMPT_VERSION, "j8")
+
+    def test_doc_on_a_bare_hardware_table_is_doubted(self):
+        from f7kit import linechecks
+        table = ("| GPU step | DDR request | About |\n|---|---|---|\n| 734 MHz | 3,187 | 51 GB/s |\n"
+                 "| 607–660 MHz | 2,092 | 34 GB/s |")
+        line = "At GPU steps of 607–660 MHz the memory bus gives about 34 GB/s"
+        self.assertEqual(linechecks.check(line, "[doc]", table, [])["label"][0], "veto")
+        # the same rows, read from a named document or code, are left to the judge
+        for named in ("Read from the kernel's devicetree:\n" + table, table + "\n| from `a8xx.dtsi` | | |",
+                      "Samsung's specification page:\n" + table):
+            self.assertEqual(linechecks.check(line, "[doc]", named, [])["label"][0], "", named[:30])
+        # prose, another label, or a figure with no hardware unit: not this check's case
+        self.assertEqual(linechecks.check(line, "[doc]", "At 607–660 MHz the bus gives about 34 GB/s.", [])["label"][0],
+                         "")
+        self.assertEqual(linechecks.check(line, "[inferred]", table, [])["label"][0], "")
+        self.assertEqual(linechecks.check("Mesa 26.1.0 has 39 names", "[doc]", "| Mesa | 26.1.0 | 39 |", [])["label"][0],
+                         "")
 
     def test_combine(self):
         from f7kit.linechecks import combine
@@ -458,7 +495,7 @@ class PrecisionTest(Sandbox):
         self.n = 2
         second = self.run_judge(fb)
         self.assertTrue(second["gate"])
-        self.assertEqual(second["golden"]["b5"]["reused_from"], "r1")
+        self.assertEqual(second["golden"][judge.config(ROOT)["variant"]]["reused_from"], "r1")
         golden_calls = [c for c in judge.Log(self.tmp, "x", "fake").read("calls")[calls:]
                         if c["kind"].startswith("golden")]
         self.assertEqual(golden_calls, [])
@@ -566,7 +603,8 @@ class StagerTest(Sandbox):
                               "label": e["label"] if expected_ok else "[lead]"} for e in g["expected"]]
                 else:
                     lines = [{"data": f"A figure of 41.5 °C from {s['heading']}", "label": "[F7]"}]
-                out.append({"ref": s["ref"], "lines": lines})
+                out.append({"ref": s["ref"], "lines": lines,
+                            "left_out": [{"fact": "Thermal status 2 came after 9 minutes", "why": "already known (D5.2)"}]})
             return judge.Reply(text=json.dumps({"sections": out}), model="fake", input_tokens=10, output_tokens=5)
         fb = judge.FakeBackend()
         fb.call = call
@@ -581,6 +619,47 @@ class StagerTest(Sandbox):
             self.stager.check_lines({"sections": [{"ref": "S1", "lines": [{"data": "x", "label": "[F8]"}]}]}, ["S1"])
         with self.assertRaises(judge.ReplyError):
             self.stager.check_lines({"sections": []}, ["S1"])
+
+    def test_what_the_stager_left_out_is_logged_and_shown(self):
+        from f7kit import leftout, schemas
+        rec = self.stager.run(self.tmp, self.answer(), "fake", "s1", judge.Budget(), slices=1, chain=CHAIN)
+        name = rec["slices"][0]["slice"]
+        recs = leftout.read(self.tmp)
+        self.assertEqual({r["where"] for r in recs}, {leftout.GATE, name})
+        self.assertTrue(all(r["reported"] and r["left_out"][0]["why"] == "already known (D5.2)" for r in recs))
+        d = self.tmp / leftout.DIR
+        page = (d / f"{name}.md").read_text(encoding="utf-8")
+        self.assertIn("Left out: Thermal status 2 came after 9 minutes", page)
+        readme = (d / "README.md").read_text(encoding="utf-8")
+        self.assertIn("- already known: ", readme)
+        self.assertTrue((d / "stager-gate.md").is_file())
+        shutil.copytree(ROOT / schemas.SCHEMAS, self.tmp / schemas.SCHEMAS, dirs_exist_ok=True)
+        self.assertEqual(schemas.validate_all(self.tmp).get("chain-inbox/judge/log/left-out/left-out.jsonl"), [])
+
+    def test_a_reply_without_a_left_out_list_or_with_a_bad_one_is_kept_in_the_open(self):
+        from f7kit import leftout
+        left, cut = {}, {}
+        long = "a 41.5 °C reading " * 30
+        got = self.stager.check_lines({"sections": [{"ref": "S1", "lines": [{"data": long, "label": "[F7]"}]},
+                                                    {"ref": "S2", "lines": [], "left_out": ["a plan", {"x": 1}]}]},
+                                      ["S1", "S2"], left, cut)
+        self.assertEqual(len(got["S1"][0]["data"]), 400)
+        self.assertEqual(cut["S1"], [long.strip()])
+        self.assertIsNone(left["S1"])                                     # not reported
+        self.assertEqual(left["S2"], [{"fact": "a plan", "why": ""}])     # a malformed entry dropped
+        self.assertEqual(leftout.reason_of("Already known (D5.3)"), "already known")
+        self.assertEqual(leftout.reason_of("because"), "other")
+        # a reply that fails the check is kept as received, and a later answer replaces it on the page
+        sec = {"ref": "S1", "file": "research/x.md", "heading": "H", "key": "research/x.md#H"}
+        log = judge.Log(self.tmp, "r", "fake", self.stager.PROMPT_VERSION)
+        leftout.record(self.tmp, leftout.no_answer(log, "stager slice", "sl", sec, 1, "m", "schema: bad", "{oops"))
+        page = (self.tmp / leftout.DIR / "sl.md")
+        leftout.write(self.tmp)
+        self.assertIn("{oops", page.read_text(encoding="utf-8"))
+        leftout.record(self.tmp, leftout.answered(log, "stager slice", "sl", sec, 1, [], [], 2, "m"))
+        leftout.write(self.tmp)
+        self.assertNotIn("{oops", page.read_text(encoding="utf-8"))
+        self.assertIn("Left out: nothing, says the stager", page.read_text(encoding="utf-8"))
 
     def test_the_gate_matches_label_and_figure(self):
         golden = [{"ref": "G1", "expected": [{"label": "[F7]", "figures": ["4421"], "words": []},

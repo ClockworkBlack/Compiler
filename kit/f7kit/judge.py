@@ -43,13 +43,20 @@ from .observe import Held, Overrun, Stop  # noqa: F401  (Stop is judge.Stop to t
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 ANSWERS = (PASS, FAIL, UNSURE)
-PROMPT_VERSION = "j7"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed;
+PROMPT_VERSION = "j8"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed;
                                # j4: the source cell given; j5: named devices count with their chip, an excerpt without
                                # the figure cannot show its origin, and the chain question first asks "the same thing?";
                                # j6 (5 Dec): [F7] fits another person's Fold 7 when the line says whose (the chain's rule,
                                # kept by the owner), and a bare table of device figures is not [doc] (golden U17);
                                # j7 (5 Dec): three device labels that never overlap, the owner's rule: [F7] the owner's
-                               # phone only, [F7-other] another person's Fold 7 saying whose, [8E] not a Fold 7
+                               # phone only, [F7-other] another person's Fold 7 saying whose, [8E] not a Fold 7; before its first run, from the
+                               # j6 run's misses (5 Dec): a bare hardware table is cannot tell, never fail, even as
+                               # [doc]; [doc] fits whatever an excerpt reads in a named document; each item alone; the
+                               # chain question takes the device from the line's words, then its label, and passes a
+                               # line no candidate gives the quantity of; j8 (5 Dec), from the j7 run's false passes
+                               # (U44, U45 in training): the report holding the excerpt is not documentation, so its
+                               # own table is not [doc]; and "the phone", its stored logs, f7 doctor and the project's
+                               # probes are the owner's Fold 7 (B17, B70 in training read them as unknown)
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
 GATE = 0.90                      # agreement needed on the test split, per verdict
 PROCEDURE = "p2"            # p1: one answer; p2: two answers for a pass, then the script checks (4 Dec)
@@ -72,7 +79,8 @@ RULES = """You grade staged research lines against their source. Do not use any 
 everything you need is in this message. Reply with one JSON object and nothing else.
 
 For every item give four verdicts, each "pass", "fail" or "cannot tell", with one short sentence of reason \
-(under 30 words). Judge each verdict on its own.
+(under 30 words). Judge each verdict on its own: a cannot tell in one says nothing about the others. Judge each \
+item on its own: use only that item's line, excerpt and candidates, never another item's.
 
 Each item gives the line, its label, "source" (where the line says it came from: the file and section it was \
 read from) and "source_excerpt" (the text read there).
@@ -86,7 +94,9 @@ label must say whose (naming the record counts). [8E] another device with the Fo
 hardware, the newer 8 Elite Gen 5 (Adreno 840) included; [doc] source code or documentation; [vendor] a maker's \
 claim; [report] someone else's report or test; [inferred] worked out, not measured; [lead] an unchecked lead; "-" a \
 line that records missing data. A named device counts with its known chip. A line with several labels: each must \
-fit the part it names. A figure the excerpt ties to the owner's phone, its logs or the owner's runs is [F7]; so is a \
+fit the part it names. In this project "the phone", "this phone", "the phone's own" and "the owner's phone" mean \
+the owner's Fold 7, and so do its stored logs (any file under research/12-fold7-heat-fix/logs/), `f7 doctor` and \
+the project's own probes and runs: a figure the excerpt or the source cell ties to any of these is [F7], and so is a \
 figure read from a log file or record the source names as the owner's Fold 7's. pass: the excerpt ties the figure to \
 the label's origin. fail: the excerpt ties the figure to another origin: [F7] on another person's Fold 7's figure \
 (even when the line says whose: that is [F7-other]), [F7-other] on the owner's phone's figure, [8E] on a Fold 7's \
@@ -95,9 +105,14 @@ says whose. cannot tell: the excerpt gives the figure but not what decides the l
 was read, measured or worked out); never assume the owner's phone for such a figure. A table, list or figure in a \
 report says nothing by itself about where it came from: for a figure about hardware or a device (a clock, \
 bandwidth, power, temperature, frame rate, timing, capacity, a version a device runs) the excerpt must name the \
-device it ran on or the source it was read in, or show the working; when it names none of these, cannot tell, \
-whatever the label. Only a claim about what code or a document itself says or does \
-(a project's code, commits, settings, release notes, calendar, licence) can be [doc] from its subject. Also cannot \
+device it ran on or the document it was read in, or show the working; when it names none of these, the label \
+verdict is cannot tell, never pass and never fail, whatever the label: a hardware figure can come from a document \
+(a kernel source, a datasheet), so even [doc] is unshown there, not wrong. The report or note the excerpt comes \
+from (the source cell) is only where the line was read, never the origin of its figure: its own tables, lists, plans \
+and findings are not documentation. [doc] fits a figure the excerpt says was read in some code or document (a quote \
+from it, a release page, a game note, a kernel source, a datasheet, a file of a project's code), and a claim about \
+what code or a document itself says or does (a project's code, commits, settings, release notes, calendar, licence) \
+shows its origin by its subject. Also cannot \
 tell when the excerpt does not hold the line's figure or finding at all, even if the line names a device or source.
 one_fact - from the line alone. pass: the line makes one claim: one quantity, finding or state, together with the \
 device, conditions, date, source and the figures that belong to that claim (a range, a pair measured together, a \
@@ -106,17 +121,21 @@ quantities or findings joined together), or a figure without its unit. Never "ca
 faithful - does the line say what the source excerpt says? fail: a figure, unit, device, date, condition or reason \
 differs from the excerpt. Leaving out detail is not a fail, and a missing unit is judged under one_fact. cannot \
 tell: the excerpt does not hold the figure (silent, cut off, or it only links elsewhere). Silence is never a fail.
-chain - compare with the candidate chain lines (the project's current, checked record). First decide, for each \
-candidate, whether it is about the same thing as the line: the same quantity or state, of the same device, driver, \
-game, version and setting, under the same conditions. fail: a candidate about the same thing says otherwise: \
+chain - compare with the candidate chain lines (the project's current, checked record). The line's device is the \
+one its words name; where they name no unit ("a Fold 7"), its label names it: a bare [F7] the owner's phone, \
+[F7-other] the unit the line or label names (none named: no particular unit). First decide, for each candidate, \
+whether it is about the same thing as the line: the same quantity or state, of the same device, driver, game, \
+version and setting, under the same conditions. Only a candidate about the same thing can make a fail. fail: a \
+candidate about the same thing says otherwise: \
 another figure, or another state (measured against untested, known against unknown, read against unread, published \
 against not found, moved or merged). A line with no date of its own states the present, so a candidate that records \
 a later state of the same thing makes it fail. A line that says something is untested, unchecked, unknown, unread, \
 not found, open, could not be confirmed, the only case, or known only by inference or elimination fails when a \
 candidate records it as tested, read, known, found or settled, or gives a second case. A fail stands even when \
 another candidate agrees with part of the line. pass: no candidate says otherwise, and either a candidate about the \
-same thing agrees (repeating a chain line is a pass) or no candidate gives the same quantity at all (sharing a \
-topic is not enough). cannot tell: no candidate is about the same thing, but some give the same quantity for \
+same thing agrees (repeating a chain line is a pass) or no candidate gives the line's quantity or state at all, for \
+any device: a line the chain does not cover yet passes, even when its candidates share its topic, device, driver \
+or source. cannot tell: only when no candidate is about the same thing but at least one gives the same quantity for \
 another device (another unit of the same model included), driver, game, version or setting, or a measurement of a \
 changing quantity taken at another time or under other conditions: agreement there neither confirms the line nor \
 contradicts it.
@@ -291,6 +310,11 @@ def _token_fields(obj, out: Optional[Dict[str, int]] = None) -> Dict[str, int]:
         for v in obj:
             _token_fields(v, out)
     return out
+
+
+# The service's answer to a model name it does not offer (Copilot CLI 1.0.121, 5 Dec 2026: "Execution failed: Model
+# "gpt-6-luna" is not available."; the names in its usage records are not all names it takes)
+MODEL_GONE = re.compile(r'Model "([^"]+)" is not available')
 
 
 class FakeBackend:
@@ -723,6 +747,12 @@ def call_batch(batch: List[Item], backend, log: Log, budget: Budget, s: Settings
             log.append("errors", {"run": log.run_id, "at": now(), "kind": status, "call": log.n_calls,
                                   "items": ids, "message": problem, "done": "stopped the run; the next run resumes"})
             raise Stop(status)
+        gone = MODEL_GONE.search(problem or "")
+        if gone:                     # every request would fail the same way: stop at the first
+            log.append("errors", {"run": log.run_id, "at": now(), "kind": "model", "call": log.n_calls,
+                                  "items": ids, "message": problem,
+                                  "done": "stopped the run: the service does not offer this model by that name"})
+            raise Stop(f"the model {gone.group(1)} is not available")
         if status == "timeout":
             log.append("errors", {"run": log.run_id, "at": now(), "kind": "timeout", "call": log.n_calls,
                                   "items": ids, "message": problem,
@@ -1099,7 +1129,7 @@ def find_candidates(chain: Chain, text: str, belongs: str) -> List[Dict[str, str
 def staged_files(root: Path) -> List[Path]:
     inbox = root / "chain-inbox"
     files = [p for p in inbox.rglob("*.md") if p.name not in SKIP_FILES and p != inbox / "README.md"
-             and "judge" not in p.relative_to(inbox).parts]
+             and not {"judge", "rejected-data"} & set(p.relative_to(inbox).parts)]
 
     def rank(p: Path) -> Tuple:
         name = p.relative_to(inbox).parts[0]

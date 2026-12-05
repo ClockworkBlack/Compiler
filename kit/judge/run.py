@@ -8,6 +8,7 @@
     python3 kit/judge/run.py claim --claim 3   # reserve the next 3 slices for Claude sessions (no service)
     python3 kit/judge/run.py lines    # chain-inbox/judge/lines/: every staged line as JSON (no service)
     python3 kit/judge/run.py find WORDS   # search those lines
+    python3 kit/judge/run.py leftout  # chain-inbox/judge/log/left-out/: what the stager left out (no service)
     python3 kit/judge/run.py validate # every judge file against its schema in kit/judge/schemas/
     python3 kit/judge/run.py holds --env-file "$GITHUB_ENV"   # the held jobs, from the open usage-alert issues
     python3 kit/judge/run.py alert    # a GitHub issue for every job set aside over its projection (the workflow)
@@ -68,7 +69,7 @@ def fake_backend(root: Path) -> judge.FakeBackend:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=("run", "golden", "measure", "stage", "report", "claim", "lines", "find",
-                                     "validate", "holds", "alert", "status"))
+                                     "leftout", "validate", "holds", "alert", "status"))
     ap.add_argument("words", nargs="*", help="find: the words a staged line must hold")
     ap.add_argument("--model", default=os.environ.get("JUDGE_MODEL") or judge.DEFAULT_MODEL)
     ap.add_argument("--variant", default=os.environ.get("JUDGE_VARIANT") or None)
@@ -141,7 +142,13 @@ def main(argv=None) -> int:
         from f7kit import staged_lines
         idx = staged_lines.write(ROOT)
         print(f"wrote {staged_lines.OUT}/: {len(idx['folders'])} folders, "
-              f"{sum(f['lines'] for f in idx['folders'])} lines")
+              f"{sum(f['lines'] for f in idx['folders'])} lines; the ones that did not pass in chain-inbox/rejected-data/")
+        return 0
+    if args.mode == "leftout":
+        from f7kit import leftout
+        t = leftout.write(ROOT)
+        print(f"wrote {leftout.DIR}/: {t['sections']} sections, {t['left']} facts left out, "
+              f"{t['silent']} not reported, {t['failed']} with no valid answer")
         return 0
     if args.mode == "find":
         from f7kit import staged_lines
