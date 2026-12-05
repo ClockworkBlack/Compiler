@@ -52,7 +52,8 @@ GPU_TOP_MHZ = {"Adreno (TM) 830": 1200}
 MENU_DRAWS, HEAVY_DRAWS = 100, 1000
 # The CPU pair Samsung holds on this runner while the skin is warm, even at thermal status 0: logged at headroom
 # about 0.80 on a Galaxy S25+ (same chip) and on the Fold 7 (2 Dec). It is not a fixed ceiling: on 3 Dec the
-# Fold 7's caps rose to its top clocks (3532 / 4473) at headroom 0.75 and under. Below this pair is heat.
+# Fold 7's caps rose to its top clocks (3532 / 4473) at headroom 0.73 and under, and the pair also came at status 4
+# (1 Dec). It is a step for a warm skin (chain C22.1): a cool start gets the top clocks. Below this pair is a deeper cut.
 SAMSUNG_APP_CEILING_MHZ = (1996, 1958)
 TARGET_LIGHT_FPS, TARGET_HEAVY_FPS = 30.0, 20.0
 # Pass marks: a kind of scene misses when its median frame rate is below the mark of its target. A window's
@@ -345,7 +346,7 @@ def _pct(c: float, t: float) -> int:
 
 
 def _cpu_limits(n: int, tops: List[int]) -> Optional[List[float]]:
-    """The cap below which each of n clusters counts as cut. Two clusters: Samsung's ceiling for the app, lowered
+    """The cap below which each of n clusters counts as cut. Two clusters: the pair Samsung holds for a warm skin, lowered
     to 85 % of a cluster's top clock where that is lower (a phone whose clusters top out under the ceiling). Any
     other number: 85 % of the overlay's top clocks. None when there is nothing to hold them against."""
     if n == len(SAMSUNG_APP_CEILING_MHZ):
@@ -411,7 +412,7 @@ def analyze(parsed: Dict) -> Dict:
                                         or (start_headroom is not None and start_headroom > START_OK_HEADROOM))
         reading = (f"thermal status {start_status} ({status_name(start_status)}), {_head(start_headroom)}"
                    + (f", battery {bat_c:.0f} C" if bat_c is not None else ""))
-        # The overlay's CPU caps at the start. Two clusters: Samsung's ceiling for the app is not heat.
+        # The overlay's CPU caps at the start. Two clusters: the pair Samsung holds for a warm skin is not a deeper cut.
         below_top = [f"{c} of {t} MHz ({_pct(c, t)} %)" for c, t in caps if c / t < CAP_FREE]
         at_ceiling = two and all(c >= m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
         if hot_start:
@@ -422,8 +423,8 @@ def analyze(parsed: Dict) -> Dict:
                 text += (f" Headroom {start_headroom:.2f} is about {deg} degree{'' if deg == 1 else 's'} past the skin "
                          "temperature where severe throttling begins.")
             if below_top and at_ceiling:
-                text += (" The CPU caps at the start, " + ", ".join(below_top) + ", are at or above Samsung's usual ceiling "
-                         f"for the app ({ceiling}), not a further cut.")
+                text += (" The CPU caps at the start, " + ", ".join(below_top) + ", are at or above the pair Samsung holds "
+                         f"while the skin is warm ({ceiling}), not a further cut.")
             elif below_top:
                 text += " CPU clocks capped at the start: " + ", ".join(below_top) + "."
             add(("fail", text + " Nothing measured in this session says what the game can do on a cool phone."))
@@ -451,14 +452,15 @@ def analyze(parsed: Dict) -> Dict:
             elif at_ceiling:
                 add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + ". Samsung holds about this "
                              f"pair ({ceiling}) on the runner while the skin is warm, even at thermal status 0 (headroom "
-                             "about 0.80 on a Galaxy S25+ and on this Fold 7), and the overlay's dot turns red from it. "
-                             "It is not heat; a lower pair would be. A cooler phone gets higher caps."))
+                             "0.73–0.80 on this Fold 7), and the overlay's dot turns red from it. "
+                             "It is a step for a warm skin, not a deeper cut: start at headroom 0.55 or less for the top "
+                             "clocks (chain C22.1)."))
             elif two:
                 hard = any(c < CAP_HARD * m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
                 partly = True
                 add(("fail" if hard else "warn",
-                     "CPU clocks cut at the start: " + ", ".join(below_top) + f". That is below Samsung's ceiling for "
-                     f"the app ({ceiling}), so it is heat."))
+                     "CPU clocks cut at the start: " + ", ".join(below_top) + f". That is below the pair Samsung holds "
+                     f"for a warm skin ({ceiling}), so it is a deeper heat cut."))
             else:
                 partly = True
                 add(("fail" if any(c / t < CAP_HARD for c, t in caps) else "warn",
@@ -522,7 +524,7 @@ def analyze(parsed: Dict) -> Dict:
     by_ceiling = bool(judged) and len(judged[0]["cpu_mhz"]) == len(SAMSUNG_APP_CEILING_MHZ) and (
         len(tops) != len(SAMSUNG_APP_CEILING_MHZ)
         or all(m <= CAP_FREE * t for m, t in zip(SAMSUNG_APP_CEILING_MHZ, tops)))
-    limit_text = (f"Samsung's ceiling for the app ({ceiling})" if by_ceiling
+    limit_text = (f"the pair Samsung holds for a warm skin ({ceiling})" if by_ceiling
                   else f"{100 * CAP_FREE:.0f} % of their top clocks")
     if cut:
         kind = _share_kind(len(cut), len(judged))

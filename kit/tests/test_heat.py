@@ -34,7 +34,7 @@ FLOOR_OFF = ("[dm] [vk] GPU clock floor through KGSL: the queue's kernel context
              "refresh 120.00 Hz, display timing\n"
              "[dm] [vk] GPU clock floor (KGSL): 0 % (default governor): 0\n")
 FIRST_FRAME = "[dm] [longframe] frame 1 (9.00 s) whole frame 300.0 ms, submit+present 0.0 ms, GPU 0.3 ms (busy; span 0.3 ms)\n"
-CEILING = "1996/1996 1958/1958"          # Samsung's ceiling for the app, as a pace line prints it
+CEILING = "1996/1996 1958/1958"          # the pair Samsung holds for a warm skin, as a pace line prints it
 FULL = "3532/3532 4473/4473"             # no cap at all
 
 
@@ -163,7 +163,7 @@ class RunnerLogTest(unittest.TestCase):
         for needle in ("already hot when the game started", "headroom 1.16",
                        "CPU clocks capped at the start: 960 of 3532 MHz (27 %), 1017 of 4473 MHz (23 %)",
                        "Thermal status 2 or worse in 28 of 28 windows, 3 or worse in 28 (worst: 4, critical); first at 15 s",
-                       "cut below Samsung's ceiling for the app (1996 / 1958 MHz) in 27 of 28 windows: lowest pair 960 / 1017 MHz",
+                       "cut below the pair Samsung holds for a warm skin (1996 / 1958 MHz) in 27 of 28 windows: lowest pair 960 / 1017 MHz",
                        "GPU clock capped below 1020 MHz (85 % of 1200 MHz, this GPU's top clock) in 28 of 28 windows: 160 to 222 MHz",
                        "about 5.4 to 7.5 times a cool phone's (a straight scaling that may overstate it)",
                        "by a straight-line fit) and the phone was still at status 4 at the end: the session did not warm the "
@@ -198,32 +198,32 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual({k for k, _ in rep["findings"]}, {"ok", "note"})
         self.assertIn("Heat verdict for runner-cool.log: COOL", text)
         self.assertIn("Cool start: thermal status 0, headroom 0.60.", text)
-        self.assertIn("It is not heat", text)
-        self.assertIn("CPU caps stayed at or above Samsung's ceiling for the app (1996 / 1958 MHz) in all 36 windows", text)
+        self.assertIn("It is a step for a warm skin", text)
+        self.assertIn("CPU caps stayed at or above the pair Samsung holds for a warm skin (1996 / 1958 MHz) in all 36 windows", text)
         self.assertIn("GPU clock cap stayed at 1020 MHz (85 % of 1200 MHz) or more in all 36 windows", text)
         for gone in ("[SLOW]", "[WARN]", "[HOT]", "Next: let the phone cool", "DM_VK_GPU_FLOOR=0"):
             self.assertNotIn(gone, text)
 
     def test_samsung_app_ceiling_is_not_heat(self):
-        # Thermal status 0 with the CPU held at 1996 / 1958 MHz: Samsung's ceiling for the app, not a hot phone,
-        # although the runner's own dot is red from it.
+        # Thermal status 0 with the CPU held at 1996 / 1958 MHz: Samsung's step for a warm skin (chain C22.1), not a
+        # deeper cut, although the runner's own dot is red from it.
         cool = _log("runner-cool-samsung-ceiling.log")
         rep, text = judge(cool)
         self.assertEqual(rep["verdict"], "cool")
-        self.assertEqual(kinds(rep, "It is not heat"), ["note"])
-        self.assertIn("even at thermal status 0 (headroom about 0.80 on a Galaxy S25+", text)
+        self.assertEqual(kinds(rep, "It is a step for a warm skin"), ["note"])
+        self.assertIn("even at thermal status 0 (headroom 0.73–0.80 on this Fold 7)", text)
         self.assertNotIn("two Galaxy S25", text)
         self.assertIn("too short to tell whether the phone was warming", text)   # 60 s of pace lines
         # A warm start with the same pair: the warm-start warning plus the note. WARM, not HOT.
         rep, text = judge(runner(steady(24, headroom="0.75"), overlay(headroom="0.75")))
         self.assertEqual(rep["verdict"], "warm")
         self.assertEqual(kinds(rep, "The phone was warm at the start: thermal status 0 (none), headroom 0.75"), ["warn"])
-        self.assertEqual(kinds(rep, "It is not heat"), ["note"])
+        self.assertEqual(kinds(rep, "It is a step for a warm skin"), ["note"])
         # A hot start: the hot-start finding is enough, and it carries the caps.
         rep, text = judge(cool.replace("thermal status 0, headroom 0.62", "thermal status 2, headroom 0.92"))
         self.assertEqual(rep["verdict"], "hot")
         self.assertEqual(kinds(rep, "1996 of 3532 MHz"), ["fail"])
-        self.assertIn("are at or above Samsung's usual ceiling for the app (1996 / 1958 MHz), not a further cut", text)
+        self.assertIn("are at or above the pair Samsung holds while the skin is warm (1996 / 1958 MHz), not a further cut", text)
 
     def test_start_caps_below_the_ceiling_are_heat(self):
         rep, text = judge(runner(steady(24), overlay(caps=" 1785/3532 1689/4473")))
@@ -244,7 +244,7 @@ class RunnerLogTest(unittest.TestCase):
         rep, text = judge(_log("runner-cut-later.log"))
         self.assertEqual(rep["verdict"], "warm")
         self.assertEqual(kinds(rep, "Cool start"), ["ok"])
-        self.assertEqual(kinds(rep, "CPU clocks cut below Samsung's ceiling for the app (1996 / 1958 MHz) in 10 of 36 windows: "
+        self.assertEqual(kinds(rep, "CPU clocks cut below the pair Samsung holds for a warm skin (1996 / 1958 MHz) in 10 of 36 windows: "
                                     "lowest pair 1555 / 1689 MHz; first at 144 s (line 37)"), ["warn"])
         self.assertEqual(kinds(rep, "GPU clock capped below 1020 MHz (85 % of 1200 MHz, this GPU's top clock) in 10 of 36 windows: 832 MHz"), ["warn"])
         self.assertNotIn("By clock alone", text)                             # 832 MHz is not under 65 % of 1200
@@ -258,7 +258,7 @@ class RunnerLogTest(unittest.TestCase):
         self.assertEqual(rep["verdict"], "hot")
         self.assertEqual(rep["thermal_max"], 1)
         self.assertEqual(kinds(rep, "Cool start"), ["ok"])
-        self.assertEqual(kinds(rep, "CPU clocks cut below Samsung's ceiling for the app (1996 / 1958 MHz) in 30 of 36 windows"), ["fail"])
+        self.assertEqual(kinds(rep, "CPU clocks cut below the pair Samsung holds for a warm skin (1996 / 1958 MHz) in 30 of 36 windows"), ["fail"])
         self.assertEqual(kinds(rep, "GPU clock capped below 1020 MHz (85 % of 1200 MHz, this GPU's top clock) in 30 of 36 windows: 525 MHz"), ["fail"])
         self.assertIn("about 2.3 times a cool phone's", text)                 # 1200 / 525, one figure
         self.assertIn("Next: the phone heated up during this session", text)    # it started cool
@@ -687,8 +687,9 @@ class PhoneCheckTest(unittest.TestCase):
         v = heat.judge(r)
         self.assertTrue(v["ready"])
         self.assertEqual(v["wait"], [])
-        self.assertIn("CPU clocks are at Samsung's usual ceiling for a running game (1996 / 1958 MHz) or held by a "
-                      "performance profile: not heat. Stop the game for a clean reading.", v["note"])
+        self.assertIn("CPU clocks are at the pair Samsung holds for a running game while the skin is warm (1996 / 1958 MHz) "
+                      "or held by a performance profile. Stop the game for a clean reading; a start at headroom 0.55 "
+                      "or less gets the top clocks (chain C22.1).", v["note"])
         res, adb, _ = wait([phone(caps=((1996800, 3532800), (1958400, 4473600)))])
         self.assertEqual((res["timed_out"], len(adb.calls)), (False, 1))     # heat wait ends at once
         # a lower pair is a reason to wait, and the header says clocks, not warmth
@@ -1008,8 +1009,8 @@ class PhoneReviewFixesTest(unittest.TestCase):
         r = heat.parse(phone(caps=((0, 3532800), (1958400, 4473600))))   # only the prime cluster's cap is readable
         v = heat.judge(r)
         self.assertTrue(v["ready"])
-        self.assertTrue(any("Samsung's usual ceiling" in n for n in v["note"]))
-        self.assertFalse(any("below Samsung's usual ceiling" in w for w in v["wait"]))
+        self.assertTrue(any("the pair Samsung holds" in n for n in v["note"]))
+        self.assertFalse(any("below the pair Samsung holds" in w for w in v["wait"]))
         v = heat.judge(heat.parse(phone(caps=((0, 0), (0, 0)))))
         self.assertIn("No CPU cluster's clock cap was readable over adb, so the CPU is not judged.", v["note"])
 

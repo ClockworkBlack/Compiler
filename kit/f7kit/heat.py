@@ -1,6 +1,6 @@
 """Is the phone cool enough to start a game? Reads it over adb (no root) and applies the start
 rules of research/12-fold7-heat-fix: thermal status none, skin headroom at or under 0.70, battery
-at or under 35 degrees, no CPU cluster below Samsung's ceiling for the app (1,996 / 1,958 MHz) or
+at or under 35 degrees, no CPU cluster below the pair Samsung holds for a warm skin (1,996 / 1,958 MHz) or
 85 % of its top clock, the GPU cap at its top clock, not charging, enough free memory. (A session's
 log is judged by heatlog, where a GPU cap under 85 % of the top counts as a cut: the start asks more.)
 
@@ -152,7 +152,7 @@ def parse(text: str) -> Dict:
 
 
 def _cpu_ceilings(caps: List[Dict]) -> Dict[str, int]:
-    """Samsung's ceiling for the app, cluster by cluster: matched by top clock (the cluster with the lower top
+    """The pair Samsung holds for a warm skin, cluster by cluster: matched by top clock (the cluster with the lower top
     gets the first number), only when exactly two clusters have a readable top."""
     tops = sorted((c for c in caps if c.get("top_mhz")), key=lambda c: c["top_mhz"])
     if len(tops) != len(SAMSUNG_APP_CEILING_MHZ):
@@ -213,7 +213,7 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
     if st is not None and not override and h is None and b is not None:
         note.append("No headroom could be read or estimated on this phone: READY then rests on two of the three "
                     "rules, the thermal status and the battery temperature.")
-    # Clock caps. At thermal status 0 a cluster at or above Samsung's ceiling for a running game is not heat.
+    # Clock caps. At thermal status 0 a cluster at or above the pair Samsung holds for a warm skin is noted, not waited on.
     clocks: List[str] = []
     caps = r.get("cpu_caps", [])
     readable = [c for c in caps if c.get("cap_mhz") and c.get("top_mhz")]
@@ -225,13 +225,14 @@ def judge(r: Dict, headroom_ok: float = START_OK_HEADROOM, battery_ok_c: float =
     ceiling = f"{SAMSUNG_APP_CEILING_MHZ[0]} / {SAMSUNG_APP_CEILING_MHZ[-1]} MHz"
     under = [c for c in low if c["policy"] not in ceilings or c["cap_mhz"] < ceilings[c["policy"]]]
     if low and not under and st == START_OK_STATUS and not override:
-        note.append(f"CPU clocks are at Samsung's usual ceiling for a running game ({ceiling}) or held by a "
-                    "performance profile: not heat. Stop the game for a clean reading.")
+        note.append(f"CPU clocks are at the pair Samsung holds for a running game while the skin is warm ({ceiling}) "
+                    "or held by a performance profile. Stop the game for a clean reading; a start at headroom 0.55 "
+                    "or less gets the top clocks (chain C22.1).")
     elif low:
         named = ", ".join(f"{c['policy']} {c['cap_mhz']} of {c['top_mhz']} MHz" for c in low)
         below = [c for c in under if c["policy"] in ceilings]
         clocks.append("CPU clocks are capped: " + named
-                      + (f", below Samsung's usual ceiling for a running game ({ceiling})." if below else "."))
+                      + (f", below the pair Samsung holds for a warm skin ({ceiling})." if below else "."))
     elif readable:
         ok.append("No CPU cluster is capped.")
     elif caps:
