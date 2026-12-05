@@ -35,6 +35,8 @@ The owner's notes and readings for [2026-12-04-030731-fold7-oot-run-e-cooler.log
 | 03:34 | 1 | 0.83 | 1,200 | 3.5 / 4.5 GHz | 12 | porch |
 | 03:35–03:41 | 0 | 0.69–0.74 | **1,200** | **3.5 / 4.5 GHz** | **12** | porch |
 
+*Checked at the log, 5 Dec 2026 (the audit):* the porch's first minute, 03:25:04–03:26:04, read 15.0–19.9 fps with cpu6–7 at their cap; 03:26–03:33 read 10.7–15.3 (median 11.9).
+
 | View | Run A (no cooler) | Run E (cooler) |
 |---|---|---|
 | Inside Link's house, cap 30 (about 1,025 draws) | 21.9 fps at status 3, GPU cap 660 MHz | **28.8 fps** median at status 0, GPU cap 900–1,200 MHz; 29–30 fps from 3:16 |
