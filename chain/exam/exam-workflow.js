@@ -49,7 +49,7 @@ const aPrompt = (k) => [
   `The questions are in ${ROOT}/chain/exam/questions.md, in the section whose heading ends in (\`${k}\`). Read that file and answer only that section's four questions.`,
   `Allowed: what CLAUDE.md loads into your context (research/STATE.md and chain/README.md), the link files chain/NN-*.md, and the chain tool: ${TOOL} find WORDS | link N | show ID | read ID (prints the report section a line cites) | trace ID | uses ID | open | gaps | sources FILE.`,
   `Not allowed: anything under chain/exam/ except questions.md (chain/exam/grading/ holds the grading key), opening any other file directly (nothing under research/, kit/, banana/ or templates/), git log, or the web.`,
-  `For each question give the answer an expert would give, with numbers and their labels ([F7] measured on a Fold 7, saying whose when not the owner's; [8E], [other], [doc], [vendor], [report], [inferred], [lead]), the chain IDs it rests on, and the number of tool calls you spent on it. If the chain does not settle something, say so in "unsure" rather than guess.`,
+  `For each question give the answer an expert would give, with numbers and their labels ([F7] measured on the owner's Fold 7 only; [F7-other] on another person's, saying whose; [8E] another 8 Elite device, not a Fold 7; [other], [doc], [vendor], [report], [inferred], [lead]), the chain IDs it rests on, and the number of tool calls you spent on it. If the chain does not settle something, say so in "unsure" rather than guess.`,
 ].join('\n')
 
 const gPrompt = (k, a) => [

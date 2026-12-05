@@ -1,0 +1,141 @@
+{
+ "written_by": "kit/judge/run.py",
+ "at": "2026-12-05T03:34:39Z",
+ "run": "47471217136",
+ "result": "Every AI job of run 47471217136 stayed within its projection. A workflow step failed: the judge.",
+ "jobs": {
+  "golden:b5": {
+   "title": "the golden set under variant b5",
+   "state": "done",
+   "run": "47471217136",
+   "mode": "measure",
+   "started": "2026-12-05T03:05:13Z",
+   "ended": "2026-12-05T03:22:55Z",
+   "progress": {
+    "done": 157,
+    "total": 157,
+    "unit": "golden items"
+   },
+   "projected": {
+    "calls": 71,
+    "credits": 18.3735,
+    "tokens": 364273
+   },
+   "used": {
+    "calls": 68,
+    "credits": 10.8541,
+    "tokens": 263367,
+    "priced": 13.4234
+   },
+   "errors": 5,
+   "costly_requests": 0,
+   "note": "the gate failed",
+   "basis": "64 planned requests priced at 0.099 credits a request plus 0.0072 a thousand prompt characters (fitted on the last 300 billed requests); 7 more requests for retries; then 30 % more. Tokens: a quarter of the characters sent and expected back (390 a line), plus the same margin"
+  },
+  "golden:b15": {
+   "title": "the golden set under variant b15",
+   "state": "done",
+   "run": "47471217136",
+   "mode": "measure",
+   "started": "2026-12-05T03:22:55Z",
+   "ended": "2026-12-05T03:34:31Z",
+   "progress": {
+    "done": 157,
+    "total": 157,
+    "unit": "golden items"
+   },
+   "projected": {
+    "calls": 25,
+    "credits": 10.3721,
+    "tokens": 293345
+   },
+   "used": {
+    "calls": 23,
+    "credits": 7.9217,
+    "tokens": 198843,
+    "priced": 7.1609
+   },
+   "errors": 1,
+   "costly_requests": 0,
+   "note": "the gate failed",
+   "basis": "22 planned requests priced at 0.099 credits a request plus 0.0072 a thousand prompt characters (fitted on the last 300 billed requests); 3 more requests for retries; then 30 % more. Tokens: a quarter of the characters sent and expected back (390 a line), plus the same margin"
+  }
+ },
+ "holds": {},
+ "released": [],
+ "runs": [
+  {
+   "run": "47440241737",
+   "at": "2026-12-04T22:59:23Z",
+   "parts": {
+    "measure": {
+     "credits": 17.7612,
+     "calls": 79,
+     "jobs": 2,
+     "set_aside": [],
+     "held": [],
+     "stopped": ""
+    }
+   }
+  },
+  {
+   "run": "47441489890",
+   "at": "2026-12-04T23:18:42Z",
+   "parts": {
+    "measure": {
+     "credits": 17.6962,
+     "calls": 78,
+     "jobs": 2,
+     "set_aside": [],
+     "held": [],
+     "stopped": ""
+    }
+   }
+  },
+  {
+   "run": "47471217136",
+   "at": "2026-12-05T03:34:31Z",
+   "parts": {
+    "measure": {
+     "credits": 18.7758,
+     "calls": 91,
+     "jobs": 2,
+     "set_aside": [],
+     "held": [],
+     "stopped": ""
+    }
+   }
+  }
+ ],
+ "steps": {
+  "47440241737": {
+   "tests": "success",
+   "holds": "success",
+   "stage": "skipped",
+   "judge": "success",
+   "audit": "success",
+   "alerts": "success"
+  },
+  "47441489890": {
+   "tests": "success",
+   "holds": "success",
+   "stage": "skipped",
+   "judge": "success",
+   "audit": "success",
+   "alerts": "success"
+  },
+  "47471217136": {
+   "tests": "success",
+   "holds": "success",
+   "stage": "skipped",
+   "judge": "failure",
+   "audit": "success",
+   "alerts": "success"
+  }
+ },
+ "today": {
+  "date": "2026-12-05",
+  "calls": 91,
+  "credits": 18.7758
+ }
+}

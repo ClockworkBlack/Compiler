@@ -1,0 +1,251 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "kit/judge/schemas/latest.schema.json",
+ "title": "Each staged line's last grading (chain-inbox/judge/latest.json)",
+ "description": "Read by chain-inbox/AUDIT.md and by staged_lines.py.",
+ "type": "object",
+ "properties": {
+  "written_by": {
+   "type": "string"
+  },
+  "lines": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "run": {
+      "type": "string"
+     },
+     "digest": {
+      "type": "string"
+     },
+     "prompt_version": {
+      "type": "string"
+     },
+     "procedure": {
+      "type": "string"
+     },
+     "checks_version": {
+      "type": "string"
+     },
+     "model": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "second_model": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "at": {
+      "type": "string"
+     },
+     "where": {
+      "type": "string"
+     },
+     "verdicts": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "object",
+        "properties": {
+         "v": {
+          "enum": [
+           "pass",
+           "fail",
+           "cannot tell"
+          ]
+         },
+         "r": {
+          "type": "string"
+         },
+         "first": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "second": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "script": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "how": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "v",
+         "r"
+        ],
+        "additionalProperties": false
+       },
+       "one_fact": {
+        "type": "object",
+        "properties": {
+         "v": {
+          "enum": [
+           "pass",
+           "fail",
+           "cannot tell"
+          ]
+         },
+         "r": {
+          "type": "string"
+         },
+         "first": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "second": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "script": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "how": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "v",
+         "r"
+        ],
+        "additionalProperties": false
+       },
+       "faithful": {
+        "type": "object",
+        "properties": {
+         "v": {
+          "enum": [
+           "pass",
+           "fail",
+           "cannot tell"
+          ]
+         },
+         "r": {
+          "type": "string"
+         },
+         "first": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "second": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "script": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "how": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "v",
+         "r"
+        ],
+        "additionalProperties": false
+       },
+       "chain": {
+        "type": "object",
+        "properties": {
+         "v": {
+          "enum": [
+           "pass",
+           "fail",
+           "cannot tell"
+          ]
+         },
+         "r": {
+          "type": "string"
+         },
+         "first": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "second": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "script": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "how": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "v",
+         "r"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "additionalProperties": false
+     },
+     "error": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "run",
+     "digest",
+     "prompt_version",
+     "verdicts",
+     "error"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "written_by",
+  "lines"
+ ],
+ "additionalProperties": false
+}

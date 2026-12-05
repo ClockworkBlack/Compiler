@@ -21,7 +21,7 @@ Decisive claims (re-open these first): cpu-heat-01, cpu-heat-05, cpu-heat-08, cp
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. "Whole phone" means the display is included. "The tuner's table" is the file of claim 01. "Report 12" is `research/12-fold7-heat-fix/`.
+Grades: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. "Whole phone" means the display is included. "The tuner's table" is the file of claim 01. "Report 12" is `research/12-fold7-heat-fix/`.
 
 | id | Statement | Value | Grade | Source | Source date | Device and conditions |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -158,7 +158,7 @@ Inputs:
 
 | Input | Value | Label |
 | --- | --- | --- |
-| Base: screen at moderate brightness, radios, audio, idle chip | 0.9 W (report 12) to 1.2 W (`research/fps/notes/gap-power-budget.md`) | inferred from measured-fold7 runtimes |
+| Base: screen at moderate brightness, radios, audio, idle chip | 0.9 W (report 12) to 1.2 W (`research/fps/notes/gap-power-budget.md`) | inferred from measured-fold7-other runtimes (Notebookcheck's review unit) |
 | One busy performance core at 2.0 GHz / prime core at 1.96 GHz | 0.45 W / 0.85 W | inferred from a community table, same chip, device unknown |
 | Ocarina heavy frame: replay 45.8 ms and encoder 52.5 ms of core time at caps 1,996 / 1,958 MHz | 98.3 ms a frame | measured-fold7, hot and swapping |
 | Ocarina other threads in a heavy scene | 0.15 to 0.25 core (1.6 cores, less one compile core, less 0.37 to 0.45 for the two frame threads) | measured-fold7, at 3 to 5 fps |

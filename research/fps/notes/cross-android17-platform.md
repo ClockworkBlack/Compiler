@@ -33,7 +33,7 @@ Notes: samdb dates are build dates, 10-16 days ahead of the carrier release date
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
+Grades: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
 BN = Banana Native, home `https://git.eden-emu.dev/Wick3dPhant0m/BananaNative` (the home the project names; `github.com/Raphix91/BananaNative` and `git.eden-emu.dev/inazuma2k8/BananaNative` are look-alikes and were not used).
 
 | id | statement | value | grade | source | source date | device and conditions |

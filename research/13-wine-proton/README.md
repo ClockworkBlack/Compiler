@@ -10,7 +10,7 @@
 >
 > Where 01 and 02 disagree, 02 wins. Where this folder and [STATE.md](../STATE.md) disagree, STATE.md wins. Nothing here was measured on the phone.
 >
-> Labels: **[F7]** measured on the owner's Fold 7 · **[8E]** another Snapdragon 8 Elite / Adreno 830 device · **[other]** other hardware · **[doc]** source code, commit, tag, release notes or documentation · **[vendor]** vendor statement · **[report]** user or press report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
+> Labels: **[F7]** measured on the owner's Fold 7 · **[F7-other]** another Galaxy Z Fold 7, named in the text · **[8E]** another Snapdragon 8 Elite / Adreno 830 device, not a Fold 7 · **[other]** other hardware · **[doc]** source code, commit, tag, release notes or documentation · **[vendor]** vendor statement · **[report]** user or press report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 
 ## 1. Bottom line
 
@@ -22,7 +22,7 @@
   - Turnip Gen8 through **Wrapper**.
 - **F7 Wine is missing one of GameNative's speed patches.**
   - The F7 builds start at `a23e5548d1`, the commit the tag `proton-11.0-2-20261120` points at. GameNative built its own 20261120 release one commit later, from `63a44331fa`.
-  - That commit adds PR #142, which recycles semaphores without a trip to wineserver. Its author measured +35 % in a Unity game on an 8 Elite handheld [8E].
+  - That commit adds PR #142, which recycles semaphores without a trip to wineserver. Its author measured +29 to +47 % in one Unity game on an 8 Elite handheld, one launch per arm, the device at about 100 °C [8E] (*corrected 4 Dec 2026: it said +35 %; chain D13.3*).
   - Changing one field in the build workflow brings it back. A dry run shows every patch still applies [doc]. *Corrected 3 Dec 2026 ([02](02-open-questions-answered.md), question 9):* all 12 F7 patches and the seven semaphore patches apply; of the build script's 93 patches 92 apply, and the one failure is in GameNative's own list and fails the same way without the F7 patches.
   - Confirmed inside the packages ([03](03-error-433-upstream-and-default-build.md)). GameNative's default `proton-11.0-2-arm64ec-13`, which GTA V's container ran until 1 December, has #142's switch in its `ntdll.so`; F7 7014 does not. Moving the container to F7 Wine therefore also removed semaphore recycling [doc].
 - **Nobody upstream knows about the error-433 bug.** It has never been reported to WineHQ, and no merge request, wine-staging patch or Valve Proton branch fixes it. F7 patch 0001 is the only fix [doc; 03].

@@ -116,12 +116,14 @@ Settled cross-note questions: "Turnip v27.0.0-R1" is labelled "for a6xx/a7xx" by
 7. **Claim 73 and the variable table rows for `MESA_VK_VERSION_OVERRIDE` and `MESA_NO_ERROR`.**
    - `MESA_VK_VERSION_OVERRIDE` does nothing in Turnip: nothing calls its reader, and none of the five packages contains the name [doc].
    - `MESA_NO_ERROR` is OpenGL only, absent from all five Turnip libraries. GameNative sets it to 1 itself (`XServerScreen.kt` line 4583), which is why the probe lists it [doc].
-8. **Claim 06.** Mesa 26.3.1 (18 Nov 2026) has no A8xx-specific line. Its Turnip and Android-Vulkan lines are, all by Valentine Burley [doc]:
+8. **Claim 06.** Mesa 26.3.1 (18 Nov 2026) has no A8xx-specific line. Its Turnip and Android-Vulkan lines by Valentine Burley are [doc]:
    - "tu: Lower terminate to demote in fragment shaders";
    - "tu: Advertise VK_KHR_shader_maximal_reconvergence";
    - "tu: Disable LRZ for imported depth images";
    - Revert "tu: Reject VK_FORMAT_S8_UINT AHB import";
    - "vulkan/android: Force linear for depth AHBs when compression disabled".
+
+   It also has three Turnip autotune fixes by Dhruv Mark Collins, so the list above is not all its Turnip lines: "tu/autotune: Order dropping an RP history reference before its reaping", "tu/autotune: Remove latency tracking entries once their spikes are old", "tu/autotune: Take one RP history reference per RP decided" (Mesa's `docs/relnotes/26.3.1.rst`) [doc].
 9. **Claim 50 and the `ENHANCED.md` contradictions row.** GameNative's defaults by GPU name: Adreno 830–839 get Turnip Gen8 V30, 840–849 get Turnip Adreno Driver T26 (@Mr_Purple_666), 850–859 get Rutabaga-26.10.10. The checks run 85x first, then 84x–85x, then 83x–85x. The same in v1.4.1, v1.4.2-prerelease and master [doc].
 10. **Claim 76, "What the Fold 7 can use" item 3.**
     - T30 and Rutabaga are picked under **Graphics Driver Version** in the container, not in Driver Manager [doc].

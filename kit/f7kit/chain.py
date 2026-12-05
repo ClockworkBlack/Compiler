@@ -37,8 +37,13 @@ ID = re.compile(rf"\b([{LETTERS}])(\d+)\.(\d+)\b")
 RANGE = re.compile(rf"\b([{LETTERS}])(\d+)\.(\d+)–[{LETTERS}]\2\.(\d+)\b")
 ROW = re.compile(rf"^\| ([{LETTERS}]\d+\.\d+) \|")
 HEADER = re.compile(r"^\| ID \|")
+# A link's pages: 05-heat.md is link 5's first page, 05-heat.2.md its second. IDs stay D5.n on every page; the
+# head page opens each continuation page and the spine opens the head page.
+PAGE = re.compile(r"^(\d\d)-([^.]+?)(?:\.(\d+))?\.md$")
 FILE_LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
-LABELS = ("[F7]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
+LABELS = ("[F7]", "[F7-other]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
+# [F7] the owner's phone only; [F7-other] another person's Fold 7, named; [8E] another 8 Elite device, not a Fold 7
+# (the owner's rule, 5 Dec 2026). Only [F7] counts as measured on this phone.
 
 # The cell that says what a line follows from, by column name.
 GROUND_COLUMNS = ("from", "rests on")
@@ -69,8 +74,54 @@ OUTSIDE_GLOBS = ("*.md", "research/**/*.md", "kit/**/*.md", "kit/**/*.json", "ki
 # source check and the desk reads filled the links).
 BUDGETS = {"README.md": 14 * 1024}
 LINK_BUDGET = 56 * 1024
+# A link's first page opens its other pages in a '## Pages' table. That table is not counted against the page's
+# budget: a page is full when its lines fill it, and a full page must still be able to open its second page
+# (on 4 Dec 2026 thirteen first pages had under 100 bytes left). The table has a small budget of its own.
+PAGES_HEADING = "## Pages"
+PAGES_BUDGET = 2 * 1024
 # STATE.md is loaded into every session as well; its history tables live in research/STALE-FIXED.md.
 OUTSIDE_BUDGETS: Dict[str, int] = {"research/STATE.md": 32 * 1024}
+
+
+def page_of(name: str) -> Tuple[Optional[int], int]:
+    """(link number, page number) of a chain file name; (None, 1) for a page that is not a link's."""
+    m = PAGE.match(name)
+    if not m:
+        return None, 1
+    return int(m.group(1)), int(m.group(3) or 1)
+
+
+def page_key(name: str):
+    """Sort order of the chain's files: the spine and other pages first, then each link's pages in order."""
+    number, page = page_of(name)
+    return (0, 0, name) if number is None else (1, number, page)
+
+
+def next_page_name(name: str) -> str:
+    """The file name of the page after this one: 05-heat.md -> 05-heat.2.md, 05-heat.2.md -> 05-heat.3.md."""
+    m = PAGE.match(name)
+    if not m:
+        return name
+    return f"{m.group(1)}-{m.group(2)}.{int(m.group(3) or 1) + 1}.md"
+
+
+def pages_section(text: str) -> str:
+    """A page's '## Pages' section, from its heading to the next '## ' heading (or the end); '' when it has none."""
+    lines = text.splitlines(keepends=True)
+    start = next((i for i, l in enumerate(lines) if l.rstrip() == PAGES_HEADING), None)
+    if start is None:
+        return ""
+    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    return "".join(lines[start:end])
+
+
+def counted_bytes(name: str, text: str) -> int:
+    """The bytes of a chain page that count against its budget: all of it, less a first page's Pages table."""
+    size = len(text.encode("utf-8"))
+    number, page = page_of(name)
+    if number is not None and page == 1:
+        size -= len(pages_section(text).encode("utf-8"))
+    return size
 
 
 def split_cells(line: str) -> List[str]:
@@ -181,11 +232,12 @@ class Row:
 @dataclass
 class Link:
     number: int
-    file: str
+    file: str                                   # the head page
     title: str = ""
     question: str = ""
     rests_on: str = ""
     counts: Dict[str, int] = field(default_factory=dict)
+    pages: List[str] = field(default_factory=list)      # every page, the head page first
 
 
 class Chain:
@@ -205,15 +257,24 @@ class Chain:
     # ── reading ──────────────────────────────────────────────────────────────
 
     def _read(self) -> None:
-        for path in sorted(self.folder.glob("*.md")):
+        for path in sorted(self.folder.glob("*.md"), key=lambda p: page_key(p.name)):
             text = path.read_text(encoding="utf-8")
             self.texts[path.name] = text
-            number = int(path.name[:2]) if path.name[:2].isdigit() else None
-            link = Link(number, path.name) if number is not None else None
+            number, page = page_of(path.name)
+            link = None
+            if number is not None:
+                if page == 1 or number not in self.links:
+                    link = Link(number, path.name)
+                    if page != 1:
+                        self.parse_problems.append(f"{path.name}: page {page} of link {number}, whose first page "
+                                                   f"is missing")
+                else:
+                    link = self.links[number]
+                link.pages.append(path.name)
             columns: List[str] = []
             section = ""
             for n, line in enumerate(text.splitlines(), 1):
-                if link and line.startswith("# ") and not link.title:
+                if link and line.startswith("# ") and not link.title and page == 1:
                     link.title = line[2:].strip()
                 elif link and line.startswith("**Question.**"):
                     link.question = line[len("**Question.**"):].strip()
@@ -470,6 +531,80 @@ class Chain:
                 out.append(rel)
         return out
 
+    def room(self) -> List[Dict]:
+        """Each budgeted page of the chain: its bytes, its budget and what is left (the spine, every link page)."""
+        out = []
+        for name in sorted(self.texts, key=page_key):
+            limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
+            if not limit:
+                continue
+            size = counted_bytes(name, self.texts[name])
+            number, page = page_of(name)
+            out.append({"file": name, "link": number, "page": page, "bytes": size, "budget": limit,
+                        "free": limit - size})
+        return out
+
+    # ── pages ────────────────────────────────────────────────────────────────
+
+    def page_rows(self, name: str) -> List[Row]:
+        """The lines written on one page, in ID order."""
+        return sorted((r for r in self.rows.values() if r.file == name), key=lambda r: id_key(r.id))
+
+    def holds(self, name: str) -> str:
+        """What a page holds, in short: 'D5.1–D5.55 · L5.1–L5.28' (first and last ID of each kind; 'no lines')."""
+        spans = []
+        for kind in LETTERS:
+            ids = [r.id for r in self.page_rows(name) if r.kind == kind]
+            if ids:
+                spans.append(ids[0] if len(ids) == 1 else f"{ids[0]}–{ids[-1]}")
+        return " · ".join(spans) or "no lines"
+
+    def new_page(self, link: int) -> Dict[str, str]:
+        """The next page of a link, not written: its file name and text, and the first page's text with the new
+        page in its Pages table. The new page carries the first page's ID tables with no lines in them, so a
+        line can be added under the columns its kind has in this link. Raises ValueError when the link's last
+        page has no line yet (use that page first)."""
+        l = self.links[link]
+        last = l.pages[-1]
+        if len(l.pages) > 1 and not self.page_rows(last):
+            raise ValueError(f"link {link}'s last page ({last}) has no line yet: use it before opening another")
+        name = next_page_name(last)
+        number = page_of(name)[1]
+        head = self.texts[l.file]
+        title = l.title.split(":", 1)[1].strip() if ":" in l.title else l.title
+        out = [f"# Link {link}, page {number}: {title}, continued", "",
+               f"Page {number} of [link {link}]({l.file}), whose first page holds the question, what the link "
+               f"rests on and the earlier lines. Lines here continue link {link}'s numbering (`python3 kit/f7.py "
+               f"chain next {link}` gives the next free IDs) and are never moved to another page.", ""]
+        lines = head.splitlines()
+        section = ""
+        for i, line in enumerate(lines):
+            if line.startswith("## "):
+                section = line
+            elif HEADER.match(line) and section and i + 1 < len(lines) and lines[i + 1].startswith("|---"):
+                out += [section, "", line, lines[i + 1], ""]
+                section = ""
+        row = f"| [{number}]({name}) | no lines yet |"
+        if pages_section(head):
+            old = pages_section(head)
+            kept = old.rstrip("\n").split("\n")
+            at = max(i for i, x in enumerate(kept) if x.startswith("|"))
+            new = "\n".join(kept[:at + 1] + [row] + kept[at + 1:]) + old[len(old.rstrip("\n")):]
+            head_text = head.replace(old, new, 1)
+        else:
+            table = "\n".join([PAGES_HEADING, "", "| Page | Holds |", "|---|---|", row, "", ""])
+            at = head.find("\n## ")
+            head_text = head.rstrip("\n") + "\n\n" + table.rstrip("\n") + "\n" if at < 0 \
+                else head[:at + 1] + table + head[at + 1:]
+        return {"file": name, "text": "\n".join(out), "head": l.file, "head_text": head_text}
+
+    def write_page(self, link: int) -> str:
+        """Open a link's next page on disk and add it to the first page's Pages table; its file name."""
+        page = self.new_page(link)
+        (self.folder / page["file"]).write_text(page["text"], encoding="utf-8", newline="\n")
+        (self.folder / page["head"]).write_text(page["head_text"], encoding="utf-8", newline="\n")
+        return page["file"]
+
     # ── checks (the kit's tests run these too) ───────────────────────────────
 
     def check(self) -> List[str]:
@@ -489,9 +624,26 @@ class Chain:
                 p.append(f"{link.file}: no '**Question.**' line")
             if f"]({link.file})" not in spine:
                 p.append(f"README.md: the spine has no row that opens {link.file}")
+            head = self.texts.get(link.file, "")
+            for page in link.pages[1:]:
+                number = page_of(page)[1]
+                first = next((l for l in self.texts[page].splitlines() if l.startswith("# ")), "")
+                if not first.startswith(f"# Link {n}, page {number}:"):
+                    p.append(f"{page}: its first heading is not '# Link {n}, page {number}: ...'")
+                if f"]({page})" not in head:
+                    p.append(f"{link.file}: does not open its page {number} ({page}); add it to the Pages table")
+            table = pages_section(head)
+            if len(link.pages) > 1 and not table:
+                p.append(f"{link.file}: has {len(link.pages)} pages and no '## Pages' table")
+            if len(table.encode("utf-8")) > PAGES_BUDGET:
+                p.append(f"{link.file}: its Pages table is {len(table.encode('utf-8')):,} bytes; it only opens the "
+                         f"other pages and may take {PAGES_BUDGET:,}")
+            if any(ROW.match(x) for x in table.splitlines()):
+                p.append(f"{link.file}: its Pages table holds a chain line; lines go in the link's own tables")
         for r in self.rows.values():
-            if self.links.get(r.link) is None or self.links[r.link].file != r.file:
-                p.append(f"{r.file}:{r.line}: {r.id} is not in link {r.link}'s own file")
+            if self.links.get(r.link) is None or r.file not in self.links[r.link].pages:
+                p.append(f"{r.file}:{r.line}: {r.id} is not in link {r.link}'s own "
+                         f"{'file' if len(self.links.get(r.link, Link(0, '')).pages) < 2 else 'pages'}")
         defined = set(self.rows)
         for name, text in self.texts.items():
             for i in ids_in(text):
@@ -501,11 +653,12 @@ class Chain:
                 if "://" not in target and not (self.folder / target).exists():
                     p.append(f"{name}: the link to {target} does not open")
         for name, text in sorted(self.texts.items()):
-            size = len(text.encode("utf-8"))
+            size = counted_bytes(name, text)
             limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
             if limit and size > limit:
+                last = self.links[page_of(name)[0]].pages[-1] if page_of(name)[0] in self.links else name
                 p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (move detail to a report, or continue the "
-                         f"link in a new one)")
+                         f"link on a new page: {next_page_name(last)})")
         for r in sorted(self.rows.values(), key=lambda r: id_key(r.id)):
             where = f"{r.file}:{r.line}: {r.id}"
             if any(not v for v in r.cells.values()):
@@ -583,7 +736,7 @@ class Chain:
             ("Settings nobody has tried, that no open item would settle",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "S"
               and r.state_cell.lower().startswith(("untested", "unknown")) and not moved_by_open(r.id)]),
-            ("Conclusions with nothing measured on a Fold 7 under them, that no open item would move",
+            ("Conclusions with nothing measured on this phone under them, that no open item would move",
              [(r.id, why) for r, why in weak(self) if r.kind == "C" and not moved_by_open(r.id)]),
             ("Builds whose proof names no open item",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "B"
@@ -601,7 +754,7 @@ class Chain:
 
     def depth(self) -> List[Dict]:
         """For each link: its standing data by where it came from, its open items, and how many of its standing
-        conclusions have a Fold 7 measurement under them."""
+        conclusions have a measurement from this phone under them."""
         out = []
         for n, link in sorted(self.links.items()):
             rows = [r for r in self.rows.values() if r.link == n and r.stands]
@@ -686,7 +839,7 @@ def render_trace(chain: Chain, i: str, depth: int = 0, width: int = 170, assumed
         if not chain.evidence(i):
             out.append("No data line under it: it names no grounds, or they reach no data.")
         elif not rows:
-            out.append("Every standing data line under it was measured on a Fold 7 or read in source code.")
+            out.append("Every standing data line under it was measured on this phone or read in source code.")
         else:
             out.append(f"It assumes {len(rows)} data line(s) not measured on this phone nor read in source code:")
             out += ["  " + one_line(r, width) for r in rows]
@@ -740,7 +893,8 @@ def render_list(chain: Chain) -> str:
     for n in sorted(chain.links):
         link = chain.links[n]
         counts = " ".join(f"{k}{link.counts[k]}" for k in LETTERS if link.counts.get(k))
-        out.append(f"{link.title}  [{counts}]  chain/{link.file}")
+        pages = f" (+{len(link.pages) - 1} page{'s' if len(link.pages) > 2 else ''})" if len(link.pages) > 1 else ""
+        out.append(f"{link.title}  [{counts}]  chain/{link.file}{pages}")
         if link.question:
             out.append("    " + shorten(link.question, 200))
     total = Counter(r.kind for r in chain.rows.values())
@@ -844,11 +998,11 @@ def render_link(chain: Chain, n: int, width: int = 170) -> str:
     if n not in chain.links:
         raise KeyError(f"there is no link {n}")
     link = chain.links[n]
-    out = [f"{link.title}  (chain/{link.file})", f"Question: {link.question}"]
+    out = [f"{link.title}  (chain/{', chain/'.join(link.pages)})", f"Question: {link.question}"]
     if link.rests_on:
         out.append(link.rests_on.replace("**", ""))
     section = None
-    for r in sorted((r for r in chain.rows.values() if r.link == n), key=lambda r: r.line):
+    for r in sorted((r for r in chain.rows.values() if r.link == n), key=lambda r: (link.pages.index(r.file), r.line)):
         if r.section != section:
             section = r.section
             out += ["", f"## {section}"]
@@ -878,23 +1032,24 @@ def render_gaps(chain: Chain, width: int = 170) -> str:
 def render_depth(chain: Chain) -> str:
     """How deep each link goes: where its standing data comes from, and how many of its conclusions rest on a
     measurement from this phone."""
-    out = ["Standing data by where it came from: F7 this phone, 8E same chip, other hardware, doc source or "
-           "documentation, vendor, report, inferred, lead, — missing.", ""]
+    out = ["Standing data by where it came from: F7 this phone, F7-other another person's Fold 7, 8E same chip "
+           "(not a Fold 7), other hardware, doc source or documentation, vendor, report, inferred, lead, — missing.",
+           ""]
     total: Counter = Counter()
     for d in chain.depth():
         by = d["by_label"]
         total.update(by)
         cells = ", ".join(f"{by[t]} {t.strip('[]')}" for t in list(LABELS) + ["—"] if by.get(t))
         out.append(f"{d['title']}")
-        out.append(f"    data {d['data']}: {cells or 'none'}; open items {d['open']}; conclusions on a Fold 7 "
-                   f"measurement {d['conclusions_on_f7']} of {d['conclusions']}")
+        out.append(f"    data {d['data']}: {cells or 'none'}; open items {d['open']}; conclusions on a measurement "
+                   f"from this phone {d['conclusions_on_f7']} of {d['conclusions']}")
     out.append("")
     out.append("All links: " + ", ".join(f"{total[t]} {t.strip('[]')}" for t in list(LABELS) + ["—"] if total[t]))
     return "\n".join(out)
 
 
 def weak(chain: Chain) -> List[Tuple[Row, str]]:
-    """Standing conclusions, settings and builds that rest on nothing measured on a Fold 7, on a line that no
+    """Standing conclusions, settings and builds that rest on nothing measured on this phone, on a line that no
     longer stands, or on no data line at all."""
     out = []
     for r in sorted(chain.rows.values(), key=lambda r: id_key(r.id)):
@@ -906,14 +1061,15 @@ def weak(chain: Chain) -> List[Tuple[Row, str]]:
         elif not f["data"]:
             out.append((r, "no data line under it"))
         elif "[F7]" not in f["by_label"]:
-            out.append((r, "nothing under it was measured on a Fold 7 ("
+            out.append((r, "nothing under it was measured on this phone ("
                         + ", ".join(f"{v} {k}" for k, v in f["by_label"].items()) + ")"))
     return out
 
 
 def export(chain: Chain) -> str:
     return json.dumps({
-        "links": [{"number": l.number, "file": "chain/" + l.file, "title": l.title, "question": l.question,
-                   "counts": l.counts} for _, l in sorted(chain.links.items())],
+        "links": [{"number": l.number, "file": "chain/" + l.file, "pages": ["chain/" + p for p in l.pages],
+                   "title": l.title, "question": l.question, "counts": l.counts}
+                  for _, l in sorted(chain.links.items())],
         "lines": [chain.rows[i].as_dict() for i in sorted(chain.rows, key=id_key)],
     }, ensure_ascii=False, indent=1)

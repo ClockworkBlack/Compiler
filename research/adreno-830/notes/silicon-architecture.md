@@ -9,7 +9,8 @@ Each hardware fact is tied to the three ways the phone uses it:
 
 **How to read the grades:**
 - **measured-fold7:** from this phone's own logs.
-- **measured-same-soc:** measured on another SM8750 phone.
+- **measured-fold7-other:** measured on another Galaxy Z Fold 7, named.
+- **measured-same-soc:** measured on another SM8750 phone that is not a Fold 7.
 - **measured-other-device:** measured on some other device.
 - **read-in-source-or-docs:** read in driver source code or official documentation.
 - **vendor-statement:** Qualcomm marketing or a product brief.

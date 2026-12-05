@@ -8,6 +8,12 @@
 
 Every line was checked on 3 December 2026 against those files, the patches' code, the GitHub workflow runs, the GameNative and Wine source named in the Source cells and the Steam discussion the GameNative README cites; the lines added later that day from the research tracks (D8.27 on, and the S, B, O and M rows) were checked the same day against FULL-STEAM.md, patch 0005, GameNative's code at v1.4.1 and `c1dc119`, the F7 workflow and the probe file. That evening the exam's and the other checkers' findings were folded in (D8.43 to D8.46 and the edits listed last), each read at its source: the wine README, patches 0004 and 0005, and GameNative's code at v1.4.1 and `c1dc119`. Lines that did not hold are marked, not deleted.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](08-gta-v-on-the-phone.2.md) | no lines yet |
+
 ## Data
 
 | ID | Fact | Label | Source |

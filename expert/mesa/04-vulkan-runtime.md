@@ -57,7 +57,7 @@ vk_command_buffer ── dynamic_graphics_state (set + dirty bitsets) ── rec
 3. `vk_device_init()` starts with `memset(device, 0, ...)`, so **every hook on `vk_device` must be set after it returns** (Turnip does this, `tu_CreateDevice()`). It then adds `vk_common_device_entrypoints` to the table without overwriting, checks the enabled extensions against `supported_extensions` (and, in `ANDROID_STRICT` builds, against `vk_android_allowed_device_extensions`), checks features with `vk_physical_device_check_device_features()` (fails with `VK_ERROR_FEATURE_NOT_PRESENT`), records `enabled_features`, picks the timeline and submit modes (section 7), initialises its locks, reads `VkDevicePipelineBinaryInternalCacheControlKHR` from the pNext chain, and finally sets default robustness from the enabled features.
 4. Queues: `vk_queue_init()` per queue, then `driver_submit`.
 
-**Teardown.** The driver finishes its queues first: `vk_device_finish()` asserts `list_is_empty(&device->queues)`. Then it frees the memory report, the swapchain private-data tables and their mutex (initialised for every platform since `db5503a26f7`, Oct 2026, after an uninitialised mutex worked by luck on Linux and failed on Windows) [log].
+**Teardown.** The driver finishes its queues first: `vk_device_finish()` asserts `list_is_empty(&device->queues)`. Then it frees the memory report, the swapchain private-data tables and their mutex (initialised for every platform since `db5503a26f7`, landed 11 Nov 2026, after an uninitialised mutex worked by luck on Linux and failed on Windows) [log].
 
 **Reference-counted runtime objects.** `struct vk_descriptor_set_layout` carries an atomic `ref_cnt` (`vk_descriptor_set_layout_ref()`, `vk_descriptor_set_layout_unref()`), because an application may destroy a set layout while pipeline layouts and sets made from it live on. Turnip takes a reference for each pipeline layout slot and each descriptor set (`tu_descriptor_set.cc`). Pipeline-cache objects are reference-counted too (section 8).
 
@@ -77,7 +77,7 @@ vk_command_buffer ── dynamic_graphics_state (set + dirty bitsets) ── rec
 
 **Fallbacks Turnip relies on.** Turnip calls some common functions directly from its own entry points: `vk_common_CmdPushConstants()`, `vk_common_CmdDispatch()` and `vk_common_CmdPipelineBarrier()` in `tu_acceleration_structure.cc`, `vk_common_CmdBindDescriptorSets()`, `vk_common_CmdSetRenderingAttachmentLocationsKHR()`, `vk_common_CmdSetRenderingInputAttachmentIndicesKHR()`, and under `TU_DEBUG=dynamic` `vk_common_CreateRenderPass2()`, `vk_common_CmdBeginRenderPass2()`, `vk_common_CmdNextSubpass2()` and `vk_common_CmdEndRenderPass2()` (`tu_cmd_buffer.cc`, `tu_pass.cc`).
 
-**Application workarounds layer** (`vk_device_init_app_workarounds()`, `358c9e045a6`, Oct 2026): a dispatch layer for per-application fixes selected by the drirc option `vk_app_layer`, to be installed once after the dispatch table is final. Turnip does not call it at the pin.
+**Application workarounds layer** (`vk_device_init_app_workarounds()`, `358c9e045a6`, landed 4 Nov 2026): a dispatch layer for per-application fixes selected by the drirc option `vk_app_layer`, to be installed once after the dispatch table is final. Turnip does not call it at the pin.
 
 ## 5. Extensions, features and properties
 
@@ -135,7 +135,7 @@ Only one sync type may have `VK_SYNC_FEATURE_TIMELINE` (asserted). Turnip's sync
 
 **Threaded mode.** `vk_queue_enable_submit_thread()` starts a thread per queue; the thread no longer inherits a CPU affinity that `mesa_pin_threads` gave the application thread (`afe1e0d5026`, Oct 2026; its commit carries `Generated-by: LLM`) [log]. `vk_device_enable_threaded_submit()` must be called before any queue exists; Turnip never calls it. Requirements on sync types for threaded modes are spelled out on `enum vk_queue_submit_mode` (`vk_device.h`): `WAIT_PENDING` on every GPU-waitable type, `CPU_RESET` on binary ones, `move` on permanent payloads.
 
-**Allocation scope.** Since `a22d259f797` (24 Nov 2026) a single-batch submit with no waits in immediate mode is allocated with `VK_SYSTEM_ALLOCATION_SCOPE_COMMAND`, because it is freed before the call returns (`vk_queue_submit_scope()`) [log].
+**Allocation scope.** Since `a22d259f797` (written 24 Nov, landed 30 Nov 2026) a single-batch submit with no waits in immediate mode is allocated with `VK_SYSTEM_ALLOCATION_SCOPE_COMMAND`, because it is freed before the call returns (`vk_queue_submit_scope()`) [log].
 
 **Device loss.** `vk_device_set_lost()` and `vk_queue_set_lost()` mark the device; `check_status` is polled after waits ([05, section 6](05-turnip-architecture.md#6-queue-submission-end-to-end)); `MESA_VK_ABORT_ON_DEVICE_LOSS` aborts at the first loss ([11, section 5](11-debugging-and-testing.md#5-mesa-wide-and-runtime-switches-that-matter-for-a-vulkan-driver)).
 
@@ -155,7 +155,7 @@ Only one sync type may have `VK_SYNC_FEATURE_TIMELINE` (asserted). Turnip's sync
 
 ## 9. Render passes: the runtime's versus Turnip's
 
-`vk_render_pass.c` implements `VkRenderPass` and subpasses on top of dynamic rendering: `vk_common_CreateRenderPass2()` stores the pass, `vk_common_CmdBeginRenderPass2()` and `vk_common_CmdNextSubpass2()` emit barriers and `CmdBeginRendering` through the dispatch table. Turnip uses its own `tu_render_pass` (`tu_pass.cc`) because tiling needs the whole pass up front ([07](07-turnip-tiled-rendering.md)); the runtime path is reached only with `TU_DEBUG=dynamic`. Fixes in `vk_render_pass.c` (for example `3a8ab87f927`, Nov 2026: the begin info's sample locations were used after the application could free them) therefore reach Turnip only under that switch [log].
+`vk_render_pass.c` implements `VkRenderPass` and subpasses on top of dynamic rendering: `vk_common_CreateRenderPass2()` stores the pass, `vk_common_CmdBeginRenderPass2()` and `vk_common_CmdNextSubpass2()` emit barriers and `CmdBeginRendering` through the dispatch table. Turnip uses its own `tu_render_pass` (`tu_pass.cc`) because tiling needs the whole pass up front ([07](07-turnip-tiled-rendering.md)); the runtime path is reached only with `TU_DEBUG=dynamic`. Fixes in `vk_render_pass.c` (for example `3a8ab87f927`, landed 1 Dec 2026: the begin info's sample locations were used after the application could free them) therefore reach Turnip only under that switch [log].
 
 Helpers Turnip calls directly: `vk_get_command_buffer_inheritance_rendering_info()` (`tu_cmd_buffer.cc`) and `vk_subpass_dependency_is_fb_local()` (`vk_render_pass.h`, called from `tu_pass.cc`). `vk_get_pipeline_rendering_create_info()` reaches Turnip only inside `vk_graphics_pipeline_state_fill()` (`vk_graphics_state.c`).
 
@@ -234,7 +234,7 @@ An Android-only Turnip build exposes no `VK_KHR_swapchain` ([15, section 6](15-t
 
 - Extension tables and generators were reorganised in Nov 2026 (`20781acc45e` data classes, `3895a783982` beta extensions dropped, `1d75a60fd4e` feature bits sorted and grouped) [log]; generated names may shift.
 - Descriptor-heap support (`vk_nir_lower_descriptor_heaps.c`) and its NIR intrinsics are being renamed and fixed (`a5c1b0fec71`, `d1aef667275`, Nov 2026) [log]; Turnip does not use it yet.
-- New helpers: `vk_memory_budget` (`515a6b045b3`), `vk_device_memory::alignment` (`d0d6612b58e`), both 23–26 Nov 2026 [log].
+- New helpers: `vk_memory_budget` (`515a6b045b3`), `vk_device_memory::alignment` (`d0d6612b58e`), landed 25 and 29 Nov 2026 [log].
 - Vulkan headers move almost monthly (1.4.368 on 6 Nov 2026, `10981f211f6`) [log].
 
 ## Terms

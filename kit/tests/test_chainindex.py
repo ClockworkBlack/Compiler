@@ -25,11 +25,23 @@ class ChainIndexTest(unittest.TestCase):
             self.assertEqual(len(queue), [t for t in ix.totals() if t[0] == chainindex.posix(
                 folder.relative_to(ix.root))][0][4])
             for q in queue:
-                self.assertIn(q["status"], (chainindex.READY, chainindex.NEEDS_LABEL, chainindex.NOTHING))
+                self.assertIn(q["status"], chainindex.STATUSES)
                 self.assertTrue((ix.root / q["file"]).is_file())
                 if q["status"] == chainindex.READY:
                     self.assertTrue(q["labels"] or q["folder_label"])
             break  # one folder is enough: the totals walk every file
+
+    def test_the_inbox_is_not_queued_for_staging_again(self):
+        """A file in chain-inbox/ is staging, not research: none of its sections waits to be staged."""
+        ix = chainindex.Index()
+        seen = 0
+        for folder, deep in chainindex.folders(ix.root):
+            if not chainindex.posix(folder.relative_to(ix.root)).startswith("chain-inbox/"):
+                continue
+            for q in ix.queue(folder, deep):
+                seen += 1
+                self.assertIn(q["status"], (chainindex.STAGED, chainindex.NOTHING), q["file"])
+        self.assertTrue(seen)
 
     def test_likely_links(self):
         self.assertEqual(chainindex.likely_links("research/fps", "research/fps/x.md", "Turnip and LRZ", "mesa mesa"),
@@ -47,3 +59,15 @@ class ChainIndexTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LinkWordsTest(unittest.TestCase):
+    def test_every_chain_link_has_words_and_every_folder_link_exists(self):
+        """A new link needs its words in LINK_WORDS so the queue can guess where a section belongs; a folder may
+        only be mapped to links that exist."""
+        from f7kit import chain as chain_mod
+        numbers = set(chain_mod.Chain().links)
+        self.assertEqual(sorted(numbers - set(chainindex.LINK_WORDS)), [], "links with no words in LINK_WORDS")
+        self.assertEqual(sorted(set(chainindex.LINK_WORDS) - numbers), [], "LINK_WORDS names links that do not exist")
+        self.assertEqual(sorted({l for v in chainindex.FOLDER_LINKS.values() for l in v} - numbers), [])
+

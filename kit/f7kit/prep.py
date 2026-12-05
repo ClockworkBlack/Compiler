@@ -19,6 +19,7 @@ from .chain import LABELS, Chain, split_cells
 from .chainindex import READY, NEEDS_LABEL, NOTHING, Index, folders, likely_links, posix
 
 INBOX = "chain-inbox"
+JUDGE = "judge"                    # chain-inbox/judge/: the judge's logs and report (kit/f7kit/judge.py)
 POOL_STAGE = "chain-inbox/pool"
 STAGED_ID = re.compile(r"^[A-Z]{1,3}[A-Z]\d+$")           # RD1, MD13, PD4: never the chain's D5.3 form
 CHAIN_ID = re.compile(r"\b[DLCSBOM]\d{1,2}\.\d{1,3}\b")
@@ -26,12 +27,49 @@ LINK_NAMED = re.compile(r"\blink (\d{1,2})\b")
 MD_LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 # Personal details the repository must never hold (CLAUDE.md): a check, not proof they are absent.
 PRIVATE = {
-    "time zone": re.compile(r"\b(EST|EDT|CST|CDT|MST|MDT|PST|PDT|GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s"),
+    # a clock time with its zone, or an offset; a bare "PST" can be a parameter name (Samsung's SSRM "PST … (W:15)")
+    # ... or a zone by its tz database name (America/Chicago), which is not the region pair "Asia/Pacific"
+    "time zone": re.compile(r"\b\d{1,2}(:\d\d)? ?([ap]\.?m\.? ?)?(EST|EDT|CST|CDT|MST|MDT|PST|PDT)\b|"
+                            r"\b(GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s|"
+                            r"\b(America|Europe|Asia|Australia|Pacific|Africa|Atlantic|Indian)/"
+                            r"(?!(?:Pacific|Europe|Africa|America|Asia)\b)[A-Z][A-Za-z_]+\b"),
     "local clock time": re.compile(r"\b\d{1,2} (Dec|Nov|Jan)\w* \d{1,2}:\d[\dx]\b|\(chat, [^)]*\d:\d"),
-    "e-mail address": re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"),
-    "home or temp path": re.compile(r"(/home/\w|/root/|/tmp/|/storage/emulated/\d/(?!Download/F7))"),
-    "device serial": re.compile(r"\b(R[A-Z0-9]{10}|serialno[=:]\s*\w+)\b", re.I),
+    # not a HIDL interface name such as vendor.samsung.hardware.thermal@1.0 or health@2.1-service
+    "e-mail address": re.compile(r"[\w.+-]+@(?!\d+\.\d)[\w-]+\.[\w.]+"),
+    # a session's scratch path or a home directory; /data/local/tmp and a program's own /tmp file are facts
+    # (a path starts after a space, a quote or a bracket: docs.example.com/nav/home/x.html is a web address)
+    "home or temp path": re.compile(r"(?<![\w./-])(/home/\w|/root/|/tmp/claude|"
+                                    r"/storage/emulated/\d/(?!Download/F7))"),
+    # a Samsung serial: R + 10 capitals and digits, at least two digits (not a word such as Reproducible)
+    "device serial": re.compile(r"\bR(?=[A-Z0-9]*\d[A-Z0-9]*\d)[A-Z0-9]{10}\b|\bserialno[=:]\s*\w+"),
 }
+
+
+# Whole files of the inbox are scanned too, not only their staged rows: a verification note or a script beside
+# a slice is as public as the slice. The files this module writes quote staged rows, which are checked as rows.
+SCANNED_TYPES = (".md", ".tsv", ".csv", ".txt", ".sh", ".py", ".json", ".jsonl")
+NOT_SCANNED = ("AUDIT.md", "audit.json")
+
+
+def scan_files(root: Path) -> List[Dict]:
+    """Every line of an inbox file that holds a possible personal detail: {where, what, text}. A local clock
+    time alone is allowed (as in a staged row), so it is not looked for here."""
+    found = []
+    for path in sorted((root / INBOX).rglob("*"), key=lambda p: p.parts):
+        if not path.is_file() or path.suffix not in SCANNED_TYPES or path.name in NOT_SCANNED:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        rel = posix(path.relative_to(root))
+        for n, line in enumerate(text.splitlines(), 1):
+            for name, pattern in PRIVATE.items():
+                m = pattern.search(line) if name != "local clock time" else None
+                if m:
+                    found.append({"where": f"{rel}:{n}", "what": f"possible {name}",
+                                  "text": line[max(0, m.start() - 40):m.end() + 40].strip()})
+    return found
 
 
 # ── the pool ────────────────────────────────────────────────────────────────
@@ -87,6 +125,14 @@ def stage_pool(root: Path, chain: Chain) -> List[str]:
 
 # ── the audit ───────────────────────────────────────────────────────────────
 
+FIRMNESS = ("[lead]", "[inferred]", "[report]", "[vendor]", "[other]", "[8E]", "[F7-other]", "[doc]", "[F7]")
+
+
+def weakest(labels: List[str]) -> str:
+    """The label a line as a whole can claim: the least firm of those on it."""
+    return min(labels, key=lambda l: FIRMNESS.index(l) if l in FIRMNESS else 0)
+
+
 def staged_rows(path: Path):
     """(line number, {column: cell}) for every table row whose first cell is a staged ID."""
     header: Optional[List[str]] = None
@@ -100,33 +146,29 @@ def staged_rows(path: Path):
             continue
         if cells and set("".join(cells)) <= set("-: "):
             continue
-        if cells and STAGED_ID.match(cells[0]):
-            yield n, dict(zip(header, cells))
+        if cells and STAGED_ID.match(cells[0].split(",")[0].strip()):
+            row = dict(zip(header, cells))
+            row["id"] = cells[0]
+            # a table whose first column is not "ID" names lines defined elsewhere (a "Line | Change | From" table)
+            row["defines"] = header[0] == "id"
+            yield n, row
 
 
 def audit(root: Path, chain: Chain) -> Dict:
     seen: Dict[str, str] = {}
     lines = []
+    references = []            # rows of a "Line | Change | From" table: they name staged lines, they define none
     for path in sorted((root / INBOX).rglob("*.md"), key=lambda p: p.parts):
-        if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == root / INBOX / "README.md":
+        if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == root / INBOX / "README.md" \
+                or JUDGE in path.relative_to(root / INBOX).parts[:1]:
             continue
         rel = posix(path.relative_to(root))
+        folder = rel.split("/")[1] if rel.count("/") > 1 else ""
         for n, row in staged_rows(path):
             sid = row.get("id", "")
             where = f"{rel}:{n}"
             problems, notes = [], []
-            if sid in seen:
-                problems.append(f"ID also at {seen[sid]}")
-            seen.setdefault(sid, where)
-            whole = " | ".join(row.values())
-            kind = re.sub(r"\d+$", "", sid)[-1]
-            if kind == "D":
-                lab = row.get("label", "") or whole
-                if not any(l in lab for l in LABELS) and lab.strip() not in ("-", "–", "—"):
-                    problems.append("no label")
-                src = row.get("source", "")
-                if not src.strip() or src.strip() == "-":
-                    notes.append("no source cell")
+            whole = " | ".join(v for k, v in row.items() if k != "defines")
             for target in MD_LINK.findall(whole):
                 if target.startswith("http"):
                     continue
@@ -143,19 +185,68 @@ def audit(root: Path, chain: Chain) -> Dict:
             moved = [i for i in named if i in chain.rows and not chain.rows[i].stands]
             if moved:
                 notes.append("names lines that no longer stand: " + ", ".join(moved))
+            if not row.get("defines", True):
+                ids = [x.strip() for x in re.split(r"[,;]", sid) if STAGED_ID.match(x.strip())]
+                references.append({"names": ids, "where": where, "problems": problems, "notes": notes})
+                continue
+            if sid in seen:
+                problems.append(f"ID also at {seen[sid]}")
+            seen.setdefault(sid, where)
+            kind = re.sub(r"\d+$", "", sid)[-1]
+            labels = []
+            if kind == "D":
+                lab = row.get("label", "") or whole
+                labels = [l for l in LABELS if l in lab]
+                if not labels and lab.strip() not in ("-", "–", "—"):
+                    problems.append("no label")
+                src = row.get("source", "")
+                if not src.strip() or src.strip() == "-":
+                    notes.append("no source cell")
             belongs = row.get("belongs to", "")
+            # the links a line names, or those of the chain lines it touches ("D5.3" belongs to link 5)
+            links = sorted({int(x) for x in re.findall(r"\blinks? (\d{1,2})\b", belongs + " " + whole)
+                            if 1 <= int(x) <= 99} | {int(i[1:].split(".")[0]) for i in named})
             if kind == "D" and "pool" not in rel and not LINK_NAMED.search(belongs + " " + whole):
                 notes.append("no link named")
             if named and kind == "D":
                 notes.append("touches " + ", ".join(named) + ": compare before folding in")
-            lines.append({"id": sid, "where": where, "ok": not problems, "problems": problems, "notes": notes})
+            text_col = next((k for k in ("data", "what follows", "the missing data", "conclusion", "finding", "claim",
+                                         "fact", "line") if k in row and k != "id"), None)
+            lines.append({"id": sid, "kind": kind, "folder": folder, "where": where, "ok": not problems,
+                          "problems": problems, "notes": notes, "text": row.get(text_col, "") if text_col else "",
+                          "labels": labels, "label": weakest(labels) if labels else "", "source": row.get("source", ""),
+                          "belongs_to": belongs, "links": links, "touches": named,
+                          "from": row.get("from", row.get("needs", ""))})
+    # a reference must name lines that are defined somewhere in the inbox
+    for ref in references:
+        missing = [i for i in ref["names"] if i not in seen]
+        if missing:
+            ref["problems"].append("names staged lines that are not defined: " + ", ".join(missing))
+        lines.append({"id": ", ".join(ref["names"]), "kind": "ref", "folder": ref["where"].split("/")[1],
+                      "where": ref["where"], "ok": not ref["problems"], "problems": ref["problems"],
+                      "notes": ref["notes"] + ["a reference to lines defined elsewhere, not a definition"],
+                      "text": "", "labels": [], "label": "", "source": "", "belongs_to": "", "links": [],
+                      "touches": [], "from": ""})
     ix = Index(chain)
     queue = {}
     for folder, deep in folders(root):
         q = ix.queue(folder, deep)
         queue[posix(folder.relative_to(root))] = {k: sum(1 for x in q if x["status"] == k)
                                                   for k in (READY, NEEDS_LABEL, NOTHING)}
-    return {"staged": lines, "queue": queue}
+    judged = {}
+    latest = root / INBOX / JUDGE / "latest.json"
+    if latest.is_file():
+        try:
+            judged = json.loads(latest.read_text(encoding="utf-8")).get("lines", {})
+        except ValueError:
+            judged = {}
+    for l in lines:
+        j = judged.get(l["id"])
+        if j and j.get("where", "").split(":")[0] == l["where"].split(":")[0]:
+            l["judge"] = {v: x["v"] for v, x in j.get("verdicts", {}).items()}
+            l["judge_reasons"] = {v: x["r"] for v, x in j.get("verdicts", {}).items() if x["v"] != "pass"}
+            l["judge_run"] = j.get("run", "")
+    return {"staged": lines, "queue": queue, "files": scan_files(root)}
 
 
 def render_audit(result: Dict) -> str:
@@ -170,7 +261,13 @@ def render_audit(result: Dict) -> str:
            f"- Staged lines: {len(staged)}; pass: {len(staged) - len(bad)}; fail: {len(bad)}.",
            f"- Lines that touch an existing chain line (compare them first): {len(touch)}.",
            "- Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; "
-           "every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.", ""]
+           "every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.",
+           f"- Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal "
+           f"details: {len(result.get('files', []))} line(s) to fix.", ""]
+    if result.get("files"):
+        out += ["## Personal details outside the staged rows", "", "| Where | What | Text |", "|---|---|---|"]
+        out += [f"| `{f['where']}` | {f['what']} | {f['text'].replace('|', '/')} |" for f in result["files"]]
+        out.append("")
     if bad:
         out += ["## Fails", "", "| ID | Where | Problems |", "|---|---|---|"]
         out += [f"| {l['id']} | `{l['where']}` | {'; '.join(l['problems']).replace('|', '/')} |" for l in bad]
@@ -178,6 +275,25 @@ def render_audit(result: Dict) -> str:
     if touch:
         out += ["## Touches the chain", "", "| ID | Where | Notes |", "|---|---|---|"]
         out += [f"| {l['id']} | `{l['where']}` | {'; '.join(l['notes']).replace('|', '/')} |" for l in touch]
+        out.append("")
+    judged = [l for l in staged if l.get("judge")]
+    if judged:
+        flagged = [l for l in judged if any(v != "pass" for v in l["judge"].values())]
+        out += ["## The judge's verdicts (AI, beside the checks above)", "",
+                f"A language model graded {len(judged)} staged data lines on four questions (label, one fact, "
+                f"faithful to its source, against the chain), in runs where it first passed its golden set "
+                f"([judge/REPORT.md](judge/REPORT.md)). {len(judged) - len(flagged)} pass on all four; the "
+                f"{len(flagged)} below have a fail or a 'cannot tell'. A verdict is advice for the owner's reading, "
+                f"not a check that blocks.", "",
+                "| ID | Where | Label | One fact | Faithful | Chain | Why (fails first) |",
+                "|---|---|---|---|---|---|---|"]
+        for l in sorted(flagged, key=lambda l: (not any(v == "fail" for v in l["judge"].values()), l["where"])):
+            j = l["judge"]
+            why = "; ".join(f"{k.replace('_', ' ')}: {r}" for k, r in sorted(
+                l.get("judge_reasons", {}).items(), key=lambda kv: j.get(kv[0]) != "fail"))
+            out.append(f"| {l['id']} | `{l['where']}` | " + " | ".join(j.get(v, "-") for v in
+                                                                         ("label", "one_fact", "faithful", "chain"))
+                       + f" | {why.replace('|', '/')[:400]} |")
         out.append("")
     if clock:
         out += ["## Local clock times (allowed alone; never beside a public CI time)", "",

@@ -127,7 +127,7 @@ Answer for the final report: the shell is likely able to read at least `gpuclk` 
   - The two tests the note left out: 4K Aztec High is 15.3 % behind (42 against 49.6 fps), and Steel Nomad Light Unlimited 16.5 % behind (1,959 against 2,345).
   - The gap is largest in three Aztec runs (High on-screen −36.4 %, High offscreen at 1440p −30.8 %, Normal offscreen at 1080p −23.1 %), not in the heaviest test, so it does not simply grow with test weight. On-screen runs use each phone's own screen resolution and stop at its 120 fps limit, so they are not like for like [inferred].
   - Notebookcheck puts the lower scores down to "the weaker cooling".
-  - Grade: inferred from measured-fold7 [F7 review unit, not the owner's phone].
+  - Grade: inferred from measured-fold7-other [F7-other: review unit, not the owner's phone].
 - **04:** Galaxy S25 Ultra 20-minute stability (Notebookcheck): Wild Life 54.9 %; Wild Life Extreme 52.3 % (26.9 fps average, 21.9–41.9); Solar Bay 49.7 % (19.8–39.8); Steel Nomad Light 50.6 % (10–19.8 fps). Grade measured-same-soc [8E].
 - **10:** Honkai Impact 3 at "very high" for 30 minutes held about 60 fps at 6.2 W on a Snapdragon 8 Elite in Geekerwan's launch tests (Notebookcheck, 23 Oct 2024).
   - Notebookcheck names no phone. Beebom says Geekerwan's launch tests ran on Qualcomm's reference device (QRD), so this is most likely the same standard 8 Elite (1.1 GHz) reference phone [inferred].
@@ -168,7 +168,7 @@ Answer for the final report: the shell is likely able to read at least `gpuclk` 
   - AGI 3.3.2 (16 Dec 2024) "Added an option to bypass validation for unsupported devices". The latest release is 3.3.3 (20 Jan 2025).
   - GPU counters on Samsung Qualcomm phones still need the root-only `perfcounter` switch: "can't create /sys/class/kgsl/kgsl-3d0/perfcounter: Permission denied" on a Galaxy S20 FE, 12 Jul 2025.
   - Grade read-in-source-or-docs [doc], plus community-report [report].
-- **W1:** Notebookcheck's Fold 7 scored 5,575 in Wild Life Extreme Unlimited, where the five-phone "for Galaxy" average of 6,651 is 19 % higher. In Wild Life Extreme it scored 6,126, against an average of 6,722 (+10 %). Grade measured-fold7 [F7 review unit].
+- **W1:** Notebookcheck's Fold 7 scored 5,575 in Wild Life Extreme Unlimited, where the five-phone "for Galaxy" average of 6,651 is 19 % higher. In Wild Life Extreme it scored 6,126, against an average of 6,722 (+10 %). Grade measured-fold7-other [F7-other: review unit].
 - **Gap, Manhattan 3.1:** replace "not found" with: Galaxy S25 268 fps, Xiaomi 15 308 fps (GFXBench Manhattan ES 3.1 offscreen, Notebookcheck S25 review). Grade measured-same-soc [8E].
 - **Additions to confirmed claims:**
   - 22: the scaled busy time is capped at the sample's elapsed time.
@@ -198,7 +198,7 @@ Answer for the final report: the shell is likely able to read at least `gpuclk` 
     - Magic V3: 4K 35 and 31 fps.
     - Magic7 Pro: Steel Nomad Light stability 68.4 %.
 
-    Grades measured-fold7 [F7 review unit] and measured-same-soc [8E].
+    Grades measured-fold7-other [F7-other: review unit] and measured-same-soc [8E].
 11. **The phones under comparison have different whole-phone power ceilings [inferred].** All figures are Notebookcheck's:
     - Xiaomi 15: load maximum 9.3 W; GFXBench 9.11–9.3 W.
     - Magic7 Pro: load maximum 11.68 W; GFXBench 11.1–11.7 W.

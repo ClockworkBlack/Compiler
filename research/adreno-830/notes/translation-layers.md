@@ -10,8 +10,9 @@ How to read this:
 
   | Grade | Label |
   |---|---|
-  | measured-fold7 | [F7] |
-  | measured-same-soc (device named) | [8E] |
+  | measured-fold7 (the owner's phone only) | [F7] |
+  | measured-fold7-other (another Fold 7, named) | [F7-other] |
+  | measured-same-soc (device named, not a Fold 7) | [8E] |
   | measured-other-device (device named) | [other] |
   | read-in-source-or-docs | [doc] |
   | vendor-statement | [vendor] |
@@ -313,7 +314,7 @@ The menu names below are GameNative's own (strings.xml, master, 3 December 2026)
 | Async | Story mode only | Async draws frames before shaders are ready. The README warns: "USE AT YOUR OWN RISK IN GAMES WITH ANTICHEAT" | [doc] |
 | Max Device Memory (DX Wrapper settings) | **0** | DXGI then reports Turnip's heap (about 11.3 GB). Set a value only to test a game that misjudges memory | [doc]; [F7] |
 | DXVK_CONFIG under Environment Variables (*corrected 3 Dec 2026*, GameNative v1.4.1 `14c5905`, `ContainerConfigDialog.kt` line 1423 and `EnvironmentTab.kt` lines 50–96, read 3 Dec 2026: typed in the game's menu › **Edit container** › **Environment** › **+**, then Name and Value) | Avoid unless needed | It replaces GameNative's whole DXVK_CONFIG, including the dialog's memory, device and compiler-thread values | [doc]; [inferred] |
-| DXVK 3.x (3.1.1 is in GameNative's list, per translation-stack-18) | Experiment only | Both drivers meet its hard requirements, but it has never run on the phone. It drops the state cache and the async patch, and its compiler "is not expected to improve overall performance". 3.x also keeps secondary command buffers on tilers only, which upstream called "a constant source of hard-to-debug rendering issues and GPU hangs" | [doc]; [inferred] |
+| DXVK 3.x (3.1.1 is in GameNative's list, per translation-stack-18) | Experiment only | Both drivers meet its hard requirements, but it has never run on the phone. It drops the state cache and the async patch, and its compiler "is not expected to improve overall performance". 3.x also keeps secondary command buffers on tilers only, after upstream turned them off on desktop (commit `8b751b0b`, 4 Jul 2026: "Tired of getting undebuggable GPU hangs."; the wording "a constant source of hard-to-debug rendering issues and GPU hangs" is not in DXVK's tree or history at `736e80be`, perhaps from a release page) | [doc]; [inferred] |
 
 ### Leave alone, for both
 

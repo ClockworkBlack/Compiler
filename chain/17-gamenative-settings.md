@@ -8,6 +8,12 @@
 
 Written on 3 December 2026 from the research tracks' checked extracts and the kit, then checked line by line the same day at every Source cell and in GameNative's code at v1.4.0, v1.4.1, 645da3f and f674209; where code and report differ, the code is followed. Nothing new was measured on the phone. Later reads that day added D17.38–D17.45, each read at its source. Menu paths are 1.4.1's; 1.4.2 regroups Edit container › Graphics into six sections (D16.49).
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](17-gamenative-settings.2.md) | no lines yet |
+
 ## How it works
 
 - A new container on an Adreno 830 gets GameNative's defaults (D17.1, D17.2, D17.3). The DirectX 12 probe ran on them with four changes (D17.11), so they are Enhanced's tested base (L17.1).

@@ -21,7 +21,7 @@ No measurement on a Galaxy Z Fold 7 was found anywhere. "Same SoC" means Snapdra
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
+Grades: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
 BN = Banana Native. Base URL `F` = `https://git.eden-emu.dev/Wick3dPhant0m/BananaNative`.
 
 | id | statement | value | grade | source | source date | device and conditions |

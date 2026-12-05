@@ -8,6 +8,12 @@
 
 Written on 3 Dec 2026 from the Adreno 830 report, its fact-checks and the Turnip, Vulkan, DXVK, Wine and Proton, GameNative and firmware tracks, and checked line by line at its sources that day, as were the desk read of O15.2 (D15.37–D15.41) and the chain exam's fixes (D15.42, D15.43). Nothing new was measured on the phone: its only DirectX 12 data are the 2 Dec probe (D8.27, D8.23) and three lines of Banana Native's 1 Dec log.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](15-vkd3d-proton.2.md) | no lines yet |
+
 ## How it works
 
 - VKD3D-Proton turns DirectX 12 into Vulkan and sets the feature level from what the driver lists: 12_0 needs tiled resources tier 2, which need sparse aliasing and residency (D15.2); 12_1 needs rasterizer-ordered views, 12_2 ray tracing and mesh shaders (D15.3).

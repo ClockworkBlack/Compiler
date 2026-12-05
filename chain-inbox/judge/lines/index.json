@@ -1,0 +1,112 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/staged_lines.py",
+ "schema": "kit/judge/schemas/lines-index.schema.json",
+ "line_schema": "kit/judge/schemas/lines.schema.json",
+ "folders": [
+  {
+   "folder": "2026-12-04-fold7-runs",
+   "file": "chain-inbox/judge/lines/2026-12-04-fold7-runs.json",
+   "lines": 46,
+   "status": {
+    "has a fail": 30,
+    "needs a person": 10,
+    "not graded": 1,
+    "passed once": 5
+   }
+  },
+  {
+   "folder": "2026-12-04-gemini-measurement-gaps",
+   "file": "chain-inbox/judge/lines/2026-12-04-gemini-measurement-gaps.json",
+   "lines": 14,
+   "status": {
+    "not graded": 14
+   }
+  },
+  {
+   "folder": "2026-12-04-gemini-research",
+   "file": "chain-inbox/judge/lines/2026-12-04-gemini-research.json",
+   "lines": 121,
+   "status": {
+    "has a fail": 4,
+    "needs a person": 1,
+    "not graded": 116
+   }
+  },
+  {
+   "folder": "2026-12-04-gemini-research-2",
+   "file": "chain-inbox/judge/lines/2026-12-04-gemini-research-2.json",
+   "lines": 76,
+   "status": {
+    "needs a person": 2,
+    "not graded": 74
+   }
+  },
+  {
+   "folder": "2026-12-04-merged-branches",
+   "file": "chain-inbox/judge/lines/2026-12-04-merged-branches.json",
+   "lines": 13,
+   "status": {
+    "has a fail": 10,
+    "needs a person": 1,
+    "passed once": 2
+   }
+  },
+  {
+   "folder": "2026-12-04-queue",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue.json",
+   "lines": 2195,
+   "status": {
+    "not graded": 2195
+   }
+  },
+  {
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue-12-fold7-heat-fix-link5.json",
+   "lines": 12,
+   "status": {
+    "has a fail": 2,
+    "needs a person": 6,
+    "passed once": 4
+   }
+  },
+  {
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue-12-fold7-heat-fix-link5-2.json",
+   "lines": 5,
+   "status": {
+    "has a fail": 1,
+    "needs a person": 1,
+    "passed once": 3
+   }
+  },
+  {
+   "folder": "2026-12-04-queue-labels",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue-labels.json",
+   "lines": 1345,
+   "status": {
+    "not graded": 1345
+   }
+  },
+  {
+   "folder": "2026-12-04-queue-mesa-link12",
+   "file": "chain-inbox/judge/lines/2026-12-04-queue-mesa-link12.json",
+   "lines": 130,
+   "status": {
+    "has a fail": 48,
+    "needs a person": 2,
+    "passed once": 80
+   }
+  },
+  {
+   "folder": "pool",
+   "file": "chain-inbox/judge/lines/pool.json",
+   "lines": 46,
+   "status": {
+    "has a fail": 17,
+    "needs a person": 16,
+    "passed once": 13
+   }
+  }
+ ]
+}

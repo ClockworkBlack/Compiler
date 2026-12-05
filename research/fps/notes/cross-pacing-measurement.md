@@ -201,7 +201,7 @@ Distortions to control:
 
 ## Claims
 
-Grades: MF7 measured-fold7, MSS measured-same-soc, MOD measured-other-device, DOC read-in-source-or-docs, VS vendor-statement, CR community-report, INF inferred, UL unverified-lead. Dates are the source's own; "read 2 Dec 2026" means undated.
+Grades: MF7 measured-fold7, MF7O measured-fold7-other, MSS measured-same-soc, MOD measured-other-device, DOC read-in-source-or-docs, VS vendor-statement, CR community-report, INF inferred, UL unverified-lead. Dates are the source's own; "read 2 Dec 2026" means undated.
 
 | id | Statement | Value | Grade | Source | Source date | Device / conditions |
 |---|---|---|---|---|---|---|

@@ -10,6 +10,12 @@ The lines added on 3 December from the research tracks (D4.19–D4.37, L4.10–L
 
 In the Source column, "11, claim D6a" means report 11's own number for one of Gemini's claims (its section 3), not a line of this chain.
 
+## Pages
+
+| Page | Holds |
+|---|---|
+| [2](04-what-to-build.2.md) | no lines yet |
+
 ## Data
 
 | ID | Fact | Label | Source |

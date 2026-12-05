@@ -14,7 +14,7 @@ FEX's IR is a list of fixed-layout op structs, generated from one JSON file. Its
   - Guest state crosses boundaries only through statically allocated host registers (`LoadRegister`, `StoreRegister`) or the context (`LoadContext`, `StoreContext`).
   - There are no phi nodes. They were removed in `e6db2d0b9`, 2023.
   - `IRValidation` checks this property by clearing its live set at every block (`NodeIsLive.MemClear()` in `FEXCore/Source/Interface/IR/Passes/IRValidation.cpp`). The register allocator depends on it.
-- **Defined in one file.** `FEXCore/Source/Interface/IR/IR.json` declares about 440 ops in 14 classes: Misc, Branch, Moves, StaticRA, Memory, Atomic, ALU, VectorScalar, Vector, Conv, Crypto, F64, F80 and Backend.
+- **Defined in one file.** `FEXCore/Source/Interface/IR/IR.json` declares 445 ops in 14 classes: Misc, Branch, Moves, StaticRA, Memory, Atomic, ALU, VectorScalar, Vector, Conv, Crypto, F64, F80 and Backend.
   - `FEXCore/Scripts/json_ir_generator.py` turns them into C++ at build time: op structs, size, name and property tables, one `_Op()` emitter per op, and the back end's dispatch list.
 - **Emitted directly by the dispatcher.** `OpDispatchBuilder` derives from `IREmitter`. At emission time there is:
   - a 32-entry constant pool per block;

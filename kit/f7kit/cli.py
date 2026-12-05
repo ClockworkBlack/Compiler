@@ -11,7 +11,8 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, chain, chainindex, prep, classify, doctor, heat, heatlog, importer, ladder, library, log,
+from . import (__version__, bench, chain, chainindex, inbox, plan, prep, classify, doctor, heat, heatlog, importer, ladder,
+               library, log,
                manifest, maps,
                nfl, routes, sources, stats, thermal, watch, winediag)
 from .adb import Adb, AdbError, quote
@@ -766,6 +767,38 @@ def cmd_chain(args) -> int:
             print("\nOut of date (run: chain index --write): " + ", ".join(stale))
             return 1
         print("\nEvery CHAIN-INDEX.md is current.")
+    elif args.action == "page":
+        numbers = link_numbers()
+        if args.write:
+            if len(numbers) != 1:
+                raise ManifestError("chain page --write opens one link's next page: name the link (chain page 5 --write)")
+            try:
+                name = c.write_page(numbers[0])
+            except ValueError as e:
+                raise ManifestError(str(e))
+            print(f"wrote chain/{name} and its row in chain/{c.links[numbers[0]].file}'s Pages table\n"
+                  f"Now: chain check, chain index --write, chain plan --write.")
+            return 0
+        room = {r["file"]: r for r in c.room()}
+        for n in numbers or sorted(c.links):
+            link = c.links[n]
+            print(f"link {n}: {link.title.split(':', 1)[-1].strip()}")
+            for name in link.pages:
+                r = room[name]
+                print(f"  page {r['page']}  chain/{name}  {r['bytes']:,} of {r['budget']:,} bytes, {r['free']:,} free  "
+                      f"{c.holds(name)}")
+            last = link.pages[-1]
+            if len(link.pages) > 1 and not c.page_rows(last):
+                print(f"  next lines go on page {room[last]['page']} (it has none yet)")
+            else:
+                print(f"  --write would open chain/{chain.next_page_name(last)}")
+    elif args.action == "plan":
+        root = c.root or c.folder.parent
+        only = int(terms[0]) if terms else 0
+        if args.write:
+            print(f"wrote {plan.write_plan(root, c)}")
+        else:
+            print(plan.render_plan(plan.plan(root, c), c, only), end="")
     elif args.action in ("prep", "audit"):
         root = c.root or c.folder.parent
         if args.action == "prep":
@@ -773,10 +806,14 @@ def cmd_chain(args) -> int:
                 print(f"wrote {name}")
         result = prep.write_audit(root, c)
         bad = [l for l in result["staged"] if not l["ok"]]
-        print(f"audit: {len(result['staged'])} staged lines, {len(bad)} fail (chain-inbox/AUDIT.md)")
+        files = result.get("files", [])
+        print(f"audit: {len(result['staged'])} staged lines, {len(bad)} fail; whole files: {len(files)} line(s) with "
+              f"a possible personal detail (chain-inbox/AUDIT.md)")
         for l in bad:
             print(f"  {l['id']} {l['where']}: {'; '.join(l['problems'])}")
-        return 1 if bad and args.action == "audit" else 0
+        for f in files:
+            print(f"  {f['where']}: {f['what']}: {f['text']}")
+        return 1 if (bad or files) and args.action == "audit" else 0
     elif args.action == "queue":
         ix = chainindex.Index(c)
         if not terms:
@@ -794,6 +831,35 @@ def cmd_chain(args) -> int:
             labels = " ".join(f"{k}x{v}" for k, v in q["labels"].items()) or "no label"
             print(f"{q['file']}:{q['line']}  {q['section']}\n    {q['status']}; links {q['links'] or '-'}; "
                   f"{q['words']} words, {q['lines_with_figures']} lines with figures; {labels}")
+    elif args.action == "inbox":
+        ib = inbox.Inbox(chain=c)
+        if args.coverage:
+            ix = chainindex.Index(c)
+            left = [q for f, deep in chainindex.folders(ix.root) for q in ix.queue(f, deep)
+                    if q["status"] == chainindex.READY]
+            for q in left:
+                print(f"{q['file']}:{q['line']}  {q['section']}  (links {q['links'] or '-'})")
+            print(f"\n{len(left)} ready section(s) not staged yet.")
+            return EXIT_FAIL if left else EXIT_OK
+        if args.json:
+            print(ib.render_export(), end="")
+            return EXIT_OK
+        found = ib.problems(terms if args.check else ())
+        if args.check:
+            bad = 0
+            for name, problems in found.items():
+                for line in problems:
+                    print(f"{name}: {line}")
+                bad += len(problems)
+            print(f"{len(found)} slice file(s); " + (f"{bad} problem(s)." if bad else "every one is in form."))
+            return EXIT_FAIL if bad else EXIT_OK
+        if args.write and ib.write():
+            print(f"wrote {inbox.INBOX}/{inbox.STAGED_NAME}")
+        print(inbox.render_totals(ib, found))
+        if ib.stale():
+            print(f"\n{inbox.INBOX}/{inbox.STAGED_NAME} is out of date (run: chain inbox --write)")
+            return EXIT_FAIL
+        print(f"\n{inbox.INBOX}/{inbox.STAGED_NAME} is current.")
     elif args.action == "check":
         problems = c.check()
         for line in problems:
@@ -1136,20 +1202,32 @@ def build_parser() -> argparse.ArgumentParser:
                                       "evidence, see what rests on a line, search, check")
     ch.add_argument("action", nargs="?", default="list",
                     choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
-                             "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue", "prep", "audit"],
+                             "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue",
+                             "inbox", "prep", "audit", "plan", "page"],
                     help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
                          "read ID: only the report sections its Source cites. trace ID: the line and everything it "
                          "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
                          "rests on a line, and the pages outside the chain that restate it (what to redo when it "
                          "changes). sources FILE [SECTION]: the lines that cite a file. find WORDS...: lines that "
                          "hold every word. open: the open items (--needs, --impact). settings, builds: what can be "
-                         "changed, what could be built. weak: conclusions with nothing measured on a Fold 7 under "
+                         "changed, what could be built. weak: conclusions with nothing measured on this phone under "
                          "them. gaps: what nothing tests, proves or uses yet. depth: where each link's data comes "
                          "from. check: is the structure sound. next [LINK]: the next free IDs. export: all of it "
                          "as JSON. index [FOLDER]: the CHAIN-INDEX.md of each research folder (every file "
-                         "and section against the chain lines that cite it; --write writes them again)")
-    ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again")
-    ch.add_argument("--status", help="queue: only this status (ready, needs, nothing)")
+                         "and section against the chain lines that cite it; --write writes them again). queue [FOLDER]: "
+                         "the sections no chain line cites: ready, staged or needing a label. inbox: the lines "
+                         "staged in chain-inbox/ (--check [FILE]: their form; --write: chain-inbox/STAGED.json; "
+                         "--json; --coverage: ready sections not staged yet). prep: stage the pool, rewrite indexes, audit "
+                         "every staged line (audit: only the audit). plan [LINK]: what waits for each link, the room "
+                         "its pages have left, the chain lines it contests (--write: chain-inbox/PLAN.md). page [LINK]: each "
+                         "link's pages, their room and the lines they hold (page LINK --write: open the link's "
+                         "next page, with the first page's tables and no lines, and add it to the first page's "
+                         "Pages table)")
+    ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again; "
+                                                         "inbox, plan: write their file; page: open the next page")
+    ch.add_argument("--status", help="queue: only this status (ready, needs, staged, nothing)")
+    ch.add_argument("--check", action="store_true", help="inbox: check the form of the slice files named (or all)")
+    ch.add_argument("--coverage", action="store_true", help="inbox: list the ready sections no staged line cites")
     ch.add_argument("terms", nargs="*", help="line IDs (show, read, trace, uses), link numbers (link, next), a file "
                                              "and section (sources) or words to search for (find, settings, builds)")
     ch.add_argument("--kind", default="", help="find: only these kinds of line, e.g. D or CL (D data, L logic, "

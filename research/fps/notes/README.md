@@ -8,8 +8,9 @@ Every claim in a note carries one of these grades:
 
 | Grade | Meaning |
 |---|---|
-| measured-fold7 | A measurement on a Galaxy Z Fold 7 |
-| measured-same-soc | A measurement on another Snapdragon 8 Elite / Adreno 830 device |
+| measured-fold7 | A measurement on the owner's Galaxy Z Fold 7 (SM-F966U1) and nothing else |
+| measured-fold7-other | A measurement on another Galaxy Z Fold 7 (a reviewer's unit, another owner's phone, a database or telemetry entry), which the note names |
+| measured-same-soc | A measurement on another Snapdragon 8 Elite / Adreno 830 device, not a Fold 7 |
 | measured-other-device | A measurement on different hardware, which the note names |
 | read-in-source-or-docs | Read in a project's source, release notes, README, wiki, or official platform documentation |
 | vendor-statement | A claim by Samsung, Qualcomm, Google, Rockstar, Valve and so on about their own product |
