@@ -129,7 +129,7 @@ Written by `kit/judge/run.py` (the Chain judge workflow); do not edit by hand. A
 
 ## The golden set, run by run
 
-Agreement with the expected answers. *Test* is the items the prompt was never tuned on (83 of the golden set's 143 items now; 15 before the set grew on 4 Dec); the gate needs 90 % on each question there, and 95 % of the final passes right. *Passes right* is that share on the test split. *Cannot tell* is the agreement on the items whose right answer is 'cannot tell'.
+Agreement with the expected answers. *Test* is the items the prompt was never tuned on (87 of the golden set's 157 items now; 15 before the set grew on 4 Dec); the gate needs 90 % on each question there, and 95 % of the final passes right. *Passes right* is that share on the test split. *Cannot tell* is the agreement on the items whose right answer is 'cannot tell'.
 
 | Run | Variant | Gate | Test: label · one fact · faithful · chain | Passes right (test) | Train (same) | Cannot tell (all items) | Credits a line | Calls | Credits |
 |---|---|---|---|---|---|---|---|---|---|

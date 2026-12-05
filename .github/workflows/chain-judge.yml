@@ -10,7 +10,12 @@ name: Chain judge
 # (minutes, calls, tokens, credits) and resumes where the last one stopped.
 #
 # The model is one setting: the repository variable JUDGE_MODEL (Settings › Secrets and variables › Actions ›
-# Variables). Empty means "auto", the service's own choice and the only one Copilot Free allows.
+# Variables). Empty means "auto", the service's own choice and the only one Copilot Free allows. JUDGE_SECOND_MODEL
+# (else second_model in kit/judge/config.json) has another model give the second reading of a pass; JUDGE_EFFORT sets
+# the reasoning effort (none to max; empty: the service's default). A dispatch can set each for one run (inputs
+# model, second_model, effort, variant), for trials; the mode "models" lists the models the service offers, with no
+# request made. A model with no billed requests yet is priced from its first five, so a trial does not raise a usage
+# alert for its price alone.
 # JUDGE_CREDITS sets the credits one run may spend (default 30); four runs a day. The stager's pace ramps from 2
 # slices a run (40 sections) up to 12 (240) while the judge passes its slices, and halves after a failed one.
 #
@@ -36,7 +41,7 @@ on:
         description: "run (gate, then staged lines), golden (gate only), measure (every variant), stage (the stager, then run)"
         default: run
         type: choice
-        options: [run, golden, measure, stage]
+        options: [run, golden, measure, stage, models]
       credits:
         description: "AI credits this run may spend"
         default: "30"
@@ -46,6 +51,18 @@ on:
         default: true
       release:
         description: "Release held jobs by hand (their keys, comma-separated, or all); closing their usage-alert issues does the same"
+        default: ""
+      model:
+        description: "For this run only: the model (empty: the JUDGE_MODEL variable, else auto)"
+        default: ""
+      second_model:
+        description: "For this run only: the model of the second reading (empty: JUDGE_SECOND_MODEL, else the config's)"
+        default: ""
+      effort:
+        description: "For this run only: reasoning effort, none to max (empty: JUDGE_EFFORT, else the service's default)"
+        default: ""
+      variant:
+        description: "For this run only, golden or run mode: the variant, b5 or b15 (empty: the config's)"
         default: ""
   push:
     paths: ["kit/f7kit/judge.py", "kit/f7kit/stager.py", "kit/f7kit/linechecks.py", "kit/f7kit/observe.py",
@@ -70,7 +87,10 @@ jobs:
       issues: write          # the usage alerts: an issue per job set aside over its projection
     env:
       GITHUB_TOKEN: ${{ github.token }}
-      JUDGE_MODEL: ${{ vars.JUDGE_MODEL }}
+      JUDGE_MODEL: ${{ inputs.model || vars.JUDGE_MODEL }}
+      JUDGE_SECOND_MODEL: ${{ inputs.second_model || vars.JUDGE_SECOND_MODEL }}
+      JUDGE_EFFORT: ${{ inputs.effort || vars.JUDGE_EFFORT }}
+      JUDGE_VARIANT: ${{ inputs.variant }}
       JUDGE_RELEASE: ${{ inputs.release }}
       JUDGE_FETCH: "1"
       # push: the test run (every variant on the golden set); dispatch: as chosen; otherwise the daily run
@@ -97,12 +117,33 @@ jobs:
         run: |
           # The schedule (four a day) and Chain prep's workflow_run both start runs: one that finds a run of the
           # same mode under five hours old stops, so two starts never overlap or double the spend.
+          if [ "$MODE" = "models" ]; then
+            echo "Listing the models only."; echo "go=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           if [ "$MODE" = "run" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ] && [ -f chain-inbox/judge/runs.json ] \
              && python3 -c "import json,sys,datetime as d; r=json.load(open('chain-inbox/judge/runs.json'))['runs']; now=d.datetime.now(d.timezone.utc); sys.exit(0 if any(x['mode'] in ('run','stage') and (now-d.datetime.fromisoformat(x['at'].replace('Z','+00:00'))).total_seconds()<5*3600 for x in r) else 1)"; then
             echo "A run started under five hours ago."; echo "go=false" >> "$GITHUB_OUTPUT"
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: List the models (mode models)
+        if: env.MODE == 'models'
+        # a model name the service does not have: the CLI refuses it before any request and names the ones it has
+        run: |
+          {
+            echo "## Models the judge's service offers ($(date -u +%F))"
+            echo '```'
+            copilot -p "Reply with OK." --model no-such-model-f7 --no-ask-user 2>&1 | tail -40 || true
+            echo '```'
+            echo "### Auto routing profiles (--auto-tier)"
+            echo '```'
+            copilot -p "Reply with OK." --auto-tier no-such-tier-f7 --no-ask-user 2>&1 | tail -40 || true
+            echo '```'
+            echo "### copilot help billing"
+            echo '```'
+            copilot help billing 2>&1 | head -80 || true
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Offline tests of the judge
         id: tests
         if: steps.due.outputs.go == 'true'

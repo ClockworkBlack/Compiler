@@ -16,7 +16,8 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Optional, Tuple
 
-CHECKS_VERSION = "c3"    # c2: the label check reads the best-matching row; c3: units written out in words
+CHECKS_VERSION = "c4"    # c2: the label check reads the best-matching row; c3: units written out in words;
+                         # c4 (5 Dec): [F7] on another person's Fold 7 needs the line to say whose
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 
 # Units of measure only: a word after a figure ("15 steps", "660 tests") is a count's noun, not a unit, and a line
@@ -32,6 +33,12 @@ _WORD_RE = re.compile(r"[\s-]?(" + "|".join(w for _, w in WORD_UNITS) + r")\b", 
 FIG = re.compile(r"(?<![\w.!#/-])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w.]*\d\.\d)(?![\w])")
 VERSIONISH = re.compile(r"\d+\.\d+\.\d+|0x[0-9a-f]+|[0-9a-f]{7,}", re.I)
 LABEL = re.compile(r"\[(F7|8E|other|doc|vendor|report|inferred|lead)\b[^\]]*\]")
+# The chain's rule: [F7] may stand on another person's Fold 7 when the line says whose. OTHER_UNIT finds those
+# words in a line or its label; F7_OTHER finds a source label that gives a figure as another Fold 7's.
+OTHER_UNIT = re.compile(r"review unit|reviewer'?s|another (?:owner|unit|person|Galaxy Z Fold ?7|Fold ?7)|other owners|"
+                        r"other Fold ?7s|developer's|property dump|\bdump\b|Geekbench|DeviceInfoHW|FauxVkDB|"
+                        r"SM-F966(?:B|W|N|0|U(?!1))\b|not (?:this|the owner's) phone|someone else's", re.I)
+F7_LABEL = re.compile(r"\[F7\b[^\]]*\]")
 STALE_WORDS = re.compile(r"\b(untested|unchecked|unknown|unread|not (?:yet )?(?:read|tested|measured|checked|known|"
                          r"published|found|merged|released)|only one|the only|only by|by elimination|no \w+ (?:was|"
                          r"were|has been) (?:found|published|released)|none (?:is|was) (?:merged|released)|"
@@ -83,6 +90,18 @@ def _words(text: str) -> set:
     return {w for w in re.findall(r"[a-z0-9][a-z0-9.+-]{2,}", text.lower()) if w not in _STOP}
 
 
+def _table_head(rows: List[str], at: int) -> str:
+    """The header row of the table that holds row `at` (the row above its |---| line), or "" outside a table."""
+    if at < 0 or not rows[at].lstrip().startswith("|"):
+        return ""
+    for k in range(at, 0, -1):
+        if not rows[k].lstrip().startswith("|"):
+            return ""
+        if re.fullmatch(r"\s*\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-*:?\s*", rows[k]):
+            return rows[k - 1]
+    return ""
+
+
 def check(line: str, label: str, source: str, candidates: List[Dict[str, str]]) -> Dict[str, Tuple[str, str]]:
     """{question: (effect, reason)} for one line. `source` is the excerpt the judge was given."""
     out: Dict[str, Tuple[str, str]] = {q: ("", "") for q in ("label", "one_fact", "faithful", "chain")}
@@ -111,16 +130,27 @@ def check(line: str, label: str, source: str, candidates: List[Dict[str, str]]) 
     # figure is not the owner's phone. (Other mismatches are left to the judge: a row with several clauses often
     # carries labels that belong to other figures.)
     want = (LABEL.search(label or "") or [None, None])[1] if label else None
-    if want == "F7" and src.strip() and figs:
-        # the row that holds the most of the line's figures is the one the line was read from
-        best, hits = "", 0
-        for row in src.splitlines():
+    if want == "F7" and src.strip():
+        # the row that holds the most of the line's figures is the one the line was read from; on a tie, or for a
+        # line with no figures, the row that shares the most words with the line
+        rows = src.splitlines()
+        mine = _words(line)
+        best, hits, at, shared = "", 0, -1, -1
+        for k, row in enumerate(rows):
             n = len(set(figs) & {norm(x) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", row)})
-            if n > hits:
-                best, hits = row, n
+            w = len(mine & _words(row))
+            if n > hits or (n == hits and w > shared):
+                best, hits, at, shared = row, n, k, w
+        context = best + "\n" + _table_head(rows, at)    # a table's header row can say whose column it is
+        named = OTHER_UNIT.search(f"{line} {label}")
         seen = {m.group(1) for m in LABEL.finditer(best)}
-        if hits and len(seen) == 1 and "F7" not in seen and "F7" not in best:
+        if hits and len(seen) == 1 and "F7" not in seen and "F7" not in best and not (named and seen <= {"8E", "report"}):
             out["label"] = ("veto", f"script: the source marks this figure [{seen.pop()}], not [F7]")
+        f7 = F7_LABEL.findall(context)
+        found = hits or (not figs and shared >= 4)       # a line with no figures: four shared words find its row
+        if found and f7 and all(OTHER_UNIT.search(x) for x in f7) and not named:
+            out["label"] = ("veto", f"script: the source gives this figure as another Fold 7's ({f7[0]}), and the "
+                                    f"line does not say whose")
     # chain: a line that calls something untested or unknown, beside a chain line on the same thing that records it
     m = STALE_WORDS.search(line)
     if m and candidates:

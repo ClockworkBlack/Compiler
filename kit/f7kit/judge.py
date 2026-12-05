@@ -43,9 +43,11 @@ from .observe import Held, Overrun, Stop  # noqa: F401  (Stop is judge.Stop to t
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 ANSWERS = (PASS, FAIL, UNSURE)
-PROMPT_VERSION = "j5"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed;
+PROMPT_VERSION = "j6"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed;
                                # j4: the source cell given; j5: named devices count with their chip, an excerpt without
-                               # the figure cannot show its origin, and the chain question first asks "the same thing?"
+                               # the figure cannot show its origin, and the chain question first asks "the same thing?";
+                               # j6 (5 Dec): [F7] fits another person's Fold 7 when the line says whose (the chain's rule,
+                               # kept by the owner), and a bare table of device figures is not [doc] (golden U17)
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
 GATE = 0.90                      # agreement needed on the test split, per verdict
 PROCEDURE = "p2"            # p1: one answer; p2: two answers for a pass, then the script checks (4 Dec)
@@ -73,16 +75,24 @@ For every item give four verdicts, each "pass", "fail" or "cannot tell", with on
 Each item gives the line, its label, "source" (where the line says it came from: the file and section it was \
 read from) and "source_excerpt" (the text read there).
 
-label - does the line's label fit where its figure came from? [F7] measured on the owner's Galaxy Z Fold 7 (its \
-own logs or readings); [8E] another device with the Fold 7's chip, the Snapdragon 8 Elite (Adreno 830 GPU), such as \
-a Galaxy S25, an AYN Odin 3 or a POCO F7 Ultra; [other] different hardware, the newer 8 Elite Gen 5 (Adreno 840) \
-included; [doc] source code or documentation; [vendor] a maker's claim; [report] someone else's report or test; \
-[inferred] worked out, not measured; [lead] an unchecked lead; "-" a line that records missing data. A named \
-device counts with its known chip. A figure the excerpt ties to the owner's phone, its logs or the owner's runs is \
-[F7]; so is a figure read from a log file or record the source names as the owner's Fold 7's. pass: the excerpt \
-ties the figure to the label's origin. fail: the excerpt ties the figure to another origin (for example [F7] on \
-another device's figure). cannot tell: the excerpt gives the figure but not what decides the label (whose device, \
-or whether it was read, measured or worked out); never assume the owner's phone for such a figure. Also cannot \
+label - does the line's label fit where its figure came from? [F7] measured on a Galaxy Z Fold 7: the owner's \
+phone (its own logs or readings), or another person's Fold 7 when the line or its label says whose (a reviewer's \
+unit, another owner's, a named model such as an SM-F966U) or names the record (a property dump, a database entry, a \
+benchmark listing); a bare [F7] claims the owner's phone. [8E] another device with the Fold 7's chip, the \
+Snapdragon 8 Elite (Adreno 830 GPU), such as a Galaxy S25, an AYN Odin 3 or a POCO F7 Ultra; [8E] also fits another \
+person's Fold 7. [other] different hardware, the newer 8 Elite Gen 5 (Adreno 840) included; [doc] source code or \
+documentation; [vendor] a maker's claim; [report] someone else's report or test; [inferred] worked out, not \
+measured; [lead] an unchecked lead; "-" a line that records missing data. A named device counts with its known \
+chip. A figure the excerpt ties to the owner's phone, its logs or the owner's runs is [F7]; so is a figure read from \
+a log file or record the source names as the owner's Fold 7's. pass: the excerpt ties the figure to the label's \
+origin. fail: the excerpt ties the figure to another origin (for example [F7] on another device's figure, or a bare \
+[F7] on a figure the excerpt gives as another person's Fold 7's). cannot tell: the excerpt gives the figure but not \
+what decides the label (whose device, or whether it was read, measured or worked out); never assume the owner's \
+phone for such a figure. A table, list or figure in a report says nothing by itself about where it came from: for a \
+figure about hardware or a device (a clock, bandwidth, power, temperature, frame rate, timing, capacity, a version a \
+device runs) the excerpt must name the device it ran on or the source it was read in, or show the working; when it \
+names none of these, cannot tell, whatever the label. Only a claim about what code or a document itself says or does \
+(a project's code, commits, settings, release notes, calendar, licence) can be [doc] from its subject. Also cannot \
 tell when the excerpt does not hold the line's figure or finding at all, even if the line names a device or source.
 one_fact - from the line alone. pass: the line makes one claim: one quantity, finding or state, together with the \
 device, conditions, date, source and the figures that belong to that claim (a range, a pair measured together, a \
@@ -311,16 +321,26 @@ class CopilotCLI:
         ("bare", ["-s"]),
     )
 
-    def __init__(self, model: str = DEFAULT_MODEL, exe: str = "copilot"):
+    def __init__(self, model: str = DEFAULT_MODEL, exe: str = "copilot", effort: str = ""):
         self.model, self.exe = model, exe
+        self.effort = effort              # --reasoning-effort (none to max); empty: the service's default
+        self.effort_dropped = ""          # why the CLI's own refusal took it off, if it did
         self.profile_index = 0
         self.workdir = tempfile.mkdtemp(prefix="judge-")
+
+    @property
+    def requested_model(self) -> str:
+        """The model this backend asks for (a second reading's can differ from the run's): its calls are priced
+        by it."""
+        return self.model or "auto"
 
     def _args(self, prompt: str) -> List[str]:
         name, extra = self.PROFILES[self.profile_index]
         args = [self.exe, "-p", prompt, *extra]
         if self.model and self.model != "auto":
             args += ["--model", self.model]
+        if self.effort:
+            args += ["--reasoning-effort", self.effort]
         return args
 
     def call(self, prompt: str, timeout: float) -> Reply:
@@ -337,6 +357,10 @@ class CopilotCLI:
                 return Reply(ok=False, error="cli", message="the copilot command is not installed")
             took = int((time.monotonic() - start) * 1000)
             err = proc.stderr or ""
+            if proc.returncode != 0 and self.effort and re.search(r"reasoning.effort", err, re.I):
+                self.effort_dropped = scrub(err.strip().splitlines()[-1])[:200] if err.strip() else "refused"
+                self.effort = ""                # this CLI or model does not take it: run on the service's default
+                continue
             if proc.returncode != 0 and re.search(r"unknown (option|argument)|unrecognized|invalid option", err, re.I) \
                     and self.profile_index + 1 < len(self.PROFILES):
                 self.profile_index += 1                 # this CLI does not take a flag: try the next profile
@@ -671,7 +695,8 @@ def call_batch(batch: List[Item], backend, log: Log, budget: Budget, s: Settings
         rec = {"run": log.run_id, "call": log.n_calls, "at": now(), "kind": kind, "job": budget.job(),
                "prompt_version": log.prompt_version, "variant": s.variant, "prompt_sha1": sha,
                "prompt_chars": len(prompt), "reply_chars": len(reply.text or ""), "items": ids, "status": status,
-               "retry": retries, "model": reply.model or "", "requested_model": log.model,
+               "retry": retries, "model": reply.model or "",
+               "requested_model": getattr(backend, "requested_model", "") or log.model,
                "input_tokens": reply.input_tokens, "output_tokens": reply.output_tokens, "est_tokens": est,
                "cache_read_tokens": reply.cache_read_tokens, "credits": round(reply.credits, 5),
                "latency_ms": reply.latency_ms, "profile": reply.profile,
@@ -1147,11 +1172,13 @@ def done_lines(log: Log) -> Dict[str, Dict]:
     return last
 
 
-def gate_key(root: Path, cfg: Dict, variant: str, model: str) -> str:
-    """What a gate result depends on: the prompt, the checks, the golden set, the variant and the models."""
+def gate_key(root: Path, cfg: Dict, variant: str, model: str, second: Optional[str] = None, effort: str = "") -> str:
+    """What a gate result depends on: the prompt, the checks, the golden set, the variant, the models and the
+    reasoning effort."""
     golden = (root / GOLDEN).read_bytes() if (root / GOLDEN).is_file() else b""
-    blob = json.dumps([PROMPT_VERSION, linechecks.CHECKS_VERSION, hashlib.sha1(golden).hexdigest(), variant,
-                       cfg["variants"].get(variant), model, cfg.get("second_model", "")])
+    parts = [PROMPT_VERSION, linechecks.CHECKS_VERSION, hashlib.sha1(golden).hexdigest(), variant,
+             cfg["variants"].get(variant), model, cfg.get("second_model", "") if second is None else second]
+    blob = json.dumps(parts + [effort] if effort else parts)
     return hashlib.sha1(blob.encode("utf-8")).hexdigest()[:12]
 
 
@@ -1175,23 +1202,28 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
     chain = chain or Chain()
     cfg = config(root)
     log = Log(root, run_id, model)
-    meter = observe.Meter(root, run_id, mode, observe.usage_config(cfg), env)
+    meter = observe.Meter(root, run_id, mode, observe.usage_config(cfg), env, model)
     budget.meter = meter
+    environ = os.environ if env is None else env
+    # per run (the workflow's inputs, else repository variables), else kit/judge/config.json
+    second_model = environ.get("JUDGE_SECOND_MODEL") or cfg.get("second_model", "")
+    effort = getattr(backend, "effort", "") or ""
     record: Dict = {"run": run_id, "at": now(), "mode": mode, "requested_model": model, "models": [],
                     "prompt_version": PROMPT_VERSION, "golden": {}, "staged": {}, "stopped": "",
                     "held": [], "set_aside": []}
     variants = list(cfg["variants"]) if mode == "measure" else [variant or cfg["variant"]]
     golden = load_golden(root)
     second = backend
-    if cfg.get("second_model") and isinstance(backend, CopilotCLI):
-        second = CopilotCLI(model=cfg["second_model"])          # the second opinion on a pinned model
-    record["second_model"] = cfg.get("second_model") or "the same as the first"
+    if second_model and isinstance(backend, CopilotCLI):
+        second = CopilotCLI(model=second_model, effort=effort)  # the second opinion on a pinned model
+    record["second_model"] = second_model or "the same as the first"
+    record["effort"] = effort or "the service's default"
     record["checks_version"] = linechecks.CHECKS_VERSION
     gate_ok = False
     try:
         for name in variants:
             s = Settings(batch=int(cfg["variants"][name]["batch"]), variant=name, sleep=sleep)
-            key = gate_key(root, cfg, name, model)
+            key = gate_key(root, cfg, name, model, second_model, effort)
             reuse = same_day_gate(log, key) if mode == "run" else None
             if reuse:
                 record["golden"][name] = dict(reuse["golden"][name], reused_from=reuse["run"])
@@ -1246,6 +1278,9 @@ def run(root: Path, backend, model: str, run_id: str, budget: Budget, mode: str 
         record["stopped"] = str(e)
         record.setdefault("gate", gate_ok)
     record["budget"] = budget.as_dict()
+    dropped = [b.effort_dropped for b in (backend, second) if getattr(b, "effort_dropped", "")]
+    if dropped:          # the CLI or a model refused the effort: this run ran on the service's default
+        record["effort"] = f"{effort}, dropped: {dropped[0]}"
     record["models"] = sorted({c.get("model") for c in log.read("calls") if c.get("run") == run_id
                                and c.get("model")})
     log.save_run(record)
