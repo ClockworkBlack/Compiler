@@ -1505,7 +1505,7 @@
    "folder": "2026-12-05-exam",
    "file": "chain-inbox/2026-12-05-exam/README.md",
    "row": 29,
-   "data": "What TSO does inside FEX: with TSOEnabled each integer load becomes an acquire (ldapur with LRCPC2, else ldapr with LRCPC, else ldar) and each store a release (stlur with LRCPC2, else stlr), and HalfBarrierTSOEnabled back-patches an unaligned access to a plain access plus a barrier; accesses through RSP (the stack) are never TSO. Off, they are plain loads and stores, and with half-barrier off the back-patched ones get no barrier: 'aligned loadstores through the same code now become non-atomic'. Performance turns both off (D17.21).",
+   "data": "What TSO does inside FEX: with TSOEnabled each integer load becomes an acquire (ldapur with LRCPC2, else ldapr with LRCPC, else ldar) and each store a release (stlur with LRCPC2, else stlr), and HalfBarrierTSOEnabled back-patches an unaligned access to a plain access plus a barrier, which FEX warns 'can be dangerous due to aligned loadstores through the same code now become non-atomic'; accesses through RSP (the stack) are never TSO. Off, they are plain loads and stores, and with half-barrier off the back-patched ones get no barrier (NonAtomic). Performance turns both off (D17.21).",
    "label": "[doc]",
    "figures": [],
    "source": {
@@ -1516,7 +1516,7 @@
    },
    "belongs": "link 13 (exam: wine, fresh set, Q5; chain lacks the line)",
    "checked": "",
-   "digest": "8140e1bb9042",
+   "digest": "9108bcff0cf7",
    "status": "not graded",
    "judged": null
   },
@@ -1932,14 +1932,14 @@
     }
    ],
    "source": {
-    "cell": "[expert/mesa/05-turnip-architecture.md](../../expert/mesa/05-turnip-architecture.md) lines 102 (the KGSL column: virtual BOs, KGSL_MEMFLAGS_VBO, IOCTL_KGSL_GPUMEM_BIND_RANGES), 134 (lazy memory), 148 (sparse binds) and 206 (queue_submit_sparse); [research/upstream-dxvk/04-command-stream-context-and-submission.md](../../research/upstream-dxvk/04-command-stream-context-and-submission.md) line 93; [research/upstream-dxvk/05-memory-resources-and-synchronization.md](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md) line 77; [kit/wine/tools/d3d12probe/f7d3d12probe.c](../../kit/wine/tools/d3d12probe/f7d3d12probe.c) lines 598-618 (and no tile-mapping call anywhere in the file)",
+    "cell": "[expert/mesa/05-turnip-architecture.md](../../expert/mesa/05-turnip-architecture.md) lines 102 (the KGSL column: virtual BOs, KGSL_MEMFLAGS_VBO, IOCTL_KGSL_GPUMEM_BIND_RANGES), 134 (lazy memory), 148 (sparse binds) and 206 (queue_submit_sparse); [research/upstream-dxvk/04-command-stream-context-and-submission.md](../../research/upstream-dxvk/04-command-stream-context-and-submission.md) line 93; [research/upstream-dxvk/05-memory-resources-and-synchronization.md](../../research/upstream-dxvk/05-memory-resources-and-synchronization.md) line 77; [kit/wine/tools/d3d12probe/f7d3d12probe.c](../../kit/wine/tools/d3d12probe/f7d3d12probe.c) lines 598-618 at f5319b4^ (the 2 Dec probe; since 5 Dec it maps tiles)",
     "file": "../../expert/mesa/05-turnip-architecture.md",
     "heading": null,
     "lines": "102"
    },
    "belongs": "link 15 (exam: dx12, fresh set, Q5; chain lacks the line)",
    "checked": "",
-   "digest": "4f859aeea913",
+   "digest": "e10341fff353",
    "status": "not graded",
    "judged": null
   },
@@ -2344,7 +2344,7 @@
    "folder": "2026-12-05-exam",
    "file": "chain-inbox/2026-12-05-exam/README.md",
    "row": 46,
-   "data": "Patch 0005 (builds 3 and 4; host-DCVS kernel, Keep GPU clock up off): the floor drops to the governor after 30–60 light frames (p90 under 28.3 ms) and takes the top clock at once above 32.3 ms. A menu left within 300 frames of its drop counts as a drop taken back: the next drop then waits 300 frames, doubling up to 4,800 while that repeats, and a drop that holds (600 frames) sets it back to 300. Off: DM_VK_GPU_FLOOR_AUTO=0 (live), or Game settings › Keep GPU clock up (at launch), which keeps the top-clock floor in every scene. Proof from a cool start: 'KGSL 0 % (0)' and MHz below the cap in menus, 'KGSL 100 % (0)' in play, an interior at 29.5 fps or more with no more drops than with it off.",
+   "data": "Patch 0005 (builds 3 and 4; host-DCVS kernel, Keep GPU clock up off): the floor drops to the governor after 30–60 light frames (p90 under 28.3 ms) and takes the top clock at once above 32.3 ms. A menu left within 300 frames of its drop counts as a drop taken back: the next drop then waits 300 frames, doubling up to 4,800 while that repeats, and a drop that holds (600 frames) sets it back to 300. Off: DM_VK_GPU_FLOOR_AUTO=0 (live), or the game's page (tap its tile) › Performance › Speed › Keep GPU clock up (at launch), which keeps the top-clock floor in every scene. Proof from a cool start: 'KGSL 0 % (0)' and MHz below the cap in menus, 'KGSL 100 % (0)' in play, an interior at 29.5 fps or more with no more drops than with it off.",
    "label": "[doc]",
    "figures": [
     {
@@ -2388,7 +2388,7 @@
    },
    "belongs": "link 18: changes D18.46 (exam: switch, first set, Q2; chain lacks the line)",
    "checked": "",
-   "digest": "7443612f5603",
+   "digest": "8e23d4d1d607",
    "status": "not graded",
    "judged": null
   },
@@ -3782,7 +3782,7 @@
    "folder": "2026-12-05-exam",
    "file": "chain-inbox/2026-12-05-exam/README.md",
    "row": 60,
-   "data": "f7 heat log on run E's log, 5 Dec: WARM. A cool start (thermal status 0, headroom 0.60, battery 27 °C); the GPU cap under 1,020 MHz in 135 of 400 windows (660-967 MHz, first at 424 s), thermal status 2 in 89 (first at 1,059 s), the CPU pair under 1,996 / 1,958 MHz in 1 (1,555 / 1,689 at 1,350 s, on the porch); MemAvailable down to 1,289 MiB, with 5,167 MiB of the game in compressed swap. It counts Link's house (about 1,020 draws a frame, over its 1,000-draw line) among open scenes judged against 19.5 fps for the porch's 20 cap (open scenes 15.1 fps over 358 windows; 27.1 at status 0), so its [SLOW] mark says nothing about the house's 30 cap (RO7)",
+   "data": "f7 heat log on run E's log, 5 Dec: WARM. A cool start (thermal status 0, headroom 0.60, battery 27 °C); the GPU cap under 1,020 MHz in 135 of 400 windows (660-967 MHz, first at 424 s), thermal status 2 in 89 (first at 1,059 s), the CPU clocks under 85 % of their tops in 200 (lowest 1,555 / 1,689, first at 83 s; reported, not judged, since 6def12c); MemAvailable down to 1,289 MiB, with 5,167 MiB of the game in compressed swap. It counts Link's house (about 1,020 draws a frame, over its 1,000-draw line) among open scenes judged against 19.5 fps for the porch's 20 cap (open scenes 15.1 fps over 358 windows; 27.1 at status 0), so its [SLOW] mark says nothing about the house's 30 cap (RO7)",
    "label": "[F7] (the owner's log, read by the kit)",
    "figures": [
     {
@@ -3822,12 +3822,12 @@
      "unit": "s"
     },
     {
-     "value": "1996",
-     "unit": ""
+     "value": "85",
+     "unit": "%"
     },
     {
-     "value": "1958",
-     "unit": "MHz"
+     "value": "200",
+     "unit": ""
     },
     {
      "value": "1555",
@@ -3838,7 +3838,7 @@
      "unit": ""
     },
     {
-     "value": "1350",
+     "value": "83",
      "unit": "s"
     },
     {
@@ -3886,7 +3886,7 @@
    },
    "belongs": "link 5 (exam: measurement, fresh set, Q5; chain lacks the line)",
    "checked": "",
-   "digest": "165b6ddf2935",
+   "digest": "7809b28dccea",
    "status": "not graded",
    "judged": null
   },
@@ -4142,7 +4142,7 @@
    "folder": "2026-12-05-exam",
    "file": "chain-inbox/2026-12-05-exam/README.md",
    "row": 64,
-   "data": "On 5 Dec refs/builds/banana-f7 is 131cb0a (4 Dec 22:30 UTC, 'Banana Native F7 build of 214f813...'): banana-native-f7-v0.3.54-1ba4fbfe.apk, SHA256SUMS, build-info.txt, apk-compare.txt and pack-fit-0400486024DEC000.txt; audit 04 saw ...-4be0144a.apk there earlier on 4 Dec. It is build 5: its build-info lists 11 picks, PR #710's floor (024b2509) among them, and 14 patch commits, without patch 0005, which 214f813 moves to banana/withdrawn/. So D6.26's 'the picks and patches have not changed since build 4's commit' no longer holds for the APK on the ref, and C6.4's 'the patches have stayed 0001-0015' with it. refs/builds/gamenative-f7 is 7742999 (3 Dec 16:35 UTC): GameNative-F7-c0115b2 in two parts and SHA256SUMS. *Later on 5 Dec this session's push of da23822, which changed a page under banana/, rebuilt the ref: it now holds 5b589ae, build 4's tree (patches 0001–0015, no PR #710; check V42), and 131cb0a is off it.*",
+   "data": "On 5 Dec refs/builds/banana-f7 is 131cb0a (4 Dec 22:30 UTC, 'Banana Native F7 build of 214f813...'): banana-native-f7-v0.3.54-1ba4fbfe.apk, SHA256SUMS, build-info.txt, apk-compare.txt and pack-fit-0400486024DEC000.txt; audit 04 saw ...-4be0144a.apk there earlier on 4 Dec. It is build 5: its build-info lists 11 picks, PR #710's floor (024b2509) among them, and 14 patch commits, without patch 0005, which 214f813 moves to banana/withdrawn/. So D6.26's 'the picks and patches have not changed since build 4's commit' no longer holds for the APK on the ref, and C6.4's 'the patches have stayed 0001-0015' with it. refs/builds/gamenative-f7 is 7742999 (3 Dec 16:35 UTC): GameNative-F7-c0115b2 in two parts and SHA256SUMS. *Later on 5 Dec this session's push of da23822, which changed a page under banana/, rebuilt the ref: it now holds 5b589ae, build 4's tree (patches 0001–0015, no PR #710; check V42), and 131cb0a is off it. The ninth branch's push of fc32452 rebuilt it again at 15:46 UTC: it holds 6be19c7, build 4 plus patch 0016 (the battery on the pace line), still not build 5.*",
    "label": "[doc]",
    "figures": [
     {
@@ -4160,6 +4160,14 @@
     {
      "value": "35",
      "unit": ""
+    },
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "46",
+     "unit": ""
     }
    ],
    "source": {
@@ -4170,7 +4178,7 @@
    },
    "belongs": "link 6: changes D6.26 (exam: architecture, fresh set, Q5; chain lacks the line)",
    "checked": "",
-   "digest": "c5abd4cd9f15",
+   "digest": "caa98054867f",
    "status": "not graded",
    "judged": null
   },
@@ -4244,9 +4252,18 @@
    "folder": "2026-12-05-exam",
    "file": "chain-inbox/2026-12-05-exam/README.md",
    "row": 68,
-   "data": "The hand-over names its source only by a commit of this repository: 131cb0a reads 'Banana Native F7 build of 214f813...'. On 5 Dec 214f813 was on a session branch, two commits ahead of the default branch, and its banana/ differs from the default branch's (patch 0005 withdrawn to banana/withdrawn/, PR #710's floor picked). The repository's history was rewritten and force-pushed on 2 Dec, which changed older hashes. So a pointer to a commit, like one to upstream's server (D18.2), can vanish or name a tree nobody else holds: the source has to travel with the APK.",
+   "data": "The hand-over names its source only by a commit of this repository: 131cb0a reads 'Banana Native F7 build of 214f813...'. On 5 Dec 214f813 was on a session branch, two commits ahead of the default branch, and its banana/ differs from the default branch's (patch 0005 withdrawn to banana/withdrawn/, PR #710's floor picked). The repository's history was rewritten and force-pushed on 2 Dec, which changed older hashes. So a pointer to a commit, like one to upstream's server (D18.2), can vanish or name a tree nobody else holds: the source has to travel with the APK. It did vanish: by 15:46 UTC the ref had been rebuilt twice (5b589ae, then 6be19c7 from fc32452, a commit then only on another session branch), and 131cb0a is off it.",
    "label": "[doc]",
-   "figures": [],
+   "figures": [
+    {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "46",
+     "unit": ""
+    }
+   ],
    "source": {
     "cell": "commit 131cb0a's message, and commit 214f813's message and file list, read through the GitHub API on 5 Dec 2026; GitHub compare claude/fold7-research...214f813 (ahead by 2, behind by 0); [research/STATE.md](../../research/STATE.md), Housekeeping, Privacy",
     "file": "../../research/STATE.md",
@@ -4255,7 +4272,7 @@
    },
    "belongs": "link 18 (exam: architecture, fresh set, Q5; chain lacks the line)",
    "checked": "",
-   "digest": "81c5e5450bf9",
+   "digest": "06539a2c1c14",
    "status": "not graded",
    "judged": null
   },
@@ -4676,15 +4693,15 @@
    "folder": "2026-12-05-exam",
    "file": "chain-inbox/2026-12-05-exam/README.md",
    "row": 80,
-   "data": "No check in the repository looks for personal details in tracked files or commit headers: none of the nine workflows runs gitleaks, trufflehog or a redactor; `prep.PRIVATE` runs only over staged chain-inbox lines (chain-prep), and its time-zone pattern needed a named zone (a zone's abbreviation, GMT±n or UTC±n), so it passed an ISO offset such as `+14:00` (5 Dec: the session added to the pattern an offset written right after a clock time with seconds, as ISO 8601 writes it; tracked files and commit headers are still unchecked); the bundle's test checks no offset, token or package list. Commit dates leak too: 40 of the 265 commits on HEAD carry a non-UTC date (counted 5 Dec; STATE's Privacy paragraph names those of 30 Nov to 2 Dec). The leak of 2 Dec cost a rewrite and force-push of every branch, with GitHub Support needed to purge cached commits; a zip attached to a public issue is beyond any rewrite [inferred]",
+   "data": "No check in the repository looks for personal details in tracked files or commit headers: none of the nine workflows runs gitleaks, trufflehog or a redactor; `prep.PRIVATE` runs only over staged chain-inbox lines (chain-prep), and its time-zone pattern needed a named zone (a zone's abbreviation, GMT±n or UTC±n), so it passed an ISO offset such as `+14:00` (5 Dec: the session added to the pattern an offset written right after a clock time with seconds, as ISO 8601 writes it; tracked files and commit headers are still unchecked); the bundle's test checks no offset, token or package list. Commit dates leak too: 38 of the 399 commits on the merged tree's head (7cdab40) carry a non-UTC date (counted 5 Dec; STATE's Privacy paragraph names those of 30 Nov to 2 Dec). The leak of 2 Dec cost a rewrite and force-push of every branch, with GitHub Support needed to purge cached commits; a zip attached to a public issue is beyond any rewrite [inferred]",
    "label": "[doc] (the code and the workflows; git log counted 5 Dec)",
    "figures": [
     {
-     "value": "40",
+     "value": "38",
      "unit": ""
     },
     {
-     "value": "265",
+     "value": "399",
      "unit": ""
     },
     {
@@ -4700,7 +4717,7 @@
    },
    "belongs": "link 10 (exam: engineering, fresh set, Q2; chain lacks the line)",
    "checked": "",
-   "digest": "575b0b2adf97",
+   "digest": "a6cf00278895",
    "status": "not graded",
    "judged": null
   },

@@ -91,8 +91,9 @@ def _median(values) -> Optional[float]:
     return statistics.median(v) if v else None
 
 
-def _by_status(pace: List[Dict], status: int) -> Dict[str, Optional[float]]:
-    rows = [r for r in pace if r.get("thermal") == status]
+def _by_status(pace: List[Dict], status: int, cap: Optional[float] = None) -> Dict[str, Optional[float]]:
+    """Medians of the pace lines at one thermal status, and at one frame cap when given (a cap changes the load)."""
+    rows = [r for r in pace if r.get("thermal") == status and (cap is None or r.get("cap_fps") == cap)]
     return {"n": len(rows),
             "headroom": _median(r.get("headroom") for r in rows),
             "gpu_cap": _median((r.get("gpu_mhz") or [None, None])[1] for r in rows),
@@ -165,19 +166,24 @@ def _ref_tree(ctx: Ctx, ref: str) -> List[str]:
 
 @check("V1", ["GRD5", "GRL3"],
        "Run E by thermal status (medians of the five-second lines): status 2, headroom 0.89, GPU cap 1,200 MHz, CPU "
-       "caps 3,532 / 4,473 MHz, 11.9 fps at a 20 cap; status 0, headroom 0.76, GPU cap 1,100, CPU caps 2,745 / 2,649, "
-       "28.1 fps at a 30 cap. Run A at status 3: headroom 0.98, GPU cap 660, CPU caps 1,996 / 1,958, 12.7 fps",
+       "caps 3,532 / 4,473 MHz, 11.9 fps at a 20 cap; status 0 at the 30 cap (208 lines), headroom 0.77, GPU cap "
+       "900-967 (median 933.5), CPU caps 2,400 / 2,438, 29.25 fps; status 0 at the 20 cap (80 lines), headroom 0.70, "
+       "every cap at its top (1,200; 3,532 / 4,473), 12.0 fps. Run A at status 3: headroom 0.98, CPU caps 1,996 / "
+       "1,958; GPU cap 660 and 21.8 fps at the 30 cap, 734 and 12.2 fps at the 20 cap",
        f"{RUN_E}, {RUN_A}: every pace line, through f7kit.heatlog", "log",
        against=["C5.13", "L7.22"])
 def _v1(ctx: Ctx):
     e, a = ctx.log(RUN_E)["pace"], ctx.log(RUN_A)["pace"]
     bad = _compare(_by_status(e, 2), {"headroom": 0.89, "gpu_cap": 1200, "cpu0_cap": 3532, "cpu6_cap": 4473,
                                       "fps": 11.9, "cap_fps": 20})
-    bad += _compare(_by_status(e, 0), {"headroom": 0.76, "gpu_cap": 1100, "cpu0_cap": 2745, "cpu6_cap": 2649,
-                                       "cap_fps": 30})
-    bad += _compare(_by_status(e, 0), {"fps": 28.1}, tol=0.05)
-    bad += _compare(_by_status(a, 3), {"headroom": 0.98, "gpu_cap": 660, "cpu0_cap": 1996, "cpu6_cap": 1958,
-                                       "fps": 12.7})
+    bad += _compare(_by_status(e, 0, 30), {"n": 208, "headroom": 0.77, "gpu_cap": 933.5, "cpu0_cap": 2400,
+                                           "cpu6_cap": 2438})
+    bad += _compare(_by_status(e, 0, 30), {"fps": 29.25}, tol=0.05)
+    bad += _compare(_by_status(e, 0, 20), {"n": 80, "headroom": 0.70, "gpu_cap": 1200, "cpu0_cap": 3532,
+                                           "cpu6_cap": 4473, "fps": 12.0})
+    for cap, gpu, fps in ((30, 660, 21.8), (20, 734, 12.2)):
+        bad += _compare(_by_status(a, 3, cap), {"headroom": 0.98, "gpu_cap": gpu, "cpu0_cap": 1996, "cpu6_cap": 1958,
+                                                "fps": fps})
     return not bad, "; ".join(bad) or "medians as stated"
 
 
@@ -604,8 +610,8 @@ def _v41(ctx: Ctx):
        "ccr-026eea70-n7k5zm (fc32452, whose push touched banana/), it applies patch 0005 (the GPU clock floor that "
        "follows the frame), 0015 (Automatic settings) and 0016 (the battery on the pace line) and does not pick "
        "upstream PR #710's clock floor (024b2509); build 5 (131cb0a, from ccr-980c8133-wi03e4) is no longer on it",
-       "git ls-remote of origin's refs/builds/banana-f7; that commit's message and build-info.txt", "ref",
-       network=True)
+       "git ls-remote of origin's refs/builds/banana-f7; that commit's message and build-info.txt; banana/patches, "
+       "banana/withdrawn and banana/picks.tsv", "ref", network=True)
 def _v42(ctx: Ctx):
     sha = _ref_commit(ctx, "refs/builds/banana-f7")
     if not sha:
@@ -616,10 +622,38 @@ def _v42(ctx: Ctx):
     floor_patch = "GPU clock floor follows the frame" in info
     auto = "automatic settings" in info.lower()
     battery = "battery on the five-second pace line" in info
-    return (floor_patch and auto and battery and not pick,
+    foreign = _unheld_build_steps(ctx.root, info)
+    return (floor_patch and auto and battery and not pick and not foreign,
             f"{sha[:7]}, '{subject[:70]}'; PR #710's pick {'there' if pick else 'missing'}; patch 0005 "
             f"{'applied' if floor_patch else 'not applied'}; patch 0015 {'applied' if auto else 'not applied'}; "
-            f"patch 0016 {'applied' if battery else 'not applied'}")
+            f"patch 0016 {'applied' if battery else 'not applied'}; "
+            + (f"built with steps this tree does not hold: {'; '.join(foreign)}" if foreign
+               else "every step is a patch or pick this tree holds"))
+
+
+def _unheld_build_steps(root: Path, info: str) -> List[str]:
+    """The `applied:` steps of a Banana build-info.txt this tree does not hold: a pick whose commit is not in
+    banana/picks.tsv, or a patch whose subject no file in banana/patches or banana/withdrawn carries. A ref built
+    from a session branch's new patch shows up here until that branch is merged."""
+    from email import message_from_bytes, policy
+    subjects = set()
+    for folder in ("banana/patches", "banana/withdrawn"):
+        for f in sorted((root / folder).glob("*.patch")):
+            head = f.read_bytes().split(b"\n\n", 1)[0].split(b"\n", 1)[1]
+            subj = str(message_from_bytes(head, policy=policy.default).get("Subject", ""))
+            subjects.add(re.sub(r"^\[PATCH[^\]]*\]\s*", "", " ".join(subj.split())))
+    picks_file = root / "banana" / "picks.tsv"
+    picks = picks_file.read_text(encoding="utf-8") if picks_file.exists() else ""
+    unheld = []
+    for m in re.finditer(r"^applied: [0-9a-f]+ (.+)$", info, re.M):
+        step = m.group(1).strip()
+        pm = re.match(r"pick ([0-9a-f]{7,})\b", step)
+        if pm:
+            if not re.search(rf"^{pm.group(1)}", picks, re.M):
+                unheld.append(step[:60])
+        elif " ".join(step.split()) not in subjects:
+            unheld.append(step[:60])
+    return unheld
 
 
 # ── running them ─────────────────────────────────────────────────────────────

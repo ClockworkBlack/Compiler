@@ -2,13 +2,13 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**5,142 staged lines** wait, 0 of them failing the audit; 60 name no link. Not counted here: 79 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 76 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 174 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**5,142 staged lines** wait, 0 of them failing the audit; 59 name no link. Not counted here: 79 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 76 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 175 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
 | Page | Bytes | Budget | Free | |
 |---|---|---|---|---|
-| `README.md` | 13,100 | 14,336 | 1,236 |  |
+| `README.md` | 13,119 | 14,336 | 1,217 |  |
 | `01-routes.md` | 54,146 | 57,344 | 3,198 |  |
 | `01-routes.2.md` | 571 | 57,344 | 56,773 |  |
 | `02-recompiled-ports.md` | 40,181 | 57,344 | 17,163 |  |
@@ -62,7 +62,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 9 | 109 | 64 · 30 · 10 | 2026-12-04-queue-labels (32), 2026-12-04-queue (30), 2026-12-05-expert-measurement-gaps (11) | 36,700 B | 1 | O9.1, O9.2, O9.3, O9.4, O9.5, O9.6, O9.7, O9.8 … |
 | 10 | 439 | 357 · 45 · 33 | 2026-12-04-queue-labels (225), 2026-12-04-queue (94), 2026-12-04-gemini-research (37) | 56,364 B | 3 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.10, D10.11, D10.12 … |
 | 11 | 479 | 361 · 79 · 37 | 2026-12-04-queue-labels (235), 2026-12-04-queue (163), 2026-12-04-gemini-research (17) | 56,360 B | 3 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
-| 12 | 870 | 745 · 90 · 34 | 2026-12-04-queue (601), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (94) | 56,333 B | 5 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
+| 12 | 871 | 745 · 90 · 35 | 2026-12-04-queue (601), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (94) | 56,333 B | 5 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
 | 13 | 567 | 471 · 69 · 27 | 2026-12-04-queue (486), 2026-12-04-queue-labels (50), 2026-12-05-gemini-b-c-checked (12) | 56,337 B | 4 | D13.1, D13.2, D13.3, D13.5, D13.9, D13.10, D13.12, D13.14 … |
 | 14 | 696 | 572 · 89 · 33 | 2026-12-04-queue (638), 2026-12-04-queue-labels (24), 2026-12-05-gemini-b-c-checked (19) | 56,347 B | 5 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 145 | 100 · 38 · 6 | 2026-12-04-queue (92), 2026-12-04-queue-labels (30), 2026-12-05-exam (12) | 56,350 B | 1 | D15.1, D15.2, D15.3, D15.4, D15.5, D15.6, D15.7, D15.8 … |
