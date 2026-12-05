@@ -37,6 +37,8 @@ CHECK_SCRIPT = (
     "echo \"$p $(cat $p/scaling_max_freq 2>&1) $(cat $p/cpuinfo_max_freq 2>&1)\"; done; "
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_gpuclk 2>&1; "
     "echo @@GPUSTEPS; cat /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies 2>&1; "
+    "echo @@GPUSTATS; cat /sys/class/kgsl/kgsl-3d0/freq_table_mhz 2>&1; cat /sys/class/kgsl/kgsl-3d0/gpu_clock_stats 2>&1; "
+    "cat /sys/class/kgsl/kgsl-3d0/temp 2>&1; "
     "echo @@GPUMHZ; for f in clock_mhz max_clock_mhz; do echo \"$f $(cat /sys/class/kgsl/kgsl-3d0/$f 2>&1)\"; done; "
     "echo @@MEM; grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo 2>&1; "
     "echo @@END"
@@ -122,6 +124,7 @@ def parse(text: str) -> Dict:
         gpu_cap = mhz["max_clock_mhz"]
     if gpu_now is None and mhz.get("clock_mhz"):
         gpu_now = mhz["clock_mhz"] * 1_000_000
+    gstats = gpu_stats(sec.get("GPUSTATS", ""))
     mem = {k: int(v) // 1024 for k, v in re.findall(r"(MemAvailable|SwapTotal|SwapFree):\s+(\d+) kB", sec.get("MEM", ""))}
     wall = bool(bat.get("ac_powered"))
     wireless = bool(bat.get("wireless_powered"))
@@ -142,6 +145,7 @@ def parse(text: str) -> Dict:
         "cpu_caps": caps,
         "gpu_mhz": gpu_now // 1_000_000 if gpu_now else None, "gpu_cap_mhz": gpu_cap,
         "gpu_top_mhz": _gpu_top_mhz(sec.get("GPUSTEPS", ""), gpu_cap),
+        "gpu_stats": gstats,
         "mem_available_mib": mem.get("MemAvailable"),
         "swap_used_mib": (mem["SwapTotal"] - mem["SwapFree"]) if "SwapTotal" in mem and "SwapFree" in mem else None,
     }
@@ -300,6 +304,38 @@ def render(r: Dict, v: Dict) -> str:
         lines.append("  Cool it with the game closed: screen off, unfolded, out of its case, standing on a hard surface, "
                      "unplugged; a desk fan helps. Do not use a fridge or ice (condensation).")
     return "\n".join(lines) + "\n"
+
+
+def gpu_stats(text: str) -> Dict:
+    """The GPU's step table, its time per step since boot and its temperature, from the @@GPUSTATS section.
+
+    Read on the Fold 7 on 5 Dec 2026 (research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt): three lines,
+    the 15 steps in MHz from the top, 15 counters in the same order (most likely microseconds: their sum matched the
+    time since the phone started [inferred]) and `temp` in millidegrees [inferred]. A line adb may not read is
+    left out of the result."""
+    lines = [ln.split() for ln in (text or "").splitlines() if ln.strip()]
+    nums = [[int(x) for x in ln] for ln in lines if all(x.isdigit() for x in ln)]
+    out: Dict = {}
+    multi = [n for n in nums if len(n) > 1]
+    if len(multi) >= 2 and len(multi[0]) == len(multi[1]):
+        out["steps_mhz"], out["time_per_step"] = multi[0], multi[1]
+    single = [n[0] for n in nums if len(n) == 1]
+    if single and 1000 <= single[-1] <= 150000:
+        out["gpu_temp_c"] = round(single[-1] / 1000, 1)
+    return out
+
+
+def step_shares(before: Dict, after: Dict) -> Optional[Dict[int, float]]:
+    """A run's GPU time per step, in per cent, from two gpu_stats() readings taken before and after it: the
+    difference of the counters. None when either reading lacks them, the tables differ or nothing moved (a
+    restart between the two resets the counters)."""
+    if not before.get("time_per_step") or not after.get("time_per_step") \
+            or before.get("steps_mhz") != after.get("steps_mhz"):
+        return None
+    d = [a - b for a, b in zip(after["time_per_step"], before["time_per_step"])]
+    if any(x < 0 for x in d) or not sum(d):
+        return None
+    return {mhz: round(100.0 * x / sum(d), 1) for mhz, x in zip(after["steps_mhz"], d)}
 
 
 def read(adb) -> Dict:

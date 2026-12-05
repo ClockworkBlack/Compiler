@@ -606,6 +606,23 @@ class PhoneCheckTest(unittest.TestCase):
         r = heat.parse(phone(gpu=denied))
         self.assertIsNone(r["gpu_cap_mhz"])
 
+    def test_gpu_stats_and_a_runs_time_per_step(self):
+        # the Fold 7's own read of 5 Dec 2026 (logs/2026-12-05-1458-kgsl-reads.txt)
+        table = "1200 1100 1050 967 900 832 734 660 607 525 443 389 342 222 160 "
+        before = ("612887039 108408981 117731614 217018415 586099017 406113564 1096375483 1068074078 242359371 "
+                  "142696836 1997800957 233205692 110718936 580675219 4265082332 ")
+        text = phone().replace("@@MEM\n", f"@@GPUSTATS\n{table}\n{before}\n33600\n@@MEM\n")
+        g = heat.parse(text)["gpu_stats"]
+        self.assertEqual(g["steps_mhz"][0], 1200)
+        self.assertEqual(len(g["time_per_step"]), 15)
+        self.assertEqual(g["gpu_temp_c"], 33.6)
+        after = dict(g, time_per_step=[t + (60_000_000 if mhz == 443 else 0) for mhz, t in
+                                       zip(g["steps_mhz"], g["time_per_step"])])
+        self.assertEqual(heat.step_shares(g, after)[443], 100.0)
+        self.assertIsNone(heat.step_shares(after, g))          # counters went back: a restart between the reads
+        refused = "/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpu_clock_stats: Permission denied"
+        self.assertEqual(heat.gpu_stats(refused), {})
+
     def test_gpu_cap_below_the_top_waits_at_the_start(self):
         # the start asks for the full top clock, as 02-start-cool-checklist.md says (a session's log counts only a
         # cap under 85 % as a cut)

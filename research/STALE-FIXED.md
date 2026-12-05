@@ -12,7 +12,7 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | `research/STATE.md` (The phone: `f7 doctor`) | "The GPU clock file (`gpuclk`) and `max_map_count` are not readable over adb … GPU clocks come only from Banana Native's own five-second lines" | Only `gpuclk` and `max_map_count` are refused; `clock_mhz`, `max_clock_mhz`, `temp`, `gpu_busy_percentage`, `gpu_clock_stats` read, and the kit uses them |
 | `research/STATE.md` (Not read yet) | The heat table, RAM Plus, report 13's checks and the kernel unread | Read on 3 and 5 Dec; RAM Plus has a storage backing device |
 | `research/STATE.md` (Ocarina row; open items 1, 2, 10) | No cool-start result; run A next; open item 10 a lead | Runs A, A2 and E recorded; run C next; open item 10 closed |
-| `research/STATE.md` (Kit) | "208 tests pass" | 209: a test of `heat check`'s fallback to `clock_mhz` |
+| `research/STATE.md` (Kit) | "208 tests pass" | 210: tests of `heat check`'s fallback to `clock_mhz` and of its GPU time per step |
 | `expert/fex/01-tree-build-config.md` (section 6; "Not covered") | The Fold 7's CPU part 0x001 is inferred from the probe's "Oryon-1" | Read: `/proc/cpuinfo` gives implementer 0x51, part 0x001 (`research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt`) [F7]; the `midr_el1` register itself is still unread |
 
 ## Stale statements fixed on 4 December 2026: corrections found by the queue's staging
