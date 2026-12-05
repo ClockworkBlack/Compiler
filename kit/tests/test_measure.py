@@ -116,6 +116,11 @@ class BenchParseTest(unittest.TestCase):
         self.assertEqual(smp["battery_c"], 36.0)
         # skin 39.6 C against its own SEVERE threshold of 43 C: (39.6 - 13) / 30
         self.assertAlmostEqual(smp["headroom_approx"], 0.887, places=3)
+        self.assertFalse(smp["external_power"])
+        # a USB cable with the battery full (status 5): not charging, but external power (FPS 07, section 3, gap 4)
+        cabled = text.replace("  status: 3\n", "  USB powered: true\n  status: 5\n")
+        smp = bench.parse_sample(cabled, 43.0, 10321)
+        self.assertEqual((smp["charging"], smp["external_power"]), (False, True))
 
     def test_sample_headroom_is_per_skin_sensor(self):
         # Two skin sensors, each with its own SEVERE threshold: 31.2 C against 45 (0.54) and 36.5 C against 60

@@ -165,6 +165,8 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
         "headroom_approx": stats._r(headroom, 3),
         "cpu_mhz": cpu, "gpu_mhz": round(gpu_hz / 1e6) if gpu_hz and gpu_hz > 1e5 else gpu_hz,
         "gpu_busy_pct": gpu_busy, "battery_level": bat.get("level"), "charging": bat.get("charging"),
+        # any source on, even with the battery full or not charging: a cable heats the phone and spoils the watts
+        "external_power": any(bat.get(f"{src}_powered") for src in ("ac", "usb", "wireless")),
         "power_w": thermal.power_watts(cur, volt), "_pids": sorted(pids),
         "_gpu_readable": gpu_hz is not None, "_power_readable": cur is not None,
     }
@@ -490,7 +492,7 @@ def _read_jsonl(path: str) -> List[Dict]:
 
 
 SAMPLE_COLUMNS = ("t", "skin_c", "cpu_c", "gpu_c", "soc_c", "battery_c", "thermal_status", "headroom_approx",
-                  "gpu_mhz", "gpu_busy_pct", "battery_level", "charging", "power_w")
+                  "gpu_mhz", "gpu_busy_pct", "battery_level", "charging", "external_power", "power_w")
 
 
 def write_samples_csv(samples: List[Dict], path: str) -> None:
@@ -550,7 +552,7 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     summary.update(extra or {})
     summary["verdict"] = stats.verdict(summary, target)
     summary["floor"] = stats.floor_test(times, ivs, target, refresh, overruns=int(summary.get("overruns") or 0),
-                                        charging=any(s.get("charging") for s in samples))
+                                        charging=any(s.get("charging") or s.get("external_power") for s in samples))
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
