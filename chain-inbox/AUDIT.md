@@ -167,7 +167,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 8 | 123 | 21 |
+| research | 9 | 123 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -196,4 +196,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2 | 1 | 1 | 0 |
 | chain-inbox/2026-12-04-queue-mesa-link12 | 1 | 1 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1546 | 900 | 220 |
+| all | 1547 | 900 | 220 |
