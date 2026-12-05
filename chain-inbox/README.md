@@ -11,6 +11,7 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
 | [2026-12-04-queue-12-fold7-heat-fix-link5](2026-12-04-queue-12-fold7-heat-fix-link5/README.md) | The first queue slice: 17 sections of the phone's own runs, read by hand; 12 new lines (HAD), the rest traced to chain and RD lines | Staged; nine lines checked in the stored log |
 | [judge](judge/REPORT.md) | The AI judge's verdicts on every staged line, its golden-set scores, its logs, and the stager's state; [judge/log/STATUS.md](judge/log/STATUS.md): every AI job's status, progress, errors and use against its projection, and the usage alerts | Written by the Chain judge workflow |
+| [rejected-data](rejected-data/README.md) | Every staged line the judge failed or could not settle, or the audit found a problem in, with its reasons, for a person's review; lines that leave the inbox without a pass stay, dated | Written with the judge's lines after every judge run |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 

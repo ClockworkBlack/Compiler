@@ -110,7 +110,7 @@ def audit(root: Path, chain: Chain) -> Dict:
     lines = []
     for path in sorted((root / INBOX).rglob("*.md"), key=lambda p: p.parts):
         if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == root / INBOX / "README.md" \
-                or JUDGE in path.relative_to(root / INBOX).parts[:1]:
+                or path.relative_to(root / INBOX).parts[0] in (JUDGE, "rejected-data"):
             continue
         rel = posix(path.relative_to(root))
         for n, row in staged_rows(path):

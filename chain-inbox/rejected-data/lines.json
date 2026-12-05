@@ -1,0 +1,4047 @@
+{
+ "version": 1,
+ "written_by": "kit/f7kit/rejected.py",
+ "schema": "kit/judge/schemas/rejected.schema.json",
+ "lines": [
+  {
+   "id": "RD1",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:11",
+   "data": "Skin thresholds (`mHotThrottlingThresholds`): 38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0 °C. Headroom thresholds: NaN, 0.8333, 0.90, 1.00, 1.0667, 1.5, 2.5. So light 40 °C, moderate 42, severe 45, critical 47; headroom = (skin − 15) / 30",
+   "label": "[F7]",
+   "source": "`logs/2026-12-03-thermalservice.txt` lines 33–35; the same in both later dumps",
+   "digest": "c5c653f889d5",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines skin thresholds, headroom thresholds, severity mappings, and a formula as separate claims."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The headroom values are rounded differently from the excerpt’s figures."
+    },
+    {
+     "question": "chain",
+     "verdict": "fail",
+     "reason": "The newer record says the light, moderate, and critical thresholds remain unread."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD2",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:12",
+   "data": "Battery thresholds: emergency 55 °C, shutdown 85 °C; no lower battery steps",
+   "label": "[F7]",
+   "source": "same file, line 32",
+   "digest": "ed91fe65bad6",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt lists HAL thresholds but does not identify the device or how the figures were obtained."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD3",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:13",
+   "data": "The skin sensor reports status 1 from about 38 °C (38.7 °C current, 39.8 cached, `mStatus=1`)",
+   "label": "[F7]",
+   "source": "same file, lines 18, 27",
+   "digest": "31e419c8902e",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt gives readings but does not identify the device or how they were obtained."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt gives both readings but does not identify either as current or cached."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD4",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:14",
+   "data": "`f7 doctor`, 3 Dec 20:45: kernel `6.6.57-android15-8-…-4k`, page size 4096; `gpuclk` Permission denied, `max_pwrlevel` 0 and `thermal_pwrlevel` 0 readable; GameNative's game modes `standard, custom`; Samsung's `libperfsdk.performance.samsung.so` present",
+   "label": "[F7]",
+   "source": "owner's doctor bundle `20261203-204501-doctor` (raw files 0002, 0003, 0015, 0018, 0014; not stored here)",
+   "digest": "d7b1b956959c",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines kernel, page-size, permission, game-mode, and library-presence findings."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "No source excerpt identifies the device or origin of these figures."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source excerpt is available to verify the claims."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates mention related GPU readings, but for another date or device."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD5",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:15",
+   "data": "`/proc/meminfo`, 3 Dec: MemTotal 15,465,172 kB, MemAvailable 9,021,800 kB, SwapTotal 20,971,516 kB, SwapFree 16,640,764 kB (4.1 GiB in use), a `zram0` line 1,408,068 kB. `/proc/swaps`: Permission denied",
+   "label": "[F7]",
+   "source": "`logs/2026-12-03-meminfo.txt`",
+   "digest": "93a49c8b222c",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines several memory quantities, a derived swap amount, and a permission result."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt contains memory readings but does not identify the device or how they were obtained."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt omits the claimed `/proc/swaps` permission result."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:01Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD6",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:16",
+   "data": "Over adb: `/sys/class/power_supply/battery/current_now` Permission denied; `dumpsys battery` prints `current now` (4,032,812 µA while charging) and per-event `current_avg`, voltage and temperature",
+   "label": "[F7]",
+   "source": "owner's terminal (chat, 4 Dec 02:4x); C",
+   "digest": "691556789abf",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines an access error, a current reading, and several other battery measurements."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt gives battery readings but does not identify whose device they came from."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The current reading is present, but the excerpt is silent about the permission error."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD7",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:17",
+   "data": "A restart left 4,706 MiB in compressed swap (heat check at 01:28 after a fresh restart)",
+   "label": "[F7]",
+   "source": "R, RR3",
+   "digest": "680d288d05f8",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "fail",
+     "reason": "C5.12 says a restart empties swap, contradicting the recorded 4,706 MiB."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD8",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:23",
+   "data": "CPU caps rise as headroom falls, all at status 0: 2,745 / 2,649–3,072 MHz at 0.77–0.78; 3,072 / 3,513–3,840 at 0.75; the top clocks 3,532 / 4,473 at 0.73 and under",
+   "label": "[F7]",
+   "source": "W overlay lines 244, 845; T (warmup-3dec rows)",
+   "digest": "de193b861848",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt supports some caps, but does not show the stated 0.73-and-under condition."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates discuss CPU caps at different headroom readings or on another date."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD9",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:24",
+   "data": "GPU cap at status 0: 1,200 MHz at headroom up to about 0.75; 1,050–1,200 at 0.75–0.78; **900–967 MHz at 0.76–0.80** (Link's house, run E, 03:15–03:24)",
+   "label": "[F7]",
+   "source": "T (run-e rows 03:12–03:24)",
+   "digest": "fd31dbb3b9b1",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt records an 832 MHz cap at headroom 0.78, outside the stated 900–967 MHz range."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "The related GPU-cap candidate is from a different run, date, and thermal condition."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:32Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD11",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:31",
+   "data": "The pipeline warm-up finished: `prewarm: 3286 of 3476 pipeline keys in 4.7 s` (3 Dec), `in 3.5 s` (run A); no `took … ms (prewarm)` line in either",
+   "label": "[F7]",
+   "source": "W line 501; A line 460",
+   "digest": "1b4dfe9da1ab",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines warm-up counts and times with a separate claim about missing log lines."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpts show both prewarm times but do not establish whether the specified lines are absent from either full log."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "The conflicting unfinished-warm-up candidate refers to earlier dates, so it does not settle these runs."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD12",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:32",
+   "data": "Charging on the owner's wall charger: `current_avg` 3.9–4.0 A at 4.17–4.20 V (about 16.5 W), battery 33.1–34.1 °C, `hvc:true`",
+   "label": "[F7]",
+   "source": "C rows 02:42–02:43",
+   "digest": "9348bf992019",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines current, voltage, power, temperature, and charger state."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt does not identify the charger as the owner's wall charger."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "A candidate reports a battery temperature on another phone during charging."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD14",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:34",
+   "data": "Unplugged at 02:43:47, screen off, open: battery 34.1 → 25.2 °C by 02:57 (room 20.6 °C); rest draw 63–90 mA at 3.9 V, about 0.3 W",
+   "label": "[F7]",
+   "source": "C",
+   "digest": "6364443bb3fc",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines cooling, room temperature, current draw, and power."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "A candidate gives a charging temperature on another phone, not a comparable post-unplug reading."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD15",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:35",
+   "data": "03:01, after 15 min unplugged, screen off: thermal 0, skin 29.1 °C, headroom 0.47, battery 26.1 °C",
+   "label": "[F7]",
+   "source": "R, RR6",
+   "digest": "41d7b05a4bbf",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates report similar readings on other dates or under different conditions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:46:57Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD16",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:36",
+   "data": "21:18 (3 Dec), on the charger, screen off: skin 34.3 °C, headroom 0.64, battery 31.7 °C, room 21.1 °C",
+   "label": "[F7]",
+   "source": "R, RR2",
+   "digest": "3fa28007ad3d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines separate skin, headroom, battery, and room measurements."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates touch headroom or battery readings under different dates or conditions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD17",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:37",
+   "data": "A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.72–0.74 at the title screen and took about 8 min to fall back to 0.70",
+   "label": "[F7]",
+   "source": "R, RR3; notes A 1:35–1:42; T (run-a rows 01:34–01:43)",
+   "digest": "000d762afcd2",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "A candidate discusses title-screen heat on a different date."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD18",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:43",
+   "data": "Start: headroom 0.70 at 01:43:23 (title screen), after a restart; room 20.6–21.1 °C; phone open on a stand, case off, unplugged",
+   "label": "[F7]",
+   "source": "T; notes A",
+   "digest": "2b9e94a8be5f",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not show the claimed 01:43:23 reading."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "A candidate gives a related start headroom reading from another date."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD19",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:44",
+   "data": "The save loaded at 01:44:13. Status 1 at +10 s (headroom 0.84), status 2 at +35 s (0.92), status 3 at +2 min 55 s (1.00)",
+   "label": "[F7]",
+   "source": "T (run-a rows 01:44:13–01:47:08)",
+   "digest": "9cc32177c0b2",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies a run log but not whose device produced it."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates mention status readings from different dates or session conditions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD20",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:45",
+   "data": "From 01:47 to 02:14 thermal status 3 held, headroom 0.96–1.00; GPU cap 607–1,050 MHz (mostly 607–734), CPU caps 1,785 / 1,689 to 2,745 / 2,841 MHz",
+   "label": "[F7]",
+   "source": "T",
+   "digest": "93142c764779",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines status, headroom, GPU cap, and CPU cap claims."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt records a 1,100 MHz GPU cap, exceeding the claimed 1,050 MHz maximum."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies a run log but not whose device produced it."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates discuss CPU or GPU caps from other dates or conditions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:27Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD21",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:46",
+   "data": "Link's house, cap 30, about 1,055 draws, at status 3: 21.9 fps median, GPU 36.0 ms a frame at a 660 MHz cap, host CPU 33.0 ms",
+   "label": "[F7]",
+   "source": "T (run-a rows with 1,000–1,100 draws)",
+   "digest": "a3098bb9b372",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "FPS, GPU time, and host CPU time are separate quantities that could each stand as a line."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not identify Link's house or substantiate the stated median."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "The closest house comparison is on another device, so it neither confirms nor contradicts this result."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD22",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:47",
+   "data": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3: 12.2 fps, GPU 76.0 ms at a 734 MHz cap, host CPU 40.8 ms",
+   "label": "[F7]",
+   "source": "T (rows with 3,200–3,400 draws)",
+   "digest": "47e622fa2840",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "FPS, draw count, GPU time, and host CPU time are separate quantities that could each stand as a line."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt gives 76.0 ms at 660 MHz, not 734 MHz; it also does not identify the porch setting."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD23",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:48",
+   "data": "The GPU clock floor read `KGSL 100 % (0)` in every play window, `0 %` at the title screen",
+   "label": "[F7]",
+   "source": "T (floor column)",
+   "digest": "33d74a467a57",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "The play-window state and title-screen state are two separate findings."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows run-log readings but does not identify the device or tie them to the owner's phone."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows 100% readings but does not identify a title-screen reading."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD24",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:49",
+   "data": "MemAvailable fell to 1,090 MiB; 5,190 MiB of the game's own memory in compressed swap; swap in use 3,610 → 6,878 MiB",
+   "label": "[F7]",
+   "source": "A `[mem] rss` lines (`f7 heat log`)",
+   "digest": "4e9912817523",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "Available memory, game memory in swap, and total swap use are separate findings."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies a Banana Native test log but does not say whose device produced it."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not contain the stated 1,090 MiB, 5,190 MiB, or 6,878 MiB figures."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates report swap and memory readings from other dates or sessions, not these conditions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD25",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:50",
+   "data": "End (02:14): thermal 3, skin 45.0 °C cached / 42.0 now, chip (AP) 50.3 / 43.0, battery 32.7 / 36.4",
+   "label": "[F7]",
+   "source": "R, RR4",
+   "digest": "9adf64210bf7",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "Thermal status, skin temperature, AP temperature, and battery temperature are separate findings."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:47:56Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD29",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:59",
+   "data": "Start: headroom 0.60 at the overlay's first line (03:0x), battery 27 °C; the phone had rested about 20 min after a charge",
+   "label": "[F7]",
+   "source": "E line 244 (overlay); RD15",
+   "digest": "56a5ed5ecca9",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt supports the overlay values, but not the first-line timing or roughly 20-minute post-charge rest."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows a runtime log reading but does not identify whose device produced it."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates discuss headroom in other sessions or settings, so they neither confirm nor contradict this reading."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:20Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD30",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:60",
+   "data": "Confounds written down by the owner: the cooler slid and was re-seated at 3:14, 3:15, 3:21, 3:24–3:25, 3:30; the apartment's AC ran about 3:29–3:34 and blew toward the phone",
+   "label": "[F7]",
+   "source": "notes E",
+   "digest": "a898e4f1849d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "Cooler reseating and apartment airflow are separate findings that could each stand alone."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt does not establish that the cooler slid before every listed reseating."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:20Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD31",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:61",
+   "data": "Link's house, cap 30, about 1,025 draws, 03:12–03:24: status 0 throughout, headroom 0.75–0.80, GPU cap 1,200 then 900–967, CPU caps 2.0–2.7 GHz; **28.8 fps median, 29–30 fps from 03:16**; GPU 21–27 ms, host CPU 24–33 ms",
+   "label": "[F7]",
+   "source": "T (run-e rows 03:12–03:24)",
+   "digest": "6f584217b36c",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It joins multiple independent findings: status, headroom, clocks, frame rate and frame times."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt includes an 832 MHz cap and host CPU readings above 33 ms in this interval."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD32",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:62",
+   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (headroom 0.85–0.94); 03:34 status 1; **03:35–03:41 status 0, headroom 0.69–0.74, GPU cap 1,200 and CPU caps 3,532 / 4,473 (every clock at its top), 11.8–12.3 fps; GPU 48.5 ms, host CPU 42–44 ms a frame**",
+   "label": "[F7]",
+   "source": "T (run-e rows 03:25–03:41)",
+   "digest": "69c1fbb24d5f",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the status timeline with several independent performance measurements."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows run-log readings but does not identify the device as the owner's Fold 7."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD33",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:63",
+   "data": "Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C",
+   "label": "[F7]",
+   "source": "notes E; E overlay lines",
+   "digest": "254c62a7bd5b",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows 19 °C in a log line but does not establish the full 18–20 °C range."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates mention battery temperatures under different dates or conditions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD34",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:64",
+   "data": "End (03:42): thermal 0, skin 31.7 °C, chip 29.8 °C, battery cell under the cooler 16.1 °C, the other cell 25.6 °C; the glass under the cooler dry",
+   "label": "[F7]",
+   "source": "R, RR7; notes E",
+   "digest": "eaf3ff8897e3",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines thermal status, several temperatures and the glass condition."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The glass being dry is recorded at 03:43, not at the 03:42 dump."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates touch skin temperature or thermal status under different dates or conditions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD35",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:65",
+   "data": "Cool-down check at 03:43: READY at once: skin 29.9 °C, headroom 0.50, battery 21.1 °C",
+   "label": "[F7]",
+   "source": "R, RR8",
+   "digest": "d5dddf65631e",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates touch these quantities under different dates or conditions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:48:53Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD36",
+   "kind": "unsure",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:66",
+   "data": "Battery 51 % at 03:07, 24 % at 03:41: 27 % in 34 min",
+   "label": "[F7]",
+   "source": "E overlay lines 244 ff.; the 03:41:15 log's overlay line",
+   "digest": "e3e5e89ff682",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt shows 51%, but not 24% at 03:41 or the stated interval."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD37",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:67",
+   "data": "Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB; 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB",
+   "label": "[F7]",
+   "source": "T; E `[mem] rss` lines",
+   "digest": "23a6a480c971",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines GPU floor, available memory, game swap, and total swap as separate findings."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt supports the GPU floor, but does not show the memory or swap figures."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "The candidates' memory and swap figures concern other dated sessions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD38",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:73",
+   "data": "2 Dec 16:24: start at thermal 2, headroom 0.89, battery 35 °C; the warm-start notice was shown and the game was started after 8 s; Android closed it in the background for memory after about 85 s",
+   "label": "[F7]",
+   "source": "`logs/2026-12-02-162444-…log` line 47 and its digest",
+   "digest": "082a32da612f",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines start conditions, a notice and launch timing, and a later background closure."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "No source text identifies where these observations came from."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source text was available to verify the claims."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Candidates discuss other starts or sessions, not this 16:24 run."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD39",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:74",
+   "data": "Shark Arsenal (`com.blackshark.flutter_toolbox`, Google Play, developer MYGT): install-time grants include `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `freemme.permission.msa`, `RECEIVE_BOOT_COMPLETED`, `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`; no runtime permission granted when read",
+   "label": "[F7]",
+   "source": "owner's `dumpsys package` output (chat, 4 Dec)",
+   "digest": "ed49420b0615",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines install-time permission grants with the separate finding about runtime grants."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "No source text identifies where the permission findings came from."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source text was available to verify the permissions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD40",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:75",
+   "data": "The cooler's manual: modes Overclocking (the default when unconfigured), Intelligent, Silent, Custom; one press cycles, double press switches lighting, long press turns off; needs a charger of 40 W or more; for phones without magnets, stick the included plate on the hot area",
+   "label": "[vendor]",
+   "source": "the printed manual (owner's photos, 4 Dec)",
+   "digest": "bc0320138eb2",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines operating modes, button functions, a charger requirement, and mounting instructions."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "No source text is available to establish that these are the maker's claims."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source text was available to verify the manual's details."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:10Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD41",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:76",
+   "data": "Wireless debugging switched itself off several times during the night; `adb pair` plus `adb connect` lists the phone twice and the kit then refuses to pick",
+   "label": "[F7]",
+   "source": "owner's terminal (chat)",
+   "digest": "ab70aa4b80cd",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It joins the debugging shutdown, duplicate listing, and kit refusal as separate findings."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "No source excerpt identifies where these observations came from."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source text is available to verify the claims."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:25Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD42",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:77",
+   "data": "The game page's Share log sends only the newest log; older logs are readable with `adb shell ls` and `adb pull` in `/sdcard/Android/data/dev.nxnative.android.f7/files/logs/`",
+   "label": "[F7]",
+   "source": "owner's terminal (chat, 4 Dec)",
+   "digest": "d4e823d9f001",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It makes separate claims about Share log and reading older logs with adb."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "No source excerpt identifies where these claims came from."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source text is available to verify the claims."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:25Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "RD43",
+   "kind": "failed",
+   "folder": "2026-12-04-fold7-runs",
+   "where": "chain-inbox/2026-12-04-fold7-runs/data.md:78",
+   "data": "— Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play (the kit's bench was not run); the fully rested values after hours",
+   "label": "—",
+   "source": "—",
+   "digest": "c13896d094e6",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It lists several distinct missing measurements."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source text is available to verify the missing-data statement."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:25Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD1",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:11",
+   "data": "GameNative F7 patch 0004 (Show CD key) ran on the phone on 3 Dec and said *Could not get the CD key: CancellationException*. JavaSteam cancels a request that has had no reply from Steam for 10 s, so Steam did not answer the app: neither a key nor `Fail`. Why is not known (the app not logged on at that moment, or Steam ignoring this client)",
+   "label": "[F7]; [doc] (JavaSteam's timeout)",
+   "source": "`kit/gamenative/README.md` (branch `ccr-12f6ec7e-spzl8x`)",
+   "digest": "f6acc9865914",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "fail",
+     "reason": "C16.9 says no patch had run on the phone, contrary to this reported run."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt supports the timeout but does not mention the proposed reasons for it."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:04Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD2",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:12",
+   "data": "Full Steam client, route C (3 Dec): Valve's client updated itself to 1769731672 (January 2026) and runs, but stops at *steamwebhelper is not responding* and never reaches downloads or the launch",
+   "label": "[F7]",
+   "source": "`kit/gamenative/FULL-STEAM.md` (branch `ccr-7e75265a-4r6wa4`)",
+   "digest": "83ae94120c35",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the client update and running state with the web-helper failure and launch outcome."
+    },
+    {
+     "question": "chain",
+     "verdict": "fail",
+     "reason": "Candidates say route C is still next or its outcome is unknown, contrary to this completed run."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies a Fold 7 run on 2 December, not the claimed 3 December route C run."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not contain the claimed 3 December update or web-helper result."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:04Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD4",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:14",
+   "data": "The memory-map limit per process is 65,530 by inference, not read: apps are refused the read (errno 13 in the log) and `adb shell` almost certainly too. The kernel uses 4 KiB pages with Android's 16 KB compatibility on, so Banana Native's count includes at least 631 `[page size compat]` lines that are not maps: its percent reads about 1 point high",
+   "label": "[F7] (the log); [inferred] (the limit)",
+   "source": "[memory-maps/02](../../research/memory-maps/02-the-fold-7-limit.md)",
+   "digest": "d3ec56759278",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the limit, access refusals, page-size compatibility, map-line count, and percentage effect."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:04Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD5",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:15",
+   "data": "The memory-map arena (#776) works on the phone: in the 23:30 test build (`775548b`) it held 2,236 blocks at 95 s and refused none, about 4,500 maps saved; 31,063 real maps (47 %), more than half Banana Native's own guest memory",
+   "label": "[F7]",
+   "source": "[memory-maps/03](../../research/memory-maps/03-the-fold-7-map-budget.md)",
+   "digest": "baa627ae02b3",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines arena blocks, refusals, maps saved, total maps, and guest-memory share."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt discusses Fold 7 readings but does not tie these claimed figures to that phone."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt does not contain the claimed 23:30 test figures."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "A candidate discusses arena map outcomes, but its conditions do not establish whether they agree."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:04Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD6",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:16",
+   "data": "\"About 2.6 host blocks a pipeline\" is an Odin 3 figure (driver 512.800.72), not this phone's; with the arena the phone had 0.63–1.19 arena blocks a pipeline. `/kgsl-3d0` maps: 3,613 at 95 s; which driver object owns them is open",
+   "label": "[8E] (Odin 3); [F7]",
+   "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), [04](../../research/memory-maps/04-what-to-watch-and-measure.md)",
+   "digest": "31607449714c",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines pipeline block rates, a map count, and an unresolved ownership finding."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt supports the block rates and open ownership, but does not give 3,613 at 95 seconds."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD7",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:17",
+   "data": "Kit: `f7 maps log` reads a Banana Native log's maps without the lines that are not maps; `f7 maps limit --probe f7-maplimit` measures the limit (the probe has not run on the phone)",
+   "label": "[doc]",
+   "source": "`kit/f7kit/maps.py`, `kit/tools/maplimit`",
+   "digest": "e5b561e018bc",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines two command functions with the separate state that the probe has not run."
+    },
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "No source text is available to establish whether these commands are documented."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source excerpt is available to verify the command descriptions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD8",
+   "kind": "unsure",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:18",
+   "data": "Samsung's server lists build `F966U1UESECZK2` (Android 17) for XAA and USC (3 Dec)",
+   "label": "[vendor]",
+   "source": "[pool](../../research/pool/README.md)",
+   "digest": "b6f9aaed50bf",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt describes the firmware-listing source but does not show this build or its regions."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD9",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:19",
+   "data": "The source pool (`kit/pool`, digest `research/pool/DIGEST.md`) reads every cited project, pull request, page and feed on a schedule and commits what changed. Its daily run is off until the repository variable `POOL_ENABLED` is `true`, and GitHub runs scheduled workflows only from the default branch",
+   "label": "[doc]",
+   "source": "[pool/README](../../research/pool/README.md)",
+   "digest": "51ebdff1d66f",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines pool coverage and commit behavior with separate activation requirements."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD10",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:20",
+   "data": "Report 13 (measurement gaps): whether adb can read the GPU clock or its cap was never tested (the kit's \"not readable\" line came from a test fixture); whether Perfetto's `power/gpu_frequency` event exists on this kernel, and whether the phone reports measured energy, are unread",
+   "label": "[doc]; a dash for the unread",
+   "source": "[13-measurement-gaps/README](../../research/13-measurement-gaps/README.md)",
+   "digest": "832e7e607e34",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines separate questions about adb access, Perfetto event availability, and energy reporting."
+    },
+    {
+     "question": "chain",
+     "verdict": "fail",
+     "reason": "C11.5 says shell GPU-clock access is refused, contradicting the line's claim that it was untested."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt supports the untested cap access, but cuts off before covering all listed gaps."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD11",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:21",
+   "data": "Report 13: report 12's \"about 20 fps at full clock\" is a lead (28–64 ms outer bound; 38–47 ms if the log's clock label lags), not a result. Its 13 proposed edits to reports 12, FPS 02 and FPS 07 are listed, not applied",
+   "label": "[inferred]",
+   "source": "[13-measurement-gaps/MERGE.md](../../research/13-measurement-gaps/MERGE.md), section 3",
+   "digest": "7a9a4e993207",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the frame-time lead with a separate claim about 13 unapplied edits."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:42Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "MD12",
+   "kind": "failed",
+   "folder": "2026-12-04-merged-branches",
+   "where": "chain-inbox/2026-12-04-merged-branches/README.md:22",
+   "data": "Report 13 for the kit: a Wilson interval and a late-event count in `floor_test`; no 1 % low in `compare` or `repeatability` under a cap; no winner below four runs per arm",
+   "label": "[doc]",
+   "source": "[13-measurement-gaps/README](../../research/13-measurement-gaps/README.md)",
+   "digest": "29887e09fc69",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines separate recommendations about floor testing, comparison outputs, and run counts."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:42Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "HAD2",
+   "kind": "unsure",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:14",
+   "data": "By frame 300 of the 23:30 session the runner had made 1,670 pipelines (1,271 graphics and 399 compute) in 3,571 ms of creation time",
+   "label": "[F7]",
+   "source": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 581",
+   "digest": "36ed5d99d5dd",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The log reports measurements but does not identify whose device produced them."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:25Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "HAD3",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:15",
+   "data": "The game's opening movie was decoded by the phone's hardware AV1 decoder, `c2.qti.av1.decoder`, at 1920x1080",
+   "label": "[F7]",
+   "source": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 529",
+   "digest": "7086813d47a1",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt identifies a movie but does not establish that it was the opening movie."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:47Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "HAD5",
+   "kind": "unsure",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:17",
+   "data": "MemAvailable at the start of the 23:30 session was 4,502 MiB",
+   "label": "[F7]",
+   "source": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 368",
+   "digest": "ec0ff67dfc58",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "A candidate gives a different reading later in the same session."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:47Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "HAD6",
+   "kind": "unsure",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:18",
+   "data": "About 131 s into the 23:30 session 4,421 MiB of the game's own memory was in compressed swap and 1,145 MiB resident",
+   "label": "[F7]",
+   "source": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 1487",
+   "digest": "8fbfe0725b81",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt contains the memory figures but not the claimed elapsed time."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:47Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "HAD7",
+   "kind": "unsure",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:19",
+   "data": "After the phone was unfolded in the 23:30 session the game's swapchain was 2184x1968 at 120.05 Hz",
+   "label": "[F7]",
+   "source": "[the 1 Dec log](../../research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log) line 1478",
+   "digest": "cf57ee26b305",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt reports the swapchain values but does not establish the unfold or session context."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:49:47Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "HAD8",
+   "kind": "unsure",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:20",
+   "data": "At thermal status 4 and a 160 MHz GPU cap, the boot screens, opening movie and menus of the 23:30 session ran 27.7 to 30.2 fps on 0.4 to 7.9 ms of GPU time a frame",
+   "label": "[F7]",
+   "source": "[01-log-analysis.md](../../research/12-fold7-heat-fix/01-log-analysis.md), section 3",
+   "digest": "5f04bf6b482e",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The table contains the figures but does not identify them as boot screens, movie, or menus."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:16Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "HAD11",
+   "kind": "unsure",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:23",
+   "data": "Scaled by clock to 1,200 MHz, run A's porch view needed about 46 ms of GPU a frame and the inside of Link's house about 20 ms",
+   "label": "[inferred]",
+   "source": "[run A's notes](../../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md), \"Read from the log\"",
+   "digest": "85aeccc74db8",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "Other candidates discuss scaled GPU costs, but their matching scenes and conditions are unclear."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:16Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "HAD12",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5/README.md:24",
+   "data": "— The 1 December 23:30 log holds no temperature in degrees, battery level, charging state, case, room temperature, screen brightness or power in watts",
+   "label": "—",
+   "source": "[01-log-analysis.md](../../research/12-fold7-heat-fix/01-log-analysis.md), section 9",
+   "digest": "c3829f192803",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It lists several independent missing measurements that could each stand alone."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:16Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SAD2",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:10",
+   "data": "Scaling from 160 MHz gave about 40 ms per frame, or about 20 fps.",
+   "label": "[F7]",
+   "source": "[README.md](../../research/12-fold7-heat-fix/README.md), \"2. What happened on 1 December\"",
+   "digest": "c4691e4ea9f2",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "label",
+     "verdict": "fail",
+     "reason": "The full-clock figures are scaled estimates, so they are inferred rather than measured."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:30Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SAD4",
+   "kind": "unsure",
+   "folder": "2026-12-04-queue-12-fold7-heat-fix-link5-2",
+   "where": "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2/README.md:12",
+   "data": "Samsung throttles while the outside temperature is 40 to 43 °C.",
+   "label": "[report]",
+   "source": "[README.md](../../research/12-fold7-heat-fix/README.md), \"6. What not to do\"",
+   "digest": "8dd024f4019e",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "label",
+     "verdict": "cannot tell",
+     "reason": "The excerpt gives the temperature range but does not identify its source or how it was obtained."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:30Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD1",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:9",
+   "data": "Meson 1.7.0 or newer and Python 3.10 or newer are required to build Mesa.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+   "digest": "21a5c2dca3bf",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "Meson and Python are separate requirements that could each stand alone."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD2",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:10",
+   "data": "The build requires Mako 0.8 or newer, PyYAML, and packaging or the distutils fallback for version checks.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+   "digest": "d767198e64ff",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "The Mako, PyYAML, and packaging requirements could each stand alone."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD3",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:11",
+   "data": "Turnip also requires glslangValidator, flex, bison, and libdrm for the msm kernel backend; it does not require LLVM or the CL compiler.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+   "digest": "9fb5101a63b5",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "The dependency list and the LLVM and CL compiler exclusions are distinct findings."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD4",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:12",
+   "data": "The default build type is debugoptimized, with C11, C++17, and b_ndebug=if-release; assertions are on and MESA_DEBUG is 0 in an unconfigured build.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+   "digest": "a76a9b76d00d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "Build type, language standards, assertion state, and MESA_DEBUG are separate findings."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD5",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:13",
+   "data": "Turnip build-time generation produces entry points, register packers, NIR opcodes and builders, ISA encoder and decoder code, drirc tables, and tracepoints.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+   "digest": "e65eab48156a",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "The different generated artifact types could each stand as separate findings."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:40Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD6",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:14",
+   "data": "GitLab CI includes every src/**/ci/gitlab-ci.yml file, and merging goes through the Marge bot's full merge pipeline.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"1. The model in one screen\"",
+   "digest": "5affcc69fabf",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines two independent claims: CI file inclusion and the merge pipeline."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:50:48Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD16",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:24",
+   "data": "include contains Khronos headers, kernel uAPI copies, and Android stubs; the pinned Vulkan header version is 368.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+   "digest": "3669e8ae9ba9",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the directory contents with a separate claim about the header version."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:07Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD22",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:30",
+   "data": "android contains an AOSP build that wraps Meson; it is not the NDK build route.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+   "digest": "26603459dc8a",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines two separately stateable claims: the build wraps Meson and is not the NDK route."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:17Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD23",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:31",
+   "data": "bin contains maintainer scripts for release selection, release notes, versioning, calendar entries, Khronos updates, symbols checks, DRM shim, and CI.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+   "digest": "fce7d8ff12b1",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines multiple separately stateable descriptions of scripts and their functions."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt names pick-ui.sh but does not identify it as a release-selection script."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:17Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD26",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:34",
+   "data": "docs contains reStructuredText documentation, release notes, the release calendar, and CI documentation.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"2. Map\"",
+   "digest": "db369b7f4038",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It lists several distinct kinds of documentation that could each stand as separate claims."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:25Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD28",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:36",
+   "data": "src/freedreno/meson.build enters registers, common, isa, ir2, ir3, and fdl in that order; later directories use headers generated by earlier ones.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "d5166da7f29a",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the directory order with a separate claim about generated-header dependencies."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:25Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD29",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:37",
+   "data": "The DRM, computerator, Perfetto data source, tools, DRM shim, and Vulkan subdirectories are included only when their respective build conditions are met.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "01403cac330d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines inclusion conditions for several distinct subdirectories and tools."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:25Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD30",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:38",
+   "data": "A7xx and A8xx register definitions are in a6xx.xml; their enums, descriptors, and performance counters also have generation-specific XML files.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "7c693d8c1f13",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines register locations with the separate claim about generation-specific XML files."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:25Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD31",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:39",
+   "data": "src/freedreno/common contains device tables, per-generation wrapper headers, UBWC, LRZ, guardband, and rd-dump helpers.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "70e4c4dd620a",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines distinct directory contents that could each stand as separate claims."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD32",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:40",
+   "data": "src/freedreno/isa describes ir3 instructions in isaspec XML and includes the encoder and disassembler.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "3224a6dbec25",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the instruction-set description with separate encoder and disassembler contents."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD33",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:41",
+   "data": "src/freedreno/ir3 contains the NIR-to-ir3 shader compiler, scheduling, register allocation, and assembly.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "33eedb9ec0b8",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines multiple compiler functions that could stand as separate claims."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD34",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:42",
+   "data": "src/freedreno/ir2 contains the A2xx disassembler and is not used by Turnip.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "b47f0062b1e1",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It makes separate claims about the disassembler and Turnip usage."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD35",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:43",
+   "data": "src/freedreno/fdl contains image layout, format tables, views, tiled copies, and LRZ layout used by Turnip.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "fe22744b22d8",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines several directory contents with a separate claim about Turnip usage."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:33Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD36",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:44",
+   "data": "src/freedreno/drm is the Gallium driver's buffer and submit layer; Turnip has separate kernel backends.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "d5975967ef4b",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It makes separate claims about Gallium's DRM layer and Turnip's kernel backends."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:42Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD37",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:45",
+   "data": "src/freedreno/perfcntrs provides generation-specific counter tables, including fd8_perfcntr.c for A8xx, and the fdperf tool.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"3. src/freedreno/, directory by directory\"",
+   "digest": "cfcf38641c51",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It separately claims the directory has counter tables and provides the fdperf tool."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:42Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD42",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:50",
+   "data": "Meson requires version 1.7.0 or newer; the default build type is debugoptimized, which uses -O2 and -g.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"4. The top-level build: defaults and what a build type turns on\"",
+   "digest": "565561a2be1c",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the Meson minimum version with separate build-type defaults."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:51:48Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD49",
+   "kind": "unsure",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:57",
+   "data": "An empty Gallium driver list disables Gallium, DRI, GL, GLES, and GLX.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+   "digest": "5160cd3f5428",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "A candidate discusses GLES on another device, not this build setting."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:02Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD50",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:58",
+   "data": "The default freedreno-kmds list is msm; when msm is absent, Turnip is the only Vulkan driver and no Gallium DRM driver is built.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+   "digest": "bb466d988f13",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the default list with separate consequences when msm is absent."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:02Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD51",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:59",
+   "data": "On a KMS system, the default platform selection is x11 and wayland; Android cannot be combined with another platform.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+   "digest": "472fa05a4ee0",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the default platform selection with a separate Android compatibility constraint."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:11Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD52",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:60",
+   "data": "Address sanitizer builds define BUILT_WITH_ASAN=1; thread sanitizer builds define THREAD_SANITIZER=1 and load a blacklist.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+   "digest": "a0a64520a808",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines address-sanitizer behavior with separate thread-sanitizer behavior."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:11Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD53",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:61",
+   "data": "Shader caching is enabled by default when supported, requires zlib or zstd, and is refused on Windows.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"5. The options that change a Turnip build\"",
+   "digest": "df3540e6ae9a",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines default enablement, compression requirements, and a Windows restriction."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:11Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD57",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:65",
+   "data": "Turnip entrypoint tables are generated for A6XX, A7XX, and A8XX, then layered over a common table according to the device generation.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+   "digest": "41a06b91a02c",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines which generation tables are generated with how they are layered."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD58",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:66",
+   "data": "Vulkan common entrypoints, command queues, feature and property structures, and format information are generated from vk.xml.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+   "digest": "52d63837bc6c",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It joins several independently describable generated code categories in one claim."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD59",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:67",
+   "data": "Freedreno ICD manifests are generated with API version 1.4; the development manifest is added to VK_DRIVER_FILES in the Meson development environment.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+   "digest": "c4e03eee3e2e",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the manifest API version with development-manifest environment setup."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD60",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:68",
+   "data": "Freedreno register headers and pack-structure headers are generated from XML register descriptions.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"6. Code generated at build time\"",
+   "digest": "0a0cc236aeda",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines register-header generation and pack-structure-header generation."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD65",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:73",
+   "data": "Merge pipelines run matching jobs on success, while manual jobs are not created.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.1 How the files fit together\"",
+   "digest": "5f30ff6a85f0",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines job execution behavior with the separate claim that manual jobs are not created."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:33Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD66",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:74",
+   "data": "Pre-merge jobs are manual, and fork-push jobs are all manual.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.1 How the files fit together\"",
+   "digest": "a3ca0e48b7f4",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines separate pre-merge and fork-push job behaviors."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:40Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD75",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:83",
+   "data": "The hw_jobs input was added at pin 2b0901be020; Turnip hardware jobs run only for all, turnip, or msm.ko.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.2 Which changes trigger Turnip jobs\"",
+   "digest": "111adfa71682",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the input's pin with a separate claim about when hardware jobs run."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:48Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD77",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:85",
+   "data": "The sc7180 Collabora A618 board has 11 parallel jobs; its Vulkan job blocks merges.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+   "digest": "3ddbd8c84a13",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the parallel-job count and merge-blocking status, which could be separate claims."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:55Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD78",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:86",
+   "data": "The A618 ASAN board has a 2-hour timeout and FDO_CI_CONCURRENT set to 2.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+   "digest": "a7dbc065f569",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines two independently stated configuration facts: timeout and concurrency."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:55Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD80",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:88",
+   "data": "The sm8650 HDK A750 board has parallel set to 3 and DEQP_FRACTION set to 2.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+   "digest": "afa12c68a71d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the parallel setting and DEQP_FRACTION, which could be separate claims."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:52:55Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD84",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:92",
+   "data": "No Turnip CI job runs on an A8xx GPU or through KGSL.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"7.3 The Turnip jobs at the pin\"",
+   "digest": "5de708cee307",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines separate claims about A8xx GPUs and KGSL."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:03Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD88",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:96",
+   "data": "Mesa 27.0 release candidates are scheduled for 13 January, 20 January, 27 January and 3 February 2027.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+   "digest": "32b733081b51",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt says 3 February is rc4 or the 27.0.0 final, not definitively a candidate."
+    },
+    {
+     "question": "chain",
+     "verdict": "fail",
+     "reason": "D12.13 records the 27.0.0 final around 3 February, rather than confirming an rc4 then."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:13Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD89",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:97",
+   "data": "Feature releases occur about every three months, branch near the second Wednesday of January, April, July or October, and normally have four release candidates.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+   "digest": "166a2bead8c2",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines release cadence, branch timing, and candidate count, each independently stateable."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:13Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD91",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:99",
+   "data": "The release manager alone pushes to X.Y, while picks are staged on rebased staging/X.Y branches.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+   "digest": "54d70f79843c",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "Who pushes and how picks are staged are separate claims that could each stand alone."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD93",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:101",
+   "data": "Backport-to: YY.N nominates that branch and newer branches; Backport-to: * or Cc: mesa-stable nominates every branch.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+   "digest": "3503db420af9",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "The YY.N scope and wildcard or Cc scope are distinct claims that could stand alone."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD94",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:102",
+   "data": "Stable commits require merging in main first, bug-fix scope, no regression, independent review, and hardware performance numbers when applicable.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"9. Releases and stable branches\"",
+   "digest": "5dd2ecb6b75e",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "The line combines multiple independent acceptance criteria."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD95",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:103",
+   "data": "Turnip is built only when vulkan-drivers contains freedreno, and the freedreno sub-directory is entered last after every required generated header exists.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Invariants\"",
+   "digest": "a9479a7e8029",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "The build condition and subdirectory ordering are separate claims."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:23Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD101",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:109",
+   "data": "On arm64, Meson setup without driver options selects intel, panfrost, and asahi in addition to other drivers; these require LLVM and the CL compiler.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+   "digest": "7806fbca77bc",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines driver selection and their LLVM/compiler requirements as separate claims."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:42Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD106",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:114",
+   "data": "CI adds -D werror=true, -Wl,--fatal-warnings, and Soong warnings, and builds with GCC and clang.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+   "digest": "ee3de28d2b75",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines warning settings with a separate claim about which compilers CI uses."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:54Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD110",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:118",
+   "data": "The A750 job does not cover Adreno 830, and no job covers KGSL.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+   "digest": "5b44e3304301",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines separate claims about Adreno 830 coverage and KGSL coverage."
+    },
+    {
+     "question": "chain",
+     "verdict": "cannot tell",
+     "reason": "A candidate mentions a different recipe tested on Adreno 830, not whether the A750 job covers it."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:53:54Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD111",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:119",
+   "data": "A Fixes: reference to a commit that landed on main after a branch point does not nominate that commit for the branch; Backport-to: is not read by resolve_nomination().",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+   "digest": "d7a7da998383",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines two independently reportable claims: Fixes nomination and Backport-to handling."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:03Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD112",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:120",
+   "data": "Builds with b_lto=true have been refused since commit cb571550cc6; bug reports from LTO builds are not acted upon.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"Pitfalls\"",
+   "digest": "96e75aa01d9d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines build refusal with separate guidance about bug reports."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:03Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD115",
+   "kind": "unsure",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:123",
+   "data": "— The section contains a shell code fence but no check command.",
+   "label": "—",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"How to check\"",
+   "digest": "0f15a3b362f4",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt ends at an open shell fence, so later content is unknown."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:03Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "SBD116",
+   "kind": "failed",
+   "folder": "2026-12-04-queue-mesa-link12",
+   "where": "chain-inbox/2026-12-04-queue-mesa-link12/README.md:124",
+   "data": "On 18 November 2026, Mesa reworked Vulkan entry-point generator options in commit edc15313ddb; vulkan_gen_beta_arg is the new form.",
+   "label": "[doc]",
+   "source": "[01-tree-build-ci.md](../../expert/mesa/01-tree-build-ci.md), \"In flux at the pin\"",
+   "digest": "e82f0071cd54",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the options rework and the new form of the generator option."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:54:11Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD1",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:7",
+   "data": "android/adpf-unreal-plugin was archived (read-only): no more releases or fixes will come from it. https://github.com/android/adpf-unreal-plugin (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/android/adpf-unreal-plugin",
+   "digest": "6a27982089e9",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt confirms archived status but does not state that releases or fixes will cease."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:42Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD2",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:8",
+   "data": "aosp-mirror/platform_build was archived (read-only): no more releases or fixes will come from it. https://github.com/aosp-mirror/platform_build (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/aosp-mirror/platform_build",
+   "digest": "7b4e5800062c",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt confirms archived status but does not state that releases or fixes will cease."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:42Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD7",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:13",
+   "data": "gamehublite/gamehub-oss was archived (read-only): no more releases or fixes will come from it. https://github.com/gamehublite/gamehub-oss (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/gamehublite/gamehub-oss",
+   "digest": "e7eca600cab6",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt identifies slickdaddyy as the owner, not gamehublite."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:55:53Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD13",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:19",
+   "data": "WinNative-Emu/Drivers was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/Drivers (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/WinNative-Emu/Drivers",
+   "digest": "389ef30dc94b",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD14",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:20",
+   "data": "WinNative-Emu/WinNative was archived (read-only): no more releases or fixes will come from it. https://github.com/WinNative-Emu/WinNative (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/WinNative-Emu/WinNative",
+   "digest": "e4e21e782606",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt confirms archiving but does not establish read-only access or that no releases or fixes will come."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD15",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:21",
+   "data": "First reading: Samsung lists SM-F966U1 (USC): F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2, Android 17 . Compare with the phone's own build (Settings › About phone › Software information) (2026-12-04)",
+   "label": "[vendor]",
+   "source": "research/pool/DIGEST.md",
+   "digest": "1b3901edaacc",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source text is available to verify the listing."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD16",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:22",
+   "data": "First reading: Samsung lists SM-F966U1 (XAA): F966U1UESECZK2/F966U1OYMECZK2/F966U1UESECZK2, Android 17 . Compare with the phone's own build (Settings › About phone › Software information) (2026-12-04)",
+   "label": "[vendor]",
+   "source": "research/pool/DIGEST.md",
+   "digest": "0459ac461682",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "No source text is available to verify the listing."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD17",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:23",
+   "data": "NotRexed/Hookshot is gone: https://github.com/NotRexed/Hookshot answers HTTP 404. The research cites it 2 times (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/NotRexed/Hookshot",
+   "digest": "8d2b328ea2df",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines the repository’s 404 status with a separate citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "fail",
+     "reason": "The excerpt reports 404 for the API endpoint, not the GitHub page URL in the line."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:20Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD18",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:24",
+   "data": "Rinto02/RE5-Android-Recomp is gone: https://github.com/Rinto02/RE5-Android-Recomp answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/Rinto02/RE5-Android-Recomp",
+   "digest": "cab99f115f24",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The 404 matches, but the citation count and date are absent."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD19",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:25",
+   "data": "shamonj03/BananaNative is gone: https://github.com/shamonj03/BananaNative answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/shamonj03/BananaNative",
+   "digest": "9ac740539f69",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The 404 matches, but the citation count and date are absent."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD20",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:26",
+   "data": "Wick3dPhant0m/BananaNativeFork is gone: https://git.eden-emu.dev/Wick3dPhant0m/BananaNativeFork answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://git.eden-emu.dev/Wick3dPhant0m/BananaNativeFork",
+   "digest": "bbb419b02eff",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The 404 matches, but the citation count and date are absent."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD21",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:27",
+   "data": "wiki/doitsujin is gone: https://github.com/wiki/doitsujin answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/wiki/doitsujin",
+   "digest": "57dea2d1ff4d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The 404 matches, but the citation count and date are absent."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD22",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:28",
+   "data": "xlulx/DroidDeck-Proton is gone: https://github.com/xlulx/DroidDeck-Proton answers HTTP 404. The research cites it 1 times (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/xlulx/DroidDeck-Proton",
+   "digest": "6988bced6dc9",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It combines repository disappearance, HTTP status, and research citation count."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The 404 matches, but the citation count and date are absent."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:50Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD23",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:29",
+   "data": "crueter/GameHub-8Elite-Drivers has moved: https://github.com/crueter/GameHub-8Elite-Drivers now answers as eden-emulator/GameHub-8Elite-Drivers. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/crueter/GameHub-8Elite-Drivers",
+   "digest": "55f5a65bee8f",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD24",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:30",
+   "data": "fex-k1r0h has moved: https://github.com/K1r0h/FEX now answers as K1r0h/FEX-xla. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/K1r0h/FEX",
+   "digest": "0b551f2ba676",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD25",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:31",
+   "data": "gamehublite/gamehub-oss has moved: https://github.com/gamehublite/gamehub-oss now answers as slickdaddyy/gamehub-oss. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/gamehublite/gamehub-oss",
+   "digest": "4fc175af6abe",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD26",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:32",
+   "data": "whitebelyash/freedreno_turnip-CI has moved: https://github.com/whitebelyash/freedreno_turnip-CI now answers as whitebelyash/AdrenoToolsDrivers. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/whitebelyash/freedreno_turnip-CI",
+   "digest": "ae6f56c38100",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD27",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:33",
+   "data": "zFitness/nx2androidX has moved: https://github.com/zFitness/nx2androidX now answers as zFitness/nx2arm. Update the registry and the citations (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/zFitness/nx2androidX",
+   "digest": "ba1d797e6957",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt identifies the new repository but does not establish that the old URL moved there."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:56:58Z",
+    "model": "gpt-6-luna",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD28",
+   "kind": "unsure",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:34",
+   "data": "FEX has 1 release newer than the research knows (FEX-2611): FEX-2611.1 (11 Nov 2026)  https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611.1 (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/FEX-Emu/FEX/releases/tag/FEX-2611.1",
+   "digest": "2534561b72fa",
+   "status": "needs a person",
+   "audit": [],
+   "answers": [
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt confirms FEX-2611.1 and 11 November, but not the comparative count."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD29",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:35",
+   "data": "GameNative has 1 release newer than the research knows (v1.4.1, 25 Nov 2026): v1.4.2-prerelease (3 Dec 2026)  https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/utkarshdalal/GameNative/releases/tag/v1.4.2-prerelease",
+   "digest": "f6a6a4233d93",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "chain",
+     "verdict": "fail",
+     "reason": "Candidate D16.2 gives 2 December, while the line and source give 3 December."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt confirms v1.4.2-prerelease and 3 December, but not the comparative count."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  },
+  {
+   "id": "PD30",
+   "kind": "failed",
+   "folder": "pool",
+   "where": "chain-inbox/pool/README.md:36",
+   "data": "GameNative proton-wine has 5 releases newer than the research knows (proton-11.0-2-20261120, 20 Nov 2026): proton-11.0-3-20261203 (3 Dec 2026), proton-11.0-3-20261201 (1 Dec 2026), proton-11.0-3-20261130 (30 Nov 2026), proton-11.0-3-20261127 (27 Nov 2026), proton-11.0-3-20261126 (26 Nov 2026)  https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203 (2026-12-04)",
+   "label": "[doc]",
+   "source": "https://github.com/GameNative/proton-wine/releases/tag/proton-11.0-3-20261203",
+   "digest": "01c9a0de465d",
+   "status": "has a fail",
+   "audit": [],
+   "answers": [
+    {
+     "question": "one_fact",
+     "verdict": "fail",
+     "reason": "It reports a count and five separate release tags and dates."
+    },
+    {
+     "question": "faithful",
+     "verdict": "cannot tell",
+     "reason": "The excerpt confirms only the 3 December release, not the other four releases."
+    }
+   ],
+   "judged": {
+    "run": "47420291326",
+    "at": "2026-12-04T20:57:36Z",
+    "model": "mai-code-2-flash",
+    "prompt_version": "j4",
+    "procedure": "p1"
+   },
+   "first_seen": "2026-12-05",
+   "gone_since": ""
+  }
+ ]
+}

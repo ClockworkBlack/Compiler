@@ -141,7 +141,7 @@ def main(argv=None) -> int:
         from f7kit import staged_lines
         idx = staged_lines.write(ROOT)
         print(f"wrote {staged_lines.OUT}/: {len(idx['folders'])} folders, "
-              f"{sum(f['lines'] for f in idx['folders'])} lines")
+              f"{sum(f['lines'] for f in idx['folders'])} lines; the ones that did not pass in chain-inbox/rejected-data/")
         return 0
     if args.mode == "find":
         from f7kit import staged_lines

@@ -33,7 +33,8 @@ FIXED_FOLDERS: Tuple[Tuple[str, bool], ...] = (
 )
 # Not banana/: any pushed file under it starts a full Banana Native build, and an index changes with the chain.
 # Machine-written folders: their top level is indexed (FIXED_FOLDERS), not every generated file.
-GENERATED = (("research", "pool"), ("expert", "tools"), ("chain-inbox", "judge"))
+GENERATED = (("research", "pool"), ("expert", "tools"), ("chain-inbox", "judge"),
+             ("chain-inbox", "rejected-data"))
 SUFFIXES = (".md", ".json", ".txt", ".tsv", ".log")
 QUEUE_NAME = "CHAIN-QUEUE.json"
 # DIGEST.md: the source pool rewrites it every day; an index of it would be out of date after every run

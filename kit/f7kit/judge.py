@@ -1129,7 +1129,7 @@ def find_candidates(chain: Chain, text: str, belongs: str) -> List[Dict[str, str
 def staged_files(root: Path) -> List[Path]:
     inbox = root / "chain-inbox"
     files = [p for p in inbox.rglob("*.md") if p.name not in SKIP_FILES and p != inbox / "README.md"
-             and "judge" not in p.relative_to(inbox).parts]
+             and not {"judge", "rejected-data"} & set(p.relative_to(inbox).parts)]
 
     def rank(p: Path) -> Tuple:
         name = p.relative_to(inbox).parts[0]
