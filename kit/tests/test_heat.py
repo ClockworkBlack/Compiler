@@ -204,6 +204,17 @@ class RunnerLogTest(unittest.TestCase):
         for gone in ("[SLOW]", "[WARN]", "[HOT]", "Next: let the phone cool", "DM_VK_GPU_FLOOR=0"):
             self.assertNotIn(gone, text)
 
+    def test_frame_step_holds_are_counted_and_a_raise_of_its_own_is_flagged(self):
+        # FPS 07, section 3, gap 9 (chain D7.35): the runner's `frame step: hold` lines
+        cool = _log("runner-cool-samsung-ceiling.log")
+        by_cap = "[dm] [nvn] frame step: hold 2 → 3 vsyncs at present 400 (the cap changed; cost 5.73 vsyncs, GPU 3.99)\n"
+        rep, _ = judge(cool + by_cap)
+        self.assertEqual(kinds(rep, "none raised it by itself"), ["note"])
+        own = "[dm] [nvn] frame step: hold 2 → 3 vsyncs at present 900 (late frames; cost 2.00 vsyncs, GPU 1.00)\n"
+        rep, _ = judge(cool + by_cap + own)
+        self.assertEqual(kinds(rep, "1 raised the hold by itself"), ["note"])
+        self.assertEqual(rep["verdict"], "cool")             # pacing, not heat
+
     def test_samsung_app_ceiling_is_not_heat(self):
         # Thermal status 0 with the CPU held at 1996 / 1958 MHz: Samsung's step for a warm skin (chain C22.1), not a
         # deeper cut, although the runner's own dot is red from it.

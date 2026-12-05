@@ -88,6 +88,7 @@ _LONGFRAME = re.compile(r"\[longframe\] frame (\d+) \((\d+(?:\.\d+)?) s\) whole 
 # Every slow-compile form: "took N ms (prewarm) (pipeline cache miss", "took N ms (pipeline cache miss" (made while
 # drawing), "took N ms in the background (asynchronous) ...", "compute pipeline <key> took N ms (prewarm)". The
 # "long compile: ... took 1.2 s" lines are a summary of the same work and are not counted.
+_HOLD = re.compile(r"frame step: hold (\d+) → (\d+) vsyncs at present \d+(?: \(([^)]*)\))?")
 _PIPE = re.compile(r"\[vk\] (graphics|compute|mesh) pipeline (?:\(.*?\)|[0-9a-f]+) took (\d+) ms( in the background)?"
                    r"(?: \((?!pipeline cache)([\w ]+)\))?(?: \(pipeline cache (hit|miss))?")
 # The prewarm's end line, after "[vk] prewarm:": "N of M pipeline keys in X s on T threads: A made, B already there,
@@ -200,6 +201,11 @@ def parse(text: str) -> Dict:
             by = (m.group(4) or "").strip() or ("asynchronous" if m.group(3) else "while drawing")
             out["pipelines"].append({"line": n, "kind": m.group(1), "ms": int(m.group(2)), "by": by,
                                      "cache": m.group(5), "at_s": clock})
+            continue
+        m = _HOLD.search(line)
+        if m:   # [nvn] frame step: hold 2 → 3 vsyncs at present N (the cap changed; …): the frames each image is held
+            a_, b_, why = int(m.group(1)), int(m.group(2)), (m.group(3) or "").split(";")[0].strip()
+            out.setdefault("holds", []).append({"line": n, "from": a_, "to": b_, "why": why, "at_s": clock})
             continue
         if "[vk] automatic settings: " in line:   # Banana Native F7 build 4 (patch 0015): Settings › Display › Automatic settings
             rest = line.split("[vk] automatic settings: ", 1)[1]
@@ -368,6 +374,21 @@ def analyze(parsed: Dict) -> Dict:
     if facts.get("launches", 0) > 1:
         add(("note", f"This log holds {facts['launches']} launches of the game. They are read as one session: for a "
                      "verdict on each, share the log after each start."))
+
+    holds = parsed.get("holds", [])
+    if holds:
+        by_cap = [h for h in holds if h["why"].startswith("the cap changed")]
+        own_raise = [h for h in holds if h["to"] > h["from"] and h not in by_cap]
+        text = (f"The frame step changed its hold {len(holds)} time{'s' if len(holds) != 1 else ''} "
+                f"({len(by_cap)} with a change of the frame rate cap)")
+        if own_raise:
+            h = own_raise[0]
+            # a note, not a warning: the heat verdict stays about heat
+            add(("note", text + f"; {len(own_raise)} raised the hold by itself, the first at line {h['line']} "
+                         f"({h['from']} → {h['to']} vsyncs a frame: {h['why'] or 'no reason given'}). The game stepped "
+                         "down from its cap: a floor verdict counts that as a failed minute (FPS 07, section 3, gap 9)."))
+        else:
+            add(("note", text + ": none raised it by itself."))
 
     if facts.get("auto_on") or facts.get("auto_changes"):
         n = facts.get("auto_changes", 0)
