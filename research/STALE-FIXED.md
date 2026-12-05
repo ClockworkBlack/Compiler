@@ -23,7 +23,7 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | `kit/f7kit/bench.py` (`power_w_avg`, `fps_per_watt`) | Averaged every sample, plugged in or not | Samples on the battery alone (FPS 07, gap 5) |
 | `kit/f7kit/cli.py`, `bench.py` (the floor) | The floor verdict judged against the cap; the manifests' `targets` unread | `--floor`, by default `targets.sustained_fps` (FPS 07, gap 2) |
 | `kit/f7kit/stats.py` `compare()`; `cli.py` `ab`, `compare` | Decided on medians; the larger frame-time spread "won" | Lead with the late-frame share; lower wins for late frames and spread (FPS 07, gap 7) |
-| `kit/f7kit/bench.py`; `research/fps/07` (gaps 3, 6) | `bench` read only the current clocks, not the ceilings; "unchanged" | Each sample logs CPU and GPU ceilings; the summary gives the first ceiling drop and the ceilings at minutes 2, 10, 20, 30 |
+| `kit/f7kit/bench.py`; `research/fps/07` (gaps 3, 6) | `bench` read only the current clocks, not the ceilings; "unchanged" | Each sample logs CPU and GPU ceilings; the summary gives the first ceiling drop, the ceilings at minutes 2, 10, 20, 30, the status changes and a FAIL's likely cause (section 7) |
 | `kit/f7kit/heatlog.py` (`heat log`) | Counted no `frame step:` lines | Counts hold changes and notes a hold the game raised by itself (FPS 07, gap 9; chain D7.35) |
 | `research/STATE.md` (Not read yet) | The heat table, RAM Plus, report 13's checks and the kernel unread | Read on 3 and 5 Dec; RAM Plus has a storage backing device |
 | `research/STATE.md` (Ocarina row; open items 1, 2, 10) | No cool-start result; run A next; open item 10 a lead | Runs A, A2 and E recorded; run C next; open item 10 closed |

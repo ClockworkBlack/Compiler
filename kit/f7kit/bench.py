@@ -538,6 +538,47 @@ def ceilings(samples: List[Dict]) -> Dict:
     return {"first_ceiling_drop_s": round(first["t"]) if first else None, "ceiling_pct_at_min": at}
 
 
+def status_changes(samples: List[Dict]) -> List[List[int]]:
+    """FPS 07, section 3, gap 3: each thermal-status change as [seconds, new status], the first sample's included."""
+    out: List[List[int]] = []
+    for s in samples:
+        st = s.get("thermal_status")
+        if st is not None and (not out or out[-1][1] != st):
+            out.append([round(s["t"]), st])
+    return out
+
+
+def classify(floor: Dict, thermal: Dict, events: Dict, samples: List[Dict]) -> List[Dict]:
+    """FPS 07, section 7: the likely cause of a run whose floor verdict is FAIL, from the data a bench run holds.
+    Pacing, a menu-induced clock cap and a cache warm-up need the game's own log: section 7 says what to read."""
+    if (floor or {}).get("result") != "fail":
+        return []
+    out: List[Dict] = []
+    st = [s for s in samples if s.get("thermal_status") is not None]
+    first_st = st[0]["thermal_status"] if st else None
+    if first_st is not None and first_st >= 2:
+        out.append({"cause": "hot start", "why": f"thermal status {first_st} at the first sample",
+                    "next": "void: cool the phone until the start check passes; never test back to back"})
+    drop = thermal.get("first_ceiling_drop_s")
+    if drop is not None and drop <= 60 and first_st == 0:
+        at = [s.get("thermal_status") for s in st if abs(s["t"] - drop) <= 5]
+        if not at or max(at) == 0:
+            out.append({"cause": "policy clamp", "why": f"a ceiling under {CAP_FREE:.0%} of its top at {drop} s, "
+                        "thermal status 0", "next": "not a settings problem: report 02"})
+    mins = [m for m in floor.get("minutes", []) if m.get("late_pct") is not None]
+    if (thermal.get("thermal_status_max") or 0) > (first_st or 0) and len(mins) >= 6:
+        early = sum(m["late_pct"] for m in mins[:3]) / 3
+        late = sum(m["late_pct"] for m in mins[-3:]) / 3
+        if late > early + 1:
+            out.append({"cause": "heat", "why": f"thermal status rose to {thermal['thermal_status_max']}; late "
+                        f"frames {early:.1f}% in the first judged minutes, {late:.1f}% in the last",
+                        "next": "cut the cost per frame, then the cooler arm"})
+    if events.get("kill"):
+        out.append({"cause": "memory", "why": f"{events['kill']} low-memory or phantom kill(s) of the game",
+                    "next": "report 06; the run is void for frame rate"})
+    return out
+
+
 def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     """(Re)computes summary.json and summary.md from a run folder's files."""
     with open(os.path.join(out_dir, "run.json"), encoding="utf-8") as fh:
@@ -582,6 +623,7 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
         "power_samples_skipped": len(series("power_w")) - len(on_battery),
     }
     th.update(ceilings(samples))
+    th["thermal_status_changes"] = status_changes(samples)
     if th["power_w_avg"] and frames.get("avg_fps"):
         th["fps_per_watt"] = stats._r(frames["avg_fps"] / th["power_w_avg"], 2)
     summary = {"run": meta, "frames": frames, "per_minute": minutes, "sustained_ratio": stats.sustained_ratio(minutes),
@@ -592,6 +634,7 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     floor_fps = meta.get("floor_fps") or target
     summary["floor"] = stats.floor_test(times, ivs, floor_fps, refresh, overruns=int(summary.get("overruns") or 0),
                                         charging=any(s.get("charging") or s.get("external_power") for s in samples))
+    summary["causes"] = classify(summary["floor"], th, dict(rel), samples)
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as fh:
@@ -614,6 +657,14 @@ def render_md(sm: Dict) -> str:
         f"**Floor (late-frame test): {(sm.get('floor') or {}).get('result', 'void').upper()}.** "
         + "; ".join((sm.get("floor") or {}).get("reasons", [])) + ".",
         "",
+    ]
+    if sm.get("causes"):
+        lines += ["Likely cause (FPS 07, section 7): " + "; ".join(
+            f"**{c['cause']}** ({c['why']}; next: {c['next']})" for c in sm["causes"]) + ".", ""]
+    elif (sm.get("floor") or {}).get("result") == "fail":
+        lines += ["Likely cause: none the kit can tell; read the game's log against FPS 07, section 7 "
+                  "(pacing, a menu clock cap, a cache warm-up).", ""]
+    lines += [
         f"Old verdict (median and 1% low, too loose for a floor): {'PASS' if v['pass'] else 'FAIL'}. " + " ".join(v["reasons"]),
         "",
         "| Metric | Value |",

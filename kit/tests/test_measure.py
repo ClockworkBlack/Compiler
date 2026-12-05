@@ -247,6 +247,20 @@ class CeilingTest(unittest.TestCase):
         self.assertEqual(c["ceiling_pct_at_min"]["20"]["gpu"], 61)
         self.assertNotIn("30", c["ceiling_pct_at_min"])
         self.assertEqual(bench.ceilings([{"t": 5}]), {})
+        st = [{"t": 0, "thermal_status": 0}, {"t": 5, "thermal_status": 0}, {"t": 170, "thermal_status": 2},
+              {"t": 175}, {"t": 180, "thermal_status": 3}, {"t": 185, "thermal_status": 2}]
+        self.assertEqual(bench.status_changes(st), [[0, 0], [170, 2], [180, 3], [185, 2]])
+
+    def test_a_failed_run_is_classified(self):
+        # FPS 07, section 7
+        mins = [{"minute": m, "late_pct": 0.5 if m < 5 else 8.0} for m in range(2, 22)]
+        fail = {"result": "fail", "minutes": mins}
+        hot = [{"t": 0, "thermal_status": 3}]
+        self.assertEqual([c["cause"] for c in bench.classify(fail, {}, {}, hot)], ["hot start"])
+        warm = [{"t": 0, "thermal_status": 0}, {"t": 600, "thermal_status": 2}]
+        causes = bench.classify(fail, {"thermal_status_max": 2, "first_ceiling_drop_s": 30}, {"kill": 1}, warm)
+        self.assertEqual([c["cause"] for c in causes], ["policy clamp", "heat", "memory"])
+        self.assertEqual(bench.classify({"result": "practical", "minutes": mins}, {}, {}, hot), [])
 
 
 class BenchDefaultsTest(unittest.TestCase):
