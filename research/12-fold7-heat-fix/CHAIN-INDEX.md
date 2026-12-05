@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 65; cited by the chain: 14; not cited: 51.
+- Files: 66; cited by the chain: 14; not cited: 52.
 - Sections: 175; in the chain: 29; not cited yet: 146.
 - The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 128 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -38,6 +38,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `logs/2026-12-04-0342-thermalservice-after-run-e.txt`: Text, 35 lines; first: IsStatusOverride: false
 - `logs/2026-12-04-run-a-notes.md`: Run A, 4 December 2026: the baseline (bare phone, no cooler)
 - `logs/2026-12-04-run-e-notes.md`: Run E, 4 December 2026: the same route with the Black Shark Magnetic Cooler 6 Pro
+- `logs/2026-12-05-140215-fold7-oot-run-a2.log`: Log, 9996 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
 - `logs/2026-12-05-1447-cpu.txt`: Text, 5 lines; first: Features        : fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid as
 - `logs/2026-12-05-1447-device-states.txt`: Text, 8 lines; first: Supported states: [
 - `logs/2026-12-05-1447-driver-files.txt`: Text, 61 lines; first: /vendor/lib64/egl:
@@ -571,6 +572,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Read from the log | **not cited yet** |
 | After | **not cited yet** |
 | Also stored | **not cited yet** |
+
+### logs/2026-12-05-140215-fold7-oot-run-a2.log
+
+- **Title:** Log, 9996 lines; first: [nxlaunch] build Banana Native test · HEAD@3924821 · signer [removed]
+- **Labels used:** none
+- **Cited as a whole by:** no line
 
 ### logs/2026-12-05-1447-cpu.txt
 
