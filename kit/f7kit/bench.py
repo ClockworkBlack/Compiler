@@ -528,6 +528,8 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     def series(key):
         return [s[key] for s in samples if s.get(key) is not None]
 
+    on_battery = [s["power_w"] for s in samples if s.get("power_w") is not None
+                  and not s.get("charging") and not s.get("external_power")]
     gpu = [(s["t"], s["gpu_mhz"]) for s in samples if s.get("gpu_mhz")]
     gpu_fail = None
     m1 = [v for t, v in gpu if t <= 60]
@@ -543,7 +545,10 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
         "gpu_mhz_first_min": round(sum(m1) / len(m1)) if m1 else None,
         "gpu_mhz_min20": round(sum(m20) / len(m20)) if m20 else None,
         "gpu_fail": gpu_fail,
-        "power_w_avg": stats._r(sum(series("power_w")) / len(series("power_w")), 2) if series("power_w") else None,
+        # watts only from samples on the battery alone: with a cable in, current_now is the battery's net
+        # current, a plausible wrong number (FPS 07, section 3, gap 5)
+        "power_w_avg": stats._r(sum(on_battery) / len(on_battery), 2) if on_battery else None,
+        "power_samples_skipped": len(series("power_w")) - len(on_battery),
     }
     if th["power_w_avg"] and frames.get("avg_fps"):
         th["fps_per_watt"] = stats._r(frames["avg_fps"] / th["power_w_avg"], 2)

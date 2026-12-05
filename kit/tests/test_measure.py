@@ -150,11 +150,15 @@ class BenchParseTest(unittest.TestCase):
                 w.writerow([int(t * 1e9), f"{1000 / 30:.3f}", f"{t:.3f}"])
         with open(os.path.join(d, "samples.jsonl"), "w") as fh:
             fh.write(json.dumps({"t": 5, "skin_c": 36.0, "headroom_approx": 0.7, "gpu_mhz": 900, "power_w": 6.0}) + "\n")
+            # a cable went in: its watts are the battery's net current, left out of the average (FPS 07, gap 5)
+            fh.write(json.dumps({"t": 10, "skin_c": 36.0, "power_w": 0.5, "external_power": True}) + "\n")
         with open(os.path.join(d, "events.jsonl"), "w") as fh:
             fh.write(json.dumps({"t": 30, "kind": "fps_cap", "relevant": True, "line": "x"}) + "\n")
         sm = bench.summarise_dir(d)
         self.assertTrue(sm["verdict"]["pass"], sm["verdict"])
         self.assertEqual(sm["frames"]["median_fps"], 30.0)
+        self.assertEqual((sm["thermal"]["power_w_avg"], sm["thermal"]["power_samples_skipped"]), (6.0, 1))
+        self.assertIn("the phone was on external power during the run", sm["floor"]["reasons"])
         self.assertTrue(os.path.isfile(os.path.join(d, "summary.md")))
 
 
