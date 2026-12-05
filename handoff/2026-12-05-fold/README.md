@@ -46,3 +46,46 @@ Written in a hurry when the session ran out of room. Read `chain-inbox/FOLDING.m
 - Re-read the moved C lines, the spine rows, STATE and its topic pages.
 - Re-sit the exam for the changed disciplines.
 - The default-branch merge waits for the owner's word "merge".
+
+## Everything else that was pending (nothing below is done)
+
+### Phase 1, follow-ups not yet done
+- The STATE notes in `notes/p1-*.md`, section 1, are mostly applied. Still missing:
+  - STATE.fixes.md's Kit paragraph: name the new kit facts (`heat log`'s cap causes D5.116, patch 0016 battery on the pace line D18.61, `f7 maps log`/`maps limit` D20.75, the kit's log times carry the local UTC offset D7.44, a privacy point for bundles);
+  - the Build 5 paragraph's IDs;
+  - the DXVK 2.7.x refusal on the System driver in STATE's "DXVK on this phone" (L14.25, O14.11);
+  - the memory-map facts (D10.118, D18.85, D18.86);
+  - upstream facts (GameNative takes no GitHub issues D16.55, #2246 closed D16.56, master 41de9fd D16.57, Banana Native android branch D18.95, the new key may keep the package name D18.98) in STATE open items 4 and 9;
+  - Gemini's profiling and power facts (C10.14 no `developerdriver.enable`, C20.2 the kit's power column, D20.14 the power formula).
+- The 36 lines held back in phase 1 (`write-p1.txt`, "held back") stay staged with their reasons in `chain-inbox/HELD.tsv`. RD43 was held only because "—" labels were refused then; the tool now accepts them, so re-decide it.
+- `decisions.bak-p1` (the pre-merge copy) is not kept; the merged files in `decisions/` are what was written.
+
+### Phase 2 notes the session never applied (in `notes/p2-*.md`)
+- p2-17: present timing, the V30 storage buffer, the driver A/B, TU_DEBUG_FILE and Mesa 26.3.2 staging. Mostly applied to STATE.open-items item 3 already; check the "What is new upstream" bullet.
+- p2-21: Proton 11.0-3 and FEX-2612; YBD1 contradicts D8.18.
+- p2-18: PowerMetrics fps line; fsync not possible; throttle settings; Winlator Ludashi dates.
+- p2-11: its "what the session must decide" (KCO1 answered at the desk; KTD10; QED9 = WID5; VBD3 into VFD5).
+- Every list's section 5 lists source errors that need report fixes and STALE-FIXED rows.
+
+### Partial work kept here
+- `generators/`: the scripts the agents used to write their decision files, for regenerating after a re-check.
+- `partial/p2-24-rows.py`: p2-24 (link 14) had only read its rows when it was killed.
+- `partial/p2-26-rows.txt`: p2-26 (links 16–17) had only read its rows.
+- `generators/w26/`: p2-26's unfinished generator.
+- `partial/p2-29work`, `partial/p2-21work`: the agents' working files.
+- `write-p1.txt`, `dry-p1.txt`: the phase-1 write log, including every held-back line and its reason.
+
+### The session's task list as it stood
+- 1–13: done (audit, merges, fold tool).
+- 14: phase 1. Written; checks not run (see "Not verified" above).
+- 15: phase 2. Above.
+- 16: synthesis: the C lines that moved, the spine rows in `chain/README.md`, STATE and its topic pages, STALE-FIXED rows, the exam for changed disciplines (`chain/exam/`), regenerate, test, commit, push and report.
+
+### Standing rules for whoever continues
+- Push only to `ccr-ecf8ad58-30ngeg`; no pull request unless the owner asks; the default-branch merge only on the owner's "merge".
+- Never hand-edit generated files (PLAN.md, CHAIN-INDEX/QUEUE, AUDIT.md, audit.json, STAGED.json, rejected-data, pool outputs).
+- Never renumber or move an ID.
+- Don't touch `banana/`.
+- No personal details, and no UTC offset in commit dates; use the commit form in CLAUDE.md's notes (TZ=UTC dates, author Claude).
+- Agents only write decision files and dry-run; the session writes.
+- Brief each new agent with `AGENT-BRIEF.md` and its `lists/p2-XX.tsv`. Give it decision and notes paths, and tell it that phase 1 is now in the chain.
