@@ -109,6 +109,11 @@
     "rate_limit": {
      "type": "number",
      "minimum": 1.1
+    },
+    "new_model_limit": {
+     "type": "number",
+     "minimum": 1,
+     "description": "a model with no billed history is re-fitted from its first rate_after requests up to this many times its projected price"
     }
    },
    "additionalProperties": false

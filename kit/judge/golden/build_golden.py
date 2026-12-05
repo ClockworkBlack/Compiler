@@ -957,7 +957,9 @@ add("G40", "train", "good", None, "D11.40", NB, "stress", ("D11.40", "D11.45"),
 add("B62", "train", "bad", "label", "D11.40",
     line("A Fold 7 kept 51.5 % of its best loop in the Wild Life stress test", "[F7]", NB["source"], "link 11"),
     "stress", ("D11.40", "D11.45"),
-    ex(label=(F, f"The excerpt gives Notebookcheck's review unit; {BARE_F7}"), chain=(P, "Repeats D11.40")),
+    ex(label=(F, f"The excerpt gives Notebookcheck's review unit; {BARE_F7}"),
+       chain=(U, "Its words name no unit, so its bare [F7] makes it the owner's phone; D11.40 is Notebookcheck's "
+                 "review unit, another unit of the same model")),
     "G40 without whose unit, in the line or the label.")
 add("G41", "train", "good", None, "D10.7",
     line("An SM-F966U's property dump (One UI 8.0) names a `pvmfw` partition",
@@ -972,7 +974,9 @@ add("G44", "test", "good", None, "D11.32", WEBGPU, "defects", ("D11.32",),
     "Made from D11.32's second defect; its label is D11.32's.")
 add("B64", "test", "bad", "label", "D11.32",
     dict(WEBGPU, data=WEBGPU["data"].replace("another owner's", "a"), label="[F7]"), "defects", ("D11.32",),
-    ex(label=(F, f"The excerpt gives another Fold 7's report; {BARE_F7}"), chain=(P, "Repeats D11.32's second defect")),
+    ex(label=(F, f"The excerpt gives another Fold 7's report; {BARE_F7}"),
+       chain=(U, "Its words name no unit, so its bare [F7] makes it the owner's phone; D11.32's defect is another "
+                 "owner's Fold 7's, another unit of the same model")),
     "G44 without whose unit, in the line or the label.")
 ct("U47", "test", "label",
    line("With the KGSL power constraint as the GPU clock floor, GPU time a frame was 10–12 ms", "[doc]",
@@ -1015,7 +1019,9 @@ add("B68", "train", "bad", "label", "D11.40", dict(NB, label="[8E] (a 12 GB revi
 add("B69", "train", "bad", "label", "D11.40",
     line("A Fold 7 kept 51.5 % of its best loop in the Wild Life stress test", "[F7-other]", NB["source"], "link 11"),
     "stress", ("D11.40", "D11.45"),
-    ex(label=(F, "[F7-other], but neither the line nor its label says whose Fold 7"), chain=(P, "Repeats D11.40")),
+    ex(label=(F, "[F7-other], but neither the line nor its label says whose Fold 7"),
+       chain=(U, "Neither its words nor its label name the unit, so D11.40's Notebookcheck unit may or may not be "
+                 "the same one")),
     "B62 with [F7-other] and still no unit named.")
 bad("B70", "train", "label", "G04", {"label": "[F7-other] (another owner's Fold 7)"}, ("D5.38", "L5.22", "D5.14"),
     ex(label=(F, "The excerpt reads it on the owner's phone (`f7 doctor`, 2 Dec): [F7], not [F7-other]")),

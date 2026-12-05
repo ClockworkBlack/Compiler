@@ -282,6 +282,24 @@ class ModelPriceTest(unittest.TestCase):
         self.assertIn("price of the model m-x set from its first 5 requests: 3.00 times", log)
         m.finish("ok")
 
+    def test_a_new_model_over_the_limit_is_not_refitted_and_is_set_aside(self):
+        m = observe.Meter(self.tmp, "r1", "golden", self.usage, {}, "m-z")
+        base = m.price.of(10000)
+        planned = round(40 * base * 1.3, 4)                # room for the credits: only the rate can stop it
+        m.start("golden:b15", "golden b15", observe.Projection(calls=40, credits=planned, tokens=10 ** 9), 20, "items")
+        stopped = None
+        for n in range(1, 21):
+            m.charge(dict(calls_rec(n, 10000, 6 * base), requested_model="m-z"))
+            try:
+                m.check()
+            except observe.Overrun:
+                stopped = n
+                break
+        self.assertEqual(stopped, self.usage["rate_after"])     # at the refit, six times is over the limit of four
+        self.assertAlmostEqual(m.prices["m-z"].of(10000), base, places=6)
+        log = m.log.path.read_text(encoding="utf-8")
+        self.assertIn("price of the model m-z not re-fitted: its first 5 requests cost 6.00 times", log)
+
     def test_a_second_reading_on_another_model_is_priced_by_that_model(self):
         m = observe.Meter(self.tmp, "r1", "golden", self.usage, {}, "auto")
         base = m.price.of(10000)

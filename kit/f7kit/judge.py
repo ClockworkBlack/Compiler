@@ -49,7 +49,11 @@ PROMPT_VERSION = "j7"          # j1: one fact too strict; j2: label assumed the 
                                # j6 (5 Dec): [F7] fits another person's Fold 7 when the line says whose (the chain's rule,
                                # kept by the owner), and a bare table of device figures is not [doc] (golden U17);
                                # j7 (5 Dec): three device labels that never overlap, the owner's rule: [F7] the owner's
-                               # phone only, [F7-other] another person's Fold 7 saying whose, [8E] not a Fold 7
+                               # phone only, [F7-other] another person's Fold 7 saying whose, [8E] not a Fold 7; before its first run, from the
+                               # j6 run's misses (5 Dec): a bare hardware table is cannot tell, never fail, even as
+                               # [doc]; [doc] fits whatever an excerpt reads in a named document; each item alone; the
+                               # chain question takes the device from the line's words, then its label, and passes a
+                               # line no candidate gives the quantity of
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
 GATE = 0.90                      # agreement needed on the test split, per verdict
 PROCEDURE = "p2"            # p1: one answer; p2: two answers for a pass, then the script checks (4 Dec)
@@ -72,7 +76,8 @@ RULES = """You grade staged research lines against their source. Do not use any 
 everything you need is in this message. Reply with one JSON object and nothing else.
 
 For every item give four verdicts, each "pass", "fail" or "cannot tell", with one short sentence of reason \
-(under 30 words). Judge each verdict on its own.
+(under 30 words). Judge each verdict on its own: a cannot tell in one says nothing about the others. Judge each \
+item on its own: use only that item's line, excerpt and candidates, never another item's.
 
 Each item gives the line, its label, "source" (where the line says it came from: the file and section it was \
 read from) and "source_excerpt" (the text read there).
@@ -95,9 +100,12 @@ says whose. cannot tell: the excerpt gives the figure but not what decides the l
 was read, measured or worked out); never assume the owner's phone for such a figure. A table, list or figure in a \
 report says nothing by itself about where it came from: for a figure about hardware or a device (a clock, \
 bandwidth, power, temperature, frame rate, timing, capacity, a version a device runs) the excerpt must name the \
-device it ran on or the source it was read in, or show the working; when it names none of these, cannot tell, \
-whatever the label. Only a claim about what code or a document itself says or does \
-(a project's code, commits, settings, release notes, calendar, licence) can be [doc] from its subject. Also cannot \
+device it ran on or the document it was read in, or show the working; when it names none of these, the label \
+verdict is cannot tell, never pass and never fail, whatever the label: a hardware figure can come from a document \
+(a kernel source, a datasheet), so even [doc] is unshown there, not wrong. [doc] fits whatever the excerpt reads in \
+a document or code it names (a quote, a release page, a game note, a source file), and a claim about what code or a \
+document itself says or does (a project's code, commits, settings, release notes, calendar, licence) shows its \
+origin by its subject. Also cannot \
 tell when the excerpt does not hold the line's figure or finding at all, even if the line names a device or source.
 one_fact - from the line alone. pass: the line makes one claim: one quantity, finding or state, together with the \
 device, conditions, date, source and the figures that belong to that claim (a range, a pair measured together, a \
@@ -106,17 +114,21 @@ quantities or findings joined together), or a figure without its unit. Never "ca
 faithful - does the line say what the source excerpt says? fail: a figure, unit, device, date, condition or reason \
 differs from the excerpt. Leaving out detail is not a fail, and a missing unit is judged under one_fact. cannot \
 tell: the excerpt does not hold the figure (silent, cut off, or it only links elsewhere). Silence is never a fail.
-chain - compare with the candidate chain lines (the project's current, checked record). First decide, for each \
-candidate, whether it is about the same thing as the line: the same quantity or state, of the same device, driver, \
-game, version and setting, under the same conditions. fail: a candidate about the same thing says otherwise: \
+chain - compare with the candidate chain lines (the project's current, checked record). The line's device is the \
+one its words name; where they name no unit ("a Fold 7"), its label names it: a bare [F7] the owner's phone, \
+[F7-other] the unit the line or label names (none named: no particular unit). First decide, for each candidate, \
+whether it is about the same thing as the line: the same quantity or state, of the same device, driver, game, \
+version and setting, under the same conditions. Only a candidate about the same thing can make a fail. fail: a \
+candidate about the same thing says otherwise: \
 another figure, or another state (measured against untested, known against unknown, read against unread, published \
 against not found, moved or merged). A line with no date of its own states the present, so a candidate that records \
 a later state of the same thing makes it fail. A line that says something is untested, unchecked, unknown, unread, \
 not found, open, could not be confirmed, the only case, or known only by inference or elimination fails when a \
 candidate records it as tested, read, known, found or settled, or gives a second case. A fail stands even when \
 another candidate agrees with part of the line. pass: no candidate says otherwise, and either a candidate about the \
-same thing agrees (repeating a chain line is a pass) or no candidate gives the same quantity at all (sharing a \
-topic is not enough). cannot tell: no candidate is about the same thing, but some give the same quantity for \
+same thing agrees (repeating a chain line is a pass) or no candidate gives the line's quantity or state at all, for \
+any device: a line the chain does not cover yet passes, even when its candidates share its topic, device, driver \
+or source. cannot tell: only when no candidate is about the same thing but at least one gives the same quantity for \
 another device (another unit of the same model included), driver, game, version or setting, or a measurement of a \
 changing quantity taken at another time or under other conditions: agreement there neither confirms the line nor \
 contradicts it.

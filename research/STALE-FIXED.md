@@ -15,6 +15,7 @@ The owner's rule (5 Dec): data from another person's Fold 7 may be used when the
 | `kit/f7kit/judge.py` (prompt j6), `kit/f7kit/linechecks.py` (checks c4) | [F7] passes on another person's Fold 7 when the line says whose; a bare one is doubted | j7 and c5: [F7] on another person's Fold 7 fails even when the line says whose; [F7-other] on the owner's figure fails; [8E] on a Fold 7's figure fails; [F7-other] that says nobody's fails |
 | `kit/f7kit/stager.py` (prompt s2), `chain/exam/exam-workflow.js` | The same one-label rule for every Fold 7 | Prompt s3 and the exam's rules name the three labels |
 | `kit/judge/golden/` | 143 lines; three items labelled [F7] on another person's Fold 7 | 168 lines (test split 92): those three now [F7-other]; new items for each way the three labels can be confused, and two more bare-table items like U17 in training |
+| `kit/judge/golden/` (B62, B64, B69, the chain question) | Each repeats a chain line about another person's Fold 7, so the chain question passes | Cannot tell: the line's words name no unit, so its label names it (a bare [F7] is the owner's phone), and the chain's line is another unit of the same model, as the chain rule already said. The j6 run of 5 Dec answered it so on both readings. Prompt j7, before its first run, states the rule, and the judge also takes a bare hardware table as cannot tell, never fail, even as [doc] |
 
 ## Stale statements fixed on 4 December 2026: the judge's golden set
 

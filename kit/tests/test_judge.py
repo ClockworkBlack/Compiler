@@ -173,7 +173,14 @@ class GoldenTest(unittest.TestCase):
         for v in judge.VERDICTS:
             self.assertGreaterEqual(sum(1 for g in test if g.expected[v] != judge.PASS), 7 if v == "one_fact" else 9, v)
         unsure = [g for g in golden if any(v == judge.UNSURE for v in g.expected.values())]
-        self.assertEqual(sorted(g.id for g in unsure), sorted(g.id for g in golden if g.kind == "cannot_tell"))
+        # three label faults also teach the chain question: their words name no unit, so their wrong label names it,
+        # and the chain's line is another unit of the same model (cannot tell); no other bad item has a cannot tell
+        mixed = {"B62", "B64", "B69"}
+        self.assertEqual(sorted(g.id for g in unsure if g.kind != "cannot_tell"), sorted(mixed))
+        for g in golden:
+            if g.id in mixed:
+                self.assertEqual((g.kind, g.fault, g.expected["label"], g.expected["chain"]),
+                                 ("bad", "label", judge.FAIL, judge.UNSURE), g.id)
         self.assertTrue(all(g.expected["one_fact"] != judge.UNSURE for g in golden))
         for g in golden:
             self.assertTrue(g.source_text.strip(), g.id)

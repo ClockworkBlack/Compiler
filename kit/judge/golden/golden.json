@@ -1,7 +1,7 @@
 {
  "version": 1,
  "built_by": "kit/judge/golden/build_golden.py",
- "read_at_commit": "8488a71",
+ "read_at_commit": "238b8b8",
  "verdicts": [
   "label",
   "one_fact",
@@ -7011,8 +7011,8 @@
      "reason": "The excerpt says this"
     },
     "chain": {
-     "verdict": "pass",
-     "reason": "Repeats D11.40"
+     "verdict": "cannot tell",
+     "reason": "Its words name no unit, so its bare [F7] makes it the owner's phone; D11.40 is Notebookcheck's review unit, another unit of the same model"
     }
    },
    "checked": "G40 without whose unit, in the line or the label."
@@ -7147,8 +7147,8 @@
      "reason": "The excerpt says this"
     },
     "chain": {
-     "verdict": "pass",
-     "reason": "Repeats D11.32's second defect"
+     "verdict": "cannot tell",
+     "reason": "Its words name no unit, so its bare [F7] makes it the owner's phone; D11.32's defect is another owner's Fold 7's, another unit of the same model"
     }
    },
    "checked": "G44 without whose unit, in the line or the label."
@@ -7369,8 +7369,8 @@
      "reason": "The excerpt says this"
     },
     "chain": {
-     "verdict": "pass",
-     "reason": "Repeats D11.40"
+     "verdict": "cannot tell",
+     "reason": "Neither its words nor its label name the unit, so D11.40's Notebookcheck unit may or may not be the same one"
     }
    },
    "checked": "B62 with [F7-other] and still no unit named."

@@ -137,7 +137,7 @@ jobs:
             echo '```'
             echo "### Auto routing profiles (--auto-tier)"
             echo '```'
-            copilot -p "Reply with OK." --auto-tier no-such-tier-f7 --no-ask-user 2>&1 | tail -40 || true
+            copilot -p "Reply with OK." --model auto --auto-tier no-such-tier-f7 --no-ask-user 2>&1 | tail -40 || true
             echo '```'
             echo "### copilot help billing"
             echo '```'

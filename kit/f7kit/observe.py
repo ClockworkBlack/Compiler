@@ -65,6 +65,9 @@ DEFAULTS: Dict = {
     "rate_after": 5,                # from this many requests on, the job's credits a request are checked too ...
     "rate_limit": 2.0,              # ... and stop it at this many times their price (a change of price or model;
                                     # normal jobs ran to 1.37 times it on 4 Dec 2026, so 1 + margin would stop them)
+    "new_model_limit": 4.0,         # a model with no billed history is re-fitted from its first rate_after requests
+                                    # up to this many times the price it was projected at; dearer, the price stays and
+                                    # the rate check sets the job aside (the owner decides on a dearer model)
 }
 
 PROCESS = {"run": "The judge", "golden": "The judge (golden set only)", "measure": "The judge (measure: every variant)",
@@ -552,6 +555,15 @@ class Meter:
         n, credits, priced = self.seen[model]
         r = credits / priced
         p = self.prices[model]
+        limit = float(self.usage.get("new_model_limit", DEFAULTS["new_model_limit"]))
+        if r > limit:
+            self.prices[model] = Price(p.per_call, p.per_char, f"{p.basis}; kept: its first {int(n)} requests cost "
+                                       f"{r:.2f} times it, over new_model_limit {limit:g}", p.reply,
+                                       calibrate=False, model=model)
+            self.log.event(f"price of the model {model} not re-fitted: its first {int(n)} requests cost {r:.2f} times "
+                           f"the price it was projected at, over new_model_limit {limit:g}; {j.key} is checked at "
+                           f"the projected price")
+            return
         self.prices[model] = Price(p.per_call * r, p.per_char * r,
                                    f"re-fitted from its first {int(n)} requests: {r:.2f} times the service's own "
                                    f"choice", p.reply, calibrate=False, model=model)
