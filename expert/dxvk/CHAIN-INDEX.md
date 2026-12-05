@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 0; not cited: 13.
-- Sections: 280; in the chain: 0; not cited yet: 280.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 280 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 13; cited by the chain: 3; not cited: 10.
+- Sections: 280; in the chain: 3; not cited yet: 277.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 277 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -14,11 +14,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `03-memory-and-resources.md`: DXVK memory and resources: the allocator, buffers, images, lifetime, formats, descriptors
 - `04-pipelines-and-shaders.md`: Pipelines and shaders: how a D3D shader becomes a Vulkan pipeline, and when that stalls
 - `05-dxbc-spirv-compiler.md`: The dxbc-spirv shader compiler: DXBC and Shader Model 1–3 to IR to SPIR-V
-- `06-d3d11-and-dxgi.md`: The Direct3D 11 and DXGI front end (and Direct3D 10 on top of it)
 - `07-d3d9-and-d3d8.md`: The Direct3D 9 and Direct3D 8 front ends
-- `08-presentation-and-frame-pacing.md`: Presentation and frame pacing: from Present to the display
 - `09-vulkan-requirements-and-drivers.md`: Vulkan requirements and drivers: what DXVK asks of a device, and what it does with the answer
-- `10-config-debugging-testing.md`: Configuration, logs, debugging and testing in DXVK
 - `11-bleeding-edge-2026.md`: DXVK in 2026: the 3.x series, what is moving, and reading older DXVK
 - `12-recipes-and-pitfalls.md`: Recipes from real DXVK commits, the bugs of 2025–2026, and two checklists
 - `README.md`: DXVK: index
@@ -210,7 +207,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. The context: state, redundancy filtering, lazy binding, draw batching | **not cited yet**; staged as VJD12, VJD13 |
 | 5. Immediate and deferred contexts, command lists | **not cited yet**; staged as VJD14, VJD15 |
 | 6. State objects and their caches | **not cited yet**; staged as VJD16, VJD17, VJD18 |
-| 7. Resources and mapping | **not cited yet**; staged as VKD1, VKD2, VKD3, VKD4 |
+| 7. Resources and mapping | D22.12 |
 | 8. Flushes and multithread protection, from the front end's side | **not cited yet**; staged as VKD5, VKD6 |
 | 9. Queries, predication, stream output, tessellation, UAVs, tiled resources | **not cited yet**; staged as VKD7, VKD8 |
 | 10. Shaders, class linkage, video, 11-on-12, annotations | **not cited yet**; staged as VKD9 |
@@ -270,7 +267,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Surface and swap chain: creation, re-creation, loss | **not cited yet**; staged as VLD14 |
 | 6. Present modes, image count and the sync interval | **not cited yet**; staged as VLD15, VLD16, VLD17 |
 | 7. Frame latency, the brake on the app thread | **not cited yet**; staged as VLD18, VLD19 |
-| 8. Frame-rate limits at the pin | **not cited yet**; staged as VMD1, VMD2, VMD3, VMD4 … |
+| 8. Frame-rate limits at the pin | D22.16 |
 | 9. Present timing (VK_EXT_present_timing) and frame statistics | **not cited yet**; staged as VMD10, VMD11, VMD8, VMD9 |
 | 10. Latency: Reflex only | **not cited yet**; staged as VMD12 |
 | 11. Window-system back ends (src/wsi/) | **not cited yet**; staged as VMD13, VMD14 |
@@ -330,7 +327,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Where options come from, and who wins | **not cited yet**; staged as VND12, VND13, VND14 |
 | 4. Syntax and value types | **not cited yet**; staged as VND15 |
 | 5. Built-in application profiles | **not cited yet**; staged as VND16, VND17 |
-| 6. Every environment variable DXVK reads | **not cited yet**; staged as VND18, VND19, VND20 |
+| 6. Every environment variable DXVK reads | D22.17 |
 | 7. The option reference | **not cited yet**; staged as VND21, VND22, VND23, VND24 |
 | 8. Logs | **not cited yet**; staged as VND25, VND26, VND27 |
 | 9. Debug modes and tools | **not cited yet**; staged as VND28, VND29 |

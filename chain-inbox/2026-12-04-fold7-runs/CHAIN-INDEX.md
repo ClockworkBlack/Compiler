@@ -40,12 +40,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Data: the Fold 7 sittings of 3 and 4 December 2026
 - **Labels used:** [F7] [vendor]
-- **Cited as a whole by:** D20.14, M20.2
+- **Cited as a whole by:** D20.14, M20.2, D22.3
 
 | Section | Chain lines |
 |---|---|
 | The phone's own heat table and platform | (the file as a whole) |
-| The clocks against headroom, at thermal status 0 | (the file as a whole) |
+| The clocks against headroom, at thermal status 0 | D22.1 |
 | Warm-up, charging and rest | (the file as a whole) |
 | Run A: bare phone, 1 December settings (Draw distance Auto, Keep cave walls on, cap 30 then 20) | (the file as a whole) |
 | Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro | (the file as a whole) |

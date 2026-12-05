@@ -1,0 +1,93 @@
+# Link 22: What the queue's staging of 4 December changes
+
+**Question.** On 4 December, 1,542 sections of the reports and expert notes were staged in the chain's form ([chain-inbox: queue](../chain-inbox/2026-12-04-queue/README.md)). Which of those findings move a test on the phone? Which chain lines did the sources show to be older than they are?
+
+**Rests on:** C5.12, C5.13, D6.23, D5.30, O9.2, D5.5, D13.53, L13.15, L13.17, O12.1, O12.2, D12.55, D12.67, D13.18, D8.40, D14.13, D14.26, D14.31, D14.41, D15.15, D19.10, D19.12, D19.21. **Leads to:** [link 9](09-next-data.md), [link 20](20-phone-runs-and-reads.md) (the next runs), links 12–14 and 19.
+
+**Read in full:** the queue README's "What changes" and "Open items worth a slot soon"; each line's slice in `chain-inbox/2026-12-04-queue/`, named by its staged ID. The remaining staged lines refine links without moving a conclusion, and wait in the inbox.
+
+Written on 5 December 2026. Each source below was read again on 4 Dec, when the staging was checked and the reports were fixed. The links this one changes are at their size budget, so their lines are not marked here: the last section lists each change.
+
+## How it works
+
+- The CPU's 2.0 GHz pair follows the skin, not a fixed policy D22.1 D22.2. So a cool start gives back CPU clock too L22.1.
+- Build 4's Automatic settings misread this phone's normal GPU cap as heat D22.4. Keep it off L22.3.
+- A Turnip A/B for GTA V changes more than the driver. FEX's cache option D22.9, DXVK's device name D22.10 and V30's depth compression D22.20 change with it L22.5 L22.6.
+- Several chain lines on FEX, DXVK, Mesa and Dolphin are older than their sources D22.11–D22.19. Each is noted in the last section.
+
+## Data
+
+| ID | Fact | Label | Source |
+|---|---|---|---|
+| D22.1 | Banana Native F7 build 4's overlay at thermal status 0 (3–4 Dec): CPU caps 3,532 / 4,473 MHz (the top clocks) at headroom 0.55–0.73; stepped caps from 0.64 up (3,321 / 4,089, 3,072 / 3,513–3,840); 2,400 / 2,438 to 2,745 / 2,841 at 0.76–0.80; the 1,996 / 1,958 pair at 0.73–0.80, all still status 0 (staged QAD8) | [F7] | [runs of 3–4 Dec](../chain-inbox/2026-12-04-fold7-runs/data.md), "The clocks against headroom, at thermal status 0"; run E's log line 244 |
+| D22.2 | The last 1 Dec Ocarina log reads `thermal 4, headroom 1.05` with `CPU MHz 1996/1996 1958/1958` (lines 1444, 1574): the pair also comes at status 4 (WYD1) | [F7] | [STALE-FIXED](../research/STALE-FIXED.md), the audit of 3 Dec (night) |
+| D22.3 | A fresh restart left 4,706 MiB in compressed swap (4 Dec, the heat check before run A) (QAD7) | [F7] | [runs of 3–4 Dec](../chain-inbox/2026-12-04-fold7-runs/data.md), RD7 |
+| D22.4 | Build 4's Automatic settings count a GPU cap under 85 % of the highest seen as a warm phone; this phone's cap sits at 900–967 MHz (75–81 %) from headroom about 0.76 at status 0, where run E held Link's house at 29–30 fps (XWL5) | [F7]; [doc] | [FPS 07](../research/fps/07-proving-a-30-fps-floor.md); Banana Native patch 0015 |
+| D22.5 | Report 12's pass test needs a GPU clock of 1,020 MHz or more and MemAvailable above about 2 GiB in play; both failed in runs A and E, though run E held 29–30 fps at status 0 (XXL2) | [F7]; [doc] | [FPS 07](../research/fps/07-proving-a-30-fps-floor.md), section 6 |
+| D22.6 | Run A (4 Dec) was played at Draw distance Auto with Keep cave walls on; the proof plan's run A is Draw distance 150 with Fog at the cut Light (XXD6, WYD3) | [F7]; [doc] | [FPS 07](../research/fps/07-proving-a-30-fps-floor.md), section 6; [proof plan](../research/12-fold7-heat-fix/08-proof-plan.md), line 60 |
+| D22.7 | The fourth 1 Dec log (status 4 throughout) has eleven heavy windows: 210–305 ms of GPU time at 160 MHz and 209–346 ms at 222 MHz; scaled to the full clock, 28–64 ms (XGD1) | [F7]; [inferred] (the scaling) | [13-measurement-gaps/claims-ledger](../research/13-measurement-gaps/claims-ledger.md), "Error bars on derived numbers" |
+| D22.8 | FEX reads every boolean option as a number (`strtoull`): a value written `true` reads as off; only `1` turns an option on (WGD8). With `EnableCodeCachingWIP` set, FEX starts each process with the 128 MiB code buffer instead of 16 MiB (WAD13). FEX's `DiskCache` defaults to false; only its Steam template turns it on (XLD2) | [doc] | [expert/fex/README](../expert/fex/README.md), "By symptom on the phone"; [expert/fex/07](../expert/fex/07-code-cache-and-performance.md), section 5; [Wine 01](../research/13-wine-proton/01-deep-research-report.md), section 4 |
+| D22.9 | Since FEX-2605 (`b7bfbc3fc`, 8 May 2026), FEX sets Turnip's `tu_override_uncached_as_cache_coherent` unless the user did. Mesa's option landed on 8 May 2026 (`103887766cb`), after V30's base (main of 25 Apr) (YBD15, QED10) | [doc] | [expert/01](../expert/01-stack-on-the-fold7.md), section 5 |
+| D22.10 | DXVK reports the Vulkan driver's `deviceName` as the adapter description unless `dxgi.customDeviceDesc` is set. GTA V keys its settings reset on that description (`VideoCardDescription` in `settings.xml`). `-ignoreDifferentVideoCard` is unconfirmed for current builds (YED1) | [doc] | [FPS 04](../research/fps/04-gta-v-in-gamenative.md), section 6 |
+| D22.11 | Under Wine, FEX reports RDTSCP and RDPID in CPUID only when a `prctl` for the CPU index in `TPIDRRO_EL0` succeeds; otherwise both are hidden, and the slow `getcpu` path exists only in FEX's Linux mode (VXD14, VXD15) | [doc] | [expert/fex/04](../expert/fex/04-arm64-jit-backend.md), section 5 |
+| D22.12 | DXVK's Direct3D 11 staging throttle: 48 MiB per submission, 3 × (144 MiB) in flight from 2.5 to 3.1, 4 × (192 MiB) only from `97a20610` (3.2) (VKD3) | [doc] | [expert/dxvk/06](../expert/dxvk/06-d3d11-and-dxgi.md), section 7 |
+| D22.13 | At the pin (2 Dec), FEX main held 149 commits not in FEX-2611.1, 96 without merges; FEX-2611.1 is a side branch (VUD15, VUD16) | [doc] | [expert/fex/01](../expert/fex/01-tree-build-config.md), section 8 |
+| D22.14 | Turnip on KGSL offers present timing and calibrated timestamps only from `e4415d24616` (11 Nov 2026, main, Mesa 27.0), not from 26.1 (WUD9, WUD10) | [doc] | [expert/mesa/12](../expert/mesa/12-bleeding-edge-2026.md), sections 3 and 5 |
+| D22.15 | On Windows, FEX's `SMCChecks` full keeps page protection and so the write faults; it adds a check of each instruction's bytes (WCD28) | [doc] | [expert/fex/09](../expert/fex/09-wine-arm64ec-and-wow64.md), section 9 |
+| D22.16 | From DXVK 3.2 (`e7162359`), the frame-rate limit's sign is ignored (`std::abs`); "engage only if exceeded" holds for 2.x to 3.1.1 (VMD1). From 2.5, VSync Half is FIFO plus a limit at half the refresh rate, not each frame presented twice | [doc] | [expert/dxvk/08](../expert/dxvk/08-presentation-and-frame-pacing.md), section 8 |
+| D22.17 | `dxgi.maxDeviceMemory` and `maxSharedMemory` only lower DXVK's adapter description; `QueryVideoMemoryInfo`'s budget is unchanged (VND24). `DXVK_LOG_LEVEL` also takes `trace` (VND18). Both hold at 2.4.1 and at the pin | [doc] | [expert/dxvk/10](../expert/dxvk/10-config-debugging-testing.md), sections 6 and 7 |
+| D22.18 | Dolphin: ordinary settings save at once since `82c86221` (2609a); the GPU Driver choice reaches GFX.ini only when the settings screen closes (QOD15, QOD16). Master dropped the KGSL and Mali device check on 2 Dec 2026 (QOD5). A SUBOPTIMAL from the acquire makes Dolphin submit, wait and resize the swap chain (2603, 2609) (QVD18). Save states: version 177 in 2603, 192 in 2609 (QRD8) | [doc] | [expert/dolphin/07](../expert/dolphin/07-android-app.md), section 8; [06](../expert/dolphin/06-vulkan-backend.md), sections 3.1 and 12; [02](../expert/dolphin/02-core-threads-timing-state.md), section 10.3 |
+| D22.19 | Mesa fixes `5b2db4b8e3e` (in 26.3.0) and `baa85bd0782` (the KGSL repair) carry `Fixes:` trailers too (WJL2); upstream Turnip reads `TU_AUTOTUNE_ALGO` before drirc (WQL5) | [doc] | [expert/mesa](../expert/mesa/README.md), slices `expert-mesa-link11-02`, `-link12-07` |
+| D22.20 | V30's base predates `9a247643ebd` (13 May 2026), so under DXVK sampled D24S8 depth images on V30 most likely run without UBWC, a cost V38 and later do not pay (WRL1) | [inferred] | slice `expert-mesa-link12-08` |
+| D22.21 | With `android-strict`, a Turnip package built below Android level 35 hides `maintenance5`, `maintenance6` and `load_store_op_none`, and so cannot run current DXVK; Meson's default level is 35 (WXD4, WKL1) | [doc]; [inferred] | [expert/mesa/15](../expert/mesa/15-turnip-on-android.md), "Pitfalls" |
+
+## Logic
+
+| ID | From | Therefore |
+|---|---|---|
+| L22.1 | D22.1, D22.2, C5.13 | The 1,996 / 1,958 pair is a step for a warm skin (about headroom 0.73–0.80), and it also comes at status 4; at 0.73 and under the CPU had its top clocks. C5.13's "policy, not heat" does not hold: a cool start (C20.1) gives back CPU clock too |
+| L22.2 | D22.3, C5.12, C20.5 | A restart does not empty the swap, so "restart" alone is not the memory test: read MemAvailable (8,000 MiB or more) after it, as C20.1 says |
+| L22.3 | D22.4 | Automatic settings would hold 20 fps in a scene that runs 29–30 at status 0. Keep it off until its rule uses headroom, not the cap's share |
+| L22.4 | D22.5, D22.6, L20.3 | Report 12's pass test fails runs that held their target, so judge Ocarina runs by the late-frame floor (C7.6) until it is rewritten. O9.2 is answered for Draw distance Auto only; run C (O20.1) is the read on draw distance |
+| L22.5 | D22.9, D22.10, D22.20, O12.2 | A GTA V Turnip A/B (V30 against a newer Turnip) also changes FEX's host-memory caching, V30's depth compression and the adapter name the game keys its settings on. Pin the name with `DXVK_CONFIG` `dxgi.customDeviceDesc=…`, and open Settings › Graphics after each driver change |
+| L22.6 | D22.8, D13.53, L13.15 | GameNative's code-map upload also costs each FEX process 112 MiB more code buffer. Whether its FEX options take effect depends on whether it writes `1` or `true` (O22.2) |
+| L22.7 | D22.11, L13.17 | Under GameNative's FEX on this phone, RDTSCP and RDPID are most likely hidden, not slow [inferred]: the `prctl` is not known on Android kernels |
+
+## Conclusions
+
+| ID | From | Conclusion | Status |
+|---|---|---|---|
+| C22.1 | L22.1, L22.2 | A cool start, read after a restart with 8,000 MiB free, is the only lever on both CPU and GPU clocks; replaces C5.13's "policy" reading | holds (5 Dec) |
+| C22.2 | L22.3, L22.4 | Keep Automatic settings off; judge Ocarina by the late-frame floor, not report 12's pass test | holds (5 Dec) |
+| C22.3 | L22.5 | In every GTA V driver A/B, pin DXVK's device name and check the game's graphics settings after the swap | holds (5 Dec) |
+
+## Open items: the data still missing
+
+| ID | The missing data | How to get it | Needs | We expect | It decides |
+|---|---|---|---|---|---|
+| O22.1 | Whether the phone's FEX reports RDTSCP and RDPID | Add CPUID leaf 7 ECX bit 22 and leaf 8000_0001h EDX bit 27 to the DirectX 12 probe; run it once (VXO2) | phone | Both absent (L22.7) | L22.7, L13.17 |
+| O22.2 | Whether GameNative writes FEX values as `1` or `true` | Read `FEXCoreManager.java` at v1.4.1, or the container's FEX files (WGO1) | desk | `1` (its presets are known to work) | L22.6 |
+| O22.3 | Each candidate Turnip's `platform-sdk-version` | Each package's build recipe, or its extension list (WJO1) | desk; phone | 35 or more for V30 and V38 | D22.21, O12.1 |
+| O22.4 | Whether the phantom-process limit is really on | `adb shell getprop persist.sys.fflag.override.settings_enable_monitor_phantom_procs` (XZO1) | adb, 1 minute | On, as D17.31 says | D17.31 |
+| O22.5 | GTA V's depth format, and whether it is sampled | One launch with `TU_DEBUG` and `layout` on V30 (WRO1) | game running | Unknown | D22.20 |
+
+## Where the detail is
+
+| ID | Topic | Read | What is there |
+|---|---|---|---|
+| M22.1 | Every staged line and the source of each | [queue README](../chain-inbox/2026-12-04-queue/README.md); `chain-inbox/STAGED.json` | 1,542 sections, 146 slices |
+| M22.2 | Upstream slips found on the way | [queue README](../chain-inbox/2026-12-04-queue/README.md), "Upstream slips found on the way" | DXVK, Dolphin and Mesa slips reported nowhere |
+
+## What this link changes in earlier links
+
+Those links are at their size budget, so the change is recorded here; mark the lines in place when they are next trimmed.
+
+- **Link 5:** C5.13 and L5.26 are replaced by L22.1 and C22.1; C5.12's restart step by L22.2; D5.5's heavy windows by D22.7; D5.30's pass test by L22.4.
+- **Link 6:** D6.23 (Automatic settings) by L22.3.
+- **Link 8:** D8.40: `FEX_SMCCHECKS=full` keeps the write faults (D22.15).
+- **Link 9:** O9.2 is answered for Draw distance Auto only (D22.6).
+- **Link 12:** D12.55 by D22.14; D12.67 is qualified by D22.19; O12.1 and O12.2 gain the confounds of L22.5 and D22.21.
+- **Link 13:** D13.18's 349 is 149 (D22.13); L13.17 by L22.7; D13.53 and L13.15 gain D22.8.
+- **Link 14:** D14.41 by D22.12; D14.26 and L7.21 by D22.16; D14.13, S14.4 and D14.31 by D22.17.
+- **Link 15:** D15.15's last sentence is answered (D22.19).
+- **Link 19:** D19.10, D19.12 and D19.21 by D22.18.

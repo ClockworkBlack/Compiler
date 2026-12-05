@@ -2,26 +2,21 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 0; not cited: 13.
-- Sections: 255; in the chain: 0; not cited yet: 255.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 255 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 13; cited by the chain: 5; not cited: 8.
+- Sections: 255; in the chain: 5; not cited yet: 250.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/fex`): 0 ready to fold in, 0 need a label first, 250 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-tree-build-config.md`: FEX: the source tree, the build and the configuration system
 - `02-frontend-and-opcode-dispatcher.md`: FEX: the front end (decoder) and the opcode dispatcher
 - `03-ir-and-passes.md`: FEX: the IR, its emitter and the pass pipeline
-- `04-arm64-jit-backend.md`: FEX's ARM64 back end: from IR to host code, the dispatcher and the block caches
 - `05-flags-x87-and-vectors.md`: FEX flags, x87 and vectors: EFLAGS on NZCV, the two x87 engines, SSE to AVX2, and what CPUID tells the guest
 - `06-memory-model-tso-smc-signals.md`: FEX memory model, self-modifying code and signals: TSO, atomics, invalidation, faults, threads
-- `07-code-cache-and-performance.md`: FEX code caches and performance: what is cached, what it costs, how to measure
 - `08-linux-usermode.md`: FEX on Linux: the loader, the server, system calls, files, threads and thunks
-- `09-wine-arm64ec-and-wow64.md`: FEX under Wine: the ARM64EC and WOW64 modules
 - `10-testing-and-debugging.md`: FEX testing and debugging: the suites, the switches, and how to corner a bug
 - `11-bleeding-edge-2026.md`: FEX in 2026: what landed, what is open, and what a FEX-2611 build lacks
 - `12-recipes-and-pitfalls.md`: How FEX's developers make changes, and the bugs they fix
-- `README.md`: FEX: index
 
 ## Files
 
@@ -51,7 +46,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 5.5 Every option at the pin | **not cited yet**; staged as VUD12 |
 | 6. Host feature detection | **not cited yet**; staged as VUD13, VUD14 |
 | 7. The core's public interface | **not cited yet**; staged as expert-fex-link13-01 |
-| 8. Releases and versions | **not cited yet**; staged as VUD15, VUD16 |
+| 8. Releases and versions | D22.13 |
 | Invariants | **not cited yet**; staged as VUD6 |
 | Pitfalls | **not cited yet**; staged as VUD7 |
 | How to change it | **not cited yet**; staged as expert-fex-link13-02 |
@@ -132,7 +127,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. Map | **not cited yet**; staged as expert-fex-link13-04 |
 | 3. From IR to machine code | **not cited yet**; staged as VXD7, VXD8 |
 | 4. Registers: the static mapping, temporaries and the allocator's pool | **not cited yet**; staged as VXD10, VXD11, VXD9 |
-| 5. Calls out of generated code | **not cited yet**; staged as VXD12, VXD13, VXD14, VXD15 |
+| 5. Calls out of generated code | D22.11 |
 | 6. The dispatcher, the block caches and block linking | **not cited yet**; staged as VXD16, VXD17, VXD18, VXD19 |
 | 7. Code buffers | **not cited yet**; staged as VXD20, VXD21, VXD22 |
 | 8. The emitter (CodeEmitter/) | **not cited yet**; staged as VXD23, VXD24 |
@@ -215,7 +210,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 4.3 Hits: relocation and patching | **not cited yet**; staged as WAD8 |
 | · 4.4 Stores: what is not cached | **not cited yet**; staged as WAD9 |
 | · 4.5 Memory, mapping and Wine | **not cited yet**; staged as WAD10 |
-| 5. The AOT code cache and code maps | **not cited yet**; staged as WAD11, WAD12, WAD13, WAD14 |
+| 5. The AOT code cache and code maps | D22.8 |
 | 6. Lookup, linking and indirect branches | **not cited yet**; staged as VXD17 |
 | 7. Other costs the code makes visible | **not cited yet**; staged as WAD15 |
 | 8. Profiling facilities | **not cited yet**; staged as WAD16, WAD17 |
@@ -274,7 +269,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Configuration under Wine | **not cited yet**; staged as WCD10, WCD11, WCD12, WCD13 … |
 | 7. TSO on Windows | **not cited yet**; staged as WCD17, WCD18, WCD19, WCD20 … |
 | 8. Exceptions, contexts, suspension | **not cited yet**; staged as WCD24, WCD25, WCD26, WCD27 |
-| 9. Self-modifying code and image tracking | **not cited yet**; staged as WCD28, WCD29, WCD30, WCD31 |
+| 9. Self-modifying code and image tracking | D22.15 |
 | 10. Memory | **not cited yet**; staged as WCD32, WCD33 |
 | 11. CPU features, statistics and logging | **not cited yet**; staged as WCD34, WCD35, WCD36, WCD37 … |
 | 12. The unix-side library and wine_builtin.bin | **not cited yet**; staged as WCD39, WCD40 |
@@ -393,6 +388,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The files | **not cited yet**; staged as WGD7 |
-| By symptom on the phone | **not cited yet**; staged as WGD8 |
+| By symptom on the phone | D22.8 |
 | Facts that hold across the folder | **not cited yet**; staged as WGD10, WGD11, WGD9 |
 | How these files were checked | **not cited yet**; staged as WGD12, WGD13 |

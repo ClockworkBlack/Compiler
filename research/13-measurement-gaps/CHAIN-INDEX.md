@@ -2,14 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 11; cited by the chain: 2; not cited: 9.
-- Sections: 75; in the chain: 8; not cited yet: 67.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 53 need a label first, 6 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
+- Files: 11; cited by the chain: 3; not cited: 8.
+- Sections: 75; in the chain: 10; not cited yet: 65.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-measurement-gaps`): 0 ready to fold in, 53 need a label first, 4 staged in `chain-inbox/` (read, waiting to be folded in), 8 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `claims-ledger.md`: Report 13: claims ledger
 - `notes/README.md`: Working notes behind report 13
 - `notes/gap-cpu-heat-budget.md`: The CPU side of the heat budget: what the processor cores cost in watts, and how to read it without root
 - `notes/gap-error-bars.md`: Error bars on derived numbers: how sure each calculated figure is
@@ -61,8 +60,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | How to read it | **not cited yet** |
 | Summary | **not cited yet** |
-| Gap-fill round of 4 December 2026 | **not cited yet**; staged as XGD1, XGD12, XGD13, XGD14 … |
-| · Error bars on derived numbers | **not cited yet**; staged as XGD1, XGD4, XGD5, XGD6 |
+| Gap-fill round of 4 December 2026 | (inside it) |
+| · Error bars on derived numbers | D22.7 |
 | · The CPU side of the heat budget | **not cited yet**; staged as XGD12, XGD13, XGD14, XGD15 … |
 | · Other ways to read the GPU clock | **not cited yet**; staged as XJD1, XJD2, XJD3, XJD4 … |
 | Further findings from the fact-checkers | **not cited yet** |

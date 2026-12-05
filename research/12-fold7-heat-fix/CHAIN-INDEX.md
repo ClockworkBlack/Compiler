@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 66; cited by the chain: 37; not cited: 29.
-- Sections: 175; in the chain: 39; not cited yet: 136.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 118 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
+- Sections: 175; in the chain: 44; not cited yet: 131.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 113 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -160,17 +160,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Proof plan: how to show the heat fix works
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D22.6
 
 | Section | Chain lines |
 |---|---|
-| 1. Rules for every run | **not cited yet** |
-| 2. Readings to take once | **not cited yet** |
-| 3. The pass test | **not cited yet** |
+| 1. Rules for every run | (the file as a whole) |
+| 2. Readings to take once | (the file as a whole) |
+| 3. The pass test | (the file as a whole) |
 | 4. The runs, in order | M20.3 |
 | 5. With a PC | D5.44 |
-| 6. Without a PC | **not cited yet** |
-| 7. Results go here | **not cited yet** |
+| 6. Without a PC | (the file as a whole) |
+| 7. Results go here | (the file as a whole) |
 
 ### HANDOFF.md
 

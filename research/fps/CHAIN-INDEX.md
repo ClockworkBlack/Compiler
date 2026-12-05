@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 23; not cited: 23.
-- Sections: 494; in the chain: 146; not cited yet: 348.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 207 need a label first, 109 staged in `chain-inbox/` (read, waiting to be folded in), 32 hold nothing to fold in.
+- Sections: 494; in the chain: 156; not cited yet: 338.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 207 need a label first, 100 staged in `chain-inbox/` (read, waiting to be folded in), 31 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -135,7 +135,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. What has been measured | D7.38 |
 | 4. The cap: 30 against 40 | D17.27 |
 | 5. Stack settings | **not cited yet**; staged as YBD10, YBD4, YBD5, YBD6 … |
-| 6. In-game settings | **not cited yet**; staged as YED1, YED2, YED3, YED4 … |
+| 6. In-game settings | D22.10 |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
 | 9. Frame generation and scaling in brief | **not cited yet**; staged as YAD25 |
@@ -204,21 +204,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** FPS research 07: Proving a 30 fps floor: definition, tools, protocol and the order of experiments
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D22.4
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet**; staged as XXL2 |
-| 1. The definition | **not cited yet**; staged as XXD4 |
-| 2. Tools without root | **not cited yet**; staged as XVD10, XVD11, XVD12, XVD13 |
+| Bottom line | (the file as a whole) |
+| 1. The definition | (the file as a whole) |
+| 2. Tools without root | (the file as a whole) |
 | 3. The kit today | D7.35, D7.36, D7.37 |
-| 4. Day-one reads | **not cited yet**; staged as XZD2 |
-| 5. The run protocol | **not cited yet**; staged as XVD14, XVD15 |
-| 6. The order of experiments | **not cited yet**; staged as XXD6 |
+| 4. Day-one reads | (the file as a whole) |
+| 5. The run protocol | (the file as a whole) |
+| 6. The order of experiments | D22.5, D22.6 |
 | 7. Reading a failed run | D5.54 |
-| What changes against the earlier reports | **not cited yet**; staged as research-fps-link7-02 |
-| Open questions and what would settle them | **not cited yet**; staged as XVL2 |
-| Sources | **not cited yet** |
+| What changes against the earlier reports | (the file as a whole) |
+| Open questions and what would settle them | (the file as a whole) |
+| Sources | (the file as a whole) |
 
 ### 08-claims-ledger.md
 

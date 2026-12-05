@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 10; not cited: 4.
-- Sections: 246; in the chain: 93; not cited yet: 153.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 2 ready to fold in, 123 need a label first, 7 staged in `chain-inbox/` (read, waiting to be folded in), 21 hold nothing to fold in.
+- Sections: 246; in the chain: 103; not cited yet: 143.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 120 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 21 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -353,21 +353,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Stale statements fixed: what newer work overturned, and where it was corrected
 - **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D22.2
 
 | Section | Chain lines |
 |---|---|
-| Stale statements fixed on 5 December 2026: the phone's adb reads | **not cited yet** |
-| Stale statements fixed on 4 December 2026: corrections found by the queue's staging | **not cited yet** |
-| Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | **not cited yet** |
-| Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | **not cited yet**; staged as WYD1, WYD2, WYD3, WYD4 … |
-| Stale statements fixed on 3 December 2026: the kit's tests on Windows | **not cited yet** |
-| Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | **not cited yet**; staged as XAD3, XAD4, XAD6, XAD7 … |
-| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | **not cited yet**; staged as research-link16 |
+| Stale statements fixed on 5 December 2026: the phone's adb reads | (the file as a whole) |
+| Stale statements fixed on 4 December 2026: corrections found by the queue's staging | (the file as a whole) |
+| Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | (the file as a whole) |
+| Stale statements fixed on 3 December 2026: the kit's tests on Windows | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | (the file as a whole) |
 | Stale statements fixed on 3 December 2026 by the research-track check | D16.7 |
-| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | **not cited yet**; staged as XBD1 |
-| Stale statements fixed on 3 December 2026 by the chain's source check | **not cited yet**; staged as XAD10, XAD5 |
-| Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December | **not cited yet** |
+| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 by the chain's source check | (the file as a whole) |
+| Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December | (the file as a whole) |
 
 ### STATE.md
 

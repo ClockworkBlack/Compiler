@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 16; cited by the chain: 0; not cited: 16.
-- Sections: 296; in the chain: 0; not cited yet: 296.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 296 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 16; cited by the chain: 3; not cited: 13.
+- Sections: 296; in the chain: 6; not cited yet: 290.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 290 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -20,11 +20,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `09-ir3-compiler.md`: The ir3 shader compiler: NIR lowering, the IR, register allocation, scheduling, legalisation
 - `10-adreno-hardware-generations.md`: Adreno hardware generations: the device table, the register database, packets and tools
 - `11-debugging-and-testing.md`: Debugging and testing Turnip and its compilers
-- `12-bleeding-edge-2026.md`: Mesa in 2026: what changed, what is moving, what is missing
 - `13-recipes.md`: Recipes: the common Turnip and ir3 changes, step by step
 - `14-pitfalls-and-review-checklist.md`: Turnip and ir3 bugs, counted: a taxonomy and two checklists
-- `15-turnip-on-android.md`: Turnip on Android: the build, the two ways in, KGSL, buffers, options and packages
-- `README.md`: Mesa: index
 
 ## Files
 
@@ -357,7 +354,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as WJD7, WJD8 |
 | 2. Map | **not cited yet**; staged as WUD6 |
-| 3. The release train, and what each release brought Turnip | **not cited yet**; staged as WUD22, WUD7, WUD8, WUD9 |
+| 3. The release train, and what each release brought Turnip | D22.14 |
 | 4. Adreno 8xx at the pin | **not cited yet**; staged as WJD10, WJD11, WJD12, WJD13 … |
 | 5. Features: what Turnip has, and what it lacks | **not cited yet**; staged as WUD10, WUD11, WUD12, WUD13 |
 | 6. Tiling, the autotuner and LRZ in 2026 | **not cited yet**; staged as WUD14, WUD15, WUD16 |
@@ -448,7 +445,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 9. The Adreno 830 at the pin, and this phone | **not cited yet**; staged as WXD10 |
 | 10. Who builds packages, and what cannot be verified [web] | **not cited yet**; staged as WXD11, WXD12 |
 | Invariants | **not cited yet**; staged as WID3, WJD26 |
-| Pitfalls | **not cited yet**; staged as WXD13, WXD4 |
+| Pitfalls | D22.21 |
 | How to change it | **not cited yet**; staged as WJD27 |
 | How to check | **not cited yet**; staged as WXD14 |
 | In flux at the pin | **not cited yet**; staged as WJD28, WJD29 |
@@ -459,11 +456,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Mesa: index
 - **Labels used:** [F7] [doc] [inferred] [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D22.19
 
 | Section | Chain lines |
 |---|---|
-| The files | **not cited yet**; staged as expert-mesa-link12-14 |
-| By symptom on the phone | **not cited yet**; staged as WXD15 |
-| Facts that hold across the folder | **not cited yet**; staged as WXD16, WXD17, WXD18 |
-| How these files were checked | **not cited yet**; staged as expert-mesa-link12-14 |
+| The files | (the file as a whole) |
+| By symptom on the phone | (the file as a whole) |
+| Facts that hold across the folder | (the file as a whole) |
+| How these files were checked | (the file as a whole) |

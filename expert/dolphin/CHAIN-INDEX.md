@@ -2,20 +2,17 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 12; cited by the chain: 0; not cited: 12.
-- Sections: 267; in the chain: 0; not cited yet: 267.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 266 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Files: 12; cited by the chain: 3; not cited: 9.
+- Sections: 267; in the chain: 5; not cited yet: 262.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 261 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `01-tree-build-contributing.md`: Dolphin's tree, its build, and its contribution rules
-- `02-core-threads-timing-state.md`: The core as software: the system object, threads, the scheduler, save states
 - `03-jit-infrastructure.md`: The CPU cores and the JIT's shared machinery
 - `04-jitarm64.md`: JitArm64: the ARM64 JIT's host-side machinery
 - `05-videocommon.md`: VideoCommon: the video code as software
-- `06-vulkan-backend.md`: The Vulkan back end
-- `07-android-app.md`: The Android app: Kotlin front end, JNI bridge, settings, storage, input, drivers
 - `08-config-and-game-inis.md`: Configuration: the layered settings system and game INI files
 - `09-testing-debugging-tools.md`: Testing, debugging and tools: unit tests, logs, recorders, profilers, and finding a host-side fault on a phone
 - `10-bleeding-edge-2026.md`: Dolphin in 2026: what moved, what shipped, what is open
@@ -73,10 +70,10 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 7. Determinism as a host switch | **not cited yet**; staged as QRD4 |
 | 8. CoreTiming as software | **not cited yet**; staged as QRD5, QRD6 |
 | 9. The throttle, the speed limit and audio: host pacing | **not cited yet**; staged as QJD1, QJD10, QJD11, QJD2 … |
-| 10. Save states as a software mechanism | **not cited yet**; staged as QRD10, QRD7, QRD8, QRD9 … |
+| 10. Save states as a software mechanism | (inside it) |
 | · 10.1 PointerWrap | **not cited yet**; staged as QRD8 |
 | · 10.2 The order of the top-level pass | **not cited yet**; staged as expert-dolphin-link19-02 |
-| · 10.3 Saving and loading | **not cited yet**; staged as QRD10, QRD7, QRD8, QRD9 |
+| · 10.3 Saving and loading | D22.18 |
 | 11. Source/Core/Common/: what a contributor uses | **not cited yet** |
 | 12. The emulated-behaviour directories: a map only | **not cited yet**; staged as QQD2 |
 | 13. The host interface | **not cited yet**; staged as QRD11 |
@@ -200,8 +197,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as QUD33, QUD34, QUD35 |
 | 2. Map | **not cited yet**; staged as QUD36 |
-| 3. Start-up: library, instance, device, capabilities | **not cited yet**; staged as QKD1, QKD2, QKD3, QKD4 … |
-| · 3.1 Loading the library, and a user-supplied driver on Android | **not cited yet**; staged as QOD3, QOD4, QOD5, QOD6 |
+| 3. Start-up: library, instance, device, capabilities | (inside it) |
+| · 3.1 Loading the library, and a user-supplied driver on Android | D22.18 |
 | · 3.2 Instance and device | **not cited yet**; staged as QKD1, QKD2, QKD3, QKD4 … |
 | · 3.3 The capability struct | **not cited yet**; staged as QUD37, QUD38, QUD39 |
 | · 3.4 Identifying the driver | **not cited yet**; staged as QLD1, QLD2, QLD3 |
@@ -245,7 +242,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. The JNI bridge | **not cited yet**; staged as QWD3, QWD4 |
 | 6. Threads: who calls what | **not cited yet**; staged as QWD5, QWD6 |
 | 7. The emulation screen and its lifecycle | **not cited yet**; staged as QOD11, QOD12, QOD13, QOD14 |
-| 8. Settings: how an item reaches the core | **not cited yet**; staged as QOD15, QOD16, QOD17, QOD18 … |
+| 8. Settings: how an item reaches the core | D22.18 |
 | 9. The settings screens, with the keys behind the performance-relevant items | **not cited yet**; staged as QOD19 |
 | 10. Storage | **not cited yet**; staged as QWD7, QWD8, QWD9 |
 | 11. Input | **not cited yet**; staged as QWD10, QWD11 |

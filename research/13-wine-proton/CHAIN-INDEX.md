@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 5; cited by the chain: 5; not cited: 0.
-- Sections: 58; in the chain: 40; not cited yet: 18.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 5 need a label first, 10 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
+- Sections: 58; in the chain: 41; not cited yet: 17.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/13-wine-proton`): 0 ready to fold in, 5 need a label first, 9 staged in `chain-inbox/` (read, waiting to be folded in), 3 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files
@@ -23,7 +23,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 1. Upstream Wine | **not cited yet**; staged as XLD4 |
 | · 2. Valve Proton | **not cited yet**; staged as XLD5, XLD6 |
 | · 3. GameNative's Wine/Proton line and the app | **not cited yet**; staged as XLD7, XLD8 |
-| · 4. x86-64 to ARM64 translation | **not cited yet**; staged as XLD1, XLD10, XLD2, XLD9 |
+| · 4. x86-64 to ARM64 translation | D22.8 |
 | · 5. GTA V Enhanced (DX12) and GTA V Legacy on ARM64EC | D15.31, D15.36, M15.8 |
 | · 6. Graphics layers for the Adreno 830 | **not cited yet**; staged as XLD11, XLD3 |
 | · 7. Other Android front-ends | D4.34 |
