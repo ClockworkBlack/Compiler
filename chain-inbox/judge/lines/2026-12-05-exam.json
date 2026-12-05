@@ -4142,7 +4142,7 @@
    "folder": "2026-12-05-exam",
    "file": "chain-inbox/2026-12-05-exam/README.md",
    "row": 64,
-   "data": "On 5 Dec refs/builds/banana-f7 is 131cb0a (4 Dec 22:30 UTC, 'Banana Native F7 build of 214f813...'): banana-native-f7-v0.3.54-1ba4fbfe.apk, SHA256SUMS, build-info.txt, apk-compare.txt and pack-fit-0400486024DEC000.txt; audit 04 saw ...-4be0144a.apk there earlier on 4 Dec. It is build 5: its build-info lists 11 picks, PR #710's floor (024b2509) among them, and 14 patch commits, without patch 0005, which 214f813 moves to banana/withdrawn/. So D6.26's 'the picks and patches have not changed since build 4's commit' no longer holds for the APK on the ref, and C6.4's 'the patches have stayed 0001-0015' with it. refs/builds/gamenative-f7 is 7742999 (3 Dec 16:35 UTC): GameNative-F7-c0115b2 in two parts and SHA256SUMS. *Later on 5 Dec this session's push of da23822, which changed a page under banana/, rebuilt the ref: it now holds 5b589ae, build 4's tree (patches 0001–0015, no PR #710; check V42), and 131cb0a is off it. The ninth branch's push of fc32452 rebuilt it again at 15:46 UTC: it holds 6be19c7, build 4 plus patch 0016 (the battery on the pace line), still not build 5.*",
+   "data": "Early on 5 Dec refs/builds/banana-f7 was 131cb0a (rebuilt twice later that day: ED58) (4 Dec 22:30 UTC, 'Banana Native F7 build of 214f813...'): banana-native-f7-v0.3.54-1ba4fbfe.apk, SHA256SUMS, build-info.txt, apk-compare.txt and pack-fit-0400486024DEC000.txt; audit 04 saw ...-4be0144a.apk there earlier on 4 Dec. It is build 5: its build-info lists 11 picks, PR #710's floor (024b2509) among them, and 14 patch commits, without patch 0005, which 214f813 moves to banana/withdrawn/. So D6.26's 'the picks and patches have not changed since build 4's commit' no longer holds for the APK on the ref, and C6.4's 'the patches have stayed 0001-0015' with it. refs/builds/gamenative-f7 is 7742999 (3 Dec 16:35 UTC): GameNative-F7-c0115b2 in two parts and SHA256SUMS. *Later on 5 Dec this session's push of da23822, which changed a page under banana/, rebuilt the ref: it now holds 5b589ae, build 4's tree (patches 0001–0015, no PR #710; check V42), and 131cb0a is off it. The ninth branch's push of fc32452 rebuilt it again at 15:46 UTC: it holds 6be19c7, build 4 plus patch 0016 (the battery on the pace line), still not build 5.*",
    "label": "[doc]",
    "figures": [
     {
@@ -4178,7 +4178,7 @@
    },
    "belongs": "link 6: changes D6.26 (exam: architecture, fresh set, Q5; chain lacks the line)",
    "checked": "",
-   "digest": "caa98054867f",
+   "digest": "5bfe734b767c",
    "status": "not graded",
    "judged": null
   },

@@ -113,7 +113,7 @@ open-questions.md: what is still unknown; for each, how it could be answered (wh
 
 11. STAGED LINES (the project's own form)
 
-Three tables in staged-lines.md. IDs are the task's prefix plus D, L or O plus a number (for example KD1, KL1, KO1), unique across the file.
+Three tables in staged-lines.md. IDs are the task's prefix plus D, L or O plus a number (for example GCD1, GCL1, GCO1), unique across the file. The session that stages them first checks that no staged folder uses the prefix (`f7 chain show GCD1`; K, UD and GD are taken).
 
 Data lines:
 | ID | Data: one fact, with its figure and unit | Label | Source: pinned link, path, lines; date read; "read at the source" or "not re-read at the origin" | Belongs to: the area, and what it adds to or contradicts |

@@ -4,7 +4,7 @@ Staged, not in the chain. Prefix **FK** (FKD data, FKL logic, FKO open items; ZK
 
 **Result first.**
 - **The Fold 7's board has its own tree**, `foldable/q7q/`, nine revisions (r00–r08) of `q7q_usa_singlew_w00`. The S25 trees lack it (chain D10.50); this package answers O10.9's board part.
-- **The CPU limiter table is the Fold 7's own and has 23 rows; each of the seven cap pairs the phone has logged is a row** (FKD4, FKD5). The table is identical in all nine revisions. It closes the question chain D10.51 and L5.26 left open ("the Fold 7's own table is unread").
+- **The CPU limiter table is the Fold 7's own and has 23 rows; every cap pair the phone has logged, 17 by 4 Dec, is a row** (FKD4, FKD5, FKD19). The table is identical in all nine revisions. It closes the question chain D10.51 and L5.26 left open ("the Fold 7's own table is unread").
 - **The GPU has 15 steps, 1,200 down to 160 MHz, in one of six speed bins** (FKD6). The kernel holds the six maps that cut the GPU (FKD8): the battery-current ones cap it at 1,100, 1,050 and 967 MHz, the low-battery one (10 % charge or less) at 900 MHz, and the PMIC (95 °C) and `sys-therm-0` (78 °C) ones push it from 832 MHz downward.
 - **A new read-only check for the phone:** Samsung's limiter driver publishes the live table and the cap in `/sys/devices/system/cpu/cpufreq_limit/` (FKD10). It may be readable over adb; nobody has tried (FKO1).
 - **The phone's thermal HAL is Samsung's own**, not Qualcomm's reference (whose skin thresholds for this chip are 48 to 60 °C); Samsung's code is not in the package (FKD14, FKD15).

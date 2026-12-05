@@ -101,7 +101,7 @@ value that helped above), Drop stale LRZ depth › On. Then, in a busy village v
 Auto and share that log too.
 
 **What decides it:** Keep cave walls goes off by default in a later build only if, at that second spot, one test slider kept the roots and canopy whole with
-Keep cave walls off (the log's lost count within 10 % of Keep cave walls on), and the same slider stopped the fences flashing. Fences alone never turn it off.
+Keep cave walls off, judged by the screen recording (frames with an object missing); and the same slider stopped the fences flashing. *Corrected 5 Dec 2026:* the log's "lost" count is no test of the hold slider (it counts before the hold acts) nor of an object that stays gone; for Hold, look at "zeros written 1" against the zero reports. Fences alone never turn it off.
 The full plan, with three restart arms, is in [research/2026-12-02-build3/README.md](research/2026-12-02-build3/README.md), user action 9 and steps 14-15.
 
 ## Signing

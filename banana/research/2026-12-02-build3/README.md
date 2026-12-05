@@ -676,7 +676,7 @@ Gate: user action 9 (the two A/B sessions).
 
 Delete patches/0002-Ocarina-of-Time-profile-Keep-cave-walls-recommended-.patch only if all of these hold:
 - At the split-sensitive spot S2 (the Kokiri forest-entrance roots or the canopy from the path), Keep cave walls off plus one cheap cure (hold, dynamic-state resend, or LRZ) left the roots and canopy intact in the recording.
-- In that arm, 'lost ... a frame' in the flips lines was within 10 % of the walls-on arm.
+- In that arm, for a resend or LRZ cure, 'lost ... a frame' in the flips lines was within 10 % of the walls-on arm; for the hold, 'zeros written 1' stayed under about 10 % of the zero reports, as in step 15 (a). *Corrected 5 Dec 2026 (audit of 3 Dec, 04):* 'lost' is counted on the true count before the hold acts, and once per run of zeros, so it cannot show the hold working or an object that stays gone: the recording decides.
 - The same cure left the fences clean at S1.
 
 The patch is the recommend row 'driver.id=8,driver.version>=0x80320000 option.DM_VK_OQ_SPLIT_PASS=on' and its 4 comment lines (game.tsv:107-111). With it gone, Keep cave walls is off by default as upstream, and still a live checkbox for caves, the Deku Tree and Death Mountain Trail. The user's own choice wins either way.
@@ -700,7 +700,7 @@ Plausibly 9-11 fps instead of 7.4-8.6 in dense village views at status 3, and 17
 
 ### 15. Build 4: make the cure that an arm proved the default (code_default, flicker)
 
-Gate: user action 9. Adopt only what an arm proved: a clean recording at a still camera, and 'lost ... a frame' near 0 in the flips lines.
+Gate: user action 9. Adopt only what an arm proved: a clean recording at a still camera, and, for a resend, LRZ or split arm, 'lost ... a frame' near 0 in the flips lines; a hold arm's log test is in (a) (*corrected 5 Dec 2026*: 'lost' is counted before the hold acts).
 
 (a) Hold clean (A8 at S1, and B3 at S2 if walls go off), with 'zeros written 1' under about 10 % of the zero reports and draws a frame up by less than 5 %:
 - In vka_exec.c oq_done, VKA_ENV("DM_VK_OQ_HOLD", 0) becomes VKA_ENV("DM_VK_OQ_HOLD", 2), and the env row's default text changes to match.
@@ -981,7 +981,7 @@ Afterwards:
 - Check that the next start's '[adv]' line names none of DM_VK_OQ_SPLIT_EVERY, DM_VK_DYN_FILTER, DM_VK_LRZ_TOUCH or DM_VK_OQ_HOLD.
 - Share both logs (game page ⋯ › Share log) and the recordings.
 
-Stop at a red overlay dot. *Corrected 3 Dec 2026 ([report 12, 02](../../../research/12-fold7-heat-fix/02-start-cool-checklist.md), "Do not go by the dot" and "During a session"; chain D5.24, L5.20, C5.7):* do not go by the dot. Samsung's 2.0 GHz CPU ceiling for this app is 57 % of the top clock, under the dot's red mark of 65 %, so the dot is expected to be red on this phone even when it is cool: the pair read 1,996 / 1,958 MHz at thermal status 0 on 2 Dec [F7]. Start only once the start check passes (`f7 heat check` with a computer). During the session, pause or stop when the five-second line shows `thermal` 2 or more or a second `GPU MHz` number below 1200, or when the overlay's first CPU number falls below 2.0. *Corrected 5 Dec 2026 (run E of 4 Dec; staged GRD5, GRL3):* neither cap is a fixed ceiling, and a GPU cap below 1200 is no sign of heat by itself: in Link's house, at thermal status 0 (headroom 0.76–0.79), the GPU cap sat at 832–967 MHz while the game ran a median 29.5 fps against its 30 cap, and on the porch the CPU pair rose to the top, 3,532 / 4,473, at status 0–2. Pause on `thermal` 2 or more, or a CPU number below 2.0 (so far only at status 2 or 3).
+Stop at a red overlay dot. *Corrected 3 Dec 2026 ([report 12, 02](../../../research/12-fold7-heat-fix/02-start-cool-checklist.md), "Do not go by the dot" and "During a session"; chain D5.24, L5.20, C5.7):* do not go by the dot. Samsung's 2.0 GHz CPU ceiling for this app is 57 % of the top clock, under the dot's red mark of 65 %, so the dot is expected to be red on this phone even when it is cool: the pair read 1,996 / 1,958 MHz at thermal status 0 on 2 Dec [F7]. Start only once the start check passes (`f7 heat check` with a computer). During the session, pause or stop when the five-second line shows `thermal` 2 or more or a second `GPU MHz` number below 1200, or when the overlay's first CPU number falls below 2.0. *Corrected 5 Dec 2026 (run E of 4 Dec; staged GRD5, GRL3):* neither cap is a fixed ceiling, and a GPU cap below 1200 is no sign of heat by itself: in Link's house from 03:15 to 03:24, at thermal status 0 (headroom 0.76–0.79), the GPU cap sat at 832–967 MHz while the game ran a median 29.5 fps against its 30 cap, and on the porch the CPU pair rose to the top, 3,532 / 4,473, at status 0–2. Pause on `thermal` 2 or more, or a CPU number below 2.0 (so far only at status 2 or 3).
 
    *Why:* Every published fix and split cadence was measured on driver 0x80320048. These sessions rank the flicker causes on this phone's 0x80320027, measure the split's real cost here, and decide every build-4 default (steps 14-19). The second spot keeps Keep cave walls from being dropped on fence counts alone.
 

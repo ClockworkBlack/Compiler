@@ -21,7 +21,7 @@ Each row follows one question through the chain's IDs, from the data to the conc
 | How is a 30 fps floor proven? | D7.9, D7.16, D7.33 → L7.6 → D7.14, D7.15, D7.35 → L7.11 → C7.6 → O9.6 |
 | Why cap GTA V at 30 and not 40? | D5.8 → L7.2 → L7.13; D7.25 → L7.15; D7.5, D7.6 → L7.20 → C7.3; D7.36 → L7.28 |
 | Does a 30 cap drop Ocarina to 20? | D7.33, D7.34 → L7.1 → C7.1 |
-| Why 2.0 GHz on a cool phone? | D5.42, D5.48, D5.49 → L5.26 → L5.20 → C5.13 |
+| Why 2.0 GHz on a cool phone (staged GRD5 and GRL3 contest the premise: the caps follow the load too)? | D5.42, D5.48, D5.49 → L5.26 → L5.20 → C5.13 |
 | Why does the heat step sit at 0.80? | D5.14, D5.18, D5.3 → L5.6; D5.38, D5.40, D5.42 → L5.22 → C5.3 → O9.1 |
 | Why did the GPU sit at its cap in menus? | D5.13, D5.50 → L5.5 → C5.2; D11.50 → L11.11; D18.24 → S18.7 |
 | What does run A decide? | D5.30, D5.54 → L5.28 → O9.2 |

@@ -50,10 +50,10 @@
 4. **When GameNative 1.4.2 ships as an APK**, read its notes. It brings #2520 (Android 17), #2548 (x86-64 Wine processes, needs Proton 11.0-3) and a much larger "Upload FEX code data" feature. Keep that switch off; the F7 GameNative build already defaults it off. *Corrected 3 Dec 2026 (chain D16.46, D16.48, D16.49):* its APKs came on 3 Dec, built from `f674209`, where the tag moved that day. That build also adds in-game upscaling (#2554, off by default) and a code-map recorder for Mono and .NET games (#2560, downloaded only while Upload FEX code data is on). Installing it over 1.4.1 is one-way (database version 30 to 31; STATE.md, open item 12).
 5. **Upstream, the owner's call:** send F7 patch 0001 (the error-433 fix) to WineHQ. *Corrected 3 Dec 2026 (chain D13.46–D13.48, C13.3):* Wine 12.0-rc1 and its code freeze are set for Friday 4 Dec (wine-devel, 4 Nov). Last year's freeze took small fixes that name their bug or app, so 0001 can go in during the freeze with a description that names error 433 in Rockstar's launcher, or after 12.0, about mid-January 2027. Nobody else has reported or fixed it; [03](03-error-433-upstream-and-default-build.md) has a draft summary and what to include.
 6. **Watch for:**
-   - FEX-2612;
-   - the tags `wine-12.0-rc1` (from Saturday 5 Dec) and `wine-12.0`: Wine's GitHub mirror has tags but no releases, and the kit's release watch reads only releases (chain B13.12);
+   - FEX-2612 (*came 4 Dec 2026*, chain D13.18): watch for GameNative's gn series rebased onto it;
+   - the tag `wine-12.0` (*`wine-12.0-rc1` came on 4 Dec 2026*, chain D13.58): Wine's GitHub mirror has tags but no releases, and the kit's release watch reads only releases (chain B13.12);
    - Proton 11.0-4 or a new Experimental;
-   - VKD3D-Proton 3.2;
+   - VKD3D-Proton 3.2 (*came 4 Dec 2026*, chain D15.45: its descriptor heaps need a driver that lists them, which no Adreno driver does);
    - the GameNative 1.4.2 APK (*corrected 3 Dec 2026*, chain D16.46: it came on 3 Dec; watch now for a full release, and check an APK's SHA-256 before installing, since each push of the tag rebuilds it under the same name);
    - Mesa main's newer A8xx fixes reaching a Turnip build that GameNative offers.
 

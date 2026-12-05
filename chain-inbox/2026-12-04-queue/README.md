@@ -40,9 +40,9 @@ The facts that change what the chain or `research/STATE.md` says are listed belo
 | Finding | Staged lines | Chain lines it moves |
 |---|---|---|
 | On the bare phone, Ocarina did not hold 30 in light scenes: run A went from headroom 0.70 to status 3 in about 3 min and held Link's house at 21.9 fps; only run E with the cooler held 29–30. The village view ran 11.8–12.3 fps with every cap at its top (Draw distance Auto, Keep cave walls on) | XVL3, XWL1, XWL2, QAD22, QAL5 | C5.4, C7.1 (older) |
-| The 1,996 / 1,958 MHz CPU pair is a step for a warm skin, not a ceiling: at status 0 with headroom 0.73 or less the top clocks were 3,532 / 4,473 MHz | QAD8, QAL2, XUL2, WYD1 | C5.13 (older) |
+| The 1,996 / 1,958 MHz CPU pair is a step for a warm skin, not a ceiling: at status 0 the top pair, 3,532 / 4,473 MHz, held on 234 of the 500 lines (headroom 0.55–0.77), on 188 of the 220 under 0.73 (RD8) | QAD8, QAL2, XUL2, WYD1 | C5.13 (older) |
 | A restart does not empty the swap: 4,706 MiB stayed | QAD7, XUL1 | C5.12 (older) |
-| Build 4's Automatic settings would have held Link's house at 20 in run E, where it held 29–30: it counts a GPU cap under 85 % as a warm phone, and this phone caps the GPU at 900–967 MHz already at status 0. Keep it off | XWL5 | D6.23; Banana Native patch 0015 |
+| Build 4's Automatic settings would have held Link's house at 20 in run E, where it held 29–30: it counts a GPU cap under 85 % as a warm phone, and this phone capped the GPU at 832–967 MHz there already at status 0. Keep it off | XWL5 | D6.23; Banana Native patch 0015 |
 | Report 12's pass test cannot be passed in a 30-minute session here: its GPU mark (1,020 MHz or more) fails from headroom about 0.76, its memory mark (more than about 2 GiB free) failed in both runs | XXL2 | D5.30 (older) |
 | Run A was played at Draw distance Auto, not at the plan's Draw distance 150 with Fog Light: O9.2 is answered for Auto only | XXD6, XXL5, WYD3 | O9.2 |
 | `thermal_pwrlevel` and `max_pwrlevel` are readable over adb (only `gpuclk` is refused), so the GPU cap can be logged for any app without root | QAD4, XJL1, XHD1 | C11.5 (partly older) |

@@ -247,7 +247,7 @@ FEX stays the choice for GTA V because Rockstar's launcher works under FEX with 
 
 ## 12. Wine 12.0 schedule
 
-**Answer (corrected 3 Dec 2026): announced. Wine 12.0-rc1 and the code freeze are set for Friday 4 Dec 2026, with a release candidate every week and the final release "likely around mid-January" 2027** [vendor: wine-devel, "Code freeze", 4 Nov 2026; chain D13.46]. *Was: "not announced; expect 12.0-rc1 on Friday 4 or 11 Dec" [inferred from precedent]. This check had looked at GitLab, Bugzilla and the news pages, not at the mailing list.*
+**Answer (corrected 3 Dec 2026): announced. Wine 12.0-rc1 and the code freeze are set for Friday 4 Dec 2026, with a release candidate every week and the final release "likely around mid-January" 2027** [vendor: wine-devel, "Code freeze", 4 Nov 2026; chain D13.46]. *Confirmed 5 Dec 2026 (chain D13.58):* the tag `wine-12.0-rc1` was made on Friday 4 Dec. *Was: "not announced; expect 12.0-rc1 on Friday 4 or 11 Dec" [inferred from precedent]. This check had looked at GitLab, Bugzilla and the news pages, not at the mailing list.*
 
 - The latest development releases are `wine-11.22` (13 Nov) and `wine-11.23` (27 Nov). Master was still taking changes on 2 Dec (`7736055`) [doc].
 - **Last year's pattern** [doc: WineHQ news]: 10.20 came on 28 Nov 2025, 11.0-rc1 a week later on 5 Dec, weekly release candidates after that, and 11.0 on 13 Jan 2026. *Added 3 Dec 2026 (chain D13.47):* the announced rc1 day held every year from 2022 to 2025, and 11.0's candidates paused for two weeks over New Year [doc: the wine-mirror tags; vendor: wine-devel].

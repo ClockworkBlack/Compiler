@@ -2,7 +2,7 @@
 
 > **Slice:** `research-fps-link7-01` · **Prefix:** `XW` · **Sections:** 14 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 6 data lines
 
-Most of these sections are already in link 7 (the frame step, the late-frame test, the cap advice, frame generation); what is new is how the phone's runs of 3–4 December (staged in `chain-inbox/2026-12-04-fold7-runs`) land on their "what to expect" tables. The most important finding: F7 build 4's **Automatic settings** counts a GPU cap under 85 % of the highest seen as a warm phone, and on this phone Samsung cuts the GPU to 900–967 MHz already at thermal status 0 (headroom 0.76–0.80), where Link's house still held 29–30 fps with the cooler; switched on, it would have held that room at 20. The tables' cool-start cells (interiors 30, the village 20 even with a cooler) do not hold at Draw distance Auto with Keep cave walls on.
+Most of these sections are already in link 7 (the frame step, the late-frame test, the cap advice, frame generation); what is new is how the phone's runs of 3–4 December (staged in `chain-inbox/2026-12-04-fold7-runs`) land on their "what to expect" tables. The most important finding: F7 build 4's **Automatic settings** counts a GPU cap under 85 % of the highest seen as a warm phone, and on this phone Samsung cut the GPU to 832–967 MHz already at thermal status 0 (headroom 0.76–0.80), where Link's house still held 29–30 fps with the cooler; switched on, it would have held that room at 20. The tables' cool-start cells (interiors 30, the village 20 even with a cooler) do not hold at Draw distance Auto with Keep cave walls on.
 
 ## Sections read
 
