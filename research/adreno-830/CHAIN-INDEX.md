@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 15; not cited: 4.
-- Sections: 425; in the chain: 153; not cited yet: 272.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 175 need a label first, 50 staged in `chain-inbox/` (read, waiting to be folded in), 47 hold nothing to fold in.
+- Sections: 425; in the chain: 155; not cited yet: 270.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 175 need a label first, 48 staged in `chain-inbox/` (read, waiting to be folded in), 47 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -458,9 +458,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | **not cited yet** |
 | Requirements: what each layer needs, and what each driver offers | D14.3 |
 | WRAPPER_ variables | **not cited yet**; staged as XOD10, XOD11, XOD8, XOD9 |
-| What the Fold 7 can use | **not cited yet**; staged as XOD12, XOD13, XQD1, XRD1 … |
+| What the Fold 7 can use | (inside it) |
 | · GTA V Enhanced (DirectX 12) | **not cited yet**; staged as XRD1, XRD2 |
-| · GTA V Legacy (DirectX 11) | **not cited yet**; staged as XQD1 |
+| · GTA V Legacy (DirectX 11) | D22.24 |
 | · Leave alone, for both | **not cited yet**; staged as research-adreno-830-link12 |
 | · Experiments, one per cool session | **not cited yet**; staged as research-adreno-830-link12 |
 | · OpenGL games (not GTA V) | **not cited yet**; staged as XOD12, XOD13 |

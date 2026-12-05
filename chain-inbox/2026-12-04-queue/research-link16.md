@@ -1,6 +1,8 @@
 # research, link 16: the fold-ins, the exam and the desk reads of open items
 
 > **Slice:** `research-link16` · **Prefix:** `XB` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** XBD1 is chain D22.29, XBL1 is L22.9; the fold-ins section is cited by M22.3.
 
 Both sections are corrections the chain itself made, so nearly all of their content is already in the chain. The one fact staged is the detail of Mesa's A8XX partial-LRZ fast-clear fix that the desk reads name for the T30/Rutabaga row: per-slice fast-clear bits, a game named in its message ("Conan Exiles"), a companion pitch fix the same day, and neither in Mesa's 26.3.0 or 26.3.1 release notes. Nothing in these sections is contradicted by its source.
 

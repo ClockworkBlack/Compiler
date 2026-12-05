@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 10; cited by the chain: 9; not cited: 1.
-- Sections: 76; in the chain: 40; not cited yet: 36.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 0 ready to fold in, 9 need a label first, 25 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 76; in the chain: 44; not cited yet: 32.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 0 ready to fold in, 9 need a label first, 21 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -42,7 +42,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. The defaults, one by one | M1.1, D16.14, M16.2, D17.1, D17.2, D17.3, M17.1 |
 | 3. The screen size depends on how the phone was held | D17.25 |
 | 4. Power and heat start switched off | D17.27 |
-| 5. Samsung-only rules that do not reach the Fold 7 | **not cited yet**; staged as YKD1, YKD2 |
+| 5. Samsung-only rules that do not reach the Fold 7 | D22.27 |
 | 6. What was seen on the owner's phone | **not cited yet**; staged as research-gamenative-link16 |
 
 ### 03-components-for-the-adreno-830.md
@@ -75,7 +75,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. Screen | D17.25 |
 | 2. Frame rate, heat and power | D17.26, D17.27, M17.2 |
 | 3. Caches that cut stutter | **not cited yet**; staged as YMD1, YMD2 |
-| 4. Sound | **not cited yet**; staged as YND1 |
+| 4. Sound | D22.28 |
 | 5. Stores, accounts and saves | **not cited yet**; staged as YHD1, YHD2, YHD3, YHD4 |
 | 6. Storage | D17.30 |
 | 7. Controls and other screens | **not cited yet**; staged as YMD3 |
@@ -97,7 +97,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 2. What it needs | D13.43, D17.24, M17.3 |
 | 3. What is about to change | **not cited yet**; staged as research-gamenative-link16 |
 | 4. What it does not do | **not cited yet**; staged as YLD4 |
-| 5. If you try it | **not cited yet**; staged as YGD1 |
+| 5. If you try it | D22.30 |
 
 ### 06-privacy-and-uploads.md
 
@@ -129,7 +129,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Upstream projects | **not cited yet**; staged as YLD5, YLD6 |
 | 4. Drivers for the Adreno 830 | **not cited yet**; staged as YJD2, YJD3 |
 | 5. Qualcomm's own plans | D11.34, M11.14 |
-| 6. Android 17 and One UI 9 | **not cited yet**; staged as research-gamenative-link10 |
+| 6. Android 17 and One UI 9 | M22.3 |
 
 ### 08-action-plan.md
 

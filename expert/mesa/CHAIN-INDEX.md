@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 16; cited by the chain: 3; not cited: 13.
-- Sections: 296; in the chain: 6; not cited yet: 290.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 290 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 16; cited by the chain: 4; not cited: 12.
+- Sections: 296; in the chain: 27; not cited yet: 269.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 269 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -20,7 +20,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `09-ir3-compiler.md`: The ir3 shader compiler: NIR lowering, the IR, register allocation, scheduling, legalisation
 - `10-adreno-hardware-generations.md`: Adreno hardware generations: the device table, the register database, packets and tools
 - `11-debugging-and-testing.md`: Debugging and testing Turnip and its compilers
-- `13-recipes.md`: Recipes: the common Turnip and ir3 changes, step by step
 - `14-pitfalls-and-review-checklist.md`: Turnip and ir3 bugs, counted: a taxonomy and two checklists
 
 ## Files
@@ -375,31 +374,31 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** Recipes: the common Turnip and ir3 changes, step by step
 - **Labels used:** [lead]
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D22.29
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WSD14 |
-| 2. Map | **not cited yet**; staged as expert-mesa-link12-12 |
-| 3. A TU_DEBUG flag | **not cited yet**; staged as WVD5 |
-| 4. A drirc option and a per-application workaround | **not cited yet**; staged as WVD3, WVD4, WVD6 |
-| 5. Exposing an extension or feature | **not cited yet**; staged as WJD17, WJD18 |
-| 6. A dynamic state | **not cited yet**; staged as WVD7 |
-| 7. A device id or a hardware quirk | **not cited yet**; staged as WVD8 |
-| 8. A register definition fix | **not cited yet**; staged as WVD9 |
-| 9. A NIR lowering pass in the Turnip/ir3 path | **not cited yet**; staged as WVD10, WVD11 |
-| 10. An ir3 optimisation, with statistics | **not cited yet**; staged as WJD19 |
-| 11. A tracepoint | **not cited yet**; staged as WVD12 |
-| 12. A tiling or LRZ bug fix | **not cited yet**; staged as WVD13 |
-| 13. A CI expectation or flake | **not cited yet**; staged as WUD1 |
-| 14. A stable backport | **not cited yet**; staged as expert-mesa-link12-12 |
-| Invariants | **not cited yet**; staged as expert-mesa-link12-12 |
-| Pitfalls | **not cited yet**; staged as expert-mesa-link12-13 |
-| How to change it | **not cited yet**; staged as expert-mesa-link12-13 |
-| How to check | **not cited yet**; staged as WTD11 |
-| In flux at the pin | **not cited yet**; staged as WVD6 |
-| Terms | **not cited yet**; staged as expert-mesa-link12-13 |
-| Not covered | **not cited yet**; staged as expert-mesa-link12-13 |
+| 1. The model in one screen | (the file as a whole) |
+| 2. Map | (the file as a whole) |
+| 3. A TU_DEBUG flag | (the file as a whole) |
+| 4. A drirc option and a per-application workaround | (the file as a whole) |
+| 5. Exposing an extension or feature | (the file as a whole) |
+| 6. A dynamic state | (the file as a whole) |
+| 7. A device id or a hardware quirk | (the file as a whole) |
+| 8. A register definition fix | (the file as a whole) |
+| 9. A NIR lowering pass in the Turnip/ir3 path | (the file as a whole) |
+| 10. An ir3 optimisation, with statistics | (the file as a whole) |
+| 11. A tracepoint | (the file as a whole) |
+| 12. A tiling or LRZ bug fix | (the file as a whole) |
+| 13. A CI expectation or flake | (the file as a whole) |
+| 14. A stable backport | (the file as a whole) |
+| Invariants | (the file as a whole) |
+| Pitfalls | (the file as a whole) |
+| How to change it | (the file as a whole) |
+| How to check | (the file as a whole) |
+| In flux at the pin | (the file as a whole) |
+| Terms | (the file as a whole) |
+| Not covered | (the file as a whole) |
 
 ### 14-pitfalls-and-review-checklist.md
 

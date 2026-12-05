@@ -1,6 +1,8 @@
 # research/gamenative, link 17: GameNative's audio drivers
 
 > **Slice:** `research-gamenative-link17` · **Prefix:** `YN` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** YND1 is chain D22.28, YNO1 is O22.6.
 
 The chain holds the audio default (PulseAudio, GNAudio from 1.4.2, D17.2); this section adds what GNAudio is and its limits. Its CPU saving is unmeasured anywhere, so it is an A/B candidate for a CPU-bound game, not a setting.
 

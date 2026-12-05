@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 46; cited by the chain: 23; not cited: 23.
-- Sections: 494; in the chain: 156; not cited yet: 338.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 207 need a label first, 100 staged in `chain-inbox/` (read, waiting to be folded in), 31 hold nothing to fold in.
+- Sections: 494; in the chain: 158; not cited yet: 336.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 207 need a label first, 98 staged in `chain-inbox/` (read, waiting to be folded in), 31 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -138,7 +138,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. In-game settings | D22.10 |
 | 7. Session survival | D14.43 |
 | 8. The Enhanced edition | D8.14 |
-| 9. Frame generation and scaling in brief | **not cited yet**; staged as YAD25 |
+| 9. Frame generation and scaling in brief | M22.3 |
 | What changes against the earlier reports | **not cited yet**; staged as XZD8 |
 | Open questions and what would settle them | **not cited yet** |
 | Sources | **not cited yet** |
@@ -452,7 +452,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Summary | **not cited yet**; staged as YDD1, YDD2 |
+| Summary | D22.25, D22.26 |
 | Claims | D13.42, D15.28, D15.31, M15.9 |
 | Verbatim quotes (25 words or fewer) | **not cited yet** |
 | Measurement tables | (inside it) |

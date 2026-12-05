@@ -1,6 +1,8 @@
 # research/gamenative, link 10: Android 17 and One UI 9 for GameNative
 
 > **Slice:** `research-gamenative-link10` · **Prefix:** `YI` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 0 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** nothing to fold; its section is cited by chain M22.3.
 
 The section restates two chain facts: GameNative 1.4.2 carries the Android 17 custom-driver fix (#2520, untested on Android 17 by its own text) and the owner's phone stays on Android 16 until a cool baseline exists. Nothing new to stage.
 

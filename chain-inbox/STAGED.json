@@ -72844,7 +72844,7 @@
     {
      "id": "XQD1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "DXVK commit 8b751b0b (4 Jul 2026, \"Disable secondary command buffers on desktop\", body \"Tired of getting undebuggable GPU hangs.\"), first in v3.0.1, turned secondary command buffers off on desktop GPUs; with d92226b6 (\"Use secondary command buffers for all render passes on tilers\") tiler mode keeps them for every render pass (read at 736e80be).",
      "label": "[doc]",
      "labels": [
@@ -72873,7 +72873,7 @@
     {
      "id": "XQL1",
      "kind": "L",
-     "line": 23,
+     "line": 25,
      "text": "A DXVK 3.x arm for Legacy (C14.4's later versions) runs on the Adreno 830 the secondary-command-buffer path that DXVK's author switched off on desktop GPUs for hangs he could not debug. A hang on that arm is therefore not evidence against Turnip alone: compare it with 2.4.1-gplasync on the same driver before blaming the driver, and record the DXVK version with every hang.",
      "from_chain": [
       "C14.4",
@@ -77100,7 +77100,7 @@
     {
      "id": "YDD1",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "GameNative's default VKD3D, 2.14.1, is a January 2025 release, older than GTA V Enhanced (released 4 Mar 2025); GameNative's \"VKD3D 3.1\" was added on 4 Nov 2026 (PR #2343) without changing the default.",
      "label": "[doc]",
      "labels": [
@@ -77129,7 +77129,7 @@
     {
      "id": "YDD2",
      "kind": "D",
-     "line": 19,
+     "line": 21,
      "text": "On x86 Linux GTA V Enhanced works in story mode (ProtonDB gold, 421 reports; a November 2026 user finished the story); Valve rates it Unsupported on Steam Deck, SteamOS, Steam Machine and Steam Frame for its anti-cheat configuration, and story mode there starts with `SteamDeck=1 %command%`, which makes the game drop BattlEye.",
      "label": "[report]",
      "labels": [
@@ -81925,7 +81925,7 @@
     {
      "id": "YKD1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "GameNative adds `FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1` by itself only on Samsung phones with an Adreno 740 (Galaxy S23 family); a known config shared from a Samsung phone keeps the hint on other Samsung phones, the Fold 7 included, and drops it on other brands (#2379).",
      "label": "[doc]",
      "labels": [
@@ -81954,7 +81954,7 @@
     {
      "id": "YKD2",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "In Mesa at `d6cc2dc`, `enable_tp_ubwc_flag_hint` is a per-GPU property (`src/freedreno/common/freedreno_devices.py`): true in the `a7xx_gen1` base (line 828), false in the `a7xx_gen2` base (line 841, \"Most devices with a740 have blob v6xx which doesn't have this hint set\"), and turned back on for two gen2 entries, the Adreno 735 group and FD740v3 (lines 1192 and 1338); no A8xx entry sets it. It is read in `src/freedreno/vulkan/tu_cmd_buffer.cc` line 2271. GameNative's driver list also has a \"Turnip v26.2.0_R4_OneUI\" build from the Adreno 6xx/7xx line, and StevenMXZ keeps its One UI UBWC patch in the Adreno 7xx folder.",
      "label": "[doc]",
      "labels": [
@@ -82893,7 +82893,7 @@
     {
      "id": "YND1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "GameNative's **Audio Driver** (Edit container › General) offers ALSA, PulseAudio (the default) and, from 1.4.2, **GNAudio** (#2476): an in-process ALSA plugin with \"pulseaudio equivalent features and lower cpu usage\", its own **Low latency** switch (off by default), Bionic containers only, no microphone. How much CPU or heat it saves is not measured anywhere.",
      "label": "[inferred]",
      "labels": [
@@ -82923,7 +82923,7 @@
     {
      "id": "YNO1",
      "kind": "O",
-     "line": 27,
+     "line": 29,
      "text": "Whether GNAudio lowers CPU use or heat against PulseAudio in a CPU-bound game",
      "how": "One cool-start A/B at a 30 cap on GameNative 1.4.2 or later, `f7 bench` verdict and battery temperature",
      "needs": "A game that reaches play; a GameNative build with #2476",
@@ -82964,7 +82964,7 @@
     {
      "id": "YGD1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "GameNative's suggested trial of its anti-cheat mode: a game that runs with anti-cheat on the Steam Deck, on an account the owner can afford to lose; a new container with Wine Version proton-11.0-3-arm64ec-1 (General › Wine Version) and **Enable Anti-Cheat** on, everything else at defaults; a cool start with the Performance HUD's Limiting factor on, expecting the CPU to be the limit; keep the GameNative log (Settings › Debug) and the HUD readings for a comparison without the switch.",
      "label": "[inferred]",
      "labels": [
@@ -83944,7 +83944,7 @@
     {
      "id": "XBD1",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "Mesa commit 2ce86eedc5 \"tu/lrz: Fix partial LRZ fast-clear on A8XX\" (authored 3 Nov, committed 4 Nov 2026, MR !45918): on A8XX each LRZ slice has its own fast-clear bits (one bit per 128 bytes of the slice, padded to 256 bits, layers padded to 512 bits), and when a fast clear needs more bits than the flag RAM holds, only the slices that fit get any; its message says it \"Fixes e.g. 'Conan Exiles'\". A companion commit the same day, e1852a339b, aligns the LRZ pitch to 32 instead of 64 on A8XX. Neither is in Mesa's `docs/relnotes/26.3.0.rst` or `26.3.1.rst`, so at the pin (d6cc2dc2e4) both are only on main.",
      "label": "[doc]",
      "labels": [
@@ -83973,7 +83973,7 @@
     {
      "id": "XBL1",
      "kind": "L",
-     "line": 24,
+     "line": 26,
      "text": "A Turnip build for the Fold 7 carries the A8XX LRZ fixes only if it is built from Mesa main after 4 Nov 2026; no 26.3.x release has them, so O12.2's LRZ-on arm (B2) should name the build's Mesa commit, and a depth glitch there with LRZ on points at a missing fix before it points at the game.",
      "from_chain": [
       "D17.41",

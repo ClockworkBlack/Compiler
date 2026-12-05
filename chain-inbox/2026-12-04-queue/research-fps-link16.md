@@ -1,6 +1,8 @@
 # research/fps, link 16: GTA V Enhanced in GameNative, the summary, and frame generation in brief
 
 > **Slice:** `research-fps-link16` · **Prefix:** `YD` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** YDD1 and YDD2 are chain D22.25 and D22.26; section 9 is cited by M22.3.
 
 Almost all of the Enhanced note's summary is already in links 8 and 15 (the hook fix and its ARM64EC-only scope, D15.28, D15.37, D15.39, D15.41; GameNative never running Enhanced, D8.48; no CD key, D8.20; the telemetry, D7.13) or staged in the link-8 slice (XYD8, XYD9). New: the age of GameNative's default VKD3D 2.14.1 against the game, and how the game fares on x86 Linux. Nothing here contradicts the chain.
 

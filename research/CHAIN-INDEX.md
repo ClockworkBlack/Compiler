@@ -363,9 +363,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | (the file as a whole) |
 | Stale statements fixed on 3 December 2026: the kit's tests on Windows | (the file as a whole) |
 | Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5 | (the file as a whole) |
-| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam | M22.3 |
 | Stale statements fixed on 3 December 2026 by the research-track check | D16.7 |
-| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | (the file as a whole) |
+| Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | D22.29 |
 | Stale statements fixed on 3 December 2026 by the chain's source check | (the file as a whole) |
 | Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December | (the file as a whole) |
 

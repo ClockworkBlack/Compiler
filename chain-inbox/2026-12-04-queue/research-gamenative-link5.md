@@ -1,6 +1,8 @@
 # research/gamenative, link 5: trying GameNative's anti-cheat mode on a cool phone
 
 > **Slice:** `research-gamenative-link5` · **Prefix:** `YG` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 1 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** YGD1 is chain D22.30.
 
 One short procedure: how to try GameNative's anti-cheat mode (Enable Anti-Cheat, Proton 11.0-3) if ever wanted. It adds nothing to the heat chain beyond the rules already held (start cool, C5.1); it is staged for the one fact a reasoner needs, that the mode is a per-container switch on Proton 11.0-3 and expects a CPU limit.
 
