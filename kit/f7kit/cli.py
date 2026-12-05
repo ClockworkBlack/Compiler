@@ -1151,7 +1151,7 @@ def build_parser() -> argparse.ArgumentParser:
     ht.add_argument("--json", action="store_true", help="print the result as JSON")
     ht.add_argument("--out", help="log: also write the report to this file")
     ht.add_argument("--max-min", type=float, default=30.0, help="wait: give up after this many minutes")
-    ht.add_argument("--headroom", type=float, default=heatlog.START_OK_HEADROOM,
+    ht.add_argument("--headroom", type=float, default=heatlog.START_TEST_HEADROOM,
                     help="check, wait: the thermal headroom that counts as cool (default %(default)s; 1.0 is "
                          "where severe throttling starts and 0.1 is 3 degrees)")
     ht.add_argument("--battery-c", type=float, default=heat.BATTERY_OK_C,

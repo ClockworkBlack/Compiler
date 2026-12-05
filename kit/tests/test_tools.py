@@ -139,10 +139,15 @@ class DoctorTest(unittest.TestCase):
             ("pm list packages", "package:app.gamenative\npackage:org.dolphinemu.dolphinemu\npackage:com.example\n"),
             ("versionName", "    versionName=1.4.1\n"), ("df -h", "/dev/block/dm-48  921G 412G 509G  45% /data\n"),
         ]
+        table = [t for t in table if t[0] == "phantom"] + [t for t in table if t[0] != "phantom"]   # its command holds getprop
         rep = doctor.run(FakeAdb(table))
         levels = {(c["item"], c["level"]) for c in rep["checks"]}
         self.assertIn(("android", "warn"), levels)
         self.assertIn(("phantom", "warn"), levels)
+        # Developer options' switch writes the persist flag; the global setting still reads null (chain O22.4)
+        flagged = [(k, "monitor=null\nmax=null\nflag=false\n") if k == "phantom" else (k, v) for k, v in table]
+        rep2 = doctor.run(FakeAdb(flagged))
+        self.assertIn(("phantom", "ok"), {(c["item"], c["level"]) for c in rep2["checks"]})
         self.assertIn(("display", "ok"), levels)
         self.assertEqual(rep["cpu_policies"][1]["cpus"], ["6", "7"])
         self.assertEqual(rep["qualcomm_driver"], "0800.64")

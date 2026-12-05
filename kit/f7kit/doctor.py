@@ -42,7 +42,8 @@ PROBES: List[Tuple[str, str]] = [
     ("thermal", "dumpsys thermalservice"),
     ("battery", "dumpsys battery"),
     ("phantom", "echo monitor=$(settings get global settings_enable_monitor_phantom_procs); "
-                "echo max=$(device_config get activity_manager max_phantom_processes)"),
+                "echo max=$(device_config get activity_manager max_phantom_processes); "
+                "echo flag=$(getprop persist.sys.fflag.override.settings_enable_monitor_phantom_procs)"),
     ("samsung_perf_sdk", "ls -l /system/lib64/libperfsdk.performance.samsung.so 2>&1; "
                          "grep -h perfsdk /system/etc/public.libraries*.txt 2>&1"),
     ("gpu_sysfs", "cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_pwrlevel 2>&1; "
@@ -183,10 +184,13 @@ def run(adb: Adb) -> Dict:
            + ("" if has_threshold else " (no skin SEVERE threshold: the bench headroom column will stay empty)"))
     bat = thermal.parse_battery(raw["battery"])
     rep["battery"] = bat
-    ph = dict(re.findall(r"(monitor|max)=(\S*)", raw["phantom"]))
+    ph = dict(re.findall(r"(monitor|max|flag)=(\S*)", raw["phantom"]))
     rep["phantom"] = ph
-    if ph.get("monitor") in ("false",):
-        _check(checks, "ok", "phantom", "phantom-process monitoring is off")
+    # Developer options > 'Disable child process restrictions' writes the persist.sys.fflag.override property
+    # (Android 14 and later), not the global setting, which then reads null (chain O22.4)
+    if ph.get("monitor") == "false" or ph.get("flag") == "false":
+        _check(checks, "ok", "phantom", "phantom-process monitoring is off"
+               + (" (Developer options' flag)" if ph.get("flag") == "false" else ""))
     else:
         _check(checks, "warn", "phantom", "Android may kill Wine's child processes (phantom-process limit): turn on "
                "Developer options > 'Disable child process restrictions', or run "

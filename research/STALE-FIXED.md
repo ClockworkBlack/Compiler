@@ -15,6 +15,8 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | `research/STATE.md` (Banana Native F7 build 4) | Automatic settings: "Keep it off for run A and the flicker A/B" | Keep it off: its rule reads this phone's normal GPU cap at status 0 as heat (chain C22.2) |
 | `research/turnip-adreno830/02` (GameNative's fix) | v1.4.2-prerelease "tagged 2 December 2026 at `645da3f`" | The tag moved to `f674209` on 3 Dec; the published APK was built from it (chain D12.68, D13.50; staged YVD16) |
 | `research/fps/notes/gap-gtav-enhanced.md` (stage 3) | Pass if no 5-minute block is under 29 fps | Marked superseded: the per-minute late-frame verdict of FPS 07 (chain D7.15, C7.6; staged XYD5) |
+| `kit/README.md` (`heat check`, `heat wait`); `kit/f7kit/cli.py` | Cool at "headroom 0.70 or less" by default | 0.55 by default (chain C20.1); `heat log` keeps 0.70 for a log's start |
+| `kit/f7kit/doctor.py` (phantom) | The limit judged from the global setting alone | Also the `persist.sys.fflag.override` flag that Developer options writes (chain O22.4) |
 | `research/STATE.md` (Not read yet) | The heat table, RAM Plus, report 13's checks and the kernel unread | Read on 3 and 5 Dec; RAM Plus has a storage backing device |
 | `research/STATE.md` (Ocarina row; open items 1, 2, 10) | No cool-start result; run A next; open item 10 a lead | Runs A, A2 and E recorded; run C next; open item 10 closed |
 | `research/STATE.md` (Kit) | "208 tests pass" | 210: tests of `heat check`'s fallback to `clock_mhz` and of its GPU time per step |

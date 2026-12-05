@@ -1046,7 +1046,7 @@ class PhoneReviewFixesTest(unittest.TestCase):
                 now[0] += sec
             return real_wait(adb, max_min, sleep=sleep, clock=lambda: now[0], **kw)
 
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cli, "_adb", lambda args: Polls([phone(status=2), phone()])), \
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(cli, "_adb", lambda args: Polls([phone(status=2), phone(skin=28.0)])), \
                 mock.patch.object(heat, "wait", fast_wait):
             buf, err = io.StringIO(), io.StringIO()
             with redirect_stdout(buf), redirect_stderr(err):
@@ -1080,6 +1080,21 @@ class PhoneReviewFixesTest(unittest.TestCase):
                     outs.append(buf.getvalue())
             self.assertNotIn("GPU time per step", outs[0])          # no earlier check to compare with
             self.assertIn("734 MHz 66.7 %, 160 MHz 33.3 %", outs[1])
+
+    def test_heat_check_starts_test_sessions_at_0_55_by_default(self):
+        # chain C20.1: runs A and A2 passed 0.70 and reached severe within about 3 minutes
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            outs = []
+            for argv in (["heat", "check"], ["heat", "check", "--headroom", "0.70"]):
+                with mock.patch.object(cli, "_adb", lambda args: Polls([phone()])):     # headroom about 0.57
+                    buf, err = io.StringIO(), io.StringIO()
+                    with redirect_stdout(buf), redirect_stderr(err):
+                        rc = cli.main(["--log-dir", os.path.join(tmp, "logs")] + argv)
+                    outs.append((rc, buf.getvalue()))
+            self.assertEqual(outs[0][0], cli.EXIT_FAIL)
+            self.assertIn("NOT YET", outs[0][1])
+            self.assertEqual(outs[1][0], cli.EXIT_OK)
 
     def test_headroom_is_judged_as_printed(self):
         # 34.1 C against a SEVERE threshold of 43 C: 0.703, printed and judged as 0.70
