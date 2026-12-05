@@ -7,6 +7,7 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | File | Said | Now |
 |---|---|---|
 | `research/12-fold7-heat-fix/logs/` (four logs of 2–4 Dec: hot start, title warm-up, run A, run E) | The game file's name in the decompression lines | `<game file>`, as in their first lines (privacy) |
+| `research/STATE.md` (Kit) | "208 tests pass" | 209: a test of `heat check`'s fallback to `clock_mhz` |
 | `expert/fex/01-tree-build-config.md` (section 6; "Not covered") | The Fold 7's CPU part 0x001 is inferred from the probe's "Oryon-1" | Read: `/proc/cpuinfo` gives implementer 0x51, part 0x001 (`research/12-fold7-heat-fix/logs/2026-12-05-1447-cpu.txt`) [F7]; the `midr_el1` register itself is still unread |
 
 ## Stale statements fixed on 4 December 2026: corrections found by the queue's staging

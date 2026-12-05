@@ -595,6 +595,17 @@ class PhoneCheckTest(unittest.TestCase):
         self.assertIn("READY", text)
         self.assertIn("GPU clock cap 1200 MHz", text)
 
+    def test_gpu_falls_back_to_clock_mhz_when_gpuclk_is_refused(self):
+        # 5 Dec 2026 on F966U1UES5AYJ3: gpuclk refused, clock_mhz and max_clock_mhz read
+        denied = ("/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied",
+                  "/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/max_gpuclk: Permission denied")
+        text = phone(gpu=denied).replace("@@MEM\n", "@@GPUMHZ\nclock_mhz 222\nmax_clock_mhz 1200\n@@MEM\n")
+        r = heat.parse(text)
+        self.assertEqual((r["gpu_mhz"], r["gpu_cap_mhz"], r["gpu_top_mhz"]), (222, 1200, 1200))
+        self.assertIn("GPU clock cap 1200 MHz", heat.render(r, heat.judge(r)))
+        r = heat.parse(phone(gpu=denied))
+        self.assertIsNone(r["gpu_cap_mhz"])
+
     def test_gpu_cap_below_the_top_waits_at_the_start(self):
         # the start asks for the full top clock, as 02-start-cool-checklist.md says (a session's log counts only a
         # cap under 85 % as a cut)

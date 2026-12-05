@@ -37,6 +37,7 @@ CHECK_SCRIPT = (
     "echo \"$p $(cat $p/scaling_max_freq 2>&1) $(cat $p/cpuinfo_max_freq 2>&1)\"; done; "
     "echo @@GPU; cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_gpuclk 2>&1; "
     "echo @@GPUSTEPS; cat /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies 2>&1; "
+    "echo @@GPUMHZ; for f in clock_mhz max_clock_mhz; do echo \"$f $(cat /sys/class/kgsl/kgsl-3d0/$f 2>&1)\"; done; "
     "echo @@MEM; grep -E 'MemAvailable|SwapTotal|SwapFree' /proc/meminfo 2>&1; "
     "echo @@END"
 )
@@ -114,6 +115,13 @@ def parse(text: str) -> Dict:
             caps.append({"policy": m.group(1), "cap_mhz": cap_v, "top_mhz": top_v})
     gpu_now, gpu_cap_hz = _gpu_clocks(sec.get("GPU", ""))
     gpu_cap = gpu_cap_hz // 1_000_000 if gpu_cap_hz else None
+    # gpuclk is refused on F966U1UES5AYJ3 while clock_mhz and max_clock_mhz read (5 Dec 2026,
+    # research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt): fall back to them.
+    mhz = {k: int(v) for k, v in re.findall(r"^(clock_mhz|max_clock_mhz) (\d+)\s*$", sec.get("GPUMHZ", ""), re.M)}
+    if gpu_cap is None and mhz.get("max_clock_mhz"):
+        gpu_cap = mhz["max_clock_mhz"]
+    if gpu_now is None and mhz.get("clock_mhz"):
+        gpu_now = mhz["clock_mhz"] * 1_000_000
     mem = {k: int(v) // 1024 for k, v in re.findall(r"(MemAvailable|SwapTotal|SwapFree):\s+(\d+) kB", sec.get("MEM", ""))}
     wall = bool(bat.get("ac_powered"))
     wireless = bool(bat.get("wireless_powered"))
