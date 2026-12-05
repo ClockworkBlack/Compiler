@@ -1,0 +1,26 @@
+d6ab59d9 Banana Native F7: automatic settings (Settings › Automatic settings, off by default)
+ca75a737 Banana Native F7: a notice at a start on a warm phone (the launcher part of report 12's governor)
+7ed953ac Banana Native F7: Keep cave walls' real cost, and the mesh arena's F7 sizes in rendering.md
+c19fe17a Banana Native F7: four live A/B sliders for Ocarina, and a 25 % foliage stop
+709dc04f Banana Native F7: battery temperature and charging state in the overlay's throttle line
+28ad837d Banana Native F7: live panel readings, and two panel A/B switches with defaults unchanged
+27a30587 Ocarina of Time: the ground mist's NaN colour written as 0 (hand port of PR #662)
+9f8f6933 vka_draw.c: uniform words read as the GPU will see them (DM_VK_RD_GW, from upstream android)
+a200a605 Banana Native F7: occlusion flips every 5 s and an opt-in zero hold
+03b79d12 Banana Native F7: mesh arenas start at 32 MiB, and one that ran out sizes them all
+5345608f Banana Native F7: the GPU clock floor follows the frame on host DCVS
+b7f8eb6a host tests: build and run t_android_pworder (PR #697's test)
+8536de2d Banana Native F7: compile less at once when the phone is short of memory
+98847981 Ocarina of Time profile: Keep cave walls recommended on with Qualcomm's driver (Banana Native F7)
+82e6a01a t_android_auto: the rule lists of PR #776 and PR #661 together
+7d8e6d0f pick 745b029c vk_android: prewarm lane still holds a known-long compute behind known-long builds outside prewarm [dm/gfx/vk_android/vka_pso.c]
+f742277a pick 2d8a13d3 vk_android: order prewarm graphics-first with a heavy-compute lane [dm/gfx/vk_android/vka_pworder.h dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_ctl.c dm/host/tests/t_android_pworder.c docs/env_switches.tsv docs/advanced_settings.tsv]
+f2a4c2f9 pick ab60de76 Qualcomm: one push with the host's own layout before the first push after a set bind [dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_draw.c docs/env_switches.tsv docs/advanced_settings.tsv]
+da4d57ca pick 1343d316 vk_android: the driver's host blocks from one arena on Qualcomm's driver (the map-limit crash) [dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_dev.c dm/gfx/vk_android/vka_hostmem.c dm/gfx/vk_android/vka_hostmem.h dm/host/tests/t_android_auto.c dm/host/tests/t_android_hostmem.c docs/env_switches.tsv docs/advanced_settings.tsv]
+fec021dd pick 7a62dac9 Vulkan replay: the frame's pipeline wait budget defaults to 100 ms [dm/gfx/vk_android/vka_pso.c docs/env_switches.tsv]
+d625604f pick 0b97da12 Vulkan replay: a frame's waits for background pipelines can share one budget (DM_VK_PSO_WAIT_FRAME_MS) [dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/advanced_settings.tsv docs/env_switches.tsv]
+d9a7935d pick f744687a Vulkan replay: a draw that later passes read waits up to 200 ms for its background pipeline instead of being skipped [dm/gfx/vk_android/vka.h dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_draw.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/advanced_settings.tsv docs/env_switches.tsv]
+f9a715e1 pick d4f981c9 Vulkan replay: a slow background pipeline saves the pipeline cache too, and a save asked inside the window waits instead of being dropped [dm/gfx/nvn/hle_nvn.c dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/env_switches.tsv]
+fac76cd1 pick 232811e2 Ocarina of Time: the occlusion split at every 3rd report, not every 4th [dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv]
+2189daeb pick 4188207a Ocarina of Time: close the Qualcomm occlusion split at every 4th report [dm/gfx/vk_android/vka_exec.c dm/games/game.py dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv docs/advanced_settings.tsv]
+picks-only tree: 7d8e6d0ff828aac439864bdcc7747e17df89e60d

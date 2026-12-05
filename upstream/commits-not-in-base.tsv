@@ -1,0 +1,197 @@
+1631b1f3d154ee8763517e6d40604aa14fdfd908	no	2026-12-04 16:10:28 +0100	Report Horizon upgrade and application error codes on Android
+dfc54a8bdc4eecbfc47f0ffe4ed45a6dce359cc4	no	2026-12-04 16:12:19 +0100	Resolve automatic IDs for Android local-wireless scans
+57b47eb5946e55df0c1b1d648bc2e18e0b2f9dbb	no	2026-12-04 16:11:06 +0100	Preserve encoded sRGB colors in Android frame generation
+0d1a0771682e283d0cd4226f651d195f40abdc2d	no	2026-12-04 16:02:32 +0100	Exercise indexed restart in the Vulkan self-test
+404f41ad318e67e0853b5058f95f0dee2128bb76	no	2026-12-04 16:00:01 +0100	Preserve direct triangle-list restart on Android Vulkan
+514bf0deac6a1b8a6445f0f1988abd8770d01888	no	2026-12-04 15:58:19 +0100	Track writes across overlapping NVN pool pages
+032fae106d1dd9bb3305a85837807542d82a16dd	no	2026-12-04 15:54:05 +0100	Port exclusive exchange, jump-table and sideways Joy-Con fixes
+c62ab9363f835d13178b6e82e4653d101b6f61bc	no	2026-12-04 15:30:41 +0100	Record Yoshi Android coverage and preserve alignment fault reports
+f14fa7758ad4dd530249f0e48001c4c2be3bdfff	no	2026-12-04 13:33:42 +0100	Recover interrupted Android shader-layer publication
+dfbe300a3cba588591b0bec97afeb8baf7224e54	no	2026-12-04 13:09:14 +0100	Fix Android shader publishing and Vulkan replay
+22baee9a07bd52ad81322e380f7efec771aa2333	no	2026-12-04 01:29:36 -0800	Make the second screen opt-in
+2b4f46d5eff9481fb1bbdc8491c4997dea11efa9	no	2026-12-04 01:23:58 -0800	Close a released pool's file only after the host maps over its range
+b80a64d9395f9cf17b52ae65e01bbd59e7ba1048	no	2026-12-03 15:41:34 -0800	Drop a second-screen launch that arrives after the game's screen stopped
+e53a432bd9f423a5023de54e7c432df57a1ef458	no	2026-12-03 10:25:51 -0800	Open the second screen only on a phone's own two panels; guard the API 33 back callback
+46ca96b938ac07641ef46d03bdd849a05f4518ba	no	2026-12-03 00:07:18 -0800	Name the second-screen switch secondScreenOn
+db9182998ad4503e9d57a826627a4eafacf5dfe4	no	2026-12-02 19:51:14 -0800	Keep the game's own black screen on a two-screen phone's other display
+54b5b91113810cf49c2d79ba5dd98cc4a8a65729	no	2026-12-03 19:05:18 -0800	Build the file-backed totals line only when it is logged
+bf57c09cb06e54650d1429c1358df5da6b1f504d	no	2026-12-03 16:04:10 -0800	Give each file-backed pool its own file, made before the pool locks
+26e2976cccb1fddd6560df46f6c4dcd8522c16c4	no	2026-12-03 10:27:16 -0800	Punch file ranges on the write-back thread too
+b707a5f6bb840fc5d4342d41a35df434563351ca	no	2026-12-02 19:50:51 -0800	Move small file-backed pools without waiting for flash on the game's thread
+03f29ab4b0eb1d9e36c84df904224dc4ba272198	no	2026-12-03 10:21:27 -0800	Keep only mismatches in class_note's seen table
+2b9cc8043b398f1ab000e6c30b0bc2fa454f2e25	no	2026-12-03 17:21:28 +0100	Support Mario Kart World 1.9.0 on Android
+4b9618737f874f7d430a58b7e30f451ce9a3c56d	no	2026-12-01 09:42:57 -0600	Android: a foreground service keeps a suspended game from being the first one the low-memory killer ends
+0d98c6981de9414a5d5b614ac1d4b4e66d50097e	no	2026-12-03 04:12:39 -0500	vk_android: the test maps also leave the span alone after a failed placed map
+c930797bed52e16ba5a185d9e0f0189fdf5cf5f6	no	2026-12-03 09:08:28 +0100	Restore Android game focus after launcher pause
+5c91bda3c1cdca86ab8fa6d60b49944f66bc5e4c	no	2026-12-02 19:47:13 -0800	Stop class_note's seen table from filling up
+3924e74c714fa54f16b74b015df585e78ea9aa60	no	2026-12-02 15:01:53 +0100	Fix cross-platform build and test regressions
+d14a37bca1d3aefcbd63fc8eaba2e7ae89af632d	no	2026-12-02 15:05:59 +0100	Log the first RomFS image read
+ebffef0cbc4d5de494838548946984a9008f37eb	no	2026-12-02 14:57:37 +0100	Fire Emblem Fortune's Weave 21:9: review fixes (movie factors once, the caves' generator, docs)
+d5aa0d1d7fecbefb219e1d9904de276bb42d288f	no	2026-12-02 13:51:07 +0100	DRAGON BALL FighterZ: the UI at taller and wider shapes from the game's own widget data
+c99fea9bb3c87240122b90dc00cf6000dd53b333	no	2026-11-26 21:22:04 +0100	vk_android: a guest release waits for a pool give-back that began just before it
+f999adb8e3142e1b51f14aa8520e936c6a86cf27	no	2026-11-25 21:07:59 +0100	DRAGON BALL FighterZ: Edit Team's portrait column and battle's hit ring stay in place at taller shapes
+7a242ac4badeb3ef61c72204e78aa453d5dd0d78	no	2026-11-24 16:08:38 +0100	DRAGON BALL FighterZ (0100A250097F0000): playable on Android, at any picture shape
+ae3071cbce2e287a95df143cf9bb1dce78e0ef76	no	2026-11-24 16:08:27 +0100	Memory pools: profile keys mem_fileback and pool_giveback, and an asynchronous give-back
+0132725fea19e9727f45815f7d1555f28a081deb	no	2026-11-27 14:03:34 +0100	Android: prefer the selected edition catalog icon
+e5b7520bc5de0757f15572c26421536dd0534f7c	no	2026-11-26 16:50:41 +0100	Exercise shared service ownership through the Android dispatcher
+4206b25c64419dea87bebe4c0d0ac14c7bce3dc1	no	2026-12-02 11:59:07 +0100	Prepare and load shaders supplied by RomFS mods
+99252ef35abc354c4aab08ed954e0fdd9f3f25c9	no	2026-12-02 11:43:41 +0100	Run library applet stand-ins on the host stack
+d3dcb3a9af92e91b0a23c6844ef855de6d5b82d4	no	2026-12-02 11:03:07 +0100	Preserve the NVN window origin through Android presentation
+f3a66ceeda869746852d58909b61662a481090ff	no	2026-12-02 11:04:12 +0100	Keep the game frame fence on generated Vulkan presents
+1a21b22f549dff4de169963d7cf8041f8ba8542d	no	2026-12-02 11:01:33 +0100	Enable Vulkan primitive restart only on supported topologies
+585936d926b459239ceaf04fbf15901efe9e6dea	no	2026-12-02 11:01:13 +0100	Follow display rotation for phone motion while playing
+a8609b4440ec157f8e1325b2596d15c9b7599b7b	no	2026-12-02 10:18:06 +0100	NVN: restore command-memory reclaim bookkeeping
+b76c2f94ca8ce555ea6eddb4e7fdbc459e9c0e79	no	2026-12-02 09:01:48 +0100	Vulkan: capture NVN transform feedback for character skinning
+ae227f1f60cde334f9e9f2d1020a9cf4ea0f8d38	no	2026-12-02 09:01:33 +0100	Vulkan: preserve GPU-written render targets across texture recreation
+4dddfa42c813298790e53f07ac169a6339a7b5d2	no	2026-12-01 18:26:52 -0500	vk_android: the placed-map test maps no longer unmap the range the driver gave back
+45d461cf8b23eea1da3d654cd8ed91a91d1b92bf	no	2026-12-02 00:08:43 +0100	Make imported compute prewarm seeds opt-in
+8a4f18226931421db206a288eae7dbac868e30cd	no	2026-12-01 23:00:13 +0100	Generate provisional Android profiles from a dump
+d01156cb384e3a6e63d41f7e110b7242a7592b1f	no	2026-12-01 23:00:06 +0100	Decode compressed shader archives during Android Prepare
+30cf8dd36888a399af6ee79ac8708dbc55fdda8a	no	2026-12-01 23:00:12 +0100	Prepare All-Stars subprograms and capture guest Vulkan shaders on Android
+7ef23c9e85664a946a195b28f0573c2d7ff271b6	no	2026-12-01 23:01:01 +0100	Import captured compute keys into Android pipeline prewarm
+a3f0226813f8daf4a2b47e2e77eac399d2ab18ca	no	2026-12-01 23:00:14 +0100	Bundle Duskbloods local online settings and regulation data on Android
+292b39a16cec7bfc3473c5788c9d731a69ac974a	no	2026-11-25 15:28:18 +0100	Fire Emblem Fortune's Weave: 21:9 and wider, and the World Map's roads at every shape
+1343d316853bb4f33822bd29e295a65ee8504d93	no	2026-12-01 09:42:10 -0600	vk_android: the driver's host blocks from one arena on Qualcomm's driver (the map-limit crash)
+3d22e1b2f57543267e57af6cf4d28ceedbcc1acf	no	2026-12-01 09:44:37 -0600	Super Mario Galaxy 1 and 2 on Android: the 1.2.0 updates' builds, bring-up status
+9d7456b0c5fd34c0040e19dc6b1c37b53eb276a1	no	2026-12-01 16:14:53 +0100	Merge pull request 'Preserve Unreal allocator constructor stores after installing the host allocator' (#775) from nx-ports/unreal-allocator-stores into android
+886dcbffb23f1e54ec10a6731d8f0922c613e9eb	no	2026-11-22 05:04:32 +0700	Game profiles: fg_* rows for frame generation, the engine choice
+bea54057cdd8e45e825762f424fe015ccaa83257	yes	2026-11-21 22:42:49 +0000	Banana Native v0.3.50: weekly releases with Stable, Hotfix and Preview update channels, save backup before updates, Qualcomm render pass crash fix, this week's pull requests
+1d6193153d0a9e7893b3ee7a92944e64eb799986	yes	2026-11-21 15:21:22 +0100	Fortune's Weave 4:3: movies are letterboxed
+bd9296267f4878462449b451f95972b75574e9bd	yes	2026-11-21 12:11:57 +0100	host/hid: a whole controller takes the supported style closest to it
+755697d5a57e4626ac7d26e15e9f23477f2a6b11	yes	2026-11-20 23:47:49 -0500	vk_android: add dedicated vkCmdBeginQuery/vkCmdEndQuery encoder opcodes
+2d091f12c60728463f1068dc181a243ae147ae34	yes	2026-11-20 12:24:03 +0100	Frame generation: the chain no larger than the picture on screen; waits bounded after a GPU hang
+88e3c5ffd90fb1cbd276a912c12c57f6ce827079	yes	2026-11-20 06:57:07 +0100	Shader layer: LayerWatch reads its folder off the main thread, so a gamepad stick no longer stays pressed for 1-2 s
+04471281ab14069c427b34def6b53c84400aa233	yes	2026-11-19 16:07:17 -0800	FSR 3.1 stand-in keeps the DLSS input colour's alpha
+ffafe237b7ddad1c335639148901c08808b05cc2	yes	2026-11-19 15:33:00 -0800	NVN2 DLSS: the debug overlay setters do nothing
+ccd1131c621e2a081e103003c68eba1811e7eee8	yes	2026-11-19 15:33:00 -0800	Vulkan: a cube slot whose texture cannot form a cube reads as zeros, noted once
+fda0755175dc6caa77ed5e6152bdd2c43cc94223	yes	2026-11-19 01:13:15 -0800	Vulkan DLSS stand-in: keep the colour's alpha in the output
+eeae863e06aab83113c9ebb707ca58be6503ab66	yes	2026-11-19 15:32:59 -0800	Frame cap at full speed for Shin'en's engine: its own frame skip
+7ce38bfff721104c7473e900cd4346919cebc35c	yes	2026-11-19 23:48:49 +0100	In-game menu as Eden's drawer, controller fixes; settings change only on A
+aac4a13e6aa335ec1c7ee53b33d47edb16514903	yes	2026-11-19 19:58:47 +0100	In-game menu: Back opens a sidebar from the left (as Eden's in-game drawer)
+4d1ee5e30f1caf7f905239de9667572ad8274ac5	yes	2026-11-19 23:58:05 +0100	Frame generation: the multiplier and target follow the screen while the game runs
+ae809777e9d1b04897e97f924924295d43819834	yes	2026-11-19 23:49:51 +0100	Frame generation: wavefront passes, quality shader set, cheap rebuilds, pacing and present fixes
+1d7e201e885e5e7665f918f66c988f7bd31e3841	yes	2026-11-19 10:04:18 -0500	hle_fs: deduplicate repeated save commit error logs per path (#506)
+213e8b6a3bf4cf072d8cc0dc98223ef501d6a6b5	yes	2026-11-19 09:11:52 -0500	feat(android): add Show startup log toggle to hide boot log on black screen (#456)
+a747ae810c1ee74b4091b7731b6656a433fa3534	yes	2026-11-19 08:26:12 -0500	fix(vk_android): pass DM_VK_RAM_SAVER level to vktl_saver_cap (issue #493)
+e62de350a413e89665c950baac025889d373bea5	yes	2026-11-19 00:52:43 -0800	NVN2: 32 vertex attributes in the recorder and the Vulkan replay
+18e1426e6c126a73cda470607319ff2baef16846	yes	2026-11-19 09:23:38 +0100	host/threads: notify same-core handoffs when peers block
+6b8215617c89593e9d0966caad8d4c4b5742e665	yes	2026-11-19 09:21:00 +0100	host/settings: Polish and Thai in the tools; a Switch 2 SDK's own language list (PR #1508)
+677f3a5cdb65e67841f38fac101cf5eb138f9cc9	yes	2026-11-19 09:16:29 +0100	host/codec: forward C Opus calls on C++ decoder objects (PR #2974)
+b41fd80af8ce909121824a38146508cc357e31a2	yes	2026-11-19 09:13:56 +0100	host/codec: hardware Opus class members bind to the software class's by guest alias (PR #2746)
+1463fee78d4230c4aced20fe43909d3867f7dec8	yes	2026-11-19 09:11:11 +0100	host/hid: IsVibrationPermitted follows the rumble setting, not a connected pad (PR #2859)
+3aa315805ba8f26086e81adb315b06620d27b4e1	yes	2026-11-18 22:01:53 -0800	A dispatch asks only for the compute pipeline it runs
+f46ad9b4e1fac5d855b46a95fdc8c04dc87fea53	yes	2026-11-18 20:37:18 -0500	Vulkan replay: a dispatch waits briefly for its compute pipeline instead of being skipped (Fortune's Weave's black sky)
+9835f37c2c22bc5a11f95006b78fb31ceb06ff47	yes	2026-11-18 05:57:26 -0800	ADPF reports against the shortest period whenever a GPU clock floor is on
+f03e6671469d42ec5d577d5dbb8e3f6d633b0b37	yes	2026-11-18 21:38:15 +0000	Banana Native v0.3.44: Pokopia native 4:3, a wider Donkey Kong Bananza camera, a GPU clock floor, a Mario Tennis Fever 30 fps cap, and community fixes
+af1ed5967cfdca16b6908bb738503c6d8b0d101f	yes	2026-11-17 20:42:07 +0000	Banana Native v0.3.43: Korean, Ukrainian, German and Italian, Screen scaling, a RAM saver Strong level, and community fixes
+14a31c5dd2b533cb63773504612cb04ea3881ae9	yes	2026-11-17 08:06:51 +0000	Banana Native v0.3.42: update kinds with a Small fix updates switch, and a stopped game code update no longer leaves Home stuck
+d54b922e665908172cde8e76383a1f041006a8db	yes	2026-11-17 06:17:21 +0000	Banana Native v0.3.41: Prepare no longer stops at "Finding the shaders", button icons are back, a better Home
+e6b6f0d07ad873536efd530b924462d2a6004401	yes	2026-11-16 20:57:55 +0000	Banana Native v0.3.40: shaders are built while you play, a Switch 2 style launcher, Ocarina of Time distance sliders
+e6643e14e67915314dcd3cf7f66a448332dc7c11	yes	2026-11-16 09:09:53 +0100	Skipped-work notice: shaders missing from the pack are not the driver's (#356)
+5e4212d1842d6596ee098ddb60b39e32f10d9f60	yes	2026-11-15 14:22:57 +0100	GPU times use a timestamp tick measured against the host clock when the driver's period is off
+3680201bb0de9ac3ffc4dc59324bf965bb750a1d	yes	2026-11-16 03:36:21 +0800	linux: aarch64 Linux host (SDL3 front end over the Android host sources)
+0fa3de18b8b72a1805d3bf4cf65cf1a457625bf4	yes	2026-11-15 21:18:10 +0000	Banana Native v0.3.26: Mario Kart World back at 60 fps and Update shaders completes (#339), Settings > Advanced
+38b8c8340b14529a82ccb39a31bb1b047de27fe3	yes	2026-11-15 18:43:44 +0000	movie: letterbox the pictures for a native-aspect variant's taller picture
+67a2da0ac654bb0958889d93dec6cf4e6d0d56c2	yes	2026-11-15 18:27:09 +0000	Banana Native 0.3.25
+55ca6e813739258bf02d348210339605a8e7e074	yes	2026-11-15 15:08:27 +0000	vka: the reserve follows the measured pressure, and the working set is never taken
+baca34936ac2b9b527f1ed3a186de2736d52d73d	yes	2026-11-15 21:56:42 +0800	vk: DM_VK_PRUNE_MS, texture cache evictions on a per-frame budget
+0ffe4110cdd2d2f92cc083b3b49524bfbece4dde	yes	2026-11-13 13:08:49 +0000	Fortune's Weave: Screen shape, the 4:3 variant laid out for any shape from 1:1 to 16:9
+974447ec1e4b8c5835a600906eb0f33d9d3ff72c	yes	2026-11-15 12:28:18 +0100	Android: the controller applet is a join screen, as on the console
+e31653bcdf1ae0d252d684ce5180e57b24ae4f99	yes	2026-11-15 13:17:04 +0100	Input: the game's SwapNpadAssignment and DisconnectNpad reach the controllers; a controller listed again keeps its player
+2c6220eb0d584840e7d2f84cd2d508e25d52c06a	yes	2026-11-15 10:42:56 +0100	Input: controllers on a player the game does not read take a free one it reads, in the order they press
+ebb5dd968251e4c88e8115aff3a0f33d98d789b9	yes	2026-11-15 09:48:31 +0100	Vulkan replay and translator: images named by the uniform buffer, buffer textures, the layer's frame history
+b29c30af445c0a4349ac0aa96b08b3407c525e05	yes	2026-11-15 09:44:51 +0100	Host: nn::pl::GetBuiltInFontDataSet; a pool moving to its file no longer doubles its RAM
+6624426f919cfd10756422727d10766a962b984b	yes	2026-11-15 09:44:49 +0100	Kirby on Android: no crashes on area loads, no stutters from segment joins
+88630b793b43e49d323030c99d3dc011825dd8ca	yes	2026-11-14 19:07:45 -0800	Mario Tennis Fever: Resolution offers 1080p, 720p and 540p
+1527bfe1f1a261c6f0c842e1e86bbb056fecea5b	yes	2026-11-15 01:55:35 +0100	Launcher: a dump whose Switch 2 Edition this app runs, and not the game, gets a card of the Edition; a Switch 1-only dump is told what it lacks
+cdb6b727e371bccde7c40c9ce17d9eb0b22c2770	yes	2026-11-14 09:51:53 -0500	Donkey Kong Bananza: layout panes fill a picture narrower than 16:9
+7b9fcfd8b8f448ae49f91c2dda769fdffc82ff94	yes	2026-11-14 18:33:48 +0000	Banana Native v0.3.24: Mario Tennis Fever and Super Mario Bros. Wonder - Switch 2 Edition, more than one user, gyro aiming, Qualcomm crash fixes for Ocarina of Time
+7601ee9bcc14c604223111aa074b48d4e2ab25d6	yes	2026-11-14 16:21:55 +0000	Android: add DualSense motion sensor input
+7daac0fbd246508067c5e63f5cbfa23bddf0a936	yes	2026-11-14 16:15:40 +0000	Banana Native: Switch 2 profiles from upstream, gyro aiming, Time of day on the Game tab, mesh compute fixes
+91a427516bc31caeef2d809e684f54388f0d5415	yes	2026-11-14 11:01:48 +0100	Vulkan replay: a gate's time stands still while the host holds the present path; the queue idle opens a gate as a CPU wait
+a4a64a03f16108634f13aba6787b64300d4d597a	yes	2026-11-13 16:44:01 -0800	fix(green): vk-depth-blit-dst a scaled depth copy into a format that is no blit destination is drawn, not blitted
+90908d5c2332933b94d03c5fa00986d793cb9140	yes	2026-11-13 16:43:53 -0800	test(red): vk-depth-blit-dst a scaled depth copy into a format that is no blit destination is drawn, not blitted
+a83d73a6ec1c7fb3f89640de59502d72535f44eb	yes	2026-11-13 02:57:34 -0800	fix(green): nvn-level-of a texture over mip levels of a live image is those levels of its image
+f6b4f0984bdd7677aafedce2c6f776f178c42e21	yes	2026-11-13 02:55:45 -0800	test(red): nvn-level-of a texture over a mip level of another is found as that level
+642b59ecd973750241efbf1251ba53ee85a1b1bc	yes	2026-11-13 04:04:03 -0800	fix(green): nvn-dpool-release a finalized descriptor pool's range in the host table is used again
+5e84e1490820716edb2f002376fcbc8a51cff417	yes	2026-11-13 04:03:49 -0800	test(red): nvn-dpool-release a finalized descriptor pool's range in the host table is used again
+c804f125c21d74b3cd35ac524d8cd6826e1073fb	yes	2026-11-13 01:56:34 -0800	fix(green): vk-img-ro-binding a shader image the shader only reads does not mark its texture GPU-written
+5d41e14b9bebf3aed87ccc01bfe3436267d2525f	yes	2026-11-13 01:55:42 -0800	test(red): vk-img-ro-binding a shader image the shader only reads does not mark its texture GPU-written
+ca0e2024c62d4253f79173a49964cf93ff54ecc5	yes	2026-11-12 02:56:25 -0800	vk: log the GPU writes a copied-back linear texture takes
+182d3918d61af3ab01dbc64b18e35593d5f689a9	yes	2026-11-12 02:29:49 -0800	vk: DM_VK_WB_FOLLOW switch and a count of copy-back follow uploads
+4449dd1975fdc07ab62e92e6a3e7ca04be404f7c	yes	2026-11-12 02:15:30 -0800	fix(green): vk-linear-wb-follow a GPU-written linear texture follows the CPU's writes after its copy-back
+54f00da2424794eb1efbcc80a2893431d8ec612a	yes	2026-11-12 02:14:59 -0800	test(red): vk-linear-wb-follow a GPU-written linear texture follows the CPU's writes after its copy-back
+1dfab8e2964a42c098fef83ac3319c7a286ab826	yes	2026-11-11 18:56:41 -0800	Host: ro::Initialize lets the threads started so far reach guest code, then waits a round trip (port of nxnative b6dbb851)
+acaca251ca1cbc45a4e02ca814c3aec358e69cca	yes	2026-11-11 18:55:20 -0800	fix(green): font-work-min a font engine with less than 512 KB of work memory runs on host memory; GetPointerToWorkBuffer gives the game's buffer back (port of nxnative b6dbb851)
+be64a7d30839beb414e52746d088a6feb4382671	yes	2026-11-11 18:54:54 -0800	test(red): font-work-min a font engine with a small work buffer runs on host memory; the game gets its buffer back
+87269442741fa689c803d060dccc341f9668aff1	yes	2026-11-11 18:54:06 -0800	NVN: a null vertex buffer bind past the 16 streams is not a [RED] line, and the red line repeats at most 8 times (port of nxnative b6dbb851)
+75b4be14ed6bc74a14454fa299c8c71a40762724	yes	2026-11-11 18:53:54 -0800	fix(green): nro-imports dm_game_imports counts the NROs' imports too: Mario Tennis Fever's main is a boot stub (port of nxnative b6dbb851)
+9ebd2a4a75d9f8ac6e85d2e4be8a5490b721da90	yes	2026-11-11 18:53:40 -0800	test(red): nro-imports an NRO's imports count for dm_game_imports, loaded or not
+9164ef7cbfc131df59a6597a9e85b4e5c9f90619	yes	2026-11-11 18:53:27 -0800	Host: dm_main_imports is named dm_game_imports (no behaviour change; NROs follow)
+2f7bf122efa611230eef20c27b35816ae3a99883	yes	2026-11-11 18:51:56 -0800	fix(green): nrr-v1 a version 1 NRR's hash table is read at +0x4c0 and +0x4c4 (port of nxnative b6dbb851)
+2ab6b00ce98835aee5dec3a13e85cea27a38ebeb	yes	2026-11-11 18:51:45 -0800	test(red): nrr-v1 a version 1 NRR registers the hash table at +0x4c0 and +0x4c4
+dc7c4203cee1a4784afb751a8ea8abce6b31acd3	yes	2026-11-14 10:05:47 +0000	Banana Native v0.3.23: no start-up freezes from GPU setup (#251), Time of day setting
+2dfabc79ebec4a8cae9e536837bd8bf4b040af60	yes	2026-11-14 08:33:16 +0100	Mac host builds again; the heap and address region checks size a Switch 2 Edition's memory
+328301a24c3f3c71ce059b35f21ada2deb9b6e22	yes	2026-11-14 11:01:48 +0100	Vulkan replay: a gate's time stands still while the host holds the present path; the queue idle opens a gate as a CPU wait
+c3fb85b27ab5a2aaf3e11f1420eecceff2f5fcb4	yes	2026-11-14 11:01:48 +0100	nn::codec: a refused packet is flow control; packets queue apart from the decoded pictures
+02d081a27e803ab0244e16e72bdc82b3a3619e6e	yes	2026-11-14 11:01:48 +0100	Vulkan replay: NVN's min / max sampler reduction, instead of averaging
+2841562afed4be711ce18c7996e7de3dfd7813c0	yes	2026-11-14 10:54:43 +0100	fs Unmount: a no-op again with one user; a freed save entry is taken by the next save mount
+49faa4e9533fb4fd9e5dac77a498cb9d103b0f30	yes	2026-11-14 02:28:05 +0100	Switch 2 Edition support: program 1 beside the game, its own pack, one save
+ec0efec804f79f41fc27b9aa71b48347e1825d8c	yes	2026-11-14 02:26:03 +0100	Game metadata from a dump folder's control data: icon, display version, publisher
+f2b25b7c57d5654aa2bcc798d364d2ff7e149443	yes	2026-11-14 02:24:17 +0100	Dump folders: every dump tool's layout, and another program's folder
+4299044a967db90518f1d24ee93e9a647a46d841	yes	2026-11-14 09:45:58 +0000	Banana Native v0.3.22-test1: the Vulkan device and the audio port list are no longer made on the UI thread (Exynos Xclipse ANR, #251)
+d8b321792a11217ddba88c557b491ca5c732acf7	yes	2026-11-14 09:05:36 +0100	Users: more than one user, each with a save of its own; Settings › Users and the user selector
+a7a20a002f346f4593ee4169e6afdb9d0550a06b	yes	2026-11-14 07:43:31 +0100	Android: a time-of-day setting for the game's clock
+aa057e5f2caf29c39f2b12a143f318c7dd371441	yes	2026-11-14 02:42:53 +0100	Android 13: the release page no longer crashes the app (Matcher.appendReplacement/appendTail with a StringBuilder need API 34)
+7d87fb80bf021e8f052af1600fbdb728b2d2ac7c	yes	2026-11-13 20:54:11 +0000	Banana Native v0.3.21: Donkey Kong Bananza and Mario Kart World on wide and square screens (experimental), game list as square tiles with controller focus, community PRs
+7c27b64a5e9b29bd5091159c852d12b936de7d84	yes	2026-11-13 19:06:04 +0100	dumps in the console's layout (program/0, add-on data patches, cnmt checks); dump_layout.py
+2b23d1f740b3791faabebe896e23c3ad8f86c0e2	yes	2026-11-13 19:06:00 +0100	android: ship the button-icon font beside the bundled font, its letters from Noto Sans
+5bfe15d8f6046202cf5f6c5bac0d777794f849c7	yes	2026-11-13 19:05:58 +0100	android: list the base, updates and DLC under Game files on the game page
+40f9da6f4c235f1e0550ded1e7de72193cdc91a1	yes	2026-11-12 17:40:52 -0500	android: add opt-in build-gated Pokopia world camera aspect
+4dd8a1aa3301328b8c1cf04b88cfa811c56e5ec2	yes	2026-11-13 03:29:45 +0700	Fire Emblem Fortune's Weave: Resolution, Upscaling quality and Graphics quality in the launcher
+f70b4892716e55f2bfd15c1fb19e5008cc45150d	yes	2026-11-13 03:29:45 +0700	Fire Emblem Fortune's Weave: the render target pool sized at load for the starting resolution setting
+ddf5acc8c557d0cadc49808d2a14d914e1770c3a	yes	2026-11-13 03:29:45 +0700	Render configurations: output, render scale and graphics quality written by the host (render_cfg), for Fire Emblem Fortune's Weave
+e5b2affd70407f75440803c5245ed1bf37eaf576	yes	2026-11-13 03:29:44 +0700	NVN pool census: a high-water mark per pool, and a red line for a buffer or texture placed outside its pool
+564df7106847d7945dc0b388e977e61cccf0bb41	yes	2026-11-12 11:59:28 +0700	Fire Emblem Fortune's Weave: a smaller memory total reported on devices with 12 GB of RAM or less
+848019b32761dc5fde3810c296812f81b7cf068c	yes	2026-11-12 01:13:15 +0700	Fire Emblem Fortune's Weave: smaller placed parts and an image cache ceiling on devices with 12 GB of RAM or less
+af2910d1b20f0a4300fbe38f04d3f44b787614a7	yes	2026-11-13 12:40:27 +0000	Banana Native v0.3.20: Ocarina of Time on wide and square screens (experimental, Screen shape), Screen rotation, full-page release notes with pictures
+c75435b8e8f837e5ee0a99b2041392ef76accff1	yes	2026-11-13 10:57:25 +0000	Banana Native v0.3.15: no crash at start with many .nup games, Donkey Kong Bananza speed fix, bundled font, Ocarina of Time cave walls option
+e637feba1efcb1d8b34c731b328b0d0e894912af	yes	2026-11-12 17:40:52 -0500	android: add per-profile Link Play join settings
+2b5d04ef3d7e28e892cb5f974e2b62d9ef6189fe	yes	2026-11-12 17:40:52 -0500	android: add optional native Link Play host transport
+881cf986b679ccf9b261e9b2d4171627834bf743	yes	2026-11-13 03:12:11 +0500	Split Zelda's counted depth passes on Qualcomm Vulkan
+849d2fb36cda0add16a0dc5e3689ac8928538aa1	yes	2026-11-12 21:02:32 +0000	Banana Native v0.3.14: Ocarina of Time sound back, its dynamic resolution works, one Resolution setting
+27c5d8c5acd74f1b8f67ff5d4e1e6641880a1f06	yes	2026-11-12 21:03:05 +0700	Frame generation: copy a window texture that shares an image of another format in its own format
+624c267e0bad0cd1180f71d867097bef92dede5b	yes	2026-11-12 12:38:08 +0000	Banana Native v0.3.13: Polish and Thai, a new game page, recommended settings, Ocarina of Time on Qualcomm
+b39bf8b56003b27f88d4e0734ea4d7a073374c92	yes	2026-11-12 06:30:51 +0000	Banana Native v0.3.12: mesh draws through compute, Star Fox, Ocarina of Time foliage and options
+cf24701ce3a115e7b778b491c1773118aae65a0e	yes	2026-11-11 23:40:05 +0000	Android: ask for the audio focus again after a permanent loss, so the sound comes back on the return
+28a3ccb8fbab1872a2f2e6267e0dd0e463412c51	yes	2026-11-12 01:08:53 +0500	Offer lower vegetation detail in Ocarina of Time
+2fab06340455518f4c57fbf28b4a1dc504c8af3a	yes	2026-11-11 14:02:08 +0500	Add opt-in Ocarina resolution, texture pool, and timing patches
+53a21479238d1ab389a093f35d9d62ffb8d787fd	yes	2026-11-11 20:00:37 +0000	FSR 3.1: a Sharpness slider, RCAS 0.5 by default
+2a935f9d808b6e92e352a0125c6f21b41225d5b5	yes	2026-11-11 01:05:37 +0100	The UBWC hint's line is logged at device creation: the driver is opened before the game's log is, and its lines were lost
+1cd445f26d4fad79e042c3142a3af26bafb41cc4	yes	2026-11-10 20:57:37 +0100	Turnip on an Adreno 740 gets the UBWC flag hint the system driver uses, so the picture no longer flickers while Android composites
+f3115ad63f910b75d6306f194eebf581fe8808c1	yes	2026-11-11 20:28:01 +0100	Ocarina of Time: Game settings option "Speedhack: Turn off hidden layers (experimental)": two layers later drawing covers are not drawn
+732f3a63e91f103638909058e6fd208e4a6d4526	yes	2026-11-12 02:15:46 +0700	Fire Emblem Fortune's Weave: Game resolution selects docked or handheld output
+a4bb9638694c5ec6018840b973e4158c2923e5c4	yes	2026-11-11 19:03:03 +0000	FSR 3.1: wave-free pyramids off Turnip, device checks before setup, pinned shader rebuild
+9ecc1f83446e0dad5ad7b86c52b23eb29bbe616b	yes	2026-11-11 11:42:55 +0100	The present waits until no gate is pending: Turnip held its copy back while Android showed the image (tearing, frames out of order)
+49fa341d4905b7397cb6e1799b46ffc185473fbe	yes	2026-11-11 17:59:04 +0000	Banana Native v0.3.11: Ocarina of Time memory crash fix, faster pipelines in Castle Town, Hold 60 fps, Prepare progress
+854e04339b086267f12abdef0a51f1918adf75d9	yes	2026-11-11 16:10:29 +0000	DLSS stand-in: FSR 3.1 as a fourth Upscaler mode (DM_VK_DLSS=4)
+3b8f190a48dbd51ab5e9fc94330e48bed25ad2cb	yes	2026-11-11 15:31:12 +0000	Native aspect variants: Fire Emblem Fortune's Weave in native 4:3 (Game settings › Aspect ratio)
+3c85e095d867d3e2ce4764ee764fd866ca80506f	yes	2026-11-11 12:49:43 +0000	Banana Native v0.3.1: Fire Emblem Fortune's Weave, memory-map crash fix, 12 GB memory, foldable inner screen, Pokopia frame cap
+5a0ee9c9af3a7df7cfddcf0053534fc979044b78	yes	2026-11-11 08:36:17 +0100	Large never-written color images share zeroed memory again on Turnip: Mario Kart World races on a 12 GB device
+99780cae5073b8ec480cb45e30dc48e0ac859011	yes	2026-11-11 08:36:12 +0100	The ctl stats break the images down by content and by why the cache keeps them
+a9f8242f66b7e239e624141b5be0f092b9dfa0e4	yes	2026-11-11 08:36:07 +0100	Soft textures can leave out up to three levels (DM_VK_TEX_SOFT_LEVELS), and a texture started at level 2 or 3 is tracked as soft
+483ce24aca913a03c7d35c526335bf3d6091115b	yes	2026-11-11 08:36:02 +0100	The texture cache holds or shrinks under memory pressure, and keeps an eighth of RAM free on 12 GB devices
+47551cfb065fd8f7ee4c64bb132f242ca1ea8d09	yes	2026-11-11 11:40:18 +0700	android: the Upscaler row offers the DLSS stand-in's modes, with Motion clarity and Temporal sharpness
+86d75790abfb84c010e3478c7e7b3a1a67c3dfdc	yes	2026-11-11 11:25:53 +0700	vka: Snapdragon GSR2 3-pass for the DLSS stand-in, its default
+b4340fd168320367adb3b20389c74d0da81e1096	yes	2026-11-11 03:13:27 +0700	movie: frame-parallel dav1d for a profile's AV1 movies, NEON md_rgba, dav1d's arm64 assembly
+e3f119d5b727a11f01ec0a6726a2c4981788913c	yes	2026-11-11 03:12:53 +0700	vka: a stand-in for NVN2's DLSS: FSR 1 and bilinear
+f48ecff867480a739f7c4f7770baf59a92398fbc	yes	2026-11-11 08:44:14 +0700	vka: rendering fixes and Qualcomm driver gates for Fire Emblem Fortune's Weave
+49bc57039d8af403bb3bfdf54e877c95c455ed16	yes	2026-11-11 03:13:32 +0700	host: frame-rate target by its readers, display buffer size, SDK 22.2.0 node area
+65745297813d5b7dbd8f12e3e48637da50196d11	yes	2026-11-10 18:57:46 +0000	Banana Native v0.3.0: Ocarina of Time full speed at 30 fps, Mario Kart World frame rate cap, in-game panel in tabs with controller support, live resolution
+66d823010ae65dcf0e872e7ebc58001b767d4315	yes	2026-11-10 17:46:22 +0100	Android launcher: pages get their side margins and width limit on Android 13 and 14 too
+10ca50de058bf87384143552aa685416d04f4b7a	yes	2026-11-10 17:44:12 +0100	Update android/app/src/main/java/dev/nxnative/android/GameActivity.java
+ad509ad89d90d98c1b873606ec2bcf71a621b4d0	yes	2026-11-10 16:11:27 +0000	Banana Native v0.2.9: Ocarina of Time at 30 fps, dark frames and memory fixed, SGSR and FSR upscalers, frame limit per game
+c8d219eda9de7ab41267b9a2694402fea0330af8	yes	2026-11-10 15:30:11 +0100	Dev tools for Donkey Kong Bananza: position bookmarks and teleport, with the build and offsets in the game's profile
+356b9dd8c8c012bb24739fbef475b210409ae33c	yes	2026-11-10 15:24:14 +0100	GS fill: a reference entry for the hang, a line in Bananza's notes, and a t_android_spvpatch case
+4edb038b878a52e513f993ae6927555b66ced6fd	yes	2026-11-10 15:17:16 +0100	Dev tools: the Donkey Kong Bananza parts go to a PR of their own; the failed SPIR-V override line starts with [RED], and DM_VK_SPV_OVERRIDE is restart only
+7ea6a966e4be51d5e2ac0be08543ff44c036e447	yes	2026-11-10 08:30:27 +0000	Banana Native v0.2.8: Ocarina of Time's black walls fixed, AV1 movies fall back to dav1d, RAM saver, Storage cleanup, ADB control switch
