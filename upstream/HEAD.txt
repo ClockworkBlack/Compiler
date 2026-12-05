@@ -1,0 +1,1 @@
+upstream android: f906fa0ba95f1b5ba63d08f42e15e7a2d85cdec9 Fri Dec 4 16:40:56 2026 +0100 Merge pull request 'Update the vendored Ryujinx translator with five Ampere fixes' (#839) from android-fixes/upstream-ampere-dec04 into android

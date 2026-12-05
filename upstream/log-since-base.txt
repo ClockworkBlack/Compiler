@@ -1,0 +1,1846 @@
+=== 1631b1f3d154ee8763517e6d40604aa14fdfd908
+Date: Fri Dec 4 16:10:28 2026 +0100
+Author: Wick3dPhant0m
+
+Report Horizon upgrade and application error codes on Android
+
+
+ dm/host/err_code.h                   | 15 +++++++++++++++
+ dm/host/hle.h                        |  2 ++
+ dm/host/hle_fs.c                     | 12 ++++++------
+ dm/host/hle_offline.c                | 21 ++++++++++++++++++---
+ dm/host/tests/Makefile               |  5 +++++
+ dm/host/tests/t_err_code.c           | 16 ++++++++++++++++
+ dm/host/tests/t_net_coop.c           |  1 +
+ dm/host/tests/t_server_environment.c |  1 +
+ 8 files changed, 64 insertions(+), 9 deletions(-)
+=== dfc54a8bdc4eecbfc47f0ffe4ed45a6dce359cc4
+Date: Fri Dec 4 16:12:19 2026 +0100
+Author: Wick3dPhant0m
+
+Resolve automatic IDs for Android local-wireless scans
+
+
+ dm/host/hle_offline.c      | 37 +++++++++++++++++++++++++++++++++++--
+ dm/host/tests/t_net_coop.c |  8 ++++++++
+ 2 files changed, 43 insertions(+), 2 deletions(-)
+=== 57b47eb5946e55df0c1b1d648bc2e18e0b2f9dbb
+Date: Fri Dec 4 16:11:06 2026 +0100
+Author: Wick3dPhant0m
+
+Preserve encoded sRGB colors in Android frame generation
+
+
+ dm/gfx/vk_android/vka_framegen.c | 77 ++++++++++++++++++++++++++++++++++------
+ 1 file changed, 66 insertions(+), 11 deletions(-)
+=== 0d1a0771682e283d0cd4226f651d195f40abdc2d
+Date: Fri Dec 4 16:02:32 2026 +0100
+Author: Wick3dPhant0m
+
+Exercise indexed restart in the Vulkan self-test
+
+
+ dm/gfx/vk_android/vka_selftest.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+=== 404f41ad318e67e0853b5058f95f0dee2128bb76
+Date: Fri Dec 4 16:00:01 2026 +0100
+Author: Wick3dPhant0m
+
+Preserve direct triangle-list restart on Android Vulkan
+
+
+ dm/gfx/vk_android/vka_draw.c         | 20 +++++++++++++++++++-
+ dm/gfx/vk_android/vka_prim_restart.h | 17 +++++++++++++++++
+ 2 files changed, 36 insertions(+), 1 deletion(-)
+=== 514bf0deac6a1b8a6445f0f1988abd8770d01888
+Date: Fri Dec 4 15:58:19 2026 +0100
+Author: Wick3dPhant0m
+
+Track writes across overlapping NVN pool pages
+
+
+ dm/gfx/nvn/nvn_dirty.c | 129 +++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 108 insertions(+), 21 deletions(-)
+=== 032fae106d1dd9bb3305a85837807542d82a16dd
+Date: Fri Dec 4 15:54:05 2026 +0100
+Author: Wick3dPhant0m
+
+Port exclusive exchange, jump-table and sideways Joy-Con fixes
+
+
+ dm/host/hle_hid.c     | 23 +++++++++++++++++++++--
+ dm/host/loader.c      |  8 ++++++++
+ dm/host/tests/t_hid.c |  5 ++++-
+ 3 files changed, 33 insertions(+), 3 deletions(-)
+=== c62ab9363f835d13178b6e82e4653d101b6f61bc
+Date: Fri Dec 4 15:30:41 2026 +0100
+Author: Wick3dPhant0m
+
+Record Yoshi Android coverage and preserve alignment fault reports
+
+Add the pause-menu shader observed on the AYN Thor to the selected set. Record Turnip gameplay and save reload, and keep the Android bring-up warning for the Qualcomm crashes. Check that the faulting operand is readable before emulating an unaligned atomic so the host can report the original fault.
+
+
+ dm/host/crash.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+=== f14fa7758ad4dd530249f0e48001c4c2be3bdfff
+Date: Fri Dec 4 13:33:42 2026 +0100
+Author: Wick3dPhant0m
+
+Recover interrupted Android shader-layer publication
+
+
+ .../main/java/dev/nxnative/android/LayerDir.java   | 40 +++++++++++-
+ .../main/java/dev/nxnative/android/LayerWatch.java |  1 +
+ dm/gfx/vk_android/vka_shlib.c                      | 72 ++++++----------------
+ dm/gfx/vk_android/vka_shlib.h                      |  2 -
+ dm/gfx/vk_android/vka_spvpatch.c                   | 37 ++++++++---
+ dm/host/tests/t_android_shlib.c                    |  2 +-
+ dm/host/tests/t_android_spvpatch.c                 | 26 ++++++++
+ 7 files changed, 113 insertions(+), 67 deletions(-)
+=== dfbe300a3cba588591b0bec97afeb8baf7224e54
+Date: Fri Dec 4 13:09:14 2026 +0100
+Author: Wick3dPhant0m
+
+Fix Android shader publishing and Vulkan replay
+
+Publish complete shader results and keep active library and pipeline data alive across incremental updates. Fix Vulkan transfer bounds, index scratch usage, texture view lifetime, non-uniform compute texture indexing, and occlusion query retirement. Use POSIX save locks on Android removable storage.
+
+Validated the affected paths on the AYN Thor with Qualcomm and Turnip drivers. Record the remaining Fast Fusion race-load hang and texture diagnostics in the game notes.
+
+
+ .../java/dev/nxnative/android/GameActivity.java    |   3 +-
+ .../main/java/dev/nxnative/android/LayerDir.java   |   2 +-
+ .../main/java/dev/nxnative/android/LayerGuard.java |  14 +-
+ .../java/dev/nxnative/android/LayerPending.java    |  38 ++-
+ dm/gfx/vk_android/vka.h                            |   9 +-
+ dm/gfx/vk_android/vka_bind.c                       |   2 +-
+ dm/gfx/vk_android/vka_bind.h                       |   1 +
+ dm/gfx/vk_android/vka_dev.c                        |  15 +-
+ dm/gfx/vk_android/vka_draw.c                       |  16 +-
+ dm/gfx/vk_android/vka_exec.c                       |  77 ++++--
+ dm/gfx/vk_android/vka_pso.c                        | 259 ++++++++++++++++++---
+ dm/gfx/vk_android/vka_shader.c                     | 120 +++++++---
+ dm/gfx/vk_android/vka_shlib.c                      | 109 ++++++++-
+ dm/gfx/vk_android/vka_shlib.h                      |   3 +
+ dm/gfx/vk_android/vka_spvpatch.c                   |  67 ++++++
+ dm/gfx/vk_android/vka_spvpatch.h                   |   3 +
+ dm/gfx/vk_android/vka_t2tpath.h                    |  12 +
+ dm/gfx/vk_android/vka_tex.c                        | 138 ++++++++---
+ dm/host/save_sync.c                                |  85 +++++--
+ dm/host/save_sync.h                                |   2 +-
+ dm/host/tests/t_android_shlib.c                    |  47 +++-
+ dm/host/tests/t_android_spvpatch.c                 |  29 +++
+ dm/host/tests/t_android_t2tpath.c                  |   7 +
+ dm/host/tests/t_save_sync.c                        |   4 +-
+ 24 files changed, 889 insertions(+), 173 deletions(-)
+=== 22baee9a07bd52ad81322e380f7efec771aa2333
+Date: Fri Dec 4 01:29:36 2026 -0800
+Author: mleo2003
+
+Make the second screen opt-in
+
+SecondScreenActivity now opens only with DM_SECOND_SCREEN=1 (a phone's
+own two panels) or 2 (any other display). Unset or 0 leaves the other
+screen to the system. The handoff at Home is not fully under control
+yet: the second screen's launch moves the focus to its display until
+takeFocus() returns it (89-113 ms on the Thor), and a Home press
+in that window goes to the other display's home while the game stays
+on top. The switch gets an advanced row in Settings > Advanced ("Game
+holds the other screen"), so players with the #81 kills can turn it on
+for every game or for one game.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ android/app/src/main/java/dev/nxnative/android/GameActivity.java | 4 ++--
+ .../src/main/java/dev/nxnative/android/SecondScreenActivity.java | 9 +++++----
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+=== 2b4f46d5eff9481fb1bbdc8491c4997dea11efa9
+Date: Fri Dec 4 01:23:58 2026 -0800
+Author: mleo2003
+
+Close a released pool's file only after the host maps over its range
+
+A release of guest memory under a file-backed pool cut its pieces and
+queued the close of a file with no piece left before hle_svc.c mapped
+fresh memory over the range. The range's MAP_SHARED mapping holds the
+unlinked file too, so when the worker closed first, the host's mmap
+dropped the last reference, and the file's blocks and page cache were
+freed on the releasing thread. Such a file's descriptor now waits in
+g_fbrel until guest_release has mapped over the range; it then calls
+dm_gfx_guest_released (weak no-op in hle_svc.c), which queues the
+close on vk-fbwrite. On a failed give-back the close is queued too: the
+range then holds the file until a later map over it. A placement or a
+finalize replaces the range before its close is queued, as before.
+
+On the Thor's /data (f2fs), a 128 MiB pool written through its mapping
+and written back, median of 8: closed first, the map over the range
+took 27.0 ms (5.6 ms with the pages dropped from the page cache); with
+the map first it took 7.1 ms (0.08 ms) and the close 33.9 ms (16.7 ms)
+on the worker.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ dm/gfx/vk_android/vka_mem.c | 42 ++++++++++++++++++++++++++++++++++--------
+ dm/host/hle_svc.c           |  7 +++++--
+ 2 files changed, 39 insertions(+), 10 deletions(-)
+=== b80a64d9395f9cf17b52ae65e01bbd59e7ba1048
+Date: Thu Dec 3 15:41:34 2026 -0800
+Author: mleo2003
+
+Drop a second-screen launch that arrives after the game's screen stopped
+
+close() finishes only an activity that has reached onCreate(). If Home
+stops the game between the launch request and onCreate(), the late
+activity used to stay on the other display and could call takeFocus(),
+bringing the stopped game forward. open() now marks the screen wanted and
+close() clears it; onCreate() and onTopResumedActivityChanged() accept
+the activity only while it is wanted and the game's screen is started.
+
+takeFocus() now also needs the game resumed, not just started. Home
+pauses the game at once but stops it (and closes the other screen) about
+0.5 s later; a touch on the black screen in that gap called takeFocus()
+on the paused game, and on the Thor only Android's background-start rule
+kept it from coming forward.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ .../java/dev/nxnative/android/GameActivity.java    |  5 +++++
+ .../dev/nxnative/android/SecondScreenActivity.java | 25 ++++++++++++++++------
+ 2 files changed, 24 insertions(+), 6 deletions(-)
+=== e53a432bd9f423a5023de54e7c432df57a1ef458
+Date: Thu Dec 3 10:25:51 2026 -0800
+Author: mleo2003
+
+Open the second screen only on a phone's own two panels; guard the API 33 back callback
+
+Review on #816:
+- onCreate() called getOnBackInvokedDispatcher() and
+  registerOnBackInvokedCallback() on every API level. Both are API 33.
+  They now run on Android 13 and later only; older versions reach the
+  existing onBackPressed() override, which does nothing.
+- open() took the first other display that allowed the launch, which
+  could be a monitor on HDMI or USB-C. It now opens by itself only when
+  the game's display and the other one are both built in
+  (Display.getType() == TYPE_INTERNAL, read by reflection: it is hidden
+  but @UnsupportedAppUsage in Android 13). DM_SECOND_SCREEN=2 takes any
+  other display. A display left to the system is logged once a run.
+
+On an AYN Thor both panels report TYPE_INTERNAL ("Built-in Screen"
+display 0, "Screen-2" display 4). DeviceProductInfo did not help:
+connectionToSinkType is 0 (unknown) for both.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ .../java/dev/nxnative/android/GameActivity.java    |  8 +++---
+ .../dev/nxnative/android/SecondScreenActivity.java | 32 ++++++++++++++++++----
+ 2 files changed, 30 insertions(+), 10 deletions(-)
+=== 46ca96b938ac07641ef46d03bdd849a05f4518ba
+Date: Thu Dec 3 00:07:18 2026 -0800
+Author: mleo2003
+
+Name the second-screen switch secondScreenOn
+
+#709 adds a GameActivity field named secondScreen (its SecondScreen
+presentation). With this PR's boolean of the same name, the two don't
+compile together, although git merges them without a conflict. The
+switch is now secondScreenOn, so the two can go in in either order.
+Checked by building both PRs together and running them on an AYN Thor.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ android/app/src/main/java/dev/nxnative/android/GameActivity.java | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+=== db9182998ad4503e9d57a826627a4eafacf5dfe4
+Date: Wed Dec 2 19:51:14 2026 -0800
+Author: mleo2003
+
+Keep the game's own black screen on a two-screen phone's other display
+
+On an AYN Thor (two screens, 12 GB), lmkd's critical-pressure sweep kills
+down to adj 50. That takes the bottom screen's launcher (Argosy, launcher3
+or Cocoon as SECONDARY_HOME). Android starts that home again, it takes the
+focus, and the game on the top screen drops to about adj 100 and is the
+next kill. Every Mario Kart World kill but one on 14-16 Nov 2026 went this
+way, and #81 reports the same on another Thor. A touch on the bottom
+screen moves the focus the same way.
+
+SecondScreenActivity is the game's own black activity on the other
+display. GameActivity opens it when the host starts and after a return
+from the background, so the sweep finds no home there to restart. After a
+touch on that screen it hands the focus back to the game.
+DM_SECOND_SCREEN=0 (env.txt or the game's lines) leaves the other display
+to the system.
+
+Checked on the Thor: four whole Mushroom Cups with Argosy as the bottom
+screen's home, two of them through forced memory bursts of 0.9 and 1.2 GB,
+and the game kept adj 0 (16 Nov 2026). Donkey Kong Bananza on Turnip,
+with and without the change: the game had the focus back 16 ms after a tap
+on the bottom screen, and a root SIGKILL of Argosy brought nothing back
+over the game. The finding is in docs/reference/memory.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ .../java/dev/nxnative/android/GameActivity.java    |  19 ++++
+ .../dev/nxnative/android/SecondScreenActivity.java | 107 +++++++++++++++++++++
+ dm/gfx/vk_android/vka_replay.c                     |   2 +-
+ 3 files changed, 127 insertions(+), 1 deletion(-)
+=== 54b5b91113810cf49c2d79ba5dd98cc4a8a65729
+Date: Thu Dec 3 19:05:18 2026 -0800
+Author: mleo2003
+
+Build the file-backed totals line only when it is logged
+
+fb_line() reads the blocks of every pool's file, one fstat each, since
+each pool has its own file. A move and a release built it every time,
+under g_fbmu, though they log it only for the first 8, every 64th and
+failures. In Donkey Kong Bananza on the Thor (Turnip) that took a
+move's time outside the copy and the file from 0.10 to 0.47 ms as the
+files went from 50 to 300, and held g_fbmu as long. Built only for a
+line that is logged, it stays at 0.04-0.06 ms; the 241 level-load moves
+took 0.31 ms (median) against 0.60 before and 0.29 with the shared file.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ dm/gfx/vk_android/vka_mem.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+=== bf57c09cb06e54650d1429c1358df5da6b1f504d
+Date: Thu Dec 3 16:04:10 2026 -0800
+Author: mleo2003
+
+Give each file-backed pool its own file, made before the pool locks
+
+Review of #818: the write-back thread punched the one shared file while
+dm_gfx_pool_fileback reserved the next pool's range in it under g_pl and
+g_fbmu. On f2fs a punch holds the inode and invalidate locks, so a release
+followed at once by a new pool's move waited for the punch, and so did every
+pool operation behind g_pl.
+
+Each pool now gets its own unlinked file, opened and given its blocks
+(vkfb_open, vkfb_alloc) before g_pl and g_fbmu are taken. Table pieces carry
+their file's descriptor. A cut punches a piece's range while its file still
+has other pieces; a file with none left is closed on the write-back thread,
+which frees its blocks. A finalize keeps the pieces it is moving back in
+view (g_fbfly), so a release meanwhile punches their file instead of
+closing it.
+
+The move's write-back start is queued under g_fbmu, so a punch or close
+queued by a later release comes after it. A close waits for queue room
+instead of running in place, since the calls queued before it still use the
+descriptor.
+
+On the Thor's /data, a pool released and the next moved at once took
+2.0 / 13.5 / 43.2 ms (median of 8; 2, 16 and 48 MiB) against
+4.3 / 18.6 / 59.7 ms with the shared file.
+
+memory.md now describes the 256-entry queue, the in-place fallback, the
+deferred punches and closes, and the per-pool files.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ dm/gfx/vk_android/vka_fileback.h   |  15 ++--
+ dm/gfx/vk_android/vka_mem.c        | 175 ++++++++++++++++++++++++-------------
+ dm/host/tests/t_android_fileback.c |  19 ++--
+ 3 files changed, 132 insertions(+), 77 deletions(-)
+=== 26e2976cccb1fddd6560df46f6c4dcd8522c16c4
+Date: Thu Dec 3 10:27:16 2026 -0800
+Author: mleo2003
+
+Punch file ranges on the write-back thread too
+
+Review on #818: a small move now leaves its pages dirty, and a punch over
+dirty pages writes them first on ext4 (ext4_punch_hole), so a pool
+finalized, released or placed over soon after its move waited for flash
+on the thread that did it, often the game's own.
+
+Every punch now goes to the vk-fbwrite thread, in order with the
+write-back starts (queue of 256; when it is full the punch runs in place,
+as before). File offsets are never handed out twice (vkfb_alloc only
+grows the file), so a punch that runs later cannot meet another pool's
+bytes: it only gives the disk space back later. The status line counts
+the punches on the thread, their time and the longest, and those done in
+place.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ dm/gfx/vk_android/vka_mem.c | 50 ++++++++++++++++++++++++++++++---------------
+ 1 file changed, 34 insertions(+), 16 deletions(-)
+=== b707a5f6bb840fc5d4342d41a35df434563351ca
+Date: Wed Dec 2 19:50:51 2026 -0800
+Author: mleo2003
+
+Move small file-backed pools without waiting for flash on the game's thread
+
+With RAM saver on, Mario Kart World froze for 284-371 ms at the same point
+of race 4 of every Mushroom Cup on an AYN Thor. There the game finalizes a
+62 MB texture pool and makes a new one on its gear::gf thread. Perfetto and
+simpleperf (block:block_rq_issue with stacks) traced the freeze to the new
+pool's move into the file. The move ended with vkfb_drop's waited
+sync_file_range of the copied range, and dm_gfx_pool_fileback then started
+a write-back of the whole range. Both ran on the game's thread, which
+issued 637 synchronous writes and sat 96 ms in blk_mq_get_tag while the
+flash queue was full.
+
+- A move that copies less than VKFB_DROP (64 MiB) now keeps its copies in
+  the page cache: at most 64 MiB more RAM while the copy lasts. Larger
+  moves still drop every 64 MiB, as before.
+- The write-back start after each move (sync_file_range with
+  SYNC_FILE_RANGE_WRITE) runs on a new "vk-fbwrite" thread. If that thread
+  did not start or its queue of 32 is full, the move starts it itself.
+
+On the Thor, the long frame at the pool swap went (whole cups, none over
+120 ms there), and a Perfetto trace showed vk-fbwrite doing the flash
+writes. Donkey Kong Bananza's 12 file-backed moves after Continue: slowest
+3.0 ms, against 21.5 ms before. t_android_fileback (NDK build, run on the
+Thor): ok. The finding is in docs/reference/memory.md.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ dm/gfx/vk_android/vka_fileback.h | 13 ++++++++-----
+ dm/gfx/vk_android/vka_mem.c      | 26 +++++++++++++++++++++++++-
+ 2 files changed, 33 insertions(+), 6 deletions(-)
+=== 03f29ab4b0eb1d9e36c84df904224dc4ba272198
+Date: Thu Dec 3 10:21:27 2026 -0800
+Author: mleo2003
+
+Keep only mismatches in class_note's seen table
+
+Review on #817: after 3,072 matching keys the table took no more, so the
+first real mismatch was dropped too. The table now holds only the keys it
+logged, at most 64, so a lookup walks no more than those, and the 64-line
+limit stays. The texture's class is checked first, from
+vka_tex_id_class_rec's cache.
+
+A key is now logged when any texture bound there is of another class.
+Before, only the first texture seen at a key was checked.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ dm/gfx/vk_android/vka_draw.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+=== 2b9cc8043b398f1ab000e6c30b0bc2fa454f2e25
+Date: Thu Dec 3 17:21:28 2026 +0100
+Author: Wick3dPhant0m
+
+Support Mario Kart World 1.9.0 on Android
+
+
+ dm/host/android/mkw_wide.c | 13 +++++++++----
+ dm/host/tests/t_mkw_wide.c | 10 +++++-----
+ 2 files changed, 14 insertions(+), 9 deletions(-)
+=== 4b9618737f874f7d430a58b7e30f451ce9a3c56d
+Date: Tue Dec 1 09:42:57 2026 -0600
+Author: Clay Townsend
+
+Android: a foreground service keeps a suspended game from being the first one the low-memory killer ends
+
+A game left in the background is suspended, but its process keeps all its
+memory: Ocarina of Time on an AYN Odin 3 (16 GB) held 9.5 GB with what it
+had in swap. With no service the process ranks with the cached apps
+(oom_score_adj 700), which the low-memory killer ends first, the largest
+first: opening another app ended the game and its unsaved progress (exit
+info LOW_MEMORY, importance 400, about a minute after going to the
+background). Starting Super Mario Galaxy beside a suspended Ocarina ended it
+within seconds.
+
+GameKeepAlive is a foreground service of type specialUse in the :game
+process. GameActivity starts it once the game runs and its screen is
+resumed (Android 12 and later refuse one started from the background); it
+runs for the whole process and ends with it. The suspended game then ranks
+as perceptible (oom_score_adj 50, 200 with another app in front). Its
+notification shows only with the notification permission; the service runs
+either way.
+
+Measured on the Odin 3: Ocarina suspended at the Castle Town gate survived
+50 s of Galaxy running beside it (about 1.1 GB moved to swap) and returned
+in place, paused until a tap.
+
+Docs: a reference entry in docs/reference/memory.md, its symptom line, and
+a sentence in wiki/Heat-and-Battery.md.
+
+Claude-Session: https://claude.ai/code/session_01T8WdFUJeHc8pmRrHKWznqD
+
+
+ .../java/dev/nxnative/android/GameActivity.java    |  2 +
+ .../java/dev/nxnative/android/GameKeepAlive.java   | 90 ++++++++++++++++++++++
+ 2 files changed, 92 insertions(+)
+=== 0d98c6981de9414a5d5b614ac1d4b4e66d50097e
+Date: Thu Dec 3 04:12:39 2026 -0500
+Author: simplysanatori
+
+vk_android: the test maps also leave the span alone after a failed placed map
+
+Review on #794: both probes still unmapped the whole reservation when
+vkMapMemory2KHR failed. The kernel can drop the old mapping before a MAP_FIXED
+that then fails, so the span may already be free and another thread's
+mmap(NULL) given it before the probe cleans up.
+
+The span handed to the driver as the placed address is now not the probe's
+from the call on, whatever the call returns: vka_probe_unreserve unmaps only
+the parts of the reservation around it (rounded out to pages), and the whole
+reservation only when nothing was handed to the driver. When the driver never
+touched the span, its PROT_NONE pages stay reserved: one test map's size, once.
+
+dm/tools/tests/test_vka_probe_unreserve.py runs vka_guest_remap_probe with a
+mock driver that gives the hole to "another thread", after a placed map and
+after a failed one: that mapping survives and the rest of the reservation is
+released. The previous version of the header fails the failed-map case.
+
+
+ dm/gfx/vk_android/vka_dev.c         |  2 +-
+ dm/gfx/vk_android/vka_remap_probe.h | 19 ++++++++++++-------
+ 2 files changed, 13 insertions(+), 8 deletions(-)
+=== c930797bed52e16ba5a185d9e0f0189fdf5cf5f6
+Date: Thu Dec 3 09:08:28 2026 +0100
+Author: Wick3dPhant0m
+
+Restore Android game focus after launcher pause
+
+When the activity resumes before the host starts, record that resume during host setup so Continue restores InFocus. Verified in Mario Kart 8 Deluxe on Turnip T30 and the system Qualcomm driver.
+
+
+ android/app/src/main/java/dev/nxnative/android/GameActivity.java | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+=== 5c91bda3c1cdca86ab8fa6d60b49944f66bc5e4c
+Date: Wed Dec 2 19:47:13 2026 -0800
+Author: mleo2003
+
+Stop class_note's seen table from filling up
+
+class_note() logs a texture class mismatch once per shader, stage and
+binding, for the first 64. It put every key it saw into its 4096-slot
+table and stopped only after 64 logged mismatches. Mario Kart World logs
+none, so the table filled up. From then on, every key not in the table
+walked all 4096 slots, on each texture binding of each draw. simpleperf
+on an AYN Thor (race 1 of the Mushroom Cup) put 30 % of the vk-replay
+thread's samples in libnxhost at that loop.
+
+Now nothing is looked up once 64 are logged, and the table takes no new
+keys at 3072 (3/4 full), so a lookup always ends at an empty slot.
+
+Measured on the Thor (Mario Kart World 1.8.1, Turnip), a whole Mushroom
+Cup before and after, racing frames from the game log's pace lines:
+replay CPU median 19.4 -> 17.7 ms a frame (p90 24.1 -> 21.0). Race 1
+went from 19-21 to 13-16 ms, and Crown City did not change. Frames over
+50 ms in race 1: 55 -> 30.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BqDP51EW8HGHB18wJFJE5j
+
+
+ dm/gfx/vk_android/vka_draw.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+=== 3924e74c714fa54f16b74b015df585e78ea9aa60
+Date: Wed Dec 2 15:01:53 2026 +0100
+Author: Wick3dPhant0m
+
+Fix cross-platform build and test regressions
+
+
+ .../main/java/dev/nxnative/android/BcatImport.java |  4 ++--
+ .../src/main/java/dev/nxnative/android/BcatUi.java |  2 +-
+ .../java/dev/nxnative/android/GameActivity.java    |  2 +-
+ dm/host/Makefile                                   |  2 ++
+ dm/host/online_deps.mk                             |  2 +-
+ dm/host/tests/Makefile                             | 22 ++++++++++++----------
+ dm/host/tests/t_bigstack_stub.c                    |  7 +++++++
+ dm/host/tests/t_hid.c                              |  3 +++
+ dm/host/tests/t_objmap.c                           |  1 +
+ 9 files changed, 30 insertions(+), 15 deletions(-)
+=== d14a37bca1d3aefcbd63fc8eaba2e7ae89af632d
+Date: Wed Dec 2 15:05:59 2026 +0100
+Author: Wick3dPhant0m
+
+Log the first RomFS image read
+
+
+ dm/host/hle_fs.c     | 13 ++++++++-----
+ dm/host/tests/t_fs.c |  2 +-
+ 2 files changed, 9 insertions(+), 6 deletions(-)
+=== ebffef0cbc4d5de494838548946984a9008f37eb
+Date: Wed Dec 2 14:57:37 2026 +0100
+Author: FrenklinFish
+
+Fire Emblem Fortune's Weave 21:9: review fixes (movie factors once, the caves' generator, docs)
+
+- hle_movie.c: md_lb_factor / md_pb_factor are worked out once, together, under pthread_once
+  (md_box_init); a second decoder thread could read the provisional 1 while the first was still
+  reading the settings. t_codec_video.c asks for both from 8 threads at once at 21:9.
+- genwide.py and the symbolic listing wide.prog (dm/games/04007EF01F8AE000): regenerate
+  _WIDE_CAVES / _WIDE_ENTRY from the game's main; --check compares every word with patches.py.
+- Docs: shape_table covers wide variants (21:9 values, 16:9 to 4:1); DM_MOVIE_LETTERBOX covers
+  the pillarbox and the nn::codec image pools.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ dm/host/hle_movie.c           | 34 +++++++++++++---------------------
+ dm/host/tests/t_codec_video.c | 18 ++++++++++++++++++
+ 2 files changed, 31 insertions(+), 21 deletions(-)
+=== d5aa0d1d7fecbefb219e1d9904de276bb42d288f
+Date: Wed Dec 2 13:51:07 2026 +0100
+Author: FrenklinFish
+
+DRAGON BALL FighterZ: the UI at taller and wider shapes from the game's own widget data
+
+The pack step re-anchors the game's UMG widget packages (dm/tools/ue_ui_aspect.py,
+game.tsv ue_ui_* rows) into a patch pak, a RomFS overlay the launcher passes at any
+picture shape but 16:9 (pack ue_ui/, pack.tsv ui_shape, PackCheck stamp). The host
+keeps only what the data cannot say: 16:9 pictures scaled to cover, and the game's
+own 2D layer (help bars, the pause menu, loading icon) scaled back to 16:9
+proportions through a per-draw viewport (vka_vp_adjust), grouped so a menu keeps
+its layout, the help bar on the same line the widgets above it use.
+
+The layer's space is the window over 10: taken from the widest draw seen, it grew
+for good once Edit Team's help line slid in past the right edge, and every later
+help bar, fade and menu went wrong for the rest of the session.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../java/dev/nxnative/android/GameActivity.java    |   3 +
+ .../src/main/java/dev/nxnative/android/Pack.java   |  16 +
+ .../main/java/dev/nxnative/android/PackCheck.java  |  33 ++
+ dm/gfx/vk_android/vka_draw.c                       |  12 +
+ dm/host/android/dbfz_aspect.c                      | 358 ++++++++++-----------
+ 5 files changed, 236 insertions(+), 186 deletions(-)
+=== c99fea9bb3c87240122b90dc00cf6000dd53b333
+Date: Thu Nov 26 21:22:04 2026 +0100
+Author: FrenklinFish
+
+vk_android: a guest release waits for a pool give-back that began just before it
+
+vka_mem_release looked for give-backs still pending over its range before it
+took the table's lock. A pool finalized in between had its segment detached
+and handed to the worker; the release then found no segment and returned while
+the worker still owned the give-back, and the host could map fresh pages over
+the range under it (review on #651).
+
+The release now waits after its own pass over the table: a range becomes
+pending only under that lock, so a finalize just before the pass is pending by
+then, and after it no segment is left in the range to detach.
+
+The worker also touched the range after its segments' entries ended (the
+file-backed pieces, fb_gone). The pool's whole range is now pending as well,
+from the same locked step as its segments until the worker is done with the job.
+
+Tested on a Retroid Pocket Nova: DRAGON BALL FighterZ, a 3 vs 3 CPU battle to
+the results screen, give-backs on the worker, 60 fps as before.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
+
+ dm/gfx/vk_android/vka_mem.c | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+=== f999adb8e3142e1b51f14aa8520e936c6a86cf27
+Date: Wed Nov 25 21:07:59 2026 +0100
+Author: FrenklinFish
+
+DRAGON BALL FighterZ: Edit Team's portrait column and battle's hit ring stay in place at taller shapes
+
+The bottom group no longer takes in an element whose top is above the
+window's middle, and a part of it touching a small element above the
+middle (a column running up the screen) stays where the game puts it.
+In the lobby's Edit Team, the portrait column runs from the top to the
+help bar: at 4:3 the team list and title moved down with it, and the
+portraits jumped as the column scrolled. In battle, a centred hit ring
+reaching the meters' rows had one of its two copies moved down for a
+frame. Draws into another target (the character select's 16:9 picture)
+no longer start a UI pass; with the element log on they pulled the
+roster into the bottom group.
+
+Checked on a Retroid Pocket Nova at 4:3 (title, lobby, warp menu,
+reception, options, character select, battle, Edit Team scrolling) and
+21:9.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ dm/host/android/dbfz_aspect.c | 37 ++++++++++++++++++++++++++++++++-----
+ 1 file changed, 32 insertions(+), 5 deletions(-)
+=== 7a242ac4badeb3ef61c72204e78aa453d5dd0d78
+Date: Tue Nov 24 16:08:38 2026 +0100
+Author: FrenklinFish
+
+DRAGON BALL FighterZ (0100A250097F0000): playable on Android, at any picture shape
+
+DRAGON BALL FighterZ 1.33 (Unreal Engine 4.19, SDK 4.5.0) plays on a Retroid Pocket
+Nova (Adreno 740, 12 GB) with Turnip Gen8 V39: title, offline lobby, menus,
+character select and CPU vs CPU battles at 60 fps. The stock Qualcomm driver hangs
+the GPU at the lobby's warp, so the note says to pick Turnip.
+
+Game settings > Aspect ratio offers 21:9, 4:3, 10:9, 1:1 and Screen shape, and the
+game renders at the chosen shape itself (dm/host/android/dbfz_aspect.c, two
+observation gates in patches.py, OBS_DBFZ_RES):
+
+- Window: right after Unreal's r.SetRes sink parsed <w>x<h>, the width becomes the
+  shape times the height (1920x1440 docked at 4:3, 2520x1080 at 21:9), so the render
+  targets and the UMG anchors follow.
+- Cameras: the letterbox (bConstrainAspectRatio) is off; taller keeps the
+  horizontal reach (MaintainXFOV), wider widens the horizontal field of view by the
+  shape's factor so the fight keeps its 16:9 framing (walls and stage limits are the
+  game's own).
+- Character select: its backdrop is a 16:9 card behind the fighters; the camera
+  dollies back and narrows its field of view so the fighters keep their size and
+  the card covers any shape.
+- UI: a vertex hook (vka_draw.c vka_vertex_hook, Slate's vertex shaders) moves the
+  battle's bottom HUD to the window's bottom edge (taller) or its side edges (wider),
+  and full-screen 16:9 pictures cover the window. The bottom group is found on the
+  element boxes of the last 50 ms, and a UI pass starts at Slate's own vertex buffer
+  boundary, not the renderer's frame counter (a pass straddling two renderer frames
+  flickered the title's background for a frame).
+
+The profile uses mem_fileback off and pool_giveback async against battle stutter,
+and its readiness row marks it playable. The note, its games table row, the two
+profile keys' rows and the new switches' rows in docs/env_switches.tsv are added.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ dm/gfx/vk_android/vka_draw.c  |   7 +
+ dm/host/android/dbfz_aspect.c | 325 ++++++++++++++++++++++++++++++++++++++++++
+ dm/host/dm.h                  |   3 +-
+ 3 files changed, 334 insertions(+), 1 deletion(-)
+=== ae3071cbce2e287a95df143cf9bb1dce78e0ef76
+Date: Tue Nov 24 16:08:27 2026 +0100
+Author: FrenklinFish
+
+Memory pools: profile keys mem_fileback and pool_giveback, and an asynchronous give-back
+
+A game that makes and finalizes shader-code pools all the time pays twice on Android:
+a file-backed pool is read back from flash at each placement, and a finalized pool is
+given back on the game's thread. DRAGON BALL FighterZ (Unreal Engine 4.19) finalizes
+an 8 MiB pool every few seconds in battle: 10-34 ms frames from the major faults
+(2,065 on one placement) and 8-19 ms on its render thread for each give-back, a
+dropped frame each time at 60 fps.
+
+- game.tsv mem_fileback on|off: the default of file-backed SHADER_CODE pools
+  (fb_kinds; DM_MEM_FILEBACK still overrides).
+- game.tsv pool_giveback sync|async (DM_VK_GIVEBACK_ASYNC overrides): with async,
+  mtl_pool_del detaches the segments from the table on the game's thread as before,
+  and the give-back itself (the wait for the GPU, the copy into anonymous pages, the
+  free) runs on one worker thread, in order. A release of guest memory over a range
+  still being given back waits for it first (vka_mem_release), since the host maps
+  fresh pages there next.
+
+Both default to today's behaviour. Measured on a Retroid Pocket Nova with Turnip V39:
+DBFZ's battles at 60 fps with about 3 dropped frames in two minutes.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ dm/gfx/vk_android/vka_mem.c | 62 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 61 insertions(+), 1 deletion(-)
+=== 0132725fea19e9727f45815f7d1555f28a081deb
+Date: Fri Nov 27 14:03:34 2026 +0100
+Author: Wick3dPhant0m
+
+Android: prefer the selected edition catalog icon
+
+Resolve Catalog icons by the metadata snapshot program, including Snapshot Metadata History. Fall back to the same edition control icon. Cover both editions and damaged catalog media in the JVM tests.
+
+
+ .../main/java/dev/nxnative/android/DumpLayout.java | 17 +++++
+ .../main/java/dev/nxnative/android/Edition.java    | 26 +++----
+ .../main/java/dev/nxnative/android/GameMeta.java   | 56 +++++++-------
+ .../java/dev/nxnative/android/GameSettings.java    |  2 +-
+ .../java/dev/nxnative/android/MainActivity.java    |  2 +-
+ .../src/main/java/dev/nxnative/android/Nacp.java   |  8 +-
+ .../src/main/java/dev/nxnative/android/Nup.java    |  8 +-
+ .../app/src/main/java/dev/nxnative/android/Nx.java | 87 +++++++++++++++++-----
+ .../main/java/dev/nxnative/android/NxGameMeta.java | 21 ++++++
+ .../main/java/dev/nxnative/android/Shortcuts.java  |  2 +-
+ 10 files changed, 157 insertions(+), 72 deletions(-)
+=== e5b7520bc5de0757f15572c26421536dd0534f7c
+Date: Thu Nov 26 16:50:41 2026 +0100
+Author: Wick3dPhant0m
+
+Exercise shared service ownership through the Android dispatcher
+
+
+ dm/host/tests/t_sf.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+=== 4206b25c64419dea87bebe4c0d0ac14c7bce3dc1
+Date: Wed Dec 2 11:59:07 2026 +0100
+Author: Wick3dPhant0m
+
+Prepare and load shaders supplied by RomFS mods
+
+Port the mod shader build by davdxpx and igawa6 from Peanuts Native. Build shaders for the effective overlay in the existing packer service and look them up in Vulkan after the prepared game library.
+
+Upstream-Commit: https://github.com/igawa6/peanuts-native/commit/195ecba0b0ed7724810d4917e6ececb00f7076ef
+
+Co-authored-by: igawa6 <99118851+igawa6@users.noreply.github.com>
+
+
+ .../java/dev/nxnative/android/GameActivity.java    | 58 +++++++++++++++++++++-
+ dm/gfx/vk_android/vka_shader.c                     | 47 ++++++++++++++++--
+ 2 files changed, 99 insertions(+), 6 deletions(-)
+=== 99252ef35abc354c4aab08ed954e0fdd9f3f25c9
+Date: Wed Dec 2 11:43:41 2026 +0100
+Author: Wick3dPhant0m
+
+Run library applet stand-ins on the host stack
+
+Port the Peanuts Native applet stack fixes by igawa6. Apply the wrapper to the applet hooks on the Android branch, preserving Mii creation and editor behavior.
+
+Upstream-Commit: https://github.com/igawa6/peanuts-native/commit/2ccb91712
+Upstream-Commit: https://github.com/igawa6/peanuts-native/commit/d10f3c4c4
+
+
+ dm/host/hle_account.c |  4 ++--
+ dm/host/hle_hid.c     | 10 ++++----
+ dm/host/hle_mii.c     |  6 ++---
+ dm/host/hle_misc.c    | 66 +++++++++++++++++++++++++--------------------------
+ dm/host/hle_offline.c | 14 +++++------
+ dm/host/hle_sdk16.c   |  4 ++--
+ dm/host/hle_swkbd.c   |  2 +-
+ 7 files changed, 53 insertions(+), 53 deletions(-)
+=== d3dcb3a9af92e91b0a23c6844ef855de6d5b82d4
+Date: Wed Dec 2 11:03:07 2026 +0100
+Author: Wick3dPhant0m
+
+Preserve the NVN window origin through Android presentation
+
+Port Peanuts Native 5a57f7ba3 by Ross Messing and igawa6. Carry the window origin on the replay worker job and present item so queued frames retain their own orientation. Save the origin with captures for replay.
+
+Upstream-Commit: https://github.com/igawa6/peanuts-native/commit/5a57f7ba30579066a69c03a71c7e5b3191931fd8
+Co-authored-by: igawa6 <99118851+igawa6@users.noreply.github.com>
+
+
+ dm/gfx/nvn/hle_nvn.c             |  5 +++--
+ dm/gfx/nvn/nvn_capture.h         |  3 ++-
+ dm/gfx/nvn/nvn_capture.inc       |  3 ++-
+ dm/gfx/nvn/nvn_mtl.m             |  2 +-
+ dm/gfx/nvn/nvn_obj.h             |  4 ++--
+ dm/gfx/vk_android/vka.h          |  4 ++--
+ dm/gfx/vk_android/vka_capture.c  |  6 ++++--
+ dm/gfx/vk_android/vka_present.c  | 22 ++++++++++++++++------
+ dm/gfx/vk_android/vka_replay.c   |  6 ++++--
+ dm/gfx/vk_android/vka_selftest.c |  2 +-
+ dm/gfx/vk_android/vka_worker.c   | 10 +++++-----
+ 11 files changed, 42 insertions(+), 25 deletions(-)
+=== f3a66ceeda869746852d58909b61662a481090ff
+Date: Wed Dec 2 11:04:12 2026 +0100
+Author: Wick3dPhant0m
+
+Keep the game frame fence on generated Vulkan presents
+
+Port Peanuts Native 5dfc7878e by Eduard Golub. Preserve the explicit timeline dependency for generated images when BananaNative uses queue ordering for ordinary presents.
+
+Upstream-Commit: https://github.com/igawa6/peanuts-native/commit/5dfc7878e00f12929746f96d48ff1c3d090d6843
+
+
+ dm/gfx/vk_android/vka_present.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+=== 1a21b22f549dff4de169963d7cf8041f8ba8542d
+Date: Wed Dec 2 11:01:33 2026 +0100
+Author: Wick3dPhant0m
+
+Enable Vulkan primitive restart only on supported topologies
+
+Port Peanuts Native 9c7526fa3 by g0giberry and igawa6. Vulkan list and patch restart require features the replay device does not enable.
+
+Upstream-Commit: https://github.com/igawa6/peanuts-native/commit/9c7526fa3fe8cdaed6ac291ec193b6f380cd0b68
+Co-authored-by: igawa6 <99118851+igawa6@users.noreply.github.com>
+
+
+ dm/gfx/vk_android/vka_draw.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+=== 585936d926b459239ceaf04fbf15901efe9e6dea
+Date: Wed Dec 2 11:01:13 2026 +0100
+Author: Wick3dPhant0m
+
+Follow display rotation for phone motion while playing
+
+Port Peanuts Native e4f467d72 by igawa6. Tie the display listener to GameActivity and refresh the host rotation when the activity resumes.
+
+Upstream-Commit: https://github.com/igawa6/peanuts-native/commit/e4f467d72911e1dfe9bd12b5eab5658d27ca1fc5
+
+
+ .../java/dev/nxnative/android/GameActivity.java    | 45 ++++++++++++++++++++--
+ 1 file changed, 42 insertions(+), 3 deletions(-)
+=== a8609b4440ec157f8e1325b2596d15c9b7599b7b
+Date: Wed Dec 2 10:18:06 2026 +0100
+Author: Wick3dPhant0m
+
+NVN: restore command-memory reclaim bookkeeping
+
+Count each new or reissued loan with a guest range under the segment lock. The Android port retained only the decrement, so reclaim skipped the segment table and Arceus exhausted the loan cap.
+
+Clear the staging flag when its final block is swept and update the allocator test for the arena introduced in #772.
+
+Restore the loan accounting from seedds/nxnative commit 0d10378750415c9b1d349b38b562cbf8c06961a0.
+
+Co-authored-by: seedds <3463322+seedds@users.noreply.github.com>
+
+
+ dm/gfx/nvn/hle_nvn.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+=== b76c2f94ca8ce555ea6eddb4e7fdbc459e9c0e79
+Date: Wed Dec 2 09:01:48 2026 +0100
+Author: Wick3dPhant0m
+
+Vulkan: capture NVN transform feedback for character skinning
+
+Capture vertex output streams through VK_EXT_transform_feedback and copy them into the guest buffers before consuming draws. Reuse the packaged shader library and specialize the module at load time.
+
+Adapted from igawa6/peanuts-native commit 1dbd1acf169e and Banana Native commit bb1a05370.
+
+Co-authored-by: igawa6 <99118851+igawa6@users.noreply.github.com>
+
+
+ dm/gfx/nvn/hle_nvn.c           |   5 +-
+ dm/gfx/vk_android/vka.h        |   6 +-
+ dm/gfx/vk_android/vka_ctl.c    |   2 +-
+ dm/gfx/vk_android/vka_dev.c    |   9 +-
+ dm/gfx/vk_android/vka_draw.c   |  30 ++++--
+ dm/gfx/vk_android/vka_exec.c   |   1 +
+ dm/gfx/vk_android/vka_shader.c |   1 +
+ dm/gfx/vk_android/vka_tf.c     | 218 +++++++++++++++++++++++++++++++++++++++++
+ dm/gfx/vk_android/vka_tf.h     |  29 ++++++
+ dm/gfx/vk_android/vka_tf_spv.c | 141 ++++++++++++++++++++++++++
+ dm/host/tests/Makefile         |   9 ++
+ dm/host/tests/t_android_tf.c   | 134 +++++++++++++++++++++++++
+ 12 files changed, 573 insertions(+), 12 deletions(-)
+=== ae227f1f60cde334f9e9f2d1020a9cf4ea0f8d38
+Date: Wed Dec 2 09:01:33 2026 +0100
+Author: Wick3dPhant0m
+
+Vulkan: preserve GPU-written render targets across texture recreation
+
+Keep guest-backed GPU-written images available for two frames and retain a cache reference until expiry or reuse. Copy partial BC mip tails through a buffer so each image copy uses the mip extent.
+
+Adapted from igawa6/peanuts-native commits 835bf7a318a6 and 24822a0303b3.
+
+Co-authored-by: igawa6 <99118851+igawa6@users.noreply.github.com>
+
+
+ dm/gfx/vk_android/vka_draw.c | 43 ++++++++++++++++++++++++++++++++-----------
+ dm/gfx/vk_android/vka_tex.c  | 36 +++++++++++++++++++++---------------
+ 2 files changed, 53 insertions(+), 26 deletions(-)
+=== 4dddfa42c813298790e53f07ac169a6339a7b5d2
+Date: Tue Dec 1 18:26:52 2026 -0500
+Author: simplysanatori
+
+vk_android: the placed-map test maps no longer unmap the range the driver gave back
+
+Mario Kart 8 Deluxe on the Steam Frame (Turnip, Mesa 27.0.0-devel, glibc
+2.43) crashed within seconds of start: SIGSEGV SEGV_MAPERR in
+ld-linux-aarch64.so.1 under a dlopen, with /etc/ld.so.cache mapped only for
+its first 64 KiB and nothing mapped for 0x11000 bytes after it. That hole
+began exactly at the address the 64 KiB placed test map had just asked for
+and was the test map's size plus its one page of alignment.
+
+The test maps (vka_placed_probe_n in vka_dev.c, vka_guest_remap_probe in
+vka_remap_probe.h) reserve a range with mmap(NULL), have the driver place
+memory at an aligned address in it, unmap that memory and then munmap the
+whole reservation. The driver's unmap without VK_MEMORY_UNMAP_RESERVE_BIT_EXT
+takes the placed part down, so it is free for a moment and another thread's
+mmap(NULL) can be given it. The replay's completion thread, started just
+before the test maps, begins with a dlopen (vka_perf.c), which maps
+ld.so.cache there; the reservation's munmap then took the cache's second
+half away while the dlopen read it.
+
+vka_probe_unreserve unmaps only the parts of the reservation around the
+placed memory once the driver has placed it at the asked address, and the
+whole reservation only when nothing was placed or the driver mapped it
+elsewhere.
+
+Checked on the Steam Frame, headless: four runs of the fixed host without a
+crash, both test maps and the guest-buffer remap still pass, and with a
+shared font set the game runs past frame 4,800 with its saves
+mounted. The race was not reproduced on demand before the fix (the next run
+of the old host did not crash). docs/reference/memory.md has the entry.
+
+
+ dm/gfx/vk_android/vka_dev.c         |  2 +-
+ dm/gfx/vk_android/vka_remap_probe.h | 19 +++++++++++++++----
+ 2 files changed, 16 insertions(+), 5 deletions(-)
+=== 45d461cf8b23eea1da3d654cd8ed91a91d1b92bf
+Date: Wed Dec 2 00:08:43 2026 +0100
+Author: Wick3dPhant0m
+
+Make imported compute prewarm seeds opt-in
+
+
+ dm/gfx/vk_android/vka_pso.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+=== 8a4f18226931421db206a288eae7dbac868e30cd
+Date: Tue Dec 1 23:00:13 2026 +0100
+Author: Wick3dPhant0m
+
+Generate provisional Android profiles from a dump
+
+
+ .../src/main/java/dev/nxnative/android/MainActivity.java   | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+=== d01156cb384e3a6e63d41f7e110b7242a7592b1f
+Date: Tue Dec 1 23:00:06 2026 +0100
+Author: Wick3dPhant0m
+
+Decode compressed shader archives during Android Prepare
+
+
+ android/app/src/main/java/dev/nxnative/android/GameActivity.java | 6 +++---
+ android/app/src/main/java/dev/nxnative/android/LayerWatch.java   | 7 ++++---
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+=== 30cf8dd36888a399af6ee79ac8708dbc55fdda8a
+Date: Tue Dec 1 23:00:12 2026 +0100
+Author: Wick3dPhant0m
+
+Prepare All-Stars subprograms and capture guest Vulkan shaders on Android
+
+
+ android/app/src/main/java/dev/nxnative/android/GameActivity.java | 7 +++++++
+ 1 file changed, 7 insertions(+)
+=== 7ef23c9e85664a946a195b28f0573c2d7ff271b6
+Date: Tue Dec 1 23:01:01 2026 +0100
+Author: Wick3dPhant0m
+
+Import captured compute keys into Android pipeline prewarm
+
+
+ dm/gfx/vk_android/vka_pso.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+=== a3f0226813f8daf4a2b47e2e77eac399d2ab18ca
+Date: Tue Dec 1 23:00:14 2026 +0100
+Author: Wick3dPhant0m
+
+Bundle Duskbloods local online settings and regulation data on Android
+
+
+ .../java/dev/nxnative/android/GameActivity.java    | 32 ++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+=== 292b39a16cec7bfc3473c5788c9d731a69ac974a
+Date: Wed Nov 25 15:28:18 2026 +0100
+Author: FrenklinFish
+
+Fire Emblem Fortune's Weave: 21:9 and wider, and the World Map's roads at every shape
+
+A wide variant (Game settings > Aspect ratio > 21:9, or Screen shape on a window wider than
+16:9; VARIANT_CUTS['219']): the 4:3 mod turned on its side. The 3D camera takes the wider shape,
+the UI is laid out 1080 x shape wide and squeezed into the 16:9 frame on x, and what sits in a
+side band at 16:9 moves to that side's edge, so the HUD's corners stay in the picture's corners.
+Shape words written by loader.c shape_apply for any shape from 16:9 to 4:1; movies pillarboxed.
+
+Built on #587 (iH8Ecchi, 4:3 UI on world points): at a wide shape the world-to-screen helper keeps
+its 16:9 pixels, and the UI placed from them is widened where its layout x is made (travel map spot
+names, army markers and command menu, Dagsion name tags, battle unit info and hold icons).
+The travel map camera's inset grows with the shape, so the map's outer edge stays out of view.
+
+Both variants: the World Map's roads and road spots are sprites through the engine's 2D sprite
+pass, whose viewport is now squeezed like the UI (v39; they sat 4/3 or 1.31 too far out). The
+World Map picture moves to the right edge at wide shapes, the unit details' left column to the
+left edge.
+
+Checked on a PC emulator and on a Retroid Pocket Nova at 16:9, 4:3, 16:10, 3:2, 20:9, 21:9 and
+32:9 (see the game README for what was covered and the one known 32:9 limit).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ .../main/java/dev/nxnative/android/AspectHint.java | 10 +++++
+ .../java/dev/nxnative/android/GameActivity.java    |  2 +
+ .../java/dev/nxnative/android/GameSettings.java    |  2 +-
+ .../main/java/dev/nxnative/android/Profile.java    | 13 ++++++
+ .../java/dev/nxnative/android/ScreenShape.java     |  8 ++++
+ dm/host/hle_codec_video.c                          | 20 ++++++---
+ dm/host/hle_movie.c                                | 15 +++++++
+ dm/host/hle_movie_yuv.h                            |  1 +
+ dm/host/loader.c                                   | 48 +++++++++++++++-------
+ 9 files changed, 98 insertions(+), 21 deletions(-)
+=== 1343d316853bb4f33822bd29e295a65ee8504d93
+Date: Tue Dec 1 09:42:10 2026 -0600
+Author: Clay Townsend
+
+vk_android: the driver's host blocks from one arena on Qualcomm's driver (the map-limit crash)
+
+Long Ocarina of Time sessions on Qualcomm's driver end at vm.max_map_count
+(66,071 and 66,084 of 65,530 on an AYN Odin 3, Adreno 830, after about
+220,000 frames; also #236, #357, #265, #338, #346, #349). The largest group
+of maps at the stop is `[anon:scudo:secondary]` with its guard maps: about
+28,000 maps for about 10,400 blocks of 64 KiB to 1 MiB.
+
+DM_VK_HOSTMEM=1 names the owner: the driver allocates those blocks through
+the device's allocator, in object scope, about 2.6 a pipeline (2,906 blocks
+through the allocator against 3,149 scudo blocks, 997 pipelines live).
+The replay makes 5,000+ pipelines in such a session and never destroys them.
+
+DM_VK_HOSTMEM_ARENA (default 1 on driver ID 8, the [auto] rule; 0
+elsewhere) makes the device with an allocator of the replay's whose blocks
+of 64 KiB to 1 MiB come from one reserved range (8 GiB of address space,
+MAP_NORESERVE, one map). Blocks are rounded up to a power of two and
+aligned to their size; a freed block's pages go back with madvise, which
+does not split the map. Smaller and larger blocks stay malloc's, and a full
+range falls back to malloc.
+
+Measured on the Odin 3 (Castle Town, 3 minutes, prewarm off): 30,069 maps
+against 36,825 without, the scudo group gone from the top ten, 19.1 against
+19.0 fps. A long session with it was at 45,498 maps after 185,000 frames,
+against 56,846 after 144,000 without.
+
+t_android_hostmem covers the arena; t_android_auto the new rule. The
+reference entry in docs/reference/memory.md has the measurements.
+
+Claude-Session: https://claude.ai/code/session_01T8WdFUJeHc8pmRrHKWznqD
+
+
+ dm/gfx/vk_android/vka_auto.h      |  1 +
+ dm/gfx/vk_android/vka_dev.c       |  5 ++--
+ dm/gfx/vk_android/vka_hostmem.c   | 26 ++++++++++++++++++++-
+ dm/gfx/vk_android/vka_hostmem.h   | 48 +++++++++++++++++++++++++++++++++++++--
+ dm/host/tests/t_android_auto.c    |  5 ++--
+ dm/host/tests/t_android_hostmem.c | 38 +++++++++++++++++++++++++++++++
+ 6 files changed, 116 insertions(+), 7 deletions(-)
+=== 3d22e1b2f57543267e57af6cf4d28ceedbcc1acf
+Date: Tue Dec 1 09:44:37 2026 -0600
+Author: Clay Townsend
+
+Super Mario Galaxy 1 and 2 on Android: the 1.2.0 updates' builds, bring-up status
+
+The guest Vulkan pass-through (#728) runs NERD's Hagi layer on the phone's
+driver, but neither Galaxy profile was on the Android roster, and both only
+knew the newest updates (v327680 1.3.1, v393216 1.4.0). A player's dumps of
+the 1.2.0 updates (v131072, display version read from their control data)
+were refused as an unknown build.
+
+- game.tsv: a build v131072 1.2.0 row for each game. Their sdk and subsdk0
+  are the same builds as the newer row's; only main differs, and no row of
+  either profile is keyed on main.
+- readiness.tsv: status bring-up, which puts both on the Android roster
+  (gradle.properties nxGames, kept equal by test_android_games.py).
+- ShaderLibs.layerCovers: also true for a game whose profile has no NVN
+  shaders (shaderTotal 0), so the launcher no longer shows "Ready to
+  prepare" for a Vulkan game it has nothing to prepare for.
+- Each game's note gets an Android section with what was checked.
+
+Checked on an AYN Odin 3 (Adreno 830) with #650's head and these rows:
+Turnip V39, Galaxy 1 title and Star Festival at 60 fps with skinned models
+right, Galaxy 2 file select at 60 fps; Qualcomm's driver 60 fps, Galaxy 2's
+file select partly see-through (the same open fault as Sunshine there).
+
+Claude-Session: https://claude.ai/code/session_01T8WdFUJeHc8pmRrHKWznqD
+
+
+ android/app/src/main/java/dev/nxnative/android/ShaderLibs.java | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+=== 9d7456b0c5fd34c0040e19dc6b1c37b53eb276a1
+Date: Tue Dec 1 16:14:53 2026 +0100
+Author: Wick3dPhant0m
+
+Merge pull request 'Preserve Unreal allocator constructor stores after installing the host allocator' (#775) from nx-ports/unreal-allocator-stores into android
+
+Reviewed-on: https://git.eden-emu.dev/Wick3dPhant0m/BananaNative/pulls/775
+
+
+ .../main/java/dev/nxnative/android/AdbControl.java |    35 +
+ .../java/dev/nxnative/android/AdvancedPage.java    |   265 +
+ .../dev/nxnative/android/AdvancedSettings.java     |   108 +
+ .../java/dev/nxnative/android/AdvancedTable.java   |   161 +
+ .../java/dev/nxnative/android/AlbumExport.java     |    95 +
+ .../main/java/dev/nxnative/android/AlbumFiles.java |    47 +
+ .../main/java/dev/nxnative/android/AppStorage.java |    44 +
+ .../main/java/dev/nxnative/android/AppVolume.java  |    43 +
+ .../main/java/dev/nxnative/android/AspectHint.java |    68 +
+ .../main/java/dev/nxnative/android/AudioFocus.java |    29 +
+ .../main/java/dev/nxnative/android/Background.java |    27 +
+ .../dev/nxnative/android/BananaBackgroundView.java |   218 +
+ .../main/java/dev/nxnative/android/BananaGrid.java |    48 +
+ .../main/java/dev/nxnative/android/BcatImport.java |   394 +
+ .../src/main/java/dev/nxnative/android/BcatUi.java |   139 +
+ .../main/java/dev/nxnative/android/BuildCheck.java |   265 +
+ .../main/java/dev/nxnative/android/BuildKind.java  |    31 +
+ .../src/main/java/dev/nxnative/android/Cheats.java |   426 +
+ .../main/java/dev/nxnative/android/CheatsUi.java   |   145 +
+ .../main/java/dev/nxnative/android/CopyPlan.java   |    60 +
+ .../main/java/dev/nxnative/android/CoverUi.java    |    17 +
+ .../src/main/java/dev/nxnative/android/Covers.java |   142 +
+ .../java/dev/nxnative/android/CropActivity.java    |   289 +
+ .../main/java/dev/nxnative/android/CropMath.java   |    88 +
+ .../main/java/dev/nxnative/android/CtrlScreen.java |   155 +
+ .../main/java/dev/nxnative/android/DlssTune.java   |   153 +
+ .../java/dev/nxnative/android/DriverFetch.java     |   175 +
+ .../main/java/dev/nxnative/android/DriverZip.java  |   123 +
+ .../main/java/dev/nxnative/android/DrsSlider.java  |    63 +
+ .../main/java/dev/nxnative/android/DumpLayout.java |   506 +
+ .../main/java/dev/nxnative/android/Edition.java    |    99 +
+ .../main/java/dev/nxnative/android/ExitNotice.java |   154 +
+ .../main/java/dev/nxnative/android/ExitWatch.java  |   321 +
+ .../main/java/dev/nxnative/android/FixFinder.java  |    94 +
+ .../main/java/dev/nxnative/android/FixOffer.java   |    71 +
+ .../main/java/dev/nxnative/android/Folders.java    |   448 +
+ .../main/java/dev/nxnative/android/Frontend.java   |   119 +
+ .../java/dev/nxnative/android/FrontendLaunch.java  |   165 +
+ .../src/main/java/dev/nxnative/android/Game.java   |   209 +
+ .../java/dev/nxnative/android/GameActivity.java    |  1912 +++
+ .../main/java/dev/nxnative/android/GameCopy.java   |   185 +
+ .../main/java/dev/nxnative/android/GameDelete.java |    83 +
+ .../main/java/dev/nxnative/android/GameFile.java   |    66 +
+ .../main/java/dev/nxnative/android/GameFonts.java  |    37 +
+ .../java/dev/nxnative/android/GameLanguage.java    |    63 +
+ .../main/java/dev/nxnative/android/GameList.java   |   115 +
+ .../main/java/dev/nxnative/android/GameMeta.java   |   181 +
+ .../main/java/dev/nxnative/android/GameNames.java  |    71 +
+ .../main/java/dev/nxnative/android/GameOrder.java  |   101 +
+ .../java/dev/nxnative/android/GameOrientation.java |    29 +
+ .../main/java/dev/nxnative/android/GameReturn.java |    80 +
+ .../java/dev/nxnative/android/GameSettings.java    |  1288 ++
+ .../java/dev/nxnative/android/GameUpscaler.java    |   201 +
+ .../java/dev/nxnative/android/GamesFolder.java     |   406 +
+ .../java/dev/nxnative/android/GamesFolders.java    |   415 +
+ .../main/java/dev/nxnative/android/GpuDriver.java  |   251 +
+ .../src/main/java/dev/nxnative/android/GpuGl.java  |    67 +
+ .../main/java/dev/nxnative/android/HintBar.java    |    67 +
+ .../main/java/dev/nxnative/android/HomeLayout.java |   172 +
+ .../src/main/java/dev/nxnative/android/Json.java   |   129 +
+ .../main/java/dev/nxnative/android/Languages.java  |    97 +
+ .../main/java/dev/nxnative/android/LayerDir.java   |   107 +
+ .../main/java/dev/nxnative/android/LayerGuard.java |   250 +
+ .../main/java/dev/nxnative/android/LayerKept.java  |    82 +
+ .../java/dev/nxnative/android/LayerPending.java    |   161 +
+ .../java/dev/nxnative/android/LayerStatus.java     |    88 +
+ .../main/java/dev/nxnative/android/LayerWatch.java |   251 +
+ .../main/java/dev/nxnative/android/LinkPlay.java   |   168 +
+ .../java/dev/nxnative/android/LinkPlayConfig.java  |   120 +
+ .../main/java/dev/nxnative/android/LogDigest.java  |   489 +
+ .../java/dev/nxnative/android/LogProvider.java     |    68 +
+ .../src/main/java/dev/nxnative/android/Lsfg.java   |   246 +
+ .../java/dev/nxnative/android/MainActivity.java    |  2782 ++++
+ .../main/java/dev/nxnative/android/MemText.java    |    45 +
+ .../main/java/dev/nxnative/android/MetaKeep.java   |   127 +
+ .../src/main/java/dev/nxnative/android/Mods.java   |   181 +
+ .../src/main/java/dev/nxnative/android/ModsUi.java |    96 +
+ .../src/main/java/dev/nxnative/android/Nacp.java   |   134 +
+ .../src/main/java/dev/nxnative/android/Native.java |   193 +
+ .../src/main/java/dev/nxnative/android/Nsp.java    |   324 +
+ .../src/main/java/dev/nxnative/android/Nup.java    |   845 +
+ .../app/src/main/java/dev/nxnative/android/Nx.java |  1552 ++
+ .../src/main/java/dev/nxnative/android/NxApp.java  |    40 +
+ .../main/java/dev/nxnative/android/OdinPad.java    |    46 +
+ .../main/java/dev/nxnative/android/Overlay.java    |   334 +
+ .../java/dev/nxnative/android/OverlayInset.java    |    27 +
+ .../main/java/dev/nxnative/android/OwnSetting.java |    40 +
+ .../src/main/java/dev/nxnative/android/Pack.java   |   563 +
+ .../main/java/dev/nxnative/android/PackCheck.java  |   195 +
+ .../main/java/dev/nxnative/android/PackFind.java   |   160 +
+ .../src/main/java/dev/nxnative/android/PackUi.java |   272 +
+ .../main/java/dev/nxnative/android/PackZip.java    |   285 +
+ .../main/java/dev/nxnative/android/PadFocus.java   |    94 +
+ .../src/main/java/dev/nxnative/android/PadMap.java |   116 +
+ .../main/java/dev/nxnative/android/PadMapUi.java   |    92 +
+ .../main/java/dev/nxnative/android/PadMotion.java  |   111 +
+ .../main/java/dev/nxnative/android/PadOrder.java   |   128 +
+ .../main/java/dev/nxnative/android/PadPanel.java   |   122 +
+ .../main/java/dev/nxnative/android/PanelLook.java  |    25 +
+ .../main/java/dev/nxnative/android/PanelRates.java |    53 +
+ .../main/java/dev/nxnative/android/PathUtil.java   |    54 +
+ .../main/java/dev/nxnative/android/PickedNup.java  |   265 +
+ .../main/java/dev/nxnative/android/PickedPath.java |    76 +
+ .../main/java/dev/nxnative/android/PictureFit.java |    38 +
+ .../src/main/java/dev/nxnative/android/Prefs.java  |   826 +
+ .../java/dev/nxnative/android/PrepareScreen.java   |    51 +
+ .../java/dev/nxnative/android/PrepareText.java     |   275 +
+ .../main/java/dev/nxnative/android/Profile.java    |   661 +
+ .../java/dev/nxnative/android/ProgramSwitch.java   |   153 +
+ .../java/dev/nxnative/android/ProgressRing.java    |    97 +
+ .../main/java/dev/nxnative/android/Readiness.java  |   331 +
+ .../dev/nxnative/android/ReadinessActivity.java    |   477 +
+ .../main/java/dev/nxnative/android/Recommend.java  |   295 +
+ .../java/dev/nxnative/android/ReleaseImages.java   |   176 +
+ .../java/dev/nxnative/android/ReleaseNotes.java    |   238 +
+ .../java/dev/nxnative/android/ReleasePage.java     |   186 +
+ .../java/dev/nxnative/android/RenderLabels.java    |    27 +
+ .../main/java/dev/nxnative/android/ResPresets.java |   152 +
+ .../main/java/dev/nxnative/android/RewriteKey.java |   121 +
+ .../main/java/dev/nxnative/android/RomfsCheck.java |   171 +
+ .../src/main/java/dev/nxnative/android/Rumble.java |   132 +
+ .../main/java/dev/nxnative/android/RunGuard.java   |    24 +
+ .../java/dev/nxnative/android/SampleQueue.java     |   287 +
+ .../java/dev/nxnative/android/SaveMigrate.java     |   123 +
+ .../main/java/dev/nxnative/android/SaveStore.java  |   700 +
+ .../src/main/java/dev/nxnative/android/SaveUi.java |   298 +
+ .../main/java/dev/nxnative/android/SaveZip.java    |   217 +
+ .../main/java/dev/nxnative/android/SavesRoot.java  |   293 +
+ .../main/java/dev/nxnative/android/SceneRes.java   |   117 +
+ .../java/dev/nxnative/android/ScreenShape.java     |    58 +
+ .../dev/nxnative/android/SelftestActivity.java     |    89 +
+ .../main/java/dev/nxnative/android/ShaderLibs.java |   773 +
+ .../java/dev/nxnative/android/ShaderState.java     |   104 +
+ .../main/java/dev/nxnative/android/Shortcuts.java  |   104 +
+ .../main/java/dev/nxnative/android/SidePanel.java  |  1263 ++
+ .../src/main/java/dev/nxnative/android/Signer.java |    72 +
+ .../main/java/dev/nxnative/android/SkipNotice.java |    73 +
+ .../main/java/dev/nxnative/android/StepSlider.java |    75 +
+ .../java/dev/nxnative/android/StorageScan.java     |   333 +
+ .../main/java/dev/nxnative/android/StorageUi.java  |   161 +
+ .../main/java/dev/nxnative/android/Streams.java    |    26 +
+ .../main/java/dev/nxnative/android/TextInput.java  |   159 +
+ .../main/java/dev/nxnative/android/TileGrid.java   |    76 +
+ .../main/java/dev/nxnative/android/TimeOfDay.java  |    54 +
+ .../java/dev/nxnative/android/TouchControls.java   |   835 +
+ .../java/dev/nxnative/android/TouchHidden.java     |    35 +
+ .../app/src/main/java/dev/nxnative/android/Tx.java |    20 +
+ .../app/src/main/java/dev/nxnative/android/Ui.java |   870 +
+ .../src/main/java/dev/nxnative/android/UiLook.java |    38 +
+ .../main/java/dev/nxnative/android/UiSound.java    |   113 +
+ .../java/dev/nxnative/android/UpdateBackup.java    |   139 +
+ .../java/dev/nxnative/android/UpdateBackupUi.java  |   154 +
+ .../java/dev/nxnative/android/UpdateCheck.java     |   330 +
+ .../main/java/dev/nxnative/android/Updater.java    |   630 +
+ .../main/java/dev/nxnative/android/UserPicker.java |    81 +
+ .../src/main/java/dev/nxnative/android/Users.java  |   150 +
+ .../main/java/dev/nxnative/android/UsersUi.java    |   319 +
+ .../java/dev/nxnative/android/VariantState.java    |    84 +
+ .../main/java/dev/nxnative/android/Verdict.java    |    44 +
+ .../src/main/java/dev/nxnative/android/Words.java  |    46 +
+ .../src/main/java/dev/nxnative/android/Zstd.java   |   546 +
+ dm/games/0400486024DEC000/game.tsv                 |   216 +
+ dm/gfx/nvn/android_stub.c                          |    41 +
+ dm/gfx/nvn/dmsh_abi.h                              |   104 +
+ dm/gfx/nvn/dmsh_abi_vk.h                           |   222 +
+ dm/gfx/nvn/dmsh_chain.h                            |     3 +
+ dm/gfx/nvn/dmsh_chain_vk.h                         |     5 +
+ dm/gfx/nvn/hle_nvn.c                               |  4250 +++++
+ dm/gfx/nvn/host_msl.h                              |     7 +
+ dm/gfx/nvn/host_msl.m                              |    42 +
+ dm/gfx/nvn/include/nvn.h                           |  1763 ++
+ dm/gfx/nvn/names.txt                               |   743 +
+ dm/gfx/nvn/nvn_acq.h                               |   113 +
+ dm/gfx/nvn/nvn_border.h                            |    28 +
+ dm/gfx/nvn/nvn_builtin.h                           |    22 +
+ dm/gfx/nvn/nvn_capture.c                           |   193 +
+ dm/gfx/nvn/nvn_capture.h                           |   110 +
+ dm/gfx/nvn/nvn_capture.inc                         |   507 +
+ dm/gfx/nvn/nvn_cmdarena.h                          |    55 +
+ dm/gfx/nvn/nvn_count.h                             |     3 +
+ dm/gfx/nvn/nvn_cover.h                             |    41 +
+ dm/gfx/nvn/nvn_dbnd.h                              |    17 +
+ dm/gfx/nvn/nvn_depth_clear.h                       |    12 +
+ dm/gfx/nvn/nvn_dirty.c                             |   459 +
+ dm/gfx/nvn/nvn_dirty.h                             |    25 +
+ dm/gfx/nvn/nvn_dpool.h                             |    28 +
+ dm/gfx/nvn/nvn_entry.S                             |    91 +
+ dm/gfx/nvn/nvn_feedback.h                          |    11 +
+ dm/gfx/nvn/nvn_feedback.inc                        |    85 +
+ dm/gfx/nvn/nvn_fstep.h                             |   272 +
+ dm/gfx/nvn/nvn_geometry.h                          |    95 +
+ dm/gfx/nvn/nvn_geometry.inc                        |   861 +
+ dm/gfx/nvn/nvn_hmap.h                              |    78 +
+ dm/gfx/nvn/nvn_mtl.h                               |    64 +
+ dm/gfx/nvn/nvn_mtl.m                               | 12331 ++++++++++++++
+ dm/gfx/nvn/nvn_obj.h                               |   400 +
+ dm/gfx/nvn/nvn_pace.h                              |    16 +
+ dm/gfx/nvn/nvn_primitive.h                         |    29 +
+ dm/gfx/nvn/nvn_protos.h                            |   749 +
+ dm/gfx/nvn/nvn_pso_ds.h                            |    21 +
+ dm/gfx/nvn/nvn_pso_skey.h                          |    64 +
+ dm/gfx/nvn/nvn_rec.h                               |   335 +
+ dm/gfx/nvn/nvn_refl.h                              |    72 +
+ dm/gfx/nvn/nvn_refl.m                              |   172 +
+ dm/gfx/nvn/nvn_tex.c                               |   267 +
+ dm/gfx/nvn/nvn_tex.h                               |    36 +
+ dm/gfx/nvn/nvn_thunks.S                            | 16360 +++++++++++++++++++
+ dm/gfx/nvn/nvn_timestamp.h                         |    11 +
+ dm/gfx/nvn/rt_range_check.inc                      |    62 +
+ dm/gfx/vk_android/fsr/dlss_copy.comp               |    20 +
+ dm/gfx/vk_android/fsr/dlss_easu.comp               |    24 +
+ dm/gfx/vk_android/fsr/dlss_prep.comp               |    14 +
+ dm/gfx/vk_android/fsr/dlss_rcas.comp               |    43 +
+ dm/gfx/vk_android/fsr/dlss_srgb.h                  |     5 +
+ dm/gfx/vk_android/fsr/fsr.vert                     |     6 +
+ dm/gfx/vk_android/fsr/fsr_easu.frag                |    19 +
+ dm/gfx/vk_android/fsr/fsr_rcas.frag                |    21 +
+ dm/gfx/vk_android/fsr/ndsr_easu.comp               |    29 +
+ dm/gfx/vk_android/fsr/ndsr_out.h                   |    24 +
+ dm/gfx/vk_android/fsr/ndsr_rcas.comp               |    34 +
+ dm/gfx/vk_android/fsr3/fsr3_accumulate.h           |  1994 +++
+ dm/gfx/vk_android/fsr3/fsr3_accumulate_sharpen.h   |  1979 +++
+ dm/gfx/vk_android/fsr3/fsr3_luma_instability.h     |   542 +
+ dm/gfx/vk_android/fsr3/fsr3_luma_pyramid.h         |  1526 ++
+ dm/gfx/vk_android/fsr3/fsr3_luma_pyramid_nowave.h  |  1566 ++
+ dm/gfx/vk_android/fsr3/fsr3_prepare_inputs.h       |   561 +
+ dm/gfx/vk_android/fsr3/fsr3_prepare_reactivity.h   |  1082 ++
+ dm/gfx/vk_android/fsr3/fsr3_rcas.h                 |   693 +
+ dm/gfx/vk_android/fsr3/fsr3_shading_change.h       |   281 +
+ .../vk_android/fsr3/fsr3_shading_change_pyramid.h  |  1902 +++
+ .../fsr3/fsr3_shading_change_pyramid_nowave.h      |  1941 +++
+ dm/gfx/vk_android/gsr2/LICENSE                     |    29 +
+ dm/gfx/vk_android/gsr2/gsr2_activate.comp          |    70 +
+ dm/gfx/vk_android/gsr2/gsr2_convert.comp           |    32 +
+ dm/gfx/vk_android/gsr2/gsr2_upscale.comp           |   132 +
+ dm/gfx/vk_android/gsr2/vka_gsr2_spv.h              |  1590 ++
+ dm/gfx/vk_android/lsfg/COPYING                     |   674 +
+ dm/gfx/vk_android/lsfg/LICENSE.md                  |    20 +
+ dm/gfx/vk_android/lsfg/lsfg.h                      |    61 +
+ dm/gfx/vk_android/lsfg/lsfg_chain.c                |   589 +
+ dm/gfx/vk_android/lsfg/lsfg_dll.c                  |   211 +
+ dm/gfx/vk_android/lsfg/lsfg_pacer.c                |   157 +
+ dm/gfx/vk_android/memu/memu_common.glsl            |    43 +
+ dm/gfx/vk_android/memu/memu_dist.comp              |    23 +
+ dm/gfx/vk_android/memu/memu_setup.comp             |    26 +
+ dm/gfx/vk_android/memu/spv.py                      |    27 +
+ dm/gfx/vk_android/present/present_bicubic.frag     |    32 +
+ dm/gfx/vk_android/present/present_uv.h             |     9 +
+ dm/gfx/vk_android/quad_indirect.comp               |    27 +
+ dm/gfx/vk_android/selftest/fetch.comp              |    11 +
+ dm/gfx/vk_android/selftest/fill.comp               |     7 +
+ dm/gfx/vk_android/selftest/nanscan.comp            |    27 +
+ dm/gfx/vk_android/selftest/nanscan3.comp           |    27 +
+ dm/gfx/vk_android/selftest/pass.geom               |     9 +
+ dm/gfx/vk_android/selftest/spv.py                  |    27 +
+ dm/gfx/vk_android/selftest/tri.frag                |    17 +
+ dm/gfx/vk_android/selftest/tri.vert                |    14 +
+ dm/gfx/vk_android/sgsr/ndsr_sgsr.comp              |    72 +
+ dm/gfx/vk_android/sgsr/present_sgsr.frag           |    26 +
+ dm/gfx/vk_android/sgsr/sgsr1.h                     |    89 +
+ dm/gfx/vk_android/sgsr/sgsr1_body.h                |   110 +
+ dm/gfx/vk_android/vk_android.h                     |    38 +
+ dm/gfx/vk_android/vka.h                            |   711 +
+ dm/gfx/vk_android/vka_abi_compat.h                 |    42 +
+ dm/gfx/vk_android/vka_auto.h                       |    56 +
+ dm/gfx/vk_android/vka_bind.c                       |   203 +
+ dm/gfx/vk_android/vka_bind.h                       |    76 +
+ dm/gfx/vk_android/vka_block_linear_spv.h           |   141 +
+ dm/gfx/vk_android/vka_capture.c                    |   651 +
+ dm/gfx/vk_android/vka_capture.h                    |    48 +
+ dm/gfx/vk_android/vka_ctl.c                        |   324 +
+ dm/gfx/vk_android/vka_depthcopy_spv.h              |    23 +
+ dm/gfx/vk_android/vka_dev.c                        |  1505 ++
+ dm/gfx/vk_android/vka_dlss.c                       |   260 +
+ dm/gfx/vk_android/vka_dlss_fsr.h                   |  1502 ++
+ dm/gfx/vk_android/vka_draw.c                       |  3642 +++++
+ dm/gfx/vk_android/vka_driver.c                     |   159 +
+ dm/gfx/vk_android/vka_driverpath.h                 |    31 +
+ dm/gfx/vk_android/vka_dsplanes.h                   |    22 +
+ dm/gfx/vk_android/vka_enc.c                        |   590 +
+ dm/gfx/vk_android/vka_exec.c                       |  2051 +++
+ dm/gfx/vk_android/vka_extents.h                    |    60 +
+ dm/gfx/vk_android/vka_fd_alias.h                   |    77 +
+ dm/gfx/vk_android/vka_fg_pace.h                    |    73 +
+ dm/gfx/vk_android/vka_fileback.h                   |   170 +
+ dm/gfx/vk_android/vka_fmtlist.h                    |    42 +
+ dm/gfx/vk_android/vka_fpenv.h                      |    60 +
+ dm/gfx/vk_android/vka_fps.c                        |    63 +
+ dm/gfx/vk_android/vka_framegen.c                   |   552 +
+ dm/gfx/vk_android/vka_fsr3.c                       |   401 +
+ dm/gfx/vk_android/vka_gbar.c                       |    94 +
+ dm/gfx/vk_android/vka_gbar.h                       |    79 +
+ dm/gfx/vk_android/vka_gkey.h                       |    20 +
+ dm/gfx/vk_android/vka_gmem.h                       |    50 +
+ dm/gfx/vk_android/vka_gml.h                        |    32 +
+ dm/gfx/vk_android/vka_gprof.c                      |   285 +
+ dm/gfx/vk_android/vka_guest.c                      |  1320 ++
+ dm/gfx/vk_android/vka_guest_vin.c                  |   291 +
+ dm/gfx/vk_android/vka_hangparts.h                  |    40 +
+ dm/gfx/vk_android/vka_hostmem.c                    |    73 +
+ dm/gfx/vk_android/vka_hostmem.h                    |    97 +
+ dm/gfx/vk_android/vka_imgmem.c                     |   166 +
+ dm/gfx/vk_android/vka_known_transitions.tsv        |     8 +
+ dm/gfx/vk_android/vka_layerreq.h                   |   264 +
+ dm/gfx/vk_android/vka_livemap.h                    |    63 +
+ dm/gfx/vk_android/vka_lowram.h                     |    27 +
+ dm/gfx/vk_android/vka_mapbudget.h                  |   153 +
+ dm/gfx/vk_android/vka_mem.c                        |  1791 ++
+ dm/gfx/vk_android/vka_memu.c                       |   213 +
+ dm/gfx/vk_android/vka_memu.h                       |    34 +
+ dm/gfx/vk_android/vka_memu_abi.h                   |    57 +
+ dm/gfx/vk_android/vka_memu_draw.inc                |   152 +
+ dm/gfx/vk_android/vka_memu_helpers_spv.h           |   429 +
+ dm/gfx/vk_android/vka_memu_order.h                 |    32 +
+ dm/gfx/vk_android/vka_memu_spv.c                   |   715 +
+ dm/gfx/vk_android/vka_memu_spv.h                   |    50 +
+ dm/gfx/vk_android/vka_nanscan.c                    |   294 +
+ dm/gfx/vk_android/vka_ndsr_fsr.h                   |  3528 ++++
+ dm/gfx/vk_android/vka_ndsr_sgsr.h                  |  1726 ++
+ dm/gfx/vk_android/vka_ovl.h                        |    29 +
+ dm/gfx/vk_android/vka_pace.h                       |    85 +
+ dm/gfx/vk_android/vka_pckeep.h                     |   120 +
+ dm/gfx/vk_android/vka_perf.c                       |   407 +
+ dm/gfx/vk_android/vka_place.h                      |    51 +
+ dm/gfx/vk_android/vka_placefail.h                  |    21 +
+ dm/gfx/vk_android/vka_poolslot.h                   |    29 +
+ dm/gfx/vk_android/vka_prepass.h                    |    50 +
+ dm/gfx/vk_android/vka_present.c                    |  1206 ++
+ dm/gfx/vk_android/vka_present_fit.h                |    24 +
+ dm/gfx/vk_android/vka_present_fsr.h                |  1238 ++
+ dm/gfx/vk_android/vka_present_rot.h                |   132 +
+ dm/gfx/vk_android/vka_present_scale.h              |  1071 ++
+ dm/gfx/vk_android/vka_pso.c                        |  2062 +++
+ dm/gfx/vk_android/vka_psogate.h                    |   127 +
+ dm/gfx/vk_android/vka_pwbusy.h                     |    56 +
+ dm/gfx/vk_android/vka_pwlist.h                     |    89 +
+ dm/gfx/vk_android/vka_pworder.h                    |   131 +
+ dm/gfx/vk_android/vka_qsched.h                     |   323 +
+ dm/gfx/vk_android/vka_quad_indirect_spv.h          |    77 +
+ dm/gfx/vk_android/vka_readiness.c                  |   257 +
+ dm/gfx/vk_android/vka_remap_probe.h                |    57 +
+ dm/gfx/vk_android/vka_replay.c                     |   489 +
+ dm/gfx/vk_android/vka_rplist.h                     |    57 +
+ dm/gfx/vk_android/vka_rsslog.h                     |    97 +
+ dm/gfx/vk_android/vka_selftest.c                   |   207 +
+ dm/gfx/vk_android/vka_selftest_spv.h               |   402 +
+ dm/gfx/vk_android/vka_shader.c                     |  1238 ++
+ dm/gfx/vk_android/vka_shlib.c                      |   199 +
+ dm/gfx/vk_android/vka_shlib.h                      |    49 +
+ dm/gfx/vk_android/vka_skipwarn.h                   |    52 +
+ dm/gfx/vk_android/vka_smap.h                       |    57 +
+ dm/gfx/vk_android/vka_soft.h                       |    56 +
+ dm/gfx/vk_android/vka_sparse.c                     |   301 +
+ dm/gfx/vk_android/vka_spvpatch.c                   |  1756 ++
+ dm/gfx/vk_android/vka_spvpatch.h                   |    61 +
+ dm/gfx/vk_android/vka_t2tpath.h                    |    20 +
+ dm/gfx/vk_android/vka_tbuf.c                       |   259 +
+ dm/gfx/vk_android/vka_tex.c                        |  4027 +++++
+ dm/gfx/vk_android/vka_texcontent.h                 |    30 +
+ dm/gfx/vk_android/vka_texlimit.h                   |   212 +
+ dm/gfx/vk_android/vka_texown.h                     |    26 +
+ dm/gfx/vk_android/vka_tlsig.h                      |    34 +
+ dm/gfx/vk_android/vka_treg.h                       |    29 +
+ dm/gfx/vk_android/vka_tstick.h                     |    43 +
+ dm/gfx/vk_android/vka_vdef.h                       |    21 +
+ dm/gfx/vk_android/vka_wbfollow.h                   |    39 +
+ dm/gfx/vk_android/vka_worker.c                     |   460 +
+ dm/gfx/vk_android/vka_zshare.h                     |    58 +
+ dm/host/.gitignore                                 |     7 +
+ dm/host/Makefile                                   |    91 +
+ dm/host/android/aac_android.c                      |    93 +
+ dm/host/android/aac_android.h                      |    13 +
+ dm/host/android/av_android.h                       |   238 +
+ dm/host/android/dkb_wide.c                         |   340 +
+ dm/host/android/input_android.c                    |   640 +
+ dm/host/android/input_android.h                    |   117 +
+ dm/host/android/input_map.c                        |   250 +
+ dm/host/android/input_map.h                        |    87 +
+ dm/host/android/jni_android.c                      |   143 +
+ dm/host/android/mkw_wide.c                         |   149 +
+ dm/host/android/mtf_glyph.c                        |    51 +
+ dm/host/android/mtf_size.c                         |    54 +
+ dm/host/android/mtf_speed.c                        |   199 +
+ dm/host/android/mtf_wide.c                         |   162 +
+ dm/host/android/oot_fog.c                          |   165 +
+ dm/host/android/oot_foliage.c                      |    83 +
+ dm/host/android/oot_shadow.c                       |   114 +
+ dm/host/android/oot_wide.c                         |   258 +
+ dm/host/android/pad_motion.h                       |    42 +
+ dm/host/android/pkp_aspect.c                       |   473 +
+ dm/host/android/pkp_ui43.c                         |   830 +
+ dm/host/android/pkp_ui43.h                         |    18 +
+ dm/host/android/wide_shape.h                       |    93 +
+ dm/host/crash.c                                    |   365 +
+ dm/host/dm.h                                       |   271 +
+ dm/host/dm_input.h                                 |    57 +
+ dm/host/drs_steps.h                                |    37 +
+ dm/host/entry.S                                    |   173 +
+ dm/host/front.h                                    |    64 +
+ dm/host/front_mac.m                                |  1360 ++
+ dm/host/game_args.h                                |    11 +
+ dm/host/haptics_apple.h                            |     7 +
+ dm/host/haptics_apple.m                            |   427 +
+ dm/host/hle.c                                      |   149 +
+ dm/host/hle.h                                      |   135 +
+ dm/host/hle_account.c                              |   334 +
+ dm/host/hle_album.c                                |   350 +
+ dm/host/hle_audio.c                                |  1025 ++
+ dm/host/hle_audren.c                               |   733 +
+ dm/host/hle_audren_svc.c                           |   440 +
+ dm/host/hle_bigstack.c                             |    97 +
+ dm/host/hle_cheats.c                               |  2118 +++
+ dm/host/hle_codec.c                                |   330 +
+ dm/host/hle_codec_video.c                          |   884 +
+ dm/host/hle_coop.c                                 |    37 +
+ dm/host/hle_coop.h                                 |    67 +
+ dm/host/hle_count.c                                |    70 +
+ dm/host/hle_fdstat.c                               |    38 +
+ dm/host/hle_fontll.c                               |   171 +
+ dm/host/hle_fpslock.c                              |  1099 ++
+ dm/host/hle_friends.c                              |    96 +
+ dm/host/hle_fs.c                                   |  2393 +++
+ dm/host/hle_glslc.c                                |    46 +
+ dm/host/hle_guestthread.c                          |    63 +
+ dm/host/hle_haptics.c                              |    95 +
+ dm/host/hle_haptics.h                              |    23 +
+ dm/host/hle_hid.c                                  |  1453 ++
+ dm/host/hle_irs.c                                  |   182 +
+ dm/host/hle_jit.c                                  |   180 +
+ dm/host/hle_lifecycle.c                            |    25 +
+ dm/host/hle_mii.c                                  |   255 +
+ dm/host/hle_misc.c                                 |   367 +
+ dm/host/hle_movie.c                                |  1175 ++
+ dm/host/hle_movie_av1.c                            |   608 +
+ dm/host/hle_movie_av1.h                            |    27 +
+ dm/host/hle_movie_avc.c                            |   220 +
+ dm/host/hle_movie_avc.h                            |    21 +
+ dm/host/hle_movie_yuv.h                            |    11 +
+ dm/host/hle_net.c                                  |   445 +
+ dm/host/hle_nvdrv.c                                |    17 +
+ dm/host/hle_oe.c                                   |   587 +
+ dm/host/hle_offline.c                              |   242 +
+ dm/host/hle_online.c                               |   224 +
+ dm/host/hle_online.h                               |    51 +
+ dm/host/hle_oodle.c                                |   210 +
+ dm/host/hle_os.c                                   |   202 +
+ dm/host/hle_render.c                               |   225 +
+ dm/host/hle_ro.c                                   |   151 +
+ dm/host/hle_sdk16.c                                |   839 +
+ dm/host/hle_sdkinit.c                              |    15 +
+ dm/host/hle_sf.c                                   |   295 +
+ dm/host/hle_stack_alloc.c                          |   118 +
+ dm/host/hle_svc.c                                  |  1215 ++
+ dm/host/hle_swkbd.c                                |   241 +
+ dm/host/hle_table.c                                |    17 +
+ dm/host/hle_thread.c                               |  1590 ++
+ dm/host/hle_time.c                                 |   251 +
+ dm/host/hle_touch.c                                |   182 +
+ dm/host/hle_uecvar.c                               |   160 +
+ dm/host/hle_uemalloc.c                             |   250 +
+ dm/host/hle_web.c                                  |    84 +
+ dm/host/loader.c                                   |  1289 ++
+ dm/host/lse_unaligned.h                            |   101 +
+ dm/host/main.c                                     |   188 +
+ dm/host/memstat.m                                  |   155 +
+ dm/host/motion_apple.h                             |    40 +
+ dm/host/motion_fusion.h                            |   142 +
+ dm/host/motion_pro.h                               |    36 +
+ dm/host/motion_pro_mac.h                           |    79 +
+ dm/host/nsp_toc.h                                  |   215 +
+ dm/host/nup_image.h                                |   366 +
+ dm/host/nx_image.h                                 |   698 +
+ dm/host/nx_nca.h                                   |   379 +
+ dm/host/online/online.c                            |   313 +
+ dm/host/online/online.h                            |    49 +
+ dm/host/online/online_grpc.c                       |   244 +
+ dm/host/online/online_http.c                       |    75 +
+ dm/host/online_deps.mk                             |    40 +
+ dm/host/pack_modules.h                             |    28 +
+ dm/host/pad_apple.h                                |    21 +
+ dm/host/pad_hid.h                                  |    68 +
+ dm/host/pad_hid_mac.h                              |    85 +
+ dm/host/pad_join.h                                 |    90 +
+ dm/host/pad_slots.h                                |    95 +
+ dm/host/plat/front_android.c                       |    48 +
+ dm/host/plat/movie_avc_android.c                   |   210 +
+ dm/host/plat/plat.h                                |   226 +
+ dm/host/plat/plat_android.c                        |   695 +
+ dm/host/plat/plat_apple.h                          |   202 +
+ dm/host/plat/plat_guestmap.h                       |     8 +
+ dm/host/probe.c                                    |   823 +
+ dm/host/render_cfg.h                               |    75 +
+ dm/host/romfs_identity.h                           |   106 +
+ dm/host/romfs_image.h                              |    76 +
+ dm/host/rt_pool.h                                  |    75 +
+ dm/host/save_sync.c                                |   725 +
+ dm/host/save_sync.h                                |    60 +
+ dm/host/tests/.gitignore                           |     1 +
+ dm/host/tests/Makefile                             |   806 +
+ dm/host/tests/memory_profile/game_profile.h        |    14 +
+ dm/host/tests/memu/fs_prim.spvasm                  |    30 +
+ dm/host/tests/memu/gen.py                          |    29 +
+ dm/host/tests/memu/memu_fixtures.h                 |   105 +
+ dm/host/tests/memu/mesh_pts.spvasm                 |    83 +
+ dm/host/tests/memu/mesh_tri.spvasm                 |   102 +
+ dm/host/tests/memu/task.spvasm                     |    76 +
+ dm/host/tests/nup_fixture_zst.h                    |    55 +
+ dm/host/tests/nx_fixture.h                         |   165 +
+ dm/host/tests/nx_nca_fixture.h                     |   214 +
+ dm/host/tests/online_serve.c                       |    52 +
+ dm/host/tests/stub_aaudio/aaudio/AAudio.h          |    25 +
+ dm/host/tests/stub_aaudio/asm/sigcontext.h         |     3 +
+ dm/host/tests/t_account.c                          |    37 +
+ dm/host/tests/t_album.c                            |   330 +
+ dm/host/tests/t_altstack.c                         |    20 +
+ dm/host/tests/t_altstack_stub.c                    |     5 +
+ dm/host/tests/t_android_acqwait.c                  |   105 +
+ dm/host/tests/t_android_auto.c                     |    69 +
+ dm/host/tests/t_android_av.c                       |   172 +
+ dm/host/tests/t_android_driverpath.c               |    41 +
+ dm/host/tests/t_android_dsplanes.c                 |    27 +
+ dm/host/tests/t_android_fgpace.c                   |   328 +
+ dm/host/tests/t_android_fileback.c                 |   125 +
+ dm/host/tests/t_android_fmtlist.c                  |    50 +
+ dm/host/tests/t_android_fpenv.c                    |    82 +
+ dm/host/tests/t_android_gbar.c                     |   133 +
+ dm/host/tests/t_android_gmem.c                     |   115 +
+ dm/host/tests/t_android_guestmap.c                 |    62 +
+ dm/host/tests/t_android_hangparts.c                |    37 +
+ dm/host/tests/t_android_hostmem.c                  |    64 +
+ dm/host/tests/t_android_imgmem.c                   |    51 +
+ dm/host/tests/t_android_input.c                    |   196 +
+ dm/host/tests/t_android_layerreq.c                 |   216 +
+ dm/host/tests/t_android_livemap.c                  |    65 +
+ dm/host/tests/t_android_lowram.c                   |    43 +
+ dm/host/tests/t_android_mapbudget.c                |    97 +
+ dm/host/tests/t_android_memu.c                     |   187 +
+ dm/host/tests/t_android_ovl.c                      |    56 +
+ dm/host/tests/t_android_pace.c                     |    63 +
+ dm/host/tests/t_android_pckeep.c                   |   120 +
+ dm/host/tests/t_android_pkp_ui43.c                 |   714 +
+ dm/host/tests/t_android_place.c                    |   168 +
+ dm/host/tests/t_android_placefail.c                |    47 +
+ dm/host/tests/t_android_poolslot.c                 |    23 +
+ dm/host/tests/t_android_prepass.c                  |    50 +
+ dm/host/tests/t_android_psogate.c                  |   192 +
+ dm/host/tests/t_android_pwbusy.c                   |    57 +
+ dm/host/tests/t_android_pwlist.c                   |   117 +
+ dm/host/tests/t_android_pworder.c                  |   237 +
+ dm/host/tests/t_android_qsched.c                   |   394 +
+ dm/host/tests/t_android_quad_ind.c                 |   128 +
+ dm/host/tests/t_android_rplist.c                   |    68 +
+ dm/host/tests/t_android_rsslog.c                   |    53 +
+ dm/host/tests/t_android_shlib.c                    |   527 +
+ dm/host/tests/t_android_skipwarn.c                 |    82 +
+ dm/host/tests/t_android_smap.c                     |    73 +
+ dm/host/tests/t_android_soft.c                     |    62 +
+ dm/host/tests/t_android_spvpatch.c                 |   702 +
+ dm/host/tests/t_android_t2tpath.c                  |    26 +
+ dm/host/tests/t_android_texcontent.c               |    47 +
+ dm/host/tests/t_android_texlimit.c                 |   372 +
+ dm/host/tests/t_android_texown.c                   |    56 +
+ dm/host/tests/t_android_tlsig.c                    |    29 +
+ dm/host/tests/t_android_tstick.c                   |    62 +
+ dm/host/tests/t_android_vdef.c                     |    38 +
+ dm/host/tests/t_android_wbfollow.c                 |    47 +
+ dm/host/tests/t_android_zshare.c                   |    67 +
+ dm/host/tests/t_arbitrate_lock.c                   |   181 +
+ dm/host/tests/t_audio.c                            |   273 +
+ dm/host/tests/t_audio_device.c                     |   169 +
+ dm/host/tests/t_audio_feed.c                       |   111 +
+ dm/host/tests/t_audio_spsc.c                       |   147 +
+ dm/host/tests/t_audio_stats.c                      |   128 +
+ dm/host/tests/t_audren_layout.c                    |   344 +
+ dm/host/tests/t_audren_svc.c                       |   102 +
+ dm/host/tests/t_audren_work.c                      |   344 +
+ dm/host/tests/t_bigstack.c                         |    58 +
+ dm/host/tests/t_cheats.c                           |   783 +
+ dm/host/tests/t_codec_video.c                      |   277 +
+ dm/host/tests/t_condvar.c                          |    69 +
+ dm/host/tests/t_condvar_stub.c                     |    28 +
+ dm/host/tests/t_dkb_wide.c                         |   448 +
+ dm/host/tests/t_drs_steps.c                        |    63 +
+ dm/host/tests/t_font_work.c                        |   245 +
+ dm/host/tests/t_fontll.c                           |    48 +
+ dm/host/tests/t_fpslock.c                          |   436 +
+ dm/host/tests/t_friends.c                          |   105 +
+ dm/host/tests/t_fs.c                               |   974 ++
+ dm/host/tests/t_fs_case.c                          |   180 +
+ dm/host/tests/t_fs_commit_list.c                   |   291 +
+ dm/host/tests/t_fs_directory.c                     |   318 +
+ dm/host/tests/t_fs_stub.c                          |    22 +
+ dm/host/tests/t_game_args.c                        |    19 +
+ dm/host/tests/t_gates.c                            |    80 +
+ dm/host/tests/t_gesture.c                          |    87 +
+ dm/host/tests/t_haptics.c                          |    54 +
+ dm/host/tests/t_haptics_apple.m                    |   308 +
+ dm/host/tests/t_heap_size.c                        |   148 +
+ dm/host/tests/t_hid.c                              |   869 +
+ dm/host/tests/t_language.c                         |    99 +
+ dm/host/tests/t_lse_unaligned.c                    |    94 +
+ dm/host/tests/t_mii.c                              |    67 +
+ dm/host/tests/t_mii_sysdata.c                      |    82 +
+ dm/host/tests/t_mkw_wide.c                         |   129 +
+ dm/host/tests/t_motion.c                           |   114 +
+ dm/host/tests/t_motion_apple.m                     |    48 +
+ dm/host/tests/t_motion_pro.c                       |    36 +
+ dm/host/tests/t_motion_pro_mac.m                   |    71 +
+ dm/host/tests/t_movie_avc.c                        |   329 +
+ dm/host/tests/t_movie_vpx.c                        |   213 +
+ dm/host/tests/t_mtf_glyph.c                        |    68 +
+ dm/host/tests/t_mtf_size.c                         |    66 +
+ dm/host/tests/t_mtf_speed.c                        |   245 +
+ dm/host/tests/t_mtf_wide.c                         |   189 +
+ dm/host/tests/t_net_coop.c                         |   106 +
+ dm/host/tests/t_net_eventfd.c                      |    79 +
+ dm/host/tests/t_nfc.c                              |   207 +
+ dm/host/tests/t_notify_sched.c                     |   103 +
+ dm/host/tests/t_nro.c                              |   170 +
+ dm/host/tests/t_nup_dump.c                         |    65 +
+ dm/host/tests/t_nv.c                               |    40 +
+ dm/host/tests/t_nvn_cmdarena.c                     |    93 +
+ dm/host/tests/t_nvn_dpool.c                        |    41 +
+ dm/host/tests/t_nvn_levelof.c                      |    42 +
+ dm/host/tests/t_objmap.c                           |    82 +
+ dm/host/tests/t_oe.c                               |   313 +
+ dm/host/tests/t_oot_fog.c                          |   197 +
+ dm/host/tests/t_oot_foliage.c                      |   108 +
+ dm/host/tests/t_oot_shadow.c                       |    90 +
+ dm/host/tests/t_oot_wide.c                         |   321 +
+ dm/host/tests/t_opus_hw.c                          |    93 +
+ dm/host/tests/t_output_stream.c                    |    64 +
+ dm/host/tests/t_pack_modules.c                     |    37 +
+ dm/host/tests/t_pad_apple.m                        |    43 +
+ dm/host/tests/t_pad_hid.c                          |    39 +
+ dm/host/tests/t_pad_motion.c                       |    73 +
+ dm/host/tests/t_pause.c                            |   404 +
+ dm/host/tests/t_pctl.c                             |    86 +
+ dm/host/tests/t_pkp_aspect.c                       |   713 +
+ dm/host/tests/t_pollwait.c                         |   130 +
+ dm/host/tests/t_preempt.c                          |   367 +
+ dm/host/tests/t_render_cfg.c                       |   272 +
+ dm/host/tests/t_resolution.c                       |    44 +
+ dm/host/tests/t_save_sync.c                        |   260 +
+ dm/host/tests/t_save_sync_metadata.c               |   103 +
+ dm/host/tests/t_scheduler_config.c                 |   148 +
+ dm/host/tests/t_server_environment.c               |   118 +
+ dm/host/tests/t_sf.c                               |   300 +
+ dm/host/tests/t_shared_font.c                      |   218 +
+ dm/host/tests/t_stack_alloc.c                      |    97 +
+ dm/host/tests/t_svc_memory.c                       |   836 +
+ dm/host/tests/t_swkbd.c                            |   167 +
+ dm/host/tests/t_symbols.c                          |   231 +
+ dm/host/tests/t_system_event.c                     |   213 +
+ dm/host/tests/t_thread_leak.c                      |    36 +
+ dm/host/tests/t_time.c                             |   217 +
+ dm/host/tests/t_touch.c                            |    60 +
+ dm/host/tests/t_ue_freed_ring.c                    |    87 +
+ dm/host/tests/t_ue_heap_span.c                     |    72 +
+ dm/host/tests/t_uecvar.c                           |   110 +
+ dm/host/tests/t_vi_history.c                       |   165 +
+ dm/host/tests/t_vorbis.c                           |   140 +
+ dm/host/tests/test_memory_profile.py               |    27 +
+ dm/host/thread.c                                   |    76 +
+ 664 files changed, 206635 insertions(+)
+=== 886dcbffb23f1e54ec10a6731d8f0922c613e9eb
+Date: Sun Nov 22 05:04:32 2026 +0700
+Author: iH8Ecchi
+
+Game profiles: fg_* rows for frame generation, the engine choice
+
+A game's profile can now describe what a frame generator needs from it:
+fg_mv (the engine was validated on the game), fg_ui_pre and fg_ui_layer
+(the pass that ends with the picture without UI and the draw that puts
+the UI layer over it), fg_feature (the rules to use) and fg_tune
+(numbers). game.py checks the rows and writes DM_GAME_FG_* macros;
+without fg_* rows nothing is written. vka_fgprof.c holds the core
+defaults, the profile over them and the engine choice: DM_FG_ENGINE
+when set, else the launcher's (DM_FG_MENU at start, a call while the
+game runs). Nothing reads the profile yet.
+
+With the help of Claude
+
+
+ dm/gfx/vk_android/vk_android.h |   1 +
+ dm/gfx/vk_android/vka.h        |   5 ++
+ dm/gfx/vk_android/vka_fgprof.c | 105 +++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 111 insertions(+)

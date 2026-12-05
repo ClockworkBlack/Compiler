@@ -1,0 +1,187 @@
+== pick 4188207a16b62411e2f61e9da3b7c692ca8af6db: dm/gfx/vk_android/vka_exec.c dm/games/game.py dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv docs/advanced_settings.tsv (from refs/pull/629/head)
+/tmp/pick.diff:70: trailing whitespace.
+DM_VK_OQ_SPLIT_EVERY	developer	Diagnostics			text			both							
+Applied patch to 'dm/games/0400486024DEC000/game.tsv' cleanly.
+Applied patch to 'dm/games/game.py' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_exec.c' cleanly.
+Applied patch to 'docs/advanced_settings.tsv' cleanly.
+Applied patch to 'docs/env_switches.tsv' cleanly.
+warning: 1 line adds whitespace errors.
+== pick 232811e21d40786ab8ca4f8cf33550c9198f8198: dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv (from refs/pull/629/head)
+Applied patch to 'dm/games/0400486024DEC000/game.tsv' cleanly.
+Applied patch to 'docs/env_switches.tsv' cleanly.
+== pick d4f981c900028465a5662ad0a7845b6211f2a7e4: dm/gfx/nvn/hle_nvn.c dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/env_switches.tsv
+Applied patch to 'dm/gfx/nvn/hle_nvn.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_ctl.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_pso.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_psogate.h' cleanly.
+Applied patch to 'dm/host/tests/t_android_psogate.c' cleanly.
+Applied patch to 'docs/env_switches.tsv' cleanly.
+== pick f744687a62909130a968f9e30b196b4018746602: dm/gfx/vk_android/vka.h dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_draw.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/advanced_settings.tsv docs/env_switches.tsv
+/tmp/pick.diff:384: trailing whitespace.
+DM_VK_PSO_WAIT_MS	developer	Performance			text			both							
+Applied patch to 'dm/gfx/vk_android/vka.h' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_ctl.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_draw.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_pso.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_psogate.h' cleanly.
+Applied patch to 'dm/host/tests/t_android_psogate.c' cleanly.
+Applied patch to 'docs/advanced_settings.tsv' cleanly.
+Applied patch to 'docs/env_switches.tsv' cleanly.
+warning: 1 line adds whitespace errors.
+== pick 0b97da126c8e517a17d98c47d4c62b4ba089588b: dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/advanced_settings.tsv docs/env_switches.tsv
+/tmp/pick.diff:150: trailing whitespace.
+DM_VK_PSO_WAIT_FRAME_MS	developer	Performance			text			both							
+Applied patch to 'dm/gfx/vk_android/vka_ctl.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_pso.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_psogate.h' cleanly.
+Applied patch to 'dm/host/tests/t_android_psogate.c' cleanly.
+Applied patch to 'docs/advanced_settings.tsv' cleanly.
+Applied patch to 'docs/env_switches.tsv' cleanly.
+warning: 1 line adds whitespace errors.
+== pick 7a62dac90ea6ce2d42997517e02d70def2d3e64f: dm/gfx/vk_android/vka_pso.c docs/env_switches.tsv
+Applied patch to 'dm/gfx/vk_android/vka_pso.c' cleanly.
+Applied patch to 'docs/env_switches.tsv' cleanly.
+== pick 1343d316853bb4f33822bd29e295a65ee8504d93: dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_dev.c dm/gfx/vk_android/vka_hostmem.c dm/gfx/vk_android/vka_hostmem.h dm/host/tests/t_android_auto.c dm/host/tests/t_android_hostmem.c docs/env_switches.tsv docs/advanced_settings.tsv (from refs/pull/776/head)
+/tmp/pick.diff:256: trailing whitespace.
+DM_VK_HOSTMEM_ARENA	developer	Memory			text		1 with Qualcomm's driver, 0 with others	both							
+/tmp/pick.diff:257: trailing whitespace.
+DM_VK_HOSTMEM_ARENA_MB	developer	Memory			text			both							
+Applied patch to 'dm/gfx/vk_android/vka_auto.h' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_dev.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_hostmem.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_hostmem.h' cleanly.
+Applied patch to 'dm/host/tests/t_android_auto.c' cleanly.
+Applied patch to 'dm/host/tests/t_android_hostmem.c' cleanly.
+Applied patch to 'docs/advanced_settings.tsv' cleanly.
+Applied patch to 'docs/env_switches.tsv' cleanly.
+warning: 2 lines add whitespace errors.
+== pick ab60de76d32127d1e0eedd3e63c0d9bc49af0b35: dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_draw.c docs/env_switches.tsv docs/advanced_settings.tsv (from refs/pull/661/head)
+/tmp/pick.diff:72: trailing whitespace.
+DM_VK_PUSH_AFTER_SET	developer	Graphics			text		1 with Qualcomm's driver, 0 with others	both							
+Applied patch to 'dm/gfx/vk_android/vka_auto.h' with conflicts.
+Applied patch to 'dm/gfx/vk_android/vka_draw.c' cleanly.
+Applied patch to 'docs/advanced_settings.tsv' cleanly.
+Applied patch to 'docs/env_switches.tsv' cleanly.
+U dm/gfx/vk_android/vka_auto.h
+warning: 1 line adds whitespace errors.
+merged dm/gfx/vk_android/vka_auto.h keeping both sides:
++    VKA_AUTO_ADD(q, "DM_VK_HOSTMEM_ARENA", 1, NULL);                                                         // vka_hostmem.c vka_hostmem_device_callbacks
++    VKA_AUTO_ADD(q, "DM_VK_PUSH_AFTER_SET", 1, NULL);                                                        // vka_draw.c sets_push
+== pick 2d8a13d3208a29d03b44a4e8553fb136b9406ccc: dm/gfx/vk_android/vka_pworder.h dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_ctl.c dm/host/tests/t_android_pworder.c docs/env_switches.tsv docs/advanced_settings.tsv (from refs/pull/697/head)
+/tmp/pick.diff:703: trailing whitespace.
+DM_VK_PREWARM_HEAVY_LANES	developer	Graphics			text			both							
+/tmp/pick.diff:708: trailing whitespace.
+DM_VK_PREWARM_ORDER	developer	Graphics			text			both							
+Applied patch to 'dm/gfx/vk_android/vka_ctl.c' cleanly.
+Applied patch to 'dm/gfx/vk_android/vka_pso.c' cleanly.
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'docs/advanced_settings.tsv' cleanly.
+Applied patch to 'docs/env_switches.tsv' cleanly.
+warning: 2 lines add whitespace errors.
+== pick 745b029c076b2a7f52da63fc10de923c1650e89f: dm/gfx/vk_android/vka_pso.c (from refs/pull/697/head)
+Applied patch to 'dm/gfx/vk_android/vka_pso.c' cleanly.
+== patch 0001-t_android_auto-the-rule-lists-of-PR-776-and-PR-661-t.patch
+Applying: t_android_auto: the rule lists of PR #776 and PR #661 together
+== patch 0002-Ocarina-of-Time-profile-Keep-cave-walls-recommended-.patch
+Applying: Ocarina of Time profile: Keep cave walls recommended on with Qualcomm's driver (Banana Native F7)
+== patch 0003-Banana-Native-F7-compile-less-at-once-when-the-phone.patch
+Applying: Banana Native F7: compile less at once when the phone is short of memory
+== patch 0004-host-tests-build-and-run-t_android_pworder-PR-697-s-.patch
+Applying: host tests: build and run t_android_pworder (PR #697's test)
+== patch 0005-Banana-Native-F7-the-GPU-clock-floor-follows-the-fra.patch
+Applying: Banana Native F7: the GPU clock floor follows the frame on host DCVS
+== patch 0006-Banana-Native-F7-mesh-arenas-start-at-32-MiB-and-one.patch
+Applying: Banana Native F7: mesh arenas start at 32 MiB, and one that ran out sizes them all
+== patch 0007-Banana-Native-F7-occlusion-flips-every-5-s-and-an-op.patch
+Applying: Banana Native F7: occlusion flips every 5 s and an opt-in zero hold
+== patch 0008-vka_draw.c-uniform-words-read-as-the-GPU-will-see-th.patch
+Applying: vka_draw.c: uniform words read as the GPU will see them (DM_VK_RD_GW, from upstream android)
+== patch 0009-Ocarina-of-Time-the-ground-mist-s-NaN-colour-written.patch
+Applying: Ocarina of Time: the ground mist's NaN colour written as 0 (hand port of PR #662)
+== patch 0010-Banana-Native-F7-live-panel-readings-and-two-panel-A.patch
+Applying: Banana Native F7: live panel readings, and two panel A/B switches with defaults unchanged
+== patch 0011-Banana-Native-F7-battery-temperature-and-charging-st.patch
+Applying: Banana Native F7: battery temperature and charging state in the overlay's throttle line
+== patch 0012-Banana-Native-F7-four-live-A-B-sliders-for-Ocarina-a.patch
+Applying: Banana Native F7: four live A/B sliders for Ocarina, and a 25 % foliage stop
+== patch 0013-Banana-Native-F7-Keep-cave-walls-real-cost-and-the-m.patch
+Applying: Banana Native F7: Keep cave walls' real cost, and the mesh arena's F7 sizes in rendering.md
+== patch 0014-Banana-Native-F7-a-notice-at-a-start-on-a-warm-phone.patch
+Applying: Banana Native F7: a notice at a start on a warm phone (the launcher part of report 12's governor)
+== patch 0015-Banana-Native-F7-automatic-settings-Settings-Automat.patch
+Applying: Banana Native F7: automatic settings (Settings › Automatic settings, off by default)
+== patch 0016-Banana-Native-F7-the-battery-on-the-five-second-pace.patch
+Applying: Banana Native F7: the battery on the five-second pace line
+e304cbe0 Banana Native F7: the battery on the five-second pace line
+8634c789 Banana Native F7: automatic settings (Settings › Automatic settings, off by default)
+39e8b52b Banana Native F7: a notice at a start on a warm phone (the launcher part of report 12's governor)
+8563553b Banana Native F7: Keep cave walls' real cost, and the mesh arena's F7 sizes in rendering.md
+278490bc Banana Native F7: four live A/B sliders for Ocarina, and a 25 % foliage stop
+99e5ba8a Banana Native F7: battery temperature and charging state in the overlay's throttle line
+c9f8442e Banana Native F7: live panel readings, and two panel A/B switches with defaults unchanged
+a9a4dcc4 Ocarina of Time: the ground mist's NaN colour written as 0 (hand port of PR #662)
+88c3aa32 vka_draw.c: uniform words read as the GPU will see them (DM_VK_RD_GW, from upstream android)
+deef82a5 Banana Native F7: occlusion flips every 5 s and an opt-in zero hold
+a884313f Banana Native F7: mesh arenas start at 32 MiB, and one that ran out sizes them all
+cb04680f Banana Native F7: the GPU clock floor follows the frame on host DCVS
+85e5b412 host tests: build and run t_android_pworder (PR #697's test)
+b962b97f Banana Native F7: compile less at once when the phone is short of memory
+3ccca077 Ocarina of Time profile: Keep cave walls recommended on with Qualcomm's driver (Banana Native F7)
+c384c1d1 t_android_auto: the rule lists of PR #776 and PR #661 together
+e0864a02 pick 745b029c vk_android: prewarm lane still holds a known-long compute behind known-long builds outside prewarm [dm/gfx/vk_android/vka_pso.c]
+0b139821 pick 2d8a13d3 vk_android: order prewarm graphics-first with a heavy-compute lane [dm/gfx/vk_android/vka_pworder.h dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_ctl.c dm/host/tests/t_android_pworder.c docs/env_switches.tsv docs/advanced_settings.tsv]
+bc2067a3 pick ab60de76 Qualcomm: one push with the host's own layout before the first push after a set bind [dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_draw.c docs/env_switches.tsv docs/advanced_settings.tsv]
+1f96ff47 pick 1343d316 vk_android: the driver's host blocks from one arena on Qualcomm's driver (the map-limit crash) [dm/gfx/vk_android/vka_auto.h dm/gfx/vk_android/vka_dev.c dm/gfx/vk_android/vka_hostmem.c dm/gfx/vk_android/vka_hostmem.h dm/host/tests/t_android_auto.c dm/host/tests/t_android_hostmem.c docs/env_switches.tsv docs/advanced_settings.tsv]
+c9fc36c1 pick 7a62dac9 Vulkan replay: the frame's pipeline wait budget defaults to 100 ms [dm/gfx/vk_android/vka_pso.c docs/env_switches.tsv]
+a06e87a7 pick 0b97da12 Vulkan replay: a frame's waits for background pipelines can share one budget (DM_VK_PSO_WAIT_FRAME_MS) [dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/advanced_settings.tsv docs/env_switches.tsv]
+fbd57451 pick f744687a Vulkan replay: a draw that later passes read waits up to 200 ms for its background pipeline instead of being skipped [dm/gfx/vk_android/vka.h dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_draw.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/advanced_settings.tsv docs/env_switches.tsv]
+756eea5c pick d4f981c9 Vulkan replay: a slow background pipeline saves the pipeline cache too, and a save asked inside the window waits instead of being dropped [dm/gfx/nvn/hle_nvn.c dm/gfx/vk_android/vka_ctl.c dm/gfx/vk_android/vka_pso.c dm/gfx/vk_android/vka_psogate.h dm/host/tests/t_android_psogate.c docs/env_switches.tsv]
+a71f47f9 pick 232811e2 Ocarina of Time: the occlusion split at every 3rd report, not every 4th [dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv]
+65e1dd91 pick 4188207a Ocarina of Time: close the Qualcomm occlusion split at every 4th report [dm/gfx/vk_android/vka_exec.c dm/games/game.py dm/games/0400486024DEC000/game.tsv docs/env_switches.tsv docs/advanced_settings.tsv]
+ android/README.md                                  |   2 +-
+ android/app/src/main/cpp/nxlaunch.c                |   6 +
+ .../java/dev/nxnative/android/GameActivity.java    | 110 +++++
+ .../main/java/dev/nxnative/android/HeatStart.java  |  78 ++++
+ .../java/dev/nxnative/android/MainActivity.java    |   4 +
+ .../src/main/java/dev/nxnative/android/Native.java |   3 +
+ .../main/java/dev/nxnative/android/Overlay.java    |  24 +-
+ .../src/main/java/dev/nxnative/android/Prefs.java  |   4 +
+ dm/games/0400486024DEC000/game.tsv                 |  20 +-
+ dm/games/game.py                                   |  10 +
+ dm/gfx/nvn/hle_nvn.c                               |   2 +-
+ dm/gfx/vk_android/vka.h                            |   1 +
+ dm/gfx/vk_android/vka_adapt.h                      |  90 ++++
+ dm/gfx/vk_android/vka_auto.h                       |   2 +
+ dm/gfx/vk_android/vka_ctl.c                        |   6 +-
+ dm/gfx/vk_android/vka_dev.c                        |  51 ++-
+ dm/gfx/vk_android/vka_draw.c                       |  52 ++-
+ dm/gfx/vk_android/vka_exec.c                       |  68 ++-
+ dm/gfx/vk_android/vka_hostmem.c                    |  26 +-
+ dm/gfx/vk_android/vka_hostmem.h                    |  48 ++-
+ dm/gfx/vk_android/vka_memu.c                       |  46 +-
+ dm/gfx/vk_android/vka_perf.c                       |  63 ++-
+ dm/gfx/vk_android/vka_present.c                    |  21 +-
+ dm/gfx/vk_android/vka_pso.c                        | 477 +++++++++++++++------
+ dm/gfx/vk_android/vka_psogate.h                    |  49 +++
+ dm/gfx/vk_android/vka_pworder.h                    | 131 ++++++
+ dm/gfx/vk_android/vka_shader.c                     |  29 +-
+ dm/gfx/vk_android/vka_spvpatch.c                   |  86 ++++
+ dm/gfx/vk_android/vka_spvpatch.h                   |   3 +
+ dm/gfx/vk_android/vka_tex.c                        |   2 +-
+ dm/host/android/input_android.c                    |  29 ++
+ dm/host/android/input_android.h                    |   6 +
+ dm/host/hle_fpslock.c                              |  28 +-
+ dm/host/tests/Makefile                             |  10 +-
+ dm/host/tests/t_android_adapt.c                    |  56 +++
+ dm/host/tests/t_android_auto.c                     |   9 +-
+ dm/host/tests/t_android_hostmem.c                  |  38 ++
+ dm/host/tests/t_android_psogate.c                  |  26 ++
+ dm/host/tests/t_android_pworder.c                  | 237 ++++++++++
+ dm/host/tests/t_android_spvpatch.c                 |  51 +++
+ docs/advanced_settings.tsv                         |  24 +-
+ docs/env_switches.tsv                              |  34 +-
+ docs/reference/frame-rate.md                       |   2 +-
+ docs/reference/rendering.md                        |   2 +-
+ 44 files changed, 1865 insertions(+), 201 deletions(-)
