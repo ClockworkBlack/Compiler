@@ -60,7 +60,7 @@ Banners' tips: "A8xx: `TU_DEBUG=sysmem` if an A830 looks glitchy, `TU_DEBUG=deck
 
 ## 3. What each driver offers on an A830
 
-From FauxVkDB, a community database of Vulkan reports. These rows come from other A830 devices **[8E]**, except that Samsung's June 2026 build is the one a Galaxy Z Fold7 (SM-F966U, One UI 9) reported. The owner's phone runs an older Samsung build, 512.800.39 **[F7]**, which FauxVkDB does not list. The full list is in [data/a830-vulkan-extensions-by-driver.tsv](data/a830-vulkan-extensions-by-driver.tsv).
+From FauxVkDB, a community database of Vulkan reports. These rows come from other A830 devices **[8E]**, except that Samsung's June 2026 build is the one a Galaxy Z Fold7 (SM-F966U, One UI 9) reported **[F7-other]**. The owner's phone runs an older Samsung build, 512.800.39 **[F7]**, which FauxVkDB does not list. The full list is in [data/a830-vulkan-extensions-by-driver.tsv](data/a830-vulkan-extensions-by-driver.tsv).
 
 | | Samsung stock, Jun 2026 | Qualcomm 891.14 | Gen8 V29 / V32 | Gen8 V39 | V39 Patched | WN 1.19-p | faux123 1.2.10 |
 |---|---|---|---|---|---|---|---|

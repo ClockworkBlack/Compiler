@@ -4,7 +4,7 @@ The researchers' own notes from 4 December 2026, one file per angle, in the same
 
 **Status: raw researcher output.** Each note's 12 decisive claims were re-checked at their sources by a second agent; the results are in [`verification/`](verification/README.md). Where a note and its fact-check file disagree, the fact-check file is right, and [the report](../README.md) follows it. The [claims ledger](../claims-ledger.md) lists every verdict. The notes were not edited after the check, so a few statements in them are known to be wrong: see "Read with the fact-check" below.
 
-Grades are the ones in the FPS notes: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
+Grades are the ones in the FPS notes: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
 
 ## Files
 

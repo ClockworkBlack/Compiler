@@ -6,7 +6,7 @@ Author: Claude (Anthropic), 4 December 2026. The request was expert-level knowle
 - the CPU side of the heat budget;
 - other ways to read the GPU clock, such as Perfetto, which was never tried.
 
-Status: **nothing in this folder was run on the phone.** It is reading (the phone's 1 December log, Android 16's source, Qualcomm's and Samsung's published kernel source for the same chip, Perfetto's source, the measurement literature) plus recalculation. Every command below is untested on the Fold 7. Labels are the FPS research ones: **[F7]**, **[8E]**, **[other]**, **[doc]**, **[vendor]**, **[report]**, **[inferred]**, **[lead]**.
+Status: **nothing in this folder was run on the phone.** It is reading (the phone's 1 December log, Android 16's source, Qualcomm's and Samsung's published kernel source for the same chip, Perfetto's source, the measurement literature) plus recalculation. Every command below is untested on the Fold 7. Labels are the FPS research ones: **[F7]**, **[F7-other]**, **[8E]**, **[other]**, **[doc]**, **[vendor]**, **[report]**, **[inferred]**, **[lead]**.
 
 How it was made, in the chain the repository already uses ([MERGE.md](MERGE.md) describes the chain and has the lines to paste):
 

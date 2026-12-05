@@ -137,7 +137,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Report 13 (Claude research): Banana Native on the Galaxy Z Fold 7
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [inferred]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [inferred]
 - **Cited as a whole by:** D18.16, M18.1
 
 | Section | Chain lines |

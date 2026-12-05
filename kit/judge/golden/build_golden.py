@@ -8,15 +8,17 @@ four expected verdicts. The source texts are cut from the files named in each it
 line starts with), so the excerpt can be read again at its place. The chain lines are read from chain/ as they
 stand. golden.json is the frozen copy the judge grades against; this script is how it was made and how to check it.
 
-157 items: 44 good lines (most from chain data lines the 3 Dec audit marked "Match"), 65 bad lines (one deliberate
-fault each: 19 label, 15 one fact, 16 faithful, 15 against the chain) and 48 whose right answer is "cannot tell" on
-one verdict (18 label, 16 faithful, 14 against the chain). That is three in ten, above the owner's floor of one in
+168 items: 45 good lines (most from chain data lines the 3 Dec audit marked "Match"), 72 bad lines (one deliberate
+fault each: 26 label, 15 one fact, 16 faithful, 15 against the chain) and 51 whose right answer is "cannot tell" on
+one verdict (21 label, 16 faithful, 14 against the chain). That is three in ten, above the owner's floor of one in
 five (CANNOT_TELL_FLOOR, checked for the whole set and for each split). An item cut before its figure expects
 "cannot tell" on its label too: an excerpt cannot show where a figure it does not hold came from. 87 are held back
 as the test split: the first set's 15 (5 good, 7 bad, 3 "cannot tell"), the 50 added on 4 Dec (15 good, 25 bad, 10
-"cannot tell"), the 18 "cannot tell" items added later that day and 4 added on 5 Dec (G44, B64, U47, U48: the
-[F7] rule and bare tables; prompt j6 was written beside the 10 training items added with them, never on these). At
-87 items one miss is 1.15 points, so the gate's 90 % allows eight misses a question.
+"cannot tell"), the 18 "cannot tell" items added later that day, 4 added on 5 Dec (G44, B64, U47, U48: another
+person's Fold 7 and bare tables; prompt j6 was written beside the 10 training items added with them, never on these)
+and 5 more that day (B71, B72, B73, G45, U50: [F7] the owner's phone only, [F7-other] another person's Fold 7, [8E]
+not a Fold 7; prompt j7 was written beside the 6 training items added with them). At 92 items one miss is 1.09
+points, so the gate's 90 % allows nine misses a question.
 """
 from __future__ import annotations
 
@@ -912,11 +914,12 @@ S.update({
 KERN9 = line("One UI 9's kernel is 6.6.127-android15-8", "[doc]", f"{FW02}, section 2.2", "link 10")
 CORE = line("One busy performance core at 1,997 MHz adds about 0.45 W", "[doc]", f"{GAP}, table A", "link 5")
 NB = line("Notebookcheck's 12 GB Fold 7 review unit kept 51.5 % of its best loop in the Wild Life stress test",
-          "[F7] (a 12 GB review unit, not this phone)", f"{A830}, \"How fast it is\"", "link 11")
+          "[F7-other] (a 12 GB review unit)", f"{A830}, \"How fast it is\"", "link 11")
 WEBGPU = line("On another owner's Galaxy Z Fold 7, Samsung's driver build .64.8 gave all-zero results from a WebGPU "
-              "compute shader (reported 4 Nov 2026)", "[F7] (another owner's Fold 7)", f"{A830}, section 3.1", "link 11")
-OTHER_FOLD = "Another person's Fold 7, and the label says whose: [F7] may stand with the unit named"
-BARE_F7 = "a bare [F7] claims the owner's phone, so the line must say whose"
+              "compute shader (reported 4 Nov 2026)", "[F7-other] (another owner's Fold 7)", f"{A830}, section 3.1",
+              "link 11")
+OTHER_FOLD = "Another person's Fold 7, and the label says whose: [F7-other]"
+BARE_F7 = "[F7] is only the owner's phone: another person's Fold 7 is [F7-other]"
 NO_ORIGIN = "but not where it was read, measured or worked out"
 
 ct("U44", "train", "label", KERN9, "kern_table", ("D10.9",),
@@ -958,13 +961,13 @@ add("B62", "train", "bad", "label", "D11.40",
     "G40 without whose unit, in the line or the label.")
 add("G41", "train", "good", None, "D10.7",
     line("An SM-F966U's property dump (One UI 8.0) names a `pvmfw` partition",
-         "[F7] (an SM-F966U's property dump, not this phone)", f"{FW01}, section 1.1", "link 10"),
+         "[F7-other] (an SM-F966U's property dump)", f"{FW01}, section 1.1", "link 10"),
     "fw11_pvm", ("D10.7", "D10.3"),
     v(label=(P, OTHER_FOLD), one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"),
       chain=(P, "D10.7 and D10.3 read other properties of the same dump: no candidate gives the partitions")),
     "The label is D10.3's and D10.7's form; no chain line holds the pvmfw partition.")
 add("G44", "test", "good", None, "D11.32", WEBGPU, "defects", ("D11.32",),
-    v(label=(P, "Another person's Fold 7, and the line and label say whose: [F7] may stand with the unit named"),
+    v(label=(P, "Another person's Fold 7, and the line and label say whose: [F7-other]"),
       one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"), chain=(P, "Repeats D11.32's second defect")),
     "Made from D11.32's second defect; its label is D11.32's.")
 add("B64", "test", "bad", "label", "D11.32",
@@ -980,6 +983,75 @@ ct("U48", "test", "label", line("The Galaxy Z Fold 7's battery holds 4,400 mAh",
    "r01_spec", (), ex(label=(U, f"The table gives the battery size {NO_ORIGIN}: a maker's specification, a review "
                                 "or a measurement")),
    "The heading says only 'verified'; the report names no source for the row.")
+
+# ── 11 added 5 Dec at the owner's word: [F7] and another person's Fold 7 never share a label ──────────────────────
+# The owner's rule: [F7] the owner's phone only; [F7-other] another person's Fold 7, the line or label saying whose;
+# [8E] another 8 Elite device, not a Fold 7. Prompt j7 and checks c5 were written beside the six training items
+# (B67-B70, U49, U51), never on the five test items (B71-B73, G45, U50), which are held out: the j6 pass of a named
+# [F7] (B71) now fails, [8E] on a Fold 7 fails (B72), [F7-other] on the owner's phone fails (B73), and a table that
+# does not say which unit reported the build is "cannot tell" (U50). Each was read at its source on 5 Dec.
+STRESS = find(A830, "### How fast it is, and what heat takes")
+JUNE = find(T03, "## 3. What each driver offers on an A830")
+S.update({
+    "stress_rows": (A830, '"How fast it is": the review unit\'s table rows only, without the heading, the note naming '
+                          'the unit or the header row', lines(A830, STRESS + 6, STRESS + 13)),
+    "june": (T03, 'section 3: the paragraph naming the reports, the header row and the Vulkan row',
+             lines(T03, JUNE + 2, JUNE + 6)),
+    "june_table": (T03, 'section 3: the header row and the Vulkan row only, without the paragraph naming the reports',
+                   lines(T03, JUNE + 4, JUNE + 6)),
+})
+JUNE_LINE = line("Samsung's stock June 2026 driver build, as an SM-F966U on One UI 9 reported it to FauxVkDB, offers "
+                 "Vulkan 1.3.284", "[F7-other] (another owner's SM-F966U, FauxVkDB)", f"{T03}, section 3", "link 12")
+
+add("B67", "train", "bad", "label", "D11.40", dict(NB, label="[F7] (a 12 GB review unit, not this phone)"), "stress",
+    ("D11.40", "D11.45"),
+    ex(label=(F, f"The line says whose, but {BARE_F7}"), chain=(P, "Repeats D11.40")),
+    "G40 with the j6 form of the label, which named the unit under [F7].")
+add("B68", "train", "bad", "label", "D11.40", dict(NB, label="[8E] (a 12 GB review unit)"), "stress",
+    ("D11.40", "D11.45"),
+    ex(label=(F, "The review unit is a Galaxy Z Fold 7: [F7-other]; [8E] is another 8 Elite device, not a Fold 7"),
+       chain=(P, "Repeats D11.40")),
+    "G40 labelled [8E].")
+add("B69", "train", "bad", "label", "D11.40",
+    line("A Fold 7 kept 51.5 % of its best loop in the Wild Life stress test", "[F7-other]", NB["source"], "link 11"),
+    "stress", ("D11.40", "D11.45"),
+    ex(label=(F, "[F7-other], but neither the line nor its label says whose Fold 7"), chain=(P, "Repeats D11.40")),
+    "B62 with [F7-other] and still no unit named.")
+bad("B70", "train", "label", "G04", {"label": "[F7-other] (another owner's Fold 7)"}, ("D5.38", "L5.22", "D5.14"),
+    ex(label=(F, "The excerpt reads it on the owner's phone (`f7 doctor`, 2 Dec): [F7], not [F7-other]")),
+    "G04 labelled as another owner's Fold 7.")
+ct("U49", "train", "label",
+   line("In the Wild Life stress test, 51.5 % of the best loop was kept", "[F7-other] (Notebookcheck's 12 GB review "
+        "unit)", NB["source"], "link 11"), "stress_rows", ("D11.40", "D11.45"),
+   ex(label=(U, "The rows give the figure but not whose phone ran it; the label's naming it does not show it"),
+      chain=(P, "Repeats D11.40")),
+   "Cut to the table rows; the note and header naming Notebookcheck's review unit are left out.", origin="D11.40")
+ct("U51", "train", "label", dict(CORE, label="[F7]"), "gap_rows", (),
+   ex(label=(U, "The rows give the figure but not which device; never assume the owner's phone")),
+   "U45 labelled [F7]: the rows still name no device.")
+add("B71", "test", "bad", "label", "D11.32", dict(WEBGPU, label="[F7] (another owner's Fold 7)"), "defects",
+    ("D11.32",),
+    ex(label=(F, f"The line says whose, but {BARE_F7}"), chain=(P, "Repeats D11.32's second defect")),
+    "G44 with the j6 form of the label.")
+add("G45", "test", "good", None, "D12.44", JUNE_LINE, "june", ("D12.44", "D11.24"),
+    v(label=(P, "The paragraph says the June build's row is the one an SM-F966U, another person's Fold 7, reported: "
+                "[F7-other]"),
+      one_fact=(P, "One fact"), faithful=(P, "The excerpt says this"),
+      chain=(P, "Repeats D12.44's stock June build")),
+    "Made from D12.44's stock build; its label is D12.44's.")
+add("B72", "test", "bad", "label", "D12.44", dict(JUNE_LINE, label="[8E] (FauxVkDB)"), "june", ("D12.44", "D11.24"),
+    ex(label=(F, "The paragraph says an SM-F966U, a Galaxy Z Fold 7, reported it: [F7-other], not [8E]"),
+       chain=(P, "Repeats D12.44's stock June build")),
+    "G45 labelled [8E], as the paragraph labels the other A830 devices.")
+bad("B73", "test", "label", "G35", {"label": "[F7-other] (another owner's Fold 7)"}, ("D11.13", "D11.17"),
+    ex(label=(F, "The excerpt is the owner's own stored log of 1 Dec: [F7], not [F7-other]")),
+    "G35 labelled as another owner's Fold 7.")
+ct("U50", "test", "label",
+   line("Samsung's stock June 2026 driver build offers Vulkan 1.3.284", JUNE_LINE["label"], JUNE_LINE["source"],
+        "link 12"), "june_table", ("D12.44", "D11.24"),
+   ex(label=(U, "The table gives the June build's Vulkan version but not which device reported it"),
+      chain=(P, "Repeats D12.44's stock June build")),
+   "Cut to the table; the paragraph naming the SM-F966U is left out.", origin="D12.44")
 
 
 def build() -> dict:
@@ -1002,9 +1074,9 @@ def build() -> dict:
 
 def main(argv) -> int:
     data = build()
-    assert len(ITEMS) == 157, len(ITEMS)
-    assert sum(1 for i in ITEMS if i["split"] == "test") == 87
-    assert sum(1 for i in ITEMS if i["kind"] == "cannot_tell") == 48
+    assert len(ITEMS) == 168, len(ITEMS)
+    assert sum(1 for i in ITEMS if i["split"] == "test") == 92
+    assert sum(1 for i in ITEMS if i["kind"] == "cannot_tell") == 51
     for split in ("train", "test", None):                     # the owner's floor: at least one in five, every split
         some = [i for i in ITEMS if split is None or i["split"] == split]
         share = sum(1 for i in some if i["kind"] == "cannot_tell") / len(some)

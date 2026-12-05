@@ -403,7 +403,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 20-dxvk-on-the-fold-7.md
 
 - **Title:** DXVK 20: DXVK on the Fold 7
-- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -443,7 +443,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Upstream DXVK (December 2026)
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

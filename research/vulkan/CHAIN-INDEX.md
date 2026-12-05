@@ -18,7 +18,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 01-vulkan-in-december-2026.md
 
 - **Title:** Vulkan 01: where the API stands in December 2026
-- **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -210,7 +210,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Vulkan research (December 2026)
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

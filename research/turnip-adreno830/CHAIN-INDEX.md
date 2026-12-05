@@ -55,7 +55,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 03-community-builds.md
 
 - **Title:** 03 Community builds of Turnip for the Adreno 830
-- **Labels used:** [F7] [8E] [other] [doc] [inferred]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -136,7 +136,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Turnip on the Adreno 830: what the Galaxy Z Fold 7 can use
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

@@ -38,7 +38,9 @@ RANGE = re.compile(rf"\b([{LETTERS}])(\d+)\.(\d+)–[{LETTERS}]\2\.(\d+)\b")
 ROW = re.compile(rf"^\| ([{LETTERS}]\d+\.\d+) \|")
 HEADER = re.compile(r"^\| ID \|")
 FILE_LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
-LABELS = ("[F7]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
+LABELS = ("[F7]", "[F7-other]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
+# [F7] the owner's phone only; [F7-other] another person's Fold 7, named; [8E] another 8 Elite device, not a Fold 7
+# (the owner's rule, 5 Dec 2026). Only [F7] counts as measured on this phone.
 
 # The cell that says what a line follows from, by column name.
 GROUND_COLUMNS = ("from", "rests on")
@@ -583,7 +585,7 @@ class Chain:
             ("Settings nobody has tried, that no open item would settle",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "S"
               and r.state_cell.lower().startswith(("untested", "unknown")) and not moved_by_open(r.id)]),
-            ("Conclusions with nothing measured on a Fold 7 under them, that no open item would move",
+            ("Conclusions with nothing measured on this phone under them, that no open item would move",
              [(r.id, why) for r, why in weak(self) if r.kind == "C" and not moved_by_open(r.id)]),
             ("Builds whose proof names no open item",
              [(r.id, shorten(r.text, 120)) for r in standing if r.kind == "B"
@@ -601,7 +603,7 @@ class Chain:
 
     def depth(self) -> List[Dict]:
         """For each link: its standing data by where it came from, its open items, and how many of its standing
-        conclusions have a Fold 7 measurement under them."""
+        conclusions have a measurement from this phone under them."""
         out = []
         for n, link in sorted(self.links.items()):
             rows = [r for r in self.rows.values() if r.link == n and r.stands]
@@ -686,7 +688,7 @@ def render_trace(chain: Chain, i: str, depth: int = 0, width: int = 170, assumed
         if not chain.evidence(i):
             out.append("No data line under it: it names no grounds, or they reach no data.")
         elif not rows:
-            out.append("Every standing data line under it was measured on a Fold 7 or read in source code.")
+            out.append("Every standing data line under it was measured on this phone or read in source code.")
         else:
             out.append(f"It assumes {len(rows)} data line(s) not measured on this phone nor read in source code:")
             out += ["  " + one_line(r, width) for r in rows]
@@ -878,23 +880,24 @@ def render_gaps(chain: Chain, width: int = 170) -> str:
 def render_depth(chain: Chain) -> str:
     """How deep each link goes: where its standing data comes from, and how many of its conclusions rest on a
     measurement from this phone."""
-    out = ["Standing data by where it came from: F7 this phone, 8E same chip, other hardware, doc source or "
-           "documentation, vendor, report, inferred, lead, — missing.", ""]
+    out = ["Standing data by where it came from: F7 this phone, F7-other another person's Fold 7, 8E same chip "
+           "(not a Fold 7), other hardware, doc source or documentation, vendor, report, inferred, lead, — missing.",
+           ""]
     total: Counter = Counter()
     for d in chain.depth():
         by = d["by_label"]
         total.update(by)
         cells = ", ".join(f"{by[t]} {t.strip('[]')}" for t in list(LABELS) + ["—"] if by.get(t))
         out.append(f"{d['title']}")
-        out.append(f"    data {d['data']}: {cells or 'none'}; open items {d['open']}; conclusions on a Fold 7 "
-                   f"measurement {d['conclusions_on_f7']} of {d['conclusions']}")
+        out.append(f"    data {d['data']}: {cells or 'none'}; open items {d['open']}; conclusions on a measurement "
+                   f"from this phone {d['conclusions_on_f7']} of {d['conclusions']}")
     out.append("")
     out.append("All links: " + ", ".join(f"{total[t]} {t.strip('[]')}" for t in list(LABELS) + ["—"] if total[t]))
     return "\n".join(out)
 
 
 def weak(chain: Chain) -> List[Tuple[Row, str]]:
-    """Standing conclusions, settings and builds that rest on nothing measured on a Fold 7, on a line that no
+    """Standing conclusions, settings and builds that rest on nothing measured on this phone, on a line that no
     longer stands, or on no data line at all."""
     out = []
     for r in sorted(chain.rows.values(), key=lambda r: id_key(r.id)):
@@ -906,7 +909,7 @@ def weak(chain: Chain) -> List[Tuple[Row, str]]:
         elif not f["data"]:
             out.append((r, "no data line under it"))
         elif "[F7]" not in f["by_label"]:
-            out.append((r, "nothing under it was measured on a Fold 7 ("
+            out.append((r, "nothing under it was measured on this phone ("
                         + ", ".join(f"{v} {k}" for k, v in f["by_label"].items()) + ")"))
     return out
 

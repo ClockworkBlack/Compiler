@@ -50,7 +50,8 @@ RUNS_A_DAY = 4             # the workflow's schedule: every six hours
 CLAIM_DAYS = 3             # a Claude session's claim lapses after this many days with no lines
 STATE = "chain-inbox/judge/stager.json"
 GOLDEN = "kit/judge/golden/stager.json"
-PROMPT_VERSION = "s2"          # s1 (4 Dec): 36 % of the first slice's lines were lists, failed "one fact"
+PROMPT_VERSION = "s3"          # s1 (4 Dec): 36 % of the first slice's lines were lists, failed "one fact";
+                               # s3 (5 Dec): [F7] the owner's phone only, [F7-other] another person's Fold 7
 
 RULES = """You prepare research notes for a project's chain of evidence about running games on the owner's Galaxy \
 Z Fold 7 phone. Do not use any tool and do not open any file: everything you need is in this message. Reply with \
@@ -63,8 +64,9 @@ not from the owner's phone; no local clock times, no personal details, no file p
 X, Y and Z"), never two findings joined by "and", ";" or a comma. A list in the section is either one line per item \
 that matters for running games on the phone, or left out. A range, a before and after, or a comparison of two \
 figures measured together is one fact;
-- one label each: [F7] measured on the owner's Fold 7 (its own logs or readings); [8E] another Snapdragon 8 Elite \
-device; [other] other hardware; [doc] source code or documentation; [vendor] a maker's claim; [report] someone \
+- one label each: [F7] measured on the owner's Fold 7 (its own logs or readings) and nothing else; [F7-other] \
+another person's Fold 7 (a reviewer's, another owner's, a property dump, a database entry, telemetry), the line \
+saying whose; [8E] another Snapdragon 8 Elite device, not a Fold 7; [other] other hardware; [doc] source code or documentation; [vendor] a maker's claim; [report] someone \
 else's report or test; [inferred] worked out, not measured; [lead] unchecked; "-" for a line that records missing \
 data (start it with "- ");
 - leave out plans, advice, instructions and opinions; a section may give no line;

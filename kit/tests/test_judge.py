@@ -164,11 +164,11 @@ class GoldenTest(unittest.TestCase):
     def test_the_golden_set_has_its_shape(self):
         golden = judge.load_golden(ROOT)
         self.assertGreaterEqual(len(golden), 120)          # the owner's floor, 4 Dec
-        self.assertEqual(len(golden), 157)                  # 143 on 4 Dec; 14 added 5 Dec (U17, [F7])
+        self.assertEqual(len(golden), 168)                  # 143 on 4 Dec; 25 added 5 Dec (U17, the Fold 7 labels)
         test = [g for g in golden if g.split == "test"]
-        self.assertEqual(sorted(g.kind for g in test).count("good"), 21)
-        self.assertEqual(sorted(g.kind for g in test).count("bad"), 33)
-        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 33)
+        self.assertEqual(sorted(g.kind for g in test).count("good"), 22)
+        self.assertEqual(sorted(g.kind for g in test).count("bad"), 36)
+        self.assertEqual(sorted(g.kind for g in test).count("cannot_tell"), 34)
         # enough test items for the gate: each question has at least 13 items whose right answer is not "pass"
         for v in judge.VERDICTS:
             self.assertGreaterEqual(sum(1 for g in test if g.expected[v] != judge.PASS), 7 if v == "one_fact" else 9, v)
@@ -193,7 +193,7 @@ class GoldenTest(unittest.TestCase):
             if g.kind == "cannot_tell":
                 self.assertEqual(g.expected[g.fault], judge.UNSURE, g.id)
         counts = {v: sum(1 for g in golden if g.kind == "cannot_tell" and g.fault == v) for v in judge.VERDICTS}
-        self.assertEqual(counts, {"label": 18, "one_fact": 0, "faithful": 16, "chain": 14})
+        self.assertEqual(counts, {"label": 21, "one_fact": 0, "faithful": 16, "chain": 14})
 
     def test_scores_count_cannot_tell_both_ways(self):
         golden = judge.load_golden(ROOT)
@@ -220,7 +220,9 @@ class RunTest(Sandbox):
 
     def test_a_failed_gate_writes_no_verdicts(self):
         test_ids = [g.id for g in self.golden if g.split == "test"]
-        wrong = {(i, "label") for i in test_ids[:9]}            # 74 of 83: under 90 %
+        miss = len(test_ids) // 10 + 1                           # one miss past what 90 % allows (92 items: 10)
+        self.assertLess((len(test_ids) - miss) / len(test_ids), judge.GATE)
+        wrong = {(i, "label") for i in test_ids[:miss]}
         rec = self.run_judge(judge.FakeBackend(answer=expected_answers(self.golden, wrong)))
         self.assertFalse(rec["gate"])
         self.assertIn("gate failed", rec["stopped"])
@@ -347,42 +349,65 @@ class PrecisionTest(Sandbox):
         c = linechecks.check("The scene took 19.2 ms on Turnip against 2.1 ms on Qualcomm's driver", "[8E]", src, [])
         self.assertEqual({e for e, _ in c.values()}, {""})
 
-    def test_f7_on_another_fold_7_needs_the_line_to_say_whose(self):
-        # The chain's rule, kept by the owner on 5 Dec: [F7] may stand on another person's Fold 7 when the line says
-        # whose. A bare [F7] on a figure the source gives only as another Fold 7's is doubted; named, it is not.
+    def test_the_three_device_labels_never_overlap(self):
+        # The owner's rule of 5 Dec: [F7] the owner's phone only; [F7-other] another person's Fold 7, saying whose;
+        # [8E] another 8 Elite device, not a Fold 7. The script doubts a pass that crosses them.
         from f7kit import linechecks
-        table = ("All from a reviewer.\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n"
+        table = ("All from a reviewer.\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n"
                  "| Wild Life Unlimited | 26,398 |\n| Stress-test stability, Wild Life | 51.5 % |")
-        c = linechecks.check("A Fold 7 kept 51.5 % of its best loop in Wild Life", "[F7]", table, [])
-        self.assertEqual(c["label"][0], "veto")
-        c = linechecks.check("A reviewer's Fold 7 kept 51.5 % of its best loop in Wild Life",
-                             "[F7] (a review unit, not this phone)", table, [])
-        self.assertEqual(c["label"][0], "")
-        # a source that labels the other Fold 7 [report] or [8E] does not doubt a line that names it
+        line = "A reviewer's Fold 7 kept 51.5 % of its best loop in Wild Life"
+        self.assertEqual(linechecks.check(line, "[F7-other] (a review unit)", table, [])["label"][0], "")
+        # [F7] on another Fold 7's figure: doubted, named or not
+        self.assertEqual(linechecks.check(line.replace("A reviewer's", "A"), "[F7]", table, [])["label"][0], "veto")
+        self.assertEqual(linechecks.check(line, "[F7] (a review unit, not this phone)", table, [])["label"][0], "veto")
+        # [8E] on another Fold 7's figure: doubted
+        self.assertEqual(linechecks.check(line, "[8E]", table, [])["label"][0], "veto")
+        # an older source label that names the unit counts as another Fold 7's too
+        old = table.replace("[F7-other, review unit]", "[F7, review unit]")
+        self.assertEqual(linechecks.check(line, "[F7]", old, [])["label"][0], "veto")
+        self.assertEqual(linechecks.check(line, "[F7-other] (a review unit)", old, [])["label"][0], "")
+        # [F7-other] that does not say whose: doubted
+        self.assertEqual(linechecks.check("A Fold 7 kept 51.5 % of its best loop in Wild Life", "[F7-other]", table,
+                                          [])["label"][0], "veto")
+        # [F7-other] on the owner's own figure: doubted; [F7] on it is not
+        own = ("The owner's phone, its own log of 1 Dec **[F7]**:\n\n| Reading | Value |\n|---|---|\n"
+               "| skin SEVERE threshold (the owner's phone, f7 doctor) | 45.0 °C |")
+        self.assertEqual(linechecks.check("The skin sensor's SEVERE threshold is 45.0 °C", "[F7]", own, [])["label"][0],
+                         "")
+        self.assertEqual(linechecks.check("Another owner's Fold 7 has its skin SEVERE threshold at 45.0 °C",
+                                          "[F7-other] (another owner's)", own, [])["label"][0], "veto")
+        # a source that labels another Fold 7 [report] doubts [F7] on it
         row = "| 4 KB pages | an SM-F966B reports 6.6.98 [report: another Fold 7 model, GitHub issue] |"
         self.assertEqual(linechecks.check("An SM-F966B reports kernel 6.6.98 with 4 KB pages",
-                                          "[F7] (an SM-F966B, not this phone)", row, [])["label"][0], "")
+                                          "[F7] (an SM-F966B, not this phone)", row, [])["label"][0], "veto")
         self.assertEqual(linechecks.check("The phone reports 4 KB pages", "[F7]", row, [])["label"][0], "veto")
         # a line with no figures finds its row by shared words
         rows = ("| Date | Device | Build | What broke |\n|---|---|---|---|\n"
                 "| 7 Oct 2026 | an unnamed phone **[report]** | .64.7 | a framebuffer crash |\n"
-                "| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7, another unit]** | .64.8 | a WebGPU compute shader gave "
-                "all-zero results |")
+                "| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7-other, another unit]** | .64.8 | a WebGPU compute shader "
+                "gave all-zero results |")
         line = "On a Galaxy Z Fold 7, build .64.8 gave all-zero results from a WebGPU compute shader (4 Nov 2026)"
         self.assertEqual(linechecks.check(line, "[F7]", rows, [])["label"][0], "veto")
-        self.assertEqual(linechecks.check(line.replace("On a", "On another owner's"), "[F7] (another owner's Fold 7)",
-                                          rows, [])["label"][0], "")
-        # the owner's own figure beside another unit's is never doubted
-        mixed = "The owner's compiler is .30 **[F7]**; .56 is from a developer's Fold 7 **[F7, another unit]**."
+        named = line.replace("On a", "On another owner's")
+        self.assertEqual(linechecks.check(named, "[F7] (another owner's Fold 7)", rows, [])["label"][0], "veto")
+        self.assertEqual(linechecks.check(named, "[F7-other] (another owner's Fold 7)", rows, [])["label"][0], "")
+        # the owner's own figure beside another unit's is never doubted, and a split label is not doubted
+        mixed = "The owner's compiler is .30 **[F7]**; .56 is from a developer's Fold 7 **[F7-other, another unit]**."
         self.assertEqual(linechecks.check("The phone's shader compiler is E031.47.18.30 (build 30)", "[F7]", mixed,
                                           [])["label"][0], "")
+        self.assertEqual(linechecks.check("Compilers: .30 on this phone, .56 on a developer's Fold 7",
+                                          "[F7] (this phone); [F7-other] (a developer's)", mixed, [])["label"][0], "")
 
-    def test_the_judge_prompt_states_both_label_rules(self):
+    def test_the_judge_prompt_states_the_label_rules(self):
         rules = judge.RULES
-        self.assertIn("another person's Fold 7 when the line or its label says whose", rules)
-        self.assertIn("a bare [F7] claims the owner's phone", rules)
+        self.assertIn("Three labels name a device and never overlap", rules)
+        self.assertIn("[F7] measured or read on the owner's Galaxy Z Fold 7 and on nothing else", rules)
+        self.assertIn("[F7-other] measured or read on another person's Galaxy Z Fold 7", rules)
+        self.assertIn("the line or its label must say whose", rules)
+        self.assertIn("that is not a Fold 7", rules)
+        self.assertIn("(even when the line says whose: that is [F7-other])", rules)
         self.assertIn("says nothing by itself about where it came from", rules)
-        self.assertEqual(judge.PROMPT_VERSION, "j6")
+        self.assertEqual(judge.PROMPT_VERSION, "j7")
 
     def test_combine(self):
         from f7kit.linechecks import combine

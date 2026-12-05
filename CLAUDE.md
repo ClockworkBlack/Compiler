@@ -25,7 +25,7 @@ Research and tools for running Windows PC games (GTA V in GameNative), Switch 2 
 ## Working rules
 
 - **Newer evidence wins.** A measurement from the phone's own logs beats any report. Newer reports beat older ones. Raw Gemini reports (09, 10) are unchecked.
-- **Label where a number comes from.** A figure not from the Fold 7's own logs names the device it came from. Reports use the FPS research labels: [F7], [8E], [other], [doc], [vendor], [report], [inferred], [lead].
+- **Label where a number comes from.** A figure not from the Fold 7's own logs names the device it came from. Reports use the FPS research labels: [F7] (the owner's phone only), [F7-other] (another person's Fold 7, saying whose), [8E] (another 8 Elite device, not a Fold 7), [other], [doc], [vendor], [report], [inferred], [lead].
 - **No game material in the repository.** No game binaries, assets, dumps, keys, firmware, caches, generated code or GPU driver blobs. The repository is public: take personal details out of logs (account names, serials, signer hashes, dump paths, time zones) *before* the first commit.
 - **Write for the owner.** They read on the phone: plain words, the result first, exact menu paths as the app shows them.
 - **Keep the memory current.** When a session learns something that changes a fact, a status, a decision or an open item, update `research/STATE.md` in the same commit, and when you correct a stale statement anywhere, add a row to `research/STALE-FIXED.md`. Add a row to the corrections log in `README.md` when an earlier report is overturned.

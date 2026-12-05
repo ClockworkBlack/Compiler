@@ -2,6 +2,20 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 5 December 2026: the owner's Fold 7 and other people's Fold 7s
+
+The owner's rule (5 Dec): data from another person's Fold 7 may be used when the line says whose, but it must never be mistaken for the owner's phone. So three labels now name a device and never overlap: **[F7]** the owner's phone only, **[F7-other]** another person's Fold 7 with the line or label saying whose, **[8E]** another Snapdragon 8 Elite device that is not a Fold 7. Only labels changed; no fact in a report was edited.
+
+| File | Said | Now |
+|---|---|---|
+| `chain/README.md`, `CLAUDE.md`, `chain-inbox/README.md` (the labels) | [F7] measured on the owner's Fold 7, or on another person's if the line says whose; [8E] another 8 Elite device | [F7] the owner's phone only; [F7-other] another person's Fold 7, saying whose; [8E] not a Fold 7 |
+| `chain/`, ten links (36 data lines, D10.3, D10.19 and D11.40 among them) | [F7] on figures from reviewers' units, other owners' Fold 7s, property dumps, Geekbench and FauxVkDB entries | [F7-other], with whose in the line or label. `f7 chain weak` now lists 20 more conclusions and settings that rest only on other people's Fold 7s (none on this phone) |
+| Reports under `research/` (309 label edits in 72 files: the Adreno 830 track, report 13, the FPS research, the Vulkan, DXVK and Turnip tracks and smaller ones) and their label tables | [F7] or [8E] on another person's Fold 7; the notes' grade `measured-fold7` on other units | [F7-other]; the grade `measured-fold7-other`. The 85 plain `measured-fold7` grades left were each checked as the owner's phone |
+| `kit/f7kit/judge.py` (prompt j5, the label question) | [F7] means measured on the owner's Fold 7 only | Briefly j6 (5 Dec): [F7] on another person's Fold 7 passed when the line said whose. Replaced the same day by j7, below |
+| `kit/f7kit/judge.py` (prompt j6), `kit/f7kit/linechecks.py` (checks c4) | [F7] passes on another person's Fold 7 when the line says whose; a bare one is doubted | j7 and c5: [F7] on another person's Fold 7 fails even when the line says whose; [F7-other] on the owner's figure fails; [8E] on a Fold 7's figure fails; [F7-other] that says nobody's fails |
+| `kit/f7kit/stager.py` (prompt s2), `chain/exam/exam-workflow.js` | The same one-label rule for every Fold 7 | Prompt s3 and the exam's rules name the three labels |
+| `kit/judge/golden/` | 143 lines; three items labelled [F7] on another person's Fold 7 | 168 lines (test split 92): those three now [F7-other]; new items for each way the three labels can be confused, and two more bare-table items like U17 in training |
+
 ## Stale statements fixed on 4 December 2026: the judge's golden set
 
 The judge's golden set grew from 75 to 125 lines, then to 143 (4 Dec); two pages still gave an earlier size.
@@ -538,4 +552,3 @@ What newer work overturned, and where it was corrected. If you find another, fix
 | `kit/wine/README.md` | A build of "the Wine that GameNative ships" (tag `proton-11.0-2-20261120`, commit `a23e5548d1`) | The tag points at `a23e5548d1`, but GameNative built its release from `63a44331fa` (adds PR #142); F7 builds lack #142. A dated correction note was added under the first paragraph (report 13) |
 | `research/13-wine-proton/01-deep-research-report.md` | No `hybrid_patchable` fix for GTA V Enhanced in any vkd3d-proton release; the Enhanced workarounds start with x86-64 `dxgi`/`d3d12`; move containers to FEX gn-13 | Fixed in VKD3D 3.1; follow ENHANCED.md first; gn-9 to gn-13 only add code-map recording. The raw report opens with a note listing these; 02 has the checked answers |
 | `research/STATE.md` (Housekeeping, Branches) | The default branch `claude/fold7-research` stops at `d4188f2`; everything since is on `claude/handoff-continuation-jub178` | Fast-forwarded on 4 Dec to hold everything, at the owner's word |
-| `kit/f7kit/judge.py` (prompt j5, the label question) | [F7] means measured on the owner's Fold 7 only | The chain's README allows [F7] on another person's Fold 7 when the line says whose (D10.3, D11.40), and the owner kept that rule on 5 Dec: prompt j6 passes it, fails a bare [F7] on another Fold 7's figure, and the script check c4 doubts the bare one |

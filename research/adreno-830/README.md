@@ -7,7 +7,7 @@
 > Built from eight research notes and eight independent fact-checks ([notes/](notes/README.md)). Where a fact-check corrected a note, this report uses the correction. Nothing new was measured on the phone for it.
 
 **How to read the brackets.**
-- A bold label says where a number comes from (full table in section 11): **[F7]** the owner's phone, from its own logs or the DirectX 12 probe; **[F7, review unit]** or **[F7, another unit]** another Galaxy Z Fold 7; **[8E]** another Snapdragon 8 Elite / Adreno 830 device, which the text names; **[other]** different hardware, named; **[doc]** source code, release notes or official documentation; **[vendor]** a vendor about its own product; **[report]** a user report without a stated method; **[inferred]** reasoning from sourced facts; **[lead]** unverified.
+- A bold label says where a number comes from (full table in section 11): **[F7]** the owner's phone, from its own logs or the DirectX 12 probe, and nothing else; **[F7-other, review unit]** or **[F7-other, another unit]** another Galaxy Z Fold 7, never the owner's; **[8E]** another Snapdragon 8 Elite / Adreno 830 device that is not a Fold 7, which the text names; **[other]** different hardware, named; **[doc]** source code, release notes or official documentation; **[vendor]** a vendor about its own product; **[report]** a user report without a stated method; **[inferred]** reasoning from sourced facts; **[lead]** unverified.
 - A plain link after a statement names the note or fact-check it rests on, for example [Translation check] (the fact-check of the translation-layers note). The original source follows it.
 - Fan-cooled handhelds (the AYN Odin 3 and others) are always named. Their numbers are a ceiling for the first minutes, not what the bare phone holds.
 
@@ -50,7 +50,7 @@
 ### Identity
 
 - **Name and ID.** Qualcomm's kernel GPU driver (KGSL) names entry `gen8_0_1`, chip ID `0x44050001`, "Adreno830". Samsung's device tree gives chip ID `0x44050000` **[doc]** ([Silicon check] C01–C05). *Corrected 3 Dec 2026 ([Silicon check] finding 12; chain D11.46):* Samsung's shared SM8750 tree (Galaxy S25 and S25+, three releases, GPU files identical) gives both IDs. Chip revision 1 (version `0x10000`) gets `gen8_0_0`, "Adreno830", `0x44050000` (sun-gpu.dtsi). Revision 2 (`0x20000`) gets `gen8_0_1`, "Adreno830v2", `0x44050001` (sun-v2-gpu.dtsi lines 9–13), and its node 5 holds the 15 steps from 1,200 to 160 MHz **[doc]**.
-  - Which ID the Fold 7 itself reports is open. A plain Vulkan read of the device ID on the phone settles it. *Corrected 3 Dec 2026 (chain L11.26, D11.46, D11.47):* most likely `0x44050001`, revision 2 **[inferred]**: the phone's logged 1,200 and 160 MHz sit together only in revision 2's node 5 **[F7]**, and another owner's Fold 7 (an SM-F966U) is in FauxVkDB under GPU ID 5143-44050001 **[F7, another unit]**. Test 1's vkjson settles it (section 9).
+  - Which ID the Fold 7 itself reports is open. A plain Vulkan read of the device ID on the phone settles it. *Corrected 3 Dec 2026 (chain L11.26, D11.46, D11.47):* most likely `0x44050001`, revision 2 **[inferred]**: the phone's logged 1,200 and 160 MHz sit together only in revision 2's node 5 **[F7]**, and another owner's Fold 7 (an SM-F966U) is in FauxVkDB under GPU ID 5143-44050001 **[F7-other, another unit]**. Test 1's vkjson settles it (section 9).
   - "Adreno830v2" is not KGSL's name: KGSL master says "Adreno830", and its fallback format would give "Adreno6850v2" **[doc]** ([Silicon check], corrected statement 4). Phones do print such strings, though: a Galaxy S25 read `gpu_model` as "Adreno830v21200000000" **[report]**, and DroidDeck reports show "Adreno830v2" **[report]** ([Power check] 56–57; [Emulators check] 35). *Corrected 3 Dec 2026 ([Silicon check] finding 12: adreno.c lines 1024–1058, sun-v2-gpu.dtsi lines 9–13):* "Adreno830v2" is revision 2's `qcom,gpu-model` in Samsung's sun-v2-gpu.dtsi, and KGSL returns the device tree's model first (`adreno_get_gpu_model`) **[doc]**. Only Qualcomm's master entry and Samsung's revision-1 file say "Adreno830". So a phone that prints "Adreno830v2" runs a revision-2 set-up **[inferred]**.
 - **The part.** The Fold 7 carries the for-Galaxy Snapdragon 8 Elite. That it is the SM8750-AC comes from the press **[report]**. Samsung's 15-step table (node 5) serves both the `FC_AC` code and any chip that matched none of the earlier nodes, so it neither proves nor contradicts that **[doc]** ([Silicon check] C09).
 
@@ -139,7 +139,7 @@ MSAA 4x at the inner screen needs 15 tiles at 8 B/px **[inferred]**. The Dolphin
 
 All from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):
 
-| Test | Fold 7 **[F7, review unit]** |
+| Test | Fold 7 **[F7-other, review unit]** |
 |---|---|
 | Wild Life Unlimited | 26,398 |
 | Wild Life Extreme | 6,126 (class average 6,722) |
@@ -197,7 +197,7 @@ What it has and lacks, from the same log **[F7]**:
 | Date | Device | Build | What broke |
 |---|---|---|---|
 | 7 Oct 2026 | Adreno 830 phone, model not named **[report]** | .64.7 | null-pointer crash in `vkCreateFramebuffer` |
-| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |
+| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7-other, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |
 | 27 Nov 2026 | Galaxy S25 Ultra **[8E]** | .64.8 | GPU-driven draws failed in 9 of 42 launches; cause unknown |
 
 **How it changes.** Only with firmware. Samsung's "GameDriver" Play app covers only the S20 and Note 20 and was last updated 7 December 2020. Android's updatable-driver route needs the firmware to set `ro.gfx.driver.0` or `.1`. No phone driver release from Qualcomm was found **[doc]** ([Stock check] 71–72). Each driver build has its own pipeline-cache ID, so a new build empties Banana Native's cache **[8E]** **[inferred]** ([Stock check] finding 3). *Corrected 3 Dec 2026 ([Stock check] row stock-driver-73; chain D18.9, partly replaced by D3.21):* that is shown for six builds only: five of FauxVkDB's ten stock builds and Qualcomm's 891.14 each have their own ID **[8E]**; this phone's .39 ID was not seen. Banana Native v0.3.54 drops a cache file whose header names another pipeline-cache ID and starts empty **[doc]** (chain D3.21).
@@ -636,7 +636,7 @@ Android 16's loader adds 8 entries ahead of the driver's list; Android 17's adds
 
 **What it does not change:** no present-wait version 1, IMMEDIATE or FIFO_RELAXED still refused, pre-rotation unchanged (FALSE_PREROTATION logged and SUBOPTIMAL returned on every present while the transform differs), and nothing in GPU features, limits or formats. None of the owner's apps is shown to use the new extensions.
 
-**What the driver itself adds.** Against the 2025 builds, `VK_EXT_rasterization_order_attachment_access`, and newer compilers: E031.47.18.30 on this phone, .50 on One UI 8.5, .56 on One UI 9 **[8E]** ([Stock check] statements 14–17). *Corrected 3 Dec 2026 ([Stock] rows stock-driver-09 to -11, "measured-fold7, other units"; [Stock check] stock-driver-10 and -11):* .30 is this phone's own **[F7]** (log line 47). The One UI 8.5 and 9 builds were seen on other owners' Fold 7s **[F7, another unit]**: f61dec9117 on an SM-F966U (gen1recomp #1612), 0603ba43d2 on an SM-F966U (FauxVkDB report #2484, Android 17) and an SM-F966U1 (gen1recomp #3165). Of the compiler numbers, .56 is from FauxVkDB's page of that build and a developer's Fold 7 (orbis #23) **[F7, another unit]**, and .50 from FauxVkDB's page of f61dec9117 and an Adreno 830 phone whose model is not named (skia #4148) **[8E]**. Samsung's March and June 2026 builds are the same driver in every extension, feature, limit and format FauxVkDB compares.
+**What the driver itself adds.** Against the 2025 builds, `VK_EXT_rasterization_order_attachment_access`, and newer compilers: E031.47.18.30 on this phone **[F7]**, .50 on One UI 8.5 **[8E]**, .56 on One UI 9 **[F7-other, another unit]** ([Stock check] statements 14–17). *Corrected 3 Dec 2026 ([Stock] rows stock-driver-09 to -11, "measured-fold7-other, other units"; [Stock check] stock-driver-10 and -11):* .30 is this phone's own **[F7]** (log line 47). The One UI 8.5 and 9 builds were seen on other owners' Fold 7s **[F7-other, another unit]**: f61dec9117 on an SM-F966U (gen1recomp #1612), 0603ba43d2 on an SM-F966U (FauxVkDB report #2484, Android 17) and an SM-F966U1 (gen1recomp #3165). Of the compiler numbers, .56 is from FauxVkDB's page of that build and a developer's Fold 7 (orbis #23) **[F7-other, another unit]**, and .50 from FauxVkDB's page of f61dec9117 and an Adreno 830 phone whose model is not named (skia #4148) **[8E]**. Samsung's March and June 2026 builds are the same driver in every extension, feature, limit and format FauxVkDB compares.
 
 **Firmware and driver** ([Stock check] Q1; [Horizon check] finding 1):
 
@@ -1128,8 +1128,9 @@ The probe's result file itself (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`)
 
 | Label | Meaning |
 |---|---|
-| **[F7]** | Measured on a Galaxy Z Fold 7 |
-| **[8E]** | Measured on another Snapdragon 8 Elite / Adreno 830 device, which the text names |
+| **[F7]** | Measured on the owner's Galaxy Z Fold 7 (SM-F966U1) and nothing else |
+| **[F7-other]** | Measured on another Galaxy Z Fold 7 (a review unit, another owner's phone, a database or issue report), which the text names |
+| **[8E]** | Measured on another Snapdragon 8 Elite / Adreno 830 device that is not a Fold 7, which the text names |
 | **[other]** | Measured on different hardware, which the text names |
 | **[doc]** | Read in a project's source, release notes, wiki or official platform documentation |
 | **[vendor]** | A vendor's statement about its own product |
@@ -1137,7 +1138,7 @@ The probe's result file itself (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`)
 | **[inferred]** | Reasoning from sourced facts, with the working shown |
 | **[lead]** | Unverified |
 
-This report adds **[F7, review unit]** and **[F7, another unit]** for Fold 7s that are not the owner's.
+This report adds **[F7-other, review unit]** and **[F7-other, another unit]** for Fold 7s that are not the owner's.
 
 ## 12. Files in this folder
 

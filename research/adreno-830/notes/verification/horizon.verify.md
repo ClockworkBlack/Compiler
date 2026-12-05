@@ -144,7 +144,7 @@ Nothing new on 2–3 December (feeds and searches read between about 02:30 and 0
   - Against Samsung's Android 16 build of March 2026, the Android 17 build lists six more extensions, all for presenting frames, and no core feature, limit or format differs. The six most likely come from Android 17's own Vulkan loader, not from Qualcomm's driver (the sibling check of `stock-driver.md`, question 2; consistent with #2484's list).
   - Against the July 2025 build there is a seventh, `VK_EXT_rasterization_order_attachment_access`, which is not about presenting frames. The phone's April 2025 build is older still, so the update most likely adds it too (inferred); whether any of the owner's apps uses it was not checked.
 
-  Grade measured-fold7 (the owner's log; #2484 is another unit) plus measured-same-soc and inferred.
+  Grade measured-fold7 (the owner's log), measured-fold7-other (#2484 is another unit) plus measured-same-soc and inferred.
 - 891.7: StevenMXZ published Qualcomm driver 891.7 for the A8xx on 5 Oct 2026 ("extracted from Honor Firmware"). The driver inside was built on 7 Sep 2026 (FauxVkDB build stamp 1788792013, decoded). The repo note gives both dates correctly: release dates in claim 09, the build date at line 112. Drop the 20 Oct entry from the timeline and drop contradiction 4. Grade read-in-source-or-docs.
 - "What the Fold 7 can use", item 2:
   - On Android 16 the Fold 7 does not need GameNative's Android 17 fix (#2520). That fix came with new wrapper archives dated 20261127, which both the F7 APK's base c1dc119 and v1.4.2-prerelease use.
@@ -175,7 +175,7 @@ Nothing new on 2–3 December (feeds and searches read between about 02:30 and 0
    - So the "after" side of an update has been measured on a Fold 7, and the "before" side, the phone's own build, has not.
    - What to record before any update: the phone's log already gives the driver build and its 12 QCOM extensions (line 142: "device extensions of the vendor: QCOM_render_pass_store_ops QCOM_render_pass_shader_resolve …"), but not the full extension list. A FauxVkTest report would record it, but it publishes the phone's model, firmware build and RAM, so that is the owner's call.
 
-   Grade measured-fold7 (the owner's log; #2484 is another Fold 7) and measured-same-soc for the S25 reports; the decodes are computed.
+   Grade measured-fold7 (the owner's log), measured-fold7-other (#2484 is another Fold 7) and measured-same-soc for the S25 reports; the decodes are computed.
 2. **Which One UI the phone is on.** The repository's W12 evidence (W12-4) already infers One UI 8.0, from the same build in other Fold 7 logs of December 2025 and January 2026. It also cites a Fold 7 log of 20 August 2026 with f61dec9117, the S25's One UI 8.5 build; I did not re-open those logs. What the pages I opened add:
    - On Samsung's SM-F966U1 page, the letter after the bootloader digit in each build number moves up with each One UI version: F966U1UES9AZC8 (14 Apr 2026, Android 16), F966U1UEU9BZDN ("One UI 8.5", 13 May 2026), F966U1UEUCCZIH ("One UI 9", 6 Oct 2026). This is not the page's "Android version" letter, which reads B for every Android 16 build and C for Android 17.
    - The S25 reports follow the same order: B in #279 (Android 16), C in #829 (Android 16, a mid-2026 build), D in #3636 (Android 17). By their Android versions and dates these are most likely One UI 8.0, 8.5 and 9 (inferred).

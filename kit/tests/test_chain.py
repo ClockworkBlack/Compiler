@@ -19,7 +19,7 @@ ID = re.compile(rf"\b([{KINDS}])(\d+)\.(\d+)\b")
 DEFINITION = re.compile(rf"^\| ([{KINDS}]\d+\.\d+) \|", re.M)
 RANGE = re.compile(rf"\b([{KINDS}])(\d+)\.(\d+)–[{KINDS}]\2\.(\d+)\b")
 LINK = re.compile(r"\]\(([^)#]+)(?:#[^)]*)?\)")
-LABELS = ("[F7]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
+LABELS = ("[F7]", "[F7-other]", "[8E]", "[other]", "[doc]", "[vendor]", "[report]", "[inferred]", "[lead]")
 
 
 def cells_of(line):
@@ -246,7 +246,7 @@ class ChainReaderTest(unittest.TestCase):
         self.assertEqual([r.id for r in c.find(["phone"], label="F7")], ["D1.1"])
         self.assertEqual([r.id for r in c.find([], kinds="D", standing=True)], ["D1.1", "D1.3", "D1.5"])
         weak = {r.id: why for r, why in chain.weak(c)}
-        self.assertIn("nothing under it was measured on a Fold 7 (1 [other], 1 [doc])", weak["C1.2"])
+        self.assertIn("nothing under it was measured on this phone (1 [other], 1 [doc])", weak["C1.2"])
         self.assertEqual(weak["C1.3"], "no data line under it")
         self.assertNotIn("C1.1", weak)
         stale = fixture({"01-one.md": ("| L1.1 | D1.1, D1.5 |", "| L1.1 | D1.2, D1.5 |")})

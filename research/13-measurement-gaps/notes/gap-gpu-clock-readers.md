@@ -21,7 +21,7 @@ Decisive claims (a fact-checker should re-open these): gpu-clock-01, gpu-clock-0
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. "S25+ kernel" means the Samsung open-source kernel tree for the Galaxy S25+ (SM8750) mirrored at `GoRhanHee/android_kernel_samsung_sm8750_pa2q`, commit `72b1dfeb` of 2026-09-20; it is not the Fold 7's kernel. "Qualcomm reference policy" means `device/qcom/sepolicy_vndr` as mirrored by LineageOS, branch `lineage-23.0-caf-sm8750`, commit `86025b5c` of 2026-01-14; Samsung ships its own policy, which was not read. "AOSP 16" means branch `android16-release`. All sources read 2026-12-04.
+Grades: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. "S25+ kernel" means the Samsung open-source kernel tree for the Galaxy S25+ (SM8750) mirrored at `GoRhanHee/android_kernel_samsung_sm8750_pa2q`, commit `72b1dfeb` of 2026-09-20; it is not the Fold 7's kernel. "Qualcomm reference policy" means `device/qcom/sepolicy_vndr` as mirrored by LineageOS, branch `lineage-23.0-caf-sm8750`, commit `86025b5c` of 2026-01-14; Samsung ships its own policy, which was not read. "AOSP 16" means branch `android16-release`. All sources read 2026-12-04.
 
 | id | Statement | Value | Grade | Source | Source date | Device and conditions |
 | --- | --- | --- | --- | --- | --- | --- |
