@@ -16,8 +16,11 @@ name: Chain judge
 # model, second_model, effort, variant), for trials; the mode "models" lists the models the service offers, with no
 # request made. A model with no billed requests yet is priced from its first five, so a trial does not raise a usage
 # alert for its price alone.
-# JUDGE_CREDITS sets the credits one run may spend (default 30); four runs a day. The stager's pace ramps from 2
-# slices a run (40 sections) up to 12 (240) while the judge passes its slices, and halves after a failed one.
+# JUDGE_CREDITS sets the credits one run may spend (default 30): the stager may spend half, and the judge what the
+# stager left (kit/judge/run.py takes off what the run's stager spent, from runs.json), so a run spends at most
+# JUDGE_CREDITS; four runs a day. Each push that changes the judge's code also runs mode measure on its branch, within
+# the same cap. The stager's pace ramps from 2 slices a run (40 sections) up to 12 (240) while the judge passes its
+# slices, and halves after a failed one.
 #
 # Usage alerts (kit/f7kit/observe.py): every AI job (the golden set under a variant, the staged lines of one
 # chain-inbox folder, the stager's gate, one queue slice) gets a projection before it starts. A job that goes over it
@@ -26,8 +29,10 @@ name: Chain judge
 # itself notifies the owner. The job stays held until the issue is closed (or the dispatch input "release" names
 # it). Status, progress and errors of every job, and every event of every run: chain-inbox/judge/log/.
 #
-# It commits only chain-inbox/judge/, chain-inbox/AUDIT.md (and audit.json) and staged folders, never chain/,
-# research/STATE.md or a report. GitHub starts the schedule and workflow_run triggers only from the default branch.
+# It commits only chain-inbox/ (the judge's logs in judge/, rejected-data/, AUDIT.md and audit.json, STAGED.json,
+# PLAN.md and the staged folders) and the generated CHAIN-INDEX.md and CHAIN-QUEUE.json files, as Chain prep does;
+# never chain/, research/STATE.md or a report. The schedule and workflow_run start it only on the default branch
+# (claude/fold7-research); a push that changes its code starts mode measure on any branch.
 
 on:
   schedule:
@@ -35,6 +40,7 @@ on:
   workflow_run:
     workflows: ["Chain prep"]
     types: [completed]
+    branches: [claude/fold7-research]   # not Chain prep's runs on other branches, which a push starts
   workflow_dispatch:
     inputs:
       mode:
@@ -183,6 +189,8 @@ jobs:
         run: |
           python3 kit/f7.py chain prep
           python3 kit/f7.py chain index --write
+          python3 kit/f7.py chain inbox --write || true
+          python3 kit/f7.py chain plan --write
           cat chain-inbox/judge/REPORT.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Usage alerts (GitHub issues)
         id: alerts
@@ -212,8 +220,8 @@ jobs:
         # never commits a file that breaks its schema (kit/judge/schemas/)
         if: always() && steps.due.outputs.go == 'true' && steps.validate.outcome == 'success' && (github.event_name != 'workflow_dispatch' || inputs.commit)
         run: |
-          git add chain-inbox/judge chain-inbox/rejected-data chain-inbox/AUDIT.md chain-inbox/audit.json
-          for d in chain-inbox/*-queue-*; do [ -d "$d" ] && git add "$d"; done
+          # a new slice makes the indexes, STAGED.json and PLAN.md stale: they go in with it, as in Chain prep
+          git add chain-inbox '*CHAIN-INDEX.md' '*CHAIN-QUEUE.json'
           git diff --cached --quiet && { echo "Nothing new."; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -221,6 +229,6 @@ jobs:
           git commit -q -m "Chain judge: $MODE, $gate ($(date -u +%F))" -m "Written by .github/workflows/chain-judge.yml (kit/f7kit/judge.py). The owner's page: chain-inbox/judge/REPORT.md."
           for attempt in 1 2 3 4; do
             git push origin "HEAD:$BRANCH" && exit 0
-            sleep $((attempt * 10)); git pull --rebase -q origin "$BRANCH"
+            sleep $((attempt * 10)); git pull --rebase -q origin "$BRANCH" || { git rebase --abort; exit 1; }
           done
           exit 1

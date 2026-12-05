@@ -105,6 +105,15 @@ class ReplyTest(unittest.TestCase):
         self.assertNotIn("/home/", text)
         self.assertNotIn("a@b.com", text)
 
+    def test_facts_that_look_private_are_kept(self):
+        """A HIDL name, a driver string and the phone's /data/local/tmp are facts the stager stages and the judge reads
+        in its sources: scrub must not turn them into [address] or [path]."""
+        for fact in ("vendor.samsung.hardware.thermal@1.0-service", "android.hardware.thermal@2.0::IThermal",
+                     "driver V@0800.72, then V@0800.39", "adb push f7probe /data/local/tmp/f7probe",
+                     "the runner's own /tmp/f7-logs/run.log", "docs.example.com/nav/home/x.html"):
+            self.assertEqual(judge.scrub(fact), fact)
+        self.assertEqual(judge.scrub("read /tmp/claude-x/s/notes.txt"), "read [path]/notes.txt")
+
     def test_the_cli_event_stream_is_parsed(self):
         events = [
             {"type": "assistant.message", "data": {"content": "{\"items\": []}"}},
@@ -305,6 +314,60 @@ class RunTest(Sandbox):
         self.n = 3
         rec = self.run_judge(fb)
         self.assertEqual(rec["staged"]["todo_at_start"], 1)       # only the changed line
+
+    def test_a_row_that_only_names_a_staged_line_is_not_graded(self):
+        """A "Line | Change | From" table names ZD1 but defines nothing: it is not a second ZD1 with no data, graded
+        again on every run (chain-inbox/pool/DATES.md and three READMEs had 26 such rows on 5 Dec 2026)."""
+        from f7kit import staged_lines
+        notes = self.tmp / "chain-inbox/2026-12-04-zz-notes"
+        notes.mkdir(parents=True)
+        (notes / "README.md").write_text(
+            "# Notes\n\n| Line | Change | From |\n|---|---|---|\n| ZD1 | read again | x |\n", encoding="utf-8")
+        for items in (judge.staged_items_bare(self.tmp), judge.staged_items(self.tmp, CHAIN)):
+            self.assertEqual([i.id for i in items], ["ZD1", "ZD2", "ZD3"])
+            self.assertTrue(all(i.data for i in items))
+        recs = [r for v in staged_lines.collect(self.tmp).values() for r in v]
+        self.assertEqual([(r["id"], r["file"]) for r in recs if r["id"] == "ZD1"],
+                         [("ZD1", "chain-inbox/2026-12-04-queue-test-link7/README.md")])
+        fb = judge.FakeBackend(answer=expected_answers(self.golden))
+        self.n = 1
+        self.run_judge(fb)
+        self.n = 2
+        rec = self.run_judge(fb)
+        self.assertEqual((rec["staged"]["todo_at_start"], rec["staged"]["graded"]), (0, 0))
+        latest = json.loads((self.tmp / "chain-inbox/judge/latest.json").read_text(encoding="utf-8"))["lines"]
+        self.assertTrue(latest["ZD1"]["where"].startswith("chain-inbox/2026-12-04-queue-test-link7/README.md:"))
+
+    def test_one_workflow_run_spends_its_credits_once(self):
+        """The stager and the judge of one workflow run share its credits: the judge gets what the stager left."""
+        runs = [{"run": "r1", "mode": "stage", "budget": {"used_credits": 3.5}},
+                {"run": "r1", "mode": "run", "budget": {"used_credits": 9.0}},
+                {"run": "r2", "mode": "stage", "budget": {"used_credits": 7.25}},
+                {"run": "r2", "mode": "run", "budget": {}}]
+        self.assertEqual(judge.spent_in_run(self.tmp, "r1", "run"), 0.0)          # no runs.json yet
+        (self.tmp / judge.JUDGE_DIR).mkdir(parents=True)
+        (self.tmp / judge.JUDGE_DIR / judge.LOGS["runs"]).write_text(json.dumps({"runs": runs}), encoding="utf-8")
+        self.assertEqual(judge.spent_in_run(self.tmp, "r1", "run"), 3.5)
+        self.assertEqual(judge.spent_in_run(self.tmp, "r1", "stage"), 9.0)
+        self.assertEqual(judge.spent_in_run(self.tmp, "r2", "run"), 7.25)
+        self.assertEqual(judge.spent_in_run(self.tmp, "r2", "stage"), 0.0)
+        self.assertEqual(judge.spent_in_run(self.tmp, "r3", "run"), 0.0)
+        # kit/judge/run.py builds the judge's budget from it: 5 credits for run r4, of which its stager spent 3.5
+        import contextlib
+        import importlib.util
+        import io
+        from f7kit import stager
+        runs.append({"run": "r4", "mode": "stage", "budget": {"used_credits": 3.5}})
+        (self.tmp / judge.JUDGE_DIR / judge.LOGS["runs"]).write_text(json.dumps({"runs": runs}), encoding="utf-8")
+        shutil.copy(ROOT / stager.GOLDEN, self.tmp / stager.GOLDEN)
+        spec = importlib.util.spec_from_file_location("judge_run", ROOT / "kit/judge/run.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.ROOT = self.tmp
+        with contextlib.redirect_stdout(io.StringIO()):
+            mod.main(["golden", "--fake", "--run-id", "r4", "--budget-credits", "5", "--summary", ""])
+        saved = json.loads((self.tmp / judge.JUDGE_DIR / judge.LOGS["runs"]).read_text(encoding="utf-8"))["runs"]
+        self.assertEqual([r["budget"]["credits"] for r in saved if (r["run"], r["mode"]) == ("r4", "golden")], [1.5])
 
     def test_the_budget_stops_the_run_cleanly(self):
         fb = judge.FakeBackend(answer=expected_answers(self.golden))
@@ -609,6 +672,16 @@ class StagerTest(Sandbox):
         fb = judge.FakeBackend()
         fb.call = call
         return fb
+
+    def test_a_prefix_held_only_by_logic_or_open_items_is_not_handed_out(self):
+        """A hand-made slice with no data lines (as research-objects-link6.md, YSO1-YSO4) still holds its prefix."""
+        self.assertEqual(self.stager.new_prefix(self.tmp, {"prefixes": []}), "SA")
+        d = self.tmp / "chain-inbox/2026-12-04-queue"
+        d.mkdir(parents=True)
+        (d / "objects-link6.md").write_text("# Open items\n\n| ID | The missing data | Needs |\n|---|---|---|\n"
+                                            "| SAO1 | A reading of the objects | a run |\n", encoding="utf-8")
+        self.assertEqual(self.stager.new_prefix(self.tmp, {"prefixes": []}), "SB")
+        self.assertEqual(self.stager.new_prefix(self.tmp, {"prefixes": ["SB"]}), "SC")
 
     def test_the_reply_check(self):
         ok = {"sections": [{"ref": "S1", "lines": [{"data": "x 3 MB", "label": "-"}]}]}

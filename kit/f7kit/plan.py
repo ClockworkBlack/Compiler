@@ -20,6 +20,7 @@ from typing import Dict, List
 
 from . import prep
 from .chain import LINK_BUDGET, Chain, id_key, next_page_name
+from .manifest import ManifestError
 
 ROW_OVERHEAD = 120          # bytes a staged line takes in a link beside its own text (ID, label, source, pipes)
 NEAR = 0.05                 # a page with less than this share of its budget free is "full"
@@ -243,7 +244,9 @@ def render_plan(p: Dict, chain: Chain, only: int = 0) -> str:
         ids = ", ".join(c["staged"][:6]) + (f" … ({c['count']})" if c["count"] > 6 else "")
         out.append(f"| {c['id']} | {c['state']} | {ids} | {c['text'].replace('|', '/')} |")
     if only:
-        l = next(x for x in p["links"] if x["link"] == only)
+        l = next((x for x in p["links"] if x["link"] == only), None)
+        if l is None:                 # the CLI prints it as an error and exits 2, as for chain link
+            raise ManifestError(f"no link {only} (chain list shows them)")
         out += ["", f"## Link {only}: the staged lines", "", ", ".join(l["lines"]) or "none"]
     out.append("")
     return "\n".join(out)

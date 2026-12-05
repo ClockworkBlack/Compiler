@@ -359,9 +359,14 @@ def slices_for_run(state: Dict, cap: int = RAMP_MAX) -> int:
 
 
 def new_prefix(root: Path, state: Dict) -> str:
+    """The first prefix no staged line uses, of any kind: a slice with only logic or open-item lines (YSO1-YSO4) holds
+    its prefix too."""
+    from .prep import STAGED_ID, defining_rows
     used = set(state.get("prefixes", []))
-    for i in judge.staged_items_bare(root):
-        used.add(re.sub(r"[A-Z]\d+$", "", i.id))
+    for path in judge.staged_files(root):
+        for _, row in defining_rows(path):
+            if STAGED_ID.match(row["id"]):
+                used.add(re.sub(r"[A-Z]\d+$", "", row["id"]))
     for a in "STUVWXYZ":
         for b in "ABCDEFGHJKLMNPQRSTUVWXYZ":
             if a + b not in used:

@@ -158,7 +158,8 @@ the source before deciding.
 
 ## What is not here yet
 
-- Facts the stager left out of a section: the stager does not say which it left out, so they cannot be listed.
+- Facts the stager left out of a section, each with its reason (from its prompt s4 on):
+  [judge/log/left-out/](../judge/log/left-out/README.md).
 - Lines the judge has not graded yet (no answer, or the run stopped first): `chain-inbox/judge/REPORT.md`.
 """
 

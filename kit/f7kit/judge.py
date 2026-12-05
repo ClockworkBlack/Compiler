@@ -39,6 +39,7 @@ from . import linechecks, observe
 from .chain import CITATION, FILE_LINK, LABELS, Chain, section_lines, split_cells
 from .chainindex import headings, posix
 from .observe import Held, Overrun, Stop  # noqa: F401  (Stop is judge.Stop to the stager)
+from .prep import PRIVATE, defining_rows
 
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
@@ -253,12 +254,18 @@ def check_reply(obj: Dict, ids: Iterable[str]) -> Dict[str, Dict[str, Tuple[str,
 # ── privacy ─────────────────────────────────────────────────────────────────
 
 _SECRET = re.compile(r"\b(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|Bearer\s+\S+)")
-_PATH = re.compile(r"(/home/[^\s'\"]+|/root/[^\s'\"]+|/tmp/[^\s'\"]+|/Users/[^\s'\"]+|[A-Z]:\\\\[^\s'\"]+)")
-_MAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+# As prep.PRIVATE has it: a path starts after a space, a quote or a bracket (so /data/local/tmp/f7probe and a web
+# address's /home/ stay), and of /tmp only a session's /tmp/claude scratch path is private (a program's /tmp file is
+# a fact)
+_PATH = re.compile(r"(?<![\w./-])(/home/[^\s'\"]+|/root/[^\s'\"]+|/tmp/claude[^\s'\"]*|/Users/[^\s'\"]+|"
+                   r"[A-Z]:\\\\[^\s'\"]+)")
+# not a HIDL name (thermal@2.0::IThermal) or a driver string (V@0800.72): the domain ends in letters
+_MAIL = PRIVATE["e-mail address"]
 
 
 def scrub(text: str) -> str:
-    """Take tokens, home and temporary paths and e-mail addresses out of text before it is logged."""
+    """Take tokens, home and session scratch paths and e-mail addresses out of text before it is logged; a fact
+    that only looks like one (a HIDL name, a driver string, /data/local/tmp) stays."""
     text = _SECRET.sub("[token]", str(text))
     text = _PATH.sub(lambda m: "[path]/" + m.group(1).rstrip("/").rsplit("/", 1)[-1], text)
     return _MAIL.sub("[address]", text)
@@ -587,6 +594,15 @@ class Log:
         runs.append(record)
         (self.dir / LOGS["runs"]).write_text(json.dumps({"runs": runs}, indent=1, ensure_ascii=False) + "\n",
                                              encoding="utf-8")
+
+
+def spent_in_run(root: Path, run_id: str, mode: str) -> float:
+    """The credits the other modes of this workflow run have spent, from runs.json: the stager saves its record
+    (mode "stage") before the judge starts, so the judge may spend only what the run has left."""
+    path = root / JUDGE_DIR / LOGS["runs"]
+    runs = json.loads(path.read_text(encoding="utf-8"))["runs"] if path.is_file() else []
+    return sum(float((r.get("budget") or {}).get("used_credits") or 0) for r in runs
+               if r.get("run") == run_id and r.get("mode") != mode)
 
 
 def now() -> str:
@@ -1140,10 +1156,9 @@ def staged_files(root: Path) -> List[Path]:
 
 def staged_items_bare(root: Path) -> List[Item]:
     """The staged data lines with only their ID, text and place (no source or candidates looked up)."""
-    from .prep import staged_rows
     out = []
     for path in staged_files(root):
-        for n, row in staged_rows(path):
+        for n, row in defining_rows(path):
             if STAGED_ID.match(row.get("id", "")):
                 out.append(Item(id=row["id"], data=row.get("data", "") or row.get("fact", ""),
                                 label=row.get("label", ""), source_text="", candidates=[],
@@ -1153,12 +1168,11 @@ def staged_items_bare(root: Path) -> List[Item]:
 
 def staged_items(root: Path, chain: Chain) -> List[Item]:
     """Every staged data line in chain-inbox/, in the order the judge works: the phone's runs first, then the queue
-    slices, then the rest, the pool last."""
-    from .prep import staged_rows
+    slices, then the rest, the pool last. A row that only names a line defined elsewhere is not one."""
     out = []
     for path in staged_files(root):
         previous = ""
-        for n, row in staged_rows(path):
+        for n, row in defining_rows(path):
             sid = row.get("id", "")
             if not STAGED_ID.match(sid):
                 continue

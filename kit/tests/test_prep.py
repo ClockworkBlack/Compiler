@@ -11,8 +11,22 @@ from f7kit.chain import Chain  # noqa: E402
 class PrepTest(unittest.TestCase):
     def test_every_staged_line_passes_the_audit(self):
         c = Chain()
-        bad = [l for l in prep.audit(c.root or c.folder.parent, c)["staged"] if not l["ok"]]
+        result = prep.audit(c.root or c.folder.parent, c)
+        bad = [l for l in result["staged"] if not l["ok"]]
         self.assertEqual(bad, [], "fix the staged lines, then run python3 kit/f7.py chain prep")
+        # the queue counts every status a section can have, the sections a staged line cites included
+        from f7kit.chainindex import STAGED, STATUSES
+        self.assertTrue(all(tuple(v) == STATUSES for v in result["queue"].values()))
+        self.assertGreater(sum(v[STAGED] for v in result["queue"].values()), 0)
+
+    def test_the_audit_s_queue_table_has_a_staged_column(self):
+        from f7kit.chainindex import NEEDS_LABEL, NOTHING, READY, STAGED
+        q = {"research/a": {READY: 1, NEEDS_LABEL: 2, STAGED: 3, NOTHING: 4},
+             "research/b": {READY: 0, NEEDS_LABEL: 1, STAGED: 10, NOTHING: 0}}
+        text = prep.render_audit({"staged": [], "queue": q, "files": []})
+        self.assertIn("| Folder | Ready | Needs a label | Staged | Nothing |\n|---|---|---|---|---|\n", text)
+        self.assertIn("| research/a | 1 | 2 | 3 | 4 |", text)
+        self.assertIn("| all | 1 | 3 | 13 | 4 |", text)
 
     def test_the_checks_catch_private_details(self):
         self.assertTrue(prep.PRIVATE["time zone"].search("at 09:00 EST"))
@@ -75,14 +89,20 @@ class PrepTest(unittest.TestCase):
     def test_the_plan_is_current_and_names_every_link(self):
         """chain-inbox/PLAN.md is what `chain plan --write` writes now, and it has a row for every link."""
         from f7kit import plan
+        from f7kit.manifest import ManifestError
         c = Chain()
         root = c.root
-        text = plan.render_plan(plan.plan(root, c), c)
+        p = plan.plan(root, c)
+        text = plan.render_plan(p, c)
         for n in c.links:
             self.assertIn(f"\n| {n} | ", text)
         self.assertIn("## Room on each page", text)
         self.assertEqual((root / "chain-inbox" / "PLAN.md").read_text(encoding="utf-8"), text,
                          "a staged line or a chain page changed: run python3 kit/f7.py chain plan --write")
+        # `chain plan N`: one link's staged lines; a link with no row is a usage error, not a crash (StopIteration)
+        self.assertIn("## Link 5: the staged lines", plan.render_plan(p, c, 5))
+        with self.assertRaisesRegex(ManifestError, "^no link 99 "):
+            plan.render_plan(p, c, 99)
 
     def test_the_plan_reads_which_chain_lines_a_staged_line_contests(self):
         """The words of a Belongs to cell say what a staged line does to each chain line it names."""

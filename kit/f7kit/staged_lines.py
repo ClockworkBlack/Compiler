@@ -64,13 +64,13 @@ def status_of(verdicts: Dict[str, Dict], procedure: Optional[str] = None) -> str
 def collect(root: Path, latest: Optional[Dict[str, Dict]] = None) -> Dict[str, List[Dict]]:
     """{folder: [line records]} for every staged data line in chain-inbox/."""
     from .chain import Chain  # noqa: F401  (kept light: no chain lookups here)
-    from .prep import staged_rows
+    from .prep import defining_rows       # not a row that only names a line defined elsewhere
     latest = latest if latest is not None else _latest(root)
     out: Dict[str, List[Dict]] = {}
     for path in judge.staged_files(root):
         rel = posix(path.relative_to(root))
         folder = path.relative_to(root / "chain-inbox").parts[0]
-        for n, row in staged_rows(path):
+        for n, row in defining_rows(path):
             sid = row.get("id", "")
             if not judge.STAGED_ID.match(sid):
                 continue

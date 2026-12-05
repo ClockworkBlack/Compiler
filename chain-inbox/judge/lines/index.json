@@ -7,11 +7,10 @@
   {
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/judge/lines/2026-12-04-fold7-runs.json",
-   "lines": 46,
+   "lines": 43,
    "status": {
-    "has a fail": 30,
+    "has a fail": 28,
     "needs a person": 10,
-    "not graded": 1,
     "passed once": 5
    }
   },
@@ -26,19 +25,16 @@
   {
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/judge/lines/2026-12-04-gemini-research.json",
-   "lines": 121,
+   "lines": 116,
    "status": {
-    "has a fail": 4,
-    "needs a person": 1,
     "not graded": 116
    }
   },
   {
    "folder": "2026-12-04-gemini-research-2",
    "file": "chain-inbox/judge/lines/2026-12-04-gemini-research-2.json",
-   "lines": 76,
+   "lines": 74,
    "status": {
-    "needs a person": 2,
     "not graded": 74
    }
   },
@@ -189,11 +185,11 @@
   {
    "folder": "pool",
    "file": "chain-inbox/judge/lines/pool.json",
-   "lines": 46,
+   "lines": 30,
    "status": {
-    "has a fail": 17,
-    "needs a person": 16,
-    "passed once": 13
+    "has a fail": 11,
+    "needs a person": 10,
+    "passed once": 9
    }
   }
  ]

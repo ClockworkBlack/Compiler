@@ -292,7 +292,8 @@ def parse(text: str) -> Dict:
                 # From the pace cost line that follows (None where the log has none). The replay's recording
                 # (recording_ms) is the host's frame: its own work (recording_cpu_ms) plus its waits, of which
                 # drain_ms is the wait for the encoder thread and slot_wait_ms the wait for the GPU. The encoder
-                # runs on its own thread: encoder_core_ms, of which passes_ms went to pass calls (begin, end and clear: vka_enc.c groups them).
+                # runs on its own thread: encoder_core_ms, of which passes_ms went to pass calls (begin, end and
+                # clear: vka_enc.c groups them). passes counts those calls, about two a render pass: not render passes.
                 "slot_wait_ms": None, "drain_ms": None, "replay_core_ms": None, "encoder_core_ms": None,
                 "passes_ms": None, "passes": None,
                 "battery": _battery(rest),                                       # None: no battery field (before patch 0016)
@@ -380,6 +381,7 @@ def parse(text: str) -> Dict:
                 facts.setdefault("compiles_at_once_first", int(n_once))
                 facts["compiles_at_once"] = int(n_once)
                 facts["compiles_at_once_max"] = max(facts.get("compiles_at_once_max", 0), int(n_once))
+            _mem_available(line, facts)          # "... (was 4): MemAvailable 922 MiB, memory maps ..."
         elif "pipelines made this run" in line:
             facts["pipelines_made"] = max(facts.get("pipelines_made", 0), int(_find(r"\((\d+) pipelines made this run\)", line) or 0))
         elif "[vk] swapchain " in line:
@@ -398,10 +400,7 @@ def parse(text: str) -> Dict:
             if "/" not in v:                     # switches only: path values name folders on the phone
                 facts.setdefault("env", {})[k.strip()] = v.strip()
         elif "MemAvailable" in line or "[mem] rss:" in line:
-            v = _find(r"MemAvailable (\d+)(?: of \d+)? MiB", line)
-            if v:
-                facts.setdefault("mem_available_first_mib", int(v))
-                facts["mem_available_min_mib"] = min(facts.get("mem_available_min_mib", 10 ** 9), int(v))
+            _mem_available(line, facts)
             v = _find(r"rss: total \d+ MiB \(pss \d+, in swap (\d+)\)", line)
             if v:
                 facts["own_swap_max_mib"] = max(facts.get("own_swap_max_mib", 0), int(v))
@@ -421,6 +420,14 @@ def parse(text: str) -> Dict:
     if out["pace"]:
         facts["length_s"] = out["pace"][-1]["at_s"]
     return out
+
+
+def _mem_available(line: str, facts: Dict) -> None:
+    """MemAvailable, where a line gives it: the [mem] lines and the background compiles line."""
+    v = _find(r"MemAvailable (\d+)(?: of \d+)? MiB", line)
+    if v:
+        facts.setdefault("mem_available_first_mib", int(v))
+        facts["mem_available_min_mib"] = min(facts.get("mem_available_min_mib", 10 ** 9), int(v))
 
 
 def _median(vals: List[float]) -> Optional[float]:
@@ -517,6 +524,8 @@ def analyze(parsed: Dict) -> Dict:
 
     # The start: the first overlay line with a reading that comes before play, else the first pace line with one.
     readings = [r for r in pace if r["thermal"] >= 0]
+    # the log has a thermal status (on a pace line or on the overlay line), so the caps are reported, not judged
+    has_status = bool(readings) or any(o["thermal"] >= 0 for o in overlay)
     first_pace_line = pace[0]["line"] if pace else None
     first = next((o for o in overlay if o["thermal"] >= 0 and (first_pace_line is None or o["line"] < first_pace_line)),
                  None)
@@ -641,7 +650,7 @@ def analyze(parsed: Dict) -> Dict:
         text = (f"CPU clocks capped below {limit_text} in {_of(len(cut), len(judged))}: lowest {word} "
                 + " / ".join(str(p[1]) for p in lowest["cpu_mhz"]) + f" MHz; first at {_when(cut[0][1])}."
                 + _by_load(judged, [r for _, r in cut]))
-        if readings:
+        if has_status:
             add(("note", text + " " + CAPS_NOT_HEAT))
         else:                         # no thermal status anywhere: the caps are the only sign of heat
             kind = _share_kind(len(cut), len(judged))
@@ -680,7 +689,7 @@ def analyze(parsed: Dict) -> Dict:
                 text += (f" By clock alone, GPU times here are about {lo if lo == hi else lo + ' to ' + hi} times "
                          "a cool phone's (a straight scaling that may overstate it).")
             text += _by_load(gpu_rows, cut_rows)
-            if readings:
+            if has_status:
                 add(("note", text + " " + CAPS_NOT_HEAT))
             else:                     # no thermal status anywhere: the caps are the only sign of heat
                 kind = _share_kind(len(cut_rows), len(gpu_rows))
@@ -841,8 +850,9 @@ def analyze(parsed: Dict) -> Dict:
     elif pinned_rows and facts.get("floor_host_dcvs") and not facts.get("floor_default_off"):
         add(("warn", f"The runner held the GPU at the highest clock the system allows in {where} (GPU clock floor "
                      "KGSL 100 %, host DCVS: highest clock only). That is the default in official releases before PR #710 (30 Nov 2026) and in "
-                     "F7 builds before build 3, and it adds heat in light scenes at the same frame rate. Use F7 build 5 "
-                     "or later (upstream PR #710: the floor off by default on this kernel); on the official app, add the "
+                     "F7 builds before build 3, and it adds heat in light scenes at the same frame rate. Use an F7 "
+                     "build that carries upstream PR #710, which turns the floor off by default on this kernel "
+                     "(build 5, once built: read refs/builds/banana-f7's build-info.txt); on the official app, add the "
                      "line DM_VK_GPU_FLOOR=0 to the game's Extra environment and check the pace line reads 'KGSL 0 %'."))
     elif pinned_rows:
         add(("note", "GPU clock floor at 100 %: the GPU does not clock down in light scenes. Leave Keep GPU clock up "

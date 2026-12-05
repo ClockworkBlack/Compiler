@@ -2629,7 +2629,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V6 | pass | D5.16, D5.3, STATE: The phone (CPU cap 1,996 / 1,958) | - | 26 lines at status 4; GPU caps [160, 222] |
 | V7 | pass | D18.44, C6.6, STATE: Ocarina (its row: the warm-up's end line) | - | prewarm: 3286 of 3476 in 4.7 s |
 | V8 | pass | D8.27, D14.15, C15.1, STATE: GTA V Enhanced (its row: 12_0, shader model 6.6), STATE: DXVK on this phone | - | as stated |
-| V10 | pass | L5.9, S18.12, CPD1, CPC1, STATE: Open items (1: headroom 0.70, battery 35 °C) | C5.7, D5.43 | 8 readings judged as stated |
+| V10 | pass | L5.9, S18.12, CPD1, CPC1, STATE: Open items (1: headroom 0.70, battery 35 °C) | C5.7, D5.43 | 11 readings judged as stated |
 | V11 | pass | C7.6, L7.11, D7.14, L7.19, STATE: Decisions (an interval over 1 s fails a floor verdict), STATE: Open items (5: `--minutes` still 10; a verdict needs 21 or more) | - | freeze in minute 2 fail, freeze in minute 1 strict, 21 minutes strict, 20 minutes void, the default void |
 | V12 | pass | GRD8 | - | B's spread twice A's: 'B wins' |
 | V13 | pass | GRD9 | - | cmd_report calls summarise_dir(args.run_dir); summarise_dir reads overruns only from extra |
@@ -2640,7 +2640,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V20 | pass | STATE: GameNative F7 patches (the range) | - | the folder holds 0001–0006; STATE.md says 0001–0006 |
 | V21 | pass | D13.7, STATE: F7 Wine (12 patches) | - | 12 patches, 0001–0012 |
 | V22 | pass | C6.1, C6.4, STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015), STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked) | - | 15 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016); withdrawn: 0005; PR #710 in picks.tsv: yes |
-| V30 | pass | STATE: Kit (the number of tests) | - | 341 tests, 52 in test_chain, test_search and test_verify; STATE.md says 341 and 52 |
+| V30 | pass | STATE: Kit (the number of tests) | - | 349 tests, 53 in test_chain, test_search and test_verify; STATE.md says 349 and 53 |
 | V40 | skip | GRD1, GRL1, MD3, STATE: GameNative F7 patches (the hand-over ref) | - | needs the network (--refs) |
 | V41 | skip | GRD2, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
 | V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 4 plus patch 0016, not build 5) | - | needs the network (--refs) |
@@ -2656,53 +2656,53 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 
 ## The queue (sections no chain line cites yet)
 
-| Folder | Ready | Needs a label | Nothing |
-|---|---|---|---|
-| research | 5 | 9 | 9 |
-| kit/wine | 0 | 0 | 0 |
-| kit/gamenative | 0 | 0 | 0 |
-| kit/manifests | 0 | 0 | 0 |
-| research/pool | 0 | 0 | 0 |
-| expert | 0 | 0 | 2 |
-| research/12-fold7-heat-fix | 0 | 0 | 15 |
-| research/13-banana-native | 0 | 0 | 8 |
-| research/13-fold7-firmware-and-android | 0 | 0 | 3 |
-| research/13-measurement-gaps | 0 | 0 | 6 |
-| research/13-wine-proton | 0 | 0 | 3 |
-| research/14-expert-measurement-gaps | 8 | 10 | 4 |
-| research/14-gemini-measurement-gaps | 0 | 0 | 2 |
-| research/adreno-830 | 1 | 1 | 18 |
-| research/fps | 0 | 0 | 19 |
-| research/gamenative | 0 | 0 | 2 |
-| research/memory-maps | 0 | 0 | 3 |
-| research/objects | 0 | 0 | 5 |
-| research/turnip-adreno830 | 0 | 0 | 2 |
-| research/upstream-dxvk | 0 | 0 | 4 |
-| research/vulkan | 0 | 0 | 2 |
-| expert/dolphin | 0 | 0 | 1 |
-| expert/dxvk | 0 | 0 | 0 |
-| expert/fex | 0 | 0 | 0 |
-| expert/mesa | 0 | 0 | 0 |
-| chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 8 |
-| chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 3 |
-| chain-inbox/2026-12-04-gemini-research | 0 | 0 | 55 |
-| chain-inbox/2026-12-04-gemini-research-2 | 0 | 0 | 82 |
-| chain-inbox/2026-12-04-grading | 0 | 0 | 3 |
-| chain-inbox/2026-12-04-merged-branches | 0 | 0 | 1 |
-| chain-inbox/2026-12-04-queue | 0 | 0 | 0 |
-| chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 | 0 | 0 | 2 |
-| chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2 | 0 | 0 | 2 |
-| chain-inbox/2026-12-04-queue-labels | 0 | 0 | 0 |
-| chain-inbox/2026-12-04-queue-mesa-link12 | 0 | 0 | 2 |
-| chain-inbox/2026-12-04-sonnet-max-research-village-encoder | 0 | 0 | 8 |
-| chain-inbox/2026-12-04-upstream-check-and-fixes | 0 | 0 | 3 |
-| chain-inbox/2026-12-05-exam | 0 | 0 | 2 |
-| chain-inbox/2026-12-05-expert-measurement-gaps | 0 | 0 | 6 |
-| chain-inbox/2026-12-05-fold7-kernel-source | 0 | 0 | 3 |
-| chain-inbox/2026-12-05-gemini-b-c-checked | 0 | 0 | 52 |
-| chain-inbox/2026-12-05-kit-caps | 0 | 0 | 2 |
-| chain-inbox/2026-12-05-predictive-models | 0 | 0 | 13 |
-| chain-inbox/2026-12-05-probe-tiles | 0 | 0 | 1 |
-| chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 3 |
-| chain-inbox/pool | 0 | 0 | 0 |
-| all | 14 | 20 | 359 |
+| Folder | Ready | Needs a label | Staged | Nothing |
+|---|---|---|---|---|
+| research | 5 | 9 | 144 | 9 |
+| kit/wine | 0 | 0 | 4 | 0 |
+| kit/gamenative | 0 | 0 | 3 | 0 |
+| kit/manifests | 0 | 0 | 0 | 0 |
+| research/pool | 0 | 0 | 6 | 0 |
+| expert | 0 | 0 | 39 | 2 |
+| research/12-fold7-heat-fix | 0 | 0 | 131 | 15 |
+| research/13-banana-native | 0 | 0 | 24 | 8 |
+| research/13-fold7-firmware-and-android | 0 | 0 | 18 | 3 |
+| research/13-measurement-gaps | 0 | 0 | 69 | 6 |
+| research/13-wine-proton | 0 | 0 | 15 | 3 |
+| research/14-expert-measurement-gaps | 8 | 10 | 0 | 4 |
+| research/14-gemini-measurement-gaps | 0 | 0 | 44 | 2 |
+| research/adreno-830 | 1 | 1 | 254 | 18 |
+| research/fps | 0 | 0 | 329 | 19 |
+| research/gamenative | 0 | 0 | 34 | 2 |
+| research/memory-maps | 0 | 0 | 34 | 3 |
+| research/objects | 0 | 0 | 73 | 5 |
+| research/turnip-adreno830 | 0 | 0 | 28 | 2 |
+| research/upstream-dxvk | 0 | 0 | 154 | 4 |
+| research/vulkan | 0 | 0 | 89 | 2 |
+| expert/dolphin | 0 | 0 | 266 | 1 |
+| expert/dxvk | 0 | 0 | 280 | 0 |
+| expert/fex | 0 | 0 | 255 | 0 |
+| expert/mesa | 0 | 0 | 296 | 0 |
+| chain-inbox/2026-12-04-fold7-runs | 0 | 0 | 6 | 8 |
+| chain-inbox/2026-12-04-gemini-measurement-gaps | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-04-gemini-research | 0 | 0 | 0 | 55 |
+| chain-inbox/2026-12-04-gemini-research-2 | 0 | 0 | 0 | 82 |
+| chain-inbox/2026-12-04-grading | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-04-merged-branches | 0 | 0 | 1 | 1 |
+| chain-inbox/2026-12-04-queue | 0 | 0 | 0 | 0 |
+| chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5 | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2 | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-04-queue-labels | 0 | 0 | 0 | 0 |
+| chain-inbox/2026-12-04-queue-mesa-link12 | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-04-sonnet-max-research-village-encoder | 0 | 0 | 0 | 8 |
+| chain-inbox/2026-12-04-upstream-check-and-fixes | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-05-exam | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-05-expert-measurement-gaps | 0 | 0 | 0 | 6 |
+| chain-inbox/2026-12-05-fold7-kernel-source | 0 | 0 | 0 | 3 |
+| chain-inbox/2026-12-05-gemini-b-c-checked | 0 | 0 | 0 | 52 |
+| chain-inbox/2026-12-05-kit-caps | 0 | 0 | 0 | 2 |
+| chain-inbox/2026-12-05-predictive-models | 0 | 0 | 0 | 13 |
+| chain-inbox/2026-12-05-probe-tiles | 0 | 0 | 0 | 1 |
+| chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 0 | 3 |
+| chain-inbox/pool | 0 | 0 | 0 | 0 |
+| all | 14 | 20 | 2596 | 359 |

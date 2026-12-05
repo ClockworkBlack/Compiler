@@ -921,7 +921,7 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertIn("on with Keep GPU clock up)", on)
         rep, text = judge(floor_log(on.split("[dm] [vk] swapchain")[0], ["KGSL 100 % (0)"] * 24))
         self.assertEqual(kinds(rep, "Keep GPU clock up is on, so the GPU stays"), ["note"])
-        self.assertNotIn("Use F7 build", text)
+        self.assertNotIn("Use an F7 build", text)
         rep, text = judge(floor_log(FLOOR_OFF.split("[dm] [vk] swapchain")[0], ["KGSL 0 % (0)"] * 24))
         self.assertNotIn("highest clock the system allows", text)
 
@@ -934,7 +934,11 @@ class ReviewFixesTest(unittest.TestCase):
     def test_old_floor_advice_names_build5_and_counts_windows(self):
         rep, text = judge(floor_log(OLD, ["KGSL 100 % (0)"] * 24))
         self.assertIn("in every scene", text)
-        self.assertIn("Use F7 build 5 or later", text)
+        # build 5 is specified, not built (5 Dec 2026): the advice names what to look for, not a build to install
+        self.assertIn("Use an F7 build that carries upstream PR #710", text)
+        self.assertIn("build 5, once built: read refs/builds/banana-f7's build-info.txt", text)
+        self.assertIn("DM_VK_GPU_FLOOR=0", text)
+        self.assertNotIn("build 5 or later", text)
         rep, text = judge(floor_log(OLD, ["KGSL 100 % (0)"] * 20 + ["KGSL 0 % (0)"] * 4))
         self.assertIn("in 20 of 24 windows (GPU clock floor", text)
         self.assertNotIn("every scene", text)
@@ -949,6 +953,30 @@ class ReviewFixesTest(unittest.TestCase):
         self.assertIn("The thermal status cannot be judged", text)
         rep, _ = judge(runner(steady(24, thermal=-1, headroom="nan"), start=""))       # nothing cut: no verdict
         self.assertEqual(rep["verdict"], "no-data")
+
+    def test_a_status_on_the_overlay_line_alone_still_keeps_the_caps_out_of_the_verdict(self):
+        # pace lines that print thermal -1 under an overlay line with a status: the log has a thermal status, so its
+        # caps (Samsung's load caps of run E) are reported, not judged, and the cool start stands
+        start = overlay("none", 0, "0.60", " 3532/3532 4473/4473")
+        body = steady(40, thermal=-1, headroom="nan", cpu=CEILING, gpu="832/832")
+        rep, text = judge(runner(body, start=start))
+        self.assertEqual(rep["verdict"], "cool")
+        self.assertEqual(kinds(rep, "CPU clocks capped below 85 % of their top clocks"), ["note"])
+        self.assertEqual(kinds(rep, "GPU clock capped below 1020 MHz"), ["note"])
+        self.assertIn(heatlog.CAPS_NOT_HEAT, text)
+        # an overlay line that could not read the status either: no status anywhere, so the caps are judged
+        rep, text = judge(runner(body, start=overlay("unknown", -1, "NaN", " unreadable")))
+        self.assertEqual(kinds(rep, "GPU clock capped below 1020 MHz"), ["fail"])
+        self.assertEqual(rep["verdict"], "hot")
+
+    def test_mem_available_on_the_background_compiles_line_is_read(self):
+        compiles = ("[dm] [vk] background pipeline compiles: 1 at once (was 4): MemAvailable 922 MiB, memory maps "
+                    "29815 of 65530\n")
+        rep, text = judge(runner(compiles + steady(24)))
+        self.assertEqual(rep["facts"]["compiles_at_once"], 1)
+        self.assertEqual((rep["facts"]["mem_available_first_mib"], rep["facts"]["mem_available_min_mib"]), (922, 922))
+        self.assertIn("MemAvailable fell to 922 MiB", text)
+        self.assertEqual(rep["verdict"], "warm")
 
     def test_same_colour_overlay_lines_are_no_change(self):
         build3 = overlay().rstrip("\n") + "; battery 34 C, 70 %, on battery\n"

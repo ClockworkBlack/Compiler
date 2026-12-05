@@ -359,8 +359,10 @@ def _v8(ctx: Ctx):
 
 @check("V10", ["L5.9", "S18.12", "CPD1", "CPC1", "STATE: Open items (1: headroom 0.70, battery 35 °C)"],
        "The start check (`f7 heat check`): ready only at thermal status 0, headroom 0.70 or less, the battery at "
-       "35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830, and every CPU cluster at 85 % of its top "
-       "clock or more; no pair is excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec)",
+       "35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830 (where adb gives no max_gpuclk, "
+       "thermal_pwrlevel at 0, the top level), and every CPU cluster at 85 % of its top clock or more; no pair is "
+       "excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec); a GPU cap adb cannot read at all "
+       "is noted, not judged",
        "kit/f7kit/heat.py judge, run on made-up readings; heatlog's GPU_TOP_MHZ", "code",
        against=("C5.7", "D5.43"))
 def _v10(ctx: Ctx):
@@ -368,11 +370,16 @@ def _v10(ctx: Ctx):
     top = heatlog.GPU_TOP_MHZ.get("Adreno (TM) 830")
     cpu = lambda a, b: [{"policy": "policy0", "cap_mhz": a, "top_mhz": 3532},      # noqa: E731
                         {"policy": "policy6", "cap_mhz": b, "top_mhz": 4473}]
+    # no max_gpuclk: the heat cap's level from thermal_pwrlevel, as heat.read gives it (0 is the top clock)
+    level = lambda n: {"gpu_cap_mhz": None, "gpu_heat_level": n,                     # noqa: E731
+                       "gpu_heat_cap_mhz": heatlog.gpu_level_mhz(n, heatlog.GPU_STEPS_MHZ["Adreno (TM) 830"])}
     base = {"thermal_status": 0, "headroom": 0.70, "headroom_from": "Android", "battery_c": 35.0,
             "cpu_caps": cpu(3532, 4473), "gpu_cap_mhz": top, "gpu_top_mhz": top}
     cases = {"at every mark": ({}, True), "headroom 0.71": ({"headroom": 0.71}, False),
              "battery 35.1 °C": ({"battery_c": 35.1}, False), "thermal status 1": ({"thermal_status": 1}, False),
              "GPU cap 1,100": ({"gpu_cap_mhz": 1100}, False),
+             "thermal_pwrlevel 0": (level(0), True), "thermal_pwrlevel 3 (967 MHz)": (level(3), False),
+             "no GPU cap readable": ({"gpu_cap_mhz": None}, True),
              "CPU caps 1,996 / 1,958": ({"cpu_caps": cpu(1996, 1958)}, False),
              "CPU caps at 85 %": ({"cpu_caps": cpu(3003, 3803)}, True),
              "CPU caps 3,000 / 4,473": ({"cpu_caps": cpu(3000, 4473)}, False)}

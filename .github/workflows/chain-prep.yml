@@ -5,7 +5,8 @@ name: Chain prep
 # audits every staged line (chain-inbox/AUDIT.md, with the evidence checks of `chain verify`) and commits only those
 # files. It never touches chain/, research/STATE.md or a report: folding in is the owner's step, after reading the
 # audit. Last, `chain verify --refs` reads the build refs too; a failure there marks the run, after the commit.
-# Needs no secret. GitHub starts the workflow_run and schedule triggers only from the default branch.
+# Needs no secret. The schedule and workflow_run start it only on the default branch (claude/fold7-research); a push
+# starts it on its own branch.
 
 on:
   push:
@@ -15,6 +16,7 @@ on:
   workflow_run:
     workflows: ["Source pool"]
     types: [completed]
+    branches: [claude/fold7-research]   # the pool's runs on other branches (a push, a dispatch) do not start it
   schedule:
     - cron: "17 11 * * *"
   workflow_dispatch:
@@ -59,7 +61,7 @@ jobs:
           branch="${{ github.event.workflow_run.head_branch || github.ref_name }}"
           for attempt in 1 2 3 4; do
             git push origin "HEAD:$branch" && exit 0
-            sleep $((attempt * 10)); git pull --rebase -q origin "$branch"
+            sleep $((attempt * 10)); git pull --rebase -q origin "$branch" || { git rebase --abort; exit 1; }
           done
           exit 1
       - name: Checks against the evidence, the build refs included

@@ -19,6 +19,8 @@ reading: JUDGE_SECOND_MODEL, else second_model in kit/judge/config.json, else th
 --effort, else JUDGE_EFFORT, else the service's default. Variant: --variant, else JUDGE_VARIANT, else the config's.
 The workflow's dispatch inputs (model, second_model, effort, variant) set these for one run.
 --fake answers every item with its expected verdicts (golden) or "cannot tell": a dry run with no service.
+--budget-credits is what the whole workflow run may spend: a mode other than stage gets it less what the other modes
+of the same --run-id have spent (chain-inbox/judge/runs.json; the stager's record is saved before the judge starts).
 Every AI job has a usage projection (kit/f7kit/observe.py); the status page is chain-inbox/judge/log/STATUS.md.
 Exit code: 0 done (or stopped cleanly on its budget, or skipped as held), 1 the gate failed, 2 a usage error,
 3 a job went over its projection and was set aside (alert: an overrun in this run).
@@ -179,8 +181,11 @@ def main(argv=None) -> int:
         print(f"no variant {args.variant!r}: the config has {', '.join(variants)}", file=sys.stderr)
         return 2
     backend = fake_backend(ROOT) if args.fake else judge.CopilotCLI(model=args.model, effort=args.effort)
+    credits = args.budget_credits
+    if args.mode != "stage":      # one workflow run spends at most --budget-credits: what the stager spent comes off
+        credits = max(0.0, credits - judge.spent_in_run(ROOT, args.run_id, args.mode))
     budget = judge.Budget(minutes=args.budget_minutes, calls=args.budget_calls, tokens=args.budget_tokens,
-                          credits=args.budget_credits)
+                          credits=credits)
     if args.mode == "stage":
         from f7kit import stager
         record = stager.run(ROOT, backend, args.model, args.run_id, budget, slices=args.slices, timeout=args.timeout)

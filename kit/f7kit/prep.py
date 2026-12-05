@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from .chain import LABELS, Chain, split_cells
-from .chainindex import READY, NEEDS_LABEL, NOTHING, Index, folders, likely_links, posix
+from .chainindex import STATUSES, Index, folders, likely_links, posix
 
 INBOX = "chain-inbox"
 JUDGE = "judge"                    # chain-inbox/judge/: the judge's logs and report (kit/f7kit/judge.py)
@@ -160,6 +160,11 @@ def staged_rows(path: Path):
             yield n, row
 
 
+def defining_rows(path: Path):
+    """staged_rows without the rows that only name a line defined elsewhere: the staged lines themselves."""
+    return ((n, row) for n, row in staged_rows(path) if row["defines"])
+
+
 def audit(root: Path, chain: Chain, checks: bool = False) -> Dict:
     """Every staged line's form; with checks, also the evidence checks of `chain verify` (no network)."""
     seen: Dict[str, str] = {}
@@ -238,8 +243,7 @@ def audit(root: Path, chain: Chain, checks: bool = False) -> Dict:
     queue = {}
     for folder, deep in folders(root):
         q = ix.queue(folder, deep)
-        queue[posix(folder.relative_to(root))] = {k: sum(1 for x in q if x["status"] == k)
-                                                  for k in (READY, NEEDS_LABEL, NOTHING)}
+        queue[posix(folder.relative_to(root))] = {k: sum(1 for x in q if x["status"] == k) for k in STATUSES}
     judged = {}
     latest = root / INBOX / JUDGE / "latest.json"
     if latest.is_file():
@@ -329,12 +333,12 @@ def render_audit(result: Dict) -> str:
     if clock:
         out += ["## Local clock times (allowed alone; never beside a public CI time)", "",
                 ", ".join(f"{l['id']} (`{l['where']}`)" for l in clock), ""]
-    out += ["## The queue (sections no chain line cites yet)", "", "| Folder | Ready | Needs a label | Nothing |",
-            "|---|---|---|---|"]
+    # the columns in chainindex's order of statuses: ready, needs a label, staged (cited by a staged line), nothing
+    out += ["## The queue (sections no chain line cites yet)", "",
+            "| Folder | Ready | Needs a label | Staged | Nothing |", "|---|---|---|---|---|"]
     q = result["queue"]
-    out += [f"| {k} | {v[READY]} | {v[NEEDS_LABEL]} | {v[NOTHING]} |" for k, v in q.items()]
-    out.append(f"| all | {sum(v[READY] for v in q.values())} | {sum(v[NEEDS_LABEL] for v in q.values())} | "
-               f"{sum(v[NOTHING] for v in q.values())} |")
+    out += [f"| {k} | " + " | ".join(str(v[s]) for s in STATUSES) + " |" for k, v in q.items()]
+    out.append("| all | " + " | ".join(str(sum(v[s] for v in q.values())) for s in STATUSES) + " |")
     return "\n".join(out) + "\n"
 
 

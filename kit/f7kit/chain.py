@@ -480,20 +480,23 @@ class Chain:
         return self.search(words, kinds, link, label, standing, exact, inbox=False).rows
 
     def staged(self) -> List[Staged]:
-        """Every line staged in chain-inbox/ (the files chain audit checks); none for a chain outside a repository."""
+        """Every line staged in chain-inbox/ (the files chain audit checks); none for a chain outside a repository.
+        The judge's pages and the rejected lines' pages quote staged IDs in their tables, and a row that only names a
+        line defined elsewhere defines none: neither is a staged line."""
         if self._staged is None:
             self._staged = []
             folder = (self.root / INBOX) if self.root else None
             if folder is not None and folder.is_dir():
-                from .prep import staged_rows          # prep reads this module: import it only when it is needed
+                from .prep import JUDGE, defining_rows  # prep reads this module: import it only when it is needed
                 for path in sorted(folder.rglob("*.md"), key=lambda p: p.parts):
-                    if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == folder / "README.md":
+                    if path.name in ("CHAIN-INDEX.md", "AUDIT.md") or path == folder / "README.md" \
+                            or path.relative_to(folder).parts[0] in (JUDGE, "rejected-data"):
                         continue
                     rel = path.relative_to(self.root).as_posix()
                     # prep's "defines" flag (does the row define its ID, or name one defined elsewhere) is not a cell
                     self._staged += [Staged(cells.get("id", ""), rel, n,
                                             {k: v for k, v in cells.items() if k != "defines"})
-                                     for n, cells in staged_rows(path)]
+                                     for n, cells in defining_rows(path)]
         return self._staged
 
     def search_staged(self, units: List[wordsearch.Unit]) -> List[Staged]:

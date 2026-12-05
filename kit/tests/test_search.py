@@ -172,6 +172,25 @@ class ChainSearchTest(unittest.TestCase):
         self.assertNotIn("Three.", text)
         self.assertIn("link to no file", chain.render_read_staged(self.c, ["XD1"]))
 
+    def test_the_judges_pages_and_rows_that_only_name_a_line_are_not_staged_lines(self):
+        """The judge's report and the rejected lines' pages quote staged IDs in their tables, and a "Line | Change |
+        From" table names a line defined elsewhere: none of them is a staged line (5 Dec 2026: `chain show MD10`
+        printed two rows of judge/REPORT.md as MD10)."""
+        base = self.c.root
+        quote = ("# {0}\n\n| ID | Verdict | Reason |\n|---|---|---|\n"
+                 "| XD1 | one fact: fail | It combines two questions |\n")
+        for rel in ("judge/REPORT.md", "rejected-data/failed.md"):
+            (base / "chain-inbox" / rel).parent.mkdir(parents=True)
+            (base / "chain-inbox" / rel).write_text(quote.format(rel), encoding="utf-8")
+        (base / "chain-inbox" / "notes").mkdir()
+        (base / "chain-inbox" / "notes" / "README.md").write_text(
+            "# Notes\n\n| Line | Change | From |\n|---|---|---|\n| XD2 | read again | x |\n", encoding="utf-8")
+        c = chain.Chain(base / "chain", root=base)
+        self.assertEqual([(s.id, s.file) for s in c.staged()],
+                         [("XD1", "chain-inbox/runs/README.md"), ("XD2", "chain-inbox/runs/README.md")])
+        self.assertEqual(chain.render_show_staged(c, ["XD1"]).count("  staged  "), 1)
+        self.assertEqual([s.id for s in c.search(["combines", "questions"]).staged], [])
+
 
 class RealChainTest(unittest.TestCase):
     @classmethod

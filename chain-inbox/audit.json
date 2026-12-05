@@ -128169,236 +128169,283 @@
   "research": {
    "ready": 5,
    "needs a label": 9,
+   "staged": 144,
    "nothing to fold in": 9
   },
   "kit/wine": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 4,
    "nothing to fold in": 0
   },
   "kit/gamenative": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 3,
    "nothing to fold in": 0
   },
   "kit/manifests": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 0
   },
   "research/pool": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 6,
    "nothing to fold in": 0
   },
   "expert": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 39,
    "nothing to fold in": 2
   },
   "research/12-fold7-heat-fix": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 131,
    "nothing to fold in": 15
   },
   "research/13-banana-native": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 24,
    "nothing to fold in": 8
   },
   "research/13-fold7-firmware-and-android": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 18,
    "nothing to fold in": 3
   },
   "research/13-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 69,
    "nothing to fold in": 6
   },
   "research/13-wine-proton": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 15,
    "nothing to fold in": 3
   },
   "research/14-expert-measurement-gaps": {
    "ready": 8,
    "needs a label": 10,
+   "staged": 0,
    "nothing to fold in": 4
   },
   "research/14-gemini-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 44,
    "nothing to fold in": 2
   },
   "research/adreno-830": {
    "ready": 1,
    "needs a label": 1,
+   "staged": 254,
    "nothing to fold in": 18
   },
   "research/fps": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 329,
    "nothing to fold in": 19
   },
   "research/gamenative": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 34,
    "nothing to fold in": 2
   },
   "research/memory-maps": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 34,
    "nothing to fold in": 3
   },
   "research/objects": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 73,
    "nothing to fold in": 5
   },
   "research/turnip-adreno830": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 28,
    "nothing to fold in": 2
   },
   "research/upstream-dxvk": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 154,
    "nothing to fold in": 4
   },
   "research/vulkan": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 89,
    "nothing to fold in": 2
   },
   "expert/dolphin": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 266,
    "nothing to fold in": 1
   },
   "expert/dxvk": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 280,
    "nothing to fold in": 0
   },
   "expert/fex": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 255,
    "nothing to fold in": 0
   },
   "expert/mesa": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 296,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-fold7-runs": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 6,
    "nothing to fold in": 8
   },
   "chain-inbox/2026-12-04-gemini-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 3
   },
   "chain-inbox/2026-12-04-gemini-research": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 55
   },
   "chain-inbox/2026-12-04-gemini-research-2": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 82
   },
   "chain-inbox/2026-12-04-grading": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 3
   },
   "chain-inbox/2026-12-04-merged-branches": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 1,
    "nothing to fold in": 1
   },
   "chain-inbox/2026-12-04-queue": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-queue-12-fold7-heat-fix-link5-2": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-queue-labels": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 0
   },
   "chain-inbox/2026-12-04-queue-mesa-link12": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-04-sonnet-max-research-village-encoder": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 8
   },
   "chain-inbox/2026-12-04-upstream-check-and-fixes": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 3
   },
   "chain-inbox/2026-12-05-exam": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-05-expert-measurement-gaps": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 6
   },
   "chain-inbox/2026-12-05-fold7-kernel-source": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 3
   },
   "chain-inbox/2026-12-05-gemini-b-c-checked": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 52
   },
   "chain-inbox/2026-12-05-kit-caps": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 2
   },
   "chain-inbox/2026-12-05-predictive-models": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 13
   },
   "chain-inbox/2026-12-05-probe-tiles": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 1
   },
   "chain-inbox/2026-12-05-wave-and-battery-tests": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 3
   },
   "chain-inbox/pool": {
    "ready": 0,
    "needs a label": 0,
+   "staged": 0,
    "nothing to fold in": 0
   }
  },
@@ -128546,9 +128593,9 @@
     "C5.7",
     "D5.43"
    ],
-   "claim": "The start check (`f7 heat check`): ready only at thermal status 0, headroom 0.70 or less, the battery at 35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830, and every CPU cluster at 85 % of its top clock or more; no pair is excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec)",
+   "claim": "The start check (`f7 heat check`): ready only at thermal status 0, headroom 0.70 or less, the battery at 35 °C or less, the GPU cap at its top, 1,200 MHz on the Adreno 830 (where adb gives no max_gpuclk, thermal_pwrlevel at 0, the top level), and every CPU cluster at 85 % of its top clock or more; no pair is excused, 1,996 / 1,958 MHz included (it is no fixed ceiling: run E, 4 Dec); a GPU cap adb cannot read at all is noted, not judged",
    "evidence": "kit/f7kit/heat.py judge, run on made-up readings; heatlog's GPU_TOP_MHZ",
-   "detail": "8 readings judged as stated"
+   "detail": "11 readings judged as stated"
   },
   {
    "id": "V11",
@@ -128701,7 +128748,7 @@
    "against": [],
    "claim": "STATE.md gives the number of the kit's tests, and how many check the chain (test_chain, test_search, test_verify)",
    "evidence": "kit/tests/ as unittest discovers it",
-   "detail": "341 tests, 52 in test_chain, test_search and test_verify; STATE.md says 341 and 52"
+   "detail": "349 tests, 53 in test_chain, test_search and test_verify; STATE.md says 349 and 53"
   },
   {
    "id": "V40",
