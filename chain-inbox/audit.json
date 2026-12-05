@@ -687,6 +687,472 @@
    "notes": []
   },
   {
+   "id": "XD1",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:7",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD2",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:8",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD3",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD4",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:10",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD5",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD6",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD7",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.27: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD8",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD9",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD10",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD11",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.13: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD12",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD13",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD14",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD15",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD16",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.51: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD17",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD18",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD19",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD20",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD21",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:27",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD22",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:28",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD23",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:29",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD24",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:30",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.37: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD25",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD26",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD27",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD28",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD29",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD30",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL1",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL2",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:10",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL3",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL4",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL5",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL6",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL7",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL8",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL9",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL10",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:18",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL11",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL12",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL13",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL14",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL15",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL16",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL17",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:25",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XL18",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:26",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XC1",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XC2",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XC3",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:34",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XC4",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XC5",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XC6",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO1",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:7",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO2",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:8",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO3",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO4",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:10",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO5",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO6",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO7",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO8",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:14",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO9",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:15",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XO10",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:16",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -953,6 +1419,11 @@
    "needs a label": 6,
    "nothing to fold in": 3
   },
+  "research/14-expert-measurement-gaps": {
+   "ready": 8,
+   "needs a label": 10,
+   "nothing to fold in": 4
+  },
   "research/adreno-830": {
    "ready": 39,
    "needs a label": 179,
@@ -1022,6 +1493,11 @@
    "ready": 1,
    "needs a label": 1,
    "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-05-expert-measurement-gaps": {
+   "ready": 2,
+   "needs a label": 2,
+   "nothing to fold in": 2
   },
   "chain-inbox/pool": {
    "ready": 0,
