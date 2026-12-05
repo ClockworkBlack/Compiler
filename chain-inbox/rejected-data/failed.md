@@ -87,7 +87,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD7
 
-> A restart left 4,706 MiB in compressed swap (heat check at 01:28 after a fresh restart)
+> 4,706 MiB was in compressed swap at the heat check at 01:28, minutes after a fresh restart *(corrected 5 Dec: this said a restart "left" it; zram is RAM and starts empty at boot, so the swap had refilled [inferred; the grading of 4 Dec, P3])*
 
 - Label: [F7]
 - Source: R, RR3
@@ -174,7 +174,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD21
 
-> Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 render passes. *Corrected 4 Dec:* the 33.0 ms was called "host CPU"; it is the replay thread's CPU alone
+> Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 pass calls (286 render passes). *Corrected 4 Dec:* the 33.0 ms was called "host CPU"; it is the replay thread's CPU alone
 
 - Label: [F7]
 - Source: T (run-a rows with 1,000–1,100 draws; medians)
@@ -188,7 +188,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD22
 
-> Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 render passes. *Corrected 4 Dec:* the 40.8 ms was called "host CPU"
+> Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 pass calls (933 render passes). *Corrected 4 Dec:* the 40.8 ms was called "host CPU"
 
 - Label: [F7]
 - Source: T (run-a rows with 3,200–3,400 draws; medians)
@@ -264,7 +264,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD31
 
-> Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 render passes (medians, then the range). *Corrected 4–5 Dec:* "host CPU" was the replay thread's CPU alone; the GPU cap went down to 832
+> Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 pass calls (281 render passes) (medians, then the range). *Corrected 4–5 Dec:* "host CPU" was the replay thread's CPU alone; the GPU cap went down to 832
 
 - Label: [F7]
 - Source: T (run-e rows 03:11–03:24 at cap 30)
@@ -277,7 +277,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD32
 
-> Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 render passes; recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* "host CPU 42.9 ms" was the replay thread's CPU alone; status 2 held 89 lines, not 87
+> Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the caps at their top; the prime cores ran 1,017 MHz on 43; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 pass calls (909 render passes); recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* "host CPU 42.9 ms" was the replay thread's CPU alone; status 2 held 89 lines, not 87; "render passes" were pass calls (begin, end and clear: `vka_enc.c` L573)
 
 - Label: [F7]
 - Source: T (run-e rows 03:25–03:41)
@@ -302,7 +302,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD37
 
-> Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB; 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB
+> Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 922 MiB (E line 1244; 1,289 in the `[mem]` lines); 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB
 
 - Label: [F7]
 - Source: T; E `[mem] rss` lines
@@ -381,7 +381,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### RD43
 
-> — Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play (the kit's bench was not run); the fully rested values after hours
+> — Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play, other than from the overlay's whole percents (the kit's bench was not run; those give about 6.0–6.8 W in run A's play and 8.1–8.9 W in run E: GRD6, `chain verify` V3; *corrected 5 Dec:* this said battery watts were not measured at all); the fully rested values after hours
 
 - Label: —
 - Source: —

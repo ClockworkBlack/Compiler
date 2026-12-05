@@ -22,7 +22,7 @@ The logs, the thermal dumps and the owner's notes are in [research/12-fold7-heat
 
 ## Staged twice (checked 4 Dec)
 
-The queue staged this folder's own tables a second time, in the slice form, as the QA lines of [chain-inbox-2026-12-04-fold7-runs-link5.md](../2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md). So 41 of the 43 RD lines stand in the inbox under two IDs. **Fold in one of each pair**: the QA line (it carries its check and the chain lines it touches), with this folder's files as its origin, and take both IDs out together. RD27 and RD43 have no QA line.
+The queue staged this folder's own tables a second time, in the slice form, as the QA lines of [chain-inbox-2026-12-04-fold7-runs-link5.md](../2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md). So 41 of the 43 RD lines stand in the inbox under two IDs. **Fold in one of each pair**: the RD line's text (corrected 4–5 Dec) under the QA line's check and chain lines, with this folder's files as its origin, and take both IDs out together. RD27 and RD43 have no QA line.
 
 | Line | Staged again as |
 |---|---|
@@ -39,8 +39,8 @@ Where the two texts gave different figures, both were set on 4 Dec to what [time
 | RD8, QAD8 | RD8: the top clocks "at 0.73 and under"; QAD8: the top clocks at headroom 0.55–0.73, the 2,400 to 2,745 MHz pairs at 0.76–0.80 | Of 500 status-0 lines, the top pair 3,532 / 4,473 MHz on 234, at headroom 0.55–0.77; a lower pair on 32 lines under 0.73; the 2,400 to 2,745 pairs at 0.68–0.80; 1,996 / 1,958 on 25 lines at 0.73–0.80, in run E's house minutes only. The clean staircase is the title screen's (3 Dec): top clocks at 0.71–0.74, 2,400 / 2,438 at 0.77–0.80 |
 | RD9 | 832 MHz "on 12 of those 147 lines (03:15–03:24)" | 147 is every status-0 line of run E at headroom 0.76–0.80 (900 MHz on 93, 967 on 21, 832 on 12, the rest 1,050–1,200); 03:15–03:24 alone is 120 lines (900 on 89, 967 on 19, 832 on 12), as QAD9 says |
 | QAD20 | Status 3 at headroom 0.95–1.03, GPU cap 525–967 MHz, CPU caps up to 2,745 / 2,841 | 331 lines at headroom 0.94–1.03; GPU cap 525–1,100 MHz (607–734 on 287); CPU caps up to 2,918 / 3,283, as RD20 says |
-| RD31 | Headroom 0.75–0.80, GPU cap "1,200 then 900–967", GPU 21–27 ms, host CPU 24–33 ms | 162 house lines from 03:11: headroom 0.73–0.80; GPU cap 1,200 then 832–967; medians 27.0 ms of GPU and 26.1 ms of host CPU (ranges 21–29 and 23–37); 28.8 fps median, 29.7 from 03:16 |
-| RD32, QAD31 | RD32: status 2 at headroom 0.85–0.94; status 0 at 0.69–0.74 with "every clock at its top", GPU 48.5 ms; QAD31: the top CPU clocks "on 60 of 72 lines" | Status 2 on 87 lines, headroom 0.83–0.94; the last status-0 stretch is 78 lines (03:34:33 to 03:41:01), headroom 0.68–0.74, GPU cap 1,200 MHz on 76 and the top CPU pair on 64; 11.95 fps, 48.6 ms of GPU and 42.9 ms of host CPU median a frame |
+| RD31 | Headroom 0.75–0.80, GPU cap "1,200 then 900–967", GPU 21–27 ms, host CPU 24–33 ms | 162 house lines from 03:11: headroom 0.73–0.80; GPU cap 1,200 then 832–967; medians 27.0 ms of GPU and 26.1 ms of replay-thread CPU (ranges 21–29 and 23–37); 28.8 fps median, 29.7 from 03:16 |
+| RD32, QAD31 | RD32: status 2 at headroom 0.85–0.94; status 0 at 0.69–0.74 with "every clock at its top", GPU 48.5 ms; QAD31: the top CPU clocks "on 60 of 72 lines" | Status 2 on 89 lines, headroom 0.83–0.94; the last status-0 stretch is 78 lines (03:34:33 to 03:41:01), headroom 0.68–0.74, GPU cap 1,200 MHz on 76 and the top CPU pair on 64; 11.95 fps, 48.6 ms of GPU and 42.9 ms of replay-thread CPU median a frame |
 | QAD26 (its Belongs to cell) | The cool-down was "far faster than D5.34's model" | Not faster: the skin's excess over the 20.6 °C room fell 28 % in 3.0 min (42.0 to 36.0 °C); the model for the open phone, half in 4 min, gives 40 % |
 
 Run A's status times (RD19), its house and porch medians (RD21, RD22) and the 120-line count of QAD9 were recomputed too and stand as written.
@@ -53,8 +53,8 @@ At fold-in the chain's Source cells cannot point into this folder, which is empt
 
 ## The evening in five lines
 
-1. The phone's heat table is the Galaxy S25 Ultra's: severe at 45 °C skin, and Samsung starts cutting clocks near 38 °C, inside thermal status 0 (RD1, RL1).
+1. The phone's heat table: light 40, moderate 42, severe 45, critical 47 °C skin (RD1); Samsung trims the caps inside thermal status 0, and the scene's load moves them too (RL1).
 2. Bare phone from a 0.70 start: thermal status 3 three minutes after the save loaded, held for 27 minutes; Link's house 22 fps at a 30 cap (RD19–RD21).
 3. With the cooler: Link's house 29–30 fps at status 0 (RD31).
-4. The village view runs 12 fps even at status 0 with every clock at its top. The GPU needs 48.5 ms a frame, but the host's frame is 84 ms: the replay thread works 43 ms and waits 41 ms for the encoder thread, which runs 61 ms. It needs less work, on the host first, not more cooling (RD32, RL5, RL11).
+4. The village view runs 12 fps even at status 0 with every cap at its top. The GPU needs 48.5 ms a frame, but the host's frame is 84 ms: the replay thread works 43 ms and waits 41 ms for the encoder thread, which runs 61 ms. It needs less work, on the host first, not more cooling (RD32, RL5, RL11).
 5. A rested phone sits near headroom 0.47; memory runs short in every session; a restart does not empty the swap (RD15, RL7).

@@ -679,7 +679,7 @@
    "folder": "2026-12-05-predictive-models",
    "file": "chain-inbox/2026-12-05-predictive-models/data.md",
    "row": 21,
-   "data": "The encoder's 61.1 ms at the cooled porch, by call: render passes 33.2 ms (1,822 a frame), part submits 15.3 ms (46), push descriptors 5.2 ms, draws 2.9 ms; it waited 0.2 ms for a core and was switched out 9 times blocked and 5 times preempted a frame. In the cooled house: passes 10.8 ms (565), part submits 0.0",
+   "data": "The encoder's 61.1 ms at the cooled porch, by call: pass calls 33.2 ms (1,822 a frame; 909 render passes), part submits 15.3 ms (46), push descriptors 5.2 ms, draws 2.9 ms; it waited 0.2 ms for a core and was switched out 9 times blocked and 5 times preempted a frame. In the cooled house: pass calls 10.8 ms (565), part submits 0.0",
    "label": "[F7]",
    "figures": [
     {
@@ -692,6 +692,10 @@
     },
     {
      "value": "1822",
+     "unit": ""
+    },
+    {
+     "value": "909",
      "unit": ""
     },
     {
@@ -735,7 +739,7 @@
    },
    "belongs": "link 7; adds to XD8",
    "checked": "",
-   "digest": "ea32ed53be71",
+   "digest": "a5f8b67c35a9",
    "status": "not graded",
    "judged": null
   },

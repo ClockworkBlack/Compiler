@@ -299,13 +299,9 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 15,
-   "data": "The skin sensor reports status 1 from about 38 °C (38.7 °C current, 39.8 cached, `mStatus=1`)",
+   "data": "The skin sensor still read status 1 at 38.7 °C (39.8 cached, `mStatus=1`) while cooling; rising, status 1 came at 40 °C (headroom 0.84; run A line 2745, run E line 10665) *(corrected 5 Dec: this said \"status 1 from about 38 °C\")*",
    "label": "[F7]",
    "figures": [
-    {
-     "value": "38",
-     "unit": "°C"
-    },
     {
      "value": "38.7",
      "unit": "°C"
@@ -313,6 +309,26 @@
     {
      "value": "39.8",
      "unit": ""
+    },
+    {
+     "value": "40",
+     "unit": "°C"
+    },
+    {
+     "value": "0.84",
+     "unit": ""
+    },
+    {
+     "value": "2745",
+     "unit": ""
+    },
+    {
+     "value": "10665",
+     "unit": ""
+    },
+    {
+     "value": "38",
+     "unit": "°C"
     }
    ],
    "source": {
@@ -321,9 +337,9 @@
     "heading": null,
     "lines": "18, 27"
    },
-   "belongs": "link 5; adds to D5.19 and D5.38 (Samsung's sensor reports status 1 from about 38 °C, under the 40 °C light line); staged again as QAD3",
+   "belongs": "link 5; adds to D5.19 and D5.38 (Samsung's sensor held status 1 down to about 38 °C while cooling; rising, it came at the 40 °C light line); staged again as QAD3",
    "checked": "",
-   "digest": "31e419c8902e",
+   "digest": "bb56b6de0517",
    "status": "needs a person",
    "judged": {
     "run": "47420291326",
@@ -531,7 +547,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 19,
-   "data": "A restart left 4,706 MiB in compressed swap (heat check at 01:28 after a fresh restart)",
+   "data": "4,706 MiB was in compressed swap at the heat check at 01:28, minutes after a fresh restart *(corrected 5 Dec: this said a restart \"left\" it; zram is RAM and starts empty at boot, so the swap had refilled [inferred; the grading of 4 Dec, P3])*",
    "label": "[F7]",
    "figures": [
     {
@@ -540,7 +556,7 @@
     },
     {
      "value": "28",
-     "unit": ""
+     "unit": "min"
     }
    ],
    "source": {
@@ -551,7 +567,7 @@
    },
    "belongs": "link 5 and link 10; contradicts C5.12's \"restart the phone (it empties the swap)\" (the chain line is older); bears on C10.5; staged again as QAD7",
    "checked": "",
-   "digest": "680d288d05f8",
+   "digest": "6e4e3350e7cc",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -1356,7 +1372,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 39,
-   "data": "A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.72–0.74 at the title screen and took about 8 min to fall back to 0.70",
+   "data": "A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.76–0.80 at the start, then 0.71–0.74, and first read 0.70 at 01:41, 8 min in (the log's pace lines; 0.72–0.74 was the overlay's 10 s forecast)",
    "label": "[F7]",
    "figures": [
     {
@@ -1368,7 +1384,15 @@
      "unit": ""
     },
     {
-     "value": "0.72",
+     "value": "0.76",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
+     "value": "0.71",
      "unit": ""
     },
     {
@@ -1376,12 +1400,24 @@
      "unit": ""
     },
     {
+     "value": "0.70",
+     "unit": ""
+    },
+    {
+     "value": "41",
+     "unit": ""
+    },
+    {
      "value": "8",
      "unit": "min"
     },
     {
-     "value": "0.70",
+     "value": "0.72",
      "unit": ""
+    },
+    {
+     "value": "10",
+     "unit": "s"
     }
    ],
    "source": {
@@ -1392,7 +1428,7 @@
    },
    "belongs": "link 5; refines C5.7 and C5.12 (read the start check at the title screen after it settles, not at idle); staged again as QAD17",
    "checked": "",
-   "digest": "000d762afcd2",
+   "digest": "91011877003a",
    "status": "needs a person",
    "judged": {
     "run": "47420291326",
@@ -1696,7 +1732,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 48,
-   "data": "Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 render passes. *Corrected 4 Dec:* the 33.0 ms was called \"host CPU\"; it is the replay thread's CPU alone",
+   "data": "Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 pass calls (286 render passes). *Corrected 4 Dec:* the 33.0 ms was called \"host CPU\"; it is the replay thread's CPU alone",
    "label": "[F7]",
    "figures": [
     {
@@ -1752,6 +1788,10 @@
      "unit": ""
     },
     {
+     "value": "286",
+     "unit": ""
+    },
+    {
      "value": "33.0",
      "unit": "ms"
     }
@@ -1764,7 +1804,7 @@
    },
    "belongs": "link 5 and link 7; contradicts C5.4's \"30 in light scenes (likely, unproven)\" and C7.1's 30 in light scenes, on the bare phone (the chain lines are older); staged again as QAD21",
    "checked": "",
-   "digest": "1e20c8560621",
+   "digest": "885b9ea76593",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -1799,7 +1839,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 49,
-   "data": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 render passes. *Corrected 4 Dec:* the 40.8 ms was called \"host CPU\"",
+   "data": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 pass calls (933 render passes). *Corrected 4 Dec:* the 40.8 ms was called \"host CPU\"",
    "label": "[F7]",
    "figures": [
     {
@@ -1855,6 +1895,10 @@
      "unit": ""
     },
     {
+     "value": "933",
+     "unit": ""
+    },
+    {
      "value": "40.8",
      "unit": "ms"
     }
@@ -1867,7 +1911,7 @@
    },
    "belongs": "link 7 and link 5; contradicts C7.1's \"20 before open areas\" and C5.4's 20 outdoors, at Draw distance Auto (the chain lines are older); staged again as QAD22",
    "checked": "",
-   "digest": "cf0c4f8f6486",
+   "digest": "e0857327c55b",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -2401,7 +2445,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 63,
-   "data": "Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 render passes (medians, then the range). *Corrected 4–5 Dec:* \"host CPU\" was the replay thread's CPU alone; the GPU cap went down to 832",
+   "data": "Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 pass calls (281 render passes) (medians, then the range). *Corrected 4–5 Dec:* \"host CPU\" was the replay thread's CPU alone; the GPU cap went down to 832",
    "label": "[F7]",
    "figures": [
     {
@@ -2535,6 +2579,10 @@
     {
      "value": "565",
      "unit": ""
+    },
+    {
+     "value": "281",
+     "unit": ""
     }
    ],
    "source": {
@@ -2545,7 +2593,7 @@
    },
    "belongs": "link 5 and link 7; answers O9.8 in part (the cooler); first support for the 30 in light scenes of C7.1 and C5.4, with a cooler, in one confounded run; staged again as QAD30",
    "checked": "",
-   "digest": "96535d5d2764",
+   "digest": "500254082d26",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -2580,7 +2628,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 64,
-   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 render passes; recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* \"host CPU 42.9 ms\" was the replay thread's CPU alone; status 2 held 89 lines, not 87",
+   "data": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the caps at their top; the prime cores ran 1,017 MHz on 43; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 pass calls (909 render passes); recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* \"host CPU 42.9 ms\" was the replay thread's CPU alone; status 2 held 89 lines, not 87; \"render passes\" were pass calls (begin, end and clear: `vka_enc.c` L573)",
    "label": "[F7]",
    "figures": [
     {
@@ -2660,6 +2708,14 @@
      "unit": ""
     },
     {
+     "value": "1017",
+     "unit": "MHz"
+    },
+    {
+     "value": "43",
+     "unit": ""
+    },
+    {
      "value": "36",
      "unit": ""
     },
@@ -2716,6 +2772,10 @@
      "unit": ""
     },
     {
+     "value": "909",
+     "unit": ""
+    },
+    {
      "value": "94.0",
      "unit": "ms"
     },
@@ -2732,7 +2792,7 @@
    },
    "belongs": "link 7 and link 11; bears on L11.3: 48.6 ms of GPU at 1,200 MHz in a dense view, close to its 38–45 ms, not confirmed (the L11.3 row of logic-and-conclusions.md); contradicts C7.1's \"20 before open areas\" at Draw distance Auto even at status 0 (the chain line is older); staged again as QAD31",
    "checked": "",
-   "digest": "00f0f148c5a4",
+   "digest": "171901539f73",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -2767,7 +2827,7 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 65,
-   "data": "Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C",
+   "data": "Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 15–24 °C in the overlay's log lines during play (15 from 03:34); room 20.6 °C *(corrected 5 Dec from 18–20)*",
    "label": "[F7]",
    "figures": [
     {
@@ -2784,7 +2844,7 @@
     },
     {
      "value": "24",
-     "unit": ""
+     "unit": "°C"
     },
     {
      "value": "29",
@@ -2799,16 +2859,24 @@
      "unit": ""
     },
     {
+     "value": "15",
+     "unit": ""
+    },
+    {
+     "value": "34",
+     "unit": ""
+    },
+    {
+     "value": "20.6",
+     "unit": "°C"
+    },
+    {
      "value": "18",
      "unit": ""
     },
     {
      "value": "20",
-     "unit": "°C"
-    },
-    {
-     "value": "20.6",
-     "unit": "°C"
+     "unit": ""
     }
    ],
    "source": {
@@ -2819,7 +2887,7 @@
    },
    "belongs": "link 5; adds to S5.1 and D5.51 (the cooler chilled the battery under it below the room's temperature); staged again as QAD32",
    "checked": "",
-   "digest": "254c62a7bd5b",
+   "digest": "3070600ba548",
    "status": "needs a person",
    "judged": {
     "run": "47420291326",
@@ -3051,12 +3119,20 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 69,
-   "data": "Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB; 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB",
+   "data": "Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 922 MiB (E line 1244; 1,289 in the `[mem]` lines); 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB",
    "label": "[F7]",
    "figures": [
     {
-     "value": "1289",
+     "value": "922",
      "unit": "MiB"
+    },
+    {
+     "value": "1244",
+     "unit": ""
+    },
+    {
+     "value": "1289",
+     "unit": ""
     },
     {
      "value": "5167",
@@ -3079,7 +3155,7 @@
    },
    "belongs": "link 18, link 10 and link 5; beside RD23 and RD24, for run E; staged again as QAD35",
    "checked": "",
-   "digest": "23a6a480c971",
+   "digest": "5ed8e091fd36",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -3370,9 +3446,26 @@
    "folder": "2026-12-04-fold7-runs",
    "file": "chain-inbox/2026-12-04-fold7-runs/data.md",
    "row": 80,
-   "data": "— Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play (the kit's bench was not run); the fully rested values after hours",
+   "data": "— Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play, other than from the overlay's whole percents (the kit's bench was not run; those give about 6.0–6.8 W in run A's play and 8.1–8.9 W in run E: GRD6, `chain verify` V3; *corrected 5 Dec:* this said battery watts were not measured at all); the fully rested values after hours",
    "label": "—",
-   "figures": [],
+   "figures": [
+    {
+     "value": "6.0",
+     "unit": ""
+    },
+    {
+     "value": "6.8",
+     "unit": "W"
+    },
+    {
+     "value": "8.1",
+     "unit": ""
+    },
+    {
+     "value": "8.9",
+     "unit": "W"
+    }
+   ],
    "source": {
     "cell": "—",
     "file": null,
@@ -3381,7 +3474,7 @@
    },
    "belongs": "link 5; what the two runs did not measure",
    "checked": "",
-   "digest": "c13896d094e6",
+   "digest": "646ecb8a425c",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",

@@ -292,7 +292,7 @@ def parse(text: str) -> Dict:
                 # From the pace cost line that follows (None where the log has none). The replay's recording
                 # (recording_ms) is the host's frame: its own work (recording_cpu_ms) plus its waits, of which
                 # drain_ms is the wait for the encoder thread and slot_wait_ms the wait for the GPU. The encoder
-                # runs on its own thread: encoder_core_ms, of which passes_ms went to render passes.
+                # runs on its own thread: encoder_core_ms, of which passes_ms went to pass calls (begin, end and clear: vka_enc.c groups them).
                 "slot_wait_ms": None, "drain_ms": None, "replay_core_ms": None, "encoder_core_ms": None,
                 "passes_ms": None, "passes": None,
                 "battery": _battery(rest),                                       # None: no battery field (before patch 0016)

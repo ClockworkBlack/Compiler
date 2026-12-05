@@ -54,7 +54,7 @@
    "folder": "2026-12-05-expert-measurement-gaps",
    "file": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md",
    "row": 8,
-   "data": "Run E porch (cooler, status 0, every clock at its top): GPU busy median 48.6 ms over 72 windows, 95 % interval 48.5–48.6 ms",
+   "data": "Run E porch (cooler, status 0, every cap at its top): GPU busy median 48.6 ms over 72 windows, 95 % interval 48.5–48.6 ms",
    "label": "[F7]",
    "figures": [
     {
@@ -82,7 +82,7 @@
    },
    "belongs": "link 11; adds to RL5",
    "checked": "",
-   "digest": "3b48fb72b3c4",
+   "digest": "a77fe5419037",
    "status": "not graded",
    "judged": null
   },

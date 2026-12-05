@@ -527,7 +527,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### logs/2026-12-04-run-a-notes.md
 
 - **Title:** Run A, 4 December 2026: the baseline (bare phone, no cooler)
-- **Labels used:** none
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

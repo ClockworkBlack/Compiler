@@ -39,7 +39,7 @@ The facts that change what the chain or `research/STATE.md` says are listed belo
 
 | Finding | Staged lines | Chain lines it moves |
 |---|---|---|
-| On the bare phone, Ocarina did not hold 30 in light scenes: run A went from headroom 0.70 to status 3 in about 3 min and held Link's house at 21.9 fps; only run E with the cooler held 29–30. The village view ran 11.8–12.3 fps with every clock at its top (Draw distance Auto, Keep cave walls on) | XVL3, XWL1, XWL2, QAD22, QAL5 | C5.4, C7.1 (older) |
+| On the bare phone, Ocarina did not hold 30 in light scenes: run A went from headroom 0.70 to status 3 in about 3 min and held Link's house at 21.9 fps; only run E with the cooler held 29–30. The village view ran 11.8–12.3 fps with every cap at its top (Draw distance Auto, Keep cave walls on) | XVL3, XWL1, XWL2, QAD22, QAL5 | C5.4, C7.1 (older) |
 | The 1,996 / 1,958 MHz CPU pair is a step for a warm skin, not a ceiling: at status 0 with headroom 0.73 or less the top clocks were 3,532 / 4,473 MHz | QAD8, QAL2, XUL2, WYD1 | C5.13 (older) |
 | A restart does not empty the swap: 4,706 MiB stayed | QAD7, XUL1 | C5.12 (older) |
 | Build 4's Automatic settings would have held Link's house at 20 in run E, where it held 29–30: it counts a GPU cap under 85 % as a warm phone, and this phone caps the GPU at 900–967 MHz already at status 0. Keep it off | XWL5 | D6.23; Banana Native patch 0015 |

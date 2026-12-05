@@ -222,7 +222,7 @@
      "id": "QAD3",
      "kind": "D",
      "line": 24,
-     "text": "Samsung's thermal HAL on the Fold 7 reports the skin sensor at status 1 from about 38 °C, below the 40 °C light threshold of the headroom table: 38.7 °C current and 39.8 °C cached both read `mStatus=1`, and the dump's Thermal Status was 1",
+     "text": "Samsung's thermal HAL on the Fold 7 still read the skin sensor at status 1 at 38.7 °C current (39.8 °C cached, `mStatus=1`; the dump's Thermal Status 1) while cooling; rising, status 1 came at the table's 40 °C (headroom 0.84) *(corrected 5 Dec, as RD3)*",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -237,7 +237,7 @@
       }
      ],
      "source_text": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"The phone's own heat table and platform\"; `logs/2026-12-03-thermalservice.txt` lines 10, 18, 27",
-     "belongs_to": "link 5: status 1 starts near headroom 0.77, not 0.83; refines D5.19 and the \"below about 0.90\" of D5.30",
+     "belongs_to": "link 5: status 1 starts at headroom 0.84 rising and holds to about 0.78 falling; refines D5.19 and the \"below about 0.90\" of D5.30",
      "links": [
       5
      ],
@@ -334,7 +334,7 @@
      "id": "QAD7",
      "kind": "D",
      "line": 28,
-     "text": "A restart of the Fold 7 did not empty its compressed swap: the heat check right after a fresh restart (4 Dec, before run A) read 4,706 MiB still in swap",
+     "text": "The heat check minutes after a fresh restart (4 Dec, before run A) read 4,706 MiB in compressed swap: the swap had refilled soon after boot (zram starts empty [inferred]) *(corrected 5 Dec, as RD7)*",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -617,7 +617,7 @@
      "id": "QAD17",
      "kind": "D",
      "line": 38,
-     "text": "A heat check that passes at idle does not hold at the title screen: headroom 0.69 at the idle check before run A rose to 0.72–0.74 at Banana Native's title screen and took about 8 min to fall back to 0.70",
+     "text": "A heat check that passes at idle does not hold at the title screen: headroom 0.69 at the idle check before run A rose to 0.76–0.80 at Banana Native's start, then 0.71–0.74, and first read 0.70 8 min in (the pace lines; corrected 5 Dec, as RD17)",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -730,7 +730,7 @@
      "id": "QAD21",
      "kind": "D",
      "line": 42,
-     "text": "Run A, Link's house at a 30 cap, about 1,055 draws, at thermal status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame (median cap 660 MHz), host CPU 33.0 ms",
+     "text": "Run A, Link's house at a 30 cap, about 1,055 draws, at thermal status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame (median cap 660 MHz), the replay thread's CPU 33.0 ms (corrected 5 Dec from \"host CPU\", as RD21)",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -756,7 +756,7 @@
      "id": "QAD22",
      "kind": "D",
      "line": 43,
-     "text": "Run A, Link's porch facing the village at a 20 cap, about 3,250 draws, at thermal status 3 (191 lines): 12.2 fps, GPU 76.0 ms a frame (cap mostly 734 MHz), host CPU 40.8 ms",
+     "text": "Run A, Link's porch facing the village at a 20 cap, about 3,250 draws, at thermal status 3 (191 lines): 12.2 fps, GPU 76.0 ms a frame (cap mostly 734 MHz), the replay thread's CPU 40.8 ms (corrected 5 Dec from \"host CPU\", as RD22)",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -977,7 +977,7 @@
      "id": "QAD30",
      "kind": "D",
      "line": 51,
-     "text": "Run E, Link's house at a 30 cap, about 1,025 draws (161 lines): thermal status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 MHz, CPU caps 1,996–2,745 MHz; 28.8 fps median, 29–30 fps after about 5 min; GPU 27.0 ms and host CPU 26.1 ms median a frame",
+     "text": "Run E, Link's house at a 30 cap, about 1,025 draws (161 lines): thermal status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 MHz, CPU caps 1,996–2,745 MHz; 28.8 fps median, 29–30 fps after about 5 min; GPU 27.0 ms and the replay thread's CPU 26.1 ms median a frame (corrected 5 Dec from \"host CPU\", as RD31)",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -1006,7 +1006,7 @@
      "id": "QAD31",
      "kind": "D",
      "line": 52,
-     "text": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz on 76 and CPU caps 3,532 / 4,473 MHz on 64 of its 78 lines; 11.95 fps median, GPU 48.6 ms and host CPU 42.9 ms a frame at status 0",
+     "text": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz on 76 and CPU caps 3,532 / 4,473 MHz on 64 of its 78 lines; 11.95 fps median, GPU 48.6 ms and the replay thread's CPU 42.9 ms a frame at status 0 (corrected 5 Dec from \"host CPU\", as RD32)",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -1021,7 +1021,7 @@
       }
      ],
      "source_text": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro\"; `timeline.tsv` run-e rows",
-     "belongs_to": "link 7: the village view is work-bound, not heat-bound; confirms L11.3's 38–45 ms prediction for dense views (48.5 measured)",
+     "belongs_to": "link 7: the village view is work-bound, not heat-bound; close to L11.3's 38–45 ms prediction for dense views, 8 % over it (48.6 measured; corrected 5 Dec from \"confirms\")",
      "links": [
       7
      ],
@@ -1034,7 +1034,7 @@
      "id": "QAD32",
      "kind": "D",
      "line": 53,
-     "text": "Battery temperature under the cooler during run E (overlay): 17–21 °C, 24 °C when the cooler had slid; room 20.6 °C",
+     "text": "Battery temperature under the cooler during run E (overlay): 15–24 °C, 24 °C when the cooler had slid, 15 in its last 7 min; room 20.6 °C (corrected 5 Dec, as RD33)",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -1114,7 +1114,7 @@
      "id": "QAD35",
      "kind": "D",
      "line": 56,
-     "text": "Run E drained the battery from 51 % to 24 % in 34 min (27 %) with the cooler on its own charger; floor `KGSL 100 % (0)` in play; MemAvailable fell to 1,289 MiB, 5,167 MiB of the game in compressed swap, swap in use 2,898 → 8,829 MiB",
+     "text": "Run E drained the battery from 51 % to 24 % in 34 min (27 %) with the cooler on its own charger; floor `KGSL 100 % (0)` in play; MemAvailable fell to 922 MiB (1,289 in the `[mem]` lines; corrected 5 Dec, as RD37), 5,167 MiB of the game in compressed swap, swap in use 2,898 → 8,829 MiB",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -1250,7 +1250,7 @@
      "id": "QAL1",
      "kind": "L",
      "line": 66,
-     "text": "Samsung starts cutting the Fold 7's clocks inside thermal status 0: CPU caps step down from headroom 0.64–0.73 and the GPU cap falls to 832–967 MHz by 0.76–0.80. Headroom says more about the clocks than the status does",
+     "text": "Samsung starts cutting the Fold 7's caps inside thermal status 0: CPU caps step down from headroom 0.64–0.73 and the GPU cap falls to 832–967 MHz by 0.76–0.80 in the house; on run E's porch they stayed at the top at status 2, so the scene's load moves them too (corrected 5 Dec, as RL1)",
      "from_chain": [],
      "from_staged": [
       "QAD1",
@@ -1267,7 +1267,7 @@
      "id": "QAL2",
      "kind": "L",
      "line": 67,
-     "text": "The 1,996 / 1,958 MHz pair at status 0 is the step of a warm skin (headroom about 0.8): the same app got 3,532 / 4,473 MHz at 0.73 and under. C5.13's \"policy, not heat\" does not hold",
+     "text": "The 1,996 / 1,958 MHz pair at status 0 came only in run E's house (0.73–0.80; corrected 5 Dec, as RL2): the same app got 3,532 / 4,473 MHz at 0.73 and under. C5.13's \"policy, not heat\" does not hold",
      "from_chain": [
       "D5.16",
       "D5.42"
@@ -1285,7 +1285,7 @@
      "id": "QAL3",
      "kind": "L",
      "line": 68,
-     "text": "A start at 0.70 buys well under a minute under this game: status 1 came 10 s after the save loaded and status 3 within 3 min; on the bare phone the session then sits at the severe line",
+     "text": "A start at 0.70 buys 10–35 s under this game: status 1 came 10 s after the save loaded, status 2 at 35 s, and status 3 within 3 min; on the bare phone the session then sits at the severe line",
      "from_chain": [],
      "from_staged": [
       "QAD19",
@@ -1317,7 +1317,7 @@
      "id": "QAL5",
      "kind": "L",
      "line": 70,
-     "text": "The village view is work-bound: at status 0 with every clock at its top it still ran 12 fps on 48.6 ms of GPU and 42.9 ms of host CPU. Run A's 76 ms at a 734 MHz cap scales to about 46.5 ms at 1,200 MHz, close to the cool 48.6 ms, so GPU time follows the clock on this phone",
+     "text": "The village view is work-bound: at status 0 with every cap at its top it still ran 12 fps on 48.6 ms of GPU and 42.9 ms of the replay thread's CPU, beside 41 ms waiting for the encoder. Run A's porch GPU time at each cap (607–900 MHz) scales to 44.8–48.3 ms at 1,200 MHz, close to the cool 48.6 ms, so the GPU clock explains most of the GPU's time, not all (corrected 5 Dec, as RL5)",
      "from_chain": [
       "L11.3"
      ],
@@ -1325,7 +1325,7 @@
       "QAD22",
       "QAD31"
      ],
-     "belongs_to": "link 7: confirms L11.3; contradicts C7.1's 20 outdoors at Draw distance Auto",
+     "belongs_to": "link 7: close to L11.3, 8 % over; contradicts C7.1's 20 outdoors at Draw distance Auto",
      "links": [
       7
      ]
@@ -1334,7 +1334,7 @@
      "id": "QAL6",
      "kind": "L",
      "line": 71,
-     "text": "Memory is a standing cost: about 5 GiB of the game sits in compressed swap and MemAvailable falls to 1.1–1.3 GiB in every session, and a restart leaves about 4.7 GiB in swap",
+     "text": "Memory is a standing cost: about 5 GiB of the game sits in compressed swap and MemAvailable falls to 0.9–1.1 GiB in both play runs, and 4.7 GiB was in swap minutes after a restart (corrected 5 Dec, as RL7)",
      "from_chain": [],
      "from_staged": [
       "QAD5",
@@ -1342,7 +1342,7 @@
       "QAD24",
       "QAD35"
      ],
-     "belongs_to": "link 5: contradicts C5.12's restart step",
+     "belongs_to": "link 5: bears on C5.12's restart step (a restart does not keep the swap low)",
      "links": [
       5
      ]
@@ -80038,7 +80038,7 @@
      "id": "XVL1",
      "kind": "L",
      "line": 47,
-     "text": "Ocarina's village view is bound by GPU work, not by heat alone: about 56 million cycles a frame hot (76.0 ms at a 734 MHz cap, RD22) and about 58 million with every clock at its top at status 0 (48.5 ms at 1,200 MHz, RD32), against 40 million for 30 fps and 60 million for 20 fps at 1,200 MHz. So a cooler cannot bring that view to 30, and 20 needs the full clock; the distance settings (D7.3) are the lever there.",
+     "text": "Ocarina's village view is bound by GPU work, not by heat alone: about 56 million cycles a frame hot (76.0 ms at a 734 MHz cap, RD22) and about 58 million with every cap at its top at status 0 (48.5 ms at 1,200 MHz, RD32), against 40 million for 30 fps and 60 million for 20 fps at 1,200 MHz. So a cooler cannot bring that view to 30, and 20 needs the full clock; the distance settings (D7.3) are the lever there.",
      "from_chain": [
       "D5.21",
       "D7.3",
@@ -80621,7 +80621,7 @@
      "id": "XWL2",
      "kind": "L",
      "line": 42,
-     "text": "FPS 03's table, cool-start columns, against the 3–4 Dec runs at Draw distance Auto with Keep cave walls on: \"Interiors, bare, cool start: 30\" fails (21.9 fps at status 3); \"If a cooler holds the clock: 30\" holds for Link's house (29–30); \"Kokiri village, if a cooler holds the clock: 20\" fails at these settings (the porch facing the village ran 11.8–12.3 fps with every clock at its top, RD32), and \"how soon a cool phone reaches status 2 or 3 is not measured\" is answered (RD19). Not like for like with the AYN Odin 3's village 20.0, which had Keep cave walls off and its own view.",
+     "text": "FPS 03's table, cool-start columns, against the 3–4 Dec runs at Draw distance Auto with Keep cave walls on: \"Interiors, bare, cool start: 30\" fails (21.9 fps at status 3); \"If a cooler holds the clock: 30\" holds for Link's house (29–30); \"Kokiri village, if a cooler holds the clock: 20\" fails at these settings (the porch facing the village ran 11.8–12.3 fps with every cap at its top, RD32), and \"how soon a cool phone reaches status 2 or 3 is not measured\" is answered (RD19). Not like for like with the AYN Odin 3's village 20.0, which had Keep cave walls off and its own view.",
      "from_chain": [
       "D6.8",
       "D7.2",
@@ -81208,7 +81208,7 @@
      "id": "XXL1",
      "kind": "L",
      "line": 40,
-     "text": "The owner's 16 GB phone plays with as little free memory as the Odin 2 that was killed: MemAvailable fell to 1,090 and 1,289 MiB in the runs of 3–4 Dec with about 5 GiB of the game in swap (RD24, RD37, staged), against 0.7–1.0 GiB at the Odin 2's kills. The killer's lines differ by phone and none of the owner's runs is recorded as killed, so this is a thin margin, not a forecast of a kill.",
+     "text": "The owner's 16 GB phone plays with as little free memory as the Odin 2 that was killed: MemAvailable fell to 1,090 and 922 MiB in the runs of 4 Dec (corrected 5 Dec from 1,289) with about 5 GiB of the game in swap (RD24, RD37, staged), against 0.7–1.0 GiB at the Odin 2's kills. The killer's lines differ by phone and none of the owner's runs is recorded as killed, so this is a thin margin, not a forecast of a kill.",
      "from_chain": [
       "D5.12",
       "L7.8"
@@ -83402,7 +83402,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 339
+       "found_at_line": 348
       }
      ],
      "staged_as": [
@@ -83468,7 +83468,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 724
+       "found_at_line": 733
       }
      ],
      "staged_as": [
@@ -83573,7 +83573,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 339
+       "found_at_line": 348
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83601,7 +83601,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 339
+       "found_at_line": 348
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83629,7 +83629,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 724
+       "found_at_line": 733
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83658,7 +83658,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 339
+       "found_at_line": 348
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83687,7 +83687,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 339
+       "found_at_line": 348
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83716,7 +83716,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 339
+       "found_at_line": 348
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83742,7 +83742,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 339
+       "found_at_line": 348
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83771,7 +83771,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 724
+       "found_at_line": 733
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83861,7 +83861,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam",
-       "found_at_line": 546
+       "found_at_line": 555
       }
      ],
      "staged_as": [],
@@ -83927,7 +83927,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 704
+       "found_at_line": 713
       }
      ],
      "staged_as": [
@@ -83957,7 +83957,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 704
+       "found_at_line": 713
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items\"",
@@ -84003,7 +84003,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 298
+       "found_at_line": 307
       }
      ],
      "staged_as": [
@@ -84079,7 +84079,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 298
+       "found_at_line": 307
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84108,7 +84108,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 298
+       "found_at_line": 307
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84136,7 +84136,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 298
+       "found_at_line": 307
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`",
@@ -84163,7 +84163,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 298
+       "found_at_line": 307
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84187,7 +84187,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 298
+       "found_at_line": 307
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -108359,7 +108359,7 @@
      "id": "TGL2",
      "kind": "L",
      "line": 41,
-     "text": "On this phone the governor's floor part would be on for nearly all of a bare-phone session: Samsung's heat service reports status 1 from about 38 °C skin (QAD3), and run A read status 1 ten seconds after the save loaded and 2 or 3 from 35 s on (QAD19, QAD20). With TGD12's variant on the tree of builds 3 and 4 that means a floor of 0 through play, where run A's log has `KGSL 100 % (0)` on every line (QAD23). Whether that is cooler at the same frame rate or slower is not known: on two Samsung phones another runner's game settled at 20 fps with the clock far under its cap when no floor was held (THD11), and at this phone's 30 cap the cost would show as late frames, not as a step to 20 (D7.33). So if the governor is ever reopened (B18.7), its floor part is unproven as a default and belongs to proof-plan run B's question (O9.5), measured first [inferred].",
+     "text": "On this phone the governor's floor part would be on for nearly all of a bare-phone session: Samsung's heat service reports status 1 from 40 °C rising and holds it to about 38 °C cooling (QAD3, corrected 5 Dec), and run A read status 1 ten seconds after the save loaded and 2 or 3 from 35 s on (QAD19, QAD20). With TGD12's variant on the tree of builds 3 and 4 that means a floor of 0 through play, where run A's log has `KGSL 100 % (0)` on every line (QAD23). Whether that is cooler at the same frame rate or slower is not known: on two Samsung phones another runner's game settled at 20 fps with the clock far under its cap when no floor was held (THD11), and at this phone's 30 cap the cost would show as late frames, not as a step to 20 (D7.33). So if the governor is ever reopened (B18.7), its floor part is unproven as a default and belongs to proof-plan run B's question (O9.5), measured first [inferred].",
      "from_chain": [
       "B18.7",
       "D18.46",
@@ -152453,7 +152453,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: a freeze fails the floor verdict",
-       "found_at_line": 285
+       "found_at_line": 294
       }
      ],
      "staged_as": [],
@@ -153366,7 +153366,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026: the kit's tests on Windows",
-       "found_at_line": 331
+       "found_at_line": 340
       }
      ],
      "staged_as": [],
@@ -158780,7 +158780,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 77
+       "found_at_line": 86
       }
      ],
      "staged_as": [
@@ -158888,7 +158888,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
-       "found_at_line": 156
+       "found_at_line": 165
       }
      ],
      "staged_as": [],
@@ -158902,7 +158902,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
-       "found_at_line": 775
+       "found_at_line": 784
       }
      ],
      "staged_as": [
@@ -158962,7 +158962,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 77
+       "found_at_line": 86
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -158988,7 +158988,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 77
+       "found_at_line": 86
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159016,7 +159016,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 77
+       "found_at_line": 86
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159042,7 +159042,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 77
+       "found_at_line": 86
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159068,7 +159068,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 77
+       "found_at_line": 86
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159094,7 +159094,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 77
+       "found_at_line": 86
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",

@@ -168,7 +168,7 @@ def _ref_tree(ctx: Ctx, ref: str) -> List[str]:
        "caps 3,532 / 4,473 MHz, 11.9 fps at a 20 cap; status 0, headroom 0.76, GPU cap 1,100, CPU caps 2,745 / 2,649, "
        "28.1 fps at a 30 cap. Run A at status 3: headroom 0.98, GPU cap 660, CPU caps 1,996 / 1,958, 12.7 fps",
        f"{RUN_E}, {RUN_A}: every pace line, through f7kit.heatlog", "log",
-       against=["C5.13", "L7.22", "RL1", "RL2", "RC4"])
+       against=["C5.13", "L7.22"])
 def _v1(ctx: Ctx):
     e, a = ctx.log(RUN_E)["pace"], ctx.log(RUN_A)["pace"]
     bad = _compare(_by_status(e, 2), {"headroom": 0.89, "gpu_cap": 1200, "cpu0_cap": 3532, "cpu6_cap": 4473,
@@ -218,7 +218,7 @@ def _v2(ctx: Ctx):
        "drain before the charge, so about 5.5-7 W. Run E: 50 % from 2.4 to 28 % at 29.0, about 8.1-8.9 W, its "
        "readings falling 0.83 points a minute (8.5 W)",
        f"{RUN_A}, {RUN_E}: the overlay lines, timed by the pace line before each; run E's notes (the 28 %)", "log",
-       against=["D5.9", "RD43"])
+       against=["D5.9"])
 def _v3(ctx: Ctx):
     def levels(rel: str) -> Tuple[Dict, List[Tuple[float, int]]]:
         p = ctx.log(rel)
@@ -579,8 +579,7 @@ def _v30(ctx: Ctx):
 
 @check("V40", ["GRD1", "GRL1", "MD3", "STATE: GameNative F7 patches (the hand-over ref)"],
        "refs/builds/gamenative-f7 holds GameNative-F7-c0115b2 (patches 0001–0004 and 0006, not 0005), not 51f07a6",
-       "git ls-remote and ls-tree of origin's refs/builds/gamenative-f7", "ref", network=True,
-       against=["D16.38", "B16.3"])
+       "git ls-remote and ls-tree of origin's refs/builds/gamenative-f7", "ref", network=True)
 def _v40(ctx: Ctx):
     names = _ref_tree(ctx, "refs/builds/gamenative-f7")
     c0115 = any("GameNative-F7-c0115b2" in n for n in names)

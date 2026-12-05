@@ -4,7 +4,7 @@ The owner's notes and readings for [2026-12-04-013335-fold7-oot-run-a.log](2026-
 
 ## Set-up
 
-- Phone charged to 57 %, unplugged, restarted; heat check READY after 2.5 min (skin 35.6 °C, headroom 0.69, battery 33.3 °C; 4,706 MiB still in compressed swap after the restart).
+- Phone charged to 57 %, unplugged, restarted; heat check READY after 2.5 min (skin 35.6 °C, headroom 0.69, battery 33.3 °C; 4,706 MiB in compressed swap minutes after the restart; *corrected 5 Dec 2026:* this said "still", but zram starts empty at boot, so the swap had refilled [inferred]).
 - Open, on a stand, out of its case, no cooler. Room 70 °F (21.1 °C) at 21:18, 69 °F (20.6 °C) at the end.
 
 ## Times (local)

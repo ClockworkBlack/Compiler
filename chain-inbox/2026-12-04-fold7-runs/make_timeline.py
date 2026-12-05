@@ -2,7 +2,8 @@
 
     python3 chain-inbox/2026-12-04-fold7-runs/make_timeline.py
 
-Columns: run, log_line, clock (local time, from the log's start time plus the pace windows), thermal,
+Columns: run, log_line, clock (local time, rebuilt from the log's start time plus the pace windows, not logged: it runs a few
+seconds early against the log's own frame times, so a quoted second can be one window off), thermal,
 headroom, fps, draws, then the frame's cost a frame (p50 where named, else the window's mean):
 
   gpu_ms_p50      GPU busy

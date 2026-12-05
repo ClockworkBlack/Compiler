@@ -36,7 +36,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `14-dxvk.2.md` | 1,005 | 57,344 | 56,339 |  |
 | `15-vkd3d-proton.md` | 57,334 | 57,344 | 10 | **full** |
 | `15-vkd3d-proton.2.md` | 1,004 | 57,344 | 56,340 |  |
-| `16-gamenative-app.md` | 57,217 | 57,344 | 127 | **full** |
+| `16-gamenative-app.md` | 57,227 | 57,344 | 117 | **full** |
 | `16-gamenative-app.2.md` | 1,956 | 57,344 | 55,388 |  |
 | `17-gamenative-settings.md` | 57,327 | 57,344 | 17 | **full** |
 | `17-gamenative-settings.2.md` | 1,028 | 57,344 | 56,316 |  |
@@ -66,7 +66,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 13 | 567 | 471 · 69 · 27 | 2026-12-04-queue (486), 2026-12-04-queue-labels (50), 2026-12-05-gemini-b-c-checked (12) | 56,337 B | 4 | D13.1, D13.2, D13.3, D13.5, D13.9, D13.10, D13.12, D13.14 … |
 | 14 | 696 | 572 · 89 · 33 | 2026-12-04-queue (638), 2026-12-04-queue-labels (24), 2026-12-05-gemini-b-c-checked (19) | 56,347 B | 5 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 145 | 100 · 38 · 6 | 2026-12-04-queue (92), 2026-12-04-queue-labels (30), 2026-12-05-exam (12) | 56,350 B | 1 | D15.1, D15.2, D15.3, D15.4, D15.5, D15.6, D15.7, D15.8 … |
-| 16 | 105 | 85 · 18 · 1 | 2026-12-04-queue (50), 2026-12-04-queue-labels (36), 2026-12-05-exam (7) | 55,515 B | - | D16.1, D16.2, D16.3, D16.4, D16.5, D16.7, D16.8, D16.9 … |
+| 16 | 105 | 85 · 18 · 1 | 2026-12-04-queue (50), 2026-12-04-queue-labels (36), 2026-12-05-exam (7) | 55,505 B | - | D16.1, D16.2, D16.3, D16.4, D16.5, D16.7, D16.8, D16.9 … |
 | 17 | 172 | 136 · 30 · 4 | 2026-12-04-queue (120), 2026-12-04-queue-labels (40), 2026-12-05-exam (8) | 56,333 B | 1 | D17.1, D17.2, D17.3, D17.5, D17.6, D17.7, D17.8, D17.9 … |
 | 18 | 466 | 380 · 66 · 18 | 2026-12-04-queue-labels (287), 2026-12-04-queue (114), 2026-12-05-exam (18) | 56,338 B | 4 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.9, D18.10, D18.11 … |
 | 19 | 568 | 490 · 55 · 22 | 2026-12-04-queue (521), 2026-12-04-queue-labels (37), 2026-12-05-exam (8) | 56,359 B | 3 | D19.1, D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9 … |
@@ -101,7 +101,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | C5.4 | live | XVL3, XWL1 | Ocarina targets, each for 30 minutes: 30 in light scenes (likely, unproven); 20 outdoors (borderline on the bare phone; needs moving air or a cooler, or less GP |
 | C5.7 | live | CPC1 | The start check, before every session: thermal 0, headroom 0.70 or less and the GPU cap at 1200 on the five-second line; the battery at 35 °C or less and no CPU |
 | C5.8 | live | QAD11, QAL7, TKD3 | Warm up once per install and after any driver change, with `DM_VK_PREWARM=0` until then, and cool again before a measured run |
-| C5.12 | live | QAD7, QAL6, XUL1 | **Status 0 is not a cool start.** Before run A, and after a new install or a driver change: restart the phone (it empties the swap), unplug it and open it; let  |
+| C5.12 | live | QAD7, XUL1 | **Status 0 is not a cool start.** Before run A, and after a new install or a driver change: restart the phone (it empties the swap), unplug it and open it; let  |
 | C5.13 | live | GRL3, QAD8, QAL2, TCL2, WYL2, XUD5, XUL2, XXL3 | Samsung holds Banana Native's CPU at about 2.0 GHz (1,996 / 1,958 MHz) even at thermal status 0 on this phone: policy, not heat. The start check's CPU rule stan |
 | S5.1 | live | HD10, HD11, QAD30, QAD38 | The clip-on cooler: a Black Shark Magnetic Cooler 6 Pro, on hand since 2 Dec |
 | D7.15 | live | XYD5 | FPS 07's floor test, its own proposal on Google's method (no source sets the thresholds). Late: a frame over 37.5 ms at a 30 cap; minutes 2–30 judged. **Strict* |
@@ -162,7 +162,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | O15.3 | live | ULD1 | The probe on the first VKD3D-Proton after 3.1 that GameNative offers (3.2, or a build with the flipped descriptor-heap default). |
 | D16.33 | live | XFD6 | Patch 0002 declares libperfsdk.performance.samsung.so, not required; Samsung's SDK 1.0.0 (2020) is a .jar whose papers name no native library, and that name is  |
 | D16.34 | live | QBD1 | Patch 0003 starts Upload FEX code data off; 0004 adds Show CD key to a Steam game's menu, asking Steam what steam-cdkey asked (Fail, D8.10). At 645da3f and at f |
-| D16.38 | live | GRD1 | GameNative-F7-51f07a6 (run 47017894477, 3 Dec): all five patches on c1dc119, as app.gamenative.f7. It passed the install check and waits on refs/builds/gamenati |
+| D16.38 | live | GRD1 | GameNative-F7-51f07a6 (run 47017894477, 3 Dec): all five patches on c1dc119, as app.gamenative.f7. It passed the install check, signed only with CI's debug key; |
 | B16.3 | live | GRD1 | GameNative-F7-51f07a6: all five patches on c1dc119 (3 Dec), the APK of B8.1. |
 | O16.1 | live | GRD1 | The F7 APK's first game start: does its 20261127 archive load, and do the power patches start? |
 | D17.21 | live | WAD18 | FEXCore Preset: Stability, every TSO setting on and Multiblock off; Compatibility, the same with Multiblock on; Intermediate (the default), TSO and half-barrier |

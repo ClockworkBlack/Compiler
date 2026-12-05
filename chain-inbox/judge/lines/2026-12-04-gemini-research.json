@@ -1446,7 +1446,7 @@
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
    "row": 78,
-   "data": "Run E, village view, status 0, every clock at its top (pace window ending at frame 38011): 11.5 fps; GPU busy 48.7 ms median; recording 86.6 ms a frame, of which \"encoder drain\" 41.8 ms (the replay thread waiting for its encoder thread). The replay thread was on a core 45.0 ms. The encoder thread was on a core 62.4 ms, with 34.51 ms in 1,818 render-pass calls (\"passes\") and 12.57 ms in 46 part submits. Query calls cost 0.45 ms (4,952 calls). The occlusion split closed 797.8 passes a frame",
+   "data": "Run E, village view, status 0, every cap at its top (pace window ending at frame 38011): 11.5 fps; GPU busy 48.7 ms median; recording 86.6 ms a frame, of which \"encoder drain\" 41.8 ms (the replay thread waiting for its encoder thread). The replay thread was on a core 45.0 ms. The encoder thread was on a core 62.4 ms, with 34.51 ms in 1,818 render-pass calls (\"passes\") and 12.57 ms in 46 part submits. Query calls cost 0.45 ms (4,952 calls). The occlusion split closed 797.8 passes a frame",
    "label": "[F7]",
    "figures": [
     {
@@ -1514,7 +1514,7 @@
    },
    "belongs": "link 11; adds to L11.3; link 18 (where the frame's CPU time goes)",
    "checked": "",
-   "digest": "0e78ecb12327",
+   "digest": "3b57acc453cf",
    "status": "not graded",
    "judged": null
   },
@@ -2901,9 +2901,17 @@
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
    "row": 128,
-   "data": "The cooler cooled the chip area, not only the cell under it. At the end of run E: BAT 16.1, SUBBAT 25.6, AP 29.8, SKIN 31.7 °C; the phone held status 0 with every clock at its top for the last 6 minutes. AP against BAT was 13.7 K apart one minute after the run, the only paired reading. Where the cooler sat relative to the board was not recorded",
+   "data": "The cooler cooled the chip area, not only the cell under it. At the end of run E: BAT 16.1, SUBBAT 25.6, AP 29.8, SKIN 31.7 °C; the phone held status 0 with every cap at its top in 64 of its last 78 windows (corrected 5 Dec from \"every cap at its top for the last 6 minutes\"). AP against BAT was 13.7 K apart one minute after the run, the only paired reading. Where the cooler sat relative to the board was not recorded",
    "label": "[F7]",
    "figures": [
+    {
+     "value": "64",
+     "unit": ""
+    },
+    {
+     "value": "78",
+     "unit": ""
+    },
     {
      "value": "13.7",
      "unit": ""
@@ -2917,7 +2925,7 @@
    },
    "belongs": "link 5; adds to S5.1; adds to RD34 and RL9",
    "checked": "",
-   "digest": "0d5e8eb663cd",
+   "digest": "88e3acc94076",
    "status": "not graded",
    "judged": null
   },
@@ -4077,7 +4085,7 @@
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
    "row": 168,
-   "data": "Within one run, the spread (coefficient of variation) of 60 s medians depends on the thermal state: 0.1–1.2 % at status 0 with every clock at its top (run E porch 03:35–03:41), 2–5 % at status 0 with the GPU cap moving between 900 and 1,200 MHz (run E house 03:16–03:24), 5–8 % at status 3 (run A porch 01:50–02:14), across GPU ms, host CPU ms and fps. The spread between separate runs is not measured",
+   "data": "Within one run, the spread (coefficient of variation) of 60 s medians depends on the thermal state: 0.1–1.2 % at status 0 with every cap at its top (run E porch 03:35–03:41), 2–5 % at status 0 with the GPU cap moving between 900 and 1,200 MHz (run E house 03:16–03:24), 5–8 % at status 3 (run A porch 01:50–02:14), across GPU ms, host CPU ms and fps. The spread between separate runs is not measured",
    "label": "[F7]",
    "figures": [
     {
@@ -4141,7 +4149,7 @@
    },
    "belongs": "link 7",
    "checked": "",
-   "digest": "ff91d76320e8",
+   "digest": "35885463df56",
    "status": "not graded",
    "judged": null
   },

@@ -85,13 +85,13 @@
    "notes": [
     "touches D5.19, D5.38: compare before folding in"
    ],
-   "text": "The skin sensor reports status 1 from about 38 °C (38.7 °C current, 39.8 cached, `mStatus=1`)",
+   "text": "The skin sensor still read status 1 at 38.7 °C (39.8 cached, `mStatus=1`) while cooling; rising, status 1 came at 40 °C (headroom 0.84; run A line 2745, run E line 10665) *(corrected 5 Dec: this said \"status 1 from about 38 °C\")*",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "same file, lines 18, 27",
-   "belongs_to": "link 5; adds to D5.19 and D5.38 (Samsung's sensor reports status 1 from about 38 °C, under the 40 °C light line); staged again as QAD3",
+   "belongs_to": "link 5; adds to D5.19 and D5.38 (Samsung's sensor held status 1 down to about 38 °C while cooling; rising, it came at the 40 °C light line); staged again as QAD3",
    "links": [
     5
    ],
@@ -245,7 +245,7 @@
    "notes": [
     "touches C10.5, C5.12: compare before folding in"
    ],
-   "text": "A restart left 4,706 MiB in compressed swap (heat check at 01:28 after a fresh restart)",
+   "text": "4,706 MiB was in compressed swap at the heat check at 01:28, minutes after a fresh restart *(corrected 5 Dec: this said a restart \"left\" it; zram is RAM and starts empty at boot, so the swap had refilled [inferred; the grading of 4 Dec, P3])*",
    "labels": [
     "[F7]"
    ],
@@ -604,7 +604,7 @@
    "notes": [
     "touches C5.12, C5.7: compare before folding in"
    ],
-   "text": "A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.72–0.74 at the title screen and took about 8 min to fall back to 0.70",
+   "text": "A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.76–0.80 at the start, then 0.71–0.74, and first read 0.70 at 01:41, 8 min in (the log's pace lines; 0.72–0.74 was the overlay's 10 s forecast)",
    "labels": [
     "[F7]"
    ],
@@ -755,7 +755,7 @@
    "notes": [
     "touches C5.4, C7.1: compare before folding in"
    ],
-   "text": "Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 render passes. *Corrected 4 Dec:* the 33.0 ms was called \"host CPU\"; it is the replay thread's CPU alone",
+   "text": "Link's house, cap 30, about 1,055 draws, at status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame at a cap of mostly 607–660 MHz (107 lines; 660 on 65); the host's frame (the replay thread's recording) 45.5 ms: its own CPU 33.0, waiting for the encoder thread 11.3, for the GPU 2.1; the encoder thread 22.1 ms on a core, 13.9 of it in 576 pass calls (286 render passes). *Corrected 4 Dec:* the 33.0 ms was called \"host CPU\"; it is the replay thread's CPU alone",
    "labels": [
     "[F7]"
    ],
@@ -795,7 +795,7 @@
    "notes": [
     "touches C5.4, C7.1: compare before folding in"
    ],
-   "text": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 render passes. *Corrected 4 Dec:* the 40.8 ms was called \"host CPU\"",
+   "text": "Link's porch facing the village, cap 20, about 3,250 draws, at status 3 (191 lines): 12.2 fps, GPU 76.0 ms at a cap of 660–734 MHz (172 lines; 734 on 95); the host's frame (the replay's recording) 82.1 ms: its own CPU 40.8, waiting for the encoder 39.2, for the GPU 1.5; the encoder thread 58.1 ms on a core, 31.8 of it in 1,869 pass calls (933 render passes). *Corrected 4 Dec:* the 40.8 ms was called \"host CPU\"",
    "labels": [
     "[F7]"
    ],
@@ -1109,7 +1109,7 @@
    "notes": [
     "touches C5.4, C7.1, O9.8: compare before folding in"
    ],
-   "text": "Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 render passes (medians, then the range). *Corrected 4–5 Dec:* \"host CPU\" was the replay thread's CPU alone; the GPU cap went down to 832",
+   "text": "Link's house, cap 30, about 1,025 draws, 03:11:29–03:24:54 (162 lines): status 0 throughout, headroom 0.73–0.80, GPU cap 1,050–1,200 to 03:14:29, then 832–967 (900 on 92 lines, 832 on 12), CPU caps 2.0–2.7 GHz (policy 0); **28.8 fps median, 29.7 from 03:16**; GPU 27.0 ms a frame (21–29); the host's frame (the replay's recording) 34.6 ms (31–46): its own CPU 26.1 (23–37), waiting for the encoder 8.0, for the GPU 0.6; the encoder thread 17.8 ms on a core (16–22), 10.8 of it in about 565 pass calls (281 render passes) (medians, then the range). *Corrected 4–5 Dec:* \"host CPU\" was the replay thread's CPU alone; the GPU cap went down to 832",
    "labels": [
     "[F7]"
    ],
@@ -1150,7 +1150,7 @@
    "notes": [
     "touches C7.1, L11.3: compare before folding in"
    ],
-   "text": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the clocks at their top; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 render passes; recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* \"host CPU 42.9 ms\" was the replay thread's CPU alone; status 2 held 89 lines, not 87",
+   "text": "Porch, cap 20, about 3,090 draws: 03:25–03:33 status 2 (89 lines in two stretches, headroom 0.83–0.94, with 20 s of status 1 between them at 03:29:41–56); 03:33–03:34 status 1; **03:34:33–03:41:01 status 0 (78 lines), headroom 0.68–0.74, GPU cap 1,200 on 76 lines and CPU caps 3,532 / 4,473 on 64 (the caps at their top; the prime cores ran 1,017 MHz on 43; the two windows at 03:36:33–38 read 1,050–1,100 MHz and 2,918 / 3,283), 11.95 fps median (11.3–14.7); GPU 48.6 ms a frame; the host's frame (the replay's recording) 83.7 ms: its own CPU 42.9, waiting for the encoder 41.3, for the GPU 0.1; the encoder thread 61.1 ms on a core, 33.2 of it in about 1,820 pass calls (909 render passes); recording start to GPU end 94.0 ms** (medians). *Corrected 4–5 Dec:* \"host CPU 42.9 ms\" was the replay thread's CPU alone; status 2 held 89 lines, not 87; \"render passes\" were pass calls (begin, end and clear: `vka_enc.c` L573)",
    "labels": [
     "[F7]"
    ],
@@ -1195,7 +1195,7 @@
    "notes": [
     "touches D5.51, S5.1: compare before folding in"
    ],
-   "text": "Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C",
+   "text": "Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 15–24 °C in the overlay's log lines during play (15 from 03:34); room 20.6 °C *(corrected 5 Dec from 18–20)*",
    "labels": [
     "[F7]"
    ],
@@ -1335,7 +1335,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 1,289 MiB; 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB",
+   "text": "Floor `KGSL 100 % (0)` in every play window; MemAvailable fell to 922 MiB (E line 1244; 1,289 in the `[mem]` lines); 5,167 MiB of the game in compressed swap; swap in use 2,898 → 8,829 MiB",
    "labels": [
     "[F7]"
    ],
@@ -1555,7 +1555,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "— Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play (the kit's bench was not run); the fully rested values after hours",
+   "text": "— Not measured: room humidity; the room temperature at the phone during the AC minutes; battery watts during play, other than from the overlay's whole percents (the kit's bench was not run; those give about 6.0–6.8 W in run A's play and 8.1–8.9 W in run E: GRD6, `chain verify` V3; *corrected 5 Dec:* this said battery watts were not measured at all); the fully rested values after hours",
    "labels": [],
    "label": "",
    "source": "—",
@@ -1575,14 +1575,7 @@
     "one_fact": "It lists several distinct missing measurements.",
     "faithful": "No source text is available to verify the missing-data statement."
    },
-   "judge_run": "47420291326",
-   "checks": [
-    {
-     "check": "V3",
-     "status": "pass",
-     "says": "wrong"
-    }
-   ]
+   "judge_run": "47420291326"
   },
   {
    "id": "RL1",
@@ -1599,14 +1592,7 @@
    "belongs_to": "",
    "links": [],
    "touches": [],
-   "from": "RD1, RD3, RD8, RD9",
-   "checks": [
-    {
-     "check": "V1",
-     "status": "pass",
-     "says": "wrong"
-    }
-   ]
+   "from": "RD1, RD3, RD8, RD9"
   },
   {
    "id": "RL2",
@@ -1623,14 +1609,7 @@
    "belongs_to": "",
    "links": [],
    "touches": [],
-   "from": "RL1, RD8, RD15",
-   "checks": [
-    {
-     "check": "V1",
-     "status": "pass",
-     "says": "wrong"
-    }
-   ]
+   "from": "RL1, RD8, RD15"
   },
   {
    "id": "RL3",
@@ -1834,7 +1813,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "The village view at Draw distance Auto cannot hold 20 fps on this phone however cool it is. The next lever is less work a frame, on the host first: fewer draws and render passes (Draw distance) and the encoder wait (the build-3 study's item 20); then the GPU's (shadows). Not more cooling",
+   "text": "The village view at Draw distance Auto cannot hold 20 fps on this build however cool the phone is. The next lever is less work a frame, on the host first: fewer draws and render passes (Draw distance) and the encoder wait (the build-3 study's item 20); then the GPU's (shadows). Not more cooling",
    "labels": [],
    "label": "",
    "source": "",
@@ -1851,21 +1830,14 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Read the start check's CPU rule as \"a first number of 3.5 on the overlay means a rested skin; 2.0 means a warm one\", and gate on headroom, not the CPU pair",
+   "text": "Gate the start check on headroom, not the CPU pair: a first number of 3.5 on the overlay also showed at status 2 (E line 11738) *(corrected 5 Dec: this read 3.5 as a rested skin and 2.0 as a warm one)*",
    "labels": [],
    "label": "",
    "source": "",
    "belongs_to": "",
    "links": [],
    "touches": [],
-   "from": "RL2, RL1",
-   "checks": [
-    {
-     "check": "V1",
-     "status": "pass",
-     "says": "wrong"
-    }
-   ]
+   "from": "RL2, RL1"
   },
   {
    "id": "RC5",
@@ -1875,7 +1847,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Treat memory as a standing heat source: note MemAvailable and swap at the start of every run, and test RAM Plus off (RO6)",
+   "text": "Treat memory as a possible heat source (unmeasured): note MemAvailable and swap at the start of every run, and test RAM Plus off (RO6)",
    "labels": [],
    "label": "",
    "source": "",
@@ -3608,7 +3580,7 @@
    "notes": [
     "touches L11.3: compare before folding in"
    ],
-   "text": "Run E, village view, status 0, every clock at its top (pace window ending at frame 38011): 11.5 fps; GPU busy 48.7 ms median; recording 86.6 ms a frame, of which \"encoder drain\" 41.8 ms (the replay thread waiting for its encoder thread). The replay thread was on a core 45.0 ms. The encoder thread was on a core 62.4 ms, with 34.51 ms in 1,818 render-pass calls (\"passes\") and 12.57 ms in 46 part submits. Query calls cost 0.45 ms (4,952 calls). The occlusion split closed 797.8 passes a frame",
+   "text": "Run E, village view, status 0, every cap at its top (pace window ending at frame 38011): 11.5 fps; GPU busy 48.7 ms median; recording 86.6 ms a frame, of which \"encoder drain\" 41.8 ms (the replay thread waiting for its encoder thread). The replay thread was on a core 45.0 ms. The encoder thread was on a core 62.4 ms, with 34.51 ms in 1,818 render-pass calls (\"passes\") and 12.57 ms in 46 part submits. Query calls cost 0.45 ms (4,952 calls). The occlusion split closed 797.8 passes a frame",
    "labels": [
     "[F7]"
    ],
@@ -4469,7 +4441,7 @@
    "notes": [
     "touches S5.1: compare before folding in"
    ],
-   "text": "The cooler cooled the chip area, not only the cell under it. At the end of run E: BAT 16.1, SUBBAT 25.6, AP 29.8, SKIN 31.7 °C; the phone held status 0 with every clock at its top for the last 6 minutes. AP against BAT was 13.7 K apart one minute after the run, the only paired reading. Where the cooler sat relative to the board was not recorded",
+   "text": "The cooler cooled the chip area, not only the cell under it. At the end of run E: BAT 16.1, SUBBAT 25.6, AP 29.8, SKIN 31.7 °C; the phone held status 0 with every cap at its top in 64 of its last 78 windows (corrected 5 Dec from \"every cap at its top for the last 6 minutes\"). AP against BAT was 13.7 K apart one minute after the run, the only paired reading. Where the cooler sat relative to the board was not recorded",
    "labels": [
     "[F7]"
    ],
@@ -5128,7 +5100,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Within one run, the spread (coefficient of variation) of 60 s medians depends on the thermal state: 0.1–1.2 % at status 0 with every clock at its top (run E porch 03:35–03:41), 2–5 % at status 0 with the GPU cap moving between 900 and 1,200 MHz (run E house 03:16–03:24), 5–8 % at status 3 (run A porch 01:50–02:14), across GPU ms, host CPU ms and fps. The spread between separate runs is not measured",
+   "text": "Within one run, the spread (coefficient of variation) of 60 s medians depends on the thermal state: 0.1–1.2 % at status 0 with every cap at its top (run E porch 03:35–03:41), 2–5 % at status 0 with the GPU cap moving between 900 and 1,200 MHz (run E house 03:16–03:24), 5–8 % at status 3 (run A porch 01:50–02:14), across GPU ms, host CPU ms and fps. The spread between separate runs is not measured",
    "labels": [
     "[F7]"
    ],
@@ -11349,13 +11321,13 @@
    "notes": [
     "touches D5.19, D5.30: compare before folding in"
    ],
-   "text": "Samsung's thermal HAL on the Fold 7 reports the skin sensor at status 1 from about 38 °C, below the 40 °C light threshold of the headroom table: 38.7 °C current and 39.8 °C cached both read `mStatus=1`, and the dump's Thermal Status was 1",
+   "text": "Samsung's thermal HAL on the Fold 7 still read the skin sensor at status 1 at 38.7 °C current (39.8 °C cached, `mStatus=1`; the dump's Thermal Status 1) while cooling; rising, status 1 came at the table's 40 °C (headroom 0.84) *(corrected 5 Dec, as RD3)*",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"The phone's own heat table and platform\"; `logs/2026-12-03-thermalservice.txt` lines 10, 18, 27",
-   "belongs_to": "link 5: status 1 starts near headroom 0.77, not 0.83; refines D5.19 and the \"below about 0.90\" of D5.30",
+   "belongs_to": "link 5: status 1 starts at headroom 0.84 rising and holds to about 0.78 falling; refines D5.19 and the \"below about 0.90\" of D5.30",
    "links": [
     5
    ],
@@ -11444,7 +11416,7 @@
    "notes": [
     "touches C5.12: compare before folding in"
    ],
-   "text": "A restart of the Fold 7 did not empty its compressed swap: the heat check right after a fresh restart (4 Dec, before run A) read 4,706 MiB still in swap",
+   "text": "The heat check minutes after a fresh restart (4 Dec, before run A) read 4,706 MiB in compressed swap: the swap had refilled soon after boot (zram starts empty [inferred]) *(corrected 5 Dec, as RD7)*",
    "labels": [
     "[F7]"
    ],
@@ -11692,7 +11664,7 @@
    "notes": [
     "touches C5.12: compare before folding in"
    ],
-   "text": "A heat check that passes at idle does not hold at the title screen: headroom 0.69 at the idle check before run A rose to 0.72–0.74 at Banana Native's title screen and took about 8 min to fall back to 0.70",
+   "text": "A heat check that passes at idle does not hold at the title screen: headroom 0.69 at the idle check before run A rose to 0.76–0.80 at Banana Native's start, then 0.71–0.74, and first read 0.70 8 min in (the pace lines; corrected 5 Dec, as RD17)",
    "labels": [
     "[F7]"
    ],
@@ -11793,7 +11765,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Run A, Link's house at a 30 cap, about 1,055 draws, at thermal status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame (median cap 660 MHz), host CPU 33.0 ms",
+   "text": "Run A, Link's house at a 30 cap, about 1,055 draws, at thermal status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame (median cap 660 MHz), the replay thread's CPU 33.0 ms (corrected 5 Dec from \"host CPU\", as RD21)",
    "labels": [
     "[F7]"
    ],
@@ -11816,7 +11788,7 @@
    "notes": [
     "touches C7.1: compare before folding in"
    ],
-   "text": "Run A, Link's porch facing the village at a 20 cap, about 3,250 draws, at thermal status 3 (191 lines): 12.2 fps, GPU 76.0 ms a frame (cap mostly 734 MHz), host CPU 40.8 ms",
+   "text": "Run A, Link's porch facing the village at a 20 cap, about 3,250 draws, at thermal status 3 (191 lines): 12.2 fps, GPU 76.0 ms a frame (cap mostly 734 MHz), the replay thread's CPU 40.8 ms (corrected 5 Dec from \"host CPU\", as RD22)",
    "labels": [
     "[F7]"
    ],
@@ -12007,7 +11979,7 @@
    "notes": [
     "touches O9.8, S5.1: compare before folding in"
    ],
-   "text": "Run E, Link's house at a 30 cap, about 1,025 draws (161 lines): thermal status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 MHz, CPU caps 1,996–2,745 MHz; 28.8 fps median, 29–30 fps after about 5 min; GPU 27.0 ms and host CPU 26.1 ms median a frame",
+   "text": "Run E, Link's house at a 30 cap, about 1,025 draws (161 lines): thermal status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 MHz, CPU caps 1,996–2,745 MHz; 28.8 fps median, 29–30 fps after about 5 min; GPU 27.0 ms and the replay thread's CPU 26.1 ms median a frame (corrected 5 Dec from \"host CPU\", as RD31)",
    "labels": [
     "[F7]"
    ],
@@ -12034,13 +12006,13 @@
    "notes": [
     "touches L11.3: compare before folding in"
    ],
-   "text": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz on 76 and CPU caps 3,532 / 4,473 MHz on 64 of its 78 lines; 11.95 fps median, GPU 48.6 ms and host CPU 42.9 ms a frame at status 0",
+   "text": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz on 76 and CPU caps 3,532 / 4,473 MHz on 64 of its 78 lines; 11.95 fps median, GPU 48.6 ms and the replay thread's CPU 42.9 ms a frame at status 0 (corrected 5 Dec from \"host CPU\", as RD32)",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
    "source": "[chain-inbox/data](../../chain-inbox/2026-12-04-fold7-runs/data.md), \"Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro\"; `timeline.tsv` run-e rows",
-   "belongs_to": "link 7: the village view is work-bound, not heat-bound; confirms L11.3's 38–45 ms prediction for dense views (48.5 measured)",
+   "belongs_to": "link 7: the village view is work-bound, not heat-bound; close to L11.3's 38–45 ms prediction for dense views, 8 % over it (48.6 measured; corrected 5 Dec from \"confirms\")",
    "links": [
     7,
     11
@@ -12060,7 +12032,7 @@
    "notes": [
     "touches S5.1: compare before folding in"
    ],
-   "text": "Battery temperature under the cooler during run E (overlay): 17–21 °C, 24 °C when the cooler had slid; room 20.6 °C",
+   "text": "Battery temperature under the cooler during run E (overlay): 15–24 °C, 24 °C when the cooler had slid, 15 in its last 7 min; room 20.6 °C (corrected 5 Dec, as RD33)",
    "labels": [
     "[F7]"
    ],
@@ -12127,7 +12099,7 @@
    "notes": [
     "touches D5.10: compare before folding in"
    ],
-   "text": "Run E drained the battery from 51 % to 24 % in 34 min (27 %) with the cooler on its own charger; floor `KGSL 100 % (0)` in play; MemAvailable fell to 1,289 MiB, 5,167 MiB of the game in compressed swap, swap in use 2,898 → 8,829 MiB",
+   "text": "Run E drained the battery from 51 % to 24 % in 34 min (27 %) with the cooler on its own charger; floor `KGSL 100 % (0)` in play; MemAvailable fell to 922 MiB (1,289 in the `[mem]` lines; corrected 5 Dec, as RD37), 5,167 MiB of the game in compressed swap, swap in use 2,898 → 8,829 MiB",
    "labels": [
     "[F7]"
    ],
@@ -12243,7 +12215,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Samsung starts cutting the Fold 7's clocks inside thermal status 0: CPU caps step down from headroom 0.64–0.73 and the GPU cap falls to 832–967 MHz by 0.76–0.80. Headroom says more about the clocks than the status does",
+   "text": "Samsung starts cutting the Fold 7's caps inside thermal status 0: CPU caps step down from headroom 0.64–0.73 and the GPU cap falls to 832–967 MHz by 0.76–0.80 in the house; on run E's porch they stayed at the top at status 2, so the scene's load moves them too (corrected 5 Dec, as RL1)",
    "labels": [],
    "label": "",
    "source": "",
@@ -12265,7 +12237,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "The 1,996 / 1,958 MHz pair at status 0 is the step of a warm skin (headroom about 0.8): the same app got 3,532 / 4,473 MHz at 0.73 and under. C5.13's \"policy, not heat\" does not hold",
+   "text": "The 1,996 / 1,958 MHz pair at status 0 came only in run E's house (0.73–0.80; corrected 5 Dec, as RL2): the same app got 3,532 / 4,473 MHz at 0.73 and under. C5.13's \"policy, not heat\" does not hold",
    "labels": [],
    "label": "",
    "source": "",
@@ -12289,7 +12261,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "A start at 0.70 buys well under a minute under this game: status 1 came 10 s after the save loaded and status 3 within 3 min; on the bare phone the session then sits at the severe line",
+   "text": "A start at 0.70 buys 10–35 s under this game: status 1 came 10 s after the save loaded, status 2 at 35 s, and status 3 within 3 min; on the bare phone the session then sits at the severe line",
    "labels": [],
    "label": "",
    "source": "",
@@ -12333,11 +12305,11 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "The village view is work-bound: at status 0 with every clock at its top it still ran 12 fps on 48.6 ms of GPU and 42.9 ms of host CPU. Run A's 76 ms at a 734 MHz cap scales to about 46.5 ms at 1,200 MHz, close to the cool 48.6 ms, so GPU time follows the clock on this phone",
+   "text": "The village view is work-bound: at status 0 with every cap at its top it still ran 12 fps on 48.6 ms of GPU and 42.9 ms of the replay thread's CPU, beside 41 ms waiting for the encoder. Run A's porch GPU time at each cap (607–900 MHz) scales to 44.8–48.3 ms at 1,200 MHz, close to the cool 48.6 ms, so the GPU clock explains most of the GPU's time, not all (corrected 5 Dec, as RL5)",
    "labels": [],
    "label": "",
    "source": "",
-   "belongs_to": "link 7: confirms L11.3; contradicts C7.1's 20 outdoors at Draw distance Auto",
+   "belongs_to": "link 7: close to L11.3, 8 % over; contradicts C7.1's 20 outdoors at Draw distance Auto",
    "links": [
     7,
     11
@@ -12356,11 +12328,11 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Memory is a standing cost: about 5 GiB of the game sits in compressed swap and MemAvailable falls to 1.1–1.3 GiB in every session, and a restart leaves about 4.7 GiB in swap",
+   "text": "Memory is a standing cost: about 5 GiB of the game sits in compressed swap and MemAvailable falls to 0.9–1.1 GiB in both play runs, and 4.7 GiB was in swap minutes after a restart (corrected 5 Dec, as RL7)",
    "labels": [],
    "label": "",
    "source": "",
-   "belongs_to": "link 5: contradicts C5.12's restart step",
+   "belongs_to": "link 5: bears on C5.12's restart step (a restart does not keep the swap low)",
    "links": [
     5
    ],
@@ -63051,7 +63023,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Ocarina's village view is bound by GPU work, not by heat alone: about 56 million cycles a frame hot (76.0 ms at a 734 MHz cap, RD22) and about 58 million with every clock at its top at status 0 (48.5 ms at 1,200 MHz, RD32), against 40 million for 30 fps and 60 million for 20 fps at 1,200 MHz. So a cooler cannot bring that view to 30, and 20 needs the full clock; the distance settings (D7.3) are the lever there.",
+   "text": "Ocarina's village view is bound by GPU work, not by heat alone: about 56 million cycles a frame hot (76.0 ms at a 734 MHz cap, RD22) and about 58 million with every cap at its top at status 0 (48.5 ms at 1,200 MHz, RD32), against 40 million for 30 fps and 60 million for 20 fps at 1,200 MHz. So a cooler cannot bring that view to 30, and 20 needs the full clock; the distance settings (D7.3) are the lever there.",
    "labels": [],
    "label": "",
    "source": "",
@@ -63298,7 +63270,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "FPS 03's table, cool-start columns, against the 3–4 Dec runs at Draw distance Auto with Keep cave walls on: \"Interiors, bare, cool start: 30\" fails (21.9 fps at status 3); \"If a cooler holds the clock: 30\" holds for Link's house (29–30); \"Kokiri village, if a cooler holds the clock: 20\" fails at these settings (the porch facing the village ran 11.8–12.3 fps with every clock at its top, RD32), and \"how soon a cool phone reaches status 2 or 3 is not measured\" is answered (RD19). Not like for like with the AYN Odin 3's village 20.0, which had Keep cave walls off and its own view.",
+   "text": "FPS 03's table, cool-start columns, against the 3–4 Dec runs at Draw distance Auto with Keep cave walls on: \"Interiors, bare, cool start: 30\" fails (21.9 fps at status 3); \"If a cooler holds the clock: 30\" holds for Link's house (29–30); \"Kokiri village, if a cooler holds the clock: 20\" fails at these settings (the porch facing the village ran 11.8–12.3 fps with every cap at its top, RD32), and \"how soon a cool phone reaches status 2 or 3 is not measured\" is answered (RD19). Not like for like with the AYN Odin 3's village 20.0, which had Keep cave walls off and its own view.",
    "labels": [],
    "label": "",
    "source": "",
@@ -63597,7 +63569,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "The owner's 16 GB phone plays with as little free memory as the Odin 2 that was killed: MemAvailable fell to 1,090 and 1,289 MiB in the runs of 3–4 Dec with about 5 GiB of the game in swap (RD24, RD37, staged), against 0.7–1.0 GiB at the Odin 2's kills. The killer's lines differ by phone and none of the owner's runs is recorded as killed, so this is a thin margin, not a forecast of a kill.",
+   "text": "The owner's 16 GB phone plays with as little free memory as the Odin 2 that was killed: MemAvailable fell to 1,090 and 922 MiB in the runs of 4 Dec (corrected 5 Dec from 1,289) with about 5 GiB of the game in swap (RD24, RD37, staged), against 0.7–1.0 GiB at the Odin 2's kills. The killer's lines differ by phone and none of the owner's runs is recorded as killed, so this is a thin margin, not a forecast of a kill.",
    "labels": [],
    "label": "",
    "source": "",
@@ -80627,7 +80599,7 @@
    "notes": [
     "names lines that no longer stand: B18.7"
    ],
-   "text": "On this phone the governor's floor part would be on for nearly all of a bare-phone session: Samsung's heat service reports status 1 from about 38 °C skin (QAD3), and run A read status 1 ten seconds after the save loaded and 2 or 3 from 35 s on (QAD19, QAD20). With TGD12's variant on the tree of builds 3 and 4 that means a floor of 0 through play, where run A's log has `KGSL 100 % (0)` on every line (QAD23). Whether that is cooler at the same frame rate or slower is not known: on two Samsung phones another runner's game settled at 20 fps with the clock far under its cap when no floor was held (THD11), and at this phone's 30 cap the cost would show as late frames, not as a step to 20 (D7.33). So if the governor is ever reopened (B18.7), its floor part is unproven as a default and belongs to proof-plan run B's question (O9.5), measured first [inferred].",
+   "text": "On this phone the governor's floor part would be on for nearly all of a bare-phone session: Samsung's heat service reports status 1 from 40 °C rising and holds it to about 38 °C cooling (QAD3, corrected 5 Dec), and run A read status 1 ten seconds after the save loaded and 2 or 3 from 35 s on (QAD19, QAD20). With TGD12's variant on the tree of builds 3 and 4 that means a floor of 0 through play, where run A's log has `KGSL 100 % (0)` on every line (QAD23). Whether that is cooler at the same frame rate or slower is not known: on two Samsung phones another runner's game settled at 20 fps with the clock far under its cap when no floor was held (THD11), and at this phone's 30 cap the cost would show as late frames, not as a step to 20 (D7.33). So if the governor is ever reopened (B18.7), its floor part is unproven as a default and belongs to proof-plan run B's question (O9.5), measured first [inferred].",
    "labels": [],
    "label": "",
    "source": "",
@@ -116492,7 +116464,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "GPU work is a clock-free number (about 24 M cycles a house frame, 58 M a village frame); quote it beside any fps, so a result from a cool start and one from a throttled start can be compared",
+   "text": "GPU work is a nearly clock-free number (+4–8 % at 1,200 MHz, SD2; about 24 M cycles a house frame, 58 M a village frame); quote it beside any fps, so a result from a cool start and one from a throttled start can be compared",
    "labels": [],
    "label": "",
    "source": "",
@@ -116598,7 +116570,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "A scorecard of the repository's own desk predictions against what the phone showed. A first count from the staged change table: at least one held (the skin thresholds), one was a near miss (dense views 48.6 ms at 1,200 MHz against L11.3's 38–45, 8 % over; corrected 4 Dec from \"held\") and at least three failed (C5.12, C5.13, C11.5). **Expected: predictions read from a source or a table hold more often than ones about how the phone behaves under heat**",
+   "text": "A scorecard of the repository's own desk predictions against what the phone showed. A first count from the staged change table: at least one held (the skin thresholds), one was a near miss (dense views 48.6 ms at 1,200 MHz against L11.3's 38–45, 8 % over; corrected 4 Dec from \"held\") and at least two failed (C5.12, C5.13; C11.5 is provisional, and RD4 repeats its premise). **Expected: predictions read from a source or a table hold more often than ones about how the phone behaves under heat**",
    "labels": [],
    "label": "",
    "source": "",
@@ -119908,7 +119880,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Memory runs short in every session: about 5 GiB of the game goes to compressed swap and MemAvailable falls to 1.1–1.3 GiB. zram is compressed RAM, emptied by every reboot, so the 4,706 MiB at the heat check minutes after the 4 Dec restart (RD7) is swap filled again after boot (apps relaunching, Samsung's preloading), or the restart was not as recorded: a restart is not shown to bring the swap under 4,000 MiB, and its value for memory is unmeasured. Read SwapFree at 1, 5 and 15 minutes after a reboot. Compressing memory is CPU work beside the game",
+   "text": "Memory runs short in both play runs: about 5 GiB of the game goes to compressed swap and MemAvailable falls to 0.9–1.1 GiB (corrected 5 Dec: run E's low, 922 MiB, is on a compiles line). zram is compressed RAM, emptied by every reboot, so the 4,706 MiB at the heat check minutes after the 4 Dec restart (RD7) is swap filled again after boot (apps relaunching, Samsung's preloading), or the restart was not as recorded: a restart is not shown to bring the swap under 4,000 MiB, and its value for memory is unmeasured. Read SwapFree at 1, 5 and 15 minutes after a reboot. Compressing memory is CPU work beside the game",
    "labels": [],
    "label": "",
    "source": "",
@@ -120405,7 +120377,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Run E porch (cooler, status 0, every clock at its top): GPU busy median 48.6 ms over 72 windows, 95 % interval 48.5–48.6 ms",
+   "text": "Run E porch (cooler, status 0, every cap at its top): GPU busy median 48.6 ms over 72 windows, 95 % interval 48.5–48.6 ms",
    "labels": [
     "[F7]"
    ],
@@ -125017,7 +124989,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "The encoder's 61.1 ms at the cooled porch, by call: render passes 33.2 ms (1,822 a frame), part submits 15.3 ms (46), push descriptors 5.2 ms, draws 2.9 ms; it waited 0.2 ms for a core and was switched out 9 times blocked and 5 times preempted a frame. In the cooled house: passes 10.8 ms (565), part submits 0.0",
+   "text": "The encoder's 61.1 ms at the cooled porch, by call: pass calls 33.2 ms (1,822 a frame; 909 render passes), part submits 15.3 ms (46), push descriptors 5.2 ms, draws 2.9 ms; it waited 0.2 ms for a core and was switched out 9 times blocked and 5 times preempted a frame. In the cooled house: pass calls 10.8 ms (565), part submits 0.0",
    "labels": [
     "[F7]"
    ],
@@ -125244,7 +125216,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "**What it predicts.** End to end, from draws, clocks and the cap alone, the model gives the period within 5.2 % in sample and within 11.2 % on the walks between the two fitted views (57 windows left out of the fit; 13.6 % on those with 1,150–2,900 draws). A forecast for a view never fitted carries about 17 % (the RMS error on 23 transition windows, mostly run A's), so about ±28 % at 90 % if the error is normal. Cool regime, every clock at its top, threads on cpu0–5: **20 fps needs 1,740 draws or fewer** (1,718–1,773 from the fit alone; about 1,450–2,050 with the 17 %), 44 % under the porch's 3,084; 30 fps needs 1,081 or fewer (1,051–1,117). The GPU alone would allow 2,934 and 1,658. The grid is [frame-forecast.tsv](frame-forecast.tsv) [inferred]",
+   "text": "**What it predicts.** End to end, from draws, clocks and the cap alone, the model gives the period within 5.2 % in sample and within 11.2 % on the walks between the two fitted views (57 windows left out of the fit; 13.6 % on those with 1,150–2,900 draws). A forecast for a view never fitted carries about 17 % (the RMS error on 23 transition windows, mostly run A's), so about ±28 % at 90 % if the error is normal. Cool regime, every cap at its top, threads on cpu0–5: **20 fps needs 1,740 draws or fewer** (1,718–1,773 from the fit alone; about 1,450–2,050 with the 17 %), 44 % under the porch's 3,084; 30 fps needs 1,081 or fewer (1,051–1,117). The GPU alone would allow 2,934 and 1,658. The grid is [frame-forecast.tsv](frame-forecast.tsv) [inferred]",
    "labels": [],
    "label": "",
    "source": "",
@@ -128440,10 +128412,7 @@
    ],
    "against": [
     "C5.13",
-    "L7.22",
-    "RL1",
-    "RL2",
-    "RC4"
+    "L7.22"
    ],
    "claim": "Run E by thermal status (medians of the five-second lines): status 2, headroom 0.89, GPU cap 1,200 MHz, CPU caps 3,532 / 4,473 MHz, 11.9 fps at a 20 cap; status 0, headroom 0.76, GPU cap 1,100, CPU caps 2,745 / 2,649, 28.1 fps at a 30 cap. Run A at status 3: headroom 0.98, GPU cap 660, CPU caps 1,996 / 1,958, 12.7 fps",
    "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log, research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log: every pace line, through f7kit.heatlog",
@@ -128478,8 +128447,7 @@
     "grading of 4 Dec: README items 3 and 4; file 03, H1"
    ],
    "against": [
-    "D5.9",
-    "RD43"
+    "D5.9"
    ],
    "claim": "Battery on the overlay, in whole percents (a drop of d points is d-1 to d+1), on the rated 17.1 Wh, by minutes of the log. Run A: 51 % last read at 0.7 and 48 % first read at 10.6, the title screen (status 0, under 100 draws), about 2.1-4.1 W; 45 % first read at 14.0, then status 3 to the end at 41.2 (status 2 from 11.2, 3 from 13.6), and the owner read 28 % as the charge began: about 6.0-6.8 W in play, less the unlogged drain before the charge, so about 5.5-7 W. Run E: 50 % from 2.4 to 28 % at 29.0, about 8.1-8.9 W, its readings falling 0.83 points a minute (8.5 W)",
    "evidence": "research/12-fold7-heat-fix/logs/2026-12-04-013335-fold7-oot-run-a.log, research/12-fold7-heat-fix/logs/2026-12-04-030731-fold7-oot-run-e-cooler.log: the overlay lines, timed by the pace line before each; run E's notes (the 28 %)",
@@ -128743,10 +128711,7 @@
     "MD3",
     "STATE: GameNative F7 patches (the hand-over ref)"
    ],
-   "against": [
-    "D16.38",
-    "B16.3"
-   ],
+   "against": [],
    "claim": "refs/builds/gamenative-f7 holds GameNative-F7-c0115b2 (patches 0001–0004 and 0006, not 0005), not 51f07a6",
    "evidence": "git ls-remote and ls-tree of origin's refs/builds/gamenative-f7",
    "detail": "needs the network (--refs)"

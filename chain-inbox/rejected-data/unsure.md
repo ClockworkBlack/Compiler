@@ -19,7 +19,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 ### RD3
 
-> The skin sensor reports status 1 from about 38 °C (38.7 °C current, 39.8 cached, `mStatus=1`)
+> The skin sensor still read status 1 at 38.7 °C (39.8 cached, `mStatus=1`) while cooling; rising, status 1 came at 40 °C (headroom 0.84; run A line 2745, run E line 10665) *(corrected 5 Dec: this said "status 1 from about 38 °C")*
 
 - Label: [F7]
 - Source: same file, lines 18, 27
@@ -54,7 +54,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 ### RD17
 
-> A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.72–0.74 at the title screen and took about 8 min to fall back to 0.70
+> A heat check at READY idle does not hold at the title screen: 0.69 idle (01:28) rose to 0.76–0.80 at the start, then 0.71–0.74, and first read 0.70 at 01:41, 8 min in (the log's pace lines; 0.72–0.74 was the overlay's 10 s forecast)
 
 - Label: [F7]
 - Source: R, RR3; notes A 1:35–1:42; T (run-a rows 01:34–01:43)
@@ -89,7 +89,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 ### RD33
 
-> Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 18–20 °C in the overlay's log lines; room 20.6 °C
+> Battery temperature on the overlay during play: 21 °C (3:12), 19 (3:19), 24 (3:29, the cooler had slid), 17 (3:30); 15–24 °C in the overlay's log lines during play (15 from 03:34); room 20.6 °C *(corrected 5 Dec from 18–20)*
 
 - Label: [F7]
 - Source: notes E; E overlay lines

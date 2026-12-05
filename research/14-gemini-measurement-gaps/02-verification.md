@@ -81,7 +81,7 @@ Gemini's list of the five findings most likely to change the plan, checked:
   - Thermal drift makes frames dependent, so binning by steady clock plateaus is right.
 - **Overstated:** "physically invalid".
   - On this phone, run A's village view took 76.0 ms of GPU time at a 734 MHz cap (RD22). Scaled by clock to 1,200 MHz that is 46.5 ms.
-  - Run E measured 48.5 ms at 1,200 MHz with every clock at its top (RD32). The prediction was 4 % low (RL5 of the runs inbox).
+  - Run E measured 48.5 ms at 1,200 MHz with every cap at its top (RD32). The prediction was 4 % low (RL5 of the runs inbox).
   - Clock scaling is an approximation with an error of a few percent here, not an invalid one. It holds for this scene on this phone, once.
 - **Unlikely:** "GPU active cycles via `dumpsys gpu`". `dumpsys gpu` reports the GPU service's driver and statistics data, not per-frame active cycles. This was not read on this phone.
 - **Not checked:** whether `power/bw_hwmon` or `clk_set_rate` can be traced by the shell on this phone. Report 13 expects vendor event groups to be refused on a retail build (gap-gpu-clock-readers, claim 13).
@@ -151,7 +151,7 @@ Gemini's list of the five findings most likely to change the plan, checked:
   | 0.77–0.78 | 2,745 / 2,649–3,072 MHz |
 
 - **The 2.0 GHz pair is the step of a warm skin,** near headroom 0.80, not a fixed ceiling for the app (RL2).
-- **Cooling does lift the caps.** With the cooler, at status 0 and headroom 0.69–0.74, the GPU cap was 1,200 MHz and the CPU caps 3,532 / 4,473 MHz, every clock at its top (RD32).
+- **Cooling does lift the caps.** With the cooler, at status 0 and headroom 0.69–0.74, the GPU cap was 1,200 MHz and the CPU caps 3,532 / 4,473 MHz, every cap at its top (RD32).
 - **The same pair appears at status 4** in the 1 Dec log (chain D5.42, L5.26). Thermal status lags the cuts, and headroom says more (RL1).
 - **What stands:**
   - A Samsung program in user space most likely writes the cap. The S25+ kernel file does not say who writes it (D5.49), and STATE.md marks this [inferred].
@@ -160,7 +160,7 @@ Gemini's list of the five findings most likely to change the plan, checked:
 - **One chain page states the opposite:** [chain/01-routes.md](../../chain/01-routes.md)'s section "Changed by later links" still calls the pair "Samsung's ceiling for the app, not heat". That contradicts RL2 and the audit's downgrade of C5.13. Fix it when the runs inbox is folded in.
 
 **As it should stand:**
-- On this phone the CPU caps follow headroom at thermal status 0: the top clocks at 0.73 and under, the 2.0 GHz pair near 0.80 **[F7]**.
+- On this phone the CPU caps at thermal status 0 follow headroom and the scene's load: the top pair at 0.73 and under, the 2.0 GHz pair only in run E's house, at 0.73–0.80 **[F7]** (*corrected 5 Dec 2026:* this said "near 0.80"; run E's porch kept the top pair at status 2).
 - A Samsung program most likely writes the cap **[inferred]**. Charger state and rate of heating are untested as inputs.
 
 ## C4. Showing that one thread is clock-limited, without root

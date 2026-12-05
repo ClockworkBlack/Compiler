@@ -2622,9 +2622,9 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 
 | Check | Result | Guards | Contradicts | What it found |
 |---|---|---|---|---|
-| V1 | pass | GRD5, GRL3 | C5.13, L7.22, RL1, RL2, RC4 | medians as stated |
+| V1 | pass | GRD5, GRL3 | C5.13, L7.22 | medians as stated |
 | V2 | pass | GRD4, GRL4, RD32, RL5, grading of 4 Dec: README item 1 | C11.6, L11.3 | as stated: line 12958 at status 1; 188 dense lines, 11.9 fps at status 0, 1 and 2, recording 83.85 ms against 48.6 ms of GPU |
-| V3 | pass | GRD6, GRL2, grading of 4 Dec: README items 3 and 4; file 03, H1 | D5.9, RD43 | A title 2.1-4.1 W; A play 6.0-6.8 W; E 8.1-8.9 W; run E 0.83 points a minute, 8.5 W |
+| V3 | pass | GRD6, GRL2, grading of 4 Dec: README items 3 and 4; file 03, H1 | D5.9 | A title 2.1-4.1 W; A play 6.0-6.8 W; E 8.1-8.9 W; run E 0.83 points a minute, 8.5 W |
 | V4 | pass | GRD12, GRL6 | - | as stated |
 | V5 | pass | L5.6, L5.9, C5.3, D5.18, STATE: The phone (SEVERE 45.0 °C; read on 3 Dec: the heat table) | D5.38, O9.1 | the same table in all three dumps |
 | V6 | pass | D5.16, D5.3, STATE: The phone (CPU cap 1,996 / 1,958) | - | 26 lines at status 4; GPU caps [160, 222] |
@@ -2642,12 +2642,12 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V21 | pass | D13.7, STATE: F7 Wine (12 patches) | - | 12 patches, 0001–0012 |
 | V22 | pass | C6.1, C6.4, STATE: Banana Native F7 build 3 (0001–0014; build 4 adds 0015), STATE: Banana Native F7 build 4 (its build 5: 0005 withdrawn, PR #710 picked) | - | 15 patches in banana/patches/ (0001, 0002, 0003, 0004, 0006, 0007, 0008, 0009, 0010, 0011, 0012, 0013, 0014, 0015, 0016); withdrawn: 0005; PR #710 in picks.tsv: yes |
 | V30 | pass | STATE: Kit (the number of tests) | - | 341 tests, 52 in test_chain, test_search and test_verify; STATE.md says 341 and 52 |
-| V40 | skip | GRD1, GRL1, MD3, STATE: GameNative F7 patches (the hand-over ref) | D16.38, B16.3 | needs the network (--refs) |
+| V40 | skip | GRD1, GRL1, MD3, STATE: GameNative F7 patches (the hand-over ref) | - | needs the network (--refs) |
 | V41 | skip | GRD2, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
 | V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 4 plus patch 0016, not build 5) | - | needs the network (--refs) |
 
 Staged lines, by what the evidence says of them:
-- wrong as written (fold in the correction, not the line): RD43, RL1, RL2, RC4;
+- wrong as written (fold in the correction, not the line): none;
 - held: RD32, RL5, GRD4, GRD5, GRD6, GRD7, GRD8, GRD9, GRD10, GRD12, GRL2, GRL3, GRL4, GRL5, GRL6, GRO3, CPD1, CPC1, TD1, RD32;
 - unproven while their check fails or cannot run: GRD1, GRD2, GRL1, MD3.
 

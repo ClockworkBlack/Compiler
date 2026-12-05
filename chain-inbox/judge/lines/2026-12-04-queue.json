@@ -151,17 +151,9 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 24,
-   "data": "Samsung's thermal HAL on the Fold 7 reports the skin sensor at status 1 from about 38 °C, below the 40 °C light threshold of the headroom table: 38.7 °C current and 39.8 °C cached both read `mStatus=1`, and the dump's Thermal Status was 1",
+   "data": "Samsung's thermal HAL on the Fold 7 still read the skin sensor at status 1 at 38.7 °C current (39.8 °C cached, `mStatus=1`; the dump's Thermal Status 1) while cooling; rising, status 1 came at the table's 40 °C (headroom 0.84) *(corrected 5 Dec, as RD3)*",
    "label": "[F7]",
    "figures": [
-    {
-     "value": "38",
-     "unit": "°C"
-    },
-    {
-     "value": "40",
-     "unit": "°C"
-    },
     {
      "value": "38.7",
      "unit": "°C"
@@ -169,6 +161,14 @@
     {
      "value": "39.8",
      "unit": "°C"
+    },
+    {
+     "value": "40",
+     "unit": "°C"
+    },
+    {
+     "value": "0.84",
+     "unit": ""
     }
    ],
    "source": {
@@ -177,9 +177,9 @@
     "heading": "The phone's own heat table and platform",
     "lines": "10, 18, 27"
    },
-   "belongs": "link 5: status 1 starts near headroom 0.77, not 0.83; refines D5.19 and the \"below about 0.90\" of D5.30",
+   "belongs": "link 5: status 1 starts at headroom 0.84 rising and holds to about 0.78 falling; refines D5.19 and the \"below about 0.90\" of D5.30",
    "checked": "repo",
-   "digest": "ff245f76d6a6",
+   "digest": "987956d6b6d8",
    "status": "not graded",
    "judged": null
   },
@@ -279,7 +279,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 28,
-   "data": "A restart of the Fold 7 did not empty its compressed swap: the heat check right after a fresh restart (4 Dec, before run A) read 4,706 MiB still in swap",
+   "data": "The heat check minutes after a fresh restart (4 Dec, before run A) read 4,706 MiB in compressed swap: the swap had refilled soon after boot (zram starts empty [inferred]) *(corrected 5 Dec, as RD7)*",
    "label": "[F7]",
    "figures": [
     {
@@ -295,7 +295,7 @@
    },
    "belongs": "link 5: contradicts C5.12's \"restart the phone (it empties the swap)\" (the chain line is older)",
    "checked": "repo",
-   "digest": "c4923598ad55",
+   "digest": "e47c1ef2e16f",
    "status": "not graded",
    "judged": null
   },
@@ -757,7 +757,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 38,
-   "data": "A heat check that passes at idle does not hold at the title screen: headroom 0.69 at the idle check before run A rose to 0.72–0.74 at Banana Native's title screen and took about 8 min to fall back to 0.70",
+   "data": "A heat check that passes at idle does not hold at the title screen: headroom 0.69 at the idle check before run A rose to 0.76–0.80 at Banana Native's start, then 0.71–0.74, and first read 0.70 8 min in (the pace lines; corrected 5 Dec, as RD17)",
    "label": "[F7]",
    "figures": [
     {
@@ -765,7 +765,15 @@
      "unit": ""
     },
     {
-     "value": "0.72",
+     "value": "0.76",
+     "unit": ""
+    },
+    {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
+     "value": "0.71",
      "unit": ""
     },
     {
@@ -773,12 +781,12 @@
      "unit": ""
     },
     {
-     "value": "8",
-     "unit": "min"
-    },
-    {
      "value": "0.70",
      "unit": ""
+    },
+    {
+     "value": "8",
+     "unit": "min"
     }
    ],
    "source": {
@@ -789,7 +797,7 @@
    },
    "belongs": "link 5: refines C5.12: read the start state at the title screen after it settles",
    "checked": "repo",
-   "digest": "bc7d2fd45ed0",
+   "digest": "348fa729a0e9",
    "status": "not graded",
    "judged": null
   },
@@ -981,7 +989,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 42,
-   "data": "Run A, Link's house at a 30 cap, about 1,055 draws, at thermal status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame (median cap 660 MHz), host CPU 33.0 ms",
+   "data": "Run A, Link's house at a 30 cap, about 1,055 draws, at thermal status 3 (126 lines): 21.9 fps median, GPU 36.0 ms a frame (median cap 660 MHz), the replay thread's CPU 33.0 ms (corrected 5 Dec from \"host CPU\", as RD21)",
    "label": "[F7]",
    "figures": [
     {
@@ -1013,7 +1021,7 @@
    },
    "belongs": "link 7: a light 3D room misses 30 on the bare phone once hot",
    "checked": "repo",
-   "digest": "e353524d3edf",
+   "digest": "164113547f2e",
    "status": "not graded",
    "judged": null
   },
@@ -1022,7 +1030,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 43,
-   "data": "Run A, Link's porch facing the village at a 20 cap, about 3,250 draws, at thermal status 3 (191 lines): 12.2 fps, GPU 76.0 ms a frame (cap mostly 734 MHz), host CPU 40.8 ms",
+   "data": "Run A, Link's porch facing the village at a 20 cap, about 3,250 draws, at thermal status 3 (191 lines): 12.2 fps, GPU 76.0 ms a frame (cap mostly 734 MHz), the replay thread's CPU 40.8 ms (corrected 5 Dec from \"host CPU\", as RD22)",
    "label": "[F7]",
    "figures": [
     {
@@ -1054,7 +1062,7 @@
    },
    "belongs": "link 7: contradicts C7.1's \"20 before open areas\" as reachable at Draw distance Auto",
    "checked": "repo",
-   "digest": "f73813b5b3ad",
+   "digest": "7a4ff39c9d9e",
    "status": "not graded",
    "judged": null
   },
@@ -1317,7 +1325,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 51,
-   "data": "Run E, Link's house at a 30 cap, about 1,025 draws (161 lines): thermal status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 MHz, CPU caps 1,996–2,745 MHz; 28.8 fps median, 29–30 fps after about 5 min; GPU 27.0 ms and host CPU 26.1 ms median a frame",
+   "data": "Run E, Link's house at a 30 cap, about 1,025 draws (161 lines): thermal status 0 throughout, headroom 0.73–0.80, GPU cap 1,200 then 832–967 MHz, CPU caps 1,996–2,745 MHz; 28.8 fps median, 29–30 fps after about 5 min; GPU 27.0 ms and the replay thread's CPU 26.1 ms median a frame (corrected 5 Dec from \"host CPU\", as RD31)",
    "label": "[F7]",
    "figures": [
     {
@@ -1381,7 +1389,7 @@
    },
    "belongs": "link 5: first Fold 7 measurement of a cooler: status 3 and 22 fps became status 0 and 29–30 fps; answers part of O9.8 and S5.1",
    "checked": "repo",
-   "digest": "f4a2c9866969",
+   "digest": "c1b77b10bd95",
    "status": "not graded",
    "judged": null
   },
@@ -1390,7 +1398,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 52,
-   "data": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz on 76 and CPU caps 3,532 / 4,473 MHz on 64 of its 78 lines; 11.95 fps median, GPU 48.6 ms and host CPU 42.9 ms a frame at status 0",
+   "data": "Run E, the porch facing the village at a 20 cap, about 3,090 draws: thermal status 2 for about 8 min (headroom 0.83–0.94), then status 1, then status 0 for about 7 min (headroom 0.68–0.74) with the GPU cap at 1,200 MHz on 76 and CPU caps 3,532 / 4,473 MHz on 64 of its 78 lines; 11.95 fps median, GPU 48.6 ms and the replay thread's CPU 42.9 ms a frame at status 0 (corrected 5 Dec from \"host CPU\", as RD32)",
    "label": "[F7]",
    "figures": [
     {
@@ -1460,9 +1468,9 @@
     "heading": "Run E: as run A, plus the Black Shark Magnetic Cooler 6 Pro",
     "lines": null
    },
-   "belongs": "link 7: the village view is work-bound, not heat-bound; confirms L11.3's 38–45 ms prediction for dense views (48.5 measured)",
+   "belongs": "link 7: the village view is work-bound, not heat-bound; close to L11.3's 38–45 ms prediction for dense views, 8 % over it (48.6 measured; corrected 5 Dec from \"confirms\")",
    "checked": "repo",
-   "digest": "3591d32befb5",
+   "digest": "099545b52ce1",
    "status": "not graded",
    "judged": null
   },
@@ -1471,20 +1479,20 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 53,
-   "data": "Battery temperature under the cooler during run E (overlay): 17–21 °C, 24 °C when the cooler had slid; room 20.6 °C",
+   "data": "Battery temperature under the cooler during run E (overlay): 15–24 °C, 24 °C when the cooler had slid, 15 in its last 7 min; room 20.6 °C (corrected 5 Dec, as RD33)",
    "label": "[F7]",
    "figures": [
     {
-     "value": "17",
+     "value": "15",
      "unit": ""
-    },
-    {
-     "value": "21",
-     "unit": "°C"
     },
     {
      "value": "24",
      "unit": "°C"
+    },
+    {
+     "value": "7",
+     "unit": "min"
     },
     {
      "value": "20.6",
@@ -1499,7 +1507,7 @@
    },
    "belongs": "link 5: Intelligent mode chills the cell below room temperature; S5.1's condensation risk",
    "checked": "repo",
-   "digest": "a15ea909d13f",
+   "digest": "548d8101cfd4",
    "status": "not graded",
    "judged": null
   },
@@ -1574,7 +1582,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md",
    "row": 56,
-   "data": "Run E drained the battery from 51 % to 24 % in 34 min (27 %) with the cooler on its own charger; floor `KGSL 100 % (0)` in play; MemAvailable fell to 1,289 MiB, 5,167 MiB of the game in compressed swap, swap in use 2,898 → 8,829 MiB",
+   "data": "Run E drained the battery from 51 % to 24 % in 34 min (27 %) with the cooler on its own charger; floor `KGSL 100 % (0)` in play; MemAvailable fell to 922 MiB (1,289 in the `[mem]` lines; corrected 5 Dec, as RD37), 5,167 MiB of the game in compressed swap, swap in use 2,898 → 8,829 MiB",
    "label": "[F7]",
    "figures": [
     {
@@ -1594,8 +1602,12 @@
      "unit": "%"
     },
     {
-     "value": "1289",
+     "value": "922",
      "unit": "MiB"
+    },
+    {
+     "value": "1289",
+     "unit": ""
     },
     {
      "value": "5167",
@@ -1618,7 +1630,7 @@
    },
    "belongs": "link 5: about 0.8 % a minute, roughly 8 W on a 17.1 Wh battery [inferred]; D5.10's outdoor estimate is of that order",
    "checked": "repo",
-   "digest": "2058c3a51141",
+   "digest": "ac29e497e339",
    "status": "not graded",
    "judged": null
   },
