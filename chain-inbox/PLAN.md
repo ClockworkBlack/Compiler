@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing here is in the chain: it says, per link, what waits in `chain-inbox/`, the room the link's pages have left, and the chain lines the staged evidence touches. Fold in by the protocol in [README.md](README.md).
 
-**5,142 staged lines** wait, 0 of them failing the audit; 63 name no link. Not counted here: 79 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 76 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 174 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
+**5,142 staged lines** wait, 0 of them failing the audit; 61 name no link. Not counted here: 79 that are a second staging of a fact (their Belongs to cell says "staged again as") and 123 claims the checkers rejected (X lines: kept so the same claim is not staged again, never folded in). 76 logic and conclusion lines that name no link are counted under the link most of the staged lines they follow from belong to, and 176 open items that name none under the link of the staged lines they name, or else of the slice they stand in. The phone's own runs (`2026-12-04-fold7-runs`, `2026-12-04-gemini-research*`'s [F7] lines) go first: the phone's logs win.
 
 ## Room on each page
 
@@ -26,7 +26,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `09-next-data.md` | 20,644 | 57,344 | 36,700 |  |
 | `10-phone-platform.md` | 57,309 | 57,344 | 35 | **full** |
 | `10-phone-platform.2.md` | 1,015 | 57,344 | 56,329 |  |
-| `11-gpu-and-qualcomm-driver.md` | 57,332 | 57,344 | 12 | **full** |
+| `11-gpu-and-qualcomm-driver.md` | 57,330 | 57,344 | 14 | **full** |
 | `11-gpu-and-qualcomm-driver.2.md` | 998 | 57,344 | 56,346 |  |
 | `12-turnip-and-driver-loading.md` | 57,340 | 57,344 | 4 | **full** |
 | `12-turnip-and-driver-loading.2.md` | 1,015 | 57,344 | 56,329 |  |
@@ -55,13 +55,13 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 2 | 87 | 74 · 9 · 3 | 2026-12-04-queue-labels (60), 2026-12-04-queue (24), 2026-12-05-exam (2) | 17,163 B | 1 | D2.1, D2.2, D2.3, D2.4, D2.5, D2.6, D2.7, D2.8 … |
 | 3 | 163 | 132 · 24 · 6 | 2026-12-04-queue-labels (135), 2026-12-04-queue (25), 2026-12-05-exam (3) | 63,889 B | 1 | D3.1, D3.4, D3.5, D3.7, D3.8, D3.9, D3.10, D3.11 … |
 | 4 | 81 | 65 · 12 · 2 | 2026-12-04-queue-labels (41), 2026-12-04-queue (34), 2026-12-04-gemini-measurement-gaps (3) | 56,566 B | - | D4.1, D4.2, D4.4, D4.5, D4.11, D4.13, D4.14, D4.23 … |
-| 5 | 805 | 555 · 155 · 70 | 2026-12-04-queue-labels (366), 2026-12-04-queue (149), 2026-12-04-gemini-research (72) | 56,520 B | 6 | D5.1, D5.2, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9 … |
+| 5 | 805 | 554 · 155 · 71 | 2026-12-04-queue-labels (366), 2026-12-04-queue (149), 2026-12-04-gemini-research (72) | 56,520 B | 6 | D5.1, D5.2, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9 … |
 | 6 | 138 | 108 · 23 · 6 | 2026-12-04-queue-labels (105), 2026-12-04-queue (17), 2026-12-05-exam (9) | 11,651 B | 2 | D6.1, D6.2, D6.4, D6.5, D6.6, D6.8, D6.9, D6.10 … |
 | 7 | 537 | 379 · 109 · 38 | 2026-12-04-queue-labels (255), 2026-12-04-queue (135), 2026-12-04-gemini-research (32) | 56,381 B | 4 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.6, D7.7, D7.8 … |
 | 8 | 135 | 91 · 34 · 10 | 2026-12-04-queue (78), 2026-12-04-queue-labels (32), 2026-12-05-exam (13) | 56,694 B | 1 | D8.1, D8.2, D8.4, D8.5, D8.9, D8.10, D8.12, D8.14 … |
-| 9 | 108 | 64 · 30 · 9 | 2026-12-04-queue-labels (32), 2026-12-04-queue (30), 2026-12-05-expert-measurement-gaps (11) | 36,700 B | 1 | O9.1, O9.2, O9.3, O9.4, O9.5, O9.6, O9.7, O9.8 … |
+| 9 | 109 | 64 · 30 · 10 | 2026-12-04-queue-labels (32), 2026-12-04-queue (30), 2026-12-05-expert-measurement-gaps (11) | 36,700 B | 1 | O9.1, O9.2, O9.3, O9.4, O9.5, O9.6, O9.7, O9.8 … |
 | 10 | 440 | 357 · 45 · 34 | 2026-12-04-queue-labels (225), 2026-12-04-queue (94), 2026-12-04-gemini-research (37) | 56,364 B | 3 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.10, D10.11, D10.12 … |
-| 11 | 479 | 361 · 79 · 37 | 2026-12-04-queue-labels (235), 2026-12-04-queue (163), 2026-12-04-gemini-research (17) | 56,358 B | 3 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
+| 11 | 479 | 361 · 79 · 37 | 2026-12-04-queue-labels (235), 2026-12-04-queue (163), 2026-12-04-gemini-research (17) | 56,360 B | 3 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
 | 12 | 869 | 745 · 90 · 33 | 2026-12-04-queue (601), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (94) | 56,333 B | 5 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
 | 13 | 566 | 471 · 69 · 26 | 2026-12-04-queue (486), 2026-12-04-queue-labels (50), 2026-12-05-exam (11) | 56,337 B | 4 | D13.1, D13.2, D13.3, D13.5, D13.9, D13.10, D13.12, D13.14 … |
 | 14 | 696 | 572 · 89 · 33 | 2026-12-04-queue (638), 2026-12-04-queue-labels (24), 2026-12-05-gemini-b-c-checked (19) | 56,347 B | 5 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
@@ -75,7 +75,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 ## Chain lines a staged line says it contradicts, corrects, updates or answers
 
-96 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
+97 chain lines, in link order. These are where the chain moves or must be defended: compare each with the staged lines before folding in; the newest evidence wins and the phone's own logs win over everything (a staged line can be the older one, and says so). Read from the words of each staged line's Belongs to cell, so a contradiction worded another way is not here: [2026-12-04-queue/README.md](2026-12-04-queue/README.md), "What changes", lists those found by reading.
 
 | Chain line | State | Staged lines | Says |
 |---|---|---|---|
@@ -128,9 +128,10 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | D10.33 | live | JCD20 | What such a trace cannot show: AOSP lets Perfetto record vendor events such as Qualcomm's kgsl/* only on userdebug or eng builds, so on a retail phone they are  |
 | D10.38 | live | KBD23 | 16 KB pages: Google Play requires 16 KB support from apps that target API 35 or newer and from 1 Feb 2027 will not accept updates without it. NDK r28+ aligns fo |
 | D10.43 | live | TJD7 | Fold 7 updates install in the background into the other A/B slot, and a restart switches to it (Sammy Fans, Aug 2025; report 13) |
+| D10.50 | live | FKD3 | Samsung's SM8750 tree is shared: the three releases read, two European Galaxy S25 ones (mirrored 10 Mar 2025, kernel 6.6.30; 29 Nov 2025, 6.6.77) and the S25+'s |
 | C10.1 | live | TDD17, TJD14, UED23, URD1 | **Do not update the firmware yet.** It is one-way (binary 5 to 14 for good), gives the GPU almost nothing (no new clock control), likely keeps the app's CPU cei |
 | C10.9 | live | ULD13 | adb can change little: Game Mode votes for game-category apps, the phantom-process limit and fold-state tests. Leave Developer options › Experimental: Enable AN |
-| O10.9 | live | FKD4 | **Partly answered by D10.50, D10.51 (3 Dec):** the GPU files and every cap pair logged here match the S25 trees. Still open: the Fold 7's own kernel source pack |
+| O10.9 | live | FKD3, FKD4 | **Partly answered by D10.50, D10.51 (3 Dec):** the GPU files and every cap pair logged here match the S25 trees. Still open: the Fold 7's own kernel source pack |
 | D11.20 | live | ZJD6 | Twelve VK_QCOM extensions on .39 (line 142): render-pass store ops, shader resolve and transform, rotated copies, tile properties, cubic filter weights, YCbCr d |
 | D11.21 | live | WID15 | Memory and limits on .39: an image heap of 15,103 MiB, equal to MemTotal (line 368); guest memory type 6 (0xf: device local, host visible, coherent and cached)  |
 | D11.26 | live | UED39 | 1.3.284 names the header revision: a Vulkan 1.3 driver on May 2024 headers. Every stock 830 driver reports 1.3.284, 840 drivers 1.4; the newest specification is |

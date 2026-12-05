@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 10; not cited: 4.
-- Sections: 259; in the chain: 93; not cited yet: 166.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 4 ready to fold in, 9 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- Sections: 260; in the chain: 93; not cited yet: 167.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 4 ready to fold in, 10 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -357,6 +357,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
+| Stale statements fixed on 5 December 2026 (late): the fact-check of the merged tree | **not cited yet** |
 | Stale statements fixed on 5 December 2026 (evening): the wave check and the battery line | **not cited yet** |
 | Stale statements fixed on 5 December 2026: the merge of the session branches | **not cited yet** |
 | Stale statements fixed on 5 December 2026: the owner's Fold 7 and other people's Fold 7s | **not cited yet** |

@@ -12,9 +12,9 @@
 
 | Folder | Holds | State |
 |---|---|---|
-| [results/P1-fold7-kernel-and-firmware](results/P1-fold7-kernel-and-firmware/) | `raw-report.md` as received; [checked-against-real-source.md](results/P1-fold7-kernel-and-firmware/checked-against-real-source.md), the claim-by-claim check against Samsung's real package | Checked; facts staged as ZK lines in `chain-inbox/2026-12-05-fold7-kernel-source` |
-| [results/P2-runner-source-lines](results/P2-runner-source-lines/) | `raw-report.md` (text of the PDF) and `original.pdf` | Checked 5 Dec at the code: of 46 claims 18 confirmed, 23 corrected, 1 refuted, 4 unchecked (blocked hosts). Staged as VX, VT, VF and VB lines in [chain-inbox/2026-12-05-gemini-b-c-checked](../../chain-inbox/2026-12-05-gemini-b-c-checked/README.md) |
-| [results/P3-qualcomm-gpu-driver-package](results/P3-qualcomm-gpu-driver-package/) | `raw-report.md` (text of the PDF) and `original.pdf` | Checked 5 Dec at `android-16.0.0_r2`: of 34 claims 8 confirmed, 6 corrected, 1 refuted, 19 unchecked (listing sites and Android 17 not reachable). Staged as VG lines in the same folder |
+| [results/P1-fold7-kernel-and-firmware](results/P1-fold7-kernel-and-firmware/) | `raw-report.md` as received; [checked-against-real-source.md](results/P1-fold7-kernel-and-firmware/checked-against-real-source.md), the claim-by-claim check against Samsung's real package | Checked; facts staged as FK lines in `chain-inbox/2026-12-05-fold7-kernel-source` |
+| [results/P2-runner-source-lines](results/P2-runner-source-lines/) | `raw-report.md` (text of the PDF) and `original.pdf` | Checked 5 Dec at the code: of 46 claims 18 confirmed, 23 corrected, 1 refuted, 4 unchecked (blocked hosts). Staged as BX, BT, BF and BB lines in [chain-inbox/2026-12-05-gemini-b-c-checked](../../chain-inbox/2026-12-05-gemini-b-c-checked/README.md) |
+| [results/P3-qualcomm-gpu-driver-package](results/P3-qualcomm-gpu-driver-package/) | `raw-report.md` (text of the PDF) and `original.pdf` | Checked 5 Dec at `android-16.0.0_r2`: of 34 claims 8 confirmed, 6 corrected, 1 refuted, 19 unchecked (listing sites and Android 17 not reachable). Staged as BG lines in the same folder |
 
 **Why three runs and not one.** A research agent spreads its effort over everything in the prompt. One prompt that asks for a kernel tree, 34 code-line checks and an Android mechanism would make each shallower. If you want one prompt anyway, say so and I will make it.
 
@@ -29,7 +29,7 @@
 - Split it at the `=== FILE: ===` marks into one new research folder, so the three sub-folders sit side by side.
 - **Check the quotes by machine.** Every claim also comes as a line of `claims.jsonl`: repository, commit, path, lines and the quoted text. I fetch the raw file at that commit and look for the quote at those lines. From this session today I can reach GitHub's raw files, Mesa's GitLab and the Forgejo server of Banana Native; Android's own source through GitHub's `aosp-mirror`; not Samsung's portal. What I cannot open stays marked unchecked.
 - Re-read a sample of the rest myself.
-- Stage only lines that passed, in the chain's form (`KD`, `UD`, `GD` IDs), mark the others unchecked, and change STATE.md and the chain only after your word. The project's rule stands: a raw Gemini report is unchecked until read at its sources.
+- Stage only lines that passed, in the chain's form, with a prefix no staged folder uses (`f7 chain show` it first), mark the others unchecked, and change STATE.md and the chain only after your word. The project's rule stands: a raw Gemini report is unchecked until read at its sources.
 
 ## What we expect, so a result can surprise us
 

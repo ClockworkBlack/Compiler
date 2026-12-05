@@ -2404,11 +2404,11 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | XD26 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32` | touches D5.8: compare before folding in |
 | XD27 | `chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33` | touches D5.8: compare before folding in |
 | FKD1 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:22` | touches O10.9: compare before folding in |
-| FKD2 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:23` | touches D10.9, O10.1: compare before folding in |
+| FKD2 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:23` | touches D10.9: compare before folding in |
+| FKD3 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:24` | touches D10.50, O10.9: compare before folding in |
 | FKD4 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:25` | touches D10.51, O10.9: compare before folding in |
 | FKD5 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:26` | touches C5.13, D10.51, L5.26: compare before folding in |
 | FKD6 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:27` | touches D11.48, O11.10: compare before folding in |
-| FKD7 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:28` | touches D11.48, D5.3: compare before folding in |
 | FKD8 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:29` | touches D11.48, D11.49, L5.26: compare before folding in |
 | FKD10 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:31` | touches L5.26: compare before folding in |
 | FKD11 | `chain-inbox/2026-12-05-fold7-kernel-source/README.md:32` | touches C11.5, O11.3: compare before folding in |
@@ -2659,7 +2659,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 4 | 9 | 9 |
+| research | 4 | 10 | 9 |
 | kit/wine | 0 | 0 | 0 |
 | kit/gamenative | 0 | 0 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -2706,4 +2706,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-05-probe-tiles | 0 | 0 | 1 |
 | chain-inbox/2026-12-05-wave-and-battery-tests | 0 | 0 | 3 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 13 | 20 | 359 |
+| all | 13 | 21 | 359 |

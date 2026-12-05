@@ -46,7 +46,7 @@
    "folder": "2026-12-05-fold7-kernel-source",
    "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
    "row": 23,
-   "data": "The kernel source is Linux 6.6.57 (`VERSION = 6`, `PATCHLEVEL = 6`, `SUBLEVEL = 57`), the version firmware pages give for One UI 8.0 (D10.9); the phone's own kernel line is unread (O10.1)",
+   "data": "The kernel source is Linux 6.6.57 (`VERSION = 6`, `PATCHLEVEL = 6`, `SUBLEVEL = 57`), the version firmware pages give for One UI 8.0 (D10.9); the phone's kernel, read 3 Dec, is 6.6.57-android15-8 (RD4)",
    "label": "[doc]",
    "figures": [],
    "source": {
@@ -57,7 +57,7 @@
    },
    "belongs": "link 10; agrees with D10.9 (kernel 6.6.57-android15-8, from firmware pages)",
    "checked": "",
-   "digest": "aca50215f9ac",
+   "digest": "b96b94872f2c",
    "status": "not graded",
    "judged": null
   },
@@ -84,7 +84,7 @@
     "heading": null,
     "lines": null
    },
-   "belongs": "link 10; replaces \"no q7q board tree in the S25 releases\"",
+   "belongs": "link 10; answers O10.9's board part (the S25 trees still lack it: D10.50)",
    "checked": "",
    "digest": "84373ae48409",
    "status": "not graded",
@@ -318,7 +318,7 @@
    "folder": "2026-12-05-fold7-kernel-source",
    "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
    "row": 28,
-   "data": "The phone logs 15 steps from 1,200 to 160 MHz (chain D5.3, D11.48), the same list as bin 5; the other bins' lists differ in length and top",
+   "data": "The phone logs 15 steps from 1,200 to 160 MHz (the stored logs' GPU MHz lines, now and cap), the same list as bin 5; the other bins' lists differ in length and top",
    "label": "[doc] (bin 5); [F7] (the logged steps)",
    "figures": [
     {
@@ -335,14 +335,14 @@
     }
    ],
    "source": {
-    "cell": "FKD6; chain D5.3, D11.48",
-    "file": null,
+    "cell": "FKD6; `research/12-fold7-heat-fix/logs/*.log`",
+    "file": "research/12-fold7-heat-fix/logs/*.log",
     "heading": null,
     "lines": null
    },
    "belongs": "link 11",
    "checked": "",
-   "digest": "d6f3d9cb71a9",
+   "digest": "98b9fe9e1cb4",
    "status": "not graded",
    "judged": null
   },
@@ -351,9 +351,21 @@
    "folder": "2026-12-05-fold7-kernel-source",
    "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
    "row": 29,
-   "data": "Six cooling maps in the Fold 7 board file target the GPU cooling device: `socd_gpu0` (SoC overcurrent trip, state 4), `vph_gpu0`, `vph_gpu1`, `vph_gpu2` (battery-current levels 0 to 2, states 1, 2, 3), `pm8550ve_d_gpu` (PMIC trip at 95 °C, states 5 to max) and `gpu_cdev` (zone `sys-therm-0`, trip `trip-config0` at 78 °C with 8 °C hysteresis, states 5 to max). State n is power level n, so in bin 5 states 1, 2, 3, 4 and 5 are 1,100, 1,050, 967, 900 and 832 MHz. The same `sys-therm-0` zone has a second trip at 80 °C that maps `cpu3_hot_cdev` to `cpu7_hot_cdev` at state 1 (their names say hot-plug), and a shutdown trip at 90 °C",
+   "data": "Six cooling maps in the Fold 7 board file target the GPU cooling device: `socd_gpu0` (battery at 10 % or less: zone `socd` reads 100 − charge %, trip 90; state 4), `vph_gpu0`, `vph_gpu1`, `vph_gpu2` (battery-current levels 0 to 2, states 1, 2, 3), `pm8550ve_d_gpu` (PMIC trip at 95 °C, states 5 to max) and `gpu_cdev` (zone `sys-therm-0`, trip `trip-config0` at 78 °C with 8 °C hysteresis, states 5 to max). State n is power level n, so in bin 5 states 1, 2, 3, 4 and 5 are 1,100, 1,050, 967, 900 and 832 MHz. The same `sys-therm-0` zone has a second trip at 80 °C that maps `cpu3_hot_cdev` to `cpu7_hot_cdev` at state 1 (their names say hot-plug), and a 90 °C trip named shutdown, of type hot, which the kernel only traces; its 78 °C trip also pauses cpu2–5 and cpu6–7 (`apc0_cdev`, `apc1_cdev`, state 1)",
    "label": "[doc] (maps and trips); [inferred] (state to MHz in bin 5: the driver's `kgsl_cooling_set_cur_state` sets `thermal_pwrlevel = state`)",
    "figures": [
+    {
+     "value": "10",
+     "unit": "%"
+    },
+    {
+     "value": "100",
+     "unit": ""
+    },
+    {
+     "value": "90",
+     "unit": "°C"
+    },
     {
      "value": "95",
      "unit": "°C"
@@ -389,21 +401,17 @@
     {
      "value": "80",
      "unit": "°C"
-    },
-    {
-     "value": "90",
-     "unit": "°C"
     }
    ],
    "source": {
-    "cell": "`q7q_usa_singlew_w00_r08.dts` lines 3734–3780, 3821–3826, 3860–3882 (maps) and 3528–3545 (trips); `graphics-kernel/kgsl_pwrctrl.c` lines 1983–2008",
-    "file": "graphics-kernel/kgsl_pwrctrl.c",
+    "cell": "`q7q_usa_singlew_w00_r08.dts` lines 3734–3780, 3821–3826, 3860–3882 (maps), 3528–3546 (trips), 2611–2614 and 2835–2858 (`socd` on `bcl-soc`); `drivers/thermal/qcom/bcl_soc.c` lines 89–107; `graphics-kernel/kgsl_pwrctrl.c` lines 1983–2008",
+    "file": "drivers/thermal/qcom/bcl_soc.c",
     "heading": null,
     "lines": "3734–3780, 3821–3826, 3860–3882"
    },
    "belongs": "link 11 (D11.48, D11.49); link 5 (L5.26)",
    "checked": "",
-   "digest": "108b21892f6d",
+   "digest": "da355e85c1a1",
    "status": "not graded",
    "judged": null
   },
@@ -412,18 +420,35 @@
    "folder": "2026-12-05-fold7-kernel-source",
    "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
    "row": 30,
-   "data": "The sensor behind `sys-therm-0` is `thermal-sensors = <0x02 0x44>` (a numbered channel, not named in the file); the board has six Samsung thermistors named `sec-wf`, `sec-lp`, `sec-ap`, `sec-pa`, `sec-cp` and `sec-cf`. Which one the trip reads is not stated in the files read",
+   "data": "The sensor behind `sys-therm-0` is `thermal-sensors = <0x02 0x44>`: the PMK8550 ADC's channel 0x44, labelled `pmk8550_xo_therm` (lines 3114–3124, 3177–3179); the board has six Samsung thermistors named `sec-wf`, `sec-lp`, `sec-ap`, `sec-pa`, `sec-cp` and `sec-cf`. None of them is the trip's sensor (they read channels 0x144–0x14b)",
    "label": "[doc]",
-   "figures": [],
+   "figures": [
+    {
+     "value": "3114",
+     "unit": ""
+    },
+    {
+     "value": "3124",
+     "unit": ""
+    },
+    {
+     "value": "3177",
+     "unit": ""
+    },
+    {
+     "value": "3179",
+     "unit": ""
+    }
+   ],
    "source": {
-    "cell": "`q7q_usa_singlew_w00_r08.dts` lines 3509–3513 and 478–560",
+    "cell": "`q7q_usa_singlew_w00_r08.dts` lines 3509–3513, 3114–3124, 3177–3179 and 478–560",
     "file": null,
     "heading": null,
-    "lines": "3509–3513"
+    "lines": "3509–3513, 3114–3124, 3177–3179"
    },
    "belongs": "link 10, link 5; opens FKO2",
    "checked": "",
-   "digest": "238245f5249f",
+   "digest": "5e3f35f510ee",
    "status": "not graded",
    "judged": null
   },
@@ -432,18 +457,18 @@
    "folder": "2026-12-05-fold7-kernel-source",
    "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
    "row": 31,
-   "data": "Samsung's limiter driver publishes `/sys/power/cpufreq_table` (mode 0444), `cpufreq_max_limit` and `cpufreq_min_limit` (0644), `over_limit` (0644), `limit_stat` (0644) and `vtable`. A write to `cpufreq_max_limit` runs `cflm_freq_decision(CFLM_USERSPACE, 0, freq)`, so the kernel has a user-space input that picks a table row; who writes it on the phone is not in the kernel source",
+   "data": "Samsung's limiter driver publishes, in `/sys/devices/system/cpu/cpufreq_limit/`, `cpufreq_table` (mode 0444), `cpufreq_max_limit` and `cpufreq_min_limit` (0644), `over_limit` (0644), `limit_stat` (0644), `vtable`, `info` (0444) and `ab_enabled` (0644). A write to `cpufreq_max_limit` runs `cflm_freq_decision(CFLM_USERSPACE, 0, freq)`, so the kernel has a user-space input that picks a table row; who writes it on the phone is not in the kernel source",
    "label": "[doc]",
    "figures": [],
    "source": {
-    "cell": "`drivers/cpufreq/cpufreq_limit.c` lines 599–616 and 753–805",
+    "cell": "`drivers/cpufreq/cpufreq_limit.c` lines 599–616, 753–805, 884–899 and 1095–1106 (a `cpufreq_limit` object on the CPU subsystem's root; line 753's \"/sys/power\" comment is stale)",
     "file": "drivers/cpufreq/cpufreq_limit.c",
-    "heading": null,
-    "lines": "599–616"
+    "heading": "/sys/power",
+    "lines": "599–616, 753–805, 884–899"
    },
    "belongs": "link 5 (L5.26: \"most likely set by a heat manager in user space\" now has the kernel side)",
    "checked": "",
-   "digest": "663f856fb7b4",
+   "digest": "474972426bd0",
    "status": "not graded",
    "judged": null
   },
@@ -628,7 +653,7 @@
    "folder": "2026-12-05-fold7-kernel-source",
    "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
    "row": 37,
-   "data": "Every path that caps the GPU lands in one level: the cooling device sets `thermal_pwrlevel`; a write to `thermal_pwrlevel` or `max_gpuclk` (KGSL) or to `/sys/kernel/gpu/gpu_max_clock` sets a PM QoS request, and the QoS notifier turns any maximum-frequency request into `pmqos_max_pwrlevel`. Reading `thermal_pwrlevel` gives the larger of the two",
+   "data": "Every heat and QoS path that caps the GPU lands in one level (`max_pwrlevel` and the GMU's throttle do not): the cooling device sets `thermal_pwrlevel`; a write to `thermal_pwrlevel` or `max_gpuclk` (KGSL) or to `/sys/kernel/gpu/gpu_max_clock` sets a PM QoS request, and the QoS notifier turns any maximum-frequency request into `pmqos_max_pwrlevel`. Reading `thermal_pwrlevel` gives the larger of the two",
    "label": "[doc]",
    "figures": [],
    "source": {
@@ -639,7 +664,7 @@
    },
    "belongs": "link 11 (D11.10)",
    "checked": "",
-   "digest": "0c962df53159",
+   "digest": "0c7f00e86a87",
    "status": "not graded",
    "judged": null
   },
@@ -725,7 +750,7 @@
    "folder": "2026-12-05-fold7-kernel-source",
    "file": "chain-inbox/2026-12-05-fold7-kernel-source/README.md",
    "row": 41,
-   "data": "The CPU row and the GPU cap move together. Run A (bare): CPU rows 0–2 come only with the GPU at 1,200 MHz; rows 11 and 12 (1,996 / 1,958 and 1,785 / 1,689) come with GPU states 5 to 8 (832 to 607 MHz) in 275 of their 286 windows, and those GPU states occur only at thermal status 3 (headroom 0.95–1.03). Run E (cooler): the GPU sat at state 4, 900 MHz, in 96 windows, 93 of them at status 0, headroom 0.76–0.90, 85 of them with CPU rows 8 or 9",
+   "data": "The CPU row and the GPU cap move together. Run A (bare): CPU rows 0–2 come only with the GPU at 1,200 MHz; rows 11 and 12 (1,996 / 1,958 and 1,785 / 1,689) come with GPU states 5 to 8 (832 to 607 MHz) in 275 of their 286 windows, and those GPU states occur only at thermal status 3 (headroom 0.95–1.03). Run E (cooler): the GPU sat at state 4, 900 MHz, in 96 windows, 93 of them at status 0 (headroom 0.76–0.80; all 96: 0.76–0.90), 85 of them with CPU rows 8 or 9",
    "label": "[F7]",
    "figures": [
     {
@@ -797,6 +822,10 @@
      "unit": ""
     },
     {
+     "value": "0.80",
+     "unit": ""
+    },
+    {
      "value": "0.90",
      "unit": ""
     },
@@ -813,7 +842,7 @@
    },
    "belongs": "link 5; adds to the grading's \"caps follow demand\"",
    "checked": "",
-   "digest": "088fdfadbd5b",
+   "digest": "d9d269d29287",
    "status": "not graded",
    "judged": null
   },

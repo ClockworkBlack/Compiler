@@ -10,7 +10,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ## Files no chain line cites
 
 - `README.md`: 5 Dec: the Fold 7's own kernel source (a mirror of Samsung's SM-F966U North America release)
-- `cpu-limiter-q7q.tsv`: Table (tab-separated), 24 lines; first: row	virtual_mhz	max_prime_mhz	max_perf_mhz	logged_pair_on_the_phone
+- `cpu-limiter-q7q.tsv`: Table (tab-separated), 24 lines; first: row	virtual_mhz	max_prime_mhz	max_perf_mhz	pair_in_D10_51
 
 ## Files
 
@@ -28,6 +28,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 ### cpu-limiter-q7q.tsv
 
-- **Title:** Table (tab-separated), 24 lines; first: row	virtual_mhz	max_prime_mhz	max_perf_mhz	logged_pair_on_the_phone
+- **Title:** Table (tab-separated), 24 lines; first: row	virtual_mhz	max_prime_mhz	max_perf_mhz	pair_in_D10_51
 - **Labels used:** none
 - **Cited as a whole by:** no line

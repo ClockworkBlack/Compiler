@@ -1,6 +1,6 @@
 # 5 Dec: Gemini reports B and C, checked at their real sources
 
-Staged, not in the chain. Prefixes: **VX** DXVK, **VT** Turnip and Mesa, **VF** FEX and GameNative, **VB** Banana Native, **VG** Android's updatable-driver path (D data, L logic, O open items). Each data line was read on 5 Dec 2026 at a pinned commit or tag (the Source cell names it) by this session, not taken from Gemini's text. Gemini's raw reports stay unchecked in [handoff/2026-12-05-gemini-primary-sources/results/](../../handoff/2026-12-05-gemini-primary-sources/results/); the per-claim verdicts with copied quotes are in [checks/](checks/).
+Staged, not in the chain. Prefixes: **BX** DXVK, **BT** Turnip and Mesa, **BF** FEX and GameNative, **BB** Banana Native, **BG** Android's updatable-driver path (D data, L logic, O open items; VX, VT, VF, VB and VG until the merge of 5 Dec). Each data line was read on 5 Dec 2026 at a pinned commit or tag (the Source cell names it) by this session, not taken from Gemini's text. Gemini's raw reports stay unchecked in [handoff/2026-12-05-gemini-primary-sources/results/](../../handoff/2026-12-05-gemini-primary-sources/results/); the per-claim verdicts with copied quotes are in [checks/](checks/).
 
 **Result first.**
 - **DXVK 2.7 and 2.7.1 hard-require `VK_KHR_pipeline_library`**, which Samsung's builds of the phone's own driver do not list. 2.4.1 and 3.x do not require it. So on the System driver it is most likely 2.7.x that fails to start, not 3.x as Gemini said. This touches the planned DXVK step 2.7.1-1 (BXD2, BXL1, BXO1).

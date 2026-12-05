@@ -1,6 +1,6 @@
 # Prompt B, Gemini's report as received (5 Dec 2026): UNCHECKED, kept for later review
 
-**Checked on 5 Dec 2026:** every claim was re-read at its pinned source; the verdicts are in [chain-inbox/2026-12-05-gemini-b-c-checked/checks/](../../../../chain-inbox/2026-12-05-gemini-b-c-checked/checks/) and the lines that passed are staged as VX, VT, VF, VB lines in [its README](../../../../chain-inbox/2026-12-05-gemini-b-c-checked/README.md). Use those, not this text.
+**Checked on 5 Dec 2026:** every claim was re-read at its pinned source; the verdicts are in [chain-inbox/2026-12-05-gemini-b-c-checked/checks/](../../../../chain-inbox/2026-12-05-gemini-b-c-checked/checks/) and the lines that passed are staged as BX, BT, BF, BB lines (VX, VT, VF, VB until the merge of 5 Dec) in [its README](../../../../chain-inbox/2026-12-05-gemini-b-c-checked/README.md). Use those, not this text.
 
 Text taken from the PDF Gemini produced (`original.pdf`, 63 pages) with `pdftotext -raw`; nothing edited. Table layout is flattened and long lines are broken by the PDF, so the `=== FILE: ===` blocks are readable but the JSON lines of `claims.jsonl` do not parse as they stand (join the wrapped lines first). Split at the `=== FILE: ===` marks when it is filed. Nothing in it is in the chain or STATE.md.
 

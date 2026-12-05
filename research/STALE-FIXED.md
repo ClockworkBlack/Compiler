@@ -2,6 +2,19 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 5 December 2026 (late): the fact-check of the merged tree
+
+The merged tree's staged folders, pages and code were read again at their sources by eleven reviewers, and every correction below was re-read at the source by this session before it was made ([audit/2026-12-05](../audit/2026-12-05/README.md), "The fact-check"). Staged lines keep their IDs; a withdrawn one keeps its old text after the mark.
+
+| File | Said | Now |
+|---|---|---|
+| `chain-inbox/2026-12-05-fold7-kernel-source` (FKD8, FKL3, FKL7, FKO6, the results); `chain/11-gpu-and-qualcomm-driver.md` (D11.49); `research/adreno-830/notes/verification/performance-power-observability.verify.md`; the P1 checked page | The GPU's 900 MHz map (`socd_gpu0`) is an SoC overcurrent trip, and run E's 900 MHz plateau may be it (FKL7) | The `socd` zone reads 100 − the battery's charge % (`bcl_soc.c` 89–107), so the map acts at 10 % left (the S25 trees alike); run E's battery read 51–24 % (RD36): FKL7 withdrawn, FKO6 answered |
+| FKD10, FKO1, FKO7; the P1 checked page | Samsung's limiter files are in `/sys/power/` | In `/sys/devices/system/cpu/cpufreq_limit/` (`cpufreq_limit.c` 1095–1106; its "/sys/power" comment is stale), with `info` (0444) and `ab_enabled` too |
+| FKD9, FKO2; the P1 checked page | `sys-therm-0`'s sensor is a numbered channel not named in the package | ADC channel 0x44, labelled `pmk8550_xo_therm` in the same board file; none of the six `sec-*` thermistors |
+| FKD8, FKL5, FKL6, FKL7 | A shutdown trip at 90 °C; which cores APC1 holds is not in the package | The 90 °C trip is of type hot, which the kernel only traces; the 78 °C trip also pauses cpu2–5 and cpu6–7 (`sun-v2.dts`: APC1 is cpu6–7), and a pause leaves a core online |
+| FKD2, FKD3, FKD7, FKD16, FKD20, FKL1, FKL8, FKL9, FKO5, FKO8; the folder's first result; `cpu-limiter-q7q.tsv` | The phone's kernel is unread; the package overturns "no q7q board file in the S25 trees"; every GPU cap path lands in one level; 93 status-0 windows at 0.76–0.90; 443 MHz is the only logged cap near a GMU level | RD4 read 6.6.57-android15-8 on 3 Dec; the S25 trees still lack it, and the package answers O10.9's board part; `max_pwrlevel` and the GMU's throttle do not show in the read level; those 93 span 0.76–0.80; 607 MHz has 44 windows, and the logged cap (`max_gpuclk`) cannot show a GMU cut. The table's column says it marks D10.51's pairs |
+| Staged folders' READMEs (kernel source, Gemini B–C, grading, kit caps), `chain-inbox/README.md`, `handoff/2026-12-05-gemini-primary-sources/` (README, P1 checked page, P2 and P3 notes) | Prefixes ZK; VX, VT, VF, VB, VG; G; K; the handoff's advice to stage as `KD`, `UD`, `GD` | FK; BX, BT, BF, BB, BG; GR; CP, as renamed at the merge of 5 Dec; stage with a prefix no folder uses |
+
 ## Stale statements fixed on 5 December 2026 (evening): the wave check and the battery line
 
 | File | Said | Now |

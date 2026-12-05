@@ -1,4 +1,4 @@
-row	virtual_mhz	max_prime_mhz	max_perf_mhz	logged_pair_on_the_phone
+row	virtual_mhz	max_prime_mhz	max_perf_mhz	pair_in_D10_51
 0	4473.6	4473.6	3532.8	
 1	4281.6	4281.6	3532.8	
 2	4089.6	4089.6	3321.6	
