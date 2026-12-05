@@ -556,7 +556,9 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
                "thermal": th, "events": dict(rel), "events_all": dict(allk)}
     summary.update(extra or {})
     summary["verdict"] = stats.verdict(summary, target)
-    summary["floor"] = stats.floor_test(times, ivs, target, refresh, overruns=int(summary.get("overruns") or 0),
+    # the floor is judged against --floor when it differs from the cap (a 30 cap judged as a 20 floor, FPS 07 gap 2)
+    floor_fps = meta.get("floor_fps") or target
+    summary["floor"] = stats.floor_test(times, ivs, floor_fps, refresh, overruns=int(summary.get("overruns") or 0),
                                         charging=any(s.get("charging") or s.get("external_power") for s in samples))
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
@@ -572,7 +574,8 @@ def render_md(sm: Dict) -> str:
         f"# Bench: {r.get('label')} ({r.get('package')})",
         "",
         f"- Started {r.get('started')}, planned {r.get('minutes')} min, target {r.get('target_fps') or '-'} fps, "
-        f"display {r.get('refresh_hz')} Hz",
+        + (f"floor judged at {r['floor_fps']:g} fps, " if r.get("floor_fps") else "")
+        + f"display {r.get('refresh_hz')} Hz",
         f"- Layer: `{r.get('layer')}`",
         f"- Manifest: {r.get('manifest') or '-'}; variant: {r.get('variant') or '-'}",
         "",

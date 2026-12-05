@@ -237,17 +237,29 @@ def cmd_launch(args) -> int:
     return EXIT_OK
 
 
+def manifest_floor(m: Optional[Dict]) -> Optional[float]:
+    """The floor a manifest's `targets` block names, when it names one: `sustained_fps` (GTA V's 30). A block that
+    splits by scene (Ocarina's light 30, outdoor 20) names none: give --floor for the scene measured."""
+    t = (m or {}).get("targets") or {}
+    v = t.get("sustained_fps")
+    return float(v) if isinstance(v, (int, float)) and v > 0 else None
+
+
 def _bench_from_args(args, adb: Adb, label: str, out_dir: str, m: Optional[Dict] = None,
                      path: Optional[Dict] = None, arm_label: Optional[str] = None) -> Dict:
     pkg = args.package
     target = args.target
     refresh = args.refresh
+    floor = getattr(args, "floor", None)
     meta = {"manifest": m.get("id") if m else None, "variant": arm_label}
     if m and path:
         pkg = pkg or manifest.bench_package(m, path)
         fp = path.get("frame_pacing", {})
         target = target or fp.get("user_cap")
         refresh = refresh or fp.get("refresh_hz")
+        floor = floor or manifest_floor(m)
+    if floor:
+        meta["floor_fps"] = floor
     if not pkg:
         raise ManifestError("give --package or --manifest")
     b = bench.Bench(adb, pkg, out_dir, minutes=args.minutes, label=label, target_fps=target,
@@ -1021,6 +1033,9 @@ def build_parser() -> argparse.ArgumentParser:
         x.add_argument("--minutes", type=float, default=float(stats.FLOOR_MIN_MINUTES + 1),
                        help="minutes to measure (default %(default)g: minute 1 is not judged, and a floor verdict needs 20 judged minutes; chain D7.14, L7.19)")
         x.add_argument("--target", type=float, help="target fps (default: the manifest's cap)")
+        x.add_argument("--floor", type=float,
+                       help="the fps the floor verdict judges (default: the manifest's targets.sustained_fps, else the "
+                            "target): e.g. --floor 20 for Ocarina outdoors at a 30 cap")
         x.add_argument("--refresh", type=float, help="display refresh rate (default 120)")
         x.add_argument("--layer", help="SurfaceFlinger layer name, if auto-detection picks the wrong one")
         x.add_argument("--sample-s", type=float, default=5.0,

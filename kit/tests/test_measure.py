@@ -222,6 +222,37 @@ class LadderTest(unittest.TestCase):
 
 
 class BenchDefaultsTest(unittest.TestCase):
+    def test_the_floor_comes_from_the_manifest_or_floor(self):
+        from f7kit import cli
+        self.assertEqual(cli.manifest_floor({"targets": {"sustained_fps": 30}}), 30.0)
+        self.assertIsNone(cli.manifest_floor({"targets": {"light_scenes_fps": 30, "outdoor_fps": 20}}))
+        self.assertIsNone(cli.manifest_floor(None))
+        self.assertEqual(cli.build_parser().parse_args(["bench", "--package", "x", "--floor", "20"]).floor, 20.0)
+
+    def test_a_30_cap_run_at_50_ms_is_late_for_30_but_not_for_a_20_floor(self):
+        def run(floor):
+            d = tempfile.mkdtemp()
+            meta = {"label": "t", "package": "p", "target_fps": 30, "refresh_hz": 120, "minutes": 22}
+            if floor:
+                meta["floor_fps"] = floor
+            with open(os.path.join(d, "run.json"), "w") as fh:
+                json.dump(meta, fh)
+            with open(os.path.join(d, "frames.csv"), "w", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow(["present_ns", "interval_ms", "t_s"])
+                t = 0.0
+                while t < 22 * 60:
+                    t += 0.05
+                    w.writerow([int(t * 1e9), "50.000", f"{t:.3f}"])
+            for name in ("samples.jsonl", "events.jsonl"):
+                open(os.path.join(d, name), "w").close()
+            return d, bench.summarise_dir(d)
+        self.assertEqual(run(None)[1]["floor"]["result"], "fail")
+        d, sm = run(20)
+        self.assertIn(sm["floor"]["result"], ("strict", "practical"))
+        with open(os.path.join(d, "summary.md"), encoding="utf-8") as fh:
+            self.assertIn("floor judged at 20 fps", fh.read())
+
     def test_bench_measures_long_enough_for_a_floor_verdict_by_default(self):
         # minute 1 is not judged and a verdict needs FLOOR_MIN_MINUTES judged minutes (chain D7.14, L7.19)
         from f7kit import cli, stats
