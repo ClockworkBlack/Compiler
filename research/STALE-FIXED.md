@@ -22,6 +22,7 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | `kit/f7kit/bench.py`, `cli.py` (power, cool-down) | A cable with the battery full passed the floor verdict; `repeat` and `ab` waited for 34 °C | Any external power voids the verdict; they wait for 31.5 °C, headroom 0.55 (chain C20.1; FPS 07, gap 4) |
 | `kit/f7kit/bench.py` (`power_w_avg`, `fps_per_watt`) | Averaged every sample, plugged in or not | Samples on the battery alone (FPS 07, gap 5) |
 | `kit/f7kit/cli.py`, `bench.py` (the floor) | The floor verdict judged against the cap; the manifests' `targets` unread | `--floor`, by default `targets.sustained_fps` (FPS 07, gap 2) |
+| `kit/f7kit/stats.py` `compare()`; `cli.py` `ab`, `compare` | Decided on medians; the larger frame-time spread "won" | Lead with the late-frame share; lower wins for late frames and spread (FPS 07, gap 7) |
 | `research/STATE.md` (Not read yet) | The heat table, RAM Plus, report 13's checks and the kernel unread | Read on 3 and 5 Dec; RAM Plus has a storage backing device |
 | `research/STATE.md` (Ocarina row; open items 1, 2, 10) | No cool-start result; run A next; open item 10 a lead | Runs A, A2 and E recorded; run C next; open item 10 closed |
 | `research/STATE.md` (Kit) | "208 tests pass" | 210: tests of `heat check`'s fallback to `clock_mhz` and of its GPU time per step |

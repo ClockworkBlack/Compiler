@@ -40,6 +40,13 @@ class StatsTest(unittest.TestCase):
             return {"frames": {"median_fps": m}}
         win = stats.compare([run(30), run(30.5), run(29.8)], [run(36), run(35.5), run(36.2)])
         self.assertEqual(win["decision"], "B wins")
+        # lower is better for late frames and spread (FPS 07, gap 7): B's fewer late frames win
+        late = lambda p: {"floor": {"late_pct": p}, "frames": {}}
+        self.assertEqual(stats.compare([late(12), late(11), late(13)], [late(2), late(1.5), late(2.5)], "late_pct")["decision"],
+                         "B wins")
+        spread = lambda v: {"frames": {"frametime_stdev_ms": v}}
+        self.assertEqual(stats.compare([spread(9), spread(10), spread(11)], [spread(3), spread(3.5), spread(2.5)],
+                                       "frametime_stdev_ms")["decision"], "B wins")
         tie = stats.compare([run(30), run(31), run(29)], [run(30.5), run(31), run(29.5)])
         self.assertTrue(tie["decision"].startswith("no clear difference"))
 

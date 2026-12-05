@@ -317,7 +317,7 @@ def _load_summaries(dirs: List[str]) -> List[Dict]:
 
 def cmd_compare(args) -> int:
     a, b = _load_summaries(args.a), _load_summaries(args.b)
-    for metric in ("median_fps", "low1_fps", "frametime_stdev_ms", "on_pace_pct"):
+    for metric in stats.AB_METRICS:
         r = stats.compare(a, b, metric)
         print(f"{metric:20} A {r.get('a_median')}  B {r.get('b_median')}  diff {r.get('diff_pct')}%  -> {r['decision']}")
     log.get().record("compare", a=args.a, b=args.b)
@@ -391,7 +391,10 @@ def cmd_ab(args) -> int:
     lines = [f"# A/B {test['id']} on {m['id']}", "", test["question"], "",
              f"A = {test['a']['label']}, B = {test['b']['label']}; {args.runs} run(s) each, {args.minutes:g} min.", ""]
     results = {}
-    for metric in ("median_fps", "low1_fps", "frametime_stdev_ms", "on_pace_pct"):
+    for arm in ("a", "b"):
+        verdicts = [(r.get("floor") or {}).get("result", "void") for r in runs[arm]]
+        lines.append(f"- Floor verdicts, {arm.upper()}: " + ", ".join(verdicts))
+    for metric in stats.AB_METRICS:
         r = stats.compare(runs["a"], runs["b"], metric)
         results[metric] = r
         lines.append(f"- {metric}: A {r.get('a_median')} vs B {r.get('b_median')} ({r.get('diff_pct')}%) -> {r['decision']}")

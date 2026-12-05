@@ -274,10 +274,21 @@ def repeatability(runs: List[Dict], tolerance_pct: float = 5.0, metrics: Sequenc
     return out
 
 
+# What an A/B is judged on, the floor's late-frame share first: under a cap both arms' medians read the cap
+# (FPS 07, section 3, gap 7). late_pct comes from each run's floor block, the rest from its frames block.
+AB_METRICS = ("late_pct", "median_fps", "low1_fps", "frametime_stdev_ms", "on_pace_pct")
+LOWER_IS_BETTER = {"late_pct", "frametime_stdev_ms"}
+
+
+def _run_value(r: Dict, metric: str):
+    block = r.get("floor") if metric == "late_pct" else r.get("frames")
+    return (block or {}).get(metric)
+
+
 def compare(a_runs: List[Dict], b_runs: List[Dict], metric: str = "median_fps") -> Dict:
-    """Compares two arms by their per-run values (each run's summary 'frames' block)."""
-    av = [r["frames"][metric] for r in a_runs if r.get("frames", {}).get(metric) is not None]
-    bv = [r["frames"][metric] for r in b_runs if r.get("frames", {}).get(metric) is not None]
+    """Compares two arms by their per-run values. Higher wins, except for LOWER_IS_BETTER metrics."""
+    av = [_run_value(r, metric) for r in a_runs if _run_value(r, metric) is not None]
+    bv = [_run_value(r, metric) for r in b_runs if _run_value(r, metric) is not None]
     if not av or not bv:
         return {"decision": "not enough runs with frames", "a": av, "b": bv}
     am, bm = statistics.median(av), statistics.median(bv)
@@ -289,7 +300,7 @@ def compare(a_runs: List[Dict], b_runs: List[Dict], metric: str = "median_fps") 
     diff = bm - am
     pct = 100.0 * diff / am if am else 0.0
     if abs(pct) > 5 and abs(diff) > spread:
-        decision = "B wins" if diff > 0 else "A wins"
+        decision = "B wins" if (diff > 0) != (metric in LOWER_IS_BETTER) else "A wins"
     else:
         decision = "no clear difference (within 5% or within run-to-run spread)"
     if len(av) < 3 or len(bv) < 3:
