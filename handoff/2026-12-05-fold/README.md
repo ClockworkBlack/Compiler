@@ -51,6 +51,8 @@ Named A2 because it repeats run A; the proof plan's run F is the cave-walls test
 
 Before every run: restart the phone (MemAvailable 8,000 MiB or more: the 14:47 check read 7,197); `python3 kit/f7.py heat wait --headroom 0.55`; unplugged, open, out of its case; one run a cool session.
 
+**proton-11.0-3 checked (5 Dec, chain D22.31, L22.10):** GameNative's newest 11.0-3 tag carries #142, and F7 Wine's 12 patches apply to it but for one diagnostic line each in 0002, 0004 and 0007. C13.1 stands: the lean build on `63a44331fa`, 11.0-3 only as an anti-cheat test build.
+
 **The queue's eight smallest slices (5 Dec):** folded into link 22 (D22.24–D22.30, L22.8, L22.9, O22.6, M22.3) and marked folded in their files (not deleted, at the owner's word); their sections have left the queue. 138 slices remain; take the smallest first (`STAGED.json`, each slice's line count).
 
 **STATE.md's budget (5 Dec, the owner's question):** kept at 32 KiB. Instead the doctor line, F7 Wine, GameNative F7, Kit and open item 5 were cut to status and next step (29.6 KB, about 3 KB free); the detail is in `kit/wine/README.md`, `kit/gamenative/README.md`, `kit/README.md`, FPS 07 section 3 and chain links 10, 16 and 20. When a fact changes, put the detail there and one line in STATE.md.

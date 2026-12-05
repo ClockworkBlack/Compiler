@@ -25,6 +25,7 @@ Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every ses
 | `kit/f7kit/stats.py` `compare()`; `cli.py` `ab`, `compare` | Decided on medians; the larger frame-time spread "won" | Lead with the late-frame share; lower wins for late frames and spread (FPS 07, gap 7) |
 | `kit/f7kit/doctor.py`; `research/fps/07` (gap 6) | `doctor` took none of section 4's reads 2, 4–7; game mode for GameNative only | Takes them, game modes for each back end |
 | `kit/f7kit/bench.py`; `research/fps/07` (gap 8) | `MemAvailable` at start and end only; one refresh warning; no exit record; no timestats | Per sample; every refresh change; `exit-info` at the end; timestats every 5 minutes |
+| `research/STATE.md` (open item 6) | The proton-11.0-3 tags unread for our patches | Read: #142 in, all but three diagnostic hunks apply; the base stays `63a44331fa` (chain D22.31) |
 | `research/STATE.md` (The GPU: Samsung's kernel source; open item 13, test 2) | The phone "most likely" runs revision 2 [inferred]; test 2 open | `gpu_model` reads `Adreno830v2` (chain D20.11); test 2 answered |
 | `research/STATE.md` (open item 8) | Cool-down, the cooler and the outdoor GPU work unmeasured; "proof-plan run E" still to run | Each measured once (chain D20.5, D20.7) |
 | `research/STATE.md` (open item 4) | Wine 12.0-rc1 "set for Friday 4 Dec" (future) | Past: whether it came is read in the source pool |
