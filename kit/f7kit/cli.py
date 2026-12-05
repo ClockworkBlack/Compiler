@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from pathlib import Path
+import datetime
 import json
 import os
 import random
@@ -11,7 +13,7 @@ import sys
 import time
 from typing import Dict, List, Optional
 
-from . import (__version__, bench, chain, chainindex, inbox, plan, prep, classify, doctor, heat, heatlog, importer, ladder,
+from . import (__version__, bench, chain, chainindex, fold, inbox, plan, prep, classify, doctor, heat, heatlog, importer, ladder,
                library, log,
                manifest, maps,
                nfl, recall, routes, sources, stats, thermal, verify, watch, winediag)
@@ -711,6 +713,11 @@ def cmd_chain(args) -> int:
         print("\n\n".join(chain.render_link(c, n, width) for n in numbers))
     elif args.action == "show":
         staged = [t.upper() for t in terms if prep.STAGED_ID.match(t.upper())]
+        went = fold.folded_map(c.root or c.folder.parent) if staged else {}
+        for i in [i for i in staged if i in went and not any(s.id == i for s in c.staged())]:
+            print(f"{i} was folded into the chain as {went[i]} (chain-inbox/FOLDED.tsv)")
+            terms = [went[i] if t.upper() == i else t for t in terms]
+            staged.remove(i)
         unknown = [i for i in staged if not any(s.id == i for s in c.staged())]
         if unknown:
             raise ManifestError(f"{', '.join(unknown)}: not staged in chain-inbox/ (find one with: chain find <words>)")
@@ -798,6 +805,24 @@ def cmd_chain(args) -> int:
             print("\nOut of date (run: chain index --write): " + ", ".join(stale))
             return 1
         print("\nEvery CHAIN-INDEX.md is current.")
+    elif args.action == "fold":
+        root = c.root or c.folder.parent
+        files = [Path(t) for t in terms]
+        if not files:
+            raise ManifestError("chain fold FILE.jsonl ...: name the decision files (chain-inbox/README.md, the protocol)")
+        try:
+            res = fold.fold(root, files, args.date or datetime.date.today().isoformat(), write=args.write)
+        except (ValueError, KeyError) as e:
+            raise ManifestError(f"chain fold: {e}")
+        for p_ in res.problems:
+            print(f"problem: {p_}")
+        for sid, why in res.holds:
+            print(f"held back: {sid}: {why}")
+        print(("written: " if args.write else "would write (add --write): ") + res.summary())
+        if args.write:
+            print("Now: chain check (it names lines that still rest on a replaced line), chain index --write, "
+                  "chain prep, chain inbox --write, chain plan --write, the tests.")
+        return 1 if res.problems else 0
     elif args.action == "page":
         numbers = link_numbers()
         if args.write and not numbers:
@@ -1243,7 +1268,7 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("action", nargs="?", default="list",
                     choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
                              "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue",
-                             "inbox", "prep", "audit", "plan", "page", "recall", "verify"],
+                             "inbox", "prep", "audit", "plan", "page", "recall", "verify", "fold"],
                     help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
                          "read ID: only the report sections its Source cites. trace ID: the line and everything it "
                          "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
@@ -1269,6 +1294,7 @@ def build_parser() -> argparse.ArgumentParser:
                          "link's pages, their room and the lines they hold (page LINK --write: open the link's "
                          "next page, with the first page's tables and no lines, and add it to the first page's "
                          "Pages table)")
+    ch.add_argument("--date", help="fold: the date to record in chain-inbox/FOLDED.tsv (default today)")
     ch.add_argument("--write", action="store_true", help="index: write every folder's CHAIN-INDEX.md again; "
                                                          "inbox, plan: write their file; page: open the next page")
     ch.add_argument("--status", help="queue: only this status (ready, needs, staged, nothing)")

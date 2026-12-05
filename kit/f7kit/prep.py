@@ -230,8 +230,10 @@ def audit(root: Path, chain: Chain, checks: bool = False) -> Dict:
                           "belongs_to": belongs, "links": links, "touches": named,
                           "from": row.get("from", row.get("needs", ""))})
     # a reference must name lines that are defined somewhere in the inbox
+    from .fold import folded_map     # fold reads this module: import it only when it is needed
+    folded = folded_map(root)
     for ref in references:
-        missing = [i for i in ref["names"] if i not in seen]
+        missing = [i for i in ref["names"] if i not in seen and i not in folded]
         if missing:
             ref["problems"].append("names staged lines that are not defined: " + ", ".join(missing))
         lines.append({"id": ", ".join(ref["names"]), "kind": "ref", "folder": ref["where"].split("/")[1],
