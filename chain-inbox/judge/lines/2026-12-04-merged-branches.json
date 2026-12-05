@@ -9,7 +9,7 @@
    "folder": "2026-12-04-merged-branches",
    "file": "chain-inbox/2026-12-04-merged-branches/README.md",
    "row": 11,
-   "data": "GameNative F7 patch 0004 (Show CD key) ran on the phone on 3 Dec and said *Could not get the CD key: CancellationException*. JavaSteam cancels a request that has had no reply from Steam for 10 s, so Steam did not answer the app: neither a key nor `Fail`. Why is not known (the app not logged on at that moment, or Steam ignoring this client)",
+   "data": "GameNative F7 patch 0004 (Show CD key) ran on the phone on 3 Dec and said *Could not get the CD key: CancellationException*. JavaSteam cancels a request after 10 s without a reply, and every pending one when the connection drops, so Steam did not answer or the connection dropped: neither a key nor `Fail`. Why is not known (the app not logged on at that moment, or Steam ignoring this client)",
    "label": "[F7]; [doc] (JavaSteam's timeout)",
    "figures": [
     {
@@ -25,7 +25,7 @@
    },
    "belongs": "link 8 (B8.2, D8.46); link 16 (D16.34: 0004 has now run)",
    "checked": "",
-   "digest": "f6acc9865914",
+   "digest": "12b236baab72",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -411,7 +411,7 @@
    "folder": "2026-12-04-merged-branches",
    "file": "chain-inbox/2026-12-04-merged-branches/README.md",
    "row": 18,
-   "data": "Samsung's server lists build `F966U1UESECZK2` (Android 17) for XAA and USC (3 Dec)",
+   "data": "Samsung's server lists build `F966U1UESECZK2` (Android 17) for XAA and USC (first read 4 Dec)",
    "label": "[vendor]",
    "figures": [],
    "source": {
@@ -422,7 +422,7 @@
    },
    "belongs": "link 10 (the update lines); STATE \"The phone\"",
    "checked": "",
-   "digest": "b6f9aaed50bf",
+   "digest": "1be7ed877fb2",
    "status": "needs a person",
    "judged": {
     "run": "47420291326",
@@ -503,9 +503,14 @@
    "folder": "2026-12-04-merged-branches",
    "file": "chain-inbox/2026-12-04-merged-branches/README.md",
    "row": 20,
-   "data": "Report 13 (measurement gaps): whether adb can read the GPU clock or its cap was never tested (the kit's \"not readable\" line came from a test fixture); whether Perfetto's `power/gpu_frequency` event exists on this kernel, and whether the phone reports measured energy, are unread",
+   "data": "Report 13 (measurement gaps): adb was refused `gpuclk` (2 Dec, D11.12; 3 Dec, RD4) but read `max_pwrlevel` and `thermal_pwrlevel` (RD4), so the kit's \"not readable\" line is that live read (report 13 said a test fixture until 4 Dec); whether Perfetto's `power/gpu_frequency` event exists on this kernel, and whether the phone reports measured energy, are unread",
    "label": "[doc]; a dash for the unread",
-   "figures": [],
+   "figures": [
+    {
+     "value": "13",
+     "unit": ""
+    }
+   ],
    "source": {
     "cell": "[13-measurement-gaps/README](../../research/13-measurement-gaps/README.md)",
     "file": "../../research/13-measurement-gaps/README.md",
@@ -514,7 +519,7 @@
    },
    "belongs": "link 11 (C11.5 says adb cannot read the clock: check it against this and against RD4 of the runs inbox, which read `gpuclk` Permission denied on 3 Dec)",
    "checked": "",
-   "digest": "832e7e607e34",
+   "digest": "a07d6696b838",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",
@@ -549,7 +554,7 @@
    "folder": "2026-12-04-merged-branches",
    "file": "chain-inbox/2026-12-04-merged-branches/README.md",
    "row": 21,
-   "data": "Report 13: report 12's \"about 20 fps at full clock\" is a lead (28–64 ms outer bound; 38–47 ms if the log's clock label lags), not a result. Its 13 proposed edits to reports 12, FPS 02 and FPS 07 are listed, not applied",
+   "data": "Report 13: report 12's \"about 20 fps at full clock\" is a lead (28–64 ms outer bound; 38–47 ms if the log's clock label lags), not a result. Its 13 proposed edits to reports 12, FPS 02 and FPS 07 are listed; items 1 and 12 were made on 5 Dec and item 13 (the kit's) is withdrawn; the rest wait",
    "label": "[inferred]",
    "figures": [
     {
@@ -575,6 +580,10 @@
     {
      "value": "47",
      "unit": "ms"
+    },
+    {
+     "value": "13",
+     "unit": ""
     }
    ],
    "source": {
@@ -585,7 +594,7 @@
    },
    "belongs": "link 5 (D5.5 and what rests on it); link 7 (D7.2)",
    "checked": "",
-   "digest": "7a9a4e993207",
+   "digest": "e0fa103fe02c",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",

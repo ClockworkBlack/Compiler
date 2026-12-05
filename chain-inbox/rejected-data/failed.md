@@ -448,7 +448,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### MD1
 
-> GameNative F7 patch 0004 (Show CD key) ran on the phone on 3 Dec and said *Could not get the CD key: CancellationException*. JavaSteam cancels a request that has had no reply from Steam for 10 s, so Steam did not answer the app: neither a key nor `Fail`. Why is not known (the app not logged on at that moment, or Steam ignoring this client)
+> GameNative F7 patch 0004 (Show CD key) ran on the phone on 3 Dec and said *Could not get the CD key: CancellationException*. JavaSteam cancels a request after 10 s without a reply, and every pending one when the connection drops, so Steam did not answer or the connection dropped: neither a key nor `Fail`. Why is not known (the app not logged on at that moment, or Steam ignoring this client)
 
 - Label: [F7]; [doc] (JavaSteam's timeout)
 - Source: `kit/gamenative/README.md` (branch `ccr-12f6ec7e-spzl8x`)
@@ -535,7 +535,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### MD10
 
-> Report 13 (measurement gaps): whether adb can read the GPU clock or its cap was never tested (the kit's "not readable" line came from a test fixture); whether Perfetto's `power/gpu_frequency` event exists on this kernel, and whether the phone reports measured energy, are unread
+> Report 13 (measurement gaps): adb was refused `gpuclk` (2 Dec, D11.12; 3 Dec, RD4) but read `max_pwrlevel` and `thermal_pwrlevel` (RD4), so the kit's "not readable" line is that live read (report 13 said a test fixture until 4 Dec); whether Perfetto's `power/gpu_frequency` event exists on this kernel, and whether the phone reports measured energy, are unread
 
 - Label: [doc]; a dash for the unread
 - Source: [13-measurement-gaps/README](../../research/13-measurement-gaps/README.md)
@@ -548,7 +548,7 @@ Lines with at least one fail from the judge, or a problem from the inbox audit, 
 
 ### MD11
 
-> Report 13: report 12's "about 20 fps at full clock" is a lead (28–64 ms outer bound; 38–47 ms if the log's clock label lags), not a result. Its 13 proposed edits to reports 12, FPS 02 and FPS 07 are listed, not applied
+> Report 13: report 12's "about 20 fps at full clock" is a lead (28–64 ms outer bound; 38–47 ms if the log's clock label lags), not a result. Its 13 proposed edits to reports 12, FPS 02 and FPS 07 are listed; items 1 and 12 were made on 5 Dec and item 13 (the kit's) is withdrawn; the rest wait
 
 - Label: [inferred]
 - Source: [13-measurement-gaps/MERGE.md](../../research/13-measurement-gaps/MERGE.md), section 3

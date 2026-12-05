@@ -1761,7 +1761,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-merged-branches-link16.md",
    "row": 18,
-   "data": "In JavaSteam, a `CancellationException` from `SteamApps.getLegacyGameKey` is a job that Steam did not answer within 10 s (`AsyncJobSingle.setFailed` cancels it on timeout); a refusal from Steam would read `Fail`. So 0004's first run says nothing about the key",
+   "data": "In JavaSteam, a `CancellationException` from `SteamApps.getLegacyGameKey` is a job that Steam did not answer within 10 s, or one pending when the connection dropped (`AsyncJobSingle.setFailed` cancels it on timeout, and a disconnect cancels every pending job); a refusal from Steam would read `Fail`. So 0004's first run says nothing about the key",
    "label": "[doc]",
    "figures": [
     {
@@ -1777,7 +1777,7 @@
    },
    "belongs": "link 8: refines D8.46 and B8.2's expected *Steam answered Fail*; the dialog has no message for a timeout",
    "checked": "report",
-   "digest": "281be9a4e164",
+   "digest": "db26b14a38bb",
    "status": "not graded",
    "judged": null
   },

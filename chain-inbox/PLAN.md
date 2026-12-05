@@ -9,7 +9,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | Page | Bytes | Budget | Free | |
 |---|---|---|---|---|
 | `README.md` | 13,119 | 14,336 | 1,217 |  |
-| `01-routes.md` | 54,146 | 57,344 | 3,198 |  |
+| `01-routes.md` | 54,144 | 57,344 | 3,200 |  |
 | `01-routes.2.md` | 571 | 57,344 | 56,773 |  |
 | `02-recompiled-ports.md` | 40,181 | 57,344 | 17,163 |  |
 | `03-ocarina-runner.md` | 50,205 | 57,344 | 7,139 |  |
@@ -19,7 +19,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `05-heat.md` | 57,328 | 57,344 | 16 | **full** |
 | `05-heat.2.md` | 840 | 57,344 | 56,504 |  |
 | `06-ocarina-picture-and-build.md` | 45,693 | 57,344 | 11,651 |  |
-| `07-thirty-fps-floor.md` | 57,339 | 57,344 | 5 | **full** |
+| `07-thirty-fps-floor.md` | 57,332 | 57,344 | 12 | **full** |
 | `07-thirty-fps-floor.2.md` | 968 | 57,344 | 56,376 |  |
 | `08-gta-v-on-the-phone.md` | 56,989 | 57,344 | 355 | **full** |
 | `08-gta-v-on-the-phone.2.md` | 1,005 | 57,344 | 56,339 |  |
@@ -35,7 +35,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `14-dxvk.md` | 57,336 | 57,344 | 8 | **full** |
 | `14-dxvk.2.md` | 1,005 | 57,344 | 56,339 |  |
 | `15-vkd3d-proton.md` | 57,334 | 57,344 | 10 | **full** |
-| `15-vkd3d-proton.2.md` | 1,004 | 57,344 | 56,340 |  |
+| `15-vkd3d-proton.2.md` | 1,993 | 57,344 | 55,351 |  |
 | `16-gamenative-app.md` | 57,227 | 57,344 | 117 | **full** |
 | `16-gamenative-app.2.md` | 1,956 | 57,344 | 55,388 |  |
 | `17-gamenative-settings.md` | 57,327 | 57,344 | 17 | **full** |
@@ -51,13 +51,13 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 | Link | Waiting | Data · logic · open | From | Room left | Pages to add | Own lines contested |
 |---|---|---|---|---|---|---|
-| 1 | 77 | 58 · 14 · 4 | 2026-12-04-queue-labels (55), 2026-12-04-queue (14), 2026-12-05-exam (7) | 59,971 B | - | D1.1, D1.2, D1.3, D1.4, D1.5, D1.6, D1.8, D1.9 … |
+| 1 | 77 | 58 · 14 · 4 | 2026-12-04-queue-labels (55), 2026-12-04-queue (14), 2026-12-05-exam (7) | 59,973 B | - | D1.1, D1.2, D1.3, D1.4, D1.5, D1.6, D1.8, D1.9 … |
 | 2 | 87 | 74 · 9 · 3 | 2026-12-04-queue-labels (60), 2026-12-04-queue (24), 2026-12-05-exam (2) | 17,163 B | 1 | D2.1, D2.2, D2.3, D2.4, D2.5, D2.6, D2.7, D2.8 … |
 | 3 | 163 | 132 · 24 · 6 | 2026-12-04-queue-labels (135), 2026-12-04-queue (25), 2026-12-05-exam (3) | 63,889 B | 1 | D3.1, D3.4, D3.5, D3.7, D3.8, D3.9, D3.10, D3.11 … |
 | 4 | 81 | 65 · 12 · 2 | 2026-12-04-queue-labels (41), 2026-12-04-queue (34), 2026-12-04-gemini-measurement-gaps (3) | 56,566 B | - | D4.1, D4.2, D4.4, D4.5, D4.11, D4.13, D4.14, D4.23 … |
 | 5 | 805 | 554 · 155 · 71 | 2026-12-04-queue-labels (366), 2026-12-04-queue (149), 2026-12-04-gemini-research (72) | 56,520 B | 6 | D5.1, D5.2, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9 … |
 | 6 | 138 | 108 · 23 · 6 | 2026-12-04-queue-labels (105), 2026-12-04-queue (17), 2026-12-05-exam (9) | 11,651 B | 2 | D6.1, D6.2, D6.4, D6.5, D6.6, D6.8, D6.9, D6.10 … |
-| 7 | 537 | 379 · 109 · 38 | 2026-12-04-queue-labels (255), 2026-12-04-queue (135), 2026-12-04-gemini-research (32) | 56,381 B | 4 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.6, D7.7, D7.8 … |
+| 7 | 537 | 379 · 109 · 38 | 2026-12-04-queue-labels (255), 2026-12-04-queue (135), 2026-12-04-gemini-research (32) | 56,388 B | 4 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.6, D7.7, D7.8 … |
 | 8 | 135 | 91 · 34 · 10 | 2026-12-04-queue (78), 2026-12-04-queue-labels (32), 2026-12-05-exam (13) | 56,694 B | 1 | D8.1, D8.2, D8.4, D8.5, D8.9, D8.10, D8.12, D8.14 … |
 | 9 | 109 | 64 · 30 · 10 | 2026-12-04-queue-labels (32), 2026-12-04-queue (30), 2026-12-05-expert-measurement-gaps (11) | 36,700 B | 1 | O9.1, O9.2, O9.3, O9.4, O9.5, O9.6, O9.7, O9.8 … |
 | 10 | 439 | 357 · 45 · 33 | 2026-12-04-queue-labels (225), 2026-12-04-queue (94), 2026-12-04-gemini-research (37) | 56,364 B | 3 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.10, D10.11, D10.12 … |
@@ -65,7 +65,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 12 | 871 | 745 · 90 · 35 | 2026-12-04-queue (601), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (94) | 56,333 B | 5 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
 | 13 | 567 | 471 · 69 · 27 | 2026-12-04-queue (486), 2026-12-04-queue-labels (50), 2026-12-05-gemini-b-c-checked (12) | 56,337 B | 4 | D13.1, D13.2, D13.3, D13.5, D13.9, D13.10, D13.12, D13.14 … |
 | 14 | 696 | 572 · 89 · 33 | 2026-12-04-queue (638), 2026-12-04-queue-labels (24), 2026-12-05-gemini-b-c-checked (19) | 56,347 B | 5 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
-| 15 | 145 | 100 · 38 · 6 | 2026-12-04-queue (92), 2026-12-04-queue-labels (30), 2026-12-05-exam (12) | 56,350 B | 1 | D15.1, D15.2, D15.3, D15.4, D15.5, D15.6, D15.7, D15.8 … |
+| 15 | 145 | 100 · 38 · 6 | 2026-12-04-queue (92), 2026-12-04-queue-labels (30), 2026-12-05-exam (12) | 55,361 B | 1 | D15.1, D15.2, D15.3, D15.4, D15.5, D15.6, D15.7, D15.8 … |
 | 16 | 105 | 85 · 18 · 1 | 2026-12-04-queue (50), 2026-12-04-queue-labels (36), 2026-12-05-exam (7) | 55,505 B | - | D16.1, D16.2, D16.3, D16.4, D16.5, D16.7, D16.8, D16.9 … |
 | 17 | 172 | 136 · 30 · 4 | 2026-12-04-queue (120), 2026-12-04-queue-labels (40), 2026-12-05-exam (8) | 56,333 B | 1 | D17.1, D17.2, D17.3, D17.5, D17.6, D17.7, D17.8, D17.9 … |
 | 18 | 466 | 380 · 66 · 18 | 2026-12-04-queue-labels (287), 2026-12-04-queue (114), 2026-12-05-exam (18) | 56,338 B | 4 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.9, D18.10, D18.11 … |

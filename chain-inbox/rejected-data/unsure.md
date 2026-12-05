@@ -165,7 +165,7 @@ Lines on which the judge could not tell on at least one question and failed none
 
 ### MD8
 
-> Samsung's server lists build `F966U1UESECZK2` (Android 17) for XAA and USC (3 Dec)
+> Samsung's server lists build `F966U1UESECZK2` (Android 17) for XAA and USC (first read 4 Dec)
 
 - Label: [vendor]
 - Source: [pool](../../research/pool/README.md)

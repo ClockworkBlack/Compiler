@@ -48,7 +48,7 @@ This study did not edit reports 12, FPS 02 or FPS 07, or the kit. Each edit belo
 | 10 | `research/fps/07-proving-a-30-fps-floor.md` section 1 | Strict: at most 1 % late in every minute | Add: passes reliably only at a true late share of about 0.5 %; count late events too | `error-bars-39` |
 | 11 | `research/fps/07-…md` section 2 (line 65) | Perfetto is not usable for these games | Only FrameTimeline is not; the GPU clock, CPU clock, heat and battery sources are, and are untried | `gpu-clock-01` to `-11` |
 | 12 | `research/fps/07-…md` section 5 | Three runs per arm | Four per arm, alternated A B B A, or six pairs | `error-bars-46` |
-| 13 | `kit/README.md` symptom table; the warning in `kit/f7kit/bench.py` | This firmware does not let adb read the GPU clock | "adb could not read the GPU clock in this run". It has not been tested on the Fold 7 | `gpu-clock-22` |
+| 13 | `kit/README.md` symptom table; the warning in `kit/f7kit/bench.py` | This firmware does not let adb read the GPU clock | *Withdrawn 5 Dec 2026:* it was tested: `f7 doctor` was refused `gpuclk` on 2 and 3 Dec (chain D11.12; inbox RD4), so the kit's line stands. Was: "adb could not read the GPU clock in this run". It has not been tested on the Fold 7 | `gpu-clock-22` |
 
 Kit work this report asks for (none done here; all 153 tests are untouched):
 
@@ -61,7 +61,7 @@ Kit work this report asks for (none done here; all 153 tests are untouched):
 
 Under "The phone", in "Not read yet", after the existing list:
 
-> Also unread (report 13): whether adb can read the GPU clock or its cap at all (never tested; the kit's "not readable" line came from a test fixture), whether Perfetto's `power/gpu_frequency` event exists on this kernel, and whether the phone reports any measured energy (`dumpsys batterystats --measured-energy`).
+> Also unread (report 13): whether Perfetto's `power/gpu_frequency` event exists on this kernel, and whether the phone reports any measured energy (`dumpsys batterystats --measured-energy`).
 
 Open item 1, appended:
 
@@ -73,7 +73,7 @@ Open item 5, appended:
 
 New open item 10:
 
-> **Report 13's corrections to reports 12, FPS 02 and FPS 07** are listed, not applied: `research/13-measurement-gaps/MERGE.md`, section 3 (13 edits). The main one: report 12's "about 20 fps at full clock" is a lead (28–64 ms outer bound), not a result.
+> **Report 13's corrections to reports 12, FPS 02 and FPS 07** are listed: `research/13-measurement-gaps/MERGE.md`, section 3 (13 edits; items 1 and 12 were made on 5 Dec and item 13 is withdrawn). The main one: report 12's "about 20 fps at full clock" is a lead (28–64 ms outer bound), not a result.
 
 ## 5. Check before merging
 

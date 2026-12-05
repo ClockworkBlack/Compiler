@@ -10,7 +10,7 @@
    "file": "chain-inbox/2026-12-04-upstream-check-and-fixes/README.md",
    "row": 13,
    "data": "Banana Native issue #683 (opened 26 Nov, closed 30 Nov 2026): on a host-DCVS kernel the KGSL floor applies in every game since the KGSL filter, and `DM_VK_GPU_FLOOR_AUTO=1` does not help there, because the span it judges includes the recording, so it stays at 100 %. Checked at the source.",
-   "label": "[doc]; [8E] (the players' phones in the issue)",
+   "label": "[doc]; [8E] (REDMAGIC Astra, Turnip V39)",
    "figures": [
     {
      "value": "26",
@@ -33,7 +33,7 @@
    },
    "belongs": "Link 18: D18.46 (patch 0005 assumed the span would fall below the period in light play), L18.7",
    "checked": "",
-   "digest": "1cac659ff7dc",
+   "digest": "3f3b0f0b2194",
    "status": "not graded",
    "judged": null
   },
@@ -139,8 +139,8 @@
    "folder": "2026-12-04-upstream-check-and-fixes",
    "file": "chain-inbox/2026-12-04-upstream-check-and-fixes/README.md",
    "row": 17,
-   "data": "Banana Native issue #820 (open, 3 Dec): on an Adreno 840 the replay's `sets: walk` cost rose from 1.3 to 7.7–8.5 µs a draw. The Fold 7's runs read a median 0.38 µs a draw (run A, 492 lines, at most 2.65) and 0.37 (run E, 400 lines), so the F7 build does not have that rise. Checked at the source and in the logs.",
-   "label": "[other] (Adreno 840); [F7]",
+   "data": "Banana Native issue #820 (open, 3 Dec): on an Adreno 840 the replay's `sets: walk` cost rose from 1.3 to 7.7–8.5 µs a draw. The Fold 7's runs read a median 0.38 µs a draw (run A, 492 lines, at most 2.65) and 0.37 (run E, 400 lines), so Ocarina on the F7 build shows no such rise, though the build carries `DM_VK_RD_GW=1` (patch 0008), which #820's comments of 4 Dec blame for it, also on an Adreno 830 (OnePlus Pad 3, Turnip: 4.56 µs a draw, 0.62 with it off). Checked at the source and in the logs.",
+   "label": "[other] (Adreno 840); [8E] (OnePlus Pad 3); [F7]",
    "figures": [
     {
      "value": "1.3",
@@ -173,6 +173,14 @@
     {
      "value": "400",
      "unit": ""
+    },
+    {
+     "value": "4.56",
+     "unit": "µs"
+    },
+    {
+     "value": "0.62",
+     "unit": ""
     }
    ],
    "source": {
@@ -183,7 +191,7 @@
    },
    "belongs": "Link 18",
    "checked": "",
-   "digest": "5eb759168f31",
+   "digest": "efd24b80a9dd",
    "status": "not graded",
    "judged": null
   },
@@ -430,7 +438,7 @@
    "folder": "2026-12-04-upstream-check-and-fixes",
    "file": "chain-inbox/2026-12-04-upstream-check-and-fixes/README.md",
    "row": 26,
-   "data": "A restart left 4,706 MiB in compressed swap (RD7), and the 3–4 Dec sessions began at 2.9–4.7 GiB (RD24, RD37), so `f7 heat check`'s 4,000 MiB mark failed a rested phone with advice (restart) that did not clear it. The doctor of 3 Dec read `thermal_pwrlevel` over adb where `gpuclk` was denied (RD4).",
+   "data": "A restart left 4,706 MiB in compressed swap (RD7), and the 3–4 Dec sessions began at 2.9–3.9 GiB (RD24, RD37; run A's after closing the other apps), so `f7 heat check`'s 4,000 MiB mark failed a restarted phone with advice (restart) that did not clear it (since the merge of 5 Dec it says close the other apps). The doctor of 3 Dec read `thermal_pwrlevel` over adb where `gpuclk` was denied (RD4).",
    "label": "[F7]",
    "figures": [
     {
@@ -442,7 +450,7 @@
      "unit": ""
     },
     {
-     "value": "4.7",
+     "value": "3.9",
      "unit": "GiB"
     },
     {
@@ -458,7 +466,7 @@
    },
    "belongs": "Link 11: C11.5, B11.1",
    "checked": "",
-   "digest": "d2d363d2c283",
+   "digest": "90fb9ac0af2d",
    "status": "not graded",
    "judged": null
   }

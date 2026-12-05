@@ -100,7 +100,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | GRD12 | `chain-inbox/2026-12-04-grading/README.md:22` | touches D5.18: compare before folding in |
 | MD1 | `chain-inbox/2026-12-04-merged-branches/README.md:11` | touches B8.2, D16.34, D8.46: compare before folding in |
 | MD2 | `chain-inbox/2026-12-04-merged-branches/README.md:12` | touches C8.6: compare before folding in |
-| MD10 | `chain-inbox/2026-12-04-merged-branches/README.md:20` | touches C11.5: compare before folding in |
+| MD10 | `chain-inbox/2026-12-04-merged-branches/README.md:20` | touches C11.5, D11.12: compare before folding in |
 | MD11 | `chain-inbox/2026-12-04-merged-branches/README.md:21` | touches D5.5, D7.2: compare before folding in |
 | MD12 | `chain-inbox/2026-12-04-merged-branches/README.md:22` | touches C7.6: compare before folding in |
 | QAD1 | `chain-inbox/2026-12-04-queue/chain-inbox-2026-12-04-fold7-runs-link5.md:22` | touches D5.14, D5.18, D5.38, O9.1: compare before folding in |

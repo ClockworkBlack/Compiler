@@ -177,7 +177,7 @@ GTA V Legacy stops at Rockstar's *Activation Code* screen on the Fold 7, and thr
 
 **Must have:**
 
-1. **The CancellationException means Steam did not answer within 10 s. It says nothing about the key.** [F7] The dialog's text is from the 3 Dec run. [doc] JavaSteam's `AsyncJobSingle.setFailed` cancels a request that has had no reply for 10 s.
+1. **The CancellationException means Steam did not answer within 10 s, or the connection dropped. It says nothing about the key.** [F7] The dialog's text is from the 3 Dec run. [doc] JavaSteam's `AsyncJobSingle.setFailed` cancels a request that has had no reply for 10 s, and a disconnect cancels every pending one (`SteamClient.onClientDisconnected`; added 5 Dec 2026).
    - Each other outcome has its own message in the patch:
      - a refusal reads *Steam answered Fail* (`error("Steam answered ${callback.result}")`);
      - no Steam service reads *Steam is not connected*;
