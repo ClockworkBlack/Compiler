@@ -17,11 +17,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** The source pool's findings, staged for the chain
-- **Labels used:** [doc] [vendor]
+- **Labels used:** [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
 
 ### pool.json
 
 - **Title:** JSON object: `written_by`, `lines`
-- **Labels used:** [doc] [vendor]
+- **Labels used:** [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
