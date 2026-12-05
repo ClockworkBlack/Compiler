@@ -239,6 +239,14 @@ class RunTest(Sandbox):
         runs = json.loads((self.tmp / "chain-inbox/judge/runs.json").read_text(encoding="utf-8"))["runs"]
         self.assertEqual(len(runs), 1)
 
+    def test_a_model_the_service_does_not_offer_stops_the_run_at_once(self):
+        gone = judge.Reply(ok=False, error="cli", message='Execution failed: Model "gpt-6-luna" is not available.')
+        fb = judge.FakeBackend(replies=[gone] * 50)
+        rec = self.run_judge(fb)
+        self.assertEqual(len(fb.prompts), 1)
+        self.assertIn("the model gpt-6-luna is not available", rec["stopped"])
+        self.assertFalse(rec["gate"])
+
     def test_a_bad_reply_is_retried_once_then_cannot_tell(self):
         items = [judge.Item(id="X1", data="d", label="[doc]", source_text="s", candidates=[])]
         log = judge.Log(self.tmp, "r", "fake")
@@ -414,7 +422,29 @@ class PrecisionTest(Sandbox):
         self.assertIn("that is not a Fold 7", rules)
         self.assertIn("(even when the line says whose: that is [F7-other])", rules)
         self.assertIn("says nothing by itself about where it came from", rules)
-        self.assertEqual(judge.PROMPT_VERSION, "j7")
+        self.assertIn("never pass and never fail, whatever the label", rules)
+        self.assertIn("its own tables, lists, plans and findings are not documentation", rules)
+        self.assertIn("research/12-fold7-heat-fix/logs/", rules)
+        self.assertIn("a line the chain does not cover yet passes", rules)
+        self.assertIn("never another item's", rules)
+        self.assertEqual(judge.PROMPT_VERSION, "j8")
+
+    def test_doc_on_a_bare_hardware_table_is_doubted(self):
+        from f7kit import linechecks
+        table = ("| GPU step | DDR request | About |\n|---|---|---|\n| 734 MHz | 3,187 | 51 GB/s |\n"
+                 "| 607–660 MHz | 2,092 | 34 GB/s |")
+        line = "At GPU steps of 607–660 MHz the memory bus gives about 34 GB/s"
+        self.assertEqual(linechecks.check(line, "[doc]", table, [])["label"][0], "veto")
+        # the same rows, read from a named document or code, are left to the judge
+        for named in ("Read from the kernel's devicetree:\n" + table, table + "\n| from `a8xx.dtsi` | | |",
+                      "Samsung's specification page:\n" + table):
+            self.assertEqual(linechecks.check(line, "[doc]", named, [])["label"][0], "", named[:30])
+        # prose, another label, or a figure with no hardware unit: not this check's case
+        self.assertEqual(linechecks.check(line, "[doc]", "At 607–660 MHz the bus gives about 34 GB/s.", [])["label"][0],
+                         "")
+        self.assertEqual(linechecks.check(line, "[inferred]", table, [])["label"][0], "")
+        self.assertEqual(linechecks.check("Mesa 26.1.0 has 39 names", "[doc]", "| Mesa | 26.1.0 | 39 |", [])["label"][0],
+                         "")
 
     def test_combine(self):
         from f7kit.linechecks import combine

@@ -43,7 +43,7 @@ from .observe import Held, Overrun, Stop  # noqa: F401  (Stop is judge.Stop to t
 VERDICTS = ("label", "one_fact", "faithful", "chain")
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 ANSWERS = (PASS, FAIL, UNSURE)
-PROMPT_VERSION = "j7"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed;
+PROMPT_VERSION = "j8"          # j1: one fact too strict; j2: label assumed the Fold 7; j3: stale "untested" lines passed;
                                # j4: the source cell given; j5: named devices count with their chip, an excerpt without
                                # the figure cannot show its origin, and the chain question first asks "the same thing?";
                                # j6 (5 Dec): [F7] fits another person's Fold 7 when the line says whose (the chain's rule,
@@ -53,7 +53,10 @@ PROMPT_VERSION = "j7"          # j1: one fact too strict; j2: label assumed the 
                                # j6 run's misses (5 Dec): a bare hardware table is cannot tell, never fail, even as
                                # [doc]; [doc] fits whatever an excerpt reads in a named document; each item alone; the
                                # chain question takes the device from the line's words, then its label, and passes a
-                               # line no candidate gives the quantity of
+                               # line no candidate gives the quantity of; j8 (5 Dec), from the j7 run's false passes
+                               # (U44, U45 in training): the report holding the excerpt is not documentation, so its
+                               # own table is not [doc]; and "the phone", its stored logs, f7 doctor and the project's
+                               # probes are the owner's Fold 7 (B17, B70 in training read them as unknown)
 DEFAULT_MODEL = "auto"           # no model forced: the service picks (the only choice on Copilot Free)
 GATE = 0.90                      # agreement needed on the test split, per verdict
 PROCEDURE = "p2"            # p1: one answer; p2: two answers for a pass, then the script checks (4 Dec)
@@ -91,7 +94,9 @@ label must say whose (naming the record counts). [8E] another device with the Fo
 hardware, the newer 8 Elite Gen 5 (Adreno 840) included; [doc] source code or documentation; [vendor] a maker's \
 claim; [report] someone else's report or test; [inferred] worked out, not measured; [lead] an unchecked lead; "-" a \
 line that records missing data. A named device counts with its known chip. A line with several labels: each must \
-fit the part it names. A figure the excerpt ties to the owner's phone, its logs or the owner's runs is [F7]; so is a \
+fit the part it names. In this project "the phone", "this phone", "the phone's own" and "the owner's phone" mean \
+the owner's Fold 7, and so do its stored logs (any file under research/12-fold7-heat-fix/logs/), `f7 doctor` and \
+the project's own probes and runs: a figure the excerpt or the source cell ties to any of these is [F7], and so is a \
 figure read from a log file or record the source names as the owner's Fold 7's. pass: the excerpt ties the figure to \
 the label's origin. fail: the excerpt ties the figure to another origin: [F7] on another person's Fold 7's figure \
 (even when the line says whose: that is [F7-other]), [F7-other] on the owner's phone's figure, [8E] on a Fold 7's \
@@ -102,10 +107,12 @@ report says nothing by itself about where it came from: for a figure about hardw
 bandwidth, power, temperature, frame rate, timing, capacity, a version a device runs) the excerpt must name the \
 device it ran on or the document it was read in, or show the working; when it names none of these, the label \
 verdict is cannot tell, never pass and never fail, whatever the label: a hardware figure can come from a document \
-(a kernel source, a datasheet), so even [doc] is unshown there, not wrong. [doc] fits whatever the excerpt reads in \
-a document or code it names (a quote, a release page, a game note, a source file), and a claim about what code or a \
-document itself says or does (a project's code, commits, settings, release notes, calendar, licence) shows its \
-origin by its subject. Also cannot \
+(a kernel source, a datasheet), so even [doc] is unshown there, not wrong. The report or note the excerpt comes \
+from (the source cell) is only where the line was read, never the origin of its figure: its own tables, lists, plans \
+and findings are not documentation. [doc] fits a figure the excerpt says was read in some code or document (a quote \
+from it, a release page, a game note, a kernel source, a datasheet, a file of a project's code), and a claim about \
+what code or a document itself says or does (a project's code, commits, settings, release notes, calendar, licence) \
+shows its origin by its subject. Also cannot \
 tell when the excerpt does not hold the line's figure or finding at all, even if the line names a device or source.
 one_fact - from the line alone. pass: the line makes one claim: one quantity, finding or state, together with the \
 device, conditions, date, source and the figures that belong to that claim (a range, a pair measured together, a \
@@ -303,6 +310,11 @@ def _token_fields(obj, out: Optional[Dict[str, int]] = None) -> Dict[str, int]:
         for v in obj:
             _token_fields(v, out)
     return out
+
+
+# The service's answer to a model name it does not offer (Copilot CLI 1.0.121, 5 Dec 2026: "Execution failed: Model
+# "gpt-6-luna" is not available."; the names in its usage records are not all names it takes)
+MODEL_GONE = re.compile(r'Model "([^"]+)" is not available')
 
 
 class FakeBackend:
@@ -735,6 +747,12 @@ def call_batch(batch: List[Item], backend, log: Log, budget: Budget, s: Settings
             log.append("errors", {"run": log.run_id, "at": now(), "kind": status, "call": log.n_calls,
                                   "items": ids, "message": problem, "done": "stopped the run; the next run resumes"})
             raise Stop(status)
+        gone = MODEL_GONE.search(problem or "")
+        if gone:                     # every request would fail the same way: stop at the first
+            log.append("errors", {"run": log.run_id, "at": now(), "kind": "model", "call": log.n_calls,
+                                  "items": ids, "message": problem,
+                                  "done": "stopped the run: the service does not offer this model by that name"})
+            raise Stop(f"the model {gone.group(1)} is not available")
         if status == "timeout":
             log.append("errors", {"run": log.run_id, "at": now(), "kind": "timeout", "call": log.n_calls,
                                   "items": ids, "message": problem,
