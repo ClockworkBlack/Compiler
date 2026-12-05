@@ -357,7 +357,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Stale statements fixed on 4 December 2026: the upstream check, build 5 and three kit fixes | **not cited yet** |
+| Stale statements fixed on 4 December 2026: the staged lines that touch L11.3 and D10.51 | **not cited yet** |
 | Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | **not cited yet** |
 | Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | **not cited yet** |
 | Stale statements fixed on 3 December 2026: the kit's tests on Windows | **not cited yet** |

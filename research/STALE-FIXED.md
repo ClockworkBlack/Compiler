@@ -207,6 +207,17 @@ Upstream trackers and source read on 4 Dec ([chain-inbox/2026-12-04-upstream-che
 | `kit/gamenative/upstream-report-gta5-activation.md`, `kit/gamenative/README.md`, `research/README.md`, chain B8.3 | Two issues ready to file on GameNative's GitHub issue page | GameNative closes GitHub issues and asks for reports on Discord (UD9) |
 | chain D18.46 | Patch 0005's floor (builds 3 and 4) | The same, marked out of the build since 4 Dec, for PR #710 |
 
+## Stale statements fixed on 4 December 2026: the staged lines that touch L11.3 and D10.51
+
+The audit of `chain-inbox/` flagged SD2 (touches L11.3) and SD8 (touches D10.51). Compared at the logs and at Samsung's limiter table; staged lines only, nothing in `chain/` changed.
+
+| File | Said | Now |
+|---|---|---|
+| `chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md` (SD2, SL2) | GPU cycles a frame are "the same at every clock"; the village's per-window spread 49–72 M; SL2 "confirms and narrows L11.3" | Within one run and scene the cycles rise 4–8 % from the lowest GPU step to the highest (GPU time about as the 0.75–0.9 power of the clock); spread 48–72 M; L11.3's dense 38–45 ms is 8 % short of the 48.6 ms measured at 1,200 MHz, and its frame rates hold only as the GPU's limit (the host set 12 fps) |
+| the same file (SD8, SL5) | One CPU cap pair a headroom bin, from per-column medians, run A's 0.85–0.95 bin at 2,572 / 2,544; the village "read 1,200 in 85 windows" at 0.85–0.95 | The real pairs a bin (8–12 in each large bin, spanning 11–14 table rows); 2,572 / 2,544 was the mean of two windows, not a logged pair or a row; 1,200 in 66 of 85 |
+| the same file (SO4) | Dense views "within about 8 % of the top" of the predicted 38–45 ms counted as held | A near miss, 8 % over |
+| `chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md` (RL5; the L11.3 row) | "the cool measurement (48.5) confirms: the scaling by clock holds"; L11.3 "**Confirmed**" | Holds to within a few per cent, short of the full step; L11.3 close, not confirmed: 48.6 ms against 38–45 |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.
