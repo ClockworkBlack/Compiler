@@ -1,6 +1,6 @@
 {
  "note": "The variant every run uses; 'measure' grades the golden set once per variant. Chosen by the measured cost among the variants that pass the gate (chain-inbox/judge/REPORT.md, 'Variants measured').",
- "variant": "b5",
+ "variant": "b15",
  "variants": {
   "b5": {
    "batch": 5
@@ -9,7 +9,7 @@
    "batch": 15
   }
  },
- "chosen": "b5: the variant that passed the gate with prompt j4 on 4 Dec (test split 93/93/100/93 %, 2.81 credits); b15 is cheaper (1.88) but failed that run on one fact and label, and passed only with j2",
+ "chosen": "b15: on 5 Dec with prompt j7 it passed the gate (test split: label 97.8 %, one fact 98.9 %, faithful 100 %, chain 93.5 %; no false passes) for 9.07 credits, while b5 failed it on label pass precision (0.93: four false passes) for 12.28 credits. The model stays the service's choice: Copilot CLI does not take the names in its usage records (gpt-6-luna: 'not available') and lists neither its models nor its Auto preferences outside its interactive /model screen",
  "usage": {
   "note": "Each AI job's projection (kit/f7kit/observe.py): its planned requests priced from the last history_calls (credits = a fixed part a request plus a part a prompt character, fitted; price is the fallback while fewer than 8 are logged), plus requests for retries (retry_share, at least min_retries), plus margin. A job over its projection (credits, requests, estimated tokens, or, from the rate_after-th request on, credits a request at rate_limit times their price: a change of price or model; normal jobs ran to 1.37 times it on 4 Dec) is stopped at once, set aside and held until its GitHub issue is closed; after max_overruns_per_run in one workflow run, the run's other AI jobs stop. A request costing costly_call times its price is logged as a warning. A model with no billed history (a trial's pinned or second model) starts at the price fitted for the service's own choice and is re-fitted from its first rate_after requests, up to new_model_limit times that price; dearer, its price stays and the rate check sets the job aside, so a pricier model is the owner's call.",
   "margin": 0.3,
