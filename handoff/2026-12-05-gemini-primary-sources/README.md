@@ -13,8 +13,8 @@
 | Folder | Holds | State |
 |---|---|---|
 | [results/P1-fold7-kernel-and-firmware](results/P1-fold7-kernel-and-firmware/) | `raw-report.md` as received; [checked-against-real-source.md](results/P1-fold7-kernel-and-firmware/checked-against-real-source.md), the claim-by-claim check against Samsung's real package | Checked; facts staged as ZK lines in `chain-inbox/2026-12-05-fold7-kernel-source` |
-| [results/P2-runner-source-lines](results/P2-runner-source-lines/) | `raw-report.md` (text of the PDF) and `original.pdf` | Unchecked; read the four findings in its header first |
-| [results/P3-qualcomm-gpu-driver-package](results/P3-qualcomm-gpu-driver-package/) | `raw-report.md` (text of the PDF) and `original.pdf` | Unchecked; the Android code was not read at the tag |
+| [results/P2-runner-source-lines](results/P2-runner-source-lines/) | `raw-report.md` (text of the PDF) and `original.pdf` | Checked 5 Dec at the code: of 46 claims 18 confirmed, 23 corrected, 1 refuted, 4 unchecked (blocked hosts). Staged as VX, VT, VF and VB lines in [chain-inbox/2026-12-05-gemini-b-c-checked](../../chain-inbox/2026-12-05-gemini-b-c-checked/README.md) |
+| [results/P3-qualcomm-gpu-driver-package](results/P3-qualcomm-gpu-driver-package/) | `raw-report.md` (text of the PDF) and `original.pdf` | Checked 5 Dec at `android-16.0.0_r2`: of 34 claims 8 confirmed, 6 corrected, 1 refuted, 19 unchecked (listing sites and Android 17 not reachable). Staged as VG lines in the same folder |
 
 **Why three runs and not one.** A research agent spreads its effort over everything in the prompt. One prompt that asks for a kernel tree, 34 code-line checks and an Android mechanism would make each shallower. If you want one prompt anyway, say so and I will make it.
 

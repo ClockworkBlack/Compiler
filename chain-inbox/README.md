@@ -10,6 +10,7 @@ Facts wait here, in the chain's form, until a session folds them into `chain/` a
 | [pool](pool/README.md) | The source pool's findings as staged lines (PD IDs), written by `chain prep` from `research/pool/data/` | Staged automatically; each needs reading at its source |
 | [2026-12-04-merged-branches](2026-12-04-merged-branches/README.md) | Facts from the branches merged on 4 December | Staged; not checked again at their sources |
 | [2026-12-05-fold7-kernel-source](2026-12-05-fold7-kernel-source/README.md) | The Fold 7's own kernel source (a mirror of Samsung's SM-F966U release): the 23-row CPU limiter table, the GPU steps and cooling maps, the limiter's sysfs files (ZK IDs) | Staged; read in the source on 5 Dec; mirror not yet matched to Samsung's page |
+| [2026-12-05-gemini-b-c-checked](2026-12-05-gemini-b-c-checked/README.md) | Gemini's reports B (DXVK, Turnip, FEX, Banana Native) and C (Android's updatable-driver path), every claim re-read at a pinned commit or tag (VX, VT, VF, VB, VG IDs) | Staged; read at the sources on 5 Dec; unchecked claims left out |
 
 The research itself stays in its own folders. Each of those has a `CHAIN-QUEUE.json`: every section no chain line cites yet, with its file and line, its labels, the chain links it most likely belongs to and a status. `python3 kit/f7.py chain queue` prints the totals; `python3 kit/f7.py chain queue FOLDER --status ready --link 12` prints one slice.
 

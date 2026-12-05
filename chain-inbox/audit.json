@@ -1002,6 +1002,742 @@
    "notes": []
   },
   {
+   "id": "VXD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.1, D14.2: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:52",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.2, D14.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:53",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.2: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:54",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.2: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:55",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C14.2, D14.5: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:56",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.4: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:57",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C14.5, D14.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:58",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.41: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:59",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.10, L14.18: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:60",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.15, D8.23: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD11",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:61",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.30: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD12",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:62",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.21, D14.22: compare before folding in"
+   ]
+  },
+  {
+   "id": "VXD13",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:63",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D14.29, D14.42, D2.34: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:64",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D15.16, L12.4: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:65",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D8.27, L12.4: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:66",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.9: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:67",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C12.5, D12.22: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:68",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.22, D15.17: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:69",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.19, D15.20: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:70",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.66, D12.69: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:71",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.20, D12.59: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:72",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.60: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:73",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VTD11",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:74",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.44: compare before folding in"
+   ]
+  },
+  {
+   "id": "VTD12",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:75",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches L12.10: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:76",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.35, D16.49: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:77",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.10, D16.3, D16.50: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:78",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D17.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:79",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D16.12, D17.21: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:80",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.57, L13.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:81",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.23, L13.13, L13.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:82",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.18: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:83",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.18: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:84",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.17, M13.5: compare before folding in"
+   ]
+  },
+  {
+   "id": "VFD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:85",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VFD11",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:86",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D13.53: compare before folding in"
+   ]
+  },
+  {
+   "id": "VBD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:87",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "VBD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:88",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
+  },
+  {
+   "id": "VBD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:89",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.41: compare before folding in"
+   ]
+  },
+  {
+   "id": "VBD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:90",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
+  },
+  {
+   "id": "VBD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:91",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VBD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:92",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VBD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:93",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.37: compare before folding in"
+   ]
+  },
+  {
+   "id": "VBD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:94",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "VBD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:95",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.44: compare before folding in"
+   ]
+  },
+  {
+   "id": "VBD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:96",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:97",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.49, D12.50: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:98",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.50: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:99",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.50: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:100",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.50, S12.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD5",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:101",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.58: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD6",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:102",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.58: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD7",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:103",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches S12.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD8",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:104",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.51: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD9",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:105",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches O10.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD10",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:106",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches M12.13, O10.3: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD11",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:107",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches B12.1: compare before folding in"
+   ]
+  },
+  {
+   "id": "VGD12",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:108",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VXL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:114",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VXL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:115",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VXL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:116",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VXL4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:117",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VTL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:118",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VTL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:119",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VTL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:120",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VFL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:121",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VFL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:122",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VFL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:123",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VBL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:124",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VBL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:125",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VBL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:126",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VGL1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:127",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VGL2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:128",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VGL3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:129",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VGL4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:130",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VXO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:136",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VXO2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:137",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VXO3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:138",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VXO4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:139",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VTO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:140",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VTO2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:141",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VFO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:142",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VFO2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:143",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VFO3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:144",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VFO4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:145",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VBO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:146",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VGO1",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:147",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VGO2",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:148",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VGO3",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:149",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "VGO4",
+   "where": "chain-inbox/2026-12-05-gemini-b-c-checked/README.md:150",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -1342,6 +2078,11 @@
    "ready": 3,
    "needs a label": 0,
    "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-05-gemini-b-c-checked": {
+   "ready": 44,
+   "needs a label": 1,
+   "nothing to fold in": 7
   },
   "chain-inbox/pool": {
    "ready": 0,

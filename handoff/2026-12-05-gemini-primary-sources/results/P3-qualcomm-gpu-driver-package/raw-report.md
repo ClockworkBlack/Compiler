@@ -1,5 +1,7 @@
 # Prompt C, Gemini's report as received (5 Dec 2026): UNCHECKED, kept for later review
 
+**Checked on 5 Dec 2026:** every claim was re-read at its pinned source; the verdicts are in [chain-inbox/2026-12-05-gemini-b-c-checked/checks/](../../../../chain-inbox/2026-12-05-gemini-b-c-checked/checks/) and the lines that passed are staged as VG lines in [its README](../../../../chain-inbox/2026-12-05-gemini-b-c-checked/README.md). Use those, not this text.
+
 Text taken from the PDF Gemini produced (`original.pdf`, 56 pages) with `pdftotext -raw`; nothing edited. Table layout is flattened and lines are broken by the PDF. Split at the `=== FILE: ===` marks when it is filed. Nothing in it is in the chain or STATE.md.
 
 Seen on a first read, before any check (not verified at the sources):
