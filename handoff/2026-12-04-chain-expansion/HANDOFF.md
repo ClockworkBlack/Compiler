@@ -1,5 +1,7 @@
 # Hand-over: complete and check the chain's readiness for expansion (4 December 2026)
 
+**Carried out on 4–5 December 2026** on branch `ccr-8daea183-5ma1pb`: what each check found, what was repaired and what is still open is in [RESULTS.md](RESULTS.md).
+
 Paste everything below the line into a new session on this repository, on branch `ccr-6bbf6e39-nm2dsy` (or the branch the owner names).
 
 ---

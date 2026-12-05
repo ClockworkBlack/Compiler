@@ -9,14 +9,14 @@ Written on 4–5 December 2026 by the session on branch `ccr-8daea183-5ma1pb`. I
 - **The checks hold, with four repairs.** A full link page could not open its second page; the plan did not show the chain lines the phone's runs overturn; the audit missed personal details outside tables; and the queue offered the inbox's own files for staging again. All four are repaired and tested (below).
 - **The chain is ready to take pages.** Sixteen links have an empty page 2, opened by the new `f7 chain page N --write`. To undo, revert commit `c6ae99d`.
 - **The plan counts what really waits.** Rejected claims and second stagings of a fact are left out, every Gemini data line names its link, and logic lines and open items take the link of the lines they follow from or name. Lines without a link fell from 549 to 49.
-- **The judge's branch is merged in** (`5e816aa`): its gate passed on 4 December, and its stager is built. Its backlog figure was counted before it held this branch's staging; with both merged there is nothing left for the stager to stage (below, "What is still open").
+- **The judge's branch is merged in** (`5e816aa`, and again at `e4d3bfb` on 5 December): its gate passed on 4 December, and its stager is built. Its backlog figure was counted before it held this branch's staging; with both merged there is nothing left for the stager to stage (below, "What is still open").
 - **Still open:** 1,390 data lines read only in their report, 244 corrections of reports found but not applied, the pool's sources, `research/STATE.md`, the default branch (the owner's word) and the exam. Details in the last table.
 
 ## The hand-over's checks
 
 | Check (HANDOFF.md, "check each") | What was found | What was done |
 |---|---|---|
-| The session branches of 4 Dec are merged | Two were not: the judge branch had moved on, and report 14's branch was unmerged | Both merged (`7918d62`, `ba4824f`); the judge branch again on 5 Dec at `5e816aa` (prompt j5, 143 golden lines, usage alerts, the gate passed), keeping this branch's one judge run in the logs. Report 14's 24 staged lines used the first Gemini folder's IDs (GD, GL, GO); they are GMD1–14, GML1–8 and GMO1–2 now |
+| The session branches of 4 Dec are merged | Two were not: the judge branch had moved on, and report 14's branch was unmerged | Both merged (`7918d62`, `ba4824f`); the judge branch twice more on 5 Dec, at `5e816aa` and `e4d3bfb` (prompt j6, 157 golden lines, usage alerts, judge trials; the gate passed on prompt j5), keeping this branch's one judge run in the logs. Report 14's 24 staged lines used the first Gemini folder's IDs (GD, GL, GO); they are GMD1–14, GML1–8 and GMO1–2 now |
 | One audit over every staged folder, 0 fail | Holds. But the audit read only table rows: seven verification notes in the Gemini folders named a session's scratch folder (13 paths) outside any table, and passed | `chain prep` and `chain audit` now scan every text file under `chain-inbox/`; the seven notes are cleaned; a test covers it (`185b808`). Not covered, for the owner: the same generic container path stands in `chain/exam/grading/` (75 lines) and `banana/research/` |
 | The audit's private-detail checks | Hold; two more cases added: a web address that holds `/home/` no longer fires, a tz database name (`America/Chicago`) now does | In `185b808` |
 | A table whose first column is not `ID` is read as references | Holds | — |
@@ -59,6 +59,6 @@ Written on 4–5 December 2026 by the session on branch `ccr-8daea183-5ma1pb`. I
 | 4. The pool's sources | Dated from the pool's own data; opening each source is still owed |
 | 5. Lines without a link | 49 remain: pool lines, references, and lines that say why they have none |
 | 6. Overlap | Done for every staged folder, the new batch included |
-| 7. `research/STATE.md` | Untouched. Besides what the hand-over lists, its kit test count (239) is stale: the suite has 277 tests on this branch |
+| 7. `research/STATE.md` | Untouched. Besides what the hand-over lists, its kit test count (239) is stale: the suite has 285 tests on this branch |
 | 8. The default branch | `claude/fold7-research` is behind this branch; adding it needs the owner's word. **Once the judge's workflow is on the default branch its schedule starts**: four runs a day, up to 30 AI credits each, over about 4,000 data lines |
 | 9. The exam | Not sat: after the first large fold-in |
