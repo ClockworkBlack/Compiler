@@ -77,6 +77,8 @@ LINK_WORDS: Dict[int, Tuple[str, ...]] = {
     17: ("edit container", "environment variable", "preset", "setting", "menu"),
     18: ("banana native", "bananative", "pipeline cache", "prewarm", "ocarina", "frame generation"),
     19: ("dolphin", "nfl street", "harkinian", "gamecube", "efb"),
+    20: ("error bar", "repeat run", "repeat-run", "confidence", "variance", "predictive model", "frame-time model",
+         "thermal model", "prediction", "sample size", "measurement"),
 }
 # Where a folder's research mostly belongs when the words do not say.
 FOLDER_LINKS: Dict[str, Tuple[int, ...]] = {

@@ -8,7 +8,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 
 | Page | Bytes | Budget | Free | |
 |---|---|---|---|---|
-| `README.md` | 13,418 | 14,352 | 934 |  |
+| `README.md` | 13,805 | 14,784 | 979 |  |
 | `01-routes.md` | 54,207 | 57,344 | 3,137 |  |
 | `01-routes.2.md` | 571 | 57,344 | 56,773 |  |
 | `02-recompiled-ports.md` | 40,181 | 57,344 | 17,163 |  |
@@ -44,6 +44,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `18-banana-native.2.md` | 1,021 | 57,344 | 56,323 |  |
 | `19-dolphin-and-native-ports.md` | 57,335 | 57,344 | 9 | **full** |
 | `19-dolphin-and-native-ports.2.md` | 994 | 57,344 | 56,350 |  |
+| `20-measurement.md` | 1,739 | 57,344 | 55,605 |  |
 | `research/STATE.md` | 21,393 | 32,768 | 11,375 |  |
 | `research/STATE.fixes.md` | 6,933 | 57,344 | 50,411 |  |
 | `research/STATE.open-items.md` | 9,303 | 57,344 | 48,041 |  |
@@ -73,6 +74,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 17 | 172 | 136 · 30 · 4 | 2026-12-04-queue (120), 2026-12-04-queue-labels (40), 2026-12-05-exam (8) | 56,333 B | 1 | D17.1, D17.2, D17.3, D17.5, D17.6, D17.7, D17.8, D17.9 … |
 | 18 | 466 | 380 · 66 · 18 | 2026-12-04-queue-labels (287), 2026-12-04-queue (114), 2026-12-05-exam (18) | 56,338 B | 4 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.9, D18.10, D18.11 … |
 | 19 | 568 | 490 · 55 · 22 | 2026-12-04-queue (521), 2026-12-04-queue-labels (37), 2026-12-05-exam (8) | 56,359 B | 3 | D19.1, D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9 … |
+| 20 | 0 | 0 · 0 · 0 | - | 55,605 B | - | - |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
 
