@@ -56,6 +56,7 @@ CLAMP_SNAPSHOT_S = 60   # FPS 07, section 3, gap 6
 CLAMP_SNAPSHOTS = (("perfservice-60s", "dumpsys vendor.perfservice 2>&1 | head -n 200"),
                    ("power-60s", "dumpsys power 2>&1 | grep -i -E 'lock|sustained|perf|boost|mode' | head -n 120"),
                    ("performance-hint-60s", "dumpsys performance_hint 2>&1 | head -n 120"))
+LOW_MEM_MIB = 1200   # FPS 07, section 7: "MemAvailable falls towards 1 GiB" before a memory collapse
 CAP_FREE = 0.85   # a cap under 85 % of its top clock is a ceiling drop (as heatlog.CAP_FREE)
 
 SAMPLE_SCRIPT = (
@@ -70,6 +71,7 @@ SAMPLE_SCRIPT = (
     "$(cat $p/cpuinfo_max_freq 2>&1)\"; done; "
     "echo \"gpu $(cat /sys/class/kgsl/kgsl-3d0/max_clock_mhz 2>&1) $(cat /sys/class/kgsl/kgsl-3d0/freq_table_mhz 2>&1)\"; "
     "echo @@SIOP; getprop sys.siop.level 2>&1; "
+    "echo @@MEM; grep -E 'MemAvailable|SwapFree|SwapTotal' /proc/meminfo 2>&1; "   # FPS 07, section 3, gap 8
     "echo @@PS; ps -A -o PID,UID,NAME 2>&1"
 )
 
@@ -164,6 +166,7 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
                 caps[name] = [int(parts[1]) // 1000, int(parts[2]) // 1000]
     siop = [ln.strip() for ln in sec.get("SIOP", "").splitlines() if ln.strip()]
     siop_level = int(siop[0]) if siop and siop[0].lstrip("-").isdigit() else None
+    mem = {k: int(v) // 1024 for k, v in re.findall(r"^(MemAvailable|SwapFree|SwapTotal):\s+(\d+)", sec.get("MEM", ""), re.M)}
     pw = [ln for ln in sec.get("POWER", "").splitlines() if ln.strip()]
     cur = _int(pw[0]) if pw else None
     volt = _int(pw[1]) if len(pw) > 1 else None
@@ -189,7 +192,10 @@ def parse_sample(text: str, severe_c: Optional[float], uid: Optional[int],
         "gpu_busy_pct": gpu_busy, "battery_level": bat.get("level"), "charging": bat.get("charging"),
         # any source on, even with the battery full or not charging: a cable heats the phone and spoils the watts
         "external_power": any(bat.get(f"{src}_powered") for src in ("ac", "usb", "wireless")),
-        "power_w": thermal.power_watts(cur, volt), "caps_mhz": caps or None, "siop_level": siop_level, "_pids": sorted(pids),
+        "power_w": thermal.power_watts(cur, volt), "caps_mhz": caps or None, "siop_level": siop_level,
+        "mem_available_mib": mem.get("MemAvailable"),
+        "swap_used_mib": mem["SwapTotal"] - mem["SwapFree"] if "SwapTotal" in mem and "SwapFree" in mem else None,
+        "_pids": sorted(pids),
         "_gpu_readable": gpu_hz is not None, "_power_readable": cur is not None,
     }
 
@@ -218,6 +224,7 @@ class Bench:
         self.thresholds0: Optional[Dict] = None       # each skin sensor's thresholds at the start
         self.warnings: List[str] = []
         self.overruns = 0
+        self.refresh_changes: List[List[float]] = []   # [seconds, Hz] each time the layer's period changes (gap 8)
         self.screen: List[Tuple[float, float]] = []  # (monotonic s, whole-screen flips per second)
         self._flips_last: Optional[Tuple[float, int]] = None
         self._flips_ok = True
@@ -298,6 +305,10 @@ class Bench:
                 first_raw_saved = True
             self._poll_flips()
             period, ts = parse_latency(text)
+            if period:
+                hz = round(1e9 / period, 1)
+                if not self.refresh_changes or self.refresh_changes[-1][1] != hz:
+                    self.refresh_changes.append([round(time.time() - self.start_wall, 1), hz])
             if period and abs(1e9 / period - self.refresh) > 2 and "refresh" not in self.warnings:
                 self.warn_once("refresh", f"display runs at {1e9 / period:.1f} Hz, not {self.refresh:g} Hz: "
                                           "caps should divide the real rate")
@@ -472,12 +483,15 @@ class Bench:
         samples_fh.close()
         for name, cmd in (("thermal-end", "dumpsys thermalservice"), ("battery-end", "dumpsys battery"),
                           ("meminfo-end", f"dumpsys meminfo {quote(self.package)}"),
-                          ("dropbox", "dumpsys dropbox 2>&1 | tail -n 60")):
+                          ("dropbox", "dumpsys dropbox 2>&1 | tail -n 60"),
+                          # why Android ended the game's processes, if it did (FPS 07, section 3, gap 8)
+                          ("exit-info", f"dumpsys activity exit-info {quote(self.package)} 2>&1 | head -n 80")):
             try:
                 self.snapshot(name, cmd)
             except AdbError as e:
                 s.warn(f"end snapshot {name} failed: {e}")
         summary = summarise_dir(self.out, extra={"overruns": self.overruns, "warnings": self.warnings,
+                                                 "refresh_changes": self.refresh_changes,
                                                  "stopped_by_user": stopped_by_user})
         s.artifact("bench summary", os.path.join(self.out, "summary.md"))
         return summary
@@ -526,7 +540,8 @@ def _read_jsonl(path: str) -> List[Dict]:
 
 
 SAMPLE_COLUMNS = ("t", "skin_c", "cpu_c", "gpu_c", "soc_c", "battery_c", "thermal_status", "siop_level", "headroom_approx",
-                  "gpu_mhz", "gpu_busy_pct", "battery_level", "charging", "external_power", "power_w")
+                  "gpu_mhz", "gpu_busy_pct", "battery_level", "charging", "external_power", "power_w",
+                  "mem_available_mib", "swap_used_mib")
 
 
 def write_samples_csv(samples: List[Dict], path: str) -> None:
@@ -592,9 +607,12 @@ def classify(floor: Dict, thermal: Dict, events: Dict, samples: List[Dict]) -> L
             out.append({"cause": "heat", "why": f"thermal status rose to {thermal['thermal_status_max']}; late "
                         f"frames {early:.1f}% in the first judged minutes, {late:.1f}% in the last",
                         "next": "cut the cost per frame, then the cooler arm"})
-    if events.get("kill"):
-        out.append({"cause": "memory", "why": f"{events['kill']} low-memory or phantom kill(s) of the game",
-                    "next": "report 06; the run is void for frame rate"})
+    low_mem = thermal.get("mem_available_min_mib")
+    if events.get("kill") or (low_mem is not None and low_mem < LOW_MEM_MIB):
+        why = [f"{events['kill']} low-memory or phantom kill(s) of the game"] if events.get("kill") else []
+        if low_mem is not None and low_mem < LOW_MEM_MIB:
+            why.append(f"MemAvailable fell to {low_mem} MiB")
+        out.append({"cause": "memory", "why": "; ".join(why), "next": "report 06; the run is void for frame rate"})
     return out
 
 
@@ -643,6 +661,10 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     }
     th.update(ceilings(samples))
     th["thermal_status_changes"] = status_changes(samples)
+    mem = series("mem_available_mib")
+    th["mem_available_min_mib"] = min(mem) if mem else None
+    swap = series("swap_used_mib")
+    th["swap_used_max_mib"] = max(swap) if swap else None
     if th["power_w_avg"] and frames.get("avg_fps"):
         th["fps_per_watt"] = stats._r(frames["avg_fps"] / th["power_w_avg"], 2)
     summary = {"run": meta, "frames": frames, "per_minute": minutes, "sustained_ratio": stats.sustained_ratio(minutes),
@@ -677,6 +699,10 @@ def render_md(sm: Dict) -> str:
         + "; ".join((sm.get("floor") or {}).get("reasons", [])) + ".",
         "",
     ]
+    rc = sm.get("refresh_changes") or []
+    if len(rc) > 1:
+        lines += ["Refresh rate changed during the run: " + ", ".join(f"{hz:g} Hz at {t:g} s" for t, hz in rc)
+                  + " (a cap must divide the rate the display runs at).", ""]
     if sm.get("causes"):
         lines += ["Likely cause (FPS 07, section 7): " + "; ".join(
             f"**{c['cause']}** ({c['why']}; next: {c['next']})" for c in sm["causes"]) + ".", ""]

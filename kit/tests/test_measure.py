@@ -237,6 +237,9 @@ class CeilingTest(unittest.TestCase):
         smp = bench.parse_sample(text, 45.0, None)
         self.assertEqual(smp["caps_mhz"], {"policy0": [1996, 3532], "policy6": [4473, 4473], "gpu": [1200, 1200]})
         self.assertIsNone(smp["siop_level"])
+        mem = text.replace("@@PS", "@@MEM\nMemAvailable:    8192000 kB\nSwapTotal:       8388604 kB\nSwapFree:        4194302 kB\n@@PS")
+        smem = bench.parse_sample(mem, 45.0, None)
+        self.assertEqual((smem["mem_available_mib"], smem["swap_used_mib"]), (8000, 4096))
         self.assertEqual(bench.parse_sample(text.replace("@@PS", "@@SIOP\n2\n@@PS"), 45.0, None)["siop_level"], 2)
         self.assertEqual([n for n, _ in bench.CLAMP_SNAPSHOTS], ["perfservice-60s", "power-60s", "performance-hint-60s"])
         refused = text.replace("gpu 1200 1200", "gpu /system/bin/sh: Permission denied")
@@ -263,6 +266,9 @@ class CeilingTest(unittest.TestCase):
         warm = [{"t": 0, "thermal_status": 0}, {"t": 600, "thermal_status": 2}]
         causes = bench.classify(fail, {"thermal_status_max": 2, "first_ceiling_drop_s": 30}, {"kill": 1}, warm)
         self.assertEqual([c["cause"] for c in causes], ["policy clamp", "heat", "memory"])
+        low = bench.classify(fail, {"mem_available_min_mib": 995}, {}, [{"t": 0, "thermal_status": 0}])
+        self.assertEqual([c["cause"] for c in low], ["memory"])
+        self.assertIn("995 MiB", low[0]["why"])
         self.assertEqual(bench.classify({"result": "practical", "minutes": mins}, {}, {}, hot), [])
 
 

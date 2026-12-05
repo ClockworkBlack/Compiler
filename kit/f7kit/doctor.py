@@ -52,7 +52,15 @@ PROBES: List[Tuple[str, str]] = [
                   "echo \"@@$f $(cat /sys/class/kgsl/kgsl-3d0/$f 2>&1)\"; done"),
     ("packages", "pm list packages"),
     ("storage", "df -h /data 2>&1 | tail -n 1"),
-    ("game_mode", "cmd game list-modes app.gamenative 2>&1"),
+    # FPS 07, section 4, reads 5: each back end's game modes (Android's own cap needs the game category)
+    ("game_mode", "for p in app.gamenative dev.bananative.android dev.nxnative.android.f7 org.dolphinemu.dolphinemu; "
+                  "do echo \"@@$p\"; cmd game list-modes $p 2>&1; done"),
+    # FPS 07, section 4, reads 2, 4, 6 and 7: the memory limiter, the game frame-rate override, Samsung's SIOP
+    # level and who holds the clocks (a policy clamp shows here; com.sec.android.sdhms on a Tab S8 Ultra [other])
+    ("day_one", "echo @@limiter; am memory-limiter status 2>&1 | head -n 20; "
+                "echo @@override; getprop ro.surface_flinger.game_default_frame_rate_override; "
+                "echo @@siop; getprop sys.siop.level; "
+                "echo @@holders; dumpsys vendor.perfservice 2>&1 | grep -i -E 'sdhms|client|pkg|lock' | head -n 40"),
     ("performance_hint", "dumpsys performance_hint 2>&1 | head -n 200"),
 ]
 
@@ -242,6 +250,25 @@ def run(adb: Adb) -> Dict:
         if free_gb < 150:
             _check(checks, "info", "storage", f"{free_gb:.0f} GB free (GTA V needs about 105-125 GB)")
     rep["game_mode"] = raw["game_mode"].strip()[:300]
+    modes = {}
+    for block in re.split(r"^@@", raw["game_mode"], flags=re.M)[1:]:
+        pkg, _, body = block.partition("\n")
+        if pkg.strip() in found:
+            modes[pkg.strip()] = " ".join(body.split())[:200]
+    rep["game_modes"] = modes
+    for pkg, body in modes.items():
+        _check(checks, "info", "game_mode", f"{pkg}: {body or 'no answer'}")
+    day = dict(re.findall(r"^@@(\w+)\n(.*?)(?=^@@|\Z)", raw.get("day_one", ""), re.M | re.S))
+    rep["memory_limiter"] = " ".join(day.get("limiter", "").split())[:300] or None
+    rep["frame_rate_override"] = day.get("override", "").strip() or None
+    siop = day.get("siop", "").strip()
+    rep["siop_level"] = int(siop) if siop.lstrip("-").isdigit() else None
+    holders = [ln.strip() for ln in day.get("holders", "").splitlines() if ln.strip()]
+    rep["clock_holders"] = holders[:40]
+    rep["sdhms_holds"] = any("sdhms" in ln for ln in holders)
+    _check(checks, "info", "day_one", f"memory limiter: {rep['memory_limiter'] or 'no answer'}; game frame-rate "
+           f"override: {rep['frame_rate_override'] or 'unset'}; SIOP level {rep['siop_level'] if rep['siop_level'] is not None else 'unread'}"
+           + ("; Samsung's SSRM (com.sec.android.sdhms) holds a perf lock: a policy clamp" if rep["sdhms_holds"] else ""))
     ph_ = parse_performance_hint(raw["performance_hint"])
     rep["performance_hint"] = ph_
     if ph_["hal_support"] is False:

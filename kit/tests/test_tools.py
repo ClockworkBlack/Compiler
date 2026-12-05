@@ -139,6 +139,9 @@ class DoctorTest(unittest.TestCase):
             ("pm list packages", "package:app.gamenative\npackage:org.dolphinemu.dolphinemu\npackage:com.example\n"),
             ("versionName", "    versionName=1.4.1\n"), ("df -h", "/dev/block/dm-48  921G 412G 509G  45% /data\n"),
         ]
+        table = [("@@limiter", "@@limiter\nmemory limiter: disabled\n@@override\nfalse\n@@siop\n0\n@@holders\n"
+                               "client pkg=com.sec.android.sdhms lock 0x41800000\n"),
+                 ("list-modes", "@@app.gamenative\nstandard performance battery\n@@org.dolphinemu.dolphinemu\nstandard\n")] + table
         table = [t for t in table if t[0] == "phantom"] + [t for t in table if t[0] != "phantom"]   # its command holds getprop
         rep = doctor.run(FakeAdb(table))
         levels = {(c["item"], c["level"]) for c in rep["checks"]}
@@ -154,6 +157,11 @@ class DoctorTest(unittest.TestCase):
         self.assertFalse(rep["gpu_sysfs_readable"])
         self.assertEqual(rep["gpu_mhz_files"], {})
         self.assertIn("app.gamenative", rep["backends"])
+        # FPS 07, section 4, reads 2, 4, 5, 6 and 7
+        self.assertEqual(rep["game_modes"]["app.gamenative"], "standard performance battery")
+        self.assertEqual(rep["siop_level"], 0)
+        self.assertEqual(rep["frame_rate_override"], "false")
+        self.assertTrue(rep["sdhms_holds"])
         self.assertIn("WARN android", doctor.render(rep))
         # 5 Dec 2026: gpuclk refused, clock_mhz and its neighbours read (logs/2026-12-05-1458-kgsl-reads.txt)
         table2 = [(k, ("/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied\n0\n0\n"
