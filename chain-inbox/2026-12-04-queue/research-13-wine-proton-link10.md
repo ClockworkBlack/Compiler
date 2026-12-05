@@ -1,6 +1,8 @@
 # research/13-wine-proton, link 10: Samsung DeX with GameNative
 
 > **Slice:** `research-13-wine-proton-link10` · **Prefix:** `XK` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** XKD1 is chain D22.41, XKD2 is D22.42 and XKL1 is L22.13. Nothing left out.
 
 DeX is not in the chain as a way to play: on a Galaxy S25 Ultra in DeX, GameNative with Turnip ran older, lighter PC games well, but One UI 8's rebuilt DeX stops a controller's analog sticks as soon as the phone's own screen turns off, a bug fixed in One UI 8.5. The owner's phone is on One UI 8.0, so a controller in DeX should be expected to lose its sticks with the phone's screen off; both facts come from press reports on another phone and are unchecked.
 

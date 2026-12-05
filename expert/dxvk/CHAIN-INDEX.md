@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 3; not cited: 10.
-- Sections: 280; in the chain: 3; not cited yet: 277.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 277 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 13; cited by the chain: 5; not cited: 8.
+- Sections: 280; in the chain: 17; not cited yet: 263.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 263 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -16,8 +16,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `05-dxbc-spirv-compiler.md`: The dxbc-spirv shader compiler: DXBC and Shader Model 1–3 to IR to SPIR-V
 - `07-d3d9-and-d3d8.md`: The Direct3D 9 and Direct3D 8 front ends
 - `09-vulkan-requirements-and-drivers.md`: Vulkan requirements and drivers: what DXVK asks of a device, and what it does with the answer
-- `11-bleeding-edge-2026.md`: DXVK in 2026: the 3.x series, what is moving, and reading older DXVK
-- `12-recipes-and-pitfalls.md`: Recipes from real DXVK commits, the bugs of 2025–2026, and two checklists
 - `README.md`: DXVK: index
 
 ## Files
@@ -362,15 +360,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. After 3.2, up to the pin | **not cited yet**; staged as VOD15 |
 | 6. Open pull requests and issues [web] | **not cited yet**; staged as VOD16, VOD17, VOD18 |
 | 7. Who works on what | **not cited yet**; staged as VOD19, VOD20 |
-| 8. The shader compiler's own history | **not cited yet**; staged as VPD1 |
+| 8. The shader compiler's own history | D22.49 |
 | 9. Watch list for the phone's path | **not cited yet**; staged as VCD10, VCD7, VCD8, VCD9 |
-| 10. Reading this folder for an older DXVK | **not cited yet**; staged as VPD2, VPD3, VPD4, VPD5 … |
-| · Per area | **not cited yet**; staged as VPD2, VPD3, VPD4 |
-| · Two settings the owner's notes use, read against 2.4.1 | **not cited yet**; staged as VPD2, VPD5 |
-| · The gplasync fork [web] | **not cited yet**; staged as VPD2, VPD6 |
-| Invariants | **not cited yet**; staged as expert-dxvk-link14-12 |
+| 10. Reading this folder for an older DXVK | D22.50 |
+| · Per area | D22.51, D22.52 |
+| · Two settings the owner's notes use, read against 2.4.1 | D22.53 |
+| · The gplasync fork [web] | D22.54 |
+| Invariants | M22.4 |
 | Pitfalls | **not cited yet**; staged as expert-dxvk-link14-12 |
-| How to check | **not cited yet**; staged as VPD7 |
+| How to check | D22.55 |
 | In flux at the pin | **not cited yet**; staged as expert-dxvk-link14-12 |
 | Terms | **not cited yet**; staged as expert-dxvk-link14-12 |
 | Not covered | **not cited yet**; staged as VPO1 |
@@ -383,15 +381,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as VPD8 |
-| 2. Map of the recipes | **not cited yet**; staged as expert-dxvk-link14-12 |
-| 3. Adding a configuration option | **not cited yet**; staged as VPD9 |
+| 1. The model in one screen | D22.56 |
+| 2. Map of the recipes | M22.4 |
+| 3. Adding a configuration option | D22.57 |
 | 4. Adding a per-game profile entry | **not cited yet**; staged as VPD10 |
 | 5. A game workaround in a front end | **not cited yet**; staged as expert-dxvk-link14-12 |
-| 6. A mapping or lifetime bug | **not cited yet**; staged as VPD11 |
-| 7. Using an optional Vulkan feature | **not cited yet**; staged as VPD12 |
-| 8. A driver workaround | **not cited yet**; staged as VPD13 |
-| 9. A shader-compiler fix | **not cited yet**; staged as VPD14, VPD15 |
+| 6. A mapping or lifetime bug | D22.58 |
+| 7. Using an optional Vulkan feature | D22.59 |
+| 8. A driver workaround | D22.60 |
+| 9. A shader-compiler fix | D22.61, D22.62 |
 | 10. A presenter fix | **not cited yet**; staged as VQD1 |
 | 11. A CS-thread or queue-thread change | **not cited yet**; staged as VQD2, VQD3 |
 | 12. What broke in 2025–2026: a taxonomy | **not cited yet**; staged as VQD4, VQD5, VQD6 |

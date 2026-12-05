@@ -1,6 +1,8 @@
 # research/vulkan, link 18: upscaling, frame generation and shader-compile cost
 
 > **Slice:** `research-vulkan-link18` · **Prefix:** `ZP` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** ZPD1 is chain D22.37 (re-read in DXVK at the pin and in Mesa at `d6cc2dc`) and ZPD2 is D22.38. Nothing left out.
 
 DXVK uses pipeline libraries only when the driver also reports independent interpolation decorations, and Turnip at Mesa main does, so the "less stutter on Turnip" verdict holds at the code level; the stock driver has no pipeline libraries at all (D11.24). For Banana Native nothing is new: frame generation does not raise the rendered floor, and its pipeline cache is kept per driver (D3.21, C3.7). Desktop upscaling (FSR 4 through cooperative matrices) needs hardware the Adreno 830 drivers do not expose.
 

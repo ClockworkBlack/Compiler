@@ -1,6 +1,8 @@
 # research/gamenative, link 11: components for the Adreno 830, and where drivers come from
 
 > **Slice:** `research-gamenative-link11` · **Prefix:** `YJ` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 3 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** YJD1 is chain D22.46, YJD2 is D22.47 and YJD3 is D22.48. The FEX gn-13 correction is already in D17.2 and nothing more was folded for it.
 
 The components table is held in the chain after its 3 Dec corrections (the driver order C12.3, DXVK's 1.3 gate D14.1, VKD3D 3.1 C15.4). One line in it is older than the chain: "2611-gn-13 for new containers" holds only for the prerelease; the phone's 1.4.1 gives new containers gn-7 (D17.2). New: the driver sources' newest builds as of 2 Dec, notably StevenMXZ's v891.17 and v886.6 that turn A8xx concurrent binning off, and that its A8xx set emulates mesh shaders with compute.
 

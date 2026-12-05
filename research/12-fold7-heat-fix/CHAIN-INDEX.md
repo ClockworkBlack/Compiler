@@ -2,16 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 66; cited by the chain: 37; not cited: 29.
-- Sections: 175; in the chain: 44; not cited yet: 131.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 113 need a label first, 2 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
+- Files: 66; cited by the chain: 38; not cited: 28.
+- Sections: 175; in the chain: 52; not cited yet: 123.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/12-fold7-heat-fix`): 0 ready to fold in, 107 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 16 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `04-build-changes.md`: Changes for the Banana Native F7 build
 - `HANDOFF.md`: Handoff: report 12, fixing heat on the Fold 7
-- `README.md`: Report 12 (Claude): fixing heat on the Galaxy Z Fold 7 for Banana Native and other game runners
 - `banana-f7/README.md`: For the Banana Native F7 build
 - `banana-f7/picks-line-pr710.tsv`: Table (tab-separated), 7 lines; first: # PR #710 (merged 30 Nov 2026, two days after v0.3.54; closes #683): the GPU clock floor i
 - `banana-f7/thermal-governor-design.md`: A thermal governor for Banana Native F7: design notes
@@ -129,17 +128,17 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - **Title:** The phone's body, posture, room, coolers and charging
 - **Labels used:** none
-- **Cited as a whole by:** no line
+- **Cited as a whole by:** D22.39, D22.40
 
 | Section | Chain lines |
 |---|---|
-| 1. What the Fold 7's body can do | **not cited yet** |
-| 2. Room | **not cited yet** |
-| 3. Posture | **not cited yet** |
-| 4. Case | **not cited yet** |
+| 1. What the Fold 7's body can do | (the file as a whole) |
+| 2. Room | (the file as a whole) |
+| 3. Posture | (the file as a whole) |
+| 4. Case | (the file as a whole) |
 | 5. Coolers and fans | D5.51 |
-| 6. Charging | **not cited yet** |
-| 7. In order of worth | **not cited yet** |
+| 6. Charging | (the file as a whole) |
+| 7. In order of worth | (the file as a whole) |
 
 ### 07-power-budget.md
 
@@ -193,11 +192,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | 1. Bottom line | **not cited yet** |
-| 2. What happened on 1 December | **not cited yet**; staged as research-12-fold7-heat-fix-link5 |
+| 2. What happened on 1 December | M22.4 |
 | 3. Where the heat comes from | **not cited yet** |
 | 4. The fix, in order | **not cited yet** |
 | 5. What to expect | **not cited yet** |
-| 6. What not to do | **not cited yet**; staged as XCD1, XCD2 |
+| 6. What not to do | D22.39, D22.40 |
 | 7. Other runners on this phone | **not cited yet** |
 | 8. Open questions | **not cited yet** |
 | 9. Corrections to earlier reports | **not cited yet** |

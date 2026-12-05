@@ -1,6 +1,8 @@
 # research/vulkan, link 13: the translation layers in short, and what they mean for the Fold 7
 
 > **Slice:** `research-vulkan-link13` · **Prefix:** `ZM` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** ZMD1 is chain D22.35 (the tag dates were re-read in the upstream repository on 5 Dec and agree) and ZMD2 is D22.36. Section 8 staged nothing new and is cited from M22.4.
 
 Both sections repeat what links 12–15 of the chain already hold: DXVK's gate is Vulkan 1.3 (D14.1), no heaps on the phone (D12.54), vkd3d-proton 3.1's Qualcomm fixes (D15.26) and a 12_0 ceiling measured only on Turnip V30 (D12.73, L12.15). The DXVK 3.x tags in the pinned tree confirm the dates and fill in the three point releases D14.21 leaves out; the 3.1 tag is from 27 Aug 2026, a day before the date the report's ledger gives.
 

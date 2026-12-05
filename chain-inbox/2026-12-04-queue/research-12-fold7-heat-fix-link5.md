@@ -1,6 +1,8 @@
 # research/12-fold7-heat-fix, link 5: the 1 December sessions and what not to do
 
 > **Slice:** `research-12-fold7-heat-fix-link5` · **Prefix:** `XC` · **Sections:** 2 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 0 of 2 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** XCD1 is chain D22.39, XCD2 is D22.40 and XCL1 is L22.12 (its 0.70 start mark is now C20.1's 0.55). The figures sit in the folder's file 06 as well as in README section 6, and both are cited. Section 2 staged nothing new and is cited from M22.4.
 
 The 1 December session table and the "do not" list are already in link 5, line by line; the two facts staged are the evidence behind two of the "do not" rows: why touch is no guide (Samsung throttles while the outside reads 40–43 °C, and an open Fold 8 lost half its score at 36 °C outside), and why a Peltier must not run at full power (a gap found dripping wet, an S25 Ultra pulled below a room's dew point). Section 2's "285 to 305 ms a frame at 160 MHz" is a subset of the log's heavy windows (210–305 ms, staged in `research-13-measurement-gaps-link5`, XGD1); that is a finding of the newer measurement-gaps section, not of this one.
 

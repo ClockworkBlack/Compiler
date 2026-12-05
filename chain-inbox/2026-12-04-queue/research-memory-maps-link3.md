@@ -1,6 +1,8 @@
 # research/memory-maps, link 3: the Banana Native upstream sources behind the map figures
 
 > **Slice:** `research-memory-maps-link3` · **Prefix:** `YO` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 2 of 2 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** YOD1 is chain D22.32 and YOD2 is D22.33. Nothing left out.
 
 This section is a source register: it lists which upstream page each Odin 3 figure of the memory-map track comes from. The figures themselves are staged with their sections in the link 10 and link 18 slices (YP, YR). Two items are staged here: issue #357's split of the 66,085 maps by owner, which the chain holds only as a total (D3.11), and where the arena and its switches live.
 

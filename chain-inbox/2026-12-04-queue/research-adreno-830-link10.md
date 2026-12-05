@@ -1,6 +1,8 @@
 # research/adreno-830, link 10: the Fold 7 GPU bin's voltage corners and boot level
 
 > **Slice:** `research-adreno-830-link10` · **Prefix:** `XN` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 1 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** XND1 is chain D22.43 (re-read in the GoRhanHee mirror's dtsi on 5 Dec: all 15 corners and the ACD levels agree), XNL1 is L22.14 and XNL2 is L22.15 (its pointer to XGD2 is replaced by D22.7, which holds the same range). The report's "perf-mode tag on the top three steps" is wrong and stays corrected by D11.8; nothing folded from it.
 
 Re-read in the Galaxy S25+ device tree (`sun-v2-gpu-pwrlevels.dtsi`, the GoRhanHee mirror's main branch, fetched 4 Dec outside the four pinned trees), the 1,200 MHz bin's table holds: each of its 15 steps has its own voltage corner (TURBO_L4 at 1,200 MHz down to LOW_SVS_D3 at 160 MHz), adaptive clock distribution (ACD) on levels 0–11 only, and level 13 (222 MHz) as the boot level. The memory votes per step are already D11.6; the section's claim that the top three steps carry a "perf-mode tag" is wrong for this GPU (its own fact-check, statement 25, and D11.8): the performance-mode bit comes from the GMU's DDR table on every DDR level of 2,736 MHz or more, so from 734 MHz up.
 

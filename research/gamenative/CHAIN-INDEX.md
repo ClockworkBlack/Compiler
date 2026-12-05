@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 10; cited by the chain: 9; not cited: 1.
-- Sections: 76; in the chain: 44; not cited yet: 32.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 0 ready to fold in, 9 need a label first, 21 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 76; in the chain: 46; not cited yet: 30.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/gamenative`): 0 ready to fold in, 9 need a label first, 19 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -53,7 +53,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The answer first | **not cited yet**; staged as YJD1 |
+| The answer first | D22.46 |
 | 1. GPU drivers | M12.16, D17.5 |
 | 2. Wine and Proton | D13.35, D13.42, M13.11 |
 | 3. FEX (the x86-64 to ARM translator) | D17.21 |
@@ -127,7 +127,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 1. GameNative branches in flight | **not cited yet**; staged as YMD5 |
 | 2. GameNative's roadmap | **not cited yet**; staged as YMD6 |
 | 3. Upstream projects | **not cited yet**; staged as YLD5, YLD6 |
-| 4. Drivers for the Adreno 830 | **not cited yet**; staged as YJD2, YJD3 |
+| 4. Drivers for the Adreno 830 | D22.47, D22.48 |
 | 5. Qualcomm's own plans | D11.34, M11.14 |
 | 6. Android 17 and One UI 9 | M22.3 |
 

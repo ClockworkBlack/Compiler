@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 11; cited by the chain: 9; not cited: 2.
-- Sections: 67; in the chain: 37; not cited yet: 30.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 0 ready to fold in, 12 need a label first, 16 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 67; in the chain: 38; not cited yet: 29.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/turnip-adreno830`): 0 ready to fold in, 12 need a label first, 15 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -85,7 +85,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · DXVK and VKD3D on Turnip | (by its parent section) |
 | 2. Banana Native (Ocarina of Time, Switch 2) | M3.2, D18.19 |
 | 3. Dolphin (NFL Street Reborn) | D19.34 |
-| 4. Ship of Harkinian | **not cited yet**; staged as YWD1 |
+| 4. Ship of Harkinian | M22.4 |
 | 5. Termux and Linux builds (report 03's Linux path) | **not cited yet**; staged as YVD3, YVD4, YVD5 |
 | 6. Other apps, for reference | **not cited yet**; staged as YVD6 |
 

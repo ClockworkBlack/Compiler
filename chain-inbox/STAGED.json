@@ -33111,7 +33111,7 @@
     {
      "id": "VPD1",
      "kind": "D",
-     "line": 36,
+     "line": 38,
      "text": "DXVK's shader compiler dxbc-spirv is its own repository (started 29 Jun 2025; 813 commits dated 2025, 291 dated 2026), pulled into DXVK by \"[meta] Update dxbc-spirv\" submodule bumps, any of which can change any shader; DXVK's pin holds it at `ffb2ce3d` (29 Nov 2026).",
      "label": "[doc]",
      "labels": [
@@ -33139,7 +33139,7 @@
     {
      "id": "VPD2",
      "kind": "D",
-     "line": 37,
+     "line": 39,
      "text": "DXVK v2.4.1 (tag `0cf05780`, 26 Sep 2024) has no tiler code at all (no match for \"tiler\" in `src/dxvk/dxvk_device.cpp` at v2.4.1); from v2.4.1 to the pin, `src/dxvk/` alone took 1,367 commits and `src/dxbc/` and `src/dxso/` were deleted.",
      "label": "[doc]",
      "labels": [
@@ -33167,7 +33167,7 @@
     {
      "id": "VPD3",
      "kind": "D",
-     "line": 38,
+     "line": 40,
      "text": "Environment variables DXVK v2.4.1 reads (its `getEnvVar()` calls): `DXVK_CONFIG`, `DXVK_CONFIG_FILE`, `DXVK_DEBUG`, `DXVK_ENABLE_NVAPI`, `DXVK_FILTER_DEVICE_NAME`, `DXVK_FORCE_WINDOWED`, `DXVK_FRAME_RATE`, `DXVK_HDR`, `DXVK_HUD`, `DXVK_LOG_LEVEL`, `DXVK_LOG_PATH`, `DXVK_NO_VR`, `DXVK_SHADER_DUMP_PATH`, `DXVK_STATE_CACHE`, `DXVK_STATE_CACHE_PATH`, `DXVK_WSI_DRIVER`, `SteamDeck`. Not read by 2.4.1: `DXVK_SHADER_CACHE`, `DXVK_SHADER_CACHE_PATH`, `DXVK_FILTER_DEVICE_UUID`, `DXVK_CAPTURE_FRAMES`, `ENABLE_GAMESCOPE_WSI`, `MESA_VK_TRACE`.",
      "label": "[doc]",
      "labels": [
@@ -33195,7 +33195,7 @@
     {
      "id": "VPD4",
      "kind": "D",
-     "line": 39,
+     "line": 41,
      "text": "DXVK v2.4.1 reads 90 option keys; it does not read `dxvk.maxFrameRate` (added in 3.0, `3db36db2`), `dxvk.tilerMode` (2.6, `821386ae`), `dxvk.maxMemoryBudget` (2.7, `6a785068`), `dxvk.enableDescriptorHeap` (3.0) or `dxvk.enablePresentTiming` (3.2); it does read `dxgi.maxFrameRate` (`src/dxgi/dxgi_options.cpp` at v2.4.1).",
      "label": "[doc]",
      "labels": [
@@ -33224,7 +33224,7 @@
     {
      "id": "VPD5",
      "kind": "D",
-     "line": 40,
+     "line": 42,
      "text": "`dxvk.maxMemoryBudget` arrived in DXVK 2.7 (`6a785068`, 8 Jun 2025), is read only in `DxvkMemoryAllocator::updateMemoryHeapBudgets()`, which returns at once without VK_EXT_memory_budget, and dxvk.conf calls it \"*only* intended to be a debug option\". The expert file's claim that \"the container's DXVK frame-rate field sets DXVK_FRAME_RATE\" (from report 04) is overturned by the chain's D17.42.",
      "label": "[doc]",
      "labels": [
@@ -33253,7 +33253,7 @@
     {
      "id": "VPD6",
      "kind": "D",
-     "line": 41,
+     "line": 43,
      "text": "The dxvk-gplasync README (gitlab.com/Ph42oN/dxvk-gplasync, read 3 Dec 2026): \"Compatible with dxvk 2.1 and above\"; async is enabled by `DXVK_ASYNC=1` or `dxvk.enableAsync = true`; `dxvk.gplAsyncCache`/`DXVK_GPLASYNCCACHE` was removed in its v2.7-1; it adds a global config lookup (`~/.config/dxvk.conf`, `%APPDATA%/dxvk.conf`) upstream lacks; it warns about anti-cheat and that defragmentation may glitch with async. Whether GameNative's 2.4.1-gplasync is built from it is unread. (Labels: [doc]; GameNative's build [lead].)",
      "label": "[doc]",
      "labels": [
@@ -33282,7 +33282,7 @@
     {
      "id": "VPD7",
      "kind": "D",
-     "line": 42,
+     "line": 44,
      "text": "Every DXVK log starts with \"Game: <exe>\", \"DXVK: <version>\" (the build's `DXVK_VERSION`, from `git describe`; a `+` marks local changes) and \"Build: <target> <compiler>\" (`DxvkInstance::DxvkInstance()`, `src/dxvk/dxvk_instance.cpp`).",
      "label": "[doc]",
      "labels": [
@@ -33311,7 +33311,7 @@
     {
      "id": "VPD8",
      "kind": "D",
-     "line": 43,
+     "line": 45,
      "text": "DXVK's `AGENTS.md` (1 Dec 2026) forbids any trailer naming a tool or model (`Assisted-by:`, `Co-authored-by:`, `Co-developed-by:` or similar); DXVK subjects are `[module] What it does` (`[util]` for profile changes) and bodies are short reasons.",
      "label": "[doc]",
      "labels": [
@@ -33340,7 +33340,7 @@
     {
      "id": "VPD9",
      "kind": "D",
-     "line": 44,
+     "line": 46,
      "text": "DXVK's IR shader cache (3.0+) keys each entry on the shader name and the hashed `DxvkIrShaderCreateInfo` (its options included), and discards the whole cache only when the stored `DXVK_VERSION` differs (\"Cache was created with DXVK version …, Discarding old cache.\", `src/dxvk/dxvk_shader_cache.cpp`); two builds with the same version string share cached IR.",
      "label": "[doc]",
      "labels": [
@@ -33368,7 +33368,7 @@
     {
      "id": "VPD10",
      "kind": "D",
-     "line": 45,
+     "line": 47,
      "text": "Every one of DXVK's 261 profile patterns compiles under libstdc++'s `std::regex` in extended, case-insensitive mode at the pin; the patterns anchor on `\\\\` and end in `\\.exe$`, so `GTA5.exe` in any folder matches and `GTA5_Enhanced.exe` does not.",
      "label": "[doc]",
      "labels": [
@@ -33396,7 +33396,7 @@
     {
      "id": "VPD11",
      "kind": "D",
-     "line": 46,
+     "line": 48,
      "text": "DXVK `3c6a6ff1` (29 Jun 2026, first in v3.0.1) fixed imported resources all getting resource cookie 0, which broke the lookup that defragmentation and eviction use; `ca8538f2` (20 Apr 2026, v3.0) fixed resource tracking during defragmentation (layout issues, crashes on destroyed images).",
      "label": "[doc]",
      "labels": [
@@ -33424,7 +33424,7 @@
     {
      "id": "VPD12",
      "kind": "D",
-     "line": 47,
+     "line": 49,
      "text": "Upstream Turnip at the Mesa pin (d6cc2dc) offers neither VK_AMD_mixed_attachment_samples nor VK_NV_framebuffer_mixed_samples (no match in `src/freedreno/vulkan/`), so DXVK 3.2's mixed-sample path (`0cbcd0fd`, `aeb10518`, `DxvkDevice::canUseMixedSamples()`) stays off on Turnip and the old path runs.",
      "label": "[doc]",
      "labels": [
@@ -33451,7 +33451,7 @@
     {
      "id": "VPD13",
      "kind": "D",
-     "line": 48,
+     "line": 50,
      "text": "DXVK's Qualcomm multi-draw block came as `9c395fd6` (24 Feb 2025) and `13bd234c` (25 Feb 2025, \"Actually fix multidraw workaround\": the feature bit had still been copied), both first in v2.6, the release whose `7e503fa0` (21 Feb 2025) first used VK_EXT_multi_draw at all; no DXVK release enabled multi-draw on Qualcomm's driver, whose fault is that it \"will fail device creation if we enable EXT_multi_draw, despite advertizing it as supported\".",
      "label": "[doc]",
      "labels": [
@@ -33479,7 +33479,7 @@
     {
      "id": "VPD14",
      "kind": "D",
-     "line": 49,
+     "line": 51,
      "text": "DXVK's shader bugs at the pin live in three places: dxbc-spirv (fixed there, pulled in by a submodule bump), DXVK's SPIR-V post-processing (`src/dxvk/dxvk_shader_spirv.cpp`) and its built-in IR shaders (`src/dxvk/dxvk_shader_builtin.cpp`); `DXVK_SHADER_DUMP_PATH` writes the shaders and turns the cache off.",
      "label": "[doc]",
      "labels": [
@@ -33505,7 +33505,7 @@
     {
      "id": "VPD15",
      "kind": "D",
-     "line": 50,
+     "line": 52,
      "text": "DXVK `d213771c` (18 Oct 2026, first in v3.2) fixed SPIR-V input elimination reading the wrong operand (`DxvkSpirvShader::eliminateInput()`); 3.1.1 lacks it.",
      "label": "[doc]",
      "labels": [
@@ -33531,7 +33531,7 @@
     {
      "id": "VPL1",
      "kind": "L",
-     "line": 56,
+     "line": 58,
      "text": "A DXVK_CONFIG for GameNative's default 2.4.1-gplasync must use keys 2.4.1 reads: `dxgi.maxFrameRate` (S14.3) and `dxgi.maxDeviceMemory` (S14.4) work in every version; `dxvk.maxFrameRate`, `dxvk.tilerMode`, `dxvk.maxMemoryBudget` and `DXVK_SHADER_CACHE` do nothing there, without a message.",
      "from_chain": [
       "S14.3",
@@ -33551,7 +33551,7 @@
     {
      "id": "VPL2",
      "kind": "L",
-     "line": 57,
+     "line": 59,
      "text": "The \"DXVK:\" first line of any DXVK log on the phone names the version that ran, which turns D14.15's [inferred] 2.4.1-gplasync into a reading and tells whether GameNative's build is a fork tag.",
      "from_chain": [
       "D14.15",
@@ -33568,7 +33568,7 @@
     {
      "id": "VPL3",
      "kind": "L",
-     "line": 58,
+     "line": 60,
      "text": "O14.8's ARM64EC-against-x86-64 DXVK 3.1.1 A/B has two builds of one version, which share the IR cache in the prefix; each arm's first run is then not a cold run. Clear `%LOCALAPPDATA%\\dxvk` or set `DXVK_SHADER_CACHE=0` in both arms, or the second-run rule of D14.19 and L14.6 does not separate them.",
      "from_chain": [
       "D14.19",
@@ -33586,7 +33586,7 @@
     {
      "id": "VPO1",
      "kind": "O",
-     "line": 64,
+     "line": 66,
      "text": "Which source GameNative's \"2.4.1-gplasync\" is built from, whether it sets `DXVK_ASYNC=1` by itself, and whether it carries other patches",
      "how": "The \"DXVK:\" line of its log (VPD7); GameNative's component manifest or build scripts",
      "needs": "phone for the log; a pc for the reading",
@@ -67518,7 +67518,7 @@
     {
      "id": "XCD1",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "Samsung phones throttle while their outside reads 40–43 °C, and an open Galaxy Z Fold 8 lying on a mat read 36 °C outside while its internal sensor rose from 35 to 45 °C and its stress-test score fell to 51 % (report 12's file 06 citing Notebookcheck, Android Headlines and SlashGear; not this phone).",
      "label": "[other]",
      "labels": [
@@ -67546,7 +67546,7 @@
     {
      "id": "XCD2",
      "kind": "D",
-     "line": 19,
+     "line": 21,
      "text": "A reviewer found the gap between a Peltier cooler and a phone \"dripping wet\" after two stress tests, and a strong cooler pulled a Galaxy S25 Ultra's reported temperature to 10–13 °C, below the dew point of an ordinary room (report 12's file 06).",
      "label": "[other]",
      "labels": [
@@ -67574,7 +67574,7 @@
     {
      "id": "XCL1",
      "kind": "L",
-     "line": 25,
+     "line": 27,
      "text": "A Fold 7 that feels only warm can already be at a throttling status, so a cool start is decided by the start check's log readings (status 0, headroom 0.70 or less, GPU cap at 1,200 MHz), and a cooler run is stopped at the first moisture, whatever the screen's temperature reads.",
      "from_chain": [
       "C5.7",
@@ -70001,7 +70001,7 @@
     {
      "id": "XKD1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "On a Galaxy S25 Ultra (same chip) in Samsung DeX, GameNative with Turnip ran older and lighter PC games well (Android Authority, 14 Aug 2026).",
      "label": "[8E]",
      "labels": [
@@ -70027,7 +70027,7 @@
     {
      "id": "XKD2",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "One UI 8's rebuilt DeX stops a game controller's analog sticks as soon as the phone's own screen turns off, while keyboard and mouse keep working; Samsung fixed it in One UI 8.5 (press report, Galaxy S25-series).",
      "label": "[8E]",
      "labels": [
@@ -70055,7 +70055,7 @@
     {
      "id": "XKL1",
      "kind": "L",
-     "line": 24,
+     "line": 26,
      "text": "On the owner's One UI 8.0, GTA V in DeX with a controller should keep the phone's own screen on, or use keyboard and mouse, until the phone is on One UI 8.5 or later; that update is held back by STATE.md's do-not-update rule [inferred].",
      "from_chain": [
       "D10.4"
@@ -70625,7 +70625,7 @@
     {
      "id": "XND1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "Galaxy S25+ kernel source (same SM8750; GoRhanHee mirror, main, `vendor/qcom/opensource/graphics-devicetree/gpu/sun-v2-gpu-pwrlevels.dtsi`, the bin from line 901 with `qcom,sku-codes` FC_AC and FC_UNKNOWN and `qcom,initial-pwrlevel = <13>`): voltage corners by level, 0 1,200 MHz TURBO_L4, 1 1,100 TURBO_L3, 2 1,050 TURBO_L1, 3 967 NOM_L1, 4 900 NOM, 5 832 SVS_L2, 6 734 SVS_L1, 7 660 SVS_L0, 8 607 SVS, 9 525 LOW_SVS_L1, 10 443 LOW_SVS, 11 389 LOW_SVS_D0, 12 342 LOW_SVS_D1, 13 222 LOW_SVS_D2 (the boot level), 14 160 LOW_SVS_D3; `qcom,acd-level` is set on levels 0–11 and absent on 12–14. Its bus indices match D11.6.",
      "label": "[doc]",
      "labels": [
@@ -70655,7 +70655,7 @@
     {
      "id": "XNL1",
      "kind": "L",
-     "line": 23,
+     "line": 25,
      "text": "From 1,050 MHz up the DDR vote is fixed at its top (D11.8), so 1,050 → 1,200 MHz moves only the voltage corner, TURBO_L1 to TURBO_L4: the last 14 % of clock is bought with voltage alone, the costliest gain in heat per frame; a cap at level 2 (1,050 MHz) loses little speed for a memory-bound frame [inferred].",
      "from_chain": [
       "D11.6",
@@ -70672,7 +70672,7 @@
     {
      "id": "XNL2",
      "kind": "L",
-     "line": 24,
+     "line": 26,
      "text": "The 222 and 160 MHz steps the fourth 1 Dec session sat on (D5.5) are LOW_SVS_D2 and D3 with a 547 MHz memory vote and no ACD, against 4,761 MHz and ACD at 1,200 MHz, so frame time need not scale with 1/clock between those steps and the top one; that is one more reason the hot log's full-clock projection is only a bound (XGD2 in slice `research-13-measurement-gaps-link5`) [inferred].",
      "from_chain": [
       "D11.6",
@@ -73159,7 +73159,7 @@
     {
      "id": "XSD1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "Swap2-Turnip 0.1.1 (28 Nov 2026, a prerelease) is upstream Mesa 2648b2059f, the commit Turnip Gen8 V39 reports, plus four patches, 0001, 0002, 0004 and 0005, \"For: Swap2-Native on Adreno 8xx phones with Android 16\", tested on a POCO F7 Ultra (Adreno 830); 0.1.0 (23 Nov) had three and added the IMapper 5 backend.",
      "label": "[doc]",
      "labels": [
@@ -73189,7 +73189,7 @@
     {
      "id": "XSD2",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "Swap2-Turnip's README describes patch 0003 as a build-time `TU_DEBUG` default, because \"the app loads the driver before it sets the game's environment, so TU_DEBUG cannot be passed there\", and patch 9003 as `TU_RP_NOWFI=1` (property `debug.mesa.tu.rp.nowfi`).",
      "label": "[doc]",
      "labels": [
@@ -73215,7 +73215,7 @@
     {
      "id": "XSL1",
      "kind": "L",
-     "line": 24,
+     "line": 26,
      "text": "For Turnip switches in Banana Native (the Turnip arm of O12.7, never run A), a driver with a built-in `TU_DEBUG` default is not on offer: the released Swap2-Turnip lists no 0003, and no other build is known to carry one. The one route is `adb shell setprop debug.mesa.tu.debug …` before the app starts, untested on this phone (O12.6).",
      "from_chain": [
       "O12.6",
@@ -78805,7 +78805,7 @@
     {
      "id": "XUD1",
      "kind": "D",
-     "line": 27,
+     "line": 29,
      "text": "In F7 builds 3 and 4, a line near the start of Banana Native's log, `GPU clock floor through KGSL`, says whether the floor follows the frame (`the floor follows the frame`, or `does not follow` with Keep GPU clock up on); an earlier F7 build's line says neither, which identifies the build from its log.",
      "label": "[doc]",
      "labels": [
@@ -78834,7 +78834,7 @@
     {
      "id": "XUD2",
      "kind": "D",
-     "line": 28,
+     "line": 30,
      "text": "Report FPS 01's start routine adds to report 12's: brightness near the middle by hand (Adaptive brightness and Extra brightness off), power saving off, Device care › Performance profile Standard, and Settings › Display › Motion smoothness Adaptive with one frame-rate limiter per game (two limiters settle on the lower rate). None of these was measured on a Fold 7.",
      "label": "[inferred]",
      "labels": [
@@ -78866,7 +78866,7 @@
     {
      "id": "XUD3",
      "kind": "D",
-     "line": 29,
+     "line": 31,
      "text": "On a OnePlus 13 (Snapdragon 8 Elite), bypass charging gave +4.8 % average frame rate and the same floor as playing on battery: the one readable test on this chip family.",
      "label": "[8E]",
      "labels": [
@@ -78895,7 +78895,7 @@
     {
      "id": "XUD4",
      "kind": "D",
-     "line": 30,
+     "line": 32,
      "text": "On a Galaxy Z Fold 8 Ultra, Samsung Performance SDK requests were held for at most 1 s, with no frame-rate gain measured; on a Galaxy Tab S8 Ultra `cmd game mode performance` was refused unless the app declares the mode, and `settings put global restricted_device_performance 0,0` left SSRM's clamp in place.",
      "label": "[other]",
      "labels": [
@@ -78926,7 +78926,7 @@
     {
      "id": "XUD5",
      "kind": "D",
-     "line": 31,
+     "line": 33,
      "text": "The first evening session of 1 Dec read the app's CPU caps at 1,363–2,227 MHz at thermal status 2 by `f7 heat log` (kit/manifests/oot-switch2.json, `results`): above the 1,996 / 1,958 pair that report 12 read as a fixed ceiling.",
      "label": "[F7]",
      "labels": [
@@ -78956,7 +78956,7 @@
     {
      "id": "XUD6",
      "kind": "D",
-     "line": 32,
+     "line": 34,
      "text": "Notebookcheck's Fold 7 Wild Life stress run: best loop 129.7, lowest 66.8 and mean 77.4 fps, so the mean is only 16 % above the lowest loop: the phone spends most of the 20 minutes near its floor. GSMArena: CPU and GPU \"start to throttle shortly after the stress tests have started\"; Android Authority: it \"slowly tapers from start to finish\".",
      "label": "[F7]",
      "labels": [
@@ -78986,7 +78986,7 @@
     {
      "id": "XUD7",
      "kind": "D",
-     "line": 33,
+     "line": 35,
      "text": "A thermal camera saw an open reviewer's Fold 7 pass 40 °C at about 80 s of load; a bare Galaxy S25 Edge in DroidPlay Core had its GPU cap down to 832–734 MHz \"from the first minutes\" of Ocarina.",
      "label": "[8E]",
      "labels": [
@@ -79016,7 +79016,7 @@
     {
      "id": "XUD8",
      "kind": "D",
-     "line": 34,
+     "line": 36,
      "text": "A throttled Fold 7 reads cool on reviewers' instruments: 39.2 °C peak (Android Authority, sensor not named), 30–40 °C in 3DMark's readout, 39.7 °C after a 15-minute CPU test (Mobilissimo), 42.5–43.4 °C at the hottest surface point (Notebookcheck at 22 °C; Android Headlines); other phones of this chip family peaked at 42.3–55.8 °C by Android Authority's method.",
      "label": "[8E]",
      "labels": [
@@ -79043,7 +79043,7 @@
     {
      "id": "XUD9",
      "kind": "D",
-     "line": 35,
+     "line": 37,
      "text": "— The phone's own skin thresholds, which FPS 02 section 1.5 calls unread, were read on 3 Dec 2026 (`dumpsys thermalservice`, staged as RD1): 38, 40, 42, 45, 47 °C, headroom = (skin − 15) / 30, the Galaxy S25 Ultra's table.",
      "label": "[F7]",
      "labels": [
@@ -79072,7 +79072,7 @@
     {
      "id": "XUD10",
      "kind": "D",
-     "line": 36,
+     "line": 38,
      "text": "Fold 7 CPU throttling in reviews: Digit's CPU Throttling Test \"holds at 82%\" (no duration), Mobilissimo's 56 % after 15 minutes, GSMArena \"throttles heavily\" with charts only; a RedMagic 10S Pro with the same clocks fell to 56 % of its CPU peak with its fan on and 54 % with it off.",
      "label": "[8E]",
      "labels": [
@@ -79101,7 +79101,7 @@
     {
      "id": "XUD11",
      "kind": "D",
-     "line": 37,
+     "line": 39,
      "text": "With Banana Native in front, the lower of the two CPU caps ranged 960–1,958 MHz in the two late-evening logs and 1,363–2,227 MHz in the first evening one.",
      "label": "[F7]",
      "labels": [
@@ -79129,7 +79129,7 @@
     {
      "id": "XUD12",
      "kind": "D",
-     "line": 38,
+     "line": 40,
      "text": "MyDrivers measured a Fold 7 at 2.37 W at 60 FPS and 3.36 W at 89.8 FPS in two light games, one match each, in a 25 °C office with the cable out and the back at 40.3 and 41.3 °C: 6.5 and 4.9 K per watt at the back hot spot, so a 42.5 °C limit in a 22 °C room allows 3.2–4.2 W.",
      "label": "[inferred]",
      "labels": [
@@ -79158,7 +79158,7 @@
     {
      "id": "XUD13",
      "kind": "D",
-     "line": 39,
+     "line": 41,
      "text": "Same-chip phones draw 9.3–15.9 W at the charger with the GPU flat out; a Galaxy S25 Ultra draws 2.5–7.2 W in 60 fps mobile games by title and tester. A 2025 review's web-browsing runtime gives a Fold 7 base draw of about 1.2 W; owners report about twice that after One UI 8.5.",
      "label": "[inferred]",
      "labels": [
@@ -79188,7 +79188,7 @@
     {
      "id": "XUD14",
      "kind": "D",
-     "line": 40,
+     "line": 42,
      "text": "The kit's `power_w` is battery current times voltage, valid only with the cable out; FPS 02's proposed reading: mean power over minutes 2–5 at or below 3.6 W should last 30 minutes, above 5 W should throttle within about 10, and 4 W is about 2 % of battery per 5 minutes. On 4 Dec the phone dropped 27 % in 34 minutes of run E with the cooler (RD36, staged).",
      "label": "[inferred]",
      "labels": [
@@ -79218,7 +79218,7 @@
     {
      "id": "XUD15",
      "kind": "D",
-     "line": 41,
+     "line": 43,
      "text": "In the 22 % warm-air stress run, a 30 cap would need 136 fps cold by the headroom rule; at the Odin 3's Kokiri spot (30.0 ms of GPU at 1,050 MHz) a hot Fold 7 at 45.4–57.8 % would take 52–66 ms, so holding 30 there needs a cold cost near 15–19 ms.",
      "label": "[inferred]",
      "labels": [
@@ -79247,7 +79247,7 @@
     {
      "id": "XUL1",
      "kind": "L",
-     "line": 47,
+     "line": 49,
      "text": "The start check's restart step does not do what C5.12 says: a fresh restart left 4,706 MiB in compressed swap (RD7, staged), and a heat check that passes at idle can fail at the title screen (RD17, staged). So the start check is read at the title screen, as FPS 01 section 1.1 says, and \"8 GB available\" is the memory test, not the restart.",
      "from_chain": [
       "C5.12",
@@ -79265,7 +79265,7 @@
     {
      "id": "XUL2",
      "kind": "L",
-     "line": 48,
+     "line": 50,
      "text": "The CPU pair FPS 02 and C5.13 read as Samsung's fixed ceiling at status 0 moved with temperature: 2,227 MHz at status 2 on 1 Dec (XUD5), and on 3–4 Dec the top clocks 3,532 / 4,473 MHz at headroom 0.73 and under, all at status 0 (RD8, staged). Samsung's CPU cut follows the skin inside status 0, from about headroom 0.75 (about 37.5 °C); a truly cool start gives back CPU clock too, not only GPU clock.",
      "from_chain": [
       "C5.13",
@@ -79284,7 +79284,7 @@
     {
      "id": "XUL3",
      "kind": "L",
-     "line": 49,
+     "line": 51,
      "text": "The only measured Fold 7 watts at a set frame rate (2.37 W at 60 FPS, 3.36 W at 89.8) and the budget they imply (3.2–4.2 W in a 22 °C room) leave D5.10's 3.6–5.6 W for outdoor 20 fps at or past the edge and its 10 W for outdoor 30 far past it, so run E's cooler (RD31, staged) is the measured way to hold Link's house at 30, not a setting.",
      "from_chain": [
       "D5.10",
@@ -79302,7 +79302,7 @@
     {
      "id": "XUO1",
      "kind": "O",
-     "line": 55,
+     "line": 57,
      "text": "The phone's whole-phone watts at a cap in each scene, unplugged, once the kit's unit and sign are known.",
      "how": "`f7 bench` over wireless debugging, unplugged, minutes 2–5 and 20–30 of one light and one outdoor scene; check the sign and unit against `dumpsys battery` first (RD6, staged).",
      "needs": "phone, adb, cool start",
@@ -81800,7 +81800,7 @@
     {
      "id": "YJD1",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "GameNative 03's \"leave alone\" list for the Fold 7: drivers for Adreno 6xx/7xx, 840 and 85x; Wine's x86-64 builds except as a last resort; FEX older than 2611; VKD3D older than 2.13.",
      "label": "[doc]",
      "labels": [
@@ -81830,7 +81830,7 @@
     {
      "id": "YJD2",
      "kind": "D",
-     "line": 19,
+     "line": 21,
      "text": "StevenMXZ's Adreno-Tools-Drivers, newest seen on 2 Dec 2026: `v40` (23 Nov), one package for A6xx, A7xx and A8xx from Mesa main; `v886.6` and `v891.17` (24 Nov), \"restore Gen8 profiles and disable A8xx concurrent binning\"; its A8xx patch set emulates mesh shaders with compute shaders. Qualcomm 800.72 appears in WinNative's notes, not in GameNative's list.",
      "label": "[report]",
      "labels": [
@@ -81865,7 +81865,7 @@
     {
      "id": "YJD3",
      "kind": "D",
-     "line": 20,
+     "line": 22,
      "text": "Banners-Turnip published `v27.0.0-20261202` on 2 Dec 2026, several builds a day, automated and \"not guaranteed stable\" by its own notes; whitebelyash's freedreno_turnip-CI `tu_v32` is the A8xx \"gen8\" stack the community builds are based on.",
      "label": "[report]",
      "labels": [
@@ -85778,7 +85778,7 @@
     {
      "id": "YOD1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "Banana Native issue #357 (AYN Odin 3): 66,085 maps at the crash, of which scudo 14,060, kgsl 9,069 and dma-buf 3,360; the driver's blocks jump at area changes (4,124 to 4,844 blocks while pipelines went from 339 to 1,762).",
      "label": "[8E]",
      "labels": [
@@ -85808,7 +85808,7 @@
     {
      "id": "YOD2",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "The arena is PR #776 (merged 1 Dec 2026), in `dm/gfx/vk_android/vka_hostmem.c`, on by default on Qualcomm's driver; the F7 build carries it (`banana/picks.tsv`, commit `1343d316853b`). Upstream's `docs/env_switches.tsv` names the map switches `DM_VK_HOSTMEM`, `DM_VK_HOSTMEM_ARENA`, `DM_VK_MAPS`, `DM_VK_MAPS_HIST`, `DM_VK_MAPS_BUDGET`, `DM_VK_SPEC_MAPS_PCT` and `DM_VK_PREWARM`; `docs/reference/memory.md` on the `android` branch holds the Odin 3 measurements.",
      "label": "[doc]",
      "labels": [
@@ -85944,7 +85944,7 @@
     {
      "id": "YTD1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "The pool's labels: [doc] for a project's own release, tag, merge or file (what the project did, not what it means for the Fold 7); [vendor] for a company's own channel (Samsung's firmware server and security bulletins, Rockstar's Steam announcements, the Android blog); [report] for an issue, an open pull request or a user's page (a claim, not checked); [lead] for press, of which only the headline was read. None is a measurement on the phone; a figure becomes [F7] only when the phone's own logs show it.",
      "label": "[doc]",
      "labels": [
@@ -85968,7 +85968,7 @@
     {
      "id": "YTL1",
      "kind": "L",
-     "line": 23,
+     "line": 25,
      "text": "A pool line can enter the chain only at its own label or lower: a press item stays [lead] until the article is opened and its claim checked at the source, and no pool line can carry [F7].",
      "from_chain": [],
      "from_staged": [
@@ -86986,7 +86986,7 @@
     {
      "id": "YWD1",
      "kind": "D",
-     "line": 17,
+     "line": 19,
      "text": "The kit's Ship of Harkinian manifest (`kit/manifests/soh-oot-n64.json`) sets the first run as \"Renderer and resolution: the app's defaults first\"; no custom-driver picker is documented for the app in this repository or in the Turnip track's sources.",
      "label": "[doc]",
      "labels": [
@@ -87015,7 +87015,7 @@
     {
      "id": "YWL1",
      "kind": "L",
-     "line": 23,
+     "line": 25,
      "text": "No Turnip or other adrenotools driver can affect Ship of Harkinian on the phone: its Android ports draw with OpenGL ES 3.0 and offer no driver picker, so its first run is the app's own renderer on Qualcomm's system OpenGL ES driver, and a driver A/B is not an arm for it.",
      "from_chain": [
       "D12.2",
@@ -96606,7 +96606,7 @@
     {
      "id": "ZMD1",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "DXVK's annotated tags in the pinned tree (736e80b): v3.0 tagged 25 Jun 2026 (97fe0c66), v3.0.1 5 Jul (c850747f), v3.0.2 17 Jul UTC (6b20f622), v3.1 27 Aug (70d7508c), v3.1.1 15 Sep (b1a1c99a), v3.2 26 Nov 2026 (1011dd97).",
      "label": "[doc]",
      "labels": [
@@ -96634,7 +96634,7 @@
     {
      "id": "ZMD2",
      "kind": "D",
-     "line": 19,
+     "line": 21,
      "text": "Proton 11's betas (April–May 2026) ship Arm64 builds with FEX for x86 code, and the Steam Frame runs Proton, FEX, Turnip and Zink.",
      "label": "[doc]",
      "labels": [
@@ -97096,7 +97096,7 @@
     {
      "id": "ZPD1",
      "kind": "D",
-     "line": 18,
+     "line": 20,
      "text": "DXVK master (736e80b) `DxvkDevice::canUseGraphicsPipelineLibrary()` (`dxvk_device.cpp` lines 113–120) needs the pipeline-library feature, the `graphicsPipelineLibraryIndependentInterpolationDecoration` property, and `dxvk.enableGraphicsPipelineLibrary` not set to False; Turnip at Mesa main (d6cc2dc) sets that property true (`tu_device.cc` line 1472).",
      "label": "[doc]",
      "labels": [
@@ -97126,7 +97126,7 @@
     {
      "id": "ZPD2",
      "kind": "D",
-     "line": 19,
+     "line": 21,
      "text": "vkd3d-proton 3.0 runs FSR 4 in D3D12 games by mapping AMD's matrix intrinsics to `VK_KHR_cooperative_matrix` with FP8, exposed by default only where FP8 is native (RDNA4); AMD's FSR SDK 2.4 (29 Oct 2026) brought Vulkan frame generation to parity with DirectX 12 on desktop.",
      "label": "[doc]",
      "labels": [

@@ -20,7 +20,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | Turn it on (once) | (the file as a whole) |
 | What it reads | (the file as a whole) |
-| How far to trust each line | (the file as a whole) |
+| How far to trust each line | D22.34 |
 | What "Needs a look" means | (the file as a whole) |
 | Folders | (the file as a whole) |
 | Change what it reads | (the file as a whole) |

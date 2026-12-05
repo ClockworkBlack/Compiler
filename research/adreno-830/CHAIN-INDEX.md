@@ -2,16 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 19; cited by the chain: 15; not cited: 4.
-- Sections: 425; in the chain: 155; not cited yet: 270.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 175 need a label first, 48 staged in `chain-inbox/` (read, waiting to be folded in), 47 hold nothing to fold in.
+- Files: 19; cited by the chain: 16; not cited: 3.
+- Sections: 425; in the chain: 158; not cited yet: 267.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 0 ready to fold in, 175 need a label first, 45 staged in `chain-inbox/` (read, waiting to be folded in), 47 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `notes/README.md`: Working notes behind the Adreno 830 report
 - `notes/horizon.md`: Adreno 830 horizon: what changed for the Fold 7 between September and December 2026, and what is expected by March 2027
-- `notes/performance-power-observability.md`: Adreno 830 on the Galaxy Z Fold 7: performance, power, the clock governor, and how to watch the GPU without root
 - `notes/verification/README.md`: Fact-check files
 
 ## Files
@@ -134,9 +133,9 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | D12.37 |
 | Driver table | M12.11 |
 | Variable table | **not cited yet**; staged as XPD10, XPD11, XPD7, XPD8 … |
-| What the Fold 7 can use | **not cited yet**; staged as XPD12, XSD1, XSD2, XTD1 … |
+| What the Fold 7 can use | (inside it) |
 | · GameNative: GTA V Legacy (Direct3D 11, DXVK) and Enhanced (Direct3D 12, VKD3D-Proton) | **not cited yet**; staged as XPD12 |
-| · Banana Native: Ocarina | **not cited yet**; staged as XSD1, XSD2 |
+| · Banana Native: Ocarina | D22.44, D22.45 |
 | · Dolphin: NFL Street Reborn | **not cited yet**; staged as XTD1, XTD2 |
 | · Ship of Harkinian | **not cited yet** |
 | · If a Winlator fork or Eden is ever used | **not cited yet** |
@@ -273,7 +272,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Claims | **not cited yet** |
 | Benchmark tables | **not cited yet** |
 | Power and efficiency table | **not cited yet**; staged as XOD2, XOD3 |
-| Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | **not cited yet**; staged as XND1 |
+| Clock steps, voltage corners and memory votes (bin 5, the Fold 7's 1,200 MHz part) | D22.43 |
 | Observability table | **not cited yet**; staged as XOD6 |
 | What the Fold 7 can use | **not cited yet** |
 | What the kit could add | **not cited yet** |

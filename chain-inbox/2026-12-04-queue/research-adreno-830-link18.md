@@ -1,6 +1,8 @@
 # research/adreno-830, link 18: Banana Native's driver choice and Turnip switches
 
 > **Slice:** `research-adreno-830-link18` · **Prefix:** `XS` · **Sections:** 1 · **Prepared:** 4 Dec 2026 · **Checked at the source:** 1 of 2 data lines
+>
+> **Folded into the chain on 5 Dec 2026:** XSD1 is chain D22.44, XSD2 is D22.45 and XSL1 is L22.16 (it leans on D12.42 and S12.9, which hold the `debug.mesa.tu.debug` route that XPL2 staged in another slice). The custom-drivers note's item 3 correction (patch 0003 is in the README, not release 0.1.1) is in D22.45.
 
 The section's driver advice for Ocarina is already in the chain (System for run A, an 891.x only as a later A/B, the silent fallback). What it adds is a route for Turnip switches in an app without a variables screen, and that route is weaker than the note says: the switch default it names is Swap2-Turnip's README patch 0003, but the released Swap2-Turnip 0.1.1 lists patches 0001, 0002, 0004 and 0005, not 0003. So the only route left for Banana Native is the `debug.mesa.tu.debug` property (staged in this queue as XPL2).
 

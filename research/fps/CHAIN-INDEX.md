@@ -2,14 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 46; cited by the chain: 23; not cited: 23.
-- Sections: 494; in the chain: 158; not cited yet: 336.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 207 need a label first, 98 staged in `chain-inbox/` (read, waiting to be folded in), 31 hold nothing to fold in.
+- Files: 46; cited by the chain: 24; not cited: 22.
+- Sections: 494; in the chain: 170; not cited yet: 324.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/fps`): 0 ready to fold in, 207 need a label first, 86 staged in `chain-inbox/` (read, waiting to be folded in), 31 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `01-action-plan.md`: FPS research 01: action plan for holding 30 fps
 - `README.md`: FPS research: holding at least 30 fps on a Galaxy Z Fold 7
 - `notes/README.md`: Working notes behind the FPS research
 - `notes/cross-framegen-upscaling.md`: Frame generation and upscaling on an Adreno 830 phone: what can and cannot help hold 30 fps
@@ -44,15 +43,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | Bottom line | **not cited yet**; staged as XWL1 |
-| Words used here | **not cited yet**; staged as XUD1 |
-| 1. Start cool, then read the phone once | **not cited yet**; staged as XUD2, XUD3, XZD1, XZD2 |
-| · 1.1 Every session: start cool | **not cited yet**; staged as XUD2, XUD3 |
+| Words used here | D22.63 |
+| 1. Start cool, then read the phone once | (inside it) |
+| · 1.1 Every session: start cool | D22.64, D22.65 |
 | · 1.2 Once: read the phone | **not cited yet**; staged as XZD1, XZD2 |
-| 2. Ocarina of Time in Banana Native | **not cited yet**; staged as RD5, XWL1, YFD1, YFD2 … |
+| 2. Ocarina of Time in Banana Native | (inside it) |
 | · 2.1 Build | **not cited yet**; staged as research-fps-link18 |
 | · 2.2 Settings | **not cited yet**; staged as YFD1, YFD2, YFD3, YFD4 |
 | · 2.3 What to expect | **not cited yet**; staged as XWL1 |
-| · 2.4 When outdoor scenes miss | **not cited yet**; staged as research-fps-link5-01 |
+| · 2.4 When outdoor scenes miss | M22.4 |
 | · 2.5 Session survival | **not cited yet**; staged as RD5 |
 | 3. GTA V in GameNative | **not cited yet**; staged as XWD1, YBD1, YBD4, YED4 … |
 | · 3.1 Which edition | **not cited yet**; staged as YBD1 |
@@ -62,7 +61,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 3.5 Experiments, in order | **not cited yet**; staged as XWD1 |
 | · 3.6 Enhanced: the short test | **not cited yet**; staged as research-fps-link8 |
 | 4. When the floor breaks | **not cited yet**; staged as XWL4 |
-| 5. Not worth the time | **not cited yet**; staged as XUD4 |
+| 5. Not worth the time | D22.66 |
 | 6. What would change this plan | **not cited yet** |
 
 ### 02-fold-7-heat-power-and-samsung-limits.md
@@ -73,16 +72,16 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Bottom line | **not cited yet**; staged as XUL2 |
+| Bottom line | M22.4 |
 | 1. What the hardware can sustain | (inside it) |
 | · 1.1 Cooling hardware | D5.8 |
 | · 1.2 Every published stress run on a bare Fold 7 | D1.11 |
 | · 1.3 What the owner's phone allowed on 1 December | **not cited yet**; staged as XUD5 |
-| · 1.4 The time course | **not cited yet**; staged as XUD6, XUD7 |
-| · 1.5 The temperature ceiling | **not cited yet**; staged as XUD8, XUD9 |
-| · 1.6 CPU: the data conflict | **not cited yet**; staged as XUD10, XUD11 |
-| · 1.7 The watt budget | **not cited yet**; staged as XUD12, XUD13, XUD14 |
-| 2. The headroom rule | **not cited yet**; staged as XUD15 |
+| · 1.4 The time course | D22.68, D22.69 |
+| · 1.5 The temperature ceiling | D22.70 |
+| · 1.6 CPU: the data conflict | D22.67, D22.71 |
+| · 1.7 The watt budget | D22.72, D22.73, D22.74 |
+| 2. The headroom rule | D22.75 |
 | 3. Heat or policy: Samsung's clock clamp | (inside it) |
 | · 3.1 What was measured, and what did not lift it | D4.4 |
 | · 3.2 Telling policy from heat on the owner's phone | **not cited yet**; staged as XVD1, XVD2, XVD3 |

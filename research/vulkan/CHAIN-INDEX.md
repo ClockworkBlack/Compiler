@@ -3,8 +3,8 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 14; cited by the chain: 11; not cited: 3.
-- Sections: 111; in the chain: 20; not cited yet: 91.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 9 need a label first, 80 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
+- Sections: 111; in the chain: 24; not cited yet: 87.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/vulkan`): 0 ready to fold in, 9 need a label first, 76 staged in `chain-inbox/` (read, waiting to be folded in), 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -86,7 +86,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. Who supports present timing | D11.30, D12.55 |
 | 6. Translation layers | **not cited yet**; staged as ZND1 |
 | 7. Android specifics | D18.30 |
-| 8. Upscaling and frame generation on Vulkan | **not cited yet**; staged as ZPD2 |
+| 8. Upscaling and frame generation on Vulkan | D22.38 |
 | 9. What it means for the Fold 7 | **not cited yet**; staged as ZHD3 |
 
 ### 05-shaders-spirv-slang-hlsl.md
@@ -104,7 +104,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 3. Slang | **not cited yet**; staged as research-vulkan-link11-02 |
 | 4. GLSL and others | **not cited yet**; staged as research-vulkan-link11-02 |
 | 5. The translators that matter for this project | **not cited yet**; staged as ZOD2, ZOD3 |
-| 6. Shader compilation cost and caching | **not cited yet**; staged as ZPD1 |
+| 6. Shader compilation cost and caching | D22.37 |
 | 7. The second compiler, the one on the phone | D12.46 |
 
 ### 06-drivers-2026.md
@@ -130,7 +130,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| The short version | **not cited yet**; staged as ZMD1, ZMD2 |
+| The short version | D22.35, D22.36 |
 | 1. DXVK 3.x, release by release | **not cited yet**; staged as ZND1, ZND3 |
 | 2. DXVK 3.x: what the code actually requires | M14.12 |
 | 3. vkd3d-proton 3.x | D15.1, D15.3, M15.10 |
@@ -138,7 +138,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 5. OpenGL on Vulkan | **not cited yet**; staged as ZHD10, ZHD8, ZHD9 |
 | 6. Apple and Windows layers (for completeness) | **not cited yet**; staged as research-vulkan-link11-02 |
 | 7. GameNative's Wrapper, as seen on the owner's phone | D17.37 |
-| 8. What it means for the Fold 7 | **not cited yet**; staged as research-vulkan-link13 |
+| 8. What it means for the Fold 7 | M22.4 |
 
 ### 08-android-and-adreno.md
 
