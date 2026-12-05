@@ -139,6 +139,86 @@ Missed:
 
 The grader's fix went to links 1, 4, 5, 19 (folded in on 3 Dec; each link's check note lists it).
 
+## Q5 (mechanism)
+
+NFL Street Reborn is planned on Dolphin for Android, with the image read as GN7E69, Vulkan on the phone's Qualcomm driver 512.800.39, internal resolution 2× (3× as an A/B) and the kit's own `GameSettings/GN7E69.ini`. The installed Dolphin is 2603a. The kit wants 2609b or newer, whose `Data/Sys/GameSettings/GN7.ini` carries `EFBAccessEnable = True` for this game (added for 2606), and it says to keep Skip EFB Access from CPU off. Once that line is in force, what does one CPU read of the EFB cost? Explain it down to Dolphin's threads, its Vulkan back end and the Adreno's tile memory: the path from the emulated CPU to the GPU and back, why the peek cache rarely saves it, how the next frame's command-buffer submission changes, and which of Dolphin's Qualcomm workarounds sit on that path (and which would not on a Turnip). Then say why the update from 2603a changes speed as well as the picture, how the internal resolution enters the cost, what decides the state the Skip switch shows, and what the owner should set and measure.
+
+**Must have:**
+
+1. **Config layers decide the switch.** [doc]
+   - **The default is off.** `GFX_HACK_EFB_ACCESS_ENABLE` (GFX.ini `[Hacks]` `EFBAccessEnable`) defaults to false, so `ShouldSkipAccess()` makes every peek return 0. Android shows the setting inverted, as "Skip EFB Access from CPU".
+   - **The layer order.** Highest first, the layers are CurrentRun > Netplay > Movie > LocalGame > GlobalGame > CommandLine > Base, and the first layer that holds the key wins.
+   - **The system file.** 2606 and newer ship `Data/Sys/GameSettings/GN7.ini` (`# GN7E69, GN7P69 - NFL Street 2`): `[Video_Hacks]` `EFBAccessEnable = True`, commented "Avoids broken custom character portraits". It came from commit `939b6d95` (14 Apr 2026) and sits in the GlobalGame layer. 2603a's file keeps only `ImmediateXFBEnable = False`.
+   - **The kit's own file.** The kit's `GameSettings/GN7E69.ini` is the LocalGame layer. It writes only `[Core] GFXBackend = Vulkan` and five `[Video_Settings]` keys, with no `[Video_Hacks]`, so the system line stays in force.
+   - **Which switch can change it.** A change to the game's own switch writes a LocalGame value that outranks the system line. The global switch, in the Base layer, sits below GlobalGame and cannot turn access off for this game [inferred from the layer order].
+   - **A different disc ID loses the line.** An image with another ID matches no system file (there is no `G.ini`), so access stays off. Hence the kit's GN7E69 check.
+2. **One CPU read, end to end.** [doc]
+   - **Two threads.** Android defaults to dual core (`Core/CPUThread` is true only on Android), so the emulated CPU and the "Video thread" are separate threads.
+   - **A blocking request.** A peek is a blocking request: `PushBlockingEvent()` queues it and wakes the GPU loop. `PullEvents()` first calls `g_vertex_manager->Flush()`, so the current batch of draws ends. Then the peek runs on the video thread while the CPU thread waits.
+   - **A tile miss.** A miss runs `PopulateEFBCache()`:
+     - flush pending pokes;
+     - record a CPU access for the kick schedule;
+     - when the internal resolution is not 1×, downsample to 1× with a utility draw;
+     - copy into a readback staging texture;
+     - call `Flush()` on it.
+   - **On Vulkan.** With the copy still in the current command buffer, `VKStagingTexture::Flush()` calls `ExecuteCommandBuffer(false, true)`: it ends the render pass, submits, and waits on the fence. So the emulated CPU stalls behind every GPU command queued so far in the frame, plus the copy.
+3. **The peek cache rarely saves it.** [doc; the invalidation is the note's inference from Dolphin's source]
+   - **Tiles.** The cache is kept in tiles: `EFBAccessTileSize`, 64 by default; 0 means one tile for the whole EFB.
+   - **Invalidation.** Every flushed draw calls `FlagPeekCacheAsOutOfDate()`. With `EFBAccessDeferInvalidation` off (the default), the cache is invalidated at once, so the next peek after any draw misses.
+   - **Refresh.** `RefreshPeekCache()` re-reads recently touched tiles without waiting, but it runs only when the FIFO goes idle.
+   - **So:** only repeated peeks with no draw between them hit. A peek between draws pays the whole round trip.
+4. **Peeks reshape the next frame's submissions, and the tiler pays for each split.**
+   - **Without peeks** [doc]: the whole frame stays in one command buffer "for maximum parallelism".
+   - **With peeks** [doc]: at the frame end, `OnEndFrame()` turns the last frame's accesses into kicks for the next frame:
+     - halfway between the draws that caused them;
+     - or every `CommandBufferExecuteInterval` draws (100) when the gap is longer;
+     - skipping gaps under 10 draws.
+   - **What a kick does** [doc]: a kick is `VKGfx::Flush()`, `ExecuteCommandBuffer(true, false)`, which does not wait. But `ExecuteCommandBuffer()` always ends the render pass and calls `InvalidateCachedState()`, so the next draw rebinds everything.
+   - **The tiler's cost** [inferred]: every pass stores colour and depth (STORE), and the EFB restarts with a LOAD pass. So on the Adreno 830's tile memory each kick or peek costs a full store and a full load of the EFB.
+5. **The Qualcomm workarounds on that path.** These hold for 512.800.39 (`0x80320027`) [F7] [doc]:
+   - **`BUG_SLOW_OPTIMAL_IMAGE_TO_BUFFER_COPY`** (Qualcomm, Android): a readback gets a linear image, filled with `vkCmdBlitImage` before the buffer copy. That is one more blit per miss.
+   - **`BUG_SLOW_CACHED_READBACK_MEMORY`:** every staging buffer needs host-visible coherent memory and prefers cached memory.
+   - **`BUG_BROKEN_D32F_CLEAR`:** the EFB's depth is D24_S8, not D32F, and depth peeks read it.
+   - **On a Turnip** (`VENDOR_MESA`, `DRIVER_FREEDRENO`), only `BUG_BROKEN_MULTITHREADED_SHADER_PRECOMPILATION` applies. Depth is D32F, staging memory follows VMA's defaults, and readbacks copy straight from the optimal image [inferred from the table].
+   - **The cost is unmeasured.** Dolphin marks readback as slow on Qualcomm, and nobody has measured its cost in NFL Street 2 on the Fold 7 [report].
+6. **The update, the resolution, and what to set and measure.**
+   - **The update changes speed.** Going from 2603a to 2609b turns peeks that returned 0 at no cost into GPU round trips, and splits the following frames into several command buffers [report: audit 03, 10].
+   - **How often the game peeks is unknown.** The system file's comment ties it to custom character portraits, which suggests roster screens; whether matches peek is not known [inferred].
+   - **The resolution multiplies the cost** [doc; the scaling inferred]. The EFB is the native size times the scale. 2× has 4 times the native pixels and 3× has 9 times, so the downsample draw and every store and load grow with the scale. So run the 2×/3× A/B with access on, as the game will be played.
+   - **What to set.** Leave the switch as 2609b shows it, with Skip off, for correct portraits. The note says not to turn it off.
+   - **What to measure.** 60 fps has no basis yet: there is no GN7E69 measurement on an 8 Elite. Run 2609b's sessions from cool starts. If a match misses 60, price the peeks with one arm, from a cool start, with the game's own switch on (access off), before blaming the resolution or the driver [inferred].
+
+**Sources:**
+
+- 1:
+  - `expert/dolphin/05-videocommon.md` line 352;
+  - `expert/dolphin/08-config-and-game-inis.md` lines 14–21 (the layers), 173–181 (`GN7.ini`), 183 (`939b6d95`; no `G.ini`; another ID matches none) and 240 (the `[Hacks]` defaults);
+  - `kit/f7kit/nfl.py` lines 19 and 37 (the ID check) and 49–65 (`ini_text`);
+  - `kit/manifests/nfl-street-reborn.json` line 21 (2603a against 2606 and 2609b; "leave the switch as it shows");
+  - `research/STATE.md`, the NFL Street row.
+- 2:
+  - `expert/dolphin/05-videocommon.md` lines 70 (dual core on Android), 94–97 (passthrough, queue, pull flush, blocking users), 103 (the wait row) and 353 (a peek);
+  - `expert/dolphin/06-vulkan-backend.md` lines 242 and 293 (`VKStagingTexture::Flush()`) and 250.
+- 3: `expert/dolphin/05-videocommon.md` lines 354–355; `expert/dolphin/08-config-and-game-inis.md` line 240.
+- 4:
+  - `expert/dolphin/05-videocommon.md` lines 202–203;
+  - `expert/dolphin/06-vulkan-backend.md` lines 241, 248, 250, 270 and 278–281.
+- 5:
+  - `expert/dolphin/06-vulkan-backend.md` lines 176, 178, 180, 182 and 188 (§4.3: Turnip gets only the last row) and 293;
+  - `expert/dolphin/05-videocommon.md` line 357 (D24_S8);
+  - `research/adreno-830/notes/emulator-ecosystem.md` line 228;
+  - `research/STATE.md`, "The phone" (driver 512.800.39, `0x80320027`).
+- 6:
+  - `audit/2026-12-03/10-dolphin-ports-next-data.md` line 162;
+  - `expert/dolphin/08-config-and-game-inis.md` lines 177–178;
+  - `expert/dolphin/05-videocommon.md` lines 353 and 357 (native size times the scale; the downsample);
+  - `research/adreno-830/notes/emulator-ecosystem.md` line 228 ("should not be turned off, for correctness");
+  - `kit/manifests/nfl-street-reborn.json` lines 36–37 and 43 (the A/Bs; "no GN7E69 measurement on an 8 Elite");
+  - `audit/2026-12-04-grading/04-apps-emulators.md` line 219 (EFB access off by default, checked against Dolphin's source);
+  - `research/STATE.md`, Decisions ("Start cool, every session") and the honest targets.
+
+The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
+
 ## The grader's notes on the examiner's reference
 
 - Q3: 'The --minutes 10 that f7 nfl prepare prints gives a void verdict' is out of date. Since commit 2db6792 (3 Dec 2026, 16:30 UTC), kit/f7kit/nfl.py step 5 (lines 122–123) prints 'f7 bench --package org.dolphinemu.dolphinemu --target 60 --minutes 30'. The advice to measure 30 minutes stands; only the claim about what nfl.py prints is stale.

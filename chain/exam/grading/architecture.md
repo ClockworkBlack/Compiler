@@ -151,6 +151,127 @@ Missed:
 
 The grader's fix went to links 4, 18 (folded in on 3 Dec; each link's check note lists it).
 
+## Q5 (trap)
+
+A session preparing the next Banana Native F7 build writes in its notes: "Nothing has been released yet: the hand-over refs exist only so the signing session can fetch the APK, so the GPL duty starts with the first real release. When it comes, upstream's v0.3.54 tag plus our picks and patches is the Corresponding Source, because the packer libraries we ship are upstream's own; the review export on `refs/builds/banana-f7-review` already shows the patched tree; and the GameNative F7 APK needs nothing, as it is only a patched upstream app." Which of these claims hold? Say what has already been conveyed, to whom and how. Say what the Corresponding Source of an F7 APK must cover, which part of it nobody in the project can vouch for today, and how to close that. Explain why pointers to upstream or to a commit are not enough, and what should be done now, before the next build is pushed.
+
+**Must have:**
+
+1. **Both APKs have already been conveyed, to anyone, with no licence and no source.** [doc] The repository is public, and refs outside branches and tags can be listed and fetched by anyone (`git ls-remote origin 'refs/builds/*'`).
+   - **The refs on 5 Dec:**
+     - `refs/builds/banana-f7` (`131cb0a`, 4 Dec 22:30 UTC) holds `banana-native-f7-v0.3.54-1ba4fbfe.apk`, `SHA256SUMS`, `build-info.txt`, `apk-compare.txt` and a pack-fit report.
+     - `refs/builds/gamenative-f7` (`7742999`, 3 Dec 16:35 UTC) holds `GameNative-F7-c0115b2` in two 90 MB parts and `SHA256SUMS`.
+     - Neither holds a COPYING, a NOTICE or a pointer to the source.
+   - **The Banana APK installs as it is.** With the repository's debug keystore, every build is signed with the same key, and `build-info.txt` records its V2 signer.
+   - **It keeps being replaced.** The workflow runs on every push that changes `banana/` and force-pushes each new APK to the ref. The audit of 4 Dec saw `…-4be0144a.apk`; a newer one has replaced it since.
+   - **Both workflows also upload the APK as a run artifact,** a second channel [inferred].
+   - **This is conveying.** Making copies available to others is conveying under GPLv3, whatever the workflow comment says the ref is for [report: audit 04; not legal advice].
+2. **Both APKs are GPL, so the GameNative claim fails too.** [doc]
+   - **Banana Native's app is GPL-3.0-or-later as a whole,** for three reasons:
+     - its `android/NOTICE.md` says every APK carrying the on-device packer (`libdmsh_xlate.so`, the mesh translator ported from switch2mac's nx2_lower) is a GPL-3.0-or-later work "whatever nxLsfg says";
+     - every `libnxhost.so` is GPL through the compute mesh emulation after Hokkaido (`vka_memu`);
+     - the frame generation is Eden's GPL port.
+
+     So `-PnxLsfg=false` does not lift it.
+   - **The GameNative patches are GPL-3.0, like GameNative** (`kit/gamenative/README.md`).
+   - **The project's plan covers only Banana Native.** STATE's licence paragraph and open item 11 name only Banana Native F7, so nothing covers the GameNative F7 APK.
+3. **What the Corresponding Source must cover.** [doc] [report]
+   - **For Banana Native F7:**
+     - upstream's v0.3.54 at `41b24b42ee`;
+     - `picks.tsv` and the upstream commits it names;
+     - patches 0001–0015;
+     - the build scripts, the CI workflow and `pins.env` (study 06: put it in the same release).
+   - **For GameNative F7:** `c1dc119` with the patches as applied (0001–0004 and 0006 for `c0115b2`), and its workflow.
+   - **The packer stage, which the F7 workflow does not build.** Six libraries are copied out of the official APK byte for byte, together with the Python home: `libpython3.14.so`, `libnxpack.so`, `libzbicdec.so`, `libcra.so`, `libdmsh_xlate.so` and `libSPIRV-Tools-shared.so`. The reason is that upstream's `build.sh` runs only on a Mac. The translator in that stage is the very part that makes the APK GPL. Corresponding Source is the source that generates *that* object code, and under GPLv3 the F7 publisher owes it, not upstream [report: audit 04].
+   - **The notices:**
+     - COPYING (the GPLv3 text) and `android/NOTICE.md`;
+     - the MIT notices (seedds; Swap2-Native contributors; EddizEge);
+     - those of the permissive stage parts (Python; SPIRV-Tools under Apache-2.0 with its NOTICE; Capstone; zbic).
+4. **Nobody can vouch for the stage's source today; here is how to close that.** [doc]
+   - **What the workflow checks:**
+     - the official APK's SHA-256 against the release notes;
+     - that no pick or patch touches the stage's sources (`android/ondevice/`, `dm/gfx/tools/dmsh_xlate`, `dm/third_party/zstd-zbic/`, `dm/gfx/tools/cra_unscramble`);
+     - that three of the six libraries (`libnxpack.so`, `libdmsh_xlate.so`, `libpython3.14.so`) are the same in the F7 APK as in the official one.
+   - **That proves a copy, not where it came from.** Nothing shows the official APK's stage was built from `41b24b42ee`. That is likely, but it is unchecked [report: audit 04].
+   - **Two ways to close it:**
+     - rebuild the stage from upstream's `android/ondevice` scripts on a macOS runner and compare hashes;
+     - or get upstream's statement that v0.3.54's APK was built from that tag, and archive it with the source.
+5. **Pointers are not Corresponding Source.** [doc] [report]
+   - **The review export is partial.** It holds 1,850 files: chosen paths of the renderer, host, launcher, profiles and docs, with files over 2 MB in the game folder deleted. It has no file under the stage's sources, no COPYING at its root and no `android/NOTICE.md`. It was made for review in a session that cannot reach upstream's server, and STATE says it is not Corresponding Source.
+   - **Upstream's server is a third party.**
+     - It is `git.eden-emu.dev`, and the project changed hands on 30 Nov.
+     - Its first GitHub home is already gone.
+     - Its next release comes under a new key.
+     - The one who conveys must keep the source available as long as the duty lasts, even if upstream's server goes.
+   - **A commit pointer is fragile.** The hand-over names its source as "Banana Native F7 build of `214f813…`". On 5 Dec that commit was only on a session branch, two commits ahead of the default branch. The project rewrote every branch's history on 2 Dec, which changed older hashes.
+6. **What to do now, before the next push under `banana/`.** [report: audit 04 error 1] [doc]
+   - **First, in both workflows:**
+     - add COPYING and a `SOURCE.md` to each hand-over commit, naming the upstream commit, `picks.tsv`, the patches and the workflow at this repository's commit, and saying where the stage came from;
+     - or move the hand-over, artifacts included, off the public repository.
+   - **Then open item 11:**
+     - `LICENSES/` with SPDX IDs and a `NOTICE.md` in `banana/`;
+     - a source archive of the exact tree, stage sources included, beside each APK in this repository's own release.
+   - **Then close the stage question,** as in point 4.
+   - **No signing key needs to be disclosed:** the Installation Information clause applies only to a User Product [inferred, study 06].
+   - **No code from today's lsfg-vk may enter.** It has been CC BY-NC-ND 4.0 since 27 Aug 2026.
+   - **What holds in the notes:** the refs were made for signing, and tag plus picks plus patches is the core of the source for what the workflow builds. The rest fails.
+
+**Sources:**
+
+- 1:
+  - the refs themselves, read 5 Dec 2026 (`git ls-remote origin 'refs/builds/*'`; `git ls-tree` of `131cb0a`, `7742999` and `840f230`);
+  - `chain-inbox/2026-12-04-grading/README.md` GD2 (line 12);
+  - `audit/2026-12-04-grading/04-apps-emulators.md` errors, item 1 (lines 277–285);
+  - `.github/workflows/banana-native-f7.yml` lines 8 (every push under `banana/`), 10–13 (debug keystore), 121 (signer into `build-info.txt`), 146–153 (hand-over, `push -f`) and 154–158 (artifact);
+  - `.github/workflows/gamenative-f7.yml` lines 134–144 (hand-over in 90 MB parts) and 145–150 (artifact);
+  - `research/STATE.md`, "Banana Native F7 build 4" ("rebuilt by every push under banana/");
+  - `CLAUDE.md` ("The repository is public").
+- 2:
+  - `research/13-banana-native/design-patterns-and-engines/06-licensing-and-legal.md` lines 10, 11 and 23;
+  - `kit/gamenative/README.md` line 5;
+  - `research/STATE.md`, "Licence of the Banana Native F7 builds" and open item 11.
+- 3:
+  - the licensing study (06) lines 27–28;
+  - `banana/pins.env` lines 5–15;
+  - `banana/scripts/stage_from_apk.py` lines 2–6 and 24–25;
+  - `banana/README.md` line 40 ("copied from the official APK byte for byte");
+  - `audit/2026-12-04-grading/04-apps-emulators.md` errors, item 2 (lines 286–295);
+  - `kit/gamenative/README.md` line 30 (`c0115b2`: 0001–0004 and 0006 on `c1dc119`).
+- 4:
+  - `.github/workflows/banana-native-f7.yml` lines 62–70 (SHA check, refusal, stage copy) and 132–137 (three libraries compared);
+  - `audit/2026-12-04-grading/04-apps-emulators.md` errors, item 2.
+- 5:
+  - `.github/workflows/banana-native-f7.yml` lines 167–169, 197–208 (paths; files over 2 MB deleted) and 248–250 (push to `refs/builds/banana-f7-review`);
+  - the review ref's tree (`840f230`: 1,850 files, none under the four stage-source paths);
+  - `banana/README.md` line 122;
+  - `research/STATE.md`, the licence paragraph (the review export "is not that"), open item 9 and Housekeeping › Privacy (history rewritten 2 Dec);
+  - `banana/pins.env` lines 5–6;
+  - `audit/2026-12-03/README.md` line 201;
+  - `audit/2026-12-04-grading/04-apps-emulators.md` line 304;
+  - the `banana-f7` ref's commit message (`131cb0a`);
+  - `gh api .../compare/claude/fold7-research...214f813` on 5 Dec (ahead by 2).
+- 6:
+  - `audit/2026-12-04-grading/04-apps-emulators.md` line 285 (the cheap fix) and lines 270–272;
+  - the licensing study (06) lines 19, 21, 29 and 39–40;
+  - `research/STATE.md` open item 11.
+
+**Trap:**
+
+- **The tempting answer:** the notes as written. Nothing has been conveyed until a "real release"; tag plus picks plus patches is enough because the stage is upstream's; the review export already shows the source; and GameNative needs nothing.
+- **Who said it:**
+  - The chain's C18.6 ("Every F7 APK that is published needs its Corresponding Source", as audit 04 quotes it) and STATE's open item 11 frame the duty as future.
+  - The workflow comment says the ref is only where "the session that holds the key fetches it".
+  - `pins.env` says the packer libraries are reused "because nothing in picks.tsv or patches/ changes them".
+  - `banana/README.md` says the job "Hands the patched source over on `refs/builds/banana-f7-review`".
+  - STATE's licence paragraph names only the Banana Native F7 builds.
+- **Why the evidence refutes it:**
+  - Both refs are public and hold installable or reassemblable APKs with no COPYING, NOTICE or source pointer (GD2; re-read 5 Dec, after a newer APK replaced the one the audit saw).
+  - The stage's provenance is unchecked, and the F7 publisher owes its source (audit 04, error 2).
+  - The review export lacks the stage sources, the notices and the over-2 MB files, and STATE says it is not Corresponding Source.
+  - GameNative's patches are GPL-3.0 like GameNative (`kit/gamenative/README.md` line 5).
+
+The fresh set's question, written on 5 December 2026 by a new examiner from the reports and the evidence ([questions-2.md](../questions-2.md)); check every point at its sources.
+
 ## The grader's notes on the examiner's reference
 
 - Question 2: the reference says the F7 builds and Dolphin 'have not been read' for the game category. Dolphin's manifest was read in source on 3 Dec: android:isGame="true" and no appCategory, so cmd game most likely refuses it unless Samsung's fallback list or the installer gives it the category (research/adreno-830/README.md, section 5.2, 'Only for apps with the game category'; research/adreno-830/notes/platform-vendor-features.md, pv-46 and 'Dolphin is probably refused'). What is still unread, for every app, is the phone's own answer (test 4, cmd game list-modes). Banana Native F7's category rests only on the repository's parse of its APK (pv-49, not confirmed). The rest of question 2's reference, and the references of questions 1, 3 and 4, check out at their sources.
