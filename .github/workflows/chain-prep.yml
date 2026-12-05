@@ -2,14 +2,16 @@ name: Chain prep
 
 # Prepares pending research for the chain with no AI: kit/f7kit/prep.py and chainindex.py on GitHub's runners.
 # It stages the source pool's findings in chain-inbox/pool/, rewrites every CHAIN-INDEX.md and CHAIN-QUEUE.json,
-# audits every staged line (chain-inbox/AUDIT.md) and commits only those files. It never touches chain/,
-# research/STATE.md or a report: folding in is the owner's step, after reading the audit.
+# audits every staged line (chain-inbox/AUDIT.md, with the evidence checks of `chain verify`) and commits only those
+# files. It never touches chain/, research/STATE.md or a report: folding in is the owner's step, after reading the
+# audit. Last, `chain verify --refs` reads the build refs too; a failure there marks the run, after the commit.
 # Needs no secret. GitHub starts the workflow_run and schedule triggers only from the default branch.
 
 on:
   push:
     paths: ["research/**", "expert/**", "chain/**", "chain-inbox/**", "kit/wine/*.md", "kit/gamenative/*.md",
-            "kit/f7kit/prep.py", "kit/f7kit/chainindex.py", ".github/workflows/chain-prep.yml"]
+            "kit/f7kit/**", "kit/tests/**", "kit/gamenative/patches/**", "kit/wine/patches/**", "kit/wine/results/**",
+            "kit/wine/tools/**", "banana/patches/**", ".github/workflows/chain-prep.yml"]
   workflow_run:
     workflows: ["Source pool"]
     types: [completed]
@@ -45,7 +47,7 @@ jobs:
           cat chain-inbox/AUDIT.md >> "$GITHUB_STEP_SUMMARY"
       - name: Tests
         working-directory: kit/tests
-        run: F7_LOG_DIR=/tmp/f7-logs python3 -m unittest test_prep test_chainindex test_chain
+        run: F7_LOG_DIR=/tmp/f7-logs python3 -m unittest test_prep test_chainindex test_chain test_search test_verify
       - name: Commit the prepared files
         run: |
           git add chain-inbox '*CHAIN-INDEX.md' '*CHAIN-QUEUE.json'
@@ -60,3 +62,11 @@ jobs:
             sleep $((attempt * 10)); git pull --rebase -q origin "$branch"
           done
           exit 1
+      - name: Checks against the evidence, the build refs included
+        run: |
+          set +e
+          python3 kit/f7.py chain verify --refs > "$RUNNER_TEMP/verify.txt"
+          status=$?
+          cat "$RUNNER_TEMP/verify.txt"
+          { echo "## chain verify --refs"; echo; echo '```'; cat "$RUNNER_TEMP/verify.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status

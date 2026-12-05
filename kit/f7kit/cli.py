@@ -14,7 +14,7 @@ from typing import Dict, List, Optional
 from . import (__version__, bench, chain, chainindex, inbox, plan, prep, classify, doctor, heat, heatlog, importer, ladder,
                library, log,
                manifest, maps,
-               nfl, routes, sources, stats, thermal, watch, winediag)
+               nfl, recall, routes, sources, stats, thermal, verify, watch, winediag)
 from .adb import Adb, AdbError, quote
 from .manifest import ManifestError
 
@@ -710,9 +710,23 @@ def cmd_chain(args) -> int:
             raise ManifestError("chain link needs a link number, e.g. chain link 5")
         print("\n\n".join(chain.render_link(c, n, width) for n in numbers))
     elif args.action == "show":
-        print(chain.render_show(c, ids()))
+        staged = [t.upper() for t in terms if prep.STAGED_ID.match(t.upper())]
+        unknown = [i for i in staged if not any(s.id == i for s in c.staged())]
+        if unknown:
+            raise ManifestError(f"{', '.join(unknown)}: not staged in chain-inbox/ (find one with: chain find <words>)")
+        terms = [t for t in terms if not prep.STAGED_ID.match(t.upper())]
+        parts = ([chain.render_show(c, ids())] if terms or not staged else []) + \
+                ([chain.render_show_staged(c, staged)] if staged else [])
+        print("\n\n".join(parts))
     elif args.action == "read":
-        print("\n\n".join(chain.render_read(c, i, limit=args.lines) for i in ids()))
+        staged = [t.upper() for t in terms if prep.STAGED_ID.match(t.upper())]
+        unknown = [i for i in staged if not any(s.id == i for s in c.staged())]
+        if unknown:
+            raise ManifestError(f"{', '.join(unknown)}: not staged in chain-inbox/ (find one with: chain find <words>)")
+        terms = [t for t in terms if not prep.STAGED_ID.match(t.upper())]
+        parts = ([chain.render_read(c, i, limit=args.lines) for i in ids()] if terms or not staged else []) + \
+                ([chain.render_read_staged(c, staged, limit=args.lines)] if staged else [])
+        print("\n\n".join(parts))
     elif args.action == "trace":
         print("\n\n".join(chain.render_trace(c, i, depth=args.depth, width=width, assumed=args.assumed)
                           for i in ids()))
@@ -728,14 +742,31 @@ def cmd_chain(args) -> int:
         print(chain.render_depth(c))
     elif args.action in ("find", "settings", "builds"):
         kinds = {"settings": "S", "builds": "B"}.get(args.action, args.kind)
-        rows = c.find(terms, kinds=kinds, link=args.link, label=args.label, standing=args.standing)
+        found = c.search(terms, kinds=kinds, link=args.link, label=args.label, standing=args.standing,
+                         exact=args.exact, inbox=not args.no_inbox and args.action == "find")
         if args.state:
-            rows = [r for r in rows if r.state_cell.lower().lstrip("* ").startswith(args.state.lower())]
+            found.rows = [r for r in found.rows if r.state_cell.lower().lstrip("* ").startswith(args.state.lower())]
         if args.json:
-            _print_json([r.as_dict() for r in rows])
+            rows = found.rows if args.limit <= 0 else found.rows[:args.limit]
+            _print_json({"every_word": found.every_word, "searched": found.notes(),
+                         "lines": [dict(r.as_dict(), score=round(found.scores.get(r.id, 0.0), 3)) for r in rows],
+                         "staged": [s.as_dict() for s in found.staged]})
         else:
-            print(chain.render_rows(rows, width))
-            print(f"\n{len(rows)} line(s). Read one in full with: chain show <ID>; its evidence with: chain trace <ID>")
+            print(chain.render_found(found, width, limit=args.limit))
+    elif args.action == "recall":
+        result = recall.run(c, k=args.k)
+        if args.json:
+            _print_json(result)
+        else:
+            print(recall.render(result))
+        return 0 if result["ranked"]["missed_required"] == 0 else 1
+    elif args.action == "verify":
+        results = verify.run(network=args.refs, only=[t.upper() for t in terms] or None)
+        if args.json:
+            _print_json({"checks": results})
+        else:
+            print(verify.render(results))
+        return 1 if any(r["status"] == "fail" for r in results) else 0
     elif args.action == "open":
         print(chain.render_open(c, width, needs=args.needs, by_impact=args.impact))
     elif args.action == "weak":
@@ -809,6 +840,11 @@ def cmd_chain(args) -> int:
         files = result.get("files", [])
         print(f"audit: {len(result['staged'])} staged lines, {len(bad)} fail; whole files: {len(files)} line(s) with "
               f"a possible personal detail (chain-inbox/AUDIT.md)")
+        if result.get("checks"):
+            counts = {k: sum(1 for r in result["checks"] if r["status"] == k) for k in ("pass", "fail", "skip")}
+            print(f"evidence checks (chain verify, no network): {counts['pass']} pass, {counts['fail']} fail, "
+                  f"{counts['skip']} skipped" + "".join(f"\n  {r['id']} fails: {r['detail']}"
+                                                         for r in result["checks"] if r["status"] == "fail"))
         for l in bad:
             print(f"  {l['id']} {l['where']}: {'; '.join(l['problems'])}")
         for f in files:
@@ -1203,14 +1239,20 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("action", nargs="?", default="list",
                     choices=["list", "link", "show", "read", "trace", "uses", "sources", "find", "open", "settings",
                              "builds", "weak", "gaps", "depth", "check", "next", "export", "index", "queue",
-                             "inbox", "prep", "audit", "plan", "page"],
+                             "inbox", "prep", "audit", "plan", "page", "recall", "verify"],
                     help="list: every link and its question. link N: one link's lines. show ID...: a line in full. "
                          "read ID: only the report sections its Source cites. trace ID: the line and everything it "
                          "rests on, down to the data (--assumed: only what it assumes). uses ID: everything that "
                          "rests on a line, and the pages outside the chain that restate it (what to redo when it "
-                         "changes). sources FILE [SECTION]: the lines that cite a file. find WORDS...: lines that "
-                         "hold every word. open: the open items (--needs, --impact). settings, builds: what can be "
-                         "changed, what could be built. weak: conclusions with nothing measured on this phone under "
+                         "changes). sources FILE [SECTION]: the lines that cite a file. find WORDS...: the lines that "
+                         "hold every word in any of its forms (stem, British or American spelling, parts, synonyms), "
+                         "best first, standing lines first, then the lines staged in chain-inbox/ (--exact: every word "
+                         "as written, in ID order). recall: how well find reaches the lines the exam needed "
+                         "(chain/exam/grading/recall.json). verify [CHECK...]: check lines against their evidence itself, not "
+                         "the reports (the phone's logs and thermal dumps, the probe's result, the kit's code, the "
+                         "patch folders; --refs: the build refs on GitHub too); exit status 1 on a failure. "
+                         "open: the open items (--needs, --impact). settings, builds: what can be "
+                         "changed, what could be built. weak: conclusions with nothing measured on a Fold 7 under "
                          "them. gaps: what nothing tests, proves or uses yet. depth: where each link's data comes "
                          "from. check: is the structure sound. next [LINK]: the next free IDs. export: all of it "
                          "as JSON. index [FOLDER]: the CHAIN-INDEX.md of each research folder (every file "
@@ -1236,7 +1278,17 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("--label", default="", help="find: only data with this label, e.g. F7")
     ch.add_argument("--state", default="", help="find, settings, builds: only lines whose state or status starts "
                                                 "with this, e.g. untested, idea, open, holds")
-    ch.add_argument("--standing", action="store_true", help="find: leave out replaced and withdrawn lines")
+    ch.add_argument("--standing", action="store_true", help="find: leave out replaced and withdrawn lines (they "
+                                                            "are listed after the standing lines otherwise)")
+    ch.add_argument("--exact", action="store_true", help="find, settings, builds: every word as written, in ID "
+                                                         "order (the search until 5 Dec 2026)")
+    ch.add_argument("--limit", type=int, default=25, help="find, settings, builds: show at most this many lines "
+                                                          "(0: all; default %(default)s)")
+    ch.add_argument("--no-inbox", action="store_true", help="find: leave out the lines staged in chain-inbox/")
+    ch.add_argument("--k", type=int, default=10, help="recall: count a line as reached in the first K "
+                                                      "(default %(default)s)")
+    ch.add_argument("--refs", action="store_true", help="verify: also read the build refs on GitHub (git "
+                                                        "ls-remote and fetch; needs the network)")
     ch.add_argument("--depth", type=int, default=0, help="trace: stop after this many levels (default: to the data)")
     ch.add_argument("--assumed", action="store_true", help="trace: list only the data under the line that was "
                                                            "neither measured on this phone nor read in source code")
@@ -1251,7 +1303,8 @@ def build_parser() -> argparse.ArgumentParser:
     ch.add_argument("--width", type=int, default=170, help="shorten a line's text to this many characters "
                                                            "(default %(default)s)")
     ch.add_argument("--dir", help="read another chain folder (default: the repository's chain/)")
-    ch.add_argument("--json", action="store_true", help="find, settings, builds: print the lines as JSON")
+    ch.add_argument("--json", action="store_true", help="find, settings, builds, recall, verify: print the result as "
+                                                        "JSON")
     ch.set_defaults(func=cmd_chain)
 
     mp = sub.add_parser("maps", help="memory maps: how close a Banana Native log came to the limit, or read the "

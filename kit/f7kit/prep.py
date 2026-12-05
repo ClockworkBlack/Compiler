@@ -6,7 +6,9 @@
 The pool's own data stays in research/pool/ (written by kit/pool). `prep` turns each event into a staged data
 line in chain-inbox/pool/, in the inbox's form, with stable IDs (PD + a number kept in pool.json). The audit
 checks every staged line in chain-inbox/ before anything is folded in, and writes chain-inbox/AUDIT.md and
-audit.json. Neither touches chain/, research/STATE.md or a report.
+audit.json, with the checks of `chain verify` that need no network (kit/f7kit/verify.py): each staged line a check
+reads is marked with what the evidence says of it (it holds, or it is wrong as written). Neither touches chain/,
+research/STATE.md or a report.
 """
 from __future__ import annotations
 
@@ -32,10 +34,13 @@ PRIVATE = {
     "time zone": re.compile(r"\b\d{1,2}(:\d\d)? ?([ap]\.?m\.? ?)?(EST|EDT|CST|CDT|MST|MDT|PST|PDT)\b|"
                             r"\b(GMT[+-]\d|UTC ?[+-] ?\d{1,2}(:\d\d)?)\b|offset -?\d{4,5} ?s|"
                             r"\b(America|Europe|Asia|Australia|Pacific|Africa|Atlantic|Indian)/"
-                            r"(?!(?:Pacific|Europe|Africa|America|Asia)\b)[A-Z][A-Za-z_]+\b"),
+                            r"(?!(?:Pacific|Europe|Africa|America|Asia)\b)[A-Z][A-Za-z_]+\b"
+                            # an ISO offset after a clock time with seconds (not +00:00, UTC)
+                            r"|(?<!\d)\d\d:\d\d:\d\d(\.\d+)?[+-](?!00:00)\d\d:\d\d\b"),
     "local clock time": re.compile(r"\b\d{1,2} (Dec|Nov|Jan)\w* \d{1,2}:\d[\dx]\b|\(chat, [^)]*\d:\d"),
-    # not a HIDL interface name such as vendor.samsung.hardware.thermal@1.0 or health@2.1-service
-    "e-mail address": re.compile(r"[\w.+-]+@(?!\d+\.\d)[\w-]+\.[\w.]+"),
+    # not a HIDL interface name such as vendor.samsung.hardware.thermal@1.0 or health@2.1-service, nor a
+    # driver string such as V@0800.72: the domain ends in letters
+    "e-mail address": re.compile(r"[\w.+-]+@(?!\d+\.\d)[\w-]+\.[A-Za-z][\w.]*"),
     # a session's scratch path or a home directory; /data/local/tmp and a program's own /tmp file are facts
     # (a path starts after a space, a quote or a bracket: docs.example.com/nav/home/x.html is a web address)
     "home or temp path": re.compile(r"(?<![\w./-])(/home/\w|/root/|/tmp/claude|"
@@ -154,7 +159,8 @@ def staged_rows(path: Path):
             yield n, row
 
 
-def audit(root: Path, chain: Chain) -> Dict:
+def audit(root: Path, chain: Chain, checks: bool = False) -> Dict:
+    """Every staged line's form; with checks, also the evidence checks of `chain verify` (no network)."""
     seen: Dict[str, str] = {}
     lines = []
     references = []            # rows of a "Line | Change | From" table: they name staged lines, they define none
@@ -246,7 +252,22 @@ def audit(root: Path, chain: Chain) -> Dict:
             l["judge"] = {v: x["v"] for v, x in j.get("verdicts", {}).items()}
             l["judge_reasons"] = {v: x["r"] for v, x in j.get("verdicts", {}).items() if x["v"] != "pass"}
             l["judge_run"] = j.get("run", "")
-    return {"staged": lines, "queue": queue, "files": scan_files(root)}
+    result: Dict = {"staged": lines, "queue": queue, "files": scan_files(root)}
+    if checks and (root / "kit" / "f7kit" / "verify.py").is_file():      # the repository's own evidence
+        from . import verify
+        found = verify.run(root)
+        read: Dict[str, List[Dict]] = {}
+        for r in found:
+            for sid, says in [(g, "holds") for g in r["guards"]] + [(a, "wrong") for a in r["against"]]:
+                if STAGED_ID.match(sid):
+                    # a failing check proves nothing either way about the lines it reads
+                    read.setdefault(sid, []).append({"check": r["id"], "status": r["status"],
+                                                     "says": says if r["status"] == "pass" else "unproven"})
+        for line in lines:
+            if line["id"] in read:
+                line["checks"] = read[line["id"]]
+        result["checks"] = found
+    return result
 
 
 def render_audit(result: Dict) -> str:
@@ -295,6 +316,15 @@ def render_audit(result: Dict) -> str:
                                                                          ("label", "one_fact", "faithful", "chain"))
                        + f" | {why.replace('|', '/')[:400]} |")
         out.append("")
+    if result.get("checks"):
+        from .verify import render_markdown
+        by = {k: [l["id"] for l in staged if any(c["says"] == k for c in l.get("checks", []))]
+              for k in ("holds", "wrong", "unproven")}
+        out.append(render_markdown(result["checks"]).rstrip("\n"))
+        out += ["", "Staged lines, by what the evidence says of them:",
+                f"- wrong as written (fold in the correction, not the line): {', '.join(by['wrong']) or 'none'};",
+                f"- held: {', '.join(by['holds']) or 'none'};",
+                f"- unproven while their check fails or cannot run: {', '.join(by['unproven']) or 'none'}.", ""]
     if clock:
         out += ["## Local clock times (allowed alone; never beside a public CI time)", "",
                 ", ".join(f"{l['id']} (`{l['where']}`)" for l in clock), ""]
@@ -308,7 +338,7 @@ def render_audit(result: Dict) -> str:
 
 
 def write_audit(root: Path, chain: Chain) -> Dict:
-    result = audit(root, chain)
+    result = audit(root, chain, checks=True)
     (root / INBOX / "AUDIT.md").write_text(render_audit(result), encoding="utf-8")
     (root / INBOX / "audit.json").write_text(json.dumps(result, indent=1, ensure_ascii=False) + "\n",
                                              encoding="utf-8")

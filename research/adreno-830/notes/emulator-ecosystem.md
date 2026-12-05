@@ -311,7 +311,7 @@ Dolphin 2609b is the first release that works around Qualcomm's colour miscompil
   - A third-party DXVK page admits "We did not test any phone" — [dxvk.dev](https://dxvk.dev/android/).
 
 ### Inferences
-- **The 12_0 snippet is outdated for the Fold 7.** The Fold 7's own DirectX 12 probe (STATE.md, 2 Dec) found feature level 12_0 real and tiled resources working, which a sparse-memory gap would have stopped.
+- **The 12_0 snippet is outdated for the Fold 7.** The Fold 7's own DirectX 12 probe (STATE.md, 2 Dec) found feature level 12_0 real and tiled resources created, which a sparse-memory gap would have stopped (*corrected 5 Dec 2026, chain-inbox GD7, GL5: it said "working"; the probe maps no tile*).
 - **A ray-tracing probe.** If GTA V Enhanced checks for DXR on a Turnip driver that claims 12_2, it can hit Hitman's crash. `nodxr` with 12_1 is the first fix to try. Whether GameNative's VKD3D defaults claim 12_2 was not checked.
 - **`DEVICE_LOST` on Turnip.** A `DEVICE_LOST` in GTA V on Turnip is likely the same family of Adreno 8xx Turnip races. The cheapest test is `TU_DEBUG=flushall`. Measure the cost against the repository's 30 fps cap, because syncdraw alone halved one game.
 

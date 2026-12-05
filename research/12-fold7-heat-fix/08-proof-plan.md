@@ -10,7 +10,7 @@ Every run except J can be played with the phone alone: the runner's own log hold
 
 ## 1. Rules for every run
 
-1. Start only when the phone passes the start check ([02-start-cool-checklist.md](02-start-cool-checklist.md)): thermal status 0, headroom 0.70 or less, the GPU cap at 1200, battery 35 °C or less, CPU pair not below 1996 / 1958.
+1. Start only when the phone passes the start check ([02-start-cool-checklist.md](02-start-cool-checklist.md)): thermal status 0, headroom 0.70 or less, the GPU cap at 1200, battery 35 °C or less, CPU pair not below 1996 / 1958. *Corrected 5 Dec 2026 (the grading of 4 Dec, 03, P1; staged GD5, GL3, KD1; `chain verify` V1, V10):* no CPU pair is a pass mark. Run E (4 Dec) had 1,996–2,745 MHz caps and a GPU cap down to 832 MHz in Link's house at thermal status 0, near its 30 cap, and every cap at its top on the porch at status 2: the caps follow the app's load as well as heat. Read them with the game closed: the start check (`heat check`) now waits for every CPU cluster at 85 % of its top clock or more and the GPU at its top, and excuses no pair.
 2. Unplugged, case off, other apps closed, the phone restarted that day.
 3. Same save, same spot, same route. One light scene (Link's house or a menu) and one outdoor scene (Kokiri Forest or Hyrule Field).
 4. Do not leave the app during a run. On 1 December the game's memory in compressed swap grew by 3.2 GiB between two readings a minute apart that included about 7 s in the background. The log cannot say how much of that the switch caused, so keep it out of the test.
@@ -29,7 +29,7 @@ A run that starts at thermal status 2 or worse is not a measurement. Throw it aw
 | Firmware | Settings › About phone › Software information: One UI version, build number | The log says Android 16; the build decides which Samsung controls exist |
 | What One UI thinks the app is | `adb shell cmd game list-modes dev.nxnative.android.f7`, and whether the app appears in Gaming Hub | Decides which Samsung settings apply ([05-samsung-settings.md](05-samsung-settings.md)) |
 | Top GPU clock | The second `GPU MHz` number on a five-second line at thermal status 0 | The morning log of 1 December read 1,200 MHz; confirm it |
-| The app's CPU ceiling | The `CPU MHz` pair on a five-second line at thermal status 0 | A Galaxy S25+ read 1996 / 1958 at thermal status 0. If the Fold 7 does too, that pair is the pass mark, not the top clocks. *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec):* the Fold 7 did, in build 4's session of 2 Dec (headroom 0.82, a warm start), with brief 2,227 / 2,246; confirm it from a cool start |
+| The app's CPU ceiling | The `CPU MHz` pair on a five-second line at thermal status 0 | A Galaxy S25+ read 1996 / 1958 at thermal status 0. If the Fold 7 does too, that pair is the pass mark, not the top clocks. *Corrected 3 Dec 2026 ([the Ocarina manifest](../../kit/manifests/oot-switch2.json), `results`, 2 Dec):* the Fold 7 did, in build 4's session of 2 Dec (headroom 0.82, a warm start), with brief 2,227 / 2,246; confirm it from a cool start. *Corrected 5 Dec 2026 (run E of 4 Dec; staged GD5, GL3):* no pass mark: the pair is no fixed ceiling, as it rose to 3,532 / 4,473 at status 0–2 while the game missed its target. The grading of 4 Dec asks to drop it from this test, `heat.py` and `heatlog.py` ([fix list](../../audit/2026-12-04-grading/03-platform-heat-measurement.md), item 1; not done yet) |
 
 ## 3. The pass test
 
@@ -37,19 +37,19 @@ Each target is "for 30 minutes", so the full test is two sessions with the cool 
 
 | Reading in the log | Pass |
 |---|---|
-| First `[overlay] throttle` line | thermal status 0, headroom 0.70 or less (the colour may be red from Samsung's CPU ceiling alone) |
+| First `[overlay] throttle` line | thermal status 0, headroom 0.70 or less (the colour may be red from Samsung's CPU ceiling alone) (*corrected 5 Dec 2026*, staged GL3: the caps follow the app's load as well as heat, so the colour does too) |
 | `thermal` on the five-second lines | 0 or 1 on every line |
 | `headroom` | levels off below about 0.90. That is where status 2 begins on the Galaxy S25 Ultra's table; replace it with this phone's own moderate threshold once `dumpsys thermalservice` gives it |
-| `GPU MHz` second number (the thermal cap). *Corrected 3 Dec 2026 (chain D5.19; [01](01-log-analysis.md), section 2):* the stricter of the thermal and PM QoS caps; a user cap shows only in the first number | 1200 at the start; during play it stays at 1020 or more (85 % of 1200, the heat tool's rule) |
+| `GPU MHz` second number (the thermal cap). *Corrected 3 Dec 2026 (chain D5.19; [01](01-log-analysis.md), section 2):* the stricter of the thermal and PM QoS caps; a user cap shows only in the first number | 1200 at the start; during play it stays at 1020 or more (85 % of 1200, the heat tool's rule). *Corrected 5 Dec 2026 (the grading of 4 Dec, 03, P1; staged GD5, GL3, KD1; `chain verify` V1, V10):* not a pass mark in play: run E's house held a median 29.5 fps against its 30 cap with the GPU cap at 832–967 MHz at status 0. Record it beside the load; heat is judged by thermal status and headroom |
 | `GPU MHz` first number (the clock now) | rises to what the scene needs. Stuck far below the second number while fps is under target would be a system cap that is not thermal |
-| `CPU MHz` caps | stay at 1996 and 1958 or higher (Samsung's ceiling for the app; a lower pair is heat) |
+| `CPU MHz` caps | stay at 1996 and 1958 or higher (Samsung's ceiling for the app; a lower pair is heat). *Corrected 5 Dec 2026 (the grading of 4 Dec, 03, P1; staged GD5, GL3, KD1; `chain verify` V1, V10):* withdrawn: no fixed ceiling, and a pair is not heat by itself (above). Record the caps beside the load |
 | fps, light scene, 30 cap | 29 or more |
 | fps, outdoors, 20 cap | 19.5 or more |
 | `GPU clock floor` | F7 build 3 or later: `KGSL 0 % (0)` in menus and loading, `KGSL 100 % (0)` in play (the floor follows the frame; the KGSL line at the start says so). An older build with `DM_VK_GPU_FLOOR=0`: `KGSL 0 % (0)` everywhere |
 | `prewarm:` | either `prewarm: off` or a completion line early in the log, and no `took … ms (prewarm)` lines during play |
 | `[mem] rss` lines | MemAvailable above about 2 GiB (what an 8 GiB start leaves after the game's roughly 6 GiB), and swap in use not climbing after the first scene load |
 
-`f7 heat log` prints HOT, WARM or COOL. It judges the start line and, on every five-second line, the thermal status, the CPU caps against 1996 / 1958, the GPU cap against 85 % of the top clock and the headroom. COOL is the pass on heat. It prints WARM also for a known heat maker in the log: the GPU clock floor held at 100 % (a build-3 floor that follows the frame is not one), long compiles beside the game, or short memory. A frame rate under its mark is printed as `[SLOW]` and does not change the heat verdict. The first `GPU MHz` number is not judged: read it in the `--table` output.
+`f7 heat log` prints HOT, WARM or COOL. It judges the start line and, on every five-second line, the thermal status, the CPU caps against 1996 / 1958, the GPU cap against 85 % of the top clock and the headroom. COOL is the pass on heat. *Corrected 5 Dec 2026 (the grading of 4 Dec, 03, P1; staged GD5, GL3, KD1; `chain verify` V1, V10):* it now judges heat by the thermal status and the headroom only, and reports the CPU and GPU caps as notes, with how the capped windows split between light and open scenes; only a log with no thermal status is judged by its caps. It prints WARM also for a known heat maker in the log: the GPU clock floor held at 100 % (a build-3 floor that follows the frame is not one), long compiles beside the game, or short memory. A frame rate under its mark is printed as `[SLOW]` and does not change the heat verdict. The first `GPU MHz` number is not judged: read it in the `--table` output.
 
 Passing in the light scene and failing outdoors is the expected first result of run C. Go on to runs D and E.
 

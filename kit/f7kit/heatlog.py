@@ -2,7 +2,10 @@
 session's heat: was the phone cool at the start, in how many five-second windows its clocks were cut,
 whether it was warming, and which of the runner's own settings were adding heat.
 
-The verdict is about heat only:
+The verdict is about heat only, and heat is read from the thermal status and the headroom. The clock caps
+are reported beside the game's load but not counted as heat when the log has a thermal status: Samsung's
+limiter caps the app by its load as well as by heat (run E, 4 Dec 2026). Only a log with no thermal status
+is judged by its caps.
   HOT      the session measured a hot phone, so its numbers do not show what the game can do
   WARM     the phone was partly throttled or was warming, or the runner added heat of its own (the GPU clock
            held at its top in every scene, long compiles beside the game, short memory): read the numbers with care
@@ -66,10 +69,14 @@ def gpu_level_mhz(level: Optional[int], steps) -> Optional[int]:
 # Kinds of scene by draws a frame, as the first Fold 7 session was read: under 100 is a menu or a movie,
 # under 1,000 a light scene (target 30 fps), 1,000 or more an open scene (target 20 fps).
 MENU_DRAWS, HEAVY_DRAWS = 100, 1000
-# The CPU pair Samsung holds on this runner while the skin is warm, even at thermal status 0: logged at headroom
-# about 0.80 on a Galaxy S25+ (same chip) and on the Fold 7 (2 Dec). It is not a fixed ceiling: on 3 Dec the
-# Fold 7's caps rose to its top clocks (3532 / 4473) at headroom 0.75 and under. Below this pair is heat.
-SAMSUNG_APP_CEILING_MHZ = (1996, 1958)
+# The kit once took 1,996 / 1,958 MHz as Samsung's fixed CPU ceiling for the app, so that a pair at or above it
+# was not heat and one below it was. Run E (4 Dec 2026) rejects that: in Link's house, at thermal status 0, the
+# caps moved every 5 s between 1,996 / 1,958 and 2,745 / 2,649 MHz and the GPU cap fell to 832 MHz; on the
+# porch, at status 2, the caps sat at the top clocks (3,532 / 4,473 and 1,200) under a heavier load. The caps
+# follow the app's load as well as heat (the grading of 4 Dec, 03, P1; mechanism open), so they are reported,
+# not judged, wherever the log has a thermal status.
+CAPS_NOT_HEAT = ("Reported, not judged: Samsung caps the app by its load as well as by heat (run E, 4 Dec 2026), "
+                 "so heat is read from the thermal status and the headroom.")
 TARGET_LIGHT_FPS, TARGET_HEAVY_FPS = 30.0, 20.0
 # Pass marks: a kind of scene misses when its median frame rate is below the mark of its target. A window's
 # target is the lower of its kind's target and the frame rate cap in its pace line.
@@ -368,6 +375,19 @@ def _share_kind(cut: int, judged: int) -> str:
     return "fail" if 2 * cut > judged else "warn"
 
 
+def _by_load(rows: List[Dict], cut: List[Dict]) -> str:
+    """How the capped windows split between light scenes and open ones: a cap that follows the load sits in the open
+    ones."""
+    ids = {id(r) for r in cut}
+    parts = []
+    for name, keep in (("light scenes", lambda r: MENU_DRAWS <= r["draws"] < HEAVY_DRAWS),
+                       ("open scenes", lambda r: r["draws"] >= HEAVY_DRAWS)):
+        rs = [r for r in rows if keep(r)]
+        if rs:
+            parts.append(f"{name} {sum(id(r) in ids for r in rs)} of {len(rs)}")
+    return f" By load: {', '.join(parts)}." if parts else ""
+
+
 def _of(cut: int, judged: int) -> str:
     return f"{cut} of {judged} window{'' if judged == 1 else 's'}"
 
@@ -389,13 +409,8 @@ def _pct(c: float, t: float) -> int:
 
 
 def _cpu_limits(n: int, tops: List[int]) -> Optional[List[float]]:
-    """The cap below which each of n clusters counts as cut. Two clusters: Samsung's ceiling for the app, lowered
-    to 85 % of a cluster's top clock where that is lower (a phone whose clusters top out under the ceiling). Any
-    other number: 85 % of the overlay's top clocks. None when there is nothing to hold them against."""
-    if n == len(SAMSUNG_APP_CEILING_MHZ):
-        if len(tops) == n:
-            return [min(m, CAP_FREE * t) for m, t in zip(SAMSUNG_APP_CEILING_MHZ, tops)]
-        return list(SAMSUNG_APP_CEILING_MHZ)
+    """The cap below which each of n clusters counts as cut: 85 % of the overlay's top clocks. None when there is
+    nothing to hold them against."""
     if n and len(tops) == n:
         return [CAP_FREE * t for t in tops]
     return None
@@ -438,8 +453,6 @@ def analyze(parsed: Dict) -> Dict:
                     "from": "overlay" if first else ("pace" if src else None)}
     hot_start = warm_start = False
     caps = [(c, t) for c, t in (first["cpu_caps"] if first else [])]
-    ceiling = f"{SAMSUNG_APP_CEILING_MHZ[0]} / {SAMSUNG_APP_CEILING_MHZ[1]} MHz"
-    two = len(caps) == len(SAMSUNG_APP_CEILING_MHZ)
     partly = False                # throttled in some windows, or its clocks were cut at the start
     if src is None:
         if pace or overlay:
@@ -455,9 +468,8 @@ def analyze(parsed: Dict) -> Dict:
                                         or (start_headroom is not None and start_headroom > START_OK_HEADROOM))
         reading = (f"thermal status {start_status} ({status_name(start_status)}), {_head(start_headroom)}"
                    + (f", battery {bat_c:.0f} C" if bat_c is not None else ""))
-        # The overlay's CPU caps at the start. Two clusters: Samsung's ceiling for the app is not heat.
+        # The overlay's CPU caps at the start: reported, not judged (CAPS_NOT_HEAT).
         below_top = [f"{c} of {t} MHz ({_pct(c, t)} %)" for c, t in caps if c / t < CAP_FREE]
-        at_ceiling = two and all(c >= m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
         if hot_start:
             text = (f"The phone was already hot {'when the game started' if first else 'at the first pace line'}: "
                     f"{reading}.")
@@ -465,10 +477,7 @@ def analyze(parsed: Dict) -> Dict:
                 deg = round((start_headroom - HEADROOM_SEVERE) * DEGREES_BETWEEN_ZERO_AND_ONE)
                 text += (f" Headroom {start_headroom:.2f} is about {deg} degree{'' if deg == 1 else 's'} past the skin "
                          "temperature where severe throttling begins.")
-            if below_top and at_ceiling:
-                text += (" The CPU caps at the start, " + ", ".join(below_top) + ", are at or above Samsung's usual ceiling "
-                         f"for the app ({ceiling}), not a further cut.")
-            elif below_top:
+            if below_top:
                 text += " CPU clocks capped at the start: " + ", ".join(below_top) + "."
             add(("fail", text + " Nothing measured in this session says what the game can do on a cool phone."))
         elif warm_start:
@@ -487,26 +496,8 @@ def analyze(parsed: Dict) -> Dict:
                          "the half that holds the chip: play unplugged, or with charging paused (Game Booster's Pause USB "
                          "PD charging), and say which in the notes."))
         if not hot_start and below_top:
-            if at_ceiling and any(c > 1.05 * m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ)):
-                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + f". That is above the {ceiling} "
-                             "pair Samsung holds when the skin is warm, so it is a light cut, not counted as heat. On "
-                             "the Fold 7 the caps rose to the top clocks once the headroom fell to about 0.75 "
-                             "(3 Dec 2026)."))
-            elif at_ceiling:
-                add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + ". Samsung holds about this "
-                             f"pair ({ceiling}) on the runner while the skin is warm, even at thermal status 0 (headroom "
-                             "about 0.80 on a Galaxy S25+ and on this Fold 7), and the overlay's dot turns red from it. "
-                             "It is not heat; a lower pair would be. A cooler phone gets higher caps."))
-            elif two:
-                hard = any(c < CAP_HARD * m for (c, _), m in zip(caps, SAMSUNG_APP_CEILING_MHZ))
-                partly = True
-                add(("fail" if hard else "warn",
-                     "CPU clocks cut at the start: " + ", ".join(below_top) + f". That is below Samsung's ceiling for "
-                     f"the app ({ceiling}), so it is heat."))
-            else:
-                partly = True
-                add(("fail" if any(c / t < CAP_HARD for c, t in caps) else "warn",
-                     "CPU clocks capped at the start: " + ", ".join(below_top) + "."))
+            add(("note", "CPU clocks capped at the start: " + ", ".join(below_top) + ". The overlay's dot turns red "
+                         "from caps like these. " + CAPS_NOT_HEAT))
     # The overlay's dot after the start: only real changes of colour (build 3 also writes a line at each 2 C of
     # battery, in the same colour)
     start_line = src["line"] if src else 0
@@ -563,22 +554,22 @@ def analyze(parsed: Dict) -> Dict:
         judged.append(r)
         if any(c < m for c, m in zip(now_caps, limits)):
             cut.append((min(c / m for c, m in zip(now_caps, limits)), r))
-    by_ceiling = bool(judged) and len(judged[0]["cpu_mhz"]) == len(SAMSUNG_APP_CEILING_MHZ) and (
-        len(tops) != len(SAMSUNG_APP_CEILING_MHZ)
-        or all(m <= CAP_FREE * t for m, t in zip(SAMSUNG_APP_CEILING_MHZ, tops)))
-    limit_text = (f"Samsung's ceiling for the app ({ceiling})" if by_ceiling
-                  else f"{100 * CAP_FREE:.0f} % of their top clocks")
+    limit_text = f"{100 * CAP_FREE:.0f} % of their top clocks"
     if cut:
-        kind = _share_kind(len(cut), len(judged))
-        throttled = throttled or kind == "fail"
-        partly = True
         lowest = min(cut, key=lambda x: x[0])[1]
         word = "pair" if len(lowest["cpu_mhz"]) == 2 else "caps"
-        add((kind, f"CPU clocks cut below {limit_text} in {_of(len(cut), len(judged))}: lowest {word} "
-                   + " / ".join(str(p[1]) for p in lowest["cpu_mhz"]) + f" MHz; first at {_when(cut[0][1])}."))
+        text = (f"CPU clocks capped below {limit_text} in {_of(len(cut), len(judged))}: lowest {word} "
+                + " / ".join(str(p[1]) for p in lowest["cpu_mhz"]) + f" MHz; first at {_when(cut[0][1])}."
+                + _by_load(judged, [r for _, r in cut]))
+        if readings:
+            add(("note", text + " " + CAPS_NOT_HEAT))
+        else:                         # no thermal status anywhere: the caps are the only sign of heat
+            kind = _share_kind(len(cut), len(judged))
+            throttled = throttled or kind == "fail"
+            partly = True
+            add((kind, text))
     elif judged:
-        add(("ok", f"CPU caps stayed {'at or above ' + limit_text if by_ceiling else 'at ' + limit_text + ' or more'} "
-                   f"in {_all(len(judged))}."))
+        add(("ok", f"CPU caps stayed at {limit_text} or more in {_all(len(judged))}."))
     if unjudged and not judged:
         add(("note", "The CPU caps were not judged: the pace lines show a number of clusters the overlay gave no top "
                      "clocks for."))
@@ -598,9 +589,6 @@ def analyze(parsed: Dict) -> Dict:
         limit = CAP_FREE * top
         cut_rows = [r for r in gpu_rows if r["gpu_mhz"][1] < limit]
         if cut_rows:
-            kind = _share_kind(len(cut_rows), len(gpu_rows))
-            throttled = throttled or kind == "fail"
-            partly = True
             cut_caps = [r["gpu_mhz"][1] for r in cut_rows]
             text = (f"GPU clock capped below {limit:.0f} MHz ({100 * CAP_FREE:.0f} % of {top} MHz, "
                     + ("this GPU's top clock" if known else "the highest cap in this log")
@@ -611,7 +599,14 @@ def analyze(parsed: Dict) -> Dict:
                 lo, hi = f"{top / max(hard):.1f}", f"{top / min(hard):.1f}"
                 text += (f" By clock alone, GPU times here are about {lo if lo == hi else lo + ' to ' + hi} times "
                          "a cool phone's (a straight scaling that may overstate it).")
-            add((kind, text))
+            text += _by_load(gpu_rows, cut_rows)
+            if readings:
+                add(("note", text + " " + CAPS_NOT_HEAT))
+            else:                     # no thermal status anywhere: the caps are the only sign of heat
+                kind = _share_kind(len(cut_rows), len(gpu_rows))
+                throttled = throttled or kind == "fail"
+                partly = True
+                add((kind, text))
         elif known:
             add(("ok", f"GPU clock cap stayed at {limit:.0f} MHz ({100 * CAP_FREE:.0f} % of {top} MHz) or more in "
                        f"{_all(len(gpu_rows))}."))

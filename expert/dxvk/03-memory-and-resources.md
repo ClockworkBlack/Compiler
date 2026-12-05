@@ -295,7 +295,7 @@ grep -A30 'Memory allocation failed' <app>_d3d11.log
 
 ## Not covered
 
-- The sparse page table, `DxvkSparsePageAllocator` and sparse binding on the sparse queue were read only in outline. Turnip reports sparse features when its kernel backend sets `has_sparse` and `has_sparse_prr` (Mesa `tu_device.cc`) [lead: which value the Android kernel backend sets]; the repository's own D3D12 probe found tiled resources working on the Fold 7 [F7] (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`, through VKD3D, not DXVK).
+- The sparse page table, `DxvkSparsePageAllocator` and sparse binding on the sparse queue were read only in outline. Turnip reports sparse features when its kernel backend sets `has_sparse` and `has_sparse_prr` (Mesa `tu_device.cc`) [lead: which value the Android kernel backend sets]; the repository's own D3D12 probe created tiled resources on the Fold 7 and mapped no tile [F7] (*corrected 5 Dec 2026, chain-inbox GD7, GL5: it said it found them working*) (`kit/wine/results/2026-12-02-d3d12-probe-1.txt`, through VKD3D, not DXVK).
 - The descriptor-heap and descriptor-buffer paths (`dxvk_descriptor_heap.h`, `dxvk_descriptor_worker.*`) beyond their existence: they are not used on Turnip.
 - The D3D11 and D3D9 mapping logic (`Map`, `Lock`, `NO_OVERWRITE`, D3D9 managed resources): [06](06-d3d11-and-dxgi.md), [07](07-d3d9-and-d3d8.md).
 - The 32-bit memory-file path for unmappable memory (only on 32-bit Windows) and CUDA interop.

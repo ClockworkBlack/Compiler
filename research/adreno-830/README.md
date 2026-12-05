@@ -951,6 +951,8 @@ Each row gives the line as read on 3 December, a short quote of what it says, an
 
 ### 10.1 The DirectX 12 probe and GTA V Enhanced
 
+*Corrected 5 Dec 2026 (chain-inbox GD7, GL5):* the probe creates a reserved buffer and texture and maps no tile; where a wording below says tiled resources "work", read "are created; binding them is untested".
+
 **`research/STATE.md`**
 
 | Line | Says now | Should say |

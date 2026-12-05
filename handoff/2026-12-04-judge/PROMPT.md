@@ -25,6 +25,12 @@ This page is the operating plan for everything that waits outside the chain and 
 A judge grades staged lines and its verdicts count only after it passes a golden set.
 
 **Hosting.** `.github/workflows/chain-judge.yml` on `ubuntu-latest`, four runs a day (05:47, 11:47, 17:47, 23:47 UTC; 11:47 follows Chain prep) and after each Chain prep run, from the default branch; `workflow_dispatch` is a spare (`gh api -X POST repos/OWNER/REPO/actions/workflows/chain-judge.yml/dispatches -f ref=BRANCH -f mode=run`). The model is one setting, the repository variable `JUDGE_MODEL` (empty = the service's choice, the only one Copilot Free allows); `JUDGE_CREDITS` caps a run (default 30). It commits only `chain-inbox/judge/`, `AUDIT.md`, `audit.json` and staged folders. No other secret; nothing private in a log.
+**What the judge decides, per staged line.** Four verdicts, each pass, fail or cannot tell, with one sentence of reason:
+1. **Label:** is the label the right one for where the figure came from ([F7], [8E], [other], [doc], [vendor], [report], [inferred], [lead])? A figure not from this phone must name its device.
+2. **One fact:** one fact with its figure and unit, not a paragraph and not two facts joined.
+3. **Faithful:** does the line say what its cited source section says? The judge is given the section's text (`chainindex.cited_line` finds it), not the whole file.
+4. **Against the chain:** does it contradict, repeat or extend a chain line? Give the judge only the candidate chain lines (`python3 kit/f7.py chain find --limit 8 --json` on the line's key words: best first, in any word form, standing lines first; its `staged` list shows the lines already waiting in the inbox).
+The judge never edits a line. Its output is strict JSON checked against a schema; anything else is an error, retried once, then recorded as "cannot tell".
 
 **Four verdicts per staged data line**, each pass, fail or cannot tell with one sentence: **label** right for where the figure came from; **one fact** with figure and unit; **faithful** to the cited section (the judge gets `chainindex.cited_line`'s text, not the file); **against the chain** (at most 8 candidate lines from `chain find`). Strict JSON against `kit/judge/reply.schema.json`; a bad reply is retried once, then "cannot tell". A timeout is "cannot tell", never a pass.
 
