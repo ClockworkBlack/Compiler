@@ -2,6 +2,12 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 5 December 2026: the Banana Native hand-over ref
+
+| File | Said | Now |
+|---|---|---|
+| `research/STATE.md` (Banana Native F7 build 4); `kit/f7kit/verify.py` (V42) | `refs/builds/banana-f7` holds build 5 (`131cb0a`, from `ccr-980c8133-wi03e4`: PR #710's clock floor, without patch 0005) | This session's push of `da23822`, which changed a page under `banana/`, rebuilt the ref: it holds `5b589ae`, build 4's tree (patches 0001–0015, 0005 included, no PR #710). Build 5 is off the ref; a push of its branch under `banana/` would put it back. Read the ref's `build-info.txt` before signing (check V42) |
+
 ## Stale statements fixed on 5 December 2026: the probe's tiled line
 
 | File | Said | Now |

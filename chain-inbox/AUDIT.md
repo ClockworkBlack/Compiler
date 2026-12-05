@@ -102,7 +102,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V30 | pass | STATE: Kit (the number of tests) | - | 230 tests, 49 in test_chain, test_search and test_verify; STATE.md says 230 and 49 |
 | V40 | skip | GD1, GL1, MD3, STATE: GameNative F7 patches (the hand-over ref) | D16.38, B16.3 | needs the network (--refs) |
 | V41 | skip | GD2, C18.6, STATE: Licence of the Banana Native F7 builds | - | needs the network (--refs) |
-| V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 5) | C6.4 | needs the network (--refs) |
+| V42 | skip | STATE: Banana Native F7 build 4 (the hand-over ref holds build 4's tree again) | - | needs the network (--refs) |
 
 Staged lines, by what the evidence says of them:
 - wrong as written (fold in the correction, not the line): RD43, RL1, RL2, RC4;
@@ -117,7 +117,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 8 | 127 | 21 |
+| research | 8 | 128 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -147,4 +147,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-05-kit-caps | 1 | 1 | 0 |
 | chain-inbox/2026-12-05-probe-tiles | 1 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1551 | 901 | 220 |
+| all | 1551 | 902 | 220 |

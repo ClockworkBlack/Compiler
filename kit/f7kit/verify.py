@@ -591,24 +591,25 @@ def _v41(ctx: Ctx):
     return not found, "; ".join(found) or "none, on either ref"
 
 
-@check("V42", ["STATE: Banana Native F7 build 4 (the hand-over ref holds build 5)"],
-       "refs/builds/banana-f7 holds build 5, the build of 214f813 on session branch ccr-980c8133-wi03e4: it picks "
-       "upstream PR #710's clock floor (024b2509) and does not apply patch 0005 (the GPU clock floor that follows "
-       "the frame), so it is not build 4",
+@check("V42", ["STATE: Banana Native F7 build 4 (the hand-over ref holds build 4's tree again)"],
+       "refs/builds/banana-f7 holds build 4's tree again: rebuilt on 5 Dec from session branch "
+       "claude/compiler-knowledge-grading-qjx2sm (da23822, whose push touched banana/), it applies patch 0005 (the "
+       "GPU clock floor that follows the frame) and 0015 (Automatic settings) and does not pick upstream PR #710's "
+       "clock floor (024b2509); build 5 (131cb0a, from ccr-980c8133-wi03e4) is no longer on it",
        "git ls-remote of origin's refs/builds/banana-f7; that commit's message and build-info.txt", "ref",
-       network=True, against=["C6.4"])
+       network=True)
 def _v42(ctx: Ctx):
     sha = _ref_commit(ctx, "refs/builds/banana-f7")
     if not sha:
         return False, "refs/builds/banana-f7 is not on origin"
     subject = _git(ctx.root, "log", "-1", "--format=%s", sha).strip()
     info = _git(ctx.root, "show", f"{sha}:build-info.txt")
-    built_from = "214f813" in subject
     pick = "pick 024b2509" in info
     floor_patch = "GPU clock floor follows the frame" in info
-    return (built_from and pick and not floor_patch,
+    auto = "automatic settings" in info.lower()
+    return (floor_patch and auto and not pick,
             f"{sha[:7]}, '{subject[:70]}'; PR #710's pick {'there' if pick else 'missing'}; patch 0005 "
-            f"{'applied' if floor_patch else 'not applied'}")
+            f"{'applied' if floor_patch else 'not applied'}; patch 0015 {'applied' if auto else 'not applied'}")
 
 
 # ── running them ─────────────────────────────────────────────────────────────
