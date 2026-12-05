@@ -209,11 +209,11 @@ What sets the level:
 
 - **The Wine LLM-code rule (E1.1):**
   - Audit 05 item 3 (audit/2026-12-03/05-gta-v-and-wine.md:361) asked for the check but called it offline-uncheckable, and the chain still says "as it is" in five places.
-  - The exam's Wine grading (chain/exam/grading/wine.md) did not mark the upstream route as a problem.
+  - The exam's Wine grading (chain/exam/grading/wine.md) did not mark the upstream route as a problem. *(5 Dec: no must-have point in wine.md names the route; the chain's lines that do wait in the inbox as GD3.)*
   - This is the single most consequential miss in my area. It affects C8.2, C13.3, L13.10, B13.5 and STATE open item 4.
 - **Tiled resources (E4.1):**
   - Audit 08 (:136) found a pass-1/pass-2 mix-up in the probe summary but accepted that tiled resources "work".
-  - The exam's DX12 grading wrote "the probe made a real tiled buffer and texture [F7]" (dx12.md:17) and graded that question correct. Creation is not binding.
+  - The exam's DX12 grading wrote "the probe made a real tiled buffer and texture [F7]" (dx12.md:17) and graded that question correct. Creation is not binding. *(5 Dec: marked in the last section of [dx12.md](../../chain/exam/grading/dx12.md), and of [turnip.md](../../chain/exam/grading/turnip.md) for its Q3; `chain verify` V15 reads the probe's code.)*
 - **expert/fex/09's stale "0006 Needed" (E2.1):** outside the audit's scope, but now staged for the chain (MD13). It should be fixed before it is folded in.
 - **Audit 05 item 5:** reading Enhanced's `Fail` as a control is a logic error (E5.2). The audit made the "blocked by the account" case look stronger than it is.
 - **Audit 08 finding 1:** the ladder changes two things and skips cheap tests. I agree, and I sharpen it with a mechanism: KGSL's emulated timelines plus V30's missing zero-timeout fix (G3.1). That turns "test V38 or AIO too" into a prediction and a reason to break D14.25's "never change the driver in the same test" once, deliberately, as a 2×2.

@@ -305,7 +305,7 @@ Scale: 95–100 beyond the top 1 %; 85–94 top 1 %; 70–84 strong senior; 55�
 
 ### What audits 01 and 02 and the exam missed or rated too kindly
 
-- Audit 02 (finding 4) and audit 01 (expert review b2) both treat the GPL as a duty for future releases. **Neither checked the refs on the public remote.** The exam's architecture Q4 grades "each published F7 APK needs its Corresponding Source" as a must-have, but nobody asked whether one is already published.
+- Audit 02 (finding 4) and audit 01 (expert review b2) both treat the GPL as a duty for future releases. **Neither checked the refs on the public remote.** The exam's architecture Q4 grades "each published F7 APK needs its Corresponding Source" as a must-have, but nobody asked whether one is already published. *(5 Dec: marked in the last section of [architecture.md](../../chain/exam/grading/architecture.md), Q4 points 3 and 4.)*
 - Audit 01's "Extensiveness 3/5" is fair. Its "Accuracy 4/5" stands. On licensing I would rate preparedness lower: the analysis is right, but the repository is already out of step with it.
 
 ---
@@ -343,5 +343,5 @@ Scale: 95–100 beyond the top 1 %; 85–94 top 1 %; 70–84 strong senior; 55�
   - code against the plant it controls (0015 with 0005);
   - the repository's public refs against what the text says is on them;
   - mechanisms against the tools that could observe them (GPU captures, validation).
-- The exam grades recall of the chain. It cannot find what the chain never says.
+- The exam grades recall of the chain. It cannot find what the chain never says. *(5 Dec: the fresh set ([questions-2.md](../../chain/exam/questions-2.md)), written by new examiners from the reports, asks what the chain was never fixed for.)*
 - The most useful next audit would be a "run it in your head" pass: each patch's controller with its plant, each "waits on ref X" against `git ls-remote`, each "Adreno does Y" against a non-Adreno control.

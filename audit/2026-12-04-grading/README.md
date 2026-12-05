@@ -340,6 +340,14 @@ Severity: **C** critical, **H** high, **M** medium, **L** low. Each is argued, w
 | 14 | Owner | Room for the chain: split links 5, 7, 11 and 18, or lift the limit on links that are not loaded | F2 |
 | 15 | Session | Correct `expert/fex/09` and 0006's message on the withdrawn premise before MD13 is folded; fix the smaller errors in item 13 of the errors table | Errors 8 and 13 |
 
+## Since then (5 December 2026)
+
+The session of 5 Dec worked three items of the knowledge base's findings ([06](06-knowledge-base-and-retrieval.md)); the fix queue's other items stand as written.
+
+- **Item 13, search (F4): done.** `chain find` matches word forms, US and UK spelling, parts and a synonym table ("flickering", "vapor chamber" and "wave64" now find their lines), ranks the best first, lists standing lines before replaced ones and staged lines apart, and `chain show` prints a staged line in full. `chain recall` scores it on 30 cases from the exam's misses and this grading's failed searches: 30 reached in the first 10, against 18 for the search as it was ([recall.json](../../chain/exam/grading/recall.json)).
+- **F8, text against text: in part.** `chain verify` recomputes 22 claims from the evidence itself, not from the reports: the run logs and thermal dumps, the DirectX 12 probe's code and result, the kit's code run on made-up inputs, the patch folders and, with `--refs`, the build refs. Its first run corrected five statements ([STALE-FIXED](../../research/STALE-FIXED.md)), and it names the lines the evidence shows wrong as written, which wait for item 3's fold-in: C5.13, C11.6, C15.1, D5.9, D5.38, L11.3 and O9.1 in the chain; RC4, RD43, RL1 and RL2 in the inbox; and two statements in STATE.md. A second model family and a human read are still open.
+- **F10, the exam: done in part.** The points that newer evidence overturned are marked in each key's last section (26 notes on 32 lines of ten keys), among them every one this grading named (01, items 4–5; 02, the tiled buffer; 03, items 1, 2 and 4; 04, the GPL). Three new examiners wrote a fresh set of 15 questions from the reports and the evidence, one on the CPU side of Qualcomm's driver (01, item 6) and two on engineering (05). Both sets were sat again; the scores and the causes are in [chain/exam/](../../chain/exam/README.md).
+
 ## How this was done, and its limits
 
 - **Six parts.**

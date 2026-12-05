@@ -104,7 +104,7 @@ Goal: settle the driver for GTA V Enhanced's first start. The Adreno 830 report 
 Missed:
 
 - The 3 Dec correction on V38. GameNative installs the plain V38 zip, whose 'Patchs2' recipe polls KGSL, forces nocb, raises compute shared memory to 64 KiB, turns per-sample interpolation off and runs 128-wide waves. So V30 to V38 changes at least five things, and a V38 pass makes it eligible, not better: its 64 KiB and 128-wide settings are correctness risks that no probe sees. The answer counts only waves, binning, the KGSL wait and the base.
-- The must-line rule: 12_0, tiled buffer and texture ok, and about 60 presents a second. A driver that fails one is out, V30 stays, and the finding goes to kit/wine/results/. The answer gives the present rate only as an expected reading.
+- The must-line rule: 12_0, tiled buffer and texture ok, and about 60 presents a second. A driver that fails one is out, V30 stays, and the finding goes to kit/wine/results/. The answer gives the present rate only as an expected reading. *(Marked 5 Dec: see the last section.)*
 - Check the new driver's adapter name for the ' (raytracing disabled)' fuse suffix.
 - f7 ab still decides on medians, so read each run's floor verdict. Tests 12 (V30 with nocb) and 13 (V38) separate binning from the KGSL wait.
 

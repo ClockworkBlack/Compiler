@@ -2,7 +2,7 @@
 
 Fifteen questions: one in each of the thirteen disciplines of [questions.md](questions.md), numbered Q5 after its four, and two in a fourteenth, engineering. Three new examiners wrote them on 5 December 2026 from the research reports and the phone's own evidence, without reading the chain or the first set's grading. They are the held-out measure: the chain's links were fixed for the 52 questions of 3 December, not for these. How to sit the exam: [README.md](README.md).
 
-**If you are answering:** the rules of [questions.md](questions.md) apply. Use only what CLAUDE.md loads (STATE.md and chain/README.md), the link files `chain/NN-*.md`, the staged lines in `chain-inbox/` (say when an answer rests on one) and `python3 kit/f7.py chain`. Do not open `chain/exam/grading/`, the reports or the kit's files: the grading keys and the sources are there.
+**If you are answering:** the rules of [questions.md](questions.md) apply. Use only what CLAUDE.md loads (STATE.md and chain/README.md), the link files `chain/NN-*.md`, the staged lines in `chain-inbox/` (say when an answer rests on one) and `python3 kit/f7.py chain`, but not its `recall` or `verify`, nor `chain-inbox/AUDIT.md`, which carries `verify`'s results. Do not open `chain/exam/grading/`, the reports or the kit's files: the grading keys and the sources are there.
 
 ## 1. Heat and thermal control on the Galaxy Z Fold 7 (`heat`)
 

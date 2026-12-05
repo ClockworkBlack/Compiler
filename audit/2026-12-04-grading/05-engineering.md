@@ -185,11 +185,11 @@ The kit is better than most hobby tooling and has several things a principal wou
 
 ## What the project's own audit and exam missed or rated too generously
 
-- The audit of 3 Dec checked chain lines against sources, the kit and the workflows, and the exam tests the chain's knowledge; **neither tested the kit's measurement logic**. None of the five bench/stats bugs above appears in `audit/2026-12-03/` (I searched for `f7kit`, `stats.py`, `bench.py`, `workflow`). The audit's kit findings are about readiness and defaults (00-mechanical: no reader for GameNative's export, no Enhanced manifest, the 10-minute default), not correctness.
+- The audit of 3 Dec checked chain lines against sources, the kit and the workflows, and the exam tests the chain's knowledge; **neither tested the kit's measurement logic**. None of the five bench/stats bugs above appears in `audit/2026-12-03/` (I searched for `f7kit`, `stats.py`, `bench.py`, `workflow`). The audit's kit findings are about readiness and defaults (00-mechanical: no reader for GameNative's export, no Enhanced manifest, the 10-minute default), not correctness. *(5 Dec: `chain verify` now runs the kit's code on made-up inputs: V11 the floor verdict; V12 and V13 confirm two of the five bugs (the compare direction, the report's lost overruns), still unfixed (fix queue item 2); V14 the time zone below.)*
 - The audit's privacy finding (01-routes-ports-build.md, §5: "no test or workflow looks for game files or personal details") is right but incomplete: **the kit itself writes the time zone into every log record and its "redacted" bundle keeps it**, the bundle uses the weaker of two redactors, and raw package lists and shortcut dumps go into bundles.
 - **Workflow security was not audited at all**: tag-pinned actions, persisted write tokens during third-party builds, expression injection, the racing hand-over ref, the lockfile-less credential tool.
 - **Health signals are rated too generously.** STATE presents "183 tests pass" as kit health; the real numbers are 204 tests, 80 % line / 78 % branch coverage with the riskiest paths uncovered, 48 mypy errors, and 36 of 56 recent CI runs red on the branches where work happens.
-- The exam (52 questions) has no engineering discipline, so nothing in the project's quality loop would catch a wrong A/B winner or a VOID run reported as STRICT.
+- The exam (52 questions) has no engineering discipline, so nothing in the project's quality loop would catch a wrong A/B winner or a VOID run reported as STRICT. *(5 Dec: the fresh set adds two engineering questions ([questions-2.md](../../chain/exam/questions-2.md), section 14).)*
 
 ## Reproduction scripts
 

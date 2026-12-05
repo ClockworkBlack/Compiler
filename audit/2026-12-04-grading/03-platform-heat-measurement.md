@@ -370,16 +370,16 @@ Markers:
      - The audit (`03-heat-and-phone.md:24–55`) rightly doubts "policy, not heat", but replaces it with "Samsung's heat steps", skin-led.
      - The exam's Android Q1 key (`android.md:16–17`) and heat Q4 key (`heat.md`, Q4 point 1: "temperature-independent per-app ceiling") make the opposite claim.
    - **What run E shows:** neither holds. The caps were at the top at status 2 and trimmed at status 0 (P1).
-   - Both graders' keys should be marked overturned by RD-level data before anyone sits the exam again.
+   - Both graders' keys should be marked overturned by RD-level data before anyone sits the exam again. *(5 Dec: marked before the second sitting, in android.md and heat.md and in the other keys that repeat the claim (architecture, dolphin, measurement), each in its last section.)*
 2. **The audit's budget physics.**
    - The audit (`03-heat-and-phone.md:454–459`) confirmed 3–4.5 W and "not double" unfolded from a convection estimate.
    - The logs give about 6 W open on a stand (H1).
-   - Neither the audit nor the exam's heat Q3 key (which keeps "battery watts ≤ 3.5 W outdoors" as a reading) noticed that the battery percentages in the overlay lines already measure power.
+   - Neither the audit nor the exam's heat Q3 key (which keeps "battery watts ≤ 3.5 W outdoors" as a reading) noticed that the battery percentages in the overlay lines already measure power. *(5 Dec: marked in the last section of [heat.md](../../chain/exam/grading/heat.md), Q3 points 3 to 5.)*
 3. **The ratings were too generous.**
    - **The audit's "Accuracy 4" for links 5 and 10.** The chain's two load-bearing quantitative claims, the power budget and the cap model, are both wrong against the phone's own data. The audit could not have had run E. But the budget was already checkable from the 1 Dec and 2 Dec overlay percentages, and nobody looked.
    - **The audit's "Accuracy 4" for links 6 and 7.** "None is wrong" (`04-picture-and-floor.md:361`) is fair for the quoted figures. But the A/B protocol of three runs per arm is a rule that cannot decide, and it was rated without a power check: finding 6 checked only the flicker arms.
 4. **What both missed in the frame pacing.**
-   - The exam's measurement Q1 key is built on a 60 Hz miss of 50 ms.
+   - The exam's measurement Q1 key is built on a 60 Hz miss of 50 ms. *(5 Dec: marked in the last section of [measurement.md](../../chain/exam/grading/measurement.md), Q1 point 5, with both runs' panel counts.)*
    - Neither noticed that the panel sits at 30 Hz at the 30 cap in most rows (both runs), where a miss is 66.7 ms, or that this choice is something the project itself pursues (S18.11).
 5. **Not seen by either:**
    - SKIN is a virtual, load-led sensor (H5);
