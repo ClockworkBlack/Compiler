@@ -2,9 +2,9 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 12; cited by the chain: 0; not cited: 12.
-- Sections: 267; in the chain: 0; not cited yet: 267.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 266 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
+- Files: 12; cited by the chain: 2; not cited: 10.
+- Sections: 267; in the chain: 5; not cited yet: 262.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dolphin`): 0 ready to fold in, 0 need a label first, 261 staged in `chain-inbox/` (read, waiting to be folded in), 1 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -14,13 +14,11 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `03-jit-infrastructure.md`: The CPU cores and the JIT's shared machinery
 - `04-jitarm64.md`: JitArm64: the ARM64 JIT's host-side machinery
 - `05-videocommon.md`: VideoCommon: the video code as software
-- `06-vulkan-backend.md`: The Vulkan back end
 - `07-android-app.md`: The Android app: Kotlin front end, JNI bridge, settings, storage, input, drivers
 - `08-config-and-game-inis.md`: Configuration: the layered settings system and game INI files
 - `09-testing-debugging-tools.md`: Testing, debugging and tools: unit tests, logs, recorders, profilers, and finding a host-side fault on a phone
 - `10-bleeding-edge-2026.md`: Dolphin in 2026: what moved, what shipped, what is open
 - `11-recipes-and-pitfalls.md`: Dolphin recipes and pitfalls: host-side changes, one exemplar each
-- `README.md`: Dolphin: index
 
 ## Files
 
@@ -200,15 +198,15 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 |---|---|
 | 1. The model in one screen | **not cited yet**; staged as QUD33, QUD34, QUD35 |
 | 2. Map | **not cited yet**; staged as QUD36 |
-| 3. Start-up: library, instance, device, capabilities | **not cited yet**; staged as QKD1, QKD2, QKD3, QKD4 … |
+| 3. Start-up: library, instance, device, capabilities | (inside it) |
 | · 3.1 Loading the library, and a user-supplied driver on Android | **not cited yet**; staged as QOD3, QOD4, QOD5, QOD6 |
 | · 3.2 Instance and device | **not cited yet**; staged as QKD1, QKD2, QKD3, QKD4 … |
 | · 3.3 The capability struct | **not cited yet**; staged as QUD37, QUD38, QUD39 |
-| · 3.4 Identifying the driver | **not cited yet**; staged as QLD1, QLD2, QLD3 |
-| 4. Driver workarounds (DriverDetails) | **not cited yet**; staged as QKD10, QKD6, QKD7, QKD8 … |
+| · 3.4 Identifying the driver | D19.58 |
+| 4. Driver workarounds (DriverDetails) | (inside it) |
 | · 4.1 How matching works | **not cited yet**; staged as QVD1, QVD2 |
 | · 4.2 Every Vulkan entry that can match on the Fold 7 | **not cited yet**; staged as QKD6, QKD7, QKD8, QKD9 |
-| · 4.3 Qualcomm's driver against Turnip, on the Fold 7 | **not cited yet**; staged as QLD4, QLD5 |
+| · 4.3 Qualcomm's driver against Turnip, on the Fold 7 | D19.59 |
 | · 4.4 Adding an entry | **not cited yet**; staged as QKD10 |
 | 5. Command buffers and submission | **not cited yet**; staged as QVD3, QVD4, QVD5 |
 | 6. When the back end submits, and why | **not cited yet**; staged as QVD6, QVD7 |
@@ -395,6 +393,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The files | **not cited yet**; staged as QPD20 |
-| By symptom on the phone | **not cited yet**; staged as QLD6, QLD7 |
+| By symptom on the phone | D19.60 |
 | Facts that hold across the folder | **not cited yet**; staged as QZD19, QZD20 |
 | How these files were checked | **not cited yet**; staged as QZD21 |

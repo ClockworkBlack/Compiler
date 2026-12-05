@@ -2,16 +2,15 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 13; cited by the chain: 0; not cited: 13.
-- Sections: 280; in the chain: 0; not cited yet: 280.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 280 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 13; cited by the chain: 3; not cited: 10.
+- Sections: 280; in the chain: 3; not cited yet: 277.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/dxvk`): 0 ready to fold in, 0 need a label first, 277 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
 - `01-tree-build-contributing.md`: DXVK: the tree, the build, shared utility code and how changes are made
 - `02-device-context-and-cs-thread.md`: DXVK's core runtime: instance, device, the CS thread, the context and submission
-- `03-memory-and-resources.md`: DXVK memory and resources: the allocator, buffers, images, lifetime, formats, descriptors
 - `04-pipelines-and-shaders.md`: Pipelines and shaders: how a D3D shader becomes a Vulkan pipeline, and when that stalls
 - `05-dxbc-spirv-compiler.md`: The dxbc-spirv shader compiler: DXBC and Shader Model 1–3 to IR to SPIR-V
 - `06-d3d11-and-dxgi.md`: The Direct3D 11 and DXGI front end (and Direct3D 10 on top of it)
@@ -19,9 +18,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `08-presentation-and-frame-pacing.md`: Presentation and frame pacing: from Present to the display
 - `09-vulkan-requirements-and-drivers.md`: Vulkan requirements and drivers: what DXVK asks of a device, and what it does with the answer
 - `10-config-debugging-testing.md`: Configuration, logs, debugging and testing in DXVK
-- `11-bleeding-edge-2026.md`: DXVK in 2026: the 3.x series, what is moving, and reading older DXVK
 - `12-recipes-and-pitfalls.md`: Recipes from real DXVK commits, the bugs of 2025–2026, and two checklists
-- `README.md`: DXVK: index
 
 ## Files
 
@@ -126,7 +123,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | · 11.2 Legacy pools | **not cited yet**; staged as VHD3 |
 | · 11.3 How a draw writes descriptors | **not cited yet**; staged as VHD4 |
 | Invariants | **not cited yet**; staged as expert-dxvk-link14-04 |
-| Pitfalls | **not cited yet**; staged as VCD1, VCD2, VCD3 |
+| Pitfalls | D12.178, D14.46 |
 | How to change it | **not cited yet**; staged as expert-dxvk-link14-04 |
 | How to check | **not cited yet**; staged as VHD5 |
 | In flux at the pin | **not cited yet**; staged as VGD3 |
@@ -366,7 +363,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 6. Open pull requests and issues [web] | **not cited yet**; staged as VOD16, VOD17, VOD18 |
 | 7. Who works on what | **not cited yet**; staged as VOD19, VOD20 |
 | 8. The shader compiler's own history | **not cited yet**; staged as VPD1 |
-| 9. Watch list for the phone's path | **not cited yet**; staged as VCD10, VCD7, VCD8, VCD9 |
+| 9. Watch list for the phone's path | D14.47, D14.48, D14.49 |
 | 10. Reading this folder for an older DXVK | **not cited yet**; staged as VPD2, VPD3, VPD4, VPD5 … |
 | · Per area | **not cited yet**; staged as VPD2, VPD3, VPD4 |
 | · Two settings the owner's notes use, read against 2.4.1 | **not cited yet**; staged as VPD2, VPD5 |
@@ -418,6 +415,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Section | Chain lines |
 |---|---|
 | The files | **not cited yet**; staged as expert-dxvk-link14-13 |
-| By symptom on the phone | **not cited yet**; staged as VCD11, VCD12 |
+| By symptom on the phone | D14.50 |
 | Facts that hold across the folder | **not cited yet**; staged as expert-dxvk-link14-13 |
 | How these files were checked | **not cited yet**; staged as expert-dxvk-link14-13 |

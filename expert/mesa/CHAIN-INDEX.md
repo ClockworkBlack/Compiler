@@ -2,17 +2,13 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 16; cited by the chain: 7; not cited: 9.
-- Sections: 296; in the chain: 42; not cited yet: 254.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 254 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
+- Files: 16; cited by the chain: 11; not cited: 5.
+- Sections: 296; in the chain: 56; not cited yet: 240.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue expert/mesa`): 0 ready to fold in, 0 need a label first, 240 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
-- `02-contributing-and-style.md`: Contributing to Mesa: style, commit messages, review and merging, for Turnip, ir3, NIR and the Vulkan runtime
-- `03-nir.md`: NIR: the shared shader IR, its passes and how Turnip drives it
-- `04-vulkan-runtime.md`: The common Vulkan runtime under Turnip: objects, dispatch, state, queues, caches and WSI
-- `05-turnip-architecture.md`: Turnip's architecture: objects, kernel back ends, memory, submission, options and tracing
 - `06-turnip-command-stream-and-state.md`: Turnip's command streams and state: tu_cs, draw states, dirty bits, pipelines, shaders and descriptors
 - `07-turnip-tiled-rendering.md`: Turnip's tiled rendering: render passes, GMEM against sysmem, binning, LRZ
 - `08-turnip-images-formats-blits.md`: Turnip's images, formats, clears and blits
@@ -60,21 +56,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WLD3, WLD4, WLD5 |
+| 1. The model in one screen | D12.182 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-02 |
 | 3. Formatting, as configured | **not cited yet**; staged as WLD6, WLD7, WLD8 |
 | 4. How Turnip's C++ is written | **not cited yet**; staged as WLD10, WLD11, WLD9 |
-| 5. Commit messages, as the log shows them | **not cited yet**; staged as WLD12, WLD13, WLD14, WLD15 … |
+| 5. Commit messages, as the log shows them | **not cited yet**; staged as WLD12, WLD13, WLD14, WLD16 … |
 | · 5.1 Subject prefixes (2026, counted from git log --format=%s) | **not cited yet**; staged as WLD12 |
 | · 5.2 Body | **not cited yet**; staged as WLD13 |
-| · 5.3 Trailers | **not cited yet**; staged as WLD14, WLD15, WLD16 |
+| · 5.3 Trailers | **not cited yet**; staged as WLD14, WLD16 |
 | · 5.4 Compiler statistics in commit messages | **not cited yet**; staged as WLD17 |
 | 6. The merge-request workflow | **not cited yet**; staged as WLD18 |
-| 7. What Turnip and ir3 reviewers evidently expect [inferred] | **not cited yet**; staged as WLD19, WLD20, WLD21 |
+| 7. What Turnip and ir3 reviewers evidently expect [inferred] | **not cited yet**; staged as WLD19 |
 | 8. Who reviews these areas | **not cited yet**; staged as WLD22 |
-| 9. The MR description and comments | **not cited yet**; staged as WLD23 |
+| 9. The MR description and comments | D12.183 |
 | 10. Practical consequences for a commit prepared by an AI in this tree | **not cited yet**; staged as WLD24, WLD25 |
-| 11. Reporting a bug | **not cited yet**; staged as WLD26 |
+| 11. Reporting a bug | D12.184 |
 | Invariants | **not cited yet**; staged as WLD5 |
 | Pitfalls | **not cited yet**; staged as WLD7 |
 | How to change it | **not cited yet**; staged as WLD21 |
@@ -91,23 +87,23 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WMD2, WMD3 |
+| 1. The model in one screen | **not cited yet**; staged as WMD2 |
 | 2. Map | **not cited yet**; staged as expert-mesa-link12-03 |
 | 3. The data model at the pin | **not cited yet**; staged as WMD4, WMD5, WMD6 |
 | 4. Metadata and progress | **not cited yet**; staged as WHD1, WHD2, WHD3, WHD4 |
 | 5. Writing a pass | **not cited yet**; staged as WMD7 |
 | 6. Running passes: the macros and the debug switches | **not cited yet**; staged as WMD8 |
 | 7. Algebraic rules | **not cited yet**; staged as WMD10, WMD9 |
-| 8. The compiler options: what a backend asks for | **not cited yet**; staged as WMD11 |
+| 8. The compiler options: what a backend asks for | D12.185 |
 | 9. The optimisation loop | **not cited yet**; staged as WMD12 |
 | 10. IO: from variables to intrinsics, and linking | **not cited yet**; staged as WHD5, WHD6, WHD7, WHD8 |
-| 11. SPIR-V to NIR, and what runs right after | **not cited yet**; staged as WMD13, WMD14 |
+| 11. SPIR-V to NIR, and what runs right after | D12.186 |
 | 12. Serialisation and caches | **not cited yet**; staged as WMD15 |
 | 13. Unit tests | **not cited yet**; staged as WMD16 |
 | Invariants | **not cited yet**; staged as WMD3 |
 | Pitfalls | **not cited yet**; staged as WMD3 |
 | How to change it | **not cited yet**; staged as expert-mesa-link12-03 |
-| How to check | **not cited yet**; staged as WMD17 |
+| How to check | D12.187 |
 | In flux at the pin | **not cited yet**; staged as WND1 |
 | Terms | **not cited yet**; staged as expert-mesa-link12-04 |
 | Not covered | **not cited yet**; staged as expert-mesa-link12-04 |
@@ -126,12 +122,12 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | 4. Dispatch: generated tables, per-generation entry points, common fallbacks | **not cited yet**; staged as WND4, WND5 |
 | 5. Extensions, features and properties | **not cited yet**; staged as WID1 |
 | 6. Graphics state: dynamic state, pipeline state, libraries | **not cited yet**; staged as WND6 |
-| 7. Queues, submission and sync | **not cited yet**; staged as WND7, WND8, WND9 |
-| 8. Shader stages, pipeline caches and the disk cache | **not cited yet**; staged as WND10, WND11, WND12 |
+| 7. Queues, submission and sync | D12.188, D12.189, D12.190 |
+| 8. Shader stages, pipeline caches and the disk cache | D12.191, D12.192 |
 | 9. Render passes: the runtime's versus Turnip's | **not cited yet**; staged as WND13 |
 | 10. Command buffers | **not cited yet**; staged as expert-mesa-link12-04 |
 | 11. Helpers: errors, logging, pNext chains, out-arrays, allocation, formats | **not cited yet**; staged as WND14 |
-| 12. Android glue and WSI | **not cited yet**; staged as WND15, WND16, WND17 |
+| 12. Android glue and WSI | D12.193 |
 | Invariants | **not cited yet**; staged as WND8 |
 | Pitfalls | **not cited yet**; staged as WND8 |
 | How to change it | **not cited yet**; staged as expert-mesa-link12-04 |
@@ -148,24 +144,24 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| 1. The model in one screen | **not cited yet**; staged as WOD1, WOD2 |
+| 1. The model in one screen | **not cited yet**; staged as WOD1 |
 | 2. Map | **not cited yet**; staged as WLD12 |
-| 3. Objects, and creating them | **not cited yet**; staged as WOD3, WOD4, WOD5 |
+| 3. Objects, and creating them | D12.194 |
 | 4. The kernel back ends | **not cited yet**; staged as WID2, WID3, WID4, WID5 … |
 | · KGSL in depth | **not cited yet**; staged as WID2, WID3, WID4, WID5 … |
 | · msm and virtio, briefly | **not cited yet**; staged as WID2, WID3, WOD1 |
 | 5. Buffer objects and memory | **not cited yet**; staged as WID10, WID11, WID12, WID9 |
-| 6. Queue submission, end to end | **not cited yet**; staged as WOD6, WOD7, WOD8 |
+| 6. Queue submission, end to end | D12.195 |
 | 7. Features and properties | **not cited yet**; staged as WID14, WID15, WID16 |
-| 8. drirc: per-application options | **not cited yet**; staged as WOD10, WOD11, WOD12, WOD13 … |
-| 9. TU_DEBUG and the other variables | **not cited yet**; staged as WOD15, WOD16 |
+| 8. drirc: per-application options | D12.196, D12.197, D12.198, D12.199 |
+| 9. TU_DEBUG and the other variables | **not cited yet**; staged as WOD15 |
 | 10. Tracing: u_trace, perfetto and RMV | **not cited yet**; staged as WOD17 |
 | 11. One source, three generations | **not cited yet**; staged as WOD18 |
 | Invariants | **not cited yet**; staged as WID17 |
 | Pitfalls | **not cited yet**; staged as WID13, WID18, WID19 |
 | How to change it | **not cited yet**; staged as WOD9 |
-| How to check | **not cited yet**; staged as WOD19 |
-| In flux at the pin | **not cited yet**; staged as WOD20, WOD21 |
+| How to check | D12.200 |
+| In flux at the pin | D12.201 |
 | Terms | **not cited yet**; staged as expert-mesa-link11-01 |
 | Not covered | **not cited yet**; staged as WOO1 |
 
