@@ -135,9 +135,13 @@ jobs:
             echo '```'
             copilot -p "Reply with OK." --model no-such-model-f7 --no-ask-user 2>&1 | tail -40 || true
             echo '```'
-            echo "From \`copilot --help\`:"
+            echo "### Auto routing profiles (--auto-tier)"
             echo '```'
-            copilot --help 2>&1 | grep -i -E "model|effort|tier" || true
+            copilot -p "Reply with OK." --auto-tier no-such-tier-f7 --no-ask-user 2>&1 | tail -40 || true
+            echo '```'
+            echo "### copilot help billing"
+            echo '```'
+            copilot help billing 2>&1 | head -80 || true
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Offline tests of the judge
