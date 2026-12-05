@@ -1,5 +1,18 @@
 # Handoff: the Fold 7 session of 4–5 December 2026
 
+## Start here (end of the 5 Dec session)
+
+Everything is committed and pushed on `ccr-5756739d-dxf694`; tests (221) and `f7 chain check` pass; STATE.md is 30.9 of 32.8 KB.
+
+**Done this session:** links 20–22 folded in and marked; the kit closes FPS 07's gaps that need no phone (ceilings, timestats, memory, a FAIL's cause, `heat log --bench`, report 13's statistics, RO7's fixes); STATE.md trimmed and given an update guide; the queue's eight smallest slices folded (D22.24–D22.30); proton-11.0-3 read against our patches (D22.31: C13.1 stands).
+
+**Next, in order:**
+1. Owner, phone (70 s): `bash handoff/2026-12-05-fold/next-reads.sh` with Ocarina running; paste the five files.
+2. Owner, phone (30 min): run C with the cooler (STATE, the Ocarina row).
+3. Claude: the queue's 138 slices. By hand, smallest first, several sessions; or one workflow of about 10–15 agents if the owner says "fold the queue with a workflow".
+4. Owner's calls: the two-line `banana/` text fix (starts a build), fast-forwarding the default branch, the exam (26 agents, to do).
+
+
 The work is on branch `ccr-5756739d-dxf694` (see `git log` for the latest). The default branch is older: read this branch's `research/STATE.md`, then `chain-inbox/`, which holds everything below that is not yet in the chain.
 
 **The result first.** Run A2 (5 Dec) repeated run A: a start that passed the heat check (headroom 0.67) still reached thermal status 2 at 169 s and sat at status 3 for most of the run. The phone's own heat table puts the check's 0.70 at a skin of 36 °C, 9 °C below the severe line. And the adb shell **can** read the GPU's clock, temperature and time per clock step through `clock_mhz`, `temp` and `gpu_clock_stats`; only `gpuclk`, the one file the kit reads, is refused.
