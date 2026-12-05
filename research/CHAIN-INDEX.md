@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 14; cited by the chain: 10; not cited: 4.
 - Sections: 246; in the chain: 93; not cited yet: 153.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 2 ready to fold in, 1 need a label first, 141 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 0 ready to fold in, 0 need a label first, 144 staged in `chain-inbox/` (read, waiting to be folded in), 9 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -357,8 +357,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Stale statements fixed on 4 December 2026: corrections found by the queue's staging | **not cited yet** |
-| Stale statements fixed on 4 December 2026: the judge's golden set | **not cited yet** |
+| Stale statements fixed on 4 December 2026: corrections found by the queue's staging | **not cited yet**; staged as GD44, LDD1, LDD2, LDD3 … |
+| Stale statements fixed on 4 December 2026: the judge's golden set | **not cited yet**; staged as research-stale-fixed-ready |
 | Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | **not cited yet**; staged as research-link7 |
 | Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | **not cited yet**; staged as WYD1, WYD2, WYD3, WYD4 … |
 | Stale statements fixed on 3 December 2026: the kit's tests on Windows | **not cited yet**; staged as research-nolink |
@@ -367,7 +367,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Stale statements fixed on 3 December 2026 by the research-track check | D16.7 |
 | Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items | **not cited yet**; staged as XBD1 |
 | Stale statements fixed on 3 December 2026 by the chain's source check | **not cited yet**; staged as XAD10, XAD5 |
-| Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December | **not cited yet** |
+| Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December | **not cited yet**; staged as NND5 |
 
 ### STATE.md
 

@@ -85054,6 +85054,161 @@
    "from": ""
   },
   {
+   "id": "LCD1",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:35",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D10.32: compare before folding in"
+   ],
+   "text": "In Linux 6.6, `cpufreq_set_policy()` sets each policy's limits from the aggregated PM QoS minimum and maximum requests and then emits the trace event `power/cpu_frequency_limits` with `min_freq`, `max_freq` and `cpu_id` (`drivers/cpufreq/cpufreq.c` line 2619; `include/trace/events/power.h` line 174); a QoS maximum change reaches it through `cpufreq_notifier_max()`, `handle_update()` and `refresh_frequency_limits()` (lines 1175–1210). So ftrace records the CPU cap, not only the clock, contrary to Gemini's T1 note that report 14's check passed. Read in torvalds/linux tag v6.6 on raw.githubusercontent.com, 5 Dec 2026; the Fold 7's own kernel (6.6.57-android15-8) is unread",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"T1. Perfetto trace config and SQL\"",
+   "belongs_to": "link 10 (what the shell can trace); adds to D10.32, and to XJD6 and HD50, which put this event's enable switch within the shell's reach",
+   "links": [
+    10
+   ],
+   "touches": [
+    "D10.32"
+   ],
+   "from": ""
+  },
+  {
+   "id": "LCD2",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:36",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D4.27: compare before folding in"
+   ],
+   "text": "Android 16's broadcast path adds `FLAG_EXCLUDE_STOPPED_PACKAGES` to every broadcast (\"By default broadcasts do not go to stopped apps\", `services/core/java/com/android/server/am/BroadcastController.java` line 921–922), and `Intent.FLAG_INCLUDE_STOPPED_PACKAGES`, set by the sender, overrides it (\"If both of these flags are set, this one wins … such as broadcasts\", `core/java/android/content/Intent.java` lines 7193–7203). Whether a component-addressed broadcast is filtered the same way was not read. Read in aosp-mirror/platform_frameworks_base, branch android16-release, on raw.githubusercontent.com, 5 Dec 2026; untested on One UI",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"L1. Android 16 explicit broadcasts and certificate pinning\"",
+   "belongs_to": "link 4; adds to D4.27 and GMD8, GML6: an app that was never opened or was force-stopped (an F7 build installed but not yet started) may miss the status broadcast unless the sender sets the include flag",
+   "links": [
+    4
+   ],
+   "touches": [
+    "D4.27"
+   ],
+   "from": ""
+  },
+  {
+   "id": "LCD3",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:37",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "AOSP's `PowerManagerService.java` (android16-release) has no thermal level: \"thermal\" appears in it only in two shutdown reasons (`shutdown,thermal`, `shutdown,thermal,battery`), so the `mThermalLevel` that Gemini's C3 says to read in `dumpsys power` is not an AOSP field; if One UI prints one it is Samsung's. Read in aosp-mirror/platform_frameworks_base, branch android16-release, on raw.githubusercontent.com, 5 Dec 2026; `dumpsys power` was never read on the Fold 7",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"C3. Throttling at status 0, lifting at status 1–2\"",
+   "belongs_to": "link 5; beside GMO2's read-only signals (`sys.siop.level`, the GOS dump, `scaling_max_freq` beside headroom)",
+   "links": [
+    5
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "LCD4",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:38",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Gemini's unchecked claim: Qualcomm's battery-current-limit nodes (`/sys/devices/platform/soc/*.qcom,bcl/`, `qcom-cpufreq-hw`) are often readable only by root or system. No source is named and report 14's check marked the BCL lines \"not checked\"; a shell `ls`/`cat` on the phone, or the Fold 7's `genfs_contexts`, would settle it",
+   "labels": [
+    "[lead]"
+   ],
+   "label": "[lead]",
+   "source": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"C2. SM8750 sysfs CPU cap nodes\"",
+   "belongs_to": "link 10 (what the shell can read); beside JCD9 (cooling devices readable in Qualcomm's reference policy)",
+   "links": [
+    10
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "LCD5",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:39",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Gemini's unchecked claim: a nonparametric (BCa) bootstrap of a ratio between two arms needs 5–6 runs per arm to be stable. No source is named and report 14's check did not address it; a statistics text on the bootstrap's small-sample coverage would check it",
+   "labels": [
+    "[lead]"
+   ],
+   "label": "[lead]",
+   "source": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"E1. Uncertainty statements and minimum repeats\"",
+   "belongs_to": "link 7; beside GMD13 and GML4 (4 runs per arm or 6 pairs for a rank test)",
+   "links": [
+    7
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "LCL1",
+   "kind": "L",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:45",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Samsung's cap driver sets its limit as a `freq_qos` maximum request (D5.49; `cpufreq_limit.c` lines 545–546 in the Galaxy S25+ kernel, re-read 5 Dec 2026), which in Linux 6.6 ends in `power/cpu_frequency_limits` (LCD1). So a shell Perfetto trace with that event, beside `power/gpu_frequency`, would most likely record every CPU cap step with its time, with no polling of `scaling_max_freq` [inferred]. Untested on the Fold 7: its kernel and Samsung's SELinux labels for the event are unread",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "link 5 (O7.1, GMO1, GMO2); link 10 (D10.32)",
+   "links": [
+    5,
+    7,
+    10
+   ],
+   "touches": [
+    "D10.32",
+    "D5.49",
+    "O7.1"
+   ],
+   "from": "LCD1, D5.49, XJD6"
+  },
+  {
+   "id": "LCO1",
+   "kind": "O",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:51",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Whether Banana Native v0.3.51 to v0.3.55-preview are archived anywhere public (Software Heritage, the Wayback Machine); neither Gemini nor report 14's check looked. We expect v0.3.54 at least, since a public mirror at `41b24b42ee` exists (LAD2) [inferred]",
+   "labels": [],
+   "label": "",
+   "source": "",
+   "belongs_to": "",
+   "links": [],
+   "touches": [],
+   "from": "a browser"
+  },
+  {
    "id": "LAD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -110723,6 +110878,136 @@
    "from": ""
   },
   {
+   "id": "LDD1",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Mesa `1b93a4b7787` (\"tu: Add CRB builder\", the packet builders `struct tu_pkt` in `tu_cs.h`) was written 13 Aug 2025 and landed on main 11 Dec 2025; it is in the 26.0 branch point and in V30's base `642bed9eba` (25 Apr 2026). Read with `git log` and `merge-base` in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+   "belongs_to": "link 12; V30 has the packet builders that expert/mesa/06 describes",
+   "links": [
+    12
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "LDD2",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D12.60: compare before folding in"
+   ],
+   "text": "Mesa `789e7651610` (\"turnip, ir3: Use shader for vertex input count\", draw-time validation of vertex inputs for maintenance9) was written 20 Mar 2026 and landed on main 1 May 2026, after V30's base `642bed9eba` (25 Apr) and before the 26.2 branch point; the dirty-bit collision it caused was fixed by `6de00252ff7` (28 May 2026). So V30 most likely has neither, unless StevenMXZ's fork carries them [inferred]. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+   "belongs_to": "link 12; beside D12.60 (what V30 lacks against later Mesa)",
+   "links": [
+    12
+   ],
+   "touches": [
+    "D12.60"
+   ],
+   "from": ""
+  },
+  {
+   "id": "LDD3",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Mesa `b101aecb03e` (\"ir3: add shader bisect debug tool\") was written 18 Feb 2025 and landed on main 3 Aug 2025, so every 2026 Turnip, V30 (base `642bed9eba`) included, carries the ir3 shader bisect. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+   "belongs_to": "link 12; the debugging aids of expert/mesa/11",
+   "links": [
+    12
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "LDD4",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md:22",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Mesa `f0db87c0a43` (\"freedreno/crashdec: gen8 support\") was written 14 Oct 2026 and landed on main 20 Nov 2026, after the 26.3 branch point (15 Oct 2026), and neither the 26.3.0 nor the 26.3.1 release notes (`docs/relnotes/26.3.0.rst`, `26.3.1.rst`) name it. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+   "belongs_to": "link 12; beside WJD6 (crashdec reads only drm/msm dumps, not KGSL's, so the phone gains nothing either way)",
+   "links": [
+    12
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "LDD5",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md:23",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Mesa `36c632c5303` (\"nir/skip_helpers: invalidate divergence metadata\") was written 1 Sep 2026 and landed on main 17 Nov 2026, after the 26.3 branch point. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+   "belongs_to": "link 12; the compiler pitfall of expert/mesa/03",
+   "links": [
+    12
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
+   "id": "LDD6",
+   "kind": "D",
+   "folder": "2026-12-04-queue-labels",
+   "where": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md:24",
+   "ok": true,
+   "problems": [],
+   "notes": [],
+   "text": "Four commits of Mesa's common Vulkan runtime cited by expert/mesa/04 landed on main between 11 Nov and 1 Dec 2026, all after the 26.3 branch point: `db5503a26f7` (swapchain private mutex initialised, written 16 Oct, landed 11 Nov), `d0d6612b58e` (`vk_device_memory::alignment`, 26 Nov, landed 29 Nov), `a22d259f797` (COMMAND allocation scope for single-batch submits without waits, 24 Nov, landed 30 Nov), `3a8ab87f927` (cloned initial sample locations in `CmdBeginRenderPass2`, 27 Nov, landed 1 Dec). Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+   "labels": [
+    "[doc]"
+   ],
+   "label": "[doc]",
+   "source": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+   "belongs_to": "link 12; only builds of Mesa main from December 2026 have all four",
+   "links": [
+    12
+   ],
+   "touches": [],
+   "from": ""
+  },
+  {
    "id": "JZD1",
    "kind": "D",
    "folder": "2026-12-04-queue-labels",
@@ -117293,8 +117578,8 @@
  ],
  "queue": {
   "research": {
-   "ready": 2,
-   "needs a label": 1,
+   "ready": 0,
+   "needs a label": 0,
    "nothing to fold in": 9
   },
   "kit/wine": {
@@ -117348,9 +117633,9 @@
    "nothing to fold in": 3
   },
   "research/14-gemini-measurement-gaps": {
-   "ready": 19,
+   "ready": 0,
    "needs a label": 0,
-   "nothing to fold in": 7
+   "nothing to fold in": 2
   },
   "research/adreno-830": {
    "ready": 0,

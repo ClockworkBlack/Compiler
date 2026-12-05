@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 4951; pass: 4951; fail: 0.
-- Lines that touch an existing chain line (compare them first): 2311.
+- Staged lines: 4964; pass: 4964; fail: 0.
+- Lines that touch an existing chain line (compare them first): 2314.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 - Whole files of the inbox (notes, tables, scripts beside the slices), scanned for the same personal details: 0 line(s) to fix.
 
@@ -1552,6 +1552,8 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | NPD1 | `chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link13-01.md:20` | touches D13.5, D16.17: compare before folding in |
 | NPD2 | `chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link13-01.md:21` | touches D17.2: compare before folding in |
 | NPD3 | `chain-inbox/2026-12-04-queue-labels/research-13-wine-proton-link13-01.md:22` | touches D11.33: compare before folding in |
+| LCD1 | `chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:35` | touches D10.32: compare before folding in |
+| LCD2 | `chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md:36` | touches D4.27: compare before folding in |
 | LAD1 | `chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:36` | touches D18.2: compare before folding in |
 | LAD2 | `chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:37` | touches D18.2: compare before folding in |
 | LAD3 | `chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md:38` | touches D18.39, D18.49: compare before folding in |
@@ -2310,6 +2312,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | NSD2 | `chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:18` | touches D8.10, D8.24, D8.9: compare before folding in |
 | NSD6 | `chain-inbox/2026-12-04-queue-labels/research-pool-link10.md:22` | touches D19.26: compare before folding in |
 | NTD1 | `chain-inbox/2026-12-04-queue-labels/research-pool-link18.md:17` | touches D18.3, L3.23: compare before folding in |
+| LDD2 | `chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md:20` | touches D12.60: compare before folding in |
 | JZD1 | `chain-inbox/2026-12-04-queue-labels/research-turnip-adreno830-link10.md:17` | touches C10.3: compare before folding in |
 | JXD1 | `chain-inbox/2026-12-04-queue-labels/research-turnip-adreno830-link12-01.md:23` | touches L12.6: compare before folding in |
 | JXD2 | `chain-inbox/2026-12-04-queue-labels/research-turnip-adreno830-link12-01.md:24` | touches D12.72, D15.22: compare before folding in |
@@ -2468,7 +2471,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 2 | 1 | 9 |
+| research | 0 | 0 | 9 |
 | kit/wine | 0 | 0 | 0 |
 | kit/gamenative | 0 | 0 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -2479,7 +2482,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 | research/13-fold7-firmware-and-android | 0 | 0 | 3 |
 | research/13-measurement-gaps | 0 | 0 | 6 |
 | research/13-wine-proton | 0 | 0 | 3 |
-| research/14-gemini-measurement-gaps | 19 | 0 | 7 |
+| research/14-gemini-measurement-gaps | 0 | 0 | 2 |
 | research/adreno-830 | 0 | 0 | 18 |
 | research/fps | 0 | 0 | 19 |
 | research/gamenative | 0 | 0 | 2 |
@@ -2503,4 +2506,4 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:16`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-queue-labels | 0 | 0 | 0 |
 | chain-inbox/2026-12-04-queue-mesa-link12 | 0 | 0 | 2 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 21 | 1 | 264 |
+| all | 0 | 0 | 259 |

@@ -2,12 +2,12 @@
  "what": "Every line staged for the chain in chain-inbox/, from the slice files' tables. Nothing here is in the chain yet. labels: the project's labels on a data line, each beside the part it labels in the text; label: the weakest of them, the footing of the line as a whole; checked: src = re-read in the pinned upstream source by the session that staged it, repo = in another file of this repository, report = only in the report. source: the cited file and section, found_at_line where the section is today. links and chain_ids: where it belongs; contradicts: the chain lines it disagrees with (read both). Fold a line in by citing its source from a chain line.",
  "written_by": "python3 kit/f7.py chain inbox --write",
  "totals": {
-  "slices": 267,
-  "sections": 2433,
-  "data": 3529,
-  "logic": 455,
-  "open": 228,
-  "checked_src": 1678,
+  "slices": 269,
+  "sections": 2455,
+  "data": 3540,
+  "logic": 456,
+  "open": 229,
+  "checked_src": 1687,
   "checked_repo": 463,
   "contradictions": 40
  },
@@ -116010,6 +116010,588 @@
    ]
   },
   {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-raw.md",
+   "slice": "research-14-gemini-measurement-gaps-raw",
+   "prefix": "LC",
+   "title": "research/14-gemini-measurement-gaps, link 7: the raw Gemini answer, section by section",
+   "sections": [
+    {
+     "section": "E1. Uncertainty statements and minimum repeats",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "E1. Uncertainty statements and minimum repeats",
+       "found_at_line": 18
+      }
+     ],
+     "staged_as": [
+      "GD111",
+      "GMD13",
+      "GML4",
+      "HD41",
+      "LAD4",
+      "LAD5",
+      "LCD5",
+      "XGD5"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "C7.6",
+      "L7.11"
+     ]
+    },
+    {
+     "section": "E2. Modeling GPU time against clock",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "E2. Modeling GPU time against clock",
+       "found_at_line": 31
+      }
+     ],
+     "staged_as": [
+      "GML1",
+      "RD22",
+      "RD32",
+      "RL5",
+      "XJD6"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D10.33",
+      "D11.3",
+      "D11.6",
+      "L11.3"
+     ]
+    },
+    {
+     "section": "E3. Pooling disparate pairs",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "E3. Pooling disparate pairs",
+       "found_at_line": 43
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D18.13",
+      "D3.1",
+      "D7.5",
+      "L3.15"
+     ]
+    },
+    {
+     "section": "E4. Run-to-run coefficient of variation",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "E4. Run-to-run coefficient of variation",
+       "found_at_line": 52
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D7.5"
+     ]
+    },
+    {
+     "section": "C1. Banana Native's threading model",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "C1. Banana Native's threading model",
+       "found_at_line": 64
+      }
+     ],
+     "staged_as": [
+      "GMD12",
+      "GML3",
+      "XGD16"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D18.1",
+      "D18.44"
+     ]
+    },
+    {
+     "section": "C2. SM8750 sysfs CPU cap nodes",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "C2. SM8750 sysfs CPU cap nodes",
+       "found_at_line": 76
+      }
+     ],
+     "staged_as": [
+      "GMD4",
+      "GMD5",
+      "JCD9",
+      "LCD4"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D5.49"
+     ]
+    },
+    {
+     "section": "C3. Throttling at status 0, lifting at status 1–2",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "C3. Throttling at status 0, lifting at status 1–2",
+       "found_at_line": 89
+      }
+     ],
+     "staged_as": [
+      "GML2",
+      "GMO2",
+      "LCD3",
+      "QAD8",
+      "QAL2",
+      "RD8",
+      "RD32",
+      "RL2"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "C5.13",
+      "D5.42",
+      "D5.49",
+      "L5.26"
+     ]
+    },
+    {
+     "section": "C4. Proving a single thread is clock-limited, read-only",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "C4. Proving a single thread is clock-limited, read-only",
+       "found_at_line": 99
+      }
+     ],
+     "staged_as": [
+      "GD55",
+      "GMD3",
+      "XGD17"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D10.34"
+     ]
+    },
+    {
+     "section": "C5. SM8750 Oryon power figures and energy model",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "C5. SM8750 Oryon power figures and energy model",
+       "found_at_line": 110
+      }
+     ],
+     "staged_as": [
+      "GMD6",
+      "GMD7",
+      "XGD13"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "C6. Dolphin and GTA V compared",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "C6. Dolphin and GTA V compared",
+       "found_at_line": 119
+      }
+     ],
+     "staged_as": [
+      "GML8",
+      "QND3",
+      "QQD14"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D7.5"
+     ]
+    },
+    {
+     "section": "T1. Perfetto trace config and SQL",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "T1. Perfetto trace config and SQL",
+       "found_at_line": 132
+      }
+     ],
+     "staged_as": [
+      "GMD1",
+      "LCD1",
+      "LCL1",
+      "XJD6",
+      "XJD8"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D10.32",
+      "D10.33",
+      "O11.3"
+     ]
+    },
+    {
+     "section": "T2. vulkan.gpuinfo.org for the Adreno 830",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "T2. vulkan.gpuinfo.org for the Adreno 830",
+       "found_at_line": 164
+      }
+     ],
+     "staged_as": [
+      "GMD14"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D11.20",
+      "D11.27",
+      "D11.35",
+      "D17.16"
+     ]
+    },
+    {
+     "section": "T3. AOSP display timing tools",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "T3. AOSP display timing tools",
+       "found_at_line": 174
+      }
+     ],
+     "staged_as": [
+      "GMD2",
+      "GML5",
+      "TWD4"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D10.33",
+      "D11.28",
+      "O9.6"
+     ]
+    },
+    {
+     "section": "L1. Android 16 explicit broadcasts and certificate pinning",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "L1. Android 16 explicit broadcasts and certificate pinning",
+       "found_at_line": 189
+      }
+     ],
+     "staged_as": [
+      "GMD8",
+      "GMD9",
+      "GML6",
+      "LCD2"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D4.27",
+      "D4.29"
+     ]
+    },
+    {
+     "section": "L2. GPLv3 Corresponding Source obligations",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "L2. GPLv3 Corresponding Source obligations",
+       "found_at_line": 199
+      }
+     ],
+     "staged_as": [
+      "GMD10",
+      "GMD11",
+      "GML7",
+      "LAD3"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "D18.39",
+      "D18.49"
+     ]
+    },
+    {
+     "section": "L3. Banana Native's archival status",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "L3. Banana Native's archival status",
+       "found_at_line": 211
+      }
+     ],
+     "staged_as": [
+      "LAD1",
+      "LAD2",
+      "LAL1",
+      "LCO1"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "D18.2"
+     ]
+    },
+    {
+     "section": "Five findings most likely to change our plan (Gemini's words)",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "Five findings most likely to change our plan (Gemini's words)",
+       "found_at_line": 222
+      }
+     ],
+     "staged_as": [
+      "GMD2",
+      "GMD13",
+      "GML1",
+      "GML2",
+      "GML4",
+      "GML5",
+      "GML7",
+      "LAD1"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "C5.13",
+      "C7.6",
+      "D18.39",
+      "O9.6"
+     ]
+    },
+    {
+     "section": "Questions Gemini could not answer, and why (Gemini's words)",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "Questions Gemini could not answer, and why (Gemini's words)",
+       "found_at_line": 232
+      }
+     ],
+     "staged_as": [
+      "GMD7",
+      "GMD14",
+      "GML3",
+      "LCO1"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "Claims resting on a single source (Gemini's words)",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "Claims resting on a single source (Gemini's words)",
+       "found_at_line": 241
+      }
+     ],
+     "staged_as": [
+      "GMD5",
+      "GMD14",
+      "GML2"
+     ],
+     "nothing_new": true,
+     "already_in_chain": []
+    }
+   ],
+   "lines": [
+    {
+     "id": "LCD1",
+     "kind": "D",
+     "line": 35,
+     "text": "In Linux 6.6, `cpufreq_set_policy()` sets each policy's limits from the aggregated PM QoS minimum and maximum requests and then emits the trace event `power/cpu_frequency_limits` with `min_freq`, `max_freq` and `cpu_id` (`drivers/cpufreq/cpufreq.c` line 2619; `include/trace/events/power.h` line 174); a QoS maximum change reaches it through `cpufreq_notifier_max()`, `handle_update()` and `refresh_frequency_limits()` (lines 1175–1210). So ftrace records the CPU cap, not only the clock, contrary to Gemini's T1 note that report 14's check passed. Read in torvalds/linux tag v6.6 on raw.githubusercontent.com, 5 Dec 2026; the Fold 7's own kernel (6.6.57-android15-8) is unread",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "T1. Perfetto trace config and SQL",
+       "found_at_line": 132
+      }
+     ],
+     "source_text": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"T1. Perfetto trace config and SQL\"",
+     "belongs_to": "link 10 (what the shell can trace); adds to D10.32, and to XJD6 and HD50, which put this event's enable switch within the shell's reach",
+     "links": [
+      10
+     ],
+     "chain_ids": [
+      "D10.32"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "LCD2",
+     "kind": "D",
+     "line": 36,
+     "text": "Android 16's broadcast path adds `FLAG_EXCLUDE_STOPPED_PACKAGES` to every broadcast (\"By default broadcasts do not go to stopped apps\", `services/core/java/com/android/server/am/BroadcastController.java` line 921–922), and `Intent.FLAG_INCLUDE_STOPPED_PACKAGES`, set by the sender, overrides it (\"If both of these flags are set, this one wins … such as broadcasts\", `core/java/android/content/Intent.java` lines 7193–7203). Whether a component-addressed broadcast is filtered the same way was not read. Read in aosp-mirror/platform_frameworks_base, branch android16-release, on raw.githubusercontent.com, 5 Dec 2026; untested on One UI",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "L1. Android 16 explicit broadcasts and certificate pinning",
+       "found_at_line": 189
+      }
+     ],
+     "source_text": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"L1. Android 16 explicit broadcasts and certificate pinning\"",
+     "belongs_to": "link 4; adds to D4.27 and GMD8, GML6: an app that was never opened or was force-stopped (an F7 build installed but not yet started) may miss the status broadcast unless the sender sets the include flag",
+     "links": [
+      4
+     ],
+     "chain_ids": [
+      "D4.27"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "LCD3",
+     "kind": "D",
+     "line": 37,
+     "text": "AOSP's `PowerManagerService.java` (android16-release) has no thermal level: \"thermal\" appears in it only in two shutdown reasons (`shutdown,thermal`, `shutdown,thermal,battery`), so the `mThermalLevel` that Gemini's C3 says to read in `dumpsys power` is not an AOSP field; if One UI prints one it is Samsung's. Read in aosp-mirror/platform_frameworks_base, branch android16-release, on raw.githubusercontent.com, 5 Dec 2026; `dumpsys power` was never read on the Fold 7",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "C3. Throttling at status 0, lifting at status 1–2",
+       "found_at_line": 89
+      }
+     ],
+     "source_text": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"C3. Throttling at status 0, lifting at status 1–2\"",
+     "belongs_to": "link 5; beside GMO2's read-only signals (`sys.siop.level`, the GOS dump, `scaling_max_freq` beside headroom)",
+     "links": [
+      5
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "LCD4",
+     "kind": "D",
+     "line": 38,
+     "text": "Gemini's unchecked claim: Qualcomm's battery-current-limit nodes (`/sys/devices/platform/soc/*.qcom,bcl/`, `qcom-cpufreq-hw`) are often readable only by root or system. No source is named and report 14's check marked the BCL lines \"not checked\"; a shell `ls`/`cat` on the phone, or the Fold 7's `genfs_contexts`, would settle it",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "C2. SM8750 sysfs CPU cap nodes",
+       "found_at_line": 76
+      }
+     ],
+     "source_text": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"C2. SM8750 sysfs CPU cap nodes\"",
+     "belongs_to": "link 10 (what the shell can read); beside JCD9 (cooling devices readable in Qualcomm's reference policy)",
+     "links": [
+      10
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "LCD5",
+     "kind": "D",
+     "line": 39,
+     "text": "Gemini's unchecked claim: a nonparametric (BCa) bootstrap of a ratio between two arms needs 5–6 runs per arm to be stable. No source is named and report 14's check did not address it; a statistics text on the bootstrap's small-sample coverage would check it",
+     "label": "[lead]",
+     "labels": [
+      "[lead]"
+     ],
+     "checked": "report",
+     "source": [
+      {
+       "file": "research/14-gemini-measurement-gaps/01-gemini-report-as-received.md",
+       "section": "",
+       "heading": "E1. Uncertainty statements and minimum repeats",
+       "found_at_line": 18
+      }
+     ],
+     "source_text": "[research/14-gemini-measurement-gaps/01-gemini-report-as-received](../../research/14-gemini-measurement-gaps/01-gemini-report-as-received.md), \"E1. Uncertainty statements and minimum repeats\"",
+     "belongs_to": "link 7; beside GMD13 and GML4 (4 runs per arm or 6 pairs for a rank test)",
+     "links": [
+      7
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "LCL1",
+     "kind": "L",
+     "line": 45,
+     "text": "Samsung's cap driver sets its limit as a `freq_qos` maximum request (D5.49; `cpufreq_limit.c` lines 545–546 in the Galaxy S25+ kernel, re-read 5 Dec 2026), which in Linux 6.6 ends in `power/cpu_frequency_limits` (LCD1). So a shell Perfetto trace with that event, beside `power/gpu_frequency`, would most likely record every CPU cap step with its time, with no polling of `scaling_max_freq` [inferred]. Untested on the Fold 7: its kernel and Samsung's SELinux labels for the event are unread",
+     "from_chain": [
+      "D5.49"
+     ],
+     "from_staged": [
+      "LCD1",
+      "XJD6"
+     ],
+     "belongs_to": "link 5 (O7.1, GMO1, GMO2); link 10 (D10.32)",
+     "links": [
+      5,
+      10
+     ]
+    },
+    {
+     "id": "LCO1",
+     "kind": "O",
+     "line": 51,
+     "text": "Whether Banana Native v0.3.51 to v0.3.55-preview are archived anywhere public (Software Heritage, the Wayback Machine); neither Gemini nor report 14's check looked. We expect v0.3.54 at least, since a public mirror at `41b24b42ee` exists (LAD2) [inferred]",
+     "how": "Search archive.softwareheritage.org and web.archive.org for the old repository's address, from a browser (both are unreachable from the research container)",
+     "needs": "a browser",
+     "decides": "Whether the project's own source archive (STATE open item 11) is the only complete copy of the older trees"
+    }
+   ]
+  },
+  {
    "file": "chain-inbox/2026-12-04-queue-labels/research-14-gemini-measurement-gaps-ready.md",
    "slice": "research-14-gemini-measurement-gaps-ready",
    "prefix": "LA",
@@ -158168,6 +158750,346 @@
      "source_text": "[pool/README](../../research/pool/README.md), \"Change what it reads\"",
      "belongs_to": "no link: the repository's own tool",
      "links": [],
+     "chain_ids": [],
+     "contradicts": []
+    }
+   ]
+  },
+  {
+   "file": "chain-inbox/2026-12-04-queue-labels/research-stale-fixed-ready.md",
+   "slice": "research-stale-fixed-ready",
+   "prefix": "LD",
+   "title": "research/STALE-FIXED.md, link 12: the corrections logged on 2–4 December, against the chain and the staged lines",
+   "sections": [
+    {
+     "section": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
+     "source": [
+      {
+       "file": "research/STALE-FIXED.md",
+       "section": "",
+       "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
+       "found_at_line": 5
+      }
+     ],
+     "staged_as": [
+      "GD44",
+      "GMD12",
+      "LDD1",
+      "LDD2",
+      "LDD3",
+      "LDD4",
+      "LDD5",
+      "LDD6",
+      "MD6",
+      "QAD9",
+      "QAD30",
+      "QAD33",
+      "QBD12",
+      "QDD7",
+      "QED10",
+      "QND21",
+      "QPD9",
+      "QXD9",
+      "QYD1",
+      "QZD3",
+      "RD4",
+      "RD9",
+      "RD20",
+      "VBD6",
+      "VCD12",
+      "VMD13",
+      "VMD28",
+      "VPD3",
+      "VWD13",
+      "VXD27",
+      "VYD22",
+      "WBD2",
+      "WBL1",
+      "WCD15",
+      "WCD28",
+      "WID26",
+      "WJD9",
+      "WJD15",
+      "WKD14",
+      "WND1",
+      "WND5",
+      "WOD23",
+      "WPD3",
+      "WPD4",
+      "WPD9",
+      "WSD7",
+      "WSD8",
+      "WSD12",
+      "WSD13",
+      "WSD21",
+      "WTD6",
+      "WTD8",
+      "WTD10",
+      "WTD20",
+      "WUD8",
+      "WUD10",
+      "WUD18",
+      "WUD22",
+      "WVD8",
+      "XDD1",
+      "XDD2",
+      "XGD16",
+      "XHD1",
+      "XND1",
+      "XPD24",
+      "XQD1",
+      "XSD1",
+      "YAD18",
+      "YBD14",
+      "YPD4",
+      "YRL2",
+      "ZFD11",
+      "ZLD2"
+     ],
+     "nothing_new": false,
+     "already_in_chain": [
+      "C14.5",
+      "C8.5",
+      "D10.1",
+      "D11.12",
+      "D11.8",
+      "D12.68",
+      "D13.50",
+      "D13.51",
+      "D14.1",
+      "D14.13",
+      "D17.2",
+      "D17.42",
+      "D18.15",
+      "D6.23",
+      "D6.25",
+      "D7.33",
+      "D7.34",
+      "D8.16",
+      "L8.9"
+     ]
+    },
+    {
+     "section": "Stale statements fixed on 4 December 2026: the judge's golden set",
+     "source": [
+      {
+       "file": "research/STALE-FIXED.md",
+       "section": "",
+       "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
+       "found_at_line": 84
+      }
+     ],
+     "staged_as": [],
+     "nothing_new": true,
+     "already_in_chain": []
+    },
+    {
+     "section": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
+     "source": [
+      {
+       "file": "research/STALE-FIXED.md",
+       "section": "",
+       "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
+       "found_at_line": 583
+      }
+     ],
+     "staged_as": [
+      "NND5",
+      "XFD4",
+      "ZMD1"
+     ],
+     "nothing_new": true,
+     "already_in_chain": [
+      "C5.3",
+      "C7.3",
+      "D11.15",
+      "D12.49",
+      "D13.1",
+      "D13.2",
+      "D13.3",
+      "D14.21",
+      "D14.29",
+      "D15.39",
+      "D15.4",
+      "D16.15",
+      "D16.21",
+      "D16.32",
+      "D16.35",
+      "D17.38",
+      "D18.13",
+      "D18.2",
+      "D18.20",
+      "D18.37",
+      "D18.5",
+      "D19.8",
+      "D2.34",
+      "D4.23",
+      "D8.27",
+      "L12.14",
+      "L13.14",
+      "L7.28",
+      "O15.2",
+      "S5.1",
+      "S7.1"
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "LDD1",
+     "kind": "D",
+     "line": 19,
+     "text": "Mesa `1b93a4b7787` (\"tu: Add CRB builder\", the packet builders `struct tu_pkt` in `tu_cs.h`) was written 13 Aug 2025 and landed on main 11 Dec 2025; it is in the 26.0 branch point and in V30's base `642bed9eba` (25 Apr 2026). Read with `git log` and `merge-base` in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/STALE-FIXED.md",
+       "section": "",
+       "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
+       "found_at_line": 5
+      }
+     ],
+     "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+     "belongs_to": "link 12; V30 has the packet builders that expert/mesa/06 describes",
+     "links": [
+      12
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "LDD2",
+     "kind": "D",
+     "line": 20,
+     "text": "Mesa `789e7651610` (\"turnip, ir3: Use shader for vertex input count\", draw-time validation of vertex inputs for maintenance9) was written 20 Mar 2026 and landed on main 1 May 2026, after V30's base `642bed9eba` (25 Apr) and before the 26.2 branch point; the dirty-bit collision it caused was fixed by `6de00252ff7` (28 May 2026). So V30 most likely has neither, unless StevenMXZ's fork carries them [inferred]. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/STALE-FIXED.md",
+       "section": "",
+       "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
+       "found_at_line": 5
+      }
+     ],
+     "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+     "belongs_to": "link 12; beside D12.60 (what V30 lacks against later Mesa)",
+     "links": [
+      12
+     ],
+     "chain_ids": [
+      "D12.60"
+     ],
+     "contradicts": []
+    },
+    {
+     "id": "LDD3",
+     "kind": "D",
+     "line": 21,
+     "text": "Mesa `b101aecb03e` (\"ir3: add shader bisect debug tool\") was written 18 Feb 2025 and landed on main 3 Aug 2025, so every 2026 Turnip, V30 (base `642bed9eba`) included, carries the ir3 shader bisect. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/STALE-FIXED.md",
+       "section": "",
+       "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
+       "found_at_line": 5
+      }
+     ],
+     "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+     "belongs_to": "link 12; the debugging aids of expert/mesa/11",
+     "links": [
+      12
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "LDD4",
+     "kind": "D",
+     "line": 22,
+     "text": "Mesa `f0db87c0a43` (\"freedreno/crashdec: gen8 support\") was written 14 Oct 2026 and landed on main 20 Nov 2026, after the 26.3 branch point (15 Oct 2026), and neither the 26.3.0 nor the 26.3.1 release notes (`docs/relnotes/26.3.0.rst`, `26.3.1.rst`) name it. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/STALE-FIXED.md",
+       "section": "",
+       "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
+       "found_at_line": 5
+      }
+     ],
+     "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+     "belongs_to": "link 12; beside WJD6 (crashdec reads only drm/msm dumps, not KGSL's, so the phone gains nothing either way)",
+     "links": [
+      12
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "LDD5",
+     "kind": "D",
+     "line": 23,
+     "text": "Mesa `36c632c5303` (\"nir/skip_helpers: invalidate divergence metadata\") was written 1 Sep 2026 and landed on main 17 Nov 2026, after the 26.3 branch point. Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/STALE-FIXED.md",
+       "section": "",
+       "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
+       "found_at_line": 5
+      }
+     ],
+     "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+     "belongs_to": "link 12; the compiler pitfall of expert/mesa/03",
+     "links": [
+      12
+     ],
+     "chain_ids": [],
+     "contradicts": []
+    },
+    {
+     "id": "LDD6",
+     "kind": "D",
+     "line": 24,
+     "text": "Four commits of Mesa's common Vulkan runtime cited by expert/mesa/04 landed on main between 11 Nov and 1 Dec 2026, all after the 26.3 branch point: `db5503a26f7` (swapchain private mutex initialised, written 16 Oct, landed 11 Nov), `d0d6612b58e` (`vk_device_memory::alignment`, 26 Nov, landed 29 Nov), `a22d259f797` (COMMAND allocation scope for single-batch submits without waits, 24 Nov, landed 30 Nov), `3a8ab87f927` (cloned initial sample locations in `CmdBeginRenderPass2`, 27 Nov, landed 1 Dec). Read in the pinned Mesa tree (`d6cc2dc`), 5 Dec 2026",
+     "label": "[doc]",
+     "labels": [
+      "[doc]"
+     ],
+     "checked": "src",
+     "source": [
+      {
+       "file": "research/STALE-FIXED.md",
+       "section": "",
+       "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
+       "found_at_line": 5
+      }
+     ],
+     "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
+     "belongs_to": "link 12; only builds of Mesa main from December 2026 have all four",
+     "links": [
+      12
+     ],
      "chain_ids": [],
      "contradicts": []
     }

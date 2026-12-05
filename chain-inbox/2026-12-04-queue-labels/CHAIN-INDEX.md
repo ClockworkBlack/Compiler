@@ -2,7 +2,7 @@
 
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
-- Files: 121; cited by the chain: 0; not cited: 121.
+- Files: 123; cited by the chain: 0; not cited: 123.
 - Sections: 0; in the chain: 0; not cited yet: 0.
 - The same list for a program, none here: 0 ready to fold in, 0 need a label first, 0 staged in `chain-inbox/` (read, waiting to be folded in), 0 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
@@ -49,6 +49,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-13-measurement-gaps-ready.md`: research/13-measurement-gaps, link 7: what report 13 changes in the earlier positions
 - `research-13-wine-proton-link10-01.md`: research/13-wine-proton, link 10: the news and user reports behind report 13 (Wine and Proton)
 - `research-13-wine-proton-link13-01.md`: research/13-wine-proton, link 13: how report 13 (Wine and Proton) was checked, and its source lists
+- `research-14-gemini-measurement-gaps-raw.md`: research/14-gemini-measurement-gaps, link 7: the raw Gemini answer, section by section
 - `research-14-gemini-measurement-gaps-ready.md`: research/14-gemini-measurement-gaps, link 7: what the hand-staged GM lines left out of report 14's check
 - `research-adreno-830-link10-01.md`: research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
 - `research-adreno-830-link10-02.md`: research/adreno-830, link 10: platform inventory and questions, the 830's KGSL features, the update path and the loader check
@@ -119,6 +120,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `research-pool-link10.md`: research/pool, link 10: what the source pool reads, and what it cannot
 - `research-pool-link18.md`: research/pool, link 18: what makes the source pool flag a change
 - `research-pool-nolink.md`: research/pool, no link: how the source pool is switched on, kept and changed
+- `research-stale-fixed-ready.md`: research/STALE-FIXED.md, link 12: the corrections logged on 2–4 December, against the chain and the staged lines
 - `research-turnip-adreno830-link10.md`: research/turnip-adreno830, link 10: the Linux and Samsung kernel sources
 - `research-turnip-adreno830-link11-01.md`: research/turnip-adreno830, link 11: the vendor side, FauxVkDB and this repository's own sources
 - `research-turnip-adreno830-link12-01.md`: research/turnip-adreno830, link 12: upstream Mesa's summary, who does the work, the test plan's set-up, the builders and the source list
@@ -412,6 +414,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [doc] [report]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 4 sections read; staged 3 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-14-gemini-measurement-gaps-raw.md
+
+- **Title:** research/14-gemini-measurement-gaps, link 7: the raw Gemini answer, section by section
+- **Labels used:** [doc] [inferred] [lead]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 19 sections read; staged 5 data, 1 logic, 1 open items (not in the chain yet)
 
 ### research-14-gemini-measurement-gaps-ready.md
 
@@ -902,6 +911,13 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - **Labels used:** [doc]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 3 sections read; staged 4 data, 0 logic, 0 open items (not in the chain yet)
+
+### research-stale-fixed-ready.md
+
+- **Title:** research/STALE-FIXED.md, link 12: the corrections logged on 2–4 December, against the chain and the staged lines
+- **Labels used:** [doc] [inferred]
+- **Cited as a whole by:** no line
+- **Staging for the chain:** 3 sections read; staged 6 data, 0 logic, 0 open items (not in the chain yet)
 
 ### research-turnip-adreno830-link10.md
 
