@@ -46,7 +46,9 @@ PROBES: List[Tuple[str, str]] = [
     ("samsung_perf_sdk", "ls -l /system/lib64/libperfsdk.performance.samsung.so 2>&1; "
                          "grep -h perfsdk /system/etc/public.libraries*.txt 2>&1"),
     ("gpu_sysfs", "cat /sys/class/kgsl/kgsl-3d0/gpuclk 2>&1; cat /sys/class/kgsl/kgsl-3d0/max_pwrlevel 2>&1; "
-                  "cat /sys/class/kgsl/kgsl-3d0/thermal_pwrlevel 2>&1"),
+                  "cat /sys/class/kgsl/kgsl-3d0/thermal_pwrlevel 2>&1; "
+                  "for f in clock_mhz max_clock_mhz temp gpu_model; do "
+                  "echo \"@@$f $(cat /sys/class/kgsl/kgsl-3d0/$f 2>&1)\"; done"),
     ("packages", "pm list packages"),
     ("storage", "df -h /data 2>&1 | tail -n 1"),
     ("game_mode", "cmd game list-modes app.gamenative 2>&1"),
@@ -196,9 +198,20 @@ def run(adb: Adb) -> Dict:
            "(kit patch 0002)" if rep["samsung_perf_sdk"] else "Samsung Performance SDK library not found")
     gs = raw["gpu_sysfs"]
     rep["gpu_sysfs_readable"] = bool(re.search(r"^\d+\s*$", gs, re.M)) and "denied" not in gs.splitlines()[0]
-    _check(checks, "ok" if rep["gpu_sysfs_readable"] else "info", "gpu_sysfs",
-           "GPU clock readable over adb" if rep["gpu_sysfs_readable"] else
-           "GPU clock not readable over adb on this firmware: bench GPU columns stay empty")
+    # gpuclk is refused on F966U1UES5AYJ3, while clock_mhz, max_clock_mhz, temp and gpu_model read (5 Dec 2026,
+    # research/12-fold7-heat-fix/logs/2026-12-05-1458-kgsl-reads.txt).
+    mhz = dict(re.findall(r"^@@(\w+) (.*)$", gs, re.M))
+    rep["gpu_mhz_files"] = {k: v.strip() for k, v in mhz.items() if re.fullmatch(r"[\w. %-]+", v.strip())
+                            and "denied" not in v and "No such" not in v}
+    mhz_ok = "clock_mhz" in rep["gpu_mhz_files"]
+    if rep["gpu_sysfs_readable"]:
+        msg = "GPU clock readable over adb"
+    elif mhz_ok:
+        msg = ("gpuclk refused, but clock_mhz reads (" + ", ".join(f"{k} {v}" for k, v in rep["gpu_mhz_files"].items())
+               + "): bench GPU columns stay empty until bench reads it")
+    else:
+        msg = "GPU clock not readable over adb on this firmware: bench GPU columns stay empty"
+    _check(checks, "ok" if rep["gpu_sysfs_readable"] or mhz_ok else "info", "gpu_sysfs", msg)
     pkgs = sorted(ln.split(":", 1)[1].strip() for ln in raw["packages"].splitlines() if ln.startswith("package:"))
     found = {}
     for pkg in pkgs:

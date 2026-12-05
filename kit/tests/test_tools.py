@@ -147,8 +147,17 @@ class DoctorTest(unittest.TestCase):
         self.assertEqual(rep["cpu_policies"][1]["cpus"], ["6", "7"])
         self.assertEqual(rep["qualcomm_driver"], "0800.64")
         self.assertFalse(rep["gpu_sysfs_readable"])
+        self.assertEqual(rep["gpu_mhz_files"], {})
         self.assertIn("app.gamenative", rep["backends"])
         self.assertIn("WARN android", doctor.render(rep))
+        # 5 Dec 2026: gpuclk refused, clock_mhz and its neighbours read (logs/2026-12-05-1458-kgsl-reads.txt)
+        table2 = [(k, ("/system/bin/sh: cat: /sys/class/kgsl/kgsl-3d0/gpuclk: Permission denied\n0\n0\n"
+                       "@@clock_mhz 222\n@@max_clock_mhz 1200\n@@temp 33600\n@@gpu_model Adreno830v2\n")
+                   if k == "kgsl" else v) for k, v in table]
+        rep2 = doctor.run(FakeAdb(table2))
+        self.assertFalse(rep2["gpu_sysfs_readable"])
+        self.assertEqual(rep2["gpu_mhz_files"]["clock_mhz"], "222")
+        self.assertIn(("gpu_sysfs", "ok"), {(c["item"], c["level"]) for c in rep2["checks"]})
 
 
 class CliTest(unittest.TestCase):
