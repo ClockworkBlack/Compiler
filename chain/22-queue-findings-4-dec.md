@@ -6,7 +6,7 @@
 
 **Read in full:** the queue README's "What changes" and "Open items worth a slot soon"; each line's slice in `chain-inbox/2026-12-04-queue/`, named by its staged ID. The remaining staged lines refine links without moving a conclusion, and wait in the inbox.
 
-Written on 5 December 2026. Each source below was read again on 4 Dec, when the staging was checked and the reports were fixed. The links this one changes are at their size budget, so their lines are not marked here: the last section lists each change.
+Written on 5 December 2026. Each source below was read again on 4 Dec, when the staging was checked and the reports were fixed. The last section lists each change it makes in earlier links; each is also marked in place.
 
 ## How it works
 
@@ -53,7 +53,7 @@ Written on 5 December 2026. Each source below was read again on 4 Dec, when the 
 | L22.4 | D22.5, D22.6, L20.3 | Report 12's pass test fails runs that held their target, so judge Ocarina runs by the late-frame floor (C7.6) until it is rewritten. O9.2 is answered for Draw distance Auto only; run C (O20.1) is the read on draw distance |
 | L22.5 | D22.9, D22.10, D22.20, O12.2 | A GTA V Turnip A/B (V30 against a newer Turnip) also changes FEX's host-memory caching, V30's depth compression and the adapter name the game keys its settings on. Pin the name with `DXVK_CONFIG` `dxgi.customDeviceDesc=…`, and open Settings › Graphics after each driver change |
 | L22.6 | D22.8, D13.53, L13.15 | GameNative's code-map upload also costs each FEX process 112 MiB more code buffer. Whether its FEX options take effect depends on whether it writes `1` or `true` (O22.2) |
-| L22.7 | D22.11, L13.17 | Under GameNative's FEX on this phone, RDTSCP and RDPID are most likely hidden, not slow [inferred]: the `prctl` is not known on Android kernels |
+| L22.7 | D22.11, L13.17 (replaced) | Under GameNative's FEX on this phone, RDTSCP and RDPID are most likely hidden, not slow [inferred]: the `prctl` is not known on Android kernels |
 
 ## Conclusions
 
@@ -82,7 +82,7 @@ Written on 5 December 2026. Each source below was read again on 4 Dec, when the 
 
 ## What this link changes in earlier links
 
-Those links are at their size budget, so the change is recorded here; mark the lines in place when they are next trimmed.
+Each line named below was also marked in place on 5 Dec (long quotes of old text were shortened to make room; the full text is in git history).
 
 - **Link 5:** C5.13 and L5.26 are replaced by L22.1 and C22.1; C5.12's restart step by L22.2; D5.5's heavy windows by D22.7; D5.30's pass test by L22.4.
 - **Link 5, again:** D5.14's borrowed S25 Ultra table is the Fold 7's own (D20.1). C5.4's "30 in light scenes (likely)" did not hold bare: 21.5–21.9 fps from a 0.70 start, 29–30 only with the cooler (D20.4–D20.6); its "20 outdoors" needs less work a frame, not only air (L20.3). D5.52's GPU-cycles reading rests on D22.7's 28–64 ms range, and run E's 48.5 ms is the cool figure.

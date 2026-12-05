@@ -6,7 +6,7 @@
 
 **Read in full:** the staged lines it folds in, [chain-inbox: runs of 3–4 Dec](../chain-inbox/2026-12-04-fold7-runs/README.md) (RD1–RD43) and [chain-inbox: reads of 5 Dec](../chain-inbox/2026-12-05-fold7-reads/README.md) (ED1–ED24); [run A's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md); [run E's notes](../research/12-fold7-heat-fix/logs/2026-12-04-run-e-notes.md); the raw logs and reads in `research/12-fold7-heat-fix/logs/`.
 
-Written on 5 December 2026. Every data line is the owner's phone (SM-F966U1, F966U1UES5AYJ3, Banana Native F7 build `3924821`, Qualcomm's driver 512.800.39), read from the stored logs and raw reads. The links this one changes are at their size budget, so their lines are not marked here: the last section lists each change. Times are local.
+Written on 5 December 2026. Every data line is the owner's phone (SM-F966U1, F966U1UES5AYJ3, Banana Native F7 build `3924821`, Qualcomm's driver 512.800.39), read from the stored logs and raw reads. The last section lists each change it makes in earlier links; each is also marked in place. Times are local.
 
 ## How it works
 
@@ -78,7 +78,7 @@ Written on 5 December 2026. Every data line is the owner's phone (SM-F966U1, F96
 
 ## What this link changes in earlier links
 
-Those links are at their size budget, so the change is recorded here; mark the lines in place when they are next trimmed.
+Each line named below was also marked in place on 5 Dec (long quotes of old text were shortened to make room; the full text is in git history).
 
 - **Link 5:** C5.7's start mark of 0.70 gives way to C20.1 (0.55, a restart, 8,000 MiB free). O9.2 (run A) is answered by D20.4, D20.6.
 - **Link 9:** O9.1 (the heat table) is answered by D20.1, D20.2; the next runs are O20.1 and O20.2.

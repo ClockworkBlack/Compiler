@@ -6,7 +6,7 @@
 
 **Read in full:** the staged lines it folds in, [chain-inbox: merged branches](../chain-inbox/2026-12-04-merged-branches/README.md) (MD1–MD13, MO1–MO4); `kit/gamenative/README.md`, the paragraph on `0004` and the section on patch 0006; `kit/gamenative/FULL-STEAM.md`, route C; [memory-maps/02](../research/memory-maps/02-the-fold-7-limit.md) and [03](../research/memory-maps/03-the-fold-7-map-budget.md); [pool/DIGEST](../research/pool/DIGEST.md); [13-measurement-gaps](../research/13-measurement-gaps/README.md) and its [MERGE.md](../research/13-measurement-gaps/MERGE.md).
 
-Written on 5 December 2026. The links this one changes are at their size budget, so their lines are not marked here: the last section lists each change.
+Written on 5 December 2026. The last section lists each change it makes in earlier links; each is also marked in place.
 
 ## How it works
 
@@ -71,7 +71,7 @@ Written on 5 December 2026. The links this one changes are at their size budget,
 
 ## What this link changes in earlier links
 
-Those links are at their size budget, so the change is recorded here; mark the lines in place when they are next trimmed.
+Each line named below was also marked in place on 5 Dec (long quotes of old text were shortened to make room; the full text is in git history).
 
 - **Link 5 and 7:** D5.5 and D7.2's "about 20 fps at full clock" is a lead (D21.11), and outdoors it is 12 (L21.6). C7.6's floor test lacks report 13's interval and late-event count (D21.12).
 - **Link 8:** B8.2 has run (D21.1, C21.1); C8.6's route C has run to the web helper (D21.2, C21.2).
