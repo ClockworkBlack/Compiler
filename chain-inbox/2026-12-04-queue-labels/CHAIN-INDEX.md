@@ -139,7 +139,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** The sections that needed a label, staged for the chain
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** the summary of this folder's slice files (not in the chain yet)
 
@@ -237,7 +237,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link17.md
 
 - **Title:** research/12-fold7-heat-fix, link 17: Samsung's settings worth using and worth testing
-- **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 2 sections read; staged 14 data, 3 logic, 1 open items (not in the chain yet)
 
@@ -251,7 +251,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link3.md
 
 - **Title:** research/12-fold7-heat-fix, link 3: three source lists (the runner's CPU use, the runner project's own guidance, the emulation community on heat)
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 3 sections read; staged 20 data, 3 logic, 1 open items (not in the chain yet)
 
@@ -265,7 +265,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link5-02.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the body, charging, the power budget, the proof plan and the hand-over
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 20 sections read; staged 31 data, 6 logic, 4 open items (not in the chain yet)
 
@@ -279,7 +279,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link5-04.md
 
 - **Title:** research/12-fold7-heat-fix, link 5: the draft heat governor's risks and seven evidence re-checks
-- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 20 sections read; staged 24 data, 4 logic, 3 open items (not in the chain yet)
 
@@ -293,7 +293,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-12-fold7-heat-fix-link7.md
 
 - **Title:** research/12-fold7-heat-fix, link 7: what the frame costs, the switches to leave alone, the watt estimate and the governor's floor part
-- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 7 sections read; staged 12 data, 2 logic, 0 open items (not in the chain yet)
 
@@ -349,7 +349,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-fold7-firmware-and-android-link10-01.md
 
 - **Title:** research/13-fold7-firmware-and-android, link 10: the stack map, firmware upkeep and the source list
-- **Labels used:** [F7] [8E] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7] [F7-other] [8E] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 8 sections read; staged 17 data, 1 logic, 0 open items (not in the chain yet)
 
@@ -440,7 +440,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link10-01.md
 
 - **Title:** research/adreno-830, link 10: the horizon, benchmarks and power, and the platform features note
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 20 sections read; staged 23 data, 2 logic, 0 open items (not in the chain yet)
 
@@ -454,21 +454,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11-01.md
 
 - **Title:** research/adreno-830, link 11: the emulator note's claims and the horizon note's news sweep
-- **Labels used:** [F7] [8E] [doc] [vendor] [report] [lead]
+- **Labels used:** [F7-other] [8E] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 18 sections read; staged 39 data, 2 logic, 0 open items (not in the chain yet)
 
 ### research-adreno-830-link11-02.md
 
 - **Title:** research/adreno-830, link 11: the power note's governor, throttling and observability findings, and the horizon note's last sections
-- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 18 sections read; staged 15 data, 2 logic, 2 open items (not in the chain yet)
 
 ### research-adreno-830-link11-03.md
 
 - **Title:** research/adreno-830, link 11: the power note's claims and tables, and the vendor-features note's SGSR, AFME and ADPF sections
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 18 sections read; staged 38 data, 3 logic, 5 open items (not in the chain yet)
 
@@ -489,7 +489,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11-06.md
 
 - **Title:** research/adreno-830, link 11: the stock-driver note's tables and open questions, the fact-check files' method, and the silicon note's dead ends
-- **Labels used:** [F7] [8E] [doc] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [doc] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 14 sections read; staged 15 data, 1 logic, 1 open items (not in the chain yet)
 
@@ -559,21 +559,21 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link10-01.md
 
 - **Title:** research/fps, link 10: memory, panels, heat envelope and Samsung's software levers (the researchers' notes)
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 20 sections read; staged 58 data, 2 logic, 3 open items (not in the chain yet)
 
 ### research-fps-link10-02.md
 
 - **Title:** research/fps, link 10: Samsung's levers checked, Android 17's base, crowd telemetry and the thermal envelope (the researchers' notes and their fact-checks)
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 18 sections read; staged 34 data, 2 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link11-01.md
 
 - **Title:** research/fps, link 11: Ocarina's resolution and lever tables, the map table, GTA V Enhanced telemetry, and Banana Native's state
-- **Labels used:** [F7] [8E] [other] [doc] [report]
+- **Labels used:** [F7-other] [8E] [other] [doc] [report]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 10 sections read; staged 5 data, 1 logic, 0 open items (not in the chain yet)
 
@@ -636,35 +636,35 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link5-03.md
 
 - **Title:** research/fps, link 5: coolers, charging, the reviewers' stress runs and adaptive caps
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 15 sections read; staged 21 data, 2 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link5-04.md
 
 - **Title:** research/fps, link 5: the thermal envelope's comparisons and the watt budget's working
-- **Labels used:** [F7] [8E] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 15 sections read; staged 30 data, 3 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link5-05.md
 
 - **Title:** research/fps, link 5: the earlier ledgers, Banana Native's levers and the cooling and heat checks
-- **Labels used:** [8E] [other] [doc] [vendor] [inferred] [lead]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 15 sections read; staged 16 data, 3 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link7-03.md
 
 - **Title:** research/fps, link 7: pacing, measurement, memory limits and the notes' open questions
-- **Labels used:** [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 20 sections read; staged 32 data, 2 logic, 2 open items (not in the chain yet)
 
 ### research-fps-link7-04.md
 
 - **Title:** research/fps, link 7: watts per frame, the screen's share, the adaptive cap's probe, and the earlier ledgers
-- **Labels used:** [F7] [8E] [other] [doc] [inferred]
+- **Labels used:** [F7-other] [8E] [other] [doc] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 20 sections read; staged 24 data, 2 logic, 3 open items (not in the chain yet)
 
@@ -832,7 +832,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link10.md
 
 - **Title:** research/objects, link 10: the Fold 7 and its Galaxy S25 relatives as Banana Native sees them
-- **Labels used:** [F7] [8E] [doc] [report]
+- **Labels used:** [F7-other] [8E] [doc] [report]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 2 sections read; staged 6 data, 1 logic, 0 open items (not in the chain yet)
 
@@ -860,7 +860,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-objects-link18.md
 
 - **Title:** research/objects, link 18: Banana Native's warm-up hold, pipeline-cache saves and the game's own look
-- **Labels used:** [F7] [8E] [other] [doc] [report]
+- **Labels used:** [F7-other] [8E] [other] [doc] [report]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 5 sections read; staged 8 data, 1 logic, 0 open items (not in the chain yet)
 

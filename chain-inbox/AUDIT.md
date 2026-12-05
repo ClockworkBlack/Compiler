@@ -1445,7 +1445,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | JWD2 | `chain-inbox/2026-12-04-queue-labels/research-13-banana-native-link19.md:18` | touches D1.18: compare before folding in |
 | NND1 | `chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:24` | touches D10.9, D16.29: compare before folding in |
 | NND2 | `chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:25` | touches O10.1: compare before folding in |
-| NND3 | `chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:26` | touches D11.14, D11.16: compare before folding in |
+| NND3 | `chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:26` | touches D11.14, D11.16, D19.4: compare before folding in |
 | NND4 | `chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:27` | touches D10.4: compare before folding in |
 | NND5 | `chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:28` | touches D10.4, D11.15: compare before folding in |
 | NND6 | `chain-inbox/2026-12-04-queue-labels/research-13-fold7-firmware-and-android-link10-01.md:29` | touches D10.40, L10.21: compare before folding in |

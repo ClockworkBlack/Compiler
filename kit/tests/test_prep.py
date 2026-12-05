@@ -52,6 +52,19 @@ class PrepTest(unittest.TestCase):
                          [("chain-inbox/2026-12-04-x/note.md:3", "possible home or temp path"),
                           ("chain-inbox/2026-12-04-x/run.sh:2", "possible e-mail address")])
 
+    def test_the_firmness_order_knows_every_label(self):
+        """A label the chain accepts must have a place in both firmness orders: a missing one made the staged list's
+        writer fail and the audit rank the line as its weakest (5 Dec 2026, when [F7-other] was added)."""
+        from f7kit import inbox
+        from f7kit.chain import LABELS
+        for order in (prep.FIRMNESS, inbox.FIRMNESS):
+            self.assertEqual(sorted(order), sorted(LABELS))
+        # another person's Fold 7 stands firmer than another device and below this phone's own data
+        self.assertLess(prep.FIRMNESS.index("[8E]"), prep.FIRMNESS.index("[F7-other]"))
+        self.assertLess(prep.FIRMNESS.index("[F7-other]"), prep.FIRMNESS.index("[F7]"))
+        self.assertEqual(inbox.weakest(["[F7]", "[F7-other]"]), "[F7-other]")
+        self.assertEqual(inbox.label_of("[F7-other] (a reviewer's Fold 7)"), ["[F7-other]"])
+
     def test_the_plan_is_current_and_names_every_link(self):
         """chain-inbox/PLAN.md is what `chain plan --write` writes now, and it has a row for every link."""
         from f7kit import plan

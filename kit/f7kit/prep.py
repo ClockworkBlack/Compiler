@@ -125,7 +125,7 @@ def stage_pool(root: Path, chain: Chain) -> List[str]:
 
 # ── the audit ───────────────────────────────────────────────────────────────
 
-FIRMNESS = ("[lead]", "[inferred]", "[report]", "[vendor]", "[other]", "[8E]", "[doc]", "[F7]")
+FIRMNESS = ("[lead]", "[inferred]", "[report]", "[vendor]", "[other]", "[8E]", "[F7-other]", "[doc]", "[F7]")
 
 
 def weakest(labels: List[str]) -> str:

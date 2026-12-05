@@ -40200,7 +40200,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-13-fold7-firmware-and-android-link10.md",
    "row": 27,
    "data": "An SM-F966U's properties (One UI 8.0, a dump posted on XDA, not this phone) name the `vendor_dlkm`, `system_dlkm` and `pvmfw` (protected-VM firmware) partitions.",
-   "label": "[F7]",
+   "label": "[F7-other] (an SM-F966U's property dump posted on XDA)",
    "figures": [],
    "source": {
     "cell": "[research/13-fold7-firmware-and-android/01](../../research/13-fold7-firmware-and-android/01-firmware.md), section 1.1",
@@ -40210,7 +40210,7 @@
    },
    "belongs": "link 10; another SM-F966U, not the owner's; kernel modules (the GPU's among them) ship in `vendor_dlkm`, so only firmware changes them",
    "checked": "report",
-   "digest": "6260c6e5e431",
+   "digest": "ec3e542751c1",
    "status": "not graded",
    "judged": null
   },
@@ -42239,7 +42239,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md",
    "row": 33,
    "data": "GFXBench Aztec Ruins Normal offscreen 1080p (Notebookcheck's meter, screen 150 cd/m²): Galaxy S25 Ultra 237 fps at 15.9 W (12.7–16.6), 67.1 mJ a frame; Honor Magic7 Pro (1,100 MHz) 257 fps at 11.4 W (11.1–11.7), 44.4 mJ; Galaxy Z Fold 7 review unit 196 fps, power not published.",
-   "label": "[8E]",
+   "label": "[8E]; [F7-other] (Notebookcheck's Fold 7 review unit)",
    "figures": [
     {
      "value": "150",
@@ -42302,7 +42302,7 @@
    },
    "belongs": "link 11; adds two phones and the Fold 7's fps to D11.41",
    "checked": "report",
-   "digest": "ec394881f996",
+   "digest": "59fa738b7c8b",
    "status": "not graded",
    "judged": null
   },
@@ -42373,7 +42373,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-adreno-830-link11.md",
    "row": 35,
    "data": "Notebookcheck's 12 GB Fold 7 review unit (not this phone) in the two tests D11.40's set leaves out: 4K Aztec High 42 fps against a \"for Galaxy\" average of 49.6 (−15.3 %), Steel Nomad Light Unlimited 1,959 against 2,345 (n = 4, −16.5 %); its largest gaps are three Aztec runs (High on-screen −36.4 %, High offscreen 1440p −30.8 %, Normal offscreen 1080p −23.1 %), not the heaviest test.",
-   "label": "[F7]",
+   "label": "[F7-other] (Notebookcheck's 12 GB review unit)",
    "figures": [
     {
      "value": "12",
@@ -42424,7 +42424,7 @@
    },
    "belongs": "link 11; adds to D11.40; a review unit, not the owner's phone",
    "checked": "report",
-   "digest": "054be5228827",
+   "digest": "3a299b595f04",
    "status": "not graded",
    "judged": null
   },
@@ -43977,7 +43977,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-adreno-830-link5.md",
    "row": 17,
    "data": "Notebookcheck's Galaxy Z Fold 7 review unit (review of 21 Aug 2025, not this phone): 5,575 points is its 3DMark Wild Life Extreme **Unlimited** (offscreen) score, range 5,575–6,955 over n = 5 \"for Galaxy\" phones with an average of 6,651 (+19 %); its on-screen Wild Life Extreme score is 6,126 against an average of 6,722 (+10 %).",
-   "label": "[F7]",
+   "label": "[F7-other] (Notebookcheck's review unit)",
    "figures": [
     {
      "value": "21",
@@ -44020,7 +44020,7 @@
    },
    "belongs": "link 11 (and 5); beside D11.40 (the same unit's stability); corrects report 12's evidence W1, line 156 (\"on-screen … 5575\")",
    "checked": "report",
-   "digest": "7bdbc7e8e1a8",
+   "digest": "13a6d31bf62d",
    "status": "not graded",
    "judged": null
   },
@@ -44710,7 +44710,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-fps-link10.md",
    "row": 48,
    "data": "The carrier builds CZJ1, CZJB and CZK2 all carry `CP2A.260605.016`, which AOSP lists as android-17.0.0_r1, the first Android 17 release; a carrier Fold 7 on CZJB shows that ID in its fingerprint with stock driver 512.800.64 (`0x80320040`), Vulkan 1.3.284, built 22 June 2026, without placed memory maps or mesh shaders.",
-   "label": "[vendor]; [doc] (AOSP's list); [F7] (another owner's carrier Fold 7, not this phone)",
+   "label": "[vendor]; [doc] (AOSP's list); [F7-other] (another owner's carrier Fold 7, not this phone)",
    "figures": [
     {
      "value": "22",
@@ -44725,7 +44725,7 @@
    },
    "belongs": "link 10; adds the build ID to D11.14 and D7.29",
    "checked": "report",
-   "digest": "e21db731dfb9",
+   "digest": "9957efab26db",
    "status": "not graded",
    "judged": null
   },
@@ -48375,7 +48375,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md",
    "row": 32,
    "data": "Notebookcheck's Fold 7 Wild Life stress run: best loop 129.7, lowest 66.8 and mean 77.4 fps, so the mean is only 16 % above the lowest loop: the phone spends most of the 20 minutes near its floor. GSMArena: CPU and GPU \"start to throttle shortly after the stress tests have started\"; Android Authority: it \"slowly tapers from start to finish\".",
-   "label": "[F7] (a reviewer's Fold 7)",
+   "label": "[F7-other] (a reviewer's Fold 7)",
    "figures": [
     {
      "value": "129.7",
@@ -48406,7 +48406,7 @@
    },
    "belongs": "link 5: the time course behind D5.8 and L5.3; supports L7.13 (cap from the first minute)",
    "checked": "report",
-   "digest": "8980d443c76b",
+   "digest": "83b7ca137998",
    "status": "not graded",
    "judged": null
   },
@@ -48416,7 +48416,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md",
    "row": 33,
    "data": "A thermal camera saw an open reviewer's Fold 7 pass 40 °C at about 80 s of load; a bare Galaxy S25 Edge in DroidPlay Core had its GPU cap down to 832–734 MHz \"from the first minutes\" of Ocarina.",
-   "label": "[F7] (a reviewer's Fold 7); [8E] (Galaxy S25 Edge)",
+   "label": "[F7-other] (a reviewer's Fold 7); [8E] (Galaxy S25 Edge)",
    "figures": [
     {
      "value": "40",
@@ -48443,7 +48443,7 @@
    },
    "belongs": "link 5: adds to D5.33 and L5.16; the owner's run A went from 0.70 to status 3 in under 3 minutes of play (RD19, staged)",
    "checked": "report",
-   "digest": "e93f6cbec831",
+   "digest": "af79ca9dca55",
    "status": "not graded",
    "judged": null
   },
@@ -48453,7 +48453,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md",
    "row": 34,
    "data": "A throttled Fold 7 reads cool on reviewers' instruments: 39.2 °C peak (Android Authority, sensor not named), 30–40 °C in 3DMark's readout, 39.7 °C after a 15-minute CPU test (Mobilissimo), 42.5–43.4 °C at the hottest surface point (Notebookcheck at 22 °C; Android Headlines); other phones of this chip family peaked at 42.3–55.8 °C by Android Authority's method.",
-   "label": "[F7] (reviewers' Fold 7s); [8E] (other phones)",
+   "label": "[F7-other] (reviewers' Fold 7s); [8E] (other phones)",
    "figures": [
     {
      "value": "39.2",
@@ -48504,7 +48504,7 @@
    },
    "belongs": "link 5: fits the phone's own table (RD1, staged: light 40, severe 45 °C skin): a phone throttling hard never feels hot",
    "checked": "report",
-   "digest": "637325d50ffb",
+   "digest": "54ce7d65dfd9",
    "status": "not graded",
    "judged": null
   },
@@ -48567,7 +48567,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md",
    "row": 36,
    "data": "Fold 7 CPU throttling in reviews: Digit's CPU Throttling Test \"holds at 82%\" (no duration), Mobilissimo's 56 % after 15 minutes, GSMArena \"throttles heavily\" with charts only; a RedMagic 10S Pro with the same clocks fell to 56 % of its CPU peak with its fan on and 54 % with it off.",
-   "label": "[F7] (reviewers' Fold 7s); [8E] (RedMagic 10S Pro)",
+   "label": "[F7-other] (reviewers' Fold 7s); [8E] (RedMagic 10S Pro)",
    "figures": [
     {
      "value": "82",
@@ -48594,7 +48594,7 @@
    },
    "belongs": "link 7: the 56–82 % behind L7.15",
    "checked": "report",
-   "digest": "b186506414e3",
+   "digest": "bb0cafa320d4",
    "status": "not graded",
    "judged": null
   },
@@ -48641,7 +48641,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-fps-link5-01.md",
    "row": 38,
    "data": "MyDrivers measured a Fold 7 at 2.37 W at 60 FPS and 3.36 W at 89.8 FPS in two light games, one match each, in a 25 °C office with the cable out and the back at 40.3 and 41.3 °C: 6.5 and 4.9 K per watt at the back hot spot, so a 42.5 °C limit in a 22 °C room allows 3.2–4.2 W.",
-   "label": "[F7] (a reviewer's Fold 7); [inferred] (the K per watt and the budget)",
+   "label": "[F7-other] (a reviewer's Fold 7); [inferred] (the K per watt and the budget)",
    "figures": [
     {
      "value": "2.37",
@@ -48704,7 +48704,7 @@
    },
    "belongs": "link 5: the only measured watt points on a Fold 7 at a set frame rate; supports D5.9's 3–4 W",
    "checked": "report",
-   "digest": "47c84ff6be23",
+   "digest": "d429d503a6a2",
    "status": "not graded",
    "judged": null
   },
@@ -49004,7 +49004,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-fps-link5-02.md",
    "row": 31,
    "data": "A reviewer's Fold 7 inner screen: 419 cd/m² at manual maximum, 1,333 on automatic in bright light; report 12 estimates 0.9 W (cover) to 1.5 W (main) between 200 nits and the manual maximum, scaled from other Samsung panels.",
-   "label": "[F7] (a reviewer's Fold 7); [inferred] (the watts)",
+   "label": "[F7-other] (a reviewer's Fold 7); [inferred] (the watts)",
    "figures": [
     {
      "value": "419",
@@ -49039,7 +49039,7 @@
    },
    "belongs": "link 5: up to a third of the 3–4 W budget (D5.9) can go to the screen; why brightness is set by hand",
    "checked": "report",
-   "digest": "e26eb2050441",
+   "digest": "2776d6468c51",
    "status": "not graded",
    "judged": null
   },
@@ -49049,7 +49049,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-fps-link5-02.md",
    "row": 32,
    "data": "Folded against open, surfaces only: open, the camera corner passed 40 °C at about 80 s; folded, the cover face read 35–37 °C late in a 10-minute run (different faces filmed). On a Vivo X Fold 3 Pro, a different design, unfolding raised the worst stress loop by 33 % and halved the temperature rise, one run each.",
-   "label": "[F7] (reviewers' Fold 7s); [other] (Vivo X Fold 3 Pro)",
+   "label": "[F7-other] (reviewers' Fold 7s); [other] (Vivo X Fold 3 Pro)",
    "figures": [
     {
      "value": "40",
@@ -49084,7 +49084,7 @@
    },
    "belongs": "link 5: the only basis for run D (O9.8); S5.2",
    "checked": "report",
-   "digest": "17f0c48cb5bf",
+   "digest": "9089dac6b456",
    "status": "not graded",
    "judged": null
   },
@@ -50323,7 +50323,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-fps-link8.md",
    "row": 28,
    "data": "GameNative's crowd telemetry for GTA V Enhanced (180 days to 1 Dec 2026) gives the Fold 7 row 67 sessions, 57% playable, median 108 FPS, and gives phones that cannot be expected to run the game similar or higher shares: Galaxy A07 (Mali-G57) 80 sessions, 63%, median 42; Redmi 15 5G (Adreno 619) 14 sessions, 93%. \"Playable\" (over 60 s at 15 fps) therefore does not show gameplay was reached.",
-   "label": "[F7] (other owners' phones, uncontrolled); [other] (the other rows)",
+   "label": "[F7-other] (other owners' phones, uncontrolled); [other] (the other rows)",
    "figures": [
     {
      "value": "180",
@@ -50378,7 +50378,7 @@
    },
    "belongs": "link 8; adds the 57% and the counter-examples to D7.13",
    "checked": "repo",
-   "digest": "b1eee5d70342",
+   "digest": "754ca173cf2c",
    "status": "not graded",
    "judged": null
   },
@@ -50857,7 +50857,7 @@
    "file": "chain-inbox/2026-12-04-queue/research-gamenative-link16.md",
    "row": 36,
    "data": "GameNative's statistics for the Galaxy Z Fold7 (all models, 180 days to 1 Dec 2026): 1,250 games with enough data, 1,051 Great or Works (84%), 148 Unreliable, 51 Broken; Cyberpunk 2077 Great at a median 32 fps (74% playable); The Witcher 3 Remastered, Monster Hunter: World and Hogwarts Legacy Unreliable beside GTA V Legacy.",
-   "label": "[F7] (crowd telemetry from every Fold 7 model; not the owner's phone; settings unknown)",
+   "label": "[F7-other] (crowd telemetry from every Fold 7 model; not the owner's phone; settings unknown)",
    "figures": [
     {
      "value": "180",
@@ -50900,7 +50900,7 @@
    },
    "belongs": "link 16; adds the game-count half to D16.28",
    "checked": "repo",
-   "digest": "475211660b07",
+   "digest": "c8614c1100d6",
    "status": "not graded",
    "judged": null
   },

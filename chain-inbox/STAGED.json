@@ -68461,9 +68461,9 @@
      "kind": "D",
      "line": 27,
      "text": "An SM-F966U's properties (One UI 8.0, a dump posted on XDA, not this phone) name the `vendor_dlkm`, `system_dlkm` and `pvmfw` (protected-VM firmware) partitions.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -71068,6 +71068,7 @@
      "text": "GFXBench Aztec Ruins Normal offscreen 1080p (Notebookcheck's meter, screen 150 cd/m²): Galaxy S25 Ultra 237 fps at 15.9 W (12.7–16.6), 67.1 mJ a frame; Honor Magic7 Pro (1,100 MHz) 257 fps at 11.4 W (11.1–11.7), 44.4 mJ; Galaxy Z Fold 7 review unit 196 fps, power not published.",
      "label": "[8E]",
      "labels": [
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "report",
@@ -71122,9 +71123,9 @@
      "kind": "D",
      "line": 35,
      "text": "Notebookcheck's 12 GB Fold 7 review unit (not this phone) in the two tests D11.40's set leaves out: 4K Aztec High 42 fps against a \"for Galaxy\" average of 49.6 (−15.3 %), Steel Nomad Light Unlimited 1,959 against 2,345 (n = 4, −16.5 %); its largest gaps are three Aztec runs (High on-screen −36.4 %, High offscreen 1440p −30.8 %, Normal offscreen 1080p −23.1 %), not the heaviest test.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -73588,9 +73589,9 @@
      "kind": "D",
      "line": 17,
      "text": "Notebookcheck's Galaxy Z Fold 7 review unit (review of 21 Aug 2025, not this phone): 5,575 points is its 3DMark Wild Life Extreme **Unlimited** (offscreen) score, range 5,575–6,955 over n = 5 \"for Galaxy\" phones with an average of 6,651 (+19 %); its on-screen Wild Life Extreme score is 6,126 against an average of 6,722 (+10 %).",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -74566,7 +74567,7 @@
      "text": "The carrier builds CZJ1, CZJB and CZK2 all carry `CP2A.260605.016`, which AOSP lists as android-17.0.0_r1, the first Android 17 release; a carrier Fold 7 on CZJB shows that ID in its fingerprint with stock driver 512.800.64 (`0x80320040`), Vulkan 1.3.284, built 22 June 2026, without placed memory maps or mesh shaders.",
      "label": "[vendor]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[doc]",
       "[vendor]"
      ],
@@ -78958,9 +78959,9 @@
      "kind": "D",
      "line": 32,
      "text": "Notebookcheck's Fold 7 Wild Life stress run: best loop 129.7, lowest 66.8 and mean 77.4 fps, so the mean is only 16 % above the lowest loop: the phone spends most of the 20 minutes near its floor. GSMArena: CPU and GPU \"start to throttle shortly after the stress tests have started\"; Android Authority: it \"slowly tapers from start to finish\".",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -78990,7 +78991,7 @@
      "text": "A thermal camera saw an open reviewer's Fold 7 pass 40 °C at about 80 s of load; a bare Galaxy S25 Edge in DroidPlay Core had its GPU cap down to 832–734 MHz \"from the first minutes\" of Ocarina.",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "report",
@@ -79020,7 +79021,7 @@
      "text": "A throttled Fold 7 reads cool on reviewers' instruments: 39.2 °C peak (Android Authority, sensor not named), 30–40 °C in 3DMark's readout, 39.7 °C after a 15-minute CPU test (Mobilissimo), 42.5–43.4 °C at the hottest surface point (Notebookcheck at 22 °C; Android Headlines); other phones of this chip family peaked at 42.3–55.8 °C by Android Authority's method.",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "report",
@@ -79076,7 +79077,7 @@
      "text": "Fold 7 CPU throttling in reviews: Digit's CPU Throttling Test \"holds at 82%\" (no duration), Mobilissimo's 56 % after 15 minutes, GSMArena \"throttles heavily\" with charts only; a RedMagic 10S Pro with the same clocks fell to 56 % of its CPU peak with its fan on and 54 % with it off.",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "report",
@@ -79133,7 +79134,7 @@
      "text": "MyDrivers measured a Fold 7 at 2.37 W at 60 FPS and 3.36 W at 89.8 FPS in two light games, one match each, in a 25 °C office with the cable out and the back at 40.3 and 41.3 °C: 6.5 and 4.9 K per watt at the back hot spot, so a 42.5 °C limit in a 22 °C room allows 3.2–4.2 W.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "report",
@@ -79720,7 +79721,7 @@
      "text": "A reviewer's Fold 7 inner screen: 419 cd/m² at manual maximum, 1,333 on automatic in bright light; report 12 estimates 0.9 W (cover) to 1.5 W (main) between 200 nits and the manual maximum, scaled from other Samsung panels.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "report",
@@ -79749,7 +79750,7 @@
      "text": "Folded against open, surfaces only: open, the camera corner passed 40 °C at about 80 s; folded, the cover face read 35–37 °C late in a 10-minute run (different faces filmed). On a Vivo X Fold 3 Pro, a different design, unfolding raised the worst stress loop by 33 % and halved the temperature rise, one run each.",
      "label": "[other]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[other]"
      ],
      "checked": "report",
@@ -81638,7 +81639,7 @@
      "text": "GameNative's crowd telemetry for GTA V Enhanced (180 days to 1 Dec 2026) gives the Fold 7 row 67 sessions, 57% playable, median 108 FPS, and gives phones that cannot be expected to run the game similar or higher shares: Galaxy A07 (Mali-G57) 80 sessions, 63%, median 42; Redmi 15 5G (Adreno 619) 14 sessions, 93%. \"Playable\" (over 60 s at 15 fps) therefore does not show gameplay was reached.",
      "label": "[other]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[other]"
      ],
      "checked": "repo",
@@ -82803,9 +82804,9 @@
      "kind": "D",
      "line": 36,
      "text": "GameNative's statistics for the Galaxy Z Fold7 (all models, 180 days to 1 Dec 2026): 1,250 games with enough data, 1,051 Great or Works (84%), 148 Unreliable, 51 Broken; Cyberpunk 2077 Great at a median 32 fps (74% playable); The Witcher 3 Remastered, Monster Hunter: World and Hogwarts Legacy Unreliable beside GTA V Legacy.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -83401,7 +83402,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 161
+       "found_at_line": 163
       }
      ],
      "staged_as": [
@@ -83467,7 +83468,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 546
+       "found_at_line": 548
       }
      ],
      "staged_as": [
@@ -83572,7 +83573,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 161
+       "found_at_line": 163
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83600,7 +83601,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 161
+       "found_at_line": 163
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83628,7 +83629,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 546
+       "found_at_line": 548
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83657,7 +83658,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 161
+       "found_at_line": 163
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83686,7 +83687,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 161
+       "found_at_line": 163
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83715,7 +83716,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 161
+       "found_at_line": 163
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83741,7 +83742,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 161
+       "found_at_line": 163
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83770,7 +83771,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 546
+       "found_at_line": 548
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83860,7 +83861,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam",
-       "found_at_line": 368
+       "found_at_line": 370
       }
      ],
      "staged_as": [],
@@ -83926,7 +83927,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 526
+       "found_at_line": 528
       }
      ],
      "staged_as": [
@@ -83956,7 +83957,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 526
+       "found_at_line": 528
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items\"",
@@ -84002,7 +84003,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 120
+       "found_at_line": 122
       }
      ],
      "staged_as": [
@@ -84078,7 +84079,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 120
+       "found_at_line": 122
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84107,7 +84108,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 120
+       "found_at_line": 122
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84135,7 +84136,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 120
+       "found_at_line": 122
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`",
@@ -84162,7 +84163,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 120
+       "found_at_line": 122
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84186,7 +84187,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 120
+       "found_at_line": 122
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -99367,9 +99368,9 @@
      "kind": "D",
      "line": 20,
      "text": "GSMArena's review unit of the Fold 7 (review of 18 Jul 2025): in manual mode 688 nits on the cover screen and 707 nits on the inner screen with Extra brightness on; in automatic mode 1,408 and 1,409 nits. As evidence W10's re-check of row W10-5 read the review; the two sentences it quotes do not name the screens themselves.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -100708,7 +100709,7 @@
      "text": "Upstream's packing reference at v0.3.54 (public mirror Kaoz625/BananaNative, tag `v0.3.54`, `docs/reference/packing.md`, line 303) records a Prepare on a Galaxy Z Fold 7. After the fix that moved the shader step's result files into the app's own storage: \"Mario Tennis Fever's 35,045 shaders in about 14 minutes on a Galaxy Z Fold 7 (the same SM8750 / Adreno 830 as the Odin 3), up to about 3,300 a minute\", which is about 2,500 a minute on average. Before the fix the same step took 2 h 13 min or more on an AYN Odin 3, falling from about 770 to about 130 shaders a minute. The page gives no date, firmware or heat state for the Fold 7 and does not say whose phone it was.",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "src",
@@ -100738,9 +100739,9 @@
      "kind": "D",
      "line": 27,
      "text": "Upstream's wiki at v0.3.54 (the same mirror and tag, `wiki/Multiplayer.md`, line 8) names a second use of a Fold 7, in Pokémon Pokopia's experimental Link Play: \"One test on a Samsung Galaxy Z Fold 7 (Turnip driver) had two players in the same world for over 90 seconds, each seeing the other move.\" So Banana Native has run a game on a Galaxy Z Fold 7 with a Turnip driver loaded by the app; the page gives no Turnip build, frame rate, date or owner.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "src",
      "source": [
@@ -103144,7 +103145,7 @@
      "text": "Notebookcheck's surface grid of a reviewer's Fold 7 under full load in a 22 °C room (review of 21 Aug 2025): upper side at most 42.1 °C (average 35.1 °C), bottom at most 42.5 °C (average 35.3 °C); the hottest back cell is at the top on the hinge side, and the camera-island corner read 35.8 °C. The review does not state the fold state; by the grid's layout it was most likely folded, and then the cover glass over the chip gets about as hot as the back.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "repo",
@@ -103173,9 +103174,9 @@
      "kind": "D",
      "line": 38,
      "text": "Tom's Guide (4 Aug 2026) filmed a reviewer's Fold 7 beside a Galaxy Z Fold 8 Ultra with a thermal camera in a stress test of about ten minutes. Open, the heat on both foldables began at the camera bar and stayed mostly on that side, \"with minimal transference over to the left half\" (\"the heat struggled to bypass the hinge\"), before \"slowly spreading out over both halves\". Folded, the cover screens read 30 °C at 4 minutes and 35–37 °C near 10, front face only, with no scores.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -103232,7 +103233,7 @@
      "text": "An Oppo Find N5, a foldable with a vapor chamber and the same Snapdragon 8 Elite, kept 55.1 % in a stress test at Gizmochina (6,012 to 3,312 points, 2 Aug 2025) and 56.1 % at Notebookcheck, beside reviewers' Fold 7s at 55.5 % (5,952 to 3,302) and 51.5 % in the same two labs.",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "repo",
@@ -103261,7 +103262,7 @@
      "text": "In two labs a reviewer's Fold 7 sustained 10 to 16 % less than a Galaxy S25 Ultra. Notebookcheck's Wild Life stress test averaged 77.4 against 91 fps (15 % less; lowest loops 66.8 against 76, 12 % less; reviews of 21 Aug and 28 Feb 2025, rooms of 22 and 20.9 °C). Mobilissimo (14 Jul 2025) measured Solar Bay 10,295 against 12,303 (16 % less), and its 15-minute CPU throttling test read 56 % against 62 %.",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "repo",
@@ -103318,9 +103319,9 @@
      "kind": "D",
      "line": 43,
      "text": "Android Headlines measured a reviewer's Fold 7 at a hottest surface of 101.2 °F (38.4 °C) after an hour of Genshin Impact at maximum brightness and graphics, against 110.1 °F (43.4 °C) after its 20-minute stress test (review of 22 Jul 2025; the table prints no unit, °F by context). Surface temperatures, not throttle state.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -103376,7 +103377,7 @@
      "text": "PhoneArena (July 2025) ran a reviewer's Fold 7 at equal brightness on each screen: video 7 h 46 min on the cover screen against 6 h 38 min on the main screen, web browsing 14 h 55 min against 14 h 18 min. On the 17.07 Wh battery that is 2.20 against 2.57 W and 1.14 against 1.19 W, so the main screen, about 2.1 times the area, costs about 0.05 to 0.4 W more. Whole-phone power; the brightness value is not given.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "repo",
@@ -103406,7 +103407,7 @@
      "text": "Scaled from DisplayMate's measurement of older Samsung OLED panels (1.00 W at 460 cd/m² over 14.4 square inches at a half-bright picture, 0.151 mW per square inch per nit; Galaxy S10 and S20 Ultra panels), a 16 by 9 game picture on the Fold 7 would draw about 0.35 W at 200 nits and 1.23 W at 700 on the cover screen, and 0.60 W and 2.09 W on the main screen. GSMArena measured a reviewer's Fold 7 at a manual maximum of 688 nits on the cover screen, 707 on the main screen with Extra brightness, and about 1,408 in automatic mode.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "repo",
@@ -106596,7 +106597,7 @@
      "text": "Digital Trends' table (review of 17 Jul 2025) also gives the Galaxy S25 Ultra's side of the 20-minute stress test from which D5.9 takes the Fold 7's 3.6 W: the S25 Ultra used 13 % of its battery, about 7.6 W by report 12's arithmetic, for Solar Bay loop scores of 10,500 to 12,119, against the Fold 7's 7 % for 7,883 to 8,008. That is about 2.1 times the power for 1.3 to 1.5 times the score, the only two-point power comparison found for this GPU; each figure is one battery-gauge reading. Quotes in evidence W5's notes, not opened again.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]",
       "[inferred]"
      ],
@@ -108183,7 +108184,7 @@
      "text": "How report 12 priced the GPU, per its evidence note W5-3: no per-step power table for the Adreno 830 is published, so the GPU watts were scaled down from one top-step figure (a Galaxy S25 Ultra's 15.9 W as a whole phone in a GPU benchmark, Notebookcheck) with the exponent of the CPU's power curve, about 2.45; the CPU watts come from one tuner's table (3.7 W at 1,996,800 kHz and 7.2 W at 2,918,400 kHz for six threads, whole device). The note's re-check reproduced the arithmetic and narrowed one case: by the one two-point curve for this GPU (a reviewer's Fold 7 at about 3.6 W and a Galaxy S25 Ultra at 7.6 W in the same 20-minute stress test) the 20-cap outdoor case sits \"nearer 3.6-4.5 W\", and that it \"does not fit folded\" is \"not established\".",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]",
       "[report]",
       "[inferred]"
@@ -109571,10 +109572,11 @@
      "id": "NND3",
      "kind": "D",
      "line": 26,
-     "text": "The GLES renderer string tells the two 2026 Fold 7 drivers apart where Vulkan does not: `V@0800.64.7 (GIT@f61dec9117 ... Date:03/26/26)` on an SM-F966U (a GitHub issue of 20 Aug 2026, One UI 8.5 firmware) and `V@0800.64.8 (GIT@0603ba43d2 ... Date:06/22/26)` on an SM-F966U1 (an issue of 28 Nov 2026, One UI 9), both reporting Vulkan driver 512.800.64; this phone's One UI 8.0 build is V@0800.39 (GIT@4316f069ec). Other owners' phones; the quotes read in evidence W12, items W12-2 and W12-4",
-     "label": "[F7]",
+     "text": "The GLES renderer string tells the two 2026 Fold 7 drivers apart where Vulkan does not: `V@0800.64.7 (GIT@f61dec9117 ... Date:03/26/26)` on an SM-F966U (a GitHub issue of 20 Aug 2026, One UI 8.5 firmware) and `V@0800.64.8 (GIT@0603ba43d2 ... Date:06/22/26)` on an SM-F966U1 (an issue of 28 Nov 2026, One UI 9), both reporting Vulkan driver 512.800.64; this phone's One UI 8.0 driver is build 4316f069ec in its own logs, and its GLES string is not recorded (two other Fold 7s on that build log `V@0800.39`: D19.4). Both 2026 strings are from other owners' phones; the quotes read in evidence W12, items W12-2 and W12-4",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7]",
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -117849,9 +117851,9 @@
      "kind": "D",
      "line": 42,
      "text": "Notebookcheck's Galaxy Z Fold 7 review unit (12 GB, One UI 8.0, room 22 °C; review of 21 Aug 2025; not the owner's phone), short runs: 3DMark Wild Life Unlimited 26,398 points, Steel Nomad Light 2,255 (the low end of the \"for Galaxy\" range 2,255–2,698, n = 4, average 2,550), GFXBench Aztec Normal on-screen 112 fps, Aztec High on-screen 67 fps and Aztec High offscreen 1440p 71 fps.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -119560,9 +119562,9 @@
      "kind": "D",
      "line": 46,
      "text": "A reviewer's Fold 7 (Sogi, Taiwan, launch-period review; not the owner's phone) in the Wild Life Extreme stress test: 5,417 best loop, 2,548 lowest (47 %), 30 to 40 °C by 3DMark's reading; ambient and posture not stated.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -120743,7 +120745,7 @@
      "text": "Notebookcheck's 20-loop Steel Nomad Light stress test, lowest loop: a reviewer's Fold 7 10.3 fps and an Oppo Find N5 9.05 (Fold 7 review, 21 Aug 2025), a Galaxy S25 Ultra 10.0 and an Honor Magic7 Pro 11.3 (S25 Ultra review, 28 Feb 2025; Magic7 Pro stability 68.4 %). So the four Snapdragon 8 Elite phones' floors span 9.05–11.3 fps, not the note's 10.0–11.3; quotes read in the note's verification, rows 03, 04, 05 and 07.",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "repo",
@@ -120773,7 +120775,7 @@
      "text": "Notebookcheck's Honor Magic V3 (Snapdragon 8 Gen 3, Adreno 750, a foldable) against its 12 GB Fold 7 review unit: Wild Life Extreme 4,626 against 6,126 (Fold 7 +32 %), Wild Life Unlimited 18,997 against 26,398 (+39 %), Steel Nomad Light 1,633 against 2,255 (+38 %), Aztec Normal offscreen 173 against 196 fps (+13 %); lowest stress loops 50.9 against 66.8 fps in Wild Life (+31 %) and 8.38 against 10.3 in Steel Nomad Light (+23 %); quotes and arithmetic in the note's verification, row 08. No power figure for the Magic V3 was read.",
      "label": "[other]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[other]"
      ],
      "checked": "repo",
@@ -121620,6 +121622,7 @@
      "text": "Notebookcheck's Galaxy S25 Ultra (8 Elite for Galaxy, review of 28 Feb 2025): Steel Nomad Light 2,651 points (Unlimited 2,397), GFXBench Aztec Ruins High offscreen 1440p 107 fps and 4K 52 fps; the review says its GPU \"can run at up to 1,200 MHz\". Against Notebookcheck's 12 GB Fold 7 (2,255) that is 15 % less for the Fold 7 in Steel Nomad Light. Quotes read in the verification file, row perf-power-obs-04.",
      "label": "[8E]",
      "labels": [
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "repo",
@@ -121703,6 +121706,7 @@
      "text": "Digital Trends' 20-minute 3DMark stress run (Solar Bay, 17 Jul 2025): a Galaxy S25 Ultra went from 12,119 to 10,500 points (86.6 %) on 13 % of its battery, about 7.6 W by report 12's arithmetic; the reviewer's Fold 7 went from 8,008 to 7,883 on 7 % (about 3.6 W). The S25 Ultra's lowest loop is 1.33 times the Fold 7's (10,500 / 7,883). Read in report 12's evidence W5 (lines 54 and 171), the note's own source for it.",
      "label": "[8E]",
      "labels": [
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "repo",
@@ -122184,9 +122188,9 @@
      "kind": "D",
      "line": 54,
      "text": "Notebookcheck's 12 GB Fold 7 review unit (21 Aug 2025, room 22 °C, One UI 8.0; not the owner's phone), peak scores not yet held: Wild Life Unlimited 26,398, Steel Nomad Light 2,255 (lowest of four \"for Galaxy\" phones, average 2,550: −11.6 %), Aztec Ruins Normal on-screen 112 fps, High on-screen 67 fps, High offscreen 1440p 71 fps. Verification file, rows perf-power-obs-01 and 02.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -122214,6 +122218,7 @@
      "text": "Notebookcheck's Honor Magic7 Pro (standard Snapdragon 8 Elite, review of 28 Feb 2025) kept 68.4 % in the Steel Nomad Light stress test (loops 11.3–16.6 fps, mean 12.4) from a peak score of 2,272, against the Fold 7 review unit's 57.8 % from 2,255. Verification file, row perf-power-obs-05.",
      "label": "[8E]",
      "labels": [
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "repo",
@@ -122242,6 +122247,7 @@
      "text": "Notebookcheck's Honor Magic V3 (Snapdragon 8 Gen 3, Adreno 750, a foldable; Fold 7 review of 21 Aug 2025): Wild Life Extreme 4,626, Wild Life Unlimited 18,997, Steel Nomad Light 1,633 (a second entry 1,549), Aztec Normal offscreen 173 fps; stress Wild Life 59.2 % (loops 50.9–85.9 fps), Steel Nomad Light 71.7 % (8.38–11.7). The Fold 7 review unit is ahead by 32, 39, 38 and 13 % at peak and by 31 % (66.8 against 50.9 fps) and 23 % (10.3 against 8.38) at the floor. Verification file, row perf-power-obs-08, recomputed there.",
      "label": "[other]",
      "labels": [
+      "[F7-other]",
       "[other]"
      ],
      "checked": "repo",
@@ -126066,6 +126072,7 @@
      "text": "One UI 9's driver (0603ba43d2, FauxVkDB's June profile; .39 inferred the same) samples and filters all 16 BC1–BC7 formats natively, the 10 ETC2/EAC formats and 28 ASTC LDR formats (4×4 to 12×12), with no ASTC HDR (SFLOAT) or 3D ASTC rows; D24_UNORM_S8_UINT is a depth attachment without storage; R8G8B8_UNORM is usable only in linear tiling and R32G32B32_SFLOAT only in buffers; 54 formats are usable as storage images.",
      "label": "[8E]",
      "labels": [
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "report",
@@ -126122,9 +126129,9 @@
      "kind": "D",
      "line": 40,
      "text": "On another owner's Galaxy Z Fold 7 with 0603ba43d2 (orbis issue #23, 4 Nov 2026, marked AI-assisted), a WebGPU cull shader gave all-zero indirect draw arguments in Brave (Chrome 156) and Samsung Internet 30, while the page worked on a moto g in Chrome 156 and in desktop Chrome 156; the fix removed function-scope arrays (quotes read in the stock-driver fact-check, row stock-driver-65).",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -126152,6 +126159,7 @@
      "text": "FauxVkDB's June profile of 0603ba43d2 passes 68 of 69 checks; the one failure, `core.copy_wide_row_length`, fails on all ten stock 830 builds and on 21 of the 24 custom drivers in its matrix (three faux123 Turnip builds pass); FauxVkDB does not describe the check (quote read in the stock-driver fact-check, row stock-driver-36).",
      "label": "[8E]",
      "labels": [
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "repo",
@@ -126178,6 +126186,7 @@
      "text": "FauxVkDB's checks of 0603ba43d2 pass both `VK_EXT_color_write_enable` colorWriteEnable and `VK_KHR_shader_atomic_int64` shaderBufferInt64Atomics (\"Confirmed\", 9 reports), the two features Eden turns off on Qualcomm's driver (quotes read in the stock-driver fact-check, row stock-driver-57).",
      "label": "[8E]",
      "labels": [
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "repo",
@@ -130211,6 +130220,7 @@
      "text": "HotHardware's Wild Life (Unlimited) stress test: a Galaxy S25 Edge kept 58.5 % of its first score after 20 iterations (11 Jun 2025), against 45.4 % for a reviewer's Fold 7 in the same test.",
      "label": "[8E]",
      "labels": [
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "report",
@@ -130239,7 +130249,7 @@
      "text": "GSMArena's lab Wild Life Extreme stress test (published by GizmoChina, 2 Aug 2025): a reviewer's Fold 7 5,952 best and 3,302 lowest (55.5 %); Oppo Find N5 6,012 and 3,312 (55.1 %); Motorola Razr 60 Ultra 5,910 and 3,787 (64.1 %).",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "report",
@@ -130268,7 +130278,7 @@
      "text": "Notebookcheck's lab, Wild Life stress test (best, lowest, mean fps): Galaxy S25 Ultra 138.4, 76.0, 91.0; Oppo Find N5 129.9, 72.8, 87.1 (56.1 %); Honor Magic7 Pro 129.7, 74.7, 96.0 (57.6 %); a reviewer's Fold 7 129.7, 66.8, 77.4. Steel Nomad Light: S25 Ultra 19.8, 10.0, 12.4; Fold 7 17.9, 10.3, 11.5.",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "report",
@@ -130355,7 +130365,7 @@
      "text": "Android Authority's internal readings in a Wild Life Extreme stress test: a Motorola Razr Fold (Snapdragon 8 Gen 5) peaked at 37.9 °C (average 33.5 °C) and was ahead of the Fold 7 (39.2 / 37.2 °C) by the end; Samsung foldables \"hover around 40°C (104°F) well before the end of the test\" (the figures 28 May 2026, the quote 6 Jul 2026).",
      "label": "[other]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[other]"
      ],
      "checked": "report",
@@ -130380,9 +130390,9 @@
      "kind": "D",
      "line": 72,
      "text": "UL's crowd medians for the Fold 7 (read 2 Dec 2026, users' phones, conditions uncontrolled): Steel Nomad Light stability 66 % on-screen and 63 % Unlimited; Wild Life Extreme 4,957 (30 fps) on-screen against 5,897 (35 fps) Unlimited, about 17–19 % under the reviewers' best loops (5,952–6,126), which themselves spread 13 % (5,417–6,126).",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -130466,9 +130476,9 @@
      "kind": "D",
      "line": 75,
      "text": "Smartprix on reviewers' Fold 7s: BGMI's 90 fps mode in the \"high 80s even after 30 to 40 minutes\" at 35–36 °C (17 Jul 2025); after several months, BGMI about 119 fps at 37–39 °C and Genshin Impact 50–55 fps on average (29 Mar 2026). No fps-over-time log; room not stated.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -130494,9 +130504,9 @@
      "kind": "D",
      "line": 76,
      "text": "Digit measured BGMI at 88–90 fps and Genshin Impact at 58–60 fps on a reviewer's Fold 7; SlashGear saw about 55 fps on average in 60 fps games. Methods and session lengths not stated.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -130522,9 +130532,9 @@
      "kind": "D",
      "line": 77,
      "text": "Tech Advisor's reviewer saw \"throttling and slowdowns\" on a Fold 7 in Wuthering Waves at 60 fps with maximum settings, which a Galaxy S25 Ultra handles (25 Jul 2025, UK hot weather).",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -130552,7 +130562,7 @@
      "text": "Trusted Reviews' \"30 minute gaming (light)\" test took 7 % of a reviewer's Fold 7 battery, about 2.4 W on average at an assumed 4.4 Ah and 3.88 V (17 Jul 2025).",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "report",
@@ -132025,9 +132035,9 @@
      "kind": "D",
      "line": 52,
      "text": "UL's crowd medians for the Fold 7's Wild Life (users' phones, page \"Last updated: 2026-03-12\"): 17,344 (104 fps) on-screen and 21,972 (132 fps) Unlimited, against 26,398 Unlimited in Notebookcheck's lab.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -132053,9 +132063,9 @@
      "kind": "D",
      "line": 53,
      "text": "Samsung Community (UK, 17 Sep 2025): an owner's Fold 7 Wild Life Extreme stress run at \"around 65%\" stability, best loop first, \"I haven't really found it to be hot\" in 20 minutes of the test or an hour of games; screenshots only.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -132191,9 +132201,9 @@
      "kind": "D",
      "line": 58,
      "text": "Nasi Lemak Tech (18 Jul 2025) found \"no signs of thermal throttling\" in its Fold 7 gaming test, with the numbers only in charts.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -132792,7 +132802,7 @@
      "text": "GameNative's \"Will it run\" telemetry for GTA V Enhanced (180 days to 1 Dec 2026, read 2 Dec): Samsung Galaxy Z Fold7, 67 sessions, 57 % \"playable\" (over 60 s at 15 fps or better), median 108 fps, rated Works; all Adreno 830 devices 1,401 sessions, 55 %, median 54; Galaxy S25 Ultra 193, 56 %, 59; AYN Odin 3 412, 58 %, 57. The median counts launcher, menu, loading and frame-generated frames.",
      "label": "[8E]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "report",
@@ -139237,9 +139247,9 @@
      "kind": "D",
      "line": 51,
      "text": "UL's crowd medians for the Fold 7 (owners' phones, uncontrolled, page \"Last updated: 2026-03-12\"): Steel Nomad Light stress stability 66 % on screen and 63 % unlimited.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -139647,9 +139657,9 @@
      "kind": "D",
      "line": 31,
      "text": "HotHardware (review of 4 Aug 2025): in 3DMark Sling Shot Extreme, a CPU and GPU test, a reviewer's Fold 7 scored below the older Galaxy S24 Ultra, and the review says \"thermal throttling probably pulled the Fold7 down\". No figure is given in the note.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "report",
      "source": [
@@ -139705,7 +139715,7 @@
      "text": "Android Authority (28 May 2026): a Motorola Razr Fold (Snapdragon 8 Gen 5) peaked at 37.9 °C (average 33.5 °C) in the Wild Life Extreme stress test against a reviewer's Fold 7's 39.2 °C (average 37.2 °C), and the Razr \"actually wins out over long-term stress tests\" (quotes as the verification file records them, claim 18, from an archived copy; sensor not named).",
      "label": "[other]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[other]"
      ],
      "checked": "repo",
@@ -139760,7 +139770,7 @@
      "text": "The notes fit an exponential decay to Notebookcheck's three published Wild Life numbers (best 129.7, lowest 66.8, mean 77.4 fps over 20 loops): a time constant of 2.8 loops for a reviewer's Fold 7 against 4.3 for a Galaxy S25 Ultra. The verification file re-ran it and found the fit unstable (an Honor Magic7 Pro gives 7.9 loops in Wild Life but 3.6 in Steel Nomad Light; an Oppo Find N5 4.6 and 6.5) and that a sharp drop after loop 1 followed by a straight taper fits the same three numbers; without a model they show only that, if the run fell steadily from its first loop, loop 6 was at most 96.6 fps and loop 10 at most 83.4 fps.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]",
       "[inferred]"
      ],
@@ -139905,7 +139915,7 @@
      "text": "Inner against cover screen on reviewers' Fold 7s: MyDrivers' battery tool at 300 nit (mixed load, 100 % to 20 %) ran 7 h 13 min 44 s on the cover screen and 5 h 53 min 18 s on the inner, about 1.89 against 2.32 W (+0.43 W) on 80 % of 17.07 Wh; GSMArena's Active Use Score 12 h 56 min cover against 11 h 44 min inner, about 1.32 against 1.46 W (+0.14 W). Watts are the note's conversion.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "report",
@@ -139932,7 +139942,7 @@
      "text": "Notebookcheck's Galaxy Z Fold 6 (Snapdragon 8 Gen 3, with a vapour chamber; review of 19 Aug 2024) reached 50.8 / 51 °C at its hottest surface points and 43.8 / 43.3 °C on average under full load in a 22 °C room, against 42.1 / 42.5 °C and 35.1 / 35.3 °C for the Fold 7 in the same lab: the Fold 7's shell is held about 8.5 °C cooler at its hot spot, a mean rise of 13.2 against 21.6 K.",
      "label": "[other]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[other]"
      ],
      "checked": "report",
@@ -140045,7 +140055,7 @@
      "text": "Honor of Kings at 60 FPS on a reviewer's Fold 7 at 2.37 W (MyDrivers) against 119.8 FPS on a Xiaomi 15 at 3.65 W (a leaker's chart, GSMArena 25 Oct 2024) fit about 1.1 W plus 21 mJ a frame: doubling the frame rate cost 54 % more power. Different phones, screens and labs: indicative only.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]",
       "[inferred]"
      ],
@@ -140360,7 +140370,7 @@
      "text": "Heat-spreading coefficient (mean surface rise over hottest-point rise) from Notebookcheck's surface grids under full load: reviewer's Fold 7 0.64 (mean 35.2 °C, hottest 42.5 °C, room 22 °C), Galaxy Z Fold 6 0.74, Galaxy S25 Ultra 0.81 (39.2 / 43.5 °C at 20.9 °C), S25 Edge 0.82 (40.75 / 44.9 °C at 22 °C), S25 0.82 (39.4 / 43.3 °C at 22 °C). Ratios are the note's; the temperatures and runtimes come from different runs.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]",
       "[other]",
       "[inferred]"
@@ -140391,7 +140401,7 @@
      "text": "In Notebookcheck's Fold 7 grid (22 °C room) the front's three columns average 14.5, 13.4 and 11.3 K above the room, so the far column is warm, not cold; the note reads this as heat reaching the second half at steady state if the grid was taken open. The review does not state the posture.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "report",
@@ -141338,6 +141348,7 @@
      "text": "Notebookcheck's Galaxy Z Fold 8 review (Snapdragon 8 Elite Gen 5 for Galaxy, Adreno 840; Sep 2026, 22 °C room): stability 60.2 % in Wild Life (mean 100.6, range 91.1–151.4 fps) and 60.8 % in Wild Life Extreme, hottest surface 51.1 °C, against the Fold 7's 42.5 °C in the same lab at the same room temperature, so Samsung lets its next foldable run about 9 °C hotter on the surface",
      "label": "[other]",
      "labels": [
+      "[F7-other]",
       "[other]"
      ],
      "checked": "report",
@@ -142711,6 +142722,7 @@
      "text": "Notebookcheck's 20-loop Wild Life stress test on four Snapdragon 8 Elite phones: Honor Magic7 Pro 129.7 best / 74.7 lowest / 96.0 mean fps (57.6 % stability); its mean was 74.0 % of its best loop, against 67.1 % for the Oppo Find N5, 65.8 % for the Galaxy S25 Ultra and 59.7 % for a reviewer's Fold 7 (as quoted in the verification note, row 23).",
      "label": "[8E]",
      "labels": [
+      "[F7-other]",
       "[8E]"
      ],
      "checked": "repo",
@@ -143326,7 +143338,7 @@
      "text": "A reviewer's Fold 7 (MyDrivers, 22 Jul 2025) ran the site's mixed battery tool at 300 nit from 100 to 20 %: 7 h 13 min 44 s on the cover screen against 5 h 53 min 18 s on the inner screen, about 1.89 W against 2.32 W (80 % of 17.07 Wh), so the inner screen costs about 0.43 W more.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "report",
@@ -143355,7 +143367,7 @@
      "text": "GSMArena's Active Use Score for the Fold 7 (2025 review): 11 h 44 min on the inner screen against 12 h 56 min on the cover screen, about 1.46 W against 1.32 W, so the inner screen costs about 0.14 W more in a mix of calls, web, video and games.",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[inferred]"
      ],
      "checked": "report",
@@ -143384,7 +143396,7 @@
      "text": "Notebookcheck's Wi-Fi web-surfing runtimes at about 150 cd/m²: Fold 7 14 h 15 min (about 1.20 W), Galaxy S25 Ultra 22 h 11 min (0.88 W), S25 Edge 17 h 54 min (0.85 W), S25 18 h 02 min (0.86 W): the Fold 7's larger inner screen costs about 0.33 W more than a same-chip slab phone at the same brightness. Only the Fold 7's 1.20 W was re-derived in the verification (power-budget-31).",
      "label": "[inferred]",
      "labels": [
-      "[F7]",
+      "[F7-other]",
       "[8E]",
       "[inferred]"
      ],
@@ -143494,9 +143506,9 @@
      "kind": "D",
      "line": 44,
      "text": "The note's lever \"play unfolded, about +1 W of budget against folded\" and its split \"4.5 W unfolded, 3.5 W folded\" are not supported: the note's verification found two reviewers who say an open Fold 7's heat stays in the camera half (163.com: the cover-screen half \"basically takes no part in heat dissipation\"; a thermal camera, \"minimal transference over to the left half\"), and no folded-against-unfolded test exists.",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "repo",
      "source": [
@@ -152441,7 +152453,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: a freeze fails the floor verdict",
-       "found_at_line": 107
+       "found_at_line": 109
       }
      ],
      "staged_as": [],
@@ -153354,7 +153366,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026: the kit's tests on Windows",
-       "found_at_line": 153
+       "found_at_line": 155
       }
      ],
      "staged_as": [],
@@ -153553,9 +153565,9 @@
      "kind": "D",
      "line": 20,
      "text": "A Banana contributor's Galaxy Z Fold 7 SM-F966W (Android 16, API 36, Adreno 830) reported 10.9 GiB of RAM and a 2184×1968 screen to Banana Native, with Turnip Mesa 26.2.3 as its driver (Pokopia work, PRs #216, #218 and #219, November 2026; PR descriptions read through the forge)",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "src",
      "source": [
@@ -155388,9 +155400,9 @@
      "kind": "D",
      "line": 23,
      "text": "PR #659 (merged 30 Nov 2026): on a Galaxy Z Fold 7 (a contributor's, driver not named, not the owner's phone) Ocarina's pipeline `4b2a10fa4db26f2e`, 1.2–2.2 s to make, was compiled again at every start, because background pipelines over 1 s waited for the 20 s cache save and Android's low-memory killer ended the game first; since #659 any graphics pipeline over 1 s except prewarm's asks for a save 3 s after the last one, and a request inside that window waits instead of being dropped",
-     "label": "[F7]",
+     "label": "[F7-other]",
      "labels": [
-      "[F7]"
+      "[F7-other]"
      ],
      "checked": "src",
      "source": [
@@ -158768,7 +158780,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 19
+       "found_at_line": 21
       }
      ],
      "staged_as": [
@@ -158876,7 +158888,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
-       "found_at_line": 98
+       "found_at_line": 100
       }
      ],
      "staged_as": [],
@@ -158890,7 +158902,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
-       "found_at_line": 597
+       "found_at_line": 599
       }
      ],
      "staged_as": [
@@ -158950,7 +158962,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 19
+       "found_at_line": 21
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -158976,7 +158988,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 19
+       "found_at_line": 21
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159004,7 +159016,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 19
+       "found_at_line": 21
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159030,7 +159042,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 19
+       "found_at_line": 21
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159056,7 +159068,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 19
+       "found_at_line": 21
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159082,7 +159094,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 19
+       "found_at_line": 21
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",

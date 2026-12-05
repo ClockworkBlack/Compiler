@@ -98,7 +98,7 @@ def label_of(cell: str) -> List[str]:
 
 
 # From the weakest footing to the firmest: a line that joins facts of several origins stands on its weakest.
-FIRMNESS = ("[lead]", "[inferred]", "[report]", "[vendor]", "[other]", "[8E]", "[doc]", "[F7]")
+FIRMNESS = ("[lead]", "[inferred]", "[report]", "[vendor]", "[other]", "[8E]", "[F7-other]", "[doc]", "[F7]")
 
 
 def weakest(labels: List[str]) -> str:

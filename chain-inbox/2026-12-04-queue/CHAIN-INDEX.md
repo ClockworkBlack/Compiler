@@ -162,7 +162,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** The queue of 4 December, staged for the chain
-- **Labels used:** [inferred]
+- **Labels used:** [F7] [F7-other] [8E] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** the summary of this folder's slice files (not in the chain yet)
 
@@ -722,7 +722,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-13-fold7-firmware-and-android-link10.md
 
 - **Title:** research/13-fold7-firmware-and-android, link 10: firmware files, support dates, One UI's layers and Samsung's SDK
-- **Labels used:** [F7] [doc] [report] [inferred]
+- **Labels used:** [F7-other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 10 sections read; staged 9 data, 2 logic, 0 open items (not in the chain yet)
 
@@ -778,7 +778,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link11.md
 
 - **Title:** research/adreno-830, link 11: observability nodes, power points, the wrapper's variables and DXVK 3's cache path
-- **Labels used:** [F7] [8E] [doc] [vendor] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [doc] [vendor] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 15 sections read; staged 16 data, 3 logic, 2 open items (not in the chain yet)
 
@@ -820,14 +820,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-adreno-830-link5.md
 
 - **Title:** research/adreno-830, link 5: the power note's corrections to the heat reports
-- **Labels used:** [F7] [doc]
+- **Labels used:** [F7-other] [doc]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 1 sections read; staged 3 data, 1 logic, 0 open items (not in the chain yet)
 
 ### research-fps-link10.md
 
 - **Title:** research/fps, link 10: day-one reads, charging, memory, process limits and the firmware
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 12 sections read; staged 27 data, 2 logic, 1 open items (not in the chain yet)
 
@@ -876,14 +876,14 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link5-01.md
 
 - **Title:** research/fps, link 5: the start-cool routine, the reviewers' throttling data and the watt budget
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 11 sections read; staged 15 data, 3 logic, 1 open items (not in the chain yet)
 
 ### research-fps-link5-02.md
 
 - **Title:** research/fps, link 5: telling heat from policy, posture, and the tools and open questions of a floor run
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [inferred]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 11 sections read; staged 15 data, 3 logic, 0 open items (not in the chain yet)
 
@@ -904,7 +904,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-fps-link8.md
 
 - **Title:** research/fps, link 8: GTA V Enhanced's first test and the launcher's helper memory
-- **Labels used:** [F7] [other] [doc] [report] [inferred]
+- **Labels used:** [F7-other] [other] [doc] [report] [inferred]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 4 sections read; staged 9 data, 2 logic, 1 open items (not in the chain yet)
 
@@ -939,7 +939,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### research-gamenative-link16.md
 
 - **Title:** research/gamenative, link 16: features, caches, help, branches and the track's short answer
-- **Labels used:** [F7] [other] [doc] [report] [inferred] [lead]
+- **Labels used:** [F7-other] [other] [doc] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 - **Staging for the chain:** 13 sections read; staged 8 data, 1 logic, 1 open items (not in the chain yet)
 

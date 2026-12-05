@@ -69,7 +69,7 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 | 16 | 89 | 78 · 10 · 1 | 2026-12-04-queue (50), 2026-12-04-queue-labels (36), 2026-12-04-merged-branches (2) | 56,344 B | - | D16.1, D16.2, D16.4, D16.5, D16.7, D16.8, D16.9, D16.10 … |
 | 17 | 160 | 130 · 27 · 3 | 2026-12-04-queue (120), 2026-12-04-queue-labels (40) | 56,333 B | 1 | D17.1, D17.2, D17.3, D17.5, D17.6, D17.7, D17.8, D17.9 … |
 | 18 | 422 | 349 · 56 · 17 | 2026-12-04-queue-labels (287), 2026-12-04-queue (114), 2026-12-04-gemini-research (7) | 56,324 B | 3 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
-| 19 | 558 | 484 · 53 · 21 | 2026-12-04-queue (521), 2026-12-04-queue-labels (36), 2026-12-04-gemini-measurement-gaps (1) | 56,359 B | 3 | D19.1, D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9 … |
+| 19 | 559 | 485 · 53 · 21 | 2026-12-04-queue (521), 2026-12-04-queue-labels (37), 2026-12-04-gemini-measurement-gaps (1) | 56,359 B | 3 | D19.1, D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9 … |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
 

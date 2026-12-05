@@ -32,7 +32,9 @@ Nothing here is in the chain or in `research/STATE.md`: folding in is the owner'
 | `expert/` (its top files) and `kit/` (`kit/gamenative`, `kit/wine`) | 11 | 27 | 18 | 2 | 1 | 5 | 10 | 3 |
 | **All** | **123** | **913** | **1,345** | **147** | **83** | **405** | **307** | **633** |
 
-By the weakest label of each data line: [doc] 563, [report] 160, [8E] 138, [other] 130, [inferred] 128, [lead] 81, [vendor] 81, [F7] 64.
+By the weakest label of each data line: [doc] 563, [report] 160, [8E] 138, [other] 130, [inferred] 128, [lead] 81, [vendor] 81, [F7] 43, [F7-other] 21.
+
+**The device labels follow the rule of 5 December 2026:** [F7] is the owner's phone only; another person's Fold 7 (a reviewer's unit, another owner's, a property dump, crowd figures) is [F7-other], with the line or its label saying whose; [8E] is another Snapdragon 8 Elite device that is not a Fold 7. This batch was staged before that rule, so on 5 December every data line with an [F7] label was read again: 56 rows here changed (45 from [F7] to [F7-other], NND3 split between the two, and 10 where another person's Fold 7 stood under an [8E] or [other] label alone: seven review-unit figures and three FauxVkDB rows). No [F7] line of this folder is another person's phone now.
 
 **How it was done.** The sections were cut into 49 packages by research folder and likely link. One agent per package read each section in full, searched the chain and every staged folder for what was already held, looked for each remaining fact's origin and staged it with one label, its check level, its source section and the chain lines it adds to or contests. After each wave the new lines were compared with each other and with every older staged line: 38 lines stand back for another line and 68 carry an overlap note. Five notes repeat the same sub-heading names under every chapter ("Takeaway", "Cited Findings", "Gaps"), so 106 rows and 109 data lines in 21 slices cite the chapter and name the sub-heading after it; cited by its own words, such a sub-heading opens the first chapter's. The session that ran the agents then read 23 data lines again at their origin, and all held:
 
@@ -99,6 +101,6 @@ Most important first inside each group. Each names the staged lines to read; [`.
 
 - **633 data lines were read only in their report.** Most outside pages (reviews, forum posts, release and issue pages) could not be opened from the session that ran this; each such line says `report` and still owes a reading at its source before it is folded in.
 - **No report was corrected.** 82 slices list 244 places where a report says what its source contradicts ("Corrections found"). Each needs its source read again before the report changes, then a row in `research/STALE-FIXED.md`.
-- **Nothing was run on the phone.** Every [F7] line is a reading of a stored log.
+- **Nothing was run on the phone.** Every [F7] line is a reading of the phone's stored logs and result files (TDD23 cites a log that is not stored, through a patch's description).
 - **TQD29 against D18.23** (v0.3.50 or v0.3.51) is undecided; one citation, "Levers" in `fps/notes/device-cooling-charging.md`, opens at the file's title.
 - **The 757 lines of the first batch that were read only in their report** are untouched: the judge's "faithful" verdict and the folding session still owe them.
