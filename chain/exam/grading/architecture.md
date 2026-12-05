@@ -149,7 +149,7 @@ Is Banana Native MIT code with one bundled GPL-3.0-or-later Ryujinx shader trans
 
 **Must have:**
 
-1. No: the Android app is GPL-3.0-or-later as a whole (its README and android/NOTICE.md). The Ryujinx translator is MIT; the GPL parts are the Eglantine-derived mesh translator file and Eden's frame generation.
+1. No: the Android app is GPL-3.0-or-later as a whole (its README.md; android/NOTICE.md gives the parts; corrected 5 Dec 2026, D18.37). The Ryujinx translator is MIT; the GPL parts are the Eglantine-derived mesh translator file and Eden's frame generation.
 2. Any APK with the on-device packer (libdmsh_xlate.so) is GPL 'whatever nxLsfg says', so -PnxLsfg=false does not give an MIT build, and F7 copies that packer byte for byte.
 3. The project does fork and sign Banana Native (F7, with the owner's key), so report 11 section 5's 'only GameNative' no longer holds. Each published F7 APK needs its Corresponding Source in the same release (upstream tag, picks, patches 0001-0015, build scripts and CI), with the notices kept; the review export is not enough.
 4. Open item 11 (LICENSES/, NOTICE.md, a source archive per APK) is still undone. No signing key has to be disclosed, because section 6's Installation Information covers User Products only [inferred]. *(Marked 5 Dec: see the last section.)*

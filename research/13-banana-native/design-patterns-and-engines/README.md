@@ -33,7 +33,7 @@ The shell should copy Banana Native's patterns, not its code. That means per-gam
 | Lead maintainer | moceure | Wick3dPhant0m from 30 Nov 2026; `git.eden-emu.dev/moceure/BananaNative` redirects once transferred | [doc] |
 | Signing key | — | v0.3.54 is "the last release signed with the current key"; the next release "installs once as a new app" | [doc] |
 | Scope | Switch 2 | "Switch 1 and 2 titles"; the default APK carries experimental profiles for 87 Switch titles from Peanuts Native 0.1.9 | [doc] |
-| Licence of the app | MIT code + GPL translator | "GPL-3.0-or-later as a whole (android/NOTICE.md)" | [doc] |
+| Licence of the app | MIT code + GPL translator | "GPL-3.0-or-later as a whole (android/NOTICE.md)" (the README's sentence, which links NOTICE.md; *corrected 5 Dec 2026*, 06 section 1) | [doc] |
 | Repo size | — | 2,049 commits, 62 branches, 43 tags, 37 releases, 153 open issues, 30 open PRs (fetch on 2 Dec 2026); a search snapshot the same day showed 2,100 commits and PR #812 merged 15:15 +01:00 | [doc] |
 | Ocarina (0400486024DEC000) | Experimental | Still Experimental on v2.0: about 30 fps in Kokiri Forest and 50 indoors, on both the system driver and Turnip (Adreno 840 phone) | [vendor] |
 

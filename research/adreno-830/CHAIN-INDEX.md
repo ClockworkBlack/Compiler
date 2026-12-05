@@ -3,9 +3,9 @@
 Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps this folder's research onto the chain of thought (`chain/`): for each file its sections and the chain lines that cite them. "not cited yet" marks a section no line cites, itself, above it or inside it: what is left to check and fold in (a fact may still be in the chain through another section or file). Look a line up with `python3 kit/f7.py chain show ID`; read a cited section with `chain read ID`; list a file's lines with `chain sources FILE [SECTION]`.
 
 - Files: 19; cited by the chain: 15; not cited: 4.
-- Sections: 425; in the chain: 153; not cited yet: 272.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 39 ready to fold in, 179 need a label first, 54 hold nothing to fold in.
-- Labels: [F7] this phone's own logs, [F7-other] another person's Fold 7 (saying whose), [8E] another Snapdragon 8 Elite device (not a Fold 7), [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
+- Sections: 426; in the chain: 152; not cited yet: 274.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research/adreno-830`): 40 ready to fold in, 180 need a label first, 54 hold nothing to fold in.
+- Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
 
@@ -19,7 +19,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** The Adreno 830 in the Fold 7: what it can use
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -82,7 +82,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/README.md
 
 - **Title:** Working notes behind the Adreno 830 report
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -95,7 +95,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/custom-drivers.md
 
 - **Title:** Custom Vulkan drivers for the Adreno 830 (Galaxy Z Fold 7): state on 3 December 2026
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -449,7 +449,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/translation-layers.md
 
 - **Title:** GameNative's graphics translation on the Adreno 830: DXVK, vkd3d-proton, Zink and the Vulkan wrapper
-- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -566,7 +566,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### notes/verification/silicon-architecture.verify.md
 
 - **Title:** Verification: Adreno 830 silicon and microarchitecture
-- **Labels used:** [F7] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [8E] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -574,7 +574,8 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 | Verdicts | D11.36, D11.52 |
 | Cross-note questions | D15.17, M15.11 |
 | · 1. V30's wave size: does Turnip Gen8 V30 allow 128 on A8xx, and is wave128 a correctness risk? | (by its parent section) |
-| · 2. UBWC 5 against "up to 6" in custom-drivers.md | (by its parent section) |
+| Re-read 5 Dec 2026 | **not cited yet** |
+| · 2. UBWC 5 against "up to 6" in custom-drivers.md | **not cited yet** |
 | Corrected statements for the final report | **not cited yet** |
 | Further findings the researcher missed | D11.46, D11.48, D12.20, D15.18, D17.15 |
 | Sources | **not cited yet** |

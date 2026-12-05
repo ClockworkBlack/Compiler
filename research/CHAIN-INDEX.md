@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 14; cited by the chain: 10; not cited: 4.
 - Sections: 245; in the chain: 93; not cited yet: 152.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 7 ready to fold in, 124 need a label first, 21 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue research`): 8 ready to fold in, 123 need a label first, 21 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 - This index covers the files directly in this folder; each subfolder has its own.
 
@@ -357,7 +357,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 | Section | Chain lines |
 |---|---|
-| Stale statements fixed on 4 December 2026: the staged lines that touch L11.3 and D10.51 | **not cited yet** |
+| Stale statements fixed on 5 December 2026: five chain lines read again at their sources | **not cited yet** |
 | Stale statements fixed on 4 December 2026: a freeze fails the floor verdict | **not cited yet** |
 | Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec | **not cited yet** |
 | Stale statements fixed on 3 December 2026: the kit's tests on Windows | **not cited yet** |

@@ -687,59 +687,121 @@
    "notes": []
   },
   {
-   "id": "SD1",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:15",
+   "id": "XD1",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:7",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SD2",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:16",
+   "id": "XD2",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:8",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD3",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:9",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD4",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:10",
    "ok": true,
    "problems": [],
    "notes": [
-    "touches L11.3: compare before folding in"
+    "touches D7.33: compare before folding in"
    ]
   },
   {
-   "id": "SD3",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:17",
+   "id": "XD5",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:11",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SD4",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:18",
+   "id": "XD6",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:12",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.33: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD7",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:13",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D18.27: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD8",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:14",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SD5",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:19",
+   "id": "XD9",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:15",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SD6",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:20",
+   "id": "XD10",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:16",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SD7",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:21",
+   "id": "XD11",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:17",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches C5.13: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD12",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:18",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SD8",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:22",
+   "id": "XD13",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:19",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD14",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:20",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD15",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:21",
+   "ok": true,
+   "problems": [],
+   "notes": []
+  },
+  {
+   "id": "XD16",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:22",
    "ok": true,
    "problems": [],
    "notes": [
@@ -747,474 +809,352 @@
    ]
   },
   {
-   "id": "SD9",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:23",
+   "id": "XD17",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:23",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SD10",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:24",
-   "ok": true,
-   "problems": [],
-   "notes": [
-    "touches D10.51, D5.49, O10.9: compare before folding in"
-   ]
-  },
-  {
-   "id": "SL1",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:30",
+   "id": "XD18",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:24",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SL2",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:31",
+   "id": "XD19",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:25",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SL3",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:32",
+   "id": "XD20",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:26",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SL4",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:33",
+   "id": "XD21",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:27",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SL5",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:34",
+   "id": "XD22",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:28",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SL6",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:35",
+   "id": "XD23",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:29",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "SC1",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:41",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "SC2",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:42",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "SC3",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:43",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "SC4",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:44",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "SO1",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:52",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "SO2",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:53",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "SO3",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:54",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "SO4",
-   "where": "chain-inbox/2026-12-04-sonnet-max-research-village-encoder/README.md:55",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KD1",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:11",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KD2",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:12",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KD3",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:13",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KD4",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:14",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KD5",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:15",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KD6",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:16",
+   "id": "XD24",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:30",
    "ok": true,
    "problems": [],
    "notes": [
-    "touches L11.3: compare before folding in"
+    "touches D7.37: compare before folding in"
    ]
   },
   {
-   "id": "KD7",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:17",
+   "id": "XD25",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:31",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D7.14: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD26",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:32",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD27",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:33",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "touches D5.8: compare before folding in"
+   ]
+  },
+  {
+   "id": "XD28",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:34",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD8",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:18",
+   "id": "XD29",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:35",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD9",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:19",
+   "id": "XD30",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:36",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD10",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:20",
+   "id": "XD31",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md:37",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD11",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:21",
+   "id": "XL1",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:9",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD12",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:22",
+   "id": "XL2",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:10",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD13",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:28",
+   "id": "XL3",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:11",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD14",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:29",
+   "id": "XL4",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:12",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD15",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:30",
+   "id": "XL5",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:13",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD16",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:31",
+   "id": "XL6",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:14",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD17",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:32",
+   "id": "XL7",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:15",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KD18",
-   "where": "chain-inbox/2026-12-05-predictive-models/data.md:33",
+   "id": "XL8",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:16",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL1",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:9",
+   "id": "XL9",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:17",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL2",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:10",
+   "id": "XL10",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:18",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL3",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:11",
+   "id": "XL11",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:19",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL4",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:12",
+   "id": "XL12",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:20",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL5",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:13",
+   "id": "XL13",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:21",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL6",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:14",
+   "id": "XL14",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:22",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL7",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:15",
+   "id": "XL15",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:23",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL8",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:16",
+   "id": "XL16",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:24",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL9",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:22",
+   "id": "XL17",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:25",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL10",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:23",
+   "id": "XL18",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:26",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL11",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:24",
+   "id": "XC1",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:32",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL12",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:25",
+   "id": "XC2",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:33",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL13",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:26",
+   "id": "XC3",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:34",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL14",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:27",
+   "id": "XC4",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:35",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL15",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:33",
+   "id": "XC5",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:36",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KL16",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:34",
+   "id": "XC6",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/logic-and-conclusions.md:37",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KC1",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:40",
+   "id": "XO1",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:7",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KC2",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:41",
+   "id": "XO2",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:8",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KC3",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:42",
+   "id": "XO3",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:9",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KC4",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:43",
+   "id": "XO4",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:10",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KC5",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:44",
+   "id": "XO5",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:11",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KC6",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:45",
+   "id": "XO6",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:12",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KC7",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:46",
+   "id": "XO7",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:13",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KC8",
-   "where": "chain-inbox/2026-12-05-predictive-models/logic-and-conclusions.md:47",
+   "id": "XO8",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:14",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KO1",
-   "where": "chain-inbox/2026-12-05-predictive-models/open.md:7",
+   "id": "XO9",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:15",
    "ok": true,
    "problems": [],
    "notes": []
   },
   {
-   "id": "KO2",
-   "where": "chain-inbox/2026-12-05-predictive-models/open.md:8",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KO3",
-   "where": "chain-inbox/2026-12-05-predictive-models/open.md:9",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KO4",
-   "where": "chain-inbox/2026-12-05-predictive-models/open.md:10",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KO5",
-   "where": "chain-inbox/2026-12-05-predictive-models/open.md:11",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KO6",
-   "where": "chain-inbox/2026-12-05-predictive-models/open.md:12",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KO7",
-   "where": "chain-inbox/2026-12-05-predictive-models/open.md:13",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KO8",
-   "where": "chain-inbox/2026-12-05-predictive-models/open.md:14",
-   "ok": true,
-   "problems": [],
-   "notes": []
-  },
-  {
-   "id": "KO9",
-   "where": "chain-inbox/2026-12-05-predictive-models/open.md:15",
+   "id": "XO10",
+   "where": "chain-inbox/2026-12-05-expert-measurement-gaps/open.md:16",
    "ok": true,
    "problems": [],
    "notes": []
@@ -1432,8 +1372,8 @@
  ],
  "queue": {
   "research": {
-   "ready": 7,
-   "needs a label": 124,
+   "ready": 8,
+   "needs a label": 123,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -1486,9 +1426,14 @@
    "needs a label": 6,
    "nothing to fold in": 3
   },
+  "research/14-expert-measurement-gaps": {
+   "ready": 8,
+   "needs a label": 10,
+   "nothing to fold in": 4
+  },
   "research/adreno-830": {
-   "ready": 39,
-   "needs a label": 179,
+   "ready": 40,
+   "needs a label": 180,
    "nothing to fold in": 54
   },
   "research/fps": {
@@ -1556,15 +1501,10 @@
    "needs a label": 1,
    "nothing to fold in": 0
   },
-  "chain-inbox/2026-12-04-sonnet-max-research-village-encoder": {
-   "ready": 1,
-   "needs a label": 6,
-   "nothing to fold in": 1
-  },
-  "chain-inbox/2026-12-05-predictive-models": {
-   "ready": 5,
-   "needs a label": 7,
-   "nothing to fold in": 1
+  "chain-inbox/2026-12-05-expert-measurement-gaps": {
+   "ready": 2,
+   "needs a label": 2,
+   "nothing to fold in": 2
   },
   "chain-inbox/pool": {
    "ready": 0,

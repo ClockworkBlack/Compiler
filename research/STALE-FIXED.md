@@ -218,6 +218,18 @@ The audit of `chain-inbox/` flagged SD2 (touches L11.3) and SD8 (touches D10.51)
 | the same file (SO4) | Dense views "within about 8 % of the top" of the predicted 38–45 ms counted as held | A near miss, 8 % over |
 | `chain-inbox/2026-12-04-fold7-runs/logic-and-conclusions.md` (RL5; the L11.3 row) | "the cool measurement (48.5) confirms: the scaling by clock holds"; L11.3 "**Confirmed**" | Holds to within a few per cent, short of the full step; L11.3 close, not confirmed: 48.6 ms against 38–45 |
 
+## Stale statements fixed on 5 December 2026: five chain lines read again at their sources
+
+Each was read again at its own source on 5 Dec 2026 (Banners-Turnip's A8xx branch, FEX's tags, Mesa's `staging/26.3`, DXVK's tags v2.5 to v3.2, Banana Native v0.3.54).
+
+| File | Said | Now |
+|---|---|---|
+| `chain/12-turnip-and-driver-loading.md` (D12.22), `chain/15-vkd3d-proton.md` (D15.17), `research/adreno-830/README.md` (section 2, "That setting gives wrong results"), `research/adreno-830/notes/verification/silicon-architecture.verify.md` ("Correctness"), `research/turnip-adreno830/03-community-builds.md` (section 4) | Banners' 660-test result came from an unnamed Adreno 830 [report]; with the fix "31 still fail" | An AYANEO Pocket FIT Elite (8 Elite, Android 16, GPU at 1,100 MHz) [8E]; the 660 were picked from tests failing on Banners' drivers and passing on Qualcomm's; with Mesa's value 629 pass, 20 fail (as on Mesa's own driver), 11 not supported |
+| `chain/13-wine-proton-fex.md` (D13.18), `research/13-wine-proton/02-open-questions-answered.md` (question 17 and section 17) | FEX-2612 is not out | True of 2 Dec only: FEX-2612 was tagged on 4 Dec 2026, 22:23 UTC |
+| `chain/12-turnip-and-driver-loading.md` (D12.66), `research/adreno-830/notes/verification/custom-drivers.verify.md` (item 7), `research/turnip-adreno830/01-upstream-mesa.md` (row "11–21 Nov") | The 26.3.2 wait_any repair is staged as `9a9055f5` (and the other picks as `b435aa22`, `aeb93095`, `5aa28548`) | `staging/26.3` was rebuilt on 4 Dec: the repair is `35b851c`, still from main's `baa85bd`; the others `414f1de`, `ab82c1b`, `78bf8bc`. 26.3.2 is still untagged |
+| `chain/14-dxvk.md` (D14.41), `research/upstream-dxvk/04-command-stream-context-and-submission.md` (section 5), `05-memory-resources-and-synchronization.md` | From 2.5, over four times 48 MiB in flight stalls the game until the GPU catches up | Three times (144 MiB) in 2.5 to 3.1.1, four times (192 MiB) from 3.2 (`97a20610`); it counts only earlier submissions' unfinished memory and waits until that is back to the limit, not for an idle GPU |
+| `chain/18-banana-native.md` (D18.37), `chain/exam/grading/architecture.md` (question on the licence), `research/13-banana-native/design-patterns-and-engines/README.md` (licence row) | "The Android app is GPL-3.0-or-later as a whole" is in its README and `android/NOTICE.md` | Only in `README.md` (line 119); `NOTICE.md` says the same of each APK with frame generation or the packer and of every `libnxhost.so`, in other words |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.
