@@ -35,7 +35,7 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from . import judge, observe
+from . import judge, leftout, observe
 from .chain import LABELS, Chain
 from .chainindex import NEEDS_LABEL, READY, Index, folders, posix
 
@@ -50,8 +50,9 @@ RUNS_A_DAY = 4             # the workflow's schedule: every six hours
 CLAIM_DAYS = 3             # a Claude session's claim lapses after this many days with no lines
 STATE = "chain-inbox/judge/stager.json"
 GOLDEN = "kit/judge/golden/stager.json"
-PROMPT_VERSION = "s3"          # s1 (4 Dec): 36 % of the first slice's lines were lists, failed "one fact";
-                               # s3 (5 Dec): [F7] the owner's phone only, [F7-other] another person's Fold 7
+PROMPT_VERSION = "s4"          # s1 (4 Dec): 36 % of the first slice's lines were lists, failed "one fact";
+                               # s3 (5 Dec): [F7] the owner's phone only, [F7-other] another person's Fold 7;
+                               # s4 (5 Dec): each section also lists what it left out and why (kit/f7kit/leftout.py)
 
 RULES = """You prepare research notes for a project's chain of evidence about running games on the owner's Galaxy \
 Z Fold 7 phone. Do not use any tool and do not open any file: everything you need is in this message. Reply with \
@@ -71,10 +72,14 @@ else's report or test; [inferred] worked out, not measured; [lead] unchecked; "-
 data (start it with "- ");
 - leave out plans, advice, instructions and opinions; a section may give no line;
 - "checked": "quoted from the source" only when the section quotes the log or source line itself, else "read in \
-the report only".
+the report only";
+- in "left_out", list every fact, figure or claim of the section you did not stage, at most 25 words each, with \
+"why": "plan or advice", "opinion", "already known (ID)" naming the known line, "not about running games on the \
+phone", "list item not needed", "personal detail" (then do not repeat the detail), "no source given", or "other: " \
+and a few words. Leave it empty only when the section holds nothing you did not stage.
 
-Reply as: {"sections":[{"ref":"S1","lines":[{"data":"...","label":"[F7]","checked":"read in the report only"}]}]} \
-with one entry per section.
+Reply as: {"sections":[{"ref":"S1","lines":[{"data":"...","label":"[F7]","checked":"read in the report only"}],\
+"left_out":[{"fact":"...","why":"already known (D5.3)"}]}]} with one entry per section.
 
 Sections:
 """
@@ -111,7 +116,10 @@ def known_lines(chain: Chain, staged: List[Tuple[str, str]], text: str) -> List[
 
 # ── the model's lines ───────────────────────────────────────────────────────
 
-def check_lines(obj: Dict, refs: List[str]) -> Dict[str, List[Dict]]:
+def check_lines(obj: Dict, refs: List[str], left: Optional[Dict[str, Optional[List[Dict]]]] = None,
+                cut: Optional[Dict[str, List[str]]] = None) -> Dict[str, List[Dict]]:
+    """{ref: [line]}; `left` gets each section's left-out facts (None: not reported), `cut` the lines cut to 400
+    characters, as written before the cut."""
     secs = obj.get("sections")
     if not isinstance(secs, list):
         raise judge.ReplyError("schema", "no 'sections' list")
@@ -120,6 +128,10 @@ def check_lines(obj: Dict, refs: List[str]) -> Dict[str, List[Dict]]:
         if not isinstance(s, dict) or s.get("ref") not in refs:
             continue
         lines = []
+        if left is not None:
+            left[s["ref"]] = leftout.parse(s)
+        if cut is not None:
+            cut[s["ref"]] = []
         for l in s.get("lines") or []:
             if not isinstance(l, dict) or not isinstance(l.get("data"), str) or not l["data"].strip():
                 raise judge.ReplyError("schema", f"{s['ref']}: a line without data")
@@ -128,7 +140,10 @@ def check_lines(obj: Dict, refs: List[str]) -> Dict[str, List[Dict]]:
                 label = "—"
             elif label not in LABELS:
                 raise judge.ReplyError("schema", f"{s['ref']}: label {label!r}")
-            data = judge.scrub(l["data"].strip().replace("|", "/"))[:400]
+            data = judge.scrub(l["data"].strip().replace("|", "/"))
+            if len(data) > 400 and cut is not None:
+                cut[s["ref"]].append(data)
+            data = data[:400]
             if label == "—" and not data.startswith("—"):
                 data = "— " + data.lstrip("-– ")
             checked = str(l.get("checked", "read in the report only"))
@@ -154,9 +169,10 @@ def planned_sections(sections: List[Dict]) -> List[Tuple[int, int]]:
 
 
 def write_lines(sections: List[Dict], backend, log: judge.Log, budget: judge.Budget, timeout: float,
-                kind: str, out: Optional[Dict[str, List[Dict]]] = None) -> Dict[str, List[Dict]]:
+                kind: str, out: Optional[Dict[str, List[Dict]]] = None, where: str = "") -> Dict[str, List[Dict]]:
     """{section ref: [line]} for the sections; a batch that fails twice gives its sections no lines (recorded).
-    `out`, when given, fills as the answers come, so a stop keeps every line already paid for."""
+    `out`, when given, fills as the answers come, so a stop keeps every line already paid for. Every answer, and
+    every failed one, goes to chain-inbox/judge/log/left-out/ with what the stager left out (`where`: the slice)."""
     out = {} if out is None else out
     for start in range(0, len(sections), PER_CALL):
         batch = sections[start:start + PER_CALL]
@@ -170,13 +186,24 @@ def write_lines(sections: List[Dict], backend, log: judge.Log, budget: judge.Bud
             log.n_calls += 1
             status, problem = "ok", ""
             got: Dict[str, List[Dict]] = {}
+            left: Dict[str, Optional[List[Dict]]] = {}
+            cut: Dict[str, List[str]] = {}
             if not reply.ok:
                 status, problem = reply.error, reply.message
             else:
                 try:
-                    got = check_lines(judge.extract_json(reply.text), refs)
+                    got = check_lines(judge.extract_json(reply.text), refs, left, cut)
                 except judge.ReplyError as e:
                     status, problem = e.kind, str(e)
+            for sec in batch:
+                if status == "ok":
+                    rec_l = leftout.answered(log, kind, where, sec, len(got.get(sec["ref"], [])),
+                                             left.get(sec["ref"]), cut.get(sec["ref"], []), log.n_calls, reply.model)
+                else:
+                    rec_l = leftout.no_answer(log, kind, where, sec, log.n_calls, reply.model,
+                                              f"{status}: {problem}" + (" (retried)" if attempt else ""),
+                                              reply.text or "")
+                leftout.record(log.dir.parent.parent, rec_l)
             rec = {"run": log.run_id, "call": log.n_calls, "at": judge.now(), "kind": kind, "job": budget.job(),
                    "prompt_version": PROMPT_VERSION, "prompt_chars": len(prompt),
                    "reply_chars": len(reply.text or ""), "items": refs, "status": status, "retry": attempt,
@@ -256,7 +283,8 @@ def run_gate(root: Path, chain: Chain, backend, log, budget, timeout) -> Dict:
     if meter is not None:
         meter.start("stager-gate", "the stager's gate", meter.project(planned_sections(sections), "stager"),
                     len(sections), "sections")
-    res = gate_score(golden, write_lines(sections, backend, log, budget, timeout, "stager golden"))
+    res = gate_score(golden, write_lines(sections, backend, log, budget, timeout, "stager golden",
+                                         where=leftout.GATE))
     if meter is not None:
         meter.finish(f"{res['found']} of {res['expected']} expected lines found: the gate "
                      f"{'passed' if res['gate'] else 'failed'}")
@@ -544,7 +572,7 @@ def stage_one(root: Path, chain: Chain, backend, log, budget, timeout, state: Di
                     len(todo), "sections")
     stop: Optional[Exception] = None
     try:
-        write_lines(todo, backend, log, budget, timeout, "stager slice", out=lines)
+        write_lines(todo, backend, log, budget, timeout, "stager slice", out=lines, where=name)
     except judge.Stop as e:              # this slice over its projection, or the run's budget or quota
         stop = e
     aside = isinstance(stop, observe.Overrun)
@@ -683,6 +711,7 @@ def run(root: Path, backend, model: str, run_id: str, budget: judge.Budget, slic
     save_state(root, state)
     record["backlog"] = {"sections": n_left, "per_day": per_day, "days": days}
     log.save_run(record)
+    leftout.write(root)
     judge.write_report(root, log)
     meter.close(record["stopped"], step_summary(record))
     return record

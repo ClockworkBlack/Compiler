@@ -603,7 +603,8 @@ class StagerTest(Sandbox):
                               "label": e["label"] if expected_ok else "[lead]"} for e in g["expected"]]
                 else:
                     lines = [{"data": f"A figure of 41.5 °C from {s['heading']}", "label": "[F7]"}]
-                out.append({"ref": s["ref"], "lines": lines})
+                out.append({"ref": s["ref"], "lines": lines,
+                            "left_out": [{"fact": "Thermal status 2 came after 9 minutes", "why": "already known (D5.2)"}]})
             return judge.Reply(text=json.dumps({"sections": out}), model="fake", input_tokens=10, output_tokens=5)
         fb = judge.FakeBackend()
         fb.call = call
@@ -618,6 +619,47 @@ class StagerTest(Sandbox):
             self.stager.check_lines({"sections": [{"ref": "S1", "lines": [{"data": "x", "label": "[F8]"}]}]}, ["S1"])
         with self.assertRaises(judge.ReplyError):
             self.stager.check_lines({"sections": []}, ["S1"])
+
+    def test_what_the_stager_left_out_is_logged_and_shown(self):
+        from f7kit import leftout, schemas
+        rec = self.stager.run(self.tmp, self.answer(), "fake", "s1", judge.Budget(), slices=1, chain=CHAIN)
+        name = rec["slices"][0]["slice"]
+        recs = leftout.read(self.tmp)
+        self.assertEqual({r["where"] for r in recs}, {leftout.GATE, name})
+        self.assertTrue(all(r["reported"] and r["left_out"][0]["why"] == "already known (D5.2)" for r in recs))
+        d = self.tmp / leftout.DIR
+        page = (d / f"{name}.md").read_text(encoding="utf-8")
+        self.assertIn("Left out: Thermal status 2 came after 9 minutes", page)
+        readme = (d / "README.md").read_text(encoding="utf-8")
+        self.assertIn("- already known: ", readme)
+        self.assertTrue((d / "stager-gate.md").is_file())
+        shutil.copytree(ROOT / schemas.SCHEMAS, self.tmp / schemas.SCHEMAS, dirs_exist_ok=True)
+        self.assertEqual(schemas.validate_all(self.tmp).get("chain-inbox/judge/log/left-out/left-out.jsonl"), [])
+
+    def test_a_reply_without_a_left_out_list_or_with_a_bad_one_is_kept_in_the_open(self):
+        from f7kit import leftout
+        left, cut = {}, {}
+        long = "a 41.5 °C reading " * 30
+        got = self.stager.check_lines({"sections": [{"ref": "S1", "lines": [{"data": long, "label": "[F7]"}]},
+                                                    {"ref": "S2", "lines": [], "left_out": ["a plan", {"x": 1}]}]},
+                                      ["S1", "S2"], left, cut)
+        self.assertEqual(len(got["S1"][0]["data"]), 400)
+        self.assertEqual(cut["S1"], [long.strip()])
+        self.assertIsNone(left["S1"])                                     # not reported
+        self.assertEqual(left["S2"], [{"fact": "a plan", "why": ""}])     # a malformed entry dropped
+        self.assertEqual(leftout.reason_of("Already known (D5.3)"), "already known")
+        self.assertEqual(leftout.reason_of("because"), "other")
+        # a reply that fails the check is kept as received, and a later answer replaces it on the page
+        sec = {"ref": "S1", "file": "research/x.md", "heading": "H", "key": "research/x.md#H"}
+        log = judge.Log(self.tmp, "r", "fake", self.stager.PROMPT_VERSION)
+        leftout.record(self.tmp, leftout.no_answer(log, "stager slice", "sl", sec, 1, "m", "schema: bad", "{oops"))
+        page = (self.tmp / leftout.DIR / "sl.md")
+        leftout.write(self.tmp)
+        self.assertIn("{oops", page.read_text(encoding="utf-8"))
+        leftout.record(self.tmp, leftout.answered(log, "stager slice", "sl", sec, 1, [], [], 2, "m"))
+        leftout.write(self.tmp)
+        self.assertNotIn("{oops", page.read_text(encoding="utf-8"))
+        self.assertIn("Left out: nothing, says the stager", page.read_text(encoding="utf-8"))
 
     def test_the_gate_matches_label_and_figure(self):
         golden = [{"ref": "G1", "expected": [{"label": "[F7]", "figures": ["4421"], "words": []},
