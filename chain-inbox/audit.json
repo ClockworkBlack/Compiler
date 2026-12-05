@@ -2027,6 +2027,23 @@
    ]
   },
   {
+   "id": "TD1",
+   "where": "chain-inbox/2026-12-05-probe-tiles/README.md:11",
+   "ok": true,
+   "problems": [],
+   "notes": [
+    "no link named",
+    "touches C15.1, C15.5, L14.18, O12.1: compare before folding in"
+   ],
+   "checks": [
+    {
+     "check": "V15",
+     "status": "pass",
+     "says": "holds"
+    }
+   ]
+  },
+  {
    "id": "PD1",
    "where": "chain-inbox/pool/README.md:7",
    "ok": true,
@@ -2240,7 +2257,7 @@
  "queue": {
   "research": {
    "ready": 8,
-   "needs a label": 126,
+   "needs a label": 127,
    "nothing to fold in": 21
   },
   "kit/wine": {
@@ -2376,6 +2393,11 @@
   "chain-inbox/2026-12-05-kit-caps": {
    "ready": 1,
    "needs a label": 1,
+   "nothing to fold in": 0
+  },
+  "chain-inbox/2026-12-05-probe-tiles": {
+   "ready": 1,
+   "needs a label": 0,
    "nothing to fold in": 0
   },
   "chain-inbox/pool": {
@@ -2591,20 +2613,21 @@
   {
    "id": "V15",
    "status": "pass",
-   "kind": "code",
+   "kind": "probe",
    "guards": [
     "GD7",
     "GL5",
     "GO3",
+    "TD1",
     "STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped)"
    ],
    "against": [
     "C15.1",
     "L14.18"
    ],
-   "claim": "The DirectX 12 probe creates a reserved buffer and a reserved texture and never maps a tile: no UpdateTileMappings, CopyTileMappings or GetResourceTiling, so 'tiled texture: ok' means created",
-   "evidence": "kit/wine/tools/d3d12probe/f7d3d12probe.c",
-   "detail": "2 reserved resources created; tile calls: none"
+   "claim": "The DirectX 12 probe's run of 2 Dec created a reserved buffer and a reserved texture and mapped no tile: its output has no tile test, so 'tiled texture: ok' meant created. From 5 Dec the probe maps a tile of each (UpdateTileMappings), writes and reads it back, reads an unmapped tile beside it, and prints a 'Tile mapping' line in its summary; no run of it is recorded yet",
+   "evidence": "kit/wine/results/2026-12-02-d3d12-probe-1.txt; kit/wine/tools/d3d12probe/f7d3d12probe.c",
+   "detail": "2 Dec run: no tile test; the probe maps tiles 3 times and reads an unmapped one"
   },
   {
    "id": "V16",

@@ -2,6 +2,12 @@
 
 Moved out of [STATE.md](STATE.md) on 3 December 2026, so that the page every session loads stays short. When a session corrects a stale statement anywhere in the repository, it adds a row to the newest table here, in the same commit (CLAUDE.md, "Keep the memory current"). Where an earlier report's claim is overturned, the [corrections log](../README.md#corrections-log) gets a row too. Newest table first.
 
+## Stale statements fixed on 5 December 2026: the probe's tiled line
+
+| File | Said | Now |
+|---|---|---|
+| `kit/wine/tools/d3d12probe/f7d3d12probe.c` (the summary) and its `README.md` (Reading the summary); `kit/wine/ENHANCED.md` (step 2, the must lines) | "Tiled texture: works"; a driver passes on its tiled buffer and texture lines | The line read "works" when the texture was only created. It now reads "Tiled texture created: yes", and a new tile test prints "Tile mapping: works" only when a mapped tile reads back what was written and an unmapped one reads zeros; that line is the tiled must line (staged TD1; check V15) |
+
 ## Stale statements fixed on 5 December 2026: the kit's CPU pass mark
 
 The grading of 4 Dec ([03](../audit/2026-12-04-grading/03-platform-heat-measurement.md), P1 and its fix list, item 1) showed from run E that the caps follow the app's load as well as heat, so no CPU pair is a pass mark. The kit's code changed with these pages; the chain's lines wait in [chain-inbox/2026-12-05-kit-caps/](../chain-inbox/2026-12-05-kit-caps/README.md) (KD1, KC1; check V10).

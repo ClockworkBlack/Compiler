@@ -2,8 +2,8 @@
 
 Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by hand. It runs with no AI: fixed checks on every staged line in `chain-inbox/` before any is folded into `chain/`. A line that passes is well formed, not proven true: folding in still means reading it at its source.
 
-- Staged lines: 262; pass: 262; fail: 0.
-- Lines that touch an existing chain line (compare them first): 60.
+- Staged lines: 263; pass: 263; fail: 0.
+- Lines that touch an existing chain line (compare them first): 61.
 - Checks: a unique ID in the inbox's form; a label on every data line; every relative link opens; every chain ID named exists; no time zone, local clock time, e-mail address, home path or serial.
 
 ## Touches the chain
@@ -70,6 +70,7 @@ Written by `python3 kit/f7.py chain prep` (or `chain audit`); do not edit by han
 | ED71 | `chain-inbox/2026-12-05-exam/README.md:81` | touches D10.11: compare before folding in |
 | ED72 | `chain-inbox/2026-12-05-exam/README.md:82` | touches D5.13, D5.50: compare before folding in |
 | KD1 | `chain-inbox/2026-12-05-kit-caps/README.md:11` | touches D5.43: compare before folding in |
+| TD1 | `chain-inbox/2026-12-05-probe-tiles/README.md:11` | no link named; touches C15.1, C15.5, L14.18, O12.1: compare before folding in |
 
 ## Checks against the evidence (`chain verify`)
 
@@ -92,7 +93,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 | V12 | pass | GD8 | - | B's spread twice A's: 'B wins' |
 | V13 | pass | GD9 | - | cmd_report calls summarise_dir(args.run_dir); summarise_dir reads overruns only from extra |
 | V14 | pass | GD10 | - | _now() wrote the offset +14:00 in a zone 14 hours ahead |
-| V15 | pass | GD7, GL5, GO3, STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped) | C15.1, L14.18 | 2 reserved resources created; tile calls: none |
+| V15 | pass | GD7, GL5, GO3, TD1, STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped) | C15.1, L14.18 | 2 Dec run: no tile test; the probe maps tiles 3 times and reads an unmapped one |
 | V16 | pass | C5.3, D16.32, STATE: GameNative F7 patches (0001's heat step at 0.80, 13 Kotlin tests) | - | THERMAL_STEP_HEADROOM 0.80; 13 tests |
 | V17 | pass | C6.4, L5.11, D6.23, STATE: Banana Native F7 build 4 (0.85; Automatic settings off by default) | - | as stated |
 | V20 | pass | STATE: GameNative F7 patches (the range) | - | the folder holds 0001–0006; STATE.md says 0001–0006 |
@@ -105,7 +106,7 @@ Guards: the lines the evidence must keep true. Contradicts: the lines it shows w
 
 Staged lines, by what the evidence says of them:
 - wrong as written (fold in the correction, not the line): RD43, RL1, RL2, RC4;
-- held: RD32, RL5, GD4, GD5, GD6, GD7, GD8, GD9, GD10, GD12, GL2, GL3, GL4, GL5, GL6, GO3, KD1, KC1;
+- held: RD32, RL5, GD4, GD5, GD6, GD7, GD8, GD9, GD10, GD12, GL2, GL3, GL4, GL5, GL6, GO3, KD1, KC1, TD1;
 - unproven while their check fails or cannot run: GD1, GD2, GL1, MD3.
 
 ## Local clock times (allowed alone; never beside a public CI time)
@@ -116,7 +117,7 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 
 | Folder | Ready | Needs a label | Nothing |
 |---|---|---|---|
-| research | 8 | 126 | 21 |
+| research | 8 | 127 | 21 |
 | kit/wine | 0 | 3 | 0 |
 | kit/gamenative | 0 | 3 | 0 |
 | kit/manifests | 0 | 0 | 0 |
@@ -144,5 +145,6 @@ RD4 (`chain-inbox/2026-12-04-fold7-runs/data.md:14`), RD6 (`chain-inbox/2026-12-
 | chain-inbox/2026-12-04-merged-branches | 1 | 1 | 0 |
 | chain-inbox/2026-12-05-exam | 2 | 0 | 0 |
 | chain-inbox/2026-12-05-kit-caps | 1 | 1 | 0 |
+| chain-inbox/2026-12-05-probe-tiles | 1 | 0 | 0 |
 | chain-inbox/pool | 0 | 0 | 0 |
-| all | 1550 | 900 | 220 |
+| all | 1551 | 901 | 220 |

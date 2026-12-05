@@ -453,16 +453,32 @@ def _v14(ctx: Ctx):
     return stamp.endswith("+14:00"), f"_now() wrote the offset {stamp[-6:]} in a zone 14 hours ahead"
 
 
-@check("V15", ["GD7", "GL5", "GO3", "STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped)"],
-       "The DirectX 12 probe creates a reserved buffer and a reserved texture and never maps a tile: no "
-       "UpdateTileMappings, CopyTileMappings or GetResourceTiling, so 'tiled texture: ok' means created",
-       "kit/wine/tools/d3d12probe/f7d3d12probe.c", "code",
+@check("V15", ["GD7", "GL5", "GO3", "TD1", "STATE: GTA V Enhanced (its row: tiled resources created, no tile mapped)"],
+       "The DirectX 12 probe's run of 2 Dec created a reserved buffer and a reserved texture and mapped no tile: its "
+       "output has no tile test, so 'tiled texture: ok' meant created. From 5 Dec the probe maps a tile of each "
+       "(UpdateTileMappings), writes and reads it back, reads an unmapped tile beside it, and prints a 'Tile "
+       "mapping' line in its summary; no run of it is recorded yet",
+       "kit/wine/results/2026-12-02-d3d12-probe-1.txt; kit/wine/tools/d3d12probe/f7d3d12probe.c", "probe",
        against=["C15.1", "L14.18"])
 def _v15(ctx: Ctx):
+    result = ctx.text(PROBE)
     src = ctx.text("kit/wine/tools/d3d12probe/f7d3d12probe.c")
-    creates = len(re.findall(r"DEV_CreateReservedResource\(\s*device", src))
-    maps = [w for w in ("UpdateTileMappings", "CopyTileMappings", "GetResourceTiling") if w in src]
-    return creates == 2 and not maps, f"{creates} reserved resources created; tile calls: {maps or 'none'}"
+    bad = []
+    if "Tile test" in result or "Tile mapping" in result:
+        bad.append("the 2 Dec result has a tile test")
+    if "tiled texture: ok" not in result:
+        bad.append("the 2 Dec result lacks 'tiled texture: ok'")
+    # UpdateTileMappings is ID3D12CommandQueue method 8, called through map_tiles
+    maps = len(re.findall(r"\bmap_tiles\(\s*queue", src))
+    if maps < 3 or not re.search(r"METHOD\(\s*queue,\s*8,", src):
+        bad.append(f"the probe maps tiles {maps} times through UpdateTileMappings (method 8)")
+    if '"Tile mapping: works' not in src or "is_zero( words + TILE_BYTES / 4" not in src:
+        bad.append("no 'Tile mapping' summary line or no unmapped-tile read")
+    runs = sorted(p.name for p in (ctx.root / "kit/wine/results").glob("*probe*.txt")
+                  if "Tile mapping" in p.read_text(encoding="utf-8", errors="replace"))
+    if runs:
+        bad.append(f"a run with a tile test is recorded ({', '.join(runs)}): read it and update the lines")
+    return not bad, "; ".join(bad) or f"2 Dec run: no tile test; the probe maps tiles {maps} times and reads an unmapped one"
 
 
 @check("V16", ["C5.3", "D16.32", "STATE: GameNative F7 patches (0001's heat step at 0.80, 13 Kotlin tests)"],
