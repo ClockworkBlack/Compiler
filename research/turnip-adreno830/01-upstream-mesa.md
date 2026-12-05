@@ -42,7 +42,7 @@ From `src/freedreno/common/freedreno_devices.py` in `main`:
 
 | Setting | A830 value | What it means |
 |---|---|---|
-| Chip IDs | `0x44050001` (KGSL, your phone's kernel), `0xffff44050000` and `0xffff44050001` (Linux msm), `0x44050100` (A831, KGSL) | Turnip recognises the A830 by the number Samsung's kernel reports. Another owner's Fold 7 (SM-F966U) report on FauxVkDB sits under GPU ID `5143-44050001`, the same ID **[F7, SM-F966U]** |
+| Chip IDs | `0x44050001` (KGSL, your phone's kernel), `0xffff44050000` and `0xffff44050001` (Linux msm), `0x44050100` (A831, KGSL) | Turnip recognises the A830 by the number Samsung's kernel reports. Another owner's Fold 7 (SM-F966U) report on FauxVkDB sits under GPU ID `5143-44050001`, the same ID **[F7-other, SM-F966U]** |
 | Family | A8xx **gen 1** (with the A810, A812, A825) | The A829, A840 and X2 laptop GPUs are gen 2. Gen 1 differs in register file size and the private-memory quirk above |
 | GMEM | 12 MiB | On-chip tile memory for tiled ("GMEM") rendering. Samsung's kernel source says the same, 12 MiB **[doc]** |
 | Slices, colour caches (CCU) | 3 slices, 6 CCUs | |
@@ -63,7 +63,7 @@ From `src/freedreno/vulkan/tu_device.cc` and `tu_knl_kgsl.cc` in `main`:
 
 - **Vulkan 1.4**, version 1.4.368 (the headers' version), conformance version 1.4.6.1, for every GPU from the A7xx on.
 - **Device name** "Turnip Adreno (TM) 830". It gets the suffix " (raytracing disabled)" when the kernel's software fuse says ray tracing is off. Builds before 30 November may leave out the "Turnip" prefix. *Corrected 3 Dec 2026 (chain D12.72):* only builds that carry !46694 (30 Nov) have the prefix: Banners-Turnip from v27.0.0-20261130-r4 on. Banners' -r3 (also of 30 Nov), R3 (tag `v40`) and V38 print "Adreno (TM) 830", and V30 "Adreno (TM) 830 ()".
-- **Ray queries** (`VK_KHR_ray_query`, `VK_KHR_acceleration_structure`) only when the kernel answers yes to `KGSL_PROP_IS_RAYTRACING_ENABLED`. Samsung's kernel reads that from a fuse bit **[doc]**. A Galaxy Z TriFold (same chip, Samsung Android 16) ran Turnip with ray queries on **[report]**. Samsung's own driver on the Fold 7's One UI 9 build also offers ray queries **[8E]**.
+- **Ray queries** (`VK_KHR_ray_query`, `VK_KHR_acceleration_structure`) only when the kernel answers yes to `KGSL_PROP_IS_RAYTRACING_ENABLED`. Samsung's kernel reads that from a fuse bit **[doc]**. A Galaxy Z TriFold (same chip, Samsung Android 16) ran Turnip with ray queries on **[report]**. Samsung's own driver on the Fold 7's One UI 9 build also offers ray queries **[8E: FauxVkDB, S25-family phones]**; **[F7-other: FauxVkDB, another owner's SM-F966U]**.
 - **No ray-tracing pipelines** (`VK_KHR_ray_tracing_pipeline`) and **no mesh shaders** (`VK_EXT_mesh_shader`) upstream. Both exist only in out-of-tree patches ([03](03-community-builds.md)).
 - **Sparse memory**: sparse binding and residency are on whenever the kernel supports "virtual buffer objects". Samsung's SM8750 kernel enables them on every Adreno except the A650 **[doc]**. Your DirectX 12 probe confirms tiled resources tier 2 on the Fold 7 **[F7]**.
 - **Subgroups**: 64 lanes, minimum and maximum. No `shaderFloat64`.

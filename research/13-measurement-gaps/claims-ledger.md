@@ -1,6 +1,6 @@
 # Report 13: claims ledger
 
-> Compiled on 4 December 2026 for the Galaxy Z Fold 7 (SM-F966U1). This is the audit trail behind [README.md](README.md): every claim a researcher marked as decisive, as it stands after an independent fact-check that re-opened its source and tried to refute it. Labels: **[F7]** measured on a Fold 7 · **[8E]** measured on another Snapdragon 8 Elite / Adreno 830 device · **[other]** measured on other hardware · **[doc]** read in source, release notes or official documentation · **[vendor]** vendor statement · **[report]** user report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
+> Compiled on 4 December 2026 for the Galaxy Z Fold 7 (SM-F966U1). This is the audit trail behind [README.md](README.md): every claim a researcher marked as decisive, as it stands after an independent fact-check that re-opened its source and tried to refute it. Labels: **[F7]** measured on the owner's Fold 7 · **[F7-other]** measured on another Galaxy Z Fold 7, named in the text · **[8E]** measured on another Snapdragon 8 Elite / Adreno 830 device, not a Fold 7 · **[other]** measured on other hardware · **[doc]** read in source, release notes or official documentation · **[vendor]** vendor statement · **[report]** user report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 
 ## How to read it
 

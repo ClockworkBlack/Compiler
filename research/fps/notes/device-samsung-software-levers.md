@@ -27,7 +27,7 @@ Reading notes: developer.samsung.com and samsung.com were readable only through 
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. IDs are short for `samsung-software-levers-NN`. Key claims are marked (K).
+Grades: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. IDs are short for `samsung-software-levers-NN`. Key claims are marked (K).
 
 | ID | Statement | Value | Grade | Source | Source date | Device and conditions |
 |---|---|---|---|---|---|---|

@@ -49,7 +49,7 @@ Notes on the table:
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. "PC 2015" means desktop Windows hardware of that year.
+Grades: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. "PC 2015" means desktop Windows hardware of that year.
 
 | ID | Statement | Value | Grade | Source URL | Source date | Device and conditions |
 |---|---|---|---|---|---|---|

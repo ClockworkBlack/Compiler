@@ -26,7 +26,7 @@ From `adreno-gpulist.h`, `adreno.c` and `adreno_gen8.c` of Samsung's SM8750 KGSL
   - GMU thermal mitigation.
 - **GMEM** 12 MiB, `highest_bank_bit` 16, AQE firmware `gen80000_aqe.fw`.
 - **Sparse memory:** "Support VBOs on hardware where HLOS has access to PRR registers": every Adreno but the A650. Turnip turns on sparse binding and residency when it sees this. That is how DirectX 12 tiled resources work on the Fold 7 **[F7]**.
-- **Ray tracing:** `raytracing_enabled = feature_fuse & BIT(GEN8_RAYTRACING_SW_FUSE)`. Turnip asks the kernel for it and adds " (raytracing disabled)" to the GPU name when the fuse is off **[doc]**. Samsung's own driver on the June 2026 Fold 7 / S25 build offers ray queries **[8E]**, and Turnip ran ray queries on a Galaxy Z TriFold **[report]**. So the fuse is most likely on in the Fold 7's chip too **[inferred]**.
+- **Ray tracing:** `raytracing_enabled = feature_fuse & BIT(GEN8_RAYTRACING_SW_FUSE)`. Turnip asks the kernel for it and adds " (raytracing disabled)" to the GPU name when the fuse is off **[doc]**. Samsung's own driver on the June 2026 Fold 7 / S25 build offers ray queries **[8E: FauxVkDB, S25-family phones]**; **[F7-other: FauxVkDB, another owner's SM-F966U]**, and Turnip ran ray queries on a Galaxy Z TriFold **[report]**. So the fuse is most likely on in the Fold 7's chip too **[inferred]**.
 - **UBWC** (Qualcomm's framebuffer compression) version comes from the device tree. Mesa `main` handles versions 1 to 6. Old builds, such as the Mesa 24.1 KGSL builds named in [report 03](../03-running-recompiled-ports-and-open-questions.md), stopped on these phones with "unknown UBWC version 0x5".
 
 ## 2. How Turnip gets onto the phone without root

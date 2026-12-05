@@ -85,7 +85,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** Memory maps: what fills them, and the Fold 7's limit
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

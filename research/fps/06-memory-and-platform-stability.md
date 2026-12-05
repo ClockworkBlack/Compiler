@@ -2,7 +2,7 @@
 
 > *Corrected 3 Dec 2026:* 2 statements below were overturned by later work; each is marked where it stands.
 
-> Research compiled on 2 December 2026 for the Samsung Galaxy Z Fold 7, US unlocked model SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, 12 GB or 16 GB of RAM, no root, bare phone; the owner's phone is the 16 GB model and runs Android 16 by its own logs, not One UI 9 / Android 17). It covers what ends or wrecks a 20-30 minute session of the Switch 2 *Ocarina of Time* in Banana Native or of GTA V in GameNative for reasons other than heat: memory kills, page faults, the memory-map limit, Android 17's memory limiter, process limits, firmware and sideloading rules. Ocarina's memory has been logged on the owner's phone, in sessions that all started hot ([report 12](../12-fold7-heat-fix/README.md)); GTA V's has not. Labels: [F7] measured on a Galaxy Z Fold 7 · [8E] measured on another Snapdragon 8 Elite / Adreno 830 device · [other] measured on other hardware · [doc] source, release notes, wiki or official documentation · [vendor] vendor statement · [report] user report · [inferred] reasoning from sourced facts · [lead] unverified.
+> Research compiled on 2 December 2026 for the Samsung Galaxy Z Fold 7, US unlocked model SM-F966U1 (Snapdragon 8 Elite for Galaxy, Adreno 830, 12 GB or 16 GB of RAM, no root, bare phone; the owner's phone is the 16 GB model and runs Android 16 by its own logs, not One UI 9 / Android 17). It covers what ends or wrecks a 20-30 minute session of the Switch 2 *Ocarina of Time* in Banana Native or of GTA V in GameNative for reasons other than heat: memory kills, page faults, the memory-map limit, Android 17's memory limiter, process limits, firmware and sideloading rules. Ocarina's memory has been logged on the owner's phone, in sessions that all started hot ([report 12](../12-fold7-heat-fix/README.md)); GTA V's has not. Labels: [F7] measured or read on the owner's Galaxy Z Fold 7 (SM-F966U1) and nothing else · [F7-other] measured or read on another Galaxy Z Fold 7 (a reviewer's unit, another owner's phone, a database or telemetry entry), named in the text · [8E] measured on another Snapdragon 8 Elite / Adreno 830 device, not a Fold 7 · [other] measured on other hardware · [doc] source, release notes, wiki or official documentation · [vendor] vendor statement · [report] user report · [inferred] reasoning from sourced facts · [lead] unverified.
 
 > **Update, 3 December 2026.** The memory-map statements of §3.4, §3.5 and the open questions were corrected from [research/memory-maps](../memory-maps/README.md). The 2.6 blocks a pipeline are the Odin 3's; on the owner's phone the guest memory is the larger part. The logs count lines, and at least 631 of them are not maps. adb is most likely refused the limit, which the new f7-maplimit probe measures. The rows are in STATE.md's *Stale statements fixed on 3 December 2026*.
 
@@ -47,7 +47,7 @@ Android 17 has a Memory Limiter that caps app memory through cgroups. A limited 
 
 Both columns are [doc]: AOSP's source at the two tags and its documentation, read on 2 Dec 2026.
 
-A 12 GB Fold 7 reports 11,102 MB [F7]: the 6,144 MiB row of the r1 example, and the 12 GB tier of the later line. The owner's 16 GB phone reports a MemTotal of 15,103 MiB [F7]: the 8,192 MiB row of the r1 example, and the 16 GB tier of the later line.
+A 12 GB Fold 7 reports 11,102 MB [F7-other: FauxVkDB, an SM-F966U]: the 6,144 MiB row of the r1 example, and the 12 GB tier of the later line. The owner's 16 GB phone reports a MemTotal of 15,103 MiB [F7]: the 8,192 MiB row of the r1 example, and the 16 GB tier of the later line.
 
 Where the games sit is [inferred] and rough: PSS is not the limiter's measure, and whether GPU driver memory counts is not documented.
 
@@ -209,7 +209,7 @@ Samsung's log is [vendor]; the third-party index words its dates as release date
 
 ### 6.2 The Android base and the driver after an update to One UI 9
 
-The carrier builds CZJ1, CZJB and CZK2 all carry `CP2A.260605.016` [vendor], which AOSP lists as android-17.0.0_r1, the first Android 17 release [doc]. A carrier Fold 7 on CZJB shows that ID in its build fingerprint, with the stock Qualcomm driver 512.800.64 (`0x80320040`), Vulkan 1.3.284, built 22 June 2026, without placed memory maps or mesh shaders [F7]; an SM-F966U1 on One UI 9 reports the same driver build (report 12). The owner's phone has neither yet: its driver is the older 512.800.39, which also lacks mesh shaders [F7]. Record `adb shell getprop ro.build.id` and the runner's driver line before and after any update, and repeat any numbers taken before it.
+The carrier builds CZJ1, CZJB and CZK2 all carry `CP2A.260605.016` [vendor], which AOSP lists as android-17.0.0_r1, the first Android 17 release [doc]. A carrier Fold 7 on CZJB shows that ID in its build fingerprint, with the stock Qualcomm driver 512.800.64 (`0x80320040`), Vulkan 1.3.284, built 22 June 2026, without placed memory maps or mesh shaders [F7-other]; an SM-F966U1 on One UI 9 reports the same driver build (report 12). The owner's phone has neither yet: its driver is the older 512.800.39, which also lacks mesh shaders [F7]. Record `adb shell getprop ro.build.id` and the runner's driver line before and after any update, and repeat any numbers taken before it.
 
 ### 6.3 What the custom-driver crash depends on
 
@@ -244,7 +244,7 @@ The kit's `doctor` warns on API level 37 or higher, so it stays quiet on the own
 
 | # | Item | Evidence |
 |---|---|---|
-| 1 | Before any benchmark record `head -n 3 /proc/meminfo` (expect a MemTotal of about 11,100 MB) and `getprop ro.build.id`; on Android 17 only, also `am memory-limiter status`. Restart the phone before each session and open nothing else | [F7]; [doc]; [inferred] |
+| 1 | Before any benchmark record `head -n 3 /proc/meminfo` (expect a MemTotal of about 11,100 MB) and `getprop ro.build.id`; on Android 17 only, also `am memory-limiter status`. Restart the phone before each session and open nothing else | [F7-other: FauxVkDB, a 12 GB SM-F966U]; [doc]; [inferred] |
 | 2 | Ocarina: **RAM saver: Strong** on, with gigabytes of storage free; **Max resolution**, **Texture pool x2** and frame generation off; `DM_VK_IMG_RESERVE_MB=1536` under **Extra environment** | [doc]; [other], not sufficient alone |
 | 3 | Ocarina: expect a kill around heavy outdoor arrivals after 15-20 minutes on today's release, and save before them. When a release carries PR #700, add its tested set (3.3) | [other]; the advice is [inferred] |
 | 4 | Ocarina: note `memory maps:` at minutes 2, 10, 20 and 30. Near 50,000 in the first minutes, set `DM_VK_PREWARM=0` | [8E]; [inferred] |

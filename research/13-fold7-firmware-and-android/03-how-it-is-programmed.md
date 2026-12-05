@@ -40,7 +40,7 @@ The languages, build systems and compilers behind the Fold 7's software, and how
 ## 3.4 How Samsung maintains the firmware
 
 - **A security build almost every month** since launch (the table in [01-firmware.md](01-firmware.md), 1.7), and a One UI release about every six months: 8.0 at launch (July 2025), 8.5 (May 2026 on the SM-F966U1), 9 (October 2026) [doc: Samsung's update page].
-- **Qualcomm's driver changes with One UI releases:** 512.800.39 on One UI 8.0, 800.64.7 on 8.5 and 800.64.8 on 9 [F7: W12]. Every stock driver so far reports Vulkan 1.3.284 [F7/8E: FauxVkDB; chapter 04].
+- **Qualcomm's driver changes with One UI releases:** 512.800.39 on One UI 8.0, 800.64.7 on 8.5 and 800.64.8 on 9 [F7-other: W12, other owners' Fold 7 logs]. Every stock driver so far reports Vulkan 1.3.284 [8E: FauxVkDB, other Adreno 830 phones; chapter 04]; [F7-other: FauxVkDB, another owner's SM-F966U].
 - **The updatable-driver hook is in place but unused** (chapter 02, 2.4).
 
 ## 3.5 Kernel programming on this phone (study only)

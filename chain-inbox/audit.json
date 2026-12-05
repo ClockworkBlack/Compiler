@@ -10260,9 +10260,9 @@
    "text": "\"About 2.6 host blocks a pipeline\" is an Odin 3 figure (driver 512.800.72), not this phone's; with the arena the phone had 0.63–0.68 arena blocks a live pipeline while prewarm made pipelines and 1.13–1.19 after an area load. `/kgsl-3d0` maps: 3,613 at 95 s; which driver object owns them is open",
    "labels": [
     "[F7]",
-    "[other]"
+    "[8E]"
    ],
-   "label": "[other]",
+   "label": "[8E]",
    "source": "[memory-maps/01](../../research/memory-maps/01-why-the-maps-fill.md), [04](../../research/memory-maps/04-what-to-watch-and-measure.md)",
    "belongs_to": "link 18; FPS 06 section 3.4 (stale rows listed in that branch's STATE diff)",
    "links": [
@@ -117578,7 +117578,7 @@
  ],
  "queue": {
   "research": {
-   "ready": 0,
+   "ready": 1,
    "needs a label": 0,
    "nothing to fold in": 9
   },

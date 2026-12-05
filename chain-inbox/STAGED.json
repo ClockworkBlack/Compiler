@@ -70838,7 +70838,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Inferences",
-       "found_at_line": 335
+       "found_at_line": 336
       }
      ],
      "staged_as": [
@@ -70858,7 +70858,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Gaps",
-       "found_at_line": 346
+       "found_at_line": 347
       }
      ],
      "staged_as": [
@@ -70876,7 +70876,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Open questions",
-       "found_at_line": 889
+       "found_at_line": 890
       }
      ],
      "staged_as": [
@@ -70900,7 +70900,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "WRAPPER_ variables",
-       "found_at_line": 228
+       "found_at_line": 229
       }
      ],
      "staged_as": [
@@ -70926,7 +70926,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "OpenGL games (not GTA V)",
-       "found_at_line": 333
+       "found_at_line": 334
       }
      ],
      "staged_as": [
@@ -70943,7 +70943,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Open questions",
-       "found_at_line": 366
+       "found_at_line": 367
       }
      ],
      "staged_as": [
@@ -71216,7 +71216,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "WRAPPER_ variables",
-       "found_at_line": 228
+       "found_at_line": 229
       }
      ],
      "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
@@ -71244,7 +71244,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "WRAPPER_ variables",
-       "found_at_line": 228
+       "found_at_line": 229
       }
      ],
      "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
@@ -71270,7 +71270,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "WRAPPER_ variables",
-       "found_at_line": 228
+       "found_at_line": 229
       }
      ],
      "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
@@ -71299,7 +71299,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "WRAPPER_ variables",
-       "found_at_line": 228
+       "found_at_line": 229
       }
      ],
      "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"WRAPPER_ variables\"",
@@ -71327,7 +71327,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "OpenGL games (not GTA V)",
-       "found_at_line": 333
+       "found_at_line": 334
       }
      ],
      "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"OpenGL games (not GTA V)\"",
@@ -71353,7 +71353,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "OpenGL games (not GTA V)",
-       "found_at_line": 333
+       "found_at_line": 334
       }
      ],
      "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"OpenGL games (not GTA V)\"",
@@ -71379,7 +71379,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Open questions",
-       "found_at_line": 366
+       "found_at_line": 367
       }
      ],
      "source_text": "[research/adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Open questions\"",
@@ -71408,7 +71408,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Gaps",
-       "found_at_line": 346
+       "found_at_line": 347
       }
      ],
      "source_text": "[research/adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Gaps\"",
@@ -71699,7 +71699,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Summary",
-       "found_at_line": 24
+       "found_at_line": 25
       }
      ],
      "staged_as": [
@@ -71734,7 +71734,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Leave alone, for both",
-       "found_at_line": 318
+       "found_at_line": 319
       }
      ],
      "staged_as": [],
@@ -71753,7 +71753,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Experiments, one per cool session",
-       "found_at_line": 325
+       "found_at_line": 326
       }
      ],
      "staged_as": [],
@@ -72350,7 +72350,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Summary",
-       "found_at_line": 24
+       "found_at_line": 25
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Summary\"",
@@ -72380,7 +72380,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Summary",
-       "found_at_line": 24
+       "found_at_line": 25
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Summary\"",
@@ -72406,7 +72406,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Summary",
-       "found_at_line": 24
+       "found_at_line": 25
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Summary\"",
@@ -72817,7 +72817,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "GTA V Legacy (DirectX 11)",
-       "found_at_line": 306
+       "found_at_line": 307
       }
      ],
      "staged_as": [
@@ -72856,7 +72856,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "GTA V Legacy (DirectX 11)",
-       "found_at_line": 306
+       "found_at_line": 307
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"GTA V Legacy (DirectX 11)\"",
@@ -72934,7 +72934,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "GTA V Enhanced (DirectX 12)",
-       "found_at_line": 288
+       "found_at_line": 289
       }
      ],
      "staged_as": [
@@ -72997,7 +72997,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "GTA V Enhanced (DirectX 12)",
-       "found_at_line": 288
+       "found_at_line": 289
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"GTA V Enhanced (DirectX 12)\"",
@@ -73026,7 +73026,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "GTA V Enhanced (DirectX 12)",
-       "found_at_line": 288
+       "found_at_line": 289
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"GTA V Enhanced (DirectX 12)\"",
@@ -83401,7 +83401,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 147
+       "found_at_line": 161
       }
      ],
      "staged_as": [
@@ -83467,7 +83467,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 532
+       "found_at_line": 546
       }
      ],
      "staged_as": [
@@ -83572,7 +83572,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 147
+       "found_at_line": 161
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83600,7 +83600,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 147
+       "found_at_line": 161
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83628,7 +83628,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 532
+       "found_at_line": 546
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83657,7 +83657,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 147
+       "found_at_line": 161
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83686,7 +83686,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 147
+       "found_at_line": 161
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83715,7 +83715,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 147
+       "found_at_line": 161
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83741,7 +83741,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 147
+       "found_at_line": 161
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83770,7 +83770,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 532
+       "found_at_line": 546
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83860,7 +83860,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam",
-       "found_at_line": 354
+       "found_at_line": 368
       }
      ],
      "staged_as": [],
@@ -83926,7 +83926,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 512
+       "found_at_line": 526
       }
      ],
      "staged_as": [
@@ -83956,7 +83956,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 512
+       "found_at_line": 526
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items\"",
@@ -84002,7 +84002,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 106
+       "found_at_line": 120
       }
      ],
      "staged_as": [
@@ -84078,7 +84078,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 106
+       "found_at_line": 120
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84107,7 +84107,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 106
+       "found_at_line": 120
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84135,7 +84135,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 106
+       "found_at_line": 120
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`",
@@ -84162,7 +84162,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 106
+       "found_at_line": 120
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84186,7 +84186,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 106
+       "found_at_line": 120
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -86445,7 +86445,7 @@
        "file": "research/turnip-adreno830/README.md",
        "section": "",
        "heading": "What this changes in earlier reports",
-       "found_at_line": 68
+       "found_at_line": 69
       }
      ],
      "staged_as": [
@@ -86909,7 +86909,7 @@
        "file": "research/turnip-adreno830/README.md",
        "section": "",
        "heading": "What this changes in earlier reports",
-       "found_at_line": 68
+       "found_at_line": 69
       }
      ],
      "source_text": "[turnip-adreno830/README](../../research/turnip-adreno830/README.md), \"What this changes in earlier reports\"",
@@ -118459,7 +118459,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "staged_as": [
@@ -118481,7 +118481,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "staged_as": [],
@@ -118501,7 +118501,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "The update path",
-       "found_at_line": 600
+       "found_at_line": 601
       }
      ],
      "staged_as": [],
@@ -118618,7 +118618,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Takeaway",
@@ -118647,7 +118647,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Takeaway",
@@ -118675,7 +118675,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Takeaway",
@@ -118787,7 +118787,7 @@
        "file": "research/adreno-830/notes/README.md",
        "section": "",
        "heading": "Claim ids and cross-references",
-       "found_at_line": 39
+       "found_at_line": 40
       }
      ],
      "staged_as": [],
@@ -122867,7 +122867,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Summary",
-       "found_at_line": 24
+       "found_at_line": 25
       }
      ],
      "staged_as": [
@@ -122895,7 +122895,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Claims table",
-       "found_at_line": 71
+       "found_at_line": 72
       }
      ],
      "staged_as": [
@@ -122933,7 +122933,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Table 1. The 830 against its neighbours (from the drivers unless marked)",
-       "found_at_line": 157
+       "found_at_line": 158
       }
      ],
      "staged_as": [
@@ -122952,7 +122952,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated)",
-       "found_at_line": 268
+       "found_at_line": 269
       }
      ],
      "staged_as": [
@@ -122971,7 +122971,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Takeaway",
-       "found_at_line": 285
+       "found_at_line": 286
       }
      ],
      "staged_as": [],
@@ -122990,7 +122990,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Cited Findings",
-       "found_at_line": 293
+       "found_at_line": 294
       }
      ],
      "staged_as": [
@@ -123014,7 +123014,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "staged_as": [
@@ -123036,7 +123036,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "staged_as": [
@@ -123064,7 +123064,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "staged_as": [
@@ -123084,7 +123084,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "staged_as": [
@@ -123114,7 +123114,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "staged_as": [],
@@ -123130,7 +123130,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-       "found_at_line": 491
+       "found_at_line": 492
       }
      ],
      "staged_as": [
@@ -123152,7 +123152,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-       "found_at_line": 491
+       "found_at_line": 492
       }
      ],
      "staged_as": [
@@ -123174,7 +123174,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "staged_as": [
@@ -123290,7 +123290,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Summary",
-       "found_at_line": 24
+       "found_at_line": 25
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Summary\"",
@@ -123319,7 +123319,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Summary",
-       "found_at_line": 24
+       "found_at_line": 25
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Summary\"",
@@ -123345,7 +123345,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Claims table",
-       "found_at_line": 71
+       "found_at_line": 72
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Claims table\"",
@@ -123373,7 +123373,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Claims table",
-       "found_at_line": 71
+       "found_at_line": 72
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Claims table\"",
@@ -123402,7 +123402,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Claims table",
-       "found_at_line": 71
+       "found_at_line": 72
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Claims table\"",
@@ -123431,7 +123431,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Claims table",
-       "found_at_line": 71
+       "found_at_line": 72
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Claims table\"",
@@ -123460,7 +123460,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Claims table",
-       "found_at_line": 71
+       "found_at_line": 72
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Claims table\"",
@@ -123488,7 +123488,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Claims table",
-       "found_at_line": 71
+       "found_at_line": 72
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Claims table\"",
@@ -123516,7 +123516,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Claims table",
-       "found_at_line": 71
+       "found_at_line": 72
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Claims table\"",
@@ -123544,7 +123544,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Table 1. The 830 against its neighbours (from the drivers unless marked)",
-       "found_at_line": 157
+       "found_at_line": 158
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 1. The 830 against its neighbours (from the drivers unless marked)\"",
@@ -123572,7 +123572,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated)",
-       "found_at_line": 268
+       "found_at_line": 269
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 6. Frame-buffer memory traffic per frame (inferred; the assumptions are stated)\"",
@@ -123600,7 +123600,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Cited Findings",
-       "found_at_line": 293
+       "found_at_line": 294
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Cited Findings\"",
@@ -123628,7 +123628,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Cited Findings",
-       "found_at_line": 293
+       "found_at_line": 294
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Cited Findings\"",
@@ -123656,7 +123656,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Cited Findings",
-       "found_at_line": 293
+       "found_at_line": 294
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Cited Findings\"",
@@ -123682,7 +123682,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
@@ -123711,7 +123711,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
@@ -123740,7 +123740,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
@@ -123769,7 +123769,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Claims table",
-       "found_at_line": 71
+       "found_at_line": 72
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Claims table\"",
@@ -123797,7 +123797,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
@@ -123823,7 +123823,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
@@ -123849,7 +123849,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Cited Findings",
@@ -123875,7 +123875,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
@@ -123904,7 +123904,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
@@ -123932,7 +123932,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
@@ -123960,7 +123960,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
@@ -123988,7 +123988,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
@@ -124016,7 +124016,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
@@ -124045,7 +124045,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
@@ -124074,7 +124074,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
@@ -124102,7 +124102,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "3. Command processor, AQE, GMU and power features",
-       "found_at_line": 427
+       "found_at_line": 428
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"3. Command processor, AQE, GMU and power features\", under Cited Findings",
@@ -124131,7 +124131,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-       "found_at_line": 491
+       "found_at_line": 492
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ\", under Inferences",
@@ -124157,7 +124157,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-       "found_at_line": 491
+       "found_at_line": 492
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ\", under Inferences",
@@ -124185,7 +124185,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Takeaway",
@@ -124213,7 +124213,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Takeaway",
@@ -124387,7 +124387,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "staged_as": [
@@ -124415,7 +124415,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "staged_as": [
@@ -124437,7 +124437,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "staged_as": [
@@ -124457,7 +124457,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "staged_as": [
@@ -124479,7 +124479,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "staged_as": [
@@ -124509,7 +124509,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "staged_as": [
@@ -124529,7 +124529,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "staged_as": [
@@ -124548,7 +124548,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "7. Peak rates at 1.2 GHz",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "staged_as": [
@@ -124565,7 +124565,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "7. Peak rates at 1.2 GHz",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "staged_as": [
@@ -124588,7 +124588,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "7. Peak rates at 1.2 GHz",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "staged_as": [
@@ -124605,7 +124605,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "7. Peak rates at 1.2 GHz",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "staged_as": [
@@ -124621,7 +124621,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "staged_as": [
@@ -124640,7 +124640,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "staged_as": [
@@ -124666,7 +124666,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "staged_as": [],
@@ -124683,7 +124683,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "staged_as": [],
@@ -124699,7 +124699,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size",
-       "found_at_line": 778
+       "found_at_line": 779
       }
      ],
      "staged_as": [
@@ -124719,7 +124719,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size",
-       "found_at_line": 778
+       "found_at_line": 779
       }
      ],
      "staged_as": [],
@@ -124735,7 +124735,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Contradictions with the repository",
-       "found_at_line": 852
+       "found_at_line": 853
       }
      ],
      "staged_as": [
@@ -124772,7 +124772,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Cited Findings",
@@ -124800,7 +124800,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Cited Findings",
@@ -124829,7 +124829,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Cited Findings",
@@ -124858,7 +124858,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Cited Findings",
@@ -124886,7 +124886,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Inferences",
@@ -124914,7 +124914,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Inferences",
@@ -124943,7 +124943,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "5. Memory system: UBWC, system cache, DRAM, addresses",
-       "found_at_line": 578
+       "found_at_line": 579
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"5. Memory system: UBWC, system cache, DRAM, addresses\", under Gaps",
@@ -124972,7 +124972,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
@@ -125000,7 +125000,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
@@ -125028,7 +125028,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
@@ -125057,7 +125057,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
@@ -125085,7 +125085,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
@@ -125113,7 +125113,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh",
-       "found_at_line": 634
+       "found_at_line": 635
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"6. Fixed-function features: textures, sparse resources, ray tracing, VRS, mesh\", under Cited Findings",
@@ -125142,7 +125142,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "7. Peak rates at 1.2 GHz",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"7. Peak rates at 1.2 GHz\", under Cited Findings",
@@ -125170,7 +125170,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "7. Peak rates at 1.2 GHz",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"7. Peak rates at 1.2 GHz\", under Cited Findings",
@@ -125196,7 +125196,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "7. Peak rates at 1.2 GHz",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"7. Peak rates at 1.2 GHz\", under Cited Findings",
@@ -125225,7 +125225,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "7. Peak rates at 1.2 GHz",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"7. Peak rates at 1.2 GHz\", under Inferences",
@@ -125251,7 +125251,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
@@ -125280,7 +125280,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
@@ -125309,7 +125309,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
@@ -125337,7 +125337,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
@@ -125365,7 +125365,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
@@ -125394,7 +125394,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
@@ -125423,7 +125423,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85",
-       "found_at_line": 719
+       "found_at_line": 720
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"8. Generations: what changed from the Adreno 750, what the 840 added, and the X1-85\", under Cited Findings",
@@ -125447,7 +125447,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Contradictions with the repository",
-       "found_at_line": 852
+       "found_at_line": 853
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Contradictions with the repository\"",
@@ -125476,7 +125476,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Contradictions with the repository",
-       "found_at_line": 852
+       "found_at_line": 853
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Contradictions with the repository\"",
@@ -125555,7 +125555,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Dead ends",
-       "found_at_line": 872
+       "found_at_line": 873
       }
      ],
      "staged_as": [
@@ -125573,7 +125573,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Stock driver builds on Adreno 830 phones, oldest first",
-       "found_at_line": 459
+       "found_at_line": 460
       }
      ],
      "staged_as": [
@@ -125599,7 +125599,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Other tables",
-       "found_at_line": 457
+       "found_at_line": 458
       }
      ],
      "staged_as": [
@@ -125620,7 +125620,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Formats (.64.8; .39 inferred the same, claim 17)",
-       "found_at_line": 530
+       "found_at_line": 531
       }
      ],
      "staged_as": [
@@ -125640,7 +125640,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Driver defects reported in 2026 on Samsung's newer builds",
-       "found_at_line": 590
+       "found_at_line": 591
       }
      ],
      "staged_as": [
@@ -125660,7 +125660,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "What the Fold 7 can use",
-       "found_at_line": 611
+       "found_at_line": 612
       }
      ],
      "staged_as": [
@@ -125691,7 +125691,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Contradictions with the repository",
-       "found_at_line": 647
+       "found_at_line": 648
       }
      ],
      "staged_as": [],
@@ -125711,7 +125711,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Dead ends",
-       "found_at_line": 675
+       "found_at_line": 676
       }
      ],
      "staged_as": [
@@ -125729,7 +125729,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Open questions",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "staged_as": [
@@ -125851,7 +125851,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Dead ends",
-       "found_at_line": 872
+       "found_at_line": 873
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Dead ends\"",
@@ -125877,7 +125877,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Dead ends",
-       "found_at_line": 872
+       "found_at_line": 873
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Dead ends\"",
@@ -125905,7 +125905,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Dead ends",
-       "found_at_line": 872
+       "found_at_line": 873
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Dead ends\"",
@@ -125931,7 +125931,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Stock driver builds on Adreno 830 phones, oldest first",
-       "found_at_line": 459
+       "found_at_line": 460
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Stock driver builds on Adreno 830 phones, oldest first\"",
@@ -125959,7 +125959,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Stock driver builds on Adreno 830 phones, oldest first",
-       "found_at_line": 459
+       "found_at_line": 460
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Stock driver builds on Adreno 830 phones, oldest first\"",
@@ -125988,7 +125988,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Stock driver builds on Adreno 830 phones, oldest first",
-       "found_at_line": 459
+       "found_at_line": 460
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Stock driver builds on Adreno 830 phones, oldest first\"",
@@ -126017,7 +126017,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Other tables",
-       "found_at_line": 457
+       "found_at_line": 458
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Other tables\", under Memory",
@@ -126046,7 +126046,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Other tables",
-       "found_at_line": 457
+       "found_at_line": 458
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Other tables\", under Memory",
@@ -126074,7 +126074,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Formats (.64.8; .39 inferred the same, claim 17)",
-       "found_at_line": 530
+       "found_at_line": 531
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Formats (.64.8; .39 inferred the same, claim 17)\"",
@@ -126103,7 +126103,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Driver defects reported in 2026 on Samsung's newer builds",
-       "found_at_line": 590
+       "found_at_line": 591
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Driver defects reported in 2026 on Samsung's newer builds\"",
@@ -126132,7 +126132,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Driver defects reported in 2026 on Samsung's newer builds",
-       "found_at_line": 590
+       "found_at_line": 591
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Driver defects reported in 2026 on Samsung's newer builds\"",
@@ -126160,7 +126160,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Open questions",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Open questions\"",
@@ -126186,7 +126186,7 @@
        "file": "research/adreno-830/notes/stock-driver.md",
        "section": "",
        "heading": "Open questions",
-       "found_at_line": 692
+       "found_at_line": 693
       }
      ],
      "source_text": "[adreno-830/notes/stock-driver](../../research/adreno-830/notes/stock-driver.md), \"Open questions\"",
@@ -126297,7 +126297,7 @@
        "file": "research/adreno-830/notes/README.md",
        "section": "",
        "heading": "How the sources were reached",
-       "found_at_line": 46
+       "found_at_line": 47
       }
      ],
      "staged_as": [],
@@ -126418,7 +126418,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
-       "found_at_line": 224
+       "found_at_line": 225
       }
      ],
      "staged_as": [
@@ -126439,7 +126439,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "staged_as": [
@@ -126467,7 +126467,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-       "found_at_line": 491
+       "found_at_line": 492
       }
      ],
      "staged_as": [
@@ -126498,7 +126498,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-       "found_at_line": 491
+       "found_at_line": 492
       }
      ],
      "staged_as": [
@@ -126516,7 +126516,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size",
-       "found_at_line": 778
+       "found_at_line": 779
       }
      ],
      "staged_as": [
@@ -126537,7 +126537,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "9. Worked implications: tiles, direct against tiled rendering, memory traffic, DirectX wave size",
-       "found_at_line": 778
+       "found_at_line": 779
       }
      ],
      "staged_as": [
@@ -126559,7 +126559,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "What the Fold 7 can use",
-       "found_at_line": 821
+       "found_at_line": 822
       }
      ],
      "staged_as": [
@@ -126582,7 +126582,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Dead ends",
-       "found_at_line": 349
+       "found_at_line": 350
       }
      ],
      "staged_as": [
@@ -126641,7 +126641,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
-       "found_at_line": 224
+       "found_at_line": 225
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)\"",
@@ -126669,7 +126669,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
-       "found_at_line": 224
+       "found_at_line": 225
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)\"",
@@ -126699,7 +126699,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)",
-       "found_at_line": 224
+       "found_at_line": 225
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"Table 4. Tiles (bins) per frame under Turnip on the A830 (inferred: a script mirroring Turnip's code, using Mesa main's A830 values)\"",
@@ -126727,7 +126727,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Inferences",
@@ -126755,7 +126755,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "2. Organization: slices, shader processors, waves, registers, ALUs",
-       "found_at_line": 351
+       "found_at_line": 352
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"2. Organization: slices, shader processors, waves, registers, ALUs\", under Inferences",
@@ -126784,7 +126784,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-       "found_at_line": 491
+       "found_at_line": 492
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ\", under Cited Findings",
@@ -126812,7 +126812,7 @@
        "file": "research/adreno-830/notes/silicon-architecture.md",
        "section": "",
        "heading": "4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ",
-       "found_at_line": 491
+       "found_at_line": 492
       }
      ],
      "source_text": "[adreno-830/notes/silicon-architecture](../../research/adreno-830/notes/silicon-architecture.md), \"4. Tile rendering: GMEM, FlexRender, concurrent binning, LRZ\", under Cited Findings",
@@ -127042,7 +127042,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "staged_as": [
@@ -127128,7 +127128,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Contradictions with the repository",
-       "found_at_line": 337
+       "found_at_line": 338
       }
      ],
      "staged_as": [
@@ -127163,7 +127163,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127192,7 +127192,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127221,7 +127221,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127249,7 +127249,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127275,7 +127275,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127304,7 +127304,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127332,7 +127332,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127361,7 +127361,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127387,7 +127387,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127416,7 +127416,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127444,7 +127444,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127473,7 +127473,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127501,7 +127501,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127529,7 +127529,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127558,7 +127558,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -127587,7 +127587,7 @@
        "file": "research/adreno-830/notes/translation-layers.md",
        "section": "",
        "heading": "Claims",
-       "found_at_line": 97
+       "found_at_line": 98
       }
      ],
      "source_text": "[adreno-830/notes/translation-layers](../../research/adreno-830/notes/translation-layers.md), \"Claims\"",
@@ -138337,7 +138337,7 @@
        "file": "research/fps/README.md",
        "section": "",
        "heading": "What this changes in the earlier reports",
-       "found_at_line": 56
+       "found_at_line": 57
       }
      ],
      "staged_as": [],
@@ -141482,7 +141482,7 @@
        "file": "research/fps/README.md",
        "section": "",
        "heading": "The kit",
-       "found_at_line": 75
+       "found_at_line": 76
       }
      ],
      "staged_as": [],
@@ -144493,7 +144493,7 @@
        "file": "research/gamenative/README.md",
        "section": "",
        "heading": "What this changes in the earlier reports",
-       "found_at_line": 56
+       "found_at_line": 57
       }
      ],
      "staged_as": [
@@ -144516,7 +144516,7 @@
        "file": "research/gamenative/README.md",
        "section": "",
        "heading": "Next steps",
-       "found_at_line": 64
+       "found_at_line": 65
       }
      ],
      "staged_as": [],
@@ -144583,7 +144583,7 @@
        "file": "research/gamenative/README.md",
        "section": "",
        "heading": "What this changes in the earlier reports",
-       "found_at_line": 56
+       "found_at_line": 57
       }
      ],
      "source_text": "[gamenative/README](../../research/gamenative/README.md), \"What this changes in the earlier reports\"",
@@ -152441,7 +152441,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: a freeze fails the floor verdict",
-       "found_at_line": 93
+       "found_at_line": 107
       }
      ],
      "staged_as": [],
@@ -153354,7 +153354,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026: the kit's tests on Windows",
-       "found_at_line": 139
+       "found_at_line": 153
       }
      ],
      "staged_as": [],
@@ -158768,7 +158768,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 5
+       "found_at_line": 19
       }
      ],
      "staged_as": [
@@ -158876,7 +158876,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
-       "found_at_line": 84
+       "found_at_line": 98
       }
      ],
      "staged_as": [],
@@ -158890,7 +158890,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
-       "found_at_line": 583
+       "found_at_line": 597
       }
      ],
      "staged_as": [
@@ -158950,7 +158950,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 5
+       "found_at_line": 19
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -158976,7 +158976,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 5
+       "found_at_line": 19
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159004,7 +159004,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 5
+       "found_at_line": 19
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159030,7 +159030,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 5
+       "found_at_line": 19
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159056,7 +159056,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 5
+       "found_at_line": 19
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159082,7 +159082,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 5
+       "found_at_line": 19
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -160030,7 +160030,7 @@
        "file": "research/upstream-dxvk/README.md",
        "section": "",
        "heading": "How this was done",
-       "found_at_line": 64
+       "found_at_line": 65
       }
      ],
      "staged_as": [
@@ -160345,7 +160345,7 @@
        "file": "research/vulkan/README.md",
        "section": "",
        "heading": "How this was done",
-       "found_at_line": 54
+       "found_at_line": 55
       }
      ],
      "staged_as": [],

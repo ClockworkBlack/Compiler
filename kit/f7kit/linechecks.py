@@ -16,8 +16,9 @@ from __future__ import annotations
 import re
 from typing import Dict, List, Optional, Tuple
 
-CHECKS_VERSION = "c4"    # c2: the label check reads the best-matching row; c3: units written out in words;
-                         # c4 (5 Dec): [F7] on another person's Fold 7 needs the line to say whose
+CHECKS_VERSION = "c5"    # c2: the label check reads the best-matching row; c3: units written out in words;
+                         # c4 (5 Dec): [F7] on another person's Fold 7 needs the line to say whose;
+                         # c5 (5 Dec): [F7] the owner's phone only, [F7-other] another Fold 7, [8E] not a Fold 7
 PASS, FAIL, UNSURE = "pass", "fail", "cannot tell"
 
 # Units of measure only: a word after a figure ("15 steps", "660 tests") is a count's noun, not a unit, and a line
@@ -32,13 +33,18 @@ _WORD_RE = re.compile(r"[\s-]?(" + "|".join(w for _, w in WORD_UNITS) + r")\b", 
 # A figure: 1,234.5 or 12 or 0.4; not part of an ID such as D12.3, !46640, a hash or a version such as 26.1.0.
 FIG = re.compile(r"(?<![\w.!#/-])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?![\w.]*\d\.\d)(?![\w])")
 VERSIONISH = re.compile(r"\d+\.\d+\.\d+|0x[0-9a-f]+|[0-9a-f]{7,}", re.I)
-LABEL = re.compile(r"\[(F7|8E|other|doc|vendor|report|inferred|lead)\b[^\]]*\]")
-# The chain's rule: [F7] may stand on another person's Fold 7 when the line says whose. OTHER_UNIT finds those
-# words in a line or its label; F7_OTHER finds a source label that gives a figure as another Fold 7's.
-OTHER_UNIT = re.compile(r"review unit|reviewer'?s|another (?:owner|unit|person|Galaxy Z Fold ?7|Fold ?7)|other owners|"
-                        r"other Fold ?7s|developer's|property dump|\bdump\b|Geekbench|DeviceInfoHW|FauxVkDB|"
+LABEL = re.compile(r"\[(F7-other|F7|8E|other|doc|vendor|report|inferred|lead)\b[^\]]*\]")
+# The owner's rule (5 Dec): [F7] the owner's phone only; [F7-other] another person's Fold 7, the line or its label
+# saying whose; [8E] another 8 Elite device, not a Fold 7. OTHER_UNIT finds the words that say whose another Fold 7
+# was; F7_LABEL finds an F7 label of either kind in a source, F7_OWN the owner's kind only.
+OTHER_UNIT = re.compile(r"review unit|reviewer'?s|reviewers|another (?:owner|unit|person|Galaxy Z Fold ?7|Fold ?7)|"
+                        r"other owners|other Fold ?7s|other units|developer's|property dump|\bdump\b|Geekbench|"
+                        r"DeviceInfoHW|FauxVkDB|Notebookcheck|GSMArena|telemetry|crowd|XDA|"
                         r"SM-F966(?:B|W|N|0|U(?!1))\b|not (?:this|the owner's) phone|someone else's", re.I)
 F7_LABEL = re.compile(r"\[F7\b[^\]]*\]")
+F7_OWN = re.compile(r"\[F7(?!-other)\b[^\]]*\]")
+OWN_WORDS = re.compile(r"the owner's|this phone|the phone's own|its own log|\bf7 doctor\b|the 1 Dec(?:ember)? log|"
+                       r"the 2 Dec(?:ember)? log|the DirectX 12 probe", re.I)
 STALE_WORDS = re.compile(r"\b(untested|unchecked|unknown|unread|not (?:yet )?(?:read|tested|measured|checked|known|"
                          r"published|found|merged|released)|only one|the only|only by|by elimination|no \w+ (?:was|"
                          r"were|has been) (?:found|published|released)|none (?:is|was) (?:merged|released)|"
@@ -126,11 +132,16 @@ def check(line: str, label: str, source: str, candidates: List[Dict[str, str]]) 
                 dropped.append(f"{f} ({'/'.join(sorted(src_units))})")
     if dropped:
         out["one_fact"] = ("fail", f"script: the source gives a unit the line drops: {', '.join(dropped[:3])}")
-    # label: a line marked [F7] whose figure sits on a source row with one label, not F7: the source says the
-    # figure is not the owner's phone. (Other mismatches are left to the judge: a row with several clauses often
-    # carries labels that belong to other figures.)
+    # label: the device classes. A line marked [F7] whose figure sits on a source row with one label, not the
+    # owner's F7, or that the source gives as another Fold 7's; a line marked [F7-other] that does not say whose, or
+    # whose figure the source gives as the owner's phone's; a line marked [8E] whose figure the source gives as another
+    # Fold 7's. (Other mismatches are left to the judge: a row with several clauses often carries labels that belong
+    # to other figures.)
     want = (LABEL.search(label or "") or [None, None])[1] if label else None
-    if want == "F7" and src.strip():
+    labels_here = {m.group(1) for m in LABEL.finditer(label or "")}
+    if want == "F7-other" and not OTHER_UNIT.search(f"{line} {label}") and not re.search(r"\[F7-other[:,]", label):
+        out["label"] = ("veto", "script: [F7-other] and neither the line nor its label says whose Fold 7")
+    if want in ("F7", "F7-other", "8E") and src.strip():
         # the row that holds the most of the line's figures is the one the line was read from; on a tie, or for a
         # line with no figures, the row that shares the most words with the line
         rows = src.splitlines()
@@ -142,15 +153,29 @@ def check(line: str, label: str, source: str, candidates: List[Dict[str, str]]) 
             if n > hits or (n == hits and w > shared):
                 best, hits, at, shared = row, n, k, w
         context = best + "\n" + _table_head(rows, at)    # a table's header row can say whose column it is
-        named = OTHER_UNIT.search(f"{line} {label}")
         seen = {m.group(1) for m in LABEL.finditer(best)}
-        if hits and len(seen) == 1 and "F7" not in seen and "F7" not in best and not (named and seen <= {"8E", "report"}):
-            out["label"] = ("veto", f"script: the source marks this figure [{seen.pop()}], not [F7]")
-        f7 = F7_LABEL.findall(context)
         found = hits or (not figs and shared >= 4)       # a line with no figures: four shared words find its row
-        if found and f7 and all(OTHER_UNIT.search(x) for x in f7) and not named:
-            out["label"] = ("veto", f"script: the source gives this figure as another Fold 7's ({f7[0]}), and the "
-                                    f"line does not say whose")
+        f7 = F7_LABEL.findall(context)
+        # the source gives the figure as another Fold 7's: an [F7-other] label, or an older F7 label naming the unit
+        theirs = found and bool(f7) and all(x.startswith("[F7-other") or OTHER_UNIT.search(x) for x in f7)
+        # the source gives the figure as the owner's phone's: an [F7] label or the owner's words on its row, and no
+        # word or label of another Fold 7 there
+        ours = found and not theirs and not OTHER_UNIT.search(context) and "F7-other" not in seen \
+            and bool(F7_OWN.search(context) or OWN_WORDS.search(best))
+        if want == "F7" and "F7-other" not in labels_here:
+            if hits and len(seen) == 1 and "F7" not in seen and not re.search(r"\bF7\b(?!-other)", best):
+                out["label"] = ("veto", f"script: the source marks this figure [{seen.pop()}], not [F7]")
+            elif theirs:
+                out["label"] = ("veto", f"script: the source gives this figure as another Fold 7's ({f7[0]}): "
+                                        f"[F7-other], not [F7]")
+            elif OTHER_UNIT.search(label or ""):
+                out["label"] = ("veto", "script: the label names another Fold 7 but reads [F7]: [F7-other]")
+        elif want == "F7-other" and "F7" not in labels_here and ours:
+            out["label"] = ("veto", "script: the source gives this figure as the owner's phone's: [F7], not "
+                                    "[F7-other]")
+        elif want == "8E" and "F7-other" not in labels_here and theirs and not (seen - {"F7-other", "F7"}):
+            out["label"] = ("veto", f"script: the source gives this figure as another Fold 7's ({f7[0]}): "
+                                    f"[F7-other], not [8E]")
     # chain: a line that calls something untested or unknown, beside a chain line on the same thing that records it
     m = STALE_WORDS.search(line)
     if m and candidates:

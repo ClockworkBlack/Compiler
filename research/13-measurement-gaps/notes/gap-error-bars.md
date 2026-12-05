@@ -22,7 +22,7 @@ Decisive claims (re-open these first): error-bars-03, -06, -12, -13, -25, -26, -
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. "Read 4 Dec" means opened on 4 December 2026.
+Grades: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead. "Read 4 Dec" means opened on 4 December 2026.
 
 | id | Statement | Value | Grade | Source | Source date | Device and conditions |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -84,14 +84,14 @@ Since 1.4.1, GameNative runs Chromium-based games (RPG Maker MV and MZ, Electron
 
 ## 9. What other Fold 7 owners got
 
-GameNative's public statistics for the Galaxy Z Fold7 (all model numbers merged, SM-F966U1 included), 180 days to 1 December 2026 **[F7]**, crowd telemetry, settings and conditions unknown:
+GameNative's public statistics for the Galaxy Z Fold7 (all model numbers merged, SM-F966U1 included), 180 days to 1 December 2026 **[F7-other]**, crowd telemetry, settings and conditions unknown:
 
 | | |
 |---|---|
 | Games with enough data | 1,250: 1,051 Great or Works (84%), 148 Unreliable, 51 Broken |
 | Sessions | 48,738, of which 81% "playable" (more than 60 s at 15 fps or better; "this does not mean smooth") |
 
-Some of the most-played games, with median frame rates: Skyrim Special Edition, Great, 46 fps; Fallout 4, Great, 61; Cyberpunk 2077, Great, 74% playable, 32; Monster Hunter Rise, Great, 37; Palworld, Great, 30; Resident Evil 2, Great, 49; Half-Life 2, Great, 45; Portal 2, Great, 113. Popular games rated Unreliable on the Fold 7: GTA IV (53% playable), GTA V Legacy (67%, 32 fps), Grim Dawn, Monster Hunter: World (26 fps), The Sims 4 (23%), The Witcher 3 Remastered (41%), Terraria, Hogwarts Legacy **[F7]**. The page warns that the most-played games are mostly lighter or older ones.
+Some of the most-played games, with median frame rates: Skyrim Special Edition, Great, 46 fps; Fallout 4, Great, 61; Cyberpunk 2077, Great, 74% playable, 32; Monster Hunter Rise, Great, 37; Palworld, Great, 30; Resident Evil 2, Great, 49; Half-Life 2, Great, 45; Portal 2, Great, 113. Popular games rated Unreliable on the Fold 7: GTA IV (53% playable), GTA V Legacy (67%, 32 fps), Grim Dawn, Monster Hunter: World (26 fps), The Sims 4 (23%), The Witcher 3 Remastered (41%), Terraria, Hogwarts Legacy **[F7-other]**. The page warns that the most-played games are mostly lighter or older ones.
 
 Across every device on Adreno with Turnip, GameNative's nightly worklist of 1 December rates 2,034 games: 1,027 work, 428 mixed, 272 fail on the first launch and then work, 178 probably do not work, 112 do not work, and 17 wait for ratings after a fix **[doc]**. It covers games with 20 or more ratings, and its "rendered" figures come from Adreno phones on Turnip only (the worklist's README).
 

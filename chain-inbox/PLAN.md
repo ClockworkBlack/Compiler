@@ -8,41 +8,41 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 
 | Page | Bytes | Budget | Free | |
 |---|---|---|---|---|
-| `README.md` | 13,098 | 14,336 | 1,238 |  |
-| `01-routes.md` | 54,132 | 57,344 | 3,212 |  |
+| `README.md` | 13,103 | 14,336 | 1,233 |  |
+| `01-routes.md` | 54,146 | 57,344 | 3,198 |  |
 | `01-routes.2.md` | 571 | 57,344 | 56,773 |  |
 | `02-recompiled-ports.md` | 40,181 | 57,344 | 17,163 |  |
 | `03-ocarina-runner.md` | 50,205 | 57,344 | 7,139 |  |
 | `03-ocarina-runner.2.md` | 594 | 57,344 | 56,750 |  |
 | `04-what-to-build.md` | 57,291 | 57,344 | 53 | **full** |
 | `04-what-to-build.2.md` | 831 | 57,344 | 56,513 |  |
-| `05-heat.md` | 57,331 | 57,344 | 13 | **full** |
+| `05-heat.md` | 57,328 | 57,344 | 16 | **full** |
 | `05-heat.2.md` | 840 | 57,344 | 56,504 |  |
 | `06-ocarina-picture-and-build.md` | 45,693 | 57,344 | 11,651 |  |
-| `07-thirty-fps-floor.md` | 57,334 | 57,344 | 10 | **full** |
+| `07-thirty-fps-floor.md` | 57,339 | 57,344 | 5 | **full** |
 | `07-thirty-fps-floor.2.md` | 968 | 57,344 | 56,376 |  |
 | `08-gta-v-on-the-phone.md` | 56,926 | 57,344 | 418 | **full** |
 | `08-gta-v-on-the-phone.2.md` | 1,005 | 57,344 | 56,339 |  |
 | `09-next-data.md` | 20,644 | 57,344 | 36,700 |  |
-| `10-phone-platform.md` | 57,342 | 57,344 | 2 | **full** |
+| `10-phone-platform.md` | 57,309 | 57,344 | 35 | **full** |
 | `10-phone-platform.2.md` | 1,015 | 57,344 | 56,329 |  |
-| `11-gpu-and-qualcomm-driver.md` | 57,331 | 57,344 | 13 | **full** |
+| `11-gpu-and-qualcomm-driver.md` | 57,332 | 57,344 | 12 | **full** |
 | `11-gpu-and-qualcomm-driver.2.md` | 998 | 57,344 | 56,346 |  |
-| `12-turnip-and-driver-loading.md` | 57,318 | 57,344 | 26 | **full** |
+| `12-turnip-and-driver-loading.md` | 57,323 | 57,344 | 21 | **full** |
 | `12-turnip-and-driver-loading.2.md` | 1,015 | 57,344 | 56,329 |  |
-| `13-wine-proton-fex.md` | 57,343 | 57,344 | 1 | **full** |
+| `13-wine-proton-fex.md` | 57,335 | 57,344 | 9 | **full** |
 | `13-wine-proton-fex.2.md` | 1,012 | 57,344 | 56,332 |  |
-| `14-dxvk.md` | 57,266 | 57,344 | 78 | **full** |
+| `14-dxvk.md` | 57,290 | 57,344 | 54 | **full** |
 | `14-dxvk.2.md` | 1,005 | 57,344 | 56,339 |  |
 | `15-vkd3d-proton.md` | 57,321 | 57,344 | 23 | **full** |
 | `15-vkd3d-proton.2.md` | 1,004 | 57,344 | 56,340 |  |
-| `16-gamenative-app.md` | 57,334 | 57,344 | 10 | **full** |
+| `16-gamenative-app.md` | 57,323 | 57,344 | 21 | **full** |
 | `16-gamenative-app.2.md` | 1,021 | 57,344 | 56,323 |  |
 | `17-gamenative-settings.md` | 57,327 | 57,344 | 17 | **full** |
 | `17-gamenative-settings.2.md` | 1,028 | 57,344 | 56,316 |  |
 | `18-banana-native.md` | 57,343 | 57,344 | 1 | **full** |
 | `18-banana-native.2.md` | 1,021 | 57,344 | 56,323 |  |
-| `19-dolphin-and-native-ports.md` | 57,338 | 57,344 | 6 | **full** |
+| `19-dolphin-and-native-ports.md` | 57,335 | 57,344 | 9 | **full** |
 | `19-dolphin-and-native-ports.2.md` | 994 | 57,344 | 56,350 |  |
 
 A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine and `research/STATE.md` have budgets too (`f7 chain check`).
@@ -51,25 +51,25 @@ A full page continues on the next numbered page (`05-heat.2.md`), which `python3
 
 | Link | Waiting | Data · logic · open | From | Room left | Pages to add | Own lines contested |
 |---|---|---|---|---|---|---|
-| 1 | 70 | 57 · 11 · 2 | 2026-12-04-queue-labels (55), 2026-12-04-queue (14), 2026-12-04-gemini-measurement-gaps (1) | 59,985 B | - | D1.1, D1.2, D1.3, D1.4, D1.5, D1.6, D1.8, D1.9 … |
+| 1 | 70 | 57 · 11 · 2 | 2026-12-04-queue-labels (55), 2026-12-04-queue (14), 2026-12-04-gemini-measurement-gaps (1) | 59,971 B | - | D1.1, D1.2, D1.3, D1.4, D1.5, D1.6, D1.8, D1.9 … |
 | 2 | 84 | 73 · 8 · 3 | 2026-12-04-queue-labels (60), 2026-12-04-queue (24) | 17,163 B | 1 | D2.1, D2.2, D2.3, D2.4, D2.5, D2.7, D2.8, D2.9 … |
 | 3 | 160 | 132 · 22 · 6 | 2026-12-04-queue-labels (135), 2026-12-04-queue (25) | 63,889 B | 1 | D3.1, D3.4, D3.5, D3.7, D3.8, D3.9, D3.10, D3.11 … |
 | 4 | 78 | 64 · 12 · 2 | 2026-12-04-queue-labels (41), 2026-12-04-queue (34), 2026-12-04-gemini-measurement-gaps (3) | 56,566 B | - | D4.1, D4.2, D4.4, D4.5, D4.11, D4.13, D4.14, D4.23 … |
-| 5 | 669 | 502 · 108 · 48 | 2026-12-04-queue-labels (366), 2026-12-04-queue (149), 2026-12-04-gemini-research (72) | 56,517 B | 5 | D5.1, D5.2, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9 … |
+| 5 | 669 | 502 · 108 · 48 | 2026-12-04-queue-labels (366), 2026-12-04-queue (149), 2026-12-04-gemini-research (72) | 56,520 B | 5 | D5.1, D5.2, D5.3, D5.5, D5.6, D5.7, D5.8, D5.9 … |
 | 6 | 123 | 99 · 18 · 6 | 2026-12-04-queue-labels (105), 2026-12-04-queue (17), 2026-12-04-merged-branches (1) | 11,651 B | 1 | D6.1, D6.2, D6.4, D6.5, D6.6, D6.8, D6.9, D6.10 … |
-| 7 | 462 | 343 · 83 · 33 | 2026-12-04-queue-labels (255), 2026-12-04-queue (135), 2026-12-04-gemini-research (32) | 56,386 B | 3 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
+| 7 | 462 | 343 · 83 · 33 | 2026-12-04-queue-labels (255), 2026-12-04-queue (135), 2026-12-04-gemini-research (32) | 56,381 B | 3 | D7.1, D7.2, D7.3, D7.4, D7.5, D7.7, D7.8, D7.9 … |
 | 8 | 114 | 84 · 25 · 5 | 2026-12-04-queue (78), 2026-12-04-queue-labels (32), 2026-12-04-merged-branches (4) | 56,757 B | - | D8.1, D8.2, D8.5, D8.9, D8.10, D8.12, D8.14, D8.15 … |
 | 9 | 81 | 54 · 22 · 4 | 2026-12-04-queue-labels (32), 2026-12-04-queue (30), 2026-12-04-gemini-research (8) | 36,700 B | 1 | O9.1, O9.2, O9.3, O9.4, O9.5, O9.6, O9.8, O9.10 … |
-| 10 | 388 | 326 · 33 · 26 | 2026-12-04-queue-labels (225), 2026-12-04-queue (94), 2026-12-04-gemini-research (37) | 56,331 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.12, D10.14 … |
-| 11 | 431 | 341 · 61 · 28 | 2026-12-04-queue-labels (235), 2026-12-04-queue (163), 2026-12-04-gemini-research (17) | 56,359 B | 3 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
-| 12 | 827 | 719 · 81 · 27 | 2026-12-04-queue (601), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (94) | 56,355 B | 5 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
-| 13 | 541 | 456 · 62 · 23 | 2026-12-04-queue (486), 2026-12-04-queue-labels (50), pool (3) | 56,333 B | 3 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
-| 14 | 662 | 552 · 79 · 31 | 2026-12-04-queue (638), 2026-12-04-queue-labels (24) | 56,417 B | 5 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
+| 10 | 388 | 326 · 33 · 26 | 2026-12-04-queue-labels (225), 2026-12-04-queue (94), 2026-12-04-gemini-research (37) | 56,364 B | 2 | D10.1, D10.4, D10.6, D10.8, D10.9, D10.11, D10.12, D10.14 … |
+| 11 | 431 | 341 · 61 · 28 | 2026-12-04-queue-labels (235), 2026-12-04-queue (163), 2026-12-04-gemini-research (17) | 56,358 B | 3 | D11.1, D11.2, D11.3, D11.4, D11.5, D11.6, D11.7, D11.8 … |
+| 12 | 827 | 719 · 81 · 27 | 2026-12-04-queue (601), 2026-12-04-queue-mesa-link12 (130), 2026-12-04-queue-labels (94) | 56,350 B | 5 | D12.1, D12.2, D12.3, D12.7, D12.8, D12.9, D12.10, D12.11 … |
+| 13 | 541 | 456 · 62 · 23 | 2026-12-04-queue (486), 2026-12-04-queue-labels (50), pool (3) | 56,341 B | 3 | D13.1, D13.2, D13.5, D13.9, D13.10, D13.12, D13.14, D13.15 … |
+| 14 | 662 | 552 · 79 · 31 | 2026-12-04-queue (638), 2026-12-04-queue-labels (24) | 56,393 B | 5 | D14.1, D14.2, D14.3, D14.4, D14.5, D14.6, D14.7, D14.8 … |
 | 15 | 122 | 90 · 28 · 4 | 2026-12-04-queue (92), 2026-12-04-queue-labels (30) | 56,363 B | - | D15.1, D15.2, D15.3, D15.4, D15.5, D15.6, D15.7, D15.8 … |
-| 16 | 89 | 78 · 10 · 1 | 2026-12-04-queue (50), 2026-12-04-queue-labels (36), 2026-12-04-merged-branches (2) | 56,333 B | - | D16.1, D16.2, D16.4, D16.5, D16.7, D16.8, D16.9, D16.10 … |
+| 16 | 89 | 78 · 10 · 1 | 2026-12-04-queue (50), 2026-12-04-queue-labels (36), 2026-12-04-merged-branches (2) | 56,344 B | - | D16.1, D16.2, D16.4, D16.5, D16.7, D16.8, D16.9, D16.10 … |
 | 17 | 160 | 130 · 27 · 3 | 2026-12-04-queue (120), 2026-12-04-queue-labels (40) | 56,333 B | 1 | D17.1, D17.2, D17.3, D17.5, D17.6, D17.7, D17.8, D17.9 … |
 | 18 | 422 | 349 · 56 · 17 | 2026-12-04-queue-labels (287), 2026-12-04-queue (114), 2026-12-04-gemini-research (7) | 56,324 B | 3 | D18.1, D18.2, D18.3, D18.4, D18.7, D18.10, D18.11, D18.12 … |
-| 19 | 558 | 484 · 53 · 21 | 2026-12-04-queue (521), 2026-12-04-queue-labels (36), 2026-12-04-gemini-measurement-gaps (1) | 56,356 B | 3 | D19.1, D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9 … |
+| 19 | 558 | 484 · 53 · 21 | 2026-12-04-queue (521), 2026-12-04-queue-labels (36), 2026-12-04-gemini-measurement-gaps (1) | 56,359 B | 3 | D19.1, D19.2, D19.3, D19.4, D19.6, D19.7, D19.8, D19.9 … |
 
 *Waiting* counts a line once per link it names, so a line bound for two links counts twice. *Pages to add*: continuation pages the waiting lines would need at about 120 bytes a row beside the text.
 

@@ -295,7 +295,7 @@
    "file": "chain-inbox/2026-12-04-merged-branches/README.md",
    "row": 16,
    "data": "\"About 2.6 host blocks a pipeline\" is an Odin 3 figure (driver 512.800.72), not this phone's; with the arena the phone had 0.63–0.68 arena blocks a live pipeline while prewarm made pipelines and 1.13–1.19 after an area load. `/kgsl-3d0` maps: 3,613 at 95 s; which driver object owns them is open",
-   "label": "[other]; [F7]",
+   "label": "[8E] (Odin 3); [F7]",
    "figures": [
     {
      "value": "0.63",
@@ -330,7 +330,7 @@
    },
    "belongs": "link 18; FPS 06 section 3.4 (stale rows listed in that branch's STATE diff)",
    "checked": "",
-   "digest": "6bd3f2ca728f",
+   "digest": "c310fa4000e9",
    "status": "has a fail",
    "judged": {
     "run": "47420291326",

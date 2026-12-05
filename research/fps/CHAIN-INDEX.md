@@ -38,7 +38,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 01-action-plan.md
 
 - **Title:** FPS research 01: action plan for holding 30 fps
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -68,7 +68,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 02-fold-7-heat-power-and-samsung-limits.md
 
 - **Title:** FPS research 02: The Fold 7 as a heat and power problem, and what Samsung's software does to a sideloaded game
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -97,7 +97,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 03-ocarina-of-time-in-banana-native.md
 
 - **Title:** FPS research 03: Ocarina of Time (Switch 2) in Banana Native: what holds 30 fps and what does not
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -124,7 +124,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 04-gta-v-in-gamenative.md
 
 - **Title:** FPS research 04: GTA V in GameNative: holding 30 fps under translation
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -146,7 +146,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 05-frame-pacing-frame-generation-upscaling.md
 
 - **Title:** FPS research 05: Frame pacing, where to cap, and what frame generation and upscaling can and cannot do
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -167,7 +167,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 06-memory-and-platform-stability.md
 
 - **Title:** FPS research 06: Memory and platform stability: what ends a 30-minute session before heat does
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -203,7 +203,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 07-proving-a-30-fps-floor.md
 
 - **Title:** FPS research 07: Proving a 30 fps floor: definition, tools, protocol and the order of experiments
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -223,7 +223,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### 08-claims-ledger.md
 
 - **Title:** FPS research 08: claims ledger
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** D4.13
 
 | Section | Chain lines |
@@ -258,7 +258,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### README.md
 
 - **Title:** FPS research: holding at least 30 fps on a Galaxy Z Fold 7
-- **Labels used:** [F7] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [8E] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

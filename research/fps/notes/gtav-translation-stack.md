@@ -19,7 +19,7 @@ Researcher notes, 2 December 2026. Every statement below comes from a page opene
 
 ## Claims
 
-Grades: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
+Grades: measured-fold7, measured-fold7-other, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred, unverified-lead.
 
 | id | statement | value | grade | source URL | source date | device and conditions |
 |---|---|---|---|---|---|---|

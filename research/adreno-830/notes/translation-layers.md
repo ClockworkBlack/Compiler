@@ -10,8 +10,9 @@ How to read this:
 
   | Grade | Label |
   |---|---|
-  | measured-fold7 | [F7] |
-  | measured-same-soc (device named) | [8E] |
+  | measured-fold7 (the owner's phone only) | [F7] |
+  | measured-fold7-other (another Fold 7, named) | [F7-other] |
+  | measured-same-soc (device named, not a Fold 7) | [8E] |
   | measured-other-device (device named) | [other] |
   | read-in-source-or-docs | [doc] |
   | vendor-statement | [vendor] |

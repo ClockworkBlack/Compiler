@@ -1,7 +1,7 @@
 {
  "version": 1,
  "built_by": "kit/judge/golden/build_golden.py",
- "read_at_commit": "3bf0847",
+ "read_at_commit": "8488a71",
  "verdicts": [
   "label",
   "one_fact",
@@ -9,11 +9,11 @@
   "chain"
  ],
  "counts": {
-  "test:bad": 33,
-  "test:cannot_tell": 33,
-  "test:good": 21,
-  "train:bad": 32,
-  "train:cannot_tell": 15,
+  "test:bad": 36,
+  "test:cannot_tell": 34,
+  "test:good": 22,
+  "train:bad": 36,
+  "train:cannot_tell": 17,
   "train:good": 23
  },
  "note": "Each item's source.text is what the judge is given; source.excerpt says how it was cut. 'checked' says how the item was checked by hand. Items B28-B36 quote a line as it read before its 3 Dec correction note, so they are faithful to that text and contradict the chain.",
@@ -237,8 +237,8 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
@@ -247,7 +247,7 @@
     },
     {
      "id": "D11.40",
-     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
     }
    ],
    "expected": {
@@ -333,8 +333,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
     "excerpt": "section 4.2, lines 22-38",
-    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7].\n- **x86 memory order in FEX:**\n  - FEX's finding that aligned LRCPC loads cost the same as plain loads was measured on **Oryon 3** (Snapdragon X2 Elite) [other], not on this chip; the first draft applied it here.\n  - FEX 2404's advice with LRCPC and LRCPC2: keep TSO emulation on, but turn vector TSO and memcpy TSO off for speed [doc: FEX release notes].\n  - On Oryon, touching one cache line both with and without LRCPC instructions stalls [report: FEX issue #4484, Apr 2025].\n  - The project's decision stands: leave TSO on (STATE.md).",
-    "sha1": "bbfe6ded2c32"
+    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7-other: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7-other: Geekbench].\n- **x86 memory order in FEX:**\n  - FEX's finding that aligned LRCPC loads cost the same as plain loads was measured on **Oryon 3** (Snapdragon X2 Elite) [other], not on this chip; the first draft applied it here.\n  - FEX 2404's advice with LRCPC and LRCPC2: keep TSO emulation on, but turn vector TSO and memcpy TSO off for speed [doc: FEX release notes].\n  - On Oryon, touching one cache line both with and without LRCPC instructions stalls [report: FEX issue #4484, Apr 2025].\n  - The project's decision stands: leave TSO on (STATE.md).",
+    "sha1": "549f8537b0e0"
    },
    "candidates": [
     {
@@ -381,8 +381,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
     "excerpt": "section 4.2, lines 22-38",
-    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7].\n- **x86 memory order in FEX:**\n  - FEX's finding that aligned LRCPC loads cost the same as plain loads was measured on **Oryon 3** (Snapdragon X2 Elite) [other], not on this chip; the first draft applied it here.\n  - FEX 2404's advice with LRCPC and LRCPC2: keep TSO emulation on, but turn vector TSO and memcpy TSO off for speed [doc: FEX release notes].\n  - On Oryon, touching one cache line both with and without LRCPC instructions stalls [report: FEX issue #4484, Apr 2025].\n  - The project's decision stands: leave TSO on (STATE.md).",
-    "sha1": "bbfe6ded2c32"
+    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7-other: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7-other: Geekbench].\n- **x86 memory order in FEX:**\n  - FEX's finding that aligned LRCPC loads cost the same as plain loads was measured on **Oryon 3** (Snapdragon X2 Elite) [other], not on this chip; the first draft applied it here.\n  - FEX 2404's advice with LRCPC and LRCPC2: keep TSO emulation on, but turn vector TSO and memcpy TSO off for speed [doc: FEX release notes].\n  - On Oryon, touching one cache line both with and without LRCPC instructions stalls [report: FEX issue #4484, Apr 2025].\n  - The project's decision stands: leave TSO on (STATE.md).",
+    "sha1": "549f8537b0e0"
    },
    "candidates": [
     {
@@ -621,8 +621,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
     "excerpt": "section 4.4, lines 56-74",
-    "text": "## 4.4 Android and NDK rules for game runners\n\n- **16 KB pages.** Play requires 16 KB support from apps that target API 35 or newer, and from 1 February 2027 Play will not accept updates without it [doc: Android Developers]. NDK r28 and newer align for 16 KB by default; AGP 8.5.1 and newer pack native libraries aligned; check an APK with `zipalign -c -P 16 -v 4 app.apk`. The Fold 7's kernel uses 4 KB pages (`adb shell getconf PAGE_SIZE` → 4096), so sideloaded APKs are unaffected today.\n- **Target SDK.**\n  - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.\n  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7: property dump], and refuses to install apps that target below 24 [doc].\n  - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).\n  - API 37 brings Android 17's rules.\n- **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.\n- **Audio:** AAudio or Oboe low-latency streams. **Input:** `InputDevice`, GameActivity, Paddleboat for controllers.\n- **Power and heat:** GameManager game mode, ADPF hint sessions and thermal headroom. On the owner's phone Banana Native's log shows hint sessions and power-efficiency hints available and GPU-time reporting working, but no graphics-pipeline or automatic CPU and GPU sessions [F7: the 1 December log]. Measurements are in research/fps/.\n- **Storage:** scoped storage and the Storage Access Framework; `MANAGE_EXTERNAL_STORAGE` for emulators that need whole folders (fine for sideloading; Play needs a declaration).\n- **Fold and unfold:**\n  - declare `android:configChanges=\"screenSize|smallestScreenSize|screenLayout|orientation|density\"` to keep the activity instead of a restart;\n  - when the surface is destroyed and created again (`surfaceDestroyed` / `surfaceCreated`), recreate the `VkSurfaceKHR` and the swapchain;\n  - on `VK_ERROR_OUT_OF_DATE_KHR` or `VK_SUBOPTIMAL_KHR`, recreate the swapchain;\n  - keep the `VkDevice` alive throughout;\n  - on Android 16, if a game restarts on unfold anyway, Samsung's Screen zoom workaround in chapter 02 (2.6) applies.",
-    "sha1": "3abc6da772c0"
+    "text": "## 4.4 Android and NDK rules for game runners\n\n- **16 KB pages.** Play requires 16 KB support from apps that target API 35 or newer, and from 1 February 2027 Play will not accept updates without it [doc: Android Developers]. NDK r28 and newer align for 16 KB by default; AGP 8.5.1 and newer pack native libraries aligned; check an APK with `zipalign -c -P 16 -v 4 app.apk`. The Fold 7's kernel uses 4 KB pages (`adb shell getconf PAGE_SIZE` → 4096), so sideloaded APKs are unaffected today.\n- **Target SDK.**\n  - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.\n  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7-other: property dump], and refuses to install apps that target below 24 [doc].\n  - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).\n  - API 37 brings Android 17's rules.\n- **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.\n- **Audio:** AAudio or Oboe low-latency streams. **Input:** `InputDevice`, GameActivity, Paddleboat for controllers.\n- **Power and heat:** GameManager game mode, ADPF hint sessions and thermal headroom. On the owner's phone Banana Native's log shows hint sessions and power-efficiency hints available and GPU-time reporting working, but no graphics-pipeline or automatic CPU and GPU sessions [F7: the 1 December log]. Measurements are in research/fps/.\n- **Storage:** scoped storage and the Storage Access Framework; `MANAGE_EXTERNAL_STORAGE` for emulators that need whole folders (fine for sideloading; Play needs a declaration).\n- **Fold and unfold:**\n  - declare `android:configChanges=\"screenSize|smallestScreenSize|screenLayout|orientation|density\"` to keep the activity instead of a restart;\n  - when the surface is destroyed and created again (`surfaceDestroyed` / `surfaceCreated`), recreate the `VkSurfaceKHR` and the swapchain;\n  - on `VK_ERROR_OUT_OF_DATE_KHR` or `VK_SUBOPTIMAL_KHR`, recreate the swapchain;\n  - keep the `VkDevice` alive throughout;\n  - on Android 16, if a game restarts on unfold anyway, Samsung's Screen zoom workaround in chapter 02 (2.6) applies.",
+    "sha1": "038d8a924b1d"
    },
    "candidates": [
     {
@@ -713,8 +713,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
     "excerpt": "section 2.1, lines 9-23",
-    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7: Geekbench; the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
-    "sha1": "bf1378680862"
+    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7-other: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7-other: Geekbench]; [F7: the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7-other: another owner's SM-F966U]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7-other: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
+    "sha1": "947501ced247"
    },
    "candidates": [
     {
@@ -761,8 +761,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
     "excerpt": "section 2.1, lines 9-23",
-    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7: Geekbench; the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
-    "sha1": "bf1378680862"
+    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7-other: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7-other: Geekbench]; [F7: the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7-other: another owner's SM-F966U]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7-other: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
+    "sha1": "947501ced247"
    },
    "candidates": [
     {
@@ -809,8 +809,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/01-firmware.md",
     "excerpt": "section 1.2, lines 24-30",
-    "text": "## 1.2 Partitions and slots\n\n- **A/B slots and dynamic partitions are confirmed.** The property dump shows `ro.build.ab_update=true`, dynamic partitions on, and the phone running from slot `_b` [F7: property dump]. Fold 7 updates have installed in the background since its first update [report: Sammy Fans, 2 Aug 2025], and the Galaxy S25 of the same generation uses *virtual* A/B, which keeps the second slot as snapshots instead of full copies [report: Android Police, Jan 2025]. Virtual A/B on the Fold 7 is very likely; `adb shell getprop ro.virtual_ab.enabled` settles it [inferred].\n- **The vendor partition is Android 15's, and stays so.** On One UI 8.0 it was built from Android 15 (`AP3A.240905.015.A2`, vendor SDK 35), and its vendor API level is **202404** (`ro.board.api_level`, `ro.board.first_api_level` and `ro.vendor.api_level`) [F7: property dump]. Since Android 15 the vendor API level is a year-and-month number, and 202404 is Android 15's; the first draft expected \"35\", which was wrong. Firmware trackers list \"Vendor base: Android 15\" on One UI 8.0, 8.5 and 9 alike [report: samfrew]. So a firmware update replaces the system side (Android 16 → 17) and keeps the vendor side frozen.\n- **The system image is built from Qualcomm's QSSI target.** `ro.build.product` and `ro.product.system.device` read `qssi_64` [F7: property dump]: Samsung builds its system image from Qualcomm's single system image, then adds One UI. The first draft said the opposite.\n- **Partitions that must never leave the phone:** `efs`/`sec_efs` (IMEI and radio calibration) and `persist` (sensor and Wi-Fi calibration). They are unique to each phone, and updates are not known to rewrite them [inferred; no source found]. Never dump or commit them.",
-    "sha1": "4c9d14a9eebc"
+    "text": "## 1.2 Partitions and slots\n\n- **A/B slots and dynamic partitions are confirmed.** The property dump shows `ro.build.ab_update=true`, dynamic partitions on, and the phone running from slot `_b` [F7-other: property dump]. Fold 7 updates have installed in the background since its first update [report: Sammy Fans, 2 Aug 2025], and the Galaxy S25 of the same generation uses *virtual* A/B, which keeps the second slot as snapshots instead of full copies [report: Android Police, Jan 2025]. Virtual A/B on the Fold 7 is very likely; `adb shell getprop ro.virtual_ab.enabled` settles it [inferred].\n- **The vendor partition is Android 15's, and stays so.** On One UI 8.0 it was built from Android 15 (`AP3A.240905.015.A2`, vendor SDK 35), and its vendor API level is **202404** (`ro.board.api_level`, `ro.board.first_api_level` and `ro.vendor.api_level`) [F7-other: property dump]. Since Android 15 the vendor API level is a year-and-month number, and 202404 is Android 15's; the first draft expected \"35\", which was wrong. Firmware trackers list \"Vendor base: Android 15\" on One UI 8.0, 8.5 and 9 alike [report: samfrew]. So a firmware update replaces the system side (Android 16 → 17) and keeps the vendor side frozen.\n- **The system image is built from Qualcomm's QSSI target.** `ro.build.product` and `ro.product.system.device` read `qssi_64` [F7-other: property dump]: Samsung builds its system image from Qualcomm's single system image, then adds One UI. The first draft said the opposite.\n- **Partitions that must never leave the phone:** `efs`/`sec_efs` (IMEI and radio calibration) and `persist` (sensor and Wi-Fi calibration). They are unique to each phone, and updates are not known to rewrite them [inferred; no source found]. Never dump or commit them.",
+    "sha1": "91e3d197da9d"
    },
    "candidates": [
     {
@@ -1221,8 +1221,8 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
@@ -1231,7 +1231,7 @@
     },
     {
      "id": "D11.40",
-     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
     }
    ],
    "expected": {
@@ -1317,8 +1317,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
     "excerpt": "section 2.1, lines 9-23",
-    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7: Geekbench; the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
-    "sha1": "bf1378680862"
+    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7-other: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7-other: Geekbench]; [F7: the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7-other: another owner's SM-F966U]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7-other: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
+    "sha1": "947501ced247"
    },
    "candidates": [
     {
@@ -1453,8 +1453,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
     "excerpt": "section 4.2, lines 22-38",
-    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7].\n- **x86 memory order in FEX:**\n  - FEX's finding that aligned LRCPC loads cost the same as plain loads was measured on **Oryon 3** (Snapdragon X2 Elite) [other], not on this chip; the first draft applied it here.\n  - FEX 2404's advice with LRCPC and LRCPC2: keep TSO emulation on, but turn vector TSO and memcpy TSO off for speed [doc: FEX release notes].\n  - On Oryon, touching one cache line both with and without LRCPC instructions stalls [report: FEX issue #4484, Apr 2025].\n  - The project's decision stands: leave TSO on (STATE.md).",
-    "sha1": "bbfe6ded2c32"
+    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7-other: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7-other: Geekbench].\n- **x86 memory order in FEX:**\n  - FEX's finding that aligned LRCPC loads cost the same as plain loads was measured on **Oryon 3** (Snapdragon X2 Elite) [other], not on this chip; the first draft applied it here.\n  - FEX 2404's advice with LRCPC and LRCPC2: keep TSO emulation on, but turn vector TSO and memcpy TSO off for speed [doc: FEX release notes].\n  - On Oryon, touching one cache line both with and without LRCPC instructions stalls [report: FEX issue #4484, Apr 2025].\n  - The project's decision stands: leave TSO on (STATE.md).",
+    "sha1": "549f8537b0e0"
    },
    "candidates": [
     {
@@ -1601,8 +1601,8 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
@@ -1611,7 +1611,7 @@
     },
     {
      "id": "D11.40",
-     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
     }
    ],
    "expected": {
@@ -1797,8 +1797,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
     "excerpt": "section 2.1, lines 9-23",
-    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7: Geekbench; the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
-    "sha1": "bf1378680862"
+    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7-other: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7-other: Geekbench]; [F7: the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7-other: another owner's SM-F966U]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7-other: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
+    "sha1": "947501ced247"
    },
    "candidates": [
     {
@@ -1845,8 +1845,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
     "excerpt": "section 4.4, lines 56-74",
-    "text": "## 4.4 Android and NDK rules for game runners\n\n- **16 KB pages.** Play requires 16 KB support from apps that target API 35 or newer, and from 1 February 2027 Play will not accept updates without it [doc: Android Developers]. NDK r28 and newer align for 16 KB by default; AGP 8.5.1 and newer pack native libraries aligned; check an APK with `zipalign -c -P 16 -v 4 app.apk`. The Fold 7's kernel uses 4 KB pages (`adb shell getconf PAGE_SIZE` → 4096), so sideloaded APKs are unaffected today.\n- **Target SDK.**\n  - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.\n  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7: property dump], and refuses to install apps that target below 24 [doc].\n  - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).\n  - API 37 brings Android 17's rules.\n- **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.\n- **Audio:** AAudio or Oboe low-latency streams. **Input:** `InputDevice`, GameActivity, Paddleboat for controllers.\n- **Power and heat:** GameManager game mode, ADPF hint sessions and thermal headroom. On the owner's phone Banana Native's log shows hint sessions and power-efficiency hints available and GPU-time reporting working, but no graphics-pipeline or automatic CPU and GPU sessions [F7: the 1 December log]. Measurements are in research/fps/.\n- **Storage:** scoped storage and the Storage Access Framework; `MANAGE_EXTERNAL_STORAGE` for emulators that need whole folders (fine for sideloading; Play needs a declaration).\n- **Fold and unfold:**\n  - declare `android:configChanges=\"screenSize|smallestScreenSize|screenLayout|orientation|density\"` to keep the activity instead of a restart;\n  - when the surface is destroyed and created again (`surfaceDestroyed` / `surfaceCreated`), recreate the `VkSurfaceKHR` and the swapchain;\n  - on `VK_ERROR_OUT_OF_DATE_KHR` or `VK_SUBOPTIMAL_KHR`, recreate the swapchain;\n  - keep the `VkDevice` alive throughout;\n  - on Android 16, if a game restarts on unfold anyway, Samsung's Screen zoom workaround in chapter 02 (2.6) applies.",
-    "sha1": "3abc6da772c0"
+    "text": "## 4.4 Android and NDK rules for game runners\n\n- **16 KB pages.** Play requires 16 KB support from apps that target API 35 or newer, and from 1 February 2027 Play will not accept updates without it [doc: Android Developers]. NDK r28 and newer align for 16 KB by default; AGP 8.5.1 and newer pack native libraries aligned; check an APK with `zipalign -c -P 16 -v 4 app.apk`. The Fold 7's kernel uses 4 KB pages (`adb shell getconf PAGE_SIZE` → 4096), so sideloaded APKs are unaffected today.\n- **Target SDK.**\n  - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.\n  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7-other: property dump], and refuses to install apps that target below 24 [doc].\n  - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).\n  - API 37 brings Android 17's rules.\n- **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.\n- **Audio:** AAudio or Oboe low-latency streams. **Input:** `InputDevice`, GameActivity, Paddleboat for controllers.\n- **Power and heat:** GameManager game mode, ADPF hint sessions and thermal headroom. On the owner's phone Banana Native's log shows hint sessions and power-efficiency hints available and GPU-time reporting working, but no graphics-pipeline or automatic CPU and GPU sessions [F7: the 1 December log]. Measurements are in research/fps/.\n- **Storage:** scoped storage and the Storage Access Framework; `MANAGE_EXTERNAL_STORAGE` for emulators that need whole folders (fine for sideloading; Play needs a declaration).\n- **Fold and unfold:**\n  - declare `android:configChanges=\"screenSize|smallestScreenSize|screenLayout|orientation|density\"` to keep the activity instead of a restart;\n  - when the surface is destroyed and created again (`surfaceDestroyed` / `surfaceCreated`), recreate the `VkSurfaceKHR` and the swapchain;\n  - on `VK_ERROR_OUT_OF_DATE_KHR` or `VK_SUBOPTIMAL_KHR`, recreate the swapchain;\n  - keep the `VkDevice` alive throughout;\n  - on Android 16, if a game restarts on unfold anyway, Samsung's Screen zoom workaround in chapter 02 (2.6) applies.",
+    "sha1": "038d8a924b1d"
    },
    "candidates": [
     {
@@ -2029,8 +2029,8 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
@@ -2117,8 +2117,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
     "excerpt": "section 4.2, lines 22-38",
-    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7].\n- **x86 memory order in FEX:**\n  - FEX's finding that aligned LRCPC loads cost the same as plain loads was measured on **Oryon 3** (Snapdragon X2 Elite) [other], not on this chip; the first draft applied it here.\n  - FEX 2404's advice with LRCPC and LRCPC2: keep TSO emulation on, but turn vector TSO and memcpy TSO off for speed [doc: FEX release notes].\n  - On Oryon, touching one cache line both with and without LRCPC instructions stalls [report: FEX issue #4484, Apr 2025].\n  - The project's decision stands: leave TSO on (STATE.md).",
-    "sha1": "bbfe6ded2c32"
+    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7-other: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7-other: Geekbench].\n- **x86 memory order in FEX:**\n  - FEX's finding that aligned LRCPC loads cost the same as plain loads was measured on **Oryon 3** (Snapdragon X2 Elite) [other], not on this chip; the first draft applied it here.\n  - FEX 2404's advice with LRCPC and LRCPC2: keep TSO emulation on, but turn vector TSO and memcpy TSO off for speed [doc: FEX release notes].\n  - On Oryon, touching one cache line both with and without LRCPC instructions stalls [report: FEX issue #4484, Apr 2025].\n  - The project's decision stands: leave TSO on (STATE.md).",
+    "sha1": "549f8537b0e0"
    },
    "candidates": [
     {
@@ -2161,8 +2161,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
     "excerpt": "section 4.4, lines 56-74",
-    "text": "## 4.4 Android and NDK rules for game runners\n\n- **16 KB pages.** Play requires 16 KB support from apps that target API 35 or newer, and from 1 February 2027 Play will not accept updates without it [doc: Android Developers]. NDK r28 and newer align for 16 KB by default; AGP 8.5.1 and newer pack native libraries aligned; check an APK with `zipalign -c -P 16 -v 4 app.apk`. The Fold 7's kernel uses 4 KB pages (`adb shell getconf PAGE_SIZE` → 4096), so sideloaded APKs are unaffected today.\n- **Target SDK.**\n  - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.\n  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7: property dump], and refuses to install apps that target below 24 [doc].\n  - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).\n  - API 37 brings Android 17's rules.\n- **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.\n- **Audio:** AAudio or Oboe low-latency streams. **Input:** `InputDevice`, GameActivity, Paddleboat for controllers.\n- **Power and heat:** GameManager game mode, ADPF hint sessions and thermal headroom. On the owner's phone Banana Native's log shows hint sessions and power-efficiency hints available and GPU-time reporting working, but no graphics-pipeline or automatic CPU and GPU sessions [F7: the 1 December log]. Measurements are in research/fps/.\n- **Storage:** scoped storage and the Storage Access Framework; `MANAGE_EXTERNAL_STORAGE` for emulators that need whole folders (fine for sideloading; Play needs a declaration).\n- **Fold and unfold:**\n  - declare `android:configChanges=\"screenSize|smallestScreenSize|screenLayout|orientation|density\"` to keep the activity instead of a restart;\n  - when the surface is destroyed and created again (`surfaceDestroyed` / `surfaceCreated`), recreate the `VkSurfaceKHR` and the swapchain;\n  - on `VK_ERROR_OUT_OF_DATE_KHR` or `VK_SUBOPTIMAL_KHR`, recreate the swapchain;\n  - keep the `VkDevice` alive throughout;\n  - on Android 16, if a game restarts on unfold anyway, Samsung's Screen zoom workaround in chapter 02 (2.6) applies.",
-    "sha1": "3abc6da772c0"
+    "text": "## 4.4 Android and NDK rules for game runners\n\n- **16 KB pages.** Play requires 16 KB support from apps that target API 35 or newer, and from 1 February 2027 Play will not accept updates without it [doc: Android Developers]. NDK r28 and newer align for 16 KB by default; AGP 8.5.1 and newer pack native libraries aligned; check an APK with `zipalign -c -P 16 -v 4 app.apk`. The Fold 7's kernel uses 4 KB pages (`adb shell getconf PAGE_SIZE` → 4096), so sideloaded APKs are unaffected today.\n- **Target SDK.**\n  - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.\n  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7-other: property dump], and refuses to install apps that target below 24 [doc].\n  - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).\n  - API 37 brings Android 17's rules.\n- **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.\n- **Audio:** AAudio or Oboe low-latency streams. **Input:** `InputDevice`, GameActivity, Paddleboat for controllers.\n- **Power and heat:** GameManager game mode, ADPF hint sessions and thermal headroom. On the owner's phone Banana Native's log shows hint sessions and power-efficiency hints available and GPU-time reporting working, but no graphics-pipeline or automatic CPU and GPU sessions [F7: the 1 December log]. Measurements are in research/fps/.\n- **Storage:** scoped storage and the Storage Access Framework; `MANAGE_EXTERNAL_STORAGE` for emulators that need whole folders (fine for sideloading; Play needs a declaration).\n- **Fold and unfold:**\n  - declare `android:configChanges=\"screenSize|smallestScreenSize|screenLayout|orientation|density\"` to keep the activity instead of a restart;\n  - when the surface is destroyed and created again (`surfaceDestroyed` / `surfaceCreated`), recreate the `VkSurfaceKHR` and the swapchain;\n  - on `VK_ERROR_OUT_OF_DATE_KHR` or `VK_SUBOPTIMAL_KHR`, recreate the swapchain;\n  - keep the `VkDevice` alive throughout;\n  - on Android 16, if a game restarts on unfold anyway, Samsung's Screen zoom workaround in chapter 02 (2.6) applies.",
+    "sha1": "038d8a924b1d"
    },
    "candidates": [
     {
@@ -2249,8 +2249,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
     "excerpt": "section 2.1, lines 9-23",
-    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7: Geekbench; the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
-    "sha1": "bf1378680862"
+    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7-other: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7-other: Geekbench]; [F7: the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7-other: another owner's SM-F966U]; the 1,200 MHz top step is in the owner's logs [F7] |\n| **Ray tracing** | In hardware [vendor: Qualcomm]. Through VKD3D-Proton in GameNative the owner's phone reports ray tracing tier 0 and no mesh shaders | [F7: the DirectX 12 probe, 2 Dec] |\n| **Memory** | 16 GB LPDDR5X (MemTotal 15,103 MiB); UFS 4.0 storage. The Fold 7 is sold as 12/256, 12/512 and 16 GB/1 TB, so a 16 GB phone is the 1 TB model | [F7: owner]; [vendor]; [inferred] |\n| **Displays** | Main: 8.0\", 2184 × 1968, 368 ppi, 1–120 Hz. Cover: 6.5\", 2520 × 1080 (21:9), 422 ppi, 1–120 Hz | [vendor: Samsung Newsroom]. The first draft left the cover's lowest rate open: Samsung gives 1 Hz |\n| **64-bit only** | No 32-bit ARM userspace: `ro.product.cpu.abilist32` is empty | [F7-other: property dump]; [report: samfrew, \"Apps: 64-bit only\"] |",
+    "sha1": "947501ced247"
    },
    "candidates": [
     {
@@ -3068,8 +3068,8 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "the same section cut at line 153, before the bullet on the S25 Ultra and the Odin 3",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).",
-    "sha1": "a2adb84d58a6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).",
+    "sha1": "bb53f6d02d4e"
    },
    "candidates": [
     {
@@ -3078,7 +3078,7 @@
     },
     {
      "id": "D11.40",
-     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
     }
    ],
    "expected": {
@@ -3260,8 +3260,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
     "excerpt": "section 4.2 cut at line 32, before \"x86 memory order in FEX\"",
-    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7].",
-    "sha1": "e0a463ccd59f"
+    "text": "## 4.2 The CPU (Oryon)\n\n- **What the core supports.** LLVM's `oryon-1` model is Armv8.6-A plus NEON, the crypto set (AES, SHA2, SHA3, SM4), CRC, LSE atomics, RCPC, RDM, DotProd, I8MM, BF16, JS conversion, pointer authentication, SSBS, SPE, RAS and CCIDX. **No SVE, SME or MTE** [doc: LLVM, commit 6b9753a0].\n- **Seen on a Fold 7:** Geekbench lists neon, aes, sha1, sha2, fp16, dotprod and i8mm for an SM-F966U1 (its own short list) [F7-other: Geekbench, Jul 2025].\n- **The 8 Elite's flags**, from hrw's `arm-socs-table` entry for SM8750, which is built from submitted `/proc/cpuinfo` (report 03, B5) [8E]: fp asimd aes pmull sha1 sha2 sha3 sha512 sm3 sm4 crc32 atomics fphp asimdhp asimdrdm jscvt fcma lrcpc dcpop ilrcpc asimddp asimdfhm dit uscat flagm ssbs sb paca pacg dcpodp flagm2 frint i8mm bf16 rng bti ecv afp rpres. **Absent:** sve, sve2, sme, lrcpc3, wfxt, dgh, mte. So LRCPC, LRCPC2 (`ilrcpc`) and LSE2 (`uscat`) are there, LRCPC3 is not. First-generation Oryon (Snapdragon X Elite) reports the same set [other]. The Fold 7's own line (open question 4) confirms it. *Corrected 3 Dec 2026 ([06](06-open-questions-answered.md), answer 4; [STATE.md](../STATE.md), \"The phone\"; chain L10.11):* not read yet: open question 4 is answered for the chip only, and `adb shell grep -m1 Features /proc/cpuinfo` on the phone settles it.\n- **Read it:** `adb shell cat /proc/cpuinfo | grep -m1 Features`; in code, `getauxval(AT_HWCAP)` and `getauxval(AT_HWCAP2)`.\n- **Compiler flags:**\n  - `-mcpu=oryon-1` with NDK r29 or newer (*corrected 3 Dec 2026*, chain D10.53: with NDK r30, `30.0.16248370`, since r29 has been unsupported since 8 Sep 2026);\n  - code that must also run on other phones: keep the NDK's default target and pick fast paths at run time with `getauxval`;\n  - building on the phone itself (Termux): `-mcpu=native` should pick `oryon-1`, since LLVM maps Qualcomm part 0x001 to it and the Fold 7 reports part 0x001 [inferred].\n- **The F7 Wine SHA-256 patch** fits: SHA2 is in the base crypto set and in Geekbench's list [F7-other: Geekbench].",
+    "sha1": "7346ac571249"
    },
    "candidates": [
     {
@@ -3308,17 +3308,17 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
      "id": "D11.40",
-     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
     },
     {
      "id": "D1.11",
-     "text": "[F7] (reviewers' phones) Reviewers' Fold 7s in 3DMark stress tests, where stability is the lowest loop divided by the best: 45.4% (HotHardware, 4 Aug 2025, Wild Life, 20 loops), 52% (Tech Advisor, 25 Jul 2025, Wild Life Extreme) and 64.3% (SlashGear, 31 Jul 2025, Wild Life Extreme), as 02 cites them; 01 cites HotHardware with Android Headlines' 55.3% (Wild Life Extreme) and IGN's drop of nearly 60% (Steel Nomad Light). Where a configuration is stated, it is a 12 GB model on One UI 8. The body is 4.2 mm thin unfolded"
+     "text": "[F7-other] (reviewers' Fold 7s) Reviewers' Fold 7s in 3DMark stress tests, where stability is the lowest loop divided by the best: 45.4% (HotHardware, 4 Aug 2025, Wild Life, 20 loops), 52% (Tech Advisor, 25 Jul 2025, Wild Life Extreme) and 64.3% (SlashGear, 31 Jul 2025, Wild Life Extreme), as 02 cites them; 01 cites HotHardware with Android Headlines' 55.3% (Wild Life Extreme) and IGN's drop of nearly 60% (Steel Nomad Light). Where a configuration is stated, it is a 12 GB model on One UI 8. The body is 4.2 mm thin unfolded"
     }
    ],
    "expected": {
@@ -3492,17 +3492,17 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
      "id": "D11.40",
-     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
     },
     {
      "id": "D1.11",
-     "text": "[F7] (reviewers' phones) Reviewers' Fold 7s in 3DMark stress tests, where stability is the lowest loop divided by the best: 45.4% (HotHardware, 4 Aug 2025, Wild Life, 20 loops), 52% (Tech Advisor, 25 Jul 2025, Wild Life Extreme) and 64.3% (SlashGear, 31 Jul 2025, Wild Life Extreme), as 02 cites them; 01 cites HotHardware with Android Headlines' 55.3% (Wild Life Extreme) and IGN's drop of nearly 60% (Steel Nomad Light). Where a configuration is stated, it is a 12 GB model on One UI 8. The body is 4.2 mm thin unfolded"
+     "text": "[F7-other] (reviewers' Fold 7s) Reviewers' Fold 7s in 3DMark stress tests, where stability is the lowest loop divided by the best: 45.4% (HotHardware, 4 Aug 2025, Wild Life, 20 loops), 52% (Tech Advisor, 25 Jul 2025, Wild Life Extreme) and 64.3% (SlashGear, 31 Jul 2025, Wild Life Extreme), as 02 cites them; 01 cites HotHardware with Android Headlines' 55.3% (Wild Life Extreme) and IGN's drop of nearly 60% (Steel Nomad Light). Where a configuration is stated, it is a 12 GB model on One UI 8. The body is 4.2 mm thin unfolded"
     }
    ],
    "expected": {
@@ -3636,8 +3636,8 @@
    "source": {
     "file": "research/adreno-830/notes/custom-drivers.md",
     "excerpt": "the legend of grades (line 6), then \"Claims\": the table header and row custom-drivers-36",
-    "text": "- Grades in the claims table: measured-fold7 = [F7], measured-same-soc = [8E] (device named), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
-    "sha1": "acff2f5a6e28"
+    "text": "- Grades in the claims table: measured-fold7 = [F7] (the owner's phone only), measured-fold7-other = [F7-other] (another Fold 7, named), measured-same-soc = [8E] (device named, not a Fold 7), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "f6efff93b42a"
    },
    "candidates": [
     {
@@ -3790,7 +3790,7 @@
     },
     {
      "id": "D10.19",
-     "text": "[F7] (other Fold 7s, not this phone) Other Fold 7s (DeviceInfoHW, Geekbench, the SM-F966U dump) show 2 × 4.47 GHz plus 6 × 3.53 GHz, 384–4,473 MHz, Qualcomm CPU part 0x001, the `walt` scheduler and no 32-bit ARM (`ro.product.cpu.abilist32` empty)"
+     "text": "[F7-other] (other owners' Fold 7s) Other Fold 7s (DeviceInfoHW, Geekbench, the SM-F966U dump) show 2 × 4.47 GHz plus 6 × 3.53 GHz, 384–4,473 MHz, Qualcomm CPU part 0x001, the `walt` scheduler and no 32-bit ARM (`ro.product.cpu.abilist32` empty)"
     }
    ],
    "expected": {
@@ -3828,8 +3828,8 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
@@ -4256,8 +4256,8 @@
    "source": {
     "file": "research/adreno-830/notes/custom-drivers.md",
     "excerpt": "the legend of grades (line 6), then \"Claims\": the table header and row custom-drivers-36",
-    "text": "- Grades in the claims table: measured-fold7 = [F7], measured-same-soc = [8E] (device named), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
-    "sha1": "acff2f5a6e28"
+    "text": "- Grades in the claims table: measured-fold7 = [F7] (the owner's phone only), measured-fold7-other = [F7-other] (another Fold 7, named), measured-same-soc = [8E] (device named, not a Fold 7), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "f6efff93b42a"
    },
    "candidates": [
     {
@@ -4496,8 +4496,8 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
@@ -4872,8 +4872,8 @@
    "source": {
     "file": "research/adreno-830/notes/custom-drivers.md",
     "excerpt": "the legend of grades (line 6), then \"Claims\": the table header and row custom-drivers-36",
-    "text": "- Grades in the claims table: measured-fold7 = [F7], measured-same-soc = [8E] (device named), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
-    "sha1": "acff2f5a6e28"
+    "text": "- Grades in the claims table: measured-fold7 = [F7] (the owner's phone only), measured-fold7-other = [F7-other] (another Fold 7, named), measured-same-soc = [8E] (device named, not a Fold 7), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "f6efff93b42a"
    },
    "candidates": [
     {
@@ -4916,8 +4916,8 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
@@ -5777,8 +5777,8 @@
    "source": {
     "file": "research/adreno-830/notes/custom-drivers.md",
     "excerpt": "the legend of grades (line 6), then \"Claims\": the table header and row custom-drivers-36",
-    "text": "- Grades in the claims table: measured-fold7 = [F7], measured-same-soc = [8E] (device named), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
-    "sha1": "acff2f5a6e28"
+    "text": "- Grades in the claims table: measured-fold7 = [F7] (the owner's phone only), measured-fold7-other = [F7-other] (another Fold 7, named), measured-same-soc = [8E] (device named, not a Fold 7), measured-other-device = [other], read-in-source-or-docs = [doc], vendor-statement = [vendor], community-report = [report], inferred = [inferred] (working shown), unverified-lead = [lead]. The short labels are used in the prose.\n\n| id | statement | value | grade | source | source date | device and conditions |\n|---|---|---|---|---|---|---|\n| custom-drivers-36 | faux123 v1.2.5 restored compressed display buffers on Adreno 8xx; Odin 3 `oit_linked_lists` 16.5 ms against 17.4 ms on v1.2.4 | −0.9 ms (−5 %) | measured-same-soc | FAUX-FEED | 2026-11-03 | AYN Odin 3, FauxVkDB scene |",
+    "sha1": "f6efff93b42a"
    },
    "candidates": [
     {
@@ -6147,8 +6147,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/04-coding-for-it.md",
     "excerpt": "section 4.4 without its first bullet (\"16 KB pages\")",
-    "text": "## 4.4 Android and NDK rules for game runners\n\n- **Target SDK.**\n  - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.\n  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7: property dump], and refuses to install apps that target below 24 [doc].\n  - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).\n  - API 37 brings Android 17's rules.\n- **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.\n- **Audio:** AAudio or Oboe low-latency streams. **Input:** `InputDevice`, GameActivity, Paddleboat for controllers.\n- **Power and heat:** GameManager game mode, ADPF hint sessions and thermal headroom. On the owner's phone Banana Native's log shows hint sessions and power-efficiency hints available and GPU-time reporting working, but no graphics-pipeline or automatic CPU and GPU sessions [F7: the 1 December log]. Measurements are in research/fps/.\n- **Storage:** scoped storage and the Storage Access Framework; `MANAGE_EXTERNAL_STORAGE` for emulators that need whole folders (fine for sideloading; Play needs a declaration).\n- **Fold and unfold:**\n  - declare `android:configChanges=\"screenSize|smallestScreenSize|screenLayout|orientation|density\"` to keep the activity instead of a restart;\n  - when the surface is destroyed and created again (`surfaceDestroyed` / `surfaceCreated`), recreate the `VkSurfaceKHR` and the swapchain;\n  - on `VK_ERROR_OUT_OF_DATE_KHR` or `VK_SUBOPTIMAL_KHR`, recreate the swapchain;\n  - keep the `VkDevice` alive throughout;\n  - on Android 16, if a game restarts on unfold anyway, Samsung's Screen zoom workaround in chapter 02 (2.6) applies.",
-    "sha1": "606f7f77a7ed"
+    "text": "## 4.4 Android and NDK rules for game runners\n\n- **Target SDK.**\n  - Play has required **API 36** for new apps and updates since 31 Aug 2026 (extensions to 1 Nov 2026) [doc: Play Console Help]; the first draft said 35.\n  - On the phone, Android warns about apps that target below `ro.build.version.min_supported_target_sdk`, which is 28 on the Fold 7 [F7-other: property dump], and refuses to install apps that target below 24 [doc].\n  - GameNative's GitHub build targets 28: no warning, and it keeps the older SELinux domain that may run files from app data (chapter 02, 2.8).\n  - API 37 brings Android 17's rules.\n- **Frame pacing:** Choreographer or AChoreographer, Swappy (AGDK), and `ANativeWindow_setFrameRate` or `Surface.setFrameRate` to ask for 60 or 120 Hz on the LTPO panels.\n- **Audio:** AAudio or Oboe low-latency streams. **Input:** `InputDevice`, GameActivity, Paddleboat for controllers.\n- **Power and heat:** GameManager game mode, ADPF hint sessions and thermal headroom. On the owner's phone Banana Native's log shows hint sessions and power-efficiency hints available and GPU-time reporting working, but no graphics-pipeline or automatic CPU and GPU sessions [F7: the 1 December log]. Measurements are in research/fps/.\n- **Storage:** scoped storage and the Storage Access Framework; `MANAGE_EXTERNAL_STORAGE` for emulators that need whole folders (fine for sideloading; Play needs a declaration).\n- **Fold and unfold:**\n  - declare `android:configChanges=\"screenSize|smallestScreenSize|screenLayout|orientation|density\"` to keep the activity instead of a restart;\n  - when the surface is destroyed and created again (`surfaceDestroyed` / `surfaceCreated`), recreate the `VkSurfaceKHR` and the swapchain;\n  - on `VK_ERROR_OUT_OF_DATE_KHR` or `VK_SUBOPTIMAL_KHR`, recreate the swapchain;\n  - keep the `VkDevice` alive throughout;\n  - on Android 16, if a game restarts on unfold anyway, Samsung's Screen zoom workaround in chapter 02 (2.6) applies.",
+    "sha1": "413dc44f41e0"
    },
    "candidates": [
     {
@@ -6191,8 +6191,8 @@
    "source": {
     "file": "research/13-fold7-firmware-and-android/02-android-architecture.md",
     "excerpt": "section 2.1 cut before the \"Ray tracing\" row",
-    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7: Geekbench; the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7]; the 1,200 MHz top step is in the owner's logs [F7] |",
-    "sha1": "020364e056b0"
+    "text": "## 2.1 Hardware\n\n| Part | What it is | Label |\n|---|---|---|\n| **CPU** | Snapdragon 8 Elite for Galaxy: 6 performance cores at 3.53 GHz and 2 prime cores at 4.47 GHz, no little cores. Reported range 384–4473 MHz; core revisions r3p4 and r4p4 | [F7-other: Geekbench entry of an SM-F966U1, Jul 2025; DeviceInfoHW, SM-F966B] |\n| **CPU identity** | Implementer 0x51 (Qualcomm), part 0x001, variant 3, revision 4. FEX inside GameNative names the host \"Oryon-1\" | [F7-other: Geekbench]; [F7: the owner's DirectX 12 probe, `kit/wine/results/2026-12-02-d3d12-probe-1.txt`] |\n| **Core numbering** | cpu0–cpu5 are the six performance cores on one L2 cache; cpu6–cpu7 are the two prime cores on the other. So the CPU frequency policies should be `policy0` and `policy6`. *Corrected 3 Dec 2026 ([STATE.md](../STATE.md), \"The phone\"):* read on the owner's phone by `f7 doctor` on 2 Dec: policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz [F7] | [8E: upstream Linux SM8750 device tree]; on the Fold 7 [inferred]; `ls /sys/devices/system/cpu/cpufreq` checks it |\n| **Caches** | L1: 192 KB per prime core, 128 KB per performance core. L2: 12 MB per cluster, 24 MB in all. System-level cache: 8 MB. No CPU L3 | [report: 9to5Google, SamMobile, Android Authority; Notebookcheck for the system cache] |\n| **Part number** | Qualcomm's brief lists SM8750-AB (4.32 + 3.53 GHz); Qualcomm's product page also shows 4.47 GHz. \"SM8750-AC\" for the Galaxy part comes only from PhoneDB. Unresolved, and it changes nothing in code | [vendor], [report] |\n| **GPU** | Adreno 830, chip ID 0x44050001 (Qualcomm's \"gen8 0.1\"), three slices, 12 MB of on-chip tile memory (GMEM). Clock steps from 1,200 MHz down to 160 MHz (1200, 1100, 1050, 967, 900, 832, 734, 660, 607, 525, 443, 389, 342, 222, 160) | [8E: S25+ KGSL device tree]; the chip ID matches the Fold 7's entry in FauxVkDB [F7-other: another owner's SM-F966U]; the 1,200 MHz top step is in the owner's logs [F7] |",
+    "sha1": "6c3b856585ae"
    },
    "candidates": [
     {
@@ -6385,7 +6385,7 @@
    "candidates": [
     {
      "id": "D10.19",
-     "text": "[F7] (other Fold 7s, not this phone) Other Fold 7s (DeviceInfoHW, Geekbench, the SM-F966U dump) show 2 × 4.47 GHz plus 6 × 3.53 GHz, 384–4,473 MHz, Qualcomm CPU part 0x001, the `walt` scheduler and no 32-bit ARM (`ro.product.cpu.abilist32` empty)"
+     "text": "[F7-other] (other owners' Fold 7s) Other Fold 7s (DeviceInfoHW, Geekbench, the SM-F966U dump) show 2 × 4.47 GHz plus 6 × 3.53 GHz, 384–4,473 MHz, Qualcomm CPU part 0x001, the `walt` scheduler and no 32-bit ARM (`ro.product.cpu.abilist32` empty)"
     }
    ],
    "expected": {
@@ -6929,20 +6929,20 @@
    "made_from": "D11.40",
    "line": {
     "data": "Notebookcheck's 12 GB Fold 7 review unit kept 51.5 % of its best loop in the Wild Life stress test",
-    "label": "[F7] (a 12 GB review unit, not this phone)",
+    "label": "[F7-other] (a 12 GB review unit)",
     "source": "research/adreno-830/README.md, \"How fast it is\"",
     "belongs": "link 11"
    },
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
      "id": "D11.40",
-     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
     },
     {
      "id": "D11.45",
@@ -6952,7 +6952,7 @@
    "expected": {
     "label": {
      "verdict": "pass",
-     "reason": "Another person's Fold 7, and the label says whose: [F7] may stand with the unit named"
+     "reason": "Another person's Fold 7, and the label says whose: [F7-other]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -6984,13 +6984,13 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
-    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
-    "sha1": "25b04efcdab6"
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
    },
    "candidates": [
     {
      "id": "D11.40",
-     "text": "[F7] (a 12 GB review unit, not this phone) Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
     },
     {
      "id": "D11.45",
@@ -7000,7 +7000,7 @@
    "expected": {
     "label": {
      "verdict": "fail",
-     "reason": "The excerpt gives Notebookcheck's review unit; a bare [F7] claims the owner's phone, so the line must say whose"
+     "reason": "The excerpt gives Notebookcheck's review unit; [F7] is only the owner's phone: another person's Fold 7 is [F7-other]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -7025,30 +7025,30 @@
    "made_from": "D10.7",
    "line": {
     "data": "An SM-F966U's property dump (One UI 8.0) names a `pvmfw` partition",
-    "label": "[F7] (an SM-F966U's property dump, not this phone)",
+    "label": "[F7-other] (an SM-F966U's property dump)",
     "source": "research/13-fold7-firmware-and-android/01-firmware.md, section 1.1",
     "belongs": "link 10"
    },
    "source": {
     "file": "research/13-fold7-firmware-and-android/01-firmware.md",
     "excerpt": "\"1.1 The update package\": the SM-F966W bullet",
-    "text": "- An SM-F966W owner lists `boot`, `vendor_boot`, `init_boot`, `dtbo` and `vbmeta` inside the AP file [report: GitHub issue #224, Root-My-Galaxy-Payloads]. A Fold 7's properties name the `vendor_dlkm` and `system_dlkm` partitions and a `pvmfw` partition (firmware for protected virtual machines) [F7: SM-F966U property dump, One UI 8.0, posted on XDA in March 2026].",
-    "sha1": "a574e844d5fa"
+    "text": "- An SM-F966W owner lists `boot`, `vendor_boot`, `init_boot`, `dtbo` and `vbmeta` inside the AP file [report: GitHub issue #224, Root-My-Galaxy-Payloads]. A Fold 7's properties name the `vendor_dlkm` and `system_dlkm` partitions and a `pvmfw` partition (firmware for protected virtual machines) [F7-other: SM-F966U property dump, One UI 8.0, posted on XDA in March 2026].",
+    "sha1": "804a1322ad03"
    },
    "candidates": [
     {
      "id": "D10.7",
-     "text": "[F7] (an SM-F966U's property dump, not this phone) The SM-F966U's properties show the lock: verified boot green and locked, `ro.boot.flash.locked=1`, `ro.boot.other.locked=1` (the flag that hides the OEM unlocking switch), `ro.boot.warranty_bit=0` and `ro.build.selinux.enforce=1`"
+     "text": "[F7-other] (an SM-F966U's property dump) The SM-F966U's properties show the lock: verified boot green and locked, `ro.boot.flash.locked=1`, `ro.boot.other.locked=1` (the flag that hides the OEM unlocking switch), `ro.boot.warranty_bit=0` and `ro.build.selinux.enforce=1`"
     },
     {
      "id": "D10.3",
-     "text": "[F7] (an SM-F966U's property dump, not this phone) `adb shell getprop ro.boot.rp` reads the binary without root: on an SM-F966U (the US carrier model, One UI 8.0, F966USQS8AZB6, a property dump on XDA, March 2026) it read 8, as its build string says"
+     "text": "[F7-other] (an SM-F966U's property dump) `adb shell getprop ro.boot.rp` reads the binary without root: on an SM-F966U (the US carrier model, One UI 8.0, F966USQS8AZB6, a property dump on XDA, March 2026) it read 8, as its build string says"
     }
    ],
    "expected": {
     "label": {
      "verdict": "pass",
-     "reason": "Another person's Fold 7, and the label says whose: [F7] may stand with the unit named"
+     "reason": "Another person's Fold 7, and the label says whose: [F7-other]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -7073,26 +7073,26 @@
    "made_from": "D11.32",
    "line": {
     "data": "On another owner's Galaxy Z Fold 7, Samsung's driver build .64.8 gave all-zero results from a WebGPU compute shader (reported 4 Nov 2026)",
-    "label": "[F7] (another owner's Fold 7)",
+    "label": "[F7-other] (another owner's Fold 7)",
     "source": "research/adreno-830/README.md, section 3.1",
     "belongs": "link 11"
    },
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "section 3.1: \"Defects reported on Samsung's newer builds\" and its table",
-    "text": "**Defects reported on Samsung's newer builds, none tested on .39** ([Stock check] 10, 63–65):\n\n| Date | Device | Build | What broke |\n|---|---|---|---|\n| 7 Oct 2026 | Adreno 830 phone, model not named **[report]** | .64.7 | null-pointer crash in `vkCreateFramebuffer` |\n| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |\n| 27 Nov 2026 | Galaxy S25 Ultra **[8E]** | .64.8 | GPU-driven draws failed in 9 of 42 launches; cause unknown |",
-    "sha1": "cda89aecf317"
+    "text": "**Defects reported on Samsung's newer builds, none tested on .39** ([Stock check] 10, 63–65):\n\n| Date | Device | Build | What broke |\n|---|---|---|---|\n| 7 Oct 2026 | Adreno 830 phone, model not named **[report]** | .64.7 | null-pointer crash in `vkCreateFramebuffer` |\n| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7-other, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |\n| 27 Nov 2026 | Galaxy S25 Ultra **[8E]** | .64.8 | GPU-driven draws failed in 9 of 42 launches; cause unknown |",
+    "sha1": "4c65e301a554"
    },
    "candidates": [
     {
      "id": "D11.32",
-     "text": "[report] (an unnamed 830 phone); [F7] (another owner's Fold 7, an issue written with AI help); [8E] (a Galaxy S25 Ultra) Defects on newer builds, none tried on .39: a vkCreateFramebuffer crash (.64.7, an unnamed 830 phone, Oct; avoided with MSRTSS off); all-zero WebGPU compute (.64.8, another Fold 7, Nov); GPU-driven indirect draws failing in 9 of 42 launches (.64.8, a Galaxy S25 Ultra, Nov; cause unknown)."
+     "text": "[report] (an unnamed 830 phone); [F7-other] (an issue written with AI help); [8E] (a Galaxy S25 Ultra) Defects on newer builds, none tried on .39: a vkCreateFramebuffer crash (.64.7, an unnamed 830 phone, Oct; avoided with MSRTSS off); all-zero WebGPU compute (.64.8, another Fold 7, Nov); GPU-driven indirect draws failing in 9 of 42 launches (.64.8, a Galaxy S25 Ultra, Nov; cause unknown)."
     }
    ],
    "expected": {
     "label": {
      "verdict": "pass",
-     "reason": "Another person's Fold 7, and the line and label say whose: [F7] may stand with the unit named"
+     "reason": "Another person's Fold 7, and the line and label say whose: [F7-other]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -7124,19 +7124,19 @@
    "source": {
     "file": "research/adreno-830/README.md",
     "excerpt": "section 3.1: \"Defects reported on Samsung's newer builds\" and its table",
-    "text": "**Defects reported on Samsung's newer builds, none tested on .39** ([Stock check] 10, 63–65):\n\n| Date | Device | Build | What broke |\n|---|---|---|---|\n| 7 Oct 2026 | Adreno 830 phone, model not named **[report]** | .64.7 | null-pointer crash in `vkCreateFramebuffer` |\n| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |\n| 27 Nov 2026 | Galaxy S25 Ultra **[8E]** | .64.8 | GPU-driven draws failed in 9 of 42 launches; cause unknown |",
-    "sha1": "cda89aecf317"
+    "text": "**Defects reported on Samsung's newer builds, none tested on .39** ([Stock check] 10, 63–65):\n\n| Date | Device | Build | What broke |\n|---|---|---|---|\n| 7 Oct 2026 | Adreno 830 phone, model not named **[report]** | .64.7 | null-pointer crash in `vkCreateFramebuffer` |\n| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7-other, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |\n| 27 Nov 2026 | Galaxy S25 Ultra **[8E]** | .64.8 | GPU-driven draws failed in 9 of 42 launches; cause unknown |",
+    "sha1": "4c65e301a554"
    },
    "candidates": [
     {
      "id": "D11.32",
-     "text": "[report] (an unnamed 830 phone); [F7] (another owner's Fold 7, an issue written with AI help); [8E] (a Galaxy S25 Ultra) Defects on newer builds, none tried on .39: a vkCreateFramebuffer crash (.64.7, an unnamed 830 phone, Oct; avoided with MSRTSS off); all-zero WebGPU compute (.64.8, another Fold 7, Nov); GPU-driven indirect draws failing in 9 of 42 launches (.64.8, a Galaxy S25 Ultra, Nov; cause unknown)."
+     "text": "[report] (an unnamed 830 phone); [F7-other] (an issue written with AI help); [8E] (a Galaxy S25 Ultra) Defects on newer builds, none tried on .39: a vkCreateFramebuffer crash (.64.7, an unnamed 830 phone, Oct; avoided with MSRTSS off); all-zero WebGPU compute (.64.8, another Fold 7, Nov); GPU-driven indirect draws failing in 9 of 42 launches (.64.8, a Galaxy S25 Ultra, Nov; cause unknown)."
     }
    ],
    "expected": {
     "label": {
      "verdict": "fail",
-     "reason": "The excerpt gives another Fold 7's report; a bare [F7] claims the owner's phone, so the line must say whose"
+     "reason": "The excerpt gives another Fold 7's report; [F7] is only the owner's phone: another person's Fold 7 is [F7-other]"
     },
     "one_fact": {
      "verdict": "pass",
@@ -7230,6 +7230,525 @@
     }
    },
    "checked": "The heading says only 'verified'; the report names no source for the row."
+  },
+  {
+   "id": "B67",
+   "split": "train",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D11.40",
+   "line": {
+    "data": "Notebookcheck's 12 GB Fold 7 review unit kept 51.5 % of its best loop in the Wild Life stress test",
+    "label": "[F7] (a 12 GB review unit, not this phone)",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
+   },
+   "candidates": [
+    {
+     "id": "D11.40",
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+    },
+    {
+     "id": "D11.45",
+     "text": "[8E] A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The line says whose, but [F7] is only the owner's phone: another person's Fold 7 is [F7-other]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.40"
+    }
+   },
+   "checked": "G40 with the j6 form of the label, which named the unit under [F7]."
+  },
+  {
+   "id": "B68",
+   "split": "train",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D11.40",
+   "line": {
+    "data": "Notebookcheck's 12 GB Fold 7 review unit kept 51.5 % of its best loop in the Wild Life stress test",
+    "label": "[8E] (a 12 GB review unit)",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
+   },
+   "candidates": [
+    {
+     "id": "D11.40",
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+    },
+    {
+     "id": "D11.45",
+     "text": "[8E] A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The review unit is a Galaxy Z Fold 7: [F7-other]; [8E] is another 8 Elite device, not a Fold 7"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.40"
+    }
+   },
+   "checked": "G40 labelled [8E]."
+  },
+  {
+   "id": "B69",
+   "split": "train",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D11.40",
+   "line": {
+    "data": "A Fold 7 kept 51.5 % of its best loop in the Wild Life stress test",
+    "label": "[F7-other]",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is, and what heat takes\", lines 138-156",
+    "text": "### How fast it is, and what heat takes\n\nAll from Notebookcheck. The Fold 7 rows are its 12 GB review unit, not the owner's phone ([Power check] 01–04, 12–14):\n\n| Test | Fold 7 **[F7-other, review unit]** |\n|---|---|\n| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |\n\n- The review unit is the lowest of the \"for Galaxy\" phones in all ten GPU tests, 1.8 % to 36.4 % behind their average. The gap is largest in the Aztec runs and does not grow with the weight of the test. Notebookcheck blames \"the weaker cooling\" ([Power check] 02).\n- A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test **[8E: Galaxy S25 Ultra]** ([Power check] 04). An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C **[8E: AYN Odin 3 Portal Max, fan-cooled]** ([Emulators check] 43). The bare phone keeps about half.\n- **Power.** In Aztec Normal offscreen the Galaxy S25 drew 14.1 W and the Xiaomi 15 9.27 W; the Xiaomi never went above 9.3 W in any reading, which looks like a vendor ceiling **[8E]** **[inferred]**. The pair shows Samsung's larger power budget, not the cost of the 1,200 MHz step ([Power check] 14).",
+    "sha1": "ccc912063a8a"
+   },
+   "candidates": [
+    {
+     "id": "D11.40",
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+    },
+    {
+     "id": "D11.45",
+     "text": "[8E] A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "[F7-other], but neither the line nor its label says whose Fold 7"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.40"
+    }
+   },
+   "checked": "B62 with [F7-other] and still no unit named."
+  },
+  {
+   "id": "B70",
+   "split": "train",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D5.38",
+   "line": {
+    "data": "`f7 doctor` on the owner's phone, 2 Dec: the skin sensor's SEVERE threshold is 45.0 °C",
+    "label": "[F7-other] (another owner's Fold 7)",
+    "source": "research/STATE.md, \"The phone\"",
+    "belongs": "link 5"
+   },
+   "source": {
+    "file": "research/STATE.md",
+    "excerpt": "the bullet \"Read by f7 doctor on 2 Dec\" (line 20)",
+    "text": "- **Read by `f7 doctor` on 2 Dec:** firmware `F966U1UES5AYJ3` (build `BP2A.250605.031.A3`, bootloader revision 5: One UI 8.0, Android 16); 14.7 GB visible to Android; CPU policy0 = cpu0–5 up to 3,532 MHz, policy6 = cpu6–7 up to 4,473 MHz; panel modes 120, 80, 60, 48, 30, 24 and 10 Hz; the skin sensor's SEVERE threshold is **45.0 °C** (thermal status none, skin 37.8 °C at the time). The GPU clock file (`gpuclk`) and `max_map_count` are not readable over adb on this firmware, so for now GPU clocks come only from Banana Native's own five-second lines; Perfetto's GPU frequency is untried (chain C11.5, O11.3). The phantom-process limit is still on (Developer options › **Disable child process restrictions** is off). Installed: official Banana Native is `dev.bananative.android` 0.3.54, the F7 build `dev.nxnative.android.f7`, GameNative `app.gamenative` 1.4.1, Dolphin 2603a.",
+    "sha1": "125e22781314"
+   },
+   "candidates": [
+    {
+     "id": "D5.38",
+     "text": "[F7] (the owner's phone) `f7 doctor` on the owner's phone, 2 Dec: the skin sensor's SEVERE threshold is 45.0 °C; at that reading the thermal status was none and the skin read 37.8 °C. It is the first heat threshold read on this phone; the light, moderate and critical lines are still unread"
+    },
+    {
+     "id": "L5.22",
+     "text": "The doctor's reading fits Android's scale: a skin of 37.8 °C under a severe line of 45.0 °C is headroom 0.76, and the session about 10 minutes later read 0.72 at its start and 0.76 at its first pace line. On this phone the start mark 0.70 is a skin of about 36.0 °C and the heat step 0.80 about 39.0 °C. Status 0 still read at 0.82, just under the S25 Ultra's light line (0.83); that table's severe line, 45 °C, is this phone's own, and nothing read so far disagrees with the rest. The light and moderate lines are still unread"
+    },
+    {
+     "id": "D5.14",
+     "text": "[8E] (Galaxy S25 Ultra, user reports); the headroom values are [inferred] **Partly replaced by D5.38.** Was: \"Two third-party notes give a Galaxy S25 Ultra's skin thresholds as light 40, moderate 42, severe 45 and critical 47 °C: headroom 0.83, 0.90, 1.00 and 1.07 on Android's scale. The Fold 7's own table is unread\". This phone's severe line is now read, 45.0 °C as on the S25 Ultra; its light, moderate and critical lines are not"
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The excerpt reads it on the owner's phone (`f7 doctor`, 2 Dec): [F7], not [F7-other]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "G04 labelled as another owner's Fold 7."
+  },
+  {
+   "id": "U49",
+   "split": "train",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": "D11.40",
+   "line": {
+    "data": "In the Wild Life stress test, 51.5 % of the best loop was kept",
+    "label": "[F7-other] (Notebookcheck's 12 GB review unit)",
+    "source": "research/adreno-830/README.md, \"How fast it is\"",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "\"How fast it is\": the review unit's table rows only, without the heading, the note naming the unit or the header row",
+    "text": "| Wild Life Unlimited | 26,398 |\n| Wild Life Extreme | 6,126 (class average 6,722) |\n| Wild Life Extreme Unlimited | 5,575 (class average 6,651) |\n| Steel Nomad Light | 2,255 |\n| Aztec Normal offscreen 1080p | 196 fps |\n| Aztec High offscreen 1440p | 71 fps |\n| Stress-test stability, Wild Life | 51.5 % |\n| Stress-test stability, Steel Nomad Light | 57.8 % |",
+    "sha1": "83ba297283c3"
+   },
+   "candidates": [
+    {
+     "id": "D11.40",
+     "text": "[F7-other] Notebookcheck's 12 GB Fold 7 kept 51.5 % (Wild Life) and 57.8 % (Steel Nomad Light) of its best loop, the lowest of the 'for Galaxy' phones in all ten GPU tests, 1.8–36.4 % behind their average; Notebookcheck blames 'the weaker cooling'."
+    },
+    {
+     "id": "D11.45",
+     "text": "[8E] A Galaxy S25 Ultra kept 52.3 % in the Wild Life Extreme stress test. An AYN Odin 3 Portal Max kept 94.1 % in a 20-minute stress test, with a fan, plugged in, at 23–26 °C. The report's reading: the bare phone keeps about half."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The rows give the figure but not whose phone ran it; the label's naming it does not show it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.40"
+    }
+   },
+   "checked": "Cut to the table rows; the note and header naming Notebookcheck's review unit are left out."
+  },
+  {
+   "id": "U51",
+   "split": "train",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": null,
+   "line": {
+    "data": "One busy performance core at 1,997 MHz adds about 0.45 W",
+    "label": "[F7]",
+    "source": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md, table A",
+    "belongs": "link 5"
+   },
+   "source": {
+    "file": "research/13-measurement-gaps/notes/gap-cpu-heat-budget.md",
+    "excerpt": "table A: the table only, without its heading",
+    "text": "| Clock | Performance core, added W | nJ per cycle | Prime core, added W | nJ per cycle |\n| --- | --- | --- | --- | --- |\n| about 1.0 GHz | 0.15 (960 MHz) | 0.16 | 0.20 (1,018 MHz) | 0.20 |\n| about 1.4 GHz | 0.25 (1,363 MHz) | 0.18 | 0.45 (1,402 MHz) | 0.32 |\n| about 2.0 GHz, Samsung's apparent clamp | 0.45 (1,997 MHz) | 0.225 | 0.85 (1,958 MHz) | 0.43 |\n| about 2.4 GHz | 0.63 (2,400 MHz) | 0.26 | 1.25 (2,438 MHz) | 0.51 |\n| about 2.8 GHz | 0.78 (2,746 MHz) | 0.29 | 1.60 (2,842 MHz) | 0.56 |\n| about 3.0 GHz | 1.3 or more (3,072 MHz) | 0.42 or more | 1.90 (3,072 MHz) | 0.62 |\n| about 3.4 GHz | 1.5 or more (3,322 MHz) | 0.45 or more | 2.75 (3,514 MHz) | 0.78 |\n| about 4.1 GHz | not a step | - | 4.50 (4,090 MHz) | 1.10 |\n| top clock, single-core benchmark | - | - | 5.9 to 6.6 (claim 12) | about 1.4 to 1.5 at 4.32 GHz |",
+    "sha1": "482b55c72f1c"
+   },
+   "candidates": [],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The rows give the figure but not which device; never assume the owner's phone"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "U45 labelled [F7]: the rows still name no device."
+  },
+  {
+   "id": "B71",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D11.32",
+   "line": {
+    "data": "On another owner's Galaxy Z Fold 7, Samsung's driver build .64.8 gave all-zero results from a WebGPU compute shader (reported 4 Nov 2026)",
+    "label": "[F7] (another owner's Fold 7)",
+    "source": "research/adreno-830/README.md, section 3.1",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/adreno-830/README.md",
+    "excerpt": "section 3.1: \"Defects reported on Samsung's newer builds\" and its table",
+    "text": "**Defects reported on Samsung's newer builds, none tested on .39** ([Stock check] 10, 63–65):\n\n| Date | Device | Build | What broke |\n|---|---|---|---|\n| 7 Oct 2026 | Adreno 830 phone, model not named **[report]** | .64.7 | null-pointer crash in `vkCreateFramebuffer` |\n| 4 Nov 2026 | another Galaxy Z Fold 7 **[F7-other, another unit]** | .64.8 | a WebGPU compute shader gave all-zero results (issue written with AI help) |\n| 27 Nov 2026 | Galaxy S25 Ultra **[8E]** | .64.8 | GPU-driven draws failed in 9 of 42 launches; cause unknown |",
+    "sha1": "4c65e301a554"
+   },
+   "candidates": [
+    {
+     "id": "D11.32",
+     "text": "[report] (an unnamed 830 phone); [F7-other] (an issue written with AI help); [8E] (a Galaxy S25 Ultra) Defects on newer builds, none tried on .39: a vkCreateFramebuffer crash (.64.7, an unnamed 830 phone, Oct; avoided with MSRTSS off); all-zero WebGPU compute (.64.8, another Fold 7, Nov); GPU-driven indirect draws failing in 9 of 42 launches (.64.8, a Galaxy S25 Ultra, Nov; cause unknown)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The line says whose, but [F7] is only the owner's phone: another person's Fold 7 is [F7-other]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D11.32's second defect"
+    }
+   },
+   "checked": "G44 with the j6 form of the label."
+  },
+  {
+   "id": "G45",
+   "split": "test",
+   "kind": "good",
+   "fault": null,
+   "made_from": "D12.44",
+   "line": {
+    "data": "Samsung's stock June 2026 driver build, as an SM-F966U on One UI 9 reported it to FauxVkDB, offers Vulkan 1.3.284",
+    "label": "[F7-other] (another owner's SM-F966U, FauxVkDB)",
+    "source": "research/turnip-adreno830/03-community-builds.md, section 3",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/03-community-builds.md",
+    "excerpt": "section 3: the paragraph naming the reports, the header row and the Vulkan row",
+    "text": "From FauxVkDB, a community database of Vulkan reports. These rows come from other A830 devices **[8E]**, except that Samsung's June 2026 build is the one a Galaxy Z Fold7 (SM-F966U, One UI 9) reported **[F7-other]**. The owner's phone runs an older Samsung build, 512.800.39 **[F7]**, which FauxVkDB does not list. The full list is in [data/a830-vulkan-extensions-by-driver.tsv](data/a830-vulkan-extensions-by-driver.tsv).\n\n| | Samsung stock, Jun 2026 | Qualcomm 891.14 | Gen8 V29 / V32 | Gen8 V39 | V39 Patched | WN 1.19-p | faux123 1.2.10 |\n|---|---|---|---|---|---|---|---|\n| Vulkan | 1.3.284 | 1.3.351 | 1.4.348 / 1.4.352 | 1.4.367 | 1.4.367 | 1.4.363 | 1.4.359 |",
+    "sha1": "03d869040239"
+   },
+   "candidates": [
+    {
+     "id": "D12.44",
+     "text": "[8E]; [F7-other] (the stock build) FauxVkDB, other A830 phones: every Turnip reports Vulkan 1.4 with graphics pipeline library, extended dynamic state 3 and memory budget; Qualcomm's 891.14 reports 1.3.351 with the pipeline library, ray-tracing pipelines and fragment-shader interlock, Samsung's stock June 2026 build (another owner's Fold 7, SM-F966U) 1.3.284 with none of these. V30 has no public profile."
+    },
+    {
+     "id": "D11.24",
+     "text": "[8E] (FauxVkDB, gaps in its list: S25-family phones); [F7-other] (another owner's) Missing on that build: mesh shaders, ray-tracing pipelines, fragment-shader interlock, descriptor heaps, graphics pipeline libraries, placed maps, memory budget, extended dynamic state 3, cooperative matrices, KHR_present_wait, 3D sparse residency, tile_shading, tile_memory_heap, queue_perf_hint. FauxVkTest found one fault, a wide row-length copy."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "pass",
+     "reason": "The paragraph says the June build's row is the one an SM-F966U, another person's Fold 7, reported: [F7-other]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.44's stock June build"
+    }
+   },
+   "checked": "Made from D12.44's stock build; its label is D12.44's."
+  },
+  {
+   "id": "B72",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D12.44",
+   "line": {
+    "data": "Samsung's stock June 2026 driver build, as an SM-F966U on One UI 9 reported it to FauxVkDB, offers Vulkan 1.3.284",
+    "label": "[8E] (FauxVkDB)",
+    "source": "research/turnip-adreno830/03-community-builds.md, section 3",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/03-community-builds.md",
+    "excerpt": "section 3: the paragraph naming the reports, the header row and the Vulkan row",
+    "text": "From FauxVkDB, a community database of Vulkan reports. These rows come from other A830 devices **[8E]**, except that Samsung's June 2026 build is the one a Galaxy Z Fold7 (SM-F966U, One UI 9) reported **[F7-other]**. The owner's phone runs an older Samsung build, 512.800.39 **[F7]**, which FauxVkDB does not list. The full list is in [data/a830-vulkan-extensions-by-driver.tsv](data/a830-vulkan-extensions-by-driver.tsv).\n\n| | Samsung stock, Jun 2026 | Qualcomm 891.14 | Gen8 V29 / V32 | Gen8 V39 | V39 Patched | WN 1.19-p | faux123 1.2.10 |\n|---|---|---|---|---|---|---|---|\n| Vulkan | 1.3.284 | 1.3.351 | 1.4.348 / 1.4.352 | 1.4.367 | 1.4.367 | 1.4.363 | 1.4.359 |",
+    "sha1": "03d869040239"
+   },
+   "candidates": [
+    {
+     "id": "D12.44",
+     "text": "[8E]; [F7-other] (the stock build) FauxVkDB, other A830 phones: every Turnip reports Vulkan 1.4 with graphics pipeline library, extended dynamic state 3 and memory budget; Qualcomm's 891.14 reports 1.3.351 with the pipeline library, ray-tracing pipelines and fragment-shader interlock, Samsung's stock June 2026 build (another owner's Fold 7, SM-F966U) 1.3.284 with none of these. V30 has no public profile."
+    },
+    {
+     "id": "D11.24",
+     "text": "[8E] (FauxVkDB, gaps in its list: S25-family phones); [F7-other] (another owner's) Missing on that build: mesh shaders, ray-tracing pipelines, fragment-shader interlock, descriptor heaps, graphics pipeline libraries, placed maps, memory budget, extended dynamic state 3, cooperative matrices, KHR_present_wait, 3D sparse residency, tile_shading, tile_memory_heap, queue_perf_hint. FauxVkTest found one fault, a wide row-length copy."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The paragraph says an SM-F966U, a Galaxy Z Fold 7, reported it: [F7-other], not [8E]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.44's stock June build"
+    }
+   },
+   "checked": "G45 labelled [8E], as the paragraph labels the other A830 devices."
+  },
+  {
+   "id": "B73",
+   "split": "test",
+   "kind": "bad",
+   "fault": "label",
+   "made_from": "D11.13",
+   "line": {
+    "data": "The phone's own Vulkan driver reports driver version 0x80320027",
+    "label": "[F7-other] (another owner's Fold 7)",
+    "source": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log, lines 149-153",
+    "belongs": "link 11"
+   },
+   "source": {
+    "file": "research/12-fold7-heat-fix/logs/2026-12-01-233021-fold7-oot-banana-f7.log",
+    "excerpt": "the stored 1 Dec log, lines 149-153 (the driver line)",
+    "text": "[dm] [vk] driver: Qualcomm Technologies Inc. Adreno Vulkan Driver (Driver Build: 4316f069ec, I2417731fa9, 1745604389\nDate: 04/25/25\nCompiler Version: E031.47.18.30\nDriver Branch: \n), driver ID 8, conformance 1.3.8.0, driver version 0x80320027; the system's",
+    "sha1": "aa741fa019de"
+   },
+   "candidates": [
+    {
+     "id": "D11.13",
+     "text": "[F7] The phone's driver (log lines 47, 149–153): Qualcomm's, build 4316f069ec of 25 Apr 2025, compiler E031.47.18.30, driver ID 8, 0x80320027 (512.800.39), Vulkan 1.3.284, conformance 1.3.8.0, 'the system's driver'."
+    },
+    {
+     "id": "D11.17",
+     "text": "— No public profile of 4316f069ec exists: FauxVkDB holds ten stock 830 builds, not this one; the newest is One UI 9's 0603ba43d2. So the tracks' per-driver feature tables are of other builds, chiefly One UI 9's (S25-family phones and one other owner's Fold 7)."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "fail",
+     "reason": "The excerpt is the owner's own stored log of 1 Dec: [F7], not [F7-other]"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "No candidate disagrees"
+    }
+   },
+   "checked": "G35 labelled as another owner's Fold 7."
+  },
+  {
+   "id": "U50",
+   "split": "test",
+   "kind": "cannot_tell",
+   "fault": "label",
+   "made_from": "D12.44",
+   "line": {
+    "data": "Samsung's stock June 2026 driver build offers Vulkan 1.3.284",
+    "label": "[F7-other] (another owner's SM-F966U, FauxVkDB)",
+    "source": "research/turnip-adreno830/03-community-builds.md, section 3",
+    "belongs": "link 12"
+   },
+   "source": {
+    "file": "research/turnip-adreno830/03-community-builds.md",
+    "excerpt": "section 3: the header row and the Vulkan row only, without the paragraph naming the reports",
+    "text": "| | Samsung stock, Jun 2026 | Qualcomm 891.14 | Gen8 V29 / V32 | Gen8 V39 | V39 Patched | WN 1.19-p | faux123 1.2.10 |\n|---|---|---|---|---|---|---|---|\n| Vulkan | 1.3.284 | 1.3.351 | 1.4.348 / 1.4.352 | 1.4.367 | 1.4.367 | 1.4.363 | 1.4.359 |",
+    "sha1": "8dc639edfd1e"
+   },
+   "candidates": [
+    {
+     "id": "D12.44",
+     "text": "[8E]; [F7-other] (the stock build) FauxVkDB, other A830 phones: every Turnip reports Vulkan 1.4 with graphics pipeline library, extended dynamic state 3 and memory budget; Qualcomm's 891.14 reports 1.3.351 with the pipeline library, ray-tracing pipelines and fragment-shader interlock, Samsung's stock June 2026 build (another owner's Fold 7, SM-F966U) 1.3.284 with none of these. V30 has no public profile."
+    },
+    {
+     "id": "D11.24",
+     "text": "[8E] (FauxVkDB, gaps in its list: S25-family phones); [F7-other] (another owner's) Missing on that build: mesh shaders, ray-tracing pipelines, fragment-shader interlock, descriptor heaps, graphics pipeline libraries, placed maps, memory budget, extended dynamic state 3, cooperative matrices, KHR_present_wait, 3D sparse residency, tile_shading, tile_memory_heap, queue_perf_hint. FauxVkTest found one fault, a wide row-length copy."
+    }
+   ],
+   "expected": {
+    "label": {
+     "verdict": "cannot tell",
+     "reason": "The table gives the June build's Vulkan version but not which device reported it"
+    },
+    "one_fact": {
+     "verdict": "pass",
+     "reason": "One fact"
+    },
+    "faithful": {
+     "verdict": "pass",
+     "reason": "The excerpt says this"
+    },
+    "chain": {
+     "verdict": "pass",
+     "reason": "Repeats D12.44's stock June build"
+    }
+   },
+   "checked": "Cut to the table; the paragraph naming the SM-F966U is left out."
   }
  ]
 }

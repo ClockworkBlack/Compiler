@@ -4,7 +4,7 @@
 
 > Checked on 2 December 2026 against primary sources: the projects' own git history (tags, commits, pull-request heads and submodule pointers, read with `git`), release pages, and vendor or press pages where no code exists. *Corrected 3 Dec 2026 (questions 8 and 10 below):* the readings span 2–3 December 2026 (UTC); the YurNLator tag and Mesa main at `a41b0ca` are dated 3 Dec. Nothing here was measured on the owner's Fold 7. Where this file and the raw report ([01](01-deep-research-report.md)) disagree, this file wins; where it and [STATE.md](../STATE.md) disagree, STATE.md wins.
 >
-> Labels: **[F7]** measured on the owner's Fold 7 · **[8E]** another Snapdragon 8 Elite / Adreno 830 device · **[other]** other hardware · **[doc]** source code, commit, tag, release notes or documentation · **[vendor]** vendor statement · **[report]** user or press report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
+> Labels: **[F7]** measured on the owner's Fold 7 · **[F7-other]** another Galaxy Z Fold 7, named in the text · **[8E]** another Snapdragon 8 Elite / Adreno 830 device, not a Fold 7 · **[other]** other hardware · **[doc]** source code, commit, tag, release notes or documentation · **[vendor]** vendor statement · **[report]** user or press report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 >
 > Dates of git tags and commits are the dates recorded in git. A GitHub release page can show a slightly later date.
 

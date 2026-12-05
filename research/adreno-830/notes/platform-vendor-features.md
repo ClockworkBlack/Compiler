@@ -2,7 +2,7 @@
 
 Notes for the Adreno 830 report, researched 3 December 2026. Scope: Qualcomm's game features (SGSR, AFME and the rest), Samsung's GPU-related settings, Android 16's GPU-related APIs, the Vulkan presentation path (pre-rotation, present modes, frame pacing) and ANGLE.
 
-Every claim comes from one of three places: a source opened in this session, a file in this repository, or the phone's own 1 December log. Each carries a grade from the FPS research: measured-fold7, measured-same-soc, measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred or unverified-lead.
+Every claim comes from one of three places: a source opened in this session, a file in this repository, or the phone's own 1 December log. Each carries a grade from the FPS research: measured-fold7 (the owner's phone), measured-fold7-other (another Fold 7, named), measured-same-soc (not a Fold 7), measured-other-device, read-in-source-or-docs, vendor-statement, community-report, inferred or unverified-lead.
 
 **The phone.**
 - SM-F966U1, Android 16 (SDK 36), Snapdragon 8 Elite for Galaxy, Adreno 830.

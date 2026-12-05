@@ -10,7 +10,7 @@
 >
 > Where 01 and 02 disagree, 02 wins. Where this folder and [STATE.md](../STATE.md) disagree, STATE.md wins. Nothing here was measured on the phone.
 >
-> Labels: **[F7]** measured on the owner's Fold 7 · **[8E]** another Snapdragon 8 Elite / Adreno 830 device · **[other]** other hardware · **[doc]** source code, commit, tag, release notes or documentation · **[vendor]** vendor statement · **[report]** user or press report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
+> Labels: **[F7]** measured on the owner's Fold 7 · **[F7-other]** another Galaxy Z Fold 7, named in the text · **[8E]** another Snapdragon 8 Elite / Adreno 830 device, not a Fold 7 · **[other]** other hardware · **[doc]** source code, commit, tag, release notes or documentation · **[vendor]** vendor statement · **[report]** user or press report · **[inferred]** reasoning from sourced facts · **[lead]** unverified.
 
 ## 1. Bottom line
 

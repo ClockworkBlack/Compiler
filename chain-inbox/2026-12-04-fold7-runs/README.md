@@ -49,7 +49,7 @@ At fold-in the chain's Source cells cannot point into this folder, which is empt
 
 ## Labels
 
-[F7] measured on the owner's Fold 7. [vendor] the maker's own material. [inferred] reasoning from other data, named in the line. A dash marks missing data.
+[F7] measured on the owner's Fold 7. [F7-other] measured on another Galaxy Z Fold 7, naming whose. [vendor] the maker's own material. [inferred] reasoning from other data, named in the line. A dash marks missing data.
 
 ## The evening in five lines
 

@@ -1210,7 +1210,7 @@ def build_parser() -> argparse.ArgumentParser:
                          "rests on a line, and the pages outside the chain that restate it (what to redo when it "
                          "changes). sources FILE [SECTION]: the lines that cite a file. find WORDS...: lines that "
                          "hold every word. open: the open items (--needs, --impact). settings, builds: what can be "
-                         "changed, what could be built. weak: conclusions with nothing measured on a Fold 7 under "
+                         "changed, what could be built. weak: conclusions with nothing measured on this phone under "
                          "them. gaps: what nothing tests, proves or uses yet. depth: where each link's data comes "
                          "from. check: is the structure sound. next [LINK]: the next free IDs. export: all of it "
                          "as JSON. index [FOLDER]: the CHAIN-INDEX.md of each research folder (every file "
