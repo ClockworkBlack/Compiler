@@ -257,6 +257,21 @@ class CeilingTest(unittest.TestCase):
               {"t": 175}, {"t": 180, "thermal_status": 3}, {"t": 185, "thermal_status": 2}]
         self.assertEqual(bench.status_changes(st), [[0, 0], [170, 2], [180, 3], [185, 2]])
 
+    def test_timestats_are_read_as_a_second_source(self):
+        # FPS 07, section 2 and section 3, gap 8; the layout of AOSP's TimeStatsHelper dump
+        text = ("SurfaceFlinger TimeStats:\ntotalFrames = 9999\n"
+                "layerName = com.android.systemui/StatusBar#0\npackageName = com.android.systemui\ntotalFrames = 50\n"
+                "averageFPS = 1.000\npresentToPresent histogram is as below:\n16ms=50 \n"
+                "layerName = SurfaceView[dev.nxnative.android.f7/.Game](BLAST)#123\npackageName = dev.nxnative.android.f7\n"
+                "totalFrames = 1000\ndroppedFrames = 0\naverageFPS = 29.800\n"
+                "presentToPresent histogram is as below:\n32ms=10 33ms=950 36ms=20 38ms=15 50ms=5 \n"
+                "acquireToPresent histogram is as below:\n10ms=1000 \n")
+        lays = bench.parse_timestats(text)
+        self.assertEqual(len(lays), 2)
+        t = bench.timestats_summary(text, "dev.nxnative.android.f7", None)
+        self.assertEqual((t["total_frames"], t["average_fps"], t["presents"], t["over_38ms_pct"]), (1000, 29.8, 1000, 2.0))
+        self.assertEqual(bench.timestats_summary(text, "app.gamenative", None), {})
+
     def test_a_failed_run_is_classified(self):
         # FPS 07, section 7
         mins = [{"minute": m, "late_pct": 0.5 if m < 5 else 8.0} for m in range(2, 22)]
@@ -270,6 +285,8 @@ class CeilingTest(unittest.TestCase):
         self.assertEqual([c["cause"] for c in low], ["memory"])
         self.assertIn("995 MiB", low[0]["why"])
         self.assertEqual(bench.classify({"result": "practical", "minutes": mins}, {}, {}, hot), [])
+        voided = {"result": "void", "judged_result": "fail", "minutes": mins}
+        self.assertEqual([c["cause"] for c in bench.classify(voided, {}, {}, hot)], ["hot start"])
 
 
 class BenchDefaultsTest(unittest.TestCase):
@@ -281,7 +298,7 @@ class BenchDefaultsTest(unittest.TestCase):
         self.assertEqual(cli.build_parser().parse_args(["bench", "--package", "x", "--floor", "20"]).floor, 20.0)
 
     def test_a_30_cap_run_at_50_ms_is_late_for_30_but_not_for_a_20_floor(self):
-        def run(floor):
+        def run(floor, start_status=None):
             d = tempfile.mkdtemp()
             meta = {"label": "t", "package": "p", "target_fps": 30, "refresh_hz": 120, "minutes": 22}
             if floor:
@@ -297,12 +314,20 @@ class BenchDefaultsTest(unittest.TestCase):
                     w.writerow([int(t * 1e9), "50.000", f"{t:.3f}"])
             for name in ("samples.jsonl", "events.jsonl"):
                 open(os.path.join(d, name), "w").close()
+            if start_status is not None:
+                with open(os.path.join(d, "samples.jsonl"), "w") as fh:
+                    fh.write(json.dumps({"t": 0, "thermal_status": start_status}) + "\n")
             return d, bench.summarise_dir(d)
         self.assertEqual(run(None)[1]["floor"]["result"], "fail")
         d, sm = run(20)
         self.assertIn(sm["floor"]["result"], ("strict", "practical"))
         with open(os.path.join(d, "summary.md"), encoding="utf-8") as fh:
             self.assertIn("floor judged at 20 fps", fh.read())
+        # a start at thermal status 2 or more voids the run (STATE.md, "Decisions already made"; FPS 07 gap 4)
+        _, hot = run(20, start_status=2)
+        self.assertEqual((hot["floor"]["result"], hot["floor"]["judged_result"]), ("void", hot["floor"]["judged_result"]))
+        self.assertIn("thermal status 2", hot["floor"]["reasons"][-1])
+        self.assertEqual(run(20, start_status=1)[1]["floor"]["result"], sm["floor"]["result"])
 
     def test_bench_measures_long_enough_for_a_floor_verdict_by_default(self):
         # minute 1 is not judged and a verdict needs FLOOR_MIN_MINUTES judged minutes (chain D7.14, L7.19)

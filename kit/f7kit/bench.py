@@ -444,6 +444,10 @@ class Bench:
                         target_fps=self.target, refresh_hz=self.refresh, started=time.strftime("%Y-%m-%d %H:%M:%S"))
         with open(os.path.join(self.out, "run.json"), "w", encoding="utf-8") as fh:
             json.dump(run_meta, fh, indent=2)
+        try:
+            self.adb.shell("dumpsys SurfaceFlinger --timestats -clear -enable", label="timestats.enable")
+        except AdbError as e:
+            s.warn(f"timestats could not be enabled: {e}")
         frames_fh = open(os.path.join(self.out, "frames.csv"), "w", newline="", encoding="utf-8")
         writer = csv.writer(frames_fh)
         writer.writerow(["present_ns", "interval_ms", "t_s"])
@@ -459,8 +463,12 @@ class Bench:
         try:
             next_progress = time.time() + self.progress_s
             clamp_at = self.start_wall + CLAMP_SNAPSHOT_S
+            stats_at = self.start_wall + TIMESTATS_EVERY_S
             while time.time() < end:
                 time.sleep(0.5)
+                if time.time() >= stats_at:
+                    stats_at += TIMESTATS_EVERY_S
+                    self._timestats(f"timestats-{round((time.time() - self.start_wall) / 60):02d}min")
                 if clamp_at and time.time() >= clamp_at:
                     clamp_at = 0
                     self._clamp_snapshots()
@@ -485,7 +493,9 @@ class Bench:
                           ("meminfo-end", f"dumpsys meminfo {quote(self.package)}"),
                           ("dropbox", "dumpsys dropbox 2>&1 | tail -n 60"),
                           # why Android ended the game's processes, if it did (FPS 07, section 3, gap 8)
-                          ("exit-info", f"dumpsys activity exit-info {quote(self.package)} 2>&1 | head -n 80")):
+                          ("exit-info", f"dumpsys activity exit-info {quote(self.package)} 2>&1 | head -n 80"),
+                          ("timestats-end", "dumpsys SurfaceFlinger --timestats -dump"),
+                          ("timestats-disable", "dumpsys SurfaceFlinger --timestats -disable")):
             try:
                 self.snapshot(name, cmd)
             except AdbError as e:
@@ -495,6 +505,12 @@ class Bench:
                                                  "stopped_by_user": stopped_by_user})
         s.artifact("bench summary", os.path.join(self.out, "summary.md"))
         return summary
+
+    def _timestats(self, name: str) -> None:
+        try:
+            self.snapshot(name, "dumpsys SurfaceFlinger --timestats -dump")
+        except AdbError as e:
+            self.s.warn(f"snapshot {name} failed: {e}")
 
     def _clamp_snapshots(self) -> None:
         """FPS 07, section 3, gap 6: who holds the clocks a minute in (a policy clamp shows here, not in heat)."""
@@ -556,6 +572,45 @@ def write_samples_csv(samples: List[Dict], path: str) -> None:
                        + [cpu.get(p, "") for p in policies])
 
 
+TIMESTATS_EVERY_S = 300   # FPS 07, section 2: cumulative, so dump every 5 minutes and subtract
+TIMESTATS_LATE_MS = 38    # its buckets are 2 ms wide from 34 to 50 ms: 38 is the first edge past 37.5 ms
+
+
+def parse_timestats(text: str) -> List[Dict]:
+    """'dumpsys SurfaceFlinger --timestats -dump': per layer, totalFrames, averageFPS and the presentToPresent
+    histogram ({lower edge ms: frames}). A cross-check of the frame data, not the verdict (FPS 07, section 2)."""
+    out = []
+    for block in re.split(r"^\s*layerName = ", text, flags=re.M)[1:]:
+        name = block.splitlines()[0].strip()
+        lay: Dict = {"layer": name, "package": None, "total_frames": None, "average_fps": None, "present_to_present": {}}
+        m = re.search(r"^\s*packageName = (\S*)", block, re.M)
+        lay["package"] = m.group(1) if m else None
+        m = re.search(r"^\s*totalFrames = (\d+)", block, re.M)
+        lay["total_frames"] = int(m.group(1)) if m else None
+        m = re.search(r"^\s*averageFPS = ([\d.]+)", block, re.M)
+        lay["average_fps"] = float(m.group(1)) if m else None
+        m = re.search(r"presentToPresent histogram is as below:\s*\n([^\n]*)", block)
+        if m:
+            lay["present_to_present"] = {int(a): int(b) for a, b in re.findall(r"(\d+)ms=(\d+)", m.group(1))}
+        out.append(lay)
+    return out
+
+
+def timestats_summary(text: str, package: str, layer: Optional[str]) -> Dict:
+    """The measured layer's timestats over the run: frames, average fps and the share of presents 38 ms or longer."""
+    lays = parse_timestats(text)
+    pick = [x for x in lays if layer and (x["layer"] == layer or layer in x["layer"] or x["layer"] in layer)]
+    pick = pick or [x for x in lays if x["package"] == package or package in x["layer"]]
+    if not pick:
+        return {}
+    lay = max(pick, key=lambda x: x["total_frames"] or 0)
+    hist = lay["present_to_present"]
+    n = sum(hist.values())
+    late = sum(v for k, v in hist.items() if k >= TIMESTATS_LATE_MS)
+    return {"layer": lay["layer"], "total_frames": lay["total_frames"], "average_fps": lay["average_fps"],
+            "presents": n, "over_38ms_pct": round(100.0 * late / n, 2) if n else None}
+
+
 def ceilings(samples: List[Dict]) -> Dict:
     """FPS 07, section 3, gap 3: the time to the first ceiling drop (a cap under CAP_FREE of its top clock) and
     each ceiling at minutes 2, 10, 20 and 30 as a per cent of its top clock, from the samples' caps_mhz."""
@@ -585,7 +640,7 @@ def status_changes(samples: List[Dict]) -> List[List[int]]:
 def classify(floor: Dict, thermal: Dict, events: Dict, samples: List[Dict]) -> List[Dict]:
     """FPS 07, section 7: the likely cause of a run whose floor verdict is FAIL, from the data a bench run holds.
     Pacing, a menu-induced clock cap and a cache warm-up need the game's own log: section 7 says what to read."""
-    if (floor or {}).get("result") != "fail":
+    if "fail" not in ((floor or {}).get("result"), (floor or {}).get("judged_result")):
         return []
     out: List[Dict] = []
     st = [s for s in samples if s.get("thermal_status") is not None]
@@ -675,6 +730,16 @@ def summarise_dir(out_dir: str, extra: Optional[Dict] = None) -> Dict:
     floor_fps = meta.get("floor_fps") or target
     summary["floor"] = stats.floor_test(times, ivs, floor_fps, refresh, overruns=int(summary.get("overruns") or 0),
                                         charging=any(s.get("charging") or s.get("external_power") for s in samples))
+    # a run that starts at thermal status 2 or more is void (STATE.md, "Decisions already made"; FPS 07 gap 4)
+    st0 = next((smp.get("thermal_status") for smp in samples if smp.get("thermal_status") is not None), None)
+    if st0 is not None and st0 >= 2 and summary["floor"].get("result") != "void":
+        summary["floor"]["judged_result"] = summary["floor"]["result"]
+        summary["floor"]["result"] = "void"
+        summary["floor"]["reasons"].append(f"the run started at thermal status {st0} (2 or more voids a run)")
+    ts_path = os.path.join(out_dir, "snapshots", "timestats-end.txt")
+    if os.path.exists(ts_path):
+        with open(ts_path, encoding="utf-8", errors="replace") as fh:
+            summary["timestats"] = timestats_summary(fh.read(), meta.get("package") or "", meta.get("layer"))
     summary["causes"] = classify(summary["floor"], th, dict(rel), samples)
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
@@ -699,6 +764,11 @@ def render_md(sm: Dict) -> str:
         + "; ".join((sm.get("floor") or {}).get("reasons", [])) + ".",
         "",
     ]
+    ts = sm.get("timestats") or {}
+    if ts.get("presents"):
+        lines += [f"Second source (SurfaceFlinger timestats, layer `{ts['layer']}`): {ts['total_frames']} frames, "
+                  f"{ts['average_fps']} fps average, {ts['over_38ms_pct']}% of presents 38 ms or longer "
+                  "(a cross-check; its buckets do not sit on 37.5 ms).", ""]
     rc = sm.get("refresh_changes") or []
     if len(rc) > 1:
         lines += ["Refresh rate changed during the run: " + ", ".join(f"{hz:g} Hz at {t:g} s" for t, hz in rc)
