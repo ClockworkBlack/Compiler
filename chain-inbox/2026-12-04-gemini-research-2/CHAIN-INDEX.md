@@ -43,7 +43,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### data.md
 
 - **Title:** Data: what the five checkers established from the Gemini Deep Research report
-- **Labels used:** [F7] [other] [doc] [vendor] [report] [inferred] [lead]
+- **Labels used:** [F7] [F7-other] [other] [doc] [vendor] [report] [inferred] [lead]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |

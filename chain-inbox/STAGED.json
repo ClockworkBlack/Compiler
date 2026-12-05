@@ -69652,7 +69652,7 @@
      "id": "XGD16",
      "kind": "D",
      "line": 36,
-     "text": "In the owner's fourth 1 Dec log, lines 1402–1591, seven samples of the runner's frame threads with both clusters capped at 1,996 / 1,958 MHz: the replay thread 43.0–48.1 ms on a core a frame, the encoder 48.2–62.9 ms (52.5 ms in one sample). They run as a pipeline, so the slower bounds the scene.",
+     "text": "In the owner's fourth 1 Dec log, lines 1402–1591, seven samples of the runner's frame threads with both clusters capped at 1,785 / 1,689 (three) or 1,996 / 1,958 MHz (four): the replay thread 43.0–48.1 ms on a core a frame, the encoder 48.2–62.9 ms (52.5 ms in one sample). They run as a pipeline, so the slower bounds the scene.",
      "label": "[F7]",
      "labels": [
       "[F7]"
@@ -83402,7 +83402,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 387
+       "found_at_line": 398
       }
      ],
      "staged_as": [
@@ -83468,7 +83468,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 772
+       "found_at_line": 783
       }
      ],
      "staged_as": [
@@ -83573,7 +83573,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 387
+       "found_at_line": 398
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83601,7 +83601,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 387
+       "found_at_line": 398
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83629,7 +83629,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 772
+       "found_at_line": 783
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83658,7 +83658,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 387
+       "found_at_line": 398
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83687,7 +83687,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 387
+       "found_at_line": 398
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83716,7 +83716,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 387
+       "found_at_line": 398
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83742,7 +83742,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5",
-       "found_at_line": 387
+       "found_at_line": 398
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (evening) by the chain's round 4 and stale pass 5\"",
@@ -83771,7 +83771,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's source check",
-       "found_at_line": 772
+       "found_at_line": 783
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the chain's source check\"",
@@ -83861,7 +83861,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the chain's fold-ins and the exam",
-       "found_at_line": 594
+       "found_at_line": 605
       }
      ],
      "staged_as": [],
@@ -83927,7 +83927,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 752
+       "found_at_line": 763
       }
      ],
      "staged_as": [
@@ -83957,7 +83957,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items",
-       "found_at_line": 752
+       "found_at_line": 763
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 by the desk reads of the chain's open items\"",
@@ -84003,7 +84003,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 346
+       "found_at_line": 357
       }
      ],
      "staged_as": [
@@ -84079,7 +84079,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 346
+       "found_at_line": 357
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84108,7 +84108,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 346
+       "found_at_line": 357
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84136,7 +84136,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 346
+       "found_at_line": 357
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"; `research/12-fold7-heat-fix/logs/2026-12-04-run-a-notes.md`",
@@ -84163,7 +84163,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 346
+       "found_at_line": 357
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84187,7 +84187,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec",
-       "found_at_line": 346
+       "found_at_line": 357
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 3 December 2026 (night) by the audit of 3 Dec\"",
@@ -84779,7 +84779,7 @@
      "id": "YPD10",
      "kind": "D",
      "line": 40,
-     "text": "No app may read the limit: Banana Native's read on the Fold 7 failed (log line 105, `errno 13`, \"65530, the kernel's default, assumed\"), as on an Honor and a Xiaomi phone. AOSP's `shell` domain may read 15 named `/proc` types, not `proc_max_map_count`, so `adb shell cat /proc/sys/vm/max_map_count` is expected to be refused; not yet tried. `/proc/<pid>/maps` of another app is readable only by the app or a debugger, so the count comes from the app's own log.",
+     "text": "No app may read the limit: Banana Native's read on the Fold 7 failed (log line 105, `errno 13`, \"65530, the kernel's default, assumed\"), as on an Honor and a Xiaomi phone. AOSP's `shell` domain may read 15 named `/proc` types, not `proc_max_map_count`, so `adb shell cat /proc/sys/vm/max_map_count` is expected to be refused, and the owner's first `f7 doctor` reading (2 Dec) found it not readable (STATE.md). `/proc/<pid>/maps` of another app is readable only by the app or a debugger, so the count comes from the app's own log.",
      "label": "[inferred]",
      "labels": [
       "[F7]",
@@ -152447,7 +152447,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: a freeze fails the floor verdict",
-       "found_at_line": 333
+       "found_at_line": 344
       }
      ],
      "staged_as": [],
@@ -153360,7 +153360,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 3 December 2026: the kit's tests on Windows",
-       "found_at_line": 379
+       "found_at_line": 390
       }
      ],
      "staged_as": [],
@@ -158774,7 +158774,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 125
+       "found_at_line": 136
       }
      ],
      "staged_as": [
@@ -158882,7 +158882,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: the judge's golden set",
-       "found_at_line": 204
+       "found_at_line": 215
       }
      ],
      "staged_as": [],
@@ -158896,7 +158896,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 2 December 2026, and by the research tracks of 2–3 December",
-       "found_at_line": 823
+       "found_at_line": 834
       }
      ],
      "staged_as": [
@@ -158956,7 +158956,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 125
+       "found_at_line": 136
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -158982,7 +158982,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 125
+       "found_at_line": 136
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159010,7 +159010,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 125
+       "found_at_line": 136
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159036,7 +159036,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 125
+       "found_at_line": 136
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159062,7 +159062,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 125
+       "found_at_line": 136
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",
@@ -159088,7 +159088,7 @@
        "file": "research/STALE-FIXED.md",
        "section": "",
        "heading": "Stale statements fixed on 4 December 2026: corrections found by the queue's staging",
-       "found_at_line": 125
+       "found_at_line": 136
       }
      ],
      "source_text": "[research/STALE-FIXED](../../research/STALE-FIXED.md), \"Stale statements fixed on 4 December 2026: corrections found by the queue's staging\"",

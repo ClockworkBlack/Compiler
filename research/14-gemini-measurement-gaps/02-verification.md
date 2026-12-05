@@ -116,7 +116,7 @@ Gemini's list of the five findings most likely to change the plan, checked:
 - **The program is not Yuzu or Eden.** Banana Native comes from seedds' nxnative ([13-banana-native/01](../13-banana-native/01-identity-and-history.md), "Upstream"). The game's own ARM64 code runs directly as an Android process. Banana Native supplies the system services and translates NVN to Vulkan ([13-banana-native/02](../13-banana-native/02-architecture.md), quoted from the project).
 - **The named paths are not its own:** `arm_nce.cpp`, `gpu_thread.cpp`, `vk_rasterizer.cpp` and `shader_notify.cpp` belong to Yuzu-family emulators. They are not Banana Native's own files, and nothing in the repo places them in it.
 - **No emulated CPU0–CPU3 threads exist.**
-- **The threads measured on this phone** are a replay thread and an encoder. In the hot 1 Dec log they took 43.0–48.1 ms and 48.2–62.9 ms of core time a frame at caps of 1,996 / 1,958 MHz (report 13, cpu-heat-24 [F7]).
+- **The threads measured on this phone** are a replay thread and an encoder. In the hot 1 Dec log they took 43.0–48.1 ms and 48.2–62.9 ms of core time a frame at caps of 1,785 / 1,689 to 1,996 / 1,958 MHz, seven samples (report 13, cpu-heat-24 [F7]; corrected 5 Dec 2026).
 - **Pipeline prewarm** runs on 4 threads on this phone (chain D18.44 [F7]).
 
 **As it should stand:** Banana Native's frame work runs on two pipelined threads, a replay thread and an encoder **[F7]**. Its prewarm compiles use 4 threads here **[F7]**.

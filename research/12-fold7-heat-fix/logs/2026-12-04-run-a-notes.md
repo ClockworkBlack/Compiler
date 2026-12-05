@@ -25,7 +25,7 @@ The owner's notes and readings for [2026-12-04-013335-fold7-oot-run-a.log](2026-
 
 | Log time | Thermal | Headroom | What |
 |---|---|---|---|
-| 01:44:13 | 0 | 0.71 | Save loads: GPU to 1,200 MHz, CPU caps at the top clocks, floor 100 % |
+| 01:44:13 | 0 | 0.71 | Save loads: GPU to 1,200 MHz, CPU caps one step under the top (3,321 / 4,089), falling to 2,227 / 2,246 over the next 10 s, floor 100 % (corrected 5 Dec 2026) |
 | 01:44:23 | 1 | 0.84 | 10 s later |
 | 01:44:48 | 2 | 0.92 | 35 s after the load |
 | 01:47:08 | 3 | 1.00 | 3 min after the load |

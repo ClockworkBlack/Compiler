@@ -266,7 +266,7 @@
    "folder": "2026-12-04-gemini-measurement-gaps",
    "file": "chain-inbox/2026-12-04-gemini-measurement-gaps/README.md",
    "row": 22,
-   "data": "In the hot 1 Dec log (status 4, swapping, compiling) Banana Native's two frame threads, a replay thread and an encoder working as a pipeline, took 43.0–48.1 ms and 48.2–62.9 ms of core time a frame at CPU caps 1,996 / 1,958 MHz (six samples, one heavy scene). Checked: report 13's fact-check, cpu-heat-24, corrected form (gm-11)",
+   "data": "In the hot 1 Dec log (status 4, swapping, compiling) Banana Native's two frame threads, a replay thread and an encoder working as a pipeline, took 43.0–48.1 ms and 48.2–62.9 ms of core time a frame at CPU caps 1,785 / 1,689 to 1,996 / 1,958 MHz (seven samples, one heavy scene). Checked: report 13's fact-check, cpu-heat-24, corrected form (gm-11)",
    "label": "[F7]",
    "figures": [
     {
@@ -284,6 +284,14 @@
     {
      "value": "62.9",
      "unit": "ms"
+    },
+    {
+     "value": "1785",
+     "unit": ""
+    },
+    {
+     "value": "1689",
+     "unit": ""
     },
     {
      "value": "1996",
@@ -306,7 +314,7 @@
    },
    "belongs": "link 18 (how the runner works); link 7 (the CPU as a second limit)",
    "checked": "",
-   "digest": "2304f10902d8",
+   "digest": "5271fc3e3a64",
    "status": "not graded",
    "judged": null
   },

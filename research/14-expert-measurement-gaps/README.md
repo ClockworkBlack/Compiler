@@ -89,7 +89,7 @@ A 2025 paper on GPU latency under DVFS (arXiv 2502.06295) fits t = a·f^(−b) +
 - The report then proposed adding the encoder to the hint session and expected the performance cluster to rise to 3,072 MHz or more, with the encoder at about 45.8 ms at the 3,532.8 MHz cap, or 25.8–34.2 ms on a prime core at about 2.3× the energy per unit of work (that energy ratio is withdrawn: see the corrections at the top). **The windows do not support a clock-bound encoder** (see the corrections at the top).
 
 ### B3. Host CPU time
-`host_cpu_ms` is the recording thread's CPU time, not the encoder's. It rose 5 % at the porch when caps rose. Candidates: spin-waits counted as CPU time, page faults and zram decompression (about 5 GiB of the game in zram, swap at 8.8 GiB; RL7), memory-latency-bound work, migration between cores. Perfetto's thread states (Running, R+, D) and vmstat pswpin/pswpout per window separate them.
+`replay_cpu_ms` (named `host_cpu_ms` before 4 Dec) is the recording thread's CPU time, not the encoder's. It rose 5 % at the porch when caps rose. Candidates: spin-waits counted as CPU time, page faults and zram decompression (about 5 GiB of the game in zram, swap at 8.8 GiB; RL7), memory-latency-bound work, migration between cores. Perfetto's thread states (Running, R+, D) and vmstat pswpin/pswpout per window separate them.
 
 ### B4. CPU share of the heat
 No honest watt split exists: the Fold 7 has no per-rail data and the per-core curves are leads. The whole phone drew about 8 W (6.8–9.5) by the battery estimate. A 2025 study (Ariadne, a Google phone [other]) found zram raised energy by 12.2 % under light and 19.5 % under heavy load: a size to test for, not a figure for this phone. Samsung's limiter lowers CPU and GPU caps from the same headroom index (RD8), so CPU watts saved buy GPU clock on a bare phone.
@@ -102,7 +102,7 @@ No 2025–2026 measurement of Dolphin's JitArm64 thread or FEX's GTA V main thre
 ### C1. Perfetto, December 2026
 - Newest release v59.1 (23 Oct 2026); main moved TraceBufferV2 to the default on 3 Dec 2026.
 - Without root [doc; untested on the Fold 7]: sched_switch and sched_waking; power/cpu_frequency, cpu_idle, gpu_frequency; thermal_temperature and cdev_update; vmstat and meminfo; android.power battery counters from the Health HAL (charge µAh, capacity %, current, voltage); android.surfaceflinger.frametimeline.
-- Current sign: Perfetto's proto says positive `current_ua` is drain; Perfetto's own battery page shows negative current while discharging and positive when charging, as does a 2026 guide. Settle it by plugging and unplugging in a trace.
+- Current sign: Perfetto's proto (since v41; a 2021 copy said the reverse), its battery page and a 2026 guide agree that negative `current_ua` is drain and positive is charging (corrected 5 Dec 2026). Which sign Samsung's `current_now` uses is still to settle, by plugging and unplugging in a trace.
 - Power rails: Perfetto's docs say ODPM needs dedicated hardware "not yet available on most production phones"; Android Studio's Power Profiler says ODPM is only on Pixel 6 and later (checked 5 Dec; the report's "only populated on Pixels" quote was not found).
 - Wattson models CPU power from cpufreq, cpuidle and scheduler events. The AOSP Wattson page (last updated 2 Dec 2026) lists SM8750 with the Samsung S25 as example; neither it nor the how-to page says how the SoC is detected. (The report's `ro.soc.model` and Linux Plumbers 2026 talk could not be found on 5 Dec and are dropped.) Whether it covers the Fold 7's top prime steps is untested.
 
@@ -190,7 +190,7 @@ The app's pace lines already give per-thread on-core time, waits and the panel r
 - AOSP Wattson, https://source.android.com/docs/core/power/wattson/wattson (current)
 - Android SystemHealthManager reference, https://developer.android.com/reference/android/os/health/SystemHealthManager (current)
 - Perfetto docs: stdlib, frametimeline, battery counters, cpu-freq, trace config, https://perfetto.dev/docs/ (current)
-- Perfetto trace proto, https://android.googlesource.com/platform/external/perfetto/+/55fac0c2d4020a4dbef64c90617ddac1d4e8e23d/protos/perfetto/trace/perfetto_trace.proto
+- Perfetto trace proto, google/perfetto main, `protos/perfetto/trace/power/battery_counters.proto`, lines 28–29 (the 2021 copy, https://android.googlesource.com/platform/external/perfetto/+/55fac0c2d4020a4dbef64c90617ddac1d4e8e23d/protos/perfetto/trace/perfetto_trace.proto, gives the reverse sign)
 - Qualcomm scheduler docs, https://docs.qualcomm.com/doc/80-70022-3/topic/scheduler.html
 - Linux 6.6 schedutil, https://www.kernel.org/doc/html/v6.6/scheduler/schedutil.html
 - ISPASS 2019 process variation study, https://bpb-us-e1.wpmucdn.com/sites.tufts.edu/dist/7/3034/files/2019/12/ispass19-processvariations.pdf

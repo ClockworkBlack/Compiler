@@ -316,7 +316,7 @@
   },
   {
    "id": "maps-sysctl-adb-expected-denied",
-   "statement": "adb shell is expected to be refused too ('Permission denied'), because AOSP gives the shell domain read access to 15 named /proc types and proc_max_map_count is not one of them. Not yet tried on the Fold 7 (Samsung may add rules).",
+   "statement": "adb shell is expected to be refused too ('Permission denied'), because AOSP gives the shell domain read access to 15 named /proc types and proc_max_map_count is not one of them. The owner's first f7 doctor reading (2 Dec) found it not readable over adb (STATE.md; the raw output, with the exact error, was not shared).",
    "label": "[inferred]",
    "status": "inferred",
    "date": "2026-12-03",

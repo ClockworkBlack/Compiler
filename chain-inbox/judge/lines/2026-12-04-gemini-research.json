@@ -127,7 +127,7 @@
    "folder": "2026-12-04-gemini-research",
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
    "row": 26,
-   "data": "Forecasts of 0–60 s are accepted (default 10 s). Android 16 headroom callbacks carry the 0 s and 10 s values. They are sent when headroom or the forecast moves by 0.03 (0.9 °C) or more, or thresholds change, and otherwise at most once per 5,000 ms. The slope is fitted only after 3 one-second samples",
+   "data": "Forecasts of 0–60 s are accepted (the callbacks use 10 s; the shell command has no default). Android 16 headroom callbacks carry the 0 s and 10 s values. They are sent when headroom or the forecast moves by 0.03 (0.9 °C) or more, or thresholds change, and otherwise at most once per 5,000 ms. The slope is fitted only after 3 one-second samples",
    "label": "[doc]",
    "figures": [
     {
@@ -159,7 +159,7 @@
    },
    "belongs": "link 5",
    "checked": "",
-   "digest": "582eef22018a",
+   "digest": "e04fd6b9f5b5",
    "status": "not graded",
    "judged": null
   },
@@ -466,7 +466,7 @@
    "file": "chain-inbox/2026-12-04-gemini-research/data.md",
    "row": 36,
    "data": "A Fold 7 SM-F966B (q7q, firmware F966BXXS5AYJ3) reports GKI kernel 6.6.57-android15-8-…-4k, the same kernel line as our SM-F966U1 (RD4). \"android15-8\" is the GKI branch, not the Android version",
-   "label": "[report] (Galaxy Z Fold 7 SM-F966B); [F7]",
+   "label": "[F7-other] (an SM-F966B, issue #470); [F7]",
    "figures": [],
    "source": {
     "cell": "github.com/BuSung-dev/Root-My-Galaxy-Payloads/issues/470 (opened 20 Nov 2026): \"Device: Samsung Galaxy Z Fold 7 (SM-F966B / q7q)\", \"Kernel Version: 6.6.57-android15-8-31566393-abogkiF966BXXS5AYJ3-4k\"",
@@ -476,7 +476,7 @@
    },
    "belongs": "link 10; with RD4",
    "checked": "",
-   "digest": "423fc5a1cc35",
+   "digest": "2e14847cacf1",
    "status": "not graded",
    "judged": null
   },

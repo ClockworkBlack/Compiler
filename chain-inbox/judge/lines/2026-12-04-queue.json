@@ -41491,7 +41491,7 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/research-13-measurement-gaps-link5.md",
    "row": 36,
-   "data": "In the owner's fourth 1 Dec log, lines 1402–1591, seven samples of the runner's frame threads with both clusters capped at 1,996 / 1,958 MHz: the replay thread 43.0–48.1 ms on a core a frame, the encoder 48.2–62.9 ms (52.5 ms in one sample). They run as a pipeline, so the slower bounds the scene.",
+   "data": "In the owner's fourth 1 Dec log, lines 1402–1591, seven samples of the runner's frame threads with both clusters capped at 1,785 / 1,689 (three) or 1,996 / 1,958 MHz (four): the replay thread 43.0–48.1 ms on a core a frame, the encoder 48.2–62.9 ms (52.5 ms in one sample). They run as a pipeline, so the slower bounds the scene.",
    "label": "[F7]",
    "figures": [
     {
@@ -41500,6 +41500,14 @@
     },
     {
      "value": "1591",
+     "unit": ""
+    },
+    {
+     "value": "1785",
+     "unit": ""
+    },
+    {
+     "value": "1689",
      "unit": ""
     },
     {
@@ -41539,7 +41547,7 @@
    },
    "belongs": "link 5 (and 6); a hot, swapping, compiling session; adds to D6.33 (encoder CPU)",
    "checked": "repo",
-   "digest": "746ce993f036",
+   "digest": "88f82681501c",
    "status": "not graded",
    "judged": null
   },
@@ -52010,8 +52018,8 @@
    "folder": "2026-12-04-queue",
    "file": "chain-inbox/2026-12-04-queue/research-memory-maps-link10.md",
    "row": 40,
-   "data": "No app may read the limit: Banana Native's read on the Fold 7 failed (log line 105, `errno 13`, \"65530, the kernel's default, assumed\"), as on an Honor and a Xiaomi phone. AOSP's `shell` domain may read 15 named `/proc` types, not `proc_max_map_count`, so `adb shell cat /proc/sys/vm/max_map_count` is expected to be refused; not yet tried. `/proc/<pid>/maps` of another app is readable only by the app or a debugger, so the count comes from the app's own log.",
-   "label": "[F7] (the app's refusal); [other] (Honor, Xiaomi); [doc]; [inferred] (adb)",
+   "data": "No app may read the limit: Banana Native's read on the Fold 7 failed (log line 105, `errno 13`, \"65530, the kernel's default, assumed\"), as on an Honor and a Xiaomi phone. AOSP's `shell` domain may read 15 named `/proc` types, not `proc_max_map_count`, so `adb shell cat /proc/sys/vm/max_map_count` is expected to be refused, and the owner's first `f7 doctor` reading (2 Dec) found it not readable (STATE.md). `/proc/<pid>/maps` of another app is readable only by the app or a debugger, so the count comes from the app's own log.",
+   "label": "[F7] (the app's refusal; the doctor's adb read); [other] (Honor, Xiaomi); [doc]; [inferred] (why adb is refused)",
    "figures": [
     {
      "value": "105",
@@ -52034,7 +52042,7 @@
    },
    "belongs": "link 10",
    "checked": "report",
-   "digest": "c2f30f975fc6",
+   "digest": "ee5d13ac2920",
    "status": "not graded",
    "judged": null
   },

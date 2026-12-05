@@ -49,7 +49,7 @@ Staged for the chain (see [README.md](README.md)). Data IDs (HD) are in [data.md
 | Line | Change | From |
 |---|---|---|
 | RD3 | **Answered**: the 38.7 °C status 1 was a hold after a trip at 40 °C | HD21–HD23 |
-| RD19 | **Add**: the save-load rise started from about 36 °C; caps were cut about 15 s in | HD14 |
+| RD19 | **Add**: the save-load rise started from about 36 °C; the CPU caps fell from the load on, the GPU cap fifteen seconds in | HD14 |
 | RD28, RD34, RL9 | **Add**: the camera-side back is the chip half; BAT is that half's cell, SUBBAT the far one | HD10, HD11 |
 | RL3, RD26 | **Refine**: the logged cool-down is one slow decay (τ about 4–9 min depending on the floor); the battery's τ is about 12–13 min | HD15, HD16 |
 | RL5, RC3 | **Confirm**: GPU ms is GPU work, not the VSync wait | HD43 |

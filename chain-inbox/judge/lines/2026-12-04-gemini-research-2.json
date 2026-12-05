@@ -75,7 +75,7 @@
    "folder": "2026-12-04-gemini-research-2",
    "file": "chain-inbox/2026-12-04-gemini-research-2/data.md",
    "row": 23,
-   "data": "In every `SIOP::` line the checkers could open that has these fields, SKIN = max(SKINF, SKINB): a Galaxy S23 (SM-S9010) (41.1 °C), an unnamed phone in jitsi-meet #14700 (22.4 °C) and the A25 5G (29.3 °C). On a Galaxy A71 5G, LRP = LRB = max(LRF, LRB). None of this has been seen on the Fold 7",
+   "data": "In every `SIOP::` line the checkers could open that has these fields, SKIN = max(SKINF, SKINB): a Galaxy S22 (SM-S9010, China) (41.1 °C), an unnamed phone in jitsi-meet #14700 (22.4 °C) and the A25 5G (29.3 °C). On a Galaxy A71 5G, LRP = LRB = max(LRF, LRB). None of this has been seen on the Fold 7",
    "label": "[report] those phones",
    "figures": [
     {
@@ -99,7 +99,7 @@
    },
    "belongs": "link 5; GD17; RD34",
    "checked": "",
-   "digest": "b19c0ec0e296",
+   "digest": "991fc8455d0a",
    "status": "not graded",
    "judged": null
   },
@@ -387,7 +387,7 @@
    "folder": "2026-12-04-gemini-research-2",
    "file": "chain-inbox/2026-12-04-gemini-research-2/data.md",
    "row": 39,
-   "data": "Run A's save load raised headroom from 0.71 to 0.84 in 10 s (36.3 → 40.2 °C, +3.9 °C), from a start near 36 °C, not 29 °C. About 15 s in, Samsung cut the CPU and GPU caps, so the rise after that cannot test any heat model",
+   "data": "Run A's save load raised headroom from 0.71 to 0.84 in 10 s (36.3 → 40.2 °C, +3.9 °C), from a start near 36 °C, not 29 °C. Samsung cut the CPU caps from the load on (3,321 / 4,089 MHz at the load, 2,400 / 2,438 five seconds later, 2,227 / 2,246 at ten) and the GPU cap at fifteen, so no part of the rise is a clean test of a heat model",
    "label": "[F7]",
    "figures": [
     {
@@ -423,7 +423,27 @@
      "unit": "°C"
     },
     {
-     "value": "5",
+     "value": "3321",
+     "unit": ""
+    },
+    {
+     "value": "4089",
+     "unit": "MHz"
+    },
+    {
+     "value": "2400",
+     "unit": ""
+    },
+    {
+     "value": "2438",
+     "unit": ""
+    },
+    {
+     "value": "2227",
+     "unit": ""
+    },
+    {
+     "value": "2246",
      "unit": ""
     }
    ],
@@ -435,7 +455,7 @@
    },
    "belongs": "link 5; RD19, RL3",
    "checked": "",
-   "digest": "d53ffa49707d",
+   "digest": "3aa0b6fe500d",
    "status": "not graded",
    "judged": null
   },
@@ -1223,7 +1243,7 @@
    "file": "chain-inbox/2026-12-04-gemini-research-2/data.md",
    "row": 76,
    "data": "BandicootLab (published 26 May, modified 4 Jun 2026): Fold 7 peak Wild Life Extreme 6,615, \"drops to 48.1%\" of peak under sustained load; Pixel 10 Pro Fold 3,241 and 77 %. No loop count or conditions are given. GSMArena lists 5,952 for the Fold 7",
-   "label": "[report] review sites, Fold 7",
+   "label": "[F7-other] (BandicootLab's, GSMArena's)",
    "figures": [
     {
      "value": "26",
@@ -1258,7 +1278,7 @@
    },
    "belongs": "link 7; Report 12 (sustained-load context)",
    "checked": "",
-   "digest": "f76ac696a2b0",
+   "digest": "4c278272a2ae",
    "status": "not graded",
    "judged": null
   },
@@ -2077,8 +2097,8 @@
    "folder": "2026-12-04-gemini-research-2",
    "file": "chain-inbox/2026-12-04-gemini-research-2/data.md",
    "row": 123,
-   "data": "On the Fold 7, `/proc/swaps` is denied to the shell user, and `max_map_count` is denied to the game app (errno 13). zram0 and `max_map_count` from the shell are untested. `dumpsys meminfo` (run by system_server) prints the zram line instead",
-   "label": "[F7]",
+   "data": "On the Fold 7, `/proc/swaps` is denied to the shell user, and `max_map_count` is denied to the game app (errno 13). zram0 from the shell is untested; `max_map_count` was not readable to `f7 doctor`'s adb read on 2 Dec (the raw output, with the exact error, is unshared). `dumpsys meminfo` (run by system_server) prints the zram line instead",
+   "label": "[F7]; [doc] (dumpsys)",
    "figures": [
     {
      "value": "13",
@@ -2086,14 +2106,14 @@
     }
    ],
    "source": {
-    "cell": "RD5; run A log line 106; checked",
+    "cell": "RD5; run A log line 106; STATE.md, \"Read by `f7 doctor`\" (the owner's first doctor reading, 2 Dec); checked",
     "file": null,
-    "heading": null,
+    "heading": "Read by `f7 doctor`",
     "lines": "106"
    },
    "belongs": "link 10; RD5, GD93",
    "checked": "",
-   "digest": "a37e8998493e",
+   "digest": "155bd4aaed99",
    "status": "not graded",
    "judged": null
   },
@@ -2334,27 +2354,23 @@
    "folder": "2026-12-04-gemini-research-2",
    "file": "chain-inbox/2026-12-04-gemini-research-2/data.md",
    "row": 139,
-   "data": "`cmd thermalservice headroom N` takes N from 0 to 60 (default 10) and prints \"Headroom in N seconds: X\". It needs no permission, but only the shell or root may run thermalservice shell commands: adb can, the runner app cannot (it must use `AThermal_getThermalHeadroom`). The kit already parses this format",
+   "data": "`cmd thermalservice headroom N` needs N, 0 to 60 (no default: without it the command prints an error) and prints \"Headroom in N seconds: X\". It needs no permission, but only the shell or root may run thermalservice shell commands: adb can, the runner app cannot (it must use `AThermal_getThermalHeadroom`). The kit already parses this format",
    "label": "[doc] AOSP-16",
    "figures": [
     {
      "value": "60",
      "unit": ""
-    },
-    {
-     "value": "10",
-     "unit": ""
     }
    ],
    "source": {
-    "cell": "ThermalManagerService.java lines 98–101, 754–766, 866, 1030–1053; kit/f7kit/heat.py lines 33, 77; checked",
+    "cell": "ThermalManagerService.java lines 98–101, 754–766, 866, 1030–1053 and 1075–1077 (android16-release); kit/f7kit/heat.py lines 44, 117–119; checked",
     "file": null,
     "heading": null,
     "lines": "98–101, 754–766, 866, 1030–1053"
    },
    "belongs": "link 5; GO8",
    "checked": "",
-   "digest": "3a8d0b9ec6b9",
+   "digest": "ba32bd98c0f3",
    "status": "not graded",
    "judged": null
   },
@@ -2473,7 +2489,7 @@
    "folder": "2026-12-04-gemini-research-2",
    "file": "chain-inbox/2026-12-04-gemini-research-2/data.md",
    "row": 145,
-   "data": "ntsync is not usable on this phone's kernel. Linux 6.10 merged a stub behind `depends on BROKEN`; the working driver arrived in 6.14. android16-6.12 still carries the 247-line stub with `depends on BROKEN`, and android15-6.6 has no ntsync.c at all, so the Fold 7's 6.6.57 kernel has no `/dev/ntsync`",
+   "data": "ntsync is not usable on this phone's kernel. Linux 6.10 merged a stub behind `depends on BROKEN`; the working driver arrived in 6.14. android16-6.12 carried the 247-line stub with `depends on BROKEN` (GitHub mirror, head of 19 Nov 2025), and android15-6.6 has no ntsync.c at all, so the Fold 7's 6.6.57 kernel has no `/dev/ntsync`",
    "label": "[doc] Linux, Android common kernel",
    "figures": [
     {
@@ -2482,6 +2498,10 @@
     },
     {
      "value": "247",
+     "unit": ""
+    },
+    {
+     "value": "19",
      "unit": ""
     }
    ],
@@ -2493,7 +2513,7 @@
    },
    "belongs": "link 13; adds to D13.33; bears on O13.1; Report 12 (any Wine/ntsync plan)",
    "checked": "",
-   "digest": "de9208f00e99",
+   "digest": "01a019d221b2",
    "status": "not graded",
    "judged": null
   },

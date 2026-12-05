@@ -451,7 +451,7 @@
    "folder": "2026-12-05-expert-measurement-gaps",
    "file": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md",
    "row": 17,
-   "data": "Recording-thread CPU time (`host_cpu_ms`) at the porch: 40.8 ms in run A (95 % 39.2–42.7) at caps near 2.0 GHz, 42.9 ms in run E (42.6–43.2) at the top caps",
+   "data": "Recording-thread CPU time (`replay_cpu_ms`, called `host_cpu_ms` before 4 Dec) at the porch: 40.8 ms in run A (95 % 39.2–42.7) at caps near 2.0 GHz, 42.9 ms in run E (42.6–43.2) at the top caps",
    "label": "[F7]",
    "figures": [
     {
@@ -488,14 +488,14 @@
     }
    ],
    "source": {
-    "cell": "[derived.tsv](derived.tsv), host_cpu_ms rows; checked at the source, read 5 Dec",
+    "cell": "[derived.tsv](derived.tsv), replay_cpu_ms rows; checked at the source, read 5 Dec",
     "file": "derived.tsv",
     "heading": null,
     "lines": null
    },
    "belongs": "link 5; adds to C5.13",
    "checked": "",
-   "digest": "954217f47d38",
+   "digest": "c86998dd844a",
    "status": "not graded",
    "judged": null
   },
@@ -963,23 +963,27 @@
    "folder": "2026-12-05-expert-measurement-gaps",
    "file": "chain-inbox/2026-12-05-expert-measurement-gaps/data.md",
    "row": 30,
-   "data": "Perfetto's trace proto says positive `current_ua` is \"current drained from the battery\" and negative is current from a charger; Perfetto's own battery page shows negative `batt.current_ua` in its example and positive current when charging on USB, and a 2026 guide says negative usually means discharge",
+   "data": "Perfetto's trace proto (since v41; a 2021 copy, v40 and before, said the reverse) says negative `current_ua` is current drained from the battery and positive is current from a charger; Perfetto's own battery page shows negative `batt.current_ua` in its example and positive current when charging on USB, and a 2026 guide says negative usually means discharge",
    "label": "[doc]",
    "figures": [
+    {
+     "value": "2021",
+     "unit": ""
+    },
     {
      "value": "2026",
      "unit": ""
     }
    ],
    "source": {
-    "cell": "https://android.googlesource.com/platform/external/perfetto/+/55fac0c2d4020a4dbef64c90617ddac1d4e8e23d/protos/perfetto/trace/perfetto_trace.proto ; https://perfetto.dev/docs/data-sources/battery-counters ; https://androidperformance.com/en/2026/05/04/Android-Perfetto-16-GPU-Power-Counters/ (4 May 2026); checked at the source, read 5 Dec",
+    "cell": "google/perfetto main and v41.0, protos/perfetto/trace/power/battery_counters.proto lines 28–29 (v40.0 and 55fac0c2 of 2021 the reverse; read 5 Dec) ; https://perfetto.dev/docs/data-sources/battery-counters ; https://androidperformance.com/en/2026/05/04/Android-Perfetto-16-GPU-Power-Counters/ (4 May 2026); checked at the source, read 5 Dec",
     "file": null,
     "heading": null,
-    "lines": null
+    "lines": "28–29"
    },
    "belongs": "link 9; adds to D7.37",
    "checked": "",
-   "digest": "d8f999b321f1",
+   "digest": "27f5520eae48",
    "status": "not graded",
    "judged": null
   },

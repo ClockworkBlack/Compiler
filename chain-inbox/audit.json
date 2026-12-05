@@ -2304,7 +2304,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "In the hot 1 Dec log (status 4, swapping, compiling) Banana Native's two frame threads, a replay thread and an encoder working as a pipeline, took 43.0–48.1 ms and 48.2–62.9 ms of core time a frame at CPU caps 1,996 / 1,958 MHz (six samples, one heavy scene). Checked: report 13's fact-check, cpu-heat-24, corrected form (gm-11)",
+   "text": "In the hot 1 Dec log (status 4, swapping, compiling) Banana Native's two frame threads, a replay thread and an encoder working as a pipeline, took 43.0–48.1 ms and 48.2–62.9 ms of core time a frame at CPU caps 1,785 / 1,689 to 1,996 / 1,958 MHz (seven samples, one heavy scene). Checked: report 13's fact-check, cpu-heat-24, corrected form (gm-11)",
    "labels": [
     "[F7]"
    ],
@@ -2653,7 +2653,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Forecasts of 0–60 s are accepted (default 10 s). Android 16 headroom callbacks carry the 0 s and 10 s values. They are sent when headroom or the forecast moves by 0.03 (0.9 °C) or more, or thresholds change, and otherwise at most once per 5,000 ms. The slope is fitted only after 3 one-second samples",
+   "text": "Forecasts of 0–60 s are accepted (the callbacks use 10 s; the shell command has no default). Android 16 headroom callbacks carry the 0 s and 10 s values. They are sent when headroom or the forecast moves by 0.03 (0.9 °C) or more, or thresholds change, and otherwise at most once per 5,000 ms. The slope is fitted only after 3 one-second samples",
    "labels": [
     "[doc]"
    ],
@@ -2872,9 +2872,9 @@
    "text": "A Fold 7 SM-F966B (q7q, firmware F966BXXS5AYJ3) reports GKI kernel 6.6.57-android15-8-…-4k, the same kernel line as our SM-F966U1 (RD4). \"android15-8\" is the GKI branch, not the Android version",
    "labels": [
     "[F7]",
-    "[report]"
+    "[F7-other]"
    ],
-   "label": "[report]",
+   "label": "[F7-other]",
    "source": "github.com/BuSung-dev/Root-My-Galaxy-Payloads/issues/470 (opened 20 Nov 2026): \"Device: Samsung Galaxy Z Fold 7 (SM-F966B / q7q)\", \"Kernel Version: 6.6.57-android15-8-31566393-abogkiF966BXXS5AYJ3-4k\"",
    "belongs_to": "link 10; with RD4",
    "links": [
@@ -7119,7 +7119,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "In every `SIOP::` line the checkers could open that has these fields, SKIN = max(SKINF, SKINB): a Galaxy S23 (SM-S9010) (41.1 °C), an unnamed phone in jitsi-meet #14700 (22.4 °C) and the A25 5G (29.3 °C). On a Galaxy A71 5G, LRP = LRB = max(LRF, LRB). None of this has been seen on the Fold 7",
+   "text": "In every `SIOP::` line the checkers could open that has these fields, SKIN = max(SKINF, SKINB): a Galaxy S22 (SM-S9010, China) (41.1 °C), an unnamed phone in jitsi-meet #14700 (22.4 °C) and the A25 5G (29.3 °C). On a Galaxy A71 5G, LRP = LRB = max(LRF, LRB). None of this has been seen on the Fold 7",
    "labels": [
     "[report]"
    ],
@@ -7362,7 +7362,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "Run A's save load raised headroom from 0.71 to 0.84 in 10 s (36.3 → 40.2 °C, +3.9 °C), from a start near 36 °C, not 29 °C. About 15 s in, Samsung cut the CPU and GPU caps, so the rise after that cannot test any heat model",
+   "text": "Run A's save load raised headroom from 0.71 to 0.84 in 10 s (36.3 → 40.2 °C, +3.9 °C), from a start near 36 °C, not 29 °C. Samsung cut the CPU caps from the load on (3,321 / 4,089 MHz at the load, 2,400 / 2,438 five seconds later, 2,227 / 2,246 at ten) and the GPU cap at fifteen, so no part of the rise is a clean test of a heat model",
    "labels": [
     "[F7]"
    ],
@@ -7807,9 +7807,9 @@
    "notes": [],
    "text": "BandicootLab (published 26 May, modified 4 Jun 2026): Fold 7 peak Wild Life Extreme 6,615, \"drops to 48.1%\" of peak under sustained load; Pixel 10 Pro Fold 3,241 and 77 %. No loop count or conditions are given. GSMArena lists 5,952 for the Fold 7",
    "labels": [
-    "[report]"
+    "[F7-other]"
    ],
-   "label": "[report]",
+   "label": "[F7-other]",
    "source": "bandicootlab.com/guide/samsung-galaxy-z-fold-7-vs-google-pixel-10-pro-fold; gsmarena.com/samsung_galaxy_z_fold7-13826.php; checked",
    "belongs_to": "link 7; Report 12 (sustained-load context)",
    "links": [
@@ -8312,12 +8312,13 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "On the Fold 7, `/proc/swaps` is denied to the shell user, and `max_map_count` is denied to the game app (errno 13). zram0 and `max_map_count` from the shell are untested. `dumpsys meminfo` (run by system_server) prints the zram line instead",
+   "text": "On the Fold 7, `/proc/swaps` is denied to the shell user, and `max_map_count` is denied to the game app (errno 13). zram0 from the shell is untested; `max_map_count` was not readable to `f7 doctor`'s adb read on 2 Dec (the raw output, with the exact error, is unshared). `dumpsys meminfo` (run by system_server) prints the zram line instead",
    "labels": [
-    "[F7]"
+    "[F7]",
+    "[doc]"
    ],
-   "label": "[F7]",
-   "source": "RD5; run A log line 106; checked",
+   "label": "[doc]",
+   "source": "RD5; run A log line 106; STATE.md, \"Read by `f7 doctor`\" (the owner's first doctor reading, 2 Dec); checked",
    "belongs_to": "link 10; RD5, GD93",
    "links": [
     10
@@ -8552,12 +8553,12 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "`cmd thermalservice headroom N` takes N from 0 to 60 (default 10) and prints \"Headroom in N seconds: X\". It needs no permission, but only the shell or root may run thermalservice shell commands: adb can, the runner app cannot (it must use `AThermal_getThermalHeadroom`). The kit already parses this format",
+   "text": "`cmd thermalservice headroom N` needs N, 0 to 60 (no default: without it the command prints an error) and prints \"Headroom in N seconds: X\". It needs no permission, but only the shell or root may run thermalservice shell commands: adb can, the runner app cannot (it must use `AThermal_getThermalHeadroom`). The kit already parses this format",
    "labels": [
     "[doc]"
    ],
    "label": "[doc]",
-   "source": "ThermalManagerService.java lines 98–101, 754–766, 866, 1030–1053; kit/f7kit/heat.py lines 33, 77; checked",
+   "source": "ThermalManagerService.java lines 98–101, 754–766, 866, 1030–1053 and 1075–1077 (android16-release); kit/f7kit/heat.py lines 44, 117–119; checked",
    "belongs_to": "link 5; GO8",
    "links": [
     5
@@ -8688,7 +8689,7 @@
    "notes": [
     "touches D13.33, O13.1: compare before folding in"
    ],
-   "text": "ntsync is not usable on this phone's kernel. Linux 6.10 merged a stub behind `depends on BROKEN`; the working driver arrived in 6.14. android16-6.12 still carries the 247-line stub with `depends on BROKEN`, and android15-6.6 has no ntsync.c at all, so the Fold 7's 6.6.57 kernel has no `/dev/ntsync`",
+   "text": "ntsync is not usable on this phone's kernel. Linux 6.10 merged a stub behind `depends on BROKEN`; the working driver arrived in 6.14. android16-6.12 carried the 247-line stub with `depends on BROKEN` (GitHub mirror, head of 19 Nov 2025), and android15-6.6 has no ntsync.c at all, so the Fold 7's 6.6.57 kernel has no `/dev/ntsync`",
    "labels": [
     "[doc]"
    ],
@@ -56147,7 +56148,7 @@
    "notes": [
     "touches D6.33: compare before folding in"
    ],
-   "text": "In the owner's fourth 1 Dec log, lines 1402–1591, seven samples of the runner's frame threads with both clusters capped at 1,996 / 1,958 MHz: the replay thread 43.0–48.1 ms on a core a frame, the encoder 48.2–62.9 ms (52.5 ms in one sample). They run as a pipeline, so the slower bounds the scene.",
+   "text": "In the owner's fourth 1 Dec log, lines 1402–1591, seven samples of the runner's frame threads with both clusters capped at 1,785 / 1,689 (three) or 1,996 / 1,958 MHz (four): the replay thread 43.0–48.1 ms on a core a frame, the encoder 48.2–62.9 ms (52.5 ms in one sample). They run as a pipeline, so the slower bounds the scene.",
    "labels": [
     "[F7]"
    ],
@@ -65705,7 +65706,7 @@
    "ok": true,
    "problems": [],
    "notes": [],
-   "text": "No app may read the limit: Banana Native's read on the Fold 7 failed (log line 105, `errno 13`, \"65530, the kernel's default, assumed\"), as on an Honor and a Xiaomi phone. AOSP's `shell` domain may read 15 named `/proc` types, not `proc_max_map_count`, so `adb shell cat /proc/sys/vm/max_map_count` is expected to be refused; not yet tried. `/proc/<pid>/maps` of another app is readable only by the app or a debugger, so the count comes from the app's own log.",
+   "text": "No app may read the limit: Banana Native's read on the Fold 7 failed (log line 105, `errno 13`, \"65530, the kernel's default, assumed\"), as on an Honor and a Xiaomi phone. AOSP's `shell` domain may read 15 named `/proc` types, not `proc_max_map_count`, so `adb shell cat /proc/sys/vm/max_map_count` is expected to be refused, and the owner's first `f7 doctor` reading (2 Dec) found it not readable (STATE.md). `/proc/<pid>/maps` of another app is readable only by the app or a debugger, so the count comes from the app's own log.",
    "labels": [
     "[F7]",
     "[other]",
@@ -120582,12 +120583,12 @@
    "notes": [
     "touches C5.13: compare before folding in"
    ],
-   "text": "Recording-thread CPU time (`host_cpu_ms`) at the porch: 40.8 ms in run A (95 % 39.2–42.7) at caps near 2.0 GHz, 42.9 ms in run E (42.6–43.2) at the top caps",
+   "text": "Recording-thread CPU time (`replay_cpu_ms`, called `host_cpu_ms` before 4 Dec) at the porch: 40.8 ms in run A (95 % 39.2–42.7) at caps near 2.0 GHz, 42.9 ms in run E (42.6–43.2) at the top caps",
    "labels": [
     "[F7]"
    ],
    "label": "[F7]",
-   "source": "[derived.tsv](derived.tsv), host_cpu_ms rows; checked at the source, read 5 Dec",
+   "source": "[derived.tsv](derived.tsv), replay_cpu_ms rows; checked at the source, read 5 Dec",
    "belongs_to": "link 5; adds to C5.13",
    "links": [
     5
@@ -120863,12 +120864,12 @@
    "notes": [
     "touches D7.37: compare before folding in"
    ],
-   "text": "Perfetto's trace proto says positive `current_ua` is \"current drained from the battery\" and negative is current from a charger; Perfetto's own battery page shows negative `batt.current_ua` in its example and positive current when charging on USB, and a 2026 guide says negative usually means discharge",
+   "text": "Perfetto's trace proto (since v41; a 2021 copy, v40 and before, said the reverse) says negative `current_ua` is current drained from the battery and positive is current from a charger; Perfetto's own battery page shows negative `batt.current_ua` in its example and positive current when charging on USB, and a 2026 guide says negative usually means discharge",
    "labels": [
     "[doc]"
    ],
    "label": "[doc]",
-   "source": "https://android.googlesource.com/platform/external/perfetto/+/55fac0c2d4020a4dbef64c90617ddac1d4e8e23d/protos/perfetto/trace/perfetto_trace.proto ; https://perfetto.dev/docs/data-sources/battery-counters ; https://androidperformance.com/en/2026/05/04/Android-Perfetto-16-GPU-Power-Counters/ (4 May 2026); checked at the source, read 5 Dec",
+   "source": "google/perfetto main and v41.0, protos/perfetto/trace/power/battery_counters.proto lines 28–29 (v40.0 and 55fac0c2 of 2021 the reverse; read 5 Dec) ; https://perfetto.dev/docs/data-sources/battery-counters ; https://androidperformance.com/en/2026/05/04/Android-Perfetto-16-GPU-Power-Counters/ (4 May 2026); checked at the source, read 5 Dec",
    "belongs_to": "link 9; adds to D7.37",
    "links": [
     7,
