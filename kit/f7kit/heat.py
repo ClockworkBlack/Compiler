@@ -31,7 +31,10 @@ from .heatlog import (CAP_FREE, GPU_STEPS_MHZ, GPU_TOP_MHZ, START_OK_BATTERY_C,
 
 BATTERY_OK_C = START_OK_BATTERY_C   # the kit's cool-down target since report 06; not yet tuned on a rested Fold 7
 MEM_OK_MIB = 8000            # the game adds about 6 GiB after its first frame; under 4.6 GiB free it compiles one at a time
-SWAP_BUSY_MIB = 4000         # this much already in compressed swap: other apps are holding memory
+# This much already in compressed swap: other apps are holding memory. A restart does not clear it: on 4 Dec 2026
+# the Fold 7 kept 4,706 MiB after one, and closing the other apps, then about five minutes, brought it to
+# 3,610 MiB (chain-inbox 2026-12-04-fold7-runs, RD7 and RD24) [F7]. So the mark stays where closing apps reaches.
+SWAP_BUSY_MIB = 4000
 UNREAD_LIMIT = 3             # heat wait stops after this many readings in a row with no thermal reading
 FROM_ANDROID = "Android's forecast"
 FROM_SKIN = "estimated from the skin sensor"

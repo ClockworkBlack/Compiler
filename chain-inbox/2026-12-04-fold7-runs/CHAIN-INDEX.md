@@ -4,7 +4,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 - Files: 7; cited by the chain: 0; not cited: 7.
 - Sections: 13; in the chain: 0; not cited yet: 13.
-- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-fold7-runs`): 7 ready to fold in, 4 need a label first, 2 hold nothing to fold in.
+- The same list for a program, `CHAIN-QUEUE.json` (`python3 kit/f7.py chain queue chain-inbox/2026-12-04-fold7-runs`): 6 ready to fold in, 5 need a label first, 2 hold nothing to fold in.
 - Labels: [F7] this phone's own logs, [8E] another Snapdragon 8 Elite device, [other] other hardware, [doc] source or documentation, [vendor], [report], [inferred], [lead].
 
 ## Files no chain line cites
@@ -15,7 +15,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 - `logic-and-conclusions.md`: Logic, conclusions and what they change in the chain
 - `open.md`: Open items after the 4 December runs
 - `readings.tsv`: Table (tab-separated), 9 lines; first: id	local_time	context	source	thermal	skin_c	headroom	battery_c	battery_pct	plugged	room_c	
-- `timeline.tsv`: Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	span_ms_p50	recording_ms	replay_c
+- `timeline.tsv`: Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	replay_cpu_ms	gpu_mhz_now	gpu_mhz
 
 ## Files
 
@@ -41,7 +41,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### data.md
 
 - **Title:** Data: the Fold 7 sittings of 3 and 4 December 2026
-- **Labels used:** [F7] [vendor] [inferred]
+- **Labels used:** [F7] [vendor]
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -56,7 +56,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### logic-and-conclusions.md
 
 - **Title:** Logic, conclusions and what they change in the chain
-- **Labels used:** [inferred]
+- **Labels used:** none
 - **Cited as a whole by:** no line
 
 | Section | Chain lines |
@@ -68,7 +68,7 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 ### open.md
 
 - **Title:** Open items after the 4 December runs
-- **Labels used:** [8E] [report] [inferred]
+- **Labels used:** [inferred]
 - **Cited as a whole by:** no line
 
 ### readings.tsv
@@ -79,6 +79,6 @@ Written by `python3 kit/f7.py chain index --write`; do not edit by hand. It maps
 
 ### timeline.tsv
 
-- **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	span_ms_p50	recording_ms	replay_c
+- **Title:** Table (tab-separated), 977 lines; first: run	log_line	clock	thermal	headroom	fps	draws	gpu_ms_p50	replay_cpu_ms	gpu_mhz_now	gpu_mhz
 - **Labels used:** none
 - **Cited as a whole by:** no line

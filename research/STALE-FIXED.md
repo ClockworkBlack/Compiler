@@ -193,6 +193,20 @@ The grading ([audit/2026-12-04-grading/](../audit/2026-12-04-grading/README.md))
 | `research/STATE.md` (open item 4) | Patch 0001 "can go in during the freeze" of Wine 12.0 | Wine refuses LLM-written code (its clean-room guidelines, April 2026; inbox GD3); the route is a plain bug report in the owner's own words (chain B13.6). Still to change: chain C13.3, B13.5, L13.10, C8.2 |
 | `research/STATE.md` (Kit) | "183 tests pass" | 204 pass (4 Dec) |
 
+## Stale statements fixed on 4 December 2026: the upstream check, build 5 and three kit fixes
+
+Upstream trackers and source read on 4 Dec ([chain-inbox/2026-12-04-upstream-check-and-fixes](../chain-inbox/2026-12-04-upstream-check-and-fixes/README.md)), and the 3–4 Dec runs ([2026-12-04-fold7-runs](../chain-inbox/2026-12-04-fold7-runs/README.md)).
+
+| File | Said | Now |
+|---|---|---|
+| `banana/README.md` (the floor row; "Left out on purpose"; "Heat and frame rate") | Patch 0005's floor that follows the frame fixes the floor's heat; PR #710 left out | 0005's floor sat at 100 % in every play window (RL8), as upstream's #683 found; build 5 drops 0005 (kept in `banana/withdrawn/`) and picks #710: the floor off by default on this kernel, Keep GPU clock up turns it on (UD1–UD4, UL1) |
+| `kit/f7kit/heatlog.py` (floor findings) | `[OK]` when the floor followed the frame, though pinned at 100 % in play; "Use F7 build 3 or later" | A note that the floor pinned in play and build 5 replaces it; "Use F7 build 5 or later"; #710's "on with Keep GPU clock up" line read as Keep GPU clock up on |
+| `kit/f7kit/heat.py` (swap) | Over 4,000 MiB in swap: restart the phone | A restart left 4,706 MiB (RD7): the mark is 6,000 MiB, and the advice is to close other apps or restart (UD14). *Merged 5 Dec:* the mark stays 4,000 MiB and the advice is to close the other apps, not to restart: closing them brought swap to 3,610 MiB (RD24), which the other branch's change of 4 Dec already said |
+| `kit/f7kit/heat.py`, `bench.py` (GPU) | The GPU's cap is not readable over adb, so not judged | `thermal_pwrlevel`, readable on this firmware (RD4), is read and judged when the clock cap is not (UL4) |
+| `chain-inbox/2026-12-04-fold7-runs/` (`timeline.tsv` column `host_cpu_ms`; RD21, RD22, RD31, RD32, RL5, RO1, RO6, the README) | "Host CPU" a frame | The replay thread's own CPU; the encoder thread works about 60 ms more beside it in the village (SD4). The timeline gains the recording, span, encoder and pass columns |
+| `kit/gamenative/upstream-report-gta5-activation.md`, `kit/gamenative/README.md`, `research/README.md`, chain B8.3 | Two issues ready to file on GameNative's GitHub issue page | GameNative closes GitHub issues and asks for reports on Discord (UD9) |
+| chain D18.46 | Patch 0005's floor (builds 3 and 4) | The same, marked out of the build since 4 Dec, for PR #710 |
+
 ## Stale statements fixed on 4 December 2026: a freeze fails the floor verdict
 
 The owner decided on 4 Dec that a freeze fails the floor; `f7kit/stats.py` `floor_test` now fails any interval over 1 s after minute 1. These statements said such gaps were left out or counted apart.

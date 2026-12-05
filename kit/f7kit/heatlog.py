@@ -271,7 +271,8 @@ def parse(text: str) -> Dict:
         elif "GPU clock floor through KGSL: the queue's kernel context" in line:
             facts["floor_kgsl"] = True
             facts["floor_host_dcvs"] = "host DCVS" in line
-            facts["floor_default_off"] = "so off unless" in line
+            facts["floor_default_off"] = "so off unless" in line                    # upstream PR #710, F7 build 5 and later
+            facts["floor_keep_gpu_up"] = "on with Keep GPU clock up" in line        # the same, with Keep GPU clock up on
             facts["floor_follows"] = "the floor follows the frame" in line          # F7 build 3 and later, by default
             facts["floor_not_following"] = "the floor does not follow the frame" in line   # build 3, set to fixed
         elif "GPU clock floor (VK_QCOM_queue_perf_hint):" in line:
@@ -740,9 +741,19 @@ def analyze(parsed: Dict) -> Dict:
     pinned_rows = [r for r in floor_rows if re.match(r"(KGSL|queue hint) 100 % \(0\)", r["floor"])]
     zero_rows = [r for r in floor_rows if re.match(r"(KGSL|queue hint) 0 % \(0\)", r["floor"])]
     where = "every scene" if pinned_rows and len(pinned_rows) == len(floor_rows) else _of(len(pinned_rows), len(floor_rows))
-    if facts.get("floor_follows"):
-        add(("ok", "The GPU clock floor followed the frame (Banana Native F7 build 3 or later): "
-                   f"{_windows(len(zero_rows))} at 0 % (the driver's governor), {len(pinned_rows)} at 100 %."))
+    if facts.get("floor_follows") and pinned_rows:
+        add(("note", "The GPU clock floor followed the frame (Banana Native F7 builds 3 and 4, patch 0005): "
+                     f"{_windows(len(zero_rows))} at 0 % (the driver's governor), {len(pinned_rows)} at 100 %. In play it "
+                     "sits at 100 %, the highest clock the system allows, because the span it judges includes the CPU's "
+                     "recording (upstream issue #683; every play window of the 3-4 Dec runs). F7 build 5 replaces it "
+                     "with upstream PR #710: the floor off by default, Keep GPU clock up turns it on."))
+    elif facts.get("floor_follows"):
+        add(("ok", "The GPU clock floor followed the frame (Banana Native F7 builds 3 and 4): "
+                   f"{_windows(len(zero_rows))} at 0 % (the driver's governor), none at 100 %."))
+    elif pinned_rows and facts.get("floor_keep_gpu_up"):
+        add(("note", f"GPU clock floor at 100 % in {where}: Keep GPU clock up is on, so the GPU stays at the highest "
+                     "clock the system allows, light scenes included (heat). Turn it off (Game settings) unless the game "
+                     "sticks at a low frame rate after a menu."))
     elif pinned_rows and facts.get("floor_not_following"):
         add(("warn", f"The runner held the GPU at the highest clock the system allows in {where} (GPU clock floor "
                      "KGSL 100 %): this build's floor would follow the frame, but Keep GPU clock up is on or a "
@@ -750,10 +761,10 @@ def analyze(parsed: Dict) -> Dict:
                      "line, unless the game sticks at a low frame rate after a menu."))
     elif pinned_rows and facts.get("floor_host_dcvs") and not facts.get("floor_default_off"):
         add(("warn", f"The runner held the GPU at the highest clock the system allows in {where} (GPU clock floor "
-                     "KGSL 100 %, host DCVS: highest clock only). That is the default up to Banana Native v0.3.54 and in "
-                     "F7 builds before build 3, and it adds heat in light scenes at the same frame rate. Use F7 build 3 "
-                     "or later (its floor follows the frame); on the official app, add the line DM_VK_GPU_FLOOR=0 to "
-                     "the game's Extra environment and check the pace line reads 'KGSL 0 %'."))
+                     "KGSL 100 %, host DCVS: highest clock only). That is the default in official releases before PR #710 (30 Nov 2026) and in "
+                     "F7 builds before build 3, and it adds heat in light scenes at the same frame rate. Use F7 build 5 "
+                     "or later (upstream PR #710: the floor off by default on this kernel); on the official app, add the "
+                     "line DM_VK_GPU_FLOOR=0 to the game's Extra environment and check the pace line reads 'KGSL 0 %'."))
     elif pinned_rows:
         add(("note", "GPU clock floor at 100 %: the GPU does not clock down in light scenes. Leave Keep GPU clock up "
                      "off unless the game sticks at a low frame rate after a menu."))
