@@ -8,7 +8,7 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 
 | Page | Bytes | Budget | Free | |
 |---|---|---|---|---|
-| `README.md` | 13,306 | 14,336 | 1,030 |  |
+| `README.md` | 13,418 | 14,352 | 934 |  |
 | `01-routes.md` | 54,207 | 57,344 | 3,137 |  |
 | `01-routes.2.md` | 571 | 57,344 | 56,773 |  |
 | `02-recompiled-ports.md` | 40,181 | 57,344 | 17,163 |  |
@@ -44,8 +44,11 @@ Written by `python3 kit/f7.py chain plan --write`; do not edit by hand. Nothing 
 | `18-banana-native.2.md` | 1,021 | 57,344 | 56,323 |  |
 | `19-dolphin-and-native-ports.md` | 57,335 | 57,344 | 9 | **full** |
 | `19-dolphin-and-native-ports.2.md` | 994 | 57,344 | 56,350 |  |
+| `research/STATE.md` | 21,393 | 32,768 | 11,375 |  |
+| `research/STATE.fixes.md` | 6,933 | 57,344 | 50,411 |  |
+| `research/STATE.open-items.md` | 9,303 | 57,344 | 48,041 |  |
 
-A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine and `research/STATE.md` have budgets too (`f7 chain check`).
+A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain page N --write` opens: see the spine's "Growing The Chain". A first page's `## Pages` table is not counted. The spine's budget grows with the links (6 KB plus 432 bytes a link; a row may take 640). `research/STATE.md` (loaded into every session, 32 KB) keeps a summary of each of its topic pages (`research/STATE.<topic>.md`, 56 KB each), where the detail goes; a full topic page splits into a new topic (`f7 chain check`).
 
 ## What waits for each link
 

@@ -50,12 +50,13 @@ class RepositoryTest(unittest.TestCase):
         self.assertEqual(len(ids), len(set(ids)))
 
     def test_the_state_paragraphs_a_check_names_are_in_state(self):
-        state = (verify.REPO / "research/STATE.md").read_text(encoding="utf-8")
+        """A "STATE: X" guard names a paragraph of STATE.md or of one of its topic pages (research/STATE.*.md)."""
+        state = verify.Ctx().state()
         for check in verify.CHECKS:
             for name in check.guards + check.against:
                 if name.startswith("STATE: "):
                     anchor = name[len("STATE: "):].split(" (")[0]      # the words STATE.md heads it with
-                    self.assertIn(anchor, state, f"{check.id}: '{anchor}' is not in STATE.md")
+                    self.assertIn(anchor, state, f"{check.id}: '{anchor}' is not in STATE.md or its topic pages")
 
 
 class EvidenceTest(unittest.TestCase):

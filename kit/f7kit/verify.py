@@ -67,6 +67,11 @@ class Ctx:
     def text(self, rel: str) -> str:
         return (self.root / rel).read_text(encoding="utf-8", errors="replace")
 
+    def state(self) -> str:
+        """research/STATE.md and its topic pages (research/STATE.*.md), as one text: a paragraph may sit in either."""
+        pages = sorted((self.root / "research").glob("STATE.*.md"))
+        return "\n".join(self.text(str(p.relative_to(self.root))) for p in [self.root / "research" / "STATE.md"] + pages)
+
     def log(self, rel: str) -> Dict:
         if rel not in self._logs:
             self._logs[rel] = heatlog.parse(self.text(rel))
@@ -532,7 +537,7 @@ def _numbers(folder: Path) -> List[int]:
        "kit/gamenative/patches/ against the range STATE.md gives", "files")
 def _v20(ctx: Ctx):
     have = _numbers(ctx.root / "kit/gamenative/patches")
-    m = re.search(r"\*\*GameNative F7 patches\*\* \(`kit/gamenative/patches/`, 0001–(\d{4})", ctx.text("research/STATE.md"))
+    m = re.search(r"\*\*GameNative F7 patches\*\* \(`kit/gamenative/patches/`, 0001–(\d{4})", ctx.state())
     if not m:
         return False, "STATE.md no longer gives the range in its usual words; update this check with it"
     said = list(range(1, int(m.group(1)) + 1))
@@ -574,7 +579,7 @@ def _v22(ctx: Ctx):
        "test_verify)",
        "kit/tests/ as unittest discovers it", "count")
 def _v30(ctx: Ctx):
-    m = re.search(r"\*\*Kit\*\* \(`kit/`\): (\d+) tests pass \((\d+) check the chain", ctx.text("research/STATE.md"))
+    m = re.search(r"\*\*Kit\*\* \(`kit/`\): (\d+) tests pass \((\d+) check the chain", ctx.state())
     if not m:
         return False, "STATE.md no longer gives the count in its usual words; update this check with it"
     tests_dir = str(ctx.root / "kit/tests")

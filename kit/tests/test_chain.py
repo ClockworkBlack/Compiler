@@ -435,6 +435,42 @@ class ChainReaderTest(unittest.TestCase):
             chain.LINK_BUDGET = old
         self.assertEqual(fixture().check(), [])
 
+    def test_the_spine_grows_a_row_a_link(self):
+        """The spine's budget is a base plus an allowance a link, so a new link brings its own room; a row of its
+        table may not pass SPINE_ROW_MAX."""
+        self.assertEqual(chain.spine_budget(19), 14352, "at 19 links, the 14 KB the spine had before 5 Dec 2026")
+        self.assertEqual(chain.spine_budget(20) - chain.spine_budget(19), chain.SPINE_PER_LINK)
+        c = fixture()
+        self.assertEqual(c.budget("README.md"), chain.spine_budget(len(c.links)))
+        self.assertEqual(c.budget("02-two.md"), chain.LINK_BUDGET)
+        self.assertEqual(c.budget("02-two.7.md"), chain.LINK_BUDGET)
+        row = next(l for l in c.texts["README.md"].splitlines() if chain.SPINE_ROW.match(l))
+        long = row.replace(" |", " " + "a reason " * 80 + "|", 1)
+        faults = "\n".join(fixture({"README.md": (row, long)}).check())
+        self.assertIn("the spine's row is ", faults)
+        self.assertIn(f"a row may take {chain.SPINE_ROW_MAX}", faults)
+
+    def test_state_continues_on_topic_pages(self):
+        """STATE.md's topic pages (research/STATE.<topic>.md) restate lines as STATE.md does: the same ID checks,
+        a budget of their own, and STATE.md must open each."""
+        c = fixture(outside={"research/STATE.md": "Fixes in short (C1.1): [STATE.fixes.md](STATE.fixes.md).\n",
+                             "research/STATE.fixes.md": "Every fix (C1.1).\n"})
+        self.assertEqual(c.state_pages(), ["research/STATE.fixes.md"])
+        self.assertEqual(c.check(), [])
+        self.assertEqual([r["file"] for r in c.outside_room()], ["research/STATE.md", "research/STATE.fixes.md"])
+        self.assertEqual(c.outside_room()[1]["budget"], chain.STATE_PAGE_BUDGET)
+        (c.root / "research" / "STATE.open-items.md").write_text("Item 1 rests on D1.9.\n", encoding="utf-8")
+        faults = "\n".join(c.check())
+        self.assertIn("research/STATE.md: does not open its topic page research/STATE.open-items.md", faults)
+        self.assertIn("research/STATE.open-items.md:1: names D1.9, which is not a line of the chain", faults)
+        old = chain.STATE_PAGE_BUDGET
+        try:
+            chain.STATE_PAGE_BUDGET = 10
+            self.assertIn("research/STATE.fixes.md is 18 bytes; its budget is 10 (move detail to a report, or a topic "
+                          "to a new page", "\n".join(c.check()))
+        finally:
+            chain.STATE_PAGE_BUDGET = old
+
     def test_a_page_budget_counts_the_text_not_its_line_ends(self):
         """A Windows checkout ends lines with CR LF; a budget counts the text as a session reads it."""
         old = chain.OUTSIDE_BUDGETS

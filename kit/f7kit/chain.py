@@ -68,14 +68,33 @@ FIRM_LABELS = ("[F7]", "[doc]")
 # Pages outside chain/ that restate its lines. An ID they name must be a line of the chain, and a line that no
 # longer stands must be named with its successor, or with what became of it, on the same line of text.
 OUTSIDE_STRICT = ("CLAUDE.md", "README.md", "research/STATE.md", "research/README.md")
+# STATE.md continues on topic pages beside it (research/STATE.fixes.md, research/STATE.open-items.md, ...): STATE.md is
+# loaded into every session and keeps a summary of each, the topic page is read on demand and holds the detail. They
+# restate lines as STATE.md does, so the same checks hold, and STATE.md must open each.
+STATE_FILE = "research/STATE.md"
+STATE_PAGES = "STATE.*.md"
+STATE_PAGE_BUDGET = 56 * 1024
 # Where `uses` also looks for a line's ID: every page or file that may restate a line (not the tests' fixtures).
 OUTSIDE_GLOBS = ("*.md", "research/**/*.md", "kit/**/*.md", "kit/**/*.json", "kit/**/*.py", "banana/**/*.md",
                  "templates/**/*.json")
-# Bytes. The spine is loaded into every session; a link longer than this continues in a new link. 56 KB of link
-# text is about 18,000 tokens, so a whole link still fits in one read (raised from 48 KB on 3 Dec 2026, when the
-# source check and the desk reads filled the links).
-BUDGETS = {"README.md": 14 * 1024}
+# Bytes. A link page longer than this continues on its next page. 56 KB of link text is about 18,000 tokens, so a
+# whole page still fits in one read (raised from 48 KB on 3 Dec 2026, when the source check and the desk reads filled
+# the links).
 LINK_BUDGET = 56 * 1024
+# The spine is loaded into every session, and it grows only when a link is added: its budget is a base for its prose
+# plus an allowance a link, so each new link brings its own room, and no row of the spine's table may pass
+# SPINE_ROW_MAX (a row says the thought, because and therefore in short; the link's page says the rest). At 19 links
+# this is 14,352 bytes, the 14 KB the spine had before 5 Dec 2026.
+SPINE = "README.md"
+SPINE_BASE = 6 * 1024
+SPINE_PER_LINK = 432
+SPINE_ROW_MAX = 640
+SPINE_ROW = re.compile(r"^\| \[\d+\. ")
+
+
+def spine_budget(links: int) -> int:
+    """Bytes the spine may take when the chain has this many links."""
+    return SPINE_BASE + SPINE_PER_LINK * links
 # A link's first page opens its other pages in a '## Pages' table. That table is not counted against the page's
 # budget: a page is full when its lines fill it, and a full page must still be able to open its second page
 # (on 4 Dec 2026 thirteen first pages had under 100 bytes left). The table has a small budget of its own, which
@@ -628,7 +647,7 @@ class Chain:
         p: List[str] = []
         if not self.root:
             return p
-        for name in OUTSIDE_STRICT:
+        for name in OUTSIDE_STRICT + tuple(self.state_pages()):
             path = self.root / name
             if not path.is_file():
                 continue
@@ -643,15 +662,22 @@ class Chain:
                         p.append(f"{name}:{n}: names {i}, which is {r.state}"
                                  + (f" (by {', '.join(r.replaced_by)})" if r.replaced_by else "")
                                  + "; name the line that stands now, or say what became of it")
-        for name, limit in OUTSIDE_BUDGETS.items():
-            path = self.root / name
-            if not path.is_file():
+        # The text as a session reads it, as for the links: a Windows checkout's CR LF line ends do not count.
+        for r in self.outside_room():
+            if r["free"] >= 0:
                 continue
-            # The text as a session reads it, as for the links: a Windows checkout's CR LF line ends do not count.
-            size = len(path.read_text(encoding="utf-8").encode("utf-8"))
-            if size > limit:
-                p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (it is loaded into every "
-                         f"session: move detail to a report or a link)")
+            if r["file"] in OUTSIDE_BUDGETS:
+                p.append(f"{r['file']} is {r['bytes']:,} bytes; its budget is {r['budget']:,} (it is loaded into every "
+                         f"session: move detail to one of its topic pages, research/{STATE_PAGES}, or a report)")
+            else:
+                p.append(f"{r['file']} is {r['bytes']:,} bytes; its budget is {r['budget']:,} (move detail to a report, "
+                         f"or a topic to a new page research/STATE.<topic>.md that STATE.md opens)")
+        state = self.root / STATE_FILE
+        if state.is_file():
+            opens = state.read_text(encoding="utf-8")
+            for name in self.state_pages():
+                if f"]({name.split('/', 1)[1]})" not in opens:
+                    p.append(f"{STATE_FILE}: does not open its topic page {name}; link it beside the summary it details")
         return p
 
     def unmapped_folders(self) -> List[str]:
@@ -674,13 +700,36 @@ class Chain:
         """Each budgeted page of the chain: its bytes, its budget and what is left (the spine, every link page)."""
         out = []
         for name in sorted(self.texts, key=page_key):
-            limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
+            limit = self.budget(name)
             if not limit:
                 continue
             size = counted_bytes(name, self.texts[name])
             number, page = page_of(name)
             out.append({"file": name, "link": number, "page": page, "bytes": size, "budget": limit,
                         "free": limit - size})
+        return out
+
+    def budget(self, name: str) -> int:
+        """A chain page's budget in bytes: the spine's grows with the links, every link page has LINK_BUDGET; 0 for
+        a page with none."""
+        if name == SPINE:
+            return spine_budget(len(self.links))
+        return LINK_BUDGET if page_of(name)[0] is not None else 0
+
+    def state_pages(self) -> List[str]:
+        """STATE.md's topic pages, as paths from the repository's root."""
+        if not self.root or not (self.root / "research").is_dir():
+            return []
+        return sorted(f"research/{p.name}" for p in (self.root / "research").glob(STATE_PAGES))
+
+    def outside_room(self) -> List[Dict]:
+        """STATE.md and its topic pages: their bytes, their budget and what is left."""
+        out = []
+        for name, limit in list(OUTSIDE_BUDGETS.items()) + [(n, STATE_PAGE_BUDGET) for n in self.state_pages()]:
+            path = self.root / name if self.root else None
+            if path and path.is_file():
+                size = len(path.read_text(encoding="utf-8").encode("utf-8"))
+                out.append({"file": name, "bytes": size, "budget": limit, "free": limit - size})
         return out
 
     # ── pages ────────────────────────────────────────────────────────────────
@@ -830,11 +879,15 @@ class Chain:
                     p.append(f"{name}: the link to {target} does not open")
         for name, text in sorted(self.texts.items()):
             size = counted_bytes(name, text)
-            limit = BUDGETS.get(name, LINK_BUDGET if name[:2].isdigit() else 0)
+            limit = self.budget(name)
             if limit and size > limit:
                 last = self.links[page_of(name)[0]].pages[-1] if page_of(name)[0] in self.links else name
                 p.append(f"{name} is {size:,} bytes; its budget is {limit:,} (move detail to a report, or continue the "
                          f"link on a new page: {next_page_name(last)})")
+        for n, line in enumerate(spine.splitlines(), 1):
+            if SPINE_ROW.match(line) and len(line.encode("utf-8")) > SPINE_ROW_MAX:
+                p.append(f"README.md:{n}: the spine's row is {len(line.encode('utf-8')):,} bytes; a row may take "
+                         f"{SPINE_ROW_MAX:,} (say the rest on the link's own page)")
         for r in sorted(self.rows.values(), key=lambda r: id_key(r.id)):
             where = f"{r.file}:{r.line}: {r.id}"
             if any(not v for v in r.cells.values()):

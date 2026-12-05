@@ -183,7 +183,7 @@ def plan(root: Path, chain: Chain) -> Dict:
         r = chain.rows.get(i)
         contested.append({"id": i, "state": r.state if r else "missing", "text": r.text[:160] if r else "",
                           "staged": sorted(set(ids)), "count": len(set(ids))})
-    return {"room": room, "links": links, "no_link": [l["id"] for l in by_link.get(0, [])],
+    return {"room": room, "outside_room": chain.outside_room(), "links": links, "no_link": [l["id"] for l in by_link.get(0, [])],
             "contested": contested, "moves": moves, "staged": len(staged), "twins": twins, "placed": placed,
             "rejected": rejected, "inherited": inherited,
             "folders": dict(Counter(l["folder"] for l in staged)),
@@ -207,9 +207,15 @@ def render_plan(p: Dict, chain: Chain, only: int = 0) -> str:
     for r in p["room"]:
         flag = "**full**" if r["free"] < NEAR * r["budget"] else ""
         out.append(f"| `{r['file']}` | {r['bytes']:,} | {r['budget']:,} | {r['free']:,} | {flag} |")
+    for r in p.get("outside_room", []):
+        flag = "**full**" if r["free"] < NEAR * r["budget"] else ""
+        out.append(f"| `{r['file']}` | {r['bytes']:,} | {r['budget']:,} | {r['free']:,} | {flag} |")
     out += ["", "A full page continues on the next numbered page (`05-heat.2.md`), which `python3 kit/f7.py chain "
             "page N --write` opens: see the spine's \"Growing The Chain\". A first page's `## Pages` table is "
-            "not counted. The spine and `research/STATE.md` have budgets too (`f7 chain check`).", ""]
+            "not counted. The spine's budget grows with the links (6 KB plus 432 bytes a link; a row may take 640). "
+            "`research/STATE.md` (loaded into every session, 32 KB) keeps a summary of each of its topic pages "
+            "(`research/STATE.<topic>.md`, 56 KB each), where the detail goes; a full topic page splits into a new "
+            "topic (`f7 chain check`).", ""]
     out += ["## What waits for each link", "",
             "| Link | Waiting | Data · logic · open | From | Room left | Pages to add | Own lines contested |",
             "|---|---|---|---|---|---|---|"]
